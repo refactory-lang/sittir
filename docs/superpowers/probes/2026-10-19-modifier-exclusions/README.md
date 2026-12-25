@@ -1,6 +1,6 @@
 # Modifier exclusions: what one node may not hold
 
-This is the probe behind [the builder exclusions spec](../../specs/2026-10-19-builder-exclusions-design.md). It answers two questions:
+This is the probe behind [the exclusions in the builders spec](../../specs/2026-12-25-builders-design.md#9-what-one-node-may-hold-exclusions). It answers two questions:
 
 1. Across the three grammars, which combinations of one node's own facts does sittir's parser accept, while the language rejects them?
 2. Can a builder's types refuse such a combination, and name it in the message?
@@ -48,7 +48,7 @@ A combination is **minimal** when no smaller combination has the same verdict. E
    - one is a grammar defect: `abstract override` on a field, valid TypeScript that both parsers refuse.
    The rest of the rejected combinations are either context (the place decides: 20 TypeScript groups, 4 Rust) or nightly Rust syntax.
    - On master, before the split, TypeScript has 1053 rejected combinations (92 minimal) and 8 holes. On the branch it has 832 (80) and 4: the split's forms refuse the accessor combinations in the parser itself.
-   - [The spec's census section](../../specs/2026-10-19-builder-exclusions-design.md) lists every group by rule and every hole with its fix; its last section says why the other classes are not this primitive's.
+   - [The builders spec](../../specs/2026-12-25-builders-design.md#what-the-grammars-declare) lists the groups by reason, and says where the other classes belong. `results/` holds every row.
 2. **Yes.** The encoding below refuses each group at a builder call and at `$with`, and the message names the group.
 
 ## The type encoding

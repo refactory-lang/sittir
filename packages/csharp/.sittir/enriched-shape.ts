@@ -14815,15 +14815,8 @@ export const csharpEnrichedShape = {
 			type: 'SEQ',
 			members: [
 				{
-					type: 'FIELD',
-					name: 'expression',
-					content: {
-						type: 'SYMBOL',
-						name: 'expression'
-					},
-					annotations: {
-						fieldSource: 'enriched'
-					}
+					type: 'SYMBOL',
+					name: 'expression'
 				},
 				{
 					type: 'REPEAT',
@@ -14835,15 +14828,8 @@ export const csharpEnrichedShape = {
 								value: ','
 							},
 							{
-								type: 'FIELD',
-								name: 'expression',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								},
-								annotations: {
-									fieldSource: 'enriched'
-								}
+								type: 'SYMBOL',
+								name: 'expression'
 							}
 						]
 					}

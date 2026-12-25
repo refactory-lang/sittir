@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import python from '@sittir/python';
+import rust from '@sittir/rust';
 import typescript from '@sittir/typescript';
 import { createEngine } from '../src/create-engine.ts';
 import { ParseErrors } from '../src/parse-errors.ts';
@@ -17,9 +18,17 @@ describe.each(['arena', 'object'] as const)('a portable engine on %s storage', (
 		const file = engine.parse(SOURCE);
 		expect(file).toEqual({ $path: 'file', statements: [IF] });
 		expect(engine.parse(new TextEncoder().encode(SOURCE))).toEqual(file);
-		const built = engine.build.file(file as never);
+		const built = engine.build.file(file);
 		expect(recordOf(built) === undefined).toBe(nodeStorage === 'object');
 		expect(engine.render(built).toString()).toBe(SOURCE);
+	});
+
+	it('builds a file from what it read, in rust and typescript too', async () => {
+		using inRust = await createEngine(rust, { api: 'portable', nodeStorage });
+		using inTypescript = await createEngine(typescript, { api: 'portable', nodeStorage });
+		const [main, call] = ['fn main() {}\n', 'f(a);\n'];
+		expect(inRust.render(inRust.build.file(inRust.parse(main))).toString()).toBe(main);
+		expect(inTypescript.render(inTypescript.build.file(inTypescript.parse(call))).toString()).toBe(call);
 	});
 
 	it("projects a node a strict engine of its language parsed, and refuses another language's", async () => {
@@ -51,7 +60,7 @@ describe.each(['arena', 'object'] as const)('a portable engine on %s storage', (
 		const held = keptIn(file, engine.isNode);
 		expect(held.length).toBeGreaterThan(0);
 		for (const node of held) expect(source).toContain(engine.render(node as never).toString().trim());
-		expect(engine.render(engine.build.file(file as never)).toString()).toBe(source);
+		expect(engine.render(engine.build.file(file)).toString()).toBe(source);
 	});
 
 	it('returns the file of a source whose only error is a token the parser inserted, which takes no text', async () => {
@@ -169,7 +178,7 @@ describe('the options of a portable engine', () => {
 		});
 		const file = engine.parse(SOURCE);
 		expect(file).toMatchObject({ $path: 'file' });
-		engine.render(engine.build.file(file as never)).toString();
+		engine.render(engine.build.file(file)).toString();
 		expect(seen).toEqual([python.kinds.Module, python.kinds.Module]);
 	});
 

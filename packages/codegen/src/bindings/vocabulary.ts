@@ -17,6 +17,7 @@ export const TEXT = 'Text';
 export const TEXTS = 'texts';
 export const TEXT_PATHS = 'TextPaths';
 export const SLOT = 'Slot';
+export const GATED = 'gate.In';
 export const REFINED_BY = 'RefinedBy';
 export const SUB_KIND_OF = 'SubKindOf';
 export const SYNONYMS = 'Synonyms';
@@ -33,6 +34,7 @@ export interface DeclaredSlot {
 	readonly literals: readonly string[];
 	readonly keys?: readonly string[];
 	readonly slotted?: true;
+	readonly admitsNull?: true;
 }
 
 export interface Declared {
@@ -112,6 +114,7 @@ export interface VocabularySlot {
 	readonly excluded?: true;
 	readonly scalar?: VocabularyScalar;
 	readonly text?: true;
+	readonly admitsNull?: true;
 }
 
 export type VocabularyScalar = 'number' | 'bigint';
@@ -409,8 +412,20 @@ export async function readVocabulary(dir: string): Promise<Vocabulary> {
 	const declared = [...source.kinds, ...stubs.filter(isKind)];
 	const featureOf = new Map(source.features.flatMap((feature) => feature.stubs.filter(isKind).map((stub) => [stub.qname, feature.name] as const)));
 	const pathByName = new Map(declared.map((d) => [d.qname, d.path]));
-	const slotted = (m: DeclaredSlot): { readonly slot?: true } => (m.slotted === true ? { slot: true } : {});
-	const own = new Map<string, Map<string, VocabularySlot>>(declared.map((d) => [d.qname, new Map(d.slots.map((m) => [m.name, { optional: m.optional, ...(m.arity === undefined ? {} : { arity: m.arity }), modifier: m.modifier, ...slotted(m), ...scalarOf(m.type), ...textOf(m), ...(m.type === NEVER ? { excluded: true as const } : {}) }]))]));
+	const slotOf = (m: DeclaredSlot, held?: VocabularySlot): VocabularySlot => {
+		const arity = m.arity ?? held?.arity;
+		return {
+			optional: m.optional || held?.optional === true,
+			...(arity === undefined ? {} : { arity }),
+			modifier: m.modifier,
+			...(m.slotted === true ? { slot: true as const } : {}),
+			...scalarOf(m.type),
+			...textOf(m),
+			...(m.admitsNull === true || held?.admitsNull === true ? { admitsNull: true as const } : {}),
+			...(m.type === NEVER ? { excluded: true as const } : {})
+		};
+	};
+	const own = new Map<string, Map<string, VocabularySlot>>(declared.map((d) => [d.qname, new Map(d.slots.map((m) => [m.name, slotOf(m)]))]));
 	for (const feature of source.features)
 		for (const stub of feature.stubs) {
 			const slots = own.get(stub.qname);
@@ -418,7 +433,7 @@ export async function readVocabulary(dir: string): Promise<Vocabulary> {
 			for (const m of stub.slots) {
 				const held = slots.get(m.name);
 				const features = held === undefined ? [feature.name] : held.features === undefined ? undefined : [...held.features, feature.name];
-				slots.set(m.name, { optional: m.optional || held?.optional === true, ...((m.arity ?? held?.arity) === undefined ? {} : { arity: m.arity ?? held?.arity }), modifier: m.modifier, ...slotted(m), ...scalarOf(m.type), ...textOf(m), ...(features === undefined ? {} : { features }), ...(m.type === NEVER ? { excluded: true as const } : {}) });
+				slots.set(m.name, { ...slotOf(m, held), ...(features === undefined ? {} : { features }) });
 			}
 		}
 	for (const d of declared)

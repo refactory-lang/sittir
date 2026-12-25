@@ -263,7 +263,16 @@ const _ENVELOPE_TEXT_LEAVES: Record<string, readonly string[] | undefined> = {
 		'float_literal',
 		'identifier',
 		'remaining_field_pattern',
-		'wildcard_pattern'
+		'wildcard_pattern',
+		'char_literal_escaped_simple',
+		'char_literal_escaped_unicode_fixed',
+		'char_literal_escaped_unicode_braced',
+		'char_literal_escaped_hex',
+		'char_literal_plain',
+		'integer_literal_decimal',
+		'integer_literal_hex',
+		'integer_literal_binary',
+		'integer_literal_octal'
 	]
 };
 const _isTextOf = (entry: _LeafEntry, v: string): boolean =>

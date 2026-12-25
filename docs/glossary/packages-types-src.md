@@ -1636,11 +1636,11 @@ The bound-clauses feature marker: an interface extending `BoundedQuantification`
 
 ### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/constrained-type-parameters/index.ts::ConstrainedTypeParameters`
 
-The constrained-type-parameters feature marker: an interface extending `BoundedQuantification` and `PythonTypeForms` with `'constrained-type-parameters': true`. It adds the python type-forms surface to bounded quantification and no slots of its own.
+The constrained-type-parameters feature marker: an interface extending `BoundedQuantification` and `PythonTypeForms` with `'constrained-type-parameters': true`. It adds `type.constrained`, a type parameter with the type it is restricted to, whose `constraint` is required. The kind is declared here and not among python's type forms, so a language that composes only those has no such path, instead of one it can't write.
 
 ### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/constrained-type-parameters/type.ts::Type::Constrained`
 
-The `type.constrained` node: a type whose `constraint` slot holds the single type its parameter is restricted to. The slot takes any `Type.Any`.
+The `type.constrained` node: a type parameter's annotation (`T: int`), the parameter in `baseType` and the type it is restricted to in `constraint`.
 
 ### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/declaration.ts::Declaration::Type::Enum`
 
@@ -1688,11 +1688,7 @@ Higher-rank polymorphism: an interface extending `BoundedQuantification` with `'
 
 ### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/index.ts::BoundedQuantification`
 
-Bounded quantification: an interface extending `ParametricPolymorphism` with `'bounded-quantification': true`. It joins the declaration, element and type arms, and the bounds a type parameter must satisfy appear in its constraint and in where clauses.
-
-### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/type.ts::Type::Constrained`
-
-The `type.constrained` arm under bounded quantification. It declares no slots of its own.
+Bounded quantification: an interface extending `ParametricPolymorphism` with `'bounded-quantification': true`. It joins the declaration and element arms, and the bounds a type parameter must satisfy appear in its constraint and in where clauses.
 
 ### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/where-clauses/element.ts::Element::Predicate`
 
@@ -2076,11 +2072,11 @@ The block unsafe-code adds beneath `statement.block`.
 
 ### `packages/types/src/vocabulary/input.ts::BuildInput`
 
-The input type of the build for path `P` in grammar `G`: the input shape of that path's type, looked up through `Paths<G>`.
+The input type of the build for path `P` in grammar `G`: the input of what reads as that path (`FormsRead`), with its text where it takes one. `A` names the arms of the path a place holds, as `Read`'s third argument does; without it the input is the whole path's. Each member's input adds to the member's read what a build also takes, so a read fits the input of its own path and arms.
 
 ### `packages/types/src/vocabulary/input.ts::PathInput`
 
-A path function's input: the path's build input, or its form without `$path`, with its named flags. A path's own `$path` is optional because the function already names the path. A path whose structure has no members other than `$path` takes the weak type `{ readonly $path?: P }` alone, so a number or a text is refused: an intersection with the empty member set would not be weak, and TypeScript would admit every non-nullish value. A path its override reads as text also takes that text, and no other (`TextRead`), so its root function builds from what the read gives: typescript's `expression.meta` takes `'import.meta'` or `'new.target'`. `S` adds the tails the input may spell `$path` with (`TailInput`): an arm function takes the tails every slot that seats it admits, and a root function takes none.
+A path function's input: the path's build input, or its form without `$path`, with its named flags. A path's own `$path` is optional because the function already names the path. A path whose structure has no members other than `$path` takes the weak type `{ readonly $path?: P }` alone, so a number or a text is refused: an intersection with the empty member set would not be weak, and TypeScript would admit every non-nullish value. A path its override reads as text also takes that text, and no other (`TextRead`), so its root function builds from what the read gives: typescript's `expression.meta` takes `'import.meta'` or `'new.target'`. `S` adds the tails the input may spell `$path` with (`TailInput`): an arm function takes the tails every slot that seats it admits, and a root function takes none. `A` names the arms of the path a place holds, as in `BuildInput`.
 
 ### `packages/types/src/vocabulary/input.ts::TailInput`
 
@@ -2140,6 +2136,22 @@ The type of a path's slot in a grammar: what the grammar's map states for it, or
 
 The vocabulary's side stands in the conditional's branch, so the compiler expands it only where someone reads the slot. A slot's declared type can hold more than a hundred paths, and every program that imports a language checks every slot's declaration. Passed to a helper type as an argument, that side is expanded at each declaration, and the vocabulary takes seven times the types and memory to check. `packages/tools/tests/vocabulary/type-count.test.ts` holds the count.
 
+### `packages/types/src/vocabulary/map.ts::ArmsAt`
+
+The forms the grammar's map states at a path under `$arms`, for the named arms.
+
+### `packages/types/src/vocabulary/map.ts::FormsRead`
+
+What reads as the path `P`, by its forms: the whole path's where `A` is `never`, else those of the arms `A` names. `Read` and the input types take it, so a place's read and its input follow the same arms.
+
+### `packages/types/src/vocabulary/map.ts::FormMisfit`
+
+A path's forms that name a member the path lacks, or narrow one to a type outside it: one misfit per member, and one for something that is no `Form`, reported at the member `N` (`$forms`, or `$arms.<name>` for an arm).
+
+### `packages/types/src/vocabulary/map.ts::ArmMisfit`
+
+The misfits of a path's `$arms`: each arm's forms as `FormMisfit` judges them, and each arm whose read isn't part of the path's own read.
+
 ### `packages/types/src/vocabulary/map.ts::Valued`
 
 For a type `D` shaped `{ $path; $value: string }`, the text input of that path. Any other `D` gives `never`.
@@ -2168,9 +2180,49 @@ The members a form names in `N` or `T`, each required and typed `NonEmptyOf` or 
 
 The scoped-visibility feature's marker: the `scoped-visibility` flag on a type that extends `Visibility`. The path it is limited to lives in the `Restricted` modifier's `path` slot, not on this marker.
 
+### `packages/types/src/vocabulary/features/visibility/scoped-visibility/declaration.ts::Declaration`
+
+The namespace of the declarations scoped visibility restricts: for each declaration kind that takes module visibility, `Public.Restricted`, the kind refined by the `Restricted` modifier. They are declared beside the modifier, since a kind refined by a value of a feature the language lacks would be a path nothing can write (`vocabulary/plan.ts::plan`).
+
+### `packages/types/src/vocabulary/features/visibility/scoped-visibility/declaration.ts::Declaration::Constant`
+
+A constant restricted to a named module: `Public.Restricted`, rust's `pub(in a::b) const`.
+
+### `packages/types/src/vocabulary/features/visibility/scoped-visibility/declaration.ts::Declaration::Type`
+
+The type declarations scoped visibility restricts: enums, traits, structs with their tuple and unit shapes, type aliases and unions, each as `Public.Restricted`.
+
+### `packages/types/src/vocabulary/features/visibility/scoped-visibility/declaration.ts::Declaration::Member`
+
+The members scoped visibility restricts: enum members with their struct and tuple shapes, fields, and methods and method signatures, static ones included. Each holds `Public.Restricted`.
+
+### `packages/types/src/vocabulary/features/visibility/scoped-visibility/declaration.ts::Declaration::Function`
+
+A function restricted to a named module, `Public.Restricted`, and its `Signature`, a function without a body, restricted the same way.
+
+### `packages/types/src/vocabulary/features/visibility/scoped-visibility/declaration.ts::Declaration::Import`
+
+The import declaration scoped visibility restricts: `Package.Public.Restricted`, rust's `pub(in a::b) extern crate`. An import statement is under `Statement`.
+
+### `packages/types/src/vocabulary/features/visibility/scoped-visibility/declaration.ts::Declaration::Module`
+
+A module restricted to a named module: `Public.Restricted`, rust's `pub(in a::b) mod`.
+
+### `packages/types/src/vocabulary/features/visibility/scoped-visibility/declaration.ts::Declaration::Variable`
+
+A variable restricted to a named module: `Public.Restricted`, rust's `pub(in a::b) static`.
+
+### `packages/types/src/vocabulary/features/visibility/scoped-visibility/statement.ts::Statement`
+
+The namespace of the statements scoped visibility restricts. `Import` is the only one.
+
+### `packages/types/src/vocabulary/features/visibility/scoped-visibility/statement.ts::Statement::Import`
+
+An import statement restricted to a named module: `Public.Restricted`, rust's `pub(in a::b) use`.
+
 ### `packages/types/src/vocabulary/features/visibility/scoped-visibility/modifier.ts::Modifier`
 
-The namespace of the scoped-visibility modifier. It holds `Visibility.Public.Restricted`, the one restricted form, whose `path` slot names the module the visibility is limited to.
+The namespace of the scoped-visibility modifier. It holds `Visibility.Public.Restricted`, the one restricted form, whose `path` slot names the module the visibility is limited to. A language without the feature has no such level.
 
 ### `packages/types/src/vocabulary/features/visibility/scoped-visibility/modifier.ts::Modifier::Visibility`
 
@@ -2182,11 +2234,11 @@ The module-visibility feature's marker: the `module-visibility` flag on a type t
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/modifier.ts::Modifier`
 
-The namespace of the module-visibility modifier. It holds `Visibility.Public` and its `Internal`, `Parent` and `Restricted` refinements, each keyed by its `modifier.visibility.public.*` path.
+The namespace of the module-visibility modifier. It holds `Visibility.Public` and its `Internal` and `Parent` refinements, each keyed by its `modifier.visibility.public.*` path.
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/modifier.ts::Modifier::Visibility`
 
-The visibility namespace of the module-visibility modifier. It holds `Public`, which nests `Internal`, `Parent` and `Restricted`. The `Private` modifier the declarations refine is not declared here; it comes from the shared visibility modifier.
+The visibility namespace of the module-visibility modifier. It holds `Public`, which nests `Internal` and `Parent`; the restricted level is scoped visibility's. The `Private` modifier the declarations refine is not declared here; it comes from the shared visibility modifier.
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/statement.ts::Statement`
 
@@ -2194,59 +2246,59 @@ The namespace of the module-visibility import statement. It nests `Import`, whos
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/statement.ts::Statement::Import`
 
-The import statement under module visibility. `Private` and `Public` refine the import with the shared visibility modifiers, and `Public` nests `Internal`, `Parent` and `Restricted`.
+The import statement under module visibility. `Private` and `Public` refine the import with the shared visibility modifiers, and `Public` nests `Internal` and `Parent`.
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration`
 
-The namespace of module-visibility declarations. For each declaration kind it gives the kind's visibility variants: `Private` and `Public` refine the kind with the shared visibility modifiers, and `Public` nests `Internal`, `Parent` and `Restricted`. Each variant's `$path` is the `declaration.*` path of that combination.
+The namespace of module-visibility declarations. For each declaration kind it gives the kind's visibility variants: `Private` and `Public` refine the kind with the shared visibility modifiers, and `Public` nests `Internal` and `Parent`. Each variant's `$path` is the `declaration.*` path of that combination. The restricted level of each kind is scoped visibility's, beside the modifier it refines the kind by.
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Constant`
 
-Constant declarations under module visibility. `Private` and `Public` refine the constant kind, and `Public` nests `Internal`, `Parent` and `Restricted`.
+Constant declarations under module visibility. `Private` and `Public` refine the constant kind, and `Public` nests `Internal` and `Parent`.
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Type::Enum`
 
-Enum declarations under module visibility. `Private` and `Public` refine the enum kind, and `Public` nests `Internal`, `Parent` and `Restricted`.
+Enum declarations under module visibility. `Private` and `Public` refine the enum kind, and `Public` nests `Internal` and `Parent`.
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Member::EnumMember`
 
-Enum members under module visibility. The bare member takes `Private` or `Public` (with its `Internal`, `Parent` and `Restricted` refinements). The `Struct` and `Tuple` member shapes each repeat that set.
+Enum members under module visibility. The bare member takes `Private` or `Public` (with its `Internal` and `Parent` refinements). The `Struct` and `Tuple` member shapes each repeat that set.
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Member::Field`
 
-Field declarations under module visibility. Only `Public` is offered, and it nests `Internal`, `Parent` and `Restricted`; there is no `Private` field variant.
+Field declarations under module visibility. Only `Public` is offered, and it nests `Internal` and `Parent`; there is no `Private` field variant.
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Function`
 
-Function declarations under module visibility. `Private` and `Public` refine the function kind, with `Public` nesting `Internal`, `Parent` and `Restricted`. The `Signature` shape (a function without a body) repeats that set.
+Function declarations under module visibility. `Private` and `Public` refine the function kind, with `Public` nesting `Internal` and `Parent`. The `Signature` shape (a function without a body) repeats that set.
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Type::Interface`
 
-Interface declarations under module visibility. Only the `Trait` shape carries visibility: it takes `Private` or `Public`, with `Public` nesting `Internal`, `Parent` and `Restricted`.
+Interface declarations under module visibility. Only the `Trait` shape carries visibility: it takes `Private` or `Public`, with `Public` nesting `Internal` and `Parent`.
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Member::Method`
 
-Method declarations under module visibility. Only `Public` is offered, nesting `Internal`, `Parent` and `Restricted`; there is no `Private` method variant. The `Signature` shape repeats the `Public` set.
+Method declarations under module visibility. Only `Public` is offered, nesting `Internal` and `Parent`; there is no `Private` method variant. The `Signature` shape repeats the `Public` set.
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Module`
 
-Module declarations under module visibility. `Private` and `Public` refine the module kind, and `Public` nests `Internal`, `Parent` and `Restricted`.
+Module declarations under module visibility. `Private` and `Public` refine the module kind, and `Public` nests `Internal` and `Parent`.
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Type::Struct`
 
-Struct declarations under module visibility. The bare struct takes `Private` or `Public` (with `Internal`, `Parent` and `Restricted`). The `Tuple` and `Unit` struct shapes each repeat that set.
+Struct declarations under module visibility. The bare struct takes `Private` or `Public` (with `Internal` and `Parent`). The `Tuple` and `Unit` struct shapes each repeat that set.
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Type::TypeAlias`
 
-Type alias declarations under module visibility. `Private` and `Public` refine the alias kind, and `Public` nests `Internal`, `Parent` and `Restricted`.
+Type alias declarations under module visibility. `Private` and `Public` refine the alias kind, and `Public` nests `Internal` and `Parent`.
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Type::Union`
 
-Union declarations under module visibility. `Private` and `Public` refine the union kind, and `Public` nests `Internal`, `Parent` and `Restricted`.
+Union declarations under module visibility. `Private` and `Public` refine the union kind, and `Public` nests `Internal` and `Parent`.
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Variable`
 
-Variable declarations under module visibility. `Private` and `Public` refine the variable kind, and `Public` nests `Internal`, `Parent` and `Restricted`.
+Variable declarations under module visibility. `Private` and `Public` refine the variable kind, and `Public` nests `Internal` and `Parent`.
 
 ### `packages/types/src/query.ts::NativeSlotReader`
 
@@ -2518,7 +2570,7 @@ The declaration-patterns pattern of the vocabulary.
 
 ### `packages/types/src/vocabulary/features/declaration-patterns/pattern.ts::Pattern::Declaration`
 
-The `Declaration` namespace of declaration patterns, beneath `pattern.declaration`. It adds `type` to `pattern.declaration.variable`: a type pattern (Java's `String s`) declares a variable of the type it tests, as javac's `JCBindingPattern` holds a variable declaration.
+The `Declaration` namespace of declaration patterns, beneath `pattern.declaration`. It adds `type` to `pattern.declaration.variable`: a type pattern (Java's `String s`) declares a variable of the type it tests, as javac's `JCBindingPattern` holds a variable declaration. It is optional, since match expressions add the path and a language may have them without declaration patterns.
 
 ### `packages/types/src/vocabulary/features/match-expressions/pattern.ts::Pattern::Or`
 
@@ -3384,7 +3436,7 @@ The `declaration.import.package.public.internal` node: an `extern crate` visible
 
 The `declaration.import.package.public.parent` node: an `extern crate` visible in its parent module, rust's `pub(super)`.
 
-### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Import::Package::Public::Restricted`
+### `packages/types/src/vocabulary/features/visibility/scoped-visibility/declaration.ts::Declaration::Import::Package::Public::Restricted`
 
 The `declaration.import.package.public.restricted` node: an `extern crate` visible in the module its restriction names, rust's `pub(in a::b)`.
 

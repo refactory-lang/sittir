@@ -91,7 +91,7 @@ These layers are hard to follow and to change. They also give the wrong answer a
    - exact text literal unions;
    - and on the input side, the grammar's input-only forms, such as bare text for a path it builds from text.
 
-   A path's build forms (which members a build states or leaves out, one of two members required, say, and which kinds a tested member holds) are a fact of the path. They're stated once, at the path, and both its read type and its input type take them, so a read value always fits its input.
+   A path's build forms (which members a build states or leaves out, one of two members required, say, and which kinds a tested member holds) are a fact of the path. They're stated once, at the path, and both its read type and its input type take them. A path that several node kinds read as has an arm per kind, with forms of its own, and a slot whose place holds only some of those arms names them. So a read value always fits the input of the place it was read at.
 
 **Every override fits its default, checked at compile time against the vocabulary's own defaults.** A grammar map with an override wider than its default doesn't type-check. No check passes because a lookup fell through. An override narrows a member's type and never removes the member.
 

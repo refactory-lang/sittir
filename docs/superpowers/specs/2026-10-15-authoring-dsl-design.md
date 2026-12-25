@@ -30,8 +30,8 @@ Maintainer, 2026-10-15:
   - Naming is `alias(copy(…), $.name)`, and editing is `replace(copy(…), path, rule)`.
   - Copy takes no name and no edits.
 - **Lead** is a helper composed of general verbs. Its facts derive from the copy effects, and its refusals are the verbs' refusals.
-- **Rename** is a real verb the parser sees. It is built now and kept available with no user.
-- **The derived kind renames** stay out of the grammar tree-sitter sees. The generated layer carries them as data, a named export beside `hash`, not as `edits` entries.
+- **Rename** is a real verb the parser sees.
+- **The derived kind renames** reach the parser, as `rename` entries of the generated layer (the user, 2026-11-20, over the first ruling that kept them out of the grammar tree-sitter sees). Not built (§2.4).
 - **Provenance keys.** `splitFrom`, `leadFrom` and `bindingEffects` leave `grammar.json` in the first stage.
 - **Enrich over created rules.** Created rules are built with enrich's primitives, and completion checks the enrich fixpoint.
 - **Approved as proposed:**
@@ -396,7 +396,7 @@ The "parser" column says whether tree-sitter sees the edit, or only the model do
 | `merge` | `merge(...)` (`dsl/verbs/merge.ts`), used by the generated layers | — | yes | a declared merge of kinds onto one display (§3.2) |
 | `lead` | `lead(item, field, ...admits)` at a list's `.` | — | yes | moves from the bindings record; a helper over `copy`, `narrow`, `replace` and `alias` (§5.2) |
 | `match` | the admit builder of `narrow` and `lead` | — | — | stays (§5.3) |
-| `rename` | `rename(to)` at `.` | — | yes | moves from the bindings record; a real verb with no user yet (§3.3) |
+| `rename` | `rename(to)` at `.` | — | yes | moves from the bindings record; the derived kind renames use it once they reach the parser (§2.4, §3.3) |
 | `arm.default` | `arm.default` | — | no: an annotation | stays |
 | `group` | `group()` | — | no: the `hoisted` annotation | stays |
 | `flatten` | `flatten()` | — | no: the `flattened` annotation | stays |
@@ -503,7 +503,7 @@ The generated grammar bindings use it: each derived kind rename (§2.4) is a `re
 - **`preference(arm)`,** in `options:`, is unchanged. `options:` stays its own key:
   - its paths address render sites (separators, delimiters, token flanks, and `_` for every kind), not rule members;
   - nothing in it reaches the parser.
-- **`contexts`.** `contexts: ($) => ({ [term]: { requiredBy, providedAt, boundedAt } })`, with `slot(kind, name)`, is builder-only, as the builder contexts spec defines.
+- **`contexts`.** `contexts: ($) => ({ [term]: { requiredBy, providedAt, boundedAt } })`, with `slot(kind, name)` and `when(kind, ...atoms)`, is builder-only ([builders](2026-12-25-builders-design.md#8-where-a-node-may-stand-contexts)). `exclusions`, with `exclude`, `is`, `present` and `absent`, is its twin for what one node may hold ([section 9](2026-12-25-builders-design.md#9-what-one-node-may-hold-exclusions)).
   - `wire` puts it in the layer record and leaves it out of the options it returns.
   - Its kinds and slots resolve after link.
 
@@ -522,7 +522,7 @@ The generated grammar bindings use it: each derived kind rename (§2.4) is a `re
 | `injects` | goes: no grammar uses it, and `groups:` and authored hidden rules cover injection |
 | `options`, `renderAs`, `visibleExternals`, `reparseHosts`, `factoryInline` | stay |
 | `expectDiagnostics`, `expectTestFailures` | stay |
-| `contexts` | new, from the builder contexts spec |
+| `contexts`, `exclusions` | new, from the [builders spec](2026-12-25-builders-design.md); not built |
 | `generated` | new: the bindings printer marks the layer it writes (§2.4). That layer's enrich-fixpoint check stays out of its own diagnostics and runs when a generated-layer check asks for it |
 
 A key outside this table is refused. The layer pass records `config-key-unknown` (fail), naming the key and every key the table keeps, and the key has no effect. One list of the kept keys gives both the refusal and the message, and the type check holds that list equal to the config type's keys.

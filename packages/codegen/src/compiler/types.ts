@@ -179,7 +179,6 @@ export interface RawGrammar {
 	readonly automaticVariants?: AutomaticVariants;
 
 	readonly bodyPatternZeroMatches?: readonly string[];
-	readonly desugarDivergences?: readonly DesugarDivergenceEvent[];
 	readonly emptyChoices?: readonly EmptyChoice[];
 	readonly flaggedPatterns?: readonly FlaggedPattern[];
 	readonly layerDiagnostics?: readonly GrammarDiagnostic[];
@@ -203,11 +202,6 @@ export interface EvaluationStages<G = RawGrammar> {
 export interface EvaluatedGrammar extends Omit<RawGrammar, 'ruleCatalog' | 'references' | 'stages' | 'fileTypes' | 'wordMatcher'> {
 	readonly protectedRuleNames?: readonly string[];
 	readonly stages?: EvaluationStages<EvaluatedGrammar>;
-}
-
-export interface DesugarDivergenceEvent {
-	readonly site: 'body-pattern-group';
-	readonly name: string;
 }
 
 import type { PatchSite, RefineForm } from '../dsl/wire/wire.ts';
@@ -258,8 +252,6 @@ export interface LinkedGrammar {
 	readonly parentAliasedKinds?: ReadonlySet<string>;
 	readonly visibleAliasTargets?: ReadonlyMap<string, readonly string[]>;
 	readonly displayLexemes?: ReadonlyMap<string, readonly string[]>;
-	readonly contentAliasedFrom?: ReadonlyMap<string, string>;
-	readonly contentAliasedTo?: ReadonlyMap<string, readonly string[]>;
 	readonly terminalAliasWireIds?: ReadonlyMap<string, readonly number[]>;
 	readonly wordMatcher?: RegExp;
 	readonly splicedNames: ReadonlySet<string>;

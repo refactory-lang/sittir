@@ -253,10 +253,11 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 		hiddenListPromotionNames: new Map(),
 		ownerPrefixedListSlots: new Map()
 	});
+	const heldBeforeHoist = rulesHeldByFields(enrichedRules, ctx.sourceSymbols);
 	for (const name of Object.keys(enrichedRules)) {
 		const rule = enrichedRules[name];
 		if (!rule) continue;
-		enrichedRules[name] = applyClauseHoist(name, rule, hoistCtx, {
+		enrichedRules[name] = applyClauseHoist(name, rule, heldBeforeHoist.has(name) ? hoistCtx.insideField() : hoistCtx, {
 			opt: 0,
 			grp: 0,
 			arm: 0,
@@ -289,6 +290,7 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 		const rule = mergedRules[name];
 		if (rule) mergedRules[name] = applyNodeChoiceFieldWrap(name, rule, mergedRules, formCtx);
 	}
+	for (const [name, holders] of rulesHeldByFields(mergedRules, ctx.sourceSymbols)) mergedRules[name] = withoutOtherLabels(mergedRules[name]!, holders);
 	synthesizeFieldEnumRules(mergedRules, ruleOrigins);
 	const elementSupertypes = [...ruleOrigins].flatMap(([name, origin]) =>
 		origin.kind === 'element-supertype' && name in mergedRules ? [name] : []
@@ -449,6 +451,41 @@ export function getEnrichFieldBackings(grammar: unknown): ReadonlySet<string> {
 
 export function getEnrichVisibleSubsequenceSources(grammar: unknown): ReadonlySet<string> {
 	return enrichRuleNamesOf(grammar, (origin) => origin.kind === 'visible-subsequence' || origin.kind === 'promoted-group');
+}
+
+function rulesHeldByFields(rules: Readonly<Record<string, Rule>>, symbols: SymbolSource): ReadonlyMap<string, ReadonlySet<string>> {
+	const nodelessUnder = (node: Rule, reached: Map<string, Rule>): Map<string, Rule> => {
+		if (isSymbolType(node.type)) {
+			const { name } = node as unknown as { name: string };
+			const body = rules[name];
+			if (body === undefined || reached.has(name) || !(symbols.isHidden(name) || symbols.isInlined(name))) return reached;
+			return nodelessUnder(body, reached.set(name, body));
+		}
+		return unaliasedWalker.childrenOf(node).reduce((into, child) => nodelessUnder(child, into), reached);
+	};
+	const hasAuthoredField = (node: Rule): boolean => syntacticWalker.find(node, (each) => isFieldType(each.type) && !isEnrichedField(each)) !== undefined;
+	const holders = new Map<string, Set<string>>();
+	for (const rule of Object.values(rules)) {
+		unaliasedWalker.fold(rule, holders, (held, node) => {
+			if (!isFieldType(node.type)) return held;
+			const under = nodelessUnder(node, new Map());
+			if (isEnrichedField(node) && [node, ...under.values()].some(hasAuthoredField)) return held;
+			const { name: label } = node as unknown as { name: string };
+			for (const name of under.keys()) held.set(name, (held.get(name) ?? new Set()).add(label));
+			return held;
+		});
+	}
+	return holders;
+}
+
+function withoutOtherLabels(rule: Rule, holders: ReadonlySet<string>): Rule {
+	const unlabelled = (node: Rule): Rule => {
+		if (!isEnrichedField(node)) return node;
+		const { name: label, content } = node as unknown as { name: string; content: Rule & { name?: string } };
+		const isKeyword = isSymbolType(content.type) && content.name === keywordRuleName(label);
+		return isKeyword || [...holders].every((holder) => holder === label) ? node : content;
+	};
+	return unlabelled(syntacticWalker.map(rule, unlabelled));
 }
 
 function applyFieldWrapPasses(ruleName: string, rule: Rule, ctx: EnrichCtx): Rule {
@@ -756,6 +793,14 @@ function applyChoiceArmFieldWrap(ruleName: string, rule: Rule, ctx: EnrichCtx): 
 }
 
 const syntacticWalker = new SyntacticRuleWalker<Rule>();
+
+class UnaliasedRuleWalker extends SyntacticRuleWalker<Rule> {
+	protected override descends(rule: Rule): boolean {
+		return !typeEq(rule.type, ALIAS) && super.descends(rule);
+	}
+}
+
+const unaliasedWalker = new UnaliasedRuleWalker();
 
 function collectAllFieldNamesDeep(rule: Rule, into: Set<string>): void {
 	syntacticWalker.fold(rule, into, (names, r) => {
@@ -2136,7 +2181,7 @@ function applyClauseHoist(
 		const newContent = applyClauseHoist(
 			parentKind,
 			content,
-			ctx,
+			ctx.insideField(),
 			counter,
 			ambientPrecs,
 			(rule as unknown as { name: string }).name

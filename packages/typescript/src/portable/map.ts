@@ -70,7 +70,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -174,7 +174,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -225,11 +225,11 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly path:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>;
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_identifier'>;
 			readonly typeArguments:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -247,7 +247,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -363,7 +363,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -423,9 +423,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
 				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
-				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
+				| V.Read<TypeScriptMap, 'declaration.variable.constant', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'variable_declaration'>
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
@@ -482,7 +482,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -548,9 +548,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
-			readonly $forms:
-				| V.Form<never, never, { readonly labels: readonly ['default'] }>
-				| V.Form<never, never, {}, 'labels'>;
+			readonly $forms: V.Form<never, never, { readonly labels: ['default'] }> | V.Form<never, never, {}, 'labels'>;
 		};
 		readonly 'clause.catch': {
 			readonly name:
@@ -569,10 +567,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
 				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
-				| V.Read<TypeScriptMap, 'declaration.variable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
+				| V.Read<TypeScriptMap, 'declaration.variable', 'using_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.constant', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'variable_declaration'>
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
@@ -629,7 +627,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -702,7 +700,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -720,7 +718,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -808,7 +806,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly types:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'type.expression.instantiation'>;
 			readonly $forms: V.Form<never, never, {}, 'types'>;
 		};
@@ -816,7 +814,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly types:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -834,7 +832,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -890,10 +888,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly $forms: V.Form<never, never, {}, 'types'>;
 		};
 		readonly 'clause.import.attributes': {
-			readonly elements: V.Read<TypeScriptMap, 'element.pair'>;
+			readonly elements: V.Read<TypeScriptMap, 'element.pair', 'pair$465'>;
 		};
 		readonly 'clause.import.attributes.legacy': {
-			readonly elements: V.Read<TypeScriptMap, 'element.pair'>;
+			readonly elements: V.Read<TypeScriptMap, 'element.pair', 'pair$465'>;
 		};
 		readonly 'comment.block': {
 			readonly $forms: V.Form<'$value'>;
@@ -910,15 +908,15 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'declaration.function': {
 			readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -936,7 +934,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -1001,10 +999,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
 				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
-				| V.Read<TypeScriptMap, 'declaration.variable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
+				| V.Read<TypeScriptMap, 'declaration.variable', 'using_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.constant', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'variable_declaration'>
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
@@ -1061,7 +1059,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -1137,15 +1135,15 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'declaration.function.signature': {
 			readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -1163,7 +1161,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -1227,7 +1225,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly path:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>;
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'qualified_identifier$468'>;
 			readonly $forms: V.Form<'name' | 'path', 'module'> | V.Form<'module' | 'name', 'path'>;
 		};
 		readonly 'declaration.import.clause': {
@@ -1308,7 +1306,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -1366,10 +1364,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
 				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
-				| V.Read<TypeScriptMap, 'declaration.variable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
+				| V.Read<TypeScriptMap, 'declaration.variable', 'using_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.constant', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'variable_declaration'>
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
@@ -1426,7 +1424,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -1499,7 +1497,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -1517,7 +1515,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -1632,7 +1630,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -1690,10 +1688,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
 				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
-				| V.Read<TypeScriptMap, 'declaration.variable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
+				| V.Read<TypeScriptMap, 'declaration.variable', 'using_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.constant', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'variable_declaration'>
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
@@ -1750,7 +1748,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -1823,7 +1821,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -1841,7 +1839,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -1956,7 +1954,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -2014,10 +2012,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
 				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
-				| V.Read<TypeScriptMap, 'declaration.variable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
+				| V.Read<TypeScriptMap, 'declaration.variable', 'using_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.constant', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'variable_declaration'>
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
@@ -2074,7 +2072,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -2147,7 +2145,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -2165,7 +2163,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -2280,7 +2278,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -2338,10 +2336,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
 				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
-				| V.Read<TypeScriptMap, 'declaration.variable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
+				| V.Read<TypeScriptMap, 'declaration.variable', 'using_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.constant', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'variable_declaration'>
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
@@ -2398,7 +2396,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -2471,7 +2469,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -2489,7 +2487,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -2604,7 +2602,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -2655,7 +2653,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -2673,7 +2671,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -2788,7 +2786,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -2839,7 +2837,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -2857,7 +2855,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -2972,7 +2970,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -3023,7 +3021,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -3041,7 +3039,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -3156,7 +3154,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -3207,7 +3205,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -3225,7 +3223,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -3340,7 +3338,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -3391,7 +3389,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -3409,7 +3407,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -3524,7 +3522,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -3575,7 +3573,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -3593,7 +3591,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -3708,7 +3706,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -3759,7 +3757,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -3777,7 +3775,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -3892,7 +3890,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -3943,7 +3941,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -3961,7 +3959,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -4076,7 +4074,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -4124,10 +4122,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameter:
-				| V.Read<TypeScriptMap, 'declaration.parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter', 'setter_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'setter_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'setter_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'setter_parameter'>;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
@@ -4139,10 +4137,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
 				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
-				| V.Read<TypeScriptMap, 'declaration.variable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
+				| V.Read<TypeScriptMap, 'declaration.variable', 'using_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.constant', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'variable_declaration'>
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
@@ -4199,7 +4197,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -4330,7 +4328,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -4378,10 +4376,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameter:
-				| V.Read<TypeScriptMap, 'declaration.parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter', 'setter_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'setter_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'setter_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'setter_parameter'>;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
@@ -4393,10 +4391,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
 				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
-				| V.Read<TypeScriptMap, 'declaration.variable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
+				| V.Read<TypeScriptMap, 'declaration.variable', 'using_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.constant', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'variable_declaration'>
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
@@ -4453,7 +4451,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -4584,7 +4582,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -4632,10 +4630,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameter:
-				| V.Read<TypeScriptMap, 'declaration.parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter', 'setter_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'setter_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'setter_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'setter_parameter'>;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
@@ -4647,10 +4645,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
 				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
-				| V.Read<TypeScriptMap, 'declaration.variable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
+				| V.Read<TypeScriptMap, 'declaration.variable', 'using_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.constant', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'variable_declaration'>
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
@@ -4707,7 +4705,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -4838,7 +4836,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -4886,10 +4884,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameter:
-				| V.Read<TypeScriptMap, 'declaration.parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter', 'setter_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'setter_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'setter_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'setter_parameter'>;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
@@ -4901,10 +4899,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
 				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
-				| V.Read<TypeScriptMap, 'declaration.variable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
+				| V.Read<TypeScriptMap, 'declaration.variable', 'using_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.constant', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'variable_declaration'>
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
@@ -4961,7 +4959,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -5092,7 +5090,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -5140,10 +5138,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameter:
-				| V.Read<TypeScriptMap, 'declaration.parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter', 'setter_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'setter_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'setter_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'setter_parameter'>;
 			readonly statements: never;
 			readonly $forms: V.Form<'name' | 'parameter'>;
 		};
@@ -5206,7 +5204,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -5254,10 +5252,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameter:
-				| V.Read<TypeScriptMap, 'declaration.parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter', 'setter_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'setter_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'setter_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'setter_parameter'>;
 			readonly statements: never;
 			readonly $forms: V.Form<'name' | 'parameter'>;
 		};
@@ -5320,7 +5318,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -5368,10 +5366,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameter:
-				| V.Read<TypeScriptMap, 'declaration.parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter', 'setter_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'setter_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'setter_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'setter_parameter'>;
 			readonly statements: never;
 			readonly $forms: V.Form<'name' | 'parameter'>;
 		};
@@ -5434,7 +5432,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -5482,10 +5480,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameter:
-				| V.Read<TypeScriptMap, 'declaration.parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter', 'setter_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'setter_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'setter_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'setter_parameter'>;
 			readonly statements: never;
 			readonly $forms: V.Form<'name' | 'parameter'>;
 		};
@@ -5548,7 +5546,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -5596,10 +5594,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameter:
-				| V.Read<TypeScriptMap, 'declaration.parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter', 'setter_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'setter_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'setter_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'setter_parameter'>;
 			readonly statements: never;
 			readonly $forms: V.Form<'name' | 'parameter'>;
 		};
@@ -5662,7 +5660,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -5710,10 +5708,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameter:
-				| V.Read<TypeScriptMap, 'declaration.parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter', 'setter_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'setter_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'setter_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'setter_parameter'>;
 			readonly statements: never;
 			readonly $forms: V.Form<'name' | 'parameter'>;
 		};
@@ -5776,7 +5774,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -5824,10 +5822,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameter:
-				| V.Read<TypeScriptMap, 'declaration.parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter', 'setter_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'setter_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'setter_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'setter_parameter'>;
 			readonly statements: never;
 			readonly $forms: V.Form<'name' | 'parameter'>;
 		};
@@ -5890,7 +5888,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -5938,20 +5936,20 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameter:
-				| V.Read<TypeScriptMap, 'declaration.parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter', 'setter_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'setter_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'setter_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'setter_parameter'>;
 			readonly statements: never;
 			readonly $forms: V.Form<'name' | 'parameter'>;
 		};
 		readonly 'declaration.member.constructor': {
 			readonly attributes: V.Read<TypeScriptMap, 'attribute'>;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
@@ -5963,10 +5961,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
 				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
-				| V.Read<TypeScriptMap, 'declaration.variable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
+				| V.Read<TypeScriptMap, 'declaration.variable', 'using_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.constant', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'variable_declaration'>
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
@@ -6023,7 +6021,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -6097,10 +6095,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'declaration.member.constructor.private': {
 			readonly attributes: V.Read<TypeScriptMap, 'attribute'>;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
@@ -6112,10 +6110,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
 				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
-				| V.Read<TypeScriptMap, 'declaration.variable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
+				| V.Read<TypeScriptMap, 'declaration.variable', 'using_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.constant', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'variable_declaration'>
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
@@ -6172,7 +6170,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -6246,10 +6244,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'declaration.member.constructor.protected': {
 			readonly attributes: V.Read<TypeScriptMap, 'attribute'>;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
@@ -6261,10 +6259,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
 				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
-				| V.Read<TypeScriptMap, 'declaration.variable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
+				| V.Read<TypeScriptMap, 'declaration.variable', 'using_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.constant', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'variable_declaration'>
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
@@ -6321,7 +6319,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -6395,10 +6393,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'declaration.member.constructor.public': {
 			readonly attributes: V.Read<TypeScriptMap, 'attribute'>;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
@@ -6410,10 +6408,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
 				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
-				| V.Read<TypeScriptMap, 'declaration.variable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
+				| V.Read<TypeScriptMap, 'declaration.variable', 'using_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.constant', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'variable_declaration'>
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
@@ -6470,7 +6468,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -6599,7 +6597,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -6642,6 +6640,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
+				| V.Unmapped<'typescript:private_property_identifier'>
 				| T.ArrowFunction.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
@@ -6703,7 +6702,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -6811,7 +6810,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -6861,7 +6860,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -6879,7 +6878,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -6989,7 +6988,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -7097,7 +7096,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -7147,7 +7146,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -7165,7 +7164,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -7275,7 +7274,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -7383,7 +7382,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -7433,7 +7432,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -7451,7 +7450,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -7561,7 +7560,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -7669,7 +7668,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -7719,7 +7718,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -7737,7 +7736,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -7847,7 +7846,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -7955,7 +7954,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -8005,7 +8004,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -8023,7 +8022,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -8133,7 +8132,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -8241,7 +8240,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -8291,7 +8290,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -8309,7 +8308,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -8419,7 +8418,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -8527,7 +8526,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -8577,7 +8576,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -8595,7 +8594,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -8705,7 +8704,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -8813,7 +8812,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -8863,7 +8862,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -8881,7 +8880,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -8991,7 +8990,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -9099,7 +9098,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -9149,7 +9148,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -9167,7 +9166,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -9277,7 +9276,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -9385,7 +9384,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -9435,7 +9434,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -9453,7 +9452,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -9563,7 +9562,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -9671,7 +9670,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -9721,7 +9720,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -9739,7 +9738,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -9849,7 +9848,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -9957,7 +9956,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -10007,7 +10006,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -10025,7 +10024,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -10135,7 +10134,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -10243,7 +10242,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -10293,7 +10292,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -10311,7 +10310,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -10426,7 +10425,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -10476,7 +10475,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -10494,7 +10493,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -10609,7 +10608,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -10659,7 +10658,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -10677,7 +10676,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -10792,7 +10791,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -10842,7 +10841,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -10860,7 +10859,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -10975,7 +10974,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -11023,15 +11022,15 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -11049,7 +11048,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -11114,10 +11113,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
 				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
-				| V.Read<TypeScriptMap, 'declaration.variable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
+				| V.Read<TypeScriptMap, 'declaration.variable', 'using_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.constant', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'variable_declaration'>
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
@@ -11174,7 +11173,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -11306,7 +11305,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -11354,15 +11353,15 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -11380,7 +11379,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -11445,10 +11444,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
 				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
-				| V.Read<TypeScriptMap, 'declaration.variable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
+				| V.Read<TypeScriptMap, 'declaration.variable', 'using_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.constant', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'variable_declaration'>
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
@@ -11505,7 +11504,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -11637,7 +11636,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -11685,15 +11684,15 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -11711,7 +11710,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -11776,10 +11775,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
 				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
-				| V.Read<TypeScriptMap, 'declaration.variable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
+				| V.Read<TypeScriptMap, 'declaration.variable', 'using_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.constant', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'variable_declaration'>
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
@@ -11836,7 +11835,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -11968,7 +11967,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -12016,15 +12015,15 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -12042,7 +12041,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -12107,10 +12106,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
 				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
-				| V.Read<TypeScriptMap, 'declaration.variable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
+				| V.Read<TypeScriptMap, 'declaration.variable', 'using_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.constant', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'variable_declaration'>
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
@@ -12167,7 +12166,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -12299,7 +12298,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -12347,15 +12346,15 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -12373,7 +12372,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -12490,7 +12489,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -12538,15 +12537,15 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -12564,7 +12563,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -12681,7 +12680,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -12729,15 +12728,15 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -12755,7 +12754,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -12872,7 +12871,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -12920,15 +12919,15 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -12946,7 +12945,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -13063,7 +13062,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -13111,15 +13110,15 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -13137,7 +13136,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -13254,7 +13253,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -13302,15 +13301,15 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -13328,7 +13327,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -13445,7 +13444,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -13493,15 +13492,15 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -13519,7 +13518,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -13636,7 +13635,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -13684,15 +13683,15 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -13710,7 +13709,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -13827,7 +13826,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -13875,15 +13874,15 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -13901,7 +13900,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -14018,7 +14017,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -14066,15 +14065,15 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -14092,7 +14091,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -14209,7 +14208,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -14257,15 +14256,15 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -14283,7 +14282,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -14400,7 +14399,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -14448,15 +14447,15 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -14474,7 +14473,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -14591,7 +14590,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -14639,15 +14638,15 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -14665,7 +14664,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -14730,10 +14729,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
 				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
-				| V.Read<TypeScriptMap, 'declaration.variable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
+				| V.Read<TypeScriptMap, 'declaration.variable', 'using_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.constant', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'variable_declaration'>
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
@@ -14790,7 +14789,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -14922,7 +14921,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -14970,15 +14969,15 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -14996,7 +14995,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -15061,10 +15060,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
 				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
-				| V.Read<TypeScriptMap, 'declaration.variable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
+				| V.Read<TypeScriptMap, 'declaration.variable', 'using_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.constant', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'variable_declaration'>
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
@@ -15121,7 +15120,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -15253,7 +15252,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -15301,15 +15300,15 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -15327,7 +15326,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -15392,10 +15391,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
 				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
-				| V.Read<TypeScriptMap, 'declaration.variable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
+				| V.Read<TypeScriptMap, 'declaration.variable', 'using_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.constant', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'variable_declaration'>
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
@@ -15452,7 +15451,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -15584,7 +15583,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -15632,15 +15631,15 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -15658,7 +15657,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -15723,10 +15722,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
 				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
-				| V.Read<TypeScriptMap, 'declaration.variable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
+				| V.Read<TypeScriptMap, 'declaration.variable', 'using_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.constant', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'variable_declaration'>
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
@@ -15783,7 +15782,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -15915,7 +15914,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -15965,7 +15964,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -15983,7 +15982,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -16093,7 +16092,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -16201,7 +16200,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -16251,7 +16250,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -16269,7 +16268,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -16384,7 +16383,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -16434,7 +16433,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -16452,7 +16451,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -16567,7 +16566,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -16617,7 +16616,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -16635,7 +16634,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -16750,7 +16749,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -16800,7 +16799,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -16818,7 +16817,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -16933,7 +16932,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -16983,7 +16982,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -17001,7 +17000,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -17111,7 +17110,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -17219,7 +17218,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -17269,7 +17268,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -17287,7 +17286,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -17397,7 +17396,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -17505,7 +17504,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -17555,7 +17554,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -17573,7 +17572,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -17683,7 +17682,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -17791,7 +17790,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -17841,7 +17840,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -17859,7 +17858,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -17969,7 +17968,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -18020,15 +18019,15 @@ export interface TypeScriptMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.signature.call': {
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -18046,7 +18045,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -18104,14 +18103,14 @@ export interface TypeScriptMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.signature.construct': {
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -18129,7 +18128,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -18188,7 +18187,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly indexType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -18206,7 +18205,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -18263,7 +18262,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -18281,7 +18280,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -18348,10 +18347,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
 				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
-				| V.Read<TypeScriptMap, 'declaration.variable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
+				| V.Read<TypeScriptMap, 'declaration.variable', 'using_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.constant', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'variable_declaration'>
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
@@ -18408,7 +18407,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -18483,7 +18482,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly name:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_identifier'>
 				| V.Read<TypeScriptMap, 'literal.string'>;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
@@ -18496,10 +18495,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
 				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
-				| V.Read<TypeScriptMap, 'declaration.variable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
+				| V.Read<TypeScriptMap, 'declaration.variable', 'using_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.constant', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'variable_declaration'>
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
@@ -18556,7 +18555,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -18632,7 +18631,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly name:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_identifier'>
 				| V.Read<TypeScriptMap, 'literal.string'>;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
@@ -18645,10 +18644,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
 				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
-				| V.Read<TypeScriptMap, 'declaration.variable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
+				| V.Read<TypeScriptMap, 'declaration.variable', 'using_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.constant', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'variable_declaration'>
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
@@ -18705,7 +18704,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -18790,10 +18789,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
 				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
-				| V.Read<TypeScriptMap, 'declaration.variable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
+				| V.Read<TypeScriptMap, 'declaration.variable', 'using_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.constant', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'variable_declaration'>
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
@@ -18850,7 +18849,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -18980,7 +18979,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -19042,7 +19041,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -19060,7 +19059,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -19114,6 +19113,42 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'name'> | V.Form<never, never, { readonly name: 'this' }> | V.Form<'name', 'default'>;
+			readonly $arms: {
+				readonly optional_parameter: V.Form<'name'>;
+				readonly required_parameter: V.Form<
+					never,
+					never,
+					{
+						readonly name:
+							| V.Read<TypeScriptMap, 'expression.cast.non_null'>
+							| V.Read<TypeScriptMap, 'expression.member'>
+							| V.Read<TypeScriptMap, 'expression.subscript'>
+							| V.Read<TypeScriptMap, 'identifier'>
+							| V.Text<TypeScriptMap, 'identifier'>
+							| V.Read<TypeScriptMap, 'literal.null.undefined'>
+							| V.Read<TypeScriptMap, 'pattern.element.spread'>
+							| V.Read<TypeScriptMap, 'pattern.expression.collection.list'>
+							| V.Read<TypeScriptMap, 'pattern.expression.collection.object'>;
+					}
+				>;
+				readonly setter_parameter: V.Form<
+					never,
+					'default',
+					{
+						readonly name:
+							| V.Read<TypeScriptMap, 'expression.cast.non_null'>
+							| V.Read<TypeScriptMap, 'expression.member'>
+							| V.Read<TypeScriptMap, 'expression.subscript'>
+							| V.Read<TypeScriptMap, 'identifier'>
+							| V.Text<TypeScriptMap, 'identifier'>
+							| V.Text<TypeScriptMap, 'identifier.receiver'>
+							| V.Read<TypeScriptMap, 'literal.null.undefined'>
+							| V.Read<TypeScriptMap, 'pattern.expression.collection.list'>
+							| V.Read<TypeScriptMap, 'pattern.expression.collection.object'>
+							| 'this';
+					}
+				>;
+			};
 		};
 		readonly 'declaration.parameter.private': {
 			readonly attributes: V.Read<TypeScriptMap, 'attribute'>;
@@ -19174,7 +19209,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -19236,7 +19271,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -19254,7 +19289,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -19308,6 +19343,42 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'name'> | V.Form<never, never, { readonly name: 'this' }> | V.Form<'name', 'default'>;
+			readonly $arms: {
+				readonly optional_parameter: V.Form<'name'>;
+				readonly required_parameter: V.Form<
+					never,
+					never,
+					{
+						readonly name:
+							| V.Read<TypeScriptMap, 'expression.cast.non_null'>
+							| V.Read<TypeScriptMap, 'expression.member'>
+							| V.Read<TypeScriptMap, 'expression.subscript'>
+							| V.Read<TypeScriptMap, 'identifier'>
+							| V.Text<TypeScriptMap, 'identifier'>
+							| V.Read<TypeScriptMap, 'literal.null.undefined'>
+							| V.Read<TypeScriptMap, 'pattern.element.spread'>
+							| V.Read<TypeScriptMap, 'pattern.expression.collection.list'>
+							| V.Read<TypeScriptMap, 'pattern.expression.collection.object'>;
+					}
+				>;
+				readonly setter_parameter: V.Form<
+					never,
+					'default',
+					{
+						readonly name:
+							| V.Read<TypeScriptMap, 'expression.cast.non_null'>
+							| V.Read<TypeScriptMap, 'expression.member'>
+							| V.Read<TypeScriptMap, 'expression.subscript'>
+							| V.Read<TypeScriptMap, 'identifier'>
+							| V.Text<TypeScriptMap, 'identifier'>
+							| V.Text<TypeScriptMap, 'identifier.receiver'>
+							| V.Read<TypeScriptMap, 'literal.null.undefined'>
+							| V.Read<TypeScriptMap, 'pattern.expression.collection.list'>
+							| V.Read<TypeScriptMap, 'pattern.expression.collection.object'>
+							| 'this';
+					}
+				>;
+			};
 		};
 		readonly 'declaration.parameter.protected': {
 			readonly attributes: V.Read<TypeScriptMap, 'attribute'>;
@@ -19368,7 +19439,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -19430,7 +19501,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -19448,7 +19519,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -19502,6 +19573,42 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'name'> | V.Form<never, never, { readonly name: 'this' }> | V.Form<'name', 'default'>;
+			readonly $arms: {
+				readonly optional_parameter: V.Form<'name'>;
+				readonly required_parameter: V.Form<
+					never,
+					never,
+					{
+						readonly name:
+							| V.Read<TypeScriptMap, 'expression.cast.non_null'>
+							| V.Read<TypeScriptMap, 'expression.member'>
+							| V.Read<TypeScriptMap, 'expression.subscript'>
+							| V.Read<TypeScriptMap, 'identifier'>
+							| V.Text<TypeScriptMap, 'identifier'>
+							| V.Read<TypeScriptMap, 'literal.null.undefined'>
+							| V.Read<TypeScriptMap, 'pattern.element.spread'>
+							| V.Read<TypeScriptMap, 'pattern.expression.collection.list'>
+							| V.Read<TypeScriptMap, 'pattern.expression.collection.object'>;
+					}
+				>;
+				readonly setter_parameter: V.Form<
+					never,
+					'default',
+					{
+						readonly name:
+							| V.Read<TypeScriptMap, 'expression.cast.non_null'>
+							| V.Read<TypeScriptMap, 'expression.member'>
+							| V.Read<TypeScriptMap, 'expression.subscript'>
+							| V.Read<TypeScriptMap, 'identifier'>
+							| V.Text<TypeScriptMap, 'identifier'>
+							| V.Text<TypeScriptMap, 'identifier.receiver'>
+							| V.Read<TypeScriptMap, 'literal.null.undefined'>
+							| V.Read<TypeScriptMap, 'pattern.expression.collection.list'>
+							| V.Read<TypeScriptMap, 'pattern.expression.collection.object'>
+							| 'this';
+					}
+				>;
+			};
 		};
 		readonly 'declaration.parameter.public': {
 			readonly attributes: V.Read<TypeScriptMap, 'attribute'>;
@@ -19562,7 +19669,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -19624,7 +19731,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -19642,7 +19749,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -19696,6 +19803,42 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'name'> | V.Form<never, never, { readonly name: 'this' }> | V.Form<'name', 'default'>;
+			readonly $arms: {
+				readonly optional_parameter: V.Form<'name'>;
+				readonly required_parameter: V.Form<
+					never,
+					never,
+					{
+						readonly name:
+							| V.Read<TypeScriptMap, 'expression.cast.non_null'>
+							| V.Read<TypeScriptMap, 'expression.member'>
+							| V.Read<TypeScriptMap, 'expression.subscript'>
+							| V.Read<TypeScriptMap, 'identifier'>
+							| V.Text<TypeScriptMap, 'identifier'>
+							| V.Read<TypeScriptMap, 'literal.null.undefined'>
+							| V.Read<TypeScriptMap, 'pattern.element.spread'>
+							| V.Read<TypeScriptMap, 'pattern.expression.collection.list'>
+							| V.Read<TypeScriptMap, 'pattern.expression.collection.object'>;
+					}
+				>;
+				readonly setter_parameter: V.Form<
+					never,
+					'default',
+					{
+						readonly name:
+							| V.Read<TypeScriptMap, 'expression.cast.non_null'>
+							| V.Read<TypeScriptMap, 'expression.member'>
+							| V.Read<TypeScriptMap, 'expression.subscript'>
+							| V.Read<TypeScriptMap, 'identifier'>
+							| V.Text<TypeScriptMap, 'identifier'>
+							| V.Text<TypeScriptMap, 'identifier.receiver'>
+							| V.Read<TypeScriptMap, 'literal.null.undefined'>
+							| V.Read<TypeScriptMap, 'pattern.expression.collection.list'>
+							| V.Read<TypeScriptMap, 'pattern.expression.collection.object'>
+							| 'this';
+					}
+				>;
+			};
 		};
 		readonly 'declaration.parameter.receiver': {
 			readonly attributes: V.Read<TypeScriptMap, 'attribute'>;
@@ -19756,7 +19899,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -19806,7 +19949,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -19824,7 +19967,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -19884,7 +20027,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly implements:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -19902,7 +20045,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -20042,7 +20185,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly extends:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'type.expression.instantiation'>;
 			readonly members:
 				| V.Read<TypeScriptMap, 'declaration.member.accessor.getter.signature'>
@@ -20082,7 +20225,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly value:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -20100,7 +20243,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -20159,7 +20302,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly bounds:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -20177,7 +20320,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -20233,7 +20376,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly default:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -20251,7 +20394,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -20309,13 +20452,17 @@ export interface TypeScriptMap extends V.GrammarMap {
 		};
 		readonly 'declaration.variable': {
 			readonly declarators:
-				| V.Read<TypeScriptMap, 'declaration.variable'>
+				| V.Read<
+						TypeScriptMap,
+						'declaration.variable',
+						'for_binding' | 'variable_declarator_definite' | 'variable_declarator_plain'
+				  >
 				| V.Read<TypeScriptMap, 'declaration.variable.pattern'>;
 			readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -20333,7 +20480,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -20443,7 +20590,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -20496,34 +20643,158 @@ export interface TypeScriptMap extends V.GrammarMap {
 						never,
 						'name' | 'type' | 'value',
 						{
-							readonly declarators: readonly (
-								| V.Read<TypeScriptMap, 'declaration.variable'>
-								| V.Read<TypeScriptMap, 'declaration.variable.pattern'>
+							readonly declarators: (
+								| V.Read<TypeScriptMap, 'declaration.variable', 'for_binding'>
+								| V.Read<TypeScriptMap, 'declaration.variable.pattern', 'for_binding'>
+							)[];
+						},
+						'declarators'
+				  >
+				| V.Form<
+						never,
+						'name' | 'type' | 'value',
+						{
+							readonly declarators: (
+								| V.Read<
+										TypeScriptMap,
+										'declaration.variable',
+										'variable_declarator_definite' | 'variable_declarator_plain'
+								  >
+								| V.Read<TypeScriptMap, 'declaration.variable.pattern', 'variable_declarator_plain'>
 							)[];
 						},
 						'declarators'
 				  >
 				| V.Form<'name', 'declarators'>
 				| V.Form<'name', 'declarators' | 'type' | 'value'>;
+			readonly $arms: {
+				readonly for_binding: V.Form<'name', 'declarators' | 'type' | 'value'>;
+				readonly for_declaration_disposable: V.Form<
+					never,
+					'name' | 'type' | 'value',
+					{
+						readonly declarators: (
+							| V.Read<TypeScriptMap, 'declaration.variable', 'for_binding'>
+							| V.Read<TypeScriptMap, 'declaration.variable.pattern', 'for_binding'>
+						)[];
+					},
+					'declarators'
+				>;
+				readonly for_initializer_disposable: V.Form<
+					never,
+					'name' | 'type' | 'value',
+					{
+						readonly declarators: (
+							| V.Read<
+									TypeScriptMap,
+									'declaration.variable',
+									'variable_declarator_definite' | 'variable_declarator_plain'
+							  >
+							| V.Read<TypeScriptMap, 'declaration.variable.pattern', 'variable_declarator_plain'>
+						)[];
+					},
+					'declarators'
+				>;
+				readonly using_declaration: V.Form<
+					never,
+					'name' | 'type' | 'value',
+					{
+						readonly declarators: (
+							| V.Read<
+									TypeScriptMap,
+									'declaration.variable',
+									'variable_declarator_definite' | 'variable_declarator_plain'
+							  >
+							| V.Read<TypeScriptMap, 'declaration.variable.pattern', 'variable_declarator_plain'>
+						)[];
+					},
+					'declarators'
+				>;
+				readonly variable_declarator_definite: V.Form<'name' | 'type', 'declarators' | 'value'>;
+				readonly variable_declarator_plain: V.Form<'name', 'declarators'>;
+			};
 		};
 		readonly 'declaration.variable.constant': {
 			readonly declarators:
-				| V.Read<TypeScriptMap, 'declaration.variable'>
+				| V.Read<
+						TypeScriptMap,
+						'declaration.variable',
+						'for_binding' | 'variable_declarator_definite' | 'variable_declarator_plain'
+				  >
 				| V.Read<TypeScriptMap, 'declaration.variable.pattern'>;
 			readonly name: never;
 			readonly type: never;
 			readonly value: never;
-			readonly $forms: V.Form<
-				never,
-				never,
-				{
-					readonly declarators: readonly (
-						| V.Read<TypeScriptMap, 'declaration.variable'>
-						| V.Read<TypeScriptMap, 'declaration.variable.pattern'>
-					)[];
-				},
-				'declarators'
-			>;
+			readonly $forms:
+				| V.Form<
+						never,
+						never,
+						{
+							readonly declarators: (
+								| V.Read<TypeScriptMap, 'declaration.variable', 'for_binding'>
+								| V.Read<TypeScriptMap, 'declaration.variable.pattern', 'for_binding'>
+							)[];
+						},
+						'declarators'
+				  >
+				| V.Form<
+						never,
+						never,
+						{
+							readonly declarators: (
+								| V.Read<
+										TypeScriptMap,
+										'declaration.variable',
+										'variable_declarator_definite' | 'variable_declarator_plain'
+								  >
+								| V.Read<TypeScriptMap, 'declaration.variable.pattern', 'variable_declarator_plain'>
+							)[];
+						},
+						'declarators'
+				  >;
+			readonly $arms: {
+				readonly for_declaration_block_scoped: V.Form<
+					never,
+					'name' | 'type' | 'value',
+					{
+						readonly declarators: (
+							| V.Read<TypeScriptMap, 'declaration.variable', 'for_binding'>
+							| V.Read<TypeScriptMap, 'declaration.variable.pattern', 'for_binding'>
+						)[];
+					},
+					'declarators'
+				>;
+				readonly for_initializer_block_scoped: V.Form<
+					never,
+					'name' | 'type' | 'value',
+					{
+						readonly declarators: (
+							| V.Read<
+									TypeScriptMap,
+									'declaration.variable',
+									'variable_declarator_definite' | 'variable_declarator_plain'
+							  >
+							| V.Read<TypeScriptMap, 'declaration.variable.pattern', 'variable_declarator_plain'>
+						)[];
+					},
+					'declarators'
+				>;
+				readonly lexical_declaration: V.Form<
+					never,
+					'name' | 'type' | 'value',
+					{
+						readonly declarators: (
+							| V.Read<
+									TypeScriptMap,
+									'declaration.variable',
+									'variable_declarator_definite' | 'variable_declarator_plain'
+							  >
+							| V.Read<TypeScriptMap, 'declaration.variable.pattern', 'variable_declarator_plain'>
+						)[];
+					},
+					'declarators'
+				>;
+			};
 		};
 		readonly 'declaration.variable.pattern': {
 			readonly declarators: never;
@@ -20533,7 +20804,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -20551,7 +20822,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -20661,7 +20932,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -20709,44 +20980,174 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'name'> | V.Form<'name', 'type' | 'value'>;
+			readonly $arms: {
+				readonly for_binding: V.Form<'name', 'declarators' | 'type' | 'value'>;
+				readonly variable_declarator_plain: V.Form<'name', 'declarators'>;
+			};
 		};
 		readonly 'declaration.variable.reassignable': {
 			readonly declarators:
-				| V.Read<TypeScriptMap, 'declaration.variable'>
+				| V.Read<
+						TypeScriptMap,
+						'declaration.variable',
+						'for_binding' | 'variable_declarator_definite' | 'variable_declarator_plain'
+				  >
 				| V.Read<TypeScriptMap, 'declaration.variable.pattern'>;
 			readonly name: never;
 			readonly type: never;
 			readonly value: never;
-			readonly $forms: V.Form<
-				never,
-				never,
-				{
-					readonly declarators: readonly (
-						| V.Read<TypeScriptMap, 'declaration.variable'>
-						| V.Read<TypeScriptMap, 'declaration.variable.pattern'>
-					)[];
-				},
-				'declarators'
-			>;
+			readonly $forms:
+				| V.Form<
+						never,
+						never,
+						{
+							readonly declarators: (
+								| V.Read<TypeScriptMap, 'declaration.variable', 'for_binding'>
+								| V.Read<TypeScriptMap, 'declaration.variable.pattern', 'for_binding'>
+							)[];
+						},
+						'declarators'
+				  >
+				| V.Form<
+						never,
+						never,
+						{
+							readonly declarators: (
+								| V.Read<
+										TypeScriptMap,
+										'declaration.variable',
+										'variable_declarator_definite' | 'variable_declarator_plain'
+								  >
+								| V.Read<TypeScriptMap, 'declaration.variable.pattern', 'variable_declarator_plain'>
+							)[];
+						},
+						'declarators'
+				  >;
+			readonly $arms: {
+				readonly for_declaration_block_scoped: V.Form<
+					never,
+					'name' | 'type' | 'value',
+					{
+						readonly declarators: (
+							| V.Read<TypeScriptMap, 'declaration.variable', 'for_binding'>
+							| V.Read<TypeScriptMap, 'declaration.variable.pattern', 'for_binding'>
+						)[];
+					},
+					'declarators'
+				>;
+				readonly for_initializer_block_scoped: V.Form<
+					never,
+					'name' | 'type' | 'value',
+					{
+						readonly declarators: (
+							| V.Read<
+									TypeScriptMap,
+									'declaration.variable',
+									'variable_declarator_definite' | 'variable_declarator_plain'
+							  >
+							| V.Read<TypeScriptMap, 'declaration.variable.pattern', 'variable_declarator_plain'>
+						)[];
+					},
+					'declarators'
+				>;
+				readonly lexical_declaration: V.Form<
+					never,
+					'name' | 'type' | 'value',
+					{
+						readonly declarators: (
+							| V.Read<
+									TypeScriptMap,
+									'declaration.variable',
+									'variable_declarator_definite' | 'variable_declarator_plain'
+							  >
+							| V.Read<TypeScriptMap, 'declaration.variable.pattern', 'variable_declarator_plain'>
+						)[];
+					},
+					'declarators'
+				>;
+			};
 		};
 		readonly 'declaration.variable.reassignable.function_scoped': {
 			readonly declarators:
-				| V.Read<TypeScriptMap, 'declaration.variable'>
+				| V.Read<
+						TypeScriptMap,
+						'declaration.variable',
+						'for_binding' | 'variable_declarator_definite' | 'variable_declarator_plain'
+				  >
 				| V.Read<TypeScriptMap, 'declaration.variable.pattern'>;
 			readonly name: never;
 			readonly type: never;
 			readonly value: never;
-			readonly $forms: V.Form<
-				never,
-				never,
-				{
-					readonly declarators: readonly (
-						| V.Read<TypeScriptMap, 'declaration.variable'>
-						| V.Read<TypeScriptMap, 'declaration.variable.pattern'>
-					)[];
-				},
-				'declarators'
-			>;
+			readonly $forms:
+				| V.Form<
+						never,
+						never,
+						{
+							readonly declarators: (
+								| V.Read<TypeScriptMap, 'declaration.variable', 'for_binding'>
+								| V.Read<TypeScriptMap, 'declaration.variable.pattern', 'for_binding'>
+							)[];
+						},
+						'declarators'
+				  >
+				| V.Form<
+						never,
+						never,
+						{
+							readonly declarators: (
+								| V.Read<
+										TypeScriptMap,
+										'declaration.variable',
+										'variable_declarator_definite' | 'variable_declarator_plain'
+								  >
+								| V.Read<TypeScriptMap, 'declaration.variable.pattern', 'variable_declarator_plain'>
+							)[];
+						},
+						'declarators'
+				  >;
+			readonly $arms: {
+				readonly for_declaration_function_scoped: V.Form<
+					never,
+					'name' | 'type' | 'value',
+					{
+						readonly declarators: (
+							| V.Read<TypeScriptMap, 'declaration.variable', 'for_binding'>
+							| V.Read<TypeScriptMap, 'declaration.variable.pattern', 'for_binding'>
+						)[];
+					},
+					'declarators'
+				>;
+				readonly for_initializer_function_scoped: V.Form<
+					never,
+					'name' | 'type' | 'value',
+					{
+						readonly declarators: (
+							| V.Read<
+									TypeScriptMap,
+									'declaration.variable',
+									'variable_declarator_definite' | 'variable_declarator_plain'
+							  >
+							| V.Read<TypeScriptMap, 'declaration.variable.pattern', 'variable_declarator_plain'>
+						)[];
+					},
+					'declarators'
+				>;
+				readonly variable_declaration: V.Form<
+					never,
+					'name' | 'type' | 'value',
+					{
+						readonly declarators: (
+							| V.Read<
+									TypeScriptMap,
+									'declaration.variable',
+									'variable_declarator_definite' | 'variable_declarator_plain'
+							  >
+							| V.Read<TypeScriptMap, 'declaration.variable.pattern', 'variable_declarator_plain'>
+						)[];
+					},
+					'declarators'
+				>;
+			};
 		};
 		readonly 'element.pair': {
 			readonly key:
@@ -20806,7 +21207,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -20849,6 +21250,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
+				| V.Unmapped<'typescript:private_property_identifier'>
 				| T.ArrowFunction.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
@@ -20910,7 +21312,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -21029,7 +21431,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 								| V.Read<TypeScriptMap, 'expression.collection.object'>
 								| V.Read<TypeScriptMap, 'expression.conditional'>
 								| V.Read<TypeScriptMap, 'expression.function'>
-								| V.Read<TypeScriptMap, 'expression.instantiation'>
+								| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 								| V.Read<TypeScriptMap, 'expression.lambda'>
 								| V.Read<TypeScriptMap, 'expression.member'>
 								| V.Text<TypeScriptMap, 'expression.meta'>
@@ -21072,12 +21474,136 @@ export interface TypeScriptMap extends V.GrammarMap {
 								| 'new.target'
 								| 'super'
 								| 'this'
+								| V.Unmapped<'typescript:private_property_identifier'>
 								| T.ArrowFunction.Parsed
 								| T.NumberFloatLeadingPoint.Parsed
 								| T.NumberFloatPoint.Parsed
 								| T.NumberFloatScientific.Parsed;
 						}
 				  >;
+			readonly $arms: {
+				readonly pair$465: V.Form<
+					'value',
+					never,
+					{
+						readonly key:
+							| V.Read<TypeScriptMap, 'identifier'>
+							| V.Text<TypeScriptMap, 'identifier'>
+							| V.Read<TypeScriptMap, 'literal.string'>;
+					}
+				>;
+				readonly pair: V.Form<
+					'value',
+					never,
+					{
+						readonly key:
+							| V.Read<TypeScriptMap, 'expression.assignment'>
+							| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
+							| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
+							| V.Read<TypeScriptMap, 'expression.assignment.compound.bitwise_and'>
+							| V.Read<TypeScriptMap, 'expression.assignment.compound.bitwise_or'>
+							| V.Read<TypeScriptMap, 'expression.assignment.compound.bitwise_xor'>
+							| V.Read<TypeScriptMap, 'expression.assignment.compound.coalesce'>
+							| V.Read<TypeScriptMap, 'expression.assignment.compound.divide'>
+							| V.Read<TypeScriptMap, 'expression.assignment.compound.exponent'>
+							| V.Read<TypeScriptMap, 'expression.assignment.compound.modulo'>
+							| V.Read<TypeScriptMap, 'expression.assignment.compound.multiply'>
+							| V.Read<TypeScriptMap, 'expression.assignment.compound.or'>
+							| V.Read<TypeScriptMap, 'expression.assignment.compound.shift_left'>
+							| V.Read<TypeScriptMap, 'expression.assignment.compound.shift_right'>
+							| V.Read<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned'>
+							| V.Read<TypeScriptMap, 'expression.assignment.compound.subtract'>
+							| V.Read<TypeScriptMap, 'expression.await'>
+							| V.Read<TypeScriptMap, 'expression.binary.arithmetic.add'>
+							| V.Read<TypeScriptMap, 'expression.binary.arithmetic.divide'>
+							| V.Read<TypeScriptMap, 'expression.binary.arithmetic.exponent'>
+							| V.Read<TypeScriptMap, 'expression.binary.arithmetic.modulo'>
+							| V.Read<TypeScriptMap, 'expression.binary.arithmetic.multiply'>
+							| V.Read<TypeScriptMap, 'expression.binary.arithmetic.subtract'>
+							| V.Read<TypeScriptMap, 'expression.binary.bitwise.and'>
+							| V.Read<TypeScriptMap, 'expression.binary.bitwise.or'>
+							| V.Read<TypeScriptMap, 'expression.binary.bitwise.xor'>
+							| V.Read<TypeScriptMap, 'expression.binary.coalesce'>
+							| V.Read<TypeScriptMap, 'expression.binary.comparison.equal'>
+							| V.Read<TypeScriptMap, 'expression.binary.comparison.greater'>
+							| V.Read<TypeScriptMap, 'expression.binary.comparison.greater_equal'>
+							| V.Read<TypeScriptMap, 'expression.binary.comparison.less'>
+							| V.Read<TypeScriptMap, 'expression.binary.comparison.less_equal'>
+							| V.Read<TypeScriptMap, 'expression.binary.comparison.loose_equal'>
+							| V.Read<TypeScriptMap, 'expression.binary.comparison.loose_not_equal'>
+							| V.Read<TypeScriptMap, 'expression.binary.comparison.not_equal'>
+							| V.Read<TypeScriptMap, 'expression.binary.logical.and'>
+							| V.Read<TypeScriptMap, 'expression.binary.logical.or'>
+							| V.Read<TypeScriptMap, 'expression.binary.membership.in'>
+							| V.Read<TypeScriptMap, 'expression.binary.membership.instanceof'>
+							| V.Read<TypeScriptMap, 'expression.binary.shift.left'>
+							| V.Read<TypeScriptMap, 'expression.binary.shift.right'>
+							| V.Read<TypeScriptMap, 'expression.binary.shift.right_unsigned'>
+							| V.Read<TypeScriptMap, 'expression.call'>
+							| V.Read<TypeScriptMap, 'expression.call.construct'>
+							| V.Read<TypeScriptMap, 'expression.call.construct.bare'>
+							| V.Read<TypeScriptMap, 'expression.call.member'>
+							| V.Read<TypeScriptMap, 'expression.call.template'>
+							| V.Read<TypeScriptMap, 'expression.cast.assertion'>
+							| V.Read<TypeScriptMap, 'expression.cast.assertion.angle_bracket'>
+							| V.Read<TypeScriptMap, 'expression.cast.non_null'>
+							| V.Read<TypeScriptMap, 'expression.cast.satisfies'>
+							| V.Read<TypeScriptMap, 'expression.class'>
+							| V.Read<TypeScriptMap, 'expression.collection.list'>
+							| V.Read<TypeScriptMap, 'expression.collection.object'>
+							| V.Read<TypeScriptMap, 'expression.conditional'>
+							| V.Read<TypeScriptMap, 'expression.function'>
+							| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
+							| V.Read<TypeScriptMap, 'expression.lambda'>
+							| V.Read<TypeScriptMap, 'expression.member'>
+							| V.Text<TypeScriptMap, 'expression.meta'>
+							| V.Read<TypeScriptMap, 'expression.parenthesized'>
+							| V.Read<TypeScriptMap, 'expression.subscript'>
+							| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
+							| V.Read<TypeScriptMap, 'expression.unary.delete'>
+							| V.Read<TypeScriptMap, 'expression.unary.negation'>
+							| V.Read<TypeScriptMap, 'expression.unary.not'>
+							| V.Read<TypeScriptMap, 'expression.unary.plus'>
+							| V.Read<TypeScriptMap, 'expression.unary.typeof'>
+							| V.Read<TypeScriptMap, 'expression.unary.void'>
+							| V.Read<TypeScriptMap, 'expression.update.decrement'>
+							| V.Read<TypeScriptMap, 'expression.update.increment'>
+							| V.Read<TypeScriptMap, 'expression.yield'>
+							| V.Read<TypeScriptMap, 'expression.yield.delegate'>
+							| V.Read<TypeScriptMap, 'identifier'>
+							| V.Text<TypeScriptMap, 'identifier'>
+							| V.Text<TypeScriptMap, 'identifier.receiver'>
+							| V.Text<TypeScriptMap, 'identifier.super'>
+							| V.Read<TypeScriptMap, 'literal.boolean.false'>
+							| V.Read<TypeScriptMap, 'literal.boolean.true'>
+							| V.Read<TypeScriptMap, 'literal.null'>
+							| V.Read<TypeScriptMap, 'literal.null.undefined'>
+							| V.Read<TypeScriptMap, 'literal.number.float'>
+							| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+							| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+							| V.Read<TypeScriptMap, 'literal.number.integer'>
+							| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+							| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+							| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+							| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+							| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+							| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+							| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+							| V.Read<TypeScriptMap, 'literal.regex'>
+							| V.Read<TypeScriptMap, 'literal.string'>
+							| V.Read<TypeScriptMap, 'literal.string.interpolated'>
+							| 'import.meta'
+							| 'new.target'
+							| 'super'
+							| 'this'
+							| V.Unmapped<'typescript:private_property_identifier'>
+							| T.ArrowFunction.Parsed
+							| T.NumberFloatLeadingPoint.Parsed
+							| T.NumberFloatPoint.Parsed
+							| T.NumberFloatScientific.Parsed;
+					}
+				>;
+			};
 		};
 		readonly 'element.spread': {
 			readonly expression:
@@ -21137,7 +21663,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -21190,7 +21716,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -21208,7 +21734,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -21271,7 +21797,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -21289,7 +21815,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -21349,7 +21875,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -21367,7 +21893,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -21490,7 +22016,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -21604,7 +22130,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -21717,7 +22243,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -21831,7 +22357,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -21945,7 +22471,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -22059,7 +22585,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -22173,7 +22699,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -22287,7 +22813,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -22401,7 +22927,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -22515,7 +23041,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -22629,7 +23155,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -22743,7 +23269,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -22857,7 +23383,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -22971,7 +23497,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -23085,7 +23611,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -23199,7 +23725,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -23313,7 +23839,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -23420,7 +23946,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -23527,7 +24053,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -23570,6 +24096,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
+				| V.Unmapped<'typescript:private_property_identifier'>
 				| T.ArrowFunction.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
@@ -23631,7 +24158,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -23737,7 +24264,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -23841,7 +24368,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -23948,7 +24475,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -24052,7 +24579,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -24159,7 +24686,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -24263,7 +24790,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -24370,7 +24897,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -24474,7 +25001,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -24581,7 +25108,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -24685,7 +25212,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -24792,7 +25319,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -24896,7 +25423,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -25003,7 +25530,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -25107,7 +25634,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -25214,7 +25741,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -25318,7 +25845,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -25425,7 +25952,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -25529,7 +26056,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -25636,7 +26163,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -25740,7 +26267,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -25847,7 +26374,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -25951,7 +26478,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -26058,7 +26585,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -26162,7 +26689,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -26269,7 +26796,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -26373,7 +26900,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -26480,7 +27007,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -26584,7 +27111,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -26691,7 +27218,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -26795,7 +27322,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -26902,7 +27429,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -27006,7 +27533,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -27113,7 +27640,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -27217,7 +27744,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -27324,7 +27851,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -27428,7 +27955,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -27535,7 +28062,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -27639,7 +28166,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -27746,7 +28273,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -27850,7 +28377,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -27957,7 +28484,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -28000,6 +28527,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
+				| V.Unmapped<'typescript:private_property_identifier'>
 				| T.ArrowFunction.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
@@ -28061,7 +28589,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -28168,7 +28696,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -28272,7 +28800,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -28379,7 +28907,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -28483,7 +29011,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -28590,7 +29118,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -28694,7 +29222,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -28801,7 +29329,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -28905,7 +29433,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -29013,7 +29541,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -29109,7 +29637,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly typeArguments:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -29127,7 +29655,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -29241,7 +29769,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -29335,7 +29863,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly typeArguments:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -29353,7 +29881,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -29456,7 +29984,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly typeArguments:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -29474,7 +30002,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -29591,7 +30119,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -29642,7 +30170,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly typeArguments:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -29660,7 +30188,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -29822,7 +30350,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -29872,7 +30400,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -29890,7 +30418,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -30003,7 +30531,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -30053,7 +30581,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -30071,7 +30599,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -30138,7 +30666,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.list'>
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
@@ -30232,7 +30760,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -30282,7 +30810,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -30300,7 +30828,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -30361,7 +30889,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly implements:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -30379,7 +30907,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -30569,7 +31097,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -30612,6 +31140,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
+				| null
 				| T.ArrowFunction.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
@@ -30635,7 +31164,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.member.method.static.private'>
 				| V.Read<TypeScriptMap, 'declaration.member.method.static.protected'>
 				| V.Read<TypeScriptMap, 'declaration.member.method.static.public'>
-				| V.Read<TypeScriptMap, 'element.pair'>
+				| V.Read<TypeScriptMap, 'element.pair', 'pair'>
 				| V.Read<TypeScriptMap, 'element.spread'>
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>;
@@ -30698,7 +31227,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -30802,7 +31331,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -30906,7 +31435,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -30958,15 +31487,15 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'expression.function': {
 			readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -30984,7 +31513,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -31049,10 +31578,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
 				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
-				| V.Read<TypeScriptMap, 'declaration.variable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
+				| V.Read<TypeScriptMap, 'declaration.variable', 'using_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.constant', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'variable_declaration'>
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
@@ -31109,7 +31638,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -31231,7 +31760,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly typeArguments:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -31249,7 +31778,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -31303,6 +31832,71 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'function', never, {}, 'typeArguments'>;
+			readonly $arms: {
+				readonly instantiation_expression: V.Form<
+					never,
+					never,
+					{
+						readonly function:
+							| V.Read<TypeScriptMap, 'expression.call'>
+							| V.Read<TypeScriptMap, 'expression.call.construct'>
+							| V.Read<TypeScriptMap, 'expression.call.construct.bare'>
+							| V.Read<TypeScriptMap, 'expression.call.member'>
+							| V.Read<TypeScriptMap, 'expression.call.template'>
+							| V.Read<TypeScriptMap, 'expression.cast.non_null'>
+							| V.Read<TypeScriptMap, 'expression.class'>
+							| V.Read<TypeScriptMap, 'expression.collection.list'>
+							| V.Read<TypeScriptMap, 'expression.collection.object'>
+							| V.Read<TypeScriptMap, 'expression.function'>
+							| V.Read<TypeScriptMap, 'expression.member'>
+							| V.Text<TypeScriptMap, 'expression.meta'>
+							| V.Read<TypeScriptMap, 'expression.parenthesized'>
+							| V.Read<TypeScriptMap, 'expression.subscript'>
+							| V.Read<TypeScriptMap, 'identifier'>
+							| V.Text<TypeScriptMap, 'identifier'>
+							| V.Text<TypeScriptMap, 'identifier.receiver'>
+							| V.Text<TypeScriptMap, 'identifier.super'>
+							| V.Read<TypeScriptMap, 'literal.boolean.false'>
+							| V.Read<TypeScriptMap, 'literal.boolean.true'>
+							| V.Read<TypeScriptMap, 'literal.null'>
+							| V.Read<TypeScriptMap, 'literal.null.undefined'>
+							| V.Read<TypeScriptMap, 'literal.number.float'>
+							| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+							| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+							| V.Read<TypeScriptMap, 'literal.number.integer'>
+							| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+							| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+							| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+							| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+							| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+							| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+							| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+							| V.Read<TypeScriptMap, 'literal.regex'>
+							| V.Read<TypeScriptMap, 'literal.string'>
+							| V.Read<TypeScriptMap, 'literal.string.interpolated'>
+							| 'import.meta'
+							| 'new.target'
+							| 'super'
+							| 'this'
+							| T.NumberFloatLeadingPoint.Parsed
+							| T.NumberFloatPoint.Parsed
+							| T.NumberFloatScientific.Parsed;
+					},
+					'typeArguments'
+				>;
+				readonly type_query_instantiation_expression: V.Form<
+					never,
+					never,
+					{
+						readonly function:
+							| V.Read<TypeScriptMap, 'identifier'>
+							| V.Text<TypeScriptMap, 'identifier'>
+							| V.Read<TypeScriptMap, 'identifier.qualified'>
+							| V.Unmapped<'typescript:type_query_subscript_expression'>;
+					},
+					'typeArguments'
+				>;
+			};
 		};
 		readonly 'expression.interpolation': {
 			readonly expression:
@@ -31362,7 +31956,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -31470,7 +32064,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -31518,16 +32112,16 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
+				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -31545,7 +32139,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -31610,10 +32204,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
 				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
-				| V.Read<TypeScriptMap, 'declaration.variable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
+				| V.Read<TypeScriptMap, 'declaration.variable', 'using_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.constant', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'variable_declaration'>
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
@@ -31670,7 +32264,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -31853,7 +32447,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -31961,7 +32555,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -32068,7 +32662,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -32220,7 +32814,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -32326,7 +32920,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -32433,7 +33027,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -32540,7 +33134,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -32647,7 +33241,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -32754,7 +33348,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -32861,7 +33455,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -32968,7 +33562,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -33075,7 +33669,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -33181,7 +33775,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -33288,7 +33882,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -33395,7 +33989,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -33501,7 +34095,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -33562,10 +34156,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
 				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
-				| V.Read<TypeScriptMap, 'declaration.variable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
+				| V.Read<TypeScriptMap, 'declaration.variable', 'using_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.constant', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'variable_declaration'>
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
@@ -33622,7 +34216,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -33698,7 +34292,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly $forms: V.Form<'$value'>;
 		};
 		readonly 'identifier.qualified': {
-			readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
+			readonly name:
+				| V.Read<TypeScriptMap, 'identifier'>
+				| V.Text<TypeScriptMap, 'identifier'>
+				| V.Unmapped<'typescript:private_property_identifier'>;
 			readonly qualifier:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -33707,6 +34304,52 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'this'
 				| V.Unmapped<'typescript:type_query_subscript_expression'>;
 			readonly $forms: V.Form<'name' | 'qualifier'>;
+			readonly $arms: {
+				readonly qualified_identifier$468: V.Form<
+					never,
+					never,
+					{
+						readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
+						readonly qualifier:
+							| V.Read<TypeScriptMap, 'identifier'>
+							| V.Text<TypeScriptMap, 'identifier'>
+							| V.Read<TypeScriptMap, 'identifier.qualified', 'qualified_identifier$468'>;
+					}
+				>;
+				readonly qualified_identifier$467: V.Form<
+					never,
+					never,
+					{
+						readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
+						readonly qualifier:
+							| V.Read<TypeScriptMap, 'identifier'>
+							| V.Text<TypeScriptMap, 'identifier'>
+							| V.Read<TypeScriptMap, 'identifier.qualified', 'qualified_identifier$467'>;
+					}
+				>;
+				readonly nested_identifier: V.Form<
+					never,
+					never,
+					{
+						readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
+						readonly qualifier:
+							| V.Read<TypeScriptMap, 'identifier'>
+							| V.Text<TypeScriptMap, 'identifier'>
+							| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_identifier'>;
+					}
+				>;
+				readonly nested_type_identifier: V.Form<
+					never,
+					never,
+					{
+						readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
+						readonly qualifier:
+							| V.Read<TypeScriptMap, 'identifier'>
+							| V.Text<TypeScriptMap, 'identifier'>
+							| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_identifier'>;
+					}
+				>;
+			};
 		};
 		readonly 'identifier.receiver': {
 			readonly $text: PortableTexts['identifier.receiver'];
@@ -33780,7 +34423,13 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly $forms: V.Form<'$value'>;
 		};
 		readonly 'literal.string': {
-			readonly elements: V.Read<TypeScriptMap, 'literal.string.escape'> | V.Read<TypeScriptMap, 'literal.string.text'>;
+			readonly elements:
+				| V.Read<TypeScriptMap, 'literal.string.escape'>
+				| V.Read<
+						TypeScriptMap,
+						'literal.string.text',
+						'unescaped_double_string_fragment' | 'unescaped_single_string_fragment'
+				  >;
 		};
 		readonly 'literal.string.escape': {
 			readonly elements: never;
@@ -33790,11 +34439,16 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly elements:
 				| V.Read<TypeScriptMap, 'expression.interpolation'>
 				| V.Read<TypeScriptMap, 'literal.string.escape'>
-				| V.Read<TypeScriptMap, 'literal.string.text'>;
+				| V.Read<TypeScriptMap, 'literal.string.text', '_template_chars'>;
 		};
 		readonly 'literal.string.text': {
 			readonly elements: never;
 			readonly $forms: V.Form<'$value'>;
+			readonly $arms: {
+				readonly _template_chars: V.Form<'$value', 'elements'>;
+				readonly unescaped_double_string_fragment: V.Form<'$value', 'elements'>;
+				readonly unescaped_single_string_fragment: V.Form<'$value', 'elements'>;
+			};
 		};
 		readonly 'modifier.visibility': {
 			readonly $text: PortableTexts['modifier.visibility'];
@@ -33866,7 +34520,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -33909,6 +34563,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
+				| V.Unmapped<'typescript:private_property_identifier'>
 				| T.ArrowFunction.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
@@ -33921,7 +34576,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'literal.null.undefined'>
 				| V.Read<TypeScriptMap, 'pattern.element.spread'>
-				| V.Read<TypeScriptMap, 'pattern.expression.assignment'>
+				| V.Read<TypeScriptMap, 'pattern.expression.assignment', 'assignment_pattern'>
 				| V.Read<TypeScriptMap, 'pattern.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'pattern.expression.collection.object'>;
 			readonly $forms: V.Form<'key' | 'value'>;
@@ -33996,7 +34651,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -34081,6 +34736,35 @@ export interface TypeScriptMap extends V.GrammarMap {
 								| V.Read<TypeScriptMap, 'pattern.expression.collection.object'>;
 						}
 				  >;
+			readonly $arms: {
+				readonly assignment_pattern: V.Form<
+					'default',
+					never,
+					{
+						readonly name:
+							| V.Read<TypeScriptMap, 'expression.cast.non_null'>
+							| V.Read<TypeScriptMap, 'expression.member'>
+							| V.Read<TypeScriptMap, 'expression.subscript'>
+							| V.Read<TypeScriptMap, 'identifier'>
+							| V.Text<TypeScriptMap, 'identifier'>
+							| V.Read<TypeScriptMap, 'literal.null.undefined'>
+							| V.Read<TypeScriptMap, 'pattern.element.spread'>
+							| V.Read<TypeScriptMap, 'pattern.expression.collection.list'>
+							| V.Read<TypeScriptMap, 'pattern.expression.collection.object'>;
+					}
+				>;
+				readonly object_assignment_pattern: V.Form<
+					'default',
+					never,
+					{
+						readonly name:
+							| V.Read<TypeScriptMap, 'identifier'>
+							| V.Text<TypeScriptMap, 'identifier'>
+							| V.Read<TypeScriptMap, 'pattern.expression.collection.list'>
+							| V.Read<TypeScriptMap, 'pattern.expression.collection.object'>;
+					}
+				>;
+			};
 		};
 		readonly 'pattern.expression.collection.list': {
 			readonly elements:
@@ -34091,9 +34775,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'literal.null.undefined'>
 				| V.Read<TypeScriptMap, 'pattern.element.spread'>
-				| V.Read<TypeScriptMap, 'pattern.expression.assignment'>
+				| V.Read<TypeScriptMap, 'pattern.expression.assignment', 'assignment_pattern'>
 				| V.Read<TypeScriptMap, 'pattern.expression.collection.list'>
-				| V.Read<TypeScriptMap, 'pattern.expression.collection.object'>;
+				| V.Read<TypeScriptMap, 'pattern.expression.collection.object'>
+				| null;
 		};
 		readonly 'pattern.expression.collection.object': {
 			readonly properties:
@@ -34101,7 +34786,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'pattern.element.pair'>
 				| V.Read<TypeScriptMap, 'pattern.element.spread'>
-				| V.Read<TypeScriptMap, 'pattern.expression.assignment'>;
+				| V.Read<TypeScriptMap, 'pattern.expression.assignment', 'object_assignment_pattern'>;
 		};
 		readonly 'statement.block': {
 			readonly label: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
@@ -34116,10 +34801,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
 				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
-				| V.Read<TypeScriptMap, 'declaration.variable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
+				| V.Read<TypeScriptMap, 'declaration.variable', 'using_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.constant', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'variable_declaration'>
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
@@ -34176,7 +34861,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -34269,9 +34954,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
 				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
-				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>;
+				| V.Read<TypeScriptMap, 'declaration.variable.constant', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'variable_declaration'>;
 			readonly exportClause: V.Read<TypeScriptMap, 'clause.export'> | V.Read<TypeScriptMap, 'clause.export.namespace'>;
 			readonly module: V.Read<TypeScriptMap, 'literal.string'>;
 			readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
@@ -34332,7 +35017,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -34388,7 +35073,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'statement.export.all': {
 			readonly attributes: never;
 			readonly declaration: never;
-			readonly exportClause: V.Read<TypeScriptMap, 'clause.export'> | V.Read<TypeScriptMap, 'clause.export.namespace'>;
+			readonly exportClause: never;
 			readonly module: V.Read<TypeScriptMap, 'literal.string'>;
 			readonly name: never;
 			readonly value: never;
@@ -34461,7 +35146,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -34521,10 +35206,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
 				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
-				| V.Read<TypeScriptMap, 'declaration.variable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
+				| V.Read<TypeScriptMap, 'declaration.variable', 'using_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.constant', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'variable_declaration'>
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
@@ -34581,7 +35266,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -34663,10 +35348,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
 				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
-				| V.Read<TypeScriptMap, 'declaration.variable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
+				| V.Read<TypeScriptMap, 'declaration.variable', 'using_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.constant', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'variable_declaration'>
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
@@ -34723,7 +35408,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -34861,7 +35546,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -34988,7 +35673,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -35095,7 +35780,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -35144,10 +35829,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly initializer:
-				| V.Read<TypeScriptMap, 'declaration.variable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
+				| V.Read<TypeScriptMap, 'declaration.variable', 'for_initializer_disposable'>
+				| V.Read<TypeScriptMap, 'declaration.variable.constant', 'for_initializer_block_scoped'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable', 'for_initializer_block_scoped'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'for_initializer_function_scoped'>
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
@@ -35204,7 +35889,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -35266,10 +35951,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
 				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
-				| V.Read<TypeScriptMap, 'declaration.variable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
+				| V.Read<TypeScriptMap, 'declaration.variable', 'using_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.constant', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'variable_declaration'>
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
@@ -35326,7 +36011,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -35412,10 +36097,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
 				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
-				| V.Read<TypeScriptMap, 'declaration.variable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
+				| V.Read<TypeScriptMap, 'declaration.variable', 'using_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.constant', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'variable_declaration'>
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
@@ -35472,7 +36157,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -35602,7 +36287,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -35662,10 +36347,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
 				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
-				| V.Read<TypeScriptMap, 'declaration.variable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
+				| V.Read<TypeScriptMap, 'declaration.variable', 'using_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.constant', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'variable_declaration'>
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
@@ -35722,7 +36407,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -35793,10 +36478,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly target:
-				| V.Read<TypeScriptMap, 'declaration.variable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
+				| V.Read<TypeScriptMap, 'declaration.variable', 'for_declaration_disposable'>
+				| V.Read<TypeScriptMap, 'declaration.variable.constant', 'for_declaration_block_scoped'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable', 'for_declaration_block_scoped'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'for_declaration_function_scoped'>
 				| V.Read<TypeScriptMap, 'expression.cast.non_null'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
@@ -35866,7 +36551,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -35926,10 +36611,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
 				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
-				| V.Read<TypeScriptMap, 'declaration.variable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
+				| V.Read<TypeScriptMap, 'declaration.variable', 'using_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.constant', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'variable_declaration'>
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
@@ -35986,7 +36671,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -36057,10 +36742,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly target:
-				| V.Read<TypeScriptMap, 'declaration.variable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
+				| V.Read<TypeScriptMap, 'declaration.variable', 'for_declaration_disposable'>
+				| V.Read<TypeScriptMap, 'declaration.variable.constant', 'for_declaration_block_scoped'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable', 'for_declaration_block_scoped'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'for_declaration_function_scoped'>
 				| V.Read<TypeScriptMap, 'expression.cast.non_null'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
@@ -36086,10 +36771,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
 				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
-				| V.Read<TypeScriptMap, 'declaration.variable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
+				| V.Read<TypeScriptMap, 'declaration.variable', 'using_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.constant', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'variable_declaration'>
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
@@ -36146,7 +36831,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -36276,7 +36961,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -36331,7 +37016,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'variable_declaration'>
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
@@ -36388,7 +37073,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -36520,7 +37205,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -36582,10 +37267,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
 				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
-				| V.Read<TypeScriptMap, 'declaration.variable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
+				| V.Read<TypeScriptMap, 'declaration.variable', 'using_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.constant', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'variable_declaration'>
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
@@ -36642,7 +37327,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -36724,10 +37409,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
 				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
-				| V.Read<TypeScriptMap, 'declaration.variable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
+				| V.Read<TypeScriptMap, 'declaration.variable', 'using_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.constant', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable', 'lexical_declaration'>
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'variable_declaration'>
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
@@ -36784,7 +37469,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.conditional'>
 				| V.Read<TypeScriptMap, 'expression.function'>
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Text<TypeScriptMap, 'expression.meta'>
@@ -36859,7 +37544,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly bounds:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -36877,7 +37562,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -36932,12 +37617,16 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatScientific.Parsed;
 			readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 			readonly $forms: V.Form<'bounds' | 'name'> | V.Form<'name'>;
+			readonly $arms: {
+				readonly infer_type: V.Form<'name'>;
+				readonly mapped_type_type_parameter: V.Form<'bounds' | 'name'>;
+			};
 		};
 		readonly 'type.expression.binary.logical.and': {
 			readonly types:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -36955,7 +37644,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -37009,7 +37698,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly types:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -37027,7 +37716,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
@@ -37083,12 +37772,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly qualifier:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>;
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'qualified_identifier$467'>;
 			readonly source: V.Read<TypeScriptMap, 'literal.string'>;
 			readonly typeArguments:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -37106,7 +37795,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -37165,7 +37854,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly element:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -37270,7 +37959,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'element.tuple.member.optional'>
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -37288,7 +37977,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -37348,7 +38037,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly alternative:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -37366,7 +38055,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -37422,7 +38111,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly checkType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -37440,7 +38129,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -37496,7 +38185,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly consequence:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -37514,7 +38203,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -37570,7 +38259,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly extendsType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -37588,7 +38277,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -37645,15 +38334,15 @@ export interface TypeScriptMap extends V.GrammarMap {
 		};
 		readonly 'type.expression.function': {
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -37671,7 +38360,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -37730,16 +38419,16 @@ export interface TypeScriptMap extends V.GrammarMap {
 		};
 		readonly 'type.expression.function.constructor': {
 			readonly parameters:
-				| V.Read<TypeScriptMap, 'declaration.parameter'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>
+				| V.Read<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType: never;
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -37757,7 +38446,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -37817,11 +38506,11 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>;
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>;
 			readonly typeArguments:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -37839,7 +38528,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -37898,7 +38587,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -37916,7 +38605,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -37975,7 +38664,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly indexType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -37993,7 +38682,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -38049,7 +38738,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly objectType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -38119,7 +38808,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -38137,7 +38826,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -38191,7 +38880,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -38209,7 +38898,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
@@ -38261,7 +38950,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		};
 		readonly 'type.expression.unary.typeof': {
 			readonly expression:
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'expression.instantiation', 'type_query_instantiation_expression'>
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
@@ -38278,7 +38967,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly nameType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -38296,7 +38985,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -38352,7 +39041,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -38370,7 +39059,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -38423,14 +39112,14 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
-			readonly typeParameter: V.Read<TypeScriptMap, 'type.declaration.type_parameter'>;
+			readonly typeParameter: V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'mapped_type_type_parameter'>;
 			readonly $forms: V.Form<'typeParameter'>;
 		};
 		readonly 'type.mapped.mutable': {
 			readonly nameType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -38448,7 +39137,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -38504,7 +39193,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -38522,7 +39211,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -38575,14 +39264,14 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
-			readonly typeParameter: V.Read<TypeScriptMap, 'type.declaration.type_parameter'>;
+			readonly typeParameter: V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'mapped_type_type_parameter'>;
 			readonly $forms: V.Form<'typeParameter'>;
 		};
 		readonly 'type.mapped.mutable.optional': {
 			readonly nameType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -38600,7 +39289,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -38656,7 +39345,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -38674,7 +39363,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -38727,14 +39416,14 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
-			readonly typeParameter: V.Read<TypeScriptMap, 'type.declaration.type_parameter'>;
+			readonly typeParameter: V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'mapped_type_type_parameter'>;
 			readonly $forms: V.Form<'typeParameter'>;
 		};
 		readonly 'type.mapped.mutable.required': {
 			readonly nameType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -38752,7 +39441,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -38808,7 +39497,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -38826,7 +39515,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -38879,14 +39568,14 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
-			readonly typeParameter: V.Read<TypeScriptMap, 'type.declaration.type_parameter'>;
+			readonly typeParameter: V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'mapped_type_type_parameter'>;
 			readonly $forms: V.Form<'typeParameter'>;
 		};
 		readonly 'type.mapped.optional': {
 			readonly nameType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -38904,7 +39593,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -38960,7 +39649,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -38978,7 +39667,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -39031,14 +39720,14 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
-			readonly typeParameter: V.Read<TypeScriptMap, 'type.declaration.type_parameter'>;
+			readonly typeParameter: V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'mapped_type_type_parameter'>;
 			readonly $forms: V.Form<'typeParameter'>;
 		};
 		readonly 'type.mapped.readonly': {
 			readonly nameType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -39056,7 +39745,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -39112,7 +39801,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -39130,7 +39819,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -39183,14 +39872,14 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
-			readonly typeParameter: V.Read<TypeScriptMap, 'type.declaration.type_parameter'>;
+			readonly typeParameter: V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'mapped_type_type_parameter'>;
 			readonly $forms: V.Form<'typeParameter'>;
 		};
 		readonly 'type.mapped.readonly.optional': {
 			readonly nameType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -39208,7 +39897,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -39264,7 +39953,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -39282,7 +39971,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -39335,14 +40024,14 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
-			readonly typeParameter: V.Read<TypeScriptMap, 'type.declaration.type_parameter'>;
+			readonly typeParameter: V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'mapped_type_type_parameter'>;
 			readonly $forms: V.Form<'typeParameter'>;
 		};
 		readonly 'type.mapped.readonly.required': {
 			readonly nameType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -39360,7 +40049,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -39416,7 +40105,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -39434,7 +40123,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -39487,14 +40176,14 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
-			readonly typeParameter: V.Read<TypeScriptMap, 'type.declaration.type_parameter'>;
+			readonly typeParameter: V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'mapped_type_type_parameter'>;
 			readonly $forms: V.Form<'typeParameter'>;
 		};
 		readonly 'type.mapped.required': {
 			readonly nameType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -39512,7 +40201,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -39568,7 +40257,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -39586,7 +40275,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -39639,14 +40328,14 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
-			readonly typeParameter: V.Read<TypeScriptMap, 'type.declaration.type_parameter'>;
+			readonly typeParameter: V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'mapped_type_type_parameter'>;
 			readonly $forms: V.Form<'typeParameter'>;
 		};
 		readonly 'type.optional': {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -39664,7 +40353,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -39748,7 +40437,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -39766,7 +40455,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -39858,7 +40547,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -39876,7 +40565,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter', 'infer_type'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -39935,7 +40624,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly elements:
 				| V.Read<TypeScriptMap, 'element.template.substitution'>
 				| V.Read<TypeScriptMap, 'literal.string.escape'>
-				| V.Read<TypeScriptMap, 'literal.string.text'>;
+				| V.Read<TypeScriptMap, 'literal.string.text', '_template_chars'>;
 		};
 	};
 	readonly inputs: {
@@ -70537,9 +71226,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'literal.string.interpolated': 'interpolated';
 			};
 		};
-		readonly 'statement.export.all': {
-			readonly exportClause: { readonly 'clause.export': 'export'; readonly 'clause.export.namespace': 'namespace' };
-		};
 		readonly 'statement.export.default': {
 			readonly declaration: {
 				readonly 'declaration.function': 'function';
@@ -75021,6 +75707,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 declare module '@sittir/types/vocabulary' {
 	interface UnmappedKinds {
 		readonly 'typescript:extends_clause_single': T.ExtendsClauseSingle.Parsed;
+		readonly 'typescript:private_property_identifier': T.PrivatePropertyIdentifier.Parsed;
 		readonly 'typescript:type_query_subscript_expression': T.TypeQuerySubscriptExpression.Parsed;
 	}
 }
