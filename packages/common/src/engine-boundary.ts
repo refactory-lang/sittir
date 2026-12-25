@@ -42,3 +42,4 @@ export type {
 	SittirEngine,
 	ParsedRoot
 } from './engine.ts';
+export { patternRefusal } from './query-pattern.ts';

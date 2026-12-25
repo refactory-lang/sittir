@@ -23,6 +23,7 @@ import { handleArenaOf } from './built-ref.ts';
 import { coordinateAddress, hydrateWith, nodeAddressOf, type NodeAddress } from './utils.ts';
 import { nodeEquals } from './equals.ts';
 import { slotItems } from './record-view.ts';
+import { patternRefusal } from './query-pattern.ts';
 import { kindOf, type KindTest } from './language.ts';
 
 export interface DescendantWalk {
@@ -687,6 +688,8 @@ function slotRef(slot: string, subject: SlotSubject, is: (flag: string) => Cond)
 			if (!(pattern instanceof RegExp)) refuse(`query: ${slot}.match takes a RegExp`);
 			if (pattern.flags.replace(/u/g, '') !== '')
 				refuse(`query: ${slot}.match: flags ${pattern.flags} have no native equivalent`);
+			const refusal = patternRefusal(pattern.source);
+			if (refusal !== undefined) refuse(`query: ${slot}.match: ${refusal}`);
 			return cond({ op: 'match', slots: subject.slots, pattern: pattern.source });
 		}
 	});

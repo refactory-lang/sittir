@@ -79,9 +79,14 @@ export interface SlotRef<F extends string = never> {
 	/** Holds when a value in the slot has exactly `text`. */
 	eq(text: string): Cond;
 	/**
-	 * Holds when a value in the slot matches `pattern`, as the native `regex` crate reads the pattern's source.
+	 * Holds when a value in the slot matches `pattern`, which is read as JavaScript reads it under the `u` flag, with or without
+	 * that flag. `\w`, `\d` and `\b` know ASCII alone: spell a letter, digit or underscore of any script `[\p{L}\p{N}_]`, and a
+	 * digit `\p{Nd}`. A character that Unicode added or reclassified recently can be judged by another version of Unicode than
+	 * the JavaScript engine's own.
 	 *
-	 * @throws When `pattern` carries a flag, or uses syntax the native matcher cannot compile (a back-reference, a look-around).
+	 * @throws When `pattern` carries a flag other than `u`, is not valid under `u`, or uses a look-around, a back-reference or an
+	 * inline flag. `filter` takes any of these. When the view runs, it throws for a pattern that grows too large to compile, such
+	 * as `\p{L}{1,1000}`, or that names a property the native matcher doesn't know.
 	 */
 	match(pattern: RegExp): Cond;
 	/**

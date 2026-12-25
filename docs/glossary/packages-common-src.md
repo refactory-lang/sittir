@@ -286,6 +286,18 @@ An accessor's member in the check a `where` runs before its view's kinds are kno
 
 The member of a slot that holds a keyword's presence. `eq(true)` records a presence leaf over the slot, and `eq(false)` its negation, so the leaf carries no boolean. A text, and `match`, are refused with a message naming `eq(true)` and `eq(false)`, never compiled to a text leaf that would match the keyword's spelling.
 
+### `packages/common/src/query-pattern.ts::patternRefusal`
+
+Why a pattern cannot be a condition's, or nothing when it can: JavaScript's own message when the source is not valid under `u`, or the construct that has no equal in the native evaluator (`unmatchedNatively`). The `where` recorder and the generator's reading of a `#match?` predicate both refuse by it, so no plan holds a pattern that only one evaluator can answer. A pattern the native matcher finds too large, or whose property it doesn't know, passes here and is refused where the plan is compiled (`sittir-core`'s `pattern.rs`), since only that library can tell.
+
+### `packages/common/src/query-pattern.ts::unmatchedNatively`
+
+The first construct of a pattern that Rust's `regex` has no equal for, as a refusal names it: a back-reference, a look-ahead, a look-behind or an inline flag. A lookalike inside a class or behind a backslash is text and is skipped.
+
+### `packages/common/src/query-pattern.ts::CONSTRUCTS`
+
+The spellings `unmatchedNatively` tells apart, one named group a construct. An escape and a whole class match without a group, so nothing inside them is taken for a construct. It assumes a source that is valid under `u`, where a class holds no unescaped `]`.
+
 ### `packages/common/src/engine-scope.ts::inTreeEngine`
 
 Runs a call inside the handle of the engine that read a tree, or plainly when the tree is bound to none. Every wrap of a read node goes through it, so a child hydrated long after the parse returned, outside any engine call, is stamped with the reading engine.

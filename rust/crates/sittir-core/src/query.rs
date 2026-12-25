@@ -249,14 +249,14 @@ struct Hit<'s> {
 }
 
 impl Plan {
-    /// Compile a recorded plan. A pattern the `regex` crate cannot compile (a
+    /// Compile a recorded plan. A pattern with no native equal (a
     /// back-reference, a look-around) is refused, never matched differently.
     pub fn compile(spec: PlanSpec) -> Result<Plan, String> {
         Ok(match spec {
             PlanSpec::Eq { slots, text } => Plan::Eq { slots, text },
             PlanSpec::Match { slots, pattern } => Plan::Match {
                 slots,
-                pattern: regex::bytes::Regex::new(&pattern).map_err(|e| e.to_string())?,
+                pattern: crate::pattern::compile(&pattern)?,
             },
             PlanSpec::Present { slots } => Plan::Present { slots },
             PlanSpec::Count { slots, min } => Plan::Count { slots, min },
