@@ -37,6 +37,7 @@ export interface PathsEmitInput extends PortableReadInput {
 }
 
 export interface ProjectionEmitInput extends PortableReadInput {
+	readonly retain?: readonly string[];
 	readonly arms: readonly ProjectionArm[];
 	readonly containers: readonly ProjectionContainer[];
 	readonly grammar: string;

@@ -71,5 +71,7 @@ export const asList = (value: unknown): readonly unknown[] => (Array.isArray(val
 
 export const presentItems = (value: unknown): readonly unknown[] => asList(value).filter((item) => item !== null);
 
+export const keywordsRead = (value: unknown): number => (value === true ? 1 : typeof value === 'number' ? value : 0);
+
 export const keywordItems = (value: unknown, keyword: string, kind: number | undefined): readonly PresentKeyword[] =>
-	asList(value).flatMap((item) => (item === true ? [new PresentKeyword(keyword, kind)] : []));
+	asList(value).flatMap((item) => Array.from({ length: keywordsRead(item) }, () => new PresentKeyword(keyword, kind)));

@@ -15,7 +15,7 @@ import { bootstrapDir, isBootstrapped } from '../../codegen/src/bootstrap/bootst
 import { emitThroughPin } from '../../codegen/src/emitters/pinned/__tests__/support.ts';
 import { languageByName } from '../src/languages.ts';
 import { emittedPaths, emittedReader, projectionInputFor } from './helpers/emitted-reader.ts';
-import { tableReader } from './helpers/table-reader.ts';
+import { tableReader } from '../../common/tests/support/table-reader.ts';
 
 const GRAMMARS = ['python', 'typescript'] as const;
 const READ_GRAMMARS = (process.env.READ_GRAMMARS ?? 'python,typescript,rust,java,go').split(',');

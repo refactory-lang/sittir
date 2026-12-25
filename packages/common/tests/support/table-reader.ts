@@ -1,6 +1,7 @@
-import { entriesHolding, readableEntries, type PlanItems } from '@sittir/codegen/bindings';
+import { entriesHolding, readableEntries, type PlanItems } from '../../../codegen/src/bindings/read-entries.ts';
 import { hasKind } from '@sittir/common/portable';
 import { accessedValues, valueText } from '@sittir/common/portable/utils';
+import { keywordsRead } from '../../src/portable/slot-values.ts';
 import type { PortableReadTable } from '@sittir/model/portable-read-table';
 import type { QuerySlots, SlotSubject } from '@sittir/types';
 
@@ -20,13 +21,15 @@ export function tableReader({ entries, fixedText }: PortableReadTable, querySlot
 		if (slot === undefined) return [];
 		const [accessor, , keyword, , kind] = slot;
 		const items = accessedValues(node, accessor).filter((item) => item !== null);
-		return keyword === undefined ? items : items.filter((item) => item === true).map(() => new Keyword(keyword, kind));
+		return keyword === undefined ? items : items.flatMap((item) => Array.from({ length: keywordsRead(item) }, () => new Keyword(keyword, kind)));
 	};
+	const typeOf = (item: unknown): readonly number[] => (typeof item === 'number' ? [item] : item instanceof Keyword ? (item.kind === undefined ? [] : [item.kind]) : hasKind(item) ? [item.$type] : []);
 	const items: PlanItems<Node> = {
 		isNode: hasKind,
+		isChild: (item) => typeOf(item).length > 0,
 		itemsIn,
 		textOf: (item) => (item instanceof Keyword ? item.text : valueText(item, (kind) => fixedText[kind])),
-		typeOf: (item) => (typeof item === 'number' ? [item] : item instanceof Keyword ? (item.kind === undefined ? [] : [item.kind]) : hasKind(item) ? [item.$type] : []),
+		typeOf,
 		delimiterOf: (item) => {
 			const { delimiter } = item as { readonly delimiter?: unknown };
 			return typeof delimiter === 'number' ? [delimiter] : [];

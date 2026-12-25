@@ -506,7 +506,7 @@ export interface Engine<API extends LanguageAPI, in out M extends ApiSurface = '
 	 * leaf has no `$query` member; its facet has no slots and nothing below it.
 	 *
 	 * @throws When `node` holds no parsed tree (a built node, a draft, or a copy that lost its tree):
-	 * `$commit()` it first. Also when its tree's engine is disposed.
+	 * render it, parse the text, and query the root that `parse` returns. Also when its tree's engine is disposed.
 	 */
 	readonly query: <N extends API['node']>(node: N) => FacetOf<N>;
 	/**

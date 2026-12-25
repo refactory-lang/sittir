@@ -138,7 +138,7 @@ The tree handle of the parse a node was read from, through the token the node ho
 
 ### `packages/common/src/query.ts::queryFacet`
 
-Makes a parsed node's query facet, for a node with structure and for a leaf alike (a leaf's kind has no slots, and nothing lies below it): a Proxy over the node, its address, its kind and its tree, with one handler shared by every facet (`FACET`). It refuses a node that holds no tree or has no address, pointing at `$commit()`. The facet answers `$children`, `$descendants` and the accessor names in the kind's `querySlots` row, each with a new lazy view, and refuses any other string key except `then`. `then` and a symbol key read as `undefined`: an async function that returns a facet resolves its value by reading `then`, so refusing it would make that return reject. A slot named `then` would still read as its view. The facet cannot be written.
+Makes a parsed node's query facet, for a node with structure and for a leaf alike (a leaf's kind has no slots, and nothing lies below it): a Proxy over the node, its address, its kind and its tree, with one handler shared by every facet (`FACET`). It refuses a node that holds no tree or has no address, and says how to get a tree: render the node, parse the text, and query the root that parse returns. The facet answers `$children`, `$descendants` and the accessor names in the kind's `querySlots` row, each with a new lazy view, and refuses any other string key except `then`. `then` and a symbol key read as `undefined`: an async function that returns a facet resolves its value by reading `then`, so refusing it would make that return reject. A slot named `then` would still read as its view. The facet cannot be written.
 
 ### `packages/common/src/query.ts::TreeQuery`
 
@@ -1671,7 +1671,7 @@ Whether a structure states `text` as its `$value` and nothing else a build would
 
 ### `packages/common/src/portable/slot-values.ts::PresentKeyword`
 
-A keyword slot's value as the generated reader sees it: the keyword's text and kind, standing for a slot that reads `true`.
+A keyword slot's value as the generated reader sees it: the keyword's text and kind. It stands for one time the slot holds the keyword, so a slot that reads a count has as many (`keywordItems`).
 
 ### `packages/common/src/portable/slot-values.ts::PresentKeyword::constructor`
 
@@ -1727,7 +1727,7 @@ The delimiter a list item is stamped with, as a one-item list, else none.
 
 ### `packages/common/src/portable/slot-values.ts::anchoredValues`
 
-The values a step's anchor admits: the first, the last, the only one (none when there are several), or all of them.
+A slot's values as an anchored step reads them: the first, the last, every one after the first (`rest`), the one value when it holds exactly one (`only`, none otherwise), or all of them. A unit takes a place as a node does: the bare `/` of `def m(self, /)` is a second parameter, so `self` is not the only one. The portable read tests' `via` steps and the `child` step of `holds` both narrow by it, as the native child step does.
 
 ### `packages/common/src/blank-arm.ts::blankArmStored`
 
@@ -2093,9 +2093,13 @@ A hoisted slot as the tree stores it, through the read the grammar generated for
 
 A slot value as its items, without nulls.
 
+### `packages/common/src/portable/slot-values.ts::keywordsRead`
+
+How often a keyword slot holds its keyword, from the value its accessor returns: once for a flag that is set, never for one that is not, and a count itself, so python's `..` in `from ..a import b` is two dots. Both JavaScript readers of a plan's values expand a keyword slot by it, as the native walk meets each token.
+
 ### `packages/common/src/portable/slot-values.ts::keywordItems`
 
-A keyword slot's values: one `PresentKeyword` for each item that reads `true`.
+A keyword slot's values: a `PresentKeyword` for each time the slot holds its keyword (`keywordsRead`).
 
 ### `packages/common/src/portable/project-values.ts::unfit`
 

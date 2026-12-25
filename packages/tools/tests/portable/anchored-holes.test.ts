@@ -5,13 +5,14 @@ import { nodeAddressOf, treeOf } from '@sittir/common/utils';
 import type { QueryPlan, StepAnchor } from '@sittir/types';
 import { bootstrapDir, isBootstrapped } from '../../../codegen/src/bootstrap/bootstrap.ts';
 import { pathReader, type PathReader } from '../../../codegen/src/emitters/pinned/__tests__/support.ts';
+import { slotSubjects } from '../../../common/tests/support/slot-subjects.ts';
 import typescript from '../../../typescript/src/index.ts';
 import { TSKindId } from '../../../typescript/src/types.ts';
 import { querySlots } from '../../../typescript/src/utils.ts';
 
 const ts = await sharedEngine(() => createEngine(typescript));
 
-const slotOf = (kind: number, accessor: string) => ({ slots: { [kind]: querySlots[kind]!.find(([name]) => name === accessor)![1] } });
+const slotOf = slotSubjects(querySlots);
 const elements = slotOf(TSKindId.Array, 'elements');
 const PROPERTIES: QueryPlan = { op: 'present', ...slotOf(TSKindId.Object, 'properties') };
 
@@ -26,7 +27,7 @@ const holdsNatively = (anchor: StepAnchor, node: ReturnType<typeof arrayIn>): bo
 describe.skipIf(!isBootstrapped(bootstrapDir()))('an anchored step over a list with holes', () => {
 	const readers = new Map<StepAnchor, PathReader>();
 	beforeAll(async () => {
-		for (const anchor of ['first', 'last', 'only'] as const) readers.set(anchor, await readThrough(anchor));
+		for (const anchor of ['first', 'last', 'only', 'rest'] as const) readers.set(anchor, await readThrough(anchor));
 	});
 
 	it.each([
@@ -34,7 +35,9 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('an anchored step over a list w
 		['first', 'x = [, {a: 1}];', true],
 		['only', 'x = [{a: 1}, ,];', true],
 		['last', 'x = [{a: 1}, {}, ,];', false],
-		['first', 'x = [, {}, {a: 1}];', false]
+		['first', 'x = [, {}, {a: 1}];', false],
+		['rest', 'x = [, {}, {a: 1}];', true],
+		['rest', 'x = [, {a: 1}, {}];', false]
 	] as const)('anchors on the %s value, skipping holes, in the read and natively: %s', (anchor, source, expected) => {
 		const node = arrayIn(source);
 		expect(node.elements()).toContain(null);

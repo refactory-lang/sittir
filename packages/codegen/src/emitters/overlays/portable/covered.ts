@@ -60,6 +60,7 @@ const describe = (item: unknown): string => {
 
 const caseItems: PlanItems<Case> = {
 	isNode: (item): item is Case => item instanceof Case,
+	isChild: () => true,
 	itemsIn: (node, subject) => {
 		const number = subject.slots[node.$type];
 		return number === undefined ? [] : (node.slots.get(number)?.items ?? []);

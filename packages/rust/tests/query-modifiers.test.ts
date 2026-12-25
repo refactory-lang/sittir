@@ -3,6 +3,7 @@ import { queryModifiers } from '../src/portable/query.ts';
 import { TSKindId } from '../src/types.ts';
 import { hooks } from '../src/api.ts';
 import { slotItems } from '../../common/src/record-view.ts';
+import { slotSubjects } from '../../common/tests/support/slot-subjects.ts';
 import { createEngine } from '@sittir/common';
 import rust from '../src/index.ts';
 
@@ -10,7 +11,7 @@ import rust from '../src/index.ts';
 const leavesRead = (nodes: Iterable<{ readonly $type: number }>): number[] =>
 	[...nodes].flatMap((node) => (hooks.querySlots[node.$type] ?? []).flatMap(([accessor]) => slotItems(node, accessor).filter((item): item is number => typeof item === 'number')));
 
-const slotOf = (kind: number, accessor: string) => ({ slots: { [kind]: hooks.querySlots[kind]!.find(([name]) => name === accessor)![1] } });
+const slotOf = slotSubjects(hooks.querySlots);
 
 describe('the query modifier table', () => {
 	it("tests a function's keyword modifier by the presence of the function's own slot for it, default by the slot rustc names defaultness", () => {

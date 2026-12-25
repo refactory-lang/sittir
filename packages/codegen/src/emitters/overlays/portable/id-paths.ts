@@ -4,7 +4,8 @@ import { decidesKindId, entriesHolding, readableEntries, type PlanItems } from '
 export function idPathOf({ entries, fixedText }: Pick<PortableReadTable, 'entries' | 'fixedText'>, kind: number): string | undefined {
 	const items: PlanItems<never> = {
 		isNode: (_item): _item is never => false,
-		itemsIn: () => [],
+		isChild: () => false,
+	itemsIn: () => [],
 		textOf: (item) => (item === kind ? fixedText[kind] : undefined),
 		typeOf: (item) => (item === kind ? [kind] : []),
 		delimiterOf: () => []

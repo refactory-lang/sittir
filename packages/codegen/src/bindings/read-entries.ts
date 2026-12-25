@@ -53,6 +53,7 @@ export const decidesKindId = (entry: PortableReadEntry): boolean => entry.test.e
 
 export interface PlanItems<N> {
 	readonly isNode: (item: unknown) => item is N;
+	readonly isChild: (item: unknown) => boolean;
 	readonly itemsIn: (node: N, subject: SlotSubject) => readonly unknown[];
 	readonly textOf: (item: unknown) => string | undefined;
 	readonly typeOf: (item: unknown) => readonly number[];
@@ -64,12 +65,12 @@ function reachedBy<N>(from: readonly unknown[], steps: readonly PortableStep[], 
 }
 
 function planSubjects<N>(reached: readonly unknown[], items: PlanItems<N>): PlanSubjects {
-	const { isNode, itemsIn, textOf, typeOf, delimiterOf } = items;
+	const { isNode, isChild, itemsIn, textOf, typeOf, delimiterOf } = items;
 	const subjects = (subject: QuerySubject): readonly unknown[] => reached.flatMap((item) => ('self' in subject ? [item] : isNode(item) ? itemsIn(item, subject) : []));
 	return {
 		texts: (subject) => subjects(subject).flatMap((item) => textOf(item) ?? []),
 		types: (subject) => subjects(subject).flatMap(typeOf),
-		children: (subject) => subjects(subject).filter(isNode).map((child) => planSubjects([child], items)),
+		children: (subject) => subjects(subject).filter(isChild).map((child) => planSubjects([child], items)),
 		count: (subject) => subjects(subject).length,
 		delimiters: () => reached.flatMap(delimiterOf)
 	};
