@@ -1,15 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { SortedMap, SortedRows, SortedSet } from '../join-seams/sorted.ts';
+import { SortedMap, SortedRows } from '../join-seams/sorted.ts';
 
 describe('the sorted lookups a solved closure keeps', () => {
-	it('answers a set as the set it was built from', () => {
-		const source = new Set([9, 2, 700_000_000, 0, 41]);
-		const sorted = new SortedSet(source);
-		for (const value of [0, 1, 2, 9, 40, 41, 42, 700_000_000]) expect(sorted.has(value), String(value)).toBe(source.has(value));
-		expect([...sorted]).toEqual([0, 2, 9, 41, 700_000_000]);
-		expect(new SortedSet([]).has(0)).toBe(false);
-	});
-
 	it('answers a map as the map it was built from', () => {
 		const source = new Map([
 			[9, 3],

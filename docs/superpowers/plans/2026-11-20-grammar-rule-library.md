@@ -361,7 +361,7 @@ Merging master brings alias identity, which drops the word displays: rust's, typ
   - `fields` and `arguments` are both optional, so the build's slot-set split (`overlays/portable/build.ts`) puts the two arms in one component.
   - On the merge, `type` admits `identifier` in both arms, so `type`'s kind can't separate them either. At 7023fd1a8, `type_identifier` against `identifier` was the only thing that did.
   - So `decide` raises `portable-pick-undecided`, and the path is left to the interpreter.
-- **The ruling** (the user, 2026-12-05: "(A)", over a default form with a named variant and over splitting the path along syn's two shapes) is the generated-builders spec's "A struct pattern's two forms are one path, and the list given picks the form".
+- **The ruling** (the user, 2026-12-05: "(A)", over a default form with a named variant and over splitting the path along syn's two shapes) is in the [portable API spec, section 4](../specs/2026-12-25-portable-api-design.md#4-what-a-build-takes): the list that is given picks the form.
   - It is the presence pick, with `[]` counting as given. It needs no name and no parser change.
   - syn agrees: `PatStruct.fields` and `PatTupleStruct.elems` are always present and may be empty.
 - **Tooling, a narrow exception** ("Tooling this branch takes in place", above): one red-first commit after the merge. It replaces H17's build fix for this pair, and the H17 row says so.

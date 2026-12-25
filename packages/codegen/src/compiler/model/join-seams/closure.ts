@@ -1,5 +1,5 @@
 import type { GrammarRule } from '@sittir/model/grammar-json';
-import { SortedMap, SortedRows, SortedSet } from './sorted.ts';
+import { SortedMap, SortedRows } from './sorted.ts';
 import {
 	ENTRY,
 	type Entries,
@@ -195,13 +195,65 @@ class MinHeap {
 	}
 }
 
+interface OpenedScope {
+	readonly firsts: readonly string[];
+	readonly entered: Int32Array;
+}
+
+class EndPrev {
+	private readonly indexOf = new Map<number, number>();
+	private readonly callees: Int32Array[] = [];
+	private readonly locals: Int32Array[] = [];
+	private readonly pairs: number[] = [];
+	private readonly scopeRound: Int32Array;
+	private readonly pairRound: Int32Array;
+	private round = 0;
+
+	constructor(walk: SeamWalk, localPrev: ReadonlyMap<number, ReadonlySet<number>>) {
+		const { indexOf, pairs } = this;
+		for (const scope of walk.summaries.keys()) indexOf.set(scope, indexOf.size);
+		const pairIndex = new Map<number, number>();
+		const indexOfPair = (pair: number): number => {
+			let at = pairIndex.get(pair);
+			if (at === undefined) {
+				pairIndex.set(pair, (at = pairs.length));
+				pairs.push(pair);
+			}
+			return at;
+		};
+		for (const [scope, { through }] of walk.summaries) {
+			this.callees.push(Int32Array.from(through.keys(), (key) => indexOf.get(walk.throughs[key]!.callee)!));
+			this.locals.push(Int32Array.from(localPrev.get(scope) ?? EMPTY_SET, indexOfPair));
+		}
+		this.scopeRound = new Int32Array(indexOf.size);
+		this.pairRound = new Int32Array(pairs.length);
+	}
+
+	into(scopes: Iterable<number>, out: Set<number>): void {
+		const { scopeRound, pairRound } = this;
+		const round = ++this.round;
+		const stack = Array.from(scopes, (scope) => this.indexOf.get(scope)!);
+		while (stack.length > 0) {
+			const at = stack.pop()!;
+			if (scopeRound[at] === round) continue;
+			scopeRound[at] = round;
+			for (const pair of this.locals[at]!) {
+				if (pairRound[pair] === round) continue;
+				pairRound[pair] = round;
+				out.add(this.pairs[pair]!);
+			}
+			for (const callee of this.callees[at]!) if (scopeRound[callee] !== round) stack.push(callee);
+		}
+	}
+}
+
 export class SeamClosure {
 	private readonly words: number;
 	private readonly lexComponent = new Map<number, number>();
 	private readonly lexBits: Int32Array[] = [];
 	private readonly localPrev = new Map<number, Set<number>>();
+	private readonly endPrev: EndPrev;
 	private readonly entryPrev = new Map<number, Set<number>>();
-	private readonly prevSets = new Map<number, SortedSet>();
 	private readonly entryBits = new Map<number, Int32Array>();
 	private readonly refsInto = new Map<number, { readonly scope: number; readonly base: number }[]>();
 	private readonly throughsInto = new Map<
@@ -213,12 +265,16 @@ export class SeamClosure {
 	private readonly producers = new Map<number, Set<number>>();
 	private readonly prevIndex = new Map<number, Map<number, [number, number][]>>();
 	private readonly resolved = new Map<Entries, Map<number, number[]>>();
+	private readonly contextLeads = new Map<Entries, Map<number, Lead | undefined>>();
+	private readonly firstScopes = new Map<string, Map<number, OpenedScope[]>>();
+	private readonly validBits = new Map<number, Int32Array>();
 
 	constructor(readonly walk: SeamWalk) {
 		this.words = (walk.stateCount + 31) >>> 5;
 		this.solveLex();
 		this.indexEdges();
 		this.solvePrev();
+		this.endPrev = new EndPrev(walk, this.localPrev);
 		this.solveEntries();
 		this.indexProducers();
 	}
@@ -247,29 +303,6 @@ export class SeamClosure {
 		return hasBit(this.endLex(scope), state);
 	}
 
-	endPrev(scope: number): SortedSet {
-		const known = this.prevSets.get(scope);
-		if (known !== undefined) return known;
-		const pairs = new Set(this.entryPrev.get(scope));
-		this.reachedPrev([scope], pairs);
-		const sorted = new SortedSet(pairs);
-		this.prevSets.set(scope, sorted);
-		return sorted;
-	}
-
-	private reachedPrev(scopes: Iterable<number>, pairs: Set<number>): void {
-		const { walk } = this;
-		const seen = new Set<number>();
-		const stack = [...scopes];
-		while (stack.length > 0) {
-			const at = stack.pop()!;
-			if (seen.has(at)) continue;
-			seen.add(at);
-			for (const pair of this.localPrev.get(at) ?? EMPTY_SET) pairs.add(pair);
-			for (const key of walk.summaries.get(at)?.through.keys() ?? []) stack.push(walk.throughs[key]!.callee);
-		}
-	}
-
 	private hasEntryPrev(scope: number, pair: number): boolean {
 		return this.entryPrev.get(scope)?.has(pair) === true;
 	}
@@ -282,6 +315,21 @@ export class SeamClosure {
 		if (source === ENTRY) return [];
 		if (isRef(source)) return bitsOf(this.endLex(refScope(source)));
 		return [source];
+	}
+
+	private validStates(symbol: number): Int32Array {
+		let bits = this.validBits.get(symbol);
+		if (bits === undefined) {
+			const { stateCount, view } = this.walk;
+			bits = new Int32Array(this.words);
+			for (let state = 0; state < stateCount; state++) if (view.tables.isValid(state, symbol)) setBit(bits, state);
+			this.validBits.set(symbol, bits);
+		}
+		return bits;
+	}
+
+	private eachPair(states: Int32Array, symbol: number, emit: (pair: number) => void): void {
+		eachCommonBit(states, this.validStates(symbol), (state) => emit(this.walk.pairKey(state, symbol)));
 	}
 
 	private solveLex(): void {
@@ -337,22 +385,13 @@ export class SeamClosure {
 			const { walk } = this;
 			const { tables } = walk.view;
 			for (const source of context.keys()) {
-				if (source === ENTRY) found.add(walk.pairKey(ENTRY, symbol));
-				else
-					for (const state of this.sourceStates(source))
-						if (tables.isValid(state, symbol)) found.add(walk.pairKey(state, symbol));
+				if (isRef(source)) this.eachPair(this.endLex(refScope(source)), symbol, (pair) => found.add(pair));
+				else if (source === ENTRY || tables.isValid(source, symbol)) found.add(walk.pairKey(source, symbol));
 			}
 			out = [...found];
 			bySymbol.set(symbol, out);
 		}
 		return out;
-	}
-
-	private refPairs(callee: number, symbol: number, emit: (pair: number, state: number) => void): void {
-		const { walk } = this;
-		const { tables } = walk.view;
-		for (const state of bitsOf(this.endLex(callee)))
-			if (tables.isValid(state, symbol)) emit(walk.pairKey(state, symbol), state);
 	}
 
 	private solvePrev(): void {
@@ -368,7 +407,7 @@ export class SeamClosure {
 		for (const scope of walk.walked) {
 			for (const pair of walk.summaries.get(scope)!.prev.keys()) {
 				const source = walk.sourceOfPair(pair);
-				if (isRef(source)) this.refPairs(refScope(source), walk.symbolOfPair(pair), (concrete) => add(scope, concrete));
+				if (isRef(source)) this.eachPair(this.endLex(refScope(source)), walk.symbolOfPair(pair), (concrete) => add(scope, concrete));
 				else add(scope, pair);
 			}
 		}
@@ -394,13 +433,18 @@ export class SeamClosure {
 		for (const members of stronglyConnected(scopes, (scope) => inherits.get(scope) ?? [])) {
 			const bits = new Int32Array(this.words);
 			const own = new Set(members);
+			const lexes = new Set<Entries>();
 			for (const member of members) {
 				if (member === walk.rootScope) setBit(bits, START_STATE);
-				for (const call of walk.calls.get(member)?.values() ?? []) {
-					for (const source of call.lex.keys()) for (const state of this.sourceStates(source)) setBit(bits, state);
-				}
+				for (const { lex } of walk.calls.get(member)?.values() ?? []) lexes.add(lex);
 				for (const caller of inherits.get(member) ?? [])
 					if (!own.has(caller)) orInto(bits, this.entryBits.get(caller)!);
+			}
+			const sources = new Set<number>();
+			for (const lex of lexes) for (const source of lex.keys()) sources.add(source);
+			for (const source of sources) {
+				if (isRef(source)) orInto(bits, this.endLex(refScope(source)));
+				else if (source !== ENTRY) setBit(bits, source);
 			}
 			for (const member of members) this.entryBits.set(member, bits);
 		}
@@ -523,6 +567,13 @@ export class SeamClosure {
 	}
 
 	contextLead(context: Entries, state: number): Lead | undefined {
+		let byState = this.contextLeads.get(context);
+		if (byState === undefined) this.contextLeads.set(context, (byState = new Map()));
+		if (!byState.has(state)) byState.set(state, this.cheapestLead(context, state));
+		return byState.get(state);
+	}
+
+	private cheapestLead(context: Entries, state: number): Lead | undefined {
 		const { walk } = this;
 		const { witnesses } = walk;
 		let best: Lead | undefined;
@@ -543,6 +594,14 @@ export class SeamClosure {
 	}
 
 	firstsBefore(key: string, state: number, symbol: number): string[] {
+		let bySymbol = this.firstScopes.get(key);
+		if (bySymbol === undefined) this.firstScopes.set(key, (bySymbol = new Map()));
+		let scopes = bySymbol.get(symbol);
+		if (scopes === undefined) bySymbol.set(symbol, (scopes = this.scopesOpenedBy(key, symbol)));
+		return scopes.flatMap(({ firsts, entered }) => (hasBit(entered, state) ? firsts : []));
+	}
+
+	private scopesOpenedBy(key: string, symbol: number): OpenedScope[] {
 		const { walk } = this;
 		const { entry, through } = walk.seams.get(key)!;
 		const scopes = new Set([...entry.keys()].flatMap((slot) => (slot % walk.symbolCount === symbol ? [Math.floor(slot / walk.symbolCount)] : [])));
@@ -551,30 +610,29 @@ export class SeamClosure {
 			if (context.has(ENTRY) && this.hasEntryPrev(callee, walk.pairKey(ENTRY, symbol))) scopes.add(scope);
 		}
 		return [...scopes].flatMap((scope) => {
-			const lexed = this.entryLex(scope);
-			if (lexed === undefined || !hasBit(lexed, state)) return [];
-			return [...walk.firsts.get(scope)!].flatMap(([first, node]) => (walk.wholeTokens(node).has(symbol) ? [first] : []));
+			const entered = this.entryLex(scope);
+			if (entered === undefined) return [];
+			const firsts = [...walk.firsts.get(scope)!].flatMap(([first, node]) => (walk.wholeTokens(node).has(symbol) ? [first] : []));
+			return firsts.length === 0 ? [] : [{ firsts, entered }];
 		});
 	}
 
 	private concrete(key: string, seam: Seam): ConcreteSeam {
 		const { walk } = this;
-		const { tables } = walk.view;
 		const lexed = new Set<number>();
 		for (const source of seam.lexed) for (const state of this.sourceStates(source)) lexed.add(state);
 		const pairs = new Set<number>();
 		const entered = (from: Sighting, symbol: number): void => {
 			const bits = this.entryLex(from.scope);
-			if (bits !== undefined)
-				for (const state of bitsOf(bits)) if (tables.isValid(state, symbol)) pairs.add(walk.pairKey(state, symbol));
+			if (bits !== undefined) this.eachPair(bits, symbol, (pair) => pairs.add(pair));
 		};
 		for (const pair of seam.prev.keys()) {
 			const source = walk.sourceOfPair(pair);
-			if (isRef(source)) this.refPairs(refScope(source), walk.symbolOfPair(pair), (concrete) => pairs.add(concrete));
+			if (isRef(source)) this.eachPair(this.endLex(refScope(source)), walk.symbolOfPair(pair), (concrete) => pairs.add(concrete));
 			else pairs.add(pair);
 		}
 		for (const [slot, from] of seam.entry) entered(from, slot % walk.symbolCount);
-		this.reachedPrev(
+		this.endPrev.into(
 			[...seam.through.keys()].map((through) => walk.throughs[through]!.callee),
 			pairs
 		);
@@ -641,12 +699,9 @@ export class SeamClosure {
 		}
 		for (const [through, from] of seam.through) {
 			const { callee, context } = walk.throughs[through]!;
-			const prev = this.endPrev(callee);
-			if (prev.has(pair)) {
-				const tail = this.prevLead(callee, pair);
-				if (tail !== undefined) offer(from, NO_ENTRY, witnesses.cost(from.witness) + tail.cost, from.witness, tail);
-			}
-			if (!prev.has(entryPair) || !tables.isValid(state, symbol)) continue;
+			const inner = this.prevLead(callee, pair);
+			if (inner !== undefined) offer(from, NO_ENTRY, witnesses.cost(from.witness) + inner.cost, from.witness, inner);
+			if (!this.hasEntryPrev(callee, entryPair) || !tables.isValid(state, symbol)) continue;
 			const head = this.contextLead(context, state);
 			const lead = context.get(ENTRY);
 			if (head === undefined && (lead === undefined || !entersIn(from))) continue;
@@ -697,6 +752,17 @@ export function hasBit(bits: Int32Array, bit: number): boolean {
 
 function orInto(into: Int32Array, from: Int32Array): void {
 	for (let k = 0; k < into.length; k++) into[k]! |= from[k]!;
+}
+
+function eachCommonBit(a: Int32Array, b: Int32Array, visit: (bit: number) => void): void {
+	for (let word = 0; word < a.length; word++) {
+		let value = a[word]! & b[word]!;
+		while (value !== 0) {
+			const low = value & -value;
+			visit(word * 32 + (31 - Math.clz32(low)));
+			value ^= low;
+		}
+	}
 }
 
 export function* bitsOf(bits: Int32Array): Generator<number> {

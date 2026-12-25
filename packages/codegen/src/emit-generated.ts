@@ -1,6 +1,8 @@
 import { emitModule } from './bindings/read.ts';
 import { GrammarDiagnosticError } from './compiler/diagnostics/grammar-diagnostics.ts';
 import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
+import { formatSource } from './format-source.ts';
+import { assertAsciiSource } from './util/generated-source.ts';
 import type { EmitDiagnostic, EmitModule, EmitRequest } from './emitters/inputs/index.ts';
 
 export interface Emitted {
@@ -19,4 +21,10 @@ export async function emitGenerated<M extends EmitModule>(grammar: string, reque
 	}
 	if (text === undefined) throw new Error(`the emitter of ${request.module} returned no text and reported no pinned gap`);
 	return { text, diagnostics };
+}
+
+export async function emitFormatted<M extends EmitModule>(grammar: string, path: string, request: EmitRequest<M>): Promise<string> {
+	const source = await formatSource(path, (await emitGenerated(grammar, request)).text);
+	assertAsciiSource(path, source);
+	return source;
 }

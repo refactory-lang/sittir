@@ -313,7 +313,7 @@ A construction of a value on argument values: `new Map(entries)`.
 
 ### `packages/codegen/src/emitters/inputs/value-expression.ts::ArrowParameter`
 
-One parameter of an arrow function value: its name and its predefined type.
+One parameter of an arrow function value: its name and, when it is annotated, its predefined type.
 
 ### `packages/codegen/src/emitters/inputs/type-expression.ts::FunctionParameter`
 
@@ -334,6 +334,10 @@ An arrow function whose body is one value: `() => F.buildAnchor()`, `(content: s
 ### `packages/codegen/src/emitters/value-expression.ts::memberValuesOf`
 
 The values one member of an object value holds: its spread, or its value, after its computed key when it has one.
+
+### `packages/codegen/src/emitters/value-expression.ts::sequenceValue`
+
+Several values in order, of which the last is the result, in parentheses: `(node.name(), node)`.
 
 ### `packages/codegen/src/emitters/value-expression.ts::subscriptValue`
 
@@ -14319,6 +14323,47 @@ One grammar's shape file as data: the constant's name, its type alias's name and
 ### `packages/codegen/src/emitters/pinned/grammar-shape.ts::emitGrammarShape`
 
 A grammar shape module through the pinned typescript builders: the `GrammarJson` type import, the shape as a literal asserted `as const` and checked with `satisfies`, and the alias of its type. A negative number is a unary minus over its magnitude, which is how the grammar reads it.
+
+### `packages/codegen/src/emitters/inputs/grammar-bindings.ts::BindingsRuleInput`
+
+A rule an edit of the generated layer writes, by the authoring call that makes it:
+- `field`: a field of that name around the member the edit replaces.
+- `text`: a string.
+- `member`: the member the edit replaces.
+- `blank`: nothing, in the place of a member a copy leaves out.
+- `copy`: a copy of a kind's rule, with edits of its own when it is narrowed.
+- `alias`: the content shown as a name, or the replaced member shown as it when there is no content.
+- `choice`: one of several rules.
+- `dynamic`: a rule under a dynamic precedence.
+- `widened`: the replaced choice with more members after its own.
+
+### `packages/codegen/src/emitters/inputs/grammar-bindings.ts::BindingsRuleEditsInput`
+
+The edits of a narrowed copy, each at its path in the copied rule.
+
+### `packages/codegen/src/emitters/inputs/grammar-bindings.ts::BindingsEditInput`
+
+What the generated layer does at one path: a rule in the member's place, a `function` of the grammar's symbols (and of the replaced member) that returns one, a `merge` of several kinds under one name, or a `lead`.
+
+### `packages/codegen/src/emitters/inputs/grammar-bindings.ts::BindingsEditSetInput`
+
+Edits applied together, each at its path in the rule as it stands before the set.
+
+### `packages/codegen/src/emitters/inputs/grammar-bindings.ts::GrammarBindingsEmitInput`
+
+One grammar's generated layer as data: the command its header names, the layer it stands over, the hash of its sources, the renames, and each edited kind with its edit sets in the order they apply.
+
+### `packages/codegen/src/emitters/pinned/grammar-bindings.ts::emitGrammarBindings`
+
+A grammar's generated layer (`grammar.bindings.ts`) through the pinned typescript builders. It imports the authoring helpers its edits call and no others: the names are collected as the calls are built. Helpers that tree-sitter's globals already give (`blank`, `choice`, `grammar`, `prec`) are not imported. A kind with one edit set gets it bare, one with several gets an array.
+
+### `packages/codegen/src/emitters/inputs/rebuild.ts::RebuildEmitInput`
+
+A generated rebuild as data: the command its header names, the grammar, the names its engine and the grammar's descriptor are bound to, whether the engine takes strict builders only, the name of the function it exports, and the value that function returns.
+
+### `packages/codegen/src/emitters/pinned/rebuild.ts::emitRebuild`
+
+A rebuild (`examples/*.generated.ts`) through the pinned typescript builders. The engine is bound to its name, and `Delimiter` is imported, only when the value reads them (`referencedValueNames`).
 
 ### `packages/codegen/src/emitters/inputs/tests.ts::NodeTestMatcher`
 

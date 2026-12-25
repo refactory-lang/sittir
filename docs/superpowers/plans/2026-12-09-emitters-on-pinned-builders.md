@@ -13,7 +13,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-09-emitters-on-pinned-builders-design.md` (approved by the user, 2026-12-09).
 
-**Status:** Task 1 done (2026-12-10): its census is in Task 1 notes, and it added Task 22b. Task 22 is out: the vocabulary generator isn't migrated (the user, 2026-12-10, "Leave it out"). Task 5 done: the `emit` mode, with the portable build as its first module. Task 6 done: the four small modules. Task 7 done: the three engine modules. Task 8 done: the consts and options modules. Task 9 done: the type guards. Task 10 done: the three type modules are built from emit inputs through the pinned builders, with text only at the factory-sourced fields that Task 10 names. Task 11 done: the client utils module. Task 16 done: the node tests. Task 21 done: the grammar shapes. The other tasks from 2 on keep their own checkboxes. Executor: sittir-implement, one task per PR unless a task says otherwise. They start once the model package plan's Part 2 merges (the user, 2026-12-11: "After model Part 2"), with that plan's Part 3 fitted in between them. Each PR ticks its task and this line. Task 18 done: the five small Rust modules. Task 19 done: the render options. Task 20 done: the render module.
+**Status:** Task 1 done (2026-12-10): its census is in Task 1 notes, and it added Task 22b. Task 22 is out: the vocabulary generator isn't migrated (the user, 2026-12-10, "Leave it out"). Task 5 done: the `emit` mode, with the portable build as its first module. Task 6 done: the four small modules. Task 7 done: the three engine modules. Task 8 done: the consts and options modules. Task 9 done: the type guards. Task 10 done: the three type modules are built from emit inputs through the pinned builders, with text only at the factory-sourced fields that Task 10 names. Task 11 done: the client utils module. Task 16 done: the node tests. Task 21 done: the grammar shapes. The other tasks from 2 on keep their own checkboxes. Executor: sittir-implement, one task per PR unless a task says otherwise. They start once the model package plan's Part 2 merges (the user, 2026-12-11: "After model Part 2"), with that plan's Part 3 fitted in between them. Each PR ticks its task and this line. Task 18 done: the five small Rust modules. Task 19 done: the render options. Task 20 done: the render module. Task 22b done: the bindings modules. Task 23 done: the factory-source rebuilds.
 
 ## Global Constraints
 
@@ -523,7 +523,7 @@ May split into two PRs (objects and records, then raw) if the diff passes review
 
 **Status:** not started. It waits for two changes of sittir-engine-api, since both edit the same emitter: one-slot kinds inside a slot (`fix/one-slot-kinds-inside-a-slot`), then the follow-up that places a node no single kind of the slot takes, in the slot's declared default or in a list of one (issue 1556). It comes before Task 15.
 
-**Ruled** (the user, 2026-12-23): "I don't like using generated tables at run time", then, for this module, "Close it, generate code". The portable builders already follow the rule ("Nothing interprets a table at run time", `docs/superpowers/specs/2026-11-13-portable-generated-builders-design.md`). It replaces Task 13's **Tables** and Task 14's shared copy of the fixed helpers, which still read them.
+**Ruled** (the user, 2026-12-23): "I don't like using generated tables at run time", then, for this module, "Close it, generate code". The portable builders already follow the rule ([portable API spec, section 9](../specs/2026-12-25-portable-api-design.md#9-the-generated-code)). It replaces Task 13's **Tables** and Task 14's shared copy of the fixed helpers, which still read them.
 
 **Today.** A loose builder turns a value's kind id into a kind name and looks for the name in the slot's list. If it isn't there, a second table says which one-slot kind of the slot takes it. The builder is then found by name in a third. The generator knows each of these answers when it writes the call.
 
@@ -656,12 +656,16 @@ Done. The eight shapes hold the same tokens as before; the render writes a short
 
 ### Task 22b: The bindings modules
 
+**Status:** done, in its PR. The five files are formatted like every other generated module (ruled 2026-12-25): the builders break lines in other places than the old writer did, so the unformatted text could not stay byte-identical at any width. Old and new, both formatted, differ by one blank line after the imports, and all eight grammars regenerate with no change.
+
 The recipe, for `packages/<g>/grammar.bindings.ts` in go, java, python, rust and typescript (`packages/tools/src/inventory/index.ts::bindingsModule`, run by `sittir tool bindings-inventory --write`). Module key: `grammar.bindings.ts`. The tool calls `emitModule`, which this task exports from `packages/codegen/src/bindings/index.ts` (`@sittir/codegen/bindings`).
 - tree-sitter's CLI runs the file through `.sittir/grammar.js`, with Node stripping its types, so it keeps to erasable syntax. Byte-identical output already holds it there.
 - The gate is `pnpm exec tsx packages/cli/src/cli.ts tool bindings-inventory --write` leaving the five files byte-identical, then the recipe's step 8.
 - **Waits for the pin bump with Tasks 18 to 20** (brainstorm, 2026-12-23). The files are written unformatted, and on today's pin `renames` and the default export come out on one line, about forty entries long in go. The new pin's width option breaks them; what still differs then is ruled with the task.
 
 ### Task 23: Factory-source rebuilds
+
+**Status:** done, in its PR. All 18 rebuild files keep their tokens and comments; the one change of spelling is `—`, written `\u2014` in the two Rust examples. `format-source.ts::formatSource` is the one formatter, and it throws.
 
 The recipe, for `examples/*.generated.ts` (`packages/tools/src/emit/factory-source.ts`). Module key: `examples/rebuild.ts`. The emit input is the rebuild's calls and configs as data. The gate is `pnpm run gen:examples` with the same tokens and comments, then `pnpm run type-check:generated-examples`. Layout may change here too. The examples are written unformatted today, and the renderer writes an object literal on one line, so their text first goes through the formatter call the other generated TypeScript goes through. That call exists twice (`run-codegen.ts::formatSource`, `emit-grammar-shape.ts::formattedSource`) and becomes one function that throws on an error.
 

@@ -353,7 +353,7 @@ Whether a child is a node rather than an absent child or the kind id that stands
 
 ### `packages/codegen/src/bindings/pinned-typescript.ts::exportedStringsInProcess`
 
-The string constants a module exports, by name: each `export const <name> = "<text>"`, its value read as the JSON string the generated layer prints. Other exports, and declarations whose value is not a double-quoted string, are not read.
+The string constants a module exports, by name: each `export const <name> = '<text>'`, in single or double quotes, its text as written between them, escapes included. Other exports, and declarations whose value is not a string, are not read.
 
 ### `packages/codegen/src/bindings/pinned-vocabulary.ts::identifier`
 
@@ -618,48 +618,40 @@ Where `bindings-inventory --write` writes a grammar's generated layer: `grammars
 
 ### `packages/codegen/src/bindings/module.ts::printBindingsModule`
 
-The generated `grammar.bindings.ts`, the layer above `grammar.sittir.ts`. It exports the hash of the sources it was derived from (`hash`, which `loadBindingsHash` reads) and the kind renames as data (`renames`, each kind to its vocabulary name, which no layer applies), and its default export is `grammar(enrich(sittir), wire({ generated: true, edits }))` over the layer it imports (`editEntries`). `generated` marks it as its generator's, so the generator checks it is enrich's fixpoint, not the compile (`dsl/layer.ts::completeLayer`). The splits are printed among the edits, one set per owner kind (`editEntries`). It imports only the authoring helpers it calls, and is erasable syntax only, since tree-sitter's run of the grammar evaluates it too. Codegen reads the binding facts from `bindings.scm` through the pinned reader, never from this module.
+The generated `grammar.bindings.ts`, the layer above `grammar.sittir.ts`: `grammarBindingsEmitInput`, written by `emitters/pinned/grammar-bindings.ts::emitGrammarBindings` and formatted. A gap of the pinned builders throws and names the grammar.
+
+It exports the hash of the sources it was derived from (`hash`, which `loadBindingsHash` reads) and the kind renames as data (`renames`, each kind to its vocabulary name, which no layer applies), and its default export is `grammar(enrich(sittir), wire({ generated: true, edits }))` over the layer it imports (`editSets`). `generated` marks it as its generator's, so the generator checks it is enrich's fixpoint, not the compile (`dsl/layer.ts::completeLayer`). It is erasable syntax only, since tree-sitter's run of the grammar evaluates it too. Codegen reads the binding facts from `bindings.scm` through the pinned reader, never from this module.
+
+### `packages/codegen/src/bindings/module.ts::grammarBindingsEmitInput`
+
+The generated layer as data for its emitter: the command that writes it, the layer it imports, the hash, the renames, and each kind's edit sets (`editSets`).
 
 ### `packages/codegen/src/bindings/module.ts::loadBindingsHash`
 
 The hash a package's generated layer exports, read through the pinned TypeScript reader (the `exportedStrings` mode, `pinned-typescript.ts::exportedStringsInProcess`) without evaluating the layer; `undefined` when the package commits no layer or the layer exports no hash. Reading the file rather than importing it keeps `assertPackageBindingsFresh` from evaluating a stale layer before `hash.ts::assertBindingsFresh` reports it.
 
-### `packages/codegen/src/bindings/module.ts::editCall`
-
-An `GrammarBindingsEdit` as the authoring call that makes it: `field(name)` or `alias(name)`.
-
 ### `packages/codegen/src/bindings/module.ts::patchSet`
 
-One rule's patch set as an object of patch paths to authoring calls.
+One rule's patch set: each patch path with the field it names.
 
-### `packages/codegen/src/bindings/module.ts::leadSet`
+### `packages/codegen/src/bindings/module.ts::editSets`
 
-A lead as its edits entry, `{ ".": lead(item, field, …admits) }`: the set that applies at the list kind itself. Its names are the base's; the layer pass reads them through the layer's own field edits (`dsl/verbs/lead.ts::applyLeads`).
-
-### `packages/codegen/src/bindings/module.ts::editEntries`
-
-The generated layer's `edits` object. A kind's sets apply in order, each at paths written against the upstream rule, and they print in this order:
+The edit sets of each kind the generated layer edits. A kind's sets apply in order, each at paths written against the upstream rule, and they stand in this order:
 1. its relax set (`relaxSets`);
 2. its patch sets (`patchSet`);
-3. the merge it leads (`mergeSet`);
-4. one set per lead on it (`leadSet`);
+3. the merge it leads, at the kind itself (`.`);
+4. one set per lead on it, at the list kind itself. A lead's names are the base's; the layer pass reads them through the layer's own field edits (`dsl/verbs/lead.ts::applyLeads`);
 5. one set of the splits it owns.
-
-A single set is printed bare and several as an array.
 
 The relax goes first because it only appends arms to a choice, so no later set's path moves under it. A patch that renames the field a relaxed slot sits in would instead leave a relax after it with a path that no longer resolves.
 
-A split set maps each site's path to its edit. A copy is named for its source and its owner, not for the route that reaches it, so two routes may pass through one copy with the same steps and edit after it. The edit inside that copy is printed once, on the first route. A later route is printed only as far as the copy, with an edit that leaves it unchanged (`($, member) => member`). Walking that route still copies and repoints each holder on the way to the copy, and the copy already carries the edit, so no route applies the edit to a site an earlier route has already replaced.
+A split set maps each site's path to its edit. A copy is named for its source and its owner, not for the route that reaches it, so two routes may pass through one copy with the same steps and edit after it. The edit inside that copy is written once, on the first route. A later route is written only as far as the copy, with an edit that leaves it unchanged (`($, member) => member`). Walking that route still copies and repoints each holder on the way to the copy, and the copy already carries the edit, so no route applies the edit to a site an earlier route has already replaced.
 
-Kinds follow the derived patches' order, then the kinds with only merges, leads, splits or a relax, in that order. The result is `{}` when there is nothing to edit.
-
-### `packages/codegen/src/bindings/module.ts::renamesData`
-
-The kind renames as an object literal, each kind to its vocabulary name; `{}` when there are none.
+Kinds follow the derived patches' order, then the kinds with only merges, leads, splits or a relax, in that order.
 
 ### `packages/codegen/src/util/string-literal.ts::stringLiteral`
 
-A string as a quoted TypeScript literal, for the generated layer, written by `asciiJson`: a character past ASCII becomes a `\u` escape.
+A string as a double-quoted TypeScript literal, written by `asciiJson`: a character past ASCII becomes a `\u` escape.
 
 ### `packages/codegen/src/bindings/pinned-reader.ts::module`
 
@@ -1641,10 +1633,6 @@ Names each node of a match tree that narrows its kind (one with a restriction) b
 ### `packages/codegen/src/bindings/leads.ts::deriveLeads`
 
 The leads of a grammar's facts against its grammar evaluated without its bindings. A capture on the first item of a separated list (`leadMatch` on a member whose list, the parent of the captured node, is a head-form list whose element is a field, `rule-patterns.ts::fieldedHeadListOf`) contributes to that list's lead; a capture anchored first anywhere else derives nothing and stays what it was. The captures on one list derive one `lead`: the list, its item field, the captured name as the lead's field, and the union of their match trees (`unionMatch`) with its variants named (`nameVariants`). They must capture one field, and their trees must union. Each refusal is a blocking `lead-refused` grammar diagnostic naming the `bindings.scm` file and the claim lines: a match tree `match` cannot say (`matchOf`'s reason), captures of two fields, trees that do not union, and a variant two claims name. A lead its edit cannot make is refused too, with the edit's own reason: each lead is applied by the lead verb (`dsl/verbs/lead.ts::applyLead`) over one verb context of the grammar, on top of the leads accepted before it in the order the edit applies them, and a refused one is undone (`dsl/verbs/copy.ts::refusalOf`): one hidden rule narrowed two ways, an owner holding the list other than as a field's content, owners holding it under different fields, and a minted name the grammar already holds. A capture deeper in the item than the item itself stays a position (no `leadMatch`), and `match` cannot say several top-level admits, so a lead derived here admits one tree.
-
-### `packages/codegen/src/bindings/module.ts::matchCall`
-
-A `LeadMatch` as the `match(…)` call that builds it: an unfielded restriction as an array, a fielded one as a one-key record, and the variant name last (after an explicit `undefined` when the match restricts nothing).
 
 ### `packages/codegen/src/bindings/facts.ts::bindField`
 

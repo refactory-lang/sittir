@@ -17,6 +17,7 @@ import { emitPortableIs } from './portable-is.ts';
 import { emitPortablePaths } from './portable-paths.ts';
 import { emitPortableProjection } from './portable-project.ts';
 import { emitPortableQuery } from './portable-query.ts';
+import { emitRebuild } from './rebuild.ts';
 import { emitRefusedWords } from './refused-words.ts';
 import { emitBuildRs, emitLibRs } from './native-crate.ts';
 import { emitRenderOptions } from './render-options.ts';
@@ -24,6 +25,7 @@ import { emitHashTs, emitRecords } from './render-module-files.ts';
 import { emitHashRs, emitRenderMod } from './native-modules.ts';
 import { emitNodeRs } from './render-node.ts';
 import { emitFieldIds, emitKindIds } from './id-tables.ts';
+import { emitGrammarBindings } from './grammar-bindings.ts';
 import { emitGrammarShape } from './grammar-shape.ts';
 
 export interface EmitBuilt {
@@ -71,6 +73,8 @@ export const EMITTERS: { readonly [M in EmitModule]: PinnedEmitter<M> } = {
 	'src/ir.ts': emitTypes,
 	'src/ir-strict.ts': emitTypes,
 	'grammar-shape.ts': emitGrammarShape,
+	'grammar.bindings.ts': emitGrammarBindings,
+	'examples/rebuild.ts': emitRebuild,
 	'src/render/field_ids.rs': emitFieldIds,
 	'src/render/kind_ids.rs': emitKindIds,
 	'src/render/mod.rs': emitRenderMod,

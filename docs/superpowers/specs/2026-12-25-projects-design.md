@@ -151,7 +151,7 @@ If its first batch puts a declaration into two scopes, that gives two symbols wi
 
 ## 6. Questions a caller can ask
 
-`project.$query()` goes over every contribution, its root included, in the order the code came in and then of the tree. Copies are in it. Constructions that weren't added, registered names without a place, and the trees of a print are not. `project.$query(K)` takes only one kind. `node.$query()` searches below a live node of the project, with the same conditions. For a copy, or to include the node itself, there is `p.inSubtree(node)`. They are the views and terminals of the [query API](2026-10-02-node-query-traversal-modification-api-design.md#the-project-as-a-source), and a hit is the node itself: there is no wrapper and no list type.
+`project.$query()` goes over every contribution, its root included, in the order the code came in and then of the tree. Copies are in it. Constructions that weren't added, registered names without a place, and the trees of a print are not. `project.$query(K)` takes only one kind. `node.$query()` searches below a live node of the project, with the same conditions. For a copy, or to include the node itself, there is `p.inSubtree(node)`. They are the views and terminals of the [queries spec](2026-12-25-queries-design.md#6-in-a-project), and a hit is the node itself: there is no wrapper and no list type.
 
 | question | condition |
 | --- | --- |
@@ -627,11 +627,11 @@ A `local` from `outputs` asks for an alias in this destination. If it can't be u
 
 ## 11. Edits, staged changes and saving
 
-A project's nodes have the five [node operations](2026-10-02-node-query-traversal-modification-api-design.md#edits-at-an-occurrence), which return nothing. An edit changes the program in memory at once, and files only when it is saved. A query's `forEach` groups its edits by itself, and `project.transaction(fn)` groups several queries and edits, across contributions ([the example](#editing-after-phase-1)).
+A project's nodes have the five [node operations](2026-12-25-queries-design.md#7-edits-at-a-hit), which return nothing. An edit changes the program in memory at once, and files only when it is saved. A query's `forEach` groups its edits by itself, and `project.transaction(fn)` groups several queries and edits, across contributions ([the example](#editing-after-phase-1)).
 
 - **Everybody reads the state before.** Inside the outermost of these, every query, every field and every nested loop sees the program as it was when it began, with earlier unsaved edits. Only a draft sees its own writes. A nested one joins the one around it. Afterwards nodes are read afresh.
 - **It is synchronous.** Async functions, generators and thenables are refused, and so are adding, discarding and saving inside one, and a second write while a draft is open. An error that leaves the callback ends all of it, also one from a nested step that was caught. What the callback does outside sittir isn't undone.
-- **Prepare.** The edits of all callbacks are composed by the [rules of the query API](2026-10-02-node-query-traversal-modification-api-design.md#batched-iteration) and applied to a private copy, once per root. No callback runs twice. A changed name keeps its symbol, a replaced one starts anew. A reference without a spelling can't be edited as text.
+- **Prepare.** The edits of all callbacks are composed by the [rules of the queries spec](2026-12-25-queries-design.md#how-the-edits-come-together) and applied to a private copy, once per root. No callback runs twice. A changed name keeps its symbol, a replaced one starts anew. A reference without a spelling can't be edited as text.
 - **Publish.** The affected roots, scopes, usages and promises are checked together, and then everything becomes visible at once: code, addresses, reasons. The caller's old nodes of the changed roots expire. If a check fails, or nothing was changed, everything stays valid as it was.
 
 **Before anything is written,** `staged`, `diff`, `files` and `save` build and check the same output as `print`. An output that is refused leaves the program as it is, ready for another try. An earlier preview never decides what a later call writes. A change to a root, a dependency, an option or `outputs` makes the project work an output out again.

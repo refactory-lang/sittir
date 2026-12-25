@@ -202,7 +202,7 @@ Where a grammar's enriched shape lives: `ENRICHED_SHAPE_FILE` under the package'
 
 ### `packages/codegen/src/grammar-shapes/emit-grammar-shape.ts::emitEnrichedShapeSource`
 
-The enriched shape's text for one grammar: the rules of the base the first layer edits (`compiler/types.ts::RawGrammar::firstLayerBase`), with the scalar annotations `IsPath` branches on, emitted `as const` with its type, written by `asciiJson` and formatted like the grammar shape (`formattedSource`). There is no `satisfies GrammarJson`, since `GrammarRule` carries no annotations. `enriched-shape-fresh.test.ts` fails when the committed file is stale.
+The enriched shape's text for one grammar: the rules of the base the first layer edits (`compiler/types.ts::RawGrammar::firstLayerBase`), with the scalar annotations `IsPath` branches on, emitted `as const` with its type, written by `asciiJson` and formatted like the grammar shape (`formatSource`). There is no `satisfies GrammarJson`, since `GrammarRule` carries no annotations. `enriched-shape-fresh.test.ts` fails when the committed file is stale.
 
 ### `packages/codegen/src/grammar-shapes/emit-grammar-shape.ts::ENRICHED_SHAPE_FILE`
 

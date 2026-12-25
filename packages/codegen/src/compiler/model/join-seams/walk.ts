@@ -46,7 +46,8 @@ export interface Seam {
 
 export interface Call {
 	cur: number;
-	readonly lex: Map<number, number>;
+	lex: Entries;
+	own?: Map<number, number>;
 	cont: number;
 }
 
@@ -397,14 +398,20 @@ export class SeamWalk {
 		if (byCaller === undefined) this.calls.set(callee, (byCaller = new Map()));
 		const call = byCaller.get(this.current);
 		if (call === undefined) {
-			byCaller.set(this.current, { cur, lex: new Map(lex), cont });
+			byCaller.set(this.current, { cur, lex, cont });
 			return;
 		}
 		if (witnesses.cost(call.cur) > witnesses.cost(cur)) {
 			call.cur = cur;
 			call.cont = cont;
 		}
-		for (const [source, witness] of lex) setMin(witnesses, call.lex, source, witness);
+		if (call.lex === lex) return;
+		for (const [source, witness] of lex) {
+			const known = call.lex.get(source);
+			if (known !== undefined && witnesses.cost(known) <= witnesses.cost(witness)) continue;
+			if (call.own === undefined) call.lex = call.own = new Map(call.lex);
+			call.own.set(source, witness);
+		}
 	}
 
 	private nonterminal(

@@ -6,6 +6,7 @@ import { createEngine } from '@sittir/common';
 import { emitFactorySourceText } from '../../src/emit/factory-source.ts';
 import { languageByName } from '../../src/languages.ts';
 import { releaseTrackedEngines } from '../helpers/track-engines.ts';
+import { withoutLayout } from './expect-printed.ts';
 
 vi.mock('@sittir/common', async (importOriginal) => (await import('../helpers/track-engines.ts')).trackingEngines(await importOriginal<typeof import('@sittir/common')>()));
 afterAll(releaseTrackedEngines);
@@ -54,7 +55,7 @@ describe('a printed list keeps the separator its source uses', () => {
 describe("a rebuild states a list's delimiter only where the source wrote one", () => {
 	it('a_rebuild_states_no_delimiter_for_a_list_without_a_trailing_separator', async () => {
 		const { source, rendered } = await rebuildAndRender('fn f(a: Vec<Edit>) { g(x, y); h(x, y,); }\n', 'rust');
-		expect(source).toContain('.build.typeArguments(rs.build.identifier("Edit"))');
+		expect(withoutLayout(source)).toContain(withoutLayout(".build.typeArguments(rs.build.identifier('Edit'))"));
 		expect(source).not.toContain('Delimiter.None');
 		expect(source).toContain('delimiter: Delimiter.Trailing');
 		expect(rendered).toContain('g(x, y)');

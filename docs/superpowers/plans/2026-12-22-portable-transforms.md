@@ -33,7 +33,7 @@ Use the existing query and node surfaces. Replace the earlier pass descriptors a
 
 | Proposed call | Contract |
 | --- | --- |
-| `query.forEach(fn)` | Walk the original selection and group mutations through the [five node operations](../specs/2026-10-02-node-query-traversal-modification-api-design.md#edits-at-an-occurrence). Ignore synchronous callback results. |
+| `query.forEach(fn)` | Walk the original selection and group mutations through the [five node operations](../specs/2026-12-25-queries-design.md#7-edits-at-a-hit). Ignore synchronous callback results. |
 | `project.transaction(fn)` | Group several queries and direct edits in one synchronous change to the staged program. Nested callbacks read the original state and join the same publication. |
 | `rename(target, name)`, `inline(declaration)`, `extract(input, name)` | Stage checked edits in the owning project. Return `void` on success. For rename select a current declaration or reference. Its [`$reference`](../specs/2026-12-25-projects-design.md#5-what-a-name-means) identifies the target and the node supplies the applicable roles. Extract takes an expression occurrence or `{ holder, slot, start, count }` over contiguous list items. |
 | `project.textEdits(outputs?)` | For existing inputs return checked edits by destination in ascending original UTF-8 byte order. Each edit has `offset`, `oldLength` and replacement `text`. Use `project.print` for complete new outputs. |

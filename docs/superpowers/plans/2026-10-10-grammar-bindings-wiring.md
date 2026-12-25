@@ -1,6 +1,6 @@
 # Grammar bindings wiring and the runtime bindings generator: implementation plan
 
-**Specs:** the bindings spec (`2026-09-13-bindings-and-vocabulary-design.md`, §2.1 and §9) and the binding generator spec (`2026-10-06-binding-generator-design.md`). **Probes:** `docs/superpowers/probes/2026-10-10-contextual-alias/` and `docs/superpowers/probes/2026-10-10-placed-claims/`. **Earlier stages:** `2026-10-06-binding-generator.md`.
+**Specs:** the bindings spec (`2026-09-13-bindings-and-vocabulary-design.md`, §2.1 and §9) and the [portable API spec](../specs/2026-12-25-portable-api-design.md). **Probes:** `docs/superpowers/probes/2026-10-10-contextual-alias/` and `docs/superpowers/probes/2026-10-10-placed-claims/`. **Earlier stages:** `2026-10-06-binding-generator.md`.
 
 Four stages, in order. Each is one PR into `feat/bindings`, stacked on the one before, except stage 4: its two PRs land where it places them. Every stage passes the standing gates:
 - `validate:native` rows equal to the baseline on all five grammars, compared with `validate history`;
@@ -34,7 +34,7 @@ Each stage starts with a census, sent to brainstorm before any code: the sites t
 
 ## Stage 2: the grammar bindings reach the parser
 
-Ruled: everything in the grammar bindings except kind renames reaches the parser (field renames, wraps, splits, merges and aliases, patches). Replaced for kind renames (the maintainer, 2026-11-20: "Kind renames reach the parser"): every derived kind rename reaches the parser too, so a kind has its converged name at every level; see [shared grammar rules](../specs/2026-12-25-grammar-rules-design.md#4-kind-renames-reach-the-parser). Claims resolve through field renames as they do through kind renames. A merge is one kind with one builder, and needs the kinds' templates to agree (the maintainer, 2026-11-30); see "A fold is one kind with one builder" in the portable generated builders spec.
+Ruled: everything in the grammar bindings except kind renames reaches the parser (field renames, wraps, splits, merges and aliases, patches). Replaced for kind renames (the maintainer, 2026-11-20: "Kind renames reach the parser"): every derived kind rename reaches the parser too, so a kind has its converged name at every level; see [shared grammar rules](../specs/2026-12-25-grammar-rules-design.md#4-kind-renames-reach-the-parser). Claims resolve through field renames as they do through kind renames. A merge is one kind with one builder, and needs the kinds' templates to agree (the maintainer, 2026-11-30); see the [portable API spec, section 8](../specs/2026-12-25-portable-api-design.md#8-several-grammar-kinds-under-one-name).
 
 A derived kind rename whose target is an existing kind or display name is a merge, not a rename: typescript's `private_property_identifier` → `property_identifier` targets the display kind an alias already names, and applying it would fold privateness (a flag fact) into the plain kind. Whatever applies kind renames refuses or reports such an entry under the merge rules and the shape guard (`sameShapeAs`), and never applies it as a plain rename.
 
