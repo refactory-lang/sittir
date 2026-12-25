@@ -1121,10 +1121,10 @@ describe("the generated portable build, on a slot's tails", () => {
 
 type KindsTable = { readonly build: { readonly paths: Readonly<Record<string, { readonly arms: readonly { readonly kind: number; readonly when: readonly object[] }[] }>> } };
 
-const KINDS_PICK_GRAMMARS = ['python', 'typescript'] as const;
+const KINDS_PICK_GRAMMARS = ['python', 'rust'] as const;
 
 const KINDS_PICKS: Readonly<Record<(typeof KINDS_PICK_GRAMMARS)[number], { readonly path: string; readonly sources: readonly string[]; readonly excluded?: (element: unknown) => PortableStructure }>> = {
-	typescript: { path: 'expression.parenthesized', sources: ['(a, b);\n', '(a);\n'] },
+	rust: { path: 'clause.case.match', sources: ['match x {\n    a => {}\n    b => c,\n    _ => d\n}\n'] },
 	python: {
 		path: 'pattern.expression.collection.tuple',
 		sources: ['(a, b) = c\n', 'match p:\n    case (1, b):\n        pass\n'],
@@ -1141,13 +1141,11 @@ describe.each(KINDS_PICK_GRAMMARS)('the generated portable build of %s, on two a
 		const generated = scopeBuilders(engine, portableBuild);
 		const outcome = (run: () => unknown): string => textOrRefused((node) => engine.render(node), run);
 		const { path, sources, excluded } = KINDS_PICKS[grammar];
-		const tested = table.paths[path]!.arms.filter((arm) => arm.when.some((test) => 'kinds' in test)).map((arm) => arm.kind);
+		expect(table.paths[path]!.arms.filter((arm) => arm.when.some((test) => 'kinds' in test)).length).toBeGreaterThan(1);
 		const reads = sources.map((source) => (runtime.read(engine.parse(source)) as { readonly statements: readonly PortableStructure[] }).statements[0]!);
 		const build = (read: PortableStructure) => (functionAt(generated, read.$path) as PathFunction)(read);
 		for (const read of reads) expect(outcome(() => build(read))).toBe(outcome(() => runtime.build(read)));
-		for (const read of reads) expect(outcome(() => build(read))).not.toBe('refused');
-		const kinds = reads.filter((read) => read.$path === path).map((read) => (build(read) as { readonly $type: number }).$type);
-		if (kinds.length > 0) expect(new Set(kinds)).toEqual(new Set(tested));
+		expect(reads.map((read) => outcome(() => build(read)).trimEnd())).toEqual(sources.map((source) => source.trimEnd()));
 		if (excluded !== undefined) {
 			const admitted = excluded('a');
 			expect(outcome(() => build(admitted))).toBe(outcome(() => runtime.build(admitted)));

@@ -43,7 +43,7 @@ describe.each(engines)('a node given where its wrapper goes ($nodeStorage storag
 	it('makes a statement of an expression, of a text, and of a number or boolean', () => {
 		const call = build.callExpression.call({ callee: 'f', arguments: [] });
 		const statement = build.expressionStatement(call);
-		const condition = build.parenthesizedExpression.typed({ expression: 'c' });
+		const condition = build.parenthesizedExpression({ expression: 'c' });
 		const branch = build.ifStatement({ condition, consequence: call });
 		expect(String(branch)).toBe('if (c) f();');
 		expect(structure(branch)).toEqual(structure(build.ifStatement({ condition, consequence: statement })));

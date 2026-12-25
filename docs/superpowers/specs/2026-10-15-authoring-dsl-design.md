@@ -449,7 +449,7 @@ The "parser" column says whether tree-sitter sees the edit, or only the model do
 - appends a rule `to` with the kind's body;
 - rewrites every reference to the kind, in every rule and in `word`, `extras`, `externals`, `inline`, `supertypes`, `conflicts`, `precedences` and `reserved`;
 - leaves the old name as an unreachable blank rule, as a dead enrich mint is left;
-- carries down to the kind's variants: each takes the new name followed by its own label, at every level, unless the layer renames that variant itself (the user, 2026-12-15: "Cascade; a claim wins"). So `export_statement`'s rename reaches `export_statement_default_from_clause_from` through each level between them;
+- carries down to the kind's variants: each takes the new name followed by its own label, at every level, unless the layer renames that variant itself (the user, 2026-12-15: "Cascade; a claim wins"). So `export_statement`'s rename reaches `export_statement_default_from_named` through each level between them;
 - records the rename effect. The effect rewrites every kind name an inherited record holds, as a key or as a name, except in `stages`, which stays as recorded (§1.7). It also gives `renamedFrom`.
 
 It is refused with `rename-invalid` when:

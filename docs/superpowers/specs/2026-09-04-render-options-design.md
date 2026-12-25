@@ -1,6 +1,6 @@
 # Render options — user defaults for real and virtual choices
 
-**Status**: Approved design.
+**Status**: Approved design. Its `styleFrom(language, ...paths)`, `rust.styleFrom` and `styleFromSource` were retired on 2026-10-08 for `engine.styleFrom(...sources)` (`2026-10-02-layout-table-design.md`, Detection), which isn't built.
 **Scope**: the three grammar packages, codegen, the native reader and renderer, the engine API.
 
 ## Problem

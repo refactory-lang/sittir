@@ -9,6 +9,7 @@ import { createEngine } from '@sittir/common';
 import rust from '../src/index.ts';
 
 const rs = await createEngine(rust);
+const rsStrict = await createEngine(rust, { api: 'strict' });
 const x = rs.build.identifier('x');
 const y = rs.build.identifier('y');
 
@@ -24,6 +25,13 @@ describe('an argument of the builder\'s own kind', () => {
 
 	it('is one element of a spread kind', () => {
 		expect(rs.build.tokenTree.paren(rs.build.tokenTree.paren(x)).$render()).toBe('((x))');
+	});
+
+	it('is one element of the child whose elements the builder takes', () => {
+		const strictInner = rsStrict.build.tupleExpression(rsStrict.build.identifier('x'), rsStrict.build.identifier('y'));
+		expect(strictInner.$render()).toBe('(x, y)');
+		expect(rs.build.tupleExpression(rs.build.tupleExpression(x, y)).$render()).toBe('((x, y),)');
+		expect(rsStrict.build.tupleExpression(strictInner).$render()).toBe('((x, y),)');
 	});
 
 	it('is still the elements of a list that cannot hold itself', () => {

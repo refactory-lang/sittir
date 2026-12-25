@@ -1,6 +1,6 @@
 # R12 PR-6 — RuleWalker\<R\>: one traversal engine, inventory-driven
 
-**Status:** designed (2026-07-01), pending implementation.
+**Status:** built (July 2026): `RuleWalker` in `packages/codegen/src/dsl/rule-walker.ts`, reached through the phase context.
 **Parent:** [R12 unified phase context](2026-06-29-r12-unified-phase-context.md) — PR-6, the
 last R12 item. The parent spec required RuleWalker be "designed from per-phase inventory,
 not upfront"; this doc records that inventory and the design derived from it.

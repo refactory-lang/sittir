@@ -274,8 +274,8 @@
 (import_statement) @statement.import
 (import_statement type_keyword: "type" @typeOnly)
 (import_statement import_attribute: (_) @attributes)
-(import_statement module_specifier: (import_statement_clause_from source: (_) @module))
-(import_statement module_specifier: (import_statement_clause_from (import_clause) @importClause))
+(import_statement module_specifier: (import_statement_clause source: (_) @module))
+(import_statement module_specifier: (import_statement_clause (import_clause) @importClause))
 (import_statement module_specifier: (string) @module)
 (export_statement) @statement.export
 (export_statement_default_declaration (export_statement_default_declaration_default)) @statement.export.default
@@ -603,7 +603,7 @@
 (decorator expression: (decorator_call_expression function: (_) @path))
 (decorator expression: (decorator_call_expression type_arguments: (_) @typeArguments))
 (decorator expression: (decorator_call_expression arguments: (arguments (_) @arguments)))
-(decorator expression: (decorator_parenthesized_expression expression: (_) @expression))
+(decorator expression: (parenthesized_expression expression: (_) @expression))
 (abstract_class_declaration decorator: (_) @attributes)
 (class decorator: (_) @attributes)
 (class_declaration decorator: (_) @attributes)

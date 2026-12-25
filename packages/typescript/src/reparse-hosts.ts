@@ -17,7 +17,6 @@ export const REPARSE_HOSTS = {
 		index_signature: 'type _T = { $r }',
 		interface_body: 'interface _I $r',
 		decorator_call_expression: '@$r\nclass _W {}',
-		decorator_parenthesized_expression: '@$r\nclass _W {}',
 		rest_pattern: 'const [$r] = [];',
 		lhs_expression: '($r = null);'
 	},
