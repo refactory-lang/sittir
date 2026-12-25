@@ -6,6 +6,7 @@ import { createInterface } from 'node:readline';
 import { REPO_ROOT, assertGrammar, nativeBindingDir, nativeCrateDir, stableGrammars } from '@sittir/codegen/grammars';
 import { nativeBinaryName, type GrammarName } from '@sittir/model/grammars';
 import { load, type CodegenSurface } from '../codegen-surface.ts';
+import { readRust } from '../rust-source.ts';
 import { linkerMapOf } from '@sittir/model/native-binary-freshness';
 
 export interface EncodeStackOptions {
@@ -1349,26 +1350,34 @@ export function encodeStack(dis: Disassembly, heights: ReadonlySet<string>): Enc
 	return { level, above, trivia: trip, oneTime: above.bytes + trip.bytes, unresolved, reached: outside, selected, refuted };
 }
 
-export function heightKinds(nodeRs: string): Set<string> {
-	const kinds = new Set<string>();
-	let struct: string | undefined;
-	for (const line of nodeRs.split('\n')) {
-		const open = /^pub struct (\w+) \{/.exec(line);
-		if (open) struct = open[1];
-		else if (struct && line.trim() === '#[height]') kinds.add(struct);
-		else if (line.startsWith('}')) struct = undefined;
-	}
-	return kinds;
+export async function heightKinds(nodeRs: string): Promise<Set<string>> {
+	const kinds = await readRust(nodeRs, (statements, ids) =>
+		statements.flatMap((statement) => {
+			if (typeof statement !== 'object' || statement.$type !== ids.StructItemNamed) return [];
+			const stamped = [...statement.body()].some(
+				(member) => typeof member === 'object' && member.$type === ids.AttributedFieldDeclaration && [...member.attributeItems()].some((attribute) => String(attribute.path()) === 'height')
+			);
+			return stamped ? [String(statement.name())] : [];
+		})
+	);
+	if (kinds.length === 0) throw new Error('encode-stack: node.rs has no struct with a height');
+	return new Set(kinds);
 }
 
-function constant(codecRs: string, name: string): number {
-	const m = new RegExp(String.raw`^pub const ${name}: \w+ = ([\d_ *]+);$`, 'm').exec(codecRs);
-	if (!m) throw new Error(`codec.rs declares no ${name}`);
-	return m[1]!.split('*').reduce((product, factor) => product * Number(factor.trim().replaceAll('_', '')), 1);
-}
-
-export function codecBounds(codecRs: string): CodecBounds {
-	return { limit: constant(codecRs, 'RECURSION_LIMIT'), budget: constant(codecRs, 'ENCODE_STACK_BUDGET') };
+export async function codecBounds(codecRs: string): Promise<CodecBounds> {
+	const values = await readRust(codecRs, (statements, ids) =>
+		new Map(
+			statements.flatMap((statement) =>
+				typeof statement === 'object' && statement.$type === ids.ConstItem ? [[String(statement.name()), String(statement.value())] as const] : []
+			)
+		)
+	);
+	const constant = (name: string): number => {
+		const value = values.get(name);
+		if (value === undefined) throw new Error(`codec.rs declares no ${name}`);
+		return value.split('*').reduce((product, factor) => product * Number(factor.trim().replaceAll('_', '')), 1);
+	};
+	return { limit: constant('RECURSION_LIMIT'), budget: constant('ENCODE_STACK_BUDGET') };
 }
 
 export function largestLimit(stack: EncodeStack, budget: number): number {
@@ -1445,7 +1454,7 @@ const unread = (stack: EncodeStack): readonly UnresolvedCall[] => [
 ];
 
 export async function run(opts: EncodeStackOptions = {}): Promise<number> {
-	const bounds = codecBounds(readFileSync(CODEC, 'utf8'));
+	const bounds = await codecBounds(readFileSync(CODEC, 'utf8'));
 	const grammars = opts.grammars?.length ? opts.grammars.map(assertGrammar) : stableGrammars();
 	const native = await load('nativeBinaryFreshness');
 	const addons = opts.addons?.length ? opts.addons : grammars.flatMap((grammar) => builtAddons(native, grammar));
@@ -1459,7 +1468,7 @@ export async function run(opts: EncodeStackOptions = {}): Promise<number> {
 	const reports: AddonStack[] = [];
 	for (const addon of addons) {
 		const grammar = grammarOfAddon(addon);
-		const heights = heightKinds(readFileSync(join(nativeCrateDir(grammar), 'src/render/node.rs'), 'utf8'));
+		const heights = await heightKinds(readFileSync(join(nativeCrateDir(grammar), 'src/render/node.rs'), 'utf8'));
 		const stack = encodeStack(await disassembleAddon(objdump, addon, linkerMapOf(addon)), heights);
 		const largest = largestLimit(stack, bounds.budget);
 		reports.push({ grammar, addon, stack, largestLimit: largest, fits: bounds.limit <= largest });

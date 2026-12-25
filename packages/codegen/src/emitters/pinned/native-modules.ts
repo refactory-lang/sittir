@@ -1,7 +1,9 @@
+import type { RenderHashEmitInput } from '../inputs/render-module.ts';
+import { rustKit } from './rust-code.ts';
 import { generatedNotice } from '../../util/generated-source.ts';
 import type { RenderModEmitInput } from '../inputs/native-modules.ts';
 import { pinnedGapsOf } from './code.ts';
-import type { PinnedRustBuilders } from './engine.ts';
+import type { PinnedRustBuilders, PinnedRustKinds } from './engine.ts';
 import type { EmitBuilt } from './index.ts';
 
 export function emitRenderMod(builders: PinnedRustBuilders, input: RenderModEmitInput, pin: string): EmitBuilt {
@@ -20,5 +22,22 @@ export function emitRenderMod(builders: PinnedRustBuilders, input: RenderModEmit
 			t.useDeclaration({ visibilityModifier: 'pub', argument: t.useWildcard({ path: 'kind_ids' }) })
 		]
 	});
+	return { root, diagnostics: [] };
+}
+
+export function emitHashRs(builders: PinnedRustBuilders, input: RenderHashEmitInput, pin: string, kinds: PinnedRustKinds): EmitBuilt {
+	const t = pinnedGapsOf(builders, pin);
+	const [head, ...rest] = [
+		...generatedNotice(input.grammar),
+		'',
+		"The SHA-256 digest of this render module's generated sources at codegen",
+		`time. The grammar-owned \`sittir-${input.grammar}\` native module exports it as`,
+		'`SittirEngine.renderModuleHash`; the backend shim',
+		`(packages/${input.grammar}/src/backend.ts) compares it against the TS-side copy to`,
+		'detect a native binary built from older generated code.'
+	].map((line) => t.lineComment(line === '' ? '' : ` ${line}`));
+	const { str } = rustKit(t);
+	const constant = t.constItem({ visibilityModifier: 'pub', name: 'RENDER_MODULE_HASH', type: t.referenceType({ type: kinds.StrKeyword }), value: str(input.hash) });
+	const root = t.sourceFile({ statements: [constant.$trivia.leading(head!, ...rest.flatMap((line) => ['\n', line]), '\n\n')] });
 	return { root, diagnostics: [] };
 }
