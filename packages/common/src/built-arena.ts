@@ -290,12 +290,17 @@ class Chunks<A extends WritableWords | Uint8Array> {
 		this.#marks.set(chunk, to);
 	}
 
-	#claim(chunk: number, size: number): { readonly chunk: number; readonly word: number; readonly data: A } {
+	take(chunk: number, size: number): number {
 		const word = this.#marks.at(chunk);
-		const data = this.chunks[chunk]!;
-		if (word + size > data.length) throw new Error(`a built arena's chunk ${chunk} came back with ${data.length - word} units of room, short of ${size}`);
+		const { length } = this.chunks[chunk]!;
+		if (word + size > length) throw new Error(`a built arena's chunk ${chunk} came back with ${length - word} units of room, short of ${size}`);
 		this.#marks.set(chunk, word + size);
-		return { chunk, word, data };
+		return word;
+	}
+
+	#claim(chunk: number, size: number): { readonly chunk: number; readonly word: number; readonly data: A } {
+		const word = this.take(chunk, size);
+		return { chunk, word, data: this.chunks[chunk]! };
 	}
 
 	#push(length: number, own: boolean): number {
@@ -1300,6 +1305,10 @@ export class Arena {
 	/** Takes one more hold of the pool entry at `at`, a builder's or a parsed source's: in its slot, or past a full slot in native code's overflow (`bump`). */
 	holdText(at: number): void {
 		const { holds, slot } = this.#entryCount(at);
+		this.#holdSlot(at, holds, slot);
+	}
+
+	#holdSlot(at: number, holds: Uint16Array, slot: number): void {
 		const held = holds[slot]!;
 		if ((held & SLOT_SATURATED) === SLOT_SATURATED) this.#bump(at);
 		else holds[slot] = held + 1;
@@ -1645,11 +1654,26 @@ export class Arena {
 		const { lengthBits, whole } = this.format.textRef;
 		const most = 2 ** (32 - lengthBits) - 1;
 		if (checkedKindId(kind) > most) throw new RangeError(`a TextRef's head holds a kind up to ${most}, not ${kind}`);
-		const target = this.#refs.alloc(2);
-		const entry = this.entry(text);
-		target.data[target.word] = (kind * 2 ** lengthBits + whole) >>> 0;
-		target.data[target.word + 1] = entry;
-		return this.#placedTextRef(target, entry);
+		const chunk = this.#refs.room(2);
+		const word = this.#refs.take(chunk, 2);
+		const entry = this.#heldEntry(text);
+		const data = this.#refs.chunks[chunk]!;
+		data[word] = (kind * 2 ** lengthBits + whole) >>> 0;
+		data[word + 1] = entry;
+		return this.#placedTextRef(chunk, word);
+	}
+
+	/** The pool entry of `text` (`entry`), held once more: one already live takes the hold in its slot, or past a full slot in native code's overflow (`bump`). */
+	#heldEntry(text: string): number {
+		const known = this.#pool.get(text);
+		if (known !== undefined && this.#liveEntry(known)) {
+			const holds = this.#holds[chunkOf(known, this.format)]!;
+			this.#holdSlot(known, holds, wordOf(known, this.format) >>> 3);
+			return known;
+		}
+		const made = this.entry(text);
+		this.holdText(made);
+		return made;
 	}
 
 	/** A new TextRef over what the TextRef at `textRef` names, of `kind`, or of its own kind with none: its words copied and its head's kind replaced, holding its entry once, for the one cell that is to name it. */
@@ -1663,17 +1687,17 @@ export class Arena {
 		const { refs } = this.#textRefChunk(chunkOf(textRef, this.format), textRef);
 		for (let n = 1; n < length; n++) target.data[target.word + n] = refs[word + n]!;
 		target.data[target.word] = kind === undefined ? refs[word]! : (kind * 2 ** lengthBits + (refs[word]! & (2 ** lengthBits - 1))) >>> 0;
-		return this.#placedTextRef(target, refs[word + 1]!);
+		this.holdText(refs[word + 1]!);
+		return this.#placedTextRef(target.chunk, target.word);
 	}
 
-	/** The TextRef just written at `target`, which names the pool entry `entry`: the entry held once, then the TextRef live in its chunk. */
-	#placedTextRef(target: { readonly chunk: number; readonly word: number }, entry: number): number {
-		this.holdText(entry);
-		const cells = this.#cells[target.chunk]!;
-		const starts = TEXT_REF_BITS_WORD + (target.word >>> 5);
-		cells[starts] = cells[starts]! | (1 << (target.word & 31));
+	/** The TextRef just written at `word` of the chunk `chunk`, its entry already held: live in its chunk from here on. */
+	#placedTextRef(chunk: number, word: number): number {
+		const cells = this.#cells[chunk]!;
+		const starts = TEXT_REF_BITS_WORD + (word >>> 5);
+		cells[starts] = cells[starts]! | (1 << (word & 31));
 		cells[LIVE_WORD] = cells[LIVE_WORD]! + 1;
-		return addressOf(target.chunk, target.word, this.format);
+		return addressOf(chunk, word, this.format);
 	}
 
 	refuseOtherLanguage(literal: LeafLiteral): void {
