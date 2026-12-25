@@ -1843,10 +1843,6 @@ Whether the alias produces a named node (`true`) or an anonymous one (`false`).
 
 The alias target name the content is re-labelled as.
 
-### `packages/model/src/rule.ts::AliasRule::relaxation`
-
-Optional marker set on aliases that the word-relaxation pass admits. Absent on every other alias.
-
 ### `packages/model/src/rule.ts::BlankRule::type`
 
 The `'BLANK'` tag, the only arm of the evaluate-phase blank rule, which matches the empty alternative.
@@ -2741,7 +2737,7 @@ The presets the arm takes.
 
 ### `packages/model/src/portable-table.ts::PortableBuildArm::modifiers`
 
-The flag query the arm reads.
+The modifiers the arm builds, each with the step that sets it. A modifier every node of the arm's kind has is listed with no preset, so the read states it and the build takes it: rust's `pub static X: i32 = 1;` is a static item, which is always `static`. An arm that builds from a text or a number lists none of these, and neither does one that a pick test already tells by that modifier.
 
 ### `packages/model/src/portable-table.ts::PortableBuildArm::template`
 
@@ -2762,6 +2758,14 @@ The modifiers an arm can write: those it sets by a preset or a step, those its t
 ### `packages/model/src/portable-table.ts::nullaryBuilt`
 
 Whether an arm takes nothing: it fills no slot, and its builder is one that takes no argument.
+
+### `packages/model/src/portable-table.ts::HoledSeat`
+
+A list argument that takes holes: its holder's kind id and the key the holder's builder takes it by.
+
+### `packages/model/src/portable-table.ts::holeTakerOf`
+
+Whether a slot route seats a list that takes holes, given the grammar's holed seats. The exact sets ask it for a slot's type and the build emitter for its slot function, so both admit `null` at the same slots.
 
 ### `packages/model/src/portable-table.ts::tableSeats`
 

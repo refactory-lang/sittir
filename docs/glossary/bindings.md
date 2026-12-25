@@ -1952,6 +1952,14 @@ Where a vocabulary is read from.
 
 The synonyms the vocabulary source declares.
 
+### `packages/codegen/src/bindings/vocabulary.ts::VocabularySlot::admitsNull`
+
+`true` where the slot's declared type admits `null`: an arm of it is `null` or `unknown`, by itself or behind a feature (`gate.In<G, F, null>`). A list slot that admits it can hold a hole.
+
+### `packages/codegen/src/bindings/vocabulary.ts::GATED`
+
+The type that gates an arm by a feature (`utils.ts::In`), as the vocabulary's files write it.
+
 ### `packages/codegen/src/bindings/vocabulary.ts::VocabularySlot::excluded`
 
 `true` on a vocabulary member excluded from the vocabulary's own reads.
@@ -2378,7 +2386,7 @@ What codegen hands the pinned child to emit a grammar's portable build module: t
 
 ### `packages/codegen/src/emitters/inputs/portable-build.ts::PortableEmitSlot`
 
-One slot of one path as its generated slot function types the value: the paths it takes, the token texts it takes, the unclaimed kinds it holds, whether it takes bare text, the bare scalars it takes (the scalar inputs of its paths: the types of a number, and `true` or `false` where a path's literal arms read that value), and whether it is optional.
+One slot of one path as its generated slot function types the value: the paths it takes, the token texts it takes, the unclaimed kinds it holds, whether it takes bare text, the bare scalars it takes (the scalar inputs of its paths: the types of a number, and `true` or `false` where a path's literal arms read that value), whether it is optional, whether a list in it takes `null` for a hole (`ExactSet::holes`), and, for each path it takes only some arms of, the names of those arms (`GrammarMapOutput::slotArms`).
 
 ### `packages/codegen/src/emitters/inputs/portable-build.ts::PortableOwnTextClaim`
 

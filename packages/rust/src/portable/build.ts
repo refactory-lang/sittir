@@ -406,7 +406,7 @@ type _I1 =
 	| RustMap['nodes']['expression.yield']
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
-	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$260$Slots>
+	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_identifier'>, identifier_qualified$260$Slots>
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -498,8 +498,11 @@ type _I2 =
 	| Text<RustMap, 'identifier'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
-	| ArmInput<PathInput<RustMap, 'identifier.qualified'>, identifier_qualified$260$Slots>
-	| ArmInput<TailInput<RustMap, 'identifier.qualified', 'qualified'>, identifier_qualified$260$Slots>;
+	| ArmInput<PathInput<RustMap, 'identifier.qualified', never, 'scoped_identifier'>, identifier_qualified$260$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'identifier.qualified', 'qualified', 'scoped_identifier'>,
+			identifier_qualified$260$Slots
+	  >;
 type _I3 =
 	| BuildInput<RustMap, 'macro.group.brace'>
 	| TailInput<RustMap, 'macro.group.brace', 'brace'>
@@ -514,10 +517,16 @@ type _I4 =
 	| Text<RustMap, 'identifier'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
-	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$262$Slots>
-	| ArmInput<TailInput<RustMap, 'identifier.qualified', 'qualified'>, identifier_qualified$262$Slots>
-	| ArmInput<BuildInput<RustMap, 'type.expression.function'>, type_expression_function$Slots>
-	| ArmInput<TailInput<RustMap, 'type.expression.function', 'function'>, type_expression_function$Slots>
+	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_type_identifier'>, identifier_qualified$262$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'identifier.qualified', 'qualified', 'scoped_type_identifier'>,
+			identifier_qualified$262$Slots
+	  >
+	| ArmInput<BuildInput<RustMap, 'type.expression.function', 'function_type_trait'>, type_expression_function$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'type.expression.function', 'function', 'function_type_trait'>,
+			type_expression_function$Slots
+	  >
 	| RustMap['nodes']['type.expression.function']
 	| ArmInput<BuildInput<RustMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
@@ -571,8 +580,11 @@ type _I6 =
 	| Text<RustMap, 'type.primitive.string'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
-	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$262$Slots>
-	| ArmInput<TailInput<RustMap, 'identifier.qualified', 'qualified'>, identifier_qualified$262$Slots>
+	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_type_identifier'>, identifier_qualified$262$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'identifier.qualified', 'qualified', 'scoped_type_identifier'>,
+			identifier_qualified$262$Slots
+	  >
 	| ArmInput<BuildInput<RustMap, 'type.abstract'>, type_abstract$Slots>
 	| ArmInput<TailInput<RustMap, 'type.abstract', 'abstract'>, type_abstract$Slots>
 	| RustMap['nodes']['type.abstract']
@@ -594,15 +606,21 @@ type _I6 =
 	| ArmInput<BuildInput<RustMap, 'type.expression.collection.tuple'>, type_expression_collection_tuple$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.collection.tuple', 'tuple'>, type_expression_collection_tuple$Slots>
 	| RustMap['nodes']['type.expression.collection.tuple']
-	| ArmInput<BuildInput<RustMap, 'type.expression.function'>, type_expression_function$Slots>
-	| ArmInput<TailInput<RustMap, 'type.expression.function', 'function'>, type_expression_function$Slots>
+	| ArmInput<BuildInput<RustMap, 'type.expression.function', 'function_type_trait'>, type_expression_function$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'type.expression.function', 'function', 'function_type_trait'>,
+			type_expression_function$Slots
+	  >
 	| RustMap['nodes']['type.expression.function']
 	| ArmInput<BuildInput<RustMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
 	| RustMap['nodes']['type.expression.instantiation']
-	| ArmInput<BuildInput<RustMap, 'type.expression.parenthesized'>, type_expression_parenthesized$362$Slots>
 	| ArmInput<
-			TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized'>,
+			BuildInput<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>,
+			type_expression_parenthesized$362$Slots
+	  >
+	| ArmInput<
+			TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized', 'parenthesized_type'>,
 			type_expression_parenthesized$362$Slots
 	  >
 	| RustMap['nodes']['type.expression.parenthesized']
@@ -888,7 +906,7 @@ type _I8 =
 	| RustMap['nodes']['expression.yield']
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
-	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$260$Slots>
+	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_identifier'>, identifier_qualified$260$Slots>
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -988,8 +1006,11 @@ type _I9 =
 	| true
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
-	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$260$Slots>
-	| ArmInput<TailInput<RustMap, 'identifier.qualified', 'qualified'>, identifier_qualified$260$Slots>
+	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_identifier'>, identifier_qualified$260$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'identifier.qualified', 'qualified', 'scoped_identifier'>,
+			identifier_qualified$260$Slots
+	  >
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -1198,8 +1219,11 @@ type _I11 =
 	| RustMap['nodes']['declaration.import.specifier']
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
-	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$260$Slots>
-	| ArmInput<TailInput<RustMap, 'identifier.qualified', 'qualified'>, identifier_qualified$260$Slots>;
+	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_identifier'>, identifier_qualified$260$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'identifier.qualified', 'qualified', 'scoped_identifier'>,
+			identifier_qualified$260$Slots
+	  >;
 type _I12 =
 	| ArmInput<PathInput<RustMap, 'clause.import.list'>, clause_import_list$Slots>
 	| RustMap['nodes']['clause.import.list'];
@@ -1469,7 +1493,7 @@ type _I13 =
 	| RustMap['nodes']['expression.yield']
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
-	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$260$Slots>
+	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_identifier'>, identifier_qualified$260$Slots>
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -1591,8 +1615,11 @@ type _I15 =
 	| Text<RustMap, 'type.primitive.string'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
-	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$262$Slots>
-	| ArmInput<TailInput<RustMap, 'identifier.qualified', 'qualified'>, identifier_qualified$262$Slots>
+	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_type_identifier'>, identifier_qualified$262$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'identifier.qualified', 'qualified', 'scoped_type_identifier'>,
+			identifier_qualified$262$Slots
+	  >
 	| ArmInput<BuildInput<RustMap, 'type.abstract'>, type_abstract$Slots>
 	| ArmInput<TailInput<RustMap, 'type.abstract', 'abstract'>, type_abstract$Slots>
 	| RustMap['nodes']['type.abstract']
@@ -1623,9 +1650,12 @@ type _I15 =
 	| ArmInput<BuildInput<RustMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
 	| RustMap['nodes']['type.expression.instantiation']
-	| ArmInput<BuildInput<RustMap, 'type.expression.parenthesized'>, type_expression_parenthesized$362$Slots>
 	| ArmInput<
-			TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized'>,
+			BuildInput<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>,
+			type_expression_parenthesized$362$Slots
+	  >
+	| ArmInput<
+			TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized', 'parenthesized_type'>,
 			type_expression_parenthesized$362$Slots
 	  >
 	| RustMap['nodes']['type.expression.parenthesized']
@@ -1646,8 +1676,11 @@ type _I17 =
 	| Text<RustMap, 'identifier'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
-	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$262$Slots>
-	| ArmInput<TailInput<RustMap, 'identifier.qualified', 'qualified'>, identifier_qualified$262$Slots>
+	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_type_identifier'>, identifier_qualified$262$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'identifier.qualified', 'qualified', 'scoped_type_identifier'>,
+			identifier_qualified$262$Slots
+	  >
 	| ArmInput<BuildInput<RustMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
 	| RustMap['nodes']['type.expression.instantiation'];
@@ -2271,18 +2304,33 @@ type _I20 =
 	| Text<RustMap, 'type.primitive.integral.size'>
 	| Text<RustMap, 'type.primitive.never'>
 	| Text<RustMap, 'type.primitive.string'>
-	| ArmInput<BuildInput<RustMap, 'declaration.parameter'>, declaration_parameter$232$Slots>
-	| ArmInput<BuildInput<RustMap, 'declaration.parameter'>, declaration_parameter$430$Slots>
-	| ArmInput<TailInput<RustMap, 'declaration.parameter', 'parameter'>, declaration_parameter$232$Slots>
-	| ArmInput<TailInput<RustMap, 'declaration.parameter', 'parameter'>, declaration_parameter$430$Slots>
+	| ArmInput<
+			BuildInput<RustMap, 'declaration.parameter', 'attributed_parameter' | 'parameter'>,
+			declaration_parameter$232$Slots
+	  >
+	| ArmInput<
+			BuildInput<RustMap, 'declaration.parameter', 'attributed_parameter' | 'parameter'>,
+			declaration_parameter$430$Slots
+	  >
+	| ArmInput<
+			TailInput<RustMap, 'declaration.parameter', 'parameter', 'attributed_parameter' | 'parameter'>,
+			declaration_parameter$232$Slots
+	  >
+	| ArmInput<
+			TailInput<RustMap, 'declaration.parameter', 'parameter', 'attributed_parameter' | 'parameter'>,
+			declaration_parameter$430$Slots
+	  >
 	| RustMap['nodes']['declaration.parameter']
 	| ArmInput<BuildInput<RustMap, 'declaration.parameter.variadic'>, declaration_parameter_variadic$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.parameter.variadic', 'variadic'>, declaration_parameter_variadic$Slots>
 	| RustMap['nodes']['declaration.parameter.variadic']
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
-	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$262$Slots>
-	| ArmInput<TailInput<RustMap, 'identifier.qualified', 'qualified'>, identifier_qualified$262$Slots>
+	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_type_identifier'>, identifier_qualified$262$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'identifier.qualified', 'qualified', 'scoped_type_identifier'>,
+			identifier_qualified$262$Slots
+	  >
 	| ArmInput<BuildInput<RustMap, 'type.abstract'>, type_abstract$Slots>
 	| ArmInput<TailInput<RustMap, 'type.abstract', 'abstract'>, type_abstract$Slots>
 	| RustMap['nodes']['type.abstract']
@@ -2313,9 +2361,12 @@ type _I20 =
 	| ArmInput<BuildInput<RustMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
 	| RustMap['nodes']['type.expression.instantiation']
-	| ArmInput<BuildInput<RustMap, 'type.expression.parenthesized'>, type_expression_parenthesized$362$Slots>
 	| ArmInput<
-			TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized'>,
+			BuildInput<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>,
+			type_expression_parenthesized$362$Slots
+	  >
+	| ArmInput<
+			TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized', 'parenthesized_type'>,
 			type_expression_parenthesized$362$Slots
 	  >
 	| RustMap['nodes']['type.expression.parenthesized']
@@ -3087,7 +3138,7 @@ type _I22 =
 	| RustMap['nodes']['expression.yield']
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
-	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$260$Slots>
+	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_identifier'>, identifier_qualified$260$Slots>
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -3209,82 +3260,109 @@ type _I24 =
 	| ArmInput<PathInput<RustMap, 'macro.clause.case.match'>, macro_clause_case_match$Slots>
 	| RustMap['nodes']['macro.clause.case.match'];
 type _I25 =
-	| ArmInput<BuildInput<RustMap, 'declaration.member.field'>, declaration_member_field$202$Slots>
-	| ArmInput<TailInput<RustMap, 'declaration.member.field', 'field'>, declaration_member_field$202$Slots>
-	| RustMap['nodes']['declaration.member.field']
-	| ArmInput<BuildInput<RustMap, 'declaration.member.field.private'>, declaration_member_field_private$202$Slots>
+	| ArmInput<BuildInput<RustMap, 'declaration.member.field', 'field_declaration'>, declaration_member_field$202$Slots>
 	| ArmInput<
-			TailInput<RustMap, 'declaration.member.field.private', 'private'>,
+			TailInput<RustMap, 'declaration.member.field', 'field', 'field_declaration'>,
+			declaration_member_field$202$Slots
+	  >
+	| RustMap['nodes']['declaration.member.field']
+	| ArmInput<
+			BuildInput<RustMap, 'declaration.member.field.private', 'field_declaration'>,
+			declaration_member_field_private$202$Slots
+	  >
+	| ArmInput<
+			TailInput<RustMap, 'declaration.member.field.private', 'private', 'field_declaration'>,
 			declaration_member_field_private$202$Slots
 	  >
 	| RustMap['nodes']['declaration.member.field.private']
-	| ArmInput<BuildInput<RustMap, 'declaration.member.field.public'>, declaration_member_field_public$202$Slots>
-	| ArmInput<TailInput<RustMap, 'declaration.member.field.public', 'public'>, declaration_member_field_public$202$Slots>
+	| ArmInput<
+			BuildInput<RustMap, 'declaration.member.field.public', 'field_declaration'>,
+			declaration_member_field_public$202$Slots
+	  >
+	| ArmInput<
+			TailInput<RustMap, 'declaration.member.field.public', 'public', 'field_declaration'>,
+			declaration_member_field_public$202$Slots
+	  >
 	| RustMap['nodes']['declaration.member.field.public']
 	| ArmInput<
-			BuildInput<RustMap, 'declaration.member.field.public.internal'>,
+			BuildInput<RustMap, 'declaration.member.field.public.internal', 'field_declaration'>,
 			declaration_member_field_public_internal$202$Slots
 	  >
 	| ArmInput<
-			TailInput<RustMap, 'declaration.member.field.public.internal', 'internal'>,
+			TailInput<RustMap, 'declaration.member.field.public.internal', 'internal', 'field_declaration'>,
 			declaration_member_field_public_internal$202$Slots
 	  >
 	| RustMap['nodes']['declaration.member.field.public.internal']
 	| ArmInput<
-			BuildInput<RustMap, 'declaration.member.field.public.parent'>,
+			BuildInput<RustMap, 'declaration.member.field.public.parent', 'field_declaration'>,
 			declaration_member_field_public_parent$202$Slots
 	  >
 	| ArmInput<
-			TailInput<RustMap, 'declaration.member.field.public.parent', 'parent'>,
+			TailInput<RustMap, 'declaration.member.field.public.parent', 'parent', 'field_declaration'>,
 			declaration_member_field_public_parent$202$Slots
 	  >
 	| RustMap['nodes']['declaration.member.field.public.parent']
 	| ArmInput<
-			BuildInput<RustMap, 'declaration.member.field.public.restricted'>,
+			BuildInput<RustMap, 'declaration.member.field.public.restricted', 'field_declaration'>,
 			declaration_member_field_public_restricted$202$Slots
 	  >
 	| ArmInput<
-			TailInput<RustMap, 'declaration.member.field.public.restricted', 'restricted'>,
+			TailInput<RustMap, 'declaration.member.field.public.restricted', 'restricted', 'field_declaration'>,
 			declaration_member_field_public_restricted$202$Slots
 	  >
 	| RustMap['nodes']['declaration.member.field.public.restricted'];
 type _I26 =
-	| ArmInput<BuildInput<RustMap, 'declaration.member.field'>, declaration_member_field$432$Slots>
-	| ArmInput<TailInput<RustMap, 'declaration.member.field', 'field'>, declaration_member_field$432$Slots>
-	| RustMap['nodes']['declaration.member.field']
-	| ArmInput<BuildInput<RustMap, 'declaration.member.field.private'>, declaration_member_field_private$432$Slots>
 	| ArmInput<
-			TailInput<RustMap, 'declaration.member.field.private', 'private'>,
+			BuildInput<RustMap, 'declaration.member.field', 'attributed_ordered_field'>,
+			declaration_member_field$432$Slots
+	  >
+	| ArmInput<
+			TailInput<RustMap, 'declaration.member.field', 'field', 'attributed_ordered_field'>,
+			declaration_member_field$432$Slots
+	  >
+	| RustMap['nodes']['declaration.member.field']
+	| ArmInput<
+			BuildInput<RustMap, 'declaration.member.field.private', 'attributed_ordered_field'>,
+			declaration_member_field_private$432$Slots
+	  >
+	| ArmInput<
+			TailInput<RustMap, 'declaration.member.field.private', 'private', 'attributed_ordered_field'>,
 			declaration_member_field_private$432$Slots
 	  >
 	| RustMap['nodes']['declaration.member.field.private']
-	| ArmInput<BuildInput<RustMap, 'declaration.member.field.public'>, declaration_member_field_public$432$Slots>
-	| ArmInput<TailInput<RustMap, 'declaration.member.field.public', 'public'>, declaration_member_field_public$432$Slots>
+	| ArmInput<
+			BuildInput<RustMap, 'declaration.member.field.public', 'attributed_ordered_field'>,
+			declaration_member_field_public$432$Slots
+	  >
+	| ArmInput<
+			TailInput<RustMap, 'declaration.member.field.public', 'public', 'attributed_ordered_field'>,
+			declaration_member_field_public$432$Slots
+	  >
 	| RustMap['nodes']['declaration.member.field.public']
 	| ArmInput<
-			BuildInput<RustMap, 'declaration.member.field.public.internal'>,
+			BuildInput<RustMap, 'declaration.member.field.public.internal', 'attributed_ordered_field'>,
 			declaration_member_field_public_internal$432$Slots
 	  >
 	| ArmInput<
-			TailInput<RustMap, 'declaration.member.field.public.internal', 'internal'>,
+			TailInput<RustMap, 'declaration.member.field.public.internal', 'internal', 'attributed_ordered_field'>,
 			declaration_member_field_public_internal$432$Slots
 	  >
 	| RustMap['nodes']['declaration.member.field.public.internal']
 	| ArmInput<
-			BuildInput<RustMap, 'declaration.member.field.public.parent'>,
+			BuildInput<RustMap, 'declaration.member.field.public.parent', 'attributed_ordered_field'>,
 			declaration_member_field_public_parent$432$Slots
 	  >
 	| ArmInput<
-			TailInput<RustMap, 'declaration.member.field.public.parent', 'parent'>,
+			TailInput<RustMap, 'declaration.member.field.public.parent', 'parent', 'attributed_ordered_field'>,
 			declaration_member_field_public_parent$432$Slots
 	  >
 	| RustMap['nodes']['declaration.member.field.public.parent']
 	| ArmInput<
-			BuildInput<RustMap, 'declaration.member.field.public.restricted'>,
+			BuildInput<RustMap, 'declaration.member.field.public.restricted', 'attributed_ordered_field'>,
 			declaration_member_field_public_restricted$432$Slots
 	  >
 	| ArmInput<
-			TailInput<RustMap, 'declaration.member.field.public.restricted', 'restricted'>,
+			TailInput<RustMap, 'declaration.member.field.public.restricted', 'restricted', 'attributed_ordered_field'>,
 			declaration_member_field_public_restricted$432$Slots
 	  >
 	| RustMap['nodes']['declaration.member.field.public.restricted'];
@@ -3816,10 +3894,8 @@ type _I28 =
 	| '..'
 	| '_'
 	| 'false'
-	| 'self'
 	| 'true'
 	| Text<RustMap, 'identifier'>
-	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
 	| Text<RustMap, 'literal.number.float'>
 	| Text<RustMap, 'pattern.element.struct.base'>
@@ -3829,8 +3905,11 @@ type _I28 =
 	| true
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
-	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$260$Slots>
-	| ArmInput<TailInput<RustMap, 'identifier.qualified', 'qualified'>, identifier_qualified$260$Slots>
+	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_identifier'>, identifier_qualified$260$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'identifier.qualified', 'qualified', 'scoped_identifier'>,
+			identifier_qualified$260$Slots
+	  >
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -3973,8 +4052,11 @@ type _I29 =
 	| Text<RustMap, 'type.primitive.string'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
-	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$262$Slots>
-	| ArmInput<TailInput<RustMap, 'identifier.qualified', 'qualified'>, identifier_qualified$262$Slots>
+	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_type_identifier'>, identifier_qualified$262$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'identifier.qualified', 'qualified', 'scoped_type_identifier'>,
+			identifier_qualified$262$Slots
+	  >
 	| ArmInput<BuildInput<RustMap, 'type.abstract'>, type_abstract$Slots>
 	| ArmInput<TailInput<RustMap, 'type.abstract', 'abstract'>, type_abstract$Slots>
 	| RustMap['nodes']['type.abstract']
@@ -4005,9 +4087,12 @@ type _I29 =
 	| ArmInput<BuildInput<RustMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
 	| RustMap['nodes']['type.expression.instantiation']
-	| ArmInput<BuildInput<RustMap, 'type.expression.parenthesized'>, type_expression_parenthesized$362$Slots>
 	| ArmInput<
-			TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized'>,
+			BuildInput<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>,
+			type_expression_parenthesized$362$Slots
+	  >
+	| ArmInput<
+			TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized', 'parenthesized_type'>,
 			type_expression_parenthesized$362$Slots
 	  >
 	| RustMap['nodes']['type.expression.parenthesized']
@@ -4017,260 +4102,8 @@ type _I29 =
 	| ArmInput<BuildInput<RustMap, 'type.expression.reference.raw'>, type_expression_reference_raw$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.reference.raw', 'raw'>, type_expression_reference_raw$Slots>
 	| RustMap['nodes']['type.expression.reference.raw'];
-type _I30 =
-	| '..'
-	| '_'
-	| 'false'
-	| 'self'
-	| 'true'
-	| Text<RustMap, 'identifier'>
-	| Text<RustMap, 'identifier.receiver'>
-	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
-	| Text<RustMap, 'pattern.element.struct.base'>
-	| Text<RustMap, 'pattern.wildcard'>
-	| false
-	| number
-	| true
-	| BuildInput<RustMap, 'identifier'>
-	| RustMap['nodes']['identifier']
-	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$260$Slots>
-	| ArmInput<TailInput<RustMap, 'identifier.qualified', 'qualified'>, identifier_qualified$260$Slots>
-	| BuildInput<RustMap, 'literal.boolean.false'>
-	| TailInput<RustMap, 'literal.boolean.false', 'false'>
-	| RustMap['nodes']['literal.boolean.false']
-	| BuildInput<RustMap, 'literal.boolean.true'>
-	| TailInput<RustMap, 'literal.boolean.true', 'true'>
-	| RustMap['nodes']['literal.boolean.true']
-	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
-	| RustMap['nodes']['literal.character']
-	| BuildInput<RustMap, 'literal.number.float'>
-	| TailInput<RustMap, 'literal.number.float', 'float'>
-	| RustMap['nodes']['literal.number.float']
-	| BuildInput<RustMap, 'literal.number.integer'>
-	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
-	| BuildInput<RustMap, 'literal.number.integer.binary'>
-	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
-	| BuildInput<RustMap, 'literal.number.integer.hex'>
-	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
-	| BuildInput<RustMap, 'literal.number.integer.octal'>
-	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal']
-	| BuildInput<RustMap, 'literal.number.negative'>
-	| TailInput<RustMap, 'literal.number.negative', 'negative'>
-	| RustMap['nodes']['literal.number.negative']
-	| BuildInput<RustMap, 'literal.string'>
-	| TailInput<RustMap, 'literal.string', 'string'>
-	| RustMap['nodes']['literal.string']
-	| BuildInput<RustMap, 'literal.string.bytes'>
-	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
-	| RustMap['nodes']['literal.string.bytes']
-	| BuildInput<RustMap, 'literal.string.bytes.raw'>
-	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| RustMap['nodes']['literal.string.bytes.raw']
-	| BuildInput<RustMap, 'literal.string.c'>
-	| TailInput<RustMap, 'literal.string.c', 'c'>
-	| RustMap['nodes']['literal.string.c']
-	| BuildInput<RustMap, 'literal.string.c.raw'>
-	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
-	| RustMap['nodes']['literal.string.c.raw']
-	| BuildInput<RustMap, 'literal.string.raw'>
-	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
-	| RustMap['nodes']['literal.string.raw']
-	| ArmInput<BuildInput<RustMap, 'pattern.declaration.variable'>, pattern_declaration_variable$Slots>
-	| ArmInput<TailInput<RustMap, 'pattern.declaration.variable', 'variable'>, pattern_declaration_variable$Slots>
-	| RustMap['nodes']['pattern.declaration.variable']
-	| ArmInput<BuildInput<RustMap, 'pattern.expression.binary.logical.or'>, pattern_expression_binary_logical_or$Slots>
-	| ArmInput<
-			TailInput<RustMap, 'pattern.expression.binary.logical.or', 'or'>,
-			pattern_expression_binary_logical_or$Slots
-	  >
-	| RustMap['nodes']['pattern.expression.binary.logical.or']
-	| ArmInput<BuildInput<RustMap, 'pattern.expression.call.construct'>, pattern_expression_call_construct$Slots>
-	| ArmInput<
-			TailInput<RustMap, 'pattern.expression.call.construct', 'construct'>,
-			pattern_expression_call_construct$Slots
-	  >
-	| RustMap['nodes']['pattern.expression.call.construct']
-	| ArmInput<BuildInput<RustMap, 'pattern.expression.call.macro'>, pattern_expression_call_macro$Slots>
-	| ArmInput<TailInput<RustMap, 'pattern.expression.call.macro', 'macro'>, pattern_expression_call_macro$Slots>
-	| RustMap['nodes']['pattern.expression.call.macro']
-	| ArmInput<BuildInput<RustMap, 'pattern.expression.collection.list'>, pattern_expression_collection_list$Slots>
-	| ArmInput<TailInput<RustMap, 'pattern.expression.collection.list', 'list'>, pattern_expression_collection_list$Slots>
-	| RustMap['nodes']['pattern.expression.collection.list']
-	| ArmInput<BuildInput<RustMap, 'pattern.expression.collection.tuple'>, pattern_expression_collection_tuple$Slots>
-	| ArmInput<
-			TailInput<RustMap, 'pattern.expression.collection.tuple', 'tuple'>,
-			pattern_expression_collection_tuple$Slots
-	  >
-	| RustMap['nodes']['pattern.expression.collection.tuple']
-	| ArmInput<BuildInput<RustMap, 'pattern.expression.instantiation'>, pattern_expression_instantiation$Slots>
-	| ArmInput<
-			TailInput<RustMap, 'pattern.expression.instantiation', 'instantiation'>,
-			pattern_expression_instantiation$Slots
-	  >
-	| RustMap['nodes']['pattern.expression.instantiation']
-	| ArmInput<BuildInput<RustMap, 'pattern.expression.parenthesized'>, pattern_expression_parenthesized$Slots>
-	| ArmInput<
-			TailInput<RustMap, 'pattern.expression.parenthesized', 'parenthesized'>,
-			pattern_expression_parenthesized$Slots
-	  >
-	| RustMap['nodes']['pattern.expression.parenthesized']
-	| ArmInput<BuildInput<RustMap, 'pattern.expression.range.exclusive'>, pattern_expression_range_exclusive$Slots>
-	| ArmInput<
-			TailInput<RustMap, 'pattern.expression.range.exclusive', 'exclusive'>,
-			pattern_expression_range_exclusive$Slots
-	  >
-	| RustMap['nodes']['pattern.expression.range.exclusive']
-	| ArmInput<BuildInput<RustMap, 'pattern.expression.range.inclusive'>, pattern_expression_range_inclusive$Slots>
-	| ArmInput<
-			TailInput<RustMap, 'pattern.expression.range.inclusive', 'inclusive'>,
-			pattern_expression_range_inclusive$Slots
-	  >
-	| RustMap['nodes']['pattern.expression.range.inclusive']
-	| ArmInput<
-			BuildInput<RustMap, 'pattern.expression.range.inclusive.legacy'>,
-			pattern_expression_range_inclusive_legacy$Slots
-	  >
-	| ArmInput<
-			TailInput<RustMap, 'pattern.expression.range.inclusive.legacy', 'legacy'>,
-			pattern_expression_range_inclusive_legacy$Slots
-	  >
-	| RustMap['nodes']['pattern.expression.range.inclusive.legacy']
-	| ArmInput<BuildInput<RustMap, 'pattern.expression.reference'>, pattern_expression_reference$Slots>
-	| ArmInput<TailInput<RustMap, 'pattern.expression.reference', 'reference'>, pattern_expression_reference$Slots>
-	| RustMap['nodes']['pattern.expression.reference']
-	| ArmInput<BuildInput<RustMap, 'pattern.statement.block.const'>, pattern_statement_block_const$Slots>
-	| ArmInput<TailInput<RustMap, 'pattern.statement.block.const', 'const'>, pattern_statement_block_const$Slots>
-	| RustMap['nodes']['pattern.statement.block.const'];
-type _I31 = PathInput<RustMap, 'identifier.lifetime'> | RustMap['nodes']['identifier.lifetime'];
-type _I32 =
-	| '..'
-	| '_'
-	| 'false'
-	| 'true'
-	| Text<RustMap, 'identifier'>
-	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
-	| Text<RustMap, 'pattern.element.struct.base'>
-	| Text<RustMap, 'pattern.wildcard'>
-	| false
-	| number
-	| true
-	| BuildInput<RustMap, 'identifier'>
-	| RustMap['nodes']['identifier']
-	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$260$Slots>
-	| ArmInput<TailInput<RustMap, 'identifier.qualified', 'qualified'>, identifier_qualified$260$Slots>
-	| BuildInput<RustMap, 'literal.boolean.false'>
-	| TailInput<RustMap, 'literal.boolean.false', 'false'>
-	| RustMap['nodes']['literal.boolean.false']
-	| BuildInput<RustMap, 'literal.boolean.true'>
-	| TailInput<RustMap, 'literal.boolean.true', 'true'>
-	| RustMap['nodes']['literal.boolean.true']
-	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
-	| RustMap['nodes']['literal.character']
-	| BuildInput<RustMap, 'literal.number.float'>
-	| TailInput<RustMap, 'literal.number.float', 'float'>
-	| RustMap['nodes']['literal.number.float']
-	| BuildInput<RustMap, 'literal.number.integer'>
-	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
-	| BuildInput<RustMap, 'literal.number.integer.binary'>
-	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
-	| BuildInput<RustMap, 'literal.number.integer.hex'>
-	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
-	| BuildInput<RustMap, 'literal.number.integer.octal'>
-	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal']
-	| BuildInput<RustMap, 'literal.number.negative'>
-	| TailInput<RustMap, 'literal.number.negative', 'negative'>
-	| RustMap['nodes']['literal.number.negative']
-	| BuildInput<RustMap, 'literal.string'>
-	| TailInput<RustMap, 'literal.string', 'string'>
-	| RustMap['nodes']['literal.string']
-	| BuildInput<RustMap, 'literal.string.bytes'>
-	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
-	| RustMap['nodes']['literal.string.bytes']
-	| BuildInput<RustMap, 'literal.string.bytes.raw'>
-	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| RustMap['nodes']['literal.string.bytes.raw']
-	| BuildInput<RustMap, 'literal.string.c'>
-	| TailInput<RustMap, 'literal.string.c', 'c'>
-	| RustMap['nodes']['literal.string.c']
-	| BuildInput<RustMap, 'literal.string.c.raw'>
-	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
-	| RustMap['nodes']['literal.string.c.raw']
-	| BuildInput<RustMap, 'literal.string.raw'>
-	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
-	| RustMap['nodes']['literal.string.raw']
-	| ArmInput<BuildInput<RustMap, 'pattern.declaration.variable'>, pattern_declaration_variable$Slots>
-	| ArmInput<TailInput<RustMap, 'pattern.declaration.variable', 'variable'>, pattern_declaration_variable$Slots>
-	| RustMap['nodes']['pattern.declaration.variable']
-	| ArmInput<BuildInput<RustMap, 'pattern.expression.call.construct'>, pattern_expression_call_construct$Slots>
-	| ArmInput<
-			TailInput<RustMap, 'pattern.expression.call.construct', 'construct'>,
-			pattern_expression_call_construct$Slots
-	  >
-	| RustMap['nodes']['pattern.expression.call.construct']
-	| ArmInput<BuildInput<RustMap, 'pattern.expression.call.macro'>, pattern_expression_call_macro$Slots>
-	| ArmInput<TailInput<RustMap, 'pattern.expression.call.macro', 'macro'>, pattern_expression_call_macro$Slots>
-	| RustMap['nodes']['pattern.expression.call.macro']
-	| ArmInput<BuildInput<RustMap, 'pattern.expression.collection.list'>, pattern_expression_collection_list$Slots>
-	| ArmInput<TailInput<RustMap, 'pattern.expression.collection.list', 'list'>, pattern_expression_collection_list$Slots>
-	| RustMap['nodes']['pattern.expression.collection.list']
-	| ArmInput<BuildInput<RustMap, 'pattern.expression.collection.tuple'>, pattern_expression_collection_tuple$Slots>
-	| ArmInput<
-			TailInput<RustMap, 'pattern.expression.collection.tuple', 'tuple'>,
-			pattern_expression_collection_tuple$Slots
-	  >
-	| RustMap['nodes']['pattern.expression.collection.tuple']
-	| ArmInput<BuildInput<RustMap, 'pattern.expression.instantiation'>, pattern_expression_instantiation$Slots>
-	| ArmInput<
-			TailInput<RustMap, 'pattern.expression.instantiation', 'instantiation'>,
-			pattern_expression_instantiation$Slots
-	  >
-	| RustMap['nodes']['pattern.expression.instantiation']
-	| ArmInput<BuildInput<RustMap, 'pattern.expression.parenthesized'>, pattern_expression_parenthesized$Slots>
-	| ArmInput<
-			TailInput<RustMap, 'pattern.expression.parenthesized', 'parenthesized'>,
-			pattern_expression_parenthesized$Slots
-	  >
-	| RustMap['nodes']['pattern.expression.parenthesized']
-	| ArmInput<BuildInput<RustMap, 'pattern.expression.range.exclusive'>, pattern_expression_range_exclusive$Slots>
-	| ArmInput<
-			TailInput<RustMap, 'pattern.expression.range.exclusive', 'exclusive'>,
-			pattern_expression_range_exclusive$Slots
-	  >
-	| RustMap['nodes']['pattern.expression.range.exclusive']
-	| ArmInput<BuildInput<RustMap, 'pattern.expression.range.inclusive'>, pattern_expression_range_inclusive$Slots>
-	| ArmInput<
-			TailInput<RustMap, 'pattern.expression.range.inclusive', 'inclusive'>,
-			pattern_expression_range_inclusive$Slots
-	  >
-	| RustMap['nodes']['pattern.expression.range.inclusive']
-	| ArmInput<
-			BuildInput<RustMap, 'pattern.expression.range.inclusive.legacy'>,
-			pattern_expression_range_inclusive_legacy$Slots
-	  >
-	| ArmInput<
-			TailInput<RustMap, 'pattern.expression.range.inclusive.legacy', 'legacy'>,
-			pattern_expression_range_inclusive_legacy$Slots
-	  >
-	| RustMap['nodes']['pattern.expression.range.inclusive.legacy']
-	| ArmInput<BuildInput<RustMap, 'pattern.expression.reference'>, pattern_expression_reference$Slots>
-	| ArmInput<TailInput<RustMap, 'pattern.expression.reference', 'reference'>, pattern_expression_reference$Slots>
-	| RustMap['nodes']['pattern.expression.reference']
-	| ArmInput<BuildInput<RustMap, 'pattern.statement.block.const'>, pattern_statement_block_const$Slots>
-	| ArmInput<TailInput<RustMap, 'pattern.statement.block.const', 'const'>, pattern_statement_block_const$Slots>
-	| RustMap['nodes']['pattern.statement.block.const'];
-type _I33 =
+type _I30 = PathInput<RustMap, 'identifier.lifetime'> | RustMap['nodes']['identifier.lifetime'];
+type _I31 =
 	| ArmInput<BuildInput<RustMap, 'declaration.member.enum_member'>, declaration_member_enum_member$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.member.enum_member', 'enum_member'>, declaration_member_enum_member$Slots>
 	| RustMap['nodes']['declaration.member.enum_member']
@@ -4418,7 +4251,7 @@ type _I33 =
 			declaration_member_enum_member_tuple_public_restricted$Slots
 	  >
 	| RustMap['nodes']['declaration.member.enum_member.tuple.public.restricted'];
-type _I34 =
+type _I32 =
 	| '!'
 	| '()'
 	| 'bool'
@@ -4463,8 +4296,11 @@ type _I34 =
 	| BuildInput<RustMap, 'identifier.lifetime'>
 	| TailInput<RustMap, 'identifier.lifetime', 'lifetime'>
 	| RustMap['nodes']['identifier.lifetime']
-	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$262$Slots>
-	| ArmInput<TailInput<RustMap, 'identifier.qualified', 'qualified'>, identifier_qualified$262$Slots>
+	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_type_identifier'>, identifier_qualified$262$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'identifier.qualified', 'qualified', 'scoped_type_identifier'>,
+			identifier_qualified$262$Slots
+	  >
 	| ArmInput<BuildInput<RustMap, 'type.abstract'>, type_abstract$Slots>
 	| ArmInput<TailInput<RustMap, 'type.abstract', 'abstract'>, type_abstract$Slots>
 	| RustMap['nodes']['type.abstract']
@@ -4486,15 +4322,21 @@ type _I34 =
 	| ArmInput<BuildInput<RustMap, 'type.expression.collection.tuple'>, type_expression_collection_tuple$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.collection.tuple', 'tuple'>, type_expression_collection_tuple$Slots>
 	| RustMap['nodes']['type.expression.collection.tuple']
-	| ArmInput<BuildInput<RustMap, 'type.expression.function'>, type_expression_function$Slots>
-	| ArmInput<TailInput<RustMap, 'type.expression.function', 'function'>, type_expression_function$Slots>
+	| ArmInput<BuildInput<RustMap, 'type.expression.function', 'function_type_trait'>, type_expression_function$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'type.expression.function', 'function', 'function_type_trait'>,
+			type_expression_function$Slots
+	  >
 	| RustMap['nodes']['type.expression.function']
 	| ArmInput<BuildInput<RustMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
 	| RustMap['nodes']['type.expression.instantiation']
-	| ArmInput<BuildInput<RustMap, 'type.expression.parenthesized'>, type_expression_parenthesized$362$Slots>
 	| ArmInput<
-			TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized'>,
+			BuildInput<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>,
+			type_expression_parenthesized$362$Slots
+	  >
+	| ArmInput<
+			TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized', 'parenthesized_type'>,
 			type_expression_parenthesized$362$Slots
 	  >
 	| RustMap['nodes']['type.expression.parenthesized']
@@ -4504,7 +4346,7 @@ type _I34 =
 	| ArmInput<BuildInput<RustMap, 'type.expression.reference.raw'>, type_expression_reference_raw$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.reference.raw', 'raw'>, type_expression_reference_raw$Slots>
 	| RustMap['nodes']['type.expression.reference.raw'];
-type _I35 =
+type _I33 =
 	| ';'
 	| Text<RustMap, 'statement.empty'>
 	| ArmInput<BuildInput<RustMap, 'attribute'>, attribute$Slots>
@@ -5159,7 +5001,7 @@ type _I35 =
 			statement_import_public_restricted$Slots
 	  >
 	| RustMap['nodes']['statement.import.public.restricted'];
-type _I36 =
+type _I34 =
 	| 'false'
 	| 'true'
 	| Text<RustMap, 'identifier'>
@@ -5218,80 +5060,104 @@ type _I36 =
 	| ArmInput<BuildInput<RustMap, 'statement.block'>, statement_block$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block', 'block'>, statement_block$Slots>
 	| RustMap['nodes']['statement.block'];
-type _I37 =
-	| ArmInput<BuildInput<RustMap, 'declaration.member.field'>, declaration_member_field$202$Slots>
-	| ArmInput<BuildInput<RustMap, 'declaration.member.field'>, declaration_member_field$432$Slots>
-	| ArmInput<TailInput<RustMap, 'declaration.member.field', 'field'>, declaration_member_field$202$Slots>
-	| ArmInput<TailInput<RustMap, 'declaration.member.field', 'field'>, declaration_member_field$432$Slots>
-	| RustMap['nodes']['declaration.member.field']
-	| ArmInput<BuildInput<RustMap, 'declaration.member.field.private'>, declaration_member_field_private$202$Slots>
-	| ArmInput<BuildInput<RustMap, 'declaration.member.field.private'>, declaration_member_field_private$432$Slots>
+type _I35 =
+	| ArmInput<BuildInput<RustMap, 'declaration.member.field', 'field_declaration'>, declaration_member_field$202$Slots>
+	| ArmInput<BuildInput<RustMap, 'declaration.member.field', 'field_declaration'>, declaration_member_field$432$Slots>
 	| ArmInput<
-			TailInput<RustMap, 'declaration.member.field.private', 'private'>,
+			TailInput<RustMap, 'declaration.member.field', 'field', 'field_declaration'>,
+			declaration_member_field$202$Slots
+	  >
+	| ArmInput<
+			TailInput<RustMap, 'declaration.member.field', 'field', 'field_declaration'>,
+			declaration_member_field$432$Slots
+	  >
+	| RustMap['nodes']['declaration.member.field']
+	| ArmInput<
+			BuildInput<RustMap, 'declaration.member.field.private', 'field_declaration'>,
 			declaration_member_field_private$202$Slots
 	  >
 	| ArmInput<
-			TailInput<RustMap, 'declaration.member.field.private', 'private'>,
+			BuildInput<RustMap, 'declaration.member.field.private', 'field_declaration'>,
+			declaration_member_field_private$432$Slots
+	  >
+	| ArmInput<
+			TailInput<RustMap, 'declaration.member.field.private', 'private', 'field_declaration'>,
+			declaration_member_field_private$202$Slots
+	  >
+	| ArmInput<
+			TailInput<RustMap, 'declaration.member.field.private', 'private', 'field_declaration'>,
 			declaration_member_field_private$432$Slots
 	  >
 	| RustMap['nodes']['declaration.member.field.private']
-	| ArmInput<BuildInput<RustMap, 'declaration.member.field.public'>, declaration_member_field_public$202$Slots>
-	| ArmInput<BuildInput<RustMap, 'declaration.member.field.public'>, declaration_member_field_public$432$Slots>
-	| ArmInput<TailInput<RustMap, 'declaration.member.field.public', 'public'>, declaration_member_field_public$202$Slots>
-	| ArmInput<TailInput<RustMap, 'declaration.member.field.public', 'public'>, declaration_member_field_public$432$Slots>
+	| ArmInput<
+			BuildInput<RustMap, 'declaration.member.field.public', 'field_declaration'>,
+			declaration_member_field_public$202$Slots
+	  >
+	| ArmInput<
+			BuildInput<RustMap, 'declaration.member.field.public', 'field_declaration'>,
+			declaration_member_field_public$432$Slots
+	  >
+	| ArmInput<
+			TailInput<RustMap, 'declaration.member.field.public', 'public', 'field_declaration'>,
+			declaration_member_field_public$202$Slots
+	  >
+	| ArmInput<
+			TailInput<RustMap, 'declaration.member.field.public', 'public', 'field_declaration'>,
+			declaration_member_field_public$432$Slots
+	  >
 	| RustMap['nodes']['declaration.member.field.public']
 	| ArmInput<
-			BuildInput<RustMap, 'declaration.member.field.public.internal'>,
+			BuildInput<RustMap, 'declaration.member.field.public.internal', 'field_declaration'>,
 			declaration_member_field_public_internal$202$Slots
 	  >
 	| ArmInput<
-			BuildInput<RustMap, 'declaration.member.field.public.internal'>,
+			BuildInput<RustMap, 'declaration.member.field.public.internal', 'field_declaration'>,
 			declaration_member_field_public_internal$432$Slots
 	  >
 	| ArmInput<
-			TailInput<RustMap, 'declaration.member.field.public.internal', 'internal'>,
+			TailInput<RustMap, 'declaration.member.field.public.internal', 'internal', 'field_declaration'>,
 			declaration_member_field_public_internal$202$Slots
 	  >
 	| ArmInput<
-			TailInput<RustMap, 'declaration.member.field.public.internal', 'internal'>,
+			TailInput<RustMap, 'declaration.member.field.public.internal', 'internal', 'field_declaration'>,
 			declaration_member_field_public_internal$432$Slots
 	  >
 	| RustMap['nodes']['declaration.member.field.public.internal']
 	| ArmInput<
-			BuildInput<RustMap, 'declaration.member.field.public.parent'>,
+			BuildInput<RustMap, 'declaration.member.field.public.parent', 'field_declaration'>,
 			declaration_member_field_public_parent$202$Slots
 	  >
 	| ArmInput<
-			BuildInput<RustMap, 'declaration.member.field.public.parent'>,
+			BuildInput<RustMap, 'declaration.member.field.public.parent', 'field_declaration'>,
 			declaration_member_field_public_parent$432$Slots
 	  >
 	| ArmInput<
-			TailInput<RustMap, 'declaration.member.field.public.parent', 'parent'>,
+			TailInput<RustMap, 'declaration.member.field.public.parent', 'parent', 'field_declaration'>,
 			declaration_member_field_public_parent$202$Slots
 	  >
 	| ArmInput<
-			TailInput<RustMap, 'declaration.member.field.public.parent', 'parent'>,
+			TailInput<RustMap, 'declaration.member.field.public.parent', 'parent', 'field_declaration'>,
 			declaration_member_field_public_parent$432$Slots
 	  >
 	| RustMap['nodes']['declaration.member.field.public.parent']
 	| ArmInput<
-			BuildInput<RustMap, 'declaration.member.field.public.restricted'>,
+			BuildInput<RustMap, 'declaration.member.field.public.restricted', 'field_declaration'>,
 			declaration_member_field_public_restricted$202$Slots
 	  >
 	| ArmInput<
-			BuildInput<RustMap, 'declaration.member.field.public.restricted'>,
+			BuildInput<RustMap, 'declaration.member.field.public.restricted', 'field_declaration'>,
 			declaration_member_field_public_restricted$432$Slots
 	  >
 	| ArmInput<
-			TailInput<RustMap, 'declaration.member.field.public.restricted', 'restricted'>,
+			TailInput<RustMap, 'declaration.member.field.public.restricted', 'restricted', 'field_declaration'>,
 			declaration_member_field_public_restricted$202$Slots
 	  >
 	| ArmInput<
-			TailInput<RustMap, 'declaration.member.field.public.restricted', 'restricted'>,
+			TailInput<RustMap, 'declaration.member.field.public.restricted', 'restricted', 'field_declaration'>,
 			declaration_member_field_public_restricted$432$Slots
 	  >
 	| RustMap['nodes']['declaration.member.field.public.restricted'];
-type _I38 =
+type _I36 =
 	| '!'
 	| '()'
 	| 'bool'
@@ -5341,8 +5207,11 @@ type _I38 =
 	| RustMap['nodes']['identifier']
 	| BuildInput<RustMap, 'identifier.lifetime'>
 	| RustMap['nodes']['identifier.lifetime']
-	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$262$Slots>
-	| ArmInput<TailInput<RustMap, 'identifier.qualified', 'qualified'>, identifier_qualified$262$Slots>
+	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_type_identifier'>, identifier_qualified$262$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'identifier.qualified', 'qualified', 'scoped_type_identifier'>,
+			identifier_qualified$262$Slots
+	  >
 	| ArmInput<BuildInput<RustMap, 'type.abstract'>, type_abstract$Slots>
 	| ArmInput<TailInput<RustMap, 'type.abstract', 'abstract'>, type_abstract$Slots>
 	| RustMap['nodes']['type.abstract']
@@ -5364,15 +5233,21 @@ type _I38 =
 	| ArmInput<BuildInput<RustMap, 'type.expression.collection.tuple'>, type_expression_collection_tuple$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.collection.tuple', 'tuple'>, type_expression_collection_tuple$Slots>
 	| RustMap['nodes']['type.expression.collection.tuple']
-	| ArmInput<BuildInput<RustMap, 'type.expression.function'>, type_expression_function$Slots>
-	| ArmInput<TailInput<RustMap, 'type.expression.function', 'function'>, type_expression_function$Slots>
+	| ArmInput<BuildInput<RustMap, 'type.expression.function', 'function_type_trait'>, type_expression_function$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'type.expression.function', 'function', 'function_type_trait'>,
+			type_expression_function$Slots
+	  >
 	| RustMap['nodes']['type.expression.function']
 	| ArmInput<BuildInput<RustMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
 	| RustMap['nodes']['type.expression.instantiation']
-	| ArmInput<BuildInput<RustMap, 'type.expression.parenthesized'>, type_expression_parenthesized$362$Slots>
 	| ArmInput<
-			TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized'>,
+			BuildInput<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>,
+			type_expression_parenthesized$362$Slots
+	  >
+	| ArmInput<
+			TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized', 'parenthesized_type'>,
 			type_expression_parenthesized$362$Slots
 	  >
 	| RustMap['nodes']['type.expression.parenthesized']
@@ -5382,7 +5257,7 @@ type _I38 =
 	| ArmInput<BuildInput<RustMap, 'type.expression.reference.raw'>, type_expression_reference_raw$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.reference.raw', 'raw'>, type_expression_reference_raw$Slots>
 	| RustMap['nodes']['type.expression.reference.raw'];
-type _I39 =
+type _I37 =
 	| '..'
 	| '_'
 	| 'false'
@@ -5429,10 +5304,10 @@ type _I39 =
 			readonly $path: 'integer';
 			readonly $value: number;
 	  };
-type _I40 =
+type _I38 =
 	| ArmInput<PathInput<RustMap, 'statement.block'>, statement_block$Slots>
 	| RustMap['nodes']['statement.block'];
-type _I41 =
+type _I39 =
 	| Text<RustMap, 'identifier'>
 	| number
 	| BuildInput<RustMap, 'identifier'>
@@ -5449,7 +5324,7 @@ type _I41 =
 	| BuildInput<RustMap, 'literal.number.integer.octal'>
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
 	| RustMap['nodes']['literal.number.integer.octal'];
-type _I42 =
+type _I40 =
 	| '!'
 	| '()'
 	| 'bool'
@@ -5498,8 +5373,11 @@ type _I42 =
 	| BuildInput<RustMap, 'identifier.lifetime'>
 	| TailInput<RustMap, 'identifier.lifetime', 'lifetime'>
 	| RustMap['nodes']['identifier.lifetime']
-	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$262$Slots>
-	| ArmInput<TailInput<RustMap, 'identifier.qualified', 'qualified'>, identifier_qualified$262$Slots>
+	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_type_identifier'>, identifier_qualified$262$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'identifier.qualified', 'qualified', 'scoped_type_identifier'>,
+			identifier_qualified$262$Slots
+	  >
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -5573,9 +5451,12 @@ type _I42 =
 	| ArmInput<BuildInput<RustMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
 	| RustMap['nodes']['type.expression.instantiation']
-	| ArmInput<BuildInput<RustMap, 'type.expression.parenthesized'>, type_expression_parenthesized$362$Slots>
 	| ArmInput<
-			TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized'>,
+			BuildInput<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>,
+			type_expression_parenthesized$362$Slots
+	  >
+	| ArmInput<
+			TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized', 'parenthesized_type'>,
 			type_expression_parenthesized$362$Slots
 	  >
 	| RustMap['nodes']['type.expression.parenthesized']
@@ -5585,10 +5466,10 @@ type _I42 =
 	| ArmInput<BuildInput<RustMap, 'type.expression.reference.raw'>, type_expression_reference_raw$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.reference.raw', 'reference.raw'>, type_expression_reference_raw$Slots>
 	| RustMap['nodes']['type.expression.reference.raw'];
-type _I43 =
+type _I41 =
 	| ArmInput<PathInput<RustMap, 'element.type_argument'>, element_type_argument$Slots>
 	| RustMap['nodes']['element.type_argument'];
-type _I44 =
+type _I42 =
 	| '()'
 	| 'false'
 	| 'self'
@@ -5853,7 +5734,7 @@ type _I44 =
 	| RustMap['nodes']['expression.yield']
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
-	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$260$Slots>
+	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_identifier'>, identifier_qualified$260$Slots>
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -5938,7 +5819,7 @@ type _I44 =
 	| ArmInput<BuildInput<RustMap, 'statement.return'>, statement_return$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.return', 'return'>, statement_return$Slots>
 	| RustMap['nodes']['statement.return'];
-type _I45 =
+type _I43 =
 	| '()'
 	| 'false'
 	| 'self'
@@ -6138,10 +6019,10 @@ type _I45 =
 	| ArmInput<TailInput<RustMap, 'expression.call.macro', 'macro'>, expression_call_macro$Slots>
 	| RustMap['nodes']['expression.call.macro']
 	| ArmInput<BuildInput<RustMap, 'expression.call.member'>, expression_call_member$Slots>
-	| ArmInput<TailInput<RustMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
+	| ArmInput<TailInput<RustMap, 'expression.call.member', 'member'>, expression_call_member$Slots>
 	| RustMap['nodes']['expression.call.member']
 	| ArmInput<BuildInput<RustMap, 'expression.call.qualified'>, expression_call_qualified$Slots>
-	| ArmInput<TailInput<RustMap, 'expression.call.qualified', 'call.qualified'>, expression_call_qualified$Slots>
+	| ArmInput<TailInput<RustMap, 'expression.call.qualified', 'qualified'>, expression_call_qualified$Slots>
 	| RustMap['nodes']['expression.call.qualified']
 	| ArmInput<BuildInput<RustMap, 'expression.cast.conversion'>, expression_cast_conversion$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.cast.conversion', 'conversion'>, expression_cast_conversion$Slots>
@@ -6271,22 +6152,19 @@ type _I45 =
 	| ArmInput<BuildInput<RustMap, 'statement.return'>, statement_return$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.return', 'return'>, statement_return$Slots>
 	| RustMap['nodes']['statement.return'];
-type _I46 =
+type _I44 =
 	| Text<RustMap, 'identifier'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
-	| ArmInput<PathInput<RustMap, 'identifier.qualified'>, identifier_qualified$260$Slots>
-	| ArmInput<TailInput<RustMap, 'identifier.qualified', 'qualified'>, identifier_qualified$260$Slots>;
-type _I47 =
-	| Text<RustMap, 'identifier'>
-	| ArmInput<BuildInput<RustMap, 'expression.member'>, expression_member$Slots>
-	| ArmInput<TailInput<RustMap, 'expression.member', 'member'>, expression_member$Slots>
+	| ArmInput<PathInput<RustMap, 'identifier.qualified', never, 'scoped_identifier'>, identifier_qualified$260$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'identifier.qualified', 'qualified', 'scoped_identifier'>,
+			identifier_qualified$260$Slots
+	  >;
+type _I45 =
+	| ArmInput<PathInput<RustMap, 'expression.member'>, expression_member$Slots>
 	| RustMap['nodes']['expression.member'];
-type _I48 =
-	| Text<RustMap, 'identifier'>
-	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$260$Slots>
-	| ArmInput<TailInput<RustMap, 'identifier.qualified', 'qualified'>, identifier_qualified$260$Slots>;
-type _I49 =
+type _I46 =
 	| '()'
 	| 'false'
 	| 'self'
@@ -6552,7 +6430,7 @@ type _I49 =
 	| RustMap['nodes']['expression.yield']
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
-	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$260$Slots>
+	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_identifier'>, identifier_qualified$260$Slots>
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -6637,19 +6515,25 @@ type _I49 =
 	| ArmInput<BuildInput<RustMap, 'statement.return'>, statement_return$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.return', 'return'>, statement_return$Slots>
 	| RustMap['nodes']['statement.return'];
-type _I50 =
+type _I47 =
 	| ArmInput<BuildInput<RustMap, 'element.struct.base'>, element_struct_base$Slots>
 	| ArmInput<TailInput<RustMap, 'element.struct.base', 'base'>, element_struct_base$Slots>
 	| RustMap['nodes']['element.struct.base']
 	| ArmInput<BuildInput<RustMap, 'element.struct.field'>, element_struct_field$Slots>
 	| ArmInput<TailInput<RustMap, 'element.struct.field', 'field'>, element_struct_field$Slots>
 	| RustMap['nodes']['element.struct.field'];
-type _I51 =
+type _I48 =
 	| Text<RustMap, 'identifier'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
-	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$261$Slots>
-	| ArmInput<TailInput<RustMap, 'identifier.qualified', 'qualified'>, identifier_qualified$261$Slots>
+	| ArmInput<
+			BuildInput<RustMap, 'identifier.qualified', 'scoped_type_identifier_in_expression_position'>,
+			identifier_qualified$261$Slots
+	  >
+	| ArmInput<
+			TailInput<RustMap, 'identifier.qualified', 'qualified', 'scoped_type_identifier_in_expression_position'>,
+			identifier_qualified$261$Slots
+	  >
 	| ArmInput<
 			BuildInput<RustMap, 'type.expression.instantiation.turbofish'>,
 			type_expression_instantiation_turbofish$Slots
@@ -6659,21 +6543,30 @@ type _I51 =
 			type_expression_instantiation_turbofish$Slots
 	  >
 	| RustMap['nodes']['type.expression.instantiation.turbofish'];
-type _I52 =
+type _I49 =
 	| Text<RustMap, 'identifier'>
 	| ArmInput<BuildInput<RustMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.member', 'member'>, expression_member$Slots>
 	| RustMap['nodes']['expression.member']
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
-	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$260$Slots>
-	| ArmInput<TailInput<RustMap, 'identifier.qualified', 'qualified'>, identifier_qualified$260$Slots>;
-type _I53 =
+	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_identifier'>, identifier_qualified$260$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'identifier.qualified', 'qualified', 'scoped_identifier'>,
+			identifier_qualified$260$Slots
+	  >;
+type _I50 =
 	| string
-	| ArmInput<PathInput<RustMap, 'declaration.parameter'>, declaration_parameter$232$Slots>
-	| ArmInput<PathInput<RustMap, 'declaration.parameter'>, declaration_parameter$486$Slots>
+	| ArmInput<
+			PathInput<RustMap, 'declaration.parameter', never, 'closure_parameter' | 'parameter'>,
+			declaration_parameter$232$Slots
+	  >
+	| ArmInput<
+			PathInput<RustMap, 'declaration.parameter', never, 'closure_parameter' | 'parameter'>,
+			declaration_parameter$486$Slots
+	  >
 	| RustMap['nodes']['declaration.parameter'];
-type _I54 =
+type _I51 =
 	| '()'
 	| '_'
 	| 'false'
@@ -6937,7 +6830,7 @@ type _I54 =
 	| RustMap['nodes']['expression.yield']
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
-	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$260$Slots>
+	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_identifier'>, identifier_qualified$260$Slots>
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -7019,15 +6912,15 @@ type _I54 =
 	| ArmInput<BuildInput<RustMap, 'statement.return'>, statement_return$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.return', 'return'>, statement_return$Slots>
 	| RustMap['nodes']['statement.return'];
-type _I55 = 'super' | Text<RustMap, 'identifier'> | BuildInput<RustMap, 'identifier'> | RustMap['nodes']['identifier'];
-type _I56 =
+type _I52 = 'super' | Text<RustMap, 'identifier'> | BuildInput<RustMap, 'identifier'> | RustMap['nodes']['identifier'];
+type _I53 =
 	| 'crate'
 	| 'self'
 	| 'super'
 	| Text<RustMap, 'identifier'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
-	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$260$Slots>
+	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_identifier'>, identifier_qualified$260$Slots>
 	| ArmInput<
 			BuildInput<RustMap, 'type.expression.instantiation.turbofish'>,
 			type_expression_instantiation_turbofish$Slots
@@ -7039,14 +6932,14 @@ type _I56 =
 	| RustMap['nodes']['type.expression.instantiation.turbofish']
 	| ArmInput<BuildInput<RustMap, 'type.qualified'>, type_qualified$Slots>
 	| RustMap['nodes']['type.qualified'];
-type _I57 =
+type _I54 =
 	| 'crate'
 	| 'self'
 	| 'super'
 	| Text<RustMap, 'identifier'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
-	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$260$Slots>
+	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_identifier'>, identifier_qualified$260$Slots>
 	| ArmInput<BuildInput<RustMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
 	| RustMap['nodes']['type.expression.instantiation']
@@ -7061,14 +6954,14 @@ type _I57 =
 	| RustMap['nodes']['type.expression.instantiation.turbofish']
 	| ArmInput<BuildInput<RustMap, 'type.qualified'>, type_qualified$Slots>
 	| RustMap['nodes']['type.qualified'];
-type _I58 =
+type _I55 =
 	| string
 	| {
 			readonly $path: 'literal.string.escape';
 			readonly $value: string;
 	  }
 	| RustMap['nodes']['literal.string.escape'];
-type _I59 =
+type _I56 =
 	| 'f32'
 	| 'f64'
 	| 'i128'
@@ -7083,7 +6976,7 @@ type _I59 =
 	| 'u64'
 	| 'u8'
 	| 'usize';
-type _I60 =
+type _I57 =
 	| Text<RustMap, 'literal.number.float'>
 	| number
 	| BuildInput<RustMap, 'literal.number.float'>
@@ -7101,7 +6994,7 @@ type _I60 =
 	| BuildInput<RustMap, 'literal.number.integer.octal'>
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
 	| RustMap['nodes']['literal.number.integer.octal'];
-type _I61 =
+type _I58 =
 	| Text<RustMap, 'literal.string.text'>
 	| BuildInput<RustMap, 'literal.string.escape'>
 	| TailInput<RustMap, 'literal.string.escape', 'escape'>
@@ -7109,21 +7002,30 @@ type _I61 =
 	| BuildInput<RustMap, 'literal.string.text'>
 	| TailInput<RustMap, 'literal.string.text', 'text'>
 	| RustMap['nodes']['literal.string.text'];
-type _I62 =
+type _I59 =
 	| BuildInput<RustMap, 'macro.token_tree.brace'>
 	| TailInput<RustMap, 'macro.token_tree.brace', 'brace'>
 	| BuildInput<RustMap, 'macro.token_tree.bracket'>
 	| TailInput<RustMap, 'macro.token_tree.bracket', 'bracket'>
 	| BuildInput<RustMap, 'macro.token_tree.paren'>
 	| TailInput<RustMap, 'macro.token_tree.paren', 'paren'>;
-type _I63 =
-	| ArmInput<BuildInput<RustMap, 'macro.token_tree.brace'>, macro_token_tree_brace$413$Slots>
-	| ArmInput<TailInput<RustMap, 'macro.token_tree.brace', 'brace'>, macro_token_tree_brace$413$Slots>
-	| ArmInput<BuildInput<RustMap, 'macro.token_tree.bracket'>, macro_token_tree_bracket$412$Slots>
-	| ArmInput<TailInput<RustMap, 'macro.token_tree.bracket', 'bracket'>, macro_token_tree_bracket$412$Slots>
-	| ArmInput<BuildInput<RustMap, 'macro.token_tree.paren'>, macro_token_tree_paren$411$Slots>
-	| ArmInput<TailInput<RustMap, 'macro.token_tree.paren', 'paren'>, macro_token_tree_paren$411$Slots>;
-type _I64 =
+type _I60 =
+	| ArmInput<BuildInput<RustMap, 'macro.token_tree.brace', 'token_tree_brace'>, macro_token_tree_brace$413$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'macro.token_tree.brace', 'brace', 'token_tree_brace'>,
+			macro_token_tree_brace$413$Slots
+	  >
+	| ArmInput<BuildInput<RustMap, 'macro.token_tree.bracket', 'token_tree_bracket'>, macro_token_tree_bracket$412$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'macro.token_tree.bracket', 'bracket', 'token_tree_bracket'>,
+			macro_token_tree_bracket$412$Slots
+	  >
+	| ArmInput<BuildInput<RustMap, 'macro.token_tree.paren', 'token_tree_paren'>, macro_token_tree_paren$411$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'macro.token_tree.paren', 'paren', 'token_tree_paren'>,
+			macro_token_tree_paren$411$Slots
+	  >;
+type _I61 =
 	| '!'
 	| '!='
 	| '#'
@@ -7264,8 +7166,8 @@ type _I64 =
 	| BuildInput<RustMap, 'macro.group.paren'>
 	| TailInput<RustMap, 'macro.group.paren', 'paren'>
 	| RustMap['nodes']['macro.group.paren'];
-type _I65 = BuildInput<RustMap, 'macro.identifier.metavariable'> | RustMap['nodes']['macro.identifier.metavariable'];
-type _I66 =
+type _I62 = BuildInput<RustMap, 'macro.identifier.metavariable'> | RustMap['nodes']['macro.identifier.metavariable'];
+type _I63 =
 	| '!'
 	| '!='
 	| '#'
@@ -7459,7 +7361,7 @@ type _I66 =
 	| TailInput<RustMap, 'macro.token_tree.bracket', 'bracket'>
 	| BuildInput<RustMap, 'macro.token_tree.paren'>
 	| TailInput<RustMap, 'macro.token_tree.paren', 'paren'>;
-type _I67 =
+type _I64 =
 	| '!'
 	| '!='
 	| '#'
@@ -7611,7 +7513,7 @@ type _I67 =
 	| ArmInput<TailInput<RustMap, 'macro.token_tree.bracket', 'bracket'>, macro_token_tree_bracket$412$Slots>
 	| ArmInput<BuildInput<RustMap, 'macro.token_tree.paren'>, macro_token_tree_paren$411$Slots>
 	| ArmInput<TailInput<RustMap, 'macro.token_tree.paren', 'paren'>, macro_token_tree_paren$411$Slots>;
-type _I68 =
+type _I65 =
 	| BuildInput<RustMap, 'literal.string'>
 	| TailInput<RustMap, 'literal.string', 'string'>
 	| RustMap['nodes']['literal.string']
@@ -7621,14 +7523,44 @@ type _I68 =
 	| BuildInput<RustMap, 'literal.string.c'>
 	| TailInput<RustMap, 'literal.string.c', 'c'>
 	| RustMap['nodes']['literal.string.c'];
-type _I69 =
+type _I66 =
 	| Text<RustMap, 'identifier'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
-	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$260$Slots>
-	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$261$Slots>
-	| ArmInput<TailInput<RustMap, 'identifier.qualified', 'qualified'>, identifier_qualified$260$Slots>
-	| ArmInput<TailInput<RustMap, 'identifier.qualified', 'qualified'>, identifier_qualified$261$Slots>
+	| ArmInput<
+			BuildInput<
+				RustMap,
+				'identifier.qualified',
+				'scoped_identifier' | 'scoped_type_identifier_in_expression_position'
+			>,
+			identifier_qualified$260$Slots
+	  >
+	| ArmInput<
+			BuildInput<
+				RustMap,
+				'identifier.qualified',
+				'scoped_identifier' | 'scoped_type_identifier_in_expression_position'
+			>,
+			identifier_qualified$261$Slots
+	  >
+	| ArmInput<
+			TailInput<
+				RustMap,
+				'identifier.qualified',
+				'qualified',
+				'scoped_identifier' | 'scoped_type_identifier_in_expression_position'
+			>,
+			identifier_qualified$260$Slots
+	  >
+	| ArmInput<
+			TailInput<
+				RustMap,
+				'identifier.qualified',
+				'qualified',
+				'scoped_identifier' | 'scoped_type_identifier_in_expression_position'
+			>,
+			identifier_qualified$261$Slots
+	  >
 	| ArmInput<
 			BuildInput<RustMap, 'type.expression.instantiation.turbofish'>,
 			type_expression_instantiation_turbofish$Slots
@@ -7638,13 +7570,13 @@ type _I69 =
 			type_expression_instantiation_turbofish$Slots
 	  >
 	| RustMap['nodes']['type.expression.instantiation.turbofish'];
-type _I70 =
+type _I67 =
 	| '..'
 	| Text<RustMap, 'pattern.element.struct.base'>
 	| ArmInput<BuildInput<RustMap, 'pattern.element.struct.field'>, pattern_element_struct_field$Slots>
 	| ArmInput<TailInput<RustMap, 'pattern.element.struct.field', 'field'>, pattern_element_struct_field$Slots>
 	| RustMap['nodes']['pattern.element.struct.field'];
-type _I71 =
+type _I68 =
 	| 'crate'
 	| 'false'
 	| 'self'
@@ -7658,8 +7590,11 @@ type _I71 =
 	| true
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
-	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$260$Slots>
-	| ArmInput<TailInput<RustMap, 'identifier.qualified', 'qualified'>, identifier_qualified$260$Slots>
+	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_identifier'>, identifier_qualified$260$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'identifier.qualified', 'qualified', 'scoped_identifier'>,
+			identifier_qualified$260$Slots
+	  >
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -7705,7 +7640,7 @@ type _I71 =
 	| BuildInput<RustMap, 'literal.string.raw'>
 	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
 	| RustMap['nodes']['literal.string.raw'];
-type _I72 =
+type _I69 =
 	| '..'
 	| '_'
 	| 'false'
@@ -7720,8 +7655,11 @@ type _I72 =
 	| true
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
-	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$260$Slots>
-	| ArmInput<TailInput<RustMap, 'identifier.qualified', 'qualified'>, identifier_qualified$260$Slots>
+	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_identifier'>, identifier_qualified$260$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'identifier.qualified', 'qualified', 'scoped_identifier'>,
+			identifier_qualified$260$Slots
+	  >
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -7806,20 +7744,20 @@ type _I72 =
 	| ArmInput<BuildInput<RustMap, 'pattern.statement.block.const'>, pattern_statement_block_const$Slots>
 	| ArmInput<TailInput<RustMap, 'pattern.statement.block.const', 'const'>, pattern_statement_block_const$Slots>
 	| RustMap['nodes']['pattern.statement.block.const'];
-type _I73 = PathInput<RustMap, 'identifier.label'> | RustMap['nodes']['identifier.label'];
-type _I74 =
+type _I70 = PathInput<RustMap, 'identifier.label'> | RustMap['nodes']['identifier.label'];
+type _I71 =
 	| ArmInput<BuildInput<RustMap, 'statement.block'>, statement_block$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block', 'block'>, statement_block$Slots>
 	| RustMap['nodes']['statement.block']
 	| ArmInput<BuildInput<RustMap, 'statement.if'>, statement_if$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.if', 'if'>, statement_if$Slots>
 	| RustMap['nodes']['statement.if'];
-type _I75 =
+type _I72 =
 	| ArmInput<PathInput<RustMap, 'clause.case.match'>, clause_case_match$Slots>
 	| ArmInput<PathInput<RustMap, 'clause.case.match'>, clause_case_match$292$Slots>
 	| ArmInput<PathInput<RustMap, 'clause.case.match'>, clause_case_match$400$Slots>
 	| RustMap['nodes']['clause.case.match'];
-type _I76 =
+type _I73 =
 	| Text<RustMap, 'identifier'>
 	| ArmInput<BuildInput<RustMap, 'clause.bounds.higher_ranked'>, clause_bounds_higher_ranked$Slots>
 	| ArmInput<TailInput<RustMap, 'clause.bounds.higher_ranked', 'higher_ranked'>, clause_bounds_higher_ranked$Slots>
@@ -7835,27 +7773,42 @@ type _I76 =
 	| BuildInput<RustMap, 'identifier.lifetime'>
 	| TailInput<RustMap, 'identifier.lifetime', 'lifetime'>
 	| RustMap['nodes']['identifier.lifetime']
-	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$262$Slots>
-	| ArmInput<TailInput<RustMap, 'identifier.qualified', 'qualified'>, identifier_qualified$262$Slots>
-	| ArmInput<BuildInput<RustMap, 'type.expression.function'>, type_expression_function$Slots>
-	| ArmInput<TailInput<RustMap, 'type.expression.function', 'function'>, type_expression_function$Slots>
+	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_type_identifier'>, identifier_qualified$262$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'identifier.qualified', 'qualified', 'scoped_type_identifier'>,
+			identifier_qualified$262$Slots
+	  >
+	| ArmInput<BuildInput<RustMap, 'type.expression.function', 'function_type_trait'>, type_expression_function$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'type.expression.function', 'function', 'function_type_trait'>,
+			type_expression_function$Slots
+	  >
 	| RustMap['nodes']['type.expression.function']
 	| ArmInput<BuildInput<RustMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
 	| RustMap['nodes']['type.expression.instantiation']
-	| ArmInput<BuildInput<RustMap, 'type.expression.parenthesized'>, type_expression_parenthesized$435$Slots>
 	| ArmInput<
-			TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized'>,
+			BuildInput<RustMap, 'type.expression.parenthesized', 'parenthesized_trait_bound'>,
+			type_expression_parenthesized$435$Slots
+	  >
+	| ArmInput<
+			TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized', 'parenthesized_trait_bound'>,
 			type_expression_parenthesized$435$Slots
 	  >
 	| RustMap['nodes']['type.expression.parenthesized'];
-type _I77 =
+type _I74 =
 	| Text<RustMap, 'identifier'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
-	| ArmInput<PathInput<RustMap, 'identifier.qualified'>, identifier_qualified$262$Slots>
-	| ArmInput<TailInput<RustMap, 'identifier.qualified', 'qualified'>, identifier_qualified$262$Slots>;
-type _I78 =
+	| ArmInput<
+			PathInput<RustMap, 'identifier.qualified', never, 'scoped_type_identifier'>,
+			identifier_qualified$262$Slots
+	  >
+	| ArmInput<
+			TailInput<RustMap, 'identifier.qualified', 'qualified', 'scoped_type_identifier'>,
+			identifier_qualified$262$Slots
+	  >;
+type _I75 =
 	| '!'
 	| '()'
 	| 'bool'
@@ -7891,8 +7844,11 @@ type _I78 =
 	| Text<RustMap, 'type.primitive.string'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
-	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$262$Slots>
-	| ArmInput<TailInput<RustMap, 'identifier.qualified', 'qualified'>, identifier_qualified$262$Slots>
+	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_type_identifier'>, identifier_qualified$262$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'identifier.qualified', 'qualified', 'scoped_type_identifier'>,
+			identifier_qualified$262$Slots
+	  >
 	| ArmInput<BuildInput<RustMap, 'type.dynamic.bare'>, type_dynamic_bare$Slots>
 	| ArmInput<TailInput<RustMap, 'type.dynamic.bare', 'bare'>, type_dynamic_bare$Slots>
 	| RustMap['nodes']['type.dynamic.bare']
@@ -75004,7 +74960,7 @@ const declaration_parameter$430_type = (value: declaration_parameter$486_232_430
 	}
 };
 type declaration_parameter$486_name$Item =
-	| _I30
+	| _I9
 	| RustMap['narrowings']['declaration.parameter']['name']['identifier.qualified'];
 const declaration_parameter$486_name = (value: declaration_parameter$486_232_430$Slots['name']) => {
 	if (typeof value === 'string') {
@@ -75199,7 +75155,7 @@ const declaration_parameter_receiver$230_attributes = (value: declaration_parame
 	}
 	return b.attributeItem(attribute$192(value));
 };
-type declaration_parameter_receiver$230_lifetime$Item = _I31;
+type declaration_parameter_receiver$230_lifetime$Item = _I30;
 const declaration_parameter_receiver$230_lifetime = (value: declaration_parameter_receiver$230_lifetime$Item) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.parameter.receiver.lifetime', value);
@@ -75358,7 +75314,7 @@ const declaration_parameter_variadic$231_attributes = (value: declaration_parame
 	return b.attributeItem(attribute$192(value));
 };
 type declaration_parameter_variadic$231_pattern$Item =
-	| _I32
+	| _I28
 	| RustMap['narrowings']['declaration.parameter.variadic']['pattern']['identifier.qualified'];
 const declaration_parameter_variadic$231_pattern = (value: declaration_parameter_variadic$Slots['pattern']) => {
 	if (typeof value === 'string') {
@@ -75556,7 +75512,7 @@ const declaration_type_enum$198_bounds = (value: declaration_type_enum$Slots['bo
 			return unbuilt('declaration.type.enum.bounds', value);
 	}
 };
-type declaration_type_enum$198_members$item$Item = _I33;
+type declaration_type_enum$198_members$item$Item = _I31;
 const declaration_type_enum$198_members$item = (value: declaration_type_enum$Slots['members']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.enum.members', value);
@@ -75867,7 +75823,7 @@ const declaration_type_enum_private$198_bounds = (value: declaration_type_enum_p
 			return unbuilt('declaration.type.enum.private.bounds', value);
 	}
 };
-type declaration_type_enum_private$198_members$item$Item = _I33;
+type declaration_type_enum_private$198_members$item$Item = _I31;
 const declaration_type_enum_private$198_members$item = (value: declaration_type_enum_private$Slots['members']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.enum.private.members', value);
@@ -76183,7 +76139,7 @@ const declaration_type_enum_public$198_bounds = (value: declaration_type_enum_pu
 			return unbuilt('declaration.type.enum.public.bounds', value);
 	}
 };
-type declaration_type_enum_public$198_members$item$Item = _I33;
+type declaration_type_enum_public$198_members$item$Item = _I31;
 const declaration_type_enum_public$198_members$item = (value: declaration_type_enum_public$Slots['members']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.enum.public.members', value);
@@ -76501,7 +76457,7 @@ const declaration_type_enum_public_internal$198_bounds = (
 			return unbuilt('declaration.type.enum.public.internal.bounds', value);
 	}
 };
-type declaration_type_enum_public_internal$198_members$item$Item = _I33;
+type declaration_type_enum_public_internal$198_members$item$Item = _I31;
 const declaration_type_enum_public_internal$198_members$item = (
 	value: declaration_type_enum_public_internal$Slots['members']
 ) => {
@@ -76822,7 +76778,7 @@ const declaration_type_enum_public_parent$198_bounds = (value: declaration_type_
 			return unbuilt('declaration.type.enum.public.parent.bounds', value);
 	}
 };
-type declaration_type_enum_public_parent$198_members$item$Item = _I33;
+type declaration_type_enum_public_parent$198_members$item$Item = _I31;
 const declaration_type_enum_public_parent$198_members$item = (
 	value: declaration_type_enum_public_parent$Slots['members']
 ) => {
@@ -77145,7 +77101,7 @@ const declaration_type_enum_public_restricted$198_bounds = (
 			return unbuilt('declaration.type.enum.public.restricted.bounds', value);
 	}
 };
-type declaration_type_enum_public_restricted$198_members$item$Item = _I33;
+type declaration_type_enum_public_restricted$198_members$item$Item = _I31;
 const declaration_type_enum_public_restricted$198_members$item = (
 	value: declaration_type_enum_public_restricted$Slots['members']
 ) => {
@@ -77529,7 +77485,7 @@ const declaration_type_interface_trait$213_bounds = (value: declaration_type_int
 	}
 };
 type declaration_type_interface_trait$213_extends$item$Item =
-	| _I34
+	| _I32
 	| RustMap['narrowings']['declaration.type.interface.trait']['extends']['identifier.qualified'];
 const declaration_type_interface_trait$213_extends$item = (
 	value: declaration_type_interface_trait$Slots['extends']
@@ -77650,7 +77606,7 @@ const declaration_type_interface_trait$213_extends$item = (
 			return unbuilt('declaration.type.interface.trait.extends', value);
 	}
 };
-type declaration_type_interface_trait$213_members$item$Item = _I35;
+type declaration_type_interface_trait$213_members$item$Item = _I33;
 const declaration_type_interface_trait$213_members$item = (
 	value: declaration_type_interface_trait$Slots['members']
 ) => {
@@ -78146,7 +78102,7 @@ const declaration_type_interface_trait_private$213_bounds = (
 	}
 };
 type declaration_type_interface_trait_private$213_extends$item$Item =
-	| _I34
+	| _I32
 	| RustMap['narrowings']['declaration.type.interface.trait.private']['extends']['identifier.qualified'];
 const declaration_type_interface_trait_private$213_extends$item = (
 	value: declaration_type_interface_trait_private$Slots['extends']
@@ -78270,7 +78226,7 @@ const declaration_type_interface_trait_private$213_extends$item = (
 			return unbuilt('declaration.type.interface.trait.private.extends', value);
 	}
 };
-type declaration_type_interface_trait_private$213_members$item$Item = _I35;
+type declaration_type_interface_trait_private$213_members$item$Item = _I33;
 const declaration_type_interface_trait_private$213_members$item = (
 	value: declaration_type_interface_trait_private$Slots['members']
 ) => {
@@ -78774,7 +78730,7 @@ const declaration_type_interface_trait_public$213_bounds = (
 	}
 };
 type declaration_type_interface_trait_public$213_extends$item$Item =
-	| _I34
+	| _I32
 	| RustMap['narrowings']['declaration.type.interface.trait.public']['extends']['identifier.qualified'];
 const declaration_type_interface_trait_public$213_extends$item = (
 	value: declaration_type_interface_trait_public$Slots['extends']
@@ -78898,7 +78854,7 @@ const declaration_type_interface_trait_public$213_extends$item = (
 			return unbuilt('declaration.type.interface.trait.public.extends', value);
 	}
 };
-type declaration_type_interface_trait_public$213_members$item$Item = _I35;
+type declaration_type_interface_trait_public$213_members$item$Item = _I33;
 const declaration_type_interface_trait_public$213_members$item = (
 	value: declaration_type_interface_trait_public$Slots['members']
 ) => {
@@ -79402,7 +79358,7 @@ const declaration_type_interface_trait_public_internal$213_bounds = (
 	}
 };
 type declaration_type_interface_trait_public_internal$213_extends$item$Item =
-	| _I34
+	| _I32
 	| RustMap['narrowings']['declaration.type.interface.trait.public.internal']['extends']['identifier.qualified'];
 const declaration_type_interface_trait_public_internal$213_extends$item = (
 	value: declaration_type_interface_trait_public_internal$Slots['extends']
@@ -79526,7 +79482,7 @@ const declaration_type_interface_trait_public_internal$213_extends$item = (
 			return unbuilt('declaration.type.interface.trait.public.internal.extends', value);
 	}
 };
-type declaration_type_interface_trait_public_internal$213_members$item$Item = _I35;
+type declaration_type_interface_trait_public_internal$213_members$item$Item = _I33;
 const declaration_type_interface_trait_public_internal$213_members$item = (
 	value: declaration_type_interface_trait_public_internal$Slots['members']
 ) => {
@@ -80030,7 +79986,7 @@ const declaration_type_interface_trait_public_parent$213_bounds = (
 	}
 };
 type declaration_type_interface_trait_public_parent$213_extends$item$Item =
-	| _I34
+	| _I32
 	| RustMap['narrowings']['declaration.type.interface.trait.public.parent']['extends']['identifier.qualified'];
 const declaration_type_interface_trait_public_parent$213_extends$item = (
 	value: declaration_type_interface_trait_public_parent$Slots['extends']
@@ -80154,7 +80110,7 @@ const declaration_type_interface_trait_public_parent$213_extends$item = (
 			return unbuilt('declaration.type.interface.trait.public.parent.extends', value);
 	}
 };
-type declaration_type_interface_trait_public_parent$213_members$item$Item = _I35;
+type declaration_type_interface_trait_public_parent$213_members$item$Item = _I33;
 const declaration_type_interface_trait_public_parent$213_members$item = (
 	value: declaration_type_interface_trait_public_parent$Slots['members']
 ) => {
@@ -80658,7 +80614,7 @@ const declaration_type_interface_trait_public_restricted$213_bounds = (
 	}
 };
 type declaration_type_interface_trait_public_restricted$213_extends$item$Item =
-	| _I34
+	| _I32
 	| RustMap['narrowings']['declaration.type.interface.trait.public.restricted']['extends']['identifier.qualified'];
 const declaration_type_interface_trait_public_restricted$213_extends$item = (
 	value: declaration_type_interface_trait_public_restricted$Slots['extends']
@@ -80782,7 +80738,7 @@ const declaration_type_interface_trait_public_restricted$213_extends$item = (
 			return unbuilt('declaration.type.interface.trait.public.restricted.extends', value);
 	}
 };
-type declaration_type_interface_trait_public_restricted$213_members$item$Item = _I35;
+type declaration_type_interface_trait_public_restricted$213_members$item$Item = _I33;
 const declaration_type_interface_trait_public_restricted$213_members$item = (
 	value: declaration_type_interface_trait_public_restricted$Slots['members']
 ) => {
@@ -81329,7 +81285,7 @@ const declaration_type_parameter$220_attributes = (value: declaration_type_param
 	return b.attributeItem(attribute$192(value));
 };
 type declaration_type_parameter$220_bounds$item$Item =
-	| _I34
+	| _I32
 	| RustMap['narrowings']['declaration.type_parameter']['bounds']['identifier.qualified'];
 const declaration_type_parameter$220_bounds$item = (value: declaration_type_parameter$Slots['bounds']) => {
 	if (typeof value === 'string') {
@@ -81605,7 +81561,7 @@ const declaration_type_parameter_lifetime$221_attributes = (
 	return b.attributeItem(attribute$192(value));
 };
 type declaration_type_parameter_lifetime$221_bounds$item$Item =
-	| _I34
+	| _I32
 	| RustMap['narrowings']['declaration.type_parameter.lifetime']['bounds']['identifier.qualified'];
 const declaration_type_parameter_lifetime$221_bounds$item = (
 	value: declaration_type_parameter_lifetime$Slots['bounds']
@@ -81726,7 +81682,7 @@ const declaration_type_parameter_lifetime$221_bounds$item = (
 			return unbuilt('declaration.type_parameter.lifetime.bounds', value);
 	}
 };
-type declaration_type_parameter_lifetime$221_name$Item = _I31;
+type declaration_type_parameter_lifetime$221_name$Item = _I30;
 const declaration_type_parameter_lifetime$221_name = (value: declaration_type_parameter_lifetime$221_name$Item) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type_parameter.lifetime.name', value);
@@ -81756,7 +81712,7 @@ const declaration_type_parameter_value$219_attributes = (
 	}
 	return b.attributeItem(attribute$192(value));
 };
-type declaration_type_parameter_value$219_default$Item = _I36;
+type declaration_type_parameter_value$219_default$Item = _I34;
 const declaration_type_parameter_value$219_default = (value: declaration_type_parameter_value$Slots['default']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -82032,7 +81988,7 @@ const declaration_type_struct$425_bounds = (value: declaration_type_struct$Slots
 			return unbuilt('declaration.type.struct.bounds', value);
 	}
 };
-type declaration_type_struct$425_fields$item$Item = _I37;
+type declaration_type_struct$425_fields$item$Item = _I35;
 const declaration_type_struct$425_fields$item = (value: declaration_type_struct$Slots['fields']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.struct.fields', value);
@@ -82116,7 +82072,7 @@ const declaration_type_struct$425_fields$item = (value: declaration_type_struct$
 			return unbuilt('declaration.type.struct.fields', value);
 	}
 };
-type declaration_type_struct$425_fields$kind$Item = _I37;
+type declaration_type_struct$425_fields$kind$Item = _I35;
 const declaration_type_struct$425_fields$kind = (
 	value: declaration_type_struct$Slots['fields']
 ): number | undefined => {
@@ -82242,7 +82198,7 @@ const declaration_type_struct$426_bounds = (value: declaration_type_struct$Slots
 			return unbuilt('declaration.type.struct.bounds', value);
 	}
 };
-type declaration_type_struct$426_fields$item$Item = _I37;
+type declaration_type_struct$426_fields$item$Item = _I35;
 const declaration_type_struct$426_fields$item = (value: declaration_type_struct$Slots['fields']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.struct.fields', value);
@@ -82277,7 +82233,7 @@ const declaration_type_struct$426_fields$item = (value: declaration_type_struct$
 			return unbuilt('declaration.type.struct.fields', value);
 	}
 };
-type declaration_type_struct$426_fields$kind$Item = _I37;
+type declaration_type_struct$426_fields$kind$Item = _I35;
 const declaration_type_struct$426_fields$kind = (
 	value: declaration_type_struct$Slots['fields']
 ): number | undefined => {
@@ -85163,7 +85119,7 @@ const declaration_type_type_alias$207_value = (value: declaration_type_type_alia
 	}
 };
 type declaration_type_type_alias_associated$214_bounds$1$Item =
-	| _I38
+	| _I36
 	| RustMap['narrowings']['declaration.type.type_alias.associated']['bounds']['identifier.qualified'];
 const declaration_type_type_alias_associated$214_bounds$1 = (
 	value: declaration_type_type_alias_associated$Slots['bounds']
@@ -85239,7 +85195,7 @@ const declaration_type_type_alias_associated$214_bounds$1 = (
 	}
 };
 type declaration_type_type_alias_associated$214_bounds$item$Item =
-	| _I38
+	| _I36
 	| RustMap['narrowings']['declaration.type.type_alias.associated']['bounds']['identifier.qualified'];
 const declaration_type_type_alias_associated$214_bounds$item = (
 	value: declaration_type_type_alias_associated$Slots['bounds']
@@ -87948,7 +87904,7 @@ const declaration_type_union_public_restricted$197_typeParameters$item = (
 			return unbuilt('declaration.type.union.public.restricted.typeParameters', value);
 	}
 };
-type declaration_variable$206_name$Item = _I39;
+type declaration_variable$206_name$Item = _I37;
 const declaration_variable$206_name = (value: declaration_variable$Slots['name']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -88453,7 +88409,7 @@ const declaration_variable$206_value = (value: declaration_variable$Slots['value
 			return unbuilt('declaration.variable.value', value);
 	}
 };
-type declaration_variable$222_alternative$Item = _I40;
+type declaration_variable$222_alternative$Item = _I38;
 const declaration_variable$222_alternative = (value: declaration_variable$Slots['alternative']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.variable.alternative', value);
@@ -92196,7 +92152,7 @@ const element_predicate$389_bounded = (value: element_predicate$Slots['bounded']
 	}
 };
 type element_predicate$389_bounds$item$Item =
-	| _I34
+	| _I32
 	| RustMap['narrowings']['element.predicate']['bounds']['identifier.qualified'];
 const element_predicate$389_bounds$item = (value: element_predicate$Slots['bounds']) => {
 	if (typeof value === 'string') {
@@ -92366,7 +92322,7 @@ const element_predicate$389_typeParameters$item = (value: element_predicate$Slot
 			return unbuilt('element.predicate.typeParameters', value);
 	}
 };
-type element_predicate_lifetime$388_bounded$Item = _I31;
+type element_predicate_lifetime$388_bounded$Item = _I30;
 const element_predicate_lifetime$388_bounded = (value: element_predicate_lifetime$388_bounded$Item) => {
 	if (typeof value === 'string') {
 		return untexted('element.predicate.lifetime.bounded', value);
@@ -92381,7 +92337,7 @@ const element_predicate_lifetime$388_bounded = (value: element_predicate_lifetim
 	return identifier_lifetime$237(value);
 };
 type element_predicate_lifetime$388_bounds$item$Item =
-	| _I34
+	| _I32
 	| RustMap['narrowings']['element.predicate.lifetime']['bounds']['identifier.qualified'];
 const element_predicate_lifetime$388_bounds$item = (value: element_predicate_lifetime$Slots['bounds']) => {
 	if (typeof value === 'string') {
@@ -92879,7 +92835,7 @@ const element_struct_field$281_attributes = (value: element_struct_field$Slots['
 	}
 	return b.attributeItem(attribute$192(value));
 };
-type element_struct_field$281_name$Item = _I41;
+type element_struct_field$281_name$Item = _I39;
 const element_struct_field$281_name = (value: element_struct_field$281_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -92926,7 +92882,7 @@ const element_struct_field$282_attributes = (value: element_struct_field$Slots['
 	}
 	return b.attributeItem(attribute$192(value));
 };
-type element_struct_field$282_name$Item = _I41;
+type element_struct_field$282_name$Item = _I39;
 const element_struct_field$282_name = (value: element_struct_field$282_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -93328,7 +93284,7 @@ const element_struct_field$282_value = (value: element_struct_field$Slots['value
 	}
 };
 type element_type_argument$433_argument$Item =
-	| _I42
+	| _I40
 	| RustMap['narrowings']['element.type_argument']['argument']['identifier.qualified'];
 const element_type_argument$433_argument = (value: element_type_argument$Slots['argument']) => {
 	if (typeof value === 'string') {
@@ -93532,7 +93488,7 @@ const element_type_argument$433_argument = (value: element_type_argument$Slots['
 	}
 };
 type element_type_argument$433_bounds$Item =
-	| _I34
+	| _I32
 	| RustMap['narrowings']['element.type_argument']['bounds']['identifier.qualified'];
 const element_type_argument$433_bounds = (value: element_type_argument$Slots['bounds']) => {
 	if (typeof value === 'string') {
@@ -93788,7 +93744,7 @@ const element_type_binding$248_type = (value: element_type_binding$Slots['type']
 			return unbuilt('element.type_binding.type', value);
 	}
 };
-type element_type_binding$248_typeArguments$item$Item = _I43;
+type element_type_binding$248_typeArguments$item$Item = _I41;
 const element_type_binding$248_typeArguments$item = (value: element_type_binding$Slots['typeArguments']) => {
 	if (typeof value === 'string') {
 		return untexted('element.type_binding.typeArguments', value);
@@ -115386,7 +115342,7 @@ const expression_binary_shift_right$267_operand = (value: expression_binary_shif
 	}
 };
 type expression_call$273_arguments$Item =
-	| _I44
+	| _I42
 	| RustMap['narrowings']['expression.call']['arguments']['identifier.qualified'];
 const expression_call$273_arguments = (value: expression_call$Slots['arguments']) => {
 	if (typeof value === 'string') {
@@ -115771,7 +115727,7 @@ const expression_call$273_arguments = (value: expression_call$Slots['arguments']
 	}
 };
 type expression_call$273_arguments$item$Item =
-	| _I44
+	| _I42
 	| RustMap['narrowings']['expression.call']['arguments']['identifier.qualified'];
 const expression_call$273_arguments$item = (value: expression_call$Slots['arguments']) => {
 	if (typeof value === 'string') {
@@ -116138,7 +116094,7 @@ const expression_call$273_arguments$item = (value: expression_call$Slots['argume
 			return unbuilt('expression.call.arguments', value);
 	}
 };
-type expression_call$273_callee$Item = _I45;
+type expression_call$273_callee$Item = _I43;
 const expression_call$273_callee = (value: expression_call$Slots['callee']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -116276,10 +116232,10 @@ const expression_call$273_callee = (value: expression_call$Slots['callee']) => {
 		case 'macro':
 		case 'expression.call.macro':
 			return expression_call_macro$256(value);
-		case 'call.member':
+		case 'member':
 		case 'expression.call.member':
 			return expression_call_member$273(value);
-		case 'call.qualified':
+		case 'qualified':
 		case 'expression.call.qualified':
 			return expression_call_qualified$273(value);
 		case 'conversion':
@@ -116486,7 +116442,7 @@ const expression_call$273_callee = (value: expression_call$Slots['callee']) => {
 			return unbuilt('expression.call.callee', value);
 	}
 };
-type expression_call$273_callee$1$Item = _I45;
+type expression_call$273_callee$1$Item = _I43;
 const expression_call$273_callee$1 = (value: expression_call$Slots['callee']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -116600,10 +116556,10 @@ const expression_call$273_callee$1 = (value: expression_call$Slots['callee']) =>
 		case 'macro':
 		case 'expression.call.macro':
 			return unbuilt('expression.call.callee', value);
-		case 'call.member':
+		case 'member':
 		case 'expression.call.member':
 			return unbuilt('expression.call.callee', value);
-		case 'call.qualified':
+		case 'qualified':
 		case 'expression.call.qualified':
 			return unbuilt('expression.call.callee', value);
 		case 'conversion':
@@ -116738,7 +116694,7 @@ const expression_call$273_callee$1 = (value: expression_call$Slots['callee']) =>
 			return unbuilt('expression.call.callee', value);
 	}
 };
-type expression_call$273_typeArguments$item$Item = _I43;
+type expression_call$273_typeArguments$item$Item = _I41;
 const expression_call$273_typeArguments$item = (value: expression_call$Slots['typeArguments']) => {
 	if (typeof value === 'string') {
 		return untexted('expression.call.typeArguments', value);
@@ -116779,7 +116735,7 @@ const expression_call_macro$256_arguments = (value: expression_call_macro$256_ar
 	}
 };
 type expression_call_macro$256_callee$Item =
-	| _I46
+	| _I44
 	| RustMap['narrowings']['expression.call.macro']['callee']['identifier.qualified'];
 const expression_call_macro$256_callee = (value: expression_call_macro$Slots['callee']) => {
 	if (typeof value === 'string') {
@@ -116806,7 +116762,7 @@ const expression_call_macro$256_callee = (value: expression_call_macro$Slots['ca
 	}
 };
 type expression_call_member$273_arguments$Item =
-	| _I44
+	| _I42
 	| RustMap['narrowings']['expression.call.member']['arguments']['identifier.qualified'];
 const expression_call_member$273_arguments = (value: expression_call_member$Slots['arguments']) => {
 	if (typeof value === 'string') {
@@ -117191,7 +117147,7 @@ const expression_call_member$273_arguments = (value: expression_call_member$Slot
 	}
 };
 type expression_call_member$273_arguments$item$Item =
-	| _I44
+	| _I42
 	| RustMap['narrowings']['expression.call.member']['arguments']['identifier.qualified'];
 const expression_call_member$273_arguments$item = (value: expression_call_member$Slots['arguments']) => {
 	if (typeof value === 'string') {
@@ -117558,7 +117514,7 @@ const expression_call_member$273_arguments$item = (value: expression_call_member
 			return unbuilt('expression.call.member.arguments', value);
 	}
 };
-type expression_call_member$273_callee$Item = _I47;
+type expression_call_member$273_callee$Item = _I45;
 const expression_call_member$273_callee = (value: expression_call_member$Slots['callee']) => {
 	if (typeof value === 'string') {
 		return untexted('expression.call.member.callee', value);
@@ -117570,15 +117526,9 @@ const expression_call_member$273_callee = (value: expression_call_member$Slots['
 		if (seated(value, [305])) return value;
 		return unseated('expression.call.member.callee', value);
 	}
-	switch (value.$path) {
-		case 'member':
-		case 'expression.member':
-			return expression_member$305(value);
-		default:
-			return unbuilt('expression.call.member.callee', value);
-	}
+	return expression_member$305(value);
 };
-type expression_call_member$273_callee$1$Item = _I47;
+type expression_call_member$273_callee$1$Item = _I45;
 const expression_call_member$273_callee$1 = (value: expression_call_member$Slots['callee']) => {
 	if (typeof value === 'string') {
 		return untexted('expression.call.member.callee', value);
@@ -117590,15 +117540,9 @@ const expression_call_member$273_callee$1 = (value: expression_call_member$Slots
 		if (seated(value, [305])) return value;
 		return unseated('expression.call.member.callee', value);
 	}
-	switch (value.$path) {
-		case 'member':
-		case 'expression.member':
-			return expression_member$305(value);
-		default:
-			return unbuilt('expression.call.member.callee', value);
-	}
+	return expression_member$305(value);
 };
-type expression_call_member$273_typeArguments$item$Item = _I43;
+type expression_call_member$273_typeArguments$item$Item = _I41;
 const expression_call_member$273_typeArguments$item = (value: expression_call_member$Slots['typeArguments']) => {
 	if (typeof value === 'string') {
 		return untexted('expression.call.member.typeArguments', value);
@@ -117613,7 +117557,7 @@ const expression_call_member$273_typeArguments$item = (value: expression_call_me
 	return element_type_argument$433(value);
 };
 type expression_call_qualified$273_arguments$item$Item =
-	| _I44
+	| _I42
 	| RustMap['narrowings']['expression.call.qualified']['arguments']['identifier.qualified'];
 const expression_call_qualified$273_arguments$item = (value: expression_call_qualified$Slots['arguments']) => {
 	if (typeof value === 'string') {
@@ -117981,7 +117925,7 @@ const expression_call_qualified$273_arguments$item = (value: expression_call_qua
 	}
 };
 type expression_call_qualified$273_callee$Item =
-	| _I48
+	| ArmInput<PathInput<RustMap, 'identifier.qualified', never, 'scoped_identifier'>, identifier_qualified$260$Slots>
 	| RustMap['narrowings']['expression.call.qualified']['callee']['identifier.qualified'];
 const expression_call_qualified$273_callee = (value: expression_call_qualified$Slots['callee']) => {
 	if (typeof value === 'string') {
@@ -117994,16 +117938,10 @@ const expression_call_qualified$273_callee = (value: expression_call_qualified$S
 		if (seated(value, [260])) return value;
 		return unseated('expression.call.qualified.callee', value);
 	}
-	switch (value.$path) {
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$260(value);
-		default:
-			return unbuilt('expression.call.qualified.callee', value);
-	}
+	return identifier_qualified$260(value);
 };
 type expression_call_qualified$273_callee$1$Item =
-	| _I48
+	| ArmInput<PathInput<RustMap, 'identifier.qualified', never, 'scoped_identifier'>, identifier_qualified$260$Slots>
 	| RustMap['narrowings']['expression.call.qualified']['callee']['identifier.qualified'];
 const expression_call_qualified$273_callee$1 = (value: expression_call_qualified$Slots['callee']) => {
 	if (typeof value === 'string') {
@@ -118016,15 +117954,9 @@ const expression_call_qualified$273_callee$1 = (value: expression_call_qualified
 		if (seated(value, [260])) return value;
 		return unseated('expression.call.qualified.callee', value);
 	}
-	switch (value.$path) {
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$260(value);
-		default:
-			return unbuilt('expression.call.qualified.callee', value);
-	}
+	return identifier_qualified$260(value);
 };
-type expression_call_qualified$273_typeArguments$item$Item = _I43;
+type expression_call_qualified$273_typeArguments$item$Item = _I41;
 const expression_call_qualified$273_typeArguments$item = (value: expression_call_qualified$Slots['typeArguments']) => {
 	if (typeof value === 'string') {
 		return untexted('expression.call.qualified.typeArguments', value);
@@ -118520,7 +118452,7 @@ const expression_cast_conversion$270_type = (value: expression_cast_conversion$S
 	}
 };
 type expression_collection_list$445_elements$item$Item =
-	| _I49
+	| _I46
 	| RustMap['narrowings']['expression.collection.list']['elements']['identifier.qualified'];
 const expression_collection_list$445_elements$item = (value: expression_collection_list$Slots['elements']) => {
 	if (typeof value === 'string') {
@@ -119617,7 +119549,7 @@ const expression_collection_list_repeat$444_length = (value: expression_collecti
 			return unbuilt('expression.collection.list.repeat.length', value);
 	}
 };
-type expression_collection_struct$279_fields$item$Item = _I50;
+type expression_collection_struct$279_fields$item$Item = _I47;
 const expression_collection_struct$279_fields$item = (value: expression_collection_struct$Slots['fields']) => {
 	if (typeof value === 'string') {
 		return untexted('expression.collection.struct.fields', value);
@@ -119642,7 +119574,7 @@ const expression_collection_struct$279_fields$item = (value: expression_collecti
 	}
 };
 type expression_collection_struct$279_type$Item =
-	| _I51
+	| _I48
 	| RustMap['narrowings']['expression.collection.struct']['type']['identifier.qualified'];
 const expression_collection_struct$279_type = (value: expression_collection_struct$Slots['type']) => {
 	if (typeof value === 'string') {
@@ -119671,7 +119603,7 @@ const expression_collection_struct$279_type = (value: expression_collection_stru
 	}
 };
 type expression_collection_tuple$277_elements$item$Item =
-	| _I49
+	| _I46
 	| RustMap['narrowings']['expression.collection.tuple']['elements']['identifier.qualified'];
 const expression_collection_tuple$277_elements$item = (value: expression_collection_tuple$Slots['elements']) => {
 	if (typeof value === 'string') {
@@ -120039,7 +119971,7 @@ const expression_collection_tuple$277_elements$item = (value: expression_collect
 	}
 };
 type expression_instantiation$242_function$Item =
-	| _I52
+	| _I49
 	| RustMap['narrowings']['expression.instantiation']['function']['identifier.qualified'];
 const expression_instantiation$242_function = (value: expression_instantiation$Slots['function']) => {
 	if (typeof value === 'string') {
@@ -120067,7 +119999,7 @@ const expression_instantiation$242_function = (value: expression_instantiation$S
 			return unbuilt('expression.instantiation.function', value);
 	}
 };
-type expression_instantiation$242_typeArguments$item$Item = _I43;
+type expression_instantiation$242_typeArguments$item$Item = _I41;
 const expression_instantiation$242_typeArguments$item = (value: expression_instantiation$Slots['typeArguments']) => {
 	if (typeof value === 'string') {
 		return untexted('expression.instantiation.typeArguments', value);
@@ -120081,7 +120013,7 @@ const expression_instantiation$242_typeArguments$item = (value: expression_insta
 	}
 	return element_type_argument$433(value);
 };
-type expression_lambda$375_parameters$Item = _I53;
+type expression_lambda$375_parameters$Item = _I50;
 const expression_lambda$375_parameters = (value: expression_lambda$Slots['parameters']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -120104,7 +120036,7 @@ const expression_lambda$375_parameters = (value: expression_lambda$Slots['parame
 		return b.closureParameters(declaration_parameter$232(value));
 	}
 };
-type expression_lambda$375_parameters$item$Item = _I53;
+type expression_lambda$375_parameters$item$Item = _I50;
 const expression_lambda$375_parameters$item = (value: expression_lambda$Slots['parameters']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -121324,7 +121256,7 @@ const expression_lambda$375_trailingExpression = (value: expression_lambda$Slots
 	}
 };
 type expression_lambda$376_body$Item =
-	| _I54
+	| _I51
 	| RustMap['narrowings']['expression.lambda']['body']['identifier.qualified'];
 const expression_lambda$376_body = (value: expression_lambda$Slots['body']) => {
 	if (typeof value === 'string') {
@@ -121691,7 +121623,7 @@ const expression_lambda$376_body = (value: expression_lambda$Slots['body']) => {
 			return unbuilt('expression.lambda.body', value);
 	}
 };
-type expression_lambda$376_parameters$Item = _I53;
+type expression_lambda$376_parameters$Item = _I50;
 const expression_lambda$376_parameters = (value: expression_lambda$Slots['parameters']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -121714,7 +121646,7 @@ const expression_lambda$376_parameters = (value: expression_lambda$Slots['parame
 		return b.closureParameters(declaration_parameter$232(value));
 	}
 };
-type expression_lambda$376_parameters$item$Item = _I53;
+type expression_lambda$376_parameters$item$Item = _I50;
 const expression_lambda$376_parameters$item = (value: expression_lambda$Slots['parameters']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -123182,7 +123114,7 @@ const expression_member$305_object = (value: expression_member$Slots['object']) 
 			return unbuilt('expression.member.object', value);
 	}
 };
-type expression_member$305_property$Item = _I41;
+type expression_member$305_property$Item = _I39;
 const expression_member$305_property = (value: expression_member$305_property$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -132013,7 +131945,7 @@ const identifier_lifetime$237_name = (value: identifier_lifetime$237_name$Item) 
 			return unbuilt('identifier.lifetime.name', value);
 	}
 };
-type identifier_qualified$260_name$Item = _I55;
+type identifier_qualified$260_name$Item = _I52;
 const identifier_qualified$260_name = (value: identifier_qualified$260_name$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -132046,7 +131978,7 @@ const identifier_qualified$260_name = (value: identifier_qualified$260_name$Item
 	}
 };
 type identifier_qualified$260_qualifier$Item =
-	| _I56
+	| _I53
 	| RustMap['narrowings']['identifier.qualified']['qualifier']['identifier.qualified'];
 const identifier_qualified$260_qualifier = (value: identifier_qualified$260_261$Slots['qualifier']) => {
 	if (typeof value === 'string') {
@@ -132100,7 +132032,7 @@ const identifier_qualified$260_qualifier = (value: identifier_qualified$260_261$
 			return unbuilt('identifier.qualified.qualifier', value);
 	}
 };
-type identifier_qualified$261_name$Item = _I55;
+type identifier_qualified$261_name$Item = _I52;
 const identifier_qualified$261_name = (value: identifier_qualified$261_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -132122,7 +132054,7 @@ const identifier_qualified$261_name = (value: identifier_qualified$261_name$Item
 	}
 };
 type identifier_qualified$261_qualifier$Item =
-	| _I56
+	| _I53
 	| RustMap['narrowings']['identifier.qualified']['qualifier']['identifier.qualified'];
 const identifier_qualified$261_qualifier = (value: identifier_qualified$260_261$Slots['qualifier']) => {
 	if (typeof value === 'string') {
@@ -132178,7 +132110,7 @@ const identifier_qualified$261_qualifier = (value: identifier_qualified$260_261$
 			return unbuilt('identifier.qualified.qualifier', value);
 	}
 };
-type identifier_qualified$262_name$Item = _I55;
+type identifier_qualified$262_name$Item = _I52;
 const identifier_qualified$262_name = (value: identifier_qualified$262_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -132200,7 +132132,7 @@ const identifier_qualified$262_name = (value: identifier_qualified$262_name$Item
 	}
 };
 type identifier_qualified$262_qualifier$Item =
-	| _I57
+	| _I54
 	| RustMap['narrowings']['identifier.qualified']['qualifier']['identifier.qualified'];
 const identifier_qualified$262_qualifier = (value: identifier_qualified$262$Slots['qualifier']) => {
 	if (typeof value === 'string') {
@@ -132257,7 +132189,7 @@ const identifier_qualified$262_qualifier = (value: identifier_qualified$262$Slot
 			return unbuilt('identifier.qualified.qualifier', value);
 	}
 };
-type literal_character$145_content$Item = _I58;
+type literal_character$145_content$Item = _I55;
 const literal_character$145_content = (value: literal_character$145_content$Item) => {
 	if (typeof value === 'string') {
 		return value;
@@ -132271,7 +132203,7 @@ const literal_character$145_content = (value: literal_character$145_content$Item
 	}
 	throw new Error('literal.character.content takes no structure');
 };
-type literal_character$147_content$Item = _I58;
+type literal_character$147_content$Item = _I55;
 const literal_character$147_content = (value: literal_character$147_content$Item) => {
 	if (typeof value === 'string') return untexted('literal.character.content', value);
 	if (partIs(value, 'literal.string.escape')) {
@@ -132285,7 +132217,7 @@ const literal_character$147_content = (value: literal_character$147_content$Item
 	}
 	throw new Error('literal.character.content takes no structure');
 };
-type literal_character$148_content$Item = _I58;
+type literal_character$148_content$Item = _I55;
 const literal_character$148_content = (value: literal_character$148_content$Item) => {
 	if (typeof value === 'string') return untexted('literal.character.content', value);
 	if (partIs(value, 'literal.string.escape')) {
@@ -132299,7 +132231,7 @@ const literal_character$148_content = (value: literal_character$148_content$Item
 	}
 	throw new Error('literal.character.content takes no structure');
 };
-type literal_character$149_content$Item = _I58;
+type literal_character$149_content$Item = _I55;
 const literal_character$149_content = (value: literal_character$149_content$Item) => {
 	if (typeof value === 'string') return untexted('literal.character.content', value);
 	if (partIs(value, 'literal.string.escape')) {
@@ -132313,7 +132245,7 @@ const literal_character$149_content = (value: literal_character$149_content$Item
 	}
 	throw new Error('literal.character.content takes no structure');
 };
-type literal_character$150_content$Item = _I58;
+type literal_character$150_content$Item = _I55;
 const literal_character$150_content = (value: literal_character$150_content$Item) => {
 	if (typeof value === 'string') return untexted('literal.character.content', value);
 	if (partIs(value, 'literal.string.escape')) {
@@ -132327,7 +132259,7 @@ const literal_character$150_content = (value: literal_character$150_content$Item
 	}
 	throw new Error('literal.character.content takes no structure');
 };
-type literal_number_integer$141_suffix$Item = _I59;
+type literal_number_integer$141_suffix$Item = _I56;
 const literal_number_integer$141_suffix = (value: literal_number_integer$141_suffix$Item) => {
 	if (typeof value === 'string') {
 		return value;
@@ -132340,7 +132272,7 @@ const literal_number_integer$141_suffix = (value: literal_number_integer$141_suf
 	}
 	throw new Error('literal.number.integer.suffix takes no structure');
 };
-type literal_number_integer_binary$143_suffix$Item = _I59;
+type literal_number_integer_binary$143_suffix$Item = _I56;
 const literal_number_integer_binary$143_suffix = (value: literal_number_integer_binary$143_suffix$Item) => {
 	if (typeof value === 'string') {
 		return value;
@@ -132353,7 +132285,7 @@ const literal_number_integer_binary$143_suffix = (value: literal_number_integer_
 	}
 	throw new Error('literal.number.integer.binary.suffix takes no structure');
 };
-type literal_number_integer_hex$142_suffix$Item = _I59;
+type literal_number_integer_hex$142_suffix$Item = _I56;
 const literal_number_integer_hex$142_suffix = (value: literal_number_integer_hex$142_suffix$Item) => {
 	if (typeof value === 'string') {
 		return value;
@@ -132366,7 +132298,7 @@ const literal_number_integer_hex$142_suffix = (value: literal_number_integer_hex
 	}
 	throw new Error('literal.number.integer.hex.suffix takes no structure');
 };
-type literal_number_integer_octal$144_suffix$Item = _I59;
+type literal_number_integer_octal$144_suffix$Item = _I56;
 const literal_number_integer_octal$144_suffix = (value: literal_number_integer_octal$144_suffix$Item) => {
 	if (typeof value === 'string') {
 		return value;
@@ -132379,7 +132311,7 @@ const literal_number_integer_octal$144_suffix = (value: literal_number_integer_o
 	}
 	throw new Error('literal.number.integer.octal.suffix takes no structure');
 };
-type literal_number_negative$327_value$Item = _I60;
+type literal_number_negative$327_value$Item = _I57;
 const literal_number_negative$327_value = (value: literal_number_negative$327_value$Item) => {
 	if (typeof value === 'string') {
 		return untexted('literal.number.negative.value', value);
@@ -132414,7 +132346,7 @@ const literal_number_negative$327_value = (value: literal_number_negative$327_va
 			return unbuilt('literal.number.negative.value', value);
 	}
 };
-type literal_string$329_elements$Item = _I61;
+type literal_string$329_elements$Item = _I58;
 const literal_string$329_elements = (value: literal_string$329_elements$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[^"\\]+))$/u.test(value)) return b.stringContent(value);
@@ -132450,7 +132382,7 @@ const literal_string$329_elements = (value: literal_string$329_elements$Item) =>
 			return unbuilt('literal.string.elements', value);
 	}
 };
-type literal_string_bytes$329_elements$Item = _I61;
+type literal_string_bytes$329_elements$Item = _I58;
 const literal_string_bytes$329_elements = (value: literal_string_bytes$329_elements$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[^"\\]+))$/u.test(value)) return b.stringContent(value);
@@ -132486,7 +132418,7 @@ const literal_string_bytes$329_elements = (value: literal_string_bytes$329_eleme
 			return unbuilt('literal.string.bytes.elements', value);
 	}
 };
-type literal_string_c$329_elements$Item = _I61;
+type literal_string_c$329_elements$Item = _I58;
 const literal_string_c$329_elements = (value: literal_string_c$329_elements$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[^"\\]+))$/u.test(value)) return b.stringContent(value);
@@ -132523,7 +132455,7 @@ const literal_string_c$329_elements = (value: literal_string_c$329_elements$Item
 	}
 };
 type macro_clause_case_match$181_matcher$Item =
-	| _I62
+	| _I59
 	| RustMap['narrowings']['macro.clause.case.match']['matcher']['macro.token_tree.brace']
 	| RustMap['narrowings']['macro.clause.case.match']['matcher']['macro.token_tree.bracket']
 	| RustMap['narrowings']['macro.clause.case.match']['matcher']['macro.token_tree.paren'];
@@ -132553,7 +132485,7 @@ const macro_clause_case_match$181_matcher = (value: macro_clause_case_match$181_
 	}
 };
 type macro_clause_case_match$181_transcriber$Item =
-	| _I63
+	| _I60
 	| RustMap['narrowings']['macro.clause.case.match']['transcriber']['macro.token_tree.brace']
 	| RustMap['narrowings']['macro.clause.case.match']['transcriber']['macro.token_tree.bracket']
 	| RustMap['narrowings']['macro.clause.case.match']['transcriber']['macro.token_tree.paren'];
@@ -132582,7 +132514,7 @@ const macro_clause_case_match$181_transcriber = (value: macro_clause_case_match$
 			return unbuilt('macro.clause.case.match.transcriber', value);
 	}
 };
-type macro_group$414_tokens$Item = _I64;
+type macro_group$414_tokens$Item = _I61;
 const macro_group$414_tokens = (value: macro_group$414_tokens$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -133002,7 +132934,7 @@ const macro_group$414_tokens = (value: macro_group$414_tokens$Item) => {
 			return unbuilt('macro.group.tokens', value);
 	}
 };
-type macro_group$415_tokens$Item = _I64;
+type macro_group$415_tokens$Item = _I61;
 const macro_group$415_tokens = (value: macro_group$415_tokens$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -133422,7 +133354,7 @@ const macro_group$415_tokens = (value: macro_group$415_tokens$Item) => {
 			return unbuilt('macro.group.tokens', value);
 	}
 };
-type macro_group$416_tokens$Item = _I64;
+type macro_group$416_tokens$Item = _I61;
 const macro_group$416_tokens = (value: macro_group$416_tokens$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -133842,7 +133774,7 @@ const macro_group$416_tokens = (value: macro_group$416_tokens$Item) => {
 			return unbuilt('macro.group.tokens', value);
 	}
 };
-type macro_group_brace$416_tokens$Item = _I64;
+type macro_group_brace$416_tokens$Item = _I61;
 const macro_group_brace$416_tokens = (value: macro_group_brace$416_tokens$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -134262,7 +134194,7 @@ const macro_group_brace$416_tokens = (value: macro_group_brace$416_tokens$Item) 
 			return unbuilt('macro.group.brace.tokens', value);
 	}
 };
-type macro_group_bracket$415_tokens$Item = _I64;
+type macro_group_bracket$415_tokens$Item = _I61;
 const macro_group_bracket$415_tokens = (value: macro_group_bracket$415_tokens$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -134682,7 +134614,7 @@ const macro_group_bracket$415_tokens = (value: macro_group_bracket$415_tokens$It
 			return unbuilt('macro.group.bracket.tokens', value);
 	}
 };
-type macro_group_paren$414_tokens$Item = _I64;
+type macro_group_paren$414_tokens$Item = _I61;
 const macro_group_paren$414_tokens = (value: macro_group_paren$414_tokens$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -135102,7 +135034,7 @@ const macro_group_paren$414_tokens = (value: macro_group_paren$414_tokens$Item) 
 			return unbuilt('macro.group.paren.tokens', value);
 	}
 };
-type macro_identifier_metavariable_block$184_name$Item = _I65;
+type macro_identifier_metavariable_block$184_name$Item = _I62;
 const macro_identifier_metavariable_block$184_name = (value: macro_identifier_metavariable_block$184_name$Item) => {
 	if (typeof value === 'string') {
 		return untexted('macro.identifier.metavariable.block.name', value);
@@ -135121,7 +135053,7 @@ const macro_identifier_metavariable_block$184_name = (value: macro_identifier_me
 			return unbuilt('macro.identifier.metavariable.block.name', value);
 	}
 };
-type macro_identifier_metavariable_expression$184_name$Item = _I65;
+type macro_identifier_metavariable_expression$184_name$Item = _I62;
 const macro_identifier_metavariable_expression$184_name = (
 	value: macro_identifier_metavariable_expression$184_name$Item
 ) => {
@@ -135145,7 +135077,7 @@ const macro_identifier_metavariable_expression$184_name = (
 			return unbuilt('macro.identifier.metavariable.expression.name', value);
 	}
 };
-type macro_identifier_metavariable_expression_edition_2021$184_name$Item = _I65;
+type macro_identifier_metavariable_expression_edition_2021$184_name$Item = _I62;
 const macro_identifier_metavariable_expression_edition_2021$184_name = (
 	value: macro_identifier_metavariable_expression_edition_2021$184_name$Item
 ) => {
@@ -135169,7 +135101,7 @@ const macro_identifier_metavariable_expression_edition_2021$184_name = (
 			return unbuilt('macro.identifier.metavariable.expression.edition_2021.name', value);
 	}
 };
-type macro_identifier_metavariable_identifier$184_name$Item = _I65;
+type macro_identifier_metavariable_identifier$184_name$Item = _I62;
 const macro_identifier_metavariable_identifier$184_name = (
 	value: macro_identifier_metavariable_identifier$184_name$Item
 ) => {
@@ -135193,7 +135125,7 @@ const macro_identifier_metavariable_identifier$184_name = (
 			return unbuilt('macro.identifier.metavariable.identifier.name', value);
 	}
 };
-type macro_identifier_metavariable_item$184_name$Item = _I65;
+type macro_identifier_metavariable_item$184_name$Item = _I62;
 const macro_identifier_metavariable_item$184_name = (value: macro_identifier_metavariable_item$184_name$Item) => {
 	if (typeof value === 'string') {
 		return untexted('macro.identifier.metavariable.item.name', value);
@@ -135212,7 +135144,7 @@ const macro_identifier_metavariable_item$184_name = (value: macro_identifier_met
 			return unbuilt('macro.identifier.metavariable.item.name', value);
 	}
 };
-type macro_identifier_metavariable_lifetime$184_name$Item = _I65;
+type macro_identifier_metavariable_lifetime$184_name$Item = _I62;
 const macro_identifier_metavariable_lifetime$184_name = (
 	value: macro_identifier_metavariable_lifetime$184_name$Item
 ) => {
@@ -135233,7 +135165,7 @@ const macro_identifier_metavariable_lifetime$184_name = (
 			return unbuilt('macro.identifier.metavariable.lifetime.name', value);
 	}
 };
-type macro_identifier_metavariable_literal$184_name$Item = _I65;
+type macro_identifier_metavariable_literal$184_name$Item = _I62;
 const macro_identifier_metavariable_literal$184_name = (value: macro_identifier_metavariable_literal$184_name$Item) => {
 	if (typeof value === 'string') {
 		return untexted('macro.identifier.metavariable.literal.name', value);
@@ -135252,7 +135184,7 @@ const macro_identifier_metavariable_literal$184_name = (value: macro_identifier_
 			return unbuilt('macro.identifier.metavariable.literal.name', value);
 	}
 };
-type macro_identifier_metavariable_meta$184_name$Item = _I65;
+type macro_identifier_metavariable_meta$184_name$Item = _I62;
 const macro_identifier_metavariable_meta$184_name = (value: macro_identifier_metavariable_meta$184_name$Item) => {
 	if (typeof value === 'string') {
 		return untexted('macro.identifier.metavariable.meta.name', value);
@@ -135271,7 +135203,7 @@ const macro_identifier_metavariable_meta$184_name = (value: macro_identifier_met
 			return unbuilt('macro.identifier.metavariable.meta.name', value);
 	}
 };
-type macro_identifier_metavariable_path$184_name$Item = _I65;
+type macro_identifier_metavariable_path$184_name$Item = _I62;
 const macro_identifier_metavariable_path$184_name = (value: macro_identifier_metavariable_path$184_name$Item) => {
 	if (typeof value === 'string') {
 		return untexted('macro.identifier.metavariable.path.name', value);
@@ -135290,7 +135222,7 @@ const macro_identifier_metavariable_path$184_name = (value: macro_identifier_met
 			return unbuilt('macro.identifier.metavariable.path.name', value);
 	}
 };
-type macro_identifier_metavariable_pattern$184_name$Item = _I65;
+type macro_identifier_metavariable_pattern$184_name$Item = _I62;
 const macro_identifier_metavariable_pattern$184_name = (value: macro_identifier_metavariable_pattern$184_name$Item) => {
 	if (typeof value === 'string') {
 		return untexted('macro.identifier.metavariable.pattern.name', value);
@@ -135309,7 +135241,7 @@ const macro_identifier_metavariable_pattern$184_name = (value: macro_identifier_
 			return unbuilt('macro.identifier.metavariable.pattern.name', value);
 	}
 };
-type macro_identifier_metavariable_pattern_parameter$184_name$Item = _I65;
+type macro_identifier_metavariable_pattern_parameter$184_name$Item = _I62;
 const macro_identifier_metavariable_pattern_parameter$184_name = (
 	value: macro_identifier_metavariable_pattern_parameter$184_name$Item
 ) => {
@@ -135333,7 +135265,7 @@ const macro_identifier_metavariable_pattern_parameter$184_name = (
 			return unbuilt('macro.identifier.metavariable.pattern.parameter.name', value);
 	}
 };
-type macro_identifier_metavariable_statement$184_name$Item = _I65;
+type macro_identifier_metavariable_statement$184_name$Item = _I62;
 const macro_identifier_metavariable_statement$184_name = (
 	value: macro_identifier_metavariable_statement$184_name$Item
 ) => {
@@ -135357,7 +135289,7 @@ const macro_identifier_metavariable_statement$184_name = (
 			return unbuilt('macro.identifier.metavariable.statement.name', value);
 	}
 };
-type macro_identifier_metavariable_token_tree$184_name$Item = _I65;
+type macro_identifier_metavariable_token_tree$184_name$Item = _I62;
 const macro_identifier_metavariable_token_tree$184_name = (
 	value: macro_identifier_metavariable_token_tree$184_name$Item
 ) => {
@@ -135381,7 +135313,7 @@ const macro_identifier_metavariable_token_tree$184_name = (
 			return unbuilt('macro.identifier.metavariable.token_tree.name', value);
 	}
 };
-type macro_identifier_metavariable_type$184_name$Item = _I65;
+type macro_identifier_metavariable_type$184_name$Item = _I62;
 const macro_identifier_metavariable_type$184_name = (value: macro_identifier_metavariable_type$184_name$Item) => {
 	if (typeof value === 'string') {
 		return untexted('macro.identifier.metavariable.type.name', value);
@@ -135400,7 +135332,7 @@ const macro_identifier_metavariable_type$184_name = (value: macro_identifier_met
 			return unbuilt('macro.identifier.metavariable.type.name', value);
 	}
 };
-type macro_identifier_metavariable_visibility$184_name$Item = _I65;
+type macro_identifier_metavariable_visibility$184_name$Item = _I62;
 const macro_identifier_metavariable_visibility$184_name = (
 	value: macro_identifier_metavariable_visibility$184_name$Item
 ) => {
@@ -135440,7 +135372,7 @@ const macro_repetition_one_or_more$185_separator = (value: macro_repetition_one_
 	throw new Error('macro.repetition.one_or_more.separator takes no structure');
 };
 type macro_repetition_one_or_more$185_tokens$Item =
-	| _I66
+	| _I63
 	| RustMap['narrowings']['macro.repetition.one_or_more']['tokens']['macro.token_tree.brace']
 	| RustMap['narrowings']['macro.repetition.one_or_more']['tokens']['macro.token_tree.bracket']
 	| RustMap['narrowings']['macro.repetition.one_or_more']['tokens']['macro.token_tree.paren'];
@@ -135934,7 +135866,7 @@ const macro_repetition_one_or_more$188_separator = (value: macro_repetition_one_
 	throw new Error('macro.repetition.one_or_more.separator takes no structure');
 };
 type macro_repetition_one_or_more$188_tokens$Item =
-	| _I67
+	| _I64
 	| RustMap['narrowings']['macro.repetition.one_or_more']['tokens']['macro.token_tree.brace']
 	| RustMap['narrowings']['macro.repetition.one_or_more']['tokens']['macro.token_tree.bracket']
 	| RustMap['narrowings']['macro.repetition.one_or_more']['tokens']['macro.token_tree.paren'];
@@ -136383,7 +136315,7 @@ const macro_repetition_zero_or_more$185_separator = (value: macro_repetition_zer
 	throw new Error('macro.repetition.zero_or_more.separator takes no structure');
 };
 type macro_repetition_zero_or_more$185_tokens$Item =
-	| _I66
+	| _I63
 	| RustMap['narrowings']['macro.repetition.zero_or_more']['tokens']['macro.token_tree.brace']
 	| RustMap['narrowings']['macro.repetition.zero_or_more']['tokens']['macro.token_tree.bracket']
 	| RustMap['narrowings']['macro.repetition.zero_or_more']['tokens']['macro.token_tree.paren'];
@@ -136877,7 +136809,7 @@ const macro_repetition_zero_or_more$188_separator = (value: macro_repetition_zer
 	throw new Error('macro.repetition.zero_or_more.separator takes no structure');
 };
 type macro_repetition_zero_or_more$188_tokens$Item =
-	| _I67
+	| _I64
 	| RustMap['narrowings']['macro.repetition.zero_or_more']['tokens']['macro.token_tree.brace']
 	| RustMap['narrowings']['macro.repetition.zero_or_more']['tokens']['macro.token_tree.bracket']
 	| RustMap['narrowings']['macro.repetition.zero_or_more']['tokens']['macro.token_tree.paren'];
@@ -137326,7 +137258,7 @@ const macro_repetition_zero_or_one$185_separator = (value: macro_repetition_zero
 	throw new Error('macro.repetition.zero_or_one.separator takes no structure');
 };
 type macro_repetition_zero_or_one$185_tokens$Item =
-	| _I66
+	| _I63
 	| RustMap['narrowings']['macro.repetition.zero_or_one']['tokens']['macro.token_tree.brace']
 	| RustMap['narrowings']['macro.repetition.zero_or_one']['tokens']['macro.token_tree.bracket']
 	| RustMap['narrowings']['macro.repetition.zero_or_one']['tokens']['macro.token_tree.paren'];
@@ -137820,7 +137752,7 @@ const macro_repetition_zero_or_one$188_separator = (value: macro_repetition_zero
 	throw new Error('macro.repetition.zero_or_one.separator takes no structure');
 };
 type macro_repetition_zero_or_one$188_tokens$Item =
-	| _I67
+	| _I64
 	| RustMap['narrowings']['macro.repetition.zero_or_one']['tokens']['macro.token_tree.brace']
 	| RustMap['narrowings']['macro.repetition.zero_or_one']['tokens']['macro.token_tree.bracket']
 	| RustMap['narrowings']['macro.repetition.zero_or_one']['tokens']['macro.token_tree.paren'];
@@ -138254,7 +138186,7 @@ const macro_repetition_zero_or_one$188_tokens = (value: macro_repetition_zero_or
 	}
 };
 type macro_token_tree_brace$410_tokens$Item =
-	| _I66
+	| _I63
 	| RustMap['narrowings']['macro.token_tree.brace']['tokens']['macro.token_tree.brace']
 	| RustMap['narrowings']['macro.token_tree.brace']['tokens']['macro.token_tree.bracket']
 	| RustMap['narrowings']['macro.token_tree.brace']['tokens']['macro.token_tree.paren'];
@@ -138733,7 +138665,7 @@ const macro_token_tree_brace$410_tokens = (value: macro_token_tree_brace$410_tok
 	}
 };
 type macro_token_tree_brace$413_tokens$Item =
-	| _I67
+	| _I64
 	| RustMap['narrowings']['macro.token_tree.brace']['tokens']['macro.token_tree.brace']
 	| RustMap['narrowings']['macro.token_tree.brace']['tokens']['macro.token_tree.bracket']
 	| RustMap['narrowings']['macro.token_tree.brace']['tokens']['macro.token_tree.paren'];
@@ -139167,7 +139099,7 @@ const macro_token_tree_brace$413_tokens = (value: macro_token_tree_brace$413$Slo
 	}
 };
 type macro_token_tree_bracket$409_tokens$Item =
-	| _I66
+	| _I63
 	| RustMap['narrowings']['macro.token_tree.bracket']['tokens']['macro.token_tree.brace']
 	| RustMap['narrowings']['macro.token_tree.bracket']['tokens']['macro.token_tree.bracket']
 	| RustMap['narrowings']['macro.token_tree.bracket']['tokens']['macro.token_tree.paren'];
@@ -139646,7 +139578,7 @@ const macro_token_tree_bracket$409_tokens = (value: macro_token_tree_bracket$409
 	}
 };
 type macro_token_tree_bracket$412_tokens$Item =
-	| _I67
+	| _I64
 	| RustMap['narrowings']['macro.token_tree.bracket']['tokens']['macro.token_tree.brace']
 	| RustMap['narrowings']['macro.token_tree.bracket']['tokens']['macro.token_tree.bracket']
 	| RustMap['narrowings']['macro.token_tree.bracket']['tokens']['macro.token_tree.paren'];
@@ -140080,7 +140012,7 @@ const macro_token_tree_bracket$412_tokens = (value: macro_token_tree_bracket$412
 	}
 };
 type macro_token_tree_paren$408_tokens$Item =
-	| _I66
+	| _I63
 	| RustMap['narrowings']['macro.token_tree.paren']['tokens']['macro.token_tree.brace']
 	| RustMap['narrowings']['macro.token_tree.paren']['tokens']['macro.token_tree.bracket']
 	| RustMap['narrowings']['macro.token_tree.paren']['tokens']['macro.token_tree.paren'];
@@ -140559,7 +140491,7 @@ const macro_token_tree_paren$408_tokens = (value: macro_token_tree_paren$408_tok
 	}
 };
 type macro_token_tree_paren$411_tokens$Item =
-	| _I67
+	| _I64
 	| RustMap['narrowings']['macro.token_tree.paren']['tokens']['macro.token_tree.brace']
 	| RustMap['narrowings']['macro.token_tree.paren']['tokens']['macro.token_tree.bracket']
 	| RustMap['narrowings']['macro.token_tree.paren']['tokens']['macro.token_tree.paren'];
@@ -140992,7 +140924,7 @@ const macro_token_tree_paren$411_tokens = (value: macro_token_tree_paren$411$Slo
 			return unbuilt('macro.token_tree.paren.tokens', value);
 	}
 };
-type modifier_extern$233_abi$Item = _I68;
+type modifier_extern$233_abi$Item = _I65;
 const modifier_extern$233_abi = (value: modifier_extern$233_abi$Item) => {
 	if (typeof value === 'string') {
 		return untexted('modifier.extern.abi', value);
@@ -141094,7 +141026,7 @@ const pattern_declaration_variable$319_name = (value: pattern_declaration_variab
 	}
 };
 type pattern_declaration_variable$319_pattern$Item =
-	| _I32
+	| _I28
 	| RustMap['narrowings']['pattern.declaration.variable']['pattern']['identifier.qualified'];
 const pattern_declaration_variable$319_pattern = (value: pattern_declaration_variable$Slots['pattern']) => {
 	if (typeof value === 'string') {
@@ -141291,7 +141223,7 @@ const pattern_declaration_variable$321_name = (value: pattern_declaration_variab
 	}
 };
 type pattern_declaration_variable$321_pattern$Item =
-	| _I32
+	| _I28
 	| RustMap['narrowings']['pattern.declaration.variable']['pattern']['identifier.qualified'];
 const pattern_declaration_variable$321_pattern = (value: pattern_declaration_variable$Slots['pattern']) => {
 	if (typeof value === 'string') {
@@ -141488,7 +141420,7 @@ const pattern_declaration_variable$322_name = (value: pattern_declaration_variab
 	}
 };
 type pattern_declaration_variable$322_pattern$Item =
-	| _I32
+	| _I28
 	| RustMap['narrowings']['pattern.declaration.variable']['pattern']['identifier.qualified'];
 const pattern_declaration_variable$322_pattern = (value: pattern_declaration_variable$Slots['pattern']) => {
 	if (typeof value === 'string') {
@@ -141888,7 +141820,7 @@ const pattern_element_struct_field$418_pattern = (value: pattern_element_struct_
 	}
 };
 type pattern_expression_binary_logical_or$441_patterns$Item =
-	| _I32
+	| _I28
 	| RustMap['narrowings']['pattern.expression.binary.logical.or']['patterns']['identifier.qualified'];
 const pattern_expression_binary_logical_or$441_patterns = (
 	value: pattern_expression_binary_logical_or$Slots['patterns']
@@ -142250,7 +142182,7 @@ const pattern_expression_call_construct$315_arguments$item = (
 	}
 };
 type pattern_expression_call_construct$315_type$Item =
-	| _I69
+	| _I66
 	| RustMap['narrowings']['pattern.expression.call.construct']['type']['identifier.qualified'];
 const pattern_expression_call_construct$315_type = (value: pattern_expression_call_construct$Slots['type']) => {
 	if (typeof value === 'string') {
@@ -142278,7 +142210,7 @@ const pattern_expression_call_construct$315_type = (value: pattern_expression_ca
 			return unbuilt('pattern.expression.call.construct.type', value);
 	}
 };
-type pattern_expression_call_construct$316_fields$item$Item = _I70;
+type pattern_expression_call_construct$316_fields$item$Item = _I67;
 const pattern_expression_call_construct$316_fields$item = (
 	value: pattern_expression_call_construct$Slots['fields']
 ) => {
@@ -142307,7 +142239,7 @@ const pattern_expression_call_construct$316_fields$item = (
 	}
 };
 type pattern_expression_call_construct$316_type$Item =
-	| _I69
+	| _I66
 	| RustMap['narrowings']['pattern.expression.call.construct']['type']['identifier.qualified'];
 const pattern_expression_call_construct$316_type = (value: pattern_expression_call_construct$Slots['type']) => {
 	if (typeof value === 'string') {
@@ -142362,7 +142294,7 @@ const pattern_expression_call_macro$490_arguments = (value: pattern_expression_c
 	}
 };
 type pattern_expression_call_macro$490_callee$Item =
-	| _I46
+	| _I44
 	| RustMap['narrowings']['pattern.expression.call.macro']['callee']['identifier.qualified'];
 const pattern_expression_call_macro$490_callee = (value: pattern_expression_call_macro$Slots['callee']) => {
 	if (typeof value === 'string') {
@@ -142757,7 +142689,7 @@ const pattern_expression_collection_tuple$313_elements$item = (
 	}
 };
 type pattern_expression_instantiation$312_type$Item =
-	| _I46
+	| _I44
 	| RustMap['narrowings']['pattern.expression.instantiation']['type']['identifier.qualified'];
 const pattern_expression_instantiation$312_type = (value: pattern_expression_instantiation$Slots['type']) => {
 	if (typeof value === 'string') {
@@ -142783,7 +142715,7 @@ const pattern_expression_instantiation$312_type = (value: pattern_expression_ins
 			return unbuilt('pattern.expression.instantiation.type', value);
 	}
 };
-type pattern_expression_instantiation$312_typeArguments$item$Item = _I43;
+type pattern_expression_instantiation$312_typeArguments$item$Item = _I41;
 const pattern_expression_instantiation$312_typeArguments$item = (
 	value: pattern_expression_instantiation$Slots['typeArguments']
 ) => {
@@ -142985,7 +142917,7 @@ const pattern_expression_parenthesized$439_pattern = (value: pattern_expression_
 	}
 };
 type pattern_expression_range$424_start$Item =
-	| _I71
+	| _I68
 	| RustMap['narrowings']['pattern.expression.range']['start']['identifier.qualified'];
 const pattern_expression_range$424_start = (value: pattern_expression_range$Slots['start']) => {
 	if (typeof value === 'string') {
@@ -143128,7 +143060,7 @@ const pattern_expression_range$424_start = (value: pattern_expression_range$Slot
 	}
 };
 type pattern_expression_range_exclusive$422_end$Item =
-	| _I71
+	| _I68
 	| RustMap['narrowings']['pattern.expression.range.exclusive']['end']['identifier.qualified'];
 const pattern_expression_range_exclusive$422_end = (value: pattern_expression_range_exclusive$Slots['end']) => {
 	if (typeof value === 'string') {
@@ -143271,7 +143203,7 @@ const pattern_expression_range_exclusive$422_end = (value: pattern_expression_ra
 	}
 };
 type pattern_expression_range_exclusive$423_end$Item =
-	| _I71
+	| _I68
 	| RustMap['narrowings']['pattern.expression.range.exclusive']['end']['identifier.qualified'];
 const pattern_expression_range_exclusive$423_end = (value: pattern_expression_range_exclusive$Slots['end']) => {
 	if (typeof value === 'string') {
@@ -143414,7 +143346,7 @@ const pattern_expression_range_exclusive$423_end = (value: pattern_expression_ra
 	}
 };
 type pattern_expression_range_exclusive$423_start$Item =
-	| _I71
+	| _I68
 	| RustMap['narrowings']['pattern.expression.range.exclusive']['start']['identifier.qualified'];
 const pattern_expression_range_exclusive$423_start = (value: pattern_expression_range_exclusive$Slots['start']) => {
 	if (typeof value === 'string') {
@@ -143557,7 +143489,7 @@ const pattern_expression_range_exclusive$423_start = (value: pattern_expression_
 	}
 };
 type pattern_expression_range_exclusive$424_start$Item =
-	| _I71
+	| _I68
 	| RustMap['narrowings']['pattern.expression.range.exclusive']['start']['identifier.qualified'];
 const pattern_expression_range_exclusive$424_start = (value: pattern_expression_range_exclusive$Slots['start']) => {
 	if (typeof value === 'string') {
@@ -143700,7 +143632,7 @@ const pattern_expression_range_exclusive$424_start = (value: pattern_expression_
 	}
 };
 type pattern_expression_range_inclusive$422_end$Item =
-	| _I71
+	| _I68
 	| RustMap['narrowings']['pattern.expression.range.inclusive']['end']['identifier.qualified'];
 const pattern_expression_range_inclusive$422_end = (value: pattern_expression_range_inclusive$Slots['end']) => {
 	if (typeof value === 'string') {
@@ -143843,7 +143775,7 @@ const pattern_expression_range_inclusive$422_end = (value: pattern_expression_ra
 	}
 };
 type pattern_expression_range_inclusive$423_end$Item =
-	| _I71
+	| _I68
 	| RustMap['narrowings']['pattern.expression.range.inclusive']['end']['identifier.qualified'];
 const pattern_expression_range_inclusive$423_end = (value: pattern_expression_range_inclusive$Slots['end']) => {
 	if (typeof value === 'string') {
@@ -143986,7 +143918,7 @@ const pattern_expression_range_inclusive$423_end = (value: pattern_expression_ra
 	}
 };
 type pattern_expression_range_inclusive$423_start$Item =
-	| _I71
+	| _I68
 	| RustMap['narrowings']['pattern.expression.range.inclusive']['start']['identifier.qualified'];
 const pattern_expression_range_inclusive$423_start = (value: pattern_expression_range_inclusive$Slots['start']) => {
 	if (typeof value === 'string') {
@@ -144129,7 +144061,7 @@ const pattern_expression_range_inclusive$423_start = (value: pattern_expression_
 	}
 };
 type pattern_expression_range_inclusive_legacy$423_end$Item =
-	| _I71
+	| _I68
 	| RustMap['narrowings']['pattern.expression.range.inclusive.legacy']['end']['identifier.qualified'];
 const pattern_expression_range_inclusive_legacy$423_end = (
 	value: pattern_expression_range_inclusive_legacy$Slots['end']
@@ -144274,7 +144206,7 @@ const pattern_expression_range_inclusive_legacy$423_end = (
 	}
 };
 type pattern_expression_range_inclusive_legacy$423_start$Item =
-	| _I71
+	| _I68
 	| RustMap['narrowings']['pattern.expression.range.inclusive.legacy']['start']['identifier.qualified'];
 const pattern_expression_range_inclusive_legacy$423_start = (
 	value: pattern_expression_range_inclusive_legacy$Slots['start']
@@ -144419,7 +144351,7 @@ const pattern_expression_range_inclusive_legacy$423_start = (
 	}
 };
 type pattern_expression_reference$323_pattern$Item =
-	| _I72
+	| _I69
 	| RustMap['narrowings']['pattern.expression.reference']['pattern']['identifier.qualified'];
 const pattern_expression_reference$323_pattern = (value: pattern_expression_reference$Slots['pattern']) => {
 	if (typeof value === 'string') {
@@ -145665,7 +145597,7 @@ const pattern_statement_block_const$487_trailingExpression = (
 			return unbuilt('pattern.statement.block.const.trailingExpression', value);
 	}
 };
-type statement_block$310_label$Item = _I73;
+type statement_block$310_label$Item = _I70;
 const statement_block$310_label = (value: statement_block$310_label$Item) => {
 	if (typeof value === 'string') {
 		return untexted('statement.block.label', value);
@@ -152532,7 +152464,7 @@ const statement_break$301_expression = (value: statement_break$Slots['expression
 			return unbuilt('statement.break.expression', value);
 	}
 };
-type statement_break$301_label$Item = _I73;
+type statement_break$301_label$Item = _I70;
 const statement_break$301_label = (value: statement_break$301_label$Item) => {
 	if (typeof value === 'string') {
 		return untexted('statement.break.label', value);
@@ -152546,7 +152478,7 @@ const statement_break$301_label = (value: statement_break$301_label$Item) => {
 	}
 	return identifier_label$300(value);
 };
-type statement_continue$302_label$Item = _I73;
+type statement_continue$302_label$Item = _I70;
 const statement_continue$302_label = (value: statement_continue$302_label$Item) => {
 	if (typeof value === 'string') {
 		return untexted('statement.continue.label', value);
@@ -152560,7 +152492,7 @@ const statement_continue$302_label = (value: statement_continue$302_label$Item) 
 	}
 	return identifier_label$300(value);
 };
-type statement_if$284_alternative$Item = _I74;
+type statement_if$284_alternative$Item = _I71;
 const statement_if$284_alternative = (value: statement_if$Slots['alternative']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.if.alternative', value);
@@ -154473,7 +154405,7 @@ const statement_import_public_restricted$223_path = (value: statement_import_pub
 			return unbuilt('statement.import.public.restricted.path', value);
 	}
 };
-type statement_loop$295_label$Item = _I73;
+type statement_loop$295_label$Item = _I70;
 const statement_loop$295_label = (value: statement_loop$295_label$Item) => {
 	if (typeof value === 'string') {
 		return untexted('statement.loop.label', value);
@@ -155933,7 +155865,7 @@ const statement_loop_for_each$296_iterable = (value: statement_loop_for_each$Slo
 			return unbuilt('statement.loop.for_each.iterable', value);
 	}
 };
-type statement_loop_for_each$296_label$Item = _I73;
+type statement_loop_for_each$296_label$Item = _I70;
 const statement_loop_for_each$296_label = (value: statement_loop_for_each$296_label$Item) => {
 	if (typeof value === 'string') {
 		return untexted('statement.loop.for_each.label', value);
@@ -157581,7 +157513,7 @@ const statement_loop_while$294_condition = (value: statement_loop_while$Slots['c
 			return unbuilt('statement.loop.while.condition', value);
 	}
 };
-type statement_loop_while$294_label$Item = _I73;
+type statement_loop_while$294_label$Item = _I70;
 const statement_loop_while$294_label = (value: statement_loop_while$294_label$Item) => {
 	if (typeof value === 'string') {
 		return untexted('statement.loop.while.label', value);
@@ -158676,7 +158608,7 @@ const statement_loop_while$294_trailingExpression = (value: statement_loop_while
 			return unbuilt('statement.loop.while.trailingExpression', value);
 	}
 };
-type statement_match$289_arms$Item = _I75;
+type statement_match$289_arms$Item = _I72;
 const statement_match$289_arms = (value: statement_match$Slots['arms']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.match.arms', value);
@@ -158699,7 +158631,7 @@ const statement_match$289_arms = (value: statement_match$Slots['arms']) => {
 		return clause_case_match$401(value);
 	return clause_case_match$400(value);
 };
-type statement_match$289_arms$last$Item = _I75;
+type statement_match$289_arms$last$Item = _I72;
 const statement_match$289_arms$last = (value: statement_match$Slots['arms']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.match.arms', value);
@@ -159443,7 +159375,7 @@ const statement_return$271_expression = (value: statement_return$Slots['expressi
 			return unbuilt('statement.return.expression', value);
 	}
 };
-type type_abstract$252_bounds$Item = _I76 | RustMap['narrowings']['type.abstract']['bounds']['identifier.qualified'];
+type type_abstract$252_bounds$Item = _I73 | RustMap['narrowings']['type.abstract']['bounds']['identifier.qualified'];
 const type_abstract$252_bounds = (value: type_abstract$Slots['bounds']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -159488,7 +159420,7 @@ const type_abstract$252_bounds = (value: type_abstract$Slots['bounds']) => {
 			return unbuilt('type.abstract.bounds', value);
 	}
 };
-type type_dynamic$253_bounds$Item = _I76 | RustMap['narrowings']['type.dynamic']['bounds']['identifier.qualified'];
+type type_dynamic$253_bounds$Item = _I73 | RustMap['narrowings']['type.dynamic']['bounds']['identifier.qualified'];
 const type_dynamic$253_bounds = (value: type_dynamic$Slots['bounds']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -159534,7 +159466,7 @@ const type_dynamic$253_bounds = (value: type_dynamic$Slots['bounds']) => {
 	}
 };
 type type_dynamic_bare$245_bounds$Item =
-	| _I76
+	| _I73
 	| RustMap['narrowings']['type.dynamic.bare']['bounds']['identifier.qualified'];
 const type_dynamic_bare$245_bounds = (value: type_dynamic_bare$Slots['bounds']) => {
 	if (typeof value === 'string') {
@@ -159607,7 +159539,7 @@ const type_expression_call_macro$491_arguments = (value: type_expression_call_ma
 	}
 };
 type type_expression_call_macro$491_callee$Item =
-	| _I46
+	| _I44
 	| RustMap['narrowings']['type.expression.call.macro']['callee']['identifier.qualified'];
 const type_expression_call_macro$491_callee = (value: type_expression_call_macro$Slots['callee']) => {
 	if (typeof value === 'string') {
@@ -160628,7 +160560,7 @@ const type_expression_function$386_returnType = (value: type_expression_function
 	}
 };
 type type_expression_function$386_trait$Item =
-	| _I77
+	| _I74
 	| RustMap['narrowings']['type.expression.function']['trait']['identifier.qualified'];
 const type_expression_function$386_trait = (value: type_expression_function$Slots['trait']) => {
 	if (typeof value === 'string') {
@@ -160994,7 +160926,7 @@ const type_expression_function$387_typeParameters$item = (value: type_expression
 	}
 };
 type type_expression_instantiation$243_type$Item =
-	| _I77
+	| _I74
 	| RustMap['narrowings']['type.expression.instantiation']['type']['identifier.qualified'];
 const type_expression_instantiation$243_type = (value: type_expression_instantiation$Slots['type']) => {
 	if (typeof value === 'string') {
@@ -161020,7 +160952,7 @@ const type_expression_instantiation$243_type = (value: type_expression_instantia
 			return unbuilt('type.expression.instantiation.type', value);
 	}
 };
-type type_expression_instantiation$243_typeArguments$item$Item = _I43;
+type type_expression_instantiation$243_typeArguments$item$Item = _I41;
 const type_expression_instantiation$243_typeArguments$item = (
 	value: type_expression_instantiation$Slots['typeArguments']
 ) => {
@@ -161037,7 +160969,7 @@ const type_expression_instantiation$243_typeArguments$item = (
 	return element_type_argument$433(value);
 };
 type type_expression_instantiation_turbofish$244_type$Item =
-	| _I46
+	| _I44
 	| RustMap['narrowings']['type.expression.instantiation.turbofish']['type']['identifier.qualified'];
 const type_expression_instantiation_turbofish$244_type = (
 	value: type_expression_instantiation_turbofish$Slots['type']
@@ -161068,7 +161000,7 @@ const type_expression_instantiation_turbofish$244_type = (
 			return unbuilt('type.expression.instantiation.turbofish.type', value);
 	}
 };
-type type_expression_instantiation_turbofish$244_typeArguments$item$Item = _I43;
+type type_expression_instantiation_turbofish$244_typeArguments$item$Item = _I41;
 const type_expression_instantiation_turbofish$244_typeArguments$item = (
 	value: type_expression_instantiation_turbofish$Slots['typeArguments']
 ) => {
@@ -161204,7 +161136,7 @@ const type_expression_parenthesized$362_type = (value: type_expression_parenthes
 	}
 };
 type type_expression_parenthesized$435_type$Item =
-	| _I78
+	| _I75
 	| RustMap['narrowings']['type.expression.parenthesized']['type']['identifier.qualified'];
 const type_expression_parenthesized$435_type = (value: type_expression_parenthesized$435$Slots['type']) => {
 	if (typeof value === 'string') {
@@ -161238,7 +161170,7 @@ const type_expression_parenthesized$435_type = (value: type_expression_parenthes
 			return unbuilt('type.expression.parenthesized.type', value);
 	}
 };
-type type_expression_reference$249_lifetime$Item = _I31;
+type type_expression_reference$249_lifetime$Item = _I30;
 const type_expression_reference$249_lifetime = (value: type_expression_reference$249_lifetime$Item) => {
 	if (typeof value === 'string') {
 		return untexted('type.expression.reference.lifetime', value);
@@ -171040,7 +170972,7 @@ const expression_call_macro$256 = (
 	});
 };
 const expression_call_member$273 = (
-	input: ArmInput<PathInput<RustMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
+	input: ArmInput<PathInput<RustMap, 'expression.call.member', 'call.member' | 'member'>, expression_call_member$Slots>
 ): ReturnType<typeof b.callExpression> => {
 	const unroutedSlot = unroutedIn(input, ['arguments', 'callee', 'typeArguments']);
 	if (unroutedSlot !== undefined) return unrouted('expression.call.member', unroutedSlot);
@@ -171093,7 +171025,10 @@ const expression_call_member$273 = (
 	throw noFormBuildsError('rust', 'expression.call.member', input, []);
 };
 const expression_call_qualified$273 = (
-	input: ArmInput<PathInput<RustMap, 'expression.call.qualified', 'call.qualified'>, expression_call_qualified$Slots>
+	input: ArmInput<
+		PathInput<RustMap, 'expression.call.qualified', 'call.qualified' | 'qualified'>,
+		expression_call_qualified$Slots
+	>
 ): ReturnType<typeof b.callExpression> => {
 	const unroutedSlot = unroutedIn(input, ['arguments', 'callee', 'typeArguments']);
 	if (unroutedSlot !== undefined) return unrouted('expression.call.qualified', unroutedSlot);

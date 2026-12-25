@@ -25,7 +25,6 @@ import {
 	noFormBuildsError,
 	respelled,
 	spelledValueIs,
-	statedTextOf,
 	statesOnly,
 	textIsOneOf,
 	textMatches
@@ -152,7 +151,6 @@ type _I0 = Text<PythonMap, 'identifier'> | BuildInput<PythonMap, 'identifier'> |
 type _I1 =
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| bigint
 	| false
 	| number
@@ -526,14 +524,13 @@ type _I1 =
 type _I2 =
 	| '_'
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| Text<PythonMap, 'pattern.wildcard'>
 	| bigint
 	| false
 	| number
 	| true
-	| ArmInput<BuildInput<PythonMap, 'identifier.qualified'>, identifier_qualified$187$Slots>
-	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified'>, identifier_qualified$187$Slots>
+	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$187$Slots>
+	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$187$Slots>
 	| PythonMap['nodes']['identifier.qualified']
 	| BuildInput<PythonMap, 'literal.boolean.false'>
 	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
@@ -697,9 +694,12 @@ type _I2 =
 			pattern_expression_call_construct$Slots
 	  >
 	| PythonMap['nodes']['pattern.expression.call.construct']
-	| ArmInput<BuildInput<PythonMap, 'pattern.expression.collection.list'>, pattern_expression_collection_list$315$Slots>
 	| ArmInput<
-			TailInput<PythonMap, 'pattern.expression.collection.list', 'list'>,
+			BuildInput<PythonMap, 'pattern.expression.collection.list', 'case_list_pattern'>,
+			pattern_expression_collection_list$315$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'pattern.expression.collection.list', 'list', 'case_list_pattern'>,
 			pattern_expression_collection_list$315$Slots
 	  >
 	| PythonMap['nodes']['pattern.expression.collection.list']
@@ -707,25 +707,28 @@ type _I2 =
 	| ArmInput<TailInput<PythonMap, 'pattern.expression.collection.map', 'map'>, pattern_expression_collection_map$Slots>
 	| PythonMap['nodes']['pattern.expression.collection.map']
 	| ArmInput<
-			BuildInput<PythonMap, 'pattern.expression.collection.tuple'>,
+			BuildInput<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern'>,
 			pattern_expression_collection_tuple$316$Slots
 	  >
 	| ArmInput<
-			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple'>,
+			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple', 'case_tuple_pattern'>,
 			pattern_expression_collection_tuple$316$Slots
 	  >
 	| PythonMap['nodes']['pattern.expression.collection.tuple']
 	| ArmInput<
-			BuildInput<PythonMap, 'pattern.expression.collection.tuple.bare'>,
+			BuildInput<PythonMap, 'pattern.expression.collection.tuple.bare', 'case_pattern_list'>,
 			pattern_expression_collection_tuple_bare$280$Slots
 	  >
 	| ArmInput<
-			TailInput<PythonMap, 'pattern.expression.collection.tuple.bare', 'bare'>,
+			TailInput<PythonMap, 'pattern.expression.collection.tuple.bare', 'bare', 'case_pattern_list'>,
 			pattern_expression_collection_tuple_bare$280$Slots
 	  >
-	| ArmInput<BuildInput<PythonMap, 'pattern.expression.parenthesized'>, pattern_expression_parenthesized$317$Slots>
 	| ArmInput<
-			TailInput<PythonMap, 'pattern.expression.parenthesized', 'parenthesized'>,
+			BuildInput<PythonMap, 'pattern.expression.parenthesized', 'case_parenthesized_pattern'>,
+			pattern_expression_parenthesized$317$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'pattern.expression.parenthesized', 'parenthesized', 'case_parenthesized_pattern'>,
 			pattern_expression_parenthesized$317$Slots
 	  >
 	| PythonMap['nodes']['pattern.expression.parenthesized'];
@@ -735,7 +738,6 @@ type _I3 =
 	| 'pass'
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| Text<PythonMap, 'statement.break'>
 	| Text<PythonMap, 'statement.continue'>
 	| Text<PythonMap, 'statement.empty'>
@@ -746,8 +748,11 @@ type _I3 =
 	| ArmInput<BuildInput<PythonMap, 'declaration.constant'>, declaration_constant$Slots>
 	| ArmInput<TailInput<PythonMap, 'declaration.constant', 'constant'>, declaration_constant$Slots>
 	| PythonMap['nodes']['declaration.constant']
-	| ArmInput<BuildInput<PythonMap, 'declaration.function'>, declaration_function$Slots>
-	| ArmInput<TailInput<PythonMap, 'declaration.function', 'function'>, declaration_function$Slots>
+	| ArmInput<BuildInput<PythonMap, 'declaration.function', 'function_definition'>, declaration_function$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'declaration.function', 'function', 'function_definition'>,
+			declaration_function$Slots
+	  >
 	| PythonMap['nodes']['declaration.function']
 	| ArmInput<BuildInput<PythonMap, 'declaration.type.class'>, declaration_type_class$Slots>
 	| ArmInput<TailInput<PythonMap, 'declaration.type.class', 'class'>, declaration_type_class$Slots>
@@ -1052,9 +1057,12 @@ type _I3 =
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.tuple'>, expression_collection_tuple$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.tuple', 'tuple'>, expression_collection_tuple$Slots>
 	| PythonMap['nodes']['expression.collection.tuple']
-	| ArmInput<BuildInput<PythonMap, 'expression.collection.tuple.bare'>, expression_collection_tuple_bare$305$147$Slots>
 	| ArmInput<
-			TailInput<PythonMap, 'expression.collection.tuple.bare', 'bare'>,
+			BuildInput<PythonMap, 'expression.collection.tuple.bare', 'expression_statement_tuple'>,
+			expression_collection_tuple_bare$305$147$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'expression.collection.tuple.bare', 'bare', 'expression_statement_tuple'>,
 			expression_collection_tuple_bare$305$147$Slots
 	  >
 	| PythonMap['nodes']['expression.collection.tuple.bare']
@@ -1307,7 +1315,6 @@ type _I3 =
 type _I4 =
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| bigint
 	| false
 	| number
@@ -1691,44 +1698,52 @@ type _I5 =
 	| PythonMap['nodes']['expression.subscript']
 	| BuildInput<PythonMap, 'identifier'>
 	| PythonMap['nodes']['identifier']
-	| ArmInput<BuildInput<PythonMap, 'pattern.element.spread'>, pattern_element_spread$205$Slots>
-	| ArmInput<TailInput<PythonMap, 'pattern.element.spread', 'spread'>, pattern_element_spread$205$Slots>
-	| ArmInput<BuildInput<PythonMap, 'pattern.expression.collection.list'>, pattern_expression_collection_list$202$Slots>
+	| ArmInput<BuildInput<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>, pattern_element_spread$205$Slots>
 	| ArmInput<
-			TailInput<PythonMap, 'pattern.expression.collection.list', 'list'>,
+			TailInput<PythonMap, 'pattern.element.spread', 'spread', 'list_splat_pattern'>,
+			pattern_element_spread$205$Slots
+	  >
+	| ArmInput<
+			BuildInput<PythonMap, 'pattern.expression.collection.list', 'list_pattern'>,
+			pattern_expression_collection_list$202$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'pattern.expression.collection.list', 'list', 'list_pattern'>,
 			pattern_expression_collection_list$202$Slots
 	  >
 	| PythonMap['nodes']['pattern.expression.collection.list']
 	| ArmInput<
-			BuildInput<PythonMap, 'pattern.expression.collection.tuple'>,
+			BuildInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>,
 			pattern_expression_collection_tuple$201$Slots
 	  >
 	| ArmInput<
-			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple'>,
+			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple', 'tuple_pattern'>,
 			pattern_expression_collection_tuple$201$Slots
 	  >
 	| PythonMap['nodes']['pattern.expression.collection.tuple']
 	| ArmInput<
-			BuildInput<PythonMap, 'pattern.expression.collection.tuple.bare'>,
+			BuildInput<PythonMap, 'pattern.expression.collection.tuple.bare', 'pattern_list'>,
 			pattern_expression_collection_tuple_bare$222$Slots
 	  >
 	| ArmInput<
-			TailInput<PythonMap, 'pattern.expression.collection.tuple.bare', 'bare'>,
+			TailInput<PythonMap, 'pattern.expression.collection.tuple.bare', 'bare', 'pattern_list'>,
 			pattern_expression_collection_tuple_bare$222$Slots
 	  >
-	| ArmInput<BuildInput<PythonMap, 'pattern.expression.parenthesized'>, pattern_expression_parenthesized$325$Slots>
 	| ArmInput<
-			TailInput<PythonMap, 'pattern.expression.parenthesized', 'parenthesized'>,
+			BuildInput<PythonMap, 'pattern.expression.parenthesized', 'parenthesized_pattern'>,
+			pattern_expression_parenthesized$325$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'pattern.expression.parenthesized', 'parenthesized', 'parenthesized_pattern'>,
 			pattern_expression_parenthesized$325$Slots
 	  >
 	| PythonMap['nodes']['pattern.expression.parenthesized'];
 type _I6 =
-	| ArmInput<PathInput<PythonMap, 'identifier.qualified'>, identifier_qualified$187$Slots>
+	| ArmInput<PathInput<PythonMap, 'identifier.qualified', never, 'dotted_name'>, identifier_qualified$187$Slots>
 	| PythonMap['nodes']['identifier.qualified'];
 type _I7 =
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| bigint
 	| false
 	| number
@@ -1916,7 +1931,10 @@ type _I7 =
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.tuple'>, expression_collection_tuple$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.tuple', 'tuple'>, expression_collection_tuple$Slots>
 	| PythonMap['nodes']['expression.collection.tuple']
-	| ArmInput<BuildInput<PythonMap, 'expression.collection.tuple.bare'>, expression_collection_tuple_bare$Slots>
+	| ArmInput<
+			BuildInput<PythonMap, 'expression.collection.tuple.bare', 'expression_list'>,
+			expression_collection_tuple_bare$Slots
+	  >
 	| PythonMap['nodes']['expression.collection.tuple.bare']
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.generator'>, expression_comprehension_generator$Slots>
 	| ArmInput<
@@ -2114,13 +2132,12 @@ type _I7 =
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
 	| PythonMap['nodes']['literal.string.unicode']
 	| ArmInput<
-			BuildInput<PythonMap, 'pattern.expression.collection.tuple.bare'>,
+			BuildInput<PythonMap, 'pattern.expression.collection.tuple.bare', 'pattern_list'>,
 			pattern_expression_collection_tuple_bare$222$Slots
 	  >;
 type _I8 =
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| bigint
 	| false
 	| number
@@ -2352,8 +2369,8 @@ type _I8 =
 	| PythonMap['nodes']['expression.unary.plus']
 	| BuildInput<PythonMap, 'identifier'>
 	| PythonMap['nodes']['identifier']
-	| ArmInput<BuildInput<PythonMap, 'identifier.qualified'>, identifier_qualified$235$Slots>
-	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified'>, identifier_qualified$235$Slots>
+	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'member_type'>, identifier_qualified$235$Slots>
+	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'member_type'>, identifier_qualified$235$Slots>
 	| PythonMap['nodes']['identifier.qualified']
 	| BuildInput<PythonMap, 'literal.boolean.false'>
 	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
@@ -2519,7 +2536,6 @@ type _I8 =
 type _I9 =
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| bigint
 	| false
 	| number
@@ -2701,7 +2717,10 @@ type _I9 =
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.tuple'>, expression_collection_tuple$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.tuple', 'tuple'>, expression_collection_tuple$Slots>
 	| PythonMap['nodes']['expression.collection.tuple']
-	| ArmInput<BuildInput<PythonMap, 'expression.collection.tuple.bare'>, expression_collection_tuple_bare$Slots>
+	| ArmInput<
+			BuildInput<PythonMap, 'expression.collection.tuple.bare', 'expression_list'>,
+			expression_collection_tuple_bare$Slots
+	  >
 	| PythonMap['nodes']['expression.collection.tuple.bare']
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.generator'>, expression_comprehension_generator$Slots>
 	| ArmInput<
@@ -2899,7 +2918,7 @@ type _I9 =
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
 	| PythonMap['nodes']['literal.string.unicode']
 	| ArmInput<
-			BuildInput<PythonMap, 'pattern.expression.collection.tuple.bare'>,
+			BuildInput<PythonMap, 'pattern.expression.collection.tuple.bare', 'pattern_list'>,
 			pattern_expression_collection_tuple_bare$222$Slots
 	  >;
 type _I10 =
@@ -3024,17 +3043,20 @@ type _I12 =
 	| PythonMap['nodes']['declaration.parameter']
 	| BuildInput<PythonMap, 'identifier'>
 	| PythonMap['nodes']['identifier']
-	| ArmInput<BuildInput<PythonMap, 'pattern.element.spread'>, pattern_element_spread$205$Slots>
-	| ArmInput<TailInput<PythonMap, 'pattern.element.spread', 'spread'>, pattern_element_spread$205$Slots>
+	| ArmInput<BuildInput<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>, pattern_element_spread$205$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'pattern.element.spread', 'spread', 'list_splat_pattern'>,
+			pattern_element_spread$205$Slots
+	  >
 	| ArmInput<BuildInput<PythonMap, 'pattern.element.spread.map'>, pattern_element_spread_map$Slots>
 	| ArmInput<TailInput<PythonMap, 'pattern.element.spread.map', 'map'>, pattern_element_spread_map$Slots>
 	| PythonMap['nodes']['pattern.element.spread.map']
 	| ArmInput<
-			BuildInput<PythonMap, 'pattern.expression.collection.tuple'>,
+			BuildInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>,
 			pattern_expression_collection_tuple$201$Slots
 	  >
 	| ArmInput<
-			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple'>,
+			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple', 'tuple_pattern'>,
 			pattern_expression_collection_tuple$201$Slots
 	  >
 	| PythonMap['nodes']['pattern.expression.collection.tuple'];
@@ -3053,11 +3075,11 @@ type _I14 =
 	| BuildInput<PythonMap, 'identifier'>
 	| PythonMap['nodes']['identifier']
 	| ArmInput<
-			BuildInput<PythonMap, 'pattern.expression.collection.tuple'>,
+			BuildInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>,
 			pattern_expression_collection_tuple$201$Slots
 	  >
 	| ArmInput<
-			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple'>,
+			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple', 'tuple_pattern'>,
 			pattern_expression_collection_tuple$201$Slots
 	  >
 	| PythonMap['nodes']['pattern.expression.collection.tuple'];
@@ -3065,15 +3087,17 @@ type _I15 =
 	| Text<PythonMap, 'identifier'>
 	| BuildInput<PythonMap, 'identifier'>
 	| PythonMap['nodes']['identifier']
-	| ArmInput<BuildInput<PythonMap, 'pattern.element.spread'>, pattern_element_spread$205$Slots>
-	| ArmInput<TailInput<PythonMap, 'pattern.element.spread', 'spread'>, pattern_element_spread$205$Slots>
+	| ArmInput<BuildInput<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>, pattern_element_spread$205$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'pattern.element.spread', 'spread', 'list_splat_pattern'>,
+			pattern_element_spread$205$Slots
+	  >
 	| ArmInput<BuildInput<PythonMap, 'pattern.element.spread.map'>, pattern_element_spread_map$Slots>
 	| ArmInput<TailInput<PythonMap, 'pattern.element.spread.map', 'map'>, pattern_element_spread_map$Slots>
 	| PythonMap['nodes']['pattern.element.spread.map'];
 type _I16 =
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| bigint
 	| false
 	| number
@@ -3464,7 +3488,6 @@ type _I17 =
 	| 'pass'
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| Text<PythonMap, 'statement.break'>
 	| Text<PythonMap, 'statement.continue'>
 	| Text<PythonMap, 'statement.empty'>
@@ -3475,10 +3498,22 @@ type _I17 =
 	| ArmInput<BuildInput<PythonMap, 'declaration.constant'>, declaration_constant$Slots>
 	| ArmInput<TailInput<PythonMap, 'declaration.constant', 'constant'>, declaration_constant$Slots>
 	| PythonMap['nodes']['declaration.constant']
-	| ArmInput<BuildInput<PythonMap, 'declaration.function'>, declaration_function$327$Slots>
-	| ArmInput<BuildInput<PythonMap, 'declaration.function'>, declaration_function$373$Slots>
-	| ArmInput<TailInput<PythonMap, 'declaration.function', 'function'>, declaration_function$327$Slots>
-	| ArmInput<TailInput<PythonMap, 'declaration.function', 'function'>, declaration_function$373$Slots>
+	| ArmInput<
+			BuildInput<PythonMap, 'declaration.function', 'constructor_declaration' | 'method_declaration'>,
+			declaration_function$327$Slots
+	  >
+	| ArmInput<
+			BuildInput<PythonMap, 'declaration.function', 'constructor_declaration' | 'method_declaration'>,
+			declaration_function$373$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'declaration.function', 'function', 'constructor_declaration' | 'method_declaration'>,
+			declaration_function$327$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'declaration.function', 'function', 'constructor_declaration' | 'method_declaration'>,
+			declaration_function$373$Slots
+	  >
 	| PythonMap['nodes']['declaration.function']
 	| ArmInput<BuildInput<PythonMap, 'declaration.member.accessor.getter'>, declaration_member_accessor_getter$Slots>
 	| ArmInput<
@@ -3819,9 +3854,12 @@ type _I17 =
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.tuple'>, expression_collection_tuple$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.tuple', 'tuple'>, expression_collection_tuple$Slots>
 	| PythonMap['nodes']['expression.collection.tuple']
-	| ArmInput<BuildInput<PythonMap, 'expression.collection.tuple.bare'>, expression_collection_tuple_bare$305$147$Slots>
 	| ArmInput<
-			TailInput<PythonMap, 'expression.collection.tuple.bare', 'bare'>,
+			BuildInput<PythonMap, 'expression.collection.tuple.bare', 'expression_statement_tuple'>,
+			expression_collection_tuple_bare$305$147$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'expression.collection.tuple.bare', 'bare', 'expression_statement_tuple'>,
 			expression_collection_tuple_bare$305$147$Slots
 	  >
 	| PythonMap['nodes']['expression.collection.tuple.bare']
@@ -4074,7 +4112,6 @@ type _I17 =
 type _I18 =
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| bigint
 	| false
 	| number
@@ -4439,7 +4476,6 @@ type _I20 =
 type _I21 =
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| bigint
 	| false
 	| number
@@ -4722,7 +4758,6 @@ type _I22 =
 type _I23 =
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| bigint
 	| false
 	| number
@@ -5117,7 +5152,6 @@ type _I24 =
 type _I25 =
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| bigint
 	| false
 	| number
@@ -5494,7 +5528,6 @@ type _I25 =
 type _I26 =
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| bigint
 	| false
 	| number
@@ -5892,7 +5925,6 @@ type _I30 =
 type _I31 =
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| bigint
 	| false
 	| number
@@ -6268,7 +6300,6 @@ type _I31 =
 type _I32 =
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| bigint
 	| false
 	| number
@@ -6648,7 +6679,6 @@ type _I32 =
 type _I33 =
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| bigint
 	| false
 	| number
@@ -6833,9 +6863,12 @@ type _I33 =
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.tuple'>, expression_collection_tuple$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.tuple', 'tuple'>, expression_collection_tuple$Slots>
 	| PythonMap['nodes']['expression.collection.tuple']
-	| ArmInput<BuildInput<PythonMap, 'expression.collection.tuple.bare'>, expression_collection_tuple_bare$270$Slots>
 	| ArmInput<
-			TailInput<PythonMap, 'expression.collection.tuple.bare', 'bare'>,
+			BuildInput<PythonMap, 'expression.collection.tuple.bare', 'subscripts'>,
+			expression_collection_tuple_bare$270$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'expression.collection.tuple.bare', 'bare', 'subscripts'>,
 			expression_collection_tuple_bare$270$Slots
 	  >
 	| PythonMap['nodes']['expression.collection.tuple.bare']
@@ -7034,7 +7067,6 @@ type _I33 =
 type _I34 =
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| bigint
 	| false
 	| number
@@ -7216,8 +7248,14 @@ type _I34 =
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.tuple'>, expression_collection_tuple$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.tuple', 'tuple'>, expression_collection_tuple$Slots>
 	| PythonMap['nodes']['expression.collection.tuple']
-	| ArmInput<BuildInput<PythonMap, 'expression.collection.tuple.bare'>, expression_collection_tuple_bare$Slots>
-	| ArmInput<TailInput<PythonMap, 'expression.collection.tuple.bare', 'bare'>, expression_collection_tuple_bare$Slots>
+	| ArmInput<
+			BuildInput<PythonMap, 'expression.collection.tuple.bare', 'expression_list'>,
+			expression_collection_tuple_bare$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'expression.collection.tuple.bare', 'bare', 'expression_list'>,
+			expression_collection_tuple_bare$Slots
+	  >
 	| PythonMap['nodes']['expression.collection.tuple.bare']
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.generator'>, expression_comprehension_generator$Slots>
 	| ArmInput<
@@ -7409,12 +7447,24 @@ type _I34 =
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
 	| PythonMap['nodes']['literal.string.unicode'];
 type _I35 =
-	| ArmInput<BuildInput<PythonMap, 'identifier.qualified'>, identifier_qualified$187$Slots>
-	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified'>, identifier_qualified$187$Slots>
+	| ArmInput<
+			BuildInput<PythonMap, 'identifier.qualified', 'dotted_name' | 'member_type'>,
+			identifier_qualified$187$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name' | 'member_type'>,
+			identifier_qualified$187$Slots
+	  >
 	| PythonMap['nodes']['identifier.qualified'];
 type _I36 =
-	| ArmInput<BuildInput<PythonMap, 'identifier.qualified'>, identifier_qualified$235$Slots>
-	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified'>, identifier_qualified$235$Slots>
+	| ArmInput<
+			BuildInput<PythonMap, 'identifier.qualified', 'dotted_name' | 'member_type'>,
+			identifier_qualified$235$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name' | 'member_type'>,
+			identifier_qualified$235$Slots
+	  >
 	| PythonMap['nodes']['identifier.qualified']
 	| ArmInput<BuildInput<PythonMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<
@@ -7433,7 +7483,6 @@ type _I36 =
 	| PythonMap['nodes']['type.expression.instantiation.nullable'];
 type _I37 =
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| bigint
 	| number
 	| BuildInput<PythonMap, 'literal.number.float'>
@@ -7586,14 +7635,13 @@ type _I40 =
 type _I41 =
 	| '_'
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| Text<PythonMap, 'pattern.wildcard'>
 	| bigint
 	| false
 	| number
 	| true
-	| ArmInput<BuildInput<PythonMap, 'identifier.qualified'>, identifier_qualified$187$Slots>
-	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified'>, identifier_qualified$187$Slots>
+	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$187$Slots>
+	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$187$Slots>
 	| PythonMap['nodes']['identifier.qualified']
 	| BuildInput<PythonMap, 'literal.boolean.false'>
 	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
@@ -7757,9 +7805,12 @@ type _I41 =
 			pattern_expression_call_construct$Slots
 	  >
 	| PythonMap['nodes']['pattern.expression.call.construct']
-	| ArmInput<BuildInput<PythonMap, 'pattern.expression.collection.list'>, pattern_expression_collection_list$315$Slots>
 	| ArmInput<
-			TailInput<PythonMap, 'pattern.expression.collection.list', 'list'>,
+			BuildInput<PythonMap, 'pattern.expression.collection.list', 'case_list_pattern'>,
+			pattern_expression_collection_list$315$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'pattern.expression.collection.list', 'list', 'case_list_pattern'>,
 			pattern_expression_collection_list$315$Slots
 	  >
 	| PythonMap['nodes']['pattern.expression.collection.list']
@@ -7767,29 +7818,34 @@ type _I41 =
 	| ArmInput<TailInput<PythonMap, 'pattern.expression.collection.map', 'map'>, pattern_expression_collection_map$Slots>
 	| PythonMap['nodes']['pattern.expression.collection.map']
 	| ArmInput<
-			BuildInput<PythonMap, 'pattern.expression.collection.tuple'>,
+			BuildInput<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern'>,
 			pattern_expression_collection_tuple$316$Slots
 	  >
 	| ArmInput<
-			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple'>,
+			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple', 'case_tuple_pattern'>,
 			pattern_expression_collection_tuple$316$Slots
 	  >
 	| PythonMap['nodes']['pattern.expression.collection.tuple']
-	| ArmInput<BuildInput<PythonMap, 'pattern.expression.parenthesized'>, pattern_expression_parenthesized$317$Slots>
 	| ArmInput<
-			TailInput<PythonMap, 'pattern.expression.parenthesized', 'parenthesized'>,
+			BuildInput<PythonMap, 'pattern.expression.parenthesized', 'case_parenthesized_pattern'>,
+			pattern_expression_parenthesized$317$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'pattern.expression.parenthesized', 'parenthesized', 'case_parenthesized_pattern'>,
 			pattern_expression_parenthesized$317$Slots
 	  >
 	| PythonMap['nodes']['pattern.expression.parenthesized'];
 type _I42 =
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| bigint
 	| false
 	| number
 	| true
-	| ArmInput<BuildInput<PythonMap, 'identifier.qualified'>, identifier_qualified$319$Slots>
-	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified'>, identifier_qualified$319$Slots>
+	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name$319'>, identifier_qualified$319$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name$319'>,
+			identifier_qualified$319$Slots
+	  >
 	| BuildInput<PythonMap, 'literal.boolean.false'>
 	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
 	| PythonMap['nodes']['literal.boolean.false']
@@ -7963,14 +8019,13 @@ type _I45 =
 type _I46 =
 	| '_'
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| Text<PythonMap, 'pattern.wildcard'>
 	| bigint
 	| false
 	| number
 	| true
-	| ArmInput<BuildInput<PythonMap, 'identifier.qualified'>, identifier_qualified$187$Slots>
-	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified'>, identifier_qualified$187$Slots>
+	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$187$Slots>
+	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$187$Slots>
 	| PythonMap['nodes']['identifier.qualified']
 	| BuildInput<PythonMap, 'literal.boolean.false'>
 	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
@@ -8128,9 +8183,12 @@ type _I46 =
 			pattern_expression_call_construct$Slots
 	  >
 	| PythonMap['nodes']['pattern.expression.call.construct']
-	| ArmInput<BuildInput<PythonMap, 'pattern.expression.collection.list'>, pattern_expression_collection_list$315$Slots>
 	| ArmInput<
-			TailInput<PythonMap, 'pattern.expression.collection.list', 'list'>,
+			BuildInput<PythonMap, 'pattern.expression.collection.list', 'case_list_pattern'>,
+			pattern_expression_collection_list$315$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'pattern.expression.collection.list', 'list', 'case_list_pattern'>,
 			pattern_expression_collection_list$315$Slots
 	  >
 	| PythonMap['nodes']['pattern.expression.collection.list']
@@ -8138,31 +8196,33 @@ type _I46 =
 	| ArmInput<TailInput<PythonMap, 'pattern.expression.collection.map', 'map'>, pattern_expression_collection_map$Slots>
 	| PythonMap['nodes']['pattern.expression.collection.map']
 	| ArmInput<
-			BuildInput<PythonMap, 'pattern.expression.collection.tuple'>,
+			BuildInput<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern'>,
 			pattern_expression_collection_tuple$316$Slots
 	  >
 	| ArmInput<
-			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple'>,
+			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple', 'case_tuple_pattern'>,
 			pattern_expression_collection_tuple$316$Slots
 	  >
 	| PythonMap['nodes']['pattern.expression.collection.tuple']
-	| ArmInput<BuildInput<PythonMap, 'pattern.expression.parenthesized'>, pattern_expression_parenthesized$317$Slots>
 	| ArmInput<
-			TailInput<PythonMap, 'pattern.expression.parenthesized', 'parenthesized'>,
+			BuildInput<PythonMap, 'pattern.expression.parenthesized', 'case_parenthesized_pattern'>,
+			pattern_expression_parenthesized$317$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'pattern.expression.parenthesized', 'parenthesized', 'case_parenthesized_pattern'>,
 			pattern_expression_parenthesized$317$Slots
 	  >
 	| PythonMap['nodes']['pattern.expression.parenthesized'];
 type _I47 =
 	| '_'
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| Text<PythonMap, 'pattern.wildcard'>
 	| bigint
 	| false
 	| number
 	| true
-	| ArmInput<BuildInput<PythonMap, 'identifier.qualified'>, identifier_qualified$187$Slots>
-	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified'>, identifier_qualified$187$Slots>
+	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$187$Slots>
+	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$187$Slots>
 	| PythonMap['nodes']['identifier.qualified']
 	| BuildInput<PythonMap, 'literal.boolean.false'>
 	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
@@ -8323,9 +8383,12 @@ type _I47 =
 			pattern_expression_call_construct$Slots
 	  >
 	| PythonMap['nodes']['pattern.expression.call.construct']
-	| ArmInput<BuildInput<PythonMap, 'pattern.expression.collection.list'>, pattern_expression_collection_list$315$Slots>
 	| ArmInput<
-			TailInput<PythonMap, 'pattern.expression.collection.list', 'list'>,
+			BuildInput<PythonMap, 'pattern.expression.collection.list', 'case_list_pattern'>,
+			pattern_expression_collection_list$315$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'pattern.expression.collection.list', 'list', 'case_list_pattern'>,
 			pattern_expression_collection_list$315$Slots
 	  >
 	| PythonMap['nodes']['pattern.expression.collection.list']
@@ -8333,17 +8396,20 @@ type _I47 =
 	| ArmInput<TailInput<PythonMap, 'pattern.expression.collection.map', 'map'>, pattern_expression_collection_map$Slots>
 	| PythonMap['nodes']['pattern.expression.collection.map']
 	| ArmInput<
-			BuildInput<PythonMap, 'pattern.expression.collection.tuple'>,
+			BuildInput<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern'>,
 			pattern_expression_collection_tuple$316$Slots
 	  >
 	| ArmInput<
-			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple'>,
+			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple', 'case_tuple_pattern'>,
 			pattern_expression_collection_tuple$316$Slots
 	  >
 	| PythonMap['nodes']['pattern.expression.collection.tuple']
-	| ArmInput<BuildInput<PythonMap, 'pattern.expression.parenthesized'>, pattern_expression_parenthesized$317$Slots>
 	| ArmInput<
-			TailInput<PythonMap, 'pattern.expression.parenthesized', 'parenthesized'>,
+			BuildInput<PythonMap, 'pattern.expression.parenthesized', 'case_parenthesized_pattern'>,
+			pattern_expression_parenthesized$317$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'pattern.expression.parenthesized', 'parenthesized', 'case_parenthesized_pattern'>,
 			pattern_expression_parenthesized$317$Slots
 	  >
 	| PythonMap['nodes']['pattern.expression.parenthesized'];
@@ -8354,7 +8420,6 @@ type _I49 =
 	| '_'
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| Text<PythonMap, 'pattern.wildcard'>
 	| bigint
 	| false
@@ -8435,14 +8500,13 @@ type _I50 =
 	| '_'
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| Text<PythonMap, 'pattern.wildcard'>
 	| bigint
 	| false
 	| number
 	| true
-	| ArmInput<BuildInput<PythonMap, 'identifier.qualified'>, identifier_qualified$187$Slots>
-	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified'>, identifier_qualified$187$Slots>
+	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$187$Slots>
+	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$187$Slots>
 	| PythonMap['nodes']['identifier.qualified']
 	| BuildInput<PythonMap, 'literal.boolean.false'>
 	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
@@ -8636,20 +8700,25 @@ type _I51 =
 	| ArmInput<BuildInput<PythonMap, 'pattern.element.pair'>, pattern_element_pair$Slots>
 	| ArmInput<TailInput<PythonMap, 'pattern.element.pair', 'pair'>, pattern_element_pair$Slots>
 	| PythonMap['nodes']['pattern.element.pair']
-	| ArmInput<BuildInput<PythonMap, 'pattern.element.spread.map'>, pattern_element_spread_map$301$Slots>
-	| ArmInput<TailInput<PythonMap, 'pattern.element.spread.map', 'map'>, pattern_element_spread_map$301$Slots>;
+	| ArmInput<
+			BuildInput<PythonMap, 'pattern.element.spread.map', 'splat_pattern_dictionary'>,
+			pattern_element_spread_map$301$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'pattern.element.spread.map', 'map', 'splat_pattern_dictionary'>,
+			pattern_element_spread_map$301$Slots
+	  >;
 type _I52 =
 	| '_'
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| Text<PythonMap, 'pattern.wildcard'>
 	| bigint
 	| false
 	| number
 	| true
-	| ArmInput<BuildInput<PythonMap, 'identifier.qualified'>, identifier_qualified$187$Slots>
-	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified'>, identifier_qualified$187$Slots>
+	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$187$Slots>
+	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$187$Slots>
 	| PythonMap['nodes']['identifier.qualified']
 	| BuildInput<PythonMap, 'literal.boolean.false'>
 	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
@@ -8841,7 +8910,6 @@ type _I53 =
 	| '_'
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| Text<PythonMap, 'pattern.wildcard'>
 	| bigint
 	| false
@@ -9013,7 +9081,6 @@ type _I55 =
 	| 'pass'
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| Text<PythonMap, 'statement.break'>
 	| Text<PythonMap, 'statement.continue'>
 	| Text<PythonMap, 'statement.empty'>
@@ -9024,8 +9091,11 @@ type _I55 =
 	| ArmInput<BuildInput<PythonMap, 'declaration.constant'>, declaration_constant$Slots>
 	| ArmInput<TailInput<PythonMap, 'declaration.constant', 'constant'>, declaration_constant$Slots>
 	| PythonMap['nodes']['declaration.constant']
-	| ArmInput<BuildInput<PythonMap, 'declaration.function'>, declaration_function$Slots>
-	| ArmInput<TailInput<PythonMap, 'declaration.function', 'function'>, declaration_function$Slots>
+	| ArmInput<BuildInput<PythonMap, 'declaration.function', 'function_definition'>, declaration_function$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'declaration.function', 'function', 'function_definition'>,
+			declaration_function$Slots
+	  >
 	| PythonMap['nodes']['declaration.function']
 	| ArmInput<BuildInput<PythonMap, 'declaration.type.class'>, declaration_type_class$Slots>
 	| ArmInput<TailInput<PythonMap, 'declaration.type.class', 'class'>, declaration_type_class$Slots>
@@ -9330,9 +9400,12 @@ type _I55 =
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.tuple'>, expression_collection_tuple$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.tuple', 'tuple'>, expression_collection_tuple$Slots>
 	| PythonMap['nodes']['expression.collection.tuple']
-	| ArmInput<BuildInput<PythonMap, 'expression.collection.tuple.bare'>, expression_collection_tuple_bare$305$147$Slots>
 	| ArmInput<
-			TailInput<PythonMap, 'expression.collection.tuple.bare', 'bare'>,
+			BuildInput<PythonMap, 'expression.collection.tuple.bare', 'expression_statement_tuple'>,
+			expression_collection_tuple_bare$305$147$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'expression.collection.tuple.bare', 'bare', 'expression_statement_tuple'>,
 			expression_collection_tuple_bare$305$147$Slots
 	  >
 	| PythonMap['nodes']['expression.collection.tuple.bare']
@@ -9588,15 +9661,15 @@ type _I56 =
 	| ArmInput<BuildInput<PythonMap, 'declaration.import.namespace'>, declaration_import_namespace$Slots>
 	| ArmInput<TailInput<PythonMap, 'declaration.import.namespace', 'namespace'>, declaration_import_namespace$Slots>
 	| PythonMap['nodes']['declaration.import.namespace']
-	| ArmInput<BuildInput<PythonMap, 'identifier.qualified'>, identifier_qualified$187$Slots>
-	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified'>, identifier_qualified$187$Slots>
+	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$187$Slots>
+	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$187$Slots>
 	| PythonMap['nodes']['identifier.qualified'];
 type _I57 =
 	| ArmInput<BuildInput<PythonMap, 'clause.import.relative'>, clause_import_relative$Slots>
 	| ArmInput<TailInput<PythonMap, 'clause.import.relative', 'relative'>, clause_import_relative$Slots>
 	| PythonMap['nodes']['clause.import.relative']
-	| ArmInput<BuildInput<PythonMap, 'identifier.qualified'>, identifier_qualified$187$Slots>
-	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified'>, identifier_qualified$187$Slots>
+	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$187$Slots>
+	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$187$Slots>
 	| PythonMap['nodes']['identifier.qualified'];
 type _I58 =
 	| '*'
@@ -9604,15 +9677,15 @@ type _I58 =
 	| ArmInput<BuildInput<PythonMap, 'declaration.import.specifier'>, declaration_import_specifier$Slots>
 	| ArmInput<TailInput<PythonMap, 'declaration.import.specifier', 'specifier'>, declaration_import_specifier$Slots>
 	| PythonMap['nodes']['declaration.import.specifier']
-	| ArmInput<BuildInput<PythonMap, 'identifier.qualified'>, identifier_qualified$187$Slots>
-	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified'>, identifier_qualified$187$Slots>
+	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$187$Slots>
+	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$187$Slots>
 	| PythonMap['nodes']['identifier.qualified'];
 type _I59 =
 	| ArmInput<BuildInput<PythonMap, 'declaration.import.specifier'>, declaration_import_specifier$Slots>
 	| ArmInput<TailInput<PythonMap, 'declaration.import.specifier', 'specifier'>, declaration_import_specifier$Slots>
 	| PythonMap['nodes']['declaration.import.specifier']
-	| ArmInput<BuildInput<PythonMap, 'identifier.qualified'>, identifier_qualified$187$Slots>
-	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified'>, identifier_qualified$187$Slots>
+	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$187$Slots>
+	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$187$Slots>
 	| PythonMap['nodes']['identifier.qualified'];
 type _I60 =
 	| ArmInput<PathInput<PythonMap, 'clause.case.match'>, clause_case_match$Slots>
@@ -9624,7 +9697,6 @@ type _I62 = ArmInput<PathInput<PythonMap, 'clause.catch'>, clause_catch$Slots> |
 type _I63 =
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| bigint
 	| false
 	| number
@@ -9765,8 +9837,8 @@ type _I63 =
 	| PythonMap['nodes']['expression.unary.plus']
 	| BuildInput<PythonMap, 'identifier'>
 	| PythonMap['nodes']['identifier']
-	| ArmInput<BuildInput<PythonMap, 'identifier.qualified'>, identifier_qualified$235$Slots>
-	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified'>, identifier_qualified$235$Slots>
+	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'member_type'>, identifier_qualified$235$Slots>
+	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'member_type'>, identifier_qualified$235$Slots>
 	| PythonMap['nodes']['identifier.qualified']
 	| BuildInput<PythonMap, 'literal.boolean.false'>
 	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
@@ -90671,12 +90743,11 @@ const literal_number_integer_hex$91 = (
 };
 const literal_number_integer_imaginary$99 = (
 	input: PathInput<PythonMap, 'literal.number.integer.imaginary', 'imaginary'>
-): ReturnType<typeof b.integerDecimal.imaginary> => {
+): ReturnType<typeof b.integerDecimalImaginary> => {
 	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.number.integer.imaginary', unroutedSlot);
-	const text = statedTextOf(input);
-	if (typeof text !== 'string') return missing('literal.number.integer.imaginary.$value');
-	return b.integerDecimal.imaginary(text);
+	const value = input.$value;
+	return typeof value === 'bigint' ? b.integerDecimalImaginary(value) : b.integerDecimalImaginary(value);
 };
 const literal_number_integer_octal$93 = (
 	input: PathInput<PythonMap, 'literal.number.integer.octal', 'integer.octal'>
@@ -92697,7 +92768,7 @@ const literal_number_integer_hex = (
 };
 const literal_number_integer_imaginary = (
 	input: PathInput<PythonMap, 'literal.number.integer.imaginary'>
-): ReturnType<typeof b.integerDecimal.imaginary> => {
+): ReturnType<typeof b.integerDecimalImaginary> => {
 	return literal_number_integer_imaginary$99(input);
 };
 const literal_number_integer_octal = (

@@ -81,6 +81,13 @@ export const TOKEN_INTERIORS = {
 			{ name: 'content', propertyName: 'content' }
 		]
 	},
+	integer_decimal_imaginary: {
+		regex: '^(?<content>[0-9](?:_?[0-9])*_?)(?<marker>j|J)$',
+		slots: [
+			{ name: 'content', propertyName: 'content' },
+			{ name: 'marker', propertyName: 'marker' }
+		]
+	},
 	integer_decimal_long: {
 		regex: '^(?<content>[0-9](?:_?[0-9])*_?)(?<marker>L|l)$',
 		slots: [

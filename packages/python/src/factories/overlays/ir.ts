@@ -136,6 +136,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly integerBinaryPlain: Builders['buildIntegerBinaryPlain'];
 	readonly integerLegacyOctalLong: Builders['buildIntegerLegacyOctalLong'];
 	readonly integerDecimalLong: Builders['buildIntegerDecimalLong'];
+	readonly integerDecimalImaginary: Builders['buildIntegerDecimalImaginary'];
 	readonly floatPoint: Overlay.Routes<Builders>['floatPoint'];
 	readonly floatLeadingPoint: Overlay.Routes<Builders>['floatLeadingPoint'];
 	readonly floatScientific: Builders['buildFloatScientific'];
@@ -406,7 +407,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const integerDecimal: Overlay.Routes<Builders>['integerDecimal'] = Object.freeze(
 		Object.assign(delegate(F.buildIntegerDecimalPlain), {
 			long: $at('buildIntegerDecimalLong'),
-			imaginary: F.buildIntegerDecimalImaginary,
+			imaginary: $at('buildIntegerDecimalImaginary'),
 			plain: F.buildIntegerDecimalPlain
 		} as const)
 	);
@@ -516,7 +517,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const keywordPattern$decimal$long: Overlay.Routes<Builders>['keywordPattern$decimal$long'] =
 		K.keywordPattern$decimal$long($at('buildKeywordPattern'), integerDecimal.long);
 	const keywordPattern$decimal$imaginary: Overlay.Routes<Builders>['keywordPattern$decimal$imaginary'] =
-		K.keywordPattern$decimal$imaginary($at('buildKeywordPattern'), $at('buildIntegerDecimalImaginary'));
+		K.keywordPattern$decimal$imaginary($at('buildKeywordPattern'), integerDecimal.imaginary);
 	const keywordPattern$decimal$plain: Overlay.Routes<Builders>['keywordPattern$decimal$plain'] =
 		K.keywordPattern$decimal$plain($at('buildKeywordPattern'), $at('buildIntegerDecimalPlain'));
 	const keywordPattern: Overlay.Routes<Builders>['keywordPattern'] = Object.freeze(
@@ -672,7 +673,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const simplePattern$decimal$long: Overlay.Routes<Builders>['simplePattern$decimal$long'] =
 		K.simplePattern$decimal$long(F.buildSimplePattern, integerDecimal.long);
 	const simplePattern$decimal$imaginary: Overlay.Routes<Builders>['simplePattern$decimal$imaginary'] =
-		K.simplePattern$decimal$imaginary(F.buildSimplePattern, $at('buildIntegerDecimalImaginary'));
+		K.simplePattern$decimal$imaginary(F.buildSimplePattern, integerDecimal.imaginary);
 	const simplePattern$decimal$plain: Overlay.Routes<Builders>['simplePattern$decimal$plain'] =
 		K.simplePattern$decimal$plain(F.buildSimplePattern, $at('buildIntegerDecimalPlain'));
 	const simplePattern: Overlay.Routes<Builders>['simplePattern'] = Object.freeze(
@@ -1069,7 +1070,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const keyValuePattern$decimal$long: Overlay.Routes<Builders>['keyValuePattern$decimal$long'] =
 		K.keyValuePattern$decimal$long($at('buildKeyValuePattern'), integerDecimal.long);
 	const keyValuePattern$decimal$imaginary: Overlay.Routes<Builders>['keyValuePattern$decimal$imaginary'] =
-		K.keyValuePattern$decimal$imaginary($at('buildKeyValuePattern'), $at('buildIntegerDecimalImaginary'));
+		K.keyValuePattern$decimal$imaginary($at('buildKeyValuePattern'), integerDecimal.imaginary);
 	const keyValuePattern$decimal$plain: Overlay.Routes<Builders>['keyValuePattern$decimal$plain'] =
 		K.keyValuePattern$decimal$plain($at('buildKeyValuePattern'), $at('buildIntegerDecimalPlain'));
 	const keyValuePattern: Overlay.Routes<Builders>['keyValuePattern'] = Object.freeze(
@@ -2439,6 +2440,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		integerBinaryPlain: $at('buildIntegerBinaryPlain'),
 		integerLegacyOctalLong: $at('buildIntegerLegacyOctalLong'),
 		integerDecimalLong: $at('buildIntegerDecimalLong'),
+		integerDecimalImaginary: $at('buildIntegerDecimalImaginary'),
 		floatPoint: floatPoint,
 		floatLeadingPoint: floatLeadingPoint,
 		floatScientific: $at('buildFloatScientific'),
