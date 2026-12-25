@@ -1495,8 +1495,7 @@ emitter produces it today; the `'error'` / `'warning'` vocabulary plus the
 ```
 
 ```text
-// tokenToName is defined locally below to avoid a circular import with
-// compiler/link.ts (which imports helpers from this file). A small map
+// A small map
 // covering the common non-word optionals (`!`, `?`) is enough; bail to
 // null for anything else and the caller falls back to existing behavior.
 ```
@@ -1842,10 +1841,6 @@ Whether the alias produces a named node (`true`) or an anonymous one (`false`).
 ### `packages/model/src/rule.ts::AliasRule::value`
 
 The alias target name the content is re-labelled as.
-
-### `packages/model/src/rule.ts::AliasRule::relaxation`
-
-Optional marker set on aliases that the word-relaxation pass admits. Absent on every other alias.
 
 ### `packages/model/src/rule.ts::BlankRule::type`
 

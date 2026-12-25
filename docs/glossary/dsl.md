@@ -4910,9 +4910,7 @@ minted group.
 
 ```text
 /** Minimal punctuation → readable-name map for `promoteLiteralChoiceArms`.
- * Not a general token-naming utility (that's `compiler/link.ts`'s
- * `tokenToName`, a later compiler phase enrich.ts doesn't import from —
- * same reasoning as `pluralizeFieldName`); the promoted name is a
+ * Not a general token-naming utility; the promoted name is a
  * synthesized hidden-rule identifier immediately folded into the outer
  * `elements` field, so it only needs to be valid, unique, and readable
  * enough for debugging, not exhaustive. */

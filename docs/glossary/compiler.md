@@ -2190,12 +2190,6 @@ ordinary union.
 // view with a cast.
 ```
 
-### `packages/codegen/src/compiler/link.ts::charFallback`
-
-```text
-/** Char-by-char fallback for arbitrary punctuation (e.g. "\\n", "~@"). */
-```
-
 ### `packages/codegen/src/compiler/link.ts::resolveRepeat1PreservingNonEmpty`
 
 ```text
@@ -2421,9 +2415,7 @@ Why one group lift cannot apply, or `undefined` when it can. A path the resolver
  *     is the surfaced CST kind and `_x` is its body.
  *
  * PURE rule traversal — derives ONLY from the rule tree
- * (`feedback_metadata_not_behavior`). Does NOT read `contentAliasedTo` /
- * `contentAliasedFrom` (those maps are empty on every grammar today and are
- * diagnostic-only). Invariant under folding: splices RELOCATE `symbol` refs
+ * (`feedback_metadata_not_behavior`). Invariant under folding: splices RELOCATE `symbol` refs
  * rather than remove them, so refcounts are conserved across passes.
  */
 ```
@@ -4378,20 +4370,6 @@ grammar no wire ran over; then no label is automatic.
 ```
 
 
-### `packages/codegen/src/compiler/types.ts::LinkedGrammar::contentAliasedFrom`
-
-```text
-/**
-	 * §D-2a content-alias provenance — DIAGNOSTIC-ONLY (the §D-2c non-injective
-	 * fan-in check is their sole consumer). `contentAliasedFrom` maps a visible
-	 * twin minted by {@link mintContentAliasKinds} to the hidden body kind it
-	 * was minted from; `contentAliasedTo` is the inverse (hidden body → visible
-	 * twins). NOTHING in the fold path may branch on these
-	 * (`feedback_metadata_not_behavior`). Empty on every grammar today (no enrich
-	 * `alias($._name,$.name)` nodes exist) — they guard a FUTURE violation.
-	 */
-```
-
 ### `packages/codegen/src/compiler/types.ts::LinkedGrammar::evaluateSynthesized`
 
 The names of the rules whose bodies evaluate supplied itself (`RawGrammar::evaluateSynthesized`), under the parser-facing names link's rename gives them. Link carries the set unchanged, so assemble can tell a scanner token whose interior `renderAs` authors from one the grammar writes as its own rule.
@@ -5816,18 +5794,6 @@ parser rule; only the sittir-side rule the model reads changes.
 // `raw.rules`.
 ```
 
-### `packages/codegen/src/compiler/link.ts::TOKEN_NAMES`
-
-```text
-// ---------------------------------------------------------------------------
-// tokenToName — map punctuation to readable names
-// ---------------------------------------------------------------------------
-//
-// Used by both nameVariant (above) and Assemble's nameNode for kinds
-// that are operators / punctuation. Single source of truth for "what
-// do we call this token in TypeScript identifier space".
-```
-
 ### `packages/codegen/src/compiler/link.ts::classifyHiddenRule`
 
 #### body
@@ -6312,18 +6278,6 @@ The grammar's `reserved` field as tree-sitter has it: each wordset name mapped t
 	 * `WireConfig.factoryInline`. Carried by name through link and stamped
 	 * onto the assembled node as `factoryInline`.
 	 */
-```
-
-### `packages/codegen/src/compiler/types.ts::DesugarDivergenceEvent`
-
-```text
-/**
- * A mint at an evaluate-only synthesis site (the body-pattern-group fallback
- * in `evaluateRulesAndInjectSynthetics`)
- * that fired without a matching wire-side deposit for the same name — the
- * dual-execution divergence the kindid invariant depends on these sites
- * staying free of. See `fromDesugarDivergence` in grammar-diagnostics.ts.
- */
 ```
 
 ### `packages/codegen/src/compiler/types.ts::LinkedGrammar::terminalAliasWireIds`

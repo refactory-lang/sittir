@@ -926,6 +926,10 @@ describe('Assemble — naming', () => {
 			expect(irKey, kind).toBe(typeName.charAt(0).toLowerCase() + typeName.slice(1));
 		}
 	});
+
+	it('nameNode refuses a kind whose name is no identifier', () => {
+		for (const kind of ['+=', 'a-b', '']) expect(() => nameNode(kind), kind).toThrow('it has no type name');
+	});
 });
 
 describe('Assemble — assemble()', () => {

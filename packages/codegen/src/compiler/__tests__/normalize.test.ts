@@ -16,7 +16,6 @@ import {
 	normalizeGrammar,
 	factorSeqChoice,
 	rulesEqual,
-	tokenToName,
 	collapseWrappers,
 	fanOutSeqChoices,
 	factorChoiceBranches
@@ -97,22 +96,6 @@ describe('Normalize — factorSeqChoice', () => {
 		];
 		const result = factorSeqChoice(branches);
 		expect(result).toHaveLength(2);
-	});
-});
-
-describe('Normalize — tokenToName', () => {
-	it('maps punctuation to readable names', () => {
-		expect(tokenToName(';')).toBe('semi');
-		expect(tokenToName('{')).toBe('brace');
-		expect(tokenToName('(')).toBe('paren');
-		expect(tokenToName('[')).toBe('bracket');
-		expect(tokenToName(',')).toBe('comma');
-		expect(tokenToName(':')).toBe('colon');
-	});
-
-	it('passes through alphanumeric tokens', () => {
-		expect(tokenToName('pub')).toBe('pub');
-		expect(tokenToName('fn')).toBe('fn');
 	});
 });
 

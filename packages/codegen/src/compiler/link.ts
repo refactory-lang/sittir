@@ -970,7 +970,6 @@ function renameRules(raw: RawGrammar, renames: ReadonlyMap<string, string>): Raw
 		orphanedSyntheticGroups: raw.orphanedSyntheticGroups?.map(rename),
 		textTokens: raw.textTokens?.map(rename),
 		bodyPatternZeroMatches: raw.bodyPatternZeroMatches?.map(rename),
-		desugarDivergences: raw.desugarDivergences?.map((event) => ({ ...event, name: rename(event.name) })),
 		automaticVariants:
 			raw.automaticVariants === undefined
 				? undefined
@@ -1640,121 +1639,6 @@ function dereferenceTopLevelAliasBody(
 	if (!target) return rule;
 	seen.add(refName);
 	return { ...dereferenceTopLevelAliasBody(target, ctx, resolvedRules, seen), inlinedFrom: refName };
-}
-
-const TOKEN_NAMES: Record<string, string> = {
-	';': 'semi',
-	'{': 'brace',
-	'}': 'close_brace',
-	'(': 'paren',
-	')': 'close_paren',
-	'[': 'bracket',
-	']': 'close_bracket',
-	',': 'comma',
-	':': 'colon',
-	'.': 'dot',
-	'::': 'path',
-	'->': 'arrow',
-	'=>': 'fat_arrow',
-	'=': 'eq',
-	'!': 'bang',
-	'?': 'question',
-	'<': 'lt',
-	'>': 'gt',
-	'+': 'plus',
-	'-': 'minus',
-	'*': 'star',
-	'/': 'slash',
-	'%': 'percent',
-	'&': 'amp',
-	'|': 'pipe',
-	'^': 'caret',
-	'~': 'tilde',
-	'#': 'hash',
-	'@': 'at',
-	'==': 'eqeq',
-	'!=': 'neq',
-	'<=': 'le',
-	'>=': 'ge',
-	'&&': 'andand',
-	'||': 'oror',
-	'<<': 'shl',
-	'>>': 'shr',
-	'**': 'starstar',
-	'...': 'ellipsis',
-	'..': 'dotdot',
-	'..=': 'dotdoteq',
-	'+=': 'pluseq',
-	'-=': 'minuseq',
-	'*=': 'stareq',
-	'/=': 'slasheq',
-	'%=': 'percenteq',
-	'&=': 'ampeq',
-	'|=': 'pipeeq',
-	'^=': 'careteq',
-	'<<=': 'shleq',
-	'>>=': 'shreq',
-	'**=': 'starstareq',
-	'//': 'slashslash',
-	'//=': 'slashslasheq',
-	'++': 'plusplus',
-	'--': 'minusminus',
-	':=': 'coloneq',
-	'<>': 'ltgt',
-	'@=': 'ateq',
-	'0b': 'tok_0b',
-	'0B': 'tok_0B',
-	'0o': 'tok_0o',
-	'0O': 'tok_0O',
-	'0x': 'tok_0x',
-	'0X': 'tok_0X'
-};
-
-function charFallback(token: string): string {
-	const CHAR_NAMES: Record<string, string> = {
-		'!': 'bang',
-		'"': 'dq',
-		'#': 'hash',
-		$: 'dollar',
-		'%': 'pct',
-		'&': 'amp',
-		"'": 'sq',
-		'(': 'lp',
-		')': 'rp',
-		'*': 'star',
-		'+': 'plus',
-		',': 'comma',
-		'-': 'minus',
-		'.': 'dot',
-		'/': 'slash',
-		':': 'colon',
-		';': 'semi',
-		'<': 'lt',
-		'=': 'eq',
-		'>': 'gt',
-		'?': 'q',
-		'@': 'at',
-		'[': 'lb',
-		'\\': 'bs',
-		']': 'rb',
-		'^': 'caret',
-		'`': 'bt',
-		'{': 'lbr',
-		'|': 'pipe',
-		'}': 'rbr',
-		'~': 'tilde',
-		' ': 'sp',
-		'\t': 'tab',
-		'\n': 'nl',
-		'\r': 'cr'
-	};
-	return 'tok_' + [...token].map((c) => CHAR_NAMES[c] ?? (/[\w]/.test(c) ? c : 'x')).join('_');
-}
-
-export function tokenToName(token: string): string {
-	if (TOKEN_NAMES[token]) return TOKEN_NAMES[token];
-	if (/^[\w_]+$/.test(token)) return token;
-	return charFallback(token);
 }
 
 function resolveRule(rule: Rule<'link'>, ctx: LinkCtx, currentName: string): Rule<'link'> {
