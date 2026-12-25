@@ -1,5 +1,6 @@
 import { type HoledSeat, type PortableBranch, type PortableBuildArm, type PortableBuildPath, type PortableBuildTable, type PortableCallShape, type PortableContainer, type PortableDelimiterToken, type PortableHeldSlot, type PortableKeyedMount, type PortableModifierStep, type PortableMount, type PortableMountCall, type PortablePickTest, type PortablePreset, type PortableReadTexts, type PortableSeat, type PortableSlotRoute, type PortableSlotStep, type PortableSlotText, type PortableSpelledFact, type PortableTemplate, type PortableValueBuild, builtSlots, builtSteps, containerSlots, takesTextValue, textBuilt } from '@sittir/model/portable-table';
 import { asciiJson } from '../../../util/generated-source.ts';
+import { compareOrdinal } from '../../../util/ordinal.ts';
 import { kindsWithWrappers, wrapperSeats } from '@sittir/model/portable-seats';
 import { type SlotClaim, slotClaimsOf } from '@sittir/model/portable-unread';
 import type { PortableCondition, QueryPlan, QuerySubject } from '@sittir/types';
@@ -1651,7 +1652,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		.map(
 			([kind, entries]): PickDiagnostic => ({
 				code: 'portable-kind-armless',
-				path: [...new Set(entries.map((entry) => entry.vocab))].sort((a, b) => a.length - b.length || a.localeCompare(b))[0]!,
+				path: [...new Set(entries.map((entry) => entry.vocab))].sort((a, b) => a.length - b.length || compareOrdinal(a, b))[0]!,
 				kinds: [kind],
 				holder: kind,
 				slots: [...(unfilledBy.get(kind) ?? [])].sort()

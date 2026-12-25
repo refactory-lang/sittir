@@ -284,8 +284,47 @@ const _TEXT_KINDS_BY_RANK: readonly string[] = [
 ];
 const _ENVELOPE_TEXT_LEAVES: Record<string, readonly string[] | undefined> = {
 	_named_expression_lhs: ['identifier'],
-	_simple_pattern: ['true', 'false', 'none', 'integer_decimal_plain', 'wildcard_pattern'],
-	as_pattern_target: ['identifier', 'integer_decimal_plain', 'true', 'false', 'none', 'ellipsis']
+	_simple_pattern: [
+		'true',
+		'false',
+		'none',
+		'integer_decimal_plain',
+		'wildcard_pattern',
+		'integer_hex_long',
+		'integer_hex_plain',
+		'integer_octal_long',
+		'integer_octal_plain',
+		'integer_binary_long',
+		'integer_binary_plain',
+		'integer_legacy_octal_long',
+		'integer_legacy_octal_plain',
+		'integer_decimal_long',
+		'integer_decimal_imaginary',
+		'float_point',
+		'float_leading_point',
+		'float_scientific'
+	],
+	as_pattern_target: [
+		'identifier',
+		'integer_decimal_plain',
+		'true',
+		'false',
+		'none',
+		'ellipsis',
+		'integer_hex_long',
+		'integer_hex_plain',
+		'integer_octal_long',
+		'integer_octal_plain',
+		'integer_binary_long',
+		'integer_binary_plain',
+		'integer_legacy_octal_long',
+		'integer_legacy_octal_plain',
+		'integer_decimal_long',
+		'integer_decimal_imaginary',
+		'float_point',
+		'float_leading_point',
+		'float_scientific'
+	]
 };
 const _isTextOf = (entry: _LeafEntry, v: string): boolean =>
 	entry.values !== undefined ? entry.values.includes(v) : entry.pattern?.test(v) === true;
