@@ -1,8 +1,6 @@
 import { createRequire } from 'node:module';
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { arenaRefOf } from '../../common/src/built-ref.ts';
-import { indexOf } from '../../common/src/node-data.ts';
 import { writeTrivia, writeUnitSides } from '../../common/src/utils.ts';
 import python from '../../python/src/index.ts';
 import rust from '../../rust/src/index.ts';
@@ -83,8 +81,7 @@ describe('a side write on a parsed node, in arena storage', () => {
 		const root = ts.parse('x([/* A */ a, /* B */ b]);\n');
 		const array = root.$query().$descendants.ofType(typescript.kinds.Array).at(0);
 		expect(() => array.$trivia.inner(ts.build.comment('/* c */'))).toThrow('trivia: array is not empty; attach to a child with leading/trailing');
-		const { arena } = arenaRefOf(root)!;
-		expect(() => arena.writeSide(indexOf(array)!, 'inner', [], arena.readOfView(array))).toThrow(/an inner side on a node that is not empty/);
+		expect(() => writeTrivia(array, { inner: [ts.build.comment('/* c */')] })).toThrow('trivia: array is not empty; attach to a child with leading/trailing');
 		expect(String(root.$render())).toBe('x([/* A */ a, /* B */ b]);\n');
 	});
 });

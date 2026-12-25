@@ -47,7 +47,7 @@ import { ARENA_FEATURE_REFUSED, createRenderHandle, nativeArenaRecords, saverOf,
 import { currentText, pendingFile, type FileVerb } from './pending.ts';
 import { portable, portableGuardsOf, registerPortableRows } from './portable/index.ts';
 import { INPUT, isLeafLiteral, isObjectNode, isRecordPosition, type Held } from './handle.ts';
-import { handleOf, isEmptyNode as isEmptyUntypedNode, isErrorNode, isFactoryNode, isNode, isParsedNode } from './utils.ts';
+import { handleOf, isEmptyNode as isEmptyUntypedNode, isErrorNode, isNode } from './utils.ts';
 
 type Middleware<Call, Result> = (call: Call, next: () => Result) => Result;
 
@@ -474,8 +474,6 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 			parseAndRead: readAndBind
 		},
 		isNode: (value): value is API['node'] => isNode(value) && inLanguage(value),
-		isParsedNode: (value): value is API['node'] => isParsedNode(value) && inLanguage(value),
-		isFactoryNode: (value): value is API['node'] => isFactoryNode(value) && inLanguage(value),
 		isErrorNode: (value): value is ErrorNode => isErrorNode(value) && inLanguage(value),
 		reviver: refuseReviver,
 		isEmptyNode: ((node: AnyUntypedNode): boolean => {

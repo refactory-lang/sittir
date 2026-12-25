@@ -12,6 +12,6 @@ describe.each(['object', 'arena'] as const)('a built leaf written to a side, in 
 		expect(node.$type).toBe((continuation as unknown as { $type: number }).$type);
 		expect(node.$text()).toBe('\\\n');
 		expect(String(node.$render())).toBe('\\\n');
-		expect(py.isFactoryNode(item)).toBe(true);
+		expect(py.isNode(item)).toBe(true);
 	});
 });

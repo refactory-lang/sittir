@@ -182,7 +182,7 @@ type RoutedArena = {
 	words(at: number, length: number): unknown;
 	node(at: number): object;
 	readonly format: CellFormat;
-	readonly tree: Record<'snapshotLayouts' | 'slotLayouts' | 'slotSeparator' | 'isEmpty' | 'writeTriviaSide' | 'writeUnitSides', (...args: unknown[]) => unknown>;
+	readonly tree: Record<'snapshotLayouts' | 'slotLayouts' | 'slotSeparator' | 'writeTriviaSide' | 'writeUnitSides', (...args: unknown[]) => unknown>;
 };
 const routeOf = (node: unknown): Routed => node as Routed;
 const arenaOf = (node: unknown): RoutedArena => (node as { readonly $tree: { readonly arena: RoutedArena } }).$tree.arena;
@@ -253,7 +253,7 @@ describe('the route a view carries, in arena storage', () => {
 		const root = engine.parse('fn f(a: i32) {\n    // c\n    g();\n}\n');
 		const arena = arenaOf(root);
 		const { read } = routeOf(root).$link!;
-		const methods = ['snapshotLayouts', 'slotLayouts', 'slotSeparator', 'isEmpty', 'writeTriviaSide', 'writeUnitSides'] as const;
+		const methods = ['snapshotLayouts', 'slotLayouts', 'slotSeparator', 'writeTriviaSide', 'writeUnitSides'] as const;
 		const spies = methods.map((method) => vi.spyOn(arena.tree, method));
 		const reads = (): unknown[] => spies.flatMap((spy) => spy.mock.calls.map((call) => call[1]));
 		try {
@@ -731,32 +731,32 @@ describe('the read a native entry is given, in arena storage', async () => {
 		const answers = (view: unknown): (() => unknown) => {
 			const at = routeOf(view).$at!;
 			expect(chunkOf(at, arena.format)).not.toBe(chunkOf(read[0], arena.format));
-			return () => arena.tree.isEmpty(at, read);
+			return () => arena.tree.slotLayouts(at, read);
 		};
 		return { donor, last, holder, answers };
 	};
 
 	it('keeps a read alive while a node a side holds has a record of it, for as long as the side does', () => {
 		const { donor, last, holder, answers } = farFromItsRead();
-		const empty = answers(last.body());
+		const asked = answers(last.body());
 		writeTrivia(holder as object, { leading: [last.$with.name(engine.build.identifier('z'))] } as never);
 		engine.release(donor);
 		expect(() => donor.statements()).toThrow(/released/);
-		expect(empty()).toBe(false);
+		expect(asked).not.toThrow();
 		const [placed] = holder.$trivia.leading();
 		expect(String((placed as unknown as typeof last).body())).toBe('{ w(); }');
 		holder.$trivia.leading(engine.build.lineComment(' own'));
-		expect(empty).toThrow(/released/);
+		expect(asked).toThrow(/released/);
 		expect(String(holder)).toBe('// own\nlet a = b;');
 	});
 
 	it("lets a read go whose comment a side holds: the side's is a copy, which reads as one a builder made", () => {
 		const { donor, last, holder, answers } = farFromItsRead();
 		const comment = last.$trivia.leading().find((entry) => typeof entry === 'object');
-		const empty = answers(comment);
+		const asked = answers(comment);
 		holder.$trivia.leading(comment!);
 		engine.release(donor);
-		expect(empty).toThrow(/released/);
+		expect(asked).toThrow(/released/);
 		const [placed] = holder.$trivia.leading();
 		const built = engine.build.lineComment(' c1199');
 		expect([String(holder), String((placed as unknown as { $render(): unknown }).$render())]).toEqual(['// c1199\nlet a = b;', '// c1199\n']);

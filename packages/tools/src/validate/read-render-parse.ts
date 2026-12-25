@@ -15,7 +15,6 @@ import { sourceSpans, type TriviaSides } from '@sittir/common';
 import {
 	dataOf,
 	nodeText,
-	carryPlace,
 	isCoordinate,
 	isDataKey,
 	isStorageKey,
@@ -466,11 +465,8 @@ export function leadingTriviaRenderedWidth(
 ): number {
 	if (recordOf(data) !== undefined) return 0;
 	const rendered = (node: AnyUntypedNode): string => render(node).trimEnd();
-	const withLeading = (node: AnyUntypedNode, leading: readonly unknown[], data: AnyUntypedNode = node): AnyUntypedNode => {
-		const copy = markEdited({ ...storageOf(data, accessorOf), $_layout: { ...node.$_layout, trivia: { ...triviaOf(node), leading } } } as AnyUntypedNode);
-		carryPlace(node, copy);
-		return copy;
-	};
+	const withLeading = (node: AnyUntypedNode, leading: readonly unknown[], data: AnyUntypedNode = node): AnyUntypedNode =>
+		markEdited({ ...storageOf(data, accessorOf), $_layout: { ...node.$_layout, trivia: { ...triviaOf(node), leading } } } as AnyUntypedNode);
 	const childSlots = (node: AnyUntypedNode): { key: string; index: number | undefined; child: AnyUntypedNode }[] =>
 		Object.entries(node).flatMap(([key, value]) =>
 			isDataKey(key) && key !== '$_layout'
@@ -794,9 +790,7 @@ export function candidateData(data: AnyUntypedNode, triviaOf: (node: object) => 
 		return data;
 	}
 	const stored = dataOf(data) as AnyUntypedNode;
-	const candidate = markEdited({ ...stored, $_layout: { ...stored.$_layout, trivia: { ...trivia, leading: [], trailing: [] } } } as AnyUntypedNode);
-	carryPlace(data, candidate);
-	return candidate;
+	return markEdited({ ...stored, $_layout: { ...stored.$_layout, trivia: { ...trivia, leading: [], trailing: [] } } } as AnyUntypedNode);
 }
 
 /**

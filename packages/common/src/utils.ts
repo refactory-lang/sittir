@@ -1,7 +1,7 @@
 import type { CellSite } from './record-cell.ts';
 import type { AnyUntypedNode, ErrorNode, NodeTrivia, NodeCoordinate, Pending, TriviaEntry, TriviaFacts, UnitSidesWire, WireNode } from '@sittir/types';
 import { keepsSource, mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
-import { arenaOf, carryParsed, carryPlace, coordinateOf, couldHold, indexOf, inOwnWrappers, isParsed, isSameItem, PLAIN_KINDS, plainCoordinate, refuseReleasedCoordinate, setTriviaOf, setUnitSides, sideOf, sideEntries, sitedLeaf, slotOf, slotSeparatorOf, sourceHandleOf, placeOf, tableAt, textOf, toDetachedNodeData, toNodeData, treeHandleOf, triviaOf, unitSideEntries, writtenSides, type SideEntries } from './node-data.ts';
+import { arenaOf, carryParsed, carryPlace, coordinateOf, couldHold, inOwnWrappers, isSameItem, PLAIN_KINDS, plainCoordinate, refuseReleasedCoordinate, setTriviaOf, setUnitSides, sideOf, sideEntries, sitedLeaf, slotOf, slotSeparatorOf, sourceHandleOf, placeOf, tableAt, textOf, toDetachedNodeData, toNodeData, treeHandleOf, triviaOf, unitSideEntries, writtenSides, type SideEntries } from './node-data.ts';
 import { Source } from './source.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
 import { engineArenaOf as handleArena, currentHandle, engineOf, hydrateOn, hydrateStored, inEngine, isLive, NO_ENGINE, renderText, treeArena, treeEngineHandle, type EngineHandle, type TreeEngineHandle, type ViewNode, admitEngines } from './engine-scope.ts';
@@ -208,12 +208,13 @@ function rebuiltNode<R>(source: object, handle: EngineHandle | undefined, build:
 		carryPlace(node, result);
 	}
 	const inner = sideOf(result, 'inner');
-	if (inner.length > 0 && !isEmptyNode(result) && isEmptyNode(node)) {
-		if (inner.some((entry) => typeof entry !== 'number')) {
-			const kind = handle?.current.trivia.kindName(node.$type) ?? String(node.$type);
-			throw new Error(`trivia: ${kind} holds inner comments; move them to leading/trailing on the new child`);
+	if (inner.length > 0 && !isEmptyNode(result)) {
+		const facts = handle?.current.trivia;
+		const filled = isEmptyNode(node);
+		if ((filled || facts?.innerRegions.has(node.$type) === false) && inner.some((entry) => typeof entry !== 'number')) {
+			throw new Error(`trivia: ${facts?.kindName(node.$type) ?? String(node.$type)} holds inner comments; move them to leading/trailing on the new child`);
 		}
-		writeTrivia(result, { inner: [] });
+		if (filled) writeTrivia(result, { inner: [] });
 	}
 	return handle === undefined ? result : handle.settle(result);
 }
@@ -221,9 +222,6 @@ function rebuiltNode<R>(source: object, handle: EngineHandle | undefined, build:
 type StoredSlots = Readonly<Record<string, unknown>>;
 
 export function isEmptyNode(node: AnyUntypedNode): boolean {
-	const tree = treeOf(node);
-	const index = indexOf(node);
-	if (tree?.isEmpty !== undefined && index !== undefined) return tree.isEmpty(index, tree.arena?.readOfView(node));
 	const facts = engineOf(node)?.trivia;
 	return storesNothingIn(node, typeof node.$type === 'number' ? facts?.innerRegions.get(node.$type) : undefined, facts?.namedUnits);
 }
@@ -244,6 +242,10 @@ const scopedBy = (handle: EngineHandle | undefined): Scoped => (handle === undef
 export function writeTrivia(node: object, trivia: NodeTrivia): void {
 	if ((node as { readonly $type?: unknown }).$type === ERROR_KIND_ID && placeOf(node) === undefined) {
 		throw new Error('an ERROR read as a side entry holds no sides: a side entry never holds sides of its own');
+	}
+	if (trivia.inner !== undefined && trivia.inner.length > 0 && !isEmptyNode(node as AnyUntypedNode)) {
+		const { $type } = node as AnyUntypedNode;
+		throw new Error(`trivia: ${engineOf(node)?.trivia.kindName($type) ?? String($type)} is not empty; attach to a child with leading/trailing`);
 	}
 	const sited = sitedLeaf(node);
 	const leaf = sited === undefined ? undefined : builtLeafOf(sited);
@@ -356,17 +358,13 @@ function triviaWriter(target: object, handle: EngineHandle | undefined) {
 		writeTrivia(node, { [side]: scoped(() => items.map((item) => triviaEntryOf(item, handle.current))) });
 		return node;
 	};
-	const refuseInner = (items: readonly unknown[]): void => {
-		refuseInnerSide(facts, kind());
-		if (items.length > 0 && !isEmptyNode(node)) throw new Error(`trivia: ${kind()} is not empty; attach to a child with leading/trailing`);
-	};
 	const inner = (items: readonly unknown[]): AnyUntypedNode | readonly TriviaEntry[] => {
-		refuseInner(items);
+		refuseInnerSide(facts, kind());
 		return items.length === 0 ? read('inner') : write('inner', items);
 	};
 	return {
 		set: (side: TriviaSideName, items: readonly unknown[]): AnyUntypedNode => {
-			if (side === 'inner') refuseInner(items);
+			if (side === 'inner') refuseInnerSide(facts, kind());
 			return write(side, items);
 		},
 		side: (position: 'leading' | 'trailing', items: readonly unknown[]): AnyUntypedNode | readonly TriviaEntry[] =>
@@ -653,7 +651,7 @@ export interface OwnerView {
 export function ownerView(stored: unknown, count: string, hydrate?: (list: object) => unknown): OwnerView {
 	const list = stored as (object & Partial<AnyUntypedNode>) | null | undefined;
 	if (list == null) return { list: undefined, stored: [], length: 0 };
-	const source = !isCoordinate(list) && (count in list || isArenaNode(list) || isParsedNode(list) || !isRecordPosition(list)) ? list : hydrate?.(list);
+	const source = !isCoordinate(list) && (count in list || isArenaNode(list) || !isRecordPosition(list)) ? list : hydrate?.(list);
 	if (source === undefined) return { list: undefined, stored: undefined, length: undefined };
 	const held = dataOf(source as object) as Record<string, unknown>;
 	if (isRecordPosition(source)) return { list: held, stored: undefined, length: held.length as number };
@@ -952,17 +950,8 @@ export function formArgument(args: readonly unknown[], held: number, build: (...
 	return args.length <= 1 && (head === undefined || isNodeOfKind(head, held)) ? head : build(...args);
 }
 
-/** Whether a read produced `v`, or rebuilt it from a node a read produced. */
-export function isParsedNode(v: unknown): v is AnyUntypedNode {
-	return isNode(v) && isParsed(v);
-}
-
-export function isFactoryNode(v: unknown): v is AnyUntypedNode {
-	return isNode(v) && !isParsedNode(v);
-}
-
 export function isErrorNode(v: unknown): v is ErrorNode {
-	return isParsedNode(v) && v.$type === ERROR_KIND_ID;
+	return (v as { readonly $type?: unknown } | null | undefined)?.$type === ERROR_KIND_ID && isNode(v);
 }
 
 export function hasKind(v: object): v is { kind: string } & Record<string, unknown> {

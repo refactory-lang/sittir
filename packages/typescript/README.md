@@ -75,8 +75,7 @@ const built = ts.build.interfaceDeclaration({
 });
 
 ts.isNode(built); // true
-ts.isFactoryNode(built); // true
-ts.isParsedNode(built); // false
+ts.isNode({ $type: built.$type }); // false
 ```
 
 ## Types

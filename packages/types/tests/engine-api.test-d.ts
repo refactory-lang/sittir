@@ -140,9 +140,11 @@ engine.render(() => other.build.leaf('a'));
 declare const guardEngine: Engine<API>;
 declare const unknownValue: unknown;
 if (guardEngine.isNode(unknownValue)) unknownValue satisfies FakeNode;
-if (guardEngine.isParsedNode(unknownValue)) unknownValue satisfies FakeNode;
-if (guardEngine.isFactoryNode(unknownValue)) unknownValue satisfies FakeNode;
 if (guardEngine.isErrorNode(unknownValue)) unknownValue satisfies ErrorNode;
+// @ts-expect-error an engine asks no node whether a parser or a builder made it
+guardEngine.isParsedNode(unknownValue);
+// @ts-expect-error an engine asks no node whether a parser or a builder made it
+guardEngine.isFactoryNode(unknownValue);
 
 declare const fakeNode: FakeNode;
 if (guardEngine.isEmptyNode(fakeNode)) fakeNode satisfies EmptyFake;

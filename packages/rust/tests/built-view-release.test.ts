@@ -21,7 +21,7 @@ const remade = {
 	edited: 'z()',
 	sided: '{\n    y() /* c */;\n    x();\n}',
 	parsedName: { $type: TSKindId.Identifier, $text: 'f', $trivia: { trailing: [{ $type: TSKindId.BlockComment, $text: '/* kept */' }] } },
-	parsed: true,
+	sited: false,
 	namedRender: 'f /* kept */()',
 	typeName: { $type: TSKindId.Identifier, $text: 'Foo' },
 	typedRender: 'Foo()'
@@ -29,7 +29,7 @@ const remade = {
 
 const placedName = {
 	parsedName: { $type: TSKindId.Identifier, $text: 'f', $trivia: { trailing: [{ $type: TSKindId.BlockComment, _content: { $type: TSKindId.BlockCommentRegular, $text: ' kept ' } }] } },
-	parsed: false
+	sited: true
 };
 
 describe('a built view its arena makes anew once its builder is collected', () => {

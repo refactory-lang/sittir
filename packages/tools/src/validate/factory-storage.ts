@@ -21,7 +21,7 @@
  */
 
 import type { AnyUntypedNode, NodeTrivia } from '@sittir/types';
-import { dataOf, isNode, listSeparatorOf, nodeText, placeOf, spanOf, spelledMember } from '@sittir/common/utils';
+import { coordinateOf, dataOf, isNode, listSeparatorOf, nodeText, spanOf, spelledMember, treeTokenOf } from '@sittir/common/utils';
 import type { TreeHandle } from '@sittir/common/utils';
 import type { FactorySlotMeta } from '../codegen-surface.ts';
 import type { FactoryShape } from '@sittir/model/node-model-members';
@@ -337,11 +337,10 @@ function rebuildChildren(
 	return trivia === undefined ? copy : { ...copy, $_layout: { trivia } };
 }
 
-/** Whether `value` or any node under it carries the identity of a parsed source node. */
 function carriesSource(value: unknown, accessorOf: SlotAccessorOf): boolean {
 	if (Array.isArray(value)) return value.some((item) => carriesSource(item, accessorOf));
 	if (typeof value !== 'object' || value === null) return false;
-	if (placeOf(value) !== undefined) return true;
+	if (treeTokenOf(value) !== undefined || coordinateOf(value) !== undefined) return true;
 	const under = isNode(value) ? [...storedSlotValues(value, accessorOf).map(([, child]) => child), (dataOf(value) as { readonly $_layout?: unknown }).$_layout] : Object.values(value);
 	return under.some((child) => carriesSource(child, accessorOf));
 }

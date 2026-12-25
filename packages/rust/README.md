@@ -152,8 +152,8 @@ const built = rs.build.identifier('x');
 const parsed = rs.parse('fn a() {}\n');
 
 rs.isNode(built); // true
-rs.isFactoryNode(built); // true
-rs.isParsedNode(parsed); // true
+rs.isNode(parsed); // true
+rs.isNode({ $type: built.$type }); // false
 rs.kinds.Identifier; // the kind id of `identifier`
 ```
 

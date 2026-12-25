@@ -39,7 +39,6 @@ import {
 	holdTree,
 	holdTreeOn,
 	layoutOf,
-	placeOf,
 	sideOf,
 	sidesOf,
 	nodeText,
@@ -50,7 +49,6 @@ import {
 	type TreeToken
 } from '@sittir/common/utils';
 import {
-	isFactoryNode,
 	isNode,
 	treeOf,
 	type TriviaSideName,
@@ -952,7 +950,7 @@ function materializeValue(
 	for (const [storageKey, resolved] of slotValuesOf(value, accessorOf, onAccessorThrow)) {
 		if (resolved !== undefined) materialized[storageKey] = slotValue(resolved);
 	}
-	if (placeOf(value) !== undefined) {
+	if (coordinateOf(value) !== undefined) {
 		const layout = { ...layoutOf(value), ...(materialized.$_layout as NodeLayout | undefined) };
 		if (Object.keys(layout).length > 0) materialized.$_layout = layout;
 	}
@@ -1159,7 +1157,7 @@ function resolveChild(child: unknown, opts: NodeToConfigOpts): unknown {
 	const { tree, factoryMap, fieldAliasMap, _depth = 0, _parentKind, _fieldName } = opts;
 	if (!tree || !factoryMap) return child;
 	const hydrated = hydrateForConfig(c, opts);
-	if (isFactoryNode(hydrated)) return hydrated;
+	if (builtNodes.has(hydrated)) return hydrated;
 	const rawTypeId = hydrated.$type ?? c.$type;
 	const rawKind = rawTypeId !== undefined ? (opts.kindNameFromId?.(rawTypeId) ?? String(rawTypeId)) : undefined;
 	if (!rawKind) return hydrated;
@@ -1551,7 +1549,10 @@ function buildWithFactory(
 		throw error;
 	}
 	if (built === null || built === undefined) for (const node of children) disposeBuilt(node);
-	else opts._built?.push(built, ...children);
+	else {
+		if (typeof built === 'object') builtNodes.add(built);
+		opts._built?.push(built, ...children);
+	}
 	return built;
 }
 
@@ -1566,6 +1567,8 @@ function isTextKind(value: unknown, opts: NodeToConfigOpts): boolean {
 }
 
 const leafSources = new WeakMap<object, ReadNodeLike>();
+
+const builtNodes = new WeakSet<object>();
 
 function writePlacedLeafSides(source: ReadNodeLike, built: unknown, opts: NodeToConfigOpts): void {
 	if (built === null || typeof built !== 'object') return;

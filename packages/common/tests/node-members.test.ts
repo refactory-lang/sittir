@@ -23,7 +23,7 @@ const facts = (inner: readonly string[] = []) => ({
 	kinds: new Set(['comment']),
 	innerKinds: new Set(inner),
 	rebuildWrappers: new Set<number>(),
-	layout: new Set<number>(), innerRegions: new Map<number, readonly string[]>(), namedUnits: new Set<number>()
+	layout: new Set<number>(), innerRegions: new Map<number, readonly string[]>(inner.map(() => [1, ['_a', '_statements']])), namedUnits: new Set<number>()
 });
 const handleOf = (inner?: readonly string[]) => liveHandle({ render: () => 'rendered', trivia: facts(inner) });
 
@@ -47,12 +47,19 @@ describe('rebuilt', () => {
 		expect(rebuilt(node, undefined, () => 5)).toBe(5);
 	});
 
+	const holding = (slots: object): AnyUntypedNode => factoryNode({ $type: 1, ...slots, $_layout: { trivia: { inner: [comment('// c')] } } }) as unknown as AnyUntypedNode;
+
 	it('refuses inner comments on a node that is no longer empty', () => {
-		const handle = handleOf();
-		const holding = (slots: object): AnyUntypedNode => factoryNode({ $type: 1, ...slots, $_layout: { trivia: { inner: [comment('// c')] } } }) as unknown as AnyUntypedNode;
+		const handle = handleOf(['block']);
 		const [source, filled, empty] = [holding({}), holding({ _a: 'v' }), holding({})];
 		expect(() => rebuilt(source, handle, () => filled)).toThrow('holds inner comments');
 		expect(rebuilt(source, handle, () => empty)).toBe(empty);
+	});
+
+	it('refuses inner comments on a node of a kind with no inner side, also when it was not empty before', () => {
+		const handle = handleOf();
+		expect(() => rebuilt(holding({}), handle, () => holding({ _a: 'v' }))).toThrow('holds inner comments');
+		expect(() => rebuilt(holding({ _a: 'v' }), handle, () => holding({ _a: 'w' }))).toThrow('holds inner comments');
 	});
 });
 

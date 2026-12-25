@@ -28,7 +28,7 @@ const noRead = (): never => {
 };
 const NO_READS: Pick<
 	Records,
-	'read' | 'parse' | 'unitSpan' | 'query' | 'snapshotLayouts' | 'slotLayouts' | 'slotSeparator' | 'isEmpty'
+	'read' | 'parse' | 'unitSpan' | 'query' | 'snapshotLayouts' | 'slotLayouts' | 'slotSeparator'
 > = {
 	read: () => undefined,
 	parse: noRead,
@@ -36,8 +36,7 @@ const NO_READS: Pick<
 	query: { descendants: noRead, planHolds: noRead },
 	snapshotLayouts: noRead,
 	slotLayouts: noRead,
-	slotSeparator: noRead,
-	isEmpty: noRead
+	slotSeparator: noRead
 };
 type Views = ConstructorParameters<typeof Arena>[3];
 const NO_VIEWS: Views = { words: {}, places: {}, leaves: {} };

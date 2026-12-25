@@ -12,8 +12,8 @@ function bodyOf(source: string) {
 	return { root, body: fn.body() };
 }
 
-describe('a node is empty when it has no child with width', () => {
-	it("counts a parsed block's zero-width automatic semicolon as no child, so the block takes inner", () => {
+describe('a node is empty when nothing it stores inside its inner gap holds sides', () => {
+	it("leaves out a parsed block's automatic semicolon, stored after the gap, so the block takes inner", () => {
 		const { root, body } = bodyOf('function f() {\n}\n');
 		expect(ts.isEmptyNode(body)).toBe(true);
 		if (!ts.isEmptyNode(body)) return;
@@ -21,7 +21,7 @@ describe('a node is empty when it has no child with width', () => {
 		expect(root.$render()).toBe('function f() {\n  // c\n}\n');
 	});
 
-	it('counts a unit-stored child with text, so a block holding a real `;` is not empty', () => {
+	it('counts a stored `;` of a named kind, so a block holding a real `;` is not empty', () => {
 		const { body } = bodyOf('function f() {\n  ;\n}\n');
 		expect(ts.isEmptyNode(body)).toBe(false);
 	});

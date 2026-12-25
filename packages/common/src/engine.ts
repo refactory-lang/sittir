@@ -201,12 +201,6 @@ export interface NativeEngineLike<TNode = unknown> {
 	 */
 	slotSeparator(treeId: number, index: number): number | null;
 	/**
-	 * Whether the node at descendant `index` of tree `treeId` is empty: no child of it has width.
-	 *
-	 * @throws when the tree is not live or `index` is past its last node.
-	 */
-	isEmpty(treeId: number, index: number): boolean;
-	/**
 	 * The text `span` covers in the source of tree `treeId`: one string of that span's characters, so the source itself never crosses.
 	 *
 	 * @throws when the tree is not live, or `span` is not a span of its source: past its end, reversed, or splitting a character.
@@ -257,8 +251,6 @@ export interface NativeEngineLike<TNode = unknown> {
 	arenaSlotLayouts?(node: number, read: ReadIdentity | undefined): SlotLayoutWire[];
 	/** `slotSeparator` for the node the key `node` names in the read `read`. Present when the addon carries the record codec. */
 	arenaSlotSeparator?(node: number, read: ReadIdentity | undefined): number | null;
-	/** `isEmpty` for the node the key `node` names in the read `read`. Present when the addon carries the record codec. */
-	arenaIsEmpty?(node: number, read: ReadIdentity | undefined): boolean;
 	/** The bytes the built arena's chunks take, and of them its counts'. Present when the addon carries the record codec. */
 	arenaMemory?(): { chunks: number; counts: number; live: number };
 	/** Refuses, by name, a runtime that does not allow external array buffers. Present when the addon carries the record codec. */
@@ -364,7 +356,6 @@ const TREE_FUNCTIONS = [
 	'slotLayouts',
 	'nodeLayout',
 	'slotSeparator',
-	'isEmpty',
 	'text',
 	'storedLayout',
 	'layoutWork',
@@ -398,7 +389,6 @@ const ENGINE_FUNCTIONS = [
 	'readUnitSpan',
 	'arenaSlotLayouts',
 	'arenaSlotSeparator',
-	'arenaIsEmpty',
 	'arenaMemory'
 ] as const satisfies readonly (keyof NativeEngineLike)[];
 
@@ -748,7 +738,6 @@ export function createNativeEngine<
 					};
 				},
 				slotSeparator: (index) => engine.slotSeparator(parsed.id, index) ?? undefined,
-				isEmpty: (index) => engine.isEmpty(parsed.id, index),
 				query: queryOver(engine.descendants, engine.planHolds),
 				copied: (copy) => {
 					const other = treeOn(copy, parsed, errors);
@@ -911,7 +900,7 @@ export function nativeArenaRecords(native: object): ArenaRecords | undefined {
 }
 
 function arenaRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: KindView): ArenaRecords {
-	const { arenaWords, arenaTextRefs, arenaCopy, holdSaturated, arenaRelease, crossReleases, crossKeepingFailure, onFreed, parseRecords, readWords, readEntryText, arenaDescendants, arenaPlanHolds, arenaSnapshotLayouts, readUnitSpan, arenaSlotLayouts, arenaSlotSeparator, arenaIsEmpty } = engine;
+	const { arenaWords, arenaTextRefs, arenaCopy, holdSaturated, arenaRelease, crossReleases, crossKeepingFailure, onFreed, parseRecords, readWords, readEntryText, arenaDescendants, arenaPlanHolds, arenaSnapshotLayouts, readUnitSpan, arenaSlotLayouts, arenaSlotSeparator } = engine;
 	const arenaBytes = builderBytes.get(engine);
 	if (
 		holdSaturated === undefined ||
@@ -931,8 +920,7 @@ function arenaRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: Kin
 		arenaSnapshotLayouts === undefined ||
 		readUnitSpan === undefined ||
 		arenaSlotLayouts === undefined ||
-		arenaSlotSeparator === undefined ||
-		arenaIsEmpty === undefined
+		arenaSlotSeparator === undefined
 	)
 		throw new Error(ARENA_FEATURE_REFUSED);
 	const discardRead = ({ root }: ParsedRecords) => {
@@ -960,8 +948,7 @@ function arenaRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: Kin
 			unitSpan: (node, read) => readUnitSpan.call(engine, node, read),
 			snapshotLayouts: (node, read, holderByte) => arenaSnapshotLayouts.call(engine, node, holderByte, read),
 			slotLayouts: (node, read) => arenaSlotLayouts.call(engine, node, read),
-			slotSeparator: (node, read) => arenaSlotSeparator.call(engine, node, read) ?? undefined,
-			isEmpty: (node, read) => arenaIsEmpty.call(engine, node, read)
+			slotSeparator: (node, read) => arenaSlotSeparator.call(engine, node, read) ?? undefined
 		},
 		arenaBytes
 	);

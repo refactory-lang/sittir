@@ -14,7 +14,7 @@ import rust from '@sittir/rust';
 using rs = await rust.createEngine();
 const name = rs.build.identifier('value');
 name.$render(); // "value"
-rs.isFactoryNode(name); // true
+rs.isNode(name); // true
 ```
 
 ## Construction and coercion

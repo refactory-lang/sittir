@@ -479,9 +479,7 @@ export interface Engine<API extends LanguageAPI, in out M extends ApiSurface = '
 	readonly types: API['types'];
 	readonly diagnostics: EngineDiagnostics<AnyUntypedNode>;
 	readonly isNode: (value: unknown) => value is API['node'];
-	readonly isParsedNode: (value: unknown) => value is API['node'];
-	readonly isFactoryNode: (value: unknown) => value is API['node'];
-	/** Whether `value` is a parsed ERROR node of this engine's language, read in a slot or as a trivia item. */
+	/** Whether `value` is a node of this engine's language whose kind is `ERROR`, wherever it stands: in a slot or among a node's trivia. */
 	readonly isErrorNode: (value: unknown) => value is ErrorNode;
 	/**
 	 * A `JSON.parse` reviver. A node has no JSON form (`NodeMethods.toJSON`), so there is nothing to revive:
@@ -492,12 +490,12 @@ export interface Engine<API extends LanguageAPI, in out M extends ApiSurface = '
 	readonly reviver: (key: string, value: unknown) => never;
 	/**
 	 * Whether `node` is this engine's node of a kind with an inner gap and nothing in it holds
-	 * sides, so it takes `$trivia.inner`. A parsed node answers from its tree: no child is named,
-	 * not an extra or `ERROR`, and with width. A built node answers from what it stores inside the
-	 * gap: a stored node, text, or token of a named kind (a real `;`) holds sides; an anonymous
-	 * token does not, nor does a slot outside the gap, such as typescript's automatic-semicolon
-	 * terminator after `}`, which still renders. A `true` answer narrows `node` to the empty
-	 * form of its own type: a plain, built or parsed node to that form's empty counterpart only.
+	 * sides, so it takes `$trivia.inner`. Every node answers from what it stores inside the gap,
+	 * whatever made it: a stored node, text, or token of a named kind (a real `;`) holds sides; an
+	 * anonymous token does not, nor does a slot outside the gap, such as typescript's
+	 * automatic-semicolon terminator after `}`, which still renders. A `true` answer narrows
+	 * `node` to the empty form of its own type: a plain, built or parsed node to that form's empty
+	 * counterpart only.
 	 */
 	readonly isEmptyNode: <N extends API['empty']['node']>(node: N) => node is N & EmptyFormOf<API['empty'], N>;
 	/**

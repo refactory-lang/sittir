@@ -546,7 +546,7 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 		it('is no node of any engine, nor a part of another language', () => {
 			asked((d) => {
 				expect((py as any).is.identifier(d.name)).toBe(false);
-				for (const test of ['isNode', 'isParsedNode', 'isFactoryNode', 'isErrorNode', 'isEmptyNode'] as const) expect((engine as any)[test](d)).toBe(false);
+				for (const test of ['isNode', 'isErrorNode', 'isEmptyNode'] as const) expect((engine as any)[test](d)).toBe(false);
 				expect(() => engine.render(d)).toThrow('a part of a draft goes only to the build of its own callback');
 				expect(() => (engine as any).query(d)).toThrow('a part of a draft goes only to the build of its own callback');
 			});

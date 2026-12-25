@@ -6381,8 +6381,7 @@ The signature of a guard that narrows to a set of kinds by id, bare ids included
  *                kind is never a node) and narrows the object arms only; a
  *                unit kind's guard and `_sg` test the id directly.
  *
- * Whether a value is a node, and where it came from, is the common
- * guards' question (`isNode`, `isParsedNode`, `isFactoryNode` in
+ * Whether a value is a node is the common guard's question (`isNode` in
  * `@sittir/common/utils`), not a per-grammar one.
  */
 ```

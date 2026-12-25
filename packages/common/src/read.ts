@@ -47,8 +47,6 @@ export interface TreeHandle {
 	nodeLayout?(index: number): NodeLayoutWire;
 	/** The separator the list at descendant `index`, reached through `read`, writes between its items: its slot's stored one, else the read-time options'. */
 	slotSeparator?(index: number, read: ReadIdentity | undefined): number | undefined;
-	/** Whether the node at descendant `index`, reached through `read`, is empty: no child of it has width. */
-	isEmpty?(index: number, read: ReadIdentity | undefined): boolean;
 	/** The built arena whose records this handle's views read, for the handle a built arena reads through (`Arena.tree`). */
 	arena?: Arena;
 	token?: TreeToken;

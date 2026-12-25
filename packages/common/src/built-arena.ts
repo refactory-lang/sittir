@@ -85,7 +85,7 @@ export interface ArenaChunk<A extends WritableWords | Uint8Array> {
 	readonly sealed?: { readonly chunk: number; readonly meta: Uint8Array };
 }
 
-export interface ArenaRecords extends Required<Pick<TreeHandle, 'snapshotLayouts' | 'slotLayouts' | 'slotSeparator' | 'isEmpty'>> {
+export interface ArenaRecords extends Required<Pick<TreeHandle, 'snapshotLayouts' | 'slotLayouts' | 'slotSeparator'>> {
 	readonly format: CellFormat;
 	readonly owner: object;
 	readonly kinds: KindView;
@@ -544,7 +544,7 @@ export class Arena {
 	readonly #claims: Claim[] = [];
 
 	constructor(records: ArenaRecords, wrap: Wrap, handle: TreeEngineHandle, views: BuiltViews) {
-		const { format, owner, kinds, words, textRefs, bump, copy, release, cross, crossKeepingFailure, onFreed, read, entryText, parse, unitSpan, query, snapshotLayouts, slotLayouts, slotSeparator, isEmpty } = records;
+		const { format, owner, kinds, words, textRefs, bump, copy, release, cross, crossKeepingFailure, onFreed, read, entryText, parse, unitSpan, query, snapshotLayouts, slotLayouts, slotSeparator } = records;
 		const bytes = builderBytes.get(records);
 		if (bytes === undefined) throw new Error("an arena's records carry no grant of its builder chunks");
 		this.format = format;
@@ -577,7 +577,6 @@ export class Arena {
 			snapshotLayouts,
 			slotLayouts,
 			slotSeparator,
-			isEmpty,
 			triviaSide: (at, side, holder) => {
 				const entries = this.readSide(at, side);
 				if (entries === undefined || entries.length === 0) return entries;
@@ -1683,13 +1682,12 @@ export class Arena {
 		this.#placeEntries(kept, holder, this.#sideStep(at, side));
 	}
 
-	/** `side` of the node a parse left that `key` names, the record at `node` or its cell at the packed `site`, replaced with `entries`: an entry of its read's list of replaced ranges whose row holds them whole, at the byte the side starts at in the source (`#sideOffset`), in place of the entry it held for the side. A list one count holds that held one is written over, its row too where it can be (`#placeRowOver`), and a row it no longer names given back; any other list is written anew, holding each row it keeps once more, and the old one given back. A cell's inner side is refused unless empty, and so is the inner side of a node that is not empty. */
+	/** `side` of the node a parse left that `key` names, the record at `node` or its cell at the packed `site`, replaced with `entries`: an entry of its read's list of replaced ranges whose row holds them whole, at the byte the side starts at in the source (`#sideOffset`), in place of the entry it held for the side. A list one count holds that held one is written over, its row too where it can be (`#placeRowOver`), and a row it no longer names given back; any other list is written anew, holding each row it keeps once more, and the old one given back. A cell's inner side is refused unless empty. */
 	#writeReplaced(key: number, node: number, site: number, side: TriviaSideName, entries: readonly WireNode[], read: ReadIdentity | undefined, holder: object | undefined): void {
 		if (side === 'inner' && site !== 0) {
 			if (entries.length > 0) throw new Error(NO_INSIDE);
 			return;
 		}
-		if (side === 'inner' && !this.tree.isEmpty!(node, read)) throw new Error(NOT_EMPTY);
 		this.#leafHolder = undefined;
 		this.#sidesReplaced = true;
 		const offset = this.#sideOffset(key, node, site, side, read);
@@ -3037,7 +3035,6 @@ type KeptForm = { readonly form: 'layout'; readonly kind: number } | ({ readonly
 
 const NO_INSIDE = 'a record writer does not write an inner side on a node with no record, which has no inside';
 const READ_SIDE = "a record writer does not write a side of a read's node, which its read's list of replaced ranges holds";
-const NOT_EMPTY = 'a record writer does not write an inner side on a node that is not empty, whose trivia is its children\'s sides';
 const RECORD_ZERO = 'record address 0 is not one a record writer writes';
 const SITE_SIDE_NAMES = ['leading', 'trailing'] as const;
 

@@ -740,4 +740,4 @@ Renders a node to its output text.
 
 ### `packages/tools/src/emit/output-spellings.ts::refuseRespelledOutput`
 
-Refuses a printed output whose spelling differs from the grammar's.
+Refuses a printed output whose spelling differs from the grammar's. A node is judged by the source under its own span (`spanOf`), which the materialized copy it is given keeps in its layout from the parsed node; a node with no span is not judged.

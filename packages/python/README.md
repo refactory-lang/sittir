@@ -79,8 +79,7 @@ const built = py.build.functionDefinition({
 });
 
 py.isNode(built); // true
-py.isFactoryNode(built); // true
-py.isParsedNode(built); // false
+py.isNode({ $type: built.$type }); // false
 ```
 
 ## Types
