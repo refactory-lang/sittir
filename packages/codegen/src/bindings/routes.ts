@@ -1,4 +1,4 @@
-import { WILDCARD, isFixedText, literalClaimOf, refineClaims, type RefinedClaim, isIdentifierPath, type Anchor, type BindingFacts, type CaptureSite, type ChildFact, type ClaimFact, type ContainerCapture, type ContainerFact, type SlotFact, type NamedSlotFact, type ModelNode, type PredicateFact, type Sibling, type SlotModel, type TemplateFact } from './facts.ts';
+import { WILDCARD, isFixedText, literalClaimOf, readsAbove, refineClaims, type RefinedClaim, isIdentifierPath, type Anchor, type BindingFacts, type CaptureSite, type ChildFact, type ClaimFact, type ContainerCapture, type ContainerFact, type SlotFact, type NamedSlotFact, type ModelNode, type PredicateFact, type Sibling, type SlotModel, type TemplateFact } from './facts.ts';
 import { type ModelSlot, type SlotSelector } from '@sittir/model/node-model-portable';
 import { pathHasFacts } from '@sittir/model/path-facts';
 import { type EnumMember } from '@sittir/model/node-model-members';
@@ -2167,6 +2167,15 @@ export function resolveRoutes(given: GrammarInput): GrammarRoutes {
 
 	return { grammar: input.grammar, readEntries, vocabOf, slots: slotRoutes, containers, stopped, unplaced, claims };
 }
+
+export function unreadClaims({ readEntries }: Pick<GrammarRoutes, 'readEntries'>): readonly ReadEntry[] {
+	const entries = [...readEntries.values()].flat();
+	const read = new Set(entries.flatMap(({ claim, index }) => (claim.within.length === 0 || readsAbove(claim) ? [index] : [])));
+	return [...new Map(entries.filter(({ index }) => !read.has(index)).map((entry) => [entry.index, entry] as const)).values()];
+}
+
+export const unreadClaimText = ({ kind, holder, line }: { readonly kind: string; readonly holder: string; readonly line: number }): string =>
+	`no read reaches the claim on ${kind} in ${holder} (bindings.scm line ${line}), since a read does not know where a node stands. Give the claim a test on an item of ${holder}, or claim ${kind} without its holder`;
 
 export function unenteredForms(input: GrammarInput, routes: GrammarRoutes): string[] {
 	return input.bindings.claims.flatMap((claim, index) => {

@@ -218,6 +218,7 @@ export function summarize(d: Derivation): string {
 		lines.push(`predicates with an operator the derivation does not know ${d.unknownPredicates.join('; ')}`);
 	if (d.wildcardContainers.length > 0)
 		lines.push(`wildcard claims that land on a list or container, not on its members ${d.wildcardContainers.join('; ')}`);
+	if (d.unreadClaims.length > 0) lines.push(`claims no read reaches:\n  ${d.unreadClaims.join('\n  ')}`);
 	if (d.unenteredForms.length > 0) lines.push(`forms with no entry for their supertype's claim ${d.unenteredForms.join('; ')}`);
 	if (d.stoppedReads.length > 0) lines.push(`base claims a split copy's own claim stops ${d.stoppedReads.join('; ')}`);
 	const top = [...d.unmapped].sort((a, b) => b[1] - a[1]).slice(0, 12);
@@ -282,7 +283,7 @@ export async function run(opts: BindingsInventoryOptions): Promise<number> {
 		);
 		process.stdout.write(`kind-set rules and aliases:\n${(await loadInputs(grammars)).flatMap(kindSetRows).map(kindSetLine).join('\n')}\n`);
 	}
-	if (d.cycles.length > 0 || d.untargeted.length > 0 || d.uncaptured.length > 0 || d.unknownPredicates.length > 0 || d.wildcardContainers.length > 0 || d.unenteredForms.length > 0)
+	if (d.cycles.length > 0 || d.untargeted.length > 0 || d.uncaptured.length > 0 || d.unknownPredicates.length > 0 || d.wildcardContainers.length > 0 || d.unenteredForms.length > 0 || d.unreadClaims.length > 0)
 		code = 1;
 	return code;
 }

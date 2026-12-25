@@ -1266,6 +1266,18 @@ The forms a node of the kind takes in the tree, which a claim on the kind reache
 
 Every form left with no read entry for a claim of its supertype, as a line naming the form, the supertype and the claim's path. It looks only at the forms a claim reaches (those `readsByKind` reads it on). `resolveRoutes` enters every supertype claim on each of them, so in the routes it gives the list is empty; the inventory derivation reports any line (`Derivation.unenteredForms`) and fails the run, since such a form reads by no path when no claim of its own holds, and every other check passes it.
 
+### `packages/codegen/src/bindings/routes.ts::unreadClaims`
+
+The claims no read reaches, each as the first read entry it gives. Where a claim's holder names the node at one site, the grammar bindings give the node a kind of its own there and the claim stands on that kind with no holder left, so it reads. A claim that still has a holder is read only by its container, through a test on another item in it (`facts.ts::readsAbove`): python's `@staticmethod` is told by the decorator beside the method. One left with neither, since its own tests or its site kept the grammar from splitting it, would pass every other check and read as the path it refines. Both the generation (`portable-claim-unread`) and the bindings check refuse it, naming its line (`unreadClaimText`).
+
+### `packages/codegen/src/bindings/routes.ts::unreadClaimText`
+
+Why a claim of `unreadClaims` is refused, with its line and the two ways out.
+
+### `packages/codegen/src/bindings/facts.ts::readsAbove`
+
+Whether a claim tests a node above or beside the claimed one: a predicate or a child fact whose site climbs at least one step.
+
 ### `packages/codegen/src/bindings/routes.ts::readKinds`
 
 The kinds the typed reader produces for a node of `kind`: the kind, or its members when it is an enum, and every kind the parser shows by `kind`'s name (`shownKinds`), since a claim names what the parser shows. A kind with no enum members is read as itself. An enum kind is stored as one member's kind id, so a node of it reads as that member's kind (`ModelNode.enumMembers`): every member whose fixed text the claim's tests of the node's own text admit (`ownTextAdmits`), decided here once, so no read tests that text again. A member kept by such a test is stamped `spelled` (`ReadEntry.spelled`); a claim with no test of its own text keeps every member unstamped. The claim itself is entered unchanged, so its specificity is that of the claim as written.
@@ -1464,7 +1476,7 @@ Every wildcard claim that lands on a list kind or a declared container, one line
 
 ### `packages/codegen/src/bindings/facts.ts::ClaimFact`
 
-A vocabulary capture on a node: its path, its grammar kind (`_` for a wildcard), the field it sits under in its enclosing node (`null` for none), its predicates, whether it is top-level, the kinds enclosing it nearest first (`within`), the field literals and tokens it pins, the conditions its pattern states on the nodes below the claimed node (`children`, `ChildFact`), the flag of its path it sets when its last segment is one (`modifier`, `vocabulary.ts::modifierSegment`), and, when its pattern restricts the claimed node in a way `match` can say, that restriction as a match tree (`match`, `pinned-reader.ts::matchOf`): the fact the lead derivation joins a narrowed kind to, to name its variant. A wildcard claim's kinds are read from its enclosing kind and field (`routes.ts::admittedKinds`).
+A vocabulary capture on a node: its path, its grammar kind (`_` for a wildcard), the field it sits under in its enclosing node (`null` for none), its predicates, whether it is top-level, the kinds enclosing it nearest first (`within`), the field literals and tokens it pins, the conditions its pattern states on the nodes below the claimed node (`children`, `ChildFact`), the line its pattern starts on in `bindings.scm` (`line`), the flag of its path it sets when its last segment is one (`modifier`, `vocabulary.ts::modifierSegment`), and, when its pattern restricts the claimed node in a way `match` can say, that restriction as a match tree (`match`, `pinned-reader.ts::matchOf`): the fact the lead derivation joins a narrowed kind to, to name its variant. A wildcard claim's kinds are read from its enclosing kind and field (`routes.ts::admittedKinds`).
 
 ### `packages/codegen/src/bindings/facts.ts::ChildFact`
 
@@ -1817,6 +1829,10 @@ The source text an item spells.
 ### `packages/codegen/src/bindings/derive.ts::Derivation::stoppedReads`
 
 The reads the derivation stopped at, which a later pass does not extend.
+
+### `packages/codegen/src/bindings/derive.ts::Derivation::unreadClaims`
+
+The claims no read reaches (`routes.ts::unreadClaims`), one line each naming the grammar, the path and the claim's line. Any line fails the inventory's run.
 
 ### `packages/codegen/src/bindings/derive.ts::vocabularyDisagreements`
 

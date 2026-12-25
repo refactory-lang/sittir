@@ -3577,30 +3577,6 @@
 				"test": []
 			},
 			{
-				"path": "declaration.member.method.signature",
-				"within": [
-					282
-				],
-				"test": [
-					{
-						"up": 0,
-						"via": [],
-						"plan": {
-							"op": "not",
-							"of": {
-								"op": "present",
-								"slots": {
-									"304": 8
-								}
-							}
-						}
-					}
-				],
-				"refines": [
-					"declaration.member.method"
-				]
-			},
-			{
 				"path": "declaration.member.method.static.public",
 				"within": [],
 				"test": [
@@ -4149,6 +4125,28 @@
 							"text": "protected",
 							"slots": {
 								"259": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"declaration.member.method"
+				]
+			},
+			{
+				"path": "declaration.member.method.signature",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "not",
+							"of": {
+								"op": "present",
+								"slots": {
+									"304": 8
+								}
 							}
 						}
 					}

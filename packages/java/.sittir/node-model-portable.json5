@@ -3754,29 +3754,6 @@
           "test": []
         },
         {
-          "vocab": "declaration.member.method.signature",
-          "toplevel": false,
-          "within": [
-            "interface_body"
-          ],
-          "pins": [],
-          "test": [
-            {
-              "up": 0,
-              "via": [],
-              "plan": {
-                "op": "not",
-                "of": {
-                  "op": "present",
-                  "slots": {
-                    "304": 8
-                  }
-                }
-              }
-            }
-          ]
-        },
-        {
           "vocab": "declaration.member.method.static.public",
           "toplevel": true,
           "within": [],
@@ -4304,6 +4281,27 @@
                 "text": "protected",
                 "slots": {
                   "259": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "declaration.member.method.signature",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "not",
+                "of": {
+                  "op": "present",
+                  "slots": {
+                    "304": 8
+                  }
                 }
               }
             }

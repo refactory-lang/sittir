@@ -1,4 +1,4 @@
-import { holdsChildTests, resolveRoutes, valueTokensOf, type GrammarInput, type ReadEntry } from '../../../bindings/routes.ts';
+import { holdsChildTests, resolveRoutes, unreadClaims, valueTokensOf, type GrammarInput, type ReadEntry } from '../../../bindings/routes.ts';
 import { byCodepoint, compositionOf, declaredModifiers, textKind } from '../../../bindings/vocabulary.ts';
 import type { NodeMap } from '../../../compiler/types.ts';
 import { fixedTextKinds, kindDiscriminantExpr } from '../../kind-discriminant.ts';
@@ -162,6 +162,7 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 			...routes.unplaced.map(
 				(claim): PickDiagnostic => ({ code: 'portable-claim-unplaced', path: claim.vocab, kinds: [claim.kind ?? (claim.token === undefined ? '(_)' : `"${claim.token}"`)] })
 			),
+			...unreadClaims(routes).map(({ kind, vocab, claim }): PickDiagnostic => ({ code: 'portable-claim-unread', path: vocab, kinds: [kind], holder: claim.within[0]!, line: claim.line })),
 			...[...map.slots].flatMap(([path, sets]) =>
 				[...sets].flatMap(([slot, set]) =>
 					Object.entries(set.narrowings)

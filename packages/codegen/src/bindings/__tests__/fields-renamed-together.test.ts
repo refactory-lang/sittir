@@ -93,7 +93,7 @@ describe('the bindings of a rule whose two fields are renamed together', () => {
 	afterAll(() => rmSync(dir, { recursive: true, force: true }));
 
 	const PATH = 'declaration.import';
-	const claim = (kind: string): ClaimFact => ({ vocab: PATH, kind, field: null, predicates: [], toplevel: true, within: [], fieldLiterals: {}, absent: [], tokens: [], children: [] });
+	const claim = (kind: string): ClaimFact => ({ vocab: PATH, kind, field: null, predicates: [], toplevel: true, within: [], fieldLiterals: {}, absent: [], tokens: [], children: [], line: 1 });
 	const slotAt = (owner: string, name: string, at: Partial<SlotFact>): SlotFact => ({ route: 'rename', owner, name, field: null, kind: null, after: null, anchor: null, ...at }) as SlotFact;
 	const swapped = (owner: string): SlotFact[] => [slotAt(owner, 'export', { field: 'name' }), slotAt(owner, 'name', { field: 'alias' })];
 

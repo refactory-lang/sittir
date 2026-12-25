@@ -537,6 +537,7 @@ function claimFact(
 		within,
 		...tests,
 		children: [...tests.children, ...beside],
+		line: origin.line,
 		...match,
 		...(token === null ? {} : { token })
 	};

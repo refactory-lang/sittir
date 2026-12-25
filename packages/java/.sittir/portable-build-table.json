@@ -4046,8 +4046,7 @@
 							"name": "body",
 							"steps": [
 								{
-									"key": "body",
-									"optional": true
+									"key": "body"
 								}
 							],
 							"multiple": false,
@@ -4122,6 +4121,7 @@
 						{
 							"absent": [],
 							"required": [
+								"body",
 								"name",
 								"parameters",
 								"returnType"

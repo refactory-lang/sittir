@@ -16,6 +16,7 @@ const claim = (vocab: string, kind: string | null, extra: Partial<ClaimFact> = {
 	absent: [],
 	tokens: [],
 	children: [],
+	line: 1,
 	...extra
 });
 
