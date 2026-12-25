@@ -158,6 +158,8 @@
 		{"seam":"positional_pattern_clause:members.1/members.0/members.1/content/members.1","next":"unproven"},
 		{"seam":"postfix_unary_expression:members.1","next":"proven"},
 		{"seam":"postfix_unary_expression:members.1/members.2","next":"proven"},
+		{"seam":"prefix_unary_expression:members.0/members.2","next":"proven"},
+		{"seam":"prefix_unary_expression:members.0/members.3","next":"proven"},
 		{"seam":"prefix_unary_expression:members.1","previous":"proven","next":"proven"},
 		{"seam":"preproc_elif_in_expression:members.3","next":"proven"},
 		{"seam":"preproc_elif_in_expression:members.3/members.0","next":"proven"},

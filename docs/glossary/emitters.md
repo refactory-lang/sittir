@@ -7954,10 +7954,9 @@ slot renders that value as itself; so is an arm whose one admitted kind is a
 fixed-text leaf and whose body is only the slot and its seams, which is how a
 field-wrapped `empty_statement` emits (the leaf's own seams are not written
 around the slot). Arms compare their text before the slot without the slot's
-join, which records adjacency to a literal the arm itself puts after the slot
-and so differs between an arm that has one and an arm that has none; the
-shared prefix is taken from an arm that has a gated literal, so the slot keeps
-its join to it; a choice in which no arm keeps text before the slot (every arm a lone fixed-text leaf) is left to the other resolutions. Tried first in `emitChoice`, before the
+join marks, which say what can stand beside the slot in that arm and so differ
+between arms that write the same; the slot is written once for all of them, so
+it gets the marks of every arm (`withSlotArms`); a choice in which no arm keeps text before the slot (every arm a lone fixed-text leaf) is left to the other resolutions. Tried first in `emitChoice`, before the
 slot lookup, on both the fielded choice (`field(x, choice(...))`) and the
 plain one, so the weight-based arm merge never gets to keep one arm's
 literal for every value. `SITTIR_TRACE_GATED=<kind>` prints why a choice of
@@ -12104,6 +12103,18 @@ config slots is not selected either: its argument is a config object, which a no
 
 Puts a tight join (`adjacent`, printed as `seam(TIGHT)`) before every slot and literal of a body, descending into the arms of a gate so the join is only written when the gated member is. A node that follows a site or token seam gets none: that seam is the flank's one seam. A lexed token's interior joins its parts through this: tree-sitter lexes the token as one unit, so no join inside it may take the word-boundary space, a literal after a slot (a bigint's `n`) included.
 
+### `packages/codegen/src/emitters/render-body.ts::withJoinArm`
+
+Adds join marks to the first thing a body writes: its first text or slot, or, when a gate comes first, the first of every alternative, since any of them can be the one written. Marks the node already has stay. A body that writes nothing comes back as it is.
+
+### `packages/codegen/src/emitters/render-body.ts::withSlotArms`
+
+A body whose slots take the join marks that the slots of the same name have in `from`, gates and repeats included. It is for a body that writes a slot once for several alternatives, each with marks of its own: Go's `var_spec` has its value alone in one alternative and after a type in another, and the one write needs the marks of both, or `var x = - -a` could lose its space. A mark too many costs nothing where the texts don't join, because the writer puts a space only between characters that do.
+
+### `packages/codegen/src/emitters/render-body.ts::withoutSlotArms`
+
+A body with the join marks taken off its slots, for comparing alternatives that write the same: the marks say where a slot stands and not what it writes.
+
 ### `packages/codegen/src/emitters/render-body.ts::doubledFlanks`
 
 The one-seam-per-flank check: every internal gap and each edge of a template carries at most one seam, decided in codegen, and coalescing (strength, then rank) happens only where flanks of different templates meet. It lists each run of seam-class nodes in a body (descending into gates) that holds a join (`adjacent`) or a static word seam (`wordSeam`) beside another, and generation fails naming the kind and the run. Two declared sites at one gap, or a site beside a whitespace token, are legal and permanent: each is an option address of its own, and the writer's coalescing resolves them. With `SEAM_FLANK_CENSUS` set the run is logged instead of failing, for counting.
@@ -12323,7 +12334,7 @@ The order in which `flatSlotBody` writes the slots of arms that are runs of self
 
 The flat path of `emitChoice`, used when every arm's body splits into self-gated slot units (`selfGatedSlotUnits`) and some slot occurs in two arms. It writes each slot's unit once, in `flatSlotOrder`'s order, and returns that body with the slot names it claims. Otherwise it returns `undefined`, which for a choice assemble stamped `flat` is an internal error. Arms of this shape are forms of one set of optional slots, such as typescript's public_field_definition modifier positions, or C's sized_type_specifier, whose second arm adds type_qualifier. One arm merges into another when the other's body, with the parts only the other holds left out, equals it.
 
-A flat body renders any present subset in flat order, and the grammar accepts that only when some arm parses the order. So the flat order, projected onto each arm's slots, must be a subsequence of some arm's own order. Any subset of a subsequence is still a subsequence, so checking the full sets covers partial presence too. Arms that hold a shared slot at different relative positions fail the check (rust function_type's two forms around `parameters`). A slot whose unit differs between arms also declines, for example when one arm carries a seam beside it and another does not: one body cannot hold both.
+A flat body renders any present subset in flat order, and the grammar accepts that only when some arm parses the order. So the flat order, projected onto each arm's slots, must be a subsequence of some arm's own order. Any subset of a subsequence is still a subsequence, so checking the full sets covers partial presence too. Arms that hold a shared slot at different relative positions fail the check (rust function_type's two forms around `parameters`). A slot whose unit differs between arms also declines, for example when one arm carries a seam beside it and another does not: one body cannot hold both. Join marks are no such difference: the units are compared without them, and each slot of the flat body gets the marks it has in any arm (`withSlotArms`).
 
 ### `packages/codegen/src/emitters/templates.ts::unitSlotOf`
 

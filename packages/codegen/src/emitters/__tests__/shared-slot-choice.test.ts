@@ -4,7 +4,7 @@ import { collectGeneratedKindEntries } from '../../dsl/symbol-table.ts';
 import { NO_JOINS } from '@sittir/model/join-seams';
 import { EmitHaltedError } from '../../types/diagnostics.ts';
 import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
-import { duplicateSlots, seam } from '../render-body.ts';
+import { duplicateSlots, seam, withJoinArm } from '../render-body.ts';
 import { concat, gate, slot } from '@sittir/model/render-body';
 import { type Body, type IfArm } from '@sittir/model/render-body';
 import { flatSlotBody, runTemplateEmitter } from '../templates.ts';
@@ -351,6 +351,14 @@ describe('flatSlotBody', () => {
 			),
 			slots: ['elements', 'type_qualifier', 'type', 'elements_2']
 		});
+	});
+
+	it('writes each slot with the join arms it has in any arm, a bare slot and a gated one alike', () => {
+		const PREVIOUS = { previous: true, next: false };
+		const NEXT = { previous: false, next: true };
+		const one = concat(withJoinArm(slot('a'), PREVIOUS), gate('b', slot('b')));
+		const other = concat(withJoinArm(slot('a'), NEXT), gate('b', withJoinArm(slot('b'), NEXT)), slot('c'));
+		expect(flatSlotBody([one, other])?.body).toEqual(concat(gate('a', withJoinArm(slot('a'), { previous: true, next: true })), gate('b', withJoinArm(slot('b'), NEXT)), gate('c', slot('c'))));
 	});
 
 	it('declines a seam named for no neighbouring slot, and a slot whose seams differ between arms', () => {

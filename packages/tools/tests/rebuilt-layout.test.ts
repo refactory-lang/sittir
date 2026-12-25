@@ -230,7 +230,8 @@ describe('a rebuild keeps what the source means', () => {
 		['go', 'package p\n\nfunc f(ok bool, p *int, ch chan int, x int) {\n\ta := !ok\n\tb := -x\n\tc := *p\n\td := &T{}\n\te := <-ch\n}\n', [':= !ok', ':= -x', ':= *p', ':= &T{}', ':= <-ch']],
 		['java', 'class A<T, U> {\n    void f(int x, A<T, U> y) {\n        int a = - -x;\n        int b = + +x;\n    }\n}\n', ['<T, U> {', '- -x', '+ +x']],
 		['csharp', 'class A<T, U>\n{\n    void F<V>(int x)\n    {\n        var a = - -x;\n    }\n}\n', ['class A<T, U>', 'F<V>(', '- -x']],
-		['csharp', 'class A\n{\n#if X\n    [System.Obsolete]\n#endif\n    void F()\n    {\n    }\n}\n', ['#endif\n']]
+		['csharp', 'class A\n{\n#if X\n    [System.Obsolete]\n#endif\n    void F()\n    {\n    }\n}\n', ['#endif\n']],
+		['rust', 'fn f(a: i32) {\n    let x = &&a;\n    return & &a;\n}\n', ['= &&a;', 'return & &a;']]
 	])('%s', async (grammar, source, kept) => {
 		const text = await rebuiltThroughBuilders(grammar, source);
 		for (const fragment of kept) expect(text).toContain(fragment);

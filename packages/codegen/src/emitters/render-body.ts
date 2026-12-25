@@ -222,6 +222,32 @@ export function withJoinArm(body: Body, arm: JoinArm): Body {
 	return [...body.slice(0, at), replaced, ...body.slice(at + 1)];
 }
 
+function mapSlots(body: Body, map: (node: SlotNode) => SlotNode): Body {
+	return body.map((node): BodyNode => {
+		if (node.kind === 'slot') return map(node);
+		if (node.kind === 'repeat') return { ...node, body: mapSlots(node.body, map) };
+		if (node.kind !== 'if') return node;
+		return { ...node, arms: node.arms.map((arm) => ({ ...arm, body: mapSlots(arm.body, map) })), fallback: node.fallback === undefined ? undefined : mapSlots(node.fallback, map) };
+	});
+}
+
+function slotNodesOf(body: Body): readonly SlotNode[] {
+	return body.flatMap((node) => {
+		if (node.kind === 'slot') return [node];
+		if (node.kind === 'repeat') return slotNodesOf(node.body);
+		return node.kind === 'if' ? alternativesOf(node).flatMap(slotNodesOf) : [];
+	});
+}
+
+export function withoutSlotArms(body: Body): Body {
+	return mapSlots(body, ({ kind, name }) => ({ kind, name }));
+}
+
+export function withSlotArms(body: Body, from: Body): Body {
+	const held = slotNodesOf(from).filter((node) => node.join !== undefined);
+	return mapSlots(body, (node) => held.filter(({ name }) => name === node.name).reduce((own, { join }) => armed(own, join!), node));
+}
+
 export function equalBodies(a: Body, b: Body): boolean {
 	return a.length === b.length && a.every((node, i) => equalNodes(node, b[i]!));
 }

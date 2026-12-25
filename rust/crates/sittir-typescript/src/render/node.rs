@@ -51566,6 +51566,7 @@ fn render_binary_expression_default<N: BinaryExpressionDefaultFields + ?Sized>(n
     } else {
         w.site_at(options::SITE_BINARY_EXPRESSION_DEFAULT_OPERATOR_BEFORE);
     }
+    w.join_arm(::sittir_core::render::JoinArm::BOTH);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_operator", ::sittir_core::types::ItemIndex(0), w, |w| operator.render(w))?;
     if operator.kind_in(&*w, &[::sittir_core::types::KindId(27)]) {
         w.seam(::sittir_core::layout_kinds::LayoutKinds::SEPARATING);
