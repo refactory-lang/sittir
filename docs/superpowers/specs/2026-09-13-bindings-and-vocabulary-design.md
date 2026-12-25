@@ -816,7 +816,7 @@ For one grammar:
 
 ## 6. Convergence rules
 
-Names converge before kinds. The rules govern the names the vocabulary uses and the names captures give. The convergence record for the first vocabulary is `2026-09-13-base-vocabulary-draft.md`.
+Names converge before kinds. The rules govern the names the vocabulary uses and the names captures give. The convergence record for the first vocabulary is `docs/archive/superpowers/specs/2026-09-13-base-vocabulary-draft.md`.
 
 **Names.** The seed's model expansion applies rules (1) and (2) to every slot it turns into a capture, and an authored capture follows them too. A capture names a slot only in the claims it sits in, never grammar-wide.
 

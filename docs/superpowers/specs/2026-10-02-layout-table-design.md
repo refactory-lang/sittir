@@ -544,7 +544,7 @@ This section folds in what was ruled on 2026-10-08, the writer change ruled the 
 - **Detection stays internal.** There is no public `inferOptions`. The public way in is `engine.styleFrom` (see [Detection](#detection)). The tree-inferred options work's inference walk and "indentation as one fact" are absorbed into this design. Its per-site table resolved at `prepare` is dropped, and so is its tree layer in the native resolution: a detected option reaches the engine as an ordinary option (see [Detection](#detection)).
 - **Where each detected option applies.**
   - The line ending and the indent unit apply to every render, a fragment included, and need no table.
-    - The line ending is applied by a `LineEndings` write adapter at the end of the render (`docs/superpowers/plans/2026-10-08-line-endings.md`, approved, executed after the typed reader's 1c-i).
+    - The line ending is applied by a `LineEndings` write adapter at the end of the render (`docs/archive/superpowers/plans/2026-10-08-line-endings.md`, approved, executed after the typed reader's 1c-i).
     - The indent unit is the writer's `indent`.
   - Run patterns apply when a list is prepared, at write time, with no table (ruled 2026-10-09). Width applies through the break writer, which buffers only undecided lists (see [The break writer](#the-break-writer-and-write-time-runs-2026-10-09)). With no width, the writer writes straight to its output and the bytes are unchanged.
 - **"Run" means a run of kinds.** A run is a maximal sequence of consecutive items of one kind in a list, such as a block of imports. Repeated whitespace is not a run. `blankline` is `seq(newline, newline)`, `double_blankline` is three references, and there is no general whitespace-count primitive.
@@ -749,7 +749,7 @@ Two pieces run outside this note: the line-ending plan, after 1c-i, and the `sea
 
 Revised again 2026-10-09: run patterns need no table, and the table became the break writer.
 
-1. **Run patterns and detection** (`docs/superpowers/plans/2026-10-09-run-patterns.md`, held until the maintainer releases it): run addresses declared in the `options` blocks, resolved when a list is prepared; statement lists drop their source stamps; `styleFrom` detection of statement gaps and the indent unit, applied once; the tree's format record goes. This stage delivers statement-gap patterns: the before-and-after check above is its gate.
+1. **Run patterns and detection** (`docs/archive/superpowers/plans/2026-10-09-run-patterns.md`, held until the maintainer releases it): run addresses declared in the `options` blocks, resolved when a list is prepared; statement lists drop their source stamps; `styleFrom` detection of statement gaps and the indent unit, applied once; the tree's format record goes. This stage delivers statement-gap patterns: the before-and-after check above is its gate.
 2. **Context sets:** the "matches whitespace" rule over the lex state at each seam (from the parse table); python's `layout: { newline }` declared in `grammar.sittir.ts`; typescript's automatic-semicolon pattern, from which the `_inline_layout` positions are derived; both compiled into `seam(kinds)`; the writer's context stack. Gate 6. This step does not wait for the generator to read `bindings.scm`.
 3. **The `prepare` change:** the list view resolves a separator's arm by its site, so the writer knows whether the caller set it.
 4. **The break writer:** `width` under `render.layout`, the list calls, rows carrying the legal set and the caller-set bit, and the `group` rule.
@@ -766,7 +766,7 @@ This section holds where it conflicts with anything above it: the whole-file tab
 
 ### Runs are resolved at write time
 
-A run option is an ordinary site option, resolved when the list is prepared, as a seat is. For each pair of adjacent present items whose kinds differ (K, then J), the preceding item's `after` edge takes `(K)/run/after`, else `(_)/run/after`, before the seats fill; an unset run leaves the seat to apply. The item's kind is the parser kind, with a wrapper that is not itself seated answering for the node it holds (the descent seats already use). The detail is in `docs/superpowers/plans/2026-10-09-run-patterns.md`.
+A run option is an ordinary site option, resolved when the list is prepared, as a seat is. For each pair of adjacent present items whose kinds differ (K, then J), the preceding item's `after` edge takes `(K)/run/after`, else `(_)/run/after`, before the seats fill; an unset run leaves the seat to apply. The item's kind is the parser kind, with a wrapper that is not itself seated answering for the node it holds (the descent seats already use). The detail is in `docs/archive/superpowers/plans/2026-10-09-run-patterns.md`.
 
 ### The break writer
 

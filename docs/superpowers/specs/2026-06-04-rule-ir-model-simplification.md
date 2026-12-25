@@ -10,7 +10,7 @@ Gate for every step: RELEASE `env -u SITTIR_NATIVE_DEBUG pnpm validate:native`, 
 
 ## 1. Slot naming (→ lands in/with PR-L)
 
-Detailed in the master-plan `§slot-naming note` (`2026-05-26-compiler-simplification-master-plan.md`). Summary:
+Detailed in the master-plan `§slot-naming note` (`docs/archive/superpowers/plans/2026-05-26-compiler-simplification-master-plan.md`). Summary:
 - Kill the opaque `isStructuralChoice` + first-arm-name fallback in `collect-slots.ts`.
 - A choice with **no derivable name → `content`** (never the first arm); a derivable name (kind, or a field shared by every arm) → use it.
 - Collision (content **or** kind-name) → propose-promotion **diagnostic**, symmetric.
@@ -39,7 +39,7 @@ Every alias-coerced kind is **two entities** (hidden body + visible Branch), lin
 - Checked during/post `mintContentAliasKinds`.
 
 ### 2d. Group inline = seq-unit multiplicity (render-correct) — *design-settled 2026-06-04*
-Relocating group-inlining from the late `simplify` wash to a normalize rule-tree hoist (plan `2026-06-04-d2a-normalize-inline.md`, Task 4) must obey: **multiplicity is a property of the sequence as a UNIT, not its members.**
+Relocating group-inlining from the late `simplify` wash to a normalize rule-tree hoist (plan `docs/archive/superpowers/plans/2026-06-04-d2a-normalize-inline.md`, Task 4) must obey: **multiplicity is a property of the sequence as a UNIT, not its members.**
 - **The trap:** `pushAttrsToLeaves` (`simplify.ts`) distributes `optional`/`repeat` onto each leaf because the *derivation* view flattens seqs (`canonicalizeSeqOfLeaves`) and strips literals — harmless there. On the **render** path the seq is the conditional boundary and literals matter; leaf-stamped literals get DROPPED by the walker. (Empirically: 64 templates lost syntax tokens, masked by the count gate.)
 - **Rule:** inline preserves the group as a **seq-unit-multiplicity** node (`optional(seq…)`/`repeat(seq…)`) — the same shape the kept group-ref already renders through. Render gates the seq's literals on its **single internal slot** via the EXISTING optional-group emit (`template-walker.ts` + `emitters/templates.ts` `| isPresent`); literals ride with the slot.
 - **Diagnostic, not a pre-check (DRY):** the **emit-time gating-slot resolver** is the single source of slot-count truth. When it seeks the slot to gate an `optional`/`repeat` group on and finds **>1**, it emits a warning — *"multi-slot multiplicity group → should have been a visible group."* The inline hoist does NOT replicate a slot count.

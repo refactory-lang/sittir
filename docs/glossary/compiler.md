@@ -4200,7 +4200,7 @@ The normalized and simplified grammars carry the same map through unchanged, as 
 	 * Link reads this to synthesize nested sub-rules into hidden, hoisted
 	 * compound kinds (`AbstractAssembledCompound` with `enrichment.hoisted`
 	 * set). See:
-	 *   docs/superpowers/specs/2026-05-15-024-assembled-group-synthesis-design.md
+	 *   docs/archive/superpowers/specs/2026-05-15-024-assembled-group-synthesis-design.md
 	 */
 ```
 
@@ -5618,7 +5618,7 @@ wire has no protected names and prunes nothing.
 // classifyHiddenSeqRule wraps them in GroupRule<'link'> nodes. Also runs
 // BEFORE polymorph alias so lifts happen against the original rule
 // body. See:
-//   docs/superpowers/specs/2026-05-15-024-assembled-group-synthesis-design.md
+//   docs/archive/superpowers/specs/2026-05-15-024-assembled-group-synthesis-design.md
 ```
 
 #### body
@@ -5961,7 +5961,7 @@ interior composes its text pattern from the authored seq and repeat instead.
 // ---------------------------------------------------------------------------
 // Group-lift synthesis (moved from group-synthesis.ts in that change
 // de-scatter). Implements the `groups:` override block per
-// docs/superpowers/specs/2026-05-15-024-assembled-group-synthesis-design.md.
+// docs/archive/superpowers/specs/2026-05-15-024-assembled-group-synthesis-design.md.
 // Pure — no I/O, no side effects on inputs.
 // ---------------------------------------------------------------------------
 ```

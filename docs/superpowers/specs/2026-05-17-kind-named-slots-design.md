@@ -25,7 +25,7 @@ Solo fixes for (1) and (2) each produced a net AST regression vs baseline becaus
 
 ### Prior work
 
-- Spec [2026-05-15-024-assembled-group-synthesis-design.md] — `groups:` override block (path-based group lifting). This design extends `groups:` to also handle body-pattern-based pattern-replacement rules.
+- Spec [docs/archive/superpowers/specs/2026-05-15-024-assembled-group-synthesis-design.md] — `groups:` override block (path-based group lifting). This design extends `groups:` to also handle body-pattern-based pattern-replacement rules.
 - Memory `project_ast_gap_diagnostic_sittir11.md` — full diagnostic of the 3-bug stack.
 
 ## Goals
