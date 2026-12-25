@@ -6,7 +6,7 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const digest = (bytes) => createHash('sha256').update(bytes).digest('hex');
-const command = (name, args, root) => execFileSync(name, args, { cwd: root, encoding: 'utf8' }).trim();
+const command = (name, args, root) => execFileSync(name, args, { cwd: root, encoding: 'utf8', maxBuffer: 2 ** 30 }).trim();
 const validLabel = (value) => assert(/^[a-z][a-z0-9-]*$/.test(value), 'invalid runtime bundle label');
 const validPath = (value) =>
 	assert(value && !value.startsWith('/') && !value.split('/').includes('..'), 'unsafe runtime bundle path');

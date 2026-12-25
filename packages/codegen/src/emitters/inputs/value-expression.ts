@@ -4,7 +4,7 @@ export type ObjectValueMember = { readonly key: string; readonly value: ValueExp
 
 export interface ArrowParameter {
 	readonly name: string;
-	readonly type: PredefinedTypeName;
+	readonly type?: PredefinedTypeName;
 }
 
 export type ValueExpression =
@@ -17,6 +17,7 @@ export type ValueExpression =
 	| { readonly kind: 'spreadValue'; readonly expression: ValueExpression }
 	| { readonly kind: 'newValue'; readonly callee: ValueExpression; readonly arguments: readonly ValueExpression[] }
 	| { readonly kind: 'arrowValue'; readonly parameters: readonly ArrowParameter[]; readonly body: ValueExpression }
+	| { readonly kind: 'sequenceValue'; readonly expressions: readonly ValueExpression[] }
 	| { readonly kind: 'subscriptValue'; readonly object: ValueExpression; readonly index: ValueExpression }
 	| { readonly kind: 'nullValue' }
 	| { readonly kind: 'booleanValue'; readonly value: boolean }

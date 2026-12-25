@@ -10,7 +10,7 @@ const HELPERS = ['alias', 'copy', 'edit', 'enrich', 'field', 'merge', 'lead', 'm
 
 export function emitGrammarBindings(builders: B, input: GrammarBindingsEmitInput, pin: string, kinds: PinnedKinds): EmitBuilt {
 	const t = pinnedGapsOf(builders, pin);
-	const { id, dot, call, str, num, obj, objectOf, constant, paren, lambda, values } = codeKit(t, kinds);
+	const { id, dot, call, str, num, obj, objectOf, constant, paren, lambda, values, defaultImport } = codeKit(t, kinds);
 	const applied = new Set<string>();
 	const apply = (name: string, ...args: Expression[]) => {
 		applied.add(name);
@@ -64,12 +64,10 @@ export function emitGrammarBindings(builders: B, input: GrammarBindingsEmitInput
 	const exported = (name: string, value: Expression) => t.exportStatementDefaultDeclaration({ content: constant(name, value) });
 	const root = t.program({
 		statements: [
-			t.importStatement
-				.clauseFrom({ importClause: t.importClause.defaultImport({ identifier: id('sittir') }), source: str(input.base) })
-				.$trivia.leading(
-					t.comment.line(` Generated from bindings.scm and the vocabulary by \`${input.command}\`. Do not edit.`),
-					t.comment.line(`/ <reference path="${DSL}/authoring-globals.d.ts" />`)
-				),
+			defaultImport(input.base, 'sittir').$trivia.leading(
+				t.comment.line(` Generated from bindings.scm and the vocabulary by \`${input.command}\`. Do not edit.`),
+				t.comment.line(`/ <reference path="${DSL}/authoring-globals.d.ts" />`)
+			),
 			values(`${DSL}/dsl-authoring.ts`, ...HELPERS.filter((name) => applied.has(name))),
 			exported('hash', str(input.hash)),
 			exported('renames', obj(Object.entries(input.renames).map(([from, to]) => [from, str(to)]))),

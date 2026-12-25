@@ -1,10 +1,11 @@
-import { asciiJson } from '../util/generated-source.ts';
+import { asciiJson, assertAsciiSource } from '../util/generated-source.ts';
 import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { grammarPackages, packageRequire, sittirDirOf, type GrammarPackage } from '../grammars.ts';
 import { BASE_ENTRY } from '@sittir/model/grammars';
-import { emitGenerated, formattedSource } from '../emit-generated.ts';
+import { emitFormatted } from '../emit-generated.ts';
+import { formatSource } from '../format-source.ts';
 import type { GrammarShapeEmitInput } from '../emitters/inputs/grammar-shape.ts';
 
 const SHAPES_DIR = dirname(fileURLToPath(import.meta.url));
@@ -68,14 +69,15 @@ export function grammarShapeEmitInput(name: string, upstream: { readonly name: s
 
 export async function emitGrammarShapeSource(pkg: GrammarPackage): Promise<string> {
 	const upstream = JSON.parse(readFileSync(upstreamGrammarJson(pkg), 'utf8')) as Parameters<typeof grammarShapeEmitInput>[1];
-	const { text } = await emitGenerated(pkg.name, { module: 'grammar-shape.ts', input: grammarShapeEmitInput(pkg.name, upstream) });
-	return formattedSource(grammarShapeFile(pkg.name), text);
+	return emitFormatted(pkg.name, grammarShapeFile(pkg.name), { module: 'grammar-shape.ts', input: grammarShapeEmitInput(pkg.name, upstream) });
 }
 
-export function emitEnrichedShapeSource(pkg: GrammarPackage, rules: Readonly<Record<string, unknown>>): Promise<string> {
+export async function emitEnrichedShapeSource(pkg: GrammarPackage, rules: Readonly<Record<string, unknown>>): Promise<string> {
 	const constName = `${pkg.name}EnrichedShape`;
 	const source = `export const ${constName} = ${asciiJson({ name: pkg.name, rules }, 1)} as const;\n\nexport type ${capitalized(constName)} = typeof ${constName};\n`;
-	return formattedSource(enrichedShapeFile(pkg), source);
+	const formatted = await formatSource(enrichedShapeFile(pkg), source);
+	assertAsciiSource(enrichedShapeFile(pkg), formatted);
+	return formatted;
 }
 
 export function shapePackages(names: readonly string[]): readonly GrammarPackage[] {

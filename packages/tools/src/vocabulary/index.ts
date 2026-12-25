@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
-import { formatSource } from '@sittir/codegen/run-codegen';
+import { formatSource } from '@sittir/codegen/format-source';
 import { grammarMapName } from '@sittir/codegen';
 import { grammarPackageDir } from '@sittir/codegen/grammars';
 import { PORTABLE_MAP_FILE, type GrammarName } from '@sittir/model/grammars';

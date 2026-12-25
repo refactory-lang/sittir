@@ -323,7 +323,8 @@ const claim = (vocab: string): ClaimFact => ({
 	fieldLiterals: {},
 	absent: [],
 	tokens: [],
-	children: []
+	children: [],
+	line: 1
 });
 
 describe('modifierSegment', () => {

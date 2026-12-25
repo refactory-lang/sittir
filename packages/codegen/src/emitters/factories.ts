@@ -4226,6 +4226,9 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 	finalizeDispatch(objects: string): string {
 		const builders = [...objects.matchAll(/^export (function|const) (build\w+)/gm)];
 		const dispatched = new Map(builders.map(([, form, name]) => [name!, form === 'function']));
+		const recorded = new Set([...this.#records.join('\n').matchAll(/^export function (build\w+)/gm)].map(([, name]) => name!));
+		const unrecorded = [...dispatched].filter(([name, isFunction]) => isFunction && !recorded.has(name)).map(([name]) => name);
+		if (unrecorded.length > 0) throw new Error(`arena storage has no builder for ${unrecorded.join(', ')}`);
 		const lines = [
 			GENERATED_HEADER,
 			'',
@@ -4234,9 +4237,9 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 			'',
 			"export * from './objects.js';",
 			'',
-			'const backend = (): typeof O => recordBuilders<typeof O>() ?? O;',
+			'const records = recordBuilders<typeof O>;',
 			'',
-			...[...dispatched].map(([name, isFunction]) => (isFunction ? `export const ${name} = dispatched(() => backend().${name});` : `export const ${name} = O.${name};`)),
+			...[...dispatched].map(([name, isFunction]) => (isFunction ? `export const ${name} = /* @__PURE__ */ dispatched(() => records()?.${name} ?? O.${name});` : `export const ${name} = O.${name};`)),
 			'',
 			...emitFactoryMapConst(buildFactoryMapEntries(this.#ctx.nodeMap, this.#kindEntries))
 		];

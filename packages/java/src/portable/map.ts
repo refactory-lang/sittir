@@ -645,7 +645,7 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'void';
 			readonly typeParameters: V.Read<JavaMap, 'declaration.type_parameter'>;
-			readonly $forms: V.Form<'name' | 'returnType', never, {}, 'parameters'>;
+			readonly $forms: V.Form<'body' | 'name' | 'returnType', never, {}, 'parameters'>;
 		};
 		readonly 'declaration.member.method.private': {
 			readonly name: V.Read<JavaMap, 'identifier'>;

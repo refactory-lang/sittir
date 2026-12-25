@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { bootstrapDir, isBootstrapped } from '../../../bootstrap/bootstrap.ts';
-import { formatSource } from '../../../run-codegen.ts';
+import { formatSource } from '../../../format-source.ts';
 import type { TypeExpression } from '../../inputs/type-expression.ts';
 import type { FunctionItem, InterfaceItem, TypesEmitInput, TypesItem } from '../../inputs/types.ts';
 import type { ValueExpression } from '../../inputs/value-expression.ts';
@@ -405,7 +405,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the types modules through the 
 			['NestedLists', arrayType(readonlyType(arrayType(typeIdentifier('A')))), '(readonly (A)[])[]', '(readonly A[])[]'],
 			['UnionLookup', lookupType(union, literalType('k')), '(A | B)["k"]', "(A | B)['k']"],
 			['Seated',tupleType([restType(arrayType(union)), typeIdentifier('C')]), '[...(A | B)[], C]'],
-			['Labelled', tupleType([tupleParameter('input', union, { optional: true }), tupleParameter('options', typeIdentifier('C'))]), '[input?: A | B, options: C]'],
+			['Labelled', tupleType([tupleParameter('options', typeIdentifier('C')), tupleParameter('input', union, { optional: true })]), '[options: C, input?: A | B]'],
 			['Trailing', tupleType([tupleParameter('input', typeIdentifier('A')), tupleParameter('options', tupleType([tupleParameter('options', typeIdentifier('C'), { optional: true })]), { rest: true })]), '[input: A, ...options: [options?: C]]']
 		];
 	};

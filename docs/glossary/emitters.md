@@ -313,7 +313,7 @@ A construction of a value on argument values: `new Map(entries)`.
 
 ### `packages/codegen/src/emitters/inputs/value-expression.ts::ArrowParameter`
 
-One parameter of an arrow function value: its name and its predefined type.
+One parameter of an arrow function value: its name and, when it is annotated, its predefined type.
 
 ### `packages/codegen/src/emitters/inputs/type-expression.ts::FunctionParameter`
 
@@ -334,6 +334,10 @@ An arrow function whose body is one value: `() => F.buildAnchor()`, `(content: s
 ### `packages/codegen/src/emitters/value-expression.ts::memberValuesOf`
 
 The values one member of an object value holds: its spread, or its value, after its computed key when it has one.
+
+### `packages/codegen/src/emitters/value-expression.ts::sequenceValue`
+
+Several values in order, of which the last is the result, in parentheses: `(node.name(), node)`.
 
 ### `packages/codegen/src/emitters/value-expression.ts::subscriptValue`
 
@@ -12374,7 +12378,7 @@ The text of `factories/data.ts`: the pass's data constructors (`DataConstructors
 
 ### `packages/codegen/src/emitters/factories.ts::FactoryEmitter::finalizeDispatch`
 
-The text of `factories/raw.ts`, the module every other module imports builders from. It re-exports `objects.ts` and replaces each exported builder function with one that runs the same builder of the backend of the engine in scope (`dispatched`, `recordBuilders`): the record builders in an engine that builds records, the object builders otherwise. A builder constant (a kind id) is re-exported as it is. Its `_factoryMap` names the dispatching builders, so a validator that scopes the map in an engine builds in that engine's backend. The record module is typed by the object module's types: both are generated from the same signatures, and TypeScript cannot prove two copies of a generic overload set assignable to each other.
+The text of `factories/raw.ts`, the module every other module imports builders from. It re-exports `objects.ts` and replaces each exported builder function with one that runs the same builder of the backend of the engine in scope (`dispatched`, `recordBuilders`): the record builders in an engine that builds records, the object builders otherwise. The storage is chosen on each call, since an engine can be created after the module is imported. Each dispatching builder names its own object builder, never the object module as a value, and its call is marked pure, so a bundler keeps only the builders a program reaches. A builder that `records.ts` lacks is refused here, at generation: at run time it would build an object node inside an engine that builds records. A builder constant (a kind id) is re-exported as it is. Its `_factoryMap` names the dispatching builders, so a validator that scopes the map in an engine builds in that engine's backend. The record module is typed by the object module's types: both are generated from the same signatures, and TypeScript cannot prove two copies of a generic overload set assignable to each other.
 
 ### `packages/codegen/src/emitters/factories.ts::utilsImportLine`
 
@@ -14330,6 +14334,14 @@ One grammar's generated layer as data: the command its header names, the layer i
 ### `packages/codegen/src/emitters/pinned/grammar-bindings.ts::emitGrammarBindings`
 
 A grammar's generated layer (`grammar.bindings.ts`) through the pinned typescript builders. It imports the authoring helpers its edits call and no others: the names are collected as the calls are built. Helpers that tree-sitter's globals already give (`blank`, `choice`, `grammar`, `prec`) are not imported. A kind with one edit set gets it bare, one with several gets an array.
+
+### `packages/codegen/src/emitters/inputs/rebuild.ts::RebuildEmitInput`
+
+A generated rebuild as data: the command its header names, the grammar, the names its engine and the grammar's descriptor are bound to, whether the engine takes strict builders only, the name of the function it exports, and the value that function returns.
+
+### `packages/codegen/src/emitters/pinned/rebuild.ts::emitRebuild`
+
+A rebuild (`examples/*.generated.ts`) through the pinned typescript builders. The engine is bound to its name, and `Delimiter` is imported, only when the value reads them (`referencedValueNames`).
 
 ### `packages/codegen/src/emitters/inputs/tests.ts::NodeTestMatcher`
 

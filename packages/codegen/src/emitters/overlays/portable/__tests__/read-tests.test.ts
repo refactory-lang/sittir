@@ -1,53 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import type { ModelSlot } from '@sittir/model/node-model-portable';
 import type { SlotSubject } from '@sittir/types';
-import { type GrammarInput, type ModelNode, readBindings, resolveRoutes } from '../../../../bindings/index.ts';
-import { distinctReadEntries, readTestOf, tableReadEntries } from '../read-tests.ts';
+import { type GrammarInput, readBindings, resolveRoutes } from '../../../../bindings/index.ts';
+import { distinctReadEntries, portableFactOf, readTestOf, tableReadEntries } from '../read-tests.ts';
 import { testedFormsOf } from '../tested-forms.ts';
 import { makeMinimalNodeMap } from '../../../../__tests__/helpers/node-map-fixtures.ts';
+import { modelNode as node, modelSlot as slot } from '../../../../__tests__/helpers/slot-model.ts';
 import { EMPTY_VOCABULARY } from '../../../../__tests__/helpers/vocabulary.ts';
-
-const slot = (name: string, kinds: readonly string[], extra: Partial<ModelSlot> = {}): ModelSlot => ({
-	name,
-	propertyName: name,
-	required: true,
-	multiple: false,
-	storage: 'verbatim',
-	kinds,
-	terminals: [],
-	...extra
-});
-
-const node = (kind: string, slots: readonly ModelSlot[] = []): ModelNode => ({
-	kind,
-	modelType: 'branch',
-	unit: false,
-	layout: false,
-	seated: false,
-	anon: false,
-	hidden: false,
-	clone: false,
-	slots,
-	subtypes: [],
-	defaultSubtype: null,
-	elementKinds: [],
-	enumMembers: [],
-	text: null,
-	pattern: null,
-	variantOf: null,
-	splitFrom: null,
-	aliasStorage: null,
-	interiorPart: null,
-	textLeavesThrough: [],
-	shownAs: [],
-	spells: []
-});
 
 const MODEL = new Map(
 	[
 		node('function_definition', [slot('name', ['identifier']), slot('body', ['block'])]),
 		node('decorated_definition', [slot('decorators', ['decorator'], { multiple: true }), slot('definition', ['function_definition'])]),
-		node('decorator', [slot('expression', ['identifier'])]),
+		node('decorator', [slot('expression', ['identifier']), slot('arguments', ['args'], { required: false })]),
 		node('string', [slot('start', ['string_start']), slot('content', ['string_content'], { multiple: true })]),
 		node('binary', [slot('left', ['identifier']), slot('operator', [], { terminals: ['+', '-'] }), slot('right', ['identifier'])]),
 		node('identifier'),
@@ -72,6 +36,7 @@ const SLOTS = {
 	'function_definition.name': { slots: { 100: 0 } },
 	'decorated_definition.decorators': { slots: { 101: 1 } },
 	'decorator.expression': { slots: { 102: 2 } },
+	'decorator.arguments': { slots: { 102: 3 } },
 	'string.start': { slots: { 103: 0 } },
 	'binary.operator': { slots: { 104: 1 } },
 	'type_identifier.content': { slots: { 105: 2 } },
@@ -98,6 +63,8 @@ const testsOf = async (bindings: string, kind: string) => {
 	const entries = resolveRoutes(input).readEntries.get(kind) ?? [];
 	return entries.map((entry) => [entry.vocab, readTestOf(entry, MODEL, (owner, name) => BY_KEY[`${owner}.${name}`], presenceKeywordOf, (kind) => TYPES[kind])]);
 };
+
+const NEGATED_SITE = '((decorated_definition (decorator !arguments (identifier) @_d) (function_definition) @declaration.method.static) (#eq? @_d "staticmethod"))';
 
 describe('readTestOf', () => {
 	it('tests a claim on a list\'s own separator as two items or a trailing one', async () => {
@@ -180,6 +147,28 @@ describe('readTestOf', () => {
 				]
 			]
 		]);
+	});
+
+	it('tests a field a placed predicate\'s site negates as absent from the node that holds the capture', async () => {
+		const [[, test] = []] = await testsOf(NEGATED_SITE, 'function_definition');
+		expect(test).toEqual([
+			{ up: 1, via: [SLOTS['decorated_definition.decorators']], plan: { op: 'not', of: { op: 'present', ...SLOTS['decorator.arguments'] } } },
+			{ up: 1, via: [SLOTS['decorated_definition.decorators']], plan: { op: 'eq', text: 'staticmethod', ...SLOTS['decorator.expression'] } }
+		]);
+	});
+
+	it('tests a field a node below the claimed one negates as absent from that node', async () => {
+		expect(await testsOf('(decorated_definition decorators: (decorator !arguments)) @declaration.method', 'decorated_definition')).toEqual([
+			['declaration.method', [{ up: 0, via: [SLOTS['decorated_definition.decorators']], plan: { op: 'not', of: { op: 'present', ...SLOTS['decorator.arguments'] } } }]]
+		]);
+	});
+
+	it('tests nothing for a negated field below the claimed node that the node it stands on never holds', async () => {
+		expect(await testsOf('(decorated_definition definition: (function_definition !arguments)) @declaration.method', 'decorated_definition')).toEqual([['declaration.method', []]]);
+	});
+
+	it('refuses a negated field at a placed predicate\'s site whose node has no slot for it, naming the node and the field', async () => {
+		await expect(testsOf(NEGATED_SITE.replace('!arguments', '!missing'), 'function_definition')).rejects.toThrow('no slot of decorator holds {"field":"missing"');
 	});
 
 	it('tests the type of a captured node, stepping through the anchored first child of a list', async () => {
@@ -286,6 +275,21 @@ describe('readTestOf', () => {
 
 const routesOf = async (bindings: string) =>
 	resolveRoutes({ grammar: 'g', bindings: await readBindings(bindings), model: MODEL, textTokens: new Set(), layoutSlots: [], vocabulary: EMPTY_VOCABULARY });
+
+describe('portableFactOf', () => {
+	const factsOf = async (bindings: string) => {
+		const input: GrammarInput = { grammar: 'g', bindings: await readBindings(bindings), model: MODEL, textTokens: new Set(), layoutSlots: [], vocabulary: EMPTY_VOCABULARY };
+		const subjectOf = (owner: string, name: string): SlotSubject | undefined => BY_KEY[`${owner}.${name}`];
+		return (resolveRoutes(input).readEntries.get('function_definition') ?? []).map((entry) => portableFactOf(entry, readTestOf(entry, MODEL, subjectOf, presenceKeywordOf, (kind) => TYPES[kind]), MODEL, subjectOf, (_, name) => name));
+	};
+
+	it('tests one item for the text it holds and the field it leaves out, and records the text alone as what the item spells', async () => {
+		const [plain] = await factsOf(NEGATED_SITE.replace('!arguments ', ''));
+		const equal = { op: 'eq', text: 'staticmethod', ...SLOTS['decorator.expression'] };
+		expect(plain).toMatchObject({ container: 'decorated_definition', slot: 'decorators', test: equal, spelled: SLOTS['decorator.expression'] });
+		expect(await factsOf(NEGATED_SITE)).toEqual([{ ...plain, test: { op: 'and', of: [{ op: 'not', of: { op: 'present', ...SLOTS['decorator.arguments'] } }, equal] } }]);
+	});
+});
 
 describe('tableReadEntries', () => {
 	it('rows each kind\'s read entries under its kind id', async () => {

@@ -1,8 +1,7 @@
-import { format as oxfmtFormat } from 'oxfmt';
 import { emitModule } from './bindings/read.ts';
 import { GrammarDiagnosticError } from './compiler/diagnostics/grammar-diagnostics.ts';
 import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
-import { OXFMT_EFFECTIVE_CONFIG } from './oxfmt-config.ts';
+import { formatSource } from './format-source.ts';
 import { assertAsciiSource } from './util/generated-source.ts';
 import type { EmitDiagnostic, EmitModule, EmitRequest } from './emitters/inputs/index.ts';
 
@@ -24,9 +23,8 @@ export async function emitGenerated<M extends EmitModule>(grammar: string, reque
 	return { text, diagnostics };
 }
 
-export async function formattedSource(path: string, source: string): Promise<string> {
-	const formatted = await oxfmtFormat(path, source, OXFMT_EFFECTIVE_CONFIG);
-	if (formatted.errors.length > 0) throw new Error(`oxfmt failed to format ${path}`);
-	assertAsciiSource(path, formatted.code);
-	return formatted.code;
+export async function emitFormatted<M extends EmitModule>(grammar: string, path: string, request: EmitRequest<M>): Promise<string> {
+	const source = await formatSource(path, (await emitGenerated(grammar, request)).text);
+	assertAsciiSource(path, source);
+	return source;
 }

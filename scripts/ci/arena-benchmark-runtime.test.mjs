@@ -88,3 +88,21 @@ test('every restored output carries one restore time, so no package looks older 
 		rmSync(directory, { recursive: true, force: true });
 	}
 });
+
+test('a bundle restores however long its file list is', () => {
+	const directory = mkdtempSync(join(tmpdir(), 'arena-bundle-test-'));
+	try {
+		const root = join(directory, 'source');
+		const output = join(directory, 'bundles');
+		const destination = join(directory, 'restored');
+		const stamp = { commit: 'revision' };
+		const name = (i) => `${'n'.repeat(230)}${i}`;
+		mkdirSync(join(root, 'dist'), { recursive: true });
+		for (let i = 0; i < 5000; i++) writeFileSync(join(root, 'dist', name(i)), '');
+		pack({ root, directory: output, label: 'compiled', paths: ['dist'], stamp });
+		restore({ root: destination, directory: output, required: ['compiled'], stamp });
+		assert.equal(statSync(join(destination, 'dist', name(4999))).isFile(), true);
+	} finally {
+		rmSync(directory, { recursive: true, force: true });
+	}
+});

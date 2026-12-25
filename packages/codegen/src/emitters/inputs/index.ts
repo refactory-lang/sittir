@@ -16,6 +16,7 @@ import type { PortableEmitCode, PortableEmitInput } from './portable-build.ts';
 import type { PortableIsEmitInput } from './portable-is.ts';
 import type { PathsEmitInput, ProjectionEmitInput } from './portable-project.ts';
 import type { PortableQueryEmitInput } from './portable-query.ts';
+import type { RebuildEmitInput } from './rebuild.ts';
 import type { RefusedWordsEmitInput } from './refused-words.ts';
 import type { ConfigEmitInput, DescriptorEmitInput, IndexEmitInput, ReparseHostsEmitInput } from './small-modules.ts';
 
@@ -51,6 +52,7 @@ export interface EmitInputs {
 	'src/ir-strict.ts': TypesEmitInput;
 	'grammar-shape.ts': GrammarShapeEmitInput;
 	'grammar.bindings.ts': GrammarBindingsEmitInput;
+	'examples/rebuild.ts': RebuildEmitInput;
 	'src/render/field_ids.rs': FieldIdsEmitInput;
 	'src/render/kind_ids.rs': KindIdsEmitInput;
 	'src/render/mod.rs': RenderModEmitInput;

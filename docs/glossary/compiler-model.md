@@ -5692,6 +5692,10 @@ One place a concrete seam pair is observed: the scope and continuation it is see
 
 Takes the sighting's place (`scope`, `cont`, `entry`) and passes the rest to `JoinedLead`: its `cost`, the walk whose witness store builds the witness, the `head`, an optional `tail`, and the `join` (`prepend` unless given). The cost is the caller's, computed from the parts' costs when the sighting is offered.
 
+### `packages/codegen/src/compiler/model/join-seams/closure.ts::EndPrev`
+
+The previous pairs that can end a scope: its own (`localPrev`) and those of every scope its through edges reach, cycles included. Asking for a seam's pairs walks this graph once per seam, and most seams reach most of it, so the graph is indexed once: scopes and pairs are numbered, each scope's callees and pairs are `Int32Array`s, and a walk marks what it has visited with its own round number instead of building sets. `into` adds the pairs reached from the given scopes to a set the caller holds. A pair read through a callee's entry is not here; `resolveEntry` gives those.
+
 ### `packages/codegen/src/compiler/model/join-seams/closure.ts::JoinedLead::witness`
 
 Builds the witness from the head's and the tail's on the first call and returns the same witness on every later one. A sighting is built into an instance several times (alternative contexts, respellings), and a seed's witness is read by every lead whose steps end in it; building again would add a new copy of the witness to the store each time.
@@ -5702,23 +5706,31 @@ A lead whose witness joins two witnesses: a head's (a witness, or a lead's) and,
 
 ### `packages/codegen/src/compiler/model/join-seams/closure.ts::SeamClosure::firstsBefore`
 
-The first members that can hold the token before a seam, `symbol` read in `state`: the ones of the scopes where that token opens the scope, directly or as the only token of the rule it was read in, and that are entered in that state. A first member is no seam, since the gap before it belongs to the rule that enters the scope, so its states are its scope's (`entryLex`).
+The first members that can hold the token before a seam, `symbol` read in `state`: the ones of the scopes where that token opens the scope, directly or as the only token of the rule it was read in, and that are entered in that state. A first member is no seam, since the gap before it belongs to the rule that enters the scope, so its states are its scope's (`entryLex`). A seam is asked once for each state it is read in, so everything but the state test is kept per seam and symbol.
+
+### `packages/codegen/src/compiler/model/join-seams/closure.ts::SeamClosure::contextLead`
+
+The cheapest lead that puts the parser in `state` in a context: a witness the context holds for that state itself, or one of its references followed by that scope's lex lead. On equal costs the first one found stays, the state's own witness before any reference and the references in the context's order.
+
+### `packages/codegen/src/compiler/model/join-seams/closure.ts::SeamClosure::lexLead`
+
+The cheapest lead from a scope's start to an end in which the next token is read in `state`, or `undefined` when the scope has none. Following a reference never changes the state, so each state is solved alone, for all scopes at once, the first time it is asked for: a derivation asks for a small part of the parser's states.
+
+### `packages/codegen/src/compiler/model/join-seams/closure.ts::SeamClosure::prevLead`
+
+The cheapest lead from a scope's start to its last token, where that token is the pair's symbol read in the pair's state, or `undefined` when the scope can't end so. A pair stays the same along the through edges, so each pair is solved alone, for all scopes at once, the first time it is asked for. For a pair whose token opens the scope (`ENTRY`) only the edges whose context holds the entry are followed.
+
+### `packages/codegen/src/compiler/model/join-seams/closure.ts::Steps`
+
+A solved step table with the slot of each scope that has a lead. `solveSteps` makes one by a shortest-path search from the seeds, and `lexLead` and `prevLead` differ only in the seeds and edges they give it. A scope keeps its cheapest lead, and among leads of equal cost the one found first: the seeds are found before the search, in the order given, and the search then takes the scopes by cost, at equal cost in the order they reached it. So the choice depends on the grammar alone and not on how the search stores its queue.
 
 ### `packages/codegen/src/compiler/model/join-seams/closure.ts::StepLead`
 
 A lead read from a solved step table: the table and the slot of its step, nothing else. Its cost is the step's; its witness is the table's `witness(slot)`, which follows each step's via (the slot of the step it continues) down to a seed and prepends the steps' bases. Leads are made only from a table already solved, so reading the cost when asked gives what reading it at creation would. A lead keeps no witness: each `witness()` call builds one, and the `JoinedLead` that holds the lead keeps the result.
 
-### `packages/codegen/src/compiler/model/join-seams/sorted.ts::SortedSet`
-
-An immutable set of integers held as one sorted `Int32Array` and searched by bisection. The seam closure keeps one set of parser states for every previous symbol and tail, thousands of them alive at once. A `Set` costs tens of bytes a member and this costs four, which is what keeps the derivation of the largest grammar inside Node's default heap. Iteration is in ascending order.
-
 ### `packages/codegen/src/compiler/model/join-seams/sorted.ts::SortedMap`
 
 An immutable map from integer to integer, held as two parallel `Int32Array`s in key order. It is for lookups that are built once and only read afterwards, where the entries of a `Map` would dominate the memory of the derivation.
-
-### `packages/codegen/src/compiler/model/join-seams/sorted.ts::SortedRows`
-
-An immutable map of maps from integer to integer: all rows lie in one pair of `Int32Array`s, each row sorted by key, with the bounds of every row kept beside them. `get(row, key)` bisects only the row's own span and answers `undefined` for a missing row or key alike.
 
 ### `packages/codegen/src/compiler/model/choice-partition.ts::ArmTest`
 
@@ -5771,6 +5783,10 @@ The names of the symbols a rule references through seqs and choices, skipping se
 ### `packages/codegen/src/compiler/model/choice-partition.ts::slotChoiceTextFailuresOf`
 
 The `slotChoiceTextFailure` of every slot-claimed choice, by owner kind. Assemble stamps the result on the node map and does not record it as a compile diagnostic, so a grammar with such a choice still compiles and its model can be read. `emitStages` halts on the stamp, unless the run's `allowDiagnostics` names `slot-choice-text-lost`. No `expectDiagnostics` entry can floor it.
+
+### `packages/codegen/src/compiler/model/join-seams/walk.ts::Call`
+
+How one scope calls another: the cheapest witness up to the call and its continuation (`cur`, `cont`), and the cheapest witness of each source the call can be read from (`lex`). Most calls see one set of entries, so a call holds the very map it was recorded with and copies it into `own` only when a later record has a source it lacks or a cheaper witness. Never write to `lex`: other calls and positions hold the same map.
 
 ### `packages/codegen/src/compiler/model/join-seams/walk.ts::SeamWalk::firsts`
 
