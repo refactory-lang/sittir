@@ -7,7 +7,7 @@ import type { Vocabulary } from '../../../../bindings/vocabulary.ts';
 import { hydrateSlotRefs } from '../../../../compiler/assemble.ts';
 import { collectKindEntries } from '../../../../compiler/model/kind-discriminant.ts';
 import { buildNodeModel } from '../../../node-model.ts';
-import { exactSlotsOf } from '../exact.ts';
+import { exactSetsOf } from '../exact.ts';
 import { emitPortable } from '../index.ts';
 import type { PortableMapInput } from '../portable-map.ts';
 
@@ -133,7 +133,7 @@ describe('a fold whose kinds each holder narrows apart, so no node of it fits ev
 			await portableOf(shape);
 			const input = mapInput!;
 			const paths = Object.fromEntries(Object.entries(input.table.paths).map(([path, row]) => [path, path === NEST || path === CURLY ? { ...row, arms: [] } : row]));
-			return () => exactSlotsOf({ ...input, table: { ...input.table, paths } });
+			return () => exactSetsOf({ ...input, table: { ...input.table, paths } });
 		};
 		expect(await unbuilt({ curly: true, word: false })).toThrow(`no node of a fold it holds fits every one of its kinds and no arm builds a structure of it: ${TREE}.nest holds ${CURLY}, ${NEST}`);
 		expect(await unbuilt({ curly: true })).not.toThrow();

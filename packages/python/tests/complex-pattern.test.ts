@@ -10,7 +10,7 @@ type ComplexPattern = {
 	negative(): true | undefined;
 	real(): Leaf;
 	operator(): number;
-	imaginary(): Leaf;
+	imaginary(): { content(): string; marker(): string };
 	$render(): string;
 };
 
@@ -32,7 +32,8 @@ describe('complex_pattern names its parts', () => {
 		expect(node.negative()).toBe(false);
 		expect(node.real().$text()).toBe('1');
 		expect(node.operator()).toBe(py.kinds.Plus);
-		expect(node.imaginary().$text()).toBe('2j');
+		expect(node.imaginary().content()).toBe('2');
+		expect(node.imaginary().marker()).toBe('j');
 		expect(node.$render()).toBe('1+2j');
 	});
 
@@ -41,7 +42,8 @@ describe('complex_pattern names its parts', () => {
 		expect(node.negative()).toBe(true);
 		expect(node.real().$text()).toBe('1');
 		expect(node.operator()).toBe(py.kinds.Dash);
-		expect(node.imaginary().$text()).toBe('2j');
+		expect(node.imaginary().content()).toBe('2');
+		expect(node.imaginary().marker()).toBe('j');
 		expect(node.$render()).toBe('-1-2j');
 	});
 });

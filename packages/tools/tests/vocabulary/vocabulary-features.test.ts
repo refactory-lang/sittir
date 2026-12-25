@@ -76,7 +76,7 @@ const ACCESSORS = feature('methods/accessors', 'export interface Accessors exten
 	}
 	export namespace Method {
 		export interface Getter<G extends GrammarMap> {
-			readonly accessor: 'get';
+			readonly accessor?: 'get';
 		}
 	}
 }
@@ -175,6 +175,36 @@ describe('plan', () => {
 			'Generators restates declaration.function.async, which AsyncAwait owns, and does not extend AsyncAwait'
 		]);
 		expect(await issues({ ...CLEAN, ...generators('export interface Generators extends AsyncAwait {\n\treadonly generators: true;\n}') })).toEqual([]);
+	});
+
+	it('lets a feature require a slot of a kind another adds only when that one extends it', async () => {
+		const strict = (marker: string): Record<string, string> =>
+			feature('strict', marker, {
+				'declaration.ts': `export namespace Declaration {
+	export interface Method<G extends GrammarMap> {
+		readonly body: readonly unknown[];
+	}
+}
+`
+			});
+		const alone = 'export interface Strict {\n\treadonly strict: true;\n}';
+		const required = 'declaration.method.body: required by Strict, and Methods adds the kind without extending it';
+		expect(await issues({ ...CLEAN, ...strict(alone) })).toEqual([required]);
+		expect(await issues({ ...CLEAN, ...strict('export interface Strict extends Methods {\n\treadonly strict: true;\n}') })).toEqual([required]);
+		const extended = Object.fromEntries(Object.entries({ ...CLEAN, ...strict(alone) }).map(([file, text]) => [file, text.replace('export interface Methods {', 'export interface Methods extends Strict {')]));
+		expect(await issues(extended)).toEqual([]);
+	});
+
+	it('refuses a feature that requires a slot of a base kind', async () => {
+		const strict = feature('strict', 'export interface Strict {\n\treadonly strict: true;\n}', {
+			'declaration.ts': `export namespace Declaration {
+	export interface Function<G extends GrammarMap> {
+		readonly body: readonly unknown[];
+	}
+}
+`
+		});
+		expect(await issues({ ...CLEAN, ...strict })).toEqual(['declaration.function.body: required by Strict, and the base adds the kind without extending it']);
 	});
 
 	describe('a sub-kind that redeclares an inherited slot under its own feature', () => {
@@ -330,6 +360,32 @@ export namespace Expression {
 `
 		);
 		expect(await issues({ ...CLEAN, 'declaration.ts': refined })).toEqual(['declaration.public is refined by Declaration.Function.Any, which is not a kind']);
+	});
+
+	it('refuses a kind refined by a value another feature adds, unless its own feature extends that one', async () => {
+		const levels = feature('levels', 'export interface Levels {\n\treadonly levels: true;\n}', {
+			'declaration.ts': `export namespace Declaration {
+	export interface Level<G extends GrammarMap, K extends Under<'declaration.level'> = 'declaration.level'> extends SubKindOf<V.Declaration<G>> {
+		readonly $path: K;
+	}
+}
+`
+		});
+		const exported = (marker: string): Record<string, string> =>
+			feature('exported', marker, {
+				'declaration.ts': `export namespace Declaration {
+	export namespace Function {
+		export interface Exported<G extends GrammarMap, K extends Under<'declaration.function.exported'> = 'declaration.function.exported'> extends RefinedBy<V.Declaration.Function<G>, V.Declaration.Level<G>> {
+			readonly $path: K;
+		}
+	}
+}
+`
+			});
+		expect(await issues({ ...CLEAN, ...levels, ...exported('export interface Exported {\n\treadonly exported: true;\n}') })).toEqual([
+			'declaration.function.exported is refined by declaration.level, which Levels adds, and Exported does not extend it'
+		]);
+		expect(await issues({ ...CLEAN, ...levels, ...exported('export interface Exported extends Levels {\n\treadonly exported: true;\n}') })).toEqual([]);
 	});
 
 	it('reports a path segment that is also a modifier of the path before it', async () => {
@@ -706,7 +762,7 @@ describe('the generated files', () => {
 				'\t\t}',
 				'\t\tnamespace Method {',
 				"\t\t\tinterface Getter<G extends GrammarMap, K extends gate.Under<'declaration.method.getter'> = 'declaration.method.getter'> extends methods.Declaration.Method.Getter<G, K> {",
-				"\t\t\t\treadonly accessor: gate.In<G, features.Accessors, accessors.Declaration.Method.Getter<G, K>['accessor']>;",
+				"\t\t\t\treadonly accessor?: gate.In<G, features.Accessors, accessors.Declaration.Method.Getter<G, K>['accessor']>;",
 				'\t\t\t}',
 				'\t\t\ttype Any<G extends GrammarMap> = V.Declaration.Method<G> | V.Declaration.Method.Getter<G>;',
 				'\t\t}',

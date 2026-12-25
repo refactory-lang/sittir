@@ -209,7 +209,8 @@ function emitSlotsOf(
 					string: set.scalars.includes('string'),
 					scalars: [...new Set(set.kinds.flatMap((at) => scalars.get(at) ?? []))].sort(),
 					optional: optional(path, slot),
-					narrowed: Object.keys(set.narrowings).filter((child) => set.kinds.includes(child))
+					narrowed: Object.keys(set.narrowings).filter((child) => set.kinds.includes(child)),
+					...(set.holes ? { holes: true as const } : {})
 				}
 			]))
 		])

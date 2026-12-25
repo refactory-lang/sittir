@@ -25,7 +25,6 @@ import {
 	noFormBuildsError,
 	respelled,
 	spelledValueIs,
-	statedTextOf,
 	statesOnly,
 	textIsOneOf,
 	textMatches
@@ -152,7 +151,6 @@ type _I0 = Text<PythonMap, 'identifier'> | BuildInput<PythonMap, 'identifier'> |
 type _I1 =
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| bigint
 	| false
 	| number
@@ -526,7 +524,6 @@ type _I1 =
 type _I2 =
 	| '_'
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| Text<PythonMap, 'pattern.wildcard'>
 	| bigint
 	| false
@@ -735,7 +732,6 @@ type _I3 =
 	| 'pass'
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| Text<PythonMap, 'statement.break'>
 	| Text<PythonMap, 'statement.continue'>
 	| Text<PythonMap, 'statement.empty'>
@@ -1307,7 +1303,6 @@ type _I3 =
 type _I4 =
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| bigint
 	| false
 	| number
@@ -1728,7 +1723,6 @@ type _I6 =
 type _I7 =
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| bigint
 	| false
 	| number
@@ -2120,7 +2114,6 @@ type _I7 =
 type _I8 =
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| bigint
 	| false
 	| number
@@ -2519,7 +2512,6 @@ type _I8 =
 type _I9 =
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| bigint
 	| false
 	| number
@@ -3073,7 +3065,6 @@ type _I15 =
 type _I16 =
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| bigint
 	| false
 	| number
@@ -3464,7 +3455,6 @@ type _I17 =
 	| 'pass'
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| Text<PythonMap, 'statement.break'>
 	| Text<PythonMap, 'statement.continue'>
 	| Text<PythonMap, 'statement.empty'>
@@ -4074,7 +4064,6 @@ type _I17 =
 type _I18 =
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| bigint
 	| false
 	| number
@@ -4439,7 +4428,6 @@ type _I20 =
 type _I21 =
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| bigint
 	| false
 	| number
@@ -4722,7 +4710,6 @@ type _I22 =
 type _I23 =
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| bigint
 	| false
 	| number
@@ -5117,7 +5104,6 @@ type _I24 =
 type _I25 =
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| bigint
 	| false
 	| number
@@ -5494,7 +5480,6 @@ type _I25 =
 type _I26 =
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| bigint
 	| false
 	| number
@@ -5892,7 +5877,6 @@ type _I30 =
 type _I31 =
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| bigint
 	| false
 	| number
@@ -6268,7 +6252,6 @@ type _I31 =
 type _I32 =
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| bigint
 	| false
 	| number
@@ -6648,7 +6631,6 @@ type _I32 =
 type _I33 =
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| bigint
 	| false
 	| number
@@ -7034,7 +7016,6 @@ type _I33 =
 type _I34 =
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| bigint
 	| false
 	| number
@@ -7433,7 +7414,6 @@ type _I36 =
 	| PythonMap['nodes']['type.expression.instantiation.nullable'];
 type _I37 =
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| bigint
 	| number
 	| BuildInput<PythonMap, 'literal.number.float'>
@@ -7586,7 +7566,6 @@ type _I40 =
 type _I41 =
 	| '_'
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| Text<PythonMap, 'pattern.wildcard'>
 	| bigint
 	| false
@@ -7783,7 +7762,6 @@ type _I41 =
 	| PythonMap['nodes']['pattern.expression.parenthesized'];
 type _I42 =
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| bigint
 	| false
 	| number
@@ -7963,7 +7941,6 @@ type _I45 =
 type _I46 =
 	| '_'
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| Text<PythonMap, 'pattern.wildcard'>
 	| bigint
 	| false
@@ -8155,7 +8132,6 @@ type _I46 =
 type _I47 =
 	| '_'
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| Text<PythonMap, 'pattern.wildcard'>
 	| bigint
 	| false
@@ -8354,7 +8330,6 @@ type _I49 =
 	| '_'
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| Text<PythonMap, 'pattern.wildcard'>
 	| bigint
 	| false
@@ -8435,7 +8410,6 @@ type _I50 =
 	| '_'
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| Text<PythonMap, 'pattern.wildcard'>
 	| bigint
 	| false
@@ -8642,7 +8616,6 @@ type _I52 =
 	| '_'
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| Text<PythonMap, 'pattern.wildcard'>
 	| bigint
 	| false
@@ -8841,7 +8814,6 @@ type _I53 =
 	| '_'
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| Text<PythonMap, 'pattern.wildcard'>
 	| bigint
 	| false
@@ -9013,7 +8985,6 @@ type _I55 =
 	| 'pass'
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| Text<PythonMap, 'statement.break'>
 	| Text<PythonMap, 'statement.continue'>
 	| Text<PythonMap, 'statement.empty'>
@@ -9624,7 +9595,6 @@ type _I62 = ArmInput<PathInput<PythonMap, 'clause.catch'>, clause_catch$Slots> |
 type _I63 =
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
 	| bigint
 	| false
 	| number
@@ -90671,12 +90641,11 @@ const literal_number_integer_hex$91 = (
 };
 const literal_number_integer_imaginary$99 = (
 	input: PathInput<PythonMap, 'literal.number.integer.imaginary', 'imaginary'>
-): ReturnType<typeof b.integerDecimal.imaginary> => {
+): ReturnType<typeof b.integerDecimalImaginary> => {
 	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.number.integer.imaginary', unroutedSlot);
-	const text = statedTextOf(input);
-	if (typeof text !== 'string') return missing('literal.number.integer.imaginary.$value');
-	return b.integerDecimal.imaginary(text);
+	const value = input.$value;
+	return typeof value === 'bigint' ? b.integerDecimalImaginary(value) : b.integerDecimalImaginary(value);
 };
 const literal_number_integer_octal$93 = (
 	input: PathInput<PythonMap, 'literal.number.integer.octal', 'integer.octal'>
@@ -92697,7 +92666,7 @@ const literal_number_integer_hex = (
 };
 const literal_number_integer_imaginary = (
 	input: PathInput<PythonMap, 'literal.number.integer.imaginary'>
-): ReturnType<typeof b.integerDecimal.imaginary> => {
+): ReturnType<typeof b.integerDecimalImaginary> => {
 	return literal_number_integer_imaginary$99(input);
 };
 const literal_number_integer_octal = (

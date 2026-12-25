@@ -10,3 +10,19 @@ export const argumentsHoldNoKeywordPattern: [Extract<InArguments, 'pattern.eleme
 export const argumentsHoldValues: [Extract<InArguments, 'literal.string'>] extends [never] ? true : false = false;
 export const fieldsHoldKeywordPatterns: [Extract<InFields, 'pattern.element.struct.field'>] extends [never] ? true : false = false;
 export const fieldsHoldNoValue: [Extract<InFields, 'literal.string'>] extends [never] ? true : false = true;
+
+type ReadAt<T, P> = Extract<T, { readonly $path: P }>;
+type Holds<T, P> = [ReadAt<T, P>] extends [never] ? false : true;
+type Bare = 'expression.collection.tuple.bare';
+type InSubscript = ReadAt<NonNullable<V.Read<PythonMap, 'expression.subscript'>['index']>, Bare>;
+type InReturn = ReadAt<NonNullable<V.Read<PythonMap, 'statement.return'>['expression']>, Bare>;
+
+export const subscriptHoldsSlices: Holds<NonNullable<InSubscript['elements']>[number], 'expression.slice'> = true;
+export const returnHoldsNoSlice: Holds<NonNullable<InReturn['elements']>[number], 'expression.slice'> = false;
+
+type Listed = 'pattern.expression.collection.list';
+type InCase = ReadAt<NonNullable<V.Read<PythonMap, 'clause.case.match'>['pattern']>, Listed>;
+type InTarget = ReadAt<NonNullable<V.Read<PythonMap, 'clause.comprehension.for'>['target']>, Listed>;
+
+export const caseHoldsNumbers: Holds<NonNullable<InCase['elements']>[number], 'literal.number.integer'> = true;
+export const targetHoldsNoNumber: Holds<NonNullable<InTarget['elements']>[number], 'literal.number.integer'> = false;

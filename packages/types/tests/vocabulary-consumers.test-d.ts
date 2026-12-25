@@ -106,8 +106,11 @@ export function privateFn(name: Identifier.Any<Composed>): Declaration.Function.
 export function superFn(name: Identifier.Any<Composed>, path: Identifier.Any<Composed>): Declaration.Function.Public.Restricted<Composed> {
 	return { $path: 'declaration.function.public.restricted', name, parameters: [], path };
 }
-// @ts-expect-error a context without scoped visibility has no path
-export const noPath: Declaration.Function.Public.Restricted<Bare>['path'] = { $path: 'identifier', $value: 'crate' };
+export const bareRestricted: Paths<Bare>['modifier.visibility.public.restricted'] = {
+	// @ts-expect-error a context without scoped visibility has no restricted level
+	$path: 'modifier.visibility.public.restricted',
+	path: { $path: 'identifier', $value: 'crate' }
+};
 
 // A slot the contract's features lack holds no value: code over the core reads it as the feature it needs or
 // undefined, and a contract without the feature refuses a value for it.

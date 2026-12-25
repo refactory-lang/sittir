@@ -129,8 +129,11 @@ const _leafRegistry: {
 		}
 	},
 	integer_decimal_imaginary: {
-		pattern: F._leafRe_buildIntegerDecimalImaginary,
-		factory: F.buildIntegerDecimalImaginary
+		pattern: interiorPattern(TOKEN_INTERIORS['integer_decimal_imaginary']),
+		factory: (text: string) => {
+			const cfg = lexedConfig(text, TOKEN_INTERIORS['integer_decimal_imaginary'], 'integer_decimal_imaginary');
+			return F.buildIntegerDecimalImaginary(cfg['content'] as never, { marker: cfg['marker'] } as never);
+		}
 	},
 	integer_decimal_plain: { pattern: F._leafRe_buildIntegerDecimalPlain, factory: F.buildIntegerDecimalPlain },
 	float_point: {
@@ -200,7 +203,6 @@ const _SLOTLESS_TEXT_KINDS: ReadonlySet<string> = new Set([
 	'positional_separator',
 	'keyword_separator',
 	'wildcard_pattern',
-	'integer_decimal_imaginary',
 	'integer_decimal_plain',
 	'line_continuation_newline',
 	'string_fragment',
@@ -282,16 +284,8 @@ const _TEXT_KINDS_BY_RANK: readonly string[] = [
 ];
 const _ENVELOPE_TEXT_LEAVES: Record<string, readonly string[] | undefined> = {
 	_named_expression_lhs: ['identifier'],
-	_simple_pattern: ['true', 'false', 'none', 'integer_decimal_imaginary', 'integer_decimal_plain', 'wildcard_pattern'],
-	as_pattern_target: [
-		'identifier',
-		'integer_decimal_imaginary',
-		'integer_decimal_plain',
-		'true',
-		'false',
-		'none',
-		'ellipsis'
-	]
+	_simple_pattern: ['true', 'false', 'none', 'integer_decimal_plain', 'wildcard_pattern'],
+	as_pattern_target: ['identifier', 'integer_decimal_plain', 'true', 'false', 'none', 'ellipsis']
 };
 const _isTextOf = (entry: _LeafEntry, v: string): boolean =>
 	entry.values !== undefined ? entry.values.includes(v) : entry.pattern?.test(v) === true;
@@ -1543,7 +1537,6 @@ const _wrapItemKinds: {
 		'true',
 		'false',
 		'none',
-		'integer_decimal_imaginary',
 		'integer_decimal_plain',
 		'wildcard_pattern',
 		'class_pattern',
@@ -1562,6 +1555,7 @@ const _wrapItemKinds: {
 		'integer_legacy_octal_long',
 		'integer_legacy_octal_plain',
 		'integer_decimal_long',
+		'integer_decimal_imaginary',
 		'float_point',
 		'float_leading_point',
 		'float_scientific',
@@ -1572,7 +1566,6 @@ const _wrapItemKinds: {
 	],
 	union_type: [
 		'identifier',
-		'integer_decimal_imaginary',
 		'integer_decimal_plain',
 		'true',
 		'false',
@@ -1591,6 +1584,7 @@ const _wrapItemKinds: {
 		'integer_legacy_octal_long',
 		'integer_legacy_octal_plain',
 		'integer_decimal_long',
+		'integer_decimal_imaginary',
 		'float_point',
 		'float_leading_point',
 		'float_scientific',
@@ -1627,7 +1621,6 @@ const _wrapItemKinds: {
 	comprehension_clauses: ['for_in_clause', 'if_clause'],
 	except_clause_exception_list: [
 		'identifier',
-		'integer_decimal_imaginary',
 		'integer_decimal_plain',
 		'true',
 		'false',
@@ -1650,6 +1643,7 @@ const _wrapItemKinds: {
 		'integer_legacy_octal_long',
 		'integer_legacy_octal_plain',
 		'integer_decimal_long',
+		'integer_decimal_imaginary',
 		'float_point',
 		'float_leading_point',
 		'float_scientific',
@@ -2082,15 +2076,7 @@ const _K3: readonly string[] = ['relative_import', 'dotted_name'];
 const _K4: readonly string[] = ['wildcard_import'];
 const _K5: readonly string[] = ['dotted_name', 'aliased_import'];
 const _K6: readonly string[] = ['print_statement_chevron', 'print_statement_plain'];
-const _K7: readonly string[] = [
-	'identifier',
-	'integer_decimal_imaginary',
-	'integer_decimal_plain',
-	'true',
-	'false',
-	'none',
-	'ellipsis'
-];
+const _K7: readonly string[] = ['identifier', 'integer_decimal_plain', 'true', 'false', 'none', 'ellipsis'];
 const _K8: readonly string[] = [
 	'comparison_operator',
 	'not_operator',
@@ -2109,6 +2095,7 @@ const _K8: readonly string[] = [
 	'integer_legacy_octal_long',
 	'integer_legacy_octal_plain',
 	'integer_decimal_long',
+	'integer_decimal_imaginary',
 	'float_point',
 	'float_leading_point',
 	'float_scientific',
@@ -2146,6 +2133,7 @@ const _K9: readonly string[] = [
 	'integer_legacy_octal_long',
 	'integer_legacy_octal_plain',
 	'integer_decimal_long',
+	'integer_decimal_imaginary',
 	'float_point',
 	'float_leading_point',
 	'float_scientific',
@@ -2189,6 +2177,7 @@ const _K10: readonly string[] = [
 	'integer_legacy_octal_long',
 	'integer_legacy_octal_plain',
 	'integer_decimal_long',
+	'integer_decimal_imaginary',
 	'float_point',
 	'float_leading_point',
 	'float_scientific',
@@ -2239,6 +2228,7 @@ const _K15: readonly string[] = [
 	'integer_legacy_octal_long',
 	'integer_legacy_octal_plain',
 	'integer_decimal_long',
+	'integer_decimal_imaginary',
 	'float_point',
 	'float_leading_point',
 	'float_scientific',
@@ -2279,6 +2269,7 @@ const _K19: readonly string[] = [
 	'integer_legacy_octal_long',
 	'integer_legacy_octal_plain',
 	'integer_decimal_long',
+	'integer_decimal_imaginary',
 	'float_point',
 	'float_leading_point',
 	'float_scientific',
@@ -2300,14 +2291,7 @@ const _K19: readonly string[] = [
 	'list_splat'
 ];
 const _K20: readonly string[] = ['case_as_pattern', 'keyword_pattern', '_simple_pattern'];
-const _K21: readonly string[] = [
-	'true',
-	'false',
-	'none',
-	'integer_decimal_imaginary',
-	'integer_decimal_plain',
-	'wildcard_pattern'
-];
+const _K21: readonly string[] = ['true', 'false', 'none', 'integer_decimal_plain', 'wildcard_pattern'];
 const _K22: readonly string[] = [
 	'class_pattern',
 	'union_pattern',
@@ -2325,6 +2309,7 @@ const _K22: readonly string[] = [
 	'integer_legacy_octal_long',
 	'integer_legacy_octal_plain',
 	'integer_decimal_long',
+	'integer_decimal_imaginary',
 	'float_point',
 	'float_leading_point',
 	'float_scientific',
@@ -2333,7 +2318,7 @@ const _K22: readonly string[] = [
 	'dotted_name',
 	'case_parenthesized_pattern'
 ];
-const _K23: readonly string[] = ['true', 'false', 'none', 'integer_decimal_imaginary', 'integer_decimal_plain'];
+const _K23: readonly string[] = ['true', 'false', 'none', 'integer_decimal_plain'];
 const _K24: readonly string[] = [
 	'string',
 	'concatenated_string',
@@ -2346,6 +2331,7 @@ const _K24: readonly string[] = [
 	'integer_legacy_octal_long',
 	'integer_legacy_octal_plain',
 	'integer_decimal_long',
+	'integer_decimal_imaginary',
 	'float_point',
 	'float_leading_point',
 	'float_scientific',
@@ -2353,7 +2339,7 @@ const _K24: readonly string[] = [
 	'complex_pattern',
 	'dotted_name'
 ];
-const _K25: readonly string[] = ['integer_decimal_imaginary', 'integer_decimal_plain'];
+const _K25: readonly string[] = ['integer_decimal_plain'];
 const _K26: readonly string[] = [
 	'integer_hex_long',
 	'integer_hex_plain',
@@ -2364,6 +2350,7 @@ const _K26: readonly string[] = [
 	'integer_legacy_octal_long',
 	'integer_legacy_octal_plain',
 	'integer_decimal_long',
+	'integer_decimal_imaginary',
 	'float_point',
 	'float_leading_point',
 	'float_scientific'
@@ -2400,6 +2387,7 @@ const _K31: readonly string[] = [
 	'integer_legacy_octal_long',
 	'integer_legacy_octal_plain',
 	'integer_decimal_long',
+	'integer_decimal_imaginary',
 	'float_point',
 	'float_leading_point',
 	'float_scientific',
@@ -2435,6 +2423,7 @@ const _K32: readonly string[] = [
 	'integer_legacy_octal_long',
 	'integer_legacy_octal_plain',
 	'integer_decimal_long',
+	'integer_decimal_imaginary',
 	'float_point',
 	'float_leading_point',
 	'float_scientific',
@@ -2476,6 +2465,7 @@ const _K33: readonly string[] = [
 	'integer_legacy_octal_long',
 	'integer_legacy_octal_plain',
 	'integer_decimal_long',
+	'integer_decimal_imaginary',
 	'float_point',
 	'float_leading_point',
 	'float_scientific',
@@ -2515,6 +2505,7 @@ const _K35: readonly string[] = [
 	'integer_legacy_octal_long',
 	'integer_legacy_octal_plain',
 	'integer_decimal_long',
+	'integer_decimal_imaginary',
 	'float_point',
 	'float_leading_point',
 	'float_scientific',
@@ -2553,6 +2544,7 @@ const _K36: readonly string[] = [
 	'integer_legacy_octal_long',
 	'integer_legacy_octal_plain',
 	'integer_decimal_long',
+	'integer_decimal_imaginary',
 	'float_point',
 	'float_leading_point',
 	'float_scientific',
@@ -2592,6 +2584,7 @@ const _K39: readonly string[] = [
 	'integer_legacy_octal_long',
 	'integer_legacy_octal_plain',
 	'integer_decimal_long',
+	'integer_decimal_imaginary',
 	'float_point',
 	'float_leading_point',
 	'float_scientific',
@@ -2630,6 +2623,7 @@ const _K40: readonly string[] = [
 	'integer_legacy_octal_long',
 	'integer_legacy_octal_plain',
 	'integer_decimal_long',
+	'integer_decimal_imaginary',
 	'float_point',
 	'float_leading_point',
 	'float_scientific',
@@ -2692,6 +2686,7 @@ const _K49: readonly string[] = [
 	'integer_legacy_octal_long',
 	'integer_legacy_octal_plain',
 	'integer_decimal_long',
+	'integer_decimal_imaginary',
 	'float_point',
 	'float_leading_point',
 	'float_scientific',
@@ -2735,6 +2730,7 @@ const _K52: readonly string[] = [
 	'integer_legacy_octal_long',
 	'integer_legacy_octal_plain',
 	'integer_decimal_long',
+	'integer_decimal_imaginary',
 	'float_point',
 	'float_leading_point',
 	'float_scientific',
@@ -2779,6 +2775,7 @@ const _K58: readonly string[] = [
 	'integer_legacy_octal_long',
 	'integer_legacy_octal_plain',
 	'integer_decimal_long',
+	'integer_decimal_imaginary',
 	'float_point',
 	'float_leading_point',
 	'float_scientific',
@@ -4494,7 +4491,6 @@ export function coerceToExpressionList(...input: T.ExpressionList.LooseArgs): Re
 				),
 			[
 				'identifier',
-				'integer_decimal_imaginary',
 				'integer_decimal_plain',
 				'true',
 				'false',
@@ -4517,6 +4513,7 @@ export function coerceToExpressionList(...input: T.ExpressionList.LooseArgs): Re
 				'integer_legacy_octal_long',
 				'integer_legacy_octal_plain',
 				'integer_decimal_long',
+				'integer_decimal_imaginary',
 				'float_point',
 				'float_leading_point',
 				'float_scientific',
@@ -6410,7 +6407,6 @@ export function coerceToCollectionElements(
 				),
 			[
 				'identifier',
-				'integer_decimal_imaginary',
 				'integer_decimal_plain',
 				'true',
 				'false',
@@ -6433,6 +6429,7 @@ export function coerceToCollectionElements(
 				'integer_legacy_octal_long',
 				'integer_legacy_octal_plain',
 				'integer_decimal_long',
+				'integer_decimal_imaginary',
 				'float_point',
 				'float_leading_point',
 				'float_scientific',
@@ -7049,7 +7046,6 @@ export function coerceToArgumentListElements(
 				),
 			[
 				'identifier',
-				'integer_decimal_imaginary',
 				'integer_decimal_plain',
 				'true',
 				'false',
@@ -7072,6 +7068,7 @@ export function coerceToArgumentListElements(
 				'integer_legacy_octal_long',
 				'integer_legacy_octal_plain',
 				'integer_decimal_long',
+				'integer_decimal_imaginary',
 				'float_point',
 				'float_leading_point',
 				'float_scientific',
@@ -7210,7 +7207,6 @@ export function coerceToSubscripts(...input: T.Subscripts.LooseArgs): ReturnType
 				),
 			[
 				'identifier',
-				'integer_decimal_imaginary',
 				'integer_decimal_plain',
 				'true',
 				'false',
@@ -7233,6 +7229,7 @@ export function coerceToSubscripts(...input: T.Subscripts.LooseArgs): ReturnType
 				'integer_legacy_octal_long',
 				'integer_legacy_octal_plain',
 				'integer_decimal_long',
+				'integer_decimal_imaginary',
 				'float_point',
 				'float_leading_point',
 				'float_scientific',
@@ -7486,7 +7483,6 @@ export function coerceToTupleElements(...input: T.TupleElements.LooseArgs): Retu
 				),
 			[
 				'identifier',
-				'integer_decimal_imaginary',
 				'integer_decimal_plain',
 				'true',
 				'false',
@@ -7509,6 +7505,7 @@ export function coerceToTupleElements(...input: T.TupleElements.LooseArgs): Retu
 				'integer_legacy_octal_long',
 				'integer_legacy_octal_plain',
 				'integer_decimal_long',
+				'integer_decimal_imaginary',
 				'float_point',
 				'float_leading_point',
 				'float_scientific',
@@ -7610,7 +7607,6 @@ export function coerceToPrintArguments(...input: T.PrintArguments.LooseArgs): Re
 				),
 			[
 				'identifier',
-				'integer_decimal_imaginary',
 				'integer_decimal_plain',
 				'true',
 				'false',
@@ -7633,6 +7629,7 @@ export function coerceToPrintArguments(...input: T.PrintArguments.LooseArgs): Re
 				'integer_legacy_octal_long',
 				'integer_legacy_octal_plain',
 				'integer_decimal_long',
+				'integer_decimal_imaginary',
 				'float_point',
 				'float_leading_point',
 				'float_scientific',
@@ -7695,7 +7692,6 @@ export function coerceToPrintChevronArguments(
 				),
 			[
 				'identifier',
-				'integer_decimal_imaginary',
 				'integer_decimal_plain',
 				'true',
 				'false',
@@ -7718,6 +7714,7 @@ export function coerceToPrintChevronArguments(
 				'integer_legacy_octal_long',
 				'integer_legacy_octal_plain',
 				'integer_decimal_long',
+				'integer_decimal_imaginary',
 				'float_point',
 				'float_leading_point',
 				'float_scientific',
@@ -8996,15 +8993,127 @@ export function coerceToIntegerDecimalLong<
 	>;
 }
 
-export function coerceToIntegerDecimalImaginary<const I extends T.IntegerDecimalImaginary.Loose>(
-	input: RefusingInput<I, T.IntegerDecimalImaginary.Loose>
-): ReturnType<typeof F.buildIntegerDecimalImaginary>;
+export function resolveIntegerDecimalImaginary_content(
+	value: T.IntegerDecimalImaginary.LooseConfig['content']
+): Admit<T.IntegerDecimalImaginary['_content']> {
+	return typeof value === 'number' || typeof value === 'bigint'
+		? numberText(10, '', value)
+		: _resolveOne<string>(value, _K0, _K0);
+}
 
-export function coerceToIntegerDecimalImaginary(
-	input: T.IntegerDecimalImaginary.Loose
-): ReturnType<typeof F.buildIntegerDecimalImaginary> {
-	if (typeof input !== 'string') return input as unknown as ReturnType<typeof F.buildIntegerDecimalImaginary>;
-	return F.buildIntegerDecimalImaginary(input as Parameters<typeof F.buildIntegerDecimalImaginary>[0]);
+export function coerceToIntegerDecimalImaginary<
+	const I extends T.IntegerDecimalImaginary.Loose,
+	const O extends T.IntegerDecimalImaginary.Options | undefined = T.IntegerDecimalImaginary.Options | undefined
+>(
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.IntegerDecimalImaginary.Loose>,
+	options: O
+): WithSpelling<
+	ReturnType<typeof F.buildIntegerDecimalImaginary>,
+	'marker',
+	CoercedSpelling<I, O, 'marker', 'j' | 'J', 'j', 'close'>
+>;
+
+export function coerceToIntegerDecimalImaginary<
+	const I extends T.IntegerDecimalImaginary.Loose,
+	const _O extends T.IntegerDecimalImaginary.Options | undefined = undefined
+>(
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.IntegerDecimalImaginary.Loose>,
+	options?: undefined
+): WithSpelling<
+	ReturnType<typeof F.buildIntegerDecimalImaginary>,
+	'marker',
+	CoercedSpelling<I, undefined, 'marker', 'j' | 'J', 'j', 'close'>
+>;
+
+export function coerceToIntegerDecimalImaginary<
+	const I extends T.IntegerDecimalImaginary.Loose,
+	const O extends T.IntegerDecimalImaginary.Options | undefined = T.IntegerDecimalImaginary.Options | undefined
+>(
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.IntegerDecimalImaginary.Loose>,
+	options?: O
+): WithSpelling<
+	ReturnType<typeof F.buildIntegerDecimalImaginary>,
+	'marker',
+	CoercedSpelling<I, O | undefined, 'marker', 'j' | 'J', 'j', 'close'>
+>;
+
+export function coerceToIntegerDecimalImaginary<
+	const I extends T.IntegerDecimalImaginary.Loose,
+	const O extends T.IntegerDecimalImaginary.Options | undefined = T.IntegerDecimalImaginary.Options | undefined
+>(
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		>,
+	options?: O
+): WithSpelling<
+	ReturnType<typeof F.buildIntegerDecimalImaginary>,
+	'marker',
+	CoercedSpelling<I, O, 'marker', 'j' | 'J', 'j', 'close'>
+> {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerDecimalImaginary, _K56)) {
+		const _own0 = (input as Record<string, unknown>)['marker'];
+		const _held0 = (options as Record<string, unknown> | undefined)?.['marker'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError('integer_decimal_imaginary: marker given twice, in the options and in the config');
+		if (_own0 !== undefined) {
+			const _merged: Record<string, unknown> = {};
+			_merged['marker'] = _own0;
+			options = _merged as typeof options;
+		}
+	}
+	if (isNodeValue(input))
+		return input as unknown as WithSpelling<
+			ReturnType<typeof F.buildIntegerDecimalImaginary>,
+			'marker',
+			CoercedSpelling<I, O, 'marker', 'j' | 'J', 'j', 'close'>
+		>;
+	const _spelled = typeof input === 'string' ? spelledForm(input, [''] as const, ['j', 'J'] as const) : undefined;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerDecimalImaginary, _K56))
+		currentHandle()?.admit?.(TSKindId.IntegerDecimalImaginary, [input], undefined, true);
+	const _value = configFieldOr(
+		input,
+		'content',
+		() => (_spelled === undefined ? input : _spelled.interior),
+		TSKindId.IntegerDecimalImaginary,
+		_K56
+	);
+	return F.buildIntegerDecimalImaginary(
+		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0),
+		_spelled === undefined ? options : { ...options, marker: options?.marker ?? _spelled.close }
+	) as WithSpelling<
+		ReturnType<typeof F.buildIntegerDecimalImaginary>,
+		'marker',
+		CoercedSpelling<I, O, 'marker', 'j' | 'J', 'j', 'close'>
+	>;
 }
 
 export function coerceToIntegerDecimalPlain<const I extends T.IntegerDecimalPlain.Loose>(
@@ -9820,7 +9929,6 @@ export function coerceToExpressionStatementTuple(
 				),
 			[
 				'identifier',
-				'integer_decimal_imaginary',
 				'integer_decimal_plain',
 				'true',
 				'false',
@@ -9843,6 +9951,7 @@ export function coerceToExpressionStatementTuple(
 				'integer_legacy_octal_long',
 				'integer_legacy_octal_plain',
 				'integer_decimal_long',
+				'integer_decimal_imaginary',
 				'float_point',
 				'float_leading_point',
 				'float_scientific',
@@ -11449,6 +11558,7 @@ const _fromOptionedRows: {
 	integer_binary_plain: (rest, options) => coerceToIntegerBinaryPlain(rest as never, options as never),
 	integer_legacy_octal_long: (rest, options) => coerceToIntegerLegacyOctalLong(rest as never, options as never),
 	integer_decimal_long: (rest, options) => coerceToIntegerDecimalLong(rest as never, options as never),
+	integer_decimal_imaginary: (rest, options) => coerceToIntegerDecimalImaginary(rest as never, options as never),
 	float_point: (rest, options) => coerceToFloatPoint(rest as never, options as never),
 	float_leading_point: (rest, options) => coerceToFloatLeadingPoint(rest as never, options as never),
 	float_scientific: (rest, options) => coerceToFloatScientific(rest as never, options as never),
@@ -11633,6 +11743,7 @@ export const _slotKeys: {
 	integer_legacy_octal_long: ['content', 'marker'],
 	integer_legacy_octal_plain: ['content'],
 	integer_decimal_long: ['content', 'marker'],
+	integer_decimal_imaginary: ['content', 'marker'],
 	float_point: ['integer', 'fraction', 'marker', 'exponentSign', 'exponent', 'imaginary'],
 	float_leading_point: ['integer', 'fraction', 'marker', 'exponentSign', 'exponent', 'imaginary'],
 	float_scientific: ['integer', 'marker', 'exponentSign', 'exponent', 'imaginary'],

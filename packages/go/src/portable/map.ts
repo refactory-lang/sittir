@@ -5110,6 +5110,34 @@ export interface GoMap extends V.GrammarMap {
 				| 'v'
 				| string;
 			readonly $forms: V.Form<'content'>;
+			readonly $arms: {
+				readonly rune_literal_escaped_big_u: V.Form<
+					never,
+					never,
+					{ readonly content: V.Read<GoMap, 'literal.string.escape'> }
+				>;
+				readonly rune_literal_escaped_char: V.Form<
+					never,
+					never,
+					{ readonly content: '"' | "'" | '\\' | 'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' }
+				>;
+				readonly rune_literal_escaped_hex_byte: V.Form<
+					never,
+					never,
+					{ readonly content: V.Read<GoMap, 'literal.string.escape'> }
+				>;
+				readonly rune_literal_escaped_little_u: V.Form<
+					never,
+					never,
+					{ readonly content: V.Read<GoMap, 'literal.string.escape'> }
+				>;
+				readonly rune_literal_escaped_octal_byte: V.Form<
+					never,
+					never,
+					{ readonly content: V.Read<GoMap, 'literal.string.escape'> }
+				>;
+				readonly rune_literal_plain: V.Form<never, never, { readonly content: string }>;
+			};
 		};
 		readonly 'literal.number.float': {
 			readonly $forms: V.Form<'$value'>;
@@ -5132,6 +5160,13 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'literal.string.escape': {
 			readonly elements: never;
 			readonly $forms: V.Form<'$value'>;
+			readonly $arms: {
+				readonly escape_sequence_arm1: V.Form<'$value', 'elements'>;
+				readonly escape_sequence_arm2: V.Form<'$value', 'elements'>;
+				readonly escape_sequence_arm3: V.Form<'$value', 'elements'>;
+				readonly escape_sequence_arm4: V.Form<'$value', 'elements'>;
+				readonly escape_sequence_arm5: V.Form<'$value', 'elements'>;
+			};
 		};
 		readonly 'literal.string.multiline': {
 			readonly elements: never;

@@ -6228,6 +6228,25 @@ export interface IntegerDecimalLong {
 	readonly marker: () => 'L' | 'l';
 }
 
+export interface IntegerDecimalImaginary {
+	readonly $type: TSKindId.IntegerDecimalImaginary;
+	readonly _content: string;
+	readonly _marker: 'j' | 'J';
+	readonly __slotNames__?: {
+		readonly _content: 'content';
+		readonly _marker: 'marker';
+	};
+	readonly __looseHints__?: {
+		readonly marker?: 'j' | 'J';
+	};
+	readonly __slotHints__?: {
+		readonly content: SlotHint<string | number | bigint>;
+		readonly marker: SlotHint<'j' | 'J'>;
+	};
+	readonly content: () => string;
+	readonly marker: () => 'j' | 'J';
+}
+
 export interface FloatPoint {
 	readonly $type: TSKindId.FloatPoint;
 	readonly _integer: string;
@@ -8417,8 +8436,6 @@ export type PositionalSeparator = TSKindId.PositionalSeparator;
 export type KeywordSeparator = TSKindId.KeywordSeparator;
 
 export type WildcardPattern = TSKindId.WildcardPattern;
-
-export type IntegerDecimalImaginary = Terminal<TSKindId.IntegerDecimalImaginary, string>;
 
 export type IntegerDecimalPlain = Terminal<TSKindId.IntegerDecimalPlain, string>;
 
@@ -14484,6 +14501,21 @@ export interface IntegerDecimalLongNs extends NodeNs<
 	readonly LooseArgs: IntegerDecimalLong.LooseArgs;
 }
 
+export interface IntegerDecimalImaginaryNs extends NodeNs<
+	IntegerDecimalImaginary,
+	LeafScalarMap,
+	LeafStringMap,
+	NamespaceMap,
+	IntegerDecimalImaginary.Bound,
+	'content',
+	TSKindId.IntegerDecimalImaginary,
+	IntegerDecimalImaginary.Parsed,
+	never
+> {
+	readonly BuildArgs: IntegerDecimalImaginary.BuildArgs;
+	readonly LooseArgs: IntegerDecimalImaginary.LooseArgs;
+}
+
 export interface FloatPointNs extends NodeNs<
 	FloatPoint,
 	LeafScalarMap,
@@ -15277,13 +15309,6 @@ export interface TypeConversionNs extends LeafNs<
 
 export interface IdentifierNs extends LeafNs<Identifier, string, Identifier.Bound, TSKindId.Identifier> {}
 
-export interface IntegerDecimalImaginaryNs extends LeafNs<
-	IntegerDecimalImaginary,
-	string,
-	IntegerDecimalImaginary.Bound,
-	TSKindId.IntegerDecimalImaginary
-> {}
-
 export interface IntegerDecimalPlainNs extends LeafNs<
 	IntegerDecimalPlain,
 	string | number | bigint,
@@ -15447,6 +15472,7 @@ export interface NamespaceMap {
 	[TSKindId.IntegerLegacyOctalLong]: IntegerLegacyOctalLongNs;
 	[TSKindId.IntegerLegacyOctalPlain]: IntegerLegacyOctalPlainNs;
 	[TSKindId.IntegerDecimalLong]: IntegerDecimalLongNs;
+	[TSKindId.IntegerDecimalImaginary]: IntegerDecimalImaginaryNs;
 	[TSKindId.FloatPoint]: FloatPointNs;
 	[TSKindId.FloatLeadingPoint]: FloatLeadingPointNs;
 	[TSKindId.FloatScientific]: FloatScientificNs;
@@ -15518,7 +15544,6 @@ export interface NamespaceMap {
 	[TSKindId.FormatSpecifierText]: FormatSpecifierTextNs;
 	[TSKindId.TypeConversion]: TypeConversionNs;
 	[TSKindId.Identifier]: IdentifierNs;
-	[TSKindId.IntegerDecimalImaginary]: IntegerDecimalImaginaryNs;
 	[TSKindId.IntegerDecimalPlain]: IntegerDecimalPlainNs;
 	[TSKindId.LineContinuationNewline]: LineContinuationNewlineNs;
 	[TSKindId.StringFragment]: StringFragmentNs;
@@ -15660,6 +15685,7 @@ export interface BoundByKindId {
 	[TSKindId.IntegerLegacyOctalLong]: IntegerLegacyOctalLong.Bound;
 	[TSKindId.IntegerLegacyOctalPlain]: IntegerLegacyOctalPlain.Bound;
 	[TSKindId.IntegerDecimalLong]: IntegerDecimalLong.Bound;
+	[TSKindId.IntegerDecimalImaginary]: IntegerDecimalImaginary.Bound;
 	[TSKindId.FloatPoint]: FloatPoint.Bound;
 	[TSKindId.FloatLeadingPoint]: FloatLeadingPoint.Bound;
 	[TSKindId.FloatScientific]: FloatScientific.Bound;
@@ -15711,7 +15737,6 @@ export interface BoundByKindId {
 	[TSKindId.FormatSpecifierText]: FormatSpecifierText.Bound;
 	[TSKindId.TypeConversion]: TypeConversion.Bound;
 	[TSKindId.Identifier]: Identifier.Bound;
-	[TSKindId.IntegerDecimalImaginary]: IntegerDecimalImaginary.Bound;
 	[TSKindId.IntegerDecimalPlain]: IntegerDecimalPlain.Bound;
 	[TSKindId.LineContinuationNewline]: LineContinuationNewline.Bound;
 	[TSKindId.StringFragment]: StringFragment.Bound;
@@ -15853,6 +15878,7 @@ export interface ParsedByKindId {
 	[TSKindId.IntegerLegacyOctalLong]: IntegerLegacyOctalLong.Parsed;
 	[TSKindId.IntegerLegacyOctalPlain]: IntegerLegacyOctalPlain.Parsed;
 	[TSKindId.IntegerDecimalLong]: IntegerDecimalLong.Parsed;
+	[TSKindId.IntegerDecimalImaginary]: IntegerDecimalImaginary.Parsed;
 	[TSKindId.FloatPoint]: FloatPoint.Parsed;
 	[TSKindId.FloatLeadingPoint]: FloatLeadingPoint.Parsed;
 	[TSKindId.FloatScientific]: FloatScientific.Parsed;
@@ -15904,7 +15930,6 @@ export interface ParsedByKindId {
 	[TSKindId.FormatSpecifierText]: FormatSpecifierText.Parsed;
 	[TSKindId.TypeConversion]: TypeConversion.Parsed;
 	[TSKindId.Identifier]: Identifier.Parsed;
-	[TSKindId.IntegerDecimalImaginary]: IntegerDecimalImaginary.Parsed;
 	[TSKindId.IntegerDecimalPlain]: IntegerDecimalPlain.Parsed;
 	[TSKindId.LineContinuationNewline]: LineContinuationNewline.Parsed;
 	[TSKindId.StringFragment]: StringFragment.Parsed;
@@ -16157,6 +16182,7 @@ export interface TypeKeyOf {
 	[TSKindId.IntegerLegacyOctalLong]: 'integerLegacyOctalLong';
 	[TSKindId.IntegerLegacyOctalPlain]: 'integerLegacyOctalPlain';
 	[TSKindId.IntegerDecimalLong]: 'integerDecimalLong';
+	[TSKindId.IntegerDecimalImaginary]: 'integerDecimalImaginary';
 	[TSKindId.FloatPoint]: 'floatPoint';
 	[TSKindId.FloatLeadingPoint]: 'floatLeadingPoint';
 	[TSKindId.FloatScientific]: 'floatScientific';
@@ -16228,7 +16254,6 @@ export interface TypeKeyOf {
 	[TSKindId.FormatSpecifierText]: 'formatSpecifierText';
 	[TSKindId.TypeConversion]: 'typeConversion';
 	[TSKindId.Identifier]: 'identifier';
-	[TSKindId.IntegerDecimalImaginary]: 'integerDecimalImaginary';
 	[TSKindId.IntegerDecimalPlain]: 'integerDecimalPlain';
 	[TSKindId.LineContinuationNewline]: 'lineContinuationNewline';
 	[TSKindId.StringFragment]: 'stringFragment';
@@ -21810,6 +21835,54 @@ export namespace IntegerDecimalLong {
 	export type Kind = TSKindId.IntegerDecimalLong;
 }
 
+export namespace IntegerDecimalImaginary {
+	export type Config = WidenSlots<
+		OmitEach<ConfigFor<TSKindId.IntegerDecimalImaginary>, 'marker'>,
+		{
+			content: number | bigint;
+		}
+	>;
+	export type Options = {
+		readonly marker?: 'j' | 'J';
+	};
+	export interface Bound extends BoundOf<T.IntegerDecimalImaginary, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.IntegerDecimalImaginary['$type'];
+		readonly $with: BoundWithNode<this, BoundByKindId>;
+	}
+	export interface Parsed
+		extends ParsedOf<T.IntegerDecimalImaginary, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.IntegerDecimalImaginary['$type'];
+		readonly $with: WithNode<this, BoundByKindId>;
+		readonly $query: () => QueryFacet<
+			this,
+			ParsedByKindId,
+			PortableQueryIds<PortableReads>,
+			KindMembers,
+			FixedTextKindId
+		>;
+		readonly $snapshot: () => Snapshot<T.IntegerDecimalImaginary['$type']>;
+	}
+	export type Loose =
+		| LooseFor<TSKindId.IntegerDecimalImaginary>
+		| WidenSlots<
+				LooseConfigFor<TSKindId.IntegerDecimalImaginary>,
+				{
+					content: number | bigint;
+				}
+		  >
+		| number
+		| bigint;
+	export type LooseConfig = WidenSlots<
+		LooseConfigFor<TSKindId.IntegerDecimalImaginary>,
+		{
+			content: number | bigint;
+		}
+	>;
+	export type BuildArgs = [value: Admit<string | number | bigint>, options?: T.IntegerDecimalImaginary.Options];
+	export type LooseArgs = [value: T.IntegerDecimalImaginary.Loose, options?: T.IntegerDecimalImaginary.Options];
+	export type Kind = TSKindId.IntegerDecimalImaginary;
+}
+
 export namespace FloatPoint {
 	export type Config = WidenSlots<
 		OmitEach<ConfigFor<TSKindId.FloatPoint>, 'marker'>,
@@ -23850,23 +23923,6 @@ export namespace Identifier {
 	export type BuildArgs = IdentifierNs['BuildArgs'];
 	export type LooseArgs = IdentifierNs['LooseArgs'];
 	export type Kind = TSKindId.Identifier;
-}
-
-export namespace IntegerDecimalImaginary {
-	export type Config = IntegerDecimalImaginaryNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
-		readonly $type: TSKindId.IntegerDecimalImaginary;
-		$text(): string;
-	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: TSKindId.IntegerDecimalImaginary;
-		$text(): string;
-	}
-	export type Loose = IntegerDecimalImaginaryNs['Loose'];
-	export type LooseConfig = IntegerDecimalImaginaryNs['LooseConfig'];
-	export type BuildArgs = IntegerDecimalImaginaryNs['BuildArgs'];
-	export type LooseArgs = IntegerDecimalImaginaryNs['LooseArgs'];
-	export type Kind = TSKindId.IntegerDecimalImaginary;
 }
 
 export namespace IntegerDecimalPlain {
