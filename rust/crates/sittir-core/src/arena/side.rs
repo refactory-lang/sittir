@@ -1007,7 +1007,7 @@ fn read_kind(word: u32) -> Result<KindId, ArenaError> {
 }
 
 fn read_delimiter(word: u32) -> Result<Delimiter, ArenaError> {
-    let every = Delimiter::LEADING.with(Delimiter::TRAILING);
+    let every = Delimiter::LEADING.with(Delimiter::TRAILING).with(Delimiter::TRAILING_IF_BROKEN);
     u8::try_from(word).ok().map(Delimiter).filter(|&set| set.without(every) == Delimiter::NONE).ok_or(malformed("side record delimiter", word))
 }
 
@@ -2447,6 +2447,7 @@ mod tests {
             SideRecord { changed: ChangedEdges { leading: false, trailing: true }, ..SideRecord::default() },
             SideRecord { delimiter: whole.delimiter, ..SideRecord::default() },
             SideRecord { delimiter: Some(Delimiter::NONE), ..SideRecord::default() },
+            SideRecord { delimiter: Some(Delimiter::TRAILING_IF_BROKEN), ..SideRecord::default() },
             SideRecord { separator_kind: whole.separator_kind, ..SideRecord::default() },
             SideRecord { flanks: whole.flanks, ..SideRecord::default() },
             SideRecord { slots: whole.slots, ..SideRecord::default() },
@@ -2607,7 +2608,7 @@ mod tests {
             vec![mask::EDGES, 5, 0],
             vec![mask::EDGES, EDGE_SET | 9 << 16, 0],
             vec![mask::SIDES, 1, 2, 3, 9, 4],
-            vec![mask::DELIMITER, 4],
+            vec![mask::DELIMITER, 8],
             vec![mask::DELIMITER],
             vec![mask::SEPARATOR_KIND, 70_000],
             vec![mask::SLOTS, u32::MAX],
