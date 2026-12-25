@@ -251,6 +251,7 @@ fns.forEach(fn => root.$update(d => { d.statements.push(testFor(fn)); }));
 | --- | --- |
 | the node's own text (`$text`) | what `$text()` returns |
 | a leaf or a word in a slot | its spelling |
+| a word the source doesn't spell out | its kind's own text (the user, 2026-12-25), so parsed and built code answer alike. The automatic semicolon after `foo()` in `foo()⏎bar();` is `\n`, the end of a go file is the NUL character |
 | a node with parts in a slot | the code of that node as it was read, with everything between its parts. In python, `n.callee.match(/^self\./)` finds the calls of `self`'s methods |
 | a value nobody read, as in a guard on a built node | what the model knows exactly. If that isn't enough, the test is refused. Nothing is rendered to guess |
 
@@ -262,7 +263,7 @@ Where the two still differ, each stated in `query-open-differences.test.ts`:
 
 - a test for a trailing comma on a node that wraps its list, as in rust's `g(1u8, 2,)`: JavaScript finds it, Rust doesn't;
 - `count().eq(0)` on a slot the form doesn't have: it holds in JavaScript and has to fail;
-- a line break of no width, as in `foo()⏎bar();`: object storage reads an empty text, everything else `\n`;
+- a word the source doesn't spell out, as in `foo()⏎bar();`: Rust reads an empty text for it in object storage, and everything else its kind's own text, `\n`, which is right;
 - a view of a repeated keyword, which gives the count where a condition reads the keywords ([section 3](#3-the-views)).
 
 **Why two:** testing in JavaScript alone would send every candidate's text across, or read every candidate. On the measured files that costs up to 1.4 times and up to 16 times as much. The [measurements](../probes/2026-10-08-one-query-evaluator/README.md) have the numbers. Rust alone would cost a guard a call of 1.3 to 19 µs, against about 1 µs in JavaScript.
