@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import type { PortableReadTable } from '@sittir/model/portable-read-table';
+import type { PortableCondition, PortableReadTable } from '@sittir/model/portable-read-table';
 import type { QuerySlots } from '@sittir/types';
 import { bootstrapDir, isBootstrapped } from '../../../bootstrap/bootstrap.ts';
 import { idPathOf } from '../../overlays/portable/id-paths.ts';
@@ -122,6 +122,43 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the path functions', () => {
 
 	it('reads a bare kind id by its own text', () => {
 		expect([TRUE, FALSE, PLUS].map((kind) => idPathOf(TABLE, kind))).toEqual(['literal.keyword.true', 'literal.keyword', undefined]);
+	});
+});
+
+describe.skipIf(!isBootstrapped(bootstrapDir()))('the path functions over a slot that must hold nothing', () => {
+	const [HOLDER, FLAGGED, PLAIN, OWNER] = [30, 31, 32, 33];
+	const SLOTS: QuerySlots = {
+		[HOLDER]: [['items', 0, undefined, '_items']],
+		[FLAGGED]: [['flag', 0, 'flag', '_flag']],
+		[PLAIN]: [['name', 0, undefined, '_name']],
+		[OWNER]: [['value', 0, undefined, '_value']]
+	};
+	const absent = { op: 'absent', slots: { [FLAGGED]: 0 } } as const;
+	const ITEMS = { slots: { [HOLDER]: 0 } };
+	const entry = (path: string, via: readonly (typeof ITEMS)[], plan: PortableCondition['plan']) => ({ path, within: [], test: [{ up: 0, via, plan }] });
+	const entries = {
+		[FLAGGED]: [entry('expression.bare', [], absent)],
+		[OWNER]: [entry('expression.bare', [], { op: 'absent', slots: { [OWNER]: 0 } })],
+		[PLAIN]: [entry('expression.bare', [], absent), entry('expression.other', [], { op: 'not', of: absent })],
+		[HOLDER]: [entry('expression.child', [], { op: 'child', ...ITEMS, anchor: 'first', of: absent }), entry('expression.reached', [ITEMS], absent)]
+	};
+	const flagged = (flag: boolean) => holding(FLAGGED, { flag });
+	const plain = holding(PLAIN, { name: leaf(IDENTIFIER, 'x') });
+	let read: PathReader;
+	beforeAll(async () => void (read = await pathReader({ entries, fixedText: {} }, SLOTS)));
+
+	it('holds on a node that has the slot, and not on one of another kind, where its negation holds', () => {
+		expect([read(flagged(false)), read(flagged(true)), read(plain)]).toEqual(['expression.bare', undefined, 'expression.other']);
+	});
+
+	it('does not hold on a slot whose value has no text to read', () => {
+		expect([read(holding(OWNER, { value: { $type: IDENTIFIER } })), read(holding(OWNER, { value: undefined }))]).toEqual([undefined, 'expression.bare']);
+	});
+
+	it('holds through a step on a node of the kind that has the slot alone', () => {
+		const items = (...held: readonly unknown[]) => read(holding(HOLDER, { items: held }));
+		expect([items(flagged(false)), items(flagged(true)), items(plain), items()]).toEqual(['expression.child', undefined, undefined, undefined]);
+		expect([items(plain, flagged(false)), items(flagged(true), plain)]).toEqual(['expression.reached', undefined]);
 	});
 });
 

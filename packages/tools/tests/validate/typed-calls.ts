@@ -1,9 +1,8 @@
-import { spawnSync } from 'node:child_process';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { join } from 'node:path';
 import { REPO_ROOT } from '@sittir/codegen/grammars';
+import { parseTypeCheckDiagnostics, tsrsOutput } from '../../../codegen/src/typecheck.ts';
 
 export const GRAMMARS = ['python', 'rust', 'typescript', 'go', 'java', 'csharp', 'scm'] as const;
 
@@ -87,10 +86,10 @@ export function refusals(grammar: string, calls: readonly Call[]): ReadonlySet<C
 		writeFileSync(join(dir, 'tsconfig.json'), JSON.stringify({ compilerOptions, files: ['calls.ts'] }));
 		writeFileSync(join(dir, 'package.json'), '{"type":"module"}');
 		writeFileSync(join(dir, 'calls.ts'), `${[...HEAD, ...calls.map(({ text }) => text)].join('\n')}\n`);
-		const tsrs = join(dirname(createRequire(import.meta.url).resolve('tsrs/package.json')), 'bin/tsrs');
-		const { stdout } = spawnSync(process.execPath, [tsrs, '-p', dir, '--pretty', 'false'], { encoding: 'utf8', cwd: REPO_ROOT, maxBuffer: 1 << 28 });
-		const lines = [...stdout.matchAll(/calls\.ts\((\d+),\d+\): error/g)].map(([, line]) => Number(line) - HEAD.length - 1);
-		if (lines.some((line) => line < 0)) throw new Error(`the prelude does not compile: ${stdout.slice(0, 500)}`);
+		const errors = parseTypeCheckDiagnostics(tsrsOutput(['-p', dir], REPO_ROOT)).filter(({ file }) => file?.endsWith('/calls.ts') === true);
+		const lines = errors.map(({ line }) => line! - HEAD.length - 1);
+		const inPrelude = lines.findIndex((line) => line < 0);
+		if (inPrelude >= 0) throw new Error(`the prelude does not compile: ${errors[inPrelude]!.head}`);
 		return new Set(lines.map((line) => calls[line]!));
 	} finally {
 		rmSync(dir, { recursive: true, force: true });

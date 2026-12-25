@@ -130,14 +130,12 @@ type CountedChild = Extract<ChildTest, { readonly exactly: number }>;
 
 type AbsentChild = Extract<ChildTest, { readonly absent: true }>;
 
-const absent = (subject: SlotSubject): QueryPlan => ({ op: 'not', of: { op: 'present', ...subject } });
-
 function absenceConditionOf(entry: ReadEntry, child: AbsentChild, model: SlotModel, subjectOf: SlotSubjectOf): PortableCondition | string {
 	const reached = stepsOf(entry, child.subject, model, subjectOf);
 	if (typeof reached === 'string') return reached;
 	const via = [...reached.steps];
 	const last = via.pop();
-	return last === undefined ? 'a negated field reaches no slot' : { up: child.subject.up, via, plan: absent({ slots: last.slots }) };
+	return last === undefined ? 'a negated field reaches no slot' : { up: child.subject.up, via, plan: { op: 'absent', slots: last.slots } };
 }
 
 function countConditionOf(entry: ReadEntry, child: CountedChild, model: SlotModel, subjectOf: SlotSubjectOf): PortableCondition | string {
@@ -177,7 +175,7 @@ function slotConditionOf(entry: ReadEntry, model: SlotModel, subjectOf: SlotSubj
 
 function absenceTestOf(owner: string, slot: string, subjectOf: SlotSubjectOf): QueryPlan | string {
 	const subject = subjectOf(owner, slot);
-	return subject === undefined ? `no number for ${owner}'s slot ${slot}` : absent(subject);
+	return subject === undefined ? `no number for ${owner}'s slot ${slot}` : { op: 'absent', ...subject };
 }
 
 function separatedTestOf(entry: ReadEntry, model: SlotModel, subjectOf: SlotSubjectOf): PortableCondition | string {
@@ -246,8 +244,6 @@ export type PortableFactRecord = Omit<PortableFact, 'container'> & { readonly co
 
 const sameJson = (values: readonly unknown[]): boolean => values.every((value) => JSON.stringify(value) === JSON.stringify(values[0]));
 
-const testsAbsence = (plan: QueryPlan<QuerySubject>): boolean => plan.op === 'not' && plan.of.op === 'present';
-
 function enteredSlot(condition: PortableCondition): SlotSubject | undefined {
 	const step = condition.via[1];
 	if (step !== undefined) return { slots: step.slots };
@@ -276,7 +272,7 @@ export function portableFactOf(
 	const slot = held === undefined ? undefined : slotAt(container, held[0]!.slot.name);
 	if (slot === undefined) return refuse(`no slot of ${container} holds the items it tests`);
 	const plans = placed.map((condition) => loweredPlan(condition.via.slice(1), condition.plan));
-	const entered = placed.filter((condition) => condition.via.length > 1 || !testsAbsence(condition.plan)).map(enteredSlot);
+	const entered = placed.filter((condition) => condition.via.length > 1 || condition.plan.op !== 'absent').map(enteredSlot);
 	const { compared } = testedFactsOf(entry);
 	if (compared.length > 1) return refuse('it compares more than one pair of captures');
 	const same = compared.map((predicate) => {

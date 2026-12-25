@@ -117,7 +117,9 @@ type HintsOf<Self> = Self extends { readonly __slotHints__?: infer H } ? NonNull
 export type ModifiersHintOf<Self> = Self extends { readonly __modifiers__?: infer F } ? NonNullable<F> : never;
 /** The vocabulary modifiers a slot test can read on each of a node type's slots (its `__slotModifiers__`), by slot accessor. */
 export type SlotModifiersHintOf<Self> = Self extends { readonly __slotModifiers__?: infer F } ? NonNullable<F> : never;
-export type SlotHintsOf<Self> = Remap<HintsOf<Self>, '$listView' | '$listSlots' | '$placed' | '$flat' | '$branch' | '$clears'>;
+export type SlotHintsOf<Self> = Remap<HintsOf<Self>, '$listView' | '$listSlots' | '$placed' | '$flat' | '$branch' | '$clears' | '$counted'>;
+/** Each slot of a node type that counts a repeated keyword, by its accessor, with the keyword's kind id. */
+export type CountedHintOf<Self> = HintsOf<Self> extends { readonly $counted: infer C } ? C : {};
 type ClearsOf<Self> = HintsOf<Self> extends { readonly $clears: infer C } ? C : {};
 type ClearedBy<Self, K> = K extends keyof ClearsOf<Self> ? ClearsOf<Self>[K] & PropertyKey : never;
 type FlatOf<Self> = HintsOf<Self> extends { readonly $flat: infer F } ? F : never;

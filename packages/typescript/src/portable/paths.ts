@@ -468,7 +468,7 @@ export const pathOf235 = (node: any): any => {
 
 export const pathOf255 = (node: any): any => {
 	const node_arguments = node.arguments();
-	const held1 = !presentItems(node_arguments).some((item0: any) => valueText(item0, fixedText) !== undefined);
+	const held1 = presentItems(node_arguments).length === 0;
 	if (!held1) return 'expression.call.construct';
 	return 'expression.call.construct.bare';
 };
@@ -593,39 +593,23 @@ export const pathOf357 = (node: any): any => {
 
 export const pathOf396 = (node: any): any => {
 	const node_members = storedSlotRead(node, 'members', '_members');
-	const held0 = !presentItems(node_members).some((item0: any) => valueText(item0, fixedText) !== undefined);
+	const held0 = presentItems(node_members).length === 0;
 	const node_readonlyToken = node.readonlyToken();
 	const node_readonlyToken_items = presentItems(node_readonlyToken);
 	const node_questionToken = node.questionToken();
 	const node_questionToken_items = presentItems(node_questionToken);
 	const held1 =
-		holds8(node_readonlyToken_items) &&
-		holds9(node_questionToken_items) &&
-		!presentItems(node_members).some((item0: any) => valueText(item0, fixedText) !== undefined);
+		holds8(node_readonlyToken_items) && holds9(node_questionToken_items) && presentItems(node_members).length === 0;
 	const held2 =
-		holds10(node_readonlyToken_items) &&
-		holds9(node_questionToken_items) &&
-		!presentItems(node_members).some((item0: any) => valueText(item0, fixedText) !== undefined);
+		holds10(node_readonlyToken_items) && holds9(node_questionToken_items) && presentItems(node_members).length === 0;
 	const held3 =
-		holds8(node_readonlyToken_items) &&
-		holds11(node_questionToken_items) &&
-		!presentItems(node_members).some((item0: any) => valueText(item0, fixedText) !== undefined);
+		holds8(node_readonlyToken_items) && holds11(node_questionToken_items) && presentItems(node_members).length === 0;
 	const held4 =
-		holds10(node_readonlyToken_items) &&
-		holds11(node_questionToken_items) &&
-		!presentItems(node_members).some((item0: any) => valueText(item0, fixedText) !== undefined);
-	const held5 =
-		holds9(node_questionToken_items) &&
-		!presentItems(node_members).some((item0: any) => valueText(item0, fixedText) !== undefined);
-	const held6 =
-		holds8(node_readonlyToken_items) &&
-		!presentItems(node_members).some((item0: any) => valueText(item0, fixedText) !== undefined);
-	const held7 =
-		holds11(node_questionToken_items) &&
-		!presentItems(node_members).some((item0: any) => valueText(item0, fixedText) !== undefined);
-	const held8 =
-		holds10(node_readonlyToken_items) &&
-		!presentItems(node_members).some((item0: any) => valueText(item0, fixedText) !== undefined);
+		holds10(node_readonlyToken_items) && holds11(node_questionToken_items) && presentItems(node_members).length === 0;
+	const held5 = holds9(node_questionToken_items) && presentItems(node_members).length === 0;
+	const held6 = holds8(node_readonlyToken_items) && presentItems(node_members).length === 0;
+	const held7 = holds11(node_questionToken_items) && presentItems(node_members).length === 0;
+	const held8 = holds10(node_readonlyToken_items) && presentItems(node_members).length === 0;
 	if (held0 && !held1 && !held2 && !held3 && !held4 && !held5 && !held6 && !held7 && !held8) return 'type.mapped';
 	if (held1) return 'type.mapped.mutable.required';
 	if (held2) return 'type.mapped.readonly.required';

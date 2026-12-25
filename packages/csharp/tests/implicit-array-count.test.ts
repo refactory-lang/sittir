@@ -44,6 +44,15 @@ describe.each(Object.entries(engines))("C#'s implicit array holds its commas as 
 		expect(arrayIn(engine, text).commas!()).toBe(commas);
 	});
 
+	it.each([
+		['var a = new[] {1};', 0],
+		['var a = new[,] {1};', 1],
+		['var a = new[,,] {1};', 2]
+	])('views %s as %i commas, each by its kind id', (source, commas) => {
+		const [array] = engine.parse(source).$query().$descendants.ofType(engine.kinds.ImplicitArrayCreationExpression);
+		expect([...array!.$query().commas]).toEqual(Array(commas).fill(engine.kinds.Comma));
+	});
+
 	it('writes the keyword as many times as an edited count says', () => {
 		const node = arrayIn(engine, 'var a = new[,] {1};') as unknown as { readonly $with: Accessors };
 		expect(tokens(rendered(engine, node.$with.commas!(3)))).toBe('new[,,,]{1}');

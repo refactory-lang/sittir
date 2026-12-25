@@ -13680,6 +13680,9 @@ export interface ImplicitArrayCreationExpression {
 				_N5
 			>;
 		};
+		readonly $counted: {
+			readonly commas: TSKindId.Comma;
+		};
 		readonly $listSlots: {
 			readonly initializerExpression: ListSlotHint<T.InitializerExpression.BuildArgs | [readonly []]>;
 		};
@@ -17573,6 +17576,9 @@ export interface TypeArgumentListUnbound {
 	};
 	readonly __slotHints__?: {
 		readonly commas: SlotHint<NonNullable<T.TypeArgumentListUnbound.Config>['commas'], true>;
+		readonly $counted: {
+			readonly commas: TSKindId.Comma;
+		};
 	};
 	readonly commas: () => number;
 }
