@@ -5,10 +5,12 @@ import { compileGrammar, assertCompilation, type Compilation, type CompileGramma
 import { readsGrammarBindings } from './dsl/evaluate-package.ts';
 import { assertPackageBindingsFresh } from './bindings/module.ts';
 
-import { emitKindIdRust } from './emitters/kind-id-rust.ts';
-import { emitFieldIdRust } from './emitters/field-id-rust.ts';
+import { nativeCrateInput } from './emitters/native-crate.ts';
+import { renderModuleSrcDir } from './emitters/render-module-paths.ts';
+import { kindIdsEmitInput } from './emitters/kind-id-rust.ts';
+import { fieldIdsEmitInput } from './emitters/field-id-rust.ts';
 import { configEmitInput } from './emitters/config.ts';
-import { grammarPackage, isStableGrammar, REPO_ROOT, type GrammarPackage } from './grammars.ts';
+import { grammarPackage, isStableGrammar, nativeCrateDir, parserNameOf, REPO_ROOT, type GrammarPackage } from './grammars.ts';
 import { emitEnrichedShapeSource } from './grammar-shapes/emit-grammar-shape.ts';
 import { descriptorEmitInput, indexEmitInput } from './emitters/index-file.ts';
 import { buildNodeModel, printNodeModel } from './emitters/node-model.ts';
@@ -80,6 +82,9 @@ export interface GeneratedFiles {
 	is: string;
 	kindIds: string;
 	fieldIds: string;
+	renderMod: string;
+	buildRs: string;
+	libRs: string;
 	nodeMap: NodeMap;
 	generatedIdTables: GeneratedIdTables;
 	renderModule?: RenderModuleBundle;
@@ -288,6 +293,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			(Object.entries(emitted.overlayModules) as [OverlayModulePath, TypesEmitInput][]).map(async ([path, input]) => [path, await moduleText(`src/${path}`, path, input)] as const)
 		);
 
+		const nativeCrate = nativeCrateInput(cfg.grammar, parserNameOf(grammarPackage(cfg.grammar)));
 		const result: GeneratedFiles = {
 			renderEngine,
 			api,
@@ -319,8 +325,11 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			portableTyped: portable?.typed,
 			emitDiagnostics: [...accessorClassDiagnostics(nodeMap, cfg.grammar, leadEffectsOf(raw.bindingEffects)), ...vocabularyRecords, ...portableDiagnostics, ...stalePortableExpectations, ...emitDiagnostics],
 			is,
-			kindIds: emitKindIdRust({ grammar: cfg.grammar, nodeMap, tight: joins.tight, generatedIdTables }),
-			fieldIds: emitFieldIdRust(cfg.grammar, generatedIdTables),
+			kindIds: await moduleText('src/render/kind_ids.rs', join(renderModuleSrcDir(cfg.grammar), 'kind_ids.rs'), kindIdsEmitInput({ grammar: cfg.grammar, nodeMap, tight: joins.tight, generatedIdTables })),
+			fieldIds: await moduleText('src/render/field_ids.rs', join(renderModuleSrcDir(cfg.grammar), 'field_ids.rs'), fieldIdsEmitInput(cfg.grammar, generatedIdTables)),
+			buildRs: await moduleText('build.rs', join(nativeCrateDir(cfg.grammar), 'build.rs'), nativeCrate),
+			libRs: await moduleText('src/lib.rs', join(nativeCrateDir(cfg.grammar), 'src/lib.rs'), nativeCrate),
+			renderMod: await moduleText('src/render/mod.rs', join(renderModuleSrcDir(cfg.grammar), 'mod.rs'), { grammar: cfg.grammar }),
 			nodeMap,
 			generatedIdTables,
 			renderModule: emitted.renderModule,

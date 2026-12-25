@@ -1,6 +1,6 @@
 import type { PropertyName, PropertySignature, PredefinedTypeName, TypeExpression } from '../inputs/type-expression.ts';
 import { needsOperandParentheses } from '../type-expression.ts';
-import { codeKit, stringOf, type B, type TypeArgument, type UnionArm } from './code.ts';
+import { codeKit, stringOf, type B, type TypeArgument } from './code.ts';
 import type { PinnedKinds } from './engine.ts';
 
 export type OperandPosition = 'element' | 'union' | 'intersection';
@@ -15,9 +15,6 @@ const structuralGroups = (type: TypeExpression, position: OperandPosition): bool
 	if (position === 'union') return type.kind === 'functionType';
 	return type.kind === 'unionType' || type.kind === 'functionType';
 };
-
-const membersOf = (type: Extract<TypeExpression, { readonly kind: 'unionType' | 'intersectionType' }>): readonly TypeExpression[] =>
-	type.members.flatMap((member) => (member.kind === type.kind ? membersOf(member) : [member]));
 
 const operandOf = (t: B, kinds: PinnedKinds, type: TypeExpression, position: OperandPosition, verbatim: VerbatimTypes | undefined): TypeArgument => {
 	const node = typeNodeOf(t, kinds, type, verbatim);
@@ -95,14 +92,10 @@ export function typeNodeOf(t: B, kinds: PinnedKinds, type: TypeExpression, verba
 			if (type.value === null) return t.literalType(t.null);
 			if (typeof type.value === 'number') return t.literalType(t.number.decimal(String(type.value)));
 			return t.literalType(type.value ? t.true : t.false);
-		case 'unionType': {
-			const [first, second, ...rest] = membersOf(type).map((member) => operandOf(t, kinds, member, 'union', verbatim));
-			return second === undefined ? first! : t.orTypeExpression(first! as UnionArm, second as UnionArm, ...(rest as UnionArm[]));
-		}
-		case 'intersectionType': {
-			const [first, second, ...rest] = membersOf(type).map((member) => operandOf(t, kinds, member, 'intersection', verbatim));
-			return second === undefined ? first! : t.andTypeExpression(first! as UnionArm, second as UnionArm, ...(rest as UnionArm[]));
-		}
+		case 'unionType':
+			return codeKit(t, kinds).union(type.members.map((member) => operandOf(t, kinds, member, 'union', verbatim)));
+		case 'intersectionType':
+			return codeKit(t, kinds).intersection(type.members.map((member) => operandOf(t, kinds, member, 'intersection', verbatim)));
 		case 'verbatimType':
 			if (verbatim === undefined) throw new Error('a verbatim type needs the verbatim reader');
 			return verbatim.read(type.text);

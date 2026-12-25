@@ -640,7 +640,8 @@ export function emitBackend(builders: B, input: BackendEmitInput, pin: string, k
 
 export function emitApi(builders: B, input: ApiEmitInput, pin: string, kinds: PinnedKinds): EmitBuilt {
 	const t = pinnedGapsOf(builders, pin);
-	const { objectOf,
+	const {
+		objectOf,
 		id,
 		dot,
 		call,

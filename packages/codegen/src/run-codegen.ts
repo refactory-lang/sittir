@@ -427,6 +427,8 @@ async function runCodegenInternal(opts: CodegenOptions, read: SourceFingerprint 
 		const crateDir = nativeCrateDir(grammar);
 		const scaffoldCrate = !existsSync(join(crateDir, 'Cargo.toml'));
 		for (const file of nativeCrateFiles(grammar, parserNameOf(grammarPackage(grammar)))) await writeFile(join(crateDir, file.path), file.contents);
+		await writeFile(join(crateDir, 'build.rs'), result.buildRs);
+		await writeFile(join(crateDir, 'src/lib.rs'), result.libRs);
 		if (scaffoldCrate) {
 			console.log(`  → scaffolded native crate ${nativeCrateRelDir(grammar)}`);
 			execSync('pnpm install --prefer-offline', { stdio: 'inherit', cwd: process.cwd() });
@@ -440,7 +442,8 @@ async function runCodegenInternal(opts: CodegenOptions, read: SourceFingerprint 
 		await writeFile(emit.hashTs.path, emit.hashTs.contents);
 		await writeFile(emit.nodeRs.path, emit.nodeRs.contents);
 		await writeFile(emit.optionsRs.path, emit.optionsRs.contents);
-		await writeFile(emit.libRs.path, emit.libRs.contents);
+		const modRsPath = `${renderModuleSrcDir(grammar)}/mod.rs`;
+		if (result.renderMod) await writeFile(modRsPath, result.renderMod);
 		await writeFile(emit.recordsTs.path, emit.recordsTs.contents);
 		if (result.kindIds) {
 			const kindIdsPath = `${renderModuleSrcDir(grammar)}/kind_ids.rs`;
@@ -457,7 +460,7 @@ async function runCodegenInternal(opts: CodegenOptions, read: SourceFingerprint 
 		console.log(`    ${emit.hashTs.path}`);
 		console.log(`    ${emit.nodeRs.path}`);
 		console.log(`    ${emit.optionsRs.path}`);
-		console.log(`    ${emit.libRs.path}`);
+		console.log(`    ${modRsPath}`);
 		console.log(`    ${emit.recordsTs.path}`);
 
 		if (buildNative !== false) runNativeBuild({ grammar, nativeDebug, workspaceCheck });
