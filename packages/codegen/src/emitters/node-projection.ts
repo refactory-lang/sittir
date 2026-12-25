@@ -27,7 +27,8 @@ import { isTextLeaf } from '../compiler/model/shared.ts';
 import { affixedInterior } from './interior.ts';
 import { interiorOf } from '../compiler/model/interior.ts';
 import { ruleListParts } from '../dsl/rule-patterns.ts';
-import { rustStringLiteral } from '../util/string-literal.ts';
+import type { RustArgumentInput } from './inputs/render-module.ts';
+import { rustArg } from './rust-arguments.ts';
 import { STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 
 import { DECIDED_STAMP, type NodeSlotShape } from './render-module.ts';
@@ -190,7 +191,7 @@ export interface ReadNames {
 
 export function readNames(kindEntries: readonly KindEnumEntry[], fieldIds: readonly { readonly name: string }[]): ReadNames {
 	const kinds = new Map<number, string>();
-	for (const { name, id } of kindConstants(kindEntries)) if (!kinds.has(id)) kinds.set(id, `kind::${name}`);
+	for (const { name, id } of kindConstants(kindEntries)) if (!kinds.has(id)) kinds.set(id, name);
 	const fields = new Set(fieldIds.map((field) => field.name));
 	return {
 		kind(id) {
@@ -200,7 +201,7 @@ export function readNames(kindEntries: readonly KindEnumEntry[], fieldIds: reado
 		},
 		field(name) {
 			if (!fields.has(name)) throw new Error(`node read facts: '${name}' is not in parser.c's field table`);
-			return `field::${fieldConstName(name)}`;
+			return fieldConstName(name);
 		}
 	};
 }
@@ -216,13 +217,14 @@ export interface ReadFactsCtx {
 	readonly grammar: string;
 }
 
-function oneOrList(paths: readonly string[]): string {
-	return paths.length === 1 ? paths[0]! : `[${paths.join(', ')}]`;
-}
+export const kindArg = (id: number, ctx: ReadFactsCtx): RustArgumentInput => rustArg.path('kind', ctx.names.kind(id));
 
-function tokenGroup(id: number, ctx: ReadFactsCtx): string {
-	return [id, ...foldedTokens(ctx.folds, id, ctx.kindEntries, ctx.nodeMap)].map((each) => ctx.names.kind(each)).join(' | ');
-}
+const kindList = (ids: readonly number[], ctx: ReadFactsCtx): RustArgumentInput => rustArg.list(ids.map((id) => kindArg(id, ctx)));
+
+const oneOrList = (items: readonly RustArgumentInput[]): RustArgumentInput => (items.length === 1 ? items[0]! : rustArg.list(items));
+
+const tokenGroup = (id: number, ctx: ReadFactsCtx): RustArgumentInput =>
+	rustArg.either([id, ...foldedTokens(ctx.folds, id, ctx.kindEntries, ctx.nodeMap)].map((each) => kindArg(each, ctx)));
 
 const RENDER_MARKERS: ReadonlySet<string> = new Set([INDENT_TEXT, DEDENT_TEXT]);
 
@@ -285,13 +287,18 @@ export function nodeArgs(
 	ownId: number | undefined,
 	ctx: ReadFactsCtx,
 	slots: readonly AssembledNonterminal[]
-): string {
+): RustArgumentInput[] {
 	if (node.modelType === 'supertypeEnvelope') {
 		const contents = envelopeContentKinds(node).map((name) => [name, ctx.nodeMap.nodes.get(name)] as const);
 		for (const [name, content] of contents) refuseVisibleContent(node.kind, name, content);
 		const listed = envelopeContentIsList(node, ctx.nodeMap);
 		refuseMixedListContent(node, ctx.nodeMap);
-		return `kind = ${ctx.names.kind(node.aliasTypeId)}, display, content = content${listed ? ', content_list' : ''}`;
+		return [
+			rustArg.named('kind', kindArg(node.aliasTypeId, ctx)),
+			rustArg.path('display'),
+			rustArg.named('content', rustArg.path('content')),
+			...(listed ? [rustArg.path('content_list')] : [])
+		];
 	}
 	if (ownId === undefined)
 		throw emitShapeFailure({
@@ -304,34 +311,34 @@ export function nodeArgs(
 	const displays = displayIdsOf(node.kindId, { nodeMap: ctx.nodeMap });
 	const shown = envelopesOverList(node, ctx.nodeMap);
 	const foldedAway = [...ctx.folds.keys()].some((display) => display !== ownId && foldedTokens(ctx.folds, display, ctx.kindEntries, ctx.nodeMap).includes(ownId));
-	const kind = [
-		`kind = ${ctx.names.kind(ownId)}`,
+	const args = [
+		rustArg.named('kind', kindArg(ownId, ctx)),
 		...(foldedAway || folded.length > 0 ? [DECIDED_STAMP] : []),
-		...(displays.length === 0 ? [] : [`displays = [${displays.map((id) => ctx.names.kind(id)).join(', ')}]`]),
-		...(shown.length === 0 ? [] : [`shown_as = [${shown.map((envelope) => ctx.names.kind(envelope.aliasTypeId)).join(', ')}]`])
-	].join(', ');
+		...(displays.length === 0 ? [] : [rustArg.named('displays', kindList(displays, ctx))]),
+		...(shown.length === 0 ? [] : [rustArg.named('shown_as', kindList(shown.map((envelope) => envelope.aliasTypeId), ctx))])
+	];
 	if (isTextLeaf(node)) {
 		const fixed = kindIdText(node);
-		return fixed === undefined ? `${kind}, text` : `${kind}, text = ${rustStringLiteral(fixed)}`;
+		return [...args, fixed === undefined ? rustArg.path('text') : rustArg.named('text', rustArg.text(fixed))];
 	}
 	const interior = interiorOf(node);
 	if (interior !== undefined) {
+		const read = [...args, rustArg.named('interior', rustArg.text(interior.regex))];
 		const affixed = affixedInterior(node);
-		if (affixed === undefined) return `${kind}, interior = ${rustStringLiteral(interior.regex)}`;
+		if (affixed === undefined) return read;
 		const scanned = ruleListParts(ctx.nodeMap.externals ?? []).names.includes(node.kind);
-		return `${kind}, interior = ${rustStringLiteral(interior.regex)}, affixes = (${rustStringLiteral(affixed.open)}, ${rustStringLiteral(affixed.close)})${scanned ? ', scanned' : ''}`;
+		return [...read, rustArg.named('affixes', rustArg.tuple(rustArg.text(affixed.open), rustArg.text(affixed.close))), ...(scanned ? [rustArg.path('scanned')] : [])];
 	}
-	const args = [kind];
-	if (ctx.listOwners.has(node.kind)) args.push('min_depth = 2');
+	if (ctx.listOwners.has(node.kind)) args.push(rustArg.named('min_depth', rustArg.number(2)));
 	const nodeStorage = storageNodeOf(node);
 	const layout = nodeStorage instanceof AbstractAssembledCompound ? layoutTokenIds(nodeStorage, ctx, slots) : [];
-	if (layout.length > 0) args.push(`layout = [${layout.map((id) => tokenGroup(id, ctx)).join(', ')}]`);
+	if (layout.length > 0) args.push(rustArg.named('layout', rustArg.list(layout.map((id) => tokenGroup(id, ctx)))));
 	const item = listItemSlot(node);
 	const wrapper = ctx.wrappedLists.get(node.kind);
 	refuseFlatListCycle(node, ctx);
-	if (item !== undefined) args.push(`item = ${rustFieldIdent(item.storageName)}`);
-	if (wrapper !== undefined) args.push('wrapped_items');
-	return args.join(', ');
+	if (item !== undefined) args.push(rustArg.named('item', rustArg.path(rustFieldIdent(item.storageName))));
+	if (wrapper !== undefined) args.push(rustArg.path('wrapped_items'));
+	return args;
 }
 
 function envelopeContentKinds(envelope: AssembledSupertypeEnvelope): string[] {
@@ -495,39 +502,41 @@ function presenceIsAliased(value: AssembledNonterminal['values'][number], ctx: R
 	return shown?.anon !== true || shown.literalText !== value.value;
 }
 
-export function slotArgs(slot: AssembledNonterminal, owner: AssembledNode, shape: NodeSlotShape, ctx: ReadFactsCtx): string {
-	const args: string[] = [];
+export function slotArgs(slot: AssembledNonterminal, owner: AssembledNode, shape: NodeSlotShape, ctx: ReadFactsCtx): RustArgumentInput[] {
+	const args: RustArgumentInput[] = [];
 	const routes = queryRoutesOf(slot, ctx.nodeMap);
 	if (routes.fields.length > 0) {
-		args.push(`field = ${oneOrList(routes.fields.map((name) => ctx.names.field(name)))}`);
-		if (routes.kinds.length > 0) args.push('untagged');
+		args.push(rustArg.named('field', oneOrList(routes.fields.map((name) => rustArg.path('field', ctx.names.field(name))))));
+		if (routes.kinds.length > 0) args.push(rustArg.path('untagged'));
 	}
 	if (shape.tag === 'presence') {
 		const keyword = presenceKeyword(shape, owner, slot, ctx);
-		const shownToken = keyword.token === undefined ? '' : `, ${ctx.names.kind(keyword.token)}`;
-		args.push(`presence = ${keyword.envelope ? `display(${ctx.names.kind(keyword.id)}${shownToken})` : tokenGroup(keyword.id, ctx)}`);
+		const shown = [keyword.id, ...(keyword.token === undefined ? [] : [keyword.token])];
+		args.push(rustArg.named('presence', keyword.envelope ? rustArg.call('display', ...shown.map((id) => kindArg(id, ctx))) : tokenGroup(keyword.id, ctx)));
 	}
 	const listed = shape.tag === 'presence' ? [] : listedTokens(slot, ctx);
-	if (listed.length > 0) args.push(`listed = ${oneOrList(listed.map((id) => ctx.names.kind(id)))}`);
+	if (listed.length > 0) args.push(rustArg.named('listed', oneOrList(listed.map((id) => kindArg(id, ctx)))));
 	const separators = slotDropKindIds(slot, owner, false);
 	const ownerStorage = storageNodeOf(owner);
 	if (ownerStorage instanceof AssembledList && slot === listItemSlot(owner)) {
 		for (const id of separatorCandidateIds(ownerStorage, ctx)) if (!separators.includes(id)) separators.push(id);
 	}
-	if (separators.length > 0) args.push(`separator = ${oneOrList(separators.map((id) => tokenGroup(id, ctx)))}`);
-	if (shape.tag === 'text' && isScalarStorage(slot)) args.push('scalar');
-	return args.join(', ');
+	if (separators.length > 0) args.push(rustArg.named('separator', oneOrList(separators.map((id) => tokenGroup(id, ctx)))));
+	if (shape.tag === 'text' && isScalarStorage(slot)) args.push(rustArg.path('scalar'));
+	return args;
 }
 
-export function captureArgs(slot: AssembledNonterminal): string {
-	return `capture = ${rustStringLiteral(slot.name)}`;
+export function captureArgs(slot: AssembledNonterminal): RustArgumentInput[] {
+	return [rustArg.named('capture', rustArg.text(slot.name))];
 }
 
-export function flankArgs(list: AssembledList): string | undefined {
-	const args: string[] = [];
-	if (list.leadingDelimiter === 'optional') args.push(`leading = ${list.trailingDelimiter === 'mandatory' ? 1 : 0}`);
-	if (list.trailingDelimiter === 'optional') args.push(`trailing = ${list.leadingDelimiter === 'mandatory' ? 1 : 0}`);
-	return args.length === 0 ? undefined : args.join(', ');
+export function flankArgs(list: AssembledList): RustArgumentInput[] | undefined {
+	const alone = (other: string | undefined): RustArgumentInput => rustArg.number(other === 'mandatory' ? 1 : 0);
+	const args = [
+		...(list.leadingDelimiter === 'optional' ? [rustArg.named('leading', alone(list.trailingDelimiter))] : []),
+		...(list.trailingDelimiter === 'optional' ? [rustArg.named('trailing', alone(list.leadingDelimiter))] : [])
+	];
+	return args.length === 0 ? undefined : args;
 }
 
 function separatorCandidateIds(list: AssembledList, ctx: ReadFactsCtx): number[] {
@@ -537,24 +546,23 @@ function separatorCandidateIds(list: AssembledList, ctx: ReadFactsCtx): number[]
 	});
 }
 
-export function separatorKindArgs(list: AssembledList, ctx: ReadFactsCtx): string | undefined {
+export function separatorKindArgs(list: AssembledList, ctx: ReadFactsCtx): RustArgumentInput[] | undefined {
 	if (list.separatorCandidateKindNames.length === 0) return undefined;
-	const candidates = separatorCandidateIds(list, ctx).map((id) => tokenGroup(id, ctx));
-	return `candidates = [${candidates.join(', ')}]`;
+	return [rustArg.named('candidates', rustArg.list(separatorCandidateIds(list, ctx).map((id) => tokenGroup(id, ctx))))];
 }
 
-export function enumKindArgs(ownId: number, ctx: ReadFactsCtx): string {
-	return `kind = ${ctx.names.kind(ownId)}, spelled`;
+export function enumKindArgs(ownId: number, ctx: ReadFactsCtx): RustArgumentInput[] {
+	return [rustArg.named('kind', kindArg(ownId, ctx)), rustArg.path('spelled')];
 }
 
-export function variantKindArgs(ids: readonly number[], display: boolean, ctx: ReadFactsCtx): string {
+export function variantKindArgs(ids: readonly number[], display: boolean, ctx: ReadFactsCtx): RustArgumentInput[] {
 	const shown = display ? [] : ids.filter((id) => ctx.displayIds.has(id));
 	const plain = ids.filter((id) => !shown.includes(id));
 	return [
-		...plain.map((id) => ctx.names.kind(id)),
-		...shown.map((id) => `display(${ctx.names.kind(id)})`),
-		...(display ? ['display'] : [])
-	].join(', ');
+		...plain.map((id) => kindArg(id, ctx)),
+		...shown.map((id) => rustArg.call('display', kindArg(id, ctx))),
+		...(display ? [rustArg.path('display')] : [])
+	];
 }
 
 export function assertOneUntaggedSlot(
