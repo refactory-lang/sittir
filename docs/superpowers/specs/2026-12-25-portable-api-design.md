@@ -2,7 +2,7 @@
 
 One API for every language. The same path names a call, a class or a getter in Python, Rust and TypeScript, the same structure describes it, and the same call builds it. Code written against it needs no knowledge of a grammar.
 
-**Status:** draft, waiting for the user's approval. What isn't built is marked here and in its section.
+**Status:** approved by the user (2026-12-25). What isn't built is marked here and in its section.
 
 This document says how the portable API reads, builds and is typed, and how it is generated. Which paths, slots and modifiers there are, what they are called and which language has them is in the [vocabulary spec](2026-09-13-bindings-and-vocabulary-design.md).
 
@@ -128,7 +128,7 @@ An `else` that holds one `if` is written as the language writes it, `else if (d)
 - **The shortened path** is the shortest end of the path that no other path of the same slot has. The full path works everywhere, and nothing between the two. In rust's `return`, `add` alone is refused, because `arithmetic.add` and `compound.add` both end in it. A path that is allowed later can make a short form longer, so a full path is what never breaks.
 - **A bare number is a number,** and never the id of a kind (the user, 2026-11-17). An integer goes to the plain integer path, not to the hexadecimal one.
 - **A text goes only where it reads back as the same text** (the user, 2026-11-29). An f-string's `elements: ['abc']` is refused, since it would become `f"{abc}"`.
-- **`null` is a hole** in a list that has holes, `[a,, b]`, and nowhere the null literal, which is `{ $path: 'literal.null' }`. *Elsewhere it is refused, with a poor message today. In typescript's calls it writes a hole that no compiler takes, `f(, 1)` ([issue 1549](https://github.com/refactory-lang/sittir/issues/1549)).*
+- **`null` is a hole** in a list that has holes, `[a,, b]`, and nowhere the null literal, which is `{ $path: 'literal.null' }` (the user, 2026-12-25). A value that is missing in JSON can so never become a `return null;`. *Elsewhere it is refused, with a poor message today. In typescript's calls it writes a hole that no compiler takes, `f(, 1)` ([issue 1549](https://github.com/refactory-lang/sittir/issues/1549)).*
 - **A list of one item also fills a place that holds one value** (the user, 2026-11-16): `names: ['*']` writes python's `from a import *`.
 - **A node goes where its kind goes.** A node of another language, or of a kind the slot doesn't take, is refused by the type and by the build.
 - **What doesn't fit is refused by name, in every mode** (the user, 2026-12-25): a slot, a modifier, a `$at` fact or a `$` key the path doesn't hold, another `$path` than the builder's or than the slot takes, a path the language doesn't have. A path the language can't build is no input in the types. One case only the running program refuses: a `$at` fact whose modifier isn't given (the user, 2026-11-19).
