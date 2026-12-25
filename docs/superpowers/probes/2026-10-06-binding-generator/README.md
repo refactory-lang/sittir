@@ -1,6 +1,6 @@
 # Binding generator probe
 
-The prototype behind `docs/superpowers/specs/2026-10-06-binding-generator-design.md`. It reads a grammar's `bindings.scm` and slot model through the inventory's own loaders and emits the generated module the spec describes, for one grammar, outside the package. It is a record of what the design was measured on, not the generator.
+The prototype of the first binding generator, whose spec the [portable API spec](../../specs/2026-12-25-portable-api-design.md) replaced. It reads a grammar's `bindings.scm` and slot model through the inventory's own loaders and emits the generated module the spec describes, for one grammar, outside the package. It is a record of what the design was measured on, not the generator.
 
 ## Where it differs from the spec
 

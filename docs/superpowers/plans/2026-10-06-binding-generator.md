@@ -1,6 +1,6 @@
 # Binding generator: implementation plan
 
-**Spec:** `docs/superpowers/specs/2026-10-06-binding-generator-design.md`, over the bindings spec (`2026-09-13-bindings-and-vocabulary-design.md`). **Probe:** `docs/superpowers/probes/2026-10-06-binding-generator/`.
+**Spec:** the [portable API spec](../specs/2026-12-25-portable-api-design.md), over the bindings spec (`2026-09-13-bindings-and-vocabulary-design.md`). **Probe:** `docs/superpowers/probes/2026-10-06-binding-generator/`.
 
 Each stage is one PR off the previous one, with its own gate. Every stage also passes the standing gates:
 - `validate:native` rows equal to the baseline on all five grammars;

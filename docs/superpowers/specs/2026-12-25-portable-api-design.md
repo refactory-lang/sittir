@@ -1,0 +1,280 @@
+# Portable API
+
+One API for every language. The same path names a call, a class or a getter in Python, Rust and TypeScript, the same structure describes it, and the same call builds it. Code written against it needs no knowledge of a grammar.
+
+**Status:** draft, waiting for the user's approval. What isn't built is marked here and in its section.
+
+This document says how the portable API reads, builds and is typed, and how it is generated. Which paths, slots and modifiers there are, what they are called and which language has them is in the [vocabulary spec](2026-09-13-bindings-and-vocabulary-design.md).
+
+| section | state |
+| --- | --- |
+| [1. The engine](#1-the-engine) | built |
+| [2. What a parse returns](#2-what-a-parse-returns) | built |
+| [3. What a structure holds](#3-what-a-structure-holds) | built |
+| [4. What a build takes](#4-what-a-build-takes) | built, except parentheses and the path above a missing one |
+| [5. Modifier steps](#5-modifier-steps) | not built ([plan](../plans/2026-11-13-portable-generated-builders.md), Task 10) |
+| [6. The types](#6-the-types) | built, except the engine type over a composition |
+| [7. How a build finds its form](#7-how-a-build-finds-its-form) | built |
+| [8. Several grammar kinds under one name](#8-several-grammar-kinds-under-one-name) | built |
+| [9. The generated code](#9-the-generated-code) | built; go leaves out 95 places and java 70 |
+
+## 1. The engine
+
+```ts
+using engine = await createEngine(python, { api: 'portable' });
+
+const file = engine.parse('class C:\n    @property\n    def x(self):\n        return 1\n');
+
+const getter = engine.build.declaration.member.accessor.getter({
+	name: 'x',
+	statements: [{ $path: 'statement.return', expression: 1 }]
+});
+engine.render(getter);                    // @property⏎def x(self):⏎    return 1
+engine.render(engine.build.file(file));   // the source again
+```
+
+The same `getter({ … })` on a typescript engine writes `get x() {⏎  return 1;⏎}`. No language's getter takes `parameters`; the python builder writes `self` by itself.
+
+| call | what it does |
+| --- | --- |
+| `parse(source)` | reads a source and returns its structure ([section 2](#2-what-a-parse-returns)) |
+| `build.<path>(input)` | builds a node of the language from a structure |
+| `project(node, carried?)` | gives the structure of a node: one this engine built, or one that another engine of the same language parsed or built. `carried` is called for each node that stayed a node, with the reason |
+| `render(node)` | writes a built node |
+| `is.<path>(value)` | says whether a value reads as that path or one below it: a node, the id of a grammar kind, or a token's text |
+| `kinds.<path>` | names the path for a query |
+| `isNode(value)` | tells a node that stayed in a structure from the structures around it |
+| `release`, `scope`, `dispose` | as on every engine. A structure holds nothing to release |
+
+- **A structure and a node are two things.** A structure is plain data without a language, and can be stored as JSON as long as no node stayed in it. A build turns it into a node of one language. `render` takes nodes, and `build` takes structures and this engine's nodes. A node of another engine comes over as its structure: `project(node)`.
+- **To print a parsed file as it stands,** use an ordinary engine. The portable one writes what it built.
+- **Editing and queries are the ordinary engine's.** Its queries take portable paths: `root.$query().$descendants.ofType(engine.kinds.portable.expression.call)`.
+- **Guards need no engine.** `python.is.portable.type.primitive.integer(x)` works once the language is imported.
+- **A guard asks for what its path names, and for nothing more:** `is.declaration.member.method.public(x)` holds for a public static method too.
+- **It sees the value alone,** not what stands around it, so a python method reads as if it had no decorators. That stays until queries run in Rust, where a test can ask the enclosing node (the user, 2026-12-23: "Accept for now").
+- **`is` and `kinds` hold the paths the language reads,** each language its own. Another path is a type error. Untyped code that asks a query for one gets nothing.
+
+## 2. What a parse returns
+
+```ts
+{ $path: 'file', statements: [
+	{ $path: 'declaration.type.class', name: 'C', bases: [], members: [
+		{ $path: 'declaration.member.accessor.getter', name: 'x', …,
+		  statements: [{ $path: 'statement.return', expression: { $path: 'literal.number.integer', $value: 1 } }] }] }] }
+```
+
+**The whole file, at once, as plain data.** It isn't lazy: a lazy slot would have to be a getter, a proxy or a function, and then a structure would be no input for a build and no JSON.
+
+- **Every root reads as `file`,** whatever its grammar calls it. A grammar whose root has no such path isn't generated.
+- **What the vocabulary can't express stays in its slot as the node itself:** a kind no path claims, a node a syntax error sits on, a modifier no form builds. A build passes it through. In python's `x = = 1` the `1` stays a node. So does whatever holds a token that the parser only made up, such as a missing `)`: it is never read as if it stood there (the user, 2026-11-08).
+- **Nothing is lost silently, except comments.** A parse returns a structure that holds everything of the file but its comments, or it throws `ParseErrors` with the number of errors and the place of the first. It throws when an error sits on the file itself, as in python's `f(`. *Whether losing comments is acceptable is an open question ([issue 1033](https://github.com/refactory-lang/sittir/issues/1033)). A [translation](2026-12-25-projects-design.md#17-what-it-doesnt-do-and-what-comes-later) from one language to another would need them.*
+- **A read may change a spelling, never a value** (the user, 2026-11-23). `0X1F` reads as 31 and is built as `0x1f`. Python's `f"{a+b = }"` prints its own source text, so it stays a node.
+- **Afterwards the parse's memory is freed,** unless a node stayed. Then the engine keeps the tree until it is disposed.
+- **A node that is read by itself is read from itself:** what only its surroundings say, `project(node)` doesn't know. A wrapper without a path, such as python's line of statements, comes back as the node.
+
+## 3. What a structure holds
+
+| key | what it is |
+| --- | --- |
+| `$path` | the path: the kind, and the modifiers that exclude each other, such as `declaration.member.method.static` |
+| slots | what the kind consists of. A list is an array, one node a value |
+| `$modifiers` | the other modifiers, as names without an order: `['async', 'override']` |
+| `$value` | the text or the number, where the path has one |
+| `$at` | where a modifier that is written as a decorator stood among the others, and how it was spelled: `{ override: { index: 1, spelling: 'typing.override' } }` |
+
+**A path is defined by its slots and modifiers** (the user, 2026-11-20). Grammar kinds that agree in both read as one path, whichever rule made them: `let i = 0` in a `for` header and as a statement is `declaration.variable.reassignable` both times, and each is built as the kind its place takes.
+
+**The words** (the user, 2026-11-17 and 2026-12-09). A path holds *slots*, *options* and *modifiers*. An option is a slot bound to a preference: which of several equal forms is written. **Options aren't on the path.** The read doesn't mention them, and a portable build writes the default:
+
+| option | read | built |
+| --- | --- | --- |
+| braces around one statement | `for (;;) x();` and `for (;;) { x(); }` both give `statements: [x()]` | `for (;;) {⏎  x();⏎}` |
+| python's body on one line | `def f(): x` and the indented form give the same | indented |
+| `0x` or `0X`, `e` or `E`, `;` or `,` in a list | the value, the items | the grammar's choice |
+
+An `else` that holds one `if` is written as the language writes it, `else if (d) {}` or `elif d:` (the user, 2026-11-21). A rust block after `else` is a value and stays one: `alternative: [{ $path: 'statement.block', … }]`. An option still tells the parser's kinds apart: `0o17` and `017` are two kinds, and both read as `literal.number.integer.octal`.
+
+**What a declaration is made of stands directly on it** (the user, 2026-11-19: "Do we gain anything by not flattening the contents of the body into the declaration?"). There is no `body` in between:
+
+- a class, an interface, a trait, an impl and an enum have `members`; a function, a method, a loop, a module, `if` and `try` have `statements`; a struct has `fields`, a switch `cases`, a match `arms`;
+- a missing body has no such slot, an empty one gives `[]`: typescript's `declare module "m";` and `namespace M {}`;
+- the value at the end of a rust block is `trailingExpression`, beside `statements`;
+- an arrow function or a lambda with an expression keeps `body`; with a block it has `statements`.
+
+**Ranges** have `start` and `end`, as an expression and as a pattern (the user, 2026-11-23).
+
+**Lists.** A list the grammar never leaves empty has a type that says so, and a build refuses `[]` there. Where the grammar asks for two items, as python's pattern `A | B` does, the type and the build do too. An item that has to stand last, such as rust's `..base`, is the list's last item, and the type says so (the user, 2026-11-20). *The type for the last item isn't built ([plan](../plans/2026-11-13-portable-generated-builders.md), Task 8).*
+
+**Texts.**
+
+- A path that the grammar builds from text alone has `$value: string`, and its structure may be the bare text: `'x'` for `{ $path: 'identifier', $value: 'x' }`. A comment's text is what stands between its marks, an escape's what follows the backslash, a raw string's what stands between the quotes.
+- A word that is always the same reads as that text, as python's `pass` does, or as its path alone where the statement could hold more, as typescript's `break` does.
+- A slot that takes one of a few words is typed as those words: rust's `suffix` is `'u8' | 'i32' | …`.
+- A token reads as its text, never as a number that names its kind. *Kind ids have no meaning in the portable API* (the user, 2026-11-17).
+
+**Numbers.** `$value` is the number the language means: python's old `0377` is 255. What else is written at it has slots of its own, such as rust's `suffix` or python's `imaginary`.
+
+## 4. What a build takes
+
+**Everything a parse returns.** And it asks for less:
+
+| left out or shortened | when | example |
+| --- | --- | --- |
+| `$path` | the function names it, or the slot takes one path only | `getter({ name: 'x', statements: [] })` |
+| the front of `$path` | the rest names it alone among the paths of this slot | `{ $path: 'arithmetic.add', left: 'a', right: 'b' }` |
+| `{ $path, $value }` around a number, `true` or `false` | a path of the slot takes that value | `expression: 1`, `elements: [1.5]` |
+| the same around a text | the slot has one kind that is made of text | `name: 'x'` |
+
+- **The shortened path** is the shortest end of the path that no other path of the same slot has. The full path works everywhere, and nothing between the two. In rust's `return`, `add` alone is refused, because `arithmetic.add` and `compound.add` both end in it. A path that is allowed later can make a short form longer, so a full path is what never breaks.
+- **A bare number is a number,** and never the id of a kind (the user, 2026-11-17). An integer goes to the plain integer path, not to the hexadecimal one.
+- **A text goes only where it reads back as the same text** (the user, 2026-11-29). An f-string's `elements: ['abc']` is refused, since it would become `f"{abc}"`.
+- **`null` is a hole** in a list that has holes, `[a,, b]`, and nowhere the null literal, which is `{ $path: 'literal.null' }`. *Elsewhere it is refused, with a poor message today. In typescript's calls it writes a hole that no compiler takes, `f(, 1)` ([issue 1549](https://github.com/refactory-lang/sittir/issues/1549)).*
+- **A list of one item also fills a place that holds one value** (the user, 2026-11-16): `names: ['*']` writes python's `from a import *`.
+- **A node goes where its kind goes.** A node of another language, or of a kind the slot doesn't take, is refused by the type and by the build.
+- **What doesn't fit is refused by name, in every mode** (the user, 2026-12-25): a slot, a modifier, a `$at` fact or a `$` key the path doesn't hold, another `$path` than the builder's or than the slot takes, a path the language doesn't have. A path the language can't build is no input in the types. One case only the running program refuses: a `$at` fact whose modifier isn't given (the user, 2026-11-19).
+- **A path that several forms build** takes the one that the given slots name. Given neither or both, it is refused: rust's `S { a }` has `fields`, `S(a)` has `arguments`.
+- *Not built:* a path the language doesn't have is built as the path above it, if nothing is stated that is missing there. Python's special method would build as a typescript method. Today it is refused.
+
+*Parentheses:* an operand that can't stand where it is put gets them from the portable build ([builders spec, section 11](2026-12-25-builders-design.md#11-parentheses)). *Not built: `(a + b) * c` is written `a + b * c` today.*
+
+Contexts and exclusions hold as the [builders spec](2026-12-25-builders-design.md#12-the-portable-surface) says.
+
+## 5. Modifier steps
+
+*Not built. Approved by the user, 2026-12-09.*
+
+```ts
+engine.build.declaration.member.method.private.static({ name: 'm', … })
+engine.build.declaration.member.method.static.private({ name: 'm', … })   // the same node
+```
+
+- **Every modifier is a step after its kind's builder,** in any order, wherever the structure keeps it. The two calls above build one node, whose `$path` is `declaration.member.method.static.private`.
+- **Guards have the same steps:** `is.declaration.member.method.async.override(x)`.
+- **A step leaves out what no longer goes with it.** After one access level there is no other. A narrower value follows its wider one: `.restricted` is offered only right after `.public`. A slot that a chosen modifier excludes isn't in the input any more, and one that it requires is required.
+- **The vocabulary says which values exclude each other.** A value that belongs to a fact extends a marker with the fact's name (`ModifierOf<'receiver'>`), as access levels already do (the user, 2026-12-09: "Marker naming the fact").
+- **The chains are generated code:** one getter per modifier, and one `switch` over the chosen ones. The size grows with the modifiers, not with their orders.
+- **A plain `build.<path>(…)` stays as it is.**
+
+## 6. The types
+
+**Two readers.** Code for one language sees exactly what each slot holds there: a hover lists the paths. Code for several languages is written against the vocabulary and runs wherever the language has what it uses.
+
+```ts
+const one = {
+	$path: 'declaration.function', name: 'one', parameters: [],
+	statements: [{ $path: 'statement.return', expression: { $path: 'literal.number.integer', $value: 1 } }]
+} as const satisfies V.BuildInput<V.Contract<{}>, 'declaration.function'>;
+
+python.build.declaration.function(one);       // def one():⏎    return 1
+typescript.build.declaration.function(one);   // function one() {⏎  return 1;⏎}
+```
+
+`V.Contract<F>` stands for every language that has the features `F`, here none beyond the base. It holds full paths, and the short forms of [section 4](#4-what-a-build-takes) only where they don't depend on a language. Each language's build then checks what the object holds against its own types.
+
+**How they come from one source.** The vocabulary's interfaces are written by hand and take one parameter `G`, the language's map. The map is generated and says only where the language differs:
+
+| the map holds | for example |
+| --- | --- |
+| the features the language has | python has `decorators`, typescript has `optional-chaining` |
+| per slot, its exact kinds where they are fewer than the vocabulary's | a rust `static` is named by an identifier only |
+| per path: its forms, the texts it takes, its modifiers, its facts, the nodes that read as it | |
+
+- **A read type and an input type.** Only the read type is written. The input type is derived from it, so everything that can be read can be built.
+- **A map may narrow, never widen, and never take away.** One that is wider than the vocabulary doesn't compile. What a language lacks is a feature it doesn't have, and the error names that feature.
+- **Features are the unit.** A language that has a feature has all of it. Where a language would have only a part, the feature is split. Features extend each other without limit, and a feature that only combines others is a *composition*, such as c-like or object-oriented. There is no language that has everything.
+- **What one language has alone** is a feature of its own area, written by hand in the vocabulary (`PythonStatements`). When a second language needs it, it becomes a shared one.
+- **Under a composition,** a value outside it reads as the nearest path above it that is inside, or as an opaque member of its namespace. Code can keep it and pass it on, but not look into it or build it.
+- **A kind without a path** (`V.Unmapped<'go:send_statement'>`) is the grammar's own node type. A slot can hold it, and the number of such kinds only falls. A kind that a slot can hold and nothing reads stops the generation.
+- **A slot that can return a node instead of a structure says so.** The number of kinds this happens to is counted, each once, and only falls.
+
+*Not built:* an engine type over a composition, `PortableEngine<C>`, for code that takes the engine of any language that has `C`. The engine type is over one language today.
+
+The time a type-check takes is measured and doesn't gate.
+
+## 7. How a build finds its form
+
+A path can have several forms in a grammar: a struct with fields or with positions, a string in one kind of quotes or the other. The generator writes the choice as code. It takes the first form whose tests hold, in this order:
+
+1. a fixed text, then the type of `$value`: an integer, a float, a bigint. Per type one form writes it. The old octal `0377` reads as 255, and 255 is written `0o377`;
+2. the form an option chooses, by the caller's options or the grammar's default (typescript's quotes);
+3. a modifier that the form implies;
+4. the slots that are given: everything the form needs, nothing it doesn't have;
+5. the kinds of the values in a slot. Of two forms where one takes less, that one first;
+6. the grammar's default (`variant(…, { default: true })`, `arm.default`, `preference()`), written only where a tie needs it (the user, 2026-10-28);
+7. the place. A form that one place alone takes is built there, and by itself it is refused.
+
+A tie that remains stops the generation. Nothing is guessed at run time, and the bindings declare no default.
+
+**Numbers.** A form that must have an exponent writes a whole mantissa: 1000 is `1e3`, 1500 `15e2`, 0.5 `5e-1` (the user, 2026-11-12: "Integer mantissa"). One that can't hold the point writes the shortest digits after it: 500 is `.5e3`.
+
+**Modifiers that a wrapper spells** are built with the wrapper: python's `static` writes `@staticmethod` around the method. A read hands them down to what the wrapper holds, one level and no further.
+
+**From claims to code.** `bindings.scm` says which grammar kind reads as which path, and the vocabulary says whether a name is a kind, a modifier or a slot. The generator joins the two once, for reading and building alike, and never guesses from a grammar's shape: a keyword or a choice decides nothing. A name that the vocabulary doesn't have is reported, and nothing is generated for it. A modifier that the vocabulary moves between the path and `$modifiers` keeps the names of its guard and its step.
+
+**A claim's slot name is the grammar's name too.** Where a claim names a slot that is a field of the grammar, the field takes the name in the parser, in the ordinary builders and here (the user, 2026-11-20 and 2026-12-25).
+
+## 8. Several grammar kinds under one name
+
+Rust's grammar has three rules for `a::b`: in an expression, in a type, and in a type that stands in an expression. For everybody outside the generator they are one kind, `qualified_identifier`. This is a **fold**: one `$type` for what was parsed and what was built, one type, one builder. The grammar's own kinds are internal.
+
+- **When.** The kinds agree in their slots (names, how many, which are required) and in their template (the fixed tokens and their order). Three differences are allowed, because one template covers them: a slot that holds one fixed token, a space that depends on what a slot holds, and a separator before a list's first item. A field that holds one unnamed token is a fixed token and no slot (the user, 2026-12-10). A list and a single value under one name are two slots.
+- **It is declared:** `merge('qualified_identifier', [...])` in the grammar's layer. The bindings' generator writes most of them, and an author may write one. A name over several rules that nothing declares is refused, and so is a declared one whose kinds don't agree. A copy of a rule that is shown under the rule's own name, `alias(copy(…), $.source)`, is a fold as well (the user, 2026-12-08: "One fold mechanism").
+- **The place narrows it.** A rust call can name `x::super`, a field's type can't. So `qualifiedIdentifier({ qualifier: 'x', name: 'super' })` compiles as a callee and not as a type. A node that was read somewhere fits there again without a cast. A value of the whole fold, such as a query's, has to be narrowed first (the user, 2026-12-02).
+- **The narrowing has no name of its own** in the public types. An editor may show an internal one.
+- **At run time** the place is checked only under `verifyStructure: 'runtime'`.
+- **In a portable slot** whose forms narrow a fold differently, the slot takes what all of them take. Where no node fits all of them, it takes a structure only (the user, 2026-12-14).
+- **An alias of the identifier rule** is an identifier under its own name (`type_identifier`, `property_identifier`): a text, with the reserved words of its place.
+
+## 9. The generated code
+
+`packages/<lang>/src/portable/` holds the language's portable API as code:
+
+| file | what it is |
+| --- | --- |
+| `build.ts` | one typed function per path, and one per slot that takes more than a text. They call the language's strict builders |
+| `project.ts` | the read: a `switch` over the grammar's kinds, each case writing out its slots |
+| `paths.ts` | which path a node reads as, where its kind alone doesn't say |
+| `is.ts` | the guards, and the tree behind `kinds` |
+| `query.ts` | what `ofType` selects for a path, and the tests of a kind's modifiers and of its slots' |
+| `map.ts` | the types' map `G` |
+| `index.ts` | the types of the language's guards and kinds |
+
+- **Nothing reads a table at run time.** What the generator knows of forms, routes and reads stays beside the grammar in `.sittir/`, as a record that isn't shipped.
+- **A build function works in the engine it is called through:** in its storage, under its `verifyStructure`. Called without one it builds plain objects.
+- **The modules may be large as long as they can be left out** (the user, 2026-12-15: "I don't mind as long as we can tree shake"). Importing one does nothing. A program that never makes a portable engine loads none of them, and one that only builds, through `language.load()`, carries no reader. A bundle test holds both.
+- **The generator writes them with sittir's own typescript builders,** from the pinned release and never as text. What those can't express stops the generation (`portable-emit-pinned-gap`) and is repaired in `@sittir/typescript`.
+
+- **What this code imports is its own:** `@sittir/common/portable/utils` and `@sittir/common/portable/guards` are for generated code alone. `@sittir/common/portable` lists the vocabulary's paths.
+
+**What stops the generation or is counted:**
+
+| report | cause |
+| --- | --- |
+| `portable-emit-unplaced-path`, `-arm` | a slot's type admits a path, or a path has a form, that no place builds |
+| `portable-emit-unfit-slot` | a slot's route the generator can't write |
+| `portable-emit-pinned-gap` | the pinned builders can't express a construct |
+| `portable-emit-type` | the generated module doesn't compile |
+| `portable-emit-tail-is-path` | the short form of a path is another path's full name. Always stops |
+
+A test counts them per grammar, and the counts only fall. There is no list of paths that must be there (the user, 2026-12-25). On 2026-12-25 python and typescript had none, rust 4 forms that no place builds, go 95 routes that can't be written and java 70.
+
+## 10. Checks
+
+- **Round trip:** over the corpora, a parse's structure is built and read again, and equals the first. The nodes that stay in a structure are counted, and the count only falls. One that stays because of a syntax error doesn't count (the user, 2026-11-08).
+- **Types against run time:** what a read returns fits its type, and fits the build's input.
+- **Exactness:** no slot's type admits a kind that no read of the grammar gives (`sittir tool portable-admission`). The count is held at 0.
+- **Both storages** give the same.
+- **`tsrs` alone checks the types** (the user, 2026-11-18); there is no second compiler version.
+- **The modules compile** in each package's own type-check, with the tests of what must not compile. *TypeScript 7 lets some of those through, because it takes two deeply nested types as equal ([issue 1276](https://github.com/refactory-lang/sittir/issues/1276)). The build still refuses them.*
+
+## 11. Considered and dropped
+
+| idea | why not |
+| --- | --- |
+| a structure whose slots are functions, or that is read on demand | it would be no input for a build, and no JSON |
+| `attach`: a node that is moved between the two APIs | `project(node)` and `build` cover both ways (the user, 2026-12-25) |
+| an interpreter that walks tables of forms and routes | generated code (the user, 2026-12-23) |
+| one language that has every feature | code would compile against what no language has |
+| types per grammar, or a list of missing paths | the map only narrows, and what is missing is a feature |
+| a `body` between a declaration and its contents | it adds a level and says nothing |
+| a brand on portable paths | literal types already tell them apart |
