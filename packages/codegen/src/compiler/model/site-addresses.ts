@@ -156,7 +156,6 @@ export function matchAddressWith<T extends SiteAddressInput>(
 			if (token >= 0) out.push({ site, cascade: true, token });
 		}
 	}
-	if (process.env.DBG12 && JSON.stringify(address).includes('"end"')) console.error('MATCH', address.map((s) => ('name' in s ? s.name : s.kind)).join('/'), out.length, out.map(({ site }) => `${site.kind}:${site.path.map((s) => ('name' in s ? s.name : 'text' in s ? s.text : s.kind)).join('/')}${site.spacing === undefined ? '' : '(sp)'}`).join(' ; '));
 	const field = address.at(-1);
 	if (optionSlot === undefined || field?.kind !== 'fieldName') return out;
 	return out.filter(({ site }) => site.path.length === address.length || !optionSlot(site.kind, field.name));

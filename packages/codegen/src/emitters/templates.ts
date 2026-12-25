@@ -1564,11 +1564,6 @@ function emitChoice(rule: Extract<RenderRule, { type: 'CHOICE' }>, ctx: EmitCtx)
 			}
 			armInfos.push({ key, body, needsGate, delta });
 		}
-		if (process.env.SITTIR_DEBUG_FLATCHOICE) {
-			process.stderr.write(
-				`[flatchoice] id=${String((rule as { id?: string }).id)} ungateable=${ungateableArm} litFallback=${JSON.stringify(literalFallback)} arms=${armInfos.length} bodies=${JSON.stringify(armInfos.map((i) => i.body))}\n`
-			);
-		}
 		if (!ungateableArm) {
 			const blocks = armInfos.map((info) => ({
 				key: info.key,
