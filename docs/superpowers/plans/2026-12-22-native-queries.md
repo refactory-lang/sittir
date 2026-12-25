@@ -70,7 +70,7 @@ Paths below use **types** for `packages/types/src/`, **common** for `packages/co
 
 ## 2. Generate one set of facts and align providers
 
-**Files** — types `portable-build.ts`, `query.ts` and `node-surface.ts`, emitters `client-utils.ts`, `node-projection.ts` and `overlays/portable/read-tests.ts`, common `query-holds.ts` and `portable/classify.ts`, core `query.rs` and the TextRef slot reader. Extend `packages/python/tests/query-slot-table.test.ts` and `packages/rust/tests/is-guards.test.ts`.
+**Files** — types `portable-build.ts`, `query.ts` and `node-surface.ts`, emitters `client-utils.ts`, `node-projection.ts` and `overlays/portable/read-tests.ts`, codegen `bindings/plan-holds.ts`, core `query.rs` and the TextRef slot reader. Extend `packages/python/tests/query-slot-table.test.ts` and `packages/rust/tests/is-guards.test.ts`.
 
 - [ ] Make a table test fail if a slot number, accessor, `$text()` capability, cardinality, keyword spelling or active form differs between the model and either provider. Stamp from the shared model. Include supertype members, enum units, helpers and two kinds whose `name` has different numbers. Exclude `$verbatim` from the numbered slots. Reject a missing or duplicate ordinal in generation.
 - [ ] Extend the predicate union and both exhaustive interpreters together. Preserve `SelfText`, `eq`, `match`, `present`, `is`, `child`, `via`, delimiter, minimum count and boolean composition. Add indexed subjects and the remaining count comparisons. Keep the outer pipeline separate. Reject malformed operators or ill-typed operands before entering the walk. Test a corrupted numeric slot separately from a legal slot unavailable on this form.
@@ -120,7 +120,7 @@ Both object and arena walks on `feat/textref-switch` [already return per-hit rou
 
 ## 5. Expose typed selection and eliminate implicit JavaScript filters
 
-**Files** — types `query.ts`, `engine-api.ts` and `node-surface.ts`, common `query.ts`, `utils.ts`, `engine.ts` and `portable/classify.ts`, emitters `wrap.ts` and `client-utils.ts`, core `query.rs`, `packages/python/tests/query.test-d.ts` and `packages/common/tests/query-conformance.test.ts`.
+**Files** — types `query.ts`, `engine-api.ts` and `node-surface.ts`, common `query.ts`, `utils.ts` and `engine.ts`, emitters `wrap.ts`, `client-utils.ts` and `overlays/portable/read-tests.ts`, core `query.rs`, `packages/python/tests/query.test-d.ts` and `packages/common/tests/query-conformance.test.ts`.
 
 - [ ] Write positive and negative type tests before adding overloads. Require the exact narrowed type from `node.$query(K)`, `engine.query(node, K)` and the explicit `$descendants.ofType(K)`. Add bare descendant verbs and iteration to the no-argument facet. Preserve slot priority over a colliding verb, explicit `$descendants` access, slot views, `$children`, detached view verbs, portable namespaces, union narrowing and project placement. Test a leaf through the engine, a draft, a lost read, an unknown argument, an unsupported portable path and the JSX `children` slot.
 - [ ] Delegate shorthand to the existing traversal source and kind logic. Replace `ofTypeSteps`' implicit refinement callback with generated plans preserving `readsAs` row precedence and facts. Check exact, nonexact, nested, namespace, no-path, hidden capture, pinned operator and context-dependent cases against the guards. A required context that cannot be supplied must produce a documented refusal. An unavailable portable path remains empty. Keep every previously valid path working through migration.
@@ -133,7 +133,7 @@ Both object and arena walks on `feat/textref-switch` [already return per-hit rou
 
 ## 6. Windows and terminals
 
-**Files** — common `query.ts` and `query-holds.ts`, types `query.ts`, core `query.rs` and `napi_engine.rs`, `packages/common/tests/query-terminals.test.ts` and the crossing tests.
+**Files** — common `query.ts`, types `query.ts`, core `query.rs` and `napi_engine.rs`, `packages/common/tests/query-terminals.test.ts` and the crossing tests.
 
 - [ ] Preserve source order in `splitPlan` and the runner. Make `slice` a real native step. On `[a, x, x, b]` the first-item window followed by a test for `x` is empty. Filtering first and then taking that window yields one `x`. Check chained slices and compare against Array for omitted bounds, fractions, negative zero, `NaN`, infinities, oversized indices and negative start/end combinations.
 - [ ] Implement terminal demand before iteration. `some()` stops at the first survivor. `count()` counts all survivors up to an upstream limit. `find()` and nonnegative `at` stop at the requested item. Negative `at` and end-relative windows retain only necessary suffix state. Test `at(-1)` and an index larger than the input without preallocating by index. Check last-item behavior on zero, one and many matches.
