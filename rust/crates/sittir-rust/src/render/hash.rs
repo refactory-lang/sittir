@@ -7,4 +7,4 @@
 // (packages/rust/src/backend.ts) compares it against the TS-side copy to
 // detect a native binary built from older generated code.
 
-pub const RENDER_MODULE_HASH: &str = "c16f415ed43787c88b752ca2d5956645811697564026b9f40be4ca8ab5a22418";
+pub const RENDER_MODULE_HASH: &str = "1d04ce5929e8c803c4471a685ecee2c8f7ff358745ba054a0b0fb6e7ac838ccb";

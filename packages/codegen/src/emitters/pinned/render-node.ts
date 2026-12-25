@@ -3,9 +3,10 @@ import type { NodeRsEmitInput, NodeRsItem, RustArgumentInput, RustAttributeInput
 import { pinnedGapsOf } from './code.ts';
 import type { PinnedRead, PinnedRustBuilders, PinnedRustKinds } from './engine.ts';
 import type { EmitBuilt } from './index.ts';
+import { renderFunctionsOf } from './render-functions.ts';
 import { rustKit } from './rust-code.ts';
 
-type Statement = Rust.AttributeItem.Bound | Rust.StructItemBrace.Bound | Rust.EnumItem.Bound | Rust.ConstItem.Bound;
+type Statement = Rust.AttributeItem.Bound | Rust.StructItemBrace.Bound | Rust.EnumItem.Bound | Rust.ConstItem.Bound | Rust.FunctionItem.Bound;
 type Type = string | Rust.Type.Bound;
 type Token = Rust.DelimTokenTree.Bound | Rust.StringLiteral.Bound | Rust.IntegerLiteral.Bound | Rust.TSKindId;
 
@@ -13,15 +14,13 @@ const RULE = 'the byte rule in boxed-payloads.ts sizes it';
 
 export function emitNodeRs(builders: PinnedRustBuilders, input: NodeRsEmitInput, pin: string, kinds: PinnedRustKinds, read: PinnedRead): EmitBuilt {
 	const t = pinnedGapsOf(builders, pin);
-	const { num, str } = rustKit(t);
+	const { num, str, core, inCore } = rustKit(t);
+	const functions = renderFunctionsOf(t, kinds);
 	const tree = t.delimTokenTree;
 	const parsed = <T>(text: string): readonly T[] => read(text) as unknown as readonly T[];
 
-	const core = t.qualifiedIdentifier({ name: 'sittir_core' });
-	const inCore = (name: string) => t.qualifiedIdentifier({ qualifier: core, name });
-	const inModule = (module: string, name: string) => t.qualifiedIdentifier({ qualifier: inCore(module), name });
 	const typeOf = ({ path, name, args }: RustTypeInput): Type => {
-		const named = path === undefined ? name : path.length === 1 ? inCore(name) : inModule(path[1], name);
+		const named = path === undefined ? name : path.length === 1 ? t.qualifiedIdentifier({ qualifier: core, name }) : inCore(path[1], name);
 		const [first, ...rest] = args.map((arg) => (arg === true ? kinds.TrueKeyword : typeOf(arg)));
 		return first === undefined ? named : t.genericType({ type: named, typeArguments: [first, ...rest] });
 	};
@@ -109,6 +108,12 @@ export function emitNodeRs(builders: PinnedRustBuilders, input: NodeRsEmitInput,
 				return declaration(item);
 			case 'size':
 				return size(item);
+			case 'render':
+				return [functions.render(item)];
+			case 'renderLeaf':
+				return [functions.leaf(item)];
+			case 'renderFixed':
+				return [functions.fixed(item)];
 		}
 	};
 	const statements = input.items.flatMap((item, at) => {

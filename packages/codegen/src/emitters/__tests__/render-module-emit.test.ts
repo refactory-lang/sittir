@@ -60,6 +60,7 @@ import {
 import { classifySlot, buildSupertypeNodeSet, slotKindNames } from '../../compiler/model/slot-kinds.ts';
 import type { SlotClass } from '../../compiler/model/slot-kinds.ts';
 import { nodeRsText } from './node-rs-text.ts';
+import { functionOf } from './render-functions.ts';
 import { argumentsText } from './rust-arguments-text.ts';
 
 // ---------------------------------------------------------------------------
@@ -390,9 +391,13 @@ describe('render options on nodes', () => {
 		expect(choice).toBeDefined();
 		const enumSrc = src.slice(src.indexOf(`pub enum ${choice} {`));
 		expect(enumSrc.slice(0, enumSrc.indexOf('\n}\n'))).toMatch(/^    Semi,$/m);
-		expect(extractFnBody(src, 'render_lexical_declaration')).toMatch(
-			/if terminator\.kind_in\(&\*w, &\[::sittir_core::types::KindId\(\d+\)\]\) \{ w\.site_at\(options::SITE_LEXICAL_DECLARATION_SEMI_BEFORE\); \}\s*::sittir_core::layout::BodyLayout::render_unit\(node\.layout\(\), "_terminator", ::sittir_core::types::ItemIndex\(0\), w, \|w\| terminator\.render\(w\)\)\?;/
-		);
+		const { body } = functionOf({ nodeInput: _nodeInput.get('typescript')! }, 'render', 'render_lexical_declaration');
+		const at = body.findIndex((statement) => statement.tag === 'slot' && statement.field === 'terminator');
+		expect(body[at - 1]).toEqual({
+			tag: 'if',
+			arms: [{ when: { tag: 'kindIn', field: 'terminator', kindIds: [expect.any(Number)] }, body: [{ tag: 'site', site: 'SITE_LEXICAL_DECLARATION_SEMI_BEFORE' }] }]
+		});
+		expect(body[at]).toEqual({ tag: 'slot', field: 'terminator', unit: '_terminator' });
 		const render = src.slice(src.indexOf(`impl ::sittir_core::render::Render for ${choice} {`));
 		const arms = render.slice(0, render.indexOf('\n}\n'));
 		expect(arms).toMatch(/::Semi => render_semi\(w\),/);
@@ -540,7 +545,10 @@ describe('the typed sink replaces the mark-based Display path', () => {
 	it('reads a depth token off its kind and not off a sentinel default', async () => {
 		const nodeRs = await getRustTemplatesRs();
 		expect(nodeRs).not.toMatch(/[\u{FFFE}\u{FDD0}-\u{FDD3}]/u);
-		expect(nodeRs).toContain('{ w.dedent(::sittir_core::layout_kinds::LayoutKinds::NEWLINE); Ok::<(), ::sittir_core::render::RenderError>(()) }');
+		expect(functionOf({ nodeInput: _nodeInput.get('rust')! }, 'renderFixed', 'render_dedent')).toMatchObject({
+			own: { depth: true },
+			body: [{ tag: 'dedent', kinds: { member: 'NEWLINE' } }]
+		});
 	});
 
 	it('prepares every node through the render context and renders with its sources', async () => {
