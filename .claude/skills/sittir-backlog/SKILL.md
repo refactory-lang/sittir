@@ -57,6 +57,7 @@ sittir-brainstorm.
 
 ## An entry
 
+- **No entry** for what you can put right at once. Fix it in the change at hand.
 - **An issue** for a defect, a question, or work someone may want to discuss. **A note** for a piece
   of a plan. Never both: one piece of work is one entry.
 - **The title** says in plain words what changes for the person who uses sittir or works on it, with
