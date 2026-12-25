@@ -1027,7 +1027,6 @@ export interface TermGroup {
 					| TSKindId.BoundaryAssertion
 					| TSKindId.NonBoundaryAssertion
 					| TSKindId.AnyCharacter
-					| TSKindId.Caret
 			  >
 			| LookaroundAssertion
 			| PatternCharacter

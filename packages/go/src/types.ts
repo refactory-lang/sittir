@@ -1766,7 +1766,7 @@ export interface ImportSpec {
 		readonly _module: 'module';
 	};
 	readonly __inputHints__?: {
-		readonly name?: KindEnum<'.' | '_', TSKindId.Dot | TSKindId.BlankIdentifier | TSKindId.DotPunctuation> | Identifier;
+		readonly name?: KindEnum<'.' | '_', TSKindId.Dot | TSKindId.BlankIdentifier> | Identifier;
 	};
 	readonly __bareNodes__?: {
 		readonly name: never;
@@ -2333,7 +2333,10 @@ export interface ExpressionList {
 	};
 	readonly __inputHints__?: {
 		readonly expression: NonEmptyArray<
-			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
+			| KindEnum<
+					'nil' | 'true' | 'false' | 'iota',
+					TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota | TSKindId.IntLiteralArm2
+			  >
 			| Expression
 		>;
 	};
@@ -2468,7 +2471,10 @@ export interface ArrayType {
 	};
 	readonly __inputHints__?: {
 		readonly length:
-			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
+			| KindEnum<
+					'nil' | 'true' | 'false' | 'iota',
+					TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota | TSKindId.IntLiteralArm2
+			  >
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -2866,7 +2872,10 @@ export interface ExpressionStatement {
 	};
 	readonly __inputHints__?: {
 		readonly expression:
-			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
+			| KindEnum<
+					'nil' | 'true' | 'false' | 'iota',
+					TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota | TSKindId.IntLiteralArm2
+			  >
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -2894,10 +2903,16 @@ export interface SendStatement {
 	};
 	readonly __inputHints__?: {
 		readonly channel:
-			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
+			| KindEnum<
+					'nil' | 'true' | 'false' | 'iota',
+					TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota | TSKindId.IntLiteralArm2
+			  >
 			| Expression;
 		readonly value:
-			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
+			| KindEnum<
+					'nil' | 'true' | 'false' | 'iota',
+					TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota | TSKindId.IntLiteralArm2
+			  >
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -2930,7 +2945,10 @@ export interface ReceiveStatement {
 	};
 	readonly __inputHints__?: {
 		readonly right:
-			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
+			| KindEnum<
+					'nil' | 'true' | 'false' | 'iota',
+					TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota | TSKindId.IntLiteralArm2
+			  >
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -2958,7 +2976,10 @@ export interface IncStatement {
 	};
 	readonly __inputHints__?: {
 		readonly expression:
-			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
+			| KindEnum<
+					'nil' | 'true' | 'false' | 'iota',
+					TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota | TSKindId.IntLiteralArm2
+			  >
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -2984,7 +3005,10 @@ export interface DecStatement {
 	};
 	readonly __inputHints__?: {
 		readonly expression:
-			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
+			| KindEnum<
+					'nil' | 'true' | 'false' | 'iota',
+					TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota | TSKindId.IntLiteralArm2
+			  >
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -3049,11 +3073,17 @@ export interface AssignmentStatement {
 	};
 	readonly __looseHints__?: {
 		readonly left: NonEmptyArray<
-			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
+			| KindEnum<
+					'nil' | 'true' | 'false' | 'iota',
+					TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota | TSKindId.IntLiteralArm2
+			  >
 			| Expression
 		>;
 		readonly right: NonEmptyArray<
-			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
+			| KindEnum<
+					'nil' | 'true' | 'false' | 'iota',
+					TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota | TSKindId.IntLiteralArm2
+			  >
 			| Expression
 		>;
 	};
@@ -3113,11 +3143,17 @@ export interface ShortVarDeclaration {
 	};
 	readonly __looseHints__?: {
 		readonly left: NonEmptyArray<
-			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
+			| KindEnum<
+					'nil' | 'true' | 'false' | 'iota',
+					TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota | TSKindId.IntLiteralArm2
+			  >
 			| Expression
 		>;
 		readonly right: NonEmptyArray<
-			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
+			| KindEnum<
+					'nil' | 'true' | 'false' | 'iota',
+					TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota | TSKindId.IntLiteralArm2
+			  >
 			| Expression
 		>;
 	};
@@ -3154,7 +3190,9 @@ export interface LabeledStatement {
 		readonly _statement: 'statement';
 	};
 	readonly __inputHints__?: {
-		readonly statement: KindEnum<'fallthrough' | ';', TSKindId.FallthroughKeyword | TSKindId.Semi> | Statement;
+		readonly statement:
+			| KindEnum<'fallthrough' | ';', TSKindId.EmptyStatement | TSKindId.FallthroughStatement>
+			| Statement;
 	};
 	readonly __bareNodes__?: {
 		readonly statement: _N14;
@@ -3250,7 +3288,10 @@ export interface ReturnStatement {
 	};
 	readonly __looseHints__?: {
 		readonly expression_list?: NonEmptyArray<
-			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
+			| KindEnum<
+					'nil' | 'true' | 'false' | 'iota',
+					TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota | TSKindId.IntLiteralArm2
+			  >
 			| Expression
 		>;
 	};
@@ -3283,7 +3324,10 @@ export interface GoStatement {
 	};
 	readonly __inputHints__?: {
 		readonly expression:
-			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
+			| KindEnum<
+					'nil' | 'true' | 'false' | 'iota',
+					TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota | TSKindId.IntLiteralArm2
+			  >
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -3309,7 +3353,10 @@ export interface DeferStatement {
 	};
 	readonly __inputHints__?: {
 		readonly expression:
-			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
+			| KindEnum<
+					'nil' | 'true' | 'false' | 'iota',
+					TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota | TSKindId.IntLiteralArm2
+			  >
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -3341,7 +3388,10 @@ export interface IfStatement {
 	};
 	readonly __inputHints__?: {
 		readonly condition:
-			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
+			| KindEnum<
+					'nil' | 'true' | 'false' | 'iota',
+					TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota | TSKindId.IntLiteralArm2
+			  >
 			| Expression;
 		readonly consequence: StatementListArm | EmptyLabeledStatement | undefined;
 	};
@@ -3389,7 +3439,10 @@ export interface ForStatement {
 	};
 	readonly __inputHints__?: {
 		readonly content?:
-			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
+			| KindEnum<
+					'nil' | 'true' | 'false' | 'iota',
+					TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota | TSKindId.IntLiteralArm2
+			  >
 			| Expression
 			| ForClause
 			| RangeClause;
@@ -3432,7 +3485,10 @@ export interface ForClause {
 	};
 	readonly __inputHints__?: {
 		readonly condition?:
-			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
+			| KindEnum<
+					'nil' | 'true' | 'false' | 'iota',
+					TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota | TSKindId.IntLiteralArm2
+			  >
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -3472,7 +3528,10 @@ export interface RangeClause {
 	};
 	readonly __inputHints__?: {
 		readonly right:
-			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
+			| KindEnum<
+					'nil' | 'true' | 'false' | 'iota',
+					TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota | TSKindId.IntLiteralArm2
+			  >
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -3504,7 +3563,10 @@ export interface ExpressionSwitchStatement {
 	};
 	readonly __inputHints__?: {
 		readonly value?:
-			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
+			| KindEnum<
+					'nil' | 'true' | 'false' | 'iota',
+					TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota | TSKindId.IntLiteralArm2
+			  >
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -3551,7 +3613,10 @@ export interface ExpressionCase {
 	};
 	readonly __looseHints__?: {
 		readonly value: NonEmptyArray<
-			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
+			| KindEnum<
+					'nil' | 'true' | 'false' | 'iota',
+					TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota | TSKindId.IntLiteralArm2
+			  >
 			| Expression
 		>;
 	};
@@ -3620,7 +3685,10 @@ export interface TypeSwitchStatement {
 	readonly __inputHints__?: {
 		readonly alias?: readonly Expression[] | undefined;
 		readonly value:
-			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
+			| KindEnum<
+					'nil' | 'true' | 'false' | 'iota',
+					TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota | TSKindId.IntLiteralArm2
+			  >
 			| Expression;
 	};
 	readonly __wrapperHints__?: {
@@ -3628,7 +3696,10 @@ export interface TypeSwitchStatement {
 	};
 	readonly __looseHints__?: {
 		readonly alias?: NonEmptyArray<
-			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
+			| KindEnum<
+					'nil' | 'true' | 'false' | 'iota',
+					TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota | TSKindId.IntLiteralArm2
+			  >
 			| Expression
 		>;
 	};
@@ -3765,7 +3836,10 @@ export interface ParenthesizedExpression {
 	};
 	readonly __inputHints__?: {
 		readonly expression:
-			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
+			| KindEnum<
+					'nil' | 'true' | 'false' | 'iota',
+					TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota | TSKindId.IntLiteralArm2
+			  >
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -3806,7 +3880,10 @@ export interface VariadicArgument {
 	};
 	readonly __inputHints__?: {
 		readonly expression:
-			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
+			| KindEnum<
+					'nil' | 'true' | 'false' | 'iota',
+					TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota | TSKindId.IntLiteralArm2
+			  >
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -3871,7 +3948,10 @@ export interface ArgumentList {
 	readonly __looseHints__?: {
 		readonly elements?:
 			| NonEmptyArray<
-					| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
+					| KindEnum<
+							'nil' | 'true' | 'false' | 'iota',
+							TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota | TSKindId.IntLiteralArm2
+					  >
 					| Expression
 					| VariadicArgument
 			  >
@@ -3914,7 +3994,10 @@ export interface SelectorExpression {
 	};
 	readonly __inputHints__?: {
 		readonly operand:
-			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
+			| KindEnum<
+					'nil' | 'true' | 'false' | 'iota',
+					TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota | TSKindId.IntLiteralArm2
+			  >
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -3945,10 +4028,16 @@ export interface IndexExpression {
 	};
 	readonly __inputHints__?: {
 		readonly operand:
-			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
+			| KindEnum<
+					'nil' | 'true' | 'false' | 'iota',
+					TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota | TSKindId.IntLiteralArm2
+			  >
 			| Expression;
 		readonly index:
-			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
+			| KindEnum<
+					'nil' | 'true' | 'false' | 'iota',
+					TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota | TSKindId.IntLiteralArm2
+			  >
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -3985,16 +4074,28 @@ export interface SliceExpression {
 	};
 	readonly __inputHints__?: {
 		readonly operand:
-			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
+			| KindEnum<
+					'nil' | 'true' | 'false' | 'iota',
+					TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota | TSKindId.IntLiteralArm2
+			  >
 			| Expression;
 		readonly start?:
-			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
+			| KindEnum<
+					'nil' | 'true' | 'false' | 'iota',
+					TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota | TSKindId.IntLiteralArm2
+			  >
 			| Expression;
 		readonly end?:
-			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
+			| KindEnum<
+					'nil' | 'true' | 'false' | 'iota',
+					TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota | TSKindId.IntLiteralArm2
+			  >
 			| Expression;
 		readonly capacity?:
-			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
+			| KindEnum<
+					'nil' | 'true' | 'false' | 'iota',
+					TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota | TSKindId.IntLiteralArm2
+			  >
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -4037,7 +4138,10 @@ export interface TypeAssertionExpression {
 	};
 	readonly __inputHints__?: {
 		readonly operand:
-			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
+			| KindEnum<
+					'nil' | 'true' | 'false' | 'iota',
+					TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota | TSKindId.IntLiteralArm2
+			  >
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -4084,7 +4188,10 @@ export interface TypeConversionExpression {
 	};
 	readonly __inputHints__?: {
 		readonly operand:
-			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
+			| KindEnum<
+					'nil' | 'true' | 'false' | 'iota',
+					TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota | TSKindId.IntLiteralArm2
+			  >
 			| Expression;
 		readonly trailing_comma?: KindEnum<',', TSKindId.Comma>;
 	};
@@ -4293,7 +4400,10 @@ export interface LiteralElement {
 	};
 	readonly __inputHints__?: {
 		readonly content:
-			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
+			| KindEnum<
+					'nil' | 'true' | 'false' | 'iota',
+					TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota | TSKindId.IntLiteralArm2
+			  >
 			| Expression
 			| LiteralValue;
 	};
@@ -4435,7 +4545,10 @@ export interface UnaryExpression {
 			TSKindId.Plus | TSKindId.Dash | TSKindId.Bang | TSKindId.Caret | TSKindId.Star | TSKindId.Amp | TSKindId.LtDash
 		>;
 		readonly operand:
-			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
+			| KindEnum<
+					'nil' | 'true' | 'false' | 'iota',
+					TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota | TSKindId.IntLiteralArm2
+			  >
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -4493,7 +4606,10 @@ export interface BinaryExpression {
 	};
 	readonly __inputHints__?: {
 		readonly left:
-			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
+			| KindEnum<
+					'nil' | 'true' | 'false' | 'iota',
+					TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota | TSKindId.IntLiteralArm2
+			  >
 			| Expression;
 		readonly operator: KindEnum<
 			| '*'
@@ -4536,7 +4652,10 @@ export interface BinaryExpression {
 			| TSKindId.PipePipe
 		>;
 		readonly right:
-			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
+			| KindEnum<
+					'nil' | 'true' | 'false' | 'iota',
+					TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota | TSKindId.IntLiteralArm2
+			  >
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -4928,7 +5047,9 @@ export interface SourceFileArm1 {
 		readonly _terminator: 'terminator';
 	};
 	readonly __inputHints__?: {
-		readonly statement: KindEnum<'fallthrough' | ';', TSKindId.FallthroughKeyword | TSKindId.Semi> | Statement;
+		readonly statement:
+			| KindEnum<'fallthrough' | ';', TSKindId.EmptyStatement | TSKindId.FallthroughStatement>
+			| Statement;
 		readonly terminator: KindEnum<';' | '\u0000', TSKindId.Semi | TSKindId.Null> | SourceFileText;
 	};
 	readonly __bareNodes__?: {
@@ -5215,7 +5336,10 @@ export interface CallExpressionArm2 {
 	};
 	readonly __inputHints__?: {
 		readonly function:
-			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
+			| KindEnum<
+					'nil' | 'true' | 'false' | 'iota',
+					TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota | TSKindId.IntLiteralArm2
+			  >
 			| Expression;
 		readonly type_arguments?: readonly TypeElem[] | undefined;
 		readonly arguments: readonly (Expression | VariadicArgument)[];
@@ -5228,7 +5352,10 @@ export interface CallExpressionArm2 {
 		readonly type_arguments?: NonEmptyArray<TypeElem> | TypeElems;
 		readonly arguments:
 			| NonEmptyArray<
-					| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
+					| KindEnum<
+							'nil' | 'true' | 'false' | 'iota',
+							TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota | TSKindId.IntLiteralArm2
+					  >
 					| Expression
 					| VariadicArgument
 			  >
@@ -5421,7 +5548,10 @@ export interface ConstSpecGroup {
 	};
 	readonly __looseHints__?: {
 		readonly value: NonEmptyArray<
-			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
+			| KindEnum<
+					'nil' | 'true' | 'false' | 'iota',
+					TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota | TSKindId.IntLiteralArm2
+			  >
 			| Expression
 		>;
 	};
@@ -5465,7 +5595,10 @@ export interface VarSpecArm {
 	};
 	readonly __looseHints__?: {
 		readonly value?: NonEmptyArray<
-			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
+			| KindEnum<
+					'nil' | 'true' | 'false' | 'iota',
+					TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota | TSKindId.IntLiteralArm2
+			  >
 			| Expression
 		>;
 	};
@@ -5702,7 +5835,9 @@ export interface StatementListArm {
 	};
 	readonly __looseHints__?: {
 		readonly statements:
-			| NonEmptyArray<KindEnum<'fallthrough' | ';', TSKindId.FallthroughKeyword | TSKindId.Semi> | Statement>
+			| NonEmptyArray<
+					KindEnum<'fallthrough' | ';', TSKindId.EmptyStatement | TSKindId.FallthroughStatement> | Statement
+			  >
 			| Statements;
 	};
 	readonly __bareNodes__?: {
@@ -5744,7 +5879,10 @@ export interface ReceiveStatementGroup {
 	};
 	readonly __looseHints__?: {
 		readonly left: NonEmptyArray<
-			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
+			| KindEnum<
+					'nil' | 'true' | 'false' | 'iota',
+					TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota | TSKindId.IntLiteralArm2
+			  >
 			| Expression
 		>;
 	};
@@ -5780,7 +5918,10 @@ export interface SpecialArgumentListGroup {
 	};
 	readonly __inputHints__?: {
 		readonly expression?: readonly (
-			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
+			| KindEnum<
+					'nil' | 'true' | 'false' | 'iota',
+					TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota | TSKindId.IntLiteralArm2
+			  >
 			| Expression
 		)[];
 		readonly trailing_comma?: KindEnum<',', TSKindId.Comma>;

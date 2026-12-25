@@ -1,0 +1,518 @@
+import { textCheckAccepts, type TextKindCheck } from '@sittir/model/from';
+import type { NodeMap } from '../compiler/types.ts';
+import type { InnerSideCtx } from '../compiler/model/trivia.ts';
+import type { KindRefInput } from './inputs/guards.ts';
+import type { CoerceHelper, CoerceHelperItem, CoerceItem, CoercerCall, FixedText, ItemFunctionInput, LeadFunctionInput, LexedFunctionInput, ListCall, NumberFunctionInput, PatternText, RefusedText, ScalarResult, SlotFunctionInput, SpellingPattern, TaggedCall, TaggedFunctionInput, TaggedResult, TextResult } from './inputs/coerce.ts';
+import { AssembledList, hasOptionalElements, isFoldedCopy, isMultiple, isNamelessCopy, storageNodeOf, type AssembledNonterminal } from '../compiler/model/node-map.ts';
+import { arrayKindAt, armsOf, heldContentSlot, kindsTakenAlone, kindsTakenAsItem, kindsTakenByDefault, nodePlacementsAt, slotResolverKinds, type SlotArms } from '../compiler/model/from.ts';
+import { bareTextTables, keywordAliasContent, rankedTextChecks } from '../compiler/model/bare-text.ts';
+import { resolveFieldStorageInfo } from '../compiler/model/field-storage.ts';
+import { classifyFactoryShape, registeredSlots, soleSlotFacts } from '../compiler/model/shared.ts';
+import { findKindEntry, hasCatalogEntry, kindNamesById, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
+import { onlyNodeKind } from '../compiler/model/wrapper-chain.ts';
+import { slotKindNames } from '../compiler/model/slot-kinds.ts';
+import { builtFromText, type BuiltFromText } from './built-from-text.ts';
+import { kindIdRef, kindRefOf } from './kind-discriminant.ts';
+import { numericLeafFacts } from './interior.ts';
+import { takenKeywordEntries, wordMakerOf, wordSiteOf } from './factories.ts';
+import { emptyArrayIsAbsent, fixedTextEntryOf, isWrapChildrenKind, kindEnumSpelledEntries, kindEnumTextEntries, scalarLeafKinds, shadowedTextIdPairs, slotStoredIds, storedIdsOf } from './shared.ts';
+import { placerAt } from './place.ts';
+import { asciiJson } from '../util/generated-source.ts';
+import { quoteKey } from '../util/identifier-shape.ts';
+import { escapeRegexLiteral } from '../util/word-matcher.ts';
+
+export type Words = readonly (readonly [text: string, reason: string])[];
+
+interface TextRule {
+	readonly check: TextKindCheck;
+	readonly becomes: TextResult | { readonly lexed: string };
+}
+
+const REFUSED: RefusedText = { result: 'refused' };
+
+const inFront = (kind: string): string => kind.replace(/^_+/, '').replace(/[^\w]/g, '_');
+
+export class SlotFunctions {
+	readonly #ctx: InnerSideCtx;
+	readonly #nodeMap: NodeMap;
+	readonly #kindEntries: readonly KindEnumEntry[];
+	readonly #ranked: readonly TextKindCheck[];
+	readonly #texts: ReadonlyMap<string, BuiltFromText>;
+	readonly #keywordBranches: ReturnType<typeof bareTextTables>['keywordBranches'];
+	readonly #stringCapable: ReadonlySet<string>;
+	readonly #arrayKinds: ReadonlySet<string>;
+	readonly #entryById: ReadonlyMap<number, KindEnumEntry>;
+	readonly #entryByRef: ReadonlyMap<string, KindEnumEntry>;
+	readonly #numbers: ReturnType<typeof numericLeafFacts>;
+	readonly #booleanIds: readonly number[];
+	readonly #booleans: readonly [whenTrue: KindRefInput, whenFalse: KindRefInput] | undefined;
+	readonly #slots = new Map<string, SlotFunctionInput>();
+	readonly #tagged = new Map<string, TaggedFunctionInput>();
+	readonly #items = new Map<string, ItemFunctionInput>();
+	readonly #lexed = new Map<string, LexedFunctionInput>();
+	readonly #spellings: SpellingPattern[] = [];
+	readonly #leads: LeadFunctionInput[] = [];
+	readonly #words = new Map<string, Words>();
+	readonly #names = new Set<string>();
+	readonly #withoutCoercer = new Map<string, string>();
+
+	constructor(ctx: InnerSideCtx, kindEntries: readonly KindEnumEntry[]) {
+		const { nodeMap } = ctx;
+		this.#ctx = ctx;
+		this.#nodeMap = nodeMap;
+		this.#kindEntries = kindEntries;
+		this.#ranked = rankedTextChecks(nodeMap, kindEntries);
+		for (const { kind } of this.#ranked) {
+			if (findKindEntry(kindEntries, kind)?.lexicalRank === undefined) throw new Error(`from: text kind '${kind}' has no lexical rank in the catalog`);
+		}
+		this.#texts = new Map(builtFromText(nodeMap, kindEntries).map((entry) => [entry.kind, entry]));
+		const { keywordBranches, stringCapable } = bareTextTables(nodeMap);
+		this.#keywordBranches = keywordBranches;
+		this.#stringCapable = new Set(stringCapable.filter((kind) => !isFoldedCopy(nodeMap.nodes.get(kind)!)));
+		this.#entryById = new Map(kindEntries.map((entry) => [entry.id, entry]));
+		this.#entryByRef = new Map(kindEntries.map((entry) => [kindIdRef(entry), entry]));
+		this.#numbers = numericLeafFacts(nodeMap);
+		const scalars = scalarLeafKinds(nodeMap).boolean;
+		const [whenTrue, whenFalse] = scalars === undefined ? [] : [findKindEntry(kindEntries, scalars.trueKind), findKindEntry(kindEntries, scalars.falseKind)];
+		this.#booleanIds = [whenTrue, whenFalse].flatMap((entry) => entry?.id ?? []);
+		this.#booleans = whenTrue === undefined || whenFalse === undefined ? undefined : [kindRefOf(whenTrue), kindRefOf(whenFalse)];
+		const several = [...nodeMap.nodes.values()]
+			.flatMap((node) => storageNodeOf(node).slots)
+			.filter((slot) => {
+				const { leafKinds, branchKinds } = slotResolverKinds(slot, nodeMap);
+				return leafKinds.length + branchKinds.length > 1;
+			});
+		this.#arrayKinds = new Set(several.flatMap((slot) => arrayKindAt(slot, nodeMap)?.kind ?? []));
+	}
+
+	get nodeMap(): NodeMap {
+		return this.#nodeMap;
+	}
+
+	get words(): readonly Words[] {
+		return [...this.#words.values()];
+	}
+
+	get functions(): readonly CoerceItem[] {
+		const literals = this.#numberFunction();
+		const slots = [...this.#slots.values()];
+		const numbers = literals !== undefined && slots.some(({ number, bigint }) => number === 'literal' || bigint === 'literal') ? [literals] : [];
+		return [...numbers, ...this.#lexed.values(), ...this.#spellings, ...this.#leads, ...slots, ...this.#taggedFunctions(), ...this.#items.values()];
+	}
+
+	#taggedFunctions(): readonly TaggedFunctionInput[] {
+		const bySize = [...this.#tagged.values()].map((input) => ({ input, cases: new Set(input.cases.map((entry) => asciiJson(entry))) })).sort((a, b) => a.cases.size - b.cases.size);
+		const handingOver = new Map(
+			bySize.map(({ input, cases }, i) => {
+				const rest = bySize.slice(0, i).findLast((smaller) => smaller.cases.size > 1 && smaller.cases.size < cases.size && [...smaller.cases].every((entry) => cases.has(entry)));
+				return [input.name, rest === undefined ? input : { ...input, cases: input.cases.filter((entry) => !rest.cases.has(asciiJson(entry))), rest: { name: rest.input.name, namesSlot: rest.input.namesSlot } }] as const;
+			})
+		);
+		return [...this.#tagged.values()].map(({ name }) => handingOver.get(name)!);
+	}
+
+	get withoutCoercer(): ReadonlyMap<string, string> {
+		return this.#withoutCoercer;
+	}
+
+	slot(slot: AssembledNonterminal): SlotFunctionInput {
+		const { nodeMap } = this.#ctx;
+		const storage = resolveFieldStorageInfo(slot, nodeMap);
+		const enumerated = storage.kind === 'kindEnum' || storage.kind === 'mixedEnum' ? storage : undefined;
+		const enumOnly = enumerated?.kind === 'kindEnum';
+		const arms = armsOf(slot, nodeMap);
+		const kinds = [...arms.leafKinds, ...arms.branchKinds];
+		const members = kindEnumTextEntries(slot, nodeMap, this.#kindEntries);
+		const refusedMembers = new Map(shadowedTextIdPairs(slot, nodeMap, this.#kindEntries).map(([text, id]) => [text, this.#ref(id)] as const));
+		const keywords = takenKeywordEntries(slot, nodeMap, this.#kindEntries);
+		const spelled = enumOnly ? (enumerated.spelled === true ? kindEnumSpelledEntries(slot, nodeMap, this.#kindEntries) : []) : keywords;
+		const place = placerAt(slot, nodeMap);
+		const placements = nodePlacementsAt(slot, nodeMap);
+		const words = kinds.length === 1 && arms.leafKinds.length === 0 ? undefined : wordSiteOf(slot, nodeMap, this.#kindEntries);
+		const stored = slotStoredIds(slot, nodeMap, this.#kindEntries);
+		const placedIds = this.#storedByKindId(placements.map(({ kind }) => kind)).filter((id) => !stored.includes(id));
+		const ids = [...stored, ...placedIds].sort((a, b) => a - b);
+		const branch = kinds.length === 1 ? arms.branchKinds[0] : undefined;
+		const onlyBranch = arms.branchKinds.length === 1 ? arms.branchKinds[0]! : undefined;
+		const target = onlyBranch ?? (arms.defaultArm !== undefined && arms.branchKinds.includes(arms.defaultArm) ? arms.defaultArm : undefined);
+		const elsewhere: ScalarResult = kinds.length === 1 && branch === undefined ? 'refused' : (this.#callOf(target) ?? 'refused');
+		const number: ScalarResult = branch !== undefined ? elsewhere : this.#numbers.length > 0 ? 'literal' : elsewhere;
+		const boolean: ScalarResult = branch !== undefined || this.#booleans === undefined ? elsewhere : this.#booleanIds.some((id) => ids.includes(id)) ? 'kindId' : 'refused';
+		const { fixed, patterns, text } = this.#textsOf(slot, arms, { spelled, refusedMembers, words, enumOnly });
+		return this.#shared(slot, {
+			absent: enumerated === undefined || (isMultiple(slot) && hasOptionalElements(slot)) ? 'given' : 'undefined',
+			emptyIsAbsent: emptyArrayIsAbsent(slot, this.#ctx, this.#kindEntries),
+			...(place === undefined ? {} : { place }),
+			node: enumOnly && enumerated.spelled === true ? 'kindId' : 'placed',
+			ids: enumOnly ? [] : ids.map((id) => this.#ref(id)),
+			idsPlaced: placedIds.length > 0,
+			number: enumOnly ? 'given' : number,
+			bigint: enumOnly ? 'refused' : number,
+			boolean,
+			...(boolean === 'kindId' ? { booleans: this.#booleans! } : {}),
+			fixed,
+			patterns,
+			text,
+			...this.#taggedOf(new Set([...kinds, ...placements.map(({ kind }) => kind)]), words),
+			...(onlyBranch === undefined || this.#coercerOf(onlyBranch) === undefined ? {} : { config: this.#taggedResult(onlyBranch, undefined) }),
+			...this.#listOf(target),
+			takes: kinds.length > 0 && !enumOnly ? slotKindNames(slot).join(', ') : members.length > 0 ? `one of ${members.map((member) => (spelled.length > 0 ? asciiJson(member.text) : member.discriminant.replace(/^TSKindId\b/, 'kinds'))).join(', ')}` : 'text'
+		});
+	}
+
+	element(list: string, wrapper: string | undefined, slot: AssembledNonterminal, resolves: boolean): string | undefined {
+		const held = resolves ? this.slot(slot).name : undefined;
+		if (wrapper === undefined || !this.#hasCoercer(wrapper)) return held;
+		const input = {
+			kind: 'itemFunction' as const,
+			wrapper: kindRefOf(findKindEntry(this.#kindEntries, wrapper)!),
+			coercer: this.#nodeMap.nodes.get(wrapper)!.fromFunctionName!,
+			...(slotResolverKinds(slot, this.#nodeMap).branchKinds.length === 0 ? {} : { key: slot.propertyName }),
+			...(held === undefined ? {} : { slot: held })
+		};
+		const sharing = asciiJson(input);
+		const shared = this.#items.get(sharing) ?? { ...input, name: this.#name(`_item_${inFront(list)}`) };
+		this.#items.set(sharing, shared);
+		return shared.name;
+	}
+
+	withOptions(kind: string, value: string, options: string): string {
+		const call = this.#callOf(kind);
+		if (call === undefined) throw new Error(`slot functions: '${kind}' takes the options of its holder and has no coercer`);
+		const { coercer, key } = call;
+		return key === undefined ? `${coercer}(${value} as never, ${options})` : `${coercer}((_isConfig(${value}) || Array.isArray(${value}) ? ${value} : { ${quoteKey(key)}: ${value} }) as never, ${options})`;
+	}
+
+	helpers(named: ReadonlySet<string>): { readonly items: readonly CoerceHelperItem[]; readonly references: readonly string[] } {
+		const functions = this.functions;
+		const slots = functions.filter((item) => item.kind === 'slotFunction');
+		const tagged = functions.filter((item) => item.kind === 'taggedFunction');
+		const results = [...tagged.flatMap(({ cases }) => cases.map(({ becomes }) => becomes)), ...slots.flatMap(({ config }) => config ?? [])];
+		const used = new Set<CoerceHelper>([
+			...(slots.length > 0 || named.has('_refuse') ? ['_refuse' as const] : []),
+			...(slots.some(({ fixed }) => fixed.some(({ becomes }) => becomes.result === 'refused')) ? ['_member' as const] : []),
+			...(this.#words.size === 0 ? [] : ['_word' as const]),
+			...(results.some(({ result }) => result === 'text' || result === 'textOrConfig') ? ['_text' as const] : []),
+			...(results.some(({ result }) => result === 'constant') ? ['_constant' as const] : []),
+			...(slots.some(({ list }) => list?.unwraps === true) ? ['_only' as const] : []),
+			...(this.#leads.length === 0 ? [] : ['_led' as const]),
+			...(named.has('_each') ? ['_each' as const] : []),
+			...(named.has('_isConfig') || functions.some((item) => item.kind === 'itemFunction') ? ['_isConfig' as const] : [])
+		]);
+		return {
+			items: [...used].map((name) => ({ kind: 'coerceHelper', name })),
+			references: [
+				'F',
+				'TSKindId',
+				'isNodeValue',
+				'describeValue',
+				...(functions.some((item) => item.kind === 'itemFunction') ? ['isNodeOfKind'] : []),
+				...(functions.some((item) => item.kind === 'numberFunction') ? ['numberRefusal'] : [])
+			]
+		};
+	}
+
+	lexed(kind: string): string {
+		const held = this.#lexed.get(kind);
+		if (held !== undefined) return held.name;
+		const entry = this.#texts.get(kind);
+		if (entry?.form !== 'interior') throw new Error(`slot functions: '${kind}' is built from no interior`);
+		const registered = new Set(registeredSlots(storageNodeOf(entry.node)).map((slot) => slot.propertyName));
+		const read = entry.interior.slots.map(({ name, propertyName, flag }) => ({ group: name, property: propertyName, flag: flag === true }));
+		const slots = read.filter(({ property }) => !registered.has(property));
+		const input: LexedFunctionInput = {
+			kind: 'lexedFunction',
+			name: this.#name(`_lexed_${inFront(kind)}`),
+			pattern: { name: this.#name(`_pattern_${inFront(kind)}`), source: entry.interior.regex, flags: 'su' },
+			builder: entry.node.rawFactoryName!,
+			slots,
+			options: read.filter(({ property }) => registered.has(property)),
+			direct: classifyFactoryShape(entry.node, this.#nodeMap) === 'direct'
+		};
+		this.#lexed.set(kind, input);
+		return input.name;
+	}
+
+	spelling(kind: string, open: readonly string[], close: readonly string[]): string {
+		const anyOf = (texts: readonly string[]) => texts.map(escapeRegexLiteral).join('|');
+		const name = this.#name(`_spelling_${inFront(kind)}`);
+		this.#spellings.push({ kind: 'spellingPattern', pattern: { name, source: `^(?<open>${anyOf(open)})(?<interior>.*?)(?<close>${anyOf(close)})$`, flags: 'su' } });
+		return name;
+	}
+
+	leads(kind: string, siblings: readonly { readonly lead: RegExp; readonly builder: string }[]): string {
+		const name = this.#name(`_lead_${inFront(kind)}`);
+		this.#leads.push({ kind: 'leadFunction', name, leads: siblings.map(({ lead, builder }) => ({ pattern: { name: this.#name(`_pattern_${inFront(kind)}_lead`), source: lead.source, flags: lead.flags }, builder })) });
+		return name;
+	}
+
+	#ref(id: number): KindRefInput {
+		const entry = this.#entryById.get(id);
+		return entry === undefined ? { id } : kindRefOf(entry);
+	}
+
+	#entryOf(discriminant: string): KindEnumEntry {
+		const entry = this.#entryByRef.get(discriminant);
+		if (entry === undefined) throw new Error(`slot functions: ${discriminant} is no kind of the catalog`);
+		return entry;
+	}
+
+	#name(wanted: string): string {
+		let name = wanted;
+		for (let i = 1; this.#names.has(name); i++) name = `${wanted}${i}`;
+		this.#names.add(name);
+		return name;
+	}
+
+	#shared(slot: AssembledNonterminal, input: Omit<SlotFunctionInput, 'kind' | 'name'>): SlotFunctionInput {
+		const key = asciiJson(input);
+		const held = this.#slots.get(key);
+		if (held !== undefined) return held;
+		const kind = onlyNodeKind(slot);
+		const node = kind === undefined ? undefined : this.#nodeMap.nodes.get(kind);
+		const named = node !== undefined && !isNamelessCopy(node);
+		const numbered = [...this.#slots.values()].filter(({ name }) => /^_resolve\d+$/.test(name)).length;
+		const result: SlotFunctionInput = { kind: 'slotFunction', name: this.#name(named ? `_resolve_${inFront(kind!)}` : `_resolve${numbered}`), ...input };
+		this.#slots.set(key, result);
+		return result;
+	}
+
+	#hasCoercer(kind: string): boolean {
+		return this.#nodeMap.nodes.get(kind)?.coercer !== undefined;
+	}
+
+	#coercerOf(kind: string): string | undefined {
+		const node = this.#nodeMap.nodes.get(kind);
+		if (node === undefined) return undefined;
+		if (node.coercer !== undefined) return node.coercer;
+		const storage = storageNodeOf(node);
+		if (node.rawFactoryName === undefined || !hasCatalogEntry(this.#kindEntries, kind) || !('slots' in storage) || registeredSlots(storage).length === 0) return undefined;
+		const name = `_coerceTo${node.typeName}`;
+		this.#withoutCoercer.set(kind, name);
+		return name;
+	}
+
+	#callOf(kind: string | undefined): CoercerCall | undefined {
+		const coercer = kind === undefined ? undefined : this.#coercerOf(kind);
+		if (coercer === undefined) return undefined;
+		const node = this.#nodeMap.nodes.get(kind!)!;
+		const content = !this.#hasCoercer(kind!) || isFoldedCopy(node) ? undefined : heldContentSlot(node, this.#nodeMap);
+		return content === undefined ? { coercer } : { coercer, key: content.propertyName };
+	}
+
+	#listOf(kind: string | undefined): { readonly list?: ListCall } {
+		const node = kind === undefined ? undefined : this.#nodeMap.nodes.get(kind);
+		if (node === undefined || !isWrapChildrenKind(kind!, node, this.#nodeMap, this.#kindEntries)) return {};
+		if (!this.#hasCoercer(kind!)) throw new Error(`slot functions: '${kind}' takes a list and has no coercer`);
+		const single = !(storageNodeOf(node) instanceof AssembledList) && soleSlotFacts(node, this.#nodeMap)?.multiple !== true;
+		return { list: { coercer: node.fromFunctionName!, unwraps: !single } };
+	}
+
+	#storedByKindId(kinds: readonly string[]): readonly number[] {
+		return storedIdsOf(
+			kinds.filter((kind) => storageNodeOf(this.#nodeMap.nodes.get(kind))?.storage === 'kindId'),
+			this.#nodeMap,
+			this.#kindEntries
+		);
+	}
+
+	#wordsOf(words: ReadonlyMap<string, string>): number {
+		const list = [...words].sort(([a], [b]) => (a < b ? -1 : 1));
+		const key = asciiJson(list);
+		if (!this.#words.has(key)) this.#words.set(key, list);
+		return [...this.#words.keys()].indexOf(key);
+	}
+
+	#builtFrom(kind: string, words: ReadonlyMap<string, string> | undefined): TextRule['becomes'] {
+		const entry = this.#texts.get(kind)!;
+		switch (entry.form) {
+			case 'fixed':
+				return { result: 'id', member: kindRefOf(findKindEntry(this.#kindEntries, kind)!) };
+			case 'interior':
+				return { lexed: this.lexed(kind) };
+			case 'affixed':
+				return { result: 'coerced', call: this.#callOf(kind)! };
+			case 'stored': {
+				const maker = words === undefined ? undefined : wordMakerOf(entry.node, this.#nodeMap);
+				return maker === undefined ? { result: 'built', builder: entry.node.rawFactoryName!, argument: 'text' } : { result: 'built', builder: maker, argument: 'text', words: this.#wordsOf(words!) };
+			}
+		}
+	}
+
+	#keywordBranch(kind: string): TextResult {
+		const node = this.#nodeMap.nodes.get(kind)!;
+		const aliased = keywordAliasContent(node, this.#nodeMap);
+		const row = aliased === undefined ? undefined : fixedTextEntryOf(aliased.ref, this.#nodeMap, this.#kindEntries)?.row;
+		if (aliased !== undefined && row === undefined) throw new Error(`slot functions: alias '${kind}' over keyword '${aliased.text}' has no kind catalog row to build it from`);
+		return { result: 'built', builder: node.rawFactoryName!, argument: row === undefined ? 'none' : { member: kindRefOf(row) } };
+	}
+
+	#textsOf(
+		slot: AssembledNonterminal,
+		{ leafKinds, branchKinds, defaultArm }: SlotArms,
+		facts: {
+			readonly spelled: readonly { readonly text: string; readonly discriminant: string }[];
+			readonly refusedMembers: ReadonlyMap<string, KindRefInput>;
+			readonly words: ReadonlyMap<string, string> | undefined;
+			readonly enumOnly: boolean;
+		}
+	): Pick<SlotFunctionInput, 'fixed' | 'patterns' | 'text'> {
+		const { spelled, refusedMembers, words } = facts;
+		const kinds = [...leafKinds, ...branchKinds];
+		const rules: TextRule[] = [];
+		const later: TextRule[] = [];
+		let text: TextResult = REFUSED;
+		let keywordTexts: readonly { readonly kind: string; readonly text: string }[] = [];
+		if (facts.enumOnly) text = REFUSED;
+		else if (kinds.length === 0) text = { result: 'given' };
+		else if (kinds.length === 1) {
+			const [kind] = kinds as [string];
+			const entry = this.#texts.get(kind);
+			if (branchKinds.length === 1) {
+				const call = this.#callOf(kind);
+				text = call === undefined ? { result: 'given' } : { result: 'coerced', call };
+			} else if (entry === undefined) text = { result: 'given' };
+			else {
+				const becomes = this.#builtFrom(kind, words);
+				const check = this.#ranked.find((candidate) => candidate.kind === kind);
+				if ('lexed' in becomes || entry.form === 'fixed') rules.push({ check: check!, becomes });
+				else text = becomes;
+			}
+		} else {
+			for (const check of this.#ranked) {
+				if (kinds.includes(check.kind)) rules.push({ check, becomes: this.#builtFrom(check.kind, words) });
+				else {
+					const envelope = kinds.find((kind) => {
+						const node = this.#nodeMap.nodes.get(kind);
+						return node !== undefined && !isFoldedCopy(node) && node.textLeavesThrough.includes(check.kind) && this.#hasCoercer(kind);
+					});
+					if (envelope !== undefined) rules.push({ check, becomes: { result: 'coerced', call: this.#callOf(envelope)! } });
+				}
+			}
+			keywordTexts = this.#keywordBranches.filter(({ kind }) => branchKinds.includes(kind));
+			const capable = branchKinds.filter((kind) => this.#stringCapable.has(kind));
+			const target = capable.length === 1 && branchKinds.length === 1 ? capable[0] : defaultArm !== undefined && capable.includes(defaultArm) ? defaultArm : undefined;
+			const call = this.#callOf(target);
+			if (call !== undefined) text = { result: 'coerced', call };
+			else if (target === undefined) later.push(...this.#rulesByTaker({ leafKinds, branchKinds, defaultArm }));
+		}
+		const outcomeOf = (candidate: string): { readonly rule?: TextRule; readonly becomes: TextRule['becomes'] } => {
+			const spelling = spelled.find((entry) => entry.text === candidate);
+			if (spelling !== undefined) return { becomes: { result: 'id', member: kindRefOf(this.#entryOf(spelling.discriminant)) } };
+			const rule = rules.find(({ check }) => textCheckAccepts(check, candidate));
+			if (rule !== undefined) return { rule, becomes: rule.becomes };
+			const keyword = keywordTexts.find((entry) => entry.text === candidate);
+			if (keyword !== undefined) return { becomes: this.#keywordBranch(keyword.kind) };
+			if (text.result !== 'refused') return { becomes: text };
+			const after = later.find(({ check }) => textCheckAccepts(check, candidate));
+			return after === undefined ? { becomes: REFUSED } : { rule: after, becomes: after.becomes };
+		};
+		const candidates = new Set([...spelled.map((entry) => entry.text), ...[...rules, ...later].flatMap(({ check }) => check.values ?? []), ...keywordTexts.map((entry) => entry.text), ...refusedMembers.keys()]);
+		const fixed: FixedText[] = [...candidates].flatMap((candidate): FixedText[] => {
+			const { rule, becomes } = outcomeOf(candidate);
+			const refusedWord = 'result' in becomes && becomes.result === 'built' && becomes.words !== undefined && words?.has(candidate) === true;
+			const refused = refusedWord || ('result' in becomes && becomes.result === 'refused');
+			const member = refusedMembers.get(candidate);
+			if (refused) return member === undefined ? [] : [{ text: candidate, becomes: { result: 'refused', member } }];
+			if (rule !== undefined && rule.check.values === undefined) return [];
+			return 'lexed' in becomes || becomes === text ? [] : [{ text: candidate, becomes }];
+		});
+		const patterns = [...rules, ...later].flatMap(({ check, becomes }): PatternText[] => {
+			if (check.values !== undefined) return [];
+			if ('lexed' in becomes) return [becomes];
+			const entry = this.#texts.get(check.kind)!;
+			return [{ pattern: entry.form === 'stored' ? { constant: entry.guard.constName } : { lexed: this.lexed(check.kind) }, becomes }];
+		});
+		return { fixed, patterns, text };
+	}
+
+	#rulesByTaker({ leafKinds, branchKinds, defaultArm }: Pick<SlotArms, 'leafKinds' | 'branchKinds' | 'defaultArm'>): readonly TextRule[] {
+		if (this.#nodeMap.word != null && leafKinds.includes(this.#nodeMap.word)) return [];
+		const kinds = new Set([...leafKinds, ...branchKinds]);
+		const list = branchKinds.length === 1 ? branchKinds[0] : defaultArm;
+		return this.#ranked.flatMap((check): TextRule[] => {
+			if (kinds.has(check.kind)) return [];
+			const arms = branchKinds.filter((branch) => this.#takesAlone(branch, check.kind));
+			const byDefault = defaultArm !== undefined && this.#coerces(defaultArm) && kindsTakenByDefault(defaultArm, this.#nodeMap).has(check.kind);
+			const asItem = list !== undefined && this.#takesAsItem(list, check.kind);
+			if (arms.length === 0 && !byDefault && !asItem) return [];
+			const target = arms.length === 1 ? arms[0] : byDefault ? defaultArm : asItem ? list : undefined;
+			const call = this.#callOf(target);
+			return [{ check, becomes: call === undefined ? REFUSED : { result: 'coerced', call } }];
+		});
+	}
+
+	#coerces(holder: string): boolean {
+		const node = this.#nodeMap.nodes.get(holder);
+		return node?.fromFunctionName !== undefined && !isFoldedCopy(node);
+	}
+
+	#takesAlone(holder: string, kind: string): boolean {
+		return this.#coerces(holder) && kindsTakenAlone(this.#nodeMap).get(holder)?.has(kind) === true;
+	}
+
+	#takesAsItem(holder: string, kind: string): boolean {
+		return this.#coerces(holder) && this.#arrayKinds.has(holder) && kindsTakenAsItem(holder, this.#nodeMap).has(kind);
+	}
+
+
+	#taggedResult(kind: string, words: ReadonlyMap<string, string> | undefined): TaggedResult {
+		const entry = this.#hasCoercer(kind) ? this.#texts.get(kind) : undefined;
+		const coercer = this.#coercerOf(kind)!;
+		switch (entry?.form) {
+			case undefined:
+				return { result: 'coerced', coercer };
+			case 'fixed':
+				return { result: 'constant', member: kindRefOf(findKindEntry(this.#kindEntries, kind)!), text: storageNodeOf(entry.node).text! };
+			case 'interior':
+				return { result: 'textOrConfig', text: { lexed: this.lexed(kind) }, coercer };
+			case 'affixed':
+				return { result: 'textOrConfig', text: this.#callOf(kind)!, coercer };
+			case 'stored': {
+				const maker = words === undefined ? undefined : wordMakerOf(entry.node, this.#nodeMap);
+				return maker === undefined ? { result: 'text', builder: entry.node.rawFactoryName! } : { result: 'text', builder: maker, words: this.#wordsOf(words!) };
+			}
+		}
+	}
+
+	#taggedOf(taken: ReadonlySet<string>, words: ReadonlyMap<string, string> | undefined): { readonly tagged?: TaggedCall } {
+		const cases = kindNamesById(this.#kindEntries).flatMap(([id, name]) => (taken.has(name) && this.#coercerOf(name) !== undefined ? [{ member: this.#ref(id), becomes: this.#taggedResult(name, words) }] : []));
+		if (cases.length === 0) return {};
+		const key = asciiJson(cases);
+		const held = this.#tagged.get(key);
+		const input: TaggedFunctionInput = held ?? { kind: 'taggedFunction', name: this.#name(`_tagged${this.#tagged.size}`), namesSlot: cases.some(({ becomes }) => becomes.result !== 'coerced'), cases };
+		this.#tagged.set(key, input);
+		return { tagged: { name: input.name, namesSlot: input.namesSlot } };
+	}
+
+	#zero(): Pick<NumberFunctionInput, 'zero'> {
+		const numeric = new Set(this.#numbers.map(([kind]) => kind));
+		const besideNumbers = new Set([...this.#nodeMap.nodes.values()].flatMap((node) => storageNodeOf(node).slots).flatMap((slot) => {
+			const { leafKinds } = slotResolverKinds(slot, this.#nodeMap);
+			return leafKinds.some((kind) => numeric.has(kind)) ? leafKinds : [];
+		}));
+		const check = this.#ranked.find((candidate) => besideNumbers.has(candidate.kind) && textCheckAccepts(candidate, '0'));
+		const entry = check === undefined || numeric.has(check.kind) ? undefined : this.#texts.get(check.kind);
+		switch (entry?.form) {
+			case 'fixed':
+				return { zero: { member: kindRefOf(findKindEntry(this.#kindEntries, entry.kind)!) } };
+			case 'stored':
+				return { zero: { builder: entry.node.rawFactoryName! } };
+			default:
+				return {};
+		}
+	}
+
+	#numberFunction(): NumberFunctionInput | undefined {
+		if (this.#numbers.length === 0) return undefined;
+		return {
+			kind: 'numberFunction',
+			...this.#zero(),
+			literals: this.#numbers.flatMap(([kind, integer, signed]): NumberFunctionInput['literals'] => {
+				const entry = this.#texts.get(kind);
+				if (entry?.form === 'interior') return [{ build: { lexed: this.lexed(kind) }, integer, signed }];
+				return entry?.form === 'stored' ? [{ build: { pattern: entry.guard.constName, builder: entry.node.rawFactoryName! }, integer, signed }] : [];
+			})
+		};
+	}
+}

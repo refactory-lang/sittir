@@ -68,14 +68,13 @@ describe('from() for a hoisted form', () => {
 		expect(classifyFromEmission('_impl_positive', node, { kindEntries: collectKindEntries(nodeMap, generatedIdTables), nodeMap })).toBe('emit');
 	});
 
-	it('emits the form its own coercer and a _fromMap row', () => {
+	it('gives the form a coercer of its own, by the name the model records', () => {
 		const { nodeMap, generatedIdTables } = withGeneratedIdTables((kindEntries) => makeImplNodeMap(kindEntries));
-		const fromFn = nodeMap.nodes.get('_impl_positive')!.fromFunctionName;
+		const { coercer } = nodeMap.nodes.get('_impl_positive')!;
 		const src = emitFrom({ generatedIdTables, grammar: 'synth', nodeMap });
 
-		expect(fromFn).toBeDefined();
-		expect(src).toMatch(new RegExp(`export function ${fromFn}<const I extends [^>]+>\\(input: RefusingInput<I, `));
-		expect(src).toContain(`_impl_positive: ${fromFn}`);
+		expect(coercer).toBe('coerceToImplPositive');
+		expect(src).toMatch(new RegExp(`export function ${coercer}<const I extends [^>]+>\\(input: RefusingInput<I, `));
 	});
 
 	it('keeps the form off the top level of the ir namespace', () => {

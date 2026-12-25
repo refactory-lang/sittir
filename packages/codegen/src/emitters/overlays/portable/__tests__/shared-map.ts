@@ -13,7 +13,7 @@ import type { PortableMapOutput } from '../portable-map.ts';
 
 export interface GeneratedFacts {
 	readonly factoriesHoldFactoryMap: boolean;
-	readonly fromHoldsFromMap: boolean;
+	readonly fromHoldsCoercers: boolean;
 	readonly nodeCount: number;
 }
 
@@ -28,7 +28,7 @@ export const generateMap = async (grammar: string, root: string = tmpdir()): Pro
 	const { reads: _reads, ...map } = generated.portableMap;
 	const generatedFacts: GeneratedFacts = {
 		factoriesHoldFactoryMap: generated.factories.includes('_factoryMap'),
-		fromHoldsFromMap: generated.from.includes('_fromMap'),
+		fromHoldsCoercers: generated.from.includes('export function coerceTo'),
 		nodeCount: generated.nodeMap.nodes.size
 	};
 	return { ...map, generated: generatedFacts };

@@ -12,7 +12,7 @@ import { assertNever } from '../polymorph-variant.ts';
 import { numberInputTypeOf, numericLeafInputTypes } from './interior.ts';
 import { bareInteriorText, kindNumberShape, numericLeafShape } from '../compiler/model/interior.ts';
 import { kindDiscriminantExpr, kindDiscriminantType, kindRefOf, errorKindEntry, findKindEntryForLiteral, fixedTextKinds, hasKindId, kindIdRef, kindIdType } from './kind-discriminant.ts';
-import { collectKindEntries, findKindEntry, isUncarriedCopyEntry, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
+import { aliasIdsOf, collectKindEntries, findKindEntry, kindNamesById, isUncarriedCopyEntry, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import { kindTypeName } from '../compiler/model/casing.ts';
 import { grammarNodeTypeName } from '../grammars.ts';
 import { grammarTypeMapName } from './engine.ts';
@@ -54,7 +54,7 @@ import {
 	fixedTextOfKind,
 	snakeToCamel
 } from '../compiler/model/node-map.ts';
-import { LIST_ROW_TYPES, bareNodesType, kindIdsType, soleWrappedKindOf, optionsTypeOf, shadowedSlotTexts, isRequired, isMultiple, isNonEmpty, slotListType, finalSeatOf, referencedKinds, fieldTypeComponents, nodeType, typeNamed, subtypesThroughCopies, emitsBuildArgsAlias, emitsPlainBuiltAlias, scalarLeafKinds, canonicalSeparatedListField, enumMemberDiscriminantType, needsNonEmptyHoist, spelledReadTypeExpression, kindEnumTextEntries, storedLeafTextEntries, type KindEnumTextEntry } from './shared.ts';
+import { LIST_ROW_TYPES, bareNodesType, kindIdsType, slotStoredIds, soleWrappedKindOf, optionsTypeOf, shadowedSlotTexts, isRequired, isMultiple, isNonEmpty, slotListType, finalSeatOf, referencedKinds, fieldTypeComponents, nodeType, typeNamed, subtypesThroughCopies, emitsBuildArgsAlias, emitsPlainBuiltAlias, scalarLeafKinds, canonicalSeparatedListField, enumMemberDiscriminantType, needsNonEmptyHoist, spelledReadTypeExpression, kindEnumTextEntries, storedLeafTextEntries, type KindEnumTextEntry } from './shared.ts';
 import { placedIdsAt } from './place.ts';
 import { arrayFormAt, arrayKindAt, defaultArrayKind, heldContentSlot } from '../compiler/model/from.ts';
 import { fromBareInput, bareValueSlot, soleSlotFacts } from '../compiler/model/shared.ts';
@@ -548,21 +548,17 @@ export function kindsEmitInput(entries: readonly KindEnumEntry[]): KindsEmitInpu
 }
 
 function emitKindIdEnumAndLookups(lines: TypesLines, entries: KindEnumEntry[], nodeMap: NodeMap): void {
-	const ownIds = new Set(entries.map((entry) => entry.id));
-	const aliasIdOf = (entry: KindEnumEntry): number | undefined =>
-		entry.parseId === undefined || ownIds.has(entry.parseId) ? undefined : entry.parseId;
-	const withAliases = (textOf: (entry: KindEnumEntry) => string, aliasTextOf: (entry: KindEnumEntry) => string): (readonly [number, string])[] =>
-		entries.flatMap((entry) => {
-			const aliasId = aliasIdOf(entry);
-			return [[entry.id, textOf(entry)] as const, ...(aliasId === undefined ? [] : [[aliasId, aliasTextOf(entry)] as const])];
-		});
-	lines.item({ kind: 'lookupTable', name: 'KIND_NAMES', entries: withAliases((entry) => modelKindOfEntry(entry, entries), (entry) => modelKindOfEntry(entry, entries)) });
+	const aliasIds = aliasIdsOf(entries);
+	lines.item({ kind: 'lookupTable', name: 'KIND_NAMES', entries: kindNamesById(entries) });
 
 	lines.item({
 		kind: 'lookupTable',
 		name: 'KIND_DISPLAY_NAMES',
 		doc: 'Parser display label of each kind id: the spelling of an anonymous token the reader sends without text, and the label validator bridging matches. Never use for wrapNode dispatch.',
-		entries: withAliases(treeNameOf, (entry) => entry.parseName ?? treeNameOf(entry))
+		entries: entries.flatMap((entry) => {
+			const aliasId = aliasIds.get(entry);
+			return [[entry.id, treeNameOf(entry)] as const, ...(aliasId === undefined ? [] : [[aliasId, entry.parseName ?? treeNameOf(entry)] as const])];
+		})
 	});
 
 	const literalTextById = new Map<number, string>();
@@ -573,7 +569,7 @@ function emitKindIdEnumAndLookups(lines: TypesLines, entries: KindEnumEntry[], n
 			const entry = findKindEntry(entries, name);
 			if (entry === undefined) continue;
 			literalTextById.set(entry.id, text);
-			const aliasId = aliasIdOf(entry);
+			const aliasId = aliasIds.get(entry);
 			if (aliasId !== undefined) {
 				literalTextById.set(aliasId, text);
 			}
@@ -1316,31 +1312,10 @@ function spelledTextsOf(storageInfo: ReturnType<typeof resolveFieldStorageInfo>)
 	return storageInfo.spelled ? storageInfo.texts : [];
 }
 
-function enumStorageDiscriminantType(
-	storageInfo: ReturnType<typeof resolveFieldStorageInfo>,
-	nodeMap: NodeMap,
-	kindEntries: readonly KindEnumEntry[]
-): TypeExpression {
-	const members = new Map<string, TypeExpression>();
-	const add = (entry: KindEnumEntry): void => void members.set(kindIdRef(entry), kindIdType(entry));
-	for (const enumKind of storageInfo.enumKinds) {
-		const entry = findKindEntry(kindEntries, enumKind);
-		if (entry) add(entry);
-		const node = nodeMap.nodes.get(enumKind);
-		const nodeStorage = node === undefined ? undefined : storageNodeOf(node);
-		if (!(nodeStorage instanceof AssembledEnum)) continue;
-		for (const value of nodeStorage.values) {
-			const rec = nodeStorage.resolvedByText.get(value);
-			const valueEntry =
-				rec !== undefined ? findKindEntry(kindEntries, rec.kind) : findKindEntryForLiteral(kindEntries, value);
-			if (valueEntry) add(valueEntry);
-		}
-	}
-	for (const text of storageInfo.texts) {
-		const entry = findKindEntryForLiteral(kindEntries, text);
-		if (entry) add(entry);
-	}
-	return members.size === 0 ? predefinedType('number') : unionType([...members.values()]);
+function storedIdsType(f: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): TypeExpression {
+	const byId = new Map(kindEntries.map((entry) => [entry.id, entry]));
+	const ids = slotStoredIds(f, nodeMap, kindEntries);
+	return ids.length === 0 ? predefinedType('number') : unionType(ids.map((id) => kindIdType(byId.get(id)!)));
 }
 
 function storageFieldType(
@@ -1359,7 +1334,7 @@ function storageFieldType(
 		return predefinedType('number');
 	}
 	if (storageInfo.kind === 'kindEnum') {
-		const ids = enumStorageDiscriminantType(storageInfo, nodeMap, kindEntries);
+		const ids = storedIdsType(f, nodeMap, kindEntries);
 		return hasBlankArm(f) ? unionType([ids, literalType(BLANK_KIND_ID)]) : ids;
 	}
 	if (storageInfo.kind === 'mixedEnum') {
@@ -1419,10 +1394,10 @@ function storedInputHintType(
 	}
 	if (storageInfo.kind === 'mixedEnum') {
 		const nodeParts = slotTypeParts(f, nodeMap, undefined, narrowing, kindEntries, '', false).parts;
-		return unionType([genericType('KindEnum', stringUnionType(spelledTextsOf(storageInfo)), enumStorageDiscriminantType(storageInfo, nodeMap, kindEntries)), ...nodeParts]);
+		return unionType([genericType('KindEnum', stringUnionType(spelledTextsOf(storageInfo)), storedIdsType(f, nodeMap, kindEntries)), ...nodeParts]);
 	}
 	if (storageInfo.kind === 'kindEnum') {
-		return genericType('KindEnum', stringUnionType(spelledTextsOf(storageInfo)), enumStorageDiscriminantType(storageInfo, nodeMap, kindEntries));
+		return genericType('KindEnum', stringUnionType(spelledTextsOf(storageInfo)), storedIdsType(f, nodeMap, kindEntries));
 	}
 	return undefined;
 }

@@ -15,22 +15,22 @@ describe('a config bag names its kind with a kind id', () => {
 		expect(rs.build.parametersElements(parameter('b', 'i32'), parameter('c', 'u8')).$render()).toBe('b: i32, c: u8');
 	});
 
-	it('rejects an untagged bag where the list element could be more than one kind, naming the candidates', () => {
+	it('rejects an untagged bag where the list element could be more than one kind, asking for the tag', () => {
 		expect(() => rs.build.parameters(rs.build.parametersElements({ name: 'b', type: 'i32' } as never))).toThrow(
-			/a bag in this list needs a \$type tag naming one of \[attributed_parameter, .*\bparameter\b/
+			/^ParametersElements\.items: takes a \$type tag, or a config with the key content, not \{"name":"b"/
 		);
 	});
 
 	it('rejects a kind name where a kind id is required', () => {
 		expect(() =>
 			rs.build.enumVariant({ name: 'V', body: { $type: 'field_declaration', name: 'a', type: 'i32' } as never })
-		).toThrow(/the \$type tag "field_declaration" is not a kind id of \[/);
+		).toThrow(/^EnumVariant\.body: takes field_declaration_list, ordered_field_declaration_list, not \{"\$type":"field_declaration"/);
 	});
 
 	it('rejects a supertype tag, so the tag always names the kind that is built', () => {
 		expect(() =>
 			rs.build.enumVariant({ name: 'V', body: { $type: rs.kinds.Expression, name: 'a', type: 'i32' } as never })
-		).toThrow(/is not a kind id of \[/);
+		).toThrow(/^EnumVariant\.body: takes field_declaration_list, ordered_field_declaration_list, not _expression$/);
 	});
 });
 
@@ -64,13 +64,13 @@ describe('a kind tag must name a kind the slot admits, directly or through a wra
 
 	it('rejects a branch kind the slot does not admit, naming the candidates', () => {
 		expect(() => variant({ $type: rs.kinds.Block })).toThrow(
-			/the \$type tag \d+ is not a kind id of \[field_declaration_list, ordered_field_declaration_list/
+			/^EnumVariant\.body: takes field_declaration_list, ordered_field_declaration_list, not block$/
 		);
 	});
 
 	it('rejects a kind a list does not admit, naming the candidates', () => {
 		expect(() => rs.build.parameters(rs.build.parametersElements({ $type: rs.kinds.Block } as never))).toThrow(
-			/the \$type tag \d+ is not a kind id of \[attributed_parameter, .*\bparameter\b/
+			/^ParametersElements\.items: takes parameter, variadic_parameter, _type, not block$/
 		);
 	});
 
@@ -81,7 +81,7 @@ describe('a kind tag must name a kind the slot admits, directly or through a wra
 			rs.build.parameters(
 				rs.build.parametersElements(parameter('a', 'i32'), { name: 'verbose', type: 'bool' } as never)
 			)
-		).toThrow(/a bag in this list needs a \$type tag/);
+		).toThrow(/^ParametersElements\.items: takes a \$type tag, or a config with the key content, not \{"name":"verbose"/);
 	});
 });
 

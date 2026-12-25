@@ -655,22 +655,6 @@ export function kindEnumTextMapExpr(
 	return textMapExpr(kindEnumSpelledEntries(f, nodeMap, kindEntries));
 }
 
-export function kindEnumMemberDiscriminants(
-	f: AssembledNonterminal,
-	nodeMap: NodeMap,
-	kindEntries: readonly KindEnumEntry[]
-): string[] {
-	return kindEnumTextEntries(f, nodeMap, kindEntries).map(({ discriminant }) => discriminant);
-}
-
-export function keywordArmTextMapExpr(
-	f: AssembledNonterminal,
-	nodeMap: NodeMap,
-	kindEntries: readonly KindEnumEntry[]
-): string {
-	return textMapExpr(takenKeywordEntries(f, nodeMap, kindEntries));
-}
-
 export function takenKeywordEntries(
 	f: AssembledNonterminal,
 	nodeMap: NodeMap,
@@ -744,15 +728,6 @@ export function splicedEnvelopeAdmission(
 	const entry = findKindEntry(kindEntries, envelope.kind);
 	const spec = `[${kindDiscriminantExpr(envelope.kind, nodeMap, kindEntries)}, ${asciiJson(storageNodeOf(envelope).slots[0]!.propertyName)}, ${asciiJson(entry?.parseName ?? envelope.kind)}]`;
 	return `admitSplicedEnvelope<${storedSlotType(f, typeName)}>(${expr}, ${spec}, '${typeName}.${f.propertyName}')`;
-}
-
-export function splicedEnvelopeKindExprs(
-	f: AssembledNonterminal,
-	nodeMap: NodeMap,
-	kindEntries: readonly KindEnumEntry[]
-): readonly string[] {
-	const envelope = splicedDisplayOf(f, nodeMap);
-	return envelope === undefined ? [] : [kindDiscriminantExpr(envelope.kind, nodeMap, kindEntries)];
 }
 
 export function splicedEnvelopeTypeExpression(f: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): TypeExpression | undefined {

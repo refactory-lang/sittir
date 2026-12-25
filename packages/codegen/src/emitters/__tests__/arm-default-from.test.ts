@@ -6,15 +6,13 @@ import { AssembledBranch, AssembledPattern, type AssembledNode } from '../../com
 import type { ChoiceRule, SeqRule } from '@sittir/model/rule';
 import { flatten } from '../../compiler/flatten.ts';
 import { makeNodeMapWith, withGeneratedIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
-import { emitFrom } from '../../__tests__/helpers/emit-from.ts';
+import { looseModule } from '../../__tests__/helpers/loose-module.ts';
 
 /**
  * Mirrors rust's `impl_item` trait clause: one slot, two arms wrapping the
  * same `trait` field, so a bare value fits either and the resolver cannot
  * choose on its own. `arm.default` stamps `annotations.default` on the arm
- * a bare, kindless value hoists into; this pins that the stamp reaches the
- * emitted resolver call — not through a shared "pick one of N arms" helper,
- * but as the field's own declared default.
+ * a bare, kindless value goes into.
  */
 function clauseRule(negative: boolean): SeqRule<'link'> {
 	return {
@@ -60,56 +58,28 @@ function makeImplNodeMap(declareDefault: boolean, kindEntries: readonly Generate
 	return makeNodeMapWith(nodes);
 }
 
-/** The body of the `clause` slot's own resolver — the one `_resolveOne` call under test. */
-function clauseResolverCall(src: string): string {
-	const lines = src.split('\n');
-	const at = lines.findIndex((l) => l.includes('export function resolveImpl_clause('));
-	if (at === -1) throw new Error('fixture emitted no resolveImpl_clause; the slot shape changed');
-	return lines[at + 1]!.trim();
-}
+const implOf = (declareDefault: boolean) => looseModule({ grammar: 'synth', ...withGeneratedIdTables((kindEntries) => makeImplNodeMap(declareDefault, kindEntries)) });
 
-describe('arm.default reaches the emitted resolver as a hoist target', () => {
-	it('passes the declared arm as the resolver call default', () => {
-		const src = emitFrom({ grammar: 'synth', ...withGeneratedIdTables((kindEntries) => makeImplNodeMap(true, kindEntries))});
+describe('a text either arm of a slot could take', () => {
+	it('goes into the arm the author declared the default', () => {
+		const { loose } = implOf(true);
 
-		expect(clauseResolverCall(src)).toMatch(/\(value, _K\d+, _K\d+, "_impl_positive"[,)]/);
+		expect(loose.coerceToImpl!({ clause: 'display' })).toMatchObject({ builder: 'buildImpl', args: [{ builder: 'buildImplPositive', args: [{ builder: 'buildIdentifier', args: ['display'] }] }] });
 	});
 
-	it('emits a three-argument call when no arm is declared', () => {
-		const src = emitFrom({ grammar: 'synth', ...withGeneratedIdTables((kindEntries) => makeImplNodeMap(false, kindEntries))});
+	it('is refused, naming the arms, when no arm is declared the default', () => {
+		const { loose } = implOf(false);
 
-		const call = clauseResolverCall(src);
-		expect(call).not.toMatch(/\(value, _K\d+, _K\d+, "_impl_positive"[,)]/);
-		expect(call).not.toContain('"_impl_negative")');
+		expect(() => loose.coerceToImpl!({ clause: 'display' })).toThrow(/Impl\.clause: takes _impl_positive, _impl_negative, not "display"/);
 	});
 
-	it('never nominates an arm the author did not declare', () => {
-		const src = emitFrom({ grammar: 'synth', ...withGeneratedIdTables((kindEntries) => makeImplNodeMap(true, kindEntries))});
+	it('goes into the other arm where the caller names it', () => {
+		const { loose, kinds } = implOf(true);
 
-		expect(clauseResolverCall(src)).not.toContain('"_impl_negative")');
+		expect(loose.coerceToImpl!({ clause: { $type: kinds.ImplNegative, trait: 'display' } })).toMatchObject({ builder: 'buildImpl', args: [{ builder: 'buildImplNegative' }] });
 	});
 
-	it('makes both arms string-capable through the bare-input closure', () => {
-		// Each arm forwards to a `trait` slot admitting the `identifier` pattern,
-		// so a bare string can reach either — which is why the default is needed.
-		const src = emitFrom({ grammar: 'synth', ...withGeneratedIdTables((kindEntries) => makeImplNodeMap(true, kindEntries))});
-
-		const set = src.split('\n').find((l) => l.includes('_STRING_CAPABLE_BRANCHES')) ?? '';
-		expect(set).toContain("'_impl_positive'");
-		expect(set).toContain("'_impl_negative'");
-	});
-
-	it('hoists a bare, kindless value into the default inline — no shared arm-picking helper exists', () => {
-		const src = emitFrom({ grammar: 'synth', ...withGeneratedIdTables((kindEntries) => makeImplNodeMap(true, kindEntries))});
-
-		expect(src).not.toContain('function _pickArm(');
-		expect(src).toContain('typeof v === "object" && !Array.isArray(v)');
-		expect(src).toContain('candidates.includes(defaultArm)');
-	});
-
-	it('emits a clear ambiguity error when no default is declared', () => {
-		const src = emitFrom({ grammar: 'synth', ...withGeneratedIdTables((kindEntries) => makeImplNodeMap(false, kindEntries))});
-
-		expect(src).toContain('declare the arm (arm.default)');
+	it('leaves a config without a tag refused, whether or not an arm is the default', () => {
+		for (const declareDefault of [true, false]) expect(() => implOf(declareDefault).loose.coerceToImpl!({ clause: { trait: 'display' } })).toThrow(/Impl\.clause: takes/);
 	});
 });

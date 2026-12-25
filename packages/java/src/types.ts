@@ -2863,6 +2863,7 @@ export interface ClassLiteral {
 		readonly content:
 			| KindEnum<
 					'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean' | 'void',
+					| TSKindId.VoidType
 					| TSKindId.ByteKeyword
 					| TSKindId.ShortKeyword
 					| TSKindId.IntKeyword
@@ -2871,7 +2872,6 @@ export interface ClassLiteral {
 					| TSKindId.FloatKeyword
 					| TSKindId.DoubleKeyword
 					| TSKindId.BooleanType
-					| TSKindId.VoidType
 			  >
 			| UnannotatedType;
 	};
@@ -3040,7 +3040,7 @@ export interface FieldAccess {
 		readonly object:
 			| KindEnum<
 					'true' | 'false' | 'null' | 'this' | 'super',
-					TSKindId.True | TSKindId.False | TSKindId.NullLiteral | TSKindId.This | TSKindId.Super
+					TSKindId.Super | TSKindId.True | TSKindId.False | TSKindId.NullLiteral | TSKindId.This
 			  >
 			| PrimaryExpression
 			| QualifiedSuper;
@@ -3255,6 +3255,10 @@ export interface MethodReference {
 					| 'null'
 					| 'this'
 					| 'super',
+					| TSKindId.Super
+					| TSKindId.True
+					| TSKindId.False
+					| TSKindId.NullLiteral
 					| TSKindId.ByteKeyword
 					| TSKindId.ShortKeyword
 					| TSKindId.IntKeyword
@@ -3263,11 +3267,7 @@ export interface MethodReference {
 					| TSKindId.FloatKeyword
 					| TSKindId.DoubleKeyword
 					| TSKindId.BooleanType
-					| TSKindId.True
-					| TSKindId.False
-					| TSKindId.NullLiteral
 					| TSKindId.This
-					| TSKindId.Super
 			  >
 			| Type
 			| PrimaryExpression
@@ -7953,6 +7953,7 @@ export interface MethodDeclaration {
 		readonly return_type:
 			| KindEnum<
 					'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean' | 'void',
+					| TSKindId.VoidType
 					| TSKindId.ByteKeyword
 					| TSKindId.ShortKeyword
 					| TSKindId.IntKeyword
@@ -7961,7 +7962,6 @@ export interface MethodDeclaration {
 					| TSKindId.FloatKeyword
 					| TSKindId.DoubleKeyword
 					| TSKindId.BooleanType
-					| TSKindId.VoidType
 			  >
 			| UnannotatedType;
 		readonly throws?: readonly Type[] | undefined;
@@ -8838,7 +8838,7 @@ export interface MethodInvocationArm {
 		readonly object:
 			| KindEnum<
 					'true' | 'false' | 'null' | 'this' | 'super',
-					TSKindId.True | TSKindId.False | TSKindId.NullLiteral | TSKindId.This | TSKindId.Super
+					TSKindId.Super | TSKindId.True | TSKindId.False | TSKindId.NullLiteral | TSKindId.This
 			  >
 			| PrimaryExpression
 			| QualifiedSuper;
@@ -9803,6 +9803,7 @@ type _N20 =
 	| TSKindId.False
 	| TSKindId.CharacterLiteral
 	| TSKindId.NullLiteral
+	| TSKindId.Semi
 	| TSKindId.This
 	| TSKindId.DecimalIntegerLiteralArm1
 	| TSKindId.DecimalIntegerLiteralArm2

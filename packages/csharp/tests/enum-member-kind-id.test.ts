@@ -15,6 +15,6 @@ describe.each(['object', 'arena'] as const)('classDeclaration.modifiers, %s stor
 	});
 
 	it('refuses the member given by its spelling, naming the slot', async () => {
-		await expect(render({ modifiers: ['static'] })).rejects.toThrow(/ClassDeclaration\.modifiers: an enum member is given by its kind id/);
+		await expect(render({ modifiers: ['static'] })).rejects.toThrow(/^ClassDeclaration\.modifiers: takes one of kinds\..*, not "static"$/);
 	});
 });

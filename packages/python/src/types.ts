@@ -2116,7 +2116,10 @@ export interface SimpleStatements {
 	};
 	readonly __looseHints__?: {
 		readonly statements: NonEmptyArray<
-			| KindEnum<'pass' | 'break' | 'continue', TSKindId.PassKeyword | TSKindId.BreakKeyword | TSKindId.ContinueKeyword>
+			| KindEnum<
+					'pass' | 'break' | 'continue',
+					TSKindId.PassStatement | TSKindId.BreakStatement | TSKindId.ContinueStatement
+			  >
 			| SimpleStatement
 		>;
 	};
@@ -2241,7 +2244,7 @@ export interface ImportFromStatement {
 		readonly _content: 'content';
 	};
 	readonly __inputHints__?: {
-		readonly content: KindEnum<'*', TSKindId.WildcardImport | TSKindId.Star> | ImportList | ParenthesizedImportList;
+		readonly content: KindEnum<'*', TSKindId.WildcardImport> | ImportList | ParenthesizedImportList;
 	};
 	readonly __bareNodes__?: {
 		readonly module: _N6;
@@ -2336,7 +2339,7 @@ export interface Chevron {
 	};
 	readonly __inputHints__?: {
 		readonly expression:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -2361,10 +2364,10 @@ export interface AssertStatement {
 	};
 	readonly __inputHints__?: {
 		readonly condition:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression;
 		readonly message?:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -2391,7 +2394,7 @@ export interface ExpressionStatement {
 	};
 	readonly __inputHints__?: {
 		readonly content:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression
 			| ExpressionStatementTuple
 			| Assignment
@@ -2425,7 +2428,7 @@ export interface NamedExpression {
 	};
 	readonly __inputHints__?: {
 		readonly right:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -2466,7 +2469,7 @@ export interface ReturnStatement {
 	};
 	readonly __inputHints__?: {
 		readonly expressions?:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression
 			| ExpressionList;
 	};
@@ -2490,7 +2493,7 @@ export interface DeleteStatement {
 	};
 	readonly __inputHints__?: {
 		readonly expressions:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression
 			| ExpressionList;
 	};
@@ -2516,11 +2519,11 @@ export interface RaiseStatement {
 	};
 	readonly __inputHints__?: {
 		readonly expressions?:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression
 			| ExpressionList;
 		readonly cause?:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -2551,7 +2554,7 @@ export interface IfStatement {
 	};
 	readonly __inputHints__?: {
 		readonly condition:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression;
 	};
 	readonly __looseHints__?: {
@@ -2598,7 +2601,7 @@ export interface ElifClause {
 	};
 	readonly __inputHints__?: {
 		readonly condition:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression;
 	};
 	readonly __looseHints__?: {
@@ -2670,7 +2673,7 @@ export interface MatchStatement {
 	};
 	readonly __inputHints__?: {
 		readonly subject:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression
 			| ExpressionList;
 		readonly body: readonly CaseClause[];
@@ -2777,7 +2780,7 @@ export interface ForStatement {
 	readonly __inputHints__?: {
 		readonly async?: BaseBooleanKeyword<'async'>;
 		readonly iterable:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression
 			| ExpressionList;
 		readonly alternative?: Suite | undefined;
@@ -2837,7 +2840,7 @@ export interface WhileStatement {
 	};
 	readonly __inputHints__?: {
 		readonly condition:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression;
 		readonly alternative?: Suite | undefined;
 	};
@@ -3059,7 +3062,7 @@ export interface WithItem {
 	};
 	readonly __inputHints__?: {
 		readonly value:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| (Exclude<Expression, NamedExpression> | AsPattern);
 	};
 	readonly __bareNodes__?: {
@@ -3104,7 +3107,7 @@ export interface FunctionDefinition {
 	readonly __looseHints__?: {
 		readonly type_parameters?: NonEmptyArray<TypeParam> | TypeParamsItems;
 		readonly parameters:
-			| NonEmptyArray<KindEnum<'*' | '/', TSKindId.Star | TSKindId.Slash> | Parameter>
+			| NonEmptyArray<KindEnum<'*' | '/', TSKindId.PositionalSeparator | TSKindId.KeywordSeparator> | Parameter>
 			| ParametersElements;
 		readonly body: BareArray<SuiteBlock, 'block'>;
 	};
@@ -3174,7 +3177,7 @@ export interface Parameters {
 	};
 	readonly __looseHints__?: {
 		readonly elements?:
-			| NonEmptyArray<KindEnum<'*' | '/', TSKindId.Star | TSKindId.Slash> | Parameter>
+			| NonEmptyArray<KindEnum<'*' | '/', TSKindId.PositionalSeparator | TSKindId.KeywordSeparator> | Parameter>
 			| ParametersElements;
 	};
 	readonly __bareNodes__?: {
@@ -3218,7 +3221,7 @@ export interface LambdaParameters {
 	};
 	readonly __looseHints__?: {
 		readonly parameters_elements:
-			| NonEmptyArray<KindEnum<'*' | '/', TSKindId.Star | TSKindId.Slash> | Parameter>
+			| NonEmptyArray<KindEnum<'*' | '/', TSKindId.PositionalSeparator | TSKindId.KeywordSeparator> | Parameter>
 			| ParametersElements;
 	};
 	readonly __bareNodes__?: {
@@ -3253,7 +3256,7 @@ export interface ListSplat {
 	};
 	readonly __inputHints__?: {
 		readonly expression:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -3276,7 +3279,7 @@ export interface DictionarySplat {
 	};
 	readonly __inputHints__?: {
 		readonly expression:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -3333,10 +3336,10 @@ export interface ExecStatement {
 	};
 	readonly __inputHints__?: {
 		readonly globals?:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression;
 		readonly locals?:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -3433,7 +3436,7 @@ export interface ClassDefinition {
 	readonly __looseHints__?: {
 		readonly type_parameters?: NonEmptyArray<TypeParam> | TypeParamsItems;
 		readonly bases?: NonEmptyArray<
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression
 			| ListSplat
 			| DictionarySplat
@@ -3553,7 +3556,7 @@ export interface ArgumentList {
 			| NonEmptyArray<
 					| KindEnum<
 							'True' | 'False' | 'None' | '...',
-							TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis
+							TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None
 					  >
 					| Expression
 					| ListSplat
@@ -3641,7 +3644,7 @@ export interface Decorator {
 	};
 	readonly __inputHints__?: {
 		readonly expression:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -3773,7 +3776,7 @@ export interface SimplePattern {
 		readonly content:
 			| KindEnum<
 					'True' | 'False' | 'None' | '_',
-					TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.WildcardPattern | TSKindId.Underscore
+					TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.WildcardPattern
 			  >
 			| ClassPattern
 			| UnionPattern
@@ -3900,7 +3903,7 @@ export interface UnionPattern {
 		readonly patterns: TwoOrMoreArray<
 			| KindEnum<
 					'True' | 'False' | 'None' | '_',
-					TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.WildcardPattern | TSKindId.Underscore
+					TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.WildcardPattern
 			  >
 			| ClassPattern
 			| UnionPattern
@@ -4116,7 +4119,7 @@ export interface KeywordPattern {
 		readonly pattern:
 			| KindEnum<
 					'True' | 'False' | 'None' | '_',
-					TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.WildcardPattern | TSKindId.Underscore
+					TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.WildcardPattern
 			  >
 			| ClassPattern
 			| UnionPattern
@@ -4379,7 +4382,7 @@ export interface DefaultParameter {
 	};
 	readonly __inputHints__?: {
 		readonly default:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -4417,7 +4420,7 @@ export interface TypedDefaultParameter {
 	readonly __inputHints__?: {
 		readonly type: Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType;
 		readonly default:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression;
 	};
 	readonly __wrapperHints__?: {
@@ -4457,7 +4460,7 @@ export interface AsPattern {
 	};
 	readonly __inputHints__?: {
 		readonly expression:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -4488,7 +4491,7 @@ export interface NotOperator {
 	};
 	readonly __inputHints__?: {
 		readonly argument:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -4515,11 +4518,11 @@ export interface BooleanOperator {
 	};
 	readonly __inputHints__?: {
 		readonly left:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression;
 		readonly operator: KindEnum<'and' | 'or', TSKindId.AndKeyword | TSKindId.OrKeyword>;
 		readonly right:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -4565,7 +4568,7 @@ export interface BinaryOperator {
 	};
 	readonly __inputHints__?: {
 		readonly left:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| PrimaryExpression;
 		readonly operator: KindEnum<
 			'+' | '-' | '*' | '@' | '/' | '%' | '//' | '**' | '|' | '&' | '^' | '<<' | '>>',
@@ -4584,7 +4587,7 @@ export interface BinaryOperator {
 			| TSKindId.GtGt
 		>;
 		readonly right:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| PrimaryExpression;
 	};
 	readonly __bareNodes__?: {
@@ -4629,7 +4632,7 @@ export interface UnaryOperator {
 	readonly __inputHints__?: {
 		readonly operator: KindEnum<'+' | '-' | '~', TSKindId.Plus | TSKindId.Dash | TSKindId.Tilde>;
 		readonly argument:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| PrimaryExpression;
 	};
 	readonly __bareNodes__?: {
@@ -4656,7 +4659,7 @@ export interface ComparisonOperator {
 	};
 	readonly __inputHints__?: {
 		readonly left:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| PrimaryExpression;
 	};
 	readonly __bareNodes__?: {
@@ -4719,7 +4722,7 @@ export interface AugmentedAssignment {
 			| TSKindId.PipeEq
 		>;
 		readonly right:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression
 			| ExpressionList
 			| PatternList
@@ -4767,7 +4770,7 @@ export interface Yield {
 	};
 	readonly __inputHints__?: {
 		readonly content?:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| YieldFromClause
 			| Expression
 			| ExpressionList;
@@ -4794,7 +4797,7 @@ export interface Attribute {
 	};
 	readonly __inputHints__?: {
 		readonly object:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| PrimaryExpression;
 	};
 	readonly __bareNodes__?: {
@@ -4822,7 +4825,7 @@ export interface Subscript {
 	};
 	readonly __inputHints__?: {
 		readonly object:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| PrimaryExpression;
 		readonly index: NonEmptyArray<Expression | Slice | ListSplat>;
 	};
@@ -4834,7 +4837,7 @@ export interface Subscript {
 			| NonEmptyArray<
 					| KindEnum<
 							'True' | 'False' | 'None' | '...',
-							TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis
+							TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None
 					  >
 					| Expression
 					| Slice
@@ -4878,10 +4881,10 @@ export interface Slice {
 	};
 	readonly __inputHints__?: {
 		readonly start?:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression;
 		readonly stop?:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -4926,7 +4929,7 @@ export interface Call {
 	};
 	readonly __inputHints__?: {
 		readonly callee:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| PrimaryExpression;
 	};
 	readonly __looseHints__?: {
@@ -4999,7 +5002,7 @@ export interface Type {
 	};
 	readonly __inputHints__?: {
 		readonly content:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression
 			| SplatType
 			| GenericType
@@ -5029,7 +5032,7 @@ export interface SplatType {
 	};
 	readonly __inputHints__?: {
 		readonly type:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| PrimaryExpression
 			| GenericType
 			| MemberType;
@@ -5108,7 +5111,7 @@ export interface UnionType {
 	};
 	readonly __inputHints__?: {
 		readonly types: TwoOrMoreArray<
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| PrimaryExpression
 			| GenericType
 			| MemberType
@@ -5194,7 +5197,7 @@ export interface KeywordArgument {
 	};
 	readonly __inputHints__?: {
 		readonly value:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -5229,7 +5232,7 @@ export interface List {
 			| NonEmptyArray<
 					| KindEnum<
 							'True' | 'False' | 'None' | '...',
-							TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis
+							TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None
 					  >
 					| Expression
 					| Yield
@@ -5282,7 +5285,7 @@ export interface Set {
 			| NonEmptyArray<
 					| KindEnum<
 							'True' | 'False' | 'None' | '...',
-							TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis
+							TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None
 					  >
 					| Expression
 					| Yield
@@ -5332,7 +5335,7 @@ export interface Tuple {
 			| NonEmptyArray<
 					| KindEnum<
 							'True' | 'False' | 'None' | '...',
-							TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis
+							TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None
 					  >
 					| Expression
 					| Yield
@@ -5420,10 +5423,10 @@ export interface Pair {
 	};
 	readonly __inputHints__?: {
 		readonly key:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression;
 		readonly value:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -5452,7 +5455,7 @@ export interface ListComprehension {
 	};
 	readonly __inputHints__?: {
 		readonly body:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression
 			| ListSplat;
 		readonly clauses: NonEmptyArray<ForInClause | IfClause>;
@@ -5537,7 +5540,7 @@ export interface SetComprehension {
 	};
 	readonly __inputHints__?: {
 		readonly body:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression
 			| ListSplat;
 		readonly clauses: NonEmptyArray<ForInClause | IfClause>;
@@ -5582,7 +5585,7 @@ export interface GeneratorExpression {
 	};
 	readonly __inputHints__?: {
 		readonly body:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression
 			| ListSplat;
 		readonly clauses: NonEmptyArray<ForInClause | IfClause>;
@@ -5625,7 +5628,7 @@ export interface ParenthesizedExpression {
 	};
 	readonly __inputHints__?: {
 		readonly expression:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression
 			| Yield;
 	};
@@ -5686,7 +5689,7 @@ export interface ForInClause {
 	readonly __inputHints__?: {
 		readonly async?: BaseBooleanKeyword<'async'>;
 		readonly iterables: NonEmptyArray<
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression
 			| LambdaExpression
 		>;
@@ -5727,7 +5730,7 @@ export interface IfClause {
 	};
 	readonly __inputHints__?: {
 		readonly condition:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -5754,13 +5757,13 @@ export interface ConditionalExpression {
 	};
 	readonly __inputHints__?: {
 		readonly consequence:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression;
 		readonly condition:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression;
 		readonly alternative:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -5836,10 +5839,7 @@ export interface StringContent {
 	};
 	readonly __inputHints__?: {
 		readonly elements: NonEmptyArray<
-			| KindEnum<'\\', TSKindId.NotEscapeSequence | TSKindId.Bslash>
-			| EscapeInterpolation
-			| EscapeSequence
-			| StringFragment
+			KindEnum<'\\', TSKindId.NotEscapeSequence> | EscapeInterpolation | EscapeSequence | StringFragment
 		>;
 	};
 	readonly __bareNodes__?: {
@@ -5871,7 +5871,7 @@ export interface Interpolation {
 	};
 	readonly __inputHints__?: {
 		readonly expression:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression
 			| ExpressionList
 			| PatternList
@@ -5930,7 +5930,7 @@ export interface Await {
 	};
 	readonly __inputHints__?: {
 		readonly expression:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| PrimaryExpression;
 	};
 	readonly __bareNodes__?: {
@@ -6214,7 +6214,7 @@ export interface SliceGroup {
 	};
 	readonly __inputHints__?: {
 		readonly expression?:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -6449,7 +6449,7 @@ export interface PrintStatementChevron {
 			| NonEmptyArray<
 					| KindEnum<
 							'True' | 'False' | 'None' | '...',
-							TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis
+							TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None
 					  >
 					| Expression
 			  >
@@ -6499,7 +6499,7 @@ export interface PrintStatementPlain {
 			| NonEmptyArray<
 					| KindEnum<
 							'True' | 'False' | 'None' | '...',
-							TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis
+							TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None
 					  >
 					| Expression
 			  >
@@ -6998,10 +6998,10 @@ export interface ExceptClauseExceptionNamed {
 	};
 	readonly __inputHints__?: {
 		readonly value:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression;
 		readonly alias?:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -7028,7 +7028,7 @@ export interface ExceptClauseExceptionList {
 	};
 	readonly __inputHints__?: {
 		readonly value: NonEmptyArray<
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression
 		>;
 	};
@@ -7111,7 +7111,7 @@ export interface AssignmentUntyped {
 	};
 	readonly __inputHints__?: {
 		readonly value:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression
 			| ExpressionList
 			| PatternList
@@ -7185,7 +7185,7 @@ export interface AssignmentTyped {
 	readonly __inputHints__?: {
 		readonly type: Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType;
 		readonly value:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression
 			| ExpressionList
 			| PatternList
@@ -7340,7 +7340,7 @@ export interface SuiteInline {
 			| NonEmptyArray<
 					| KindEnum<
 							'pass' | 'break' | 'continue',
-							TSKindId.PassKeyword | TSKindId.BreakKeyword | TSKindId.ContinueKeyword
+							TSKindId.PassStatement | TSKindId.BreakStatement | TSKindId.ContinueStatement
 					  >
 					| SimpleStatement
 			  >
@@ -7475,7 +7475,7 @@ export interface ComparisonOperatorComparator {
 			| TSKindId.IsNot
 		>;
 		readonly primary_expression:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| PrimaryExpression;
 	};
 	readonly __bareNodes__?: {
@@ -7511,7 +7511,7 @@ export interface YieldFromClause {
 	};
 	readonly __inputHints__?: {
 		readonly expression:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -7846,7 +7846,7 @@ export interface ConstructorDeclaration {
 	readonly __looseHints__?: {
 		readonly type_parameters?: NonEmptyArray<TypeParam> | TypeParamsItems;
 		readonly parameters:
-			| NonEmptyArray<KindEnum<'*' | '/', TSKindId.Star | TSKindId.Slash> | Parameter>
+			| NonEmptyArray<KindEnum<'*' | '/', TSKindId.PositionalSeparator | TSKindId.KeywordSeparator> | Parameter>
 			| ParametersElements;
 		readonly body: BareArray<SuiteBlock, 'block'>;
 	};
@@ -8117,7 +8117,7 @@ export interface AsPatternTarget {
 	};
 	readonly __inputHints__?: {
 		readonly content:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -8144,7 +8144,7 @@ export interface LambdaExpression {
 	readonly __inputHints__?: {
 		readonly parameters?: readonly Parameter[] | undefined;
 		readonly body:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression
 			| LambdaExpression;
 	};
@@ -8153,7 +8153,7 @@ export interface LambdaExpression {
 	};
 	readonly __looseHints__?: {
 		readonly parameters?:
-			| NonEmptyArray<KindEnum<'*' | '/', TSKindId.Star | TSKindId.Slash> | Parameter>
+			| NonEmptyArray<KindEnum<'*' | '/', TSKindId.PositionalSeparator | TSKindId.KeywordSeparator> | Parameter>
 			| ParametersElements;
 	};
 	readonly __bareNodes__?: {
@@ -8198,7 +8198,7 @@ export interface FormatExpression {
 	};
 	readonly __inputHints__?: {
 		readonly expression:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression
 			| ExpressionList
 			| PatternList
@@ -8264,7 +8264,7 @@ export interface MethodDeclaration {
 	readonly __looseHints__?: {
 		readonly type_parameters?: NonEmptyArray<TypeParam> | TypeParamsItems;
 		readonly parameters:
-			| NonEmptyArray<KindEnum<'*' | '/', TSKindId.Star | TSKindId.Slash> | Parameter>
+			| NonEmptyArray<KindEnum<'*' | '/', TSKindId.PositionalSeparator | TSKindId.KeywordSeparator> | Parameter>
 			| ParametersElements;
 		readonly body: BareArray<SuiteBlock, 'block'>;
 	};

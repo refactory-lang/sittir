@@ -857,6 +857,8 @@ export function isNode(v: unknown): v is AnyUntypedNode {
 
 export function describeValue(v: unknown): string {
 	if (typeof v === 'string') return v;
+	const kind = taggedKindName(v);
+	if (kind !== undefined) return kind;
 	try {
 		return JSON.stringify(describedData(v)) ?? String(v);
 	} catch {
@@ -866,6 +868,12 @@ export function describeValue(v: unknown): string {
 			return Object.prototype.toString.call(v);
 		}
 	}
+}
+
+function taggedKindName(v: unknown): string | undefined {
+	if (typeof v !== 'object' || v === null || isNode(v)) return undefined;
+	const { $type } = v as { readonly $type?: unknown };
+	return typeof $type === 'number' ? currentHandle()?.current.trivia.kindName($type) : undefined;
 }
 
 function describedData(v: unknown): unknown {
@@ -1128,11 +1136,9 @@ export { snapshotOf } from './snapshot.ts';
 export {
 	interiorPattern,
 	projectInterior,
-	lexedConfig,
 	spelledForm,
 	spelledInterior,
 	unaffixed,
-	refuseSiblingLead,
 	type TokenInterior,
 	type InteriorSlot,
 	type ProjectedInterior

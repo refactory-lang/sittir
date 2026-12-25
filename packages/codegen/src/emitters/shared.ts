@@ -717,10 +717,6 @@ export function emitsFieldResolvers(
 	return classifyChildFactorySurface(node, context.nodeMap) !== 'spread';
 }
 
-export function fieldResolverName(parentTypeName: string, field: AssembledNonterminal): string {
-	return `resolve${parentTypeName}_${field.propertyName}`;
-}
-
 export function needsNonEmptyHoist(field: AssembledNonterminal, nodeMap: NodeMap): boolean {
 	return isNonEmpty(field) && isMultiple(field) && keywordPresenceKind(field, nodeMap) === null;
 }
@@ -759,6 +755,14 @@ export function storedIdsOf(kinds: Iterable<string>, nodeMap: NodeMap, kindEntri
 	return [...new Set(ids)].sort((a, b) => a - b);
 }
 
+export function slotStoredIds(slot: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): number[] {
+	const { leafKinds, branchKinds, tokenKinds } = slotResolverKinds(slot, nodeMap);
+	const members = new Set(kindEnumTextEntries(slot, nodeMap, kindEntries).map(({ discriminant }) => discriminant));
+	const held = [...leafKinds, ...branchKinds].filter((kind) => storageNodeOf(nodeMap.nodes.get(kind))?.storage === 'kindId');
+	const idOf = new Map(kindEntries.map((entry) => [kindIdRef(entry), entry.id]));
+	return [...new Set([...members].flatMap((member) => idOf.get(member) ?? []).concat(storedIdsOf([...held, ...tokenKinds], nodeMap, kindEntries)))];
+}
+
 function bareNodeKindsAt(owner: string, slot: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly string[] | undefined {
 	const seated = wrapperChainFor(nodeMap, owner, slot.name)?.slots.at(-1);
 	const content = seated ?? slot;
@@ -769,7 +773,7 @@ function bareNodeKindsAt(owner: string, slot: AssembledNonterminal, nodeMap: Nod
 	const taken = bareNodeKindsOf(within ?? held, nodeMap);
 	if (taken === undefined) return undefined;
 	const above = [...(seated === undefined ? [] : [seated]), ...(wrapped?.list === undefined ? [] : [wrapped.holder]), ...(within === undefined ? [] : [within])].map((at) => slotResolverKinds(at, nodeMap));
-	return [...new Set([...taken, ...above.flatMap(({ leafKinds, branchKinds }) => [...leafKinds, ...branchKinds])])];
+	return [...new Set([...taken, ...above.flatMap(({ leafKinds, branchKinds, tokenKinds }) => [...leafKinds, ...branchKinds, ...tokenKinds])])];
 }
 
 export function kindIdsType(ids: readonly number[], kindEntries: readonly KindEnumEntry[]): TypeExpression {

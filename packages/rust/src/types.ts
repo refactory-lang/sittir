@@ -3001,7 +3001,7 @@ export interface SourceFile {
 		readonly _statements: 'statements';
 	};
 	readonly __inputHints__?: {
-		readonly statements?: readonly (KindEnum<';', TSKindId.Semi> | Statement)[];
+		readonly statements?: readonly (KindEnum<';', TSKindId.EmptyStatement> | Statement)[];
 	};
 	readonly __bareNodes__?: {
 		readonly statements: _N0;
@@ -3510,8 +3510,6 @@ export interface NonSpecialToken {
 					| 'use'
 					| 'where'
 					| 'while',
-					| TSKindId.TrueKeyword
-					| TSKindId.FalseKeyword
 					| TSKindId.MutableSpecifier
 					| TSKindId.Self
 					| TSKindId.Super
@@ -3589,6 +3587,8 @@ export interface NonSpecialToken {
 					| TSKindId.UseKeyword
 					| TSKindId.WhereKeyword
 					| TSKindId.WhileKeyword
+					| TSKindId.TrueKeyword
+					| TSKindId.FalseKeyword
 			  >
 			| Literal
 			| Identifier;
@@ -3821,7 +3821,7 @@ export interface Attribute {
 	};
 	readonly __inputHints__?: {
 		readonly path:
-			| KindEnum<'self' | 'super' | 'crate', TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | TSKindId.Self>
+			| KindEnum<'self' | 'super' | 'crate', TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate>
 			| Identifier
 			| ScopedIdentifier;
 	};
@@ -3860,7 +3860,7 @@ export interface ForeignModItem {
 	};
 	readonly __looseHints__?: {
 		readonly extern_modifier: ExternModifier | 'extern';
-		readonly body: readonly (KindEnum<';', TSKindId.Semi> | DeclarationStatement)[];
+		readonly body: readonly (KindEnum<';', TSKindId.EmptyStatement> | DeclarationStatement)[];
 	};
 	readonly __bareNodes__?: {
 		readonly body: _N9;
@@ -3892,7 +3892,7 @@ export interface DeclarationList {
 		readonly _declarations: 'declarations';
 	};
 	readonly __inputHints__?: {
-		readonly declarations?: readonly (KindEnum<';', TSKindId.Semi> | DeclarationStatement)[];
+		readonly declarations?: readonly (KindEnum<';', TSKindId.EmptyStatement> | DeclarationStatement)[];
 	};
 	readonly __bareNodes__?: {
 		readonly declarations: never;
@@ -4094,7 +4094,10 @@ export interface EnumVariant {
 	readonly __inputHints__?: {
 		readonly visibility_modifier?: TSKindId.CrateVisibilityModifier | VisibilityModifierPublic | undefined;
 		readonly value?:
-			| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
+			| KindEnum<
+					'true' | 'false' | 'self',
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
+			  >
 			| Expression;
 	};
 	readonly __wrapperHints__?: {
@@ -4208,7 +4211,6 @@ export interface FieldDeclaration {
 					| 'bool'
 					| 'str'
 					| 'char',
-					| TSKindId.Bang
 					| TSKindId.U8Keyword
 					| TSKindId.I8Keyword
 					| TSKindId.U16Keyword
@@ -4226,6 +4228,8 @@ export interface FieldDeclaration {
 					| TSKindId.BoolKeyword
 					| TSKindId.StrKeyword
 					| TSKindId.CharKeyword
+					| TSKindId.UnitType
+					| TSKindId.NeverType
 			  >
 			| Type;
 	};
@@ -4387,7 +4391,6 @@ export interface ConstItem {
 					| 'bool'
 					| 'str'
 					| 'char',
-					| TSKindId.Bang
 					| TSKindId.U8Keyword
 					| TSKindId.I8Keyword
 					| TSKindId.U16Keyword
@@ -4405,10 +4408,15 @@ export interface ConstItem {
 					| TSKindId.BoolKeyword
 					| TSKindId.StrKeyword
 					| TSKindId.CharKeyword
+					| TSKindId.UnitType
+					| TSKindId.NeverType
 			  >
 			| Type;
 		readonly value?:
-			| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
+			| KindEnum<
+					'true' | 'false' | 'self',
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
+			  >
 			| Expression;
 	};
 	readonly __wrapperHints__?: {
@@ -4490,7 +4498,6 @@ export interface StaticItem {
 					| 'bool'
 					| 'str'
 					| 'char',
-					| TSKindId.Bang
 					| TSKindId.U8Keyword
 					| TSKindId.I8Keyword
 					| TSKindId.U16Keyword
@@ -4508,10 +4515,15 @@ export interface StaticItem {
 					| TSKindId.BoolKeyword
 					| TSKindId.StrKeyword
 					| TSKindId.CharKeyword
+					| TSKindId.UnitType
+					| TSKindId.NeverType
 			  >
 			| Type;
 		readonly value?:
-			| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
+			| KindEnum<
+					'true' | 'false' | 'self',
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
+			  >
 			| Expression;
 	};
 	readonly __wrapperHints__?: {
@@ -4597,7 +4609,6 @@ export interface TypeItem {
 					| 'bool'
 					| 'str'
 					| 'char',
-					| TSKindId.Bang
 					| TSKindId.U8Keyword
 					| TSKindId.I8Keyword
 					| TSKindId.U16Keyword
@@ -4615,6 +4626,8 @@ export interface TypeItem {
 					| TSKindId.BoolKeyword
 					| TSKindId.StrKeyword
 					| TSKindId.CharKeyword
+					| TSKindId.UnitType
+					| TSKindId.NeverType
 			  >
 			| Type;
 	};
@@ -4733,7 +4746,6 @@ export interface FunctionItem {
 					| 'bool'
 					| 'str'
 					| 'char',
-					| TSKindId.Bang
 					| TSKindId.U8Keyword
 					| TSKindId.I8Keyword
 					| TSKindId.U16Keyword
@@ -4751,6 +4763,8 @@ export interface FunctionItem {
 					| TSKindId.BoolKeyword
 					| TSKindId.StrKeyword
 					| TSKindId.CharKeyword
+					| TSKindId.UnitType
+					| TSKindId.NeverType
 			  >
 			| Type;
 	};
@@ -4884,7 +4898,6 @@ export interface FunctionSignatureItem {
 					| 'bool'
 					| 'str'
 					| 'char',
-					| TSKindId.Bang
 					| TSKindId.U8Keyword
 					| TSKindId.I8Keyword
 					| TSKindId.U16Keyword
@@ -4902,6 +4915,8 @@ export interface FunctionSignatureItem {
 					| TSKindId.BoolKeyword
 					| TSKindId.StrKeyword
 					| TSKindId.CharKeyword
+					| TSKindId.UnitType
+					| TSKindId.NeverType
 			  >
 			| Type;
 	};
@@ -5057,7 +5072,6 @@ export interface ImplItem {
 					| 'bool'
 					| 'str'
 					| 'char',
-					| TSKindId.Bang
 					| TSKindId.U8Keyword
 					| TSKindId.I8Keyword
 					| TSKindId.U16Keyword
@@ -5075,6 +5089,8 @@ export interface ImplItem {
 					| TSKindId.BoolKeyword
 					| TSKindId.StrKeyword
 					| TSKindId.CharKeyword
+					| TSKindId.UnitType
+					| TSKindId.NeverType
 			  >
 			| Type;
 		readonly body: readonly (Exclude<DeclarationStatement, FunctionItem> | MethodDeclaration)[];
@@ -5088,7 +5104,7 @@ export interface ImplItem {
 		readonly type_parameters?: NonEmptyArray<AttributedTypeParameter> | TypeParametersElements;
 		readonly where_clause?: WhereClause | 'where' | NonEmptyArray<WherePredicate>;
 		readonly body: readonly (
-			| KindEnum<';', TSKindId.Semi>
+			| KindEnum<';', TSKindId.EmptyStatement>
 			| (Exclude<DeclarationStatement, FunctionItem> | MethodDeclaration)
 		)[];
 	};
@@ -5205,7 +5221,6 @@ export interface TraitItem {
 					| 'bool'
 					| 'str'
 					| 'char',
-					| TSKindId.Bang
 					| TSKindId.U8Keyword
 					| TSKindId.I8Keyword
 					| TSKindId.U16Keyword
@@ -5223,6 +5238,8 @@ export interface TraitItem {
 					| TSKindId.BoolKeyword
 					| TSKindId.StrKeyword
 					| TSKindId.CharKeyword
+					| TSKindId.UnitType
+					| TSKindId.NeverType
 			  >
 			| Exclude<Type, BoundedType | FunctionTypePointer>
 			| Lifetime
@@ -5231,7 +5248,7 @@ export interface TraitItem {
 		>;
 		readonly where_clause?: WhereClause | 'where' | NonEmptyArray<WherePredicate>;
 		readonly body: readonly (
-			| KindEnum<';', TSKindId.Semi>
+			| KindEnum<';', TSKindId.EmptyStatement>
 			| (
 					| Exclude<DeclarationStatement, FunctionItem | FunctionSignatureItem>
 					| MethodDeclaration
@@ -5352,7 +5369,6 @@ export interface AssociatedType {
 					| 'bool'
 					| 'str'
 					| 'char',
-					| TSKindId.Bang
 					| TSKindId.U8Keyword
 					| TSKindId.I8Keyword
 					| TSKindId.U16Keyword
@@ -5370,6 +5386,8 @@ export interface AssociatedType {
 					| TSKindId.BoolKeyword
 					| TSKindId.StrKeyword
 					| TSKindId.CharKeyword
+					| TSKindId.UnitType
+					| TSKindId.NeverType
 			  >
 			| Exclude<Type, BoundedType | FunctionTypePointer>
 			| Lifetime
@@ -5455,7 +5473,6 @@ export interface TraitBounds {
 					| 'bool'
 					| 'str'
 					| 'char',
-					| TSKindId.Bang
 					| TSKindId.U8Keyword
 					| TSKindId.I8Keyword
 					| TSKindId.U16Keyword
@@ -5473,6 +5490,8 @@ export interface TraitBounds {
 					| TSKindId.BoolKeyword
 					| TSKindId.StrKeyword
 					| TSKindId.CharKeyword
+					| TSKindId.UnitType
+					| TSKindId.NeverType
 			  >
 			| Exclude<Type, BoundedType | FunctionTypePointer>
 			| Lifetime
@@ -5571,7 +5590,6 @@ export interface RemovedTraitBound {
 					| 'bool'
 					| 'str'
 					| 'char',
-					| TSKindId.Bang
 					| TSKindId.U8Keyword
 					| TSKindId.I8Keyword
 					| TSKindId.U16Keyword
@@ -5589,6 +5607,8 @@ export interface RemovedTraitBound {
 					| TSKindId.BoolKeyword
 					| TSKindId.StrKeyword
 					| TSKindId.CharKeyword
+					| TSKindId.UnitType
+					| TSKindId.NeverType
 			  >
 			| Exclude<Type, BoundedType | FunctionTypePointer>;
 	};
@@ -5674,7 +5694,6 @@ export interface ConstParameter {
 					| 'bool'
 					| 'str'
 					| 'char',
-					| TSKindId.Bang
 					| TSKindId.U8Keyword
 					| TSKindId.I8Keyword
 					| TSKindId.U16Keyword
@@ -5692,6 +5711,8 @@ export interface ConstParameter {
 					| TSKindId.BoolKeyword
 					| TSKindId.StrKeyword
 					| TSKindId.CharKeyword
+					| TSKindId.UnitType
+					| TSKindId.NeverType
 			  >
 			| Type;
 		readonly default?:
@@ -5766,7 +5787,6 @@ export interface TypeParameter {
 					| 'bool'
 					| 'str'
 					| 'char',
-					| TSKindId.Bang
 					| TSKindId.U8Keyword
 					| TSKindId.I8Keyword
 					| TSKindId.U16Keyword
@@ -5784,6 +5804,8 @@ export interface TypeParameter {
 					| TSKindId.BoolKeyword
 					| TSKindId.StrKeyword
 					| TSKindId.CharKeyword
+					| TSKindId.UnitType
+					| TSKindId.NeverType
 			  >
 			| Type;
 	};
@@ -5811,7 +5833,6 @@ export interface TypeParameter {
 					| 'bool'
 					| 'str'
 					| 'char',
-					| TSKindId.Bang
 					| TSKindId.U8Keyword
 					| TSKindId.I8Keyword
 					| TSKindId.U16Keyword
@@ -5829,6 +5850,8 @@ export interface TypeParameter {
 					| TSKindId.BoolKeyword
 					| TSKindId.StrKeyword
 					| TSKindId.CharKeyword
+					| TSKindId.UnitType
+					| TSKindId.NeverType
 			  >
 			| Exclude<Type, BoundedType | FunctionTypePointer>
 			| Lifetime
@@ -5918,7 +5941,6 @@ export interface LifetimeParameter {
 					| 'bool'
 					| 'str'
 					| 'char',
-					| TSKindId.Bang
 					| TSKindId.U8Keyword
 					| TSKindId.I8Keyword
 					| TSKindId.U16Keyword
@@ -5936,6 +5958,8 @@ export interface LifetimeParameter {
 					| TSKindId.BoolKeyword
 					| TSKindId.StrKeyword
 					| TSKindId.CharKeyword
+					| TSKindId.UnitType
+					| TSKindId.NeverType
 			  >
 			| Exclude<Type, BoundedType | FunctionTypePointer>
 			| Lifetime
@@ -5994,7 +6018,7 @@ export interface LetDeclaration {
 		readonly name:
 			| KindEnum<
 					'true' | 'false' | '..' | '_',
-					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.DotDot | TSKindId.Underscore
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.RemainingFieldPattern | TSKindId.WildcardPattern
 			  >
 			| Pattern;
 		readonly type?:
@@ -6017,7 +6041,6 @@ export interface LetDeclaration {
 					| 'bool'
 					| 'str'
 					| 'char',
-					| TSKindId.Bang
 					| TSKindId.U8Keyword
 					| TSKindId.I8Keyword
 					| TSKindId.U16Keyword
@@ -6035,10 +6058,15 @@ export interface LetDeclaration {
 					| TSKindId.BoolKeyword
 					| TSKindId.StrKeyword
 					| TSKindId.CharKeyword
+					| TSKindId.UnitType
+					| TSKindId.NeverType
 			  >
 			| Type;
 		readonly value?:
-			| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
+			| KindEnum<
+					'true' | 'false' | 'self',
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
+			  >
 			| Expression;
 	};
 	readonly __looseHints__?: {
@@ -6097,7 +6125,7 @@ export interface UseDeclaration {
 	readonly __inputHints__?: {
 		readonly visibility_modifier?: TSKindId.CrateVisibilityModifier | VisibilityModifierPublic | undefined;
 		readonly argument:
-			| KindEnum<'self' | 'super' | 'crate', TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | TSKindId.Self>
+			| KindEnum<'self' | 'super' | 'crate', TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate>
 			| Identifier
 			| ScopedIdentifier
 			| UseAsClause
@@ -6156,7 +6184,7 @@ export interface ScopedUseList {
 	};
 	readonly __inputHints__?: {
 		readonly path?:
-			| KindEnum<'self' | 'super' | 'crate', TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | TSKindId.Self>
+			| KindEnum<'self' | 'super' | 'crate', TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate>
 			| Identifier
 			| ScopedIdentifier;
 		readonly list: readonly (
@@ -6177,7 +6205,7 @@ export interface ScopedUseList {
 	readonly __looseHints__?: {
 		readonly list:
 			| NonEmptyArray<
-					| KindEnum<'self' | 'super' | 'crate', TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | TSKindId.Self>
+					| KindEnum<'self' | 'super' | 'crate', TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate>
 					| Identifier
 					| ScopedIdentifier
 					| UseAsClause
@@ -6255,7 +6283,7 @@ export interface UseList {
 	readonly __looseHints__?: {
 		readonly use_clauses?:
 			| NonEmptyArray<
-					| KindEnum<'self' | 'super' | 'crate', TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | TSKindId.Self>
+					| KindEnum<'self' | 'super' | 'crate', TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate>
 					| Identifier
 					| ScopedIdentifier
 					| UseAsClause
@@ -6323,7 +6351,7 @@ export interface UseAsClause {
 	};
 	readonly __inputHints__?: {
 		readonly path:
-			| KindEnum<'self' | 'super' | 'crate', TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | TSKindId.Self>
+			| KindEnum<'self' | 'super' | 'crate', TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate>
 			| Identifier
 			| ScopedIdentifier;
 	};
@@ -6444,7 +6472,7 @@ export interface VariadicParameter {
 		readonly pattern?:
 			| KindEnum<
 					'true' | 'false' | '..' | '_',
-					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.DotDot | TSKindId.Underscore
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.RemainingFieldPattern | TSKindId.WildcardPattern
 			  >
 			| PatternNoTopAlt;
 	};
@@ -6483,7 +6511,7 @@ export interface Parameter {
 		readonly name:
 			| KindEnum<
 					'true' | 'false' | '..' | '_',
-					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.DotDot | TSKindId.Underscore
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.RemainingFieldPattern | TSKindId.WildcardPattern
 			  >
 			| PatternNoTopAlt;
 		readonly type:
@@ -6506,7 +6534,6 @@ export interface Parameter {
 					| 'bool'
 					| 'str'
 					| 'char',
-					| TSKindId.Bang
 					| TSKindId.U8Keyword
 					| TSKindId.I8Keyword
 					| TSKindId.U16Keyword
@@ -6524,6 +6551,8 @@ export interface Parameter {
 					| TSKindId.BoolKeyword
 					| TSKindId.StrKeyword
 					| TSKindId.CharKeyword
+					| TSKindId.UnitType
+					| TSKindId.NeverType
 			  >
 			| Type;
 	};
@@ -6574,7 +6603,7 @@ export interface VisibilityModifier {
 		readonly _content: 'content';
 	};
 	readonly __inputHints__?: {
-		readonly content: KindEnum<'crate', TSKindId.CrateVisibilityModifier | TSKindId.Crate> | VisibilityModifierPublic;
+		readonly content: KindEnum<'crate', TSKindId.CrateVisibilityModifier> | VisibilityModifierPublic;
 	};
 	readonly __bareNodes__?: {
 		readonly content: _N30;
@@ -6620,7 +6649,6 @@ export interface BracketedType {
 					| 'bool'
 					| 'str'
 					| 'char',
-					| TSKindId.Bang
 					| TSKindId.U8Keyword
 					| TSKindId.I8Keyword
 					| TSKindId.U16Keyword
@@ -6638,6 +6666,8 @@ export interface BracketedType {
 					| TSKindId.BoolKeyword
 					| TSKindId.StrKeyword
 					| TSKindId.CharKeyword
+					| TSKindId.UnitType
+					| TSKindId.NeverType
 			  >
 			| Type;
 		readonly trait?:
@@ -6660,7 +6690,6 @@ export interface BracketedType {
 					| 'bool'
 					| 'str'
 					| 'char',
-					| TSKindId.Bang
 					| TSKindId.U8Keyword
 					| TSKindId.I8Keyword
 					| TSKindId.U16Keyword
@@ -6678,6 +6707,8 @@ export interface BracketedType {
 					| TSKindId.BoolKeyword
 					| TSKindId.StrKeyword
 					| TSKindId.CharKeyword
+					| TSKindId.UnitType
+					| TSKindId.NeverType
 			  >
 			| Exclude<Type, BoundedType | FunctionTypePointer>;
 	};
@@ -6748,7 +6779,6 @@ export interface ArrayType {
 					| 'bool'
 					| 'str'
 					| 'char',
-					| TSKindId.Bang
 					| TSKindId.U8Keyword
 					| TSKindId.I8Keyword
 					| TSKindId.U16Keyword
@@ -6766,10 +6796,15 @@ export interface ArrayType {
 					| TSKindId.BoolKeyword
 					| TSKindId.StrKeyword
 					| TSKindId.CharKeyword
+					| TSKindId.UnitType
+					| TSKindId.NeverType
 			  >
 			| Type;
 		readonly length:
-			| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
+			| KindEnum<
+					'true' | 'false' | 'self',
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
+			  >
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -6829,7 +6864,6 @@ export interface TupleType {
 							| 'bool'
 							| 'str'
 							| 'char',
-							| TSKindId.Bang
 							| TSKindId.U8Keyword
 							| TSKindId.I8Keyword
 							| TSKindId.U16Keyword
@@ -6847,6 +6881,8 @@ export interface TupleType {
 							| TSKindId.BoolKeyword
 							| TSKindId.StrKeyword
 							| TSKindId.CharKeyword
+							| TSKindId.UnitType
+							| TSKindId.NeverType
 					  >
 					| Type
 			  >
@@ -7187,7 +7223,6 @@ export interface TypeBinding {
 					| 'bool'
 					| 'str'
 					| 'char',
-					| TSKindId.Bang
 					| TSKindId.U8Keyword
 					| TSKindId.I8Keyword
 					| TSKindId.U16Keyword
@@ -7205,6 +7240,8 @@ export interface TypeBinding {
 					| TSKindId.BoolKeyword
 					| TSKindId.StrKeyword
 					| TSKindId.CharKeyword
+					| TSKindId.UnitType
+					| TSKindId.NeverType
 			  >
 			| Type;
 	};
@@ -7282,7 +7319,6 @@ export interface ReferenceType {
 					| 'bool'
 					| 'str'
 					| 'char',
-					| TSKindId.Bang
 					| TSKindId.U8Keyword
 					| TSKindId.I8Keyword
 					| TSKindId.U16Keyword
@@ -7300,6 +7336,8 @@ export interface ReferenceType {
 					| TSKindId.BoolKeyword
 					| TSKindId.StrKeyword
 					| TSKindId.CharKeyword
+					| TSKindId.UnitType
+					| TSKindId.NeverType
 			  >
 			| Type;
 	};
@@ -7501,7 +7539,10 @@ export interface UnaryExpression {
 	readonly __inputHints__?: {
 		readonly operator: KindEnum<'-' | '*' | '!', TSKindId.Dash | TSKindId.Star | TSKindId.Bang>;
 		readonly argument:
-			| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
+			| KindEnum<
+					'true' | 'false' | 'self',
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
+			  >
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -7529,7 +7570,10 @@ export interface TryExpression {
 	};
 	readonly __inputHints__?: {
 		readonly argument:
-			| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
+			| KindEnum<
+					'true' | 'false' | 'self',
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
+			  >
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -7577,7 +7621,10 @@ export interface BinaryExpression {
 	};
 	readonly __inputHints__?: {
 		readonly left:
-			| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
+			| KindEnum<
+					'true' | 'false' | 'self',
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
+			  >
 			| Expression;
 		readonly operator: KindEnum<
 			'&&' | '||' | '&' | '|' | '^' | '==' | '!=' | '<' | '<=' | '>' | '>=' | '<<' | '>>' | '+' | '-' | '*' | '/' | '%',
@@ -7601,7 +7648,10 @@ export interface BinaryExpression {
 			| TSKindId.Percent
 		>;
 		readonly right:
-			| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
+			| KindEnum<
+					'true' | 'false' | 'self',
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
+			  >
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -7654,10 +7704,16 @@ export interface AssignmentExpression {
 	};
 	readonly __inputHints__?: {
 		readonly left:
-			| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
+			| KindEnum<
+					'true' | 'false' | 'self',
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
+			  >
 			| Expression;
 		readonly right:
-			| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
+			| KindEnum<
+					'true' | 'false' | 'self',
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
+			  >
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -7702,7 +7758,10 @@ export interface CompoundAssignmentExpr {
 	};
 	readonly __inputHints__?: {
 		readonly left:
-			| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
+			| KindEnum<
+					'true' | 'false' | 'self',
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
+			  >
 			| Expression;
 		readonly operator: KindEnum<
 			'+=' | '-=' | '*=' | '/=' | '%=' | '&=' | '|=' | '^=' | '<<=' | '>>=',
@@ -7718,7 +7777,10 @@ export interface CompoundAssignmentExpr {
 			| TSKindId.GtGtEq
 		>;
 		readonly right:
-			| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
+			| KindEnum<
+					'true' | 'false' | 'self',
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
+			  >
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -7763,7 +7825,10 @@ export interface TypeCastExpression {
 	};
 	readonly __inputHints__?: {
 		readonly expression:
-			| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
+			| KindEnum<
+					'true' | 'false' | 'self',
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
+			  >
 			| Expression;
 		readonly type:
 			| KindEnum<
@@ -7785,7 +7850,6 @@ export interface TypeCastExpression {
 					| 'bool'
 					| 'str'
 					| 'char',
-					| TSKindId.Bang
 					| TSKindId.U8Keyword
 					| TSKindId.I8Keyword
 					| TSKindId.U16Keyword
@@ -7803,6 +7867,8 @@ export interface TypeCastExpression {
 					| TSKindId.BoolKeyword
 					| TSKindId.StrKeyword
 					| TSKindId.CharKeyword
+					| TSKindId.UnitType
+					| TSKindId.NeverType
 			  >
 			| Type;
 	};
@@ -7837,7 +7903,10 @@ export interface ReturnExpression {
 	};
 	readonly __inputHints__?: {
 		readonly expression?:
-			| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
+			| KindEnum<
+					'true' | 'false' | 'self',
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
+			  >
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -7863,7 +7932,10 @@ export interface YieldExpression {
 	};
 	readonly __inputHints__?: {
 		readonly expression?:
-			| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
+			| KindEnum<
+					'true' | 'false' | 'self',
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
+			  >
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -7931,7 +8003,7 @@ export interface CallExpression {
 		readonly function:
 			| KindEnum<
 					'true' | 'false' | 'self' | '()',
-					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
+					TSKindId.Self | TSKindId.UnitExpression | TSKindId.TrueKeyword | TSKindId.FalseKeyword
 			  >
 			| UnaryExpression
 			| ReferenceExpression
@@ -8096,7 +8168,10 @@ export interface ParenthesizedExpression {
 	};
 	readonly __inputHints__?: {
 		readonly expression:
-			| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
+			| KindEnum<
+					'true' | 'false' | 'self',
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
+			  >
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -8129,7 +8204,10 @@ export interface TupleExpression {
 	readonly __looseHints__?: {
 		readonly elements:
 			| NonEmptyArray<
-					| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
+					| KindEnum<
+							'true' | 'false' | 'self',
+							TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
+					  >
 					| AttributedElement
 					| Expression
 			  >
@@ -8308,7 +8386,10 @@ export interface FieldInitializer {
 	readonly __inputHints__?: {
 		readonly attributes?: readonly Attribute[];
 		readonly value:
-			| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
+			| KindEnum<
+					'true' | 'false' | 'self',
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
+			  >
 			| Expression;
 	};
 	readonly __wrapperHints__?: {
@@ -8357,7 +8438,10 @@ export interface BaseFieldInitializer {
 	};
 	readonly __inputHints__?: {
 		readonly value:
-			| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
+			| KindEnum<
+					'true' | 'false' | 'self',
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
+			  >
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -8387,7 +8471,10 @@ export interface IfExpression {
 	};
 	readonly __inputHints__?: {
 		readonly condition:
-			| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
+			| KindEnum<
+					'true' | 'false' | 'self',
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
+			  >
 			| Expression
 			| LetCondition
 			| LetChain;
@@ -8431,11 +8518,14 @@ export interface LetCondition {
 		readonly pattern:
 			| KindEnum<
 					'true' | 'false' | '..' | '_',
-					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.DotDot | TSKindId.Underscore
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.RemainingFieldPattern | TSKindId.WildcardPattern
 			  >
 			| Pattern;
 		readonly value:
-			| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
+			| KindEnum<
+					'true' | 'false' | 'self',
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
+			  >
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -8471,12 +8561,18 @@ export interface LetChain {
 	};
 	readonly __inputHints__?: {
 		readonly left:
-			| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
+			| KindEnum<
+					'true' | 'false' | 'self',
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
+			  >
 			| LetChain
 			| LetCondition
 			| Expression;
 		readonly right?: readonly (
-			| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
+			| KindEnum<
+					'true' | 'false' | 'self',
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
+			  >
 			| LetCondition
 			| Expression
 		)[];
@@ -8530,7 +8626,10 @@ export interface MatchExpression {
 	};
 	readonly __inputHints__?: {
 		readonly subject:
-			| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
+			| KindEnum<
+					'true' | 'false' | 'self',
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
+			  >
 			| Expression;
 		readonly body: readonly [...MatchArm[], LastMatchArm] | readonly [];
 	};
@@ -8611,7 +8710,10 @@ export interface LastMatchArm {
 	};
 	readonly __inputHints__?: {
 		readonly body:
-			| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
+			| KindEnum<
+					'true' | 'false' | 'self',
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
+			  >
 			| Expression;
 		readonly trailing_comma?: KindEnum<',', TSKindId.Comma>;
 	};
@@ -8669,11 +8771,14 @@ export interface MatchPattern {
 		readonly pattern:
 			| KindEnum<
 					'true' | 'false' | '..' | '_',
-					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.DotDot | TSKindId.Underscore
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.RemainingFieldPattern | TSKindId.WildcardPattern
 			  >
 			| Pattern;
 		readonly condition?:
-			| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
+			| KindEnum<
+					'true' | 'false' | 'self',
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
+			  >
 			| Expression
 			| LetCondition
 			| LetChain;
@@ -8713,7 +8818,10 @@ export interface WhileExpression {
 	};
 	readonly __inputHints__?: {
 		readonly condition:
-			| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
+			| KindEnum<
+					'true' | 'false' | 'self',
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
+			  >
 			| Expression
 			| LetCondition
 			| LetChain;
@@ -8775,11 +8883,14 @@ export interface ForExpression {
 		readonly target:
 			| KindEnum<
 					'true' | 'false' | '..' | '_',
-					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.DotDot | TSKindId.Underscore
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.RemainingFieldPattern | TSKindId.WildcardPattern
 			  >
 			| Pattern;
 		readonly iterable:
-			| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
+			| KindEnum<
+					'true' | 'false' | 'self',
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
+			  >
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -8871,7 +8982,10 @@ export interface BreakExpression {
 	};
 	readonly __inputHints__?: {
 		readonly expression?:
-			| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
+			| KindEnum<
+					'true' | 'false' | 'self',
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
+			  >
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -8919,10 +9033,16 @@ export interface IndexExpression {
 	};
 	readonly __inputHints__?: {
 		readonly object:
-			| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
+			| KindEnum<
+					'true' | 'false' | 'self',
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
+			  >
 			| Expression;
 		readonly index:
-			| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
+			| KindEnum<
+					'true' | 'false' | 'self',
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
+			  >
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -8953,7 +9073,10 @@ export interface AwaitExpression {
 	};
 	readonly __inputHints__?: {
 		readonly expression:
-			| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
+			| KindEnum<
+					'true' | 'false' | 'self',
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
+			  >
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -8981,7 +9104,10 @@ export interface FieldExpression {
 	};
 	readonly __inputHints__?: {
 		readonly object:
-			| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
+			| KindEnum<
+					'true' | 'false' | 'self',
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
+			  >
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -9076,9 +9202,12 @@ export interface Block {
 		readonly _trailing_expression: 'trailingExpression';
 	};
 	readonly __inputHints__?: {
-		readonly statements?: readonly (KindEnum<';', TSKindId.Semi> | Statement)[];
+		readonly statements?: readonly (KindEnum<';', TSKindId.EmptyStatement> | Statement)[];
 		readonly trailing_expression?:
-			| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
+			| KindEnum<
+					'true' | 'false' | 'self',
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
+			  >
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -9173,7 +9302,7 @@ export interface TuplePattern {
 			| NonEmptyArray<
 					| KindEnum<
 							'true' | 'false' | '..' | '_',
-							TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.DotDot | TSKindId.Underscore
+							TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.RemainingFieldPattern | TSKindId.WildcardPattern
 					  >
 					| Pattern
 			  >
@@ -9226,7 +9355,7 @@ export interface SlicePattern {
 			| NonEmptyArray<
 					| KindEnum<
 							'true' | 'false' | '..' | '_',
-							TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.DotDot | TSKindId.Underscore
+							TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.RemainingFieldPattern | TSKindId.WildcardPattern
 					  >
 					| Pattern
 			  >
@@ -9281,7 +9410,7 @@ export interface TupleStructPattern {
 			| NonEmptyArray<
 					| KindEnum<
 							'true' | 'false' | '..' | '_',
-							TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.DotDot | TSKindId.Underscore
+							TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.RemainingFieldPattern | TSKindId.WildcardPattern
 					  >
 					| Pattern
 			  >
@@ -9334,7 +9463,7 @@ export interface StructPattern {
 	};
 	readonly __looseHints__?: {
 		readonly fields?:
-			| NonEmptyArray<KindEnum<'..', TSKindId.RemainingFieldPattern | TSKindId.DotDot> | FieldPattern>
+			| NonEmptyArray<KindEnum<'..', TSKindId.RemainingFieldPattern> | FieldPattern>
 			| StructPatternElements;
 	};
 	readonly __bareNodes__?: {
@@ -9377,7 +9506,7 @@ export interface MutPattern {
 		readonly pattern?:
 			| KindEnum<
 					'true' | 'false' | '..' | '_',
-					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.DotDot | TSKindId.Underscore
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.RemainingFieldPattern | TSKindId.WildcardPattern
 			  >
 			| PatternNoTopAlt;
 	};
@@ -9414,7 +9543,7 @@ export interface RefPattern {
 		readonly pattern?:
 			| KindEnum<
 					'true' | 'false' | '..' | '_',
-					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.DotDot | TSKindId.Underscore
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.RemainingFieldPattern | TSKindId.WildcardPattern
 			  >
 			| PatternNoTopAlt;
 	};
@@ -9453,7 +9582,7 @@ export interface CapturedPattern {
 		readonly pattern:
 			| KindEnum<
 					'true' | 'false' | '..' | '_',
-					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.DotDot | TSKindId.Underscore
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.RemainingFieldPattern | TSKindId.WildcardPattern
 			  >
 			| PatternNoTopAlt;
 	};
@@ -9488,7 +9617,7 @@ export interface ReferencePattern {
 		readonly pattern:
 			| KindEnum<
 					'true' | 'false' | '..' | '_',
-					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.DotDot | TSKindId.Underscore
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.RemainingFieldPattern | TSKindId.WildcardPattern
 			  >
 			| Exclude<Pattern, OrPattern | RangePattern>;
 	};
@@ -10138,7 +10267,7 @@ export interface UseWildcardGroup {
 	};
 	readonly __inputHints__?: {
 		readonly path?:
-			| KindEnum<'self' | 'super' | 'crate', TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | TSKindId.Self>
+			| KindEnum<'self' | 'super' | 'crate', TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate>
 			| Identifier
 			| ScopedIdentifier;
 	};
@@ -10173,7 +10302,7 @@ export interface OrPatternElements {
 		readonly item: TwoOrMoreArray<
 			| KindEnum<
 					'true' | 'false' | '..' | '_',
-					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.DotDot | TSKindId.Underscore
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.RemainingFieldPattern | TSKindId.WildcardPattern
 			  >
 			| PatternNoTopAlt
 		>;
@@ -10397,7 +10526,6 @@ export interface ParenthesizedType {
 					| 'bool'
 					| 'str'
 					| 'char',
-					| TSKindId.Bang
 					| TSKindId.U8Keyword
 					| TSKindId.I8Keyword
 					| TSKindId.U16Keyword
@@ -10415,6 +10543,8 @@ export interface ParenthesizedType {
 					| TSKindId.BoolKeyword
 					| TSKindId.StrKeyword
 					| TSKindId.CharKeyword
+					| TSKindId.UnitType
+					| TSKindId.NeverType
 			  >
 			| Type;
 	};
@@ -10495,7 +10625,6 @@ export interface SliceType {
 					| 'bool'
 					| 'str'
 					| 'char',
-					| TSKindId.Bang
 					| TSKindId.U8Keyword
 					| TSKindId.I8Keyword
 					| TSKindId.U16Keyword
@@ -10513,6 +10642,8 @@ export interface SliceType {
 					| TSKindId.BoolKeyword
 					| TSKindId.StrKeyword
 					| TSKindId.CharKeyword
+					| TSKindId.UnitType
+					| TSKindId.NeverType
 			  >
 			| Type;
 	};
@@ -10545,7 +10676,10 @@ export interface AttributedElement {
 	readonly __inputHints__?: {
 		readonly attributes: NonEmptyArray<Attribute>;
 		readonly expression:
-			| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
+			| KindEnum<
+					'true' | 'false' | 'self',
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
+			  >
 			| Expression;
 	};
 	readonly __wrapperHints__?: {
@@ -10987,7 +11121,10 @@ export interface AttributeInput {
 	};
 	readonly __inputHints__?: {
 		readonly value?:
-			| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
+			| KindEnum<
+					'true' | 'false' | 'self',
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
+			  >
 			| Expression;
 	};
 	readonly __looseHints__?: {
@@ -11065,7 +11202,6 @@ export interface ClosureExpressionBlock {
 					| 'bool'
 					| 'str'
 					| 'char',
-					| TSKindId.Bang
 					| TSKindId.U8Keyword
 					| TSKindId.I8Keyword
 					| TSKindId.U16Keyword
@@ -11083,6 +11219,8 @@ export interface ClosureExpressionBlock {
 					| TSKindId.BoolKeyword
 					| TSKindId.StrKeyword
 					| TSKindId.CharKeyword
+					| TSKindId.UnitType
+					| TSKindId.NeverType
 			  >
 			| Type;
 	};
@@ -11151,7 +11289,7 @@ export interface ClosureExpressionExpr {
 		readonly body:
 			| KindEnum<
 					'true' | 'false' | 'self' | '_',
-					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.Underscore
+					TSKindId.Underscore | TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
 			  >
 			| Expression;
 	};
@@ -11203,7 +11341,10 @@ export interface ReferenceExpressionRaw {
 	};
 	readonly __inputHints__?: {
 		readonly argument:
-			| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
+			| KindEnum<
+					'true' | 'false' | 'self',
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
+			  >
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -11229,7 +11370,10 @@ export interface ReferenceExpressionRawMutable {
 	};
 	readonly __inputHints__?: {
 		readonly argument:
-			| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
+			| KindEnum<
+					'true' | 'false' | 'self',
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
+			  >
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -11255,7 +11399,10 @@ export interface ReferenceExpressionMutable {
 	};
 	readonly __inputHints__?: {
 		readonly argument:
-			| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
+			| KindEnum<
+					'true' | 'false' | 'self',
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
+			  >
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -11281,7 +11428,10 @@ export interface ReferenceExpressionBare {
 	};
 	readonly __inputHints__?: {
 		readonly argument:
-			| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
+			| KindEnum<
+					'true' | 'false' | 'self',
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
+			  >
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -11343,7 +11493,7 @@ export interface VisibilityModifierPublicScopePath {
 	};
 	readonly __inputHints__?: {
 		readonly path:
-			| KindEnum<'self' | 'super' | 'crate', TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | TSKindId.Self>
+			| KindEnum<'self' | 'super' | 'crate', TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate>
 			| Identifier
 			| ScopedIdentifier;
 	};
@@ -11369,7 +11519,7 @@ export interface VisibilityModifierPublicScope {
 	};
 	readonly __inputHints__?: {
 		readonly content:
-			| KindEnum<'self' | 'super' | 'crate', TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | TSKindId.Self>
+			| KindEnum<'self' | 'super' | 'crate', TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate>
 			| VisibilityModifierPublicScopePath;
 	};
 	readonly __bareNodes__?: {
@@ -11459,7 +11609,6 @@ export interface FunctionTypeTrait {
 					| 'bool'
 					| 'str'
 					| 'char',
-					| TSKindId.Bang
 					| TSKindId.U8Keyword
 					| TSKindId.I8Keyword
 					| TSKindId.U16Keyword
@@ -11477,6 +11626,8 @@ export interface FunctionTypeTrait {
 					| TSKindId.BoolKeyword
 					| TSKindId.StrKeyword
 					| TSKindId.CharKeyword
+					| TSKindId.UnitType
+					| TSKindId.NeverType
 			  >
 			| Type;
 	};
@@ -11557,7 +11708,6 @@ export interface FunctionTypePointer {
 					| 'bool'
 					| 'str'
 					| 'char',
-					| TSKindId.Bang
 					| TSKindId.U8Keyword
 					| TSKindId.I8Keyword
 					| TSKindId.U16Keyword
@@ -11575,6 +11725,8 @@ export interface FunctionTypePointer {
 					| TSKindId.BoolKeyword
 					| TSKindId.StrKeyword
 					| TSKindId.CharKeyword
+					| TSKindId.UnitType
+					| TSKindId.NeverType
 			  >
 			| Type;
 	};
@@ -11667,7 +11819,6 @@ export interface WherePredicateLifetime {
 					| 'bool'
 					| 'str'
 					| 'char',
-					| TSKindId.Bang
 					| TSKindId.U8Keyword
 					| TSKindId.I8Keyword
 					| TSKindId.U16Keyword
@@ -11685,6 +11836,8 @@ export interface WherePredicateLifetime {
 					| TSKindId.BoolKeyword
 					| TSKindId.StrKeyword
 					| TSKindId.CharKeyword
+					| TSKindId.UnitType
+					| TSKindId.NeverType
 			  >
 			| Exclude<Type, BoundedType | FunctionTypePointer>
 			| Lifetime
@@ -11750,7 +11903,6 @@ export interface WherePredicateTypeBound {
 					| 'bool'
 					| 'str'
 					| 'char',
-					| TSKindId.Bang
 					| TSKindId.U8Keyword
 					| TSKindId.I8Keyword
 					| TSKindId.U16Keyword
@@ -11768,6 +11920,8 @@ export interface WherePredicateTypeBound {
 					| TSKindId.BoolKeyword
 					| TSKindId.StrKeyword
 					| TSKindId.CharKeyword
+					| TSKindId.UnitType
+					| TSKindId.NeverType
 			  >
 			| Type;
 		readonly bounds: NonEmptyArray<
@@ -11800,7 +11954,6 @@ export interface WherePredicateTypeBound {
 					| 'bool'
 					| 'str'
 					| 'char',
-					| TSKindId.Bang
 					| TSKindId.U8Keyword
 					| TSKindId.I8Keyword
 					| TSKindId.U16Keyword
@@ -11818,6 +11971,8 @@ export interface WherePredicateTypeBound {
 					| TSKindId.BoolKeyword
 					| TSKindId.StrKeyword
 					| TSKindId.CharKeyword
+					| TSKindId.UnitType
+					| TSKindId.NeverType
 			  >
 			| Exclude<Type, BoundedType | FunctionTypePointer>
 			| Lifetime
@@ -11922,7 +12077,7 @@ export interface ModItemInline {
 	};
 	readonly __looseHints__?: {
 		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub';
-		readonly body: readonly (KindEnum<';', TSKindId.Semi> | DeclarationStatement)[];
+		readonly body: readonly (KindEnum<';', TSKindId.EmptyStatement> | DeclarationStatement)[];
 	};
 	readonly __bareNodes__?: {
 		readonly visibility_modifier: _N11;
@@ -11979,7 +12134,6 @@ export interface PointerTypeImmutable {
 					| 'bool'
 					| 'str'
 					| 'char',
-					| TSKindId.Bang
 					| TSKindId.U8Keyword
 					| TSKindId.I8Keyword
 					| TSKindId.U16Keyword
@@ -11997,6 +12151,8 @@ export interface PointerTypeImmutable {
 					| TSKindId.BoolKeyword
 					| TSKindId.StrKeyword
 					| TSKindId.CharKeyword
+					| TSKindId.UnitType
+					| TSKindId.NeverType
 			  >
 			| Type;
 	};
@@ -12045,7 +12201,6 @@ export interface PointerTypeMutable {
 					| 'bool'
 					| 'str'
 					| 'char',
-					| TSKindId.Bang
 					| TSKindId.U8Keyword
 					| TSKindId.I8Keyword
 					| TSKindId.U16Keyword
@@ -12063,6 +12218,8 @@ export interface PointerTypeMutable {
 					| TSKindId.BoolKeyword
 					| TSKindId.StrKeyword
 					| TSKindId.CharKeyword
+					| TSKindId.UnitType
+					| TSKindId.NeverType
 			  >
 			| Type;
 	};
@@ -12096,11 +12253,17 @@ export interface RangeExpressionBounded {
 	};
 	readonly __inputHints__?: {
 		readonly start:
-			| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
+			| KindEnum<
+					'true' | 'false' | 'self',
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
+			  >
 			| Expression;
 		readonly operator: KindEnum<'..' | '...' | '..=', TSKindId.DotDot | TSKindId.DotDotDot | TSKindId.DotDotEq>;
 		readonly end:
-			| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
+			| KindEnum<
+					'true' | 'false' | 'self',
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
+			  >
 			| Expression;
 	};
 	readonly __looseHints__?: {
@@ -12135,7 +12298,10 @@ export interface RangeExpressionLowerBounded {
 	};
 	readonly __inputHints__?: {
 		readonly start:
-			| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
+			| KindEnum<
+					'true' | 'false' | 'self',
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
+			  >
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -12161,7 +12327,10 @@ export interface RangeExpressionUpperBounded {
 	};
 	readonly __inputHints__?: {
 		readonly end:
-			| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
+			| KindEnum<
+					'true' | 'false' | 'self',
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
+			  >
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -12191,7 +12360,10 @@ export interface ExpressionStatementTerminated {
 	};
 	readonly __inputHints__?: {
 		readonly expression:
-			| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
+			| KindEnum<
+					'true' | 'false' | 'self',
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
+			  >
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -12221,7 +12393,10 @@ export interface MatchArmExpression {
 	};
 	readonly __inputHints__?: {
 		readonly body:
-			| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
+			| KindEnum<
+					'true' | 'false' | 'self',
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
+			  >
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -12539,7 +12714,7 @@ export interface FieldPatternNamed {
 		readonly pattern:
 			| KindEnum<
 					'true' | 'false' | '..' | '_',
-					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.DotDot | TSKindId.Underscore
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.RemainingFieldPattern | TSKindId.WildcardPattern
 			  >
 			| Pattern;
 	};
@@ -12698,12 +12873,7 @@ export interface RangePatternUpperBounded {
 		readonly end:
 			| KindEnum<
 					'true' | 'false' | 'self' | 'super' | 'crate',
-					| TSKindId.TrueKeyword
-					| TSKindId.FalseKeyword
-					| TSKindId.SelfModule
-					| TSKindId.Super
-					| TSKindId.Crate
-					| TSKindId.Self
+					TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | TSKindId.TrueKeyword | TSKindId.FalseKeyword
 			  >
 			| LiteralPattern
 			| Identifier
@@ -12754,12 +12924,7 @@ export interface RangePatternBounded {
 		readonly start:
 			| KindEnum<
 					'true' | 'false' | 'self' | 'super' | 'crate',
-					| TSKindId.TrueKeyword
-					| TSKindId.FalseKeyword
-					| TSKindId.SelfModule
-					| TSKindId.Super
-					| TSKindId.Crate
-					| TSKindId.Self
+					TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | TSKindId.TrueKeyword | TSKindId.FalseKeyword
 			  >
 			| LiteralPattern
 			| Identifier
@@ -12768,12 +12933,7 @@ export interface RangePatternBounded {
 		readonly end:
 			| KindEnum<
 					'true' | 'false' | 'self' | 'super' | 'crate',
-					| TSKindId.TrueKeyword
-					| TSKindId.FalseKeyword
-					| TSKindId.SelfModule
-					| TSKindId.Super
-					| TSKindId.Crate
-					| TSKindId.Self
+					TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | TSKindId.TrueKeyword | TSKindId.FalseKeyword
 			  >
 			| LiteralPattern
 			| Identifier
@@ -12831,12 +12991,7 @@ export interface RangePatternLowerBounded {
 		readonly start:
 			| KindEnum<
 					'true' | 'false' | 'self' | 'super' | 'crate',
-					| TSKindId.TrueKeyword
-					| TSKindId.FalseKeyword
-					| TSKindId.SelfModule
-					| TSKindId.Super
-					| TSKindId.Crate
-					| TSKindId.Self
+					TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | TSKindId.TrueKeyword | TSKindId.FalseKeyword
 			  >
 			| LiteralPattern
 			| Identifier
@@ -13177,7 +13332,6 @@ export interface AttributedParameter {
 					| 'str'
 					| 'char',
 					| TSKindId.Underscore
-					| TSKindId.Bang
 					| TSKindId.U8Keyword
 					| TSKindId.I8Keyword
 					| TSKindId.U16Keyword
@@ -13195,6 +13349,8 @@ export interface AttributedParameter {
 					| TSKindId.BoolKeyword
 					| TSKindId.StrKeyword
 					| TSKindId.CharKeyword
+					| TSKindId.UnitType
+					| TSKindId.NeverType
 			  >
 			| Parameter
 			| VariadicParameter
@@ -13239,7 +13395,10 @@ export interface Argument {
 	readonly __inputHints__?: {
 		readonly attribute_item?: readonly Attribute[];
 		readonly expression:
-			| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
+			| KindEnum<
+					'true' | 'false' | 'self',
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
+			  >
 			| Expression;
 	};
 	readonly __wrapperHints__?: {
@@ -13309,7 +13468,6 @@ export interface AttributedOrderedField {
 					| 'bool'
 					| 'str'
 					| 'char',
-					| TSKindId.Bang
 					| TSKindId.U8Keyword
 					| TSKindId.I8Keyword
 					| TSKindId.U16Keyword
@@ -13327,6 +13485,8 @@ export interface AttributedOrderedField {
 					| TSKindId.BoolKeyword
 					| TSKindId.StrKeyword
 					| TSKindId.CharKeyword
+					| TSKindId.UnitType
+					| TSKindId.NeverType
 			  >
 			| Type;
 	};
@@ -13406,7 +13566,6 @@ export interface TypeArgument {
 					| 'char'
 					| 'true'
 					| 'false',
-					| TSKindId.Bang
 					| TSKindId.U8Keyword
 					| TSKindId.I8Keyword
 					| TSKindId.U16Keyword
@@ -13426,6 +13585,8 @@ export interface TypeArgument {
 					| TSKindId.CharKeyword
 					| TSKindId.TrueKeyword
 					| TSKindId.FalseKeyword
+					| TSKindId.UnitType
+					| TSKindId.NeverType
 			  >
 			| Type
 			| TypeBinding
@@ -13465,7 +13626,6 @@ export interface TypeArgument {
 					| 'bool'
 					| 'str'
 					| 'char',
-					| TSKindId.Bang
 					| TSKindId.U8Keyword
 					| TSKindId.I8Keyword
 					| TSKindId.U16Keyword
@@ -13483,6 +13643,8 @@ export interface TypeArgument {
 					| TSKindId.BoolKeyword
 					| TSKindId.StrKeyword
 					| TSKindId.CharKeyword
+					| TSKindId.UnitType
+					| TSKindId.NeverType
 			  >
 			| Exclude<Type, BoundedType | FunctionTypePointer>
 			| Lifetime
@@ -13573,7 +13735,7 @@ export interface ParenthesizedPattern {
 	};
 	readonly __inputHints__?: {
 		readonly pattern:
-			| KindEnum<'true' | 'false' | '_', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Underscore>
+			| KindEnum<'true' | 'false' | '_', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.WildcardPattern>
 			| Exclude<Pattern, RemainingFieldPattern>
 			| RangePattern
 			| OrPattern;
@@ -13616,7 +13778,7 @@ export interface OrPatternList {
 		readonly elements: TwoOrMoreArray<
 			| KindEnum<
 					'true' | 'false' | '..' | '_',
-					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.DotDot | TSKindId.Underscore
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.RemainingFieldPattern | TSKindId.WildcardPattern
 			  >
 			| PatternNoTopAlt
 		>;
@@ -13654,7 +13816,7 @@ export interface OrPatternPrefix {
 		readonly pattern:
 			| KindEnum<
 					'true' | 'false' | '..' | '_',
-					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.DotDot | TSKindId.Underscore
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.RemainingFieldPattern | TSKindId.WildcardPattern
 			  >
 			| PatternNoTopAlt;
 	};
@@ -13715,10 +13877,16 @@ export interface ArrayExpressionRepeat {
 	};
 	readonly __inputHints__?: {
 		readonly element:
-			| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
+			| KindEnum<
+					'true' | 'false' | 'self',
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
+			  >
 			| Expression;
 		readonly length:
-			| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
+			| KindEnum<
+					'true' | 'false' | 'self',
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
+			  >
 			| Expression;
 	};
 	readonly __bareNodes__?: {
@@ -13756,7 +13924,10 @@ export interface ArrayExpressionList {
 	readonly __looseHints__?: {
 		readonly elements?:
 			| NonEmptyArray<
-					| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
+					| KindEnum<
+							'true' | 'false' | 'self',
+							TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self | TSKindId.UnitExpression
+					  >
 					| AttributedElement
 					| Expression
 			  >
@@ -13876,7 +14047,7 @@ export interface TraitInterfaceDeclarationBody {
 	};
 	readonly __inputHints__?: {
 		readonly declarations?: readonly (
-			| KindEnum<';', TSKindId.Semi>
+			| KindEnum<';', TSKindId.EmptyStatement>
 			| (
 					| Exclude<DeclarationStatement, FunctionItem | FunctionSignatureItem>
 					| MethodDeclaration
@@ -13913,7 +14084,7 @@ export interface ExtensionDeclarationBody {
 	};
 	readonly __inputHints__?: {
 		readonly declarations?: readonly (
-			| KindEnum<';', TSKindId.Semi>
+			| KindEnum<';', TSKindId.EmptyStatement>
 			| (Exclude<DeclarationStatement, FunctionItem> | MethodDeclaration)
 		)[];
 	};
@@ -13960,7 +14131,6 @@ export interface ReceiverParameterDeclaration {
 					| 'bool'
 					| 'str'
 					| 'char',
-					| TSKindId.Bang
 					| TSKindId.U8Keyword
 					| TSKindId.I8Keyword
 					| TSKindId.U16Keyword
@@ -13978,6 +14148,8 @@ export interface ReceiverParameterDeclaration {
 					| TSKindId.BoolKeyword
 					| TSKindId.StrKeyword
 					| TSKindId.CharKeyword
+					| TSKindId.UnitType
+					| TSKindId.NeverType
 			  >
 			| Type;
 	};
@@ -14305,7 +14477,7 @@ export interface QualifiedIdentifier {
 	};
 	readonly __inputHints__?: {
 		readonly qualifier?:
-			| KindEnum<'self' | 'super' | 'crate', TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | TSKindId.Self>
+			| KindEnum<'self' | 'super' | 'crate', TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate>
 			| Identifier
 			| ScopedIdentifier
 			| BracketedType
@@ -14383,7 +14555,7 @@ export interface ClosureParameter {
 		readonly content:
 			| KindEnum<
 					'true' | 'false' | '..' | '_',
-					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.DotDot | TSKindId.Underscore
+					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.RemainingFieldPattern | TSKindId.WildcardPattern
 			  >
 			| Pattern;
 	};
@@ -14509,7 +14681,6 @@ export interface MethodDeclaration {
 					| 'bool'
 					| 'str'
 					| 'char',
-					| TSKindId.Bang
 					| TSKindId.U8Keyword
 					| TSKindId.I8Keyword
 					| TSKindId.U16Keyword
@@ -14527,6 +14698,8 @@ export interface MethodDeclaration {
 					| TSKindId.BoolKeyword
 					| TSKindId.StrKeyword
 					| TSKindId.CharKeyword
+					| TSKindId.UnitType
+					| TSKindId.NeverType
 			  >
 			| Type;
 	};
@@ -14660,7 +14833,6 @@ export interface SignatureMethodDeclaration {
 					| 'bool'
 					| 'str'
 					| 'char',
-					| TSKindId.Bang
 					| TSKindId.U8Keyword
 					| TSKindId.I8Keyword
 					| TSKindId.U16Keyword
@@ -14678,6 +14850,8 @@ export interface SignatureMethodDeclaration {
 					| TSKindId.BoolKeyword
 					| TSKindId.StrKeyword
 					| TSKindId.CharKeyword
+					| TSKindId.UnitType
+					| TSKindId.NeverType
 			  >
 			| Type;
 	};
