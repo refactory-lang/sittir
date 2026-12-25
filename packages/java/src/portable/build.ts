@@ -10,6 +10,7 @@ import {
 	holdsNone,
 	noFormBuildsError,
 	refuseOtherPath,
+	refuseOtherValue,
 	refuseUnheld,
 	spelledValueIs,
 	statesOnly,
@@ -2387,7 +2388,7 @@ const argument_named$238_parameter = (value: argument_named$238_parameter$Item) 
 		if (seated(value, [1])) return value;
 		return unseated('argument.named.parameter', value);
 	}
-	if (value === null || value === undefined) return unbuilt('argument.named.parameter', value);
+	if (value === null || typeof value !== 'object') return unbuilt('argument.named.parameter', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ElementValuePair.parameter'));
@@ -2431,7 +2432,7 @@ const argument_named$238_value = (value: argument_named$Slots['value']) => {
 			return value;
 		return unseated('argument.named.value', value);
 	}
-	if (value === null || value === undefined) return unbuilt('argument.named.value', value);
+	if (value === null || typeof value !== 'object') return unbuilt('argument.named.value', value);
 	switch (value.$path) {
 		case 'attribute':
 			if (value.path !== undefined && value.arguments === undefined) return attribute$235(value);
@@ -2654,7 +2655,7 @@ const attribute$235_path = (value: attribute$235_path$Item) => {
 		if (seated(value, [1, 273])) return value;
 		return unseated('attribute.path', value);
 	}
-	if (value === null || value === undefined) return unbuilt('attribute.path', value);
+	if (value === null || typeof value !== 'object') return unbuilt('attribute.path', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'MarkerAnnotation.path'));
@@ -2702,7 +2703,7 @@ const attribute$236_arguments$item = (value: attribute$Slots['arguments']) => {
 			return value;
 		return unseated('attribute.arguments', value);
 	}
-	if (value === null || value === undefined) return unbuilt('attribute.arguments', value);
+	if (value === null || typeof value !== 'object') return unbuilt('attribute.arguments', value);
 	switch (value.$path) {
 		case 'named':
 		case 'argument.named':
@@ -2928,7 +2929,7 @@ const attribute$236_path = (value: attribute$236_path$Item) => {
 		if (seated(value, [1, 273])) return value;
 		return unseated('attribute.path', value);
 	}
-	if (value === null || value === undefined) return unbuilt('attribute.path', value);
+	if (value === null || typeof value !== 'object') return unbuilt('attribute.path', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'Annotation.path'));
@@ -2954,7 +2955,7 @@ const clause_import_wildcard$253_path = (value: clause_import_wildcard$253_path$
 		if (seated(value, [1, 273])) return value;
 		return unseated('clause.import.wildcard.path', value);
 	}
-	if (value === null || value === undefined) return unbuilt('clause.import.wildcard.path', value);
+	if (value === null || typeof value !== 'object') return unbuilt('clause.import.wildcard.path', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'Asterisk.path'));
@@ -2978,7 +2979,7 @@ const declaration_member_field$274_declarators = (value: declaration_member_fiel
 		if (seated(value, [285])) return value;
 		return unseated('declaration.member.field.declarators', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.field.declarators', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.declarators', value);
 	throw new Error('declaration.member.field.declarators takes no structure');
 };
 type declaration_member_field$274_type$Item = _I4;
@@ -3014,7 +3015,7 @@ const declaration_member_field$274_type = (value: declaration_member_field$274_t
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 289, 291, 292, 293, 294, 295])) return value;
 		return unseated('declaration.member.field.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.field.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'FieldDeclaration.type'));
@@ -3048,7 +3049,8 @@ const declaration_member_field_private$274_declarators = (
 		if (seated(value, [285])) return value;
 		return unseated('declaration.member.field.private.declarators', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.field.private.declarators', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.field.private.declarators', value);
 	throw new Error('declaration.member.field.private.declarators takes no structure');
 };
 type declaration_member_field_private$274_type$Item = _I4;
@@ -3084,7 +3086,7 @@ const declaration_member_field_private$274_type = (value: declaration_member_fie
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 289, 291, 292, 293, 294, 295])) return value;
 		return unseated('declaration.member.field.private.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.field.private.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.private.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'FieldDeclaration.type'));
@@ -3118,7 +3120,8 @@ const declaration_member_field_protected$274_declarators = (
 		if (seated(value, [285])) return value;
 		return unseated('declaration.member.field.protected.declarators', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.field.protected.declarators', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.field.protected.declarators', value);
 	throw new Error('declaration.member.field.protected.declarators takes no structure');
 };
 type declaration_member_field_protected$274_type$Item = _I4;
@@ -3154,7 +3157,7 @@ const declaration_member_field_protected$274_type = (value: declaration_member_f
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 289, 291, 292, 293, 294, 295])) return value;
 		return unseated('declaration.member.field.protected.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.field.protected.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.protected.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'FieldDeclaration.type'));
@@ -3185,7 +3188,7 @@ const declaration_member_field_public$274_declarators = (
 		if (seated(value, [285])) return value;
 		return unseated('declaration.member.field.public.declarators', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.field.public.declarators', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.public.declarators', value);
 	throw new Error('declaration.member.field.public.declarators takes no structure');
 };
 type declaration_member_field_public$274_type$Item = _I4;
@@ -3221,7 +3224,7 @@ const declaration_member_field_public$274_type = (value: declaration_member_fiel
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 289, 291, 292, 293, 294, 295])) return value;
 		return unseated('declaration.member.field.public.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.member.field.public.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.public.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'FieldDeclaration.type'));
@@ -3252,7 +3255,7 @@ const declaration_variable$205_name = (value: declaration_variable$205_name$Item
 		if (seated(value, [1])) return value;
 		return unseated('declaration.variable.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.variable.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'TypePattern.name'));
@@ -3294,7 +3297,7 @@ const declaration_variable$205_type = (value: declaration_variable$205_type$Item
 			return value;
 		return unseated('declaration.variable.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.variable.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'TypePattern.type'));
@@ -3325,7 +3328,7 @@ const declaration_variable_constant$205_name = (value: declaration_variable_cons
 		if (seated(value, [1])) return value;
 		return unseated('declaration.variable.constant.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.variable.constant.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.constant.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'TypePattern.name'));
@@ -3367,7 +3370,7 @@ const declaration_variable_constant$205_type = (value: declaration_variable_cons
 			return value;
 		return unseated('declaration.variable.constant.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.variable.constant.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.constant.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'TypePattern.type'));
@@ -3398,7 +3401,7 @@ const expression_assignment_compound_add$174_left = (value: expression_assignmen
 		if (seated(value, [1, 189, 191])) return value;
 		return unseated('expression.assignment.compound.add.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.assignment.compound.add.left', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.assignment.compound.add.left', value);
 	switch (value.$path) {
 		case 'member':
 		case 'expression.member':
@@ -3456,7 +3459,7 @@ const expression_assignment_compound_add$174_right = (value: expression_assignme
 			return value;
 		return unseated('expression.assignment.compound.add.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.assignment.compound.add.right', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.assignment.compound.add.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -3679,7 +3682,8 @@ const expression_assignment_compound_bitwise_and$174_left = (
 		if (seated(value, [1, 189, 191])) return value;
 		return unseated('expression.assignment.compound.bitwise_and.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.assignment.compound.bitwise_and.left', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('expression.assignment.compound.bitwise_and.left', value);
 	switch (value.$path) {
 		case 'member':
 		case 'expression.member':
@@ -3739,7 +3743,8 @@ const expression_assignment_compound_bitwise_and$174_right = (
 			return value;
 		return unseated('expression.assignment.compound.bitwise_and.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.assignment.compound.bitwise_and.right', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('expression.assignment.compound.bitwise_and.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -3962,7 +3967,8 @@ const expression_assignment_compound_bitwise_or$174_left = (
 		if (seated(value, [1, 189, 191])) return value;
 		return unseated('expression.assignment.compound.bitwise_or.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.assignment.compound.bitwise_or.left', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('expression.assignment.compound.bitwise_or.left', value);
 	switch (value.$path) {
 		case 'member':
 		case 'expression.member':
@@ -4022,7 +4028,8 @@ const expression_assignment_compound_bitwise_or$174_right = (
 			return value;
 		return unseated('expression.assignment.compound.bitwise_or.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.assignment.compound.bitwise_or.right', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('expression.assignment.compound.bitwise_or.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -4245,7 +4252,8 @@ const expression_assignment_compound_bitwise_xor$174_left = (
 		if (seated(value, [1, 189, 191])) return value;
 		return unseated('expression.assignment.compound.bitwise_xor.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.assignment.compound.bitwise_xor.left', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('expression.assignment.compound.bitwise_xor.left', value);
 	switch (value.$path) {
 		case 'member':
 		case 'expression.member':
@@ -4305,7 +4313,8 @@ const expression_assignment_compound_bitwise_xor$174_right = (
 			return value;
 		return unseated('expression.assignment.compound.bitwise_xor.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -4523,7 +4532,7 @@ const expression_assignment_compound_divide$174_left = (value: expression_assign
 		if (seated(value, [1, 189, 191])) return value;
 		return unseated('expression.assignment.compound.divide.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.assignment.compound.divide.left', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.assignment.compound.divide.left', value);
 	switch (value.$path) {
 		case 'member':
 		case 'expression.member':
@@ -4583,7 +4592,7 @@ const expression_assignment_compound_divide$174_right = (
 			return value;
 		return unseated('expression.assignment.compound.divide.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.assignment.compound.divide.right', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.assignment.compound.divide.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -4801,7 +4810,7 @@ const expression_assignment_compound_modulo$174_left = (value: expression_assign
 		if (seated(value, [1, 189, 191])) return value;
 		return unseated('expression.assignment.compound.modulo.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.assignment.compound.modulo.left', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.assignment.compound.modulo.left', value);
 	switch (value.$path) {
 		case 'member':
 		case 'expression.member':
@@ -4861,7 +4870,7 @@ const expression_assignment_compound_modulo$174_right = (
 			return value;
 		return unseated('expression.assignment.compound.modulo.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.assignment.compound.modulo.right', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.assignment.compound.modulo.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -5084,7 +5093,8 @@ const expression_assignment_compound_multiply$174_left = (
 		if (seated(value, [1, 189, 191])) return value;
 		return unseated('expression.assignment.compound.multiply.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.assignment.compound.multiply.left', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('expression.assignment.compound.multiply.left', value);
 	switch (value.$path) {
 		case 'member':
 		case 'expression.member':
@@ -5144,7 +5154,8 @@ const expression_assignment_compound_multiply$174_right = (
 			return value;
 		return unseated('expression.assignment.compound.multiply.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.assignment.compound.multiply.right', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('expression.assignment.compound.multiply.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -5367,7 +5378,8 @@ const expression_assignment_compound_shift_left$174_left = (
 		if (seated(value, [1, 189, 191])) return value;
 		return unseated('expression.assignment.compound.shift_left.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.assignment.compound.shift_left.left', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('expression.assignment.compound.shift_left.left', value);
 	switch (value.$path) {
 		case 'member':
 		case 'expression.member':
@@ -5427,7 +5439,8 @@ const expression_assignment_compound_shift_left$174_right = (
 			return value;
 		return unseated('expression.assignment.compound.shift_left.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.assignment.compound.shift_left.right', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('expression.assignment.compound.shift_left.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -5650,7 +5663,8 @@ const expression_assignment_compound_shift_right$174_left = (
 		if (seated(value, [1, 189, 191])) return value;
 		return unseated('expression.assignment.compound.shift_right.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.assignment.compound.shift_right.left', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('expression.assignment.compound.shift_right.left', value);
 	switch (value.$path) {
 		case 'member':
 		case 'expression.member':
@@ -5710,7 +5724,8 @@ const expression_assignment_compound_shift_right$174_right = (
 			return value;
 		return unseated('expression.assignment.compound.shift_right.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.assignment.compound.shift_right.right', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('expression.assignment.compound.shift_right.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -5933,7 +5948,7 @@ const expression_assignment_compound_shift_right_unsigned$174_left = (
 		if (seated(value, [1, 189, 191])) return value;
 		return unseated('expression.assignment.compound.shift_right_unsigned.left', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('expression.assignment.compound.shift_right_unsigned.left', value);
 	switch (value.$path) {
 		case 'member':
@@ -5994,7 +6009,7 @@ const expression_assignment_compound_shift_right_unsigned$174_right = (
 			return value;
 		return unseated('expression.assignment.compound.shift_right_unsigned.right', value);
 	}
-	if (value === null || value === undefined)
+	if (value === null || typeof value !== 'object')
 		return unbuilt('expression.assignment.compound.shift_right_unsigned.right', value);
 	switch (value.$path) {
 		case 'assignment':
@@ -6218,7 +6233,8 @@ const expression_assignment_compound_subtract$174_left = (
 		if (seated(value, [1, 189, 191])) return value;
 		return unseated('expression.assignment.compound.subtract.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.assignment.compound.subtract.left', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('expression.assignment.compound.subtract.left', value);
 	switch (value.$path) {
 		case 'member':
 		case 'expression.member':
@@ -6278,7 +6294,8 @@ const expression_assignment_compound_subtract$174_right = (
 			return value;
 		return unseated('expression.assignment.compound.subtract.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.assignment.compound.subtract.right', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('expression.assignment.compound.subtract.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -6518,7 +6535,7 @@ const expression_binary_arithmetic_add$175_left = (value: expression_binary_arit
 			return value;
 		return unseated('expression.binary.arithmetic.add.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.arithmetic.add.left', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.arithmetic.add.left', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -6758,7 +6775,7 @@ const expression_binary_arithmetic_add$175_right = (value: expression_binary_ari
 			return value;
 		return unseated('expression.binary.arithmetic.add.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.arithmetic.add.right', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.arithmetic.add.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -6998,7 +7015,7 @@ const expression_binary_arithmetic_divide$175_left = (value: expression_binary_a
 			return value;
 		return unseated('expression.binary.arithmetic.divide.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.arithmetic.divide.left', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.arithmetic.divide.left', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -7238,7 +7255,7 @@ const expression_binary_arithmetic_divide$175_right = (value: expression_binary_
 			return value;
 		return unseated('expression.binary.arithmetic.divide.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.arithmetic.divide.right', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.arithmetic.divide.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -7478,7 +7495,7 @@ const expression_binary_arithmetic_modulo$175_left = (value: expression_binary_a
 			return value;
 		return unseated('expression.binary.arithmetic.modulo.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.arithmetic.modulo.left', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.arithmetic.modulo.left', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -7718,7 +7735,7 @@ const expression_binary_arithmetic_modulo$175_right = (value: expression_binary_
 			return value;
 		return unseated('expression.binary.arithmetic.modulo.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.arithmetic.modulo.right', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.arithmetic.modulo.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -7958,7 +7975,7 @@ const expression_binary_arithmetic_multiply$175_left = (value: expression_binary
 			return value;
 		return unseated('expression.binary.arithmetic.multiply.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.arithmetic.multiply.left', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.arithmetic.multiply.left', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -8200,7 +8217,7 @@ const expression_binary_arithmetic_multiply$175_right = (
 			return value;
 		return unseated('expression.binary.arithmetic.multiply.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.arithmetic.multiply.right', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.arithmetic.multiply.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -8440,7 +8457,7 @@ const expression_binary_arithmetic_subtract$175_left = (value: expression_binary
 			return value;
 		return unseated('expression.binary.arithmetic.subtract.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.arithmetic.subtract.left', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.arithmetic.subtract.left', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -8682,7 +8699,7 @@ const expression_binary_arithmetic_subtract$175_right = (
 			return value;
 		return unseated('expression.binary.arithmetic.subtract.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.arithmetic.subtract.right', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.arithmetic.subtract.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -8922,7 +8939,7 @@ const expression_binary_bitwise_and$175_left = (value: expression_binary_bitwise
 			return value;
 		return unseated('expression.binary.bitwise.and.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.bitwise.and.left', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.bitwise.and.left', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -9162,7 +9179,7 @@ const expression_binary_bitwise_and$175_right = (value: expression_binary_bitwis
 			return value;
 		return unseated('expression.binary.bitwise.and.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.bitwise.and.right', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.bitwise.and.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -9402,7 +9419,7 @@ const expression_binary_bitwise_or$175_left = (value: expression_binary_bitwise_
 			return value;
 		return unseated('expression.binary.bitwise.or.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.bitwise.or.left', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.bitwise.or.left', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -9642,7 +9659,7 @@ const expression_binary_bitwise_or$175_right = (value: expression_binary_bitwise
 			return value;
 		return unseated('expression.binary.bitwise.or.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.bitwise.or.right', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.bitwise.or.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -9882,7 +9899,7 @@ const expression_binary_bitwise_xor$175_left = (value: expression_binary_bitwise
 			return value;
 		return unseated('expression.binary.bitwise.xor.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.bitwise.xor.left', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.bitwise.xor.left', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -10122,7 +10139,7 @@ const expression_binary_bitwise_xor$175_right = (value: expression_binary_bitwis
 			return value;
 		return unseated('expression.binary.bitwise.xor.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.bitwise.xor.right', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.bitwise.xor.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -10362,7 +10379,7 @@ const expression_binary_comparison_equal$175_left = (value: expression_binary_co
 			return value;
 		return unseated('expression.binary.comparison.equal.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.comparison.equal.left', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.comparison.equal.left', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -10602,7 +10619,7 @@ const expression_binary_comparison_equal$175_right = (value: expression_binary_c
 			return value;
 		return unseated('expression.binary.comparison.equal.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.comparison.equal.right', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.comparison.equal.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -10842,7 +10859,7 @@ const expression_binary_comparison_greater$175_left = (value: expression_binary_
 			return value;
 		return unseated('expression.binary.comparison.greater.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.comparison.greater.left', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.comparison.greater.left', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -11082,7 +11099,7 @@ const expression_binary_comparison_greater$175_right = (value: expression_binary
 			return value;
 		return unseated('expression.binary.comparison.greater.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.comparison.greater.right', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.comparison.greater.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -11324,7 +11341,8 @@ const expression_binary_comparison_greater_equal$175_left = (
 			return value;
 		return unseated('expression.binary.comparison.greater_equal.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.comparison.greater_equal.left', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('expression.binary.comparison.greater_equal.left', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -11566,7 +11584,8 @@ const expression_binary_comparison_greater_equal$175_right = (
 			return value;
 		return unseated('expression.binary.comparison.greater_equal.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.comparison.greater_equal.right', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('expression.binary.comparison.greater_equal.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -11806,7 +11825,7 @@ const expression_binary_comparison_less$175_left = (value: expression_binary_com
 			return value;
 		return unseated('expression.binary.comparison.less.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.comparison.less.left', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.comparison.less.left', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -12046,7 +12065,7 @@ const expression_binary_comparison_less$175_right = (value: expression_binary_co
 			return value;
 		return unseated('expression.binary.comparison.less.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.comparison.less.right', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.comparison.less.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -12288,7 +12307,8 @@ const expression_binary_comparison_less_equal$175_left = (
 			return value;
 		return unseated('expression.binary.comparison.less_equal.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.comparison.less_equal.left', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('expression.binary.comparison.less_equal.left', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -12530,7 +12550,8 @@ const expression_binary_comparison_less_equal$175_right = (
 			return value;
 		return unseated('expression.binary.comparison.less_equal.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.comparison.less_equal.right', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('expression.binary.comparison.less_equal.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -12772,7 +12793,7 @@ const expression_binary_comparison_not_equal$175_left = (
 			return value;
 		return unseated('expression.binary.comparison.not_equal.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.comparison.not_equal.left', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.comparison.not_equal.left', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -13014,7 +13035,8 @@ const expression_binary_comparison_not_equal$175_right = (
 			return value;
 		return unseated('expression.binary.comparison.not_equal.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.comparison.not_equal.right', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('expression.binary.comparison.not_equal.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -13254,7 +13276,7 @@ const expression_binary_logical_and$175_left = (value: expression_binary_logical
 			return value;
 		return unseated('expression.binary.logical.and.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.logical.and.left', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.logical.and.left', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -13494,7 +13516,7 @@ const expression_binary_logical_and$175_right = (value: expression_binary_logica
 			return value;
 		return unseated('expression.binary.logical.and.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.logical.and.right', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.logical.and.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -13734,7 +13756,7 @@ const expression_binary_logical_or$175_left = (value: expression_binary_logical_
 			return value;
 		return unseated('expression.binary.logical.or.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.logical.or.left', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.logical.or.left', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -13974,7 +13996,7 @@ const expression_binary_logical_or$175_right = (value: expression_binary_logical
 			return value;
 		return unseated('expression.binary.logical.or.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.logical.or.right', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.binary.logical.or.right', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -14216,7 +14238,8 @@ const expression_binary_membership_instanceof$176_left = (
 			return value;
 		return unseated('expression.binary.membership.instanceof.left', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.membership.instanceof.left', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('expression.binary.membership.instanceof.left', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -14459,7 +14482,8 @@ const expression_binary_membership_instanceof$176_right = (
 			return value;
 		return unseated('expression.binary.membership.instanceof.right', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.binary.membership.instanceof.right', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('expression.binary.membership.instanceof.right', value);
 	switch (value.$path) {
 		case 'variable':
 		case 'declaration.variable':
@@ -14522,7 +14546,7 @@ const expression_call$192_arguments = (value: expression_call$Slots['arguments']
 			return b.argumentList(value);
 		return unseated('expression.call.arguments', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.call.arguments', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.call.arguments', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -14762,7 +14786,7 @@ const expression_call$192_arguments$item = (value: expression_call$Slots['argume
 			return value;
 		return unseated('expression.call.arguments', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.call.arguments', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.call.arguments', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -14980,7 +15004,7 @@ const expression_call$192_callee = (value: expression_call$192_callee$Item) => {
 		if (seated(value, [1])) return value;
 		return unseated('expression.call.callee', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.call.callee', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.call.callee', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'MethodInvocation.content'));
@@ -15025,7 +15049,7 @@ const expression_call_member$192_arguments = (value: expression_call_member$Slot
 			return b.argumentList(value);
 		return unseated('expression.call.member.arguments', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.call.member.arguments', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.call.member.arguments', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -15265,7 +15289,7 @@ const expression_call_member$192_arguments$item = (value: expression_call_member
 			return value;
 		return unseated('expression.call.member.arguments', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.call.member.arguments', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.call.member.arguments', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -15481,14 +15505,22 @@ const expression_call_member$192_callee = (value: expression_call_member$Slots['
 		if (seated(value, [318])) return value;
 		return unseated('expression.call.member.callee', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.call.member.callee', value);
-	if (spelledValueIs(value.property, 'super', false))
-		throw new Error('portable build: expression.member\'s property "super" builds only in its holder\'s object slot');
-	if (spelledValueIs(value.property, 'this', false))
-		throw new Error(
-			'portable build: expression.member\'s property "this" builds only in its holder\'s alternative or arguments or array or body or condition or consequence or content or elements or expression or index or left or object or operand or right or statement or statements or templateProcessor or toplevelStatements or updates or value or variableInitializers slot'
-		);
-	return unbuilt('expression.call.member.callee', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.call.member.callee', value);
+	switch (value.$path) {
+		case undefined:
+		case 'expression.member':
+			if (spelledValueIs(value.property, 'super', false))
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
+			if (spelledValueIs(value.property, 'this', false))
+				throw new Error(
+					'portable build: expression.member\'s property "this" builds only in its holder\'s alternative or arguments or array or body or condition or consequence or content or elements or expression or index or left or object or operand or right or statement or statements or templateProcessor or toplevelStatements or updates or value or variableInitializers slot'
+				);
+			return unbuilt('expression.call.member.callee', value);
+		default:
+			return unbuilt('expression.call.member.callee', value);
+	}
 };
 type expression_call_member$192_typeArguments$item$Item = _I10;
 const expression_call_member$192_typeArguments$item = (value: expression_call_member$192_typeArguments$item$Item) => {
@@ -15524,7 +15556,7 @@ const expression_call_member$192_typeArguments$item = (value: expression_call_me
 			return value;
 		return unseated('expression.call.member.typeArguments', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.call.member.typeArguments', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.call.member.typeArguments', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'TypeArguments.elements'));
@@ -15577,7 +15609,7 @@ const expression_collection_list$240_elements = (value: expression_collection_li
 			return value;
 		return unseated('expression.collection.list.elements', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.collection.list.elements', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.collection.list.elements', value);
 	switch (value.$path) {
 		case 'attribute':
 			if (value.path !== undefined && value.arguments === undefined) return attribute$235(value);
@@ -15822,7 +15854,7 @@ const expression_conditional$179_alternative = (value: expression_conditional$Sl
 			return value;
 		return unseated('expression.conditional.alternative', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.conditional.alternative', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.conditional.alternative', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -16062,7 +16094,7 @@ const expression_conditional$179_condition = (value: expression_conditional$Slot
 			return value;
 		return unseated('expression.conditional.condition', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.conditional.condition', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.conditional.condition', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -16302,7 +16334,7 @@ const expression_conditional$179_consequence = (value: expression_conditional$Sl
 			return value;
 		return unseated('expression.conditional.consequence', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.conditional.consequence', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.conditional.consequence', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -16542,7 +16574,7 @@ const expression_interpolation$169_expression = (value: expression_interpolation
 			return value;
 		return unseated('expression.interpolation.expression', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.interpolation.expression', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.interpolation.expression', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -16782,7 +16814,7 @@ const expression_lambda$177_body = (value: expression_lambda$Slots['body']) => {
 			return value;
 		return unseated('expression.lambda.body', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.lambda.body', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.lambda.body', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -17006,7 +17038,7 @@ const expression_lambda$177_parameters = (value: expression_lambda$177_parameter
 		if (seated(value, [300])) return b.formalParametersReceiver(value);
 		return unseated('expression.lambda.parameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.lambda.parameters', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.lambda.parameters', value);
 	switch (value.$path) {
 		case undefined:
 		case 'receiver':
@@ -17032,7 +17064,7 @@ const expression_lambda$177_parameters$item = (value: expression_lambda$177_para
 		if (seated(value, [1])) return value;
 		return unseated('expression.lambda.parameters', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.lambda.parameters', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.lambda.parameters', value);
 	switch (value.$path) {
 		case undefined:
 		case 'receiver':
@@ -17084,7 +17116,7 @@ const expression_member$189_object = (value: expression_member$325_326_189$Slots
 			return value;
 		return unseated('expression.member.object', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.member.object', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.member.object', value);
 	switch (value.$path) {
 		case 'call':
 		case 'expression.call':
@@ -17176,7 +17208,7 @@ const expression_member$189_property = (value: expression_member$189_property$It
 		if (seated(value, [1])) return value;
 		return unseated('expression.member.property', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.member.property', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.member.property', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'FieldAccess.property'));
@@ -17224,7 +17256,7 @@ const expression_member$318$192_object = (value: expression_member$318$192$Slots
 			return value;
 		return unseated('expression.member.object', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.member.object', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.member.object', value);
 	switch (value.$path) {
 		case 'call':
 		case 'expression.call':
@@ -17316,7 +17348,7 @@ const expression_member$318$192_property = (value: expression_member$318$192_pro
 		if (seated(value, [1])) return value;
 		return unseated('expression.member.property', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.member.property', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.member.property', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'MethodInvocationArm.property'));
@@ -17341,7 +17373,7 @@ const expression_member$325_object = (value: expression_member$325_326_189$Slots
 		if (seated(value, [1, 273])) return value;
 		return unseated('expression.member.object', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.member.object', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.member.object', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'QualifiedSuper.object'));
@@ -17369,7 +17401,7 @@ const expression_member$326_object = (value: expression_member$325_326_189$Slots
 		if (seated(value, [1, 273])) return value;
 		return unseated('expression.member.object', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.member.object', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.member.object', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'QualifiedThis.object'));
@@ -17402,7 +17434,7 @@ const expression_member_reference$194_method = (value: expression_member_referen
 		if (seated(value, [1, 57])) return value;
 		return unseated('expression.member_reference.method', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.member_reference.method', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.member_reference.method', value);
 	switch (value.$path) {
 		case 'identifier':
 			return statesOnly(value, 'new')
@@ -17469,7 +17501,7 @@ const expression_member_reference$194_object = (value: expression_member_referen
 			return value;
 		return unseated('expression.member_reference.object', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.member_reference.object', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.member_reference.object', value);
 	switch (value.$path) {
 		case 'call':
 		case 'expression.call':
@@ -17589,7 +17621,7 @@ const expression_member_reference$194_typeArguments$item = (
 			return value;
 		return unseated('expression.member_reference.typeArguments', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.member_reference.typeArguments', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.member_reference.typeArguments', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'TypeArguments.elements'));
@@ -17642,7 +17674,7 @@ const expression_parenthesized$185_expression = (value: expression_parenthesized
 			return value;
 		return unseated('expression.parenthesized.expression', value);
 	}
-	if (value === null || value === undefined) return unbuilt('expression.parenthesized.expression', value);
+	if (value === null || typeof value !== 'object') return unbuilt('expression.parenthesized.expression', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -17857,7 +17889,7 @@ const literal_character$7_content = (value: literal_character$7_content$Item) =>
 	if (isNode(value)) {
 		return unseated('literal.character.content', value);
 	}
-	if (value === null || value === undefined) return unbuilt('literal.character.content', value);
+	if (value === null || typeof value !== 'object') return unbuilt('literal.character.content', value);
 	throw new Error('literal.character.content takes no structure');
 };
 type literal_class$186_type$Item = _I18;
@@ -17898,7 +17930,7 @@ const literal_class$186_type = (value: literal_class$186_type$Item) => {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295])) return value;
 		return unseated('literal.class.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('literal.class.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('literal.class.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return statesOnly(value, 'void')
@@ -17928,7 +17960,7 @@ const literal_number_integer_binary$4_suffix = (value: literal_number_integer_bi
 	if (isNode(value)) {
 		return unseated('literal.number.integer.binary.suffix', value);
 	}
-	if (value === null || value === undefined) return unbuilt('literal.number.integer.binary.suffix', value);
+	if (value === null || typeof value !== 'object') return unbuilt('literal.number.integer.binary.suffix', value);
 	throw new Error('literal.number.integer.binary.suffix takes no structure');
 };
 type literal_number_integer_octal$3_suffix$Item = _I19;
@@ -17942,7 +17974,7 @@ const literal_number_integer_octal$3_suffix = (value: literal_number_integer_oct
 	if (isNode(value)) {
 		return unseated('literal.number.integer.octal.suffix', value);
 	}
-	if (value === null || value === undefined) return unbuilt('literal.number.integer.octal.suffix', value);
+	if (value === null || typeof value !== 'object') return unbuilt('literal.number.integer.octal.suffix', value);
 	throw new Error('literal.number.integer.octal.suffix takes no structure');
 };
 type literal_string$329_elements$Item = _I20;
@@ -17958,7 +17990,7 @@ const literal_string$329_elements = (value: literal_string$Slots['elements']) =>
 		if (seated(value, [10, 130, 131, 132, 133, 134, 169, 171])) return value;
 		return unseated('literal.string.elements', value);
 	}
-	if (value === null || value === undefined) return unbuilt('literal.string.elements', value);
+	if (value === null || typeof value !== 'object') return unbuilt('literal.string.elements', value);
 	switch (value.$path) {
 		case undefined:
 		case 'interpolation':
@@ -18005,7 +18037,7 @@ const literal_string$330_elements = (value: literal_string$Slots['elements']) =>
 		if (seated(value, [15, 130, 131, 132, 133, 134, 171])) return b.multilineStringLiteralArm1(value);
 		return unseated('literal.string.elements', value);
 	}
-	if (value === null || value === undefined) return unbuilt('literal.string.elements', value);
+	if (value === null || typeof value !== 'object') return unbuilt('literal.string.elements', value);
 	switch (value.$path) {
 		case undefined:
 		case 'interpolation':
@@ -18052,7 +18084,7 @@ const literal_string_multiline$330_elements = (value: literal_string_multiline$S
 		if (seated(value, [15, 130, 131, 132, 133, 134, 171])) return b.multilineStringLiteralArm1(value);
 		return unseated('literal.string.multiline.elements', value);
 	}
-	if (value === null || value === undefined) return unbuilt('literal.string.multiline.elements', value);
+	if (value === null || typeof value !== 'object') return unbuilt('literal.string.multiline.elements', value);
 	switch (value.$path) {
 		case undefined:
 		case 'interpolation':
@@ -18141,7 +18173,7 @@ const statement_block$211_statements = (value: statement_block$Slots['statements
 			return b.expressionStatement(value);
 		return unseated('statement.block.statements', value);
 	}
-	if (value === null || value === undefined) return unbuilt('statement.block.statements', value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.block.statements', value);
 	switch (value.$path) {
 		case 'module':
 		case 'declaration.module':
@@ -18429,7 +18461,7 @@ const statement_break$216_label = (value: statement_break$216_label$Item) => {
 		if (seated(value, [1])) return value;
 		return unseated('statement.break.label', value);
 	}
-	if (value === null || value === undefined) return unbuilt('statement.break.label', value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.break.label', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'BreakStatement.label'));
@@ -18451,7 +18483,7 @@ const statement_continue$217_label = (value: statement_continue$217_label$Item) 
 		if (seated(value, [1])) return value;
 		return unseated('statement.continue.label', value);
 	}
-	if (value === null || value === undefined) return unbuilt('statement.continue.label', value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.continue.label', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ContinueStatement.label'));
@@ -18473,7 +18505,7 @@ const statement_import$252_argument = (value: statement_import$252_argument$Item
 		if (seated(value, [1, 253, 273])) return value;
 		return unseated('statement.import.argument', value);
 	}
-	if (value === null || value === undefined) return unbuilt('statement.import.argument', value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.import.argument', value);
 	switch (value.$path) {
 		case 'wildcard':
 		case 'clause.import.wildcard':
@@ -18523,7 +18555,7 @@ const statement_return$218_expression = (value: statement_return$Slots['expressi
 			return value;
 		return unseated('statement.return.expression', value);
 	}
-	if (value === null || value === undefined) return unbuilt('statement.return.expression', value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.return.expression', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -18763,7 +18795,7 @@ const statement_throw$221_expression = (value: statement_throw$Slots['expression
 			return value;
 		return unseated('statement.throw.expression', value);
 	}
-	if (value === null || value === undefined) return unbuilt('statement.throw.expression', value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.throw.expression', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -18981,7 +19013,7 @@ const type_expression_instantiation$292_type = (value: type_expression_instantia
 		if (seated(value, [1, 291])) return value;
 		return unseated('type.expression.instantiation.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('type.expression.instantiation.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('type.expression.instantiation.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'GenericType.content'));
@@ -19029,7 +19061,7 @@ const type_expression_instantiation$292_typeArguments$item = (
 			return value;
 		return unseated('type.expression.instantiation.typeArguments', value);
 	}
-	if (value === null || value === undefined) return unbuilt('type.expression.instantiation.typeArguments', value);
+	if (value === null || typeof value !== 'object') return unbuilt('type.expression.instantiation.typeArguments', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'TypeArguments.elements'));
@@ -19854,18 +19886,22 @@ const identifier$1 = (input: PathInput<JavaMap, 'identifier'>): ReturnType<typeo
 };
 const identifier_receiver$115 = (input: PathInput<JavaMap, 'identifier.receiver', 'receiver'>) => {
 	refuseUnheld('identifier.receiver', input, ['$value']);
+	refuseOtherValue('identifier.receiver', input, 'this');
 	return 115;
 };
 const identifier_super$116 = (input: PathInput<JavaMap, 'identifier.super', 'super'>) => {
 	refuseUnheld('identifier.super', input, ['$value']);
+	refuseOtherValue('identifier.super', input, 'super');
 	return 116;
 };
 const literal_boolean_false$6 = (input: PathInput<JavaMap, 'literal.boolean.false', 'false'>) => {
 	refuseUnheld('literal.boolean.false', input, ['$value']);
+	refuseOtherValue('literal.boolean.false', input, false);
 	return 6;
 };
 const literal_boolean_true$5 = (input: PathInput<JavaMap, 'literal.boolean.true', 'true'>) => {
 	refuseUnheld('literal.boolean.true', input, ['$value']);
+	refuseOtherValue('literal.boolean.true', input, true);
 	return 5;
 };
 const literal_character$7 = (

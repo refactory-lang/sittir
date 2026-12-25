@@ -53,3 +53,23 @@ declare const globalName: At<'statement.global'>['names'][number];
 export const oneGlobal: In<'statement.global'> = { $path: 'statement.global', names: [globalName] };
 // @ts-expect-error a global statement names at least one name
 export const noGlobals: In<'statement.global'> = { $path: 'statement.global', names: [] };
+
+type Own<P extends Path> = V.PathInput<PythonMap, P>;
+export const caught: Own<'clause.catch'> = { type: 'E', name: 'e', statements: ['f'] };
+// @ts-expect-error an except names what it catches only beside its type
+export const untypedCatch: Own<'clause.catch'> = { name: 'e', statements: ['f'] };
+export const executedIn: Own<'statement.exec'> = { code: 'c', globals: 'g', locals: 'l' };
+// @ts-expect-error exec takes locals only after globals
+export const localsAlone: Own<'statement.exec'> = { code: 'c', locals: 'l' };
+export const boundedParameter: Own<'declaration.type_parameter'> = { name: 'T', bounds: ['A'] };
+// @ts-expect-error a type parameter has one bound
+export const twiceBounded: Own<'declaration.type_parameter'> = { name: 'T', bounds: ['A', 'B'] };
+
+export const plainText: Own<'literal.string'> = { elements: ['a'] };
+export const bytesText: Own<'literal.string.bytes'> = { elements: ['a'] };
+// @ts-expect-error an f-string takes no bare text, which could be its text or an expression
+export const formattedText: Own<'literal.string.interpolated'> = { elements: ['a'] };
+export const formattedStructure: Own<'literal.string.interpolated'> = { elements: [{ $path: 'literal.string.text', $value: 'a' }] };
+// @ts-expect-error a bare name in a pattern reads as identifier.qualified, so no text stands for it
+export const namePattern: Own<'clause.case.match'> = { pattern: 'a', statements: ['pass'] };
+export const qualifiedPattern: Own<'clause.case.match'> = { pattern: { $path: 'identifier.qualified', name: 'a' }, statements: ['pass'] };

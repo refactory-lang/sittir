@@ -17,7 +17,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly $forms: V.Form<'types'>;
 		};
 		readonly 'clause.case.switch': {
-			readonly $forms: V.Form<never, 'types' | 'value'> | V.Form<'value', 'types'> | V.Form<'types', 'value'>;
+			readonly $forms: V.Form<never, 'types' | 'value'>;
 		};
 		readonly 'clause.import.wildcard': {
 			readonly module: V.Read<GoMap, 'literal.string'> | V.Read<GoMap, 'literal.string.raw'>;
@@ -148,6 +148,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.expression.reference'>
 				| V.Unmapped<'go:interface_type_group'>
 				| V.Unmapped<'go:map_type'>;
+			readonly $forms: V.Form<never, 'fieldDeclarationArm'> | V.Form<never, 'type', { readonly names?: readonly [] }>;
 		};
 		readonly 'declaration.member.field.private': {
 			readonly name: never;
@@ -165,7 +166,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.expression.reference'>
 				| V.Unmapped<'go:interface_type_group'>
 				| V.Unmapped<'go:map_type'>;
-			readonly $forms: V.Form<'names'>;
+			readonly $forms: V.Form<'names', 'fieldDeclarationArm'> | V.Form<never, 'type', { readonly names: readonly [] }>;
 		};
 		readonly 'declaration.member.field.public': {
 			readonly name: never;
@@ -183,7 +184,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.expression.reference'>
 				| V.Unmapped<'go:interface_type_group'>
 				| V.Unmapped<'go:map_type'>;
-			readonly $forms: V.Form<'names'>;
+			readonly $forms: V.Form<'names', 'fieldDeclarationArm'> | V.Form<never, 'type', { readonly names: readonly [] }>;
 		};
 		readonly 'declaration.member.method': {
 			readonly name: V.Read<GoMap, 'identifier'>;
@@ -342,7 +343,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly bounds: V.Read<GoMap, 'clause.bounds'>;
 			readonly name: never;
 			readonly names: V.Read<GoMap, 'identifier'>;
-			readonly $forms: V.Form<never, never, {}, 'bounds' | 'names'>;
+			readonly $forms: V.Form<never, never, {}, 'bounds' | 'names', never, 'bounds'>;
 		};
 		readonly 'declaration.variable': {
 			readonly name: never;
@@ -4694,6 +4695,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.expression.reference'>
 				| V.Unmapped<'go:interface_type_group'>
 				| V.Unmapped<'go:map_type'>;
+			readonly $forms: V.Form<'callee', 'content'>;
 		};
 		readonly 'expression.call.member': {
 			readonly callee: V.Read<GoMap, 'expression.member'>;
@@ -4709,7 +4711,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.expression.reference'>
 				| V.Unmapped<'go:interface_type_group'>
 				| V.Unmapped<'go:map_type'>;
-			readonly $forms: V.Form<'callee'>;
+			readonly $forms: V.Form<'callee', 'content'>;
 		};
 		readonly 'expression.cast': {
 			readonly $forms: V.Form<'operand' | 'type'>;
@@ -5313,7 +5315,7 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralArm9Arm2.Parsed
 				| T.ImaginaryLiteralArm9Arm3.Parsed
 				| T.IntLiteralArm4.Parsed;
-			readonly $forms: V.Form<'condition' | 'consequence'>;
+			readonly $forms: V.Form<'condition' | 'consequence', never, {}, never, never, 'alternative'>;
 		};
 		readonly 'statement.import': {
 			readonly $forms: V.Form<'content'>;
@@ -9976,6 +9978,7 @@ export interface GoMap extends V.GrammarMap {
 			};
 		};
 	};
+	readonly bareTexts: {};
 }
 
 declare module '@sittir/types/vocabulary' {

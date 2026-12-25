@@ -13,3 +13,48 @@ declare const extended: At<'clause.extends'>['types'][number];
 export const oneExtended: In<'clause.extends'> = { $path: 'clause.extends', types: [extended] };
 // @ts-expect-error an extends clause holds at least one type
 export const noneExtended: In<'clause.extends'> = { $path: 'clause.extends', types: [] };
+
+type Build<P extends Path> = V.BuildInput<TypeScriptMap, P>;
+type Own<P extends Path> = V.PathInput<TypeScriptMap, P>;
+
+declare const qualified: At<'identifier.qualified'>;
+// @ts-expect-error a class is named by an identifier, never by a.b
+export const qualifiedClassName: Build<'declaration.type.class'>['name'] = qualified;
+// @ts-expect-error a parenthesized expression has no type
+export const typedGroup: Build<'expression.parenthesized'> = { $path: 'expression.parenthesized', expression: sequence, type: 'T' };
+
+export const caught: Own<'clause.catch'> = { name: 'e', type: 'unknown', statements: [] };
+export const uncaught: Own<'clause.catch'> = { statements: [] };
+// @ts-expect-error a catch types the name it binds, so its type needs the name
+export const typedUnnamed: Own<'clause.catch'> = { type: 'unknown', statements: [] };
+
+export const called: Own<'attribute'> = { path: 'a', typeArguments: ['T'], arguments: [] };
+// @ts-expect-error type arguments belong to the call, which has its arguments
+export const uncalled: Own<'attribute'> = { path: 'a', typeArguments: ['T'] };
+// @ts-expect-error an attribute names its path or holds an expression
+export const nameless: Own<'attribute'> = { $path: 'attribute' };
+
+export const arrow: Own<'expression.lambda'> = { parameters: 'a', body: 'b' };
+export const arrowBlock: Own<'expression.lambda'> = { parameters: [], statements: [] };
+// @ts-expect-error a lambda has a body or statements
+export const bodiless: Own<'expression.lambda'> = { parameters: [] };
+// @ts-expect-error a lambda states its parameters, an empty list where it has none
+export const parameterless: Own<'expression.lambda'> = { body: 'b' };
+// @ts-expect-error a lambda has a body or statements, never both
+export const twoBodies: Own<'expression.lambda'> = { parameters: [], body: 'b', statements: ['c'] };
+
+// @ts-expect-error a default export holds a declaration or a value
+export const emptyDefault: Own<'statement.export.default'> = { $path: 'statement.export.default' };
+
+export const bounded: Own<'declaration.type_parameter'> = { name: 'T', bounds: ['A'] };
+// @ts-expect-error a type parameter extends one type
+export const twiceBounded: Own<'declaration.type_parameter'> = { name: 'T', bounds: ['A', 'B'] };
+declare const names: readonly string[];
+// @ts-expect-error a list of unknown length may hold more than the one type
+export const manyBounds: Own<'declaration.type_parameter'> = { name: 'T', bounds: names };
+declare const parameterRead: At<'declaration.type_parameter'>;
+export const boundRead: boolean | undefined = parameterRead.bounds?.includes('A');
+// @ts-expect-error a case has one label
+export const twoLabels: Own<'clause.case.switch'> = { labels: ['a', 'b'], statements: [] };
+// @ts-expect-error a try has one catch
+export const twoHandlers: Own<'statement.try'> = { statements: [], handlers: [{ statements: [] }, { statements: [] }] };

@@ -844,7 +844,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 			? []
 			: storageNodeOf(holder).slots.flatMap((slot) => {
 					const seat = finalSeatOf(slot);
-					return (seat === undefined ? [slot] : [seat.rest, seat.last]).map(({ values }) => ({ holder, slot, kinds: new Set(storageKinds(values)) }));
+					return (seat === undefined ? [slot] : [seat.rest, seat.last]).map((held) => ({ holder, slot, kinds: new Set(storageKinds(held.values)), last: held === seat?.last }));
 				})
 	);
 	const foldTakesOne = ({ holder, slot, kinds }: Seat): boolean =>
@@ -1917,6 +1917,11 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 			holders.delete(covering[0]!);
 			unpicked.clear();
 		}
+		const beforeLast = [...unpicked].filter((arm) => holderSlots.some(({ kinds, last }) => !last && kinds.has(arm.builds)));
+		if (beforeLast.length === 1 && unpicked.size > 1) {
+			holders.delete(beforeLast[0]!);
+			unpicked.clear();
+		}
 		const flagTestsOf = (arm: Arm): ReadonlyMap<string, boolean> => new Map(tests.get(arm)!.flatMap((test) => ('modifier' in test ? [[test.modifier, test.set] as const] : [])));
 		const toldByModifier = live.every((arm, i) => live.slice(i + 1).every((other) => [...flagTestsOf(arm)].some(([flag, set]) => flagTestsOf(other).get(flag) === !set)));
 		if (unpicked.size === 0 && toldByModifier && live.every((arm) => arm.site === undefined && holders.has(arm))) holders.clear();
@@ -2074,10 +2079,15 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		unstamped.values?.[path] !== undefined ||
 		declares(path, VALUE) ||
 		arm.when.some((test) => 'text' in test || 'literal' in test || ('spelled' in test && test.spelled === '$value'));
+	const valued = (path: string, arm: PortableBuildArm): PortableBuildArm => {
+		if (!takesValue(path, arm)) return { ...arm, valueless: true as const };
+		const text = arm.builder === undefined && arm.when.length === 0 && declares(path, VALUE) ? fixedText.get(kindEntries.find((entry) => entry.id === arm.kind)?.kind ?? '') : undefined;
+		return text === undefined || arm.literal !== undefined ? arm : { ...arm, fixedText: text };
+	};
 	const table: PortableBuildTable = {
 		...unstamped,
 		paths: Object.fromEntries(
-			Object.entries(unstamped.paths).map(([path, row]) => [path, { ...row, arms: row.arms.map((arm) => (takesValue(path, arm) ? arm : { ...arm, valueless: true as const })) }])
+			Object.entries(unstamped.paths).map(([path, row]) => [path, { ...row, arms: row.arms.map((arm) => valued(path, arm)) }])
 		)
 	};
 	const structuralKinds = new Map<number, string>();

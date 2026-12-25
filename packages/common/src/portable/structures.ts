@@ -1,4 +1,4 @@
-import { statedTextOf } from './facts.ts';
+import { literalValueIs, statedTextOf } from './facts.ts';
 
 interface SlotTemplate {
 	readonly slot: string;
@@ -96,6 +96,11 @@ export function refuseUnheld(owner: string, structure: unknown, slots: readonly 
 			for (const fact in value) if ((value as Readonly<Record<string, unknown>>)[fact] !== undefined && !facts.includes(fact)) unset(owner, fact);
 		} else if (!slots.includes(key)) unrouted(owner, key);
 	}
+}
+
+export function refuseOtherValue(path: string, structure: string | { readonly $value?: unknown }, own: boolean | number | string): void {
+	const value = typeof structure === 'string' ? structure : structure.$value;
+	if (value !== undefined && !literalValueIs(value, own)) throw new Error(`${path} takes no $value ${typeof value === 'string' ? JSON.stringify(value) : String(value)}`);
 }
 
 export function refuseOtherPath(path: string, structure: unknown): void {

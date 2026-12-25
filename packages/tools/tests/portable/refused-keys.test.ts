@@ -68,3 +68,45 @@ describe.each(['off', 'runtime'] as const)('a build refuses what its path does n
 		expect(engine.build.declaration.function(PY_FUNCTION as never).$render()).toContain('def f');
 	});
 });
+
+describe.each(['off', 'runtime'] as const)('a slot refuses what it does not take, with verifyStructure %s', (verifyStructure) => {
+	const portable = async (grammar: string) => createEngine(await languageByName(grammar), { api: 'strict', ...(verifyStructure === 'runtime' && { verifyStructure }) });
+
+	it.each([
+		['typescript', { $path: 'statement.if', condition: { $path: 'statement.throw', expression: 'e' }, statements: [] }, 'statement.if.condition takes no statement.throw'],
+		['typescript', { $path: 'statement.import', module: true }, 'statement.import.module takes no boolean'],
+		['typescript', { $path: 'statement.import', module: 2n }, 'statement.import.module takes no bigint'],
+		['rust', { $path: 'statement.break', label: { $path: 'declaration.module', name: 'm' } }, 'statement.break.label takes no declaration.module'],
+		['go', { $path: 'clause.import.wildcard', module: true }, 'clause.import.wildcard.module takes no boolean'],
+		['rust', { $path: 'declaration.member.method', name: 'walk', receiver: 'a', parameters: [], statements: [] }, 'declaration.member.method.receiver has no route that seats the text "a"'],
+		['python', { $path: 'literal.string.interpolated', elements: ['a b'] }, 'literal.string.interpolated.elements has no route that seats the text "a b"']
+	])('%s: %o', async (grammar, structure, message) => {
+		using engine = await portable(grammar);
+		const { build } = await portableOn(engine);
+		expect(() => build(structure as never)).toThrow(message);
+	});
+
+	it.each([
+		['python', 'literal.boolean.false', false, true, 'False'],
+		['rust', 'literal.boolean.true', true, false, 'true'],
+		['rust', 'identifier.receiver', 'self', 'a', 'self'],
+		['typescript', 'identifier.super', 'super', 'a', 'super'],
+		['java', 'literal.boolean.true', true, false, 'true'],
+		['go', 'literal.boolean.false', false, true, 'false']
+	])("%s's %s takes the $value it reads as, %o, and refuses %o", async (grammar, $path, own, other, text) => {
+		using engine = await portable(grammar);
+		const { build } = await portableOn(engine);
+		expect(String(engine.render(build({ $path, $value: own } as never) as never))).toBe(text);
+		expect(String(engine.render(build({ $path } as never) as never))).toBe(text);
+		expect(() => build({ $path, $value: other } as never)).toThrow(`${$path} takes no $value ${JSON.stringify(other)}`);
+	});
+});
+
+it.each(['python', 'rust', 'typescript', 'java', 'go'])("%s's true and false read with the $value their build takes", async (grammar) => {
+	using engine = await createEngine(await languageByName(grammar), { api: 'strict' });
+	const { build, read } = await portableOn(engine);
+	for (const $value of [true, false]) {
+		const structure = { $path: `literal.boolean.${$value}`, $value };
+		expect(read(build(structure as never) as never)).toEqual(structure);
+	}
+});

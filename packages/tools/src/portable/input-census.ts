@@ -1,0 +1,258 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { createEngine } from '@sittir/common';
+import { probeDiagnostics } from '@sittir/codegen';
+import { PACKAGES_DIR, REPO_ROOT, grammarPackageDir } from '@sittir/codegen/grammars';
+import { loadCorpusEntries } from '@sittir/codegen/corpus';
+import type { GrammarName } from '@sittir/model/grammars';
+import type { Language, PortableLanguageAPI } from '@sittir/types';
+import { languageByName } from '../languages.ts';
+
+const EXCEPTIONS_FILE = join(PACKAGES_DIR, 'tools', 'portable-input-exceptions.json');
+const PROBE = 'inputs.ts';
+const CALLS_PER_PROBE = 12_000;
+const LONGEST_INPUT = 1_500;
+const LONGEST_SWAPPED = 260;
+const READS_PER_PATH = 12;
+const SCALARS = ['a', 1, 2n, true] as const;
+const SIDES = ['onlyType', 'onlyBuild'] as const;
+
+type Side = (typeof SIDES)[number];
+type Structure = { readonly $path: string; readonly [key: string]: unknown };
+type BuildFunction = (input: unknown) => unknown;
+type QueriedNode = { readonly $query: () => { readonly $descendants: Iterable<QueriedNode> } };
+
+export interface InputRow {
+	readonly at: string;
+	readonly how: string;
+	readonly input: string;
+	readonly refusal: string;
+}
+
+export interface InputCensus extends Readonly<Record<Side, readonly InputRow[]>> {
+	readonly grammar: string;
+	readonly paths: number;
+	readonly unread: readonly string[];
+	readonly taken: number;
+	readonly refused: number;
+}
+
+type Listed = Readonly<Record<Side, Readonly<Record<string, readonly string[]>>>>;
+
+export interface InputExceptions extends Listed {
+	readonly everyRead: Listed;
+	readonly unread: readonly string[];
+}
+
+const isObject = (value: unknown): value is Readonly<Record<string, unknown>> => typeof value === 'object' && value !== null && !Array.isArray(value);
+
+const isStructure = (value: unknown): value is Structure => isObject(value) && typeof value['$path'] === 'string';
+
+const holdsNode = (value: unknown): boolean => (Array.isArray(value) ? value.some(holdsNode) : isObject(value) && ('$type' in value || Object.values(value).some(holdsNode)));
+
+const sourceOf = (value: unknown): string => {
+	if (typeof value === 'bigint') return `${value}n`;
+	if (Array.isArray(value)) return `[${value.map(sourceOf).join(', ')}]`;
+	if (!isObject(value)) return JSON.stringify(value);
+	const members = Object.entries(value).filter(([, held]) => held !== undefined);
+	return `{ ${members.map(([key, held]) => `${JSON.stringify(key)}: ${sourceOf(held)}`).join(', ')} }`;
+};
+
+const nameOf = (value: unknown): string => (isStructure(value) ? value.$path : typeof value);
+
+const shapeOf = (value: unknown): string => (Array.isArray(value) ? `[${[...new Set(value.map(nameOf))].sort().join()}]` : nameOf(value));
+
+const without = (structure: Structure, key: string): Structure => {
+	const { [key]: _, ...rest } = structure;
+	return rest as Structure;
+};
+
+const byLength = (a: Structure, b: Structure): number => sourceOf(a).length - sourceOf(b).length;
+
+function readsByPath(roots: readonly unknown[]): ReadonlyMap<string, readonly Structure[]> {
+	const found = new Map<string, Map<string, Structure>>();
+	const collect = (value: unknown): void => {
+		if (Array.isArray(value)) return value.forEach(collect);
+		if (!isObject(value) || '$type' in value) return;
+		Object.values(value).forEach(collect);
+		if (!isStructure(value) || holdsNode(value)) return;
+		const at = found.get(value.$path) ?? found.set(value.$path, new Map()).get(value.$path)!;
+		const shape = Object.entries(value)
+			.map(([key, held]) => `${key}:${shapeOf(held)}`)
+			.join();
+		const held = at.get(shape);
+		if (held === undefined || byLength(value, held) < 0) at.set(shape, value);
+	};
+	collect(roots);
+	return new Map([...found].map(([path, shapes]) => [path, [...shapes.values()].sort(byLength)]));
+}
+
+function functionsByPath(functions: object): ReadonlyMap<string, BuildFunction> {
+	const found = new Map<string, BuildFunction>();
+	const walk = (at: object, path: readonly string[]): void => {
+		for (const [name, held] of Object.entries(at)) {
+			if (typeof held === 'function') found.set([...path, name].join('.'), held as BuildFunction);
+			if (typeof held === 'function' || isObject(held)) walk(held, [...path, name]);
+		}
+	};
+	walk(functions, []);
+	return found;
+}
+
+type Change = readonly [how: string, value: unknown];
+
+const valueChanges = (value: unknown): readonly Change[] => [
+	['its value as text', String(value)],
+	...(typeof value === 'number' && Number.isInteger(value) ? ([['its value as a bigint', BigInt(value)]] as const) : []),
+	...(typeof value === 'bigint' ? ([['its value as a number', Number(value)]] as const) : [])
+];
+
+const slotChanges = (value: unknown): readonly Change[] => {
+	const list = Array.isArray(value);
+	const scalars = ['a', 1, true].map((scalar): Change => [`a ${typeof scalar}`, list ? [scalar] : scalar]);
+	if (list)
+		return [
+			...scalars,
+			['an empty list', []],
+			...(value.length > 0 ? ([['one item, no list', value[0]]] as const) : []),
+			...(value.length > 1 ? ([['a list of one', [value[0]]]] as const) : []),
+			...(value.length === 1 ? ([['a list of two', [value[0], value[0]]]] as const) : [])
+		];
+	return [
+		...scalars,
+		['a list of its value', [value]],
+		...(isStructure(value) ? ([[`${value.$path} without its $path`, without(value, '$path')]] as const) : []),
+		...(isStructure(value) && '$value' in value ? ([[`the bare $value of ${value.$path}`, value['$value']]] as const) : [])
+	];
+};
+
+interface InputCase {
+	readonly path: string;
+	readonly at: string;
+	readonly how: string;
+	readonly input: Structure;
+}
+
+function* ownCases(path: string, reads: readonly Structure[], built: readonly Structure[]): Iterable<InputCase> {
+	yield { path, at: path, how: 'only the path', input: { $path: path } };
+	for (const $value of [...SCALARS, 1.5]) yield { path, at: `${path}.$value`, how: `only a ${typeof $value}`, input: { $path: path, $value } };
+	for (const read of reads.slice(0, READS_PER_PATH)) {
+		yield { path, at: path, how: 'a read', input: read };
+		if (!built.includes(read)) continue;
+		if (!('$value' in read)) yield { path, at: `${path}.$value`, how: 'a text beside the slots', input: { ...read, $value: 'a' } };
+		for (const [slot, value] of Object.entries(read)) {
+			if (slot === '$path' || slot === '$at') continue;
+			const at = `${path}.${slot}`;
+			yield { path, at, how: 'left out', input: without(read, slot) };
+			if (slot === '$modifiers') continue;
+			for (const [how, changed] of slot === '$value' ? valueChanges(value) : slotChanges(value)) yield { path, at, how, input: { ...read, [slot]: changed } };
+		}
+	}
+}
+
+function* swappedCases(path: string, reads: readonly Structure[], pool: readonly unknown[]): Iterable<InputCase> {
+	const holders = new Map<string, Structure>();
+	for (const read of reads) for (const slot of Object.keys(read)) if (!slot.startsWith('$') && !holders.has(slot)) holders.set(slot, read);
+	for (const [slot, read] of holders)
+		for (const value of pool) yield { path, at: `${path}.${slot}`, how: nameOf(value), input: { ...read, [slot]: Array.isArray(read[slot]) ? [value] : value } };
+}
+
+function typeRefusals(grammar: string, cases: readonly InputCase[]): ReadonlyMap<number, string> {
+	const dir = grammarPackageDir(grammar as GrammarName);
+	const refusals = new Map<number, string>();
+	const calls = cases.map(({ path, input }) => `build${path.split('.').map((name) => `[${JSON.stringify(name)}]`).join('')}(${sourceOf(input)});`);
+	for (let from = 0; from < cases.length; from += CALLS_PER_PROBE) {
+		const text = [`import { portableBuild as build } from '${join(dir, 'src/portable/build.ts')}';`, ...calls.slice(from, from + CALLS_PER_PROBE)].join('\n');
+		for (const { file, line, head, message } of probeDiagnostics({ extends: join(dir, 'tsconfig.json'), sources: { [PROBE]: text } }, REPO_ROOT)) {
+			if (file?.endsWith(PROBE) !== true || line === undefined || line < 2) throw new Error(`the inputs of ${grammar} fail other than by a refused call: ${head}`);
+			refusals.set(from + line - 2, message);
+		}
+	}
+	return refusals;
+}
+
+const buildRefusal = (build: BuildFunction, input: Structure): string | undefined => {
+	try {
+		build(input);
+		return undefined;
+	} catch (error) {
+		return (error as Error).message.split('\n')[0]!;
+	}
+};
+
+export async function inputCensus(grammar: string, everyRead = false): Promise<InputCensus> {
+	const language = (await languageByName(grammar)) as Language<PortableLanguageAPI>;
+	using strict = await createEngine(language, { api: 'strict' });
+	using portable = await createEngine(language, { api: 'portable' });
+	const reads = readsByPath(
+		loadCorpusEntries(grammar).flatMap(({ source }) => {
+			const root = strict.parse(source) as unknown as QueriedNode;
+			return [root, ...root.$query().$descendants].map((node) => portable.project(node as never));
+		})
+	);
+	const functions = functionsByPath(portable.build);
+	const buildable = new Map([...functions].map(([path, build]) => [path, (reads.get(path) ?? []).filter((read) => buildRefusal(build, read) === undefined)] as const));
+	const smallest = [...reads].map(([path, own]) => (buildable.get(path) ?? own)[0]);
+	const pool = everyRead ? [...SCALARS, ...smallest.filter((read) => read !== undefined && sourceOf(read).length < LONGEST_SWAPPED)] : [];
+	const cases = new Map<string, InputCase>();
+	for (const [path, built] of buildable)
+		for (const made of [...ownCases(path, reads.get(path) ?? [], built), ...swappedCases(path, built, pool)]) {
+			const text = `${path} ${sourceOf(made.input)}`;
+			if (text.length <= LONGEST_INPUT && !cases.has(text)) cases.set(text, made);
+		}
+	const made = [...cases.values()];
+	const byType = typeRefusals(grammar, made);
+	const rows: Record<Side, InputRow[]> = { onlyType: [], onlyBuild: [] };
+	const counts = { taken: 0, refused: 0 };
+	for (const [i, { path, at, how, input }] of made.entries()) {
+		const [type, build] = [byType.get(i), buildRefusal(functions.get(path)!, input)];
+		if ((type === undefined) === (build === undefined)) counts[type === undefined ? 'taken' : 'refused']++;
+		else rows[type === undefined ? 'onlyType' : 'onlyBuild'].push({ at, how, input: sourceOf(input), refusal: (type ?? build)! });
+	}
+	return { grammar, paths: functions.size, unread: [...functions.keys()].filter((path) => !reads.has(path)).sort(), ...counts, ...rows };
+}
+
+export const inputExceptions = (): Readonly<Record<string, InputExceptions>> => JSON.parse(readFileSync(EXCEPTIONS_FILE, 'utf8'));
+
+const TAKEN_BY: Readonly<Record<Side, string>> = { onlyType: 'only the type takes', onlyBuild: 'only the build takes' };
+
+export function censusChanges(census: InputCensus, exceptions: InputExceptions, everyRead = false): readonly string[] {
+	const changes = SIDES.flatMap((side) => {
+		const found = new Map<string, InputRow>();
+		for (const row of census[side]) if (!found.has(row.at)) found.set(row.at, row);
+		const listed = new Set([exceptions[side], ...(everyRead ? [exceptions.everyRead[side]] : [])].flatMap((reasons) => Object.values(reasons).flat()));
+		return [
+			...[...found].flatMap(([at, { how, input, refusal }]) => (listed.has(at) ? [] : [`${TAKEN_BY[side]} ${at} (${how}): ${input}\n    ${refusal}`])),
+			...[...listed].flatMap((at) => (found.has(at) ? [] : [`${TAKEN_BY[side]} ${at} no longer: take it off the list`]))
+		];
+	});
+	const [unread, listed] = [new Set(census.unread), new Set(exceptions.unread)];
+	return [
+		...changes,
+		...[...unread].flatMap((path) => (listed.has(path) ? [] : [`no corpus source reads as ${path}, so its build function isn't compared`])),
+		...[...listed].flatMap((path) => (unread.has(path) ? [] : [`a corpus source reads as ${path} now: take it off the list`]))
+	];
+}
+
+export interface PortableInputCensusOptions {
+	readonly grammars?: readonly string[];
+	readonly everyRead?: boolean;
+	readonly rows?: boolean;
+}
+
+export async function run({ grammars, everyRead = false, rows = false }: PortableInputCensusOptions = {}): Promise<number> {
+	const exceptions = inputExceptions();
+	let code = 0;
+	for (const grammar of grammars ?? Object.keys(exceptions)) {
+		const census = await inputCensus(grammar, everyRead);
+		const { paths, unread, taken, refused } = census;
+		const [onlyType, onlyBuild] = SIDES.map((side) => census[side].length) as [number, number];
+		const changes = censusChanges(census, exceptions[grammar] ?? { onlyType: {}, onlyBuild: {}, everyRead: { onlyType: {}, onlyBuild: {} }, unread: [] }, everyRead);
+		process.stdout.write(
+			`${grammar}: ${paths} build functions, ${unread.length} with no corpus read; ${taken + refused + onlyType + onlyBuild} inputs: ${taken} both take, ${refused} both refuse, ${onlyType} only the type takes, ${onlyBuild} only the build takes; ${changes.length} not as listed\n${changes.map((change) => `  ${change}\n`).join('')}`
+		);
+		if (rows) for (const side of SIDES) for (const { at, how, input, refusal } of census[side]) process.stdout.write(`${JSON.stringify({ grammar, side, at, how, input, refusal })}\n`);
+		if (changes.length > 0) code = 1;
+	}
+	return code;
+}

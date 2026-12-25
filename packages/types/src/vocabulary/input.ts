@@ -1,39 +1,30 @@
+import type { AtMostOneArray } from '../index.ts';
 import type { Formed, FormsRead, GrammarMap, NodesAt, Paths, Read, Valued } from './map.ts';
 import type { Missing, NamedModifiers } from './utils.ts';
 
-type Extra<G extends GrammarMap, P> = P extends keyof G['inputs'] ? G['inputs'][P] : never;
+type Extra<G extends GrammarMap, P> = P extends keyof G['inputs'] ? Exclude<G['inputs'][P], string> : never;
 
-type Decided<G extends GrammarMap, R, M> = R extends { readonly $path: infer P }
-	? P extends keyof G['decided']
-		? M extends keyof G['decided'][P]
-			? G['decided'][P][M]
-			: never
-		: never
-	: never;
+type AtSlot<F, R, M, None> = R extends { readonly $path: infer P } ? (P extends keyof F ? (M extends keyof F[P] ? F[P][M] : None) : None) : None;
 
-type Tails<G extends GrammarMap, R, M> = R extends { readonly $path: infer P }
-	? P extends keyof G['tails']
-		? M extends keyof G['tails'][P]
-			? G['tails'][P][M]
-			: {}
-		: {}
-	: {};
+type Decided<G extends GrammarMap, R, M> = AtSlot<G['decided'], R, M, never>;
 
-type Narrowings<G extends GrammarMap, R, M> = R extends { readonly $path: infer P }
-	? P extends keyof G['narrowings']
-		? M extends keyof G['narrowings'][P]
-			? G['narrowings'][P][M]
-			: {}
-		: {}
-	: {};
+type Tails<G extends GrammarMap, R, M> = AtSlot<G['tails'], R, M, {}>;
 
-type MemberInput<T, G extends GrammarMap, D, S, N> = T extends readonly unknown[]
-	? { readonly [I in keyof T]: MemberInput<T[I], G, D, S, N> }
+type Narrowings<G extends GrammarMap, R, M> = AtSlot<G['narrowings'], R, M, {}>;
+
+type BareText<G extends GrammarMap, R, M> = AtSlot<G['bareTexts'], R, M, never>;
+
+type HoldsOneAtMost<T> = T extends AtMostOneArray<unknown> ? (T extends readonly [] | readonly [unknown] ? false : true) : false;
+
+type MemberInput<T, G extends GrammarMap, D, S, N, B> = T extends readonly unknown[]
+	? HoldsOneAtMost<T> extends true
+		? AtMostOneArray<MemberInput<T[number], G, D, S, N, B>>
+		: { readonly [I in keyof T]: MemberInput<T[I], G, D, S, N, B> }
 	: T extends { readonly $path: infer P }
-		? Inputs<T, G> | (P extends D ? Pathless<T, G> : never) | (P extends keyof S ? Tailed<T, G, S[P]> : never) | Extra<G, P> | (P extends keyof N ? N[P] : NodesAt<G, P>)
+		? Inputs<T, G> | (P extends D ? Pathless<T, G> : never) | (P extends keyof S ? Tailed<T, G, S[P]> : never) | Extra<G, P> | (P extends B ? string : never) | (P extends keyof N ? N[P] : NodesAt<G, P>)
 		: T;
 
-type Member<R, G extends GrammarMap, M extends keyof R> = MemberInput<R[M], G, Decided<G, R, M>, Tails<G, R, M>, Narrowings<G, R, M>>;
+type Member<R, G extends GrammarMap, M extends keyof R> = MemberInput<R[M], G, Decided<G, R, M>, Tails<G, R, M>, Narrowings<G, R, M>, BareText<G, R, M>>;
 
 type Inputs<R, G extends GrammarMap> = { readonly [M in keyof R]: Member<R, G, M> };
 
@@ -49,13 +40,15 @@ type Tailed<R, G extends GrammarMap, S> = [S] extends [never] ? never : R extend
 
 export type InputOf<R, G extends GrammarMap> = Inputs<NamedModifiers<G, Formed<G, R>>, G> | Valued<G, R>;
 
-export type BuildInput<G extends GrammarMap, P extends keyof Paths<G>, A extends string = never> = Inputs<NamedModifiers<G, FormsRead<G, P, A>>, G> | Valued<G, Paths<G>[P]>;
+export type StructureInput<G extends GrammarMap, P extends keyof Paths<G>, A extends string = never> = Inputs<NamedModifiers<G, FormsRead<G, P, A>>, G>;
+
+export type BuildInput<G extends GrammarMap, P extends keyof Paths<G>, A extends string = never> = StructureInput<G, P, A> | Valued<G, Paths<G>[P]>;
 
 export type TailInput<G extends GrammarMap, P extends keyof Paths<G>, S, A extends string = never> = Tailed<NamedModifiers<G, FormsRead<G, P, A>>, G, S>;
 
 type TextRead<G extends GrammarMap, P> = P extends keyof G['overrides'] ? (G['overrides'][P] extends { readonly $text: infer T } ? T : never) : never;
 
-type ArmItems<A, E> = { readonly [I in keyof A]: E };
+type ArmItems<A, E> = HoldsOneAtMost<A> extends true ? AtMostOneArray<E> : { readonly [I in keyof A]: E };
 
 type InputLists<V> = Exclude<Extract<V, readonly unknown[]>, readonly ({ readonly $type: unknown } | number)[]>;
 

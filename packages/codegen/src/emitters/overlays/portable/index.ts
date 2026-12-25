@@ -225,6 +225,8 @@ function emitSlotsOf(
 					optional: optional(path, slot),
 					narrowed: Object.keys(set.narrowings).filter((child) => set.kinds.includes(child)),
 					...(set.holes ? { holes: true as const } : {}),
+					...(set.textPath === undefined ? {} : { textPath: set.textPath }),
+					...(set.structured === undefined ? {} : { structured: set.structured }),
 					...(slotArms.get(path)?.has(slot) ? { arms: slotArms.get(path)!.get(slot)! } : {})
 				}
 			]))

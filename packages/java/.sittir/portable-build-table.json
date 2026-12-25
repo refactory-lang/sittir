@@ -21919,7 +21919,8 @@
 					"slots": [],
 					"presets": [],
 					"modifiers": {},
-					"when": []
+					"when": [],
+					"fixedText": "this"
 				}
 			]
 		},
@@ -21931,7 +21932,8 @@
 					"slots": [],
 					"presets": [],
 					"modifiers": {},
-					"when": []
+					"when": [],
+					"fixedText": "super"
 				}
 			]
 		},

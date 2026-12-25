@@ -7,6 +7,8 @@ export interface PortableEmitSlot {
 	readonly optional: boolean;
 	readonly narrowed: readonly string[];
 	readonly holes?: true;
+	readonly textPath?: string;
+	readonly structured?: true;
 	readonly arms?: Readonly<Record<string, readonly string[]>>;
 }
 
