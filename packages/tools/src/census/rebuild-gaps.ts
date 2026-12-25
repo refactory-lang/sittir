@@ -1,3 +1,4 @@
+import { formatSource } from '@sittir/codegen/format-source';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -91,7 +92,7 @@ async function filesOf(grammar: GrammarName | undefined): Promise<string[]> {
 }
 
 async function comparable(file: string, language: RebuildItem['language'], text: string): Promise<string> {
-	return language === 'typescript' ? invoke('runCodegen', 'formatSource', file, text) : text;
+	return language === 'typescript' ? formatSource(file, text) : text;
 }
 
 async function rebuiltFile(file: string): Promise<{ readonly items: RebuildItem[]; readonly rebuilt: readonly RebuiltItem[] }> {

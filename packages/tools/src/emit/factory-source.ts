@@ -5,6 +5,7 @@ import type { NodeTrivia as ReadTrivia, TriviaEntry } from '@sittir/types';
 import type { TriviaSides } from '@sittir/common';
 import { isStorageKey, mapTriviaEntries, sidesOf } from '@sittir/common/utils';
 import { BLANK_KIND_ID } from '@sittir/model/blank-arm';
+import { arrayValue, arrowValue, booleanValue, callValue, dottedValue, memberValue, nameValue, nullValue, numberValue, objectValue, sequenceValue, stringValue, subscriptValue, type ValueExpression } from '@sittir/codegen/value-expression';
 
 export type Surface = 'strict' | 'loose';
 
@@ -17,7 +18,7 @@ export interface PrintContext {
 	readonly kindNameFromId: (id: number) => string | undefined;
 	readonly memberNameOfId: (id: number) => string | undefined;
 	readonly blankKindId?: number;
-	readonly irPathOfKind: (kind: string) => string | undefined;
+	readonly builderPathOf: (kind: string) => readonly string[] | undefined;
 	readonly delimiterArmOfId: (id: number) => string | undefined;
 	readonly seats?: SeatTable;
 	readonly slotNameOf: (kind: string, slot: string) => string;
@@ -53,8 +54,8 @@ export interface PrintedFacts {
 	readonly text?: string;
 	readonly inner?: unknown;
 	readonly elements?: { readonly options?: Record<string, unknown>; readonly items: readonly unknown[] };
-	readonly config?: string;
-	readonly emptyCall?: string;
+	readonly config?: ValueExpression;
+	readonly emptyCall?: ValueExpression;
 	readonly ownsList?: boolean;
 }
 
@@ -62,14 +63,12 @@ export class Printed {
 	$_layout?: { trivia?: ReadTrivia };
 	constructor(
 		readonly $type: number,
-		readonly source: string,
+		readonly value: ValueExpression,
 		readonly kind?: string,
-		readonly argsSource?: string,
+		readonly args?: readonly ValueExpression[],
 		readonly facts?: PrintedFacts
 	) {}
 }
-
-const INDENT = '\t';
 
 function kindIdOf(kind: string, kindIdOfName: (kind: string) => number | undefined): number {
 	const id = kindIdOfName(kind);
@@ -81,57 +80,54 @@ function isLoose(ctx: PrintContext): boolean {
 	return ctx.surface === 'loose';
 }
 
-function buildPath(engine: string): string {
-	return `${engine}.build`;
-}
-
-function kindsPath(engine: string): string {
-	return `${engine}.kinds`;
-}
-
-function pad(depth: number): string {
-	return INDENT.repeat(depth);
-}
 
 function isPlainObject(v: unknown): v is Record<string, unknown> {
 	return v !== null && typeof v === 'object' && !Array.isArray(v) && !(v instanceof Printed);
 }
 
-function printedSource(value: Printed): string {
+function writtenValue(value: Printed): ValueExpression {
 	const inner = (value.$_layout?.trivia?.inner?.length ?? 0) > 0;
-	return (inner ? value.facts?.emptyCall : undefined) ?? value.source;
+	return (inner ? value.facts?.emptyCall : undefined) ?? value.value;
 }
 
 function isTextLeaf(value: unknown): value is Printed & { readonly facts: { readonly text: string } } {
 	return value instanceof Printed && value.facts?.text !== undefined;
 }
 
-function ownTriviaSuffix(value: Printed, ctx: PrintContext): string {
-	return isTextLeaf(value) ? '' : triviaSuffix(value.$_layout?.trivia, ctx);
+const TRIVIA_SIDES = ['leading', 'trailing', 'inner'] as const;
+
+function holdsTrivia(value: Printed): boolean {
+	return TRIVIA_SIDES.some((side) => (value.$_layout?.trivia?.[side]?.length ?? 0) > 0);
 }
 
-function leafWrites(kind: string, shape: FactoryShape, args: readonly unknown[], ctx: PrintContext): string[] {
+function withTrivia(value: ValueExpression, trivia: ReadTrivia | undefined, ctx: PrintContext): ValueExpression {
+	return TRIVIA_SIDES.reduce((held, side) => {
+		const entries: readonly unknown[] = trivia?.[side] ?? [];
+		return entries.length === 0 ? held : callValue(memberValue(memberValue(held, '$trivia'), side), ...entries.map((entry) => rebuildValue(entry, ctx)));
+	}, value);
+}
+
+function leafWrites(kind: string, shape: FactoryShape, args: readonly unknown[], ctx: PrintContext): ValueExpression[] {
 	const sided = (value: unknown): number =>
 		Array.isArray(value)
 			? value.reduce((n: number, item) => n + sided(item), 0)
 			: isPlainObject(value)
 				? Object.values(value).reduce((n: number, item) => n + sided(item), 0)
-				: isTextLeaf(value) && triviaSuffix(value.$_layout?.trivia, ctx) !== ''
+				: isTextLeaf(value) && holdsTrivia(value)
 					? 1
 					: 0;
 	const count = sided(args);
 	if (count === 0) return [];
-	const reach = (path: string, value: unknown): string[] => {
-		if (Array.isArray(value)) return value.flatMap((item, index) => reach(`${path}[${index}]`, item));
-		if (!isTextLeaf(value)) return [];
-		const suffix = triviaSuffix(value.$_layout?.trivia, ctx);
-		return suffix === '' ? [] : [`node.${path}${suffix}`];
+	const reach = (read: ValueExpression, value: unknown): ValueExpression[] => {
+		if (Array.isArray(value)) return value.flatMap((item, index) => reach(subscriptValue(read, numberValue(index)), item));
+		return isTextLeaf(value) && holdsTrivia(value) ? [withTrivia(read, value.$_layout?.trivia, ctx)] : [];
 	};
+	const readOf = (accessor: string): ValueExpression => callValue(memberValue(nameValue('node'), accessor));
 	const slots = Object.keys(ctx.slotKinds?.[kind] ?? {});
-	const only = (): string => `${ctx.slotNameOf(kind, slots[0]!)}()`;
+	const only = (): ValueExpression => readOf(ctx.slotNameOf(kind, slots[0]!));
 	const writes =
 		shape === 'config'
-			? Object.entries(isPlainObject(args[0]) ? args[0] : {}).flatMap(([key, value]) => reach(`${key}()`, value))
+			? Object.entries(isPlainObject(args[0]) ? args[0] : {}).flatMap(([key, value]) => reach(readOf(key), value))
 			: slots.length !== 1
 				? []
 				: shape === 'spread' || shape === 'elements'
@@ -147,46 +143,30 @@ function withLeafWrites(printed: Printed | string, kind: string, shape: FactoryS
 	if (!(printed instanceof Printed)) return printed;
 	const writes = leafWrites(kind, shape, args, ctx);
 	if (writes.length === 0) return printed;
-	return new Printed(printed.$type, `((node) => (${writes.join(', ')}, node))(${printed.source})`, printed.kind);
+	return new Printed(printed.$type, callValue(arrowValue([{ name: 'node' }], sequenceValue([...writes, nameValue('node')])), printed.value), printed.kind);
 }
 
-function triviaSuffix(trivia: ReadTrivia | undefined, ctx: PrintContext): string {
-	if (trivia === undefined) return '';
-	const args = (entries: readonly unknown[]): string => entries.map((entry) => printValue(entry, ctx, 0)).join(', ');
-	const side = (name: 'leading' | 'trailing'): string => {
-		const entries = trivia[name] ?? [];
-		return entries.length === 0 ? '' : `.$trivia.${name}(${args(entries)})`;
-	};
-	const inner = trivia.inner === undefined || trivia.inner.length === 0 ? '' : `.$trivia.inner(${args(trivia.inner)})`;
-	return side('leading') + side('trailing') + inner;
-}
-
-function reindent(source: string, depth: number): string {
-	return depth === 0 ? source : source.replace(/\n/g, `\n${pad(depth)}`);
-}
-
-function printRawNode(node: Record<string, unknown>, ctx: PrintContext, depth: number): string | undefined {
+function rawNodeValue(node: Record<string, unknown>, ctx: PrintContext): ValueExpression | undefined {
 	const slotKeys = Object.keys(node).filter((k) => k.startsWith('_') && node[k] !== undefined);
 	if (slotKeys.length === 1) {
 		const kind = slotKeys[0]!.slice(1);
 		const value = node[slotKeys[0]!];
 		if (typeof value === 'string') {
-			if (ctx.textLeafKinds?.has(kind)) return `${builderOf(kind, ctx)}(${JSON.stringify(value)})`;
-			const id = ctx.memberIdOfText?.(value);
-			return id === undefined ? JSON.stringify(value) : printValue(id, ctx, depth);
+			if (ctx.textLeafKinds?.has(kind)) return callValue(builderOf(kind, ctx), stringValue(value));
+			return rebuildValue(ctx.memberIdOfText?.(value) ?? value, ctx);
 		}
-		return printValue(value, ctx, depth);
+		return rebuildValue(value, ctx);
 	}
 	if (slotKeys.length === 0 && typeof node.$text === 'number') {
-		return printValue(node.$text, ctx, depth);
+		return rebuildValue(node.$text, ctx);
 	}
 	if (slotKeys.length === 0 && typeof node.$text === 'string') {
 		const id = ctx.memberIdOfText?.(node.$text);
-		if (id !== undefined) return printValue(id, ctx, depth);
+		if (id !== undefined) return rebuildValue(id, ctx);
 		if (typeof node.$type === 'number' && ctx.memberNameOfId(node.$type) !== undefined) {
-			return printValue(node.$type, ctx, depth);
+			return rebuildValue(node.$type, ctx);
 		}
-		return JSON.stringify(node.$text);
+		return stringValue(node.$text);
 	}
 	return undefined;
 }
@@ -195,38 +175,31 @@ function isTagEntry(key: string, value: unknown): boolean {
 	return key === '$type' && value instanceof Printed;
 }
 
-export function printValue(value: unknown, ctx: PrintContext, depth: number): string {
-	if (value instanceof Printed) {
-		return reindent(printedSource(value), depth) + ownTriviaSuffix(value, ctx);
-	}
-	if (typeof value === 'string') return JSON.stringify(value);
-	if (typeof value === 'boolean') return String(value);
+export function rebuildValue(value: unknown, ctx: PrintContext): ValueExpression {
+	if (value instanceof Printed) return isTextLeaf(value) ? writtenValue(value) : withTrivia(writtenValue(value), value.$_layout?.trivia, ctx);
+	if (typeof value === 'string') return stringValue(value);
+	if (typeof value === 'boolean') return booleanValue(value);
 	if (typeof value === 'number') {
-		if (value === ctx.blankKindId) return 'null';
+		if (value === ctx.blankKindId) return nullValue;
 		const member = ctx.memberNameOfId(value);
 		if (member === undefined) throw new Error(`emit-factory-source: kind id ${value} has no kinds member`);
-		return `${kindsPath(ctx.engine)}.${member}`;
+		return memberValue(dottedValue(ctx.engine, 'kinds'), member);
 	}
 	if (Array.isArray(value)) {
 		const [first, ...rest] = value;
-		const parts = isListOptions(first)
-			? [printListOptions(first, ctx), ...rest.map((v) => printValue(v, ctx, depth))]
-			: value.map((v) => printValue(v, ctx, depth));
-		return `[${parts.join(', ')}]`;
+		return arrayValue(isListOptions(first) ? [listOptionsValue(first, ctx), ...rest.map((v) => rebuildValue(v, ctx))] : value.map((v) => rebuildValue(v, ctx)));
 	}
 	if (isPlainObject(value)) {
 		if ('$type' in value) {
-			const raw = printRawNode(value, ctx, depth);
+			const raw = rawNodeValue(value, ctx);
 			if (raw !== undefined) return raw;
 		}
 		const entries = Object.entries(value).filter(
 			([k, v]) => v !== undefined && (!k.startsWith('$') || isTagEntry(k, v)) && !(Array.isArray(v) && v.length === 0)
 		);
-		if (entries.length === 0) return '{}';
-		const body = entries.map(([k, v]) => `${pad(depth + 1)}${k}: ${printValue(v, ctx, depth + 1)},`).join('\n');
-		return `{\n${body}\n${pad(depth)}}`;
+		return objectValue(entries.map(([key, v]) => ({ key, value: rebuildValue(v, ctx) })), false);
 	}
-	return String(value);
+	return value === null ? nullValue : nameValue(String(value));
 }
 
 function isListOptions(value: unknown): value is Record<string, unknown> {
@@ -243,13 +216,16 @@ function listArgs(
 	return { options, items: options === undefined ? args : rest };
 }
 
-function printListOptions(options: Record<string, unknown>, ctx: PrintContext): string {
-	const parts: string[] = [];
-	if (typeof options.delimiter === 'number') {
-		parts.push(`delimiter: ${ctx.delimiterArmOfId(options.delimiter) ?? options.delimiter}`);
-	}
-	if (typeof options.separator === 'number') parts.push(`separator: ${printValue(options.separator, ctx, 0)}`);
-	return `{ ${parts.join(', ')} }`;
+function listOptionsValue(options: Record<string, unknown>, ctx: PrintContext): ValueExpression {
+	const { delimiter, separator } = options;
+	const arm = typeof delimiter === 'number' ? ctx.delimiterArmOfId(delimiter) : undefined;
+	return objectValue(
+		[
+			...(typeof delimiter === 'number' ? [{ key: 'delimiter', value: arm === undefined ? numberValue(delimiter) : dottedValue(...(arm.split('.') as [string, string])) }] : []),
+			...(typeof separator === 'number' ? [{ key: 'separator', value: rebuildValue(separator, ctx) }] : [])
+		],
+		false
+	);
 }
 
 function leafKindsForText(kinds: readonly string[], text: string, ctx: PrintContext): string[] {
@@ -283,13 +259,13 @@ function printVerbatimText(
 	slotKinds: readonly string[] = [],
 	storage?: string
 ): unknown {
-	if (leaf !== undefined) return new Printed(kindIdOf(leaf, ctx.facts.kindIdOfName), `${builderOf(leaf, ctx)}(${JSON.stringify(text)})`, leaf);
+	if (leaf !== undefined) return new Printed(kindIdOf(leaf, ctx.facts.kindIdOfName), callValue(builderOf(leaf, ctx), stringValue(text)), leaf);
 	if (slotKinds.length === 1 && ctx.facts.unitKinds.has(slotKinds[0]!)) return true;
 	if (slotKinds.length === 0 && storage === 'verbatim') return text;
 	const id = storesKindId(storage) ? ctx.memberIdOfText?.(text) : undefined;
 	if (id !== undefined) return id;
 	if (ctx.textLeafKinds?.has('identifier')) {
-		return new Printed(kindIdOf('identifier', ctx.facts.kindIdOfName), `${builderOf('identifier', ctx)}(${JSON.stringify(text)})`, 'identifier');
+		return new Printed(kindIdOf('identifier', ctx.facts.kindIdOfName), callValue(builderOf('identifier', ctx), stringValue(text)), 'identifier');
 	}
 	return text;
 }
@@ -402,7 +378,7 @@ function buildsUntypedNode(kind: string, facts: ModelFacts): boolean {
 
 function isFlatKind(kind: string, ctx: PrintContext): boolean {
 	const hoisted = ctx.facts.hoistedKinds;
-	return !hoisted.has(kind) && !hoisted.has(`_${kind}`) && ctx.irPathOfKind(kind)?.split('.').length === 2;
+	return !hoisted.has(kind) && !hoisted.has(`_${kind}`) && ctx.builderPathOf(kind)?.length === 1;
 }
 
 function listOptionsAreDefault(
@@ -433,17 +409,13 @@ function hoistSeatElement(item: unknown, ctx: PrintContext): unknown {
 	return keys.length === 1 && seatHoistedSlot(seatKind, ctx.facts) === keys[0] ? item[keys[0]!] : item;
 }
 
-function kindTagSource(id: number, ctx: PrintContext): string {
-	return printValue(id, ctx, 0);
-}
-
 function wrapSeatElement(item: unknown, ctx: PrintContext): unknown {
 	const seatKind = seatKindOf(item);
 	if (seatKind === undefined || !isPlainObject(item) || '$type' in item) return item;
 	const wrapped = wrapTextLeaves(seatKind, item, ctx);
 	if (!isLoose(ctx) || seatHoistedSlot(seatKind, ctx.facts) === undefined || !isPlainObject(wrapped)) return wrapped;
 	const id = kindIdOf(seatKind, ctx.facts.kindIdOfName);
-	return { $type: new Printed(id, kindTagSource(id, ctx), seatKind), ...wrapped };
+	return { $type: new Printed(id, rebuildValue(id, ctx), seatKind), ...wrapped };
 }
 
 function soleSlotKind(kind: string, ctx: PrintContext): string | undefined {
@@ -519,13 +491,10 @@ function loosenValue(
 	const array = bareArrayItems(value, ctx);
 	if (array !== undefined && array.items.length > 0 && target === value.kind) {
 		const { listKind, items } = array;
-		const printed = items.map((item) =>
-			printValue(looseListElement(listKind, hoistSeatElement(item, ctx), ctx), ctx, 0)
-		);
-		const bare = printed.length === 1 && !/^[{[]/.test(printed[0]!) ? printed[0]! : undefined;
-		return new Printed(value.$type, bare ?? `[${printed.join(', ')}]`, value.kind, printed.join(', '), {
-			elements: { items }
-		});
+		const values = items.map((item) => rebuildValue(looseListElement(listKind, hoistSeatElement(item, ctx), ctx), ctx));
+		const [only] = values;
+		const bare = values.length === 1 && only!.kind !== 'objectValue' && only!.kind !== 'arrayValue' ? only : undefined;
+		return new Printed(value.$type, bare ?? arrayValue(values), value.kind, values, { elements: { items } });
 	}
 	const inner = value.facts?.inner;
 	const innerText = inner instanceof Printed ? inner.facts?.text : undefined;
@@ -536,7 +505,7 @@ function loosenValue(
 		envelopeReaching(kinds, inner.kind, ctx) === value.kind &&
 		soleLeafKind(textCandidateKinds(kinds, ctx), innerText, ctx) === inner.kind
 	)
-		return new Printed(value.$type, JSON.stringify(innerText), value.kind);
+		return new Printed(value.$type, stringValue(innerText), value.kind);
 	if (
 		inner instanceof Printed &&
 		inner.kind !== undefined &&
@@ -549,9 +518,9 @@ function loosenValue(
 	}
 	if (typeof inner === 'number' && !kinds.some((k) => ctx.enumKinds?.has(k))) {
 		const innerKind = ctx.kindNameFromId(inner);
-		if (innerKind !== undefined && !admitsDirectly(kinds, new Printed(inner, '', innerKind), loose)) {
+		if (innerKind !== undefined && !admitsDirectly(kinds, new Printed(inner, nullValue, innerKind), loose)) {
 			const arms = branch.filter((b) => loose.bareAccepts[b]?.includes(innerKind));
-			if (arms.length === 1 && arms[0] === value.kind) return new Printed(inner, printValue(inner, ctx, 0), innerKind);
+			if (arms.length === 1 && arms[0] === value.kind) return new Printed(inner, rebuildValue(inner, ctx), innerKind);
 		}
 	}
 	const text = value.facts?.text;
@@ -559,15 +528,14 @@ function loosenValue(
 		const admits = kinds.includes(value.kind)
 			? soleLeafKind(kinds, text, ctx) === value.kind
 			: target !== undefined && leafReachedThrough(target, text, ctx) === value.kind;
-		if (admits) return new Printed(value.$type, JSON.stringify(text), value.kind);
+		if (admits) return new Printed(value.$type, stringValue(text), value.kind);
 	}
 	const config = value.facts?.config;
 	if (config !== undefined && ctx.nested === 'configs' && isFlatKind(value.kind, ctx)) {
 		if (branch.length === 1 && branch[0] === value.kind) return new Printed(value.$type, config, value.kind);
 		if (ctx.memberNameOfId(value.$type) !== undefined) {
-			const tag = kindTagSource(value.$type, ctx);
-			const keyed = config === '{}' ? `{ $type: ${tag} }` : config.replace(/^\{\n/, `{\n\t$type: ${tag},\n`);
-			return new Printed(value.$type, keyed, value.kind);
+			const tag = { key: '$type', value: rebuildValue(value.$type, ctx) };
+			return new Printed(value.$type, config.kind === 'objectValue' ? { ...config, members: [tag, ...config.members] } : config, value.kind);
 		}
 	}
 	return value;
@@ -636,11 +604,11 @@ function camelCase(kind: string): string {
 	return kind.replace(/^_+/, '').replace(/_([a-z0-9])/g, (_m, c: string) => c.toUpperCase());
 }
 
-function ownedListArgs(owner: string, value: unknown, ctx: PrintContext): string | undefined {
+function ownedListArgs(owner: string, value: unknown, ctx: PrintContext): readonly ValueExpression[] | undefined {
 	if (!(value instanceof Printed) || value.kind === undefined || value.$_layout?.trivia !== undefined) return undefined;
 	const elements = value.facts?.elements;
 	if (elements === undefined || ctx.facts.forwardsTo[owner] !== value.kind || !ctx.facts.forwardsArguments.has(owner)) return undefined;
-	return value.argsSource;
+	return value.args;
 }
 
 export type PrintingEntry = ((...args: unknown[]) => Printed | string) & { readonly kindId: number };
@@ -654,54 +622,45 @@ export function printingFactoryMap(
 	const kinds = Object.keys(realShapes);
 	for (const kind of kinds) {
 		const shape: FactoryShape = realShapes[kind]!;
-		let path: string | undefined;
-		const spelled = (): string => (path ??= builderOf(kind, ctx));
+		let builder: ValueExpression | undefined;
+		const spelled = (): ValueExpression => (builder ??= builderOf(kind, ctx));
 		const id = kindIdOf(kind, kindIdOfName);
 		const publicName = kind.replace(/^_+/, '');
 		const print = (...args: unknown[]): Printed | string => {
 			if (ctx.aliasKinds?.has(kind)) {
 				const content = args[0];
 				if (content instanceof Printed) return content;
-				return typeof content === 'number'
-					? new Printed(content, printValue(content, ctx, 0), ctx.kindNameFromId(content))
-					: printValue(content, ctx, 0);
+				if (typeof content === 'number') return new Printed(content, rebuildValue(content, ctx), ctx.kindNameFromId(content));
+				return typeof content === 'string' ? content : new Printed(id, rebuildValue(content, ctx));
 			}
 			switch (shape) {
 				case 'constant':
 					return new Printed(id, spelled(), kind);
 				case 'nullary':
-					return new Printed(id, `${spelled()}()`, kind, '');
+					return new Printed(id, callValue(spelled()), kind, []);
 				case 'text': {
 					const text = String(args[0] ?? '');
 					if (ctx.enumKinds?.has(kind)) {
 						const member = ctx.memberIdOfText?.(text);
-						return new Printed(id, member === undefined ? JSON.stringify(text) : printValue(member, ctx, 0), kind);
+						return new Printed(id, rebuildValue(member ?? text, ctx), kind);
 					}
 					if (kind.startsWith('_')) return text;
-					if (ctx.facts.unitKinds.has(kind))
-						return new Printed(id, printValue(id, ctx, 0), kind);
-					return new Printed(id, `${spelled()}(${JSON.stringify(text)})`, kind, undefined, { text });
+					if (ctx.facts.unitKinds.has(kind)) return new Printed(id, rebuildValue(id, ctx), kind);
+					return new Printed(id, callValue(spelled(), stringValue(text)), kind, undefined, { text });
 				}
 				case 'direct':
 				case 'forwarded': {
 					const target = ctx.facts.forwardsTo[kind];
-					if (target !== undefined && ctx.irPathOfKind(target) === undefined && (realShapes[target] === 'spread' || realShapes[target] === 'elements')) {
-						const argSource = args.map((a) => printValue(wrapDirectArg(target, a, ctx), ctx, 0)).join(', ');
-						return new Printed(id, `${spelled()}(${argSource})`, kind, argSource, { elements: { items: args } });
+					if (target !== undefined && ctx.builderPathOf(target) === undefined && (realShapes[target] === 'spread' || realShapes[target] === 'elements')) {
+						const values = args.map((a) => rebuildValue(wrapDirectArg(target, a, ctx), ctx));
+						return new Printed(id, callValue(spelled(), ...values), kind, values, { elements: { items: args } });
 					}
 					const placed = placeDirectArg(kind, args[0], ctx);
 					const value = placed.loose;
 					const ownedList = ownedListArgs(kind, value, ctx);
-					const valueSource =
-						ownedList !== undefined
-							? ownedList
-							: value === undefined ? '' : printValue(value, ctx, 0);
-					const optionsSource = isPlainObject(args[1]) ? printValue(args[1], ctx, 0) : undefined;
-					const argSource =
-						optionsSource === undefined
-							? valueSource
-							: `${valueSource === '' ? 'undefined' : valueSource}, ${optionsSource}`;
-					return new Printed(id, `${spelled()}(${argSource})`, kind, argSource, {
+					const given = ownedList ?? (value === undefined ? [] : [rebuildValue(value, ctx)]);
+					const values = isPlainObject(args[1]) ? [...(given.length === 0 ? [nameValue('undefined')] : given), rebuildValue(args[1], ctx)] : given;
+					return new Printed(id, callValue(spelled(), ...values), kind, values, {
 						inner: placed.strict,
 						ownsList: ownedList !== undefined
 					});
@@ -709,29 +668,23 @@ export function printingFactoryMap(
 				case 'spread': {
 					const { options, items: listed } = listArgs('spread', args);
 					const items = listed.map((a) => wrapDirectArg(kind, a, ctx));
-					const head = options === undefined ? [] : [printValue(options, ctx, 0)];
-					const argSource = [...head, ...items.map((a) => printValue(a, ctx, 0))].join(', ');
-					return new Printed(id, `${spelled()}(${argSource})`, kind, argSource, { elements: { options, items } });
+					const values = [...(options === undefined ? [] : [options]), ...items].map((a) => rebuildValue(a, ctx));
+					return new Printed(id, callValue(spelled(), ...values), kind, values, { elements: { options, items } });
 				}
 				case 'elements': {
 					const { options, items: listed } = listArgs('elements', args);
 					const items = listed.map((a) => wrapSeatElement(hoistSeatElement(wrapDirectArg(kind, a, ctx), ctx), ctx));
-					const elements = items.map((a) => printValue(looseListElement(kind, a, ctx), ctx, 0));
-					const head =
-						options !== undefined && !listOptionsAreDefault(kind, options, ctx) ? [printListOptions(options, ctx)] : [];
-					const argSource = [...head, ...elements].join(', ');
-					return new Printed(id, `${spelled()}(${argSource})`, kind, argSource, { elements: { options, items } });
+					const head = options !== undefined && !listOptionsAreDefault(kind, options, ctx) ? [listOptionsValue(options, ctx)] : [];
+					const values = [...head, ...items.map((a) => rebuildValue(looseListElement(kind, a, ctx), ctx))];
+					return new Printed(id, callValue(spelled(), ...values), kind, values, { elements: { options, items } });
 				}
 				case 'config':
 				default: {
 					const wrapped = wrapSeatedConfig(kind, args[0] ?? {}, ctx);
-					const configSource = printValue(wrapped, ctx, 0);
-					const optionsSource = isPlainObject(args[1]) ? printValue(args[1], ctx, 0) : undefined;
-					const argSource = optionsSource === undefined ? configSource : `${configSource}, ${optionsSource}`;
-					const source =
-						isLoose(ctx) && argSource === '{}' && optionsSource === undefined ? `${spelled()}()` : `${spelled()}(${argSource})`;
-					const emptyCall = argSource === '{}' ? `${spelled()}()` : undefined;
-					return new Printed(id, source, kind, argSource, { config: configSource, emptyCall });
+					const config = rebuildValue(wrapped, ctx);
+					const values = isPlainObject(args[1]) ? [config, rebuildValue(args[1], ctx)] : [config];
+					const emptyCall = values.length === 1 && config.kind === 'objectValue' && config.members.length === 0 ? callValue(spelled()) : undefined;
+					return new Printed(id, (isLoose(ctx) ? emptyCall : undefined) ?? callValue(spelled(), ...values), kind, values, { config, emptyCall });
 				}
 			}
 		};
@@ -751,7 +704,7 @@ function constantsAsValues(
 	const values: Record<string, FactoryEntry> = {};
 	for (const [kind, entry] of Object.entries(map)) {
 		if (shapes[kind] !== 'constant') values[kind] = entry;
-		else if (ctx.irPathOfKind(kind) !== undefined) values[kind] = entry() as Printed;
+		else if (ctx.builderPathOf(kind) !== undefined) values[kind] = entry() as Printed;
 	}
 	return values;
 }
@@ -759,10 +712,9 @@ function constantsAsValues(
 export function printingIrSurface(map: Record<string, PrintingEntry>, ctx: PrintContext): IrSurface {
 	const entries: Record<string, IrEntry> = {};
 	for (const [kind, strict] of Object.entries(map)) {
-		const path = ctx.irPathOfKind(kind);
-		if (path === undefined) continue;
+		if (ctx.builderPathOf(kind) === undefined) continue;
 		const entry = mountable((...args: unknown[]) => strict(...args));
-		mountArmPrinters(entry, path, kind, kind, strict.kindId, ctx, new Set([kind]));
+		mountArmPrinters(entry, builderOf(kind, ctx), kind, kind, strict.kindId, ctx, new Set([kind]));
 		entries[kind] = entry;
 	}
 	return { entries, seats: ctx.seats ?? {}, modelTypes: ctx.facts.modelTypes, unitKinds: ctx.facts.unitKinds };
@@ -777,7 +729,7 @@ function mountable(printer: (...args: unknown[]) => Printed | string): Mountable
 
 function mountArmPrinters(
 	entry: MountablePrinter,
-	path: string,
+	host: ValueExpression,
 	hostKind: string,
 	builtKind: string,
 	id: number,
@@ -787,12 +739,13 @@ function mountArmPrinters(
 	for (const table of Object.values(ctx.seats?.[hostKind] ?? {})) {
 		for (const seat of Object.values(table)) {
 			if (seat.shape !== 'arm' || seat.mount === undefined || Object.hasOwn(entry, seat.mount)) continue;
-			const mounted = mountable(mountPrinter(path, seat, hostKind, builtKind, id, ctx));
+			const route = memberValue(host, seat.mount);
+			const mounted = mountable(mountPrinter(route, seat, hostKind, builtKind, id, ctx));
 			entry[seat.mount] = mounted;
 			if (!visiting.has(seat.kind)) {
 				mountArmPrinters(
 					mounted,
-					`${path}.${seat.mount}`,
+					route,
 					seat.kind,
 					builtKind,
 					id,
@@ -805,7 +758,7 @@ function mountArmPrinters(
 }
 
 function mountPrinter(
-	path: string,
+	route: ValueExpression,
 	seat: Seat,
 	hostKind: string,
 	builtKind: string,
@@ -814,26 +767,23 @@ function mountPrinter(
 ): (...args: unknown[]) => Printed | string {
 	return (...args: unknown[]): Printed => {
 		const given = args.slice(0, args.findLastIndex((a) => a !== undefined) + 1);
-		const printed = given.map((a) =>
-			printValue(isPlainObject(a) ? wrapSeatedConfig(hostKind, a, ctx) : wrapDirectArg(seat.kind, a, ctx), ctx, 0)
-		);
-		const argSource = printed.join(', ');
-		return new Printed(id, `${path}.${seat.mount!}(${argSource})`, builtKind, argSource);
+		const values = given.map((a) => rebuildValue(isPlainObject(a) ? wrapSeatedConfig(hostKind, a, ctx) : wrapDirectArg(seat.kind, a, ctx), ctx));
+		return new Printed(id, callValue(route, ...values), builtKind, values);
 	};
 }
 
-export function printFactorySource(
+export function rebuildOf(
 	root: ReadNodeLike,
 	rootKind: string,
 	artifacts: FactoryDispatchArtifacts,
 	opts: FactoryDispatchOpts,
 	ctx: PrintContext
-): string {
+): ValueExpression {
 	const printed = buildFactoryNodeFromReference(root, rootKind, artifacts, opts);
 	if (!(printed instanceof Printed)) {
 		throw new Error(`emit-factory-source: no factory for root kind '${rootKind}'`);
 	}
-	return printedSource(printed) + ownTriviaSuffix(printed, ctx);
+	return rebuildValue(printed, ctx);
 }
 
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -860,6 +810,7 @@ import { languageByName } from '../languages.ts';
 import { outputSpellingSites, refuseRespelledOutput } from './output-spellings.ts';
 import type { GeneratedIdTables, GeneratedKindEntry } from '../codegen-surface.ts';
 import { findEntryForLiteralText } from '@sittir/model/symbol-table';
+import { emitFormatted } from '@sittir/codegen/emit-generated';
 
 function pascalCase(name: string): string {
 	const c = camelCase(name.replace(/[^A-Za-z0-9_]+/g, '_'));
@@ -875,17 +826,10 @@ function withPublicNames<T>(record: Record<string, T>): Record<string, T> {
 	return out;
 }
 
-function irPathResolver(builderPaths: Readonly<Record<string, readonly string[]>>, engine: string): (kind: string) => string | undefined {
-	return (kind: string): string | undefined => {
-		const path = builderPaths[kind] ?? builderPaths[`_${kind}`];
-		return path === undefined ? undefined : `${buildPath(engine)}.${path.join('.')}`;
-	};
-}
-
-function builderOf(kind: string, ctx: PrintContext): string {
-	const path = ctx.irPathOfKind(kind);
+function builderOf(kind: string, ctx: PrintContext): ValueExpression {
+	const path = ctx.builderPathOf(kind);
 	if (path === undefined) throw new Error(`factory source: '${kind}' has no builder on ${ctx.grammar}'s build surface`);
-	return path;
+	return path.reduce(memberValue, dottedValue(ctx.engine, 'build'));
 }
 
 interface TriviaTextContext {
@@ -1050,10 +994,6 @@ export function engineBinding(grammar: string, fileTypes: readonly string[]): En
 	return { engine, descriptor: engine === grammar ? `${grammar}Language` : grammar };
 }
 
-function engineCall(descriptor: string, surface: Surface): string {
-	return `${descriptor}.createEngine(${surface === 'strict' ? "{ api: 'strict' }" : ''})`;
-}
-
 export async function emitFactorySourceText(
 	grammar: string,
 	source: string,
@@ -1108,7 +1048,7 @@ export async function emitFactorySourceText(
 		kindNameFromId,
 		memberNameOfId: (id) => memberOf(types.TSKindId, id),
 		blankKindId: BLANK_KIND_ID,
-		irPathOfKind: irPathResolver(model.builderPaths, binding.engine),
+		builderPathOf: (kind) => model.builderPaths[kind] ?? model.builderPaths[`_${kind}`],
 		seats: model.seats,
 		slotNameOf: slotNameOf(model),
 		slotKinds: withPublicNames(model.slotKinds),
@@ -1154,23 +1094,11 @@ export async function emitFactorySourceText(
 	};
 	const rootKind = root.$type === undefined ? undefined : kindNameFromId(root.$type);
 	if (!rootKind) throw new Error(`emit-factory-source: root kind id ${String(root.$type)} is not in the catalog`);
-	const body = printFactorySource(root, rootKind, artifacts, { kindNameFromId, accessorOf, tree: handle, hydrate }, ctx);
+	const value = rebuildOf(root, rootKind, artifacts, { kindNameFromId, accessorOf, tree: handle, hydrate }, ctx);
 	for (const finding of new Set(leafFindings)) process.stderr.write(`[emit-factory-source] leaf finding: ${finding}\n`);
-	const used = new RegExp(`(?<![\\w.$"'\`])${binding.engine}\\.`).test(body);
-	const engineStatement = `${used ? `const ${binding.engine} = ` : ''}await ${engineCall(binding.descriptor, surface)};`;
 	const flags = surface === 'loose' ? ` --surface loose${nested === 'configs' ? ' --nested configs' : ''}` : '';
-	return [
-		`// @generated by \`sittir tool emit-factory-source${flags}\`; do not edit.`,
-		`import ${binding.descriptor} from '@sittir/${grammar}';`,
-		...(/\bDelimiter\b/.test(body) ? ["import { Delimiter } from '@sittir/common/utils';"] : []),
-		'',
-		engineStatement,
-		'',
-		`export function ${exportName}() {`,
-		`\treturn ${body.replace(/\n/g, '\n\t')};`,
-		'}',
-		''
-	].join('\n');
+	const input = { command: `sittir tool emit-factory-source${flags}`, grammar, ...binding, strict: surface === 'strict', name: exportName, value };
+	return emitFormatted(grammar, 'rebuild.ts', { module: 'examples/rebuild.ts', input });
 }
 
 export interface EmitFactorySourceOptions extends EmitSurfaceOptions {

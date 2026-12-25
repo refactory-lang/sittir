@@ -45,20 +45,22 @@ choice for a nested compound: its builder call, or a config object.
 The per-slot tables (`slotKinds`, `slotRequired`, `slotMultiple`, `slotDefaults`, `slotStorage`) are keyed by a slot's
 model name (`slotPropertyName`): the key a printed config names it with, and the name its accessor reads it by, a repeated slot's plural included (`attributeItems`).
 
-### `packages/tools/src/emit/factory-source.ts::printValue`
+### `packages/tools/src/emit/factory-source.ts::rebuildValue`
 
-Prints one argument value as source: a printed node as its own source plus
-trivia, a string as a literal, a kind id as its `kinds` member, and the blank
+One argument as the value expression that builds it: a printed node as its own
+value plus trivia, a string as a literal, a kind id as its `kinds` member, and the blank
 kind id (`blankKindId`, codegen's `BLANK_KIND_ID`) as `null`, the builder's
-spelling of the blank arm. Arrays and plain objects print element by element.
+spelling of the blank arm. Arrays and plain objects are built element by element.
+
+A text leaf's own trivia is left out, since its holder writes it (`leafWrites`). So a printed root that is a lone leaf has none, and rebuilds to its kind and text.
 
 ### `packages/tools/src/emit/factory-source.ts::PrintedFacts`
 
-What a printed node was made from, kept beside its source so the slot it
+What a printed node was made from, kept beside its value so the slot it
 lands in can spell it looser: a text leaf's `text`, a single-slot wrapper's
 `inner` value (in its strict spelling, since a dropped wrapper hands it to
 the parent's slot), a list's `elements` with the options bag it was given,
-and a config-shaped node's printed `config` object.
+and a config-shaped node's `config` as a value.
 
 ### `packages/tools/src/emit/factory-source.ts::loosenAt`
 
@@ -292,15 +294,11 @@ the strict factory builds the same node without it.
 
 A seated element that stayed a plain config after `hoistSeatElement`: the seat's rules (`wrapTextLeaves`, and through it `loosenAt`) decide the spelling of its slots, the way a seated config inside a parent's config is already treated. The seat is the one the read marked on the config (`seatKindOf`); a config with no mark is left as it is.
 
-On the loose surface the config also carries the seat's kind id as its `$type` tag (`$type: kinds.<Seat>`, printed by `kindTagSource`; the tag is the one `$`-key `printValue` keeps, `isTagEntry`) when the seat has a slot to hoist (`seatHoistedSlot`). Such a list's element slot takes the hoisted value bare beside the seat, so it has several candidate kinds, and a config there is dispatched by its tag. A seat with nothing to hoist is the element slot's only candidate, and its config stays untagged.
-
-### `packages/tools/src/emit/factory-source.ts::kindTagSource`
-
-The source of a kind's `$type` tag: the kind id printed as the engine's member. The tag on a seated element (`wrapSeatElement`) and the tag on a nested config (`loosenValue`) both print through it, so a kind has one spelling as a tag.
+On the loose surface the config also carries the seat's kind id as its `$type` tag (`$type: kinds.<Seat>`, built by `rebuildValue`; the tag is the one `$`-key `printValue` keeps, `isTagEntry`) when the seat has a slot to hoist (`seatHoistedSlot`). Such a list's element slot takes the hoisted value bare beside the seat, so it has several candidate kinds, and a config there is dispatched by its tag. A seat with nothing to hoist is the element slot's only candidate, and its config stays untagged.
 
 ### `packages/tools/src/emit/factory-source.ts::isTagEntry`
 
-Whether a config entry is a kind tag: the `$type` key holding a `Printed` tag. `printValue` drops every other `$`-prefixed key of a plain object, since those are node metadata; the tag is the one that prints, and a real node's numeric `$type` never qualifies.
+Whether a config entry is a kind tag: the `$type` key holding a `Printed` tag. `rebuildValue` drops every other `$`-prefixed key of a plain object, since those are node metadata; the tag is the one that prints, and a real node's numeric `$type` never qualifies.
 
 ### `packages/tools/src/emit/factory-source.ts::seatHoistedSlot`
 
@@ -324,7 +322,7 @@ The one required slot of a seat kind, or nothing when it has none or several. It
 /** Set by the construction funnel from the read node this was built from. */
 ```
 
-### `packages/tools/src/emit/factory-source.ts::printRawNode`
+### `packages/tools/src/emit/factory-source.ts::rawNodeValue`
 
 #### body
 
@@ -483,7 +481,7 @@ A slot's kinds as the loose surface sees them: supertypes expand to their subtyp
 
 Each entry is a `PrintingEntry`: the printer, stamped with its kind's parser id (`kindId`, resolved once by `kindIdOf`). A hidden kind's entry is also registered under its public name, and carries the hidden kind's id there, the one the parser issues.
 
-An alias kind's entry returns its argument unchanged: the printed source is the content, which the parent's builder wraps. Content that is a kind id stays a printed kind id (`kinds.WildcardPattern`); a bare source string would read as text and be wrapped in a text leaf.
+An alias kind's entry returns its argument unchanged, and the parent's builder wraps it. Content that is a kind id stays a printed kind id (`kinds.WildcardPattern`), so it isn't read as text and wrapped in a text leaf.
 
 A `constant`-shaped kind, a keyword or punctuation kind with a build entry, prints as that entry (`build.passStatement`): the entry is the kind id, so there is no call to spell. A text-shaped keyword or punctuation kind (`PrintContext.keywordKinds`), one with no build entry, prints as its kind id (`kinds.Semi`). Every other text kind prints its text as the one argument.
 
@@ -524,20 +522,9 @@ A spread builder given a leading options object (a plain object, never a printed
 
 The printing counterpart of a grammar's `ir` bindings: every kind's `strict`, plus one entry per mount name its seats declare, and under each the mounted kind's own arm mounts (`mountArmPrinters`), printing `ir.<parent>.<mount>….strict(…)`. A mount prints the built kind with the id stamped on the kind's printing entry (`PrintingEntry.kindId`), never one looked up by the map key, which may be a hidden kind's public name. Handing this to `buildFactoryNodeFromReference` as the surface makes the printer take the same seat projection the validators take, so the emitted spelling is the one `ir-storage` builds rather than a second derivation of it.
 
-### `packages/tools/src/emit/factory-source.ts::irPathResolver`
+### `packages/tools/src/emit/factory-source.ts::PrintContext::builderPathOf`
 
-```text
-/**
- * A variant of a flattened parent is spelled by codegen's published route
- * (`node-model.json5` `variantRoutes`, e.g. `ir.exportStatement.default.from`).
- * Any other hoisted compound has no flat `ir` binding — hoisting is what keeps
- * it out of the bundle — so its spelling is the variant form its parent
- * declares: `ir.<parent>.<form>`. The parent composes in turn while it is itself
- * hoisted, and the path stops at the first kind that owns a flat binding.
- * Being declared under a variant form does not settle this on its own: a kind
- * that is not hoisted carries both spellings, and its flat one is canonical.
- */
-```
+Where a kind's builder sits under the engine's `build`, member by member, from the model's `builderPaths`; `undefined` for a kind with no builder of its own. A variant of a flattened parent has the parent's path and its form's name after it (`exportStatement`, `default`, `from`). A kind with a path of one member stands on `build` itself, and only such a kind is written as a nested config (`isFlatKind`).
 
 ### `packages/tools/src/emit/factory-source.ts::seatFormTree`
 
@@ -570,15 +557,15 @@ A trivia entry the reader gave only its text (rust's regular `/* a */`, whose co
 
 The text between a full form's `open` and `close` delimiters, over each pair of their alternatives, or `undefined` when no pair frames the text.
 
-### `packages/tools/src/emit/factory-source.ts::triviaSuffix`
+### `packages/tools/src/emit/factory-source.ts::withTrivia`
 
-The `$trivia` calls after a printed node: leading and trailing entries, then the inner entries through `.$trivia.inner(…)`. Whitespace entries print as the member they name; `seatLineGaps` decides which of them reach the print.
+A value with the `$trivia` calls of a printed node after it: leading and trailing entries, then the inner entries through `.$trivia.inner(…)`. Whitespace entries print as the member they name; `seatTableSides` decides which of them reach the print.
 
 ### `packages/tools/src/emit/factory-source.ts::seatTableSides`
 
 Seats each read node's sides (`sidesOf`: its tree's trivia table, through the source identity a materialized copy keeps) as the trivia the source emitter prints, walking the same storage keys every other tree walk does (`isStorageKey`). Printed builder code carries content, not format: every layout member (`TriviaFacts.layout`: whitespace, depth and continuation members) is left out of every side, and the code renders under the options. Comments are content and print. A side left with nothing prints nothing, and a node left with no side loses its trivia entirely, since an empty trivia block would stop the print collapsing a wrapper into its content.
 
-### `packages/tools/src/emit/factory-source.ts::printedSource`
+### `packages/tools/src/emit/factory-source.ts::writtenValue`
 
 A printed node's call, or its `emptyCall` when it carries inner trivia. Only an empty node owns inner entries, and its no-argument call is the overload typed as the empty form, the one whose `$trivia` has `inner`; `strict({})` is typed as the plain form.
 
@@ -598,9 +585,13 @@ The no-argument call of a config-shaped node whose config printed empty.
 /** On the loose surface, whether a nested compound prints as its builder call or as a config object. */
 ```
 
+### `packages/tools/src/emit/factory-source.ts::rebuildOf`
+
+The value expression that rebuilds a parsed root through the grammar's builders: the root goes through the validator's dispatch (`buildFactoryNodeFromReference`) with a factory map whose entries print instead of build. A root kind with no factory is refused.
+
 ### `packages/tools/src/emit/factory-source.ts::emitFactorySourceText`
 
-The generated file binds the engine once to a variable named by `engineBinding`, `const rs = await rust.createEngine();`, and calls through it: every printed factory path is `<engine>.build.<path>` and every kind id `<engine>.kinds.<Member>` (`buildPath`, `kindsPath`, read by the kind-id printer, the loose kind tag and the path resolver). A body that uses neither awaits the engine unbound. The call that creates the engine is printed by `engineCall` alone, so a different entry point is one change there.
+The rebuild is data until its emitter writes it (`rebuildOf`, then `emitters/pinned/rebuild.ts::emitRebuild`), and the text is formatted like every other generated module. The generated file binds the engine once to a variable named by `engineBinding`, `const rs = await rust.createEngine();`, and calls through it: every printed factory path is `<engine>.build.<path>` and every kind id `<engine>.kinds.<Member>` (`rebuildValue` for the ids, `builderOf` for the calls). A rebuild that uses neither awaits the engine unbound.
 
 Both surfaces print from the same `ModelFacts`; `PrintContext.surface` decides only what the surface itself differs in: the `.strict` call spelling, and the coercions the loose contract admits (bare text, dropped single-slot wrappers, bare arrays, `$type`-tagged seat configs). Hoisting is not a loose coercion, so it reads the facts on both: a seat element that sets one required slot is that value (`hoistSeatElement`), an options bag restating the list's default delimiter is dropped (`listOptionsAreDefault`), and an owner takes its list's arguments (`ownedListArgs`).
 
@@ -628,7 +619,7 @@ The names a generated file uses for its engine and for the language descriptor i
 
 ### `packages/tools/src/emit/factory-source.ts::Printed`
 
-A printed builder call standing in for the node it builds: its `source` text, the model `kind` it builds and, as `$type`, that kind's parser id. Every kind the printer builds has one; `kindIdOf` resolves it and throws, naming the kind, when the id is missing, so a broken id table stops the emit instead of printing a node no reader recognizes.
+A builder call standing in for the node it builds: the call as a value expression (`value`), its arguments (`args`), the model `kind` it builds and, as `$type`, that kind's parser id. Every kind the printer builds has one; `kindIdOf` resolves it and throws, naming the kind, when the id is missing, so a broken id table stops the emit instead of printing a node no reader recognizes.
 
 ### `packages/tools/src/emit/factory-source.ts::kindIdOf`
 
@@ -669,10 +660,6 @@ A holder's printed call with its leaves' trivia written (`leafWrites`), still on
 ### `packages/tools/src/emit/factory-source.ts::isTextLeaf`
 
 Whether a printed value is a text leaf's builder call (it carries its text in `facts.text`): the calls whose trivia their holder prints (`leafWrites`).
-
-### `packages/tools/src/emit/factory-source.ts::ownTriviaSuffix`
-
-The `$trivia` chain a printed call carries itself: none for a text leaf, whose holder writes it (`leafWrites`), and so none for a printed root that is a lone leaf, which rebuilds to its kind and text.
 
 ### `packages/tools/src/emit/factory-source.ts::listArgs`
 

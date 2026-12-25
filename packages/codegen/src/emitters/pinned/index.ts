@@ -14,6 +14,7 @@ import { emitOptions } from './options.ts';
 import { emitPortableBuild } from './portable-build.ts';
 import { emitConfig, emitDescriptor, emitIndex, emitReparseHosts } from './small-modules.ts';
 import { emitPortableProjection } from './portable-project.ts';
+import { emitRebuild } from './rebuild.ts';
 import { emitRefusedWords } from './refused-words.ts';
 import { emitBuildRs, emitLibRs } from './native-crate.ts';
 import { emitRenderOptions } from './render-options.ts';
@@ -67,6 +68,7 @@ export const EMITTERS: { readonly [M in EmitModule]: PinnedEmitter<M> } = {
 	'src/ir-strict.ts': emitTypes,
 	'grammar-shape.ts': emitGrammarShape,
 	'grammar.bindings.ts': emitGrammarBindings,
+	'examples/rebuild.ts': emitRebuild,
 	'src/render/field_ids.rs': emitFieldIds,
 	'src/render/kind_ids.rs': emitKindIds,
 	'src/render/mod.rs': emitRenderMod,
