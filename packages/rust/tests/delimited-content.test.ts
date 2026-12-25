@@ -60,7 +60,7 @@ describe('a block comment whose content would end it early', () => {
 		expect(() => b.blockComment(b.blockCommentRegular(' a */ fn x() {} /* b '))).toThrow(/block_comment: content .* cannot sit between/);
 	});
 
-	it.each([[' a '], [' a/b '], [' /* nested */ ']])('accepts %j', (content) => {
+	it.each([[' a '], [' a/b '], [' /* nested */ '], [' ä * b '], [' /* ü */ 😀 ']])('accepts %j', (content) => {
 		expect(b.blockComment(b.blockCommentRegular(content)).$render()).toBe(`/*${content}*/`);
 	});
 });

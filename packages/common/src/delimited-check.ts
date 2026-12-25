@@ -1,6 +1,7 @@
 import type { AnyUntypedNode } from '@sittir/types';
 import { isLive, type EngineHandle, type LiveEngine } from './engine-scope.ts';
 import { applyHost } from './reparse.ts';
+import { byteLength } from './span.ts';
 import { dataOf } from './handle.ts';
 import { enterPath, Leave, type NodeDataLayout, sidesOf } from './node-data.ts';
 import { storedSlotValues } from './record-view.ts';
@@ -85,7 +86,7 @@ function parseBack(
 	})[0];
 	if (found === undefined) return `no ${spec.kind} starts where it was rendered`;
 	const end = found.span.end;
-	if (end !== hosted.offset + text.length) return `the ${spec.kind} ends early, at ${end - hosted.offset}`;
+	if (end !== hosted.offset + byteLength(text)) return `the ${spec.kind} ends early, at ${end - hosted.offset}`;
 	if (spec.nodeKinds.length === 0) return undefined;
 	const keep = new Set(spec.nodeKinds);
 	const actual = [...(engine.query(found.node) as Facet).$children].map((child) => child.$type).filter((kind) => keep.has(kind));
