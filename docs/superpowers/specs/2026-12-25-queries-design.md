@@ -2,7 +2,7 @@
 
 A query finds nodes in parsed code: in a file, below a node, or in a whole project. It says what is wanted, and reads no more than the answer needs. The same views and conditions work everywhere, and the edits a search leads to go through them too.
 
-**Status:** draft, waiting for the user's approval. What isn't built is marked here and in its section. The work is in the [plan for native queries](../plans/2026-12-22-native-queries.md).
+**Status:** approved by the user (2026-12-25). What isn't built is marked here and in its section. The work is in the [plan for native queries](../plans/2026-12-22-native-queries.md).
 
 | section | state |
 | --- | --- |
@@ -82,7 +82,7 @@ Rules:
 - **`slice` and `at` count as arrays do,** with negative, fractional and missing numbers.
 - **There is no `length`, `first` or `toArray`.** Reading everything is written `[...view]`.
 - **A slot that is a keyword's presence** gives one value, `true` or `false`.
-- **Open: a keyword that can be repeated.** For `from ...a import b` the accessor `dots()` returns `3`, and today `$query().dots` gives that one number, which `ofType` then takes for a kind. *Proposed: the view gives the three keywords one by one, as a condition already sees them.*
+- **A keyword that can be repeated** gives its keywords one by one (the user, 2026-12-25), as a condition sees them. For `from ...a import b` the accessor `dots()` returns `3`, and `$query().dots` has three items, each the number of the dot's kind. *Not built: today the view gives the one number 3, which `ofType` takes for a kind.*
 
 ## 4. Conditions
 
@@ -263,7 +263,7 @@ Where the two still differ, each stated in `query-open-differences.test.ts`:
 - a test for a trailing comma on a node that wraps its list, as in rust's `g(1u8, 2,)`: JavaScript finds it, Rust doesn't;
 - `count().eq(0)` on a slot the form doesn't have: it holds in JavaScript and has to fail;
 - a line break of no width, as in `foo()⏎bar();`: object storage reads an empty text, everything else `\n`;
-- what a view of a repeated keyword gives ([section 3](#3-the-views)).
+- a view of a repeated keyword, which gives the count where a condition reads the keywords ([section 3](#3-the-views)).
 
 **Why two:** testing in JavaScript alone would send every candidate's text across, or read every candidate. On the measured files that costs up to 1.4 times and up to 16 times as much. The [measurements](../probes/2026-10-08-one-query-evaluator/README.md) have the numbers. Rust alone would cost a guard a call of 1.3 to 19 µs, against about 1 µs in JavaScript.
 
@@ -283,7 +283,7 @@ Where the two still differ, each stated in `query-open-differences.test.ts`:
 
 ## 12. What must hold
 
-- `x.slot()` and `[...x.$query().slot]` have the same items.
+- `x.slot()` and `[...x.$query().slot]` have the same items. Only for a repeated keyword the accessor gives their number instead.
 - A condition selects the same nodes in Rust and in JavaScript.
 - A hit is the same node, at the same place, as one reached by hand, whatever the batch size.
 - A function of the caller sees the items and numbers of the view as written. No step is moved past it.
