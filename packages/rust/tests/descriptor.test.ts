@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { portable } from '@sittir/common/portable';
 import python from '@sittir/python';
 import rust from '../src/index.ts';
 
@@ -58,8 +57,8 @@ describe('the rust descriptor shares is and kinds with its engines', () => {
 		expect(engine.is).toBe((await createEngine(copy)).is);
 	});
 
-	it('serves the shared portable kinds on the descriptor and on the portable engine', async () => {
-		expect(rust.kinds.portable).toBe(portable.kinds);
+	it('serves the same portable kinds on the descriptor and on the portable engine', async () => {
+		expect(rust.kinds.portable.declaration.function.$path).toBe('declaration.function');
 		expect((await createEngine(rust, { api: 'portable' })).kinds).toBe(rust.kinds.portable);
 	});
 });

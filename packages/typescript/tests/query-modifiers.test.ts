@@ -3,7 +3,7 @@ import { createEngine } from '@sittir/common';
 import { sharedEngine } from '@sittir/common/testing';
 import typescript from '../src/index.ts';
 import { hooks } from '../src/api.ts';
-import { queryModifiers } from '../src/portable/index.ts';
+import { queryModifiers } from '../src/portable/query.ts';
 import { TSKindId } from '../src/types.ts';
 
 const ts = await sharedEngine(() => createEngine(typescript));
@@ -28,19 +28,19 @@ describe('a modifier a boolean slot holds', () => {
 				.where((c) => c.async.eq(true))
 		];
 		expect(found).toHaveLength(2);
-		expect(plans).toContainEqual(queryModifiers[TSKindId.MethodDefinitionPlain]!['async']);
+		expect(plans).toContainEqual(queryModifiers.planOf(TSKindId.MethodDefinitionPlain, 'async'));
 	});
 
 	it('is marked on every keyword slot of a member that claims the modifier', () => {
-		expect(Object.keys(queryModifiers[TSKindId.MethodDefinitionPlain]!)).toEqual(expect.arrayContaining(['override', 'readonly', 'async']));
-		expect(Object.keys(queryModifiers[TSKindId.MethodDefinitionPlain]!)).not.toContain('static');
+		for (const modifier of ['override', 'readonly', 'async']) expect(queryModifiers.planOf(TSKindId.MethodDefinitionPlain, modifier), modifier).toBeDefined();
+		expect(queryModifiers.planOf(TSKindId.MethodDefinitionPlain, 'static')).toBeUndefined();
 		const asyncSlot = hooks.querySlots[TSKindId.ArrowFunction]!.find(([name]) => name === 'async')![1];
-		expect(queryModifiers[TSKindId.ArrowFunction]!['async']).toEqual({ op: 'present', slots: { [TSKindId.ArrowFunction]: asyncSlot } });
+		expect(queryModifiers.planOf(TSKindId.ArrowFunction, 'async')).toEqual({ op: 'present', slots: { [TSKindId.ArrowFunction]: asyncSlot } });
 	});
 
 	it('holds the prefix modifier on the prefix update form always, and declares it on no postfix form', () => {
-		expect(queryModifiers[TSKindId.UpdateExpressionPrefix]!['prefix']).toEqual({ op: 'and', of: [] });
-		expect(queryModifiers[TSKindId.UpdateExpressionPostfix]?.['prefix']).toBeUndefined();
+		expect(queryModifiers.planOf(TSKindId.UpdateExpressionPrefix, 'prefix')).toEqual({ op: 'and', of: [] });
+		expect(queryModifiers.planOf(TSKindId.UpdateExpressionPostfix, 'prefix')).toBeUndefined();
 	});
 });
 

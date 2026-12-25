@@ -59,6 +59,7 @@ packages/*/.sittir/*
 !packages/*/.sittir/node-model.json5
 !packages/*/.sittir/node-model-portable.json5
 !packages/*/.sittir/portable-build-table.json
+!packages/*/.sittir/portable-read-table.json
 !packages/*/.sittir/parser.wasm
 !packages/*/.sittir/parser.json
 !packages/*/.sittir/join-seams.json

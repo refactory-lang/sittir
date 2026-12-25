@@ -1,68 +1,10 @@
-import type { QueryModifiers, QueryPlan, QuerySlots, QuerySubject } from './query.ts';
-import type { PortableFact, PortableStep } from './query-plan.ts';
 import type { GrammarMap } from './vocabulary/map.ts';
 
-export type * from './query-plan.ts';
-
-/** A portable kind: one vocabulary path, the same object for every language. */
+/** A portable kind: one vocabulary path. */
 export type PortableKind<Path extends string = string> = { readonly $path: Path };
 
-/** A portable namespace: a prefix of vocabulary paths that is no path itself, the same object for every language; it names the kinds beneath it, with no `$path` of its own. */
+/** A portable namespace: a prefix of vocabulary paths that is no path itself; it names the kinds beneath it, with no `$path` of its own. */
 export type PortableNamespace<Path extends string = string> = { readonly $namespace: Path };
-
-/** One condition of a read entry's test: `plan` holds over the nodes the `via` steps reach, together, from the tested node (`up` 0) or its `up`-th enclosing context node. */
-export interface PortableCondition {
-	readonly up: number;
-	readonly via: readonly PortableStep[];
-	readonly plan: QueryPlan<QuerySubject>;
-}
-
-/**
- * A way a kind reads as a vocabulary path: its placement, nearest enclosing kind first (`null` admits any kind), the conditions that must all
- * hold, and the paths of the kind's other entries it refines, which it reads in place of whenever both hold.
- */
-export interface PortableReadEntry {
-	readonly path: string;
-	readonly within: readonly (number | null)[];
-	readonly test: readonly PortableCondition[];
-	readonly refines?: readonly string[];
-}
-
-/**
- * A vocabulary path's kind ids, and whether they decide it: every way those kinds read lands at or under the path or one of its `targets`, one of
- * them unconditionally. `targets` lists what the aliases the language holds at or beneath the path reach, where there are any.
- */
-export interface PortablePath {
-	readonly ids: readonly number[];
-	readonly exact: boolean;
-	readonly targets?: readonly string[];
-}
-
-/**
- * A bound grammar's portable classification: each path's kind ids, each kind's read entries in the order they are tried, the text of each
- * fixed-literal kind id, and the fixed-literal kinds whose meaning is a value, which read as their path and not as their text.
- */
-export interface PortableTable {
-	readonly paths: Readonly<Record<string, PortablePath>>;
-	readonly entries: Readonly<Record<number, readonly PortableReadEntry[]>>;
-	readonly facts?: Readonly<Record<number, readonly PortableFact[]>>;
-	readonly fixedText: Readonly<Record<number, string>>;
-	readonly literals: readonly number[];
-}
-
-/**
- * A fact a node's container spells beside it, with one item of its `items` slot (a decorator beside the definition it decorates). It holds
- * on the first item `test` holds on where, when `same` is set, the item's text at `same.item` equals the node's text at `same.node`, and,
- * when `own` is set, `own` holds on the node itself (python's getter takes a lone `self`). A holding fact reads the node as `path`, or
- * sets `modifier`; the read leaves its item out of the container's `slot` and records where it sat under `name` in `$at`, with the text of
- * the item's `spelled` slot as its spelling.
- */
-/** What a bound grammar's engine reads portable classifications from: its {@link PortableTable}, the slots its conditions name, and each kind's modifier plans. */
-export interface PortableRows {
-	readonly table: PortableTable;
-	readonly querySlots: QuerySlots;
-	readonly modifiers: QueryModifiers;
-}
 
 /**
  * Whether `value` reads as a vocabulary path or one under it, narrowing it to the grammar kinds read there, or to their texts.
@@ -73,9 +15,8 @@ export interface PortableRows {
  * a plain `number` is still admitted by the type, since a numeric enum accepts one.
  * @typeParam Text - The fixed texts of the tokens read at or under the path. Where there are any, a string is admitted and holds when
  * it is the text of one of those tokens.
- * @param value - A node of the language, parsed or built, read by the rows of the engine that stamped it, a kind id of the
- * language, or a token's text, each read by the rows its engine loaded.
- * @throws When given a kind id or a text before an engine of the language has loaded.
+ * @param value - A node of the language, parsed or built, a kind id of the language, or a token's text. A node no engine of the
+ * language stamped is not admitted.
  */
 export type PortableGuard<
 	Ids extends number,

@@ -42,7 +42,4 @@ export type {
 	SittirEngine,
 	ParsedRoot
 } from './engine.ts';
-export { decidesKindId } from './portable/classify.ts';
-export { portablePathHasFacts, portableRowHasFacts, readableEntries } from './portable/facts.ts';
-export { holds } from './query-holds.ts';
 export { patternRefusal } from './query-pattern.ts';

@@ -1,16 +1,16 @@
 import { afterAll, describe, expect, it } from 'vitest';
-import type { PortableRows, QueryPlan } from '@sittir/types';
+import type { QueryPlan } from '@sittir/types';
 import python from '@sittir/python';
 import rust from '@sittir/rust';
 import typescript from '@sittir/typescript';
 import { hooks as rustHooks } from '../../rust/src/api.ts';
-import { rows as rustRows } from '../../rust/src/portable/index.ts';
 import { hooks as typescriptHooks } from '../../typescript/src/api.ts';
-import { rows as typescriptRows } from '../../typescript/src/portable/index.ts';
 import { createEngine } from '../src/create-engine.ts';
 import { Delimiter, nodeAddressOf, treeOf } from '../src/utils.ts';
-import { conditionReads } from './support/probed.ts';
+import { conditionReads, readRowsOf, type ReadRows } from './support/probed.ts';
 import { slotSubjects } from './support/slot-subjects.ts';
+
+const [rustRows, typescriptRows] = [readRowsOf('rust', rustHooks.querySlots), readRowsOf('typescript', typescriptHooks.querySlots)];
 
 // The cases where the native evaluator and the JavaScript one answer a plan
 // differently today, and where a slot's view differs from the plans over the
@@ -24,7 +24,7 @@ const firstOf = (root: unknown, kind: number): { readonly $type: number } => {
 	return node!;
 };
 
-const answersOf = (rows: PortableRows, node: { readonly $type: number }, plan: QueryPlan) => ({
+const answersOf = (rows: ReadRows, node: { readonly $type: number }, plan: QueryPlan) => ({
 	native: treeOf(node)!.query!.planHolds([nodeAddressOf(node as never)!], plan)[0],
 	javascript: conditionReads(rows, node, { up: 0, via: [], plan })
 });
