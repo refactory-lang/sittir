@@ -20,6 +20,7 @@ import { bindingsPathIn, VOCABULARY_DIR } from './bindings/facts.ts';
 import { readVocabulary } from './bindings/vocabulary.ts';
 import { grammarInput } from './bindings/input.ts';
 import { vocabularyDiagnostics } from './bindings/derive.ts';
+import { unreadClaimText } from './bindings/routes.ts';
 import { emitPortable } from './emitters/overlays/portable/index.ts';
 import type { PortableTables } from './emitters/projection-input.ts';
 import type { EmitInputs, EmitModule } from './emitters/inputs/index.ts';
@@ -216,7 +217,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			(diagnostic): GrammarDiagnostic => ({ scope: 'grammar', grammar: cfg.grammar, code: diagnostic.code, severity: 'warning', canProceed: true, message: emitMessage(diagnostic) })
 		);
 		const portableDiagnostics = (portable?.pickDiagnostics ?? []).map(
-			({ code, path, kinds, holder, slot, arms, slots, text }): GrammarDiagnostic => ({
+			({ code, path, kinds, holder, slot, arms, slots, text, line }): GrammarDiagnostic => ({
 				scope: 'grammar',
 				grammar: cfg.grammar,
 				code,
@@ -235,6 +236,8 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 									? `${holder}'s slot ${slot}: ${kinds.join(', ')} share the text "${text}", so the text alone does not pick one`
 								: code === 'portable-claim-unplaced'
 									? `${path}: the claim on ${kinds[0]} names no kind the grammar's model has, so nothing reads as ${path} through it`
+								: code === 'portable-claim-unread'
+									? `${path}: ${unreadClaimText({ kind: kinds[0]!, holder: holder!, line: line! })}`
 								: code === 'portable-kind-unclaimed'
 									? `${path}.${slot}: ${kinds[0]} is seated here${(slots ?? []).length > 1 ? ` and at ${(slots ?? []).length - 1} other routes` : ''}, and no claim or container reads it, so a read of it carries the node`
 								: code === 'portable-kind-armless'

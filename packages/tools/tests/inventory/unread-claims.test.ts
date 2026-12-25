@@ -1,0 +1,9 @@
+import { derive } from '@sittir/codegen/bindings';
+import { describe, expect, it } from 'vitest';
+import { loadInputs } from '../../src/inventory/index.ts';
+
+describe('claims no read reaches', () => {
+	it('are none in any language with a portable surface', async () => {
+		expect(derive(await loadInputs(['python', 'rust', 'typescript', 'go', 'java'])).unreadClaims).toEqual([]);
+	}, 120_000);
+});

@@ -1659,11 +1659,11 @@ The refusal of a structure that no form of a path builds, in the one wording eve
 
 ### `packages/common/src/portable/structures.ts::refuseUnheld`
 
-Refuses a structure that states something its builder doesn't place: a slot, a modifier in `$modifiers`, or a fact in `$at`. A generated build calls it first, with the three lists of what the function it stands in places, so a misspelled name is an error that names it and not a detail missing from the output. The lists are the function's and not the path's: a holder that writes a modifier itself (python's class, for `override`) takes it off the structure before it calls the function for what it holds. Every other key counts as a slot, `$value` and a misspelled `$modifers` too; only `$path` is left to the caller. A key whose value is `undefined` is not stated. `$modifiers` given as one text, which only untyped code can do, is read as a list of one. A text or a number has nothing to refuse.
+Refuses a structure that states something its builder doesn't place: a slot, a modifier in `$modifiers`, or a fact in `$at`. A key that holds a `null` is refused too, a list's and a `$` key's alike (`unbuilt`). What this check doesn't look at, a list's items and a slot left out, the slot functions refuse: each asks for `null` and `undefined` once a value is neither text, number nor node. A generated build calls it first, with the three lists of what the function it stands in places, so a misspelled name is an error that names it and not a detail missing from the output. The lists are the function's and not the path's: a holder that writes a modifier itself (python's class, for `override`) takes it off the structure before it calls the function for what it holds. Every other key counts as a slot, `$value` and a misspelled `$modifers` too; only `$path` is left to the caller. A key whose value is `undefined` is not stated. `$modifiers` given as one text, which only untyped code can do, is read as a list of one. A text or a number has nothing to refuse.
 
 ### `packages/common/src/portable/structures.ts::refuseOtherPath`
 
-Refuses a structure given to the build function of `path` whose `$path` names another path, or the same one by its short name: a build at the root has no slot that could tell what a short name means. Leaving `$path` out is fine. A nested structure doesn't come here, since the slot that holds it chooses the function by its `$path`.
+Refuses a `null` in place of the structure, and a structure given to the build function of `path` whose `$path` names another path, or the same one by its short name: a build at the root has no slot that could tell what a short name means. Leaving `$path` out is fine. A nested structure doesn't come here, since the slot that holds it chooses the function by its `$path`.
 
 ### `packages/common/src/portable/structures.ts::unrouted`
 
@@ -1673,9 +1673,13 @@ Raises that a path has no such slot: `<path> has no slot <slot>`.
 
 Raises that `$at` places a fact the structure doesn't set, or one its path doesn't have.
 
+### `packages/common/src/portable/structures.ts::holdsNone`
+
+Whether a list a build takes is empty, told by the item at one of its ends, which the generated build has already taken off it. An `undefined` at that end of a list with items is refused (`unbuilt`): read as empty, it would drop the items beside it.
+
 ### `packages/common/src/portable/structures.ts::unbuilt`
 
-Raises that a slot, or a path's own build function, doesn't take the structure it is given, named by its `$path`, or by its type when it is no structure.
+Raises that a slot, or a path's own build function, doesn't take what it is given: a structure, named by its `$path`, something that is no structure, named by its type, or `undefined`. A `null` gets a message of its own, since callers mean the null literal by it, or a value their JSON lacks: a null is a hole in a list that has holes, and the literal is `{ $path: 'literal.null' }`.
 
 ### `packages/common/src/portable/facts.ts::literalValueIs`
 

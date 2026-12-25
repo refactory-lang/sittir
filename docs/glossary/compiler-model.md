@@ -5671,7 +5671,19 @@ The first members that can hold the token before a seam, `symbol` read in `state
 
 ### `packages/codegen/src/compiler/model/join-seams/closure.ts::SeamClosure::contextLead`
 
-The cheapest lead that puts the parser in `state` in a context: a witness the context holds for that state itself, or one of its references followed by that scope's lex lead. On equal costs the first one found stays, the state's own witness before any reference and the references in the context's order. The answer is kept per context and state: the same context is asked again for every sighting that enters through it.
+The cheapest lead that puts the parser in `state` in a context: a witness the context holds for that state itself, or one of its references followed by that scope's lex lead. On equal costs the first one found stays, the state's own witness before any reference and the references in the context's order.
+
+### `packages/codegen/src/compiler/model/join-seams/closure.ts::SeamClosure::lexLead`
+
+The cheapest lead from a scope's start to an end in which the next token is read in `state`, or `undefined` when the scope has none. Following a reference never changes the state, so each state is solved alone, for all scopes at once, the first time it is asked for: a derivation asks for a small part of the parser's states.
+
+### `packages/codegen/src/compiler/model/join-seams/closure.ts::SeamClosure::prevLead`
+
+The cheapest lead from a scope's start to its last token, where that token is the pair's symbol read in the pair's state, or `undefined` when the scope can't end so. A pair stays the same along the through edges, so each pair is solved alone, for all scopes at once, the first time it is asked for. For a pair whose token opens the scope (`ENTRY`) only the edges whose context holds the entry are followed.
+
+### `packages/codegen/src/compiler/model/join-seams/closure.ts::Steps`
+
+A solved step table with the slot of each scope that has a lead. `solveSteps` makes one by a shortest-path search from the seeds, and `lexLead` and `prevLead` differ only in the seeds and edges they give it. A scope keeps its cheapest lead, and among leads of equal cost the one found first: the seeds are found before the search, in the order given, and the search then takes the scopes by cost, at equal cost in the order they reached it. So the choice depends on the grammar alone and not on how the search stores its queue.
 
 ### `packages/codegen/src/compiler/model/join-seams/closure.ts::StepLead`
 
@@ -5680,10 +5692,6 @@ A lead read from a solved step table: the table and the slot of its step, nothin
 ### `packages/codegen/src/compiler/model/join-seams/sorted.ts::SortedMap`
 
 An immutable map from integer to integer, held as two parallel `Int32Array`s in key order. It is for lookups that are built once and only read afterwards, where the entries of a `Map` would dominate the memory of the derivation.
-
-### `packages/codegen/src/compiler/model/join-seams/sorted.ts::SortedRows`
-
-An immutable map of maps from integer to integer: all rows lie in one pair of `Int32Array`s, each row sorted by key, with the bounds of every row kept beside them. `get(row, key)` bisects only the row's own span and answers `undefined` for a missing row or key alike.
 
 ### `packages/codegen/src/compiler/model/choice-partition.ts::ArmTest`
 
