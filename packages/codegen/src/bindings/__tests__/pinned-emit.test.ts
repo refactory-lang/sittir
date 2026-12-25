@@ -409,7 +409,7 @@ describe('the pinned child emits a portable build module', () => {
 		expect(diagnostics).toEqual([]);
 		expect(text).toContain('const statements$first = (input.statements ?? [])[0];');
 		expect(text).toContain('const statements$rest = (input.statements ?? []).slice(1);');
-		expect(text).toContain('statements$first === undefined ? undefined : b.blockBody(statement_block$1_statements$item(statements$first), ...statements$rest.map(statement_block$1_statements$item))');
+		expect(text).toContain("holdsNone('statement.block.statements', statements$first, (input.statements ?? [])) ? undefined : b.blockBody(statement_block$1_statements$item(statements$first), ...statements$rest.map(statement_block$1_statements$item))");
 		expect(text).toContain("input.label === undefined ? missing('statement.block.label') : statement_block$1_label(input.label)");
 		expect(aliasIn(text, 'statement_block$1_label$Item')).toBe("'a' | 'b'");
 		expect(text).toContain('const statement_block$1_label = (value: statement_block$1_label$Item) =>');
@@ -928,7 +928,7 @@ describe('the pinned child emits a portable build module', () => {
 		expect(listed.text).toContain('return expression_generator$2(value);');
 		expect(listed.text).toContain("return unbuilt('expression.call.arguments', value);");
 		expect(listed.text).toContain(
-			"arguments: listed(input.arguments) ? !(arguments$first === undefined) && arguments$rest.length === 0 && sitsIn(arguments$first, ['expression.generator'], [2]) ? expression_call$1_arguments(arguments$first) : b.argumentList({ arguments: b.argumentListElements(...input.arguments.map(expression_call$1_arguments$item)) }) : expression_call$1_arguments(input.arguments)"
+			"arguments: listed(input.arguments) ? !(holdsNone('expression.call.arguments', arguments$first, (listed(input.arguments) ? input.arguments : []))) && arguments$rest.length === 0 && sitsIn(arguments$first, ['expression.generator'], [2]) ? expression_call$1_arguments(arguments$first) : b.argumentList({ arguments: b.argumentListElements(...input.arguments.map(expression_call$1_arguments$item)) }) : expression_call$1_arguments(input.arguments)"
 		);
 		expect(listed.text).toContain('if (seated(value, [4])) return value;');
 		expect(listed.text).not.toContain('seated(value, [2, 4])');
@@ -1152,11 +1152,11 @@ describe('the pinned child emits a portable build module', () => {
 		const { text, diagnostics } = await formsOf([body, typeParameters, parameters], [[0, 1, 2]]);
 		expect(diagnostics).toEqual([]);
 		expect(text).toContain(
-			'parameters: b.formalParameters(parameters$first === undefined ? undefined : b.formalParametersElements(declaration_function$1_parameters(parameters$first), ...parameters$rest.map(declaration_function$1_parameters)))'
+			"parameters: b.formalParameters(holdsNone('declaration.function.parameters', parameters$first, (input.parameters ?? [])) ? undefined : b.formalParametersElements(declaration_function$1_parameters(parameters$first), ...parameters$rest.map(declaration_function$1_parameters)))"
 		);
 		expect(text).toContain('const typeParameters$first = (input.typeParameters ?? [])[0];');
 		expect(text).toContain(
-			'typeParameters: typeParameters$first === undefined ? undefined : b.typeParams(b.typeParamsItems(declaration_function$1_typeParameters$item(typeParameters$first), ...typeParameters$rest.map(declaration_function$1_typeParameters$item)))'
+			"typeParameters: holdsNone('declaration.function.typeParameters', typeParameters$first, (input.typeParameters ?? [])) ? undefined : b.typeParams(b.typeParamsItems(declaration_function$1_typeParameters$item(typeParameters$first), ...typeParameters$rest.map(declaration_function$1_typeParameters$item)))"
 		);
 	}, 60_000);
 

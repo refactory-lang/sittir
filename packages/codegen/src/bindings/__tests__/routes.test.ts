@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { ModelSlot } from '@sittir/model/node-model-portable';
-import { type GrammarInput, type ModelNode, type Vocabulary, type VocabularySlot, canonicalFacts, derive, envelopeTargets, formsOf, readBindings, resolveModifiers, resolveRoutes, unenteredForms, vocabularyDiagnostics } from '../index.ts';
+import { type GrammarInput, type ModelNode, type Vocabulary, type VocabularySlot, canonicalFacts, derive, envelopeTargets, formsOf, readBindings, resolveModifiers, resolveRoutes, unenteredForms, unreadClaims, vocabularyDiagnostics } from '../index.ts';
 import { type ReadEntry, guardedOf, guaranteedBy } from '../routes.ts';
 import { isNamedSlot } from '../facts.ts';
 import { modifierSegment } from '../vocabulary.ts';
@@ -2546,6 +2546,23 @@ describe('a claim on an anonymous token', () => {
 		expect(routes.readEntries.get('self_kw')?.map((entry) => entry.vocab)).toEqual(['identifier.receiver']);
 		expect(routes.readEntries.get('self_label')).toBeUndefined();
 		expect(routes.unplaced).toEqual([]);
+	});
+});
+
+describe('unreadClaims', () => {
+	const PLACED = '(outer_item (inner_item (value)) @declaration.function.public)';
+	const model = new Map([node('outer_item', [slot('content', ['inner_item'])]), node('inner_item', [slot('value', ['value'], { required: false })]), node('value')].map((n) => [n.kind, n]));
+	const unreadIn = async (text: string) => {
+		const routes = resolveRoutes({ ...(await grammar(text)), model });
+		return unreadClaims(routes).map(({ kind, claim }) => [kind, claim.vocab, claim.within, claim.line]);
+	};
+
+	it('are the claims told by their place and their own node alone, which no read passes on, each with its line', async () => {
+		expect(await unreadIn(`(inner_item) @declaration.function\n${PLACED}`)).toEqual([['inner_item', 'declaration.function.public', ['outer_item'], 2]]);
+	});
+
+	it('leave out a claim an item of its container tells, and one that stands on its own', async () => {
+		expect(await unreadIn('((outer_item (value) @_v (inner_item) @declaration.function.public) (#eq? @_v "x"))\n(inner_item (value)) @declaration.function')).toEqual([]);
 	});
 });
 
