@@ -1495,7 +1495,8 @@ emitter produces it today; the `'error'` / `'warning'` vocabulary plus the
 ```
 
 ```text
-// A small map
+// tokenToName is defined locally below to avoid a circular import with
+// compiler/link.ts (which imports helpers from this file). A small map
 // covering the common non-word optionals (`!`, `?`) is enough; bail to
 // null for anything else and the caller falls back to existing behavior.
 ```

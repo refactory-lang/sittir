@@ -826,3 +826,5 @@ function findCommonSuffix(seqs: Rule<'link'>[][], prefixLen: number): number {
 	}
 	return len;
 }
+
+export { tokenToName } from './link.ts';

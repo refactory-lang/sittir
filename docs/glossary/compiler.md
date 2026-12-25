@@ -2190,6 +2190,12 @@ ordinary union.
 // view with a cast.
 ```
 
+### `packages/codegen/src/compiler/link.ts::charFallback`
+
+```text
+/** Char-by-char fallback for arbitrary punctuation (e.g. "\\n", "~@"). */
+```
+
 ### `packages/codegen/src/compiler/link.ts::resolveRepeat1PreservingNonEmpty`
 
 ```text
@@ -5792,6 +5798,18 @@ parser rule; only the sittir-side rule the model reads changes.
 // the visible kind's (`type_argument`), and those slots reach the node
 // surface. `deriveComplexAliasTargetHidden` derives the set from
 // `raw.rules`.
+```
+
+### `packages/codegen/src/compiler/link.ts::TOKEN_NAMES`
+
+```text
+// ---------------------------------------------------------------------------
+// tokenToName — map punctuation to readable names
+// ---------------------------------------------------------------------------
+//
+// Used by both nameVariant (above) and Assemble's nameNode for kinds
+// that are operators / punctuation. Single source of truth for "what
+// do we call this token in TypeScript identifier space".
 ```
 
 ### `packages/codegen/src/compiler/link.ts::classifyHiddenRule`

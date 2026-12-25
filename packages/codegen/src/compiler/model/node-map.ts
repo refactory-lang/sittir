@@ -31,6 +31,7 @@ import { findEntryForKindName, findEntryForLiteralText, findOwnKindEntry } from 
 import { stampDisplay, type DisplayStamp, type RowlessDisplaySource } from './display-name.ts';
 import { armNameOf, undisplayedKindAddress } from '../../dsl/arm-names.ts';
 import { foldOf, readBag } from '../../dsl/annotations.ts';
+import { tokenToName } from '../normalize.ts';
 import { casingWords, irKeyOfTypeName, kindTypeName } from './casing.ts';
 import { collectSlots, drainSynthesizedUnionChoiceIds, setUnionSlotRouting } from '../collect-slots.ts';
 import type { SurfaceFacts } from './surface.ts';
@@ -1230,8 +1231,8 @@ export function nameNode(kind: string): {
 	factoryName: string;
 	irKey: string;
 } {
-	if (!/^\w+$/.test(kind)) throw new Error(`kind '${kind}' has a character that is not a letter, a digit or '_', so it has no type name`);
-	const marked = prepareKindForPascalCase(kind);
+	const normalized = /^[\w_]+$/.test(kind) ? kind : tokenToName(kind);
+	const marked = prepareKindForPascalCase(normalized);
 	const pascal = kindTypeName(marked) || 'Anonymous';
 	const typeName = /^\d/.test(pascal) ? `Tok_${pascal}` : pascal;
 	const irKey = irKeyOfTypeName(typeName);
