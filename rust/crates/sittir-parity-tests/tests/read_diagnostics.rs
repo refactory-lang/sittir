@@ -61,11 +61,15 @@ fn nested_errors_are_one_region_kept_as_the_tree_has_it() {
 
 #[test]
 fn an_error_root_keeps_its_region_and_renders_its_source() {
-    let source = "{\n  (a, ..) => a,\n  B(..) => c,\n  D{f: |x| x, ..} => g\n}";
-    let read = rust(source);
-    assert!(read.root_is_error, "the root is an ERROR");
-    assert_eq!(read.tree, [ErrorRegion { kind: ErrorRegionKind::Error, span: Span { start: 0, end: 56 } }]);
-    assert_kept("an error root", source, &read);
+    let arms = "{\n  (a, ..) => a,\n  B(..) => c,\n  D{f: |x| x, ..} => g\n}";
+    for (name, before) in [("an error root", ""), ("an error root behind a blank", "\n\n  ")] {
+        let source = format!("{before}{arms}");
+        let read = rust(&source);
+        assert!(read.root_is_error, "{name}: the root is an ERROR");
+        let start = sittir_core::types::narrow(before.len());
+        assert_eq!(read.tree, [ErrorRegion { kind: ErrorRegionKind::Error, span: Span { start, end: start + 56 } }]);
+        assert_kept(name, &source, &read);
+    }
 }
 
 #[test]

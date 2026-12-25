@@ -1722,10 +1722,11 @@ pub fn hydrate_whole<N: HydrateNode>(cursor: &mut TreeCursor<'_>, ctx: &mut Read
 }
 
 /// The tree `cursor` walks, whose root is an `ERROR`, written into `into`
-/// as the error's record, its run holding every node under it, each record
-/// naming the read's own side record `read` and each node stamped with the
-/// kind `ctx` decides for it, as `hydrate_whole` stamps them: the record,
-/// which no reader reads.
+/// as the error's record, which spans the whole source as any root does
+/// (`span_of`), its run holding every node under it, each record naming the
+/// read's own side record `read` and each node stamped with the kind `ctx`
+/// decides for it, as `hydrate_whole` stamps them: the record, which no
+/// reader reads.
 ///
 /// # Errors
 ///
@@ -1734,7 +1735,10 @@ pub fn hydrate_error(cursor: &mut TreeCursor<'_>, ctx: &ReadCtx<'_>, read: Optio
     let records = &mut Hydration { read, kinds: Some(kinds), places: true, stamp: Some(ctx.decided_kind), text: ctx.source.as_bytes(), ..Hydration::new(into, whitespace) };
     crate::read::goto(cursor, NodeIndex::ROOT);
     records.meet_whole(cursor)?;
-    let root = records.errors.first().map(|&(draft, ..)| draft.at);
+    let root = records.errors.first_mut().map(|(draft, _, span)| {
+        *span = Span::whole(ctx.source);
+        draft.at
+    });
     records.leave_errors(u32::MAX)?;
     Ok(root)
 }

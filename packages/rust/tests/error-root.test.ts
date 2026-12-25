@@ -23,7 +23,8 @@ describe('an ERROR root', () => {
 
 		it(`${nodeStorage}: renders as its source, untouched and as a snapshot`, async () => {
 			using rs = await createEngine(rust, { nodeStorage });
-			for (const source of ['{\n  (a, ..) => a,\n  B(..) => c,\n  D::E{f: g, ..} => g\n}']) {
+			const arms = '{\n  (a, ..) => a,\n  B(..) => c,\n  D::E{f: g, ..} => g\n}';
+			for (const source of [arms, `\n\n  ${arms}  \n\n`, `\n// c\n${arms}\n`]) {
 				const root = rs.parse(source);
 				expect(isErrorNode(root), source).toBe(true);
 				expect(rs.render(root as never).toString(), source).toBe(source);
