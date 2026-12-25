@@ -87,6 +87,7 @@ interface Given {
 	readonly set: string;
 	readonly held: string;
 	readonly numbered: boolean;
+	readonly isList: boolean;
 }
 
 /** Whether a side took a kind id as a number: a number and a kind id look the same at run time. */
@@ -104,10 +105,11 @@ function* givenIn({ slots, inputs, names }: Corpus): Generator<Given> {
 				const set = writes(() => (slot.base.$with![slot.key] as Builder)(given));
 				const read = built === 'throws' ? undefined : (node as Record<string, (() => unknown) | undefined>)[slot.key]?.();
 				const first = Array.isArray(read) ? read[0] : read;
-				const isOwnListInArray = form === 'in an array' && isNode(value) && Symbol.iterator in value && built === builtAlone;
+				const isList = isNode(value) && Symbol.iterator in value;
+				const isOwnListInArray = form === 'in an array' && isList && built === builtAlone;
 				if (built === set && isOwnListInArray) continue;
 				builtAlone = built;
-				yield { slot, input, form, built, set, held: isNode(first) ? names.get(first.$type)! : String(first), numbered: readsAsNumber(value, [built, set]) };
+				yield { slot, input, form, built, set, held: isNode(first) ? names.get(first.$type)! : String(first), numbered: readsAsNumber(value, [built, set]), isList };
 			}
 		}
 	}
@@ -129,24 +131,30 @@ describe.each(GRAMMARS)('a node or a kind id given to a slot (%s)', (grammar) =>
 		const lang = (await import(`../../../${grammar}/src/index.ts`)).default;
 		using engine = await createEngine(lang, { nodeStorage: 'object', verifyStructure: 'runtime' });
 		const differing: Given[] = [];
+		const foreignLists: Given[] = [];
 		const taken = new Map<string, Given>();
 		for (const given of givenIn(corpusOf(grammar, engine))) {
 			const { slot, form, held, input, built, set } = given;
 			const group = `${slot.holder}.${slot.key} ${form} ${held} ${input.startsWith('#')}`;
 			if (built !== set) {
 				if (!given.numbered) differing.push(given);
-			} else if (built !== 'throws' && !taken.has(group)) taken.set(group, given);
+			} else if (built === 'throws') {
+				if (given.isList && form === 'alone') foreignLists.push(given);
+			} else if (!taken.has(group)) taken.set(group, given);
 		}
-		const asked = [...differing, ...taken.values()].map((given) => ({ given, ...callsOf(given) }));
+		const takesArrays = new Set([...taken.values()].flatMap(({ slot, form }) => (form === 'in an array' ? [slot] : [])));
+		const asked = [...differing, ...taken.values(), ...foreignLists.filter(({ slot }) => takesArrays.has(slot))].map((given) => ({ given, ...callsOf(given) }));
 		const refused = refusals(grammar, asked.flatMap(({ builder, setter }) => [builder, setter]));
 		const typed = asked.filter(({ builder }) => !refused.has(builder));
 		const settable = new Set(asked.flatMap(({ given: { slot }, setter }) => (refused.has(setter) ? [] : [slot])));
+		const buildable = new Set(typed.map(({ given: { slot } }) => slot));
 		expect(typed.length).toBeGreaterThan(0);
 		expect(
 			typed.flatMap(({ given: { slot, built, set }, builder: { what }, setter }) => {
-				if (refused.has(setter)) return built === set && settable.has(slot) ? [`${what}: only the builder's types take it`] : [];
+				if (refused.has(setter)) return built === set && built !== 'throws' && settable.has(slot) ? [`${what}: only the builder's types take it`] : [];
 				return built === set ? [] : [`${what}: the setter writes ${JSON.stringify(set)}, not ${JSON.stringify(built)}`];
 			})
 		).toEqual([]);
+		expect(asked.filter(({ given: { slot }, builder, setter }) => refused.has(builder) && !refused.has(setter) && buildable.has(slot)).map(({ builder: { what } }) => `${what}: only the setter's types take it`)).toEqual([]);
 	}, 480_000);
 });

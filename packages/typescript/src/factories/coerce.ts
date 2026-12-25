@@ -3716,7 +3716,7 @@ export function resolveImportClause_content(
 		undefined,
 		undefined,
 		undefined,
-		P.place3
+		P.place4
 	);
 }
 
@@ -3737,7 +3737,7 @@ export function coerceToImportClause(input: T.ImportClause.Loose): ReturnType<ty
 			undefined,
 			undefined,
 			undefined,
-			P.place3
+			P.place4
 		)
 	);
 }
@@ -4122,7 +4122,7 @@ export function resolveElseClause_body(value: T.ElseClause.LooseConfig['body']):
 					| T.TypeAliasDeclaration
 					| T.UsingDeclaration
 				>
-			>(value, _K0, _K9, 'expression_statement', undefined, undefined, undefined, P.place6)
+			>(value, _K0, _K9, 'expression_statement', undefined, undefined, undefined, P.place7)
 		),
 		[]
 	);
@@ -4164,7 +4164,7 @@ export function coerceToElseClause(input: T.ElseClause.Loose): ReturnType<typeof
 						undefined,
 						undefined,
 						undefined,
-						P.place6
+						P.place7
 					)
 			),
 			[]
@@ -4199,7 +4199,7 @@ export function resolveIfStatement_consequence(
 			| T.TypeAliasDeclaration
 			| T.UsingDeclaration
 		>
-	>(value, _K2, _K9, 'expression_statement', undefined, undefined, undefined, P.place8);
+	>(value, _K2, _K9, 'expression_statement', undefined, undefined, undefined, P.place9);
 }
 
 export function resolveIfStatement_alternative(
@@ -4327,7 +4327,7 @@ export function resolveForStatement_body(value: T.ForStatement.LooseConfig['body
 					| T.TypeAliasDeclaration
 					| T.UsingDeclaration
 				>
-			>(value, _K0, _K9, 'expression_statement', undefined, undefined, undefined, P.place6)
+			>(value, _K0, _K9, 'expression_statement', undefined, undefined, undefined, P.place7)
 		),
 		[]
 	);
@@ -4368,7 +4368,7 @@ export function resolveForInStatement_target(
 		undefined,
 		undefined,
 		undefined,
-		P.place11
+		P.place12
 	);
 }
 
@@ -4411,7 +4411,7 @@ export function resolveForInStatement_body(
 					| T.TypeAliasDeclaration
 					| T.UsingDeclaration
 				>
-			>(value, _K0, _K9, 'expression_statement', undefined, undefined, undefined, P.place6)
+			>(value, _K0, _K9, 'expression_statement', undefined, undefined, undefined, P.place7)
 		),
 		[]
 	);
@@ -4464,7 +4464,7 @@ export function resolveWhileStatement_body(
 					| T.TypeAliasDeclaration
 					| T.UsingDeclaration
 				>
-			>(value, _K0, _K9, 'expression_statement', undefined, undefined, undefined, P.place6)
+			>(value, _K0, _K9, 'expression_statement', undefined, undefined, undefined, P.place7)
 		),
 		[]
 	);
@@ -4503,7 +4503,7 @@ export function resolveDoStatement_body(value: T.DoStatement.LooseConfig['body']
 					| T.TypeAliasDeclaration
 					| T.UsingDeclaration
 				>
-			>(value, _K0, _K9, 'expression_statement', undefined, undefined, undefined, P.place6)
+			>(value, _K0, _K9, 'expression_statement', undefined, undefined, undefined, P.place7)
 		),
 		[]
 	);
@@ -4617,7 +4617,7 @@ export function resolveWithStatement_body(value: T.WithStatement.LooseConfig['bo
 					| T.TypeAliasDeclaration
 					| T.UsingDeclaration
 				>
-			>(value, _K0, _K9, 'expression_statement', undefined, undefined, undefined, P.place6)
+			>(value, _K0, _K9, 'expression_statement', undefined, undefined, undefined, P.place7)
 		),
 		[]
 	);
@@ -4886,7 +4886,7 @@ export function resolveLabeledStatement_body(
 				undefined,
 				undefined,
 				undefined,
-				P.place14
+				P.place15
 			)
 		),
 		[]
@@ -4953,7 +4953,7 @@ export function resolveSwitchCase_statements(
 				undefined,
 				undefined,
 				undefined,
-				P.place15
+				P.place16
 			)
 		),
 		(item) => coerceMixedEnumStorage(item, [])
@@ -5000,7 +5000,7 @@ export function coerceToSwitchDefault(...input: T.SwitchDefault.LooseArgs): Retu
 					undefined,
 					undefined,
 					undefined,
-					P.place15
+					P.place16
 				)
 			),
 			(item) => coerceMixedEnumStorage(item, [])
@@ -5296,7 +5296,7 @@ export function resolveObjectAssignmentPattern_name(
 		_S1,
 		'ObjectAssignmentPattern.name',
 		undefined,
-		P.place18
+		P.place19
 	);
 }
 
@@ -5377,7 +5377,7 @@ export function coerceToArrayPattern(...input: T.ArrayPattern.LooseArgs): Return
 			undefined,
 			undefined,
 			undefined,
-			P.place19
+			P.place20
 		) as unknown as Parameters<typeof F.buildArrayPattern>)
 	);
 }
@@ -5535,7 +5535,7 @@ export function resolveClassHeritage_content(
 		undefined,
 		undefined,
 		undefined,
-		P.place24
+		P.place25
 	);
 }
 
@@ -5556,7 +5556,7 @@ export function coerceToClassHeritage(input: T.ClassHeritage.Loose): ReturnType<
 			undefined,
 			undefined,
 			undefined,
-			P.place24
+			P.place25
 		)
 	);
 }
@@ -5612,7 +5612,7 @@ export function resolveFunctionExpression_returnType(
 		undefined,
 		undefined,
 		undefined,
-		P.place26
+		P.place27
 	);
 }
 
@@ -5697,7 +5697,7 @@ export function resolveFunctionDeclaration_returnType(
 		undefined,
 		undefined,
 		undefined,
-		P.place26
+		P.place27
 	);
 }
 
@@ -5796,7 +5796,7 @@ export function resolveGeneratorFunction_returnType(
 		undefined,
 		undefined,
 		undefined,
-		P.place26
+		P.place27
 	);
 }
 
@@ -5881,7 +5881,7 @@ export function resolveGeneratorFunctionDeclaration_returnType(
 		undefined,
 		undefined,
 		undefined,
-		P.place26
+		P.place27
 	);
 }
 
@@ -5946,7 +5946,7 @@ export function resolveArrowFunction_content(
 		undefined,
 		undefined,
 		undefined,
-		P.place27
+		P.place28
 	);
 }
 
@@ -6182,7 +6182,7 @@ export function resolveLhsExpression_content(
 					| T.ObjectPattern
 					| T.ArrayPattern
 					| T.NonNullExpression
-				>(value, _K27, _K28, undefined, _S3, 'LhsExpression.content', undefined, P.place30)
+				>(value, _K27, _K28, undefined, _S3, 'LhsExpression.content', undefined, P.place31)
 			),
 			[['undefined', TSKindId.Undefined] as const]
 		)
@@ -6223,7 +6223,7 @@ export function coerceToLhsExpression(input: T.LhsExpression.Loose): ReturnType<
 								_S3,
 								'LhsExpression.content',
 								undefined,
-								P.place30
+								P.place31
 							)
 					),
 					[['undefined', TSKindId.Undefined] as const]
@@ -6243,7 +6243,7 @@ export function resolveAssignmentExpression_left(
 		undefined,
 		undefined,
 		undefined,
-		P.place31
+		P.place32
 	);
 }
 
@@ -6617,7 +6617,7 @@ export function coerceToTemplateString(...input: T.TemplateString.LooseArgs): Re
 			undefined,
 			undefined,
 			undefined,
-			P.place32
+			P.place33
 		) as unknown as Parameters<typeof F.buildTemplateString>)
 	);
 }
@@ -6828,7 +6828,7 @@ export function resolveDecorator_expression(
 		_S1,
 		'Decorator.expression',
 		undefined,
-		P.place33
+		P.place34
 	);
 }
 
@@ -6849,7 +6849,7 @@ export function coerceToDecorator(input: T.Decorator.Loose): ReturnType<typeof F
 			_S1,
 			'Decorator.expression',
 			undefined,
-			P.place33
+			P.place34
 		)
 	);
 }
@@ -6952,7 +6952,7 @@ export function resolveFormalParameters_elements(
 		undefined,
 		undefined,
 		undefined,
-		P.place34
+		P.place35
 	);
 }
 
@@ -6978,7 +6978,7 @@ export function coerceToFormalParameters(input?: T.FormalParameters.Loose): Retu
 			undefined,
 			undefined,
 			undefined,
-			P.place34
+			P.place35
 		)
 	);
 }
@@ -7037,7 +7037,7 @@ export function resolveRestPattern_lhsExpression(
 					| T.ObjectPattern
 					| T.ArrayPattern
 					| T.NonNullExpression
-				>(value, _K27, _K28, undefined, _S3, 'RestPattern.lhsExpression', undefined, P.place30)
+				>(value, _K27, _K28, undefined, _S3, 'RestPattern.lhsExpression', undefined, P.place31)
 			),
 			[['undefined', TSKindId.Undefined] as const]
 		)
@@ -7078,7 +7078,7 @@ export function coerceToRestPattern(input: T.RestPattern.Loose): ReturnType<type
 								_S3,
 								'RestPattern.lhsExpression',
 								undefined,
-								P.place30
+								P.place31
 							)
 					),
 					[['undefined', TSKindId.Undefined] as const]
@@ -7096,7 +7096,7 @@ export function resolvePair_key(value: T.Pair.LooseConfig['key']): Admit<T.Pair[
 		undefined,
 		undefined,
 		undefined,
-		P.place35
+		P.place36
 	);
 }
 
@@ -7132,7 +7132,7 @@ export function resolvePairPattern_key(value: T.PairPattern.LooseConfig['key']):
 		undefined,
 		undefined,
 		undefined,
-		P.place35
+		P.place36
 	);
 }
 
@@ -7145,7 +7145,7 @@ export function resolvePairPattern_value(value: T.PairPattern.LooseConfig['value
 		undefined,
 		undefined,
 		undefined,
-		P.place19
+		P.place20
 	);
 }
 
@@ -7305,7 +7305,7 @@ export function resolveFunctionSignature_returnType(
 		undefined,
 		undefined,
 		undefined,
-		P.place26
+		P.place27
 	);
 }
 
@@ -7614,7 +7614,7 @@ export function resolveAmbientDeclaration_content(
 		undefined,
 		undefined,
 		undefined,
-		P.place37
+		P.place38
 	);
 }
 
@@ -7638,7 +7638,7 @@ export function coerceToAmbientDeclaration(
 			undefined,
 			undefined,
 			undefined,
-			P.place37
+			P.place38
 		)
 	);
 }
@@ -7722,7 +7722,7 @@ export function resolveModule_name(value: T.Module.LooseConfig['name']): Admit<T
 		_S1,
 		'Module.name',
 		undefined,
-		P.place38
+		P.place39
 	);
 }
 
@@ -7757,7 +7757,7 @@ export function resolveInternalModule_name(
 		_S1,
 		'InternalModule.name',
 		undefined,
-		P.place38
+		P.place39
 	);
 }
 
@@ -7959,7 +7959,7 @@ export function resolveEnumAssignment_name(
 		undefined,
 		undefined,
 		undefined,
-		P.place35
+		P.place36
 	);
 }
 
@@ -8190,7 +8190,7 @@ export function resolveOptionalParameter_name(
 					undefined,
 					undefined,
 					undefined,
-					P.place43
+					P.place44
 				)
 			),
 			[['this', TSKindId.This] as const]
@@ -8374,7 +8374,7 @@ export function resolveTupleParameter_name(
 		_S1,
 		'TupleParameter.name',
 		undefined,
-		P.place45
+		P.place46
 	);
 }
 
@@ -8643,7 +8643,7 @@ export function coerceToTemplateLiteralType(
 			undefined,
 			undefined,
 			undefined,
-			P.place46
+			P.place47
 		) as unknown as Parameters<typeof F.buildTemplateLiteralType>)
 	);
 }
@@ -9010,7 +9010,7 @@ export function resolveTypeQuerySubscriptExpression_index(
 							| TSKindId.ObjectKeyword
 							| T.String
 							| T.Number
-						>(value, _K53, _K54, 'string_double', undefined, 'TypeQuerySubscriptExpression.index', _members1, P.place47)
+						>(value, _K53, _K54, 'string_double', undefined, 'TypeQuerySubscriptExpression.index', _members1, P.place48)
 				),
 				[
 					['any', TSKindId.AnyKeyword] as const,
@@ -9162,7 +9162,7 @@ export function resolveIndexTypeQuery_type(
 				_S1,
 				'IndexTypeQuery.type',
 				_members0,
-				P.place48
+				P.place49
 			)
 		),
 		[]
@@ -9193,7 +9193,7 @@ export function coerceToIndexTypeQuery(input: T.IndexTypeQuery.Loose): ReturnTyp
 						_S1,
 						'IndexTypeQuery.type',
 						_members0,
-						P.place48
+						P.place49
 					)
 			),
 			[]
@@ -9270,7 +9270,7 @@ export function resolveLiteralType_content(
 						| TSKindId.False
 						| TSKindId.Null
 						| TSKindId.Undefined
-					>(value, _K59, _K60, 'string_double', undefined, undefined, undefined, P.place49)
+					>(value, _K59, _K60, 'string_double', undefined, undefined, undefined, P.place50)
 				),
 				[
 					['true', TSKindId.True] as const,
@@ -9321,7 +9321,7 @@ export function coerceToLiteralType(input: T.LiteralType.Loose): ReturnType<type
 								undefined,
 								undefined,
 								undefined,
-								P.place49
+								P.place50
 							)
 					),
 					[
@@ -9501,7 +9501,7 @@ export function resolveCallSignature_returnType(
 		undefined,
 		undefined,
 		undefined,
-		P.place26
+		P.place27
 	);
 }
 
@@ -9567,7 +9567,7 @@ export function resolvePropertySignature_name(
 		undefined,
 		undefined,
 		undefined,
-		P.place35
+		P.place36
 	);
 }
 
@@ -10003,7 +10003,7 @@ export function resolveReadonlyType_type(value: T.ReadonlyType.LooseConfig['type
 				_S1,
 				'ReadonlyType.type',
 				_members0,
-				P.place48
+				P.place49
 			)
 		),
 		[]
@@ -10034,7 +10034,7 @@ export function coerceToReadonlyType(input: T.ReadonlyType.Loose): ReturnType<ty
 						_S1,
 						'ReadonlyType.type',
 						_members0,
-						P.place48
+						P.place49
 					)
 			),
 			[]
@@ -10083,7 +10083,7 @@ export function resolveFunctionType_returnType(
 				_S1,
 				'FunctionType.returnType',
 				_members0,
-				P.place56
+				P.place57
 			)
 		),
 		[]
@@ -10254,7 +10254,7 @@ export function coerceToFormalParametersElements(
 					undefined,
 					undefined,
 					undefined,
-					P.place58
+					P.place59
 				),
 			['required_parameter', 'optional_parameter']
 		) as unknown as NonEmptyArray<Admit<T.RequiredParameter | T.OptionalParameter>>)
@@ -10272,7 +10272,7 @@ export function resolveEnumBodyElementName_name(
 		undefined,
 		undefined,
 		undefined,
-		P.place35
+		P.place36
 	);
 }
 
@@ -10296,7 +10296,7 @@ export function coerceToEnumBodyElementName(
 			undefined,
 			undefined,
 			undefined,
-			P.place35
+			P.place36
 		)
 	);
 }
@@ -10493,7 +10493,7 @@ export function coerceToTupleTypeMembers(
 							_S1,
 							'TupleTypeMembers.items',
 							_members0,
-							P.place60
+							P.place61
 						)
 					),
 					(item) => coerceMixedEnumStorage(item, [])
@@ -10545,7 +10545,7 @@ export function resolveImportClauseGroup_content(
 		undefined,
 		undefined,
 		undefined,
-		P.place61
+		P.place62
 	);
 }
 
@@ -10569,7 +10569,7 @@ export function coerceToImportClauseGroup(
 			undefined,
 			undefined,
 			undefined,
-			P.place61
+			P.place62
 		)
 	);
 }
@@ -10585,7 +10585,7 @@ export function resolveCatchClauseGroup_parameter(
 		_S1,
 		'CatchClauseGroup.parameter',
 		undefined,
-		P.place18
+		P.place19
 	);
 }
 
@@ -10971,7 +10971,7 @@ export function resolveForBinding_name(value: T.ForBinding.LooseConfig['name']):
 		_S1,
 		'ForBinding.name',
 		undefined,
-		P.place18
+		P.place19
 	);
 }
 
@@ -10992,7 +10992,7 @@ export function coerceToForBinding(input: T.ForBinding.Loose): ReturnType<typeof
 			_S1,
 			'ForBinding.name',
 			undefined,
-			P.place18
+			P.place19
 		)
 	);
 }
@@ -11036,7 +11036,7 @@ export function coerceToObjectTypeContent(
 					| T.ConstructSignature
 					| T.IndexSignature
 					| T.MethodSignature
-				>(els, _K2, _K66, undefined, undefined, undefined, undefined, P.place63),
+				>(els, _K2, _K66, undefined, undefined, undefined, undefined, P.place65),
 			[
 				'export_statement_default_from',
 				'export_statement_default_declaration',
@@ -12262,7 +12262,7 @@ export function resolveClassBodyMemberDeclaration_member(
 		undefined,
 		undefined,
 		undefined,
-		P.place64
+		P.place66
 	);
 }
 
@@ -12306,7 +12306,7 @@ export function coerceToClassBodyMemberDeclaration(
 			undefined,
 			undefined,
 			undefined,
-			P.place64
+			P.place66
 		),
 		options
 	);
@@ -13022,7 +13022,7 @@ export function resolveExportStatementDefaultFrom_content(
 ): Admit<T.ExportStatementDefaultFrom['_content']> {
 	return _resolveOne<
 		T.ExportStatementDefaultFromAll | T.ExportStatementDefaultFromNamespace | T.ExportStatementDefaultFromNamed
-	>(value, _K2, _K77, undefined, undefined, undefined, undefined, P.place70);
+	>(value, _K2, _K77, undefined, undefined, undefined, undefined, P.place72);
 }
 
 export function coerceToExportStatementDefaultFrom<const I extends T.ExportStatementDefaultFrom.Loose>(
@@ -13079,7 +13079,7 @@ export function resolveExportStatementDefaultDeclaration_content(
 		undefined,
 		undefined,
 		undefined,
-		P.place71
+		P.place73
 	);
 }
 
@@ -13251,7 +13251,7 @@ export function resolveExportStatementDefaultDeclarationDefault_content(
 				| T.VariableDeclaration
 		  >
 		| T.ExportStatementDefaultDeclarationDefaultValue
-	>(value, _K2, _K79, undefined, undefined, undefined, undefined, P.place74);
+	>(value, _K2, _K79, undefined, undefined, undefined, undefined, P.place76);
 }
 
 export function coerceToExportStatementDefaultDeclarationDefault<
@@ -13293,7 +13293,7 @@ export function coerceToExportStatementDefaultDeclarationDefault(
 			undefined,
 			undefined,
 			undefined,
-			P.place74
+			P.place76
 		)
 	);
 }
@@ -13379,7 +13379,7 @@ export function resolveVariableDeclaratorPlain_name(
 		_S1,
 		'VariableDeclaratorPlain.name',
 		undefined,
-		P.place18
+		P.place19
 	);
 }
 
@@ -13800,7 +13800,7 @@ export function resolveSetterParameter_pattern(
 					undefined,
 					undefined,
 					undefined,
-					P.place78
+					P.place80
 				)
 			),
 			[['this', TSKindId.This] as const]
@@ -13894,7 +13894,7 @@ export function resolveMethodDefinitionPlain_name(
 		undefined,
 		undefined,
 		undefined,
-		P.place35
+		P.place36
 	);
 }
 
@@ -13943,7 +13943,7 @@ export function resolveMethodDefinitionPlain_returnType(
 		undefined,
 		undefined,
 		undefined,
-		P.place26
+		P.place27
 	);
 }
 
@@ -14018,7 +14018,7 @@ export function resolveMethodDefinitionGetter_name(
 		undefined,
 		undefined,
 		undefined,
-		P.place35
+		P.place36
 	);
 }
 
@@ -14033,7 +14033,7 @@ export function resolveMethodDefinitionGetter_type(
 		undefined,
 		undefined,
 		undefined,
-		P.place26
+		P.place27
 	);
 }
 
@@ -14102,7 +14102,7 @@ export function resolveMethodDefinitionSetter_name(
 		undefined,
 		undefined,
 		undefined,
-		P.place35
+		P.place36
 	);
 }
 
@@ -14198,7 +14198,7 @@ export function resolveMethodSignaturePlain_name(
 		undefined,
 		undefined,
 		undefined,
-		P.place35
+		P.place36
 	);
 }
 
@@ -14247,7 +14247,7 @@ export function resolveMethodSignaturePlain_returnType(
 		undefined,
 		undefined,
 		undefined,
-		P.place26
+		P.place27
 	);
 }
 
@@ -14315,7 +14315,7 @@ export function resolveMethodSignatureGetter_name(
 		undefined,
 		undefined,
 		undefined,
-		P.place35
+		P.place36
 	);
 }
 
@@ -14330,7 +14330,7 @@ export function resolveMethodSignatureGetter_type(
 		undefined,
 		undefined,
 		undefined,
-		P.place26
+		P.place27
 	);
 }
 
@@ -14392,7 +14392,7 @@ export function resolveMethodSignatureSetter_name(
 		undefined,
 		undefined,
 		undefined,
-		P.place35
+		P.place36
 	);
 }
 
@@ -14580,7 +14580,7 @@ export function resolveAbstractMethodSignaturePlain_name(
 		undefined,
 		undefined,
 		undefined,
-		P.place35
+		P.place36
 	);
 }
 
@@ -14629,7 +14629,7 @@ export function resolveAbstractMethodSignaturePlain_returnType(
 		undefined,
 		undefined,
 		undefined,
-		P.place26
+		P.place27
 	);
 }
 
@@ -14688,7 +14688,7 @@ export function resolveAbstractMethodSignatureGetter_name(
 		undefined,
 		undefined,
 		undefined,
-		P.place35
+		P.place36
 	);
 }
 
@@ -14703,7 +14703,7 @@ export function resolveAbstractMethodSignatureGetter_type(
 		undefined,
 		undefined,
 		undefined,
-		P.place26
+		P.place27
 	);
 }
 
@@ -14758,7 +14758,7 @@ export function resolveAbstractMethodSignatureSetter_name(
 		undefined,
 		undefined,
 		undefined,
-		P.place35
+		P.place36
 	);
 }
 
@@ -14855,7 +14855,7 @@ export function resolvePublicFieldDefinitionPlain_name(
 		undefined,
 		undefined,
 		undefined,
-		P.place35
+		P.place36
 	);
 }
 
@@ -14969,7 +14969,7 @@ export function resolvePublicFieldDefinitionAccessor_name(
 		undefined,
 		undefined,
 		undefined,
-		P.place35
+		P.place36
 	);
 }
 
@@ -15059,7 +15059,7 @@ export function resolvePublicFieldDefinitionAccessorDefinite_name(
 		undefined,
 		undefined,
 		undefined,
-		P.place35
+		P.place36
 	);
 }
 
@@ -15136,7 +15136,7 @@ export function coerceToObjectProperties(
 					_S1,
 					'ObjectProperties.items',
 					undefined,
-					P.place80
+					P.place82
 				),
 			[
 				'identifier',
@@ -15191,7 +15191,7 @@ export function coerceToObjectPatternProperties(
 					_S1,
 					'ObjectPatternProperties.items',
 					undefined,
-					P.place81
+					P.place83
 				),
 			['identifier', 'pair_pattern', 'rest_pattern', 'object_assignment_pattern']
 		) as unknown as NonEmptyArray<Admit<T.PairPattern | T.RestPattern | T.ObjectAssignmentPattern | T.Identifier>>)
@@ -15643,7 +15643,7 @@ export function coerceToOrTypeExpression(
 							_S1,
 							'OrTypeExpression.types',
 							_members0,
-							P.place76
+							P.place78
 						)
 					),
 					(item) => coerceMixedEnumStorage(item, [])
@@ -15713,7 +15713,7 @@ export function coerceToAndTypeExpression(
 							_S1,
 							'AndTypeExpression.types',
 							_members0,
-							P.place48
+							P.place49
 						)
 					),
 					(item) => coerceMixedEnumStorage(item, [])

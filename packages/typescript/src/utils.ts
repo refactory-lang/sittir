@@ -1082,7 +1082,7 @@ export const structure: StructureTable = Object.freeze({
 				'exportSpecifiers',
 				'ExportClause.exportSpecifiers',
 				'a built ExportSpecifiers',
-				[1, 102, 104, 192, 271, 370, 422, 423]
+				[1, 7, 102, 104, 192, 271, 370, 422, 423]
 			]
 		],
 		config: ['exportSpecifiers']
@@ -4009,7 +4009,7 @@ export const structure: StructureTable = Object.freeze({
 				'exportClause',
 				'ExportStatementDefaultFromNamed.exportClause',
 				'a built ExportClause',
-				[1, 102, 104, 191, 192, 271, 370, 422, 423]
+				[1, 7, 102, 104, 191, 192, 271, 370, 422, 423]
 			]
 		],
 		config: ['exportClause', 'source']

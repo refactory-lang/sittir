@@ -1607,9 +1607,13 @@ function fieldInputHintMembers(
 		const nodes = bareNodesType(kind, field, nodeMap, kindEntries);
 		return nodes === undefined ? [] : [entry(field.name, nodes.kind === 'predefinedType' ? nodes : nodeUnions.nameOf(nodes), false)];
 	});
+	const placedIds = slots.flatMap((field) => {
+		const { alone } = placedIdsAt({ kind }, field, nodeMap, kindEntries) ?? { alone: [] };
+		return alone.length === 0 ? [] : [entry(field.name, nodeUnions.nameOf(kindIdsType(alone, kindEntries)), false)];
+	});
 	const defaultForm: PropertySignature[] =
 		pinned.length < 2 ? [] : [{ name: '__defaultForm__', readonly: true, optional: true, type: unionType(pinned.map((field) => literalType(field.name))) }];
-	return [...defaultForm, ...block('__inputHints__', inputHints), ...block('__wrapperHints__', wrapperHints), ...block('__looseHints__', looseHints), ...block('__bareNodes__', bareNodes), ...block('__refusedWords__', refusedWords), ...block('__foldKeywords__', foldKeywords), ...block('__shadowedTexts__', shadowedTexts)];
+	return [...defaultForm, ...block('__inputHints__', inputHints), ...block('__wrapperHints__', wrapperHints), ...block('__looseHints__', looseHints), ...block('__bareNodes__', bareNodes), ...block('__placedIds__', placedIds), ...block('__refusedWords__', refusedWords), ...block('__foldKeywords__', foldKeywords), ...block('__shadowedTexts__', shadowedTexts)];
 }
 
 function namespaceSugarOf(

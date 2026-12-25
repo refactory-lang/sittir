@@ -2430,6 +2430,7 @@ export function place55<T>(value: T): T {
 		case TSKindId.BoolKeyword:
 		case TSKindId.StrKeyword:
 		case TSKindId.CharKeyword:
+		case TSKindId.Underscore:
 		case TSKindId.VariadicParameter:
 		case TSKindId.Parameter:
 		case TSKindId.ArrayType:
@@ -3157,6 +3158,7 @@ export function place75<T>(value: T): T {
 		case TSKindId.BoolKeyword:
 		case TSKindId.StrKeyword:
 		case TSKindId.CharKeyword:
+		case TSKindId.Underscore:
 		case TSKindId.VariadicParameter:
 		case TSKindId.Parameter:
 		case TSKindId.ArrayType:
@@ -3207,6 +3209,7 @@ export function place76<T>(value: T): T {
 		case TSKindId.BoolKeyword:
 		case TSKindId.StrKeyword:
 		case TSKindId.CharKeyword:
+		case TSKindId.Underscore:
 		case TSKindId.VariadicParameter:
 		case TSKindId.Parameter:
 		case TSKindId.ArrayType:

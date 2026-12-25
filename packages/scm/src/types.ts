@@ -642,6 +642,9 @@ export interface List {
 		readonly definitions: _N0;
 		readonly elements: _N3;
 	};
+	readonly __placedIds__?: {
+		readonly elements: _N4;
+	};
 	readonly __slotHints__?: {
 		readonly definitions: SlotHint<NonEmptyArray<T.Definition>, false, true>;
 		readonly elements: SlotHint<T.ListElement[], true, true>;
@@ -666,6 +669,9 @@ export interface Grouping {
 		readonly grouping_group: _N5;
 		readonly elements: _N3;
 	};
+	readonly __placedIds__?: {
+		readonly elements: _N4;
+	};
 	readonly __slotHints__?: {
 		readonly groupingGroups: SlotHint<NonEmptyArray<T.GroupingGroup>, false, true, T.GroupingGroup.Config>;
 		readonly elements: SlotHint<T.ListElement[], true, true>;
@@ -689,6 +695,9 @@ export interface MissingNode {
 	readonly __bareNodes__?: {
 		readonly name: _N6;
 		readonly elements: _N3;
+	};
+	readonly __placedIds__?: {
+		readonly elements: _N4;
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Identifier | T.String, true>;
@@ -722,6 +731,9 @@ export interface AnonymousNode {
 	readonly __bareNodes__?: {
 		readonly name: _N7;
 		readonly elements: _N3;
+	};
+	readonly __placedIds__?: {
+		readonly elements: _N4;
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<NonNullable<T.AnonymousNode.Config>['name']>;
@@ -925,6 +937,9 @@ export interface NamedNodePlain {
 		readonly named_node_group: never;
 		readonly elements: _N3;
 	};
+	readonly __placedIds__?: {
+		readonly elements: _N4;
+	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<NonNullable<T.NamedNodePlain.Config>['name']>;
 		readonly namedNodeGroup: SlotHint<T.NamedNodeGroup, true>;
@@ -954,6 +969,9 @@ export interface NamedNodeSupertyped {
 		readonly name: _N6;
 		readonly named_node_group: never;
 		readonly elements: _N3;
+	};
+	readonly __placedIds__?: {
+		readonly elements: _N4;
 	};
 	readonly __slotHints__?: {
 		readonly supertype: SlotHint<T.Identifier>;

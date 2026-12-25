@@ -136,12 +136,13 @@ type PlacedItemAt<Self, K> = NodeIn<Extract<PlacedOf<Self, K>['input'], readonly
 type PlacedList<Self, K> = PlacedOf<Self, K>['input'] extends infer Input ? (Input extends ListItems<infer List> ? SettingItems<Self, K, { readonly [I in keyof List]: NodeIn<List[I]> | PlacedOf<Self, K>['items'] }> : never) : never;
 type SettingItems<Self, K, List extends readonly unknown[]> = [] extends List ? (ListSlotsOf<Self> extends { readonly [P in K & PropertyKey]: { readonly cleared: true } } ? readonly [List[number], ...List] : List) : List;
 type SpreadRows<Rows> = Exclude<Rows, readonly [] | readonly [ListItems<readonly unknown[]>]>;
-type PlacedRows<Self, K, Rows> = PlacedList<Self, K> extends infer List extends readonly unknown[] ? readonly [List] | ([SpreadRows<Rows>] extends [never] ? never : List) : never;
+type PlacedRows<Self, K, Rows> = PlacedList<Self, K> extends infer List extends readonly unknown[] ? readonly [ListItems<List>] | ([SpreadRows<Rows>] extends [never] ? never : List) : never;
 type SlotInput<Self, K extends keyof SlotHintsOf<Self>> =
 	SlotHintsOf<Self>[K] extends SlotHint<infer I, boolean, boolean, unknown> ? I : never;
 type SlotOptional<Self, K extends keyof SlotHintsOf<Self>> =
 	SlotHintsOf<Self>[K] extends SlotHint<unknown, infer O, boolean, unknown> ? O : false;
-type SetterInput<Self, K extends keyof SlotHintsOf<Self>> = Admit<SlotInput<Self, K>> | PlacedAt<Self, K>;
+type SetterInput<Self, K extends keyof SlotHintsOf<Self>> = ArraysAsItems<Admit<SlotInput<Self, K>>> | PlacedAt<Self, K>;
+type ArraysAsItems<V> = V extends { readonly $type: unknown } ? V : V extends readonly unknown[] ? ListItems<V> : V;
 type SlotRest<Self, K extends keyof SlotHintsOf<Self>> =
 	SlotHintsOf<Self>[K] extends SlotHint<unknown, boolean, infer R, unknown> ? R : false;
 type SlotConfig<Self, K extends keyof SlotHintsOf<Self>> =
@@ -942,7 +943,7 @@ type FlatGetterNames<F> =
 
 type SeatInput<N, S extends string> = S extends keyof SlotHintsOf<N> ? Admit<NonNullable<SlotInput<N, S>>> | PlacedAt<N, S> : never;
 
-type KeyInput<G, K extends keyof SlotHintsOf<G>> = SetterInput<G, K> | (K extends keyof ListSlotsOf<G> ? PlacedList<G, K> : never);
+type KeyInput<G, K extends keyof SlotHintsOf<G>> = SetterInput<G, K> | (K extends keyof ListSlotsOf<G> ? ListItems<PlacedList<G, K>> : never);
 
 type KeySetter<G, K, Result> = K extends keyof SlotHintsOf<G>
 	? SlotRest<G, K> extends true

@@ -560,6 +560,9 @@ export interface Alternation {
 	readonly __slotNames__?: {
 		readonly _terms: 'terms';
 	};
+	readonly __placedIds__?: {
+		readonly terms: _N0;
+	};
 	readonly __slotHints__?: {
 		readonly terms: SlotHint<TwoOrMoreArray<T.Term | null>, false, true>;
 		readonly $placed: {
@@ -577,6 +580,9 @@ export interface Term {
 	};
 	readonly __bareNodes__?: {
 		readonly term_group: _N1;
+	};
+	readonly __placedIds__?: {
+		readonly term_group: _N0;
 	};
 	readonly __slotHints__?: {
 		readonly termGroups: SlotHint<NonEmptyArray<T.TermGroup>, false, true, T.TermGroup.Config>;

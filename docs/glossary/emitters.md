@@ -6663,7 +6663,7 @@ A slot that holds the taker in several forms whose slots place nodes differently
 
 ### `packages/codegen/src/emitters/place.ts::placedIdsAt`
 
-The kind ids a slot's setter takes besides the slot's own input, given alone (`alone`) and in an array (`items`). They are written into the types (`PlacedHint`), because TypeScript folds a kind id into `number` where the slot takes numbers too and the setter can't find it again. `undefined` where the slot places nothing.
+The kind ids a slot's setter takes besides the slot's own input, given alone (`alone`) and in an array (`items`). They are written into the types, for the setter in `PlacedHint` and for the builder in `__placedIds__`, because TypeScript folds a kind id into `number` where the slot takes numbers too and neither can find it again. `undefined` where the slot places nothing.
 
 ### `packages/codegen/src/emitters/place.ts::PlacedIds`
 
@@ -13148,6 +13148,7 @@ Returns an interface's input-hint members, each present only when some slot has 
 - `__wrapperHints__`: the wrapper a hoisted slot also admits.
 - `__looseHints__`: the loose widening. An option is always here, as an optional entry: the node always holds a value for it, and a loose config may leave it out wherever it stands. The one field a default form pins is here for the same reason.
 - `__bareNodes__`: for each slot that holds several kinds, the ids of the nodes it takes besides its own kinds (`bareNodeKindsAt`), or `never`. A slot of one kind has no entry. The type `BareNodesAt` reads it.
+- `__placedIds__`: for each slot, the kind ids it takes besides those it stores (`placedIdsAt`, given alone). The type `PlacedIdsAt` reads it.
 - `__refusedWords__`: the node's words table, each word slot's key mapped to the interned union of the words it refuses.
 - `__foldKeywords__`: on a fold, the keywords only some kinds under it refuse (`foldKeywordEntries`), each text with its kind id.
 - `__shadowedTexts__`: the member texts each slot shadows (`shadowedSlotTexts`).

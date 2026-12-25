@@ -203,6 +203,7 @@ export function place6<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.ClassBody:
 			return value;
+		case TSKindId.Semi:
 		case TSKindId.Block:
 		case TSKindId.EnumDeclaration:
 		case TSKindId.ClassDeclaration:
@@ -432,6 +433,9 @@ export function place11<T>(value: T): T {
 
 export function place12<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.SwitchLabel:
+			return value;
+		case TSKindId.DefaultKeyword:
 		case TSKindId.SwitchLabelArm:
 			return F.buildSwitchLabel(value as never) as T;
 		default:
@@ -695,6 +699,20 @@ export function place18<T>(value: T): T {
 		case TSKindId.Modifiers:
 			return value;
 		case TSKindId.Identifier:
+		case TSKindId.DefaultKeyword:
+		case TSKindId.SynchronizedKeyword:
+		case TSKindId.StaticKeyword:
+		case TSKindId.SealedKeyword:
+		case TSKindId.FinalKeyword:
+		case TSKindId.PublicKeyword:
+		case TSKindId.ProtectedKeyword:
+		case TSKindId.PrivateKeyword:
+		case TSKindId.AbstractKeyword:
+		case TSKindId.StrictfpKeyword:
+		case TSKindId.NativeKeyword:
+		case TSKindId.TransientKeyword:
+		case TSKindId.VolatileKeyword:
+		case TSKindId.NonDashsealed:
 		case TSKindId.MarkerAnnotation:
 		case TSKindId.Annotation:
 		case TSKindId.ScopedIdentifier:
@@ -1056,6 +1074,7 @@ export function place31<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.EnumBodyDeclarations:
 			return value;
+		case TSKindId.Semi:
 		case TSKindId.Block:
 		case TSKindId.EnumDeclaration:
 		case TSKindId.ClassDeclaration:
@@ -1245,6 +1264,7 @@ export function place41<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.AnnotationTypeBody:
 			return value;
+		case TSKindId.Semi:
 		case TSKindId.EnumDeclaration:
 		case TSKindId.ClassDeclaration:
 		case TSKindId.AnnotationTypeDeclaration:
@@ -1285,6 +1305,7 @@ export function place43<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.InterfaceBody:
 			return value;
+		case TSKindId.Semi:
 		case TSKindId.EnumDeclaration:
 		case TSKindId.ClassDeclaration:
 		case TSKindId.RecordDeclaration:

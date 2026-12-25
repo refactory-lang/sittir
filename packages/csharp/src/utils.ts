@@ -4959,7 +4959,9 @@ export const structure: StructureTable = Object.freeze({
 			['_accessors', 'PropertyDeclarationArm.accessors', 'a built AccessorList', [303]],
 			['_value', 'PropertyDeclarationArm.value', 'a built Expression', [399]]
 		],
-		hoisted: [['accessors', 'PropertyDeclarationArm.accessors', 'a built AccessorList', [1, 303, 304]]],
+		hoisted: [
+			['accessors', 'PropertyDeclarationArm.accessors', 'a built AccessorList', [1, 59, 60, 61, 62, 63, 303, 304]]
+		],
 		config: ['accessors', 'value']
 	},
 	532: {
@@ -5075,7 +5077,7 @@ export const structure: StructureTable = Object.freeze({
 			['_value', 'SwitchStatementParenthesized.value', 'a built Expression', [399]],
 			['_body', 'SwitchStatementParenthesized.body', 'a built SwitchBody', [362]]
 		],
-		hoisted: [['body', 'SwitchStatementParenthesized.body', 'a built SwitchBody', [362, 363, 381, 561]]],
+		hoisted: [['body', 'SwitchStatementParenthesized.body', 'a built SwitchBody', [103, 362, 363, 381, 561]]],
 		config: ['value', 'body']
 	},
 	546: {
@@ -5103,7 +5105,7 @@ export const structure: StructureTable = Object.freeze({
 					457, 458, 459, 463, 464, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482, 484, 492
 				]
 			],
-			['body', 'SwitchStatementTuple.body', 'a built SwitchBody', [362, 363, 381, 561]]
+			['body', 'SwitchStatementTuple.body', 'a built SwitchBody', [103, 362, 363, 381, 561]]
 		],
 		config: ['value', 'body']
 	},

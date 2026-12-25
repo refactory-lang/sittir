@@ -7020,7 +7020,7 @@ export function coerceToBracketedParameterList(
 			undefined,
 			undefined,
 			undefined,
-			P.place16
+			P.place18
 		) as unknown as Parameters<typeof F.buildBracketedParameterList>)
 	);
 }
@@ -7126,7 +7126,7 @@ export function resolvePropertyDeclaration_content(
 		undefined,
 		undefined,
 		undefined,
-		P.place17
+		P.place19
 	);
 }
 
@@ -7212,7 +7212,7 @@ export function coerceToParameterList(...input: T.ParameterList.LooseArgs): Retu
 			undefined,
 			undefined,
 			undefined,
-			P.place16
+			P.place18
 		) as unknown as Parameters<typeof F.buildParameterList>)
 	);
 }
@@ -7622,7 +7622,7 @@ export function resolveVariableDeclarator_content(
 		_S0,
 		'VariableDeclarator.content',
 		undefined,
-		P.place21
+		P.place23
 	);
 }
 
@@ -9315,7 +9315,7 @@ export function resolveCatchClause_elements(
 		undefined,
 		undefined,
 		undefined,
-		P.place32
+		P.place35
 	);
 }
 
@@ -11029,7 +11029,7 @@ export function resolveAssignmentExpression_left(
 				_S0,
 				'AssignmentExpression.left',
 				_members0,
-				P.place39
+				P.place42
 			)
 		),
 		[]
@@ -11492,7 +11492,7 @@ export function resolveQueryExpression_queryClauses(
 		undefined,
 		undefined,
 		undefined,
-		P.place40
+		P.place43
 	);
 }
 
@@ -11507,7 +11507,7 @@ export function resolveQueryExpression_selectOrGroupClause(
 		undefined,
 		undefined,
 		undefined,
-		P.place41
+		P.place44
 	);
 }
 
@@ -11948,7 +11948,7 @@ export function resolveConditionalAccessExpression_content(
 		undefined,
 		undefined,
 		undefined,
-		P.place44
+		P.place47
 	);
 }
 
@@ -13127,7 +13127,7 @@ export function resolveLambdaExpression_parameters(
 		_S0,
 		'LambdaExpression.parameters',
 		undefined,
-		P.place49
+		P.place52
 	);
 }
 
@@ -13499,7 +13499,7 @@ export function resolveCollectionElement_content(
 		undefined,
 		undefined,
 		undefined,
-		P.place52
+		P.place55
 	);
 }
 
@@ -13528,7 +13528,7 @@ export function coerceToCollectionElement(
 			undefined,
 			undefined,
 			undefined,
-			P.place52
+			P.place55
 		)
 	);
 }
@@ -14613,7 +14613,7 @@ export function resolvePreprocIfInTopLevel_elements(
 				| T.TypeDeclaration
 				| T.FileScopedNamespaceDeclaration
 				| T.Statement
-			>(_v, _K2, _K64, 'expression_statement', undefined, undefined, undefined, P.place55)
+			>(_v, _K2, _K64, 'expression_statement', undefined, undefined, undefined, P.place58)
 		),
 		(item) => coerceMixedEnumStorage(item, [])
 	);
@@ -14672,7 +14672,7 @@ export function coerceToPreprocElseInTopLevel(
 					| T.TypeDeclaration
 					| T.FileScopedNamespaceDeclaration
 					| T.Statement
-				>(_v, _K2, _K64, 'expression_statement', undefined, undefined, undefined, P.place55)
+				>(_v, _K2, _K64, 'expression_statement', undefined, undefined, undefined, P.place58)
 			),
 			(item) => coerceMixedEnumStorage(item, [])
 		) as unknown as Parameters<typeof F.buildPreprocElseInTopLevel>)
@@ -14721,7 +14721,7 @@ export function resolvePreprocElifInTopLevel_elements(
 				| T.TypeDeclaration
 				| T.FileScopedNamespaceDeclaration
 				| T.Statement
-			>(_v, _K2, _K64, 'expression_statement', undefined, undefined, undefined, P.place55)
+			>(_v, _K2, _K64, 'expression_statement', undefined, undefined, undefined, P.place58)
 		),
 		(item) => coerceMixedEnumStorage(item, [])
 	);
@@ -14803,7 +14803,7 @@ export function resolvePreprocIfInExpression_alternative(
 		undefined,
 		undefined,
 		undefined,
-		P.place56
+		P.place59
 	);
 }
 
@@ -14927,7 +14927,7 @@ export function resolvePreprocElifInExpression_alternative(
 		undefined,
 		undefined,
 		undefined,
-		P.place56
+		P.place59
 	);
 }
 
@@ -14996,7 +14996,7 @@ export function resolvePreprocIfInEnumMemberDeclaration_alternative(
 		undefined,
 		undefined,
 		undefined,
-		P.place58
+		P.place61
 	);
 }
 
@@ -15101,7 +15101,7 @@ export function resolvePreprocElifInEnumMemberDeclaration_alternative(
 		undefined,
 		undefined,
 		undefined,
-		P.place58
+		P.place61
 	);
 }
 
@@ -15170,7 +15170,7 @@ export function resolvePreprocIfInAttributeList_alternative(
 		undefined,
 		undefined,
 		undefined,
-		P.place59
+		P.place62
 	);
 }
 
@@ -15273,7 +15273,7 @@ export function resolvePreprocElifInAttributeList_alternative(
 		undefined,
 		undefined,
 		undefined,
-		P.place59
+		P.place62
 	);
 }
 
@@ -15590,7 +15590,7 @@ export function resolvePreprocLine_content(
 						undefined,
 						undefined,
 						undefined,
-						P.place60
+						P.place63
 					)
 				),
 				[['default', TSKindId.DefaultKeyword] as const, ['hidden', TSKindId.HiddenKeyword] as const]
@@ -16347,7 +16347,7 @@ export function coerceToEnumMemberDeclarationListElements(
 					undefined,
 					undefined,
 					undefined,
-					P.place62
+					P.place65
 				),
 			['enum_member_declaration', 'preproc_if_in_enum_member_declaration']
 		) as unknown as NonEmptyArray<Admit<T.EnumMemberDeclaration | T.PreprocIfInEnumMemberDeclaration>>)
@@ -16607,7 +16607,7 @@ export function coerceToListPatternElements(
 							undefined,
 							undefined,
 							undefined,
-							P.place63
+							P.place66
 						)
 					),
 					(item) => coerceMixedEnumStorage(item, [['..', TSKindId.DotDot] as const])
@@ -17350,7 +17350,7 @@ export function resolveForeachStatementInitializerArm_left(
 		_S0,
 		'ForeachStatementInitializerArm.left',
 		undefined,
-		P.place21
+		P.place23
 	);
 }
 
@@ -17424,7 +17424,7 @@ export function resolveQueryBodyGroup_queryClauses(
 		undefined,
 		undefined,
 		undefined,
-		P.place40
+		P.place43
 	);
 }
 
@@ -17439,7 +17439,7 @@ export function resolveQueryBodyGroup_selectOrGroupClause(
 		undefined,
 		undefined,
 		undefined,
-		P.place41
+		P.place44
 	);
 }
 

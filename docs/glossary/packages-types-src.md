@@ -330,11 +330,15 @@ A setter of one array of items. The array is inferred as a tuple, so an item typ
 
 ### `packages/types/src/node-surface.ts::PlacedRows`
 
-`PlacedList` as a setter's arguments: the array, or its items one by one where the setter's own rows (`Rows`) take items so.
+`PlacedList` as a setter's arguments: the array, or its items one by one where the setter's own rows (`Rows`) take items so. The array is a `ListItems`: a list node reads as an array of its items, so a bare array type would take a list node of another kind, which the builder refuses.
 
 ### `packages/types/src/node-surface.ts::SetterInput`
 
-What a setter of one value takes: the slot's own input and the nodes and kind ids placed there (`PlacedAt`).
+What a setter of one value takes: the slot's own input and the nodes and kind ids placed there (`PlacedAt`). An array in the input takes no list node (`ArraysAsItems`).
+
+### `packages/types/src/node-surface.ts::ArraysAsItems`
+
+A type with each array in it as a `ListItems`, so that no list node passes for one.
 
 ### `packages/types/src/node-surface.ts::KeyInput`
 
@@ -3573,6 +3577,10 @@ The bare forms of a slot that holds several kinds, without the configs that have
 ### `packages/types/src/index.ts::BareNodesAt`
 
 The generated types carry the ids per slot (`__bareNodes__`), because the type system can't count which of a slot's kinds take a node. The loose value of a slot keeps only the nodes and tagged configs with these ids among what its kinds take bare, and among the items of its arrays.
+
+### `packages/types/src/index.ts::PlacedIdsAt`
+
+The generated types carry the ids per slot (`__placedIds__`), from the same derivation as the setter's (`placedIdsAt`), so a builder and a setter take the same words by their ids. The loose value of a slot has them beside what its kinds take, alone and as an item of its arrays.
 
 ### `packages/types/src/index.ts::BareArray`
 

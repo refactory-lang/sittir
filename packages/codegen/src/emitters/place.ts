@@ -1,6 +1,6 @@
 import type { NodeMap } from '../compiler/types.ts';
 import { AssembledSupertype, isMultiple, isNamelessCopy, storageNodeOf, type AssembledNonterminal } from '../compiler/model/node-map.ts';
-import { armsOf, itemSlotAt, nodePlacementsAt, placedSlotOf, type SlotArms } from '../compiler/model/from.ts';
+import { armsOf, itemSlotAt, nodePlacementsAt, placedSlotOf, wordsHeldAt, type SlotArms } from '../compiler/model/from.ts';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import { onlyNodeKind, wrapperChainFor } from '../compiler/model/wrapper-chain.ts';
 import { classifyFactoryShape } from '../compiler/model/shared.ts';
@@ -22,7 +22,10 @@ interface Placer {
 
 const placersByNodeMap = new WeakMap<NodeMap, ReadonlyMap<string, Placer>>();
 
-const keyOf = ({ leafKinds, branchKinds, defaultArm, list, forms }: SlotArms): string => JSON.stringify([leafKinds, branchKinds, defaultArm, list, [...forms]]);
+function keyOf(slot: AssembledNonterminal, nodeMap: NodeMap): string {
+	const { leafKinds, branchKinds, defaultArm, list, forms } = armsOf(slot, nodeMap);
+	return JSON.stringify([leafKinds, branchKinds, defaultArm, list, [...forms], leafKinds.length === 0 && branchKinds.length === 1 ? wordsHeldAt(slot) : []]);
+}
 
 function supertypeNameOf(slot: AssembledNonterminal, nodeMap: NodeMap): string | undefined {
 	const kind = onlyNodeKind(slot);
@@ -38,13 +41,12 @@ function placersOf(nodeMap: NodeMap): ReadonlyMap<string, Placer> {
 	let numbered = 0;
 	for (const node of nodeMap.nodes.values()) {
 		for (const slot of storageNodeOf(node).slots) {
-			const arms = armsOf(slot, nodeMap);
-			const key = keyOf(arms);
+			const key = keyOf(slot, nodeMap);
 			if (placers.has(key) || nodePlacementsAt(slot, nodeMap).length === 0) continue;
 			const named = `place${supertypeNameOf(slot, nodeMap) ?? ''}`;
 			const name = named === 'place' || names.has(named) ? `place${numbered++}` : named;
 			names.add(name);
-			placers.set(key, { name, slot, arms });
+			placers.set(key, { name, slot, arms: armsOf(slot, nodeMap) });
 		}
 	}
 	placersByNodeMap.set(nodeMap, placers);
@@ -52,7 +54,7 @@ function placersOf(nodeMap: NodeMap): ReadonlyMap<string, Placer> {
 }
 
 export function placerAt(slot: AssembledNonterminal, nodeMap: NodeMap): string | undefined {
-	return placersOf(nodeMap).get(keyOf(armsOf(slot, nodeMap)))?.name;
+	return placersOf(nodeMap).get(keyOf(slot, nodeMap))?.name;
 }
 
 export function placedAt(owner: { readonly kind: string }, slot: AssembledNonterminal, value: string, nodeMap: NodeMap): string {
@@ -72,7 +74,7 @@ export function placedItems(slot: AssembledNonterminal, items: string, nodeMap: 
 
 function kindsTakenAt(slot: AssembledNonterminal, nodeMap: NodeMap): ReadonlySet<string> {
 	const { leafKinds, branchKinds } = armsOf(slot, nodeMap);
-	return new Set([...leafKinds, ...branchKinds, ...nodePlacementsAt(slot, nodeMap).map(({ kind }) => kind)]);
+	return new Set([...leafKinds, ...branchKinds, ...wordsHeldAt(slot), ...nodePlacementsAt(slot, nodeMap).map(({ kind }) => kind)]);
 }
 
 export interface PlacedIds {
@@ -81,7 +83,7 @@ export interface PlacedIds {
 }
 
 function idsStoredBy(kinds: readonly string[], nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly number[] {
-	return storedIdsOf(kinds.filter((kind) => storageNodeOf(nodeMap.nodes.get(kind))?.storage === 'kindId'), nodeMap, kindEntries);
+	return storedIdsOf(kinds.filter((kind) => (storageNodeOf(nodeMap.nodes.get(kind))?.storage ?? 'kindId') === 'kindId'), nodeMap, kindEntries);
 }
 
 export function placedIdsAt(owner: { readonly kind: string }, slot: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): PlacedIds | undefined {
@@ -98,7 +100,7 @@ function placedInText({ slot, arms }: Placer, taker: string, kinds: readonly str
 	const node = nodeMap.nodes.get(taker)!;
 	const forms = arms.forms.get(taker) ?? [taker];
 	const content = placedSlotOf(forms[0]!, nodeMap);
-	if (forms.some((form) => keyOf(armsOf(placedSlotOf(form, nodeMap)!, nodeMap)) !== keyOf(armsOf(content!, nodeMap)))) {
+	if (forms.some((form) => keyOf(placedSlotOf(form, nodeMap)!, nodeMap) !== keyOf(content!, nodeMap))) {
 		throw emitShapeFailure({
 			code: 'slot-forms-of-one-kind',
 			message: `slot '${slot.name}' holds '${taker}' in ${forms.length} forms (${forms.join(', ')}) that take different nodes; a node put into it can go into one`,
@@ -107,7 +109,8 @@ function placedInText({ slot, arms }: Placer, taker: string, kinds: readonly str
 	}
 	if (content === undefined || node.rawFactoryName === undefined) throw new Error(`place: '${taker}' takes a node at slot '${slot.name}' but has no builder or no slot for it`);
 	const { leafKinds, branchKinds } = armsOf(content, nodeMap);
-	const nested = kinds.every((kind) => leafKinds.includes(kind) || branchKinds.includes(kind)) ? undefined : placerAt(content, nodeMap);
+	const held = new Set([...leafKinds, ...branchKinds, ...wordsHeldAt(content)]);
+	const nested = kinds.every((kind) => held.has(kind)) ? undefined : placerAt(content, nodeMap);
 	const value = nested === undefined ? 'value' : `${nested}(value)`;
 	return classifyFactoryShape(node, nodeMap) === 'config' ? `F.${node.rawFactoryName}({ ${quoteKey(content.propertyName)}: ${value} } as never)` : `F.${node.rawFactoryName}(${value} as never)`;
 }

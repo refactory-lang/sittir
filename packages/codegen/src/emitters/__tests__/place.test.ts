@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import { assemblePredicted, rawIdTablesOf, withFixtureLexicalRanks } from '../../__tests__/helpers/linked.ts';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
-import { itemSlotAt, nodePlacementsAt } from '../../compiler/model/from.ts';
+import { itemSlotAt, nodePlacementsAt, placedSlotOf, wordsHeldAt } from '../../compiler/model/from.ts';
 import { aloneInArray } from '../../compiler/model/held-lists.ts';
 import { collectKindEntries } from '../../compiler/model/kind-discriminant.ts';
 import { storageNodeOf } from '../../compiler/model/node-map.ts';
@@ -12,7 +12,8 @@ const UPSTREAM = {
 	supertypes: '$._statement, $._expression',
 	rules: [
 		'source: ($) => repeat($.loop)',
-		"loop: ($) => seq('loop', field('body', $._statement), field('name', $.word))",
+		"loop: ($) => seq('loop', field('body', $._statement), field('name', $.word), optional(field('pace', $.pace)))",
+		"pace: ($) => seq('[', choice('fast', $.word), ']')",
 		'_statement: ($) => choice($.expression_statement, $.block, $.jump)',
 		"jump: ($) => seq('jump', field('target', $.word), field('count', $.digits))",
 		"expression_statement: ($) => seq($._expression, ';')",
@@ -53,6 +54,18 @@ it('puts a node into the one kind of the slot that takes it, by its kind id, and
 			'  }'
 		].join('\n')
 	);
+});
+
+it('puts a word that a slot\'s only kind holds as fixed text into that kind, by its kind id', async () => {
+	const { nodeMap, slotAt, functions } = await demo();
+	const pace = slotAt('loop', 'pace');
+	const words = wordsHeldAt(placedSlotOf('pace', nodeMap)!);
+	expect(words).toHaveLength(1);
+	expect(nodePlacementsAt(pace, nodeMap)).toEqual([
+		{ kind: 'word', taker: 'pace' },
+		{ kind: words[0], taker: 'pace' }
+	]);
+	expect(functions.get(placerAt(pace, nodeMap)!)).toMatch(/case TSKindId\.Fast\w*:/);
 });
 
 it('writes one function for slots that take the same nodes, and none for a slot that takes its own kinds alone', async () => {

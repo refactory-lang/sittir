@@ -1632,7 +1632,11 @@ export function place48<T>(value: T): T {
 
 export function place49<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.StatementListGroup:
+			return value;
 		case TSKindId.SourceFileText:
+		case TSKindId.Semi:
+		case TSKindId.Null:
 			return F.buildStatementListGroup({ sourceFileText: value } as never) as T;
 		default:
 			return value;

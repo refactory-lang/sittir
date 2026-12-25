@@ -8015,6 +8015,16 @@ The node kinds a slot takes besides those it holds, each with the one of the slo
 
 The chosen kind's own slot places the node again, so both steps are asked here: a node for which no kind can be chosen, or that the chosen kind can't place in turn, is left out. TypeScript's assignment target is the second case, since a unary expression could go into an object pattern or a non-null expression, both of which a target may be. Where the slot holds a kind only in a narrower form, the form decides what it takes (`narrowerFormsAt`).
 
+A word that a kind's slot holds as fixed text has no node, only a kind id (C#'s `cdecl` in `unmanaged [Cdecl]`, java's `default` label). At a slot that holds one kind, the words that kind takes (`wordsTakenBy`) are listed too, less the words the slot holds itself. A slot of several kinds takes no such word, as its builder doesn't.
+
+### `packages/codegen/src/compiler/model/from.ts::wordsHeldAt`
+
+The words a slot holds as fixed text, by the name of the kind each parses as.
+
+### `packages/codegen/src/compiler/model/from.ts::wordsTakenBy`
+
+The words a kind's builder takes alone by their kind id: those its content slot holds (`wordsHeldAt`), and where that slot holds only one other kind, the words that kind takes. A kind that folds a fixed word takes none: it is taken only as itself, as `kindsTakenBare` says of its nodes.
+
 ### `packages/codegen/src/compiler/model/from.ts::NodePlacement`
 
 One kind of node a slot takes though it doesn't hold it (`kind`), and the slot's own kind it is put into (`taker`). `nodePlacementsAt` lists them.
