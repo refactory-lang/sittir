@@ -1,12 +1,10 @@
-import { asciiJson, assertAsciiSource } from '../util/generated-source.ts';
+import { asciiJson } from '../util/generated-source.ts';
 import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { format as oxfmtFormat } from 'oxfmt';
-import { OXFMT_EFFECTIVE_CONFIG } from '../oxfmt-config.ts';
 import { grammarPackages, packageRequire, sittirDirOf, type GrammarPackage } from '../grammars.ts';
 import { BASE_ENTRY } from '@sittir/model/grammars';
-import { emitGenerated } from '../emit-generated.ts';
+import { emitGenerated, formattedSource } from '../emit-generated.ts';
 import type { GrammarShapeEmitInput } from '../emitters/inputs/grammar-shape.ts';
 
 const SHAPES_DIR = dirname(fileURLToPath(import.meta.url));
@@ -78,13 +76,6 @@ export function emitEnrichedShapeSource(pkg: GrammarPackage, rules: Readonly<Rec
 	const constName = `${pkg.name}EnrichedShape`;
 	const source = `export const ${constName} = ${asciiJson({ name: pkg.name, rules }, 1)} as const;\n\nexport type ${capitalized(constName)} = typeof ${constName};\n`;
 	return formattedSource(enrichedShapeFile(pkg), source);
-}
-
-async function formattedSource(path: string, source: string): Promise<string> {
-	const formatted = await oxfmtFormat(path, source, OXFMT_EFFECTIVE_CONFIG);
-	if (formatted.errors.length > 0) throw new Error(`oxfmt failed to format ${path}`);
-	assertAsciiSource(path, formatted.code);
-	return formatted.code;
 }
 
 export function shapePackages(names: readonly string[]): readonly GrammarPackage[] {

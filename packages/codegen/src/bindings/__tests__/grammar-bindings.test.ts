@@ -1000,41 +1000,49 @@ describe('a modifier claimed by its token on a field that holds only the token',
 
 	it("keeps the committed modifier renames that make no clash, and leaves rust's defaultness the layer's name beside the parameters' default", () => {
 		const bindingsOf = (grammar: string): string => readFileSync(join(grammarPackageDir(grammar), BINDINGS_MODULE), 'utf-8');
-		expect(bindingsOf('typescript')).toContain('method_definition_plain: { "5/0": field("generator") }');
+		expect(bindingsOf('typescript')).toContain("method_definition_plain: { '5/0': field('generator') }");
 		expect(bindingsOf('rust')).not.toContain('_kw_defaultness');
-		expect(bindingsOf('rust')).toContain('type_parameter: { "2/0/1": field("default") }');
+		expect(bindingsOf('rust')).toContain("type_parameter: { '2/0/1': field('default') }");
 	});
 });
 
+const squash = (text: string): string => text.replace(/\s+/g, '');
+
+const squashed = async (bindings: GrammarBindings): Promise<string> => squash(await printBindingsModule('probe', bindings, 'h'));
+
 describe('printBindingsModule', () => {
-	it('prints a layer over grammar.sittir.ts: the hash and the renames as data, then each edit and lead as an entry', () => {
-		const text = printBindingsModule({ patches: EDITS, renames: { let_item: 'variable_declaration' }, merges: [], leads: LEADS, splits: [] }, 'h');
+	it('prints a layer over grammar.sittir.ts: the hash and the renames as data, then each edit and lead as an entry', async () => {
+		const text = await printBindingsModule('probe', { patches: EDITS, renames: { let_item: 'variable_declaration' }, merges: [], leads: LEADS, splits: [] }, 'h');
 		expect(text).toBe(`// Generated from bindings.scm and the vocabulary by \`${REGENERATE_BINDINGS_COMMAND}\`. Do not edit.
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import sittir from './grammar.sittir.ts';
 import { enrich, field, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
+export const hash = 'h';
 
-export const hash = "h";
-
-export const renames = {
-	let_item: "variable_declaration"
-};
+export const renames = { let_item: 'variable_declaration' };
 
 export default grammar(
 	enrich(sittir),
 	wire({
 		generated: true,
 		edits: {
-			let_item: { "1": field("name") },
-			call: { "0/0": field("callee") },
-			parameters_elements: { ".": lead("item", "receiver", match("required_parameter", { "pattern": [match("this")] }, "this_parameter"), match("attributed_parameter", [match("self_parameter")])) }
+			let_item: { '1': field('name') },
+			call: { '0/0': field('callee') },
+			parameters_elements: {
+				'.': lead(
+					'item',
+					'receiver',
+					match('required_parameter', { pattern: [match('this')] }, 'this_parameter'),
+					match('attributed_parameter', [match('self_parameter')])
+				)
+			}
 		}
 	})
 );
 `);
 	});
 
-	it('prints the derived bindings with the hash of the sources they came from, and nothing else', () => {
+	it('prints the derived bindings with the hash of the sources they came from, and nothing else', async () => {
 		const { bindings } = bind({
 			file: FILE,
 			facts: FACTS,
@@ -1043,22 +1051,22 @@ export default grammar(
 			routes: ROUTES,
 			model: NO_MODEL
 		});
-		const text = printBindingsModule(bindings, 'h');
-		expect(text).toContain('export const hash = "h";');
-		expect(text).toContain('\tlet_item: "variable_declaration"');
-		expect(text).toContain('\t\t\tlet_item: { "1": field("name") }');
-		expect(text).not.toContain('facts');
+		const text = await squashed(bindings);
+		expect(text).toContain(squash("export const hash = 'h';"));
+		expect(text).toContain(squash("let_item: 'variable_declaration'"));
+		expect(text).toContain(squash("let_item: { '1': field('name') }"));
+		expect(text).not.toContain(squash("facts"));
 	});
 
-	it('prints each merge as an entry at the first kind, importing merge and no alias', () => {
+	it('prints each merge as an entry at the first kind, importing merge and no alias', async () => {
 		const merges = [{ name: 'qualified_identifier', kinds: ['scoped_identifier', 'scoped_type_identifier'] }];
-		const text = printBindingsModule({ patches: new Map([['scoped_identifier', [[{ path: '0', edit: { field: 'qualifier' } }]]]]), renames: {}, merges, leads: [], splits: [] }, 'h');
-		expect(text).toContain("import { enrich, field, merge, wire } from '../codegen/src/dsl/dsl-authoring.ts';");
-		expect(text).toContain('scoped_identifier: [{ "0": field("qualifier") }, { ".": merge("qualified_identifier", ["scoped_identifier", "scoped_type_identifier"]) }]');
-		expect(text).not.toContain('alias(');
+		const text = await squashed({ patches: new Map([['scoped_identifier', [[{ path: '0', edit: { field: 'qualifier' } }]]]]), renames: {}, merges, leads: [], splits: [] });
+		expect(text).toContain(squash("import { enrich, field, merge, wire } from '../codegen/src/dsl/dsl-authoring.ts';"));
+		expect(text).toContain(squash("scoped_identifier: [{ '0': field('qualifier') }, { '.': merge('qualified_identifier', ['scoped_identifier', 'scoped_type_identifier']) }]"));
+		expect(text).not.toContain(squash("alias("));
 	});
 
-	it('prints each split as an alias at its path under its owner, and imports lead and match only beside a lead', () => {
+	it('prints each split as an alias at its path under its owner, and imports lead and match only beside a lead', async () => {
 		const split: Split = {
 			owner: 'trait_item',
 			path: [
@@ -1067,34 +1075,33 @@ export default grammar(
 			],
 			as: 'method_declaration'
 		};
-		const text = printBindingsModule({ patches: new Map([['let_item', [[{ path: '1', edit: { field: 'name' } }]]]]), renames: {}, merges: [], leads: [], splits: [split] }, 'h');
-		expect(text).toContain("import { alias, enrich, field, wire } from '../codegen/src/dsl/dsl-authoring.ts';");
-		expect(text).toContain('export const renames = {};');
-		expect(text).toContain('trait_item: { "body:/(declaration_list as trait_body)/(function_item)": alias("method_declaration") }');
+		const text = await squashed({ patches: new Map([['let_item', [[{ path: '1', edit: { field: 'name' } }]]]]), renames: {}, merges: [], leads: [], splits: [split] });
+		expect(text).toContain(squash("import { alias, enrich, field, wire } from '../codegen/src/dsl/dsl-authoring.ts';"));
+		expect(text).toContain(squash("export const renames = {};"));
+		expect(text).toContain(squash("trait_item: { 'body:/(declaration_list as trait_body)/(function_item)': alias('method_declaration') }"));
 	});
 
-	it('prints a split at a site that shows a hidden rule as an alias of a copy of the rule', () => {
+	it('prints a split at a site that shows a hidden rule as an alias of a copy of the rule', async () => {
 		const split: Split = { owner: 'arguments', path: [{ field: null, kind: 'attributed_argument', as: null }], as: 'argument', copies: '_attributed_argument' };
-		const text = printBindingsModule({ patches: new Map(), renames: {}, merges: [], leads: [], splits: [split] }, 'h');
-		expect(text).toContain("import { alias, copy, enrich, wire } from '../codegen/src/dsl/dsl-authoring.ts';");
-		expect(text).toContain('arguments: { "(attributed_argument)": ($) => alias(copy("_attributed_argument"), $.argument) }');
+		const text = await squashed({ patches: new Map(), renames: {}, merges: [], leads: [], splits: [split] });
+		expect(text).toContain(squash("import { alias, copy, enrich, wire } from '../codegen/src/dsl/dsl-authoring.ts';"));
+		expect(text).toContain(squash("arguments: { '(attributed_argument)': ($) => alias(copy('_attributed_argument'), $.argument) }"));
 	});
 
-	it('prints a split on a literal as a narrowed copy beside its source, nesting the copy of each hidden rule a blanked field sits in', () => {
+	it('prints a split on a literal as a narrowed copy beside its source, nesting the copy of each hidden rule a blanked field sits in', async () => {
 		const split: Split = {
 			owner: 'member_m',
 			path: [{ field: null, kind: 'meth_plain', as: null }],
 			as: 'constructor_declaration',
 			literal: { field: 'name', leaf: 'prop_id', texts: ['constructor'], absent: [{ field: 'static', through: [] }, { field: 'type_parameters', through: ['_sig'] }], relax: [] }
 		};
-		const text = printBindingsModule({ patches: new Map(), renames: {}, merges: [], leads: [], splits: [split] }, 'h');
-		expect(text).toContain("import { alias, copy, edit, enrich, wire } from '../codegen/src/dsl/dsl-authoring.ts';");
+		const text = await squashed({ patches: new Map(), renames: {}, merges: [], leads: [], splits: [split] });
+		expect(text).toContain(squash("import { alias, copy, edit, enrich, wire } from '../codegen/src/dsl/dsl-authoring.ts';"));
 		expect(text).toContain(
-			'member_m: { "(meth_plain)": ($, member) => choice(member, alias(edit(copy("meth_plain"), { "name:": alias("constructor", $.prop_id), "static:": blank(), "(_sig)": edit(copy("_sig"), { "type_parameters:": blank() }) }), $.constructor_declaration)) }'
-		);
+			squash("member_m: { '(meth_plain)': ($, member) => choice(member, alias(edit(copy('meth_plain'), { 'name:': alias('constructor', $.prop_id), 'static:': blank(), '(_sig)': edit(copy('_sig'), { 'type_parameters:': blank() }) }), $.constructor_declaration)) }"));
 	});
 
-	it('prints a split on a literal at a site a placed claim aliases as one edit that aliases the member beside the copy', () => {
+	it('prints a split on a literal at a site a placed claim aliases as one edit that aliases the member beside the copy', async () => {
 		const path = [
 			{ field: 'body', kind: 'block_m', as: 'block_class_m' },
 			{ field: null, kind: 'meth_plain', as: null }
@@ -1104,22 +1111,21 @@ export default grammar(
 			{ owner: 'class_m', path, as: 'constructor_declaration', literal },
 			{ owner: 'class_m', path, as: 'method_declaration' }
 		];
-		const text = printBindingsModule({ patches: new Map(), renames: {}, merges: [], leads: [], splits }, 'h');
+		const text = await squashed({ patches: new Map(), renames: {}, merges: [], leads: [], splits });
 		expect(text).toContain(
-			'class_m: { "body:/(block_m as block_class_m)/(meth_plain)": ($, member) => choice(alias(member, $.method_declaration), alias(edit(copy("meth_plain"), { "name:": alias("__init__", $.prop_id) }), $.constructor_declaration)) }'
-		);
+			squash("class_m: { 'body:/(block_m as block_class_m)/(meth_plain)': ($, member) => choice(alias(member, $.method_declaration), alias(edit(copy('meth_plain'), { 'name:': alias('__init__', $.prop_id) }), $.constructor_declaration)) }"));
 	});
 
-	it('prints the edit inside a copy two routes reach once, and the later route only as far as the copy', () => {
+	it('prints the edit inside a copy two routes reach once, and the later route only as far as the copy', async () => {
 		const splits: Split[] = [
 			{ owner: 'outer', path: [{ field: 'body', kind: 'blk', as: 'outer_blk' }, { field: null, kind: 'stmt', as: 'outer_stmt' }, { field: null, kind: 'pair', as: null }], as: 'w' },
 			{ owner: 'outer', path: [{ field: 'body', kind: 'inl', as: 'outer_inl' }, { field: 'stmt', kind: 'stmt', as: 'outer_stmt' }, { field: null, kind: 'pair', as: null }], as: 'w' }
 		];
-		const text = printBindingsModule({ patches: new Map(), renames: {}, merges: [], leads: [], splits }, 'h');
-		expect(text).toContain('outer: { "body:/(blk as outer_blk)/(stmt as outer_stmt)/(pair)": alias("w"), "body:/(inl as outer_inl)/stmt:/(stmt as outer_stmt)": ($, member) => member }');
+		const text = await squashed({ patches: new Map(), renames: {}, merges: [], leads: [], splits });
+		expect(text).toContain(squash("outer: { 'body:/(blk as outer_blk)/(stmt as outer_stmt)/(pair)': alias('w'), 'body:/(inl as outer_inl)/stmt:/(stmt as outer_stmt)': ($, member) => member }"));
 	});
 
-	it('prefers a split that relaxes its literal elsewhere, and adds the literal to the choice of keywords each site relaxes', () => {
+	it('prefers a split that relaxes its literal elsewhere, and adds the literal to the choice of keywords each site relaxes', async () => {
 		const split: Split = {
 			owner: 'member_m',
 			path: [{ field: null, kind: 'meth_plain', as: null }],
@@ -1135,24 +1141,36 @@ export default grammar(
 				]
 			}
 		};
-		const text = printBindingsModule({ patches: new Map(), renames: {}, merges: [], leads: [], splits: [split] }, 'h');
+		const text = await squashed({ patches: new Map(), renames: {}, merges: [], leads: [], splits: [split] });
 		expect(text).toContain(
-			'member_m: { "(meth_plain)": ($, member) => choice(member, prec.dynamic(1, alias(edit(copy("meth_plain"), { "name:": alias("constructor", $.prop_id) }), $.constructor_declaration))) }'
-		);
-		expect(text).toContain('pair_m: { "0/key:": ($, member) => ({ ...member, members: [...member.members, alias("constructor", $.prop_id)] }) }');
-		expect(text).toContain('expr_m: { ".": ($, member) => ({ ...member, members: [...member.members, alias("constructor", $.identifier)] }) }');
+			squash("member_m: { '(meth_plain)': ($, member) => choice(member, prec.dynamic(1, alias(edit(copy('meth_plain'), { 'name:': alias('constructor', $.prop_id) }), $.constructor_declaration))) }"));
+		expect(text).toContain(squash("pair_m: { '0/key:': ($, member) => ({ ...member, members: [...member.members, alias('constructor', $.prop_id)] }) }"));
+		expect(text).toContain(squash("expr_m: { '.': ($, member) => ({ ...member, members: [...member.members, alias('constructor', $.identifier)] }) }"));
 	});
 
-	it('gives a kind its patch sets first, then one set per lead on it', () => {
-		const text = printBindingsModule({ patches: new Map([['parameters_elements', [[{ path: '0', edit: { field: 'item' } }]]]]), renames: {}, merges: [], leads: LEADS, splits: [] }, 'h');
-		expect(text).toContain('\t\t\tparameters_elements: [{ "0": field("item") }, { ".": lead("item", "receiver", ');
+	it('offers each text of a literal in one alias, and names a lead by its kind alone', async () => {
+		const split: Split = {
+			owner: 'member_m',
+			path: [{ field: null, kind: 'meth_plain', as: null }],
+			as: 'constructor_declaration',
+			literal: { field: 'name', leaf: 'prop_id', texts: ['init', 'new'], absent: [], relax: [] }
+		};
+		const lead: GrammarBindings['leads'][number] = { list: 'params_m', item: 'item', field: 'receiver', admits: [{ kind: 'self_m', as: 'receiver_m' }] };
+		const text = await squashed({ patches: new Map(), renames: {}, merges: [], leads: [lead], splits: [split] });
+		expect(text).toContain(squash("edit(copy('meth_plain'), { 'name:': alias(choice('init', 'new'), $.prop_id) })"));
+		expect(text).toContain(squash("params_m: { '.': lead('item', 'receiver', match('self_m', undefined, 'receiver_m')) }"));
+	});
+
+	it('gives a kind its patch sets first, then one set per lead on it', async () => {
+		const text = await squashed({ patches: new Map([['parameters_elements', [[{ path: '0', edit: { field: 'item' } }]]]]), renames: {}, merges: [], leads: LEADS, splits: [] });
+		expect(text).toContain(squash("parameters_elements: [{ '0': field('item') }, { '.': lead('item', 'receiver',"));
 	});
 });
 
 describe('loadBindingsHash', () => {
 	it('reads the hash a printed layer exports, without evaluating the layer', async () => {
 		const pkg = mkdtempSync(join(dir, 'pkg-'));
-		writeFileSync(join(pkg, BINDINGS_MODULE), printBindingsModule({ patches: EDITS, renames: {}, merges: [], leads: LEADS, splits: [] }, 'h'));
+		writeFileSync(join(pkg, BINDINGS_MODULE), await printBindingsModule('probe', { patches: EDITS, renames: {}, merges: [], leads: LEADS, splits: [] }, 'h'));
 		expect(await loadBindingsHash(pkg)).toBe('h');
 	});
 
@@ -1168,7 +1186,7 @@ describe('the printed layer', () => {
 	it('evaluates over the layer beside it, with its field edits applied', async () => {
 		const pkg = mkdtempSync(join(dir, 'pkg-'));
 		writeSittirGrammarPackage(pkg, baseModule, 'bindtest');
-		const printed = printBindingsModule({ patches: EDITS, renames: {}, merges: [], leads: [], splits: [] }, 'h');
+		const printed = await printBindingsModule('probe', { patches: EDITS, renames: {}, merges: [], leads: [], splits: [] }, 'h');
 		writeFileSync(
 			join(pkg, BINDINGS_MODULE),
 			printed.replace("'../codegen/src/dsl/dsl-authoring.ts'", JSON.stringify(join(__dirname, '../../dsl/dsl-authoring.ts'))).replace(/^\/\/\/ <reference.*\n/m, '')
@@ -1203,7 +1221,7 @@ describe('the printed layer', () => {
 			{ owner: 'cls', path, as: 'method_declaration' },
 			{ owner: 'cls', path, as: 'constructor_declaration', literal }
 		];
-		const printed = printBindingsModule({ patches: new Map(), renames: {}, merges: [], leads: [], splits }, 'h');
+		const printed = await printBindingsModule('probe', { patches: new Map(), renames: {}, merges: [], leads: [], splits }, 'h');
 		writeFileSync(
 			join(pkg, BINDINGS_MODULE),
 			printed.replace("'../codegen/src/dsl/dsl-authoring.ts'", JSON.stringify(join(__dirname, '../../dsl/dsl-authoring.ts'))).replace(/^\/\/\/ <reference.*\n/m, '')
@@ -1239,7 +1257,7 @@ describe('the printed layer', () => {
 		const literal = { field: 'name', leaf: 'identifier', texts: ['init'], absent: [], relax: [{ kind: 'oap', path: '0/left:', display: 'identifier' }] };
 		const splits: Split[] = [{ owner: 'cls', path: [{ field: null, kind: 'meth', as: null }], as: 'constructor_declaration', literal }];
 		const patches: GrammarBindings['patches'] = new Map([['oap', [[{ path: '0', edit: { field: 'name' } }]]]]);
-		const printed = printBindingsModule({ patches, renames: {}, merges: [], leads: [], splits }, 'h');
+		const printed = await printBindingsModule('probe', { patches, renames: {}, merges: [], leads: [], splits }, 'h');
 		writeFileSync(
 			join(pkg, BINDINGS_MODULE),
 			printed.replace("'../codegen/src/dsl/dsl-authoring.ts'", JSON.stringify(join(__dirname, '../../dsl/dsl-authoring.ts'))).replace(/^\/\/\/ <reference.*\n/m, '')
@@ -1250,7 +1268,7 @@ describe('the printed layer', () => {
 		expect(JSON.stringify(held)).toContain('"value":"init"');
 	}, 60_000);
 
-	it('edits a copy two routes reach once, and points both routes at it in the grammar tree-sitter generates', () => {
+	it('edits a copy two routes reach once, and points both routes at it in the grammar tree-sitter generates', async () => {
 		const pkg = mkdtempSync(join(dir, 'pkg-'));
 		const routesBase = join(dir, 'routes.mjs');
 		writeFileSync(
@@ -1276,7 +1294,7 @@ describe('the printed layer', () => {
 			{ owner: 'outer', path: [{ field: 'body', kind: 'blk', as: 'outer_blk' }, { field: null, kind: 'stmt', as: 'outer_stmt' }, { field: null, kind: 'pair', as: null }], as: 'w' },
 			{ owner: 'outer', path: [{ field: 'body', kind: 'inl', as: 'outer_inl' }, { field: null, kind: 'stmt', as: 'outer_stmt' }, { field: null, kind: 'pair', as: null }], as: 'w' }
 		];
-		const printed = printBindingsModule({ patches: new Map(), renames: {}, merges: [], leads: [], splits }, 'h');
+		const printed = await printBindingsModule('probe', { patches: new Map(), renames: {}, merges: [], leads: [], splits }, 'h');
 		writeFileSync(
 			join(pkg, BINDINGS_MODULE),
 			printed.replace("'../codegen/src/dsl/dsl-authoring.ts'", JSON.stringify(join(__dirname, '../../dsl/dsl-authoring.ts'))).replace(/^\/\/\/ <reference.*\n/m, '')
