@@ -5,17 +5,17 @@ import { join } from 'node:path';
 import { inspect, isDeepStrictEqual } from 'node:util';
 import { afterAll, describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { classifierOf, hasKind } from '@sittir/common/portable';
+import { hasKind } from '@sittir/common/portable';
 import { portableOn } from '@sittir/common/testing';
 import { accessedValues, storedValues } from '@sittir/common/portable/utils';
-import { REPO_ROOT } from '@sittir/codegen/grammars';
+import { REPO_ROOT, readPortableReadTable } from '@sittir/codegen/grammars';
 import { loadCorpusEntries } from '@sittir/codegen/corpus';
 import { onlyPathOf } from '@sittir/model/portable-unread';
-import type { PortableRows } from '@sittir/types';
 import { bootstrapDir, isBootstrapped } from '../../codegen/src/bootstrap/bootstrap.ts';
 import { emitThroughPin } from '../../codegen/src/emitters/pinned/__tests__/support.ts';
 import { languageByName } from '../src/languages.ts';
 import { emittedPaths, emittedReader, projectionInputFor } from './helpers/emitted-reader.ts';
+import { tableReader } from './helpers/table-reader.ts';
 
 const GRAMMARS = ['python', 'typescript'] as const;
 const READ_GRAMMARS = (process.env.READ_GRAMMARS ?? 'python,typescript,rust,java,go').split(',');
@@ -23,8 +23,6 @@ const READ_GRAMMARS = (process.env.READ_GRAMMARS ?? 'python,typescript,rust,java
 mkdirSync(join(REPO_ROOT, 'packages/tools/node_modules/.cache'), { recursive: true });
 const dir = mkdtempSync(join(REPO_ROOT, 'packages/tools/node_modules/.cache/portable-projection-'));
 afterAll(() => rmSync(dir, { recursive: true, force: true }));
-
-const rowsOf = async (grammar: string): Promise<PortableRows> => ((await import(join(REPO_ROOT, 'packages', grammar, 'src/portable/index.ts'))) as { rows: PortableRows }).rows;
 
 const sameRead = (a: unknown, b: unknown): boolean => {
 	if (hasKind(a) || hasKind(b)) return a === b;
@@ -168,11 +166,10 @@ const GETTER_CASES = [
 
 describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader', () => {
 	for (const grammar of GRAMMARS)
-		it(`names the path the table's classifier names for every record of the ${grammar} corpus, walked through each slot's stored values`, async () => {
-			const rows = await rowsOf(grammar);
+		it(`names the path the read table's entries give for every record of the ${grammar} corpus, walked through each slot's stored values`, async () => {
 			const input = await projectionInputFor(grammar);
-			const paths = (await import(emittedPaths(dir, `${grammar}-classifier`, input))) as Readonly<Record<string, (node: unknown) => string | undefined>>;
-			const classify = classifierOf(rows);
+			const paths = (await import(emittedPaths(dir, `${grammar}-table`, input))) as Readonly<Record<string, (node: unknown) => string | undefined>>;
+			const readByTable = tableReader(readPortableReadTable(grammar)!, input.querySlots);
 			for (const nodeStorage of ['object', 'arena'] as const) {
 				using engine = await createEngine(await languageByName(grammar), { api: 'strict', nodeStorage });
 				const differ: string[] = [];
@@ -180,10 +177,10 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 				const visit = (node: unknown): void => {
 					if (!hasKind(node) || seen.has(node)) return;
 					seen.add(node);
-					const want = classify(node);
+					const want = readByTable(node);
 					const got = paths[`pathOf${node.$type}`]?.(node) ?? onlyPathOf(input.entries[node.$type] ?? []);
 					if (want !== got) differ.push(`${nodeStorage} kind ${node.$type}: ${want} / ${got}`);
-					for (const [accessor, , keyword, storage, , blank, spellings] of rows.querySlots[node.$type] ?? [])
+					for (const [accessor, , keyword, storage, , blank, spellings] of input.querySlots[node.$type] ?? [])
 						for (const item of keyword !== undefined || blank !== undefined || spellings !== undefined ? accessedValues(node, accessor) : storedValues(node, accessor, storage)) visit(item);
 				};
 				for (const { source } of loadCorpusEntries(grammar)) visit(engine.parse(source));
@@ -247,9 +244,9 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 	}, 300_000);
 
 	it.each(READ_GRAMMARS)('reads every %s node a file read reaches, projected alone, as the file read did, in both storages', async (grammar) => {
-		const rows = await rowsOf(grammar);
+		const input = await projectionInputFor(grammar);
 		const tapped = (text: string) => `${text.replace('const readNode = (', 'const readNodeUntapped = (')}\nconst readNode = (...args: any[]): any => {\n  const result = (readNodeUntapped as any)(...args);\n  const tap = (globalThis as any).projectionTap;\n  if (tap !== undefined && !tap.has(args[0])) tap.set(args[0], { result, given: args[1] !== undefined || (args[2] !== undefined && args[2].length > 0) || args[4] === 2 || args[5] !== undefined || args[6] !== undefined });\n  return result;\n};\n`;
-		const { project } = (await import(emittedReader(dir, `${grammar}-subtree`, await projectionInputFor(grammar), tapped))) as { project: (value: unknown, carried?: (node: { $type: number }, carry: unknown) => void) => unknown };
+		const { project } = (await import(emittedReader(dir, `${grammar}-subtree`, input, tapped))) as { project: (value: unknown, carried?: (node: { $type: number }, carry: unknown) => void) => unknown };
 		const unreached = new Map<string, number>();
 		const differing = new Map<string, number>();
 		const given = new Map<string, number>();
@@ -264,7 +261,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 					if (!hasKind(node) || seen.has(node)) return;
 					seen.add(node);
 					walked.push(node);
-					for (const [accessor, , keyword, storage, , blank, spellings] of rows.querySlots[node.$type] ?? [])
+					for (const [accessor, , keyword, storage, , blank, spellings] of input.querySlots[node.$type] ?? [])
 						for (const item of keyword !== undefined || blank !== undefined || spellings !== undefined ? accessedValues(node, accessor) : storedValues(node, accessor, storage)) visit(item);
 				};
 				visit(root);

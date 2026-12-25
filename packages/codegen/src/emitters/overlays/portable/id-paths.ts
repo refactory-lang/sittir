@@ -1,8 +1,7 @@
-import { decidesKindId, readableEntries } from '@sittir/common/engine';
-import { entriesHolding, type PlanItems } from '@sittir/common/portable/utils';
-import type { PortableTable } from '@sittir/types';
+import type { PortableReadTable } from '@sittir/model/portable-read-table';
+import { decidesKindId, entriesHolding, readableEntries, type PlanItems } from '../../../bindings/read-entries.ts';
 
-export function idPathOf({ entries, fixedText }: PortableTable, kind: number): string | undefined {
+export function idPathOf({ entries, fixedText }: Pick<PortableReadTable, 'entries' | 'fixedText'>, kind: number): string | undefined {
 	const items: PlanItems<never> = {
 		isNode: (_item): _item is never => false,
 		itemsIn: () => [],

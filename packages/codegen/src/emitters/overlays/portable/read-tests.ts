@@ -1,5 +1,6 @@
 import { asciiJson } from '../../../util/generated-source.ts';
-import type { PortableCondition, PortableFact, PortableStep, QueryPlan, QuerySubject, SlotSubject } from '@sittir/types';
+import type { PortableCondition } from '@sittir/model/portable-read-table';
+import type { PortableFact, PortableStep, QueryPlan, QuerySubject, SlotSubject } from '@sittir/types/query-plan';
 import { emitShapeFailure } from '../../../compiler/diagnostics/emit-diagnostics.ts';
 import { WILDCARD, type CaptureSite, type PredicateFact, type SlotModel } from '../../../bindings/facts.ts';
 import { Delimiter } from '@sittir/model/delimiter';

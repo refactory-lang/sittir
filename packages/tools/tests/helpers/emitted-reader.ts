@@ -2,14 +2,14 @@ import type { PortableBuildTable } from '@sittir/model/portable-table';
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect } from 'vitest';
-import { REPO_ROOT, readPortableTable } from '@sittir/codegen/grammars';
+import { REPO_ROOT, readPortableReadTable, readPortableTable } from '@sittir/codegen/grammars';
 import type { PathsEmitInput, ProjectionEmitInput } from '../../../codegen/src/emitters/inputs/portable-project.ts';
 import { emitThroughPin } from '../../../codegen/src/emitters/pinned/__tests__/support.ts';
-import { readerInputsOf } from '../../../codegen/src/emitters/projection-input.ts';
+import { portableModuleInputsOf } from '../../../codegen/src/emitters/projection-input.ts';
 
 export const projectionInputFor = async (grammar: string, change: (table: PortableBuildTable) => PortableBuildTable = (table) => table): Promise<ProjectionEmitInput> => {
 	const at = join(REPO_ROOT, 'packages', grammar);
-	return (await readerInputsOf(grammar, join(at, 'src'), join(at, '.sittir'), change(readPortableTable(grammar)!), { natives: join(at, 'src/wrap.ts'), paths: './paths.js' })).project;
+	return (await portableModuleInputsOf(grammar, join(at, 'src'), join(at, '.sittir'), { read: readPortableReadTable(grammar)!, build: change(readPortableTable(grammar)!) }, { natives: join(at, 'src/wrap.ts'), paths: './paths.js', is: './is.js' })).project;
 };
 
 export function emittedPaths(dir: string, name: string, { hoisted, querySlots, slots, fixedText, entries, imports: { values } }: PathsEmitInput): string {

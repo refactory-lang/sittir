@@ -1272,10 +1272,6 @@ A root that saves itself. `$save(path)` returns the pending write of the root th
 
 The arms of a kind's one required choice of arms, emitted from the arm stamps that also type the builder's `ArmRows` (`armRowsOf`). `checkArms` reads it on each built node in `'runtime'` mode, so the refusal and the types agree on which slots go together.
 
-### `packages/types/src/portable.ts::PortableRows::modifiers`
-
-The flag query for a portable row.
-
 ### `packages/types/src/portable.ts::PortableNamespace`
 
 The value the shared kind tree holds at a vocabulary namespace, a prefix of kind paths that is no kind itself (`vocabularyNamespaces`): `{ $namespace: path }`, frozen and the same object in every language, beside a kind's `PortableKind`. It has no `$path`, since no node reads as a namespace itself; a namespace names the kinds beneath it. `ofType` takes it as it takes a portable kind and selects what the namespace's guard holds for (`ofTypeSteps`), and each grammar's generated `PortableKindsAt` stamps it on the namespace's entry (`emitPortableSurface`).
@@ -2307,6 +2303,30 @@ A native slot read: called on the node, returns the slot as the tree stores it.
 ### `packages/types/src/query.ts::NativeSlots`
 
 A tree's native slot reads, by kind id and accessor name.
+
+### `packages/types/src/query.ts::QueryModifiers::planOf`
+
+The generated `switch` over kind and modifier that a recorder's `is` asks. `null`, a modifier that depends on the node's context, and `undefined`, one the kind does not declare, are refused with different messages.
+
+### `packages/types/src/query.ts::QueryModifiers::isDeclared`
+
+The check a `where` runs before its view's kinds are known.
+
+### `packages/types/src/query.ts::QuerySlotModifiers::testOf`
+
+The generated `switch` a slot's `is` asks. The answer gives the kinds that always carry the modifier and those whose own plan tells, or a refusal that names the kind whose context decides it.
+
+### `packages/types/src/query.ts::QuerySlotModifiers::isDeclared`
+
+The check a `where` runs on a slot before its view's kinds are known.
+
+### `packages/types/src/query.ts::QueryPath`
+
+What `ofType` needs of one portable kind or namespace: the kinds it admits, and the guard's own test where they do not decide it.
+
+### `packages/types/src/query.ts::QueryPaths`
+
+The `queryPaths` hook, a generated `switch` on the path. `undefined` stands for a path the language does not read, and is what a caller's own text gives.
 
 ### `packages/types/src/vocabulary/features/valued-blocks/statement.ts::Statement::Loop`
 

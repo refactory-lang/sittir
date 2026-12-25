@@ -2,7 +2,7 @@
 
 ### `packages/common/src/create-engine.ts::loadLanguage`
 
-Loads a language's hooks once per descriptor object: later engines for the same descriptor reuse the same promise. A failed load is not cached, so a later call retries; it rejects with `failed to load language "<name>"`, carrying the original error as its `cause`. When the hooks carry portable rows, it records them against the descriptor's `load` (`registerPortableRows`) before resolving, so the language's portable guards read bare kind ids from then on.
+Loads a language's hooks once per descriptor object: later engines for the same descriptor reuse the same promise. A failed load is not cached, so a later call retries; it rejects with `failed to load language "<name>"`, carrying the original error as its `cause`.
 
 ### `packages/common/src/create-engine.ts::nativeEngineOptions`
 
@@ -10,7 +10,7 @@ The one mapping from an engine's options to its native engine's: `format` passes
 
 ### `packages/common/src/create-engine.ts::assembleEngine`
 
-Builds one engine from a language's descriptor and loaded hooks: it creates the native engine from the mapped options, an `EngineIdentity` (carrying the language's portable rows when its grammar has bindings, so a guard reaches them through the node's engine) and the handle that shares it with every node the engine stamps, and exposes the language's guards (`guardsOf`: the descriptor's own `is` when it was composed for that descriptor) and kind ids (`language.kinds`), the same objects on every engine of the language, and a scoped `build`. The node guards (`isNode`, `isParsedNode`, `isFactoryNode`, `isErrorNode`, `isEmptyNode`) are each their free counterpart in `@sittir/common/utils` and a same-language check on the node's stamp: a node of another engine of the language passes, a node of another language does not even when the kind id is valid in both, and a value with no stamp never does. They read only the stamp's language, so they still accept the nodes of a disposed engine. `isEmptyNode` also requires a kind with an inner side and no content, and narrows through the language's `empty` map. `parse` reads through the native engine, binds the tree to the handle so lazily expanded children are stamped too, and wraps the root, which carries the parse's ERROR and MISSING regions as `$errors` (the native read reports them and the boundary stamps them on the read root); under `errors: 'throw'` it throws `ParseErrors` with that list in place of wrapping a root that has any; `diagnostics.parseAndRead` is the same read and bind without the wrapper, next to the native build's profile. `render` takes a node, or a callback that receives the scoped builders, and renders it through this engine, with this engine's options under the call's. A node stamped with another language is refused, naming both; that is one check on the node, not a walk. A node may hold parts parsed by any engines of the language, alive or disposed: a parsed part crosses as a coordinate that names its tree, and the language's addon holds every live tree, so the render does not depend on which engine parsed what. `admit` is chosen once at assembly alongside `settle` (`admitterOf`, which reads the verify mode and the structure table); `dispose` swaps the handle's engine for the identity and counts a release on the handle's arena (`Arena::engineDisposed`) before releasing the native engine; it releases no tree, since a tree lives as long as a parsed object names it. `types` is type-only and has no run-time value.
+Builds one engine from a language's descriptor and loaded hooks: it creates the native engine from the mapped options, an `EngineIdentity` and the handle that shares it with every node the engine stamps, and exposes the language's guards (`guardsOf`: the descriptor's own `is` when it was composed for that descriptor) and kind ids (`language.kinds`), the same objects on every engine of the language, and a scoped `build`. The node guards (`isNode`, `isParsedNode`, `isFactoryNode`, `isErrorNode`, `isEmptyNode`) are each their free counterpart in `@sittir/common/utils` and a same-language check on the node's stamp: a node of another engine of the language passes, a node of another language does not even when the kind id is valid in both, and a value with no stamp never does. They read only the stamp's language, so they still accept the nodes of a disposed engine. `isEmptyNode` also requires a kind with an inner side and no content, and narrows through the language's `empty` map. `parse` reads through the native engine, binds the tree to the handle so lazily expanded children are stamped too, and wraps the root, which carries the parse's ERROR and MISSING regions as `$errors` (the native read reports them and the boundary stamps them on the read root); under `errors: 'throw'` it throws `ParseErrors` with that list in place of wrapping a root that has any; `diagnostics.parseAndRead` is the same read and bind without the wrapper, next to the native build's profile. `render` takes a node, or a callback that receives the scoped builders, and renders it through this engine, with this engine's options under the call's. A node stamped with another language is refused, naming both; that is one check on the node, not a walk. A node may hold parts parsed by any engines of the language, alive or disposed: a parsed part crosses as a coordinate that names its tree, and the language's addon holds every live tree, so the render does not depend on which engine parsed what. `admit` is chosen once at assembly alongside `settle` (`admitterOf`, which reads the verify mode and the structure table); `dispose` swaps the handle's engine for the identity and counts a release on the handle's arena (`Arena::engineDisposed`) before releasing the native engine; it releases no tree, since a tree lives as long as a parsed object names it. `types` is type-only and has no run-time value.
 
 The `intercept` option activates parse, render and file middleware. The same parse chain surrounds `parse` and `read`. The first call to `call.source()` makes a string from the file snapshot. Raw `diagnostics.parseAndRead` bypasses the chain. Render checks language ownership before invoking its chain, including when a hook short-circuits. File hooks run before a pending write or creation commits.
 
@@ -56,7 +56,7 @@ A lazy output handle whose text is produced through render middleware. The hook 
 
 ### `packages/common/src/create-engine.ts::assemblePortableEngine`
 
-The portable engine: the language's identity, with its portable rows; the shared portable `kinds` (`portable/index.ts::portable`, the same object as the descriptor's `kinds.portable`); and the language's view of the portable guards (`portableGuardsOf(language)`, the same object as the descriptor's `is.portable`), which reads a node of the language or a bare kind id of it. It has no native engine, so it holds nothing to dispose. A language whose hooks carry no portable surface (its grammar has no bindings) is refused with its name.
+The portable engine: the language's identity; its portable `kinds` and guards, the same objects as the descriptor's `kinds.portable` and `is.portable` (`guardsOf`, so an engine of a copied descriptor gets the copy's); the generated build functions and projection, loaded with it; and the parse, render and release of the strict engine it is built on. A language whose hooks carry no portable modules (its grammar has no bindings) is refused with its name.
 
 ### `packages/common/src/create-engine.ts::mergeRenderOptions`
 
@@ -166,7 +166,7 @@ The `slice` step, with its bounds counted as an array counts them: truncated tow
 
 ### `packages/common/src/query.ts::ofTypeSteps`
 
-The steps an `ofType` call adds. A kind id becomes one `ofKinds` step over every type a node of that kind can have (`membership.membersOf`: the kind, a supertype's members, a polymorph's arms, an enum kind's member ids), resolved once when the step is added, the test the language's `is.*` guards make; nothing restamps a node's type to pass it. A portable kind or a portable namespace becomes an `ofKinds` step over the ids the language's portable rows give its path (`portablePathArgument`, `portablePathOf`), the same ids the portable guards admit; the rows key a namespace like a path, so `ofType(kinds.declaration.member)` selects what `is.declaration.member` holds for. A path whose ids decide it (`exact`) needs nothing more; otherwise a `filter` step follows that reads each node, or bare kind id, through `readsAs`, the guards' own test, so `ofType` and the guards cannot disagree. The filter is opaque, so the steps after it run over hydrated nodes, and the kinds stay known for a later `where`. A path the rows do not hold, or a grammar without portable rows, gives an empty `ofKinds` step, which yields nothing without a native call. Anything else, a kind name passed by mistake among it, is refused at the call rather than read as an empty result.
+The steps an `ofType` call adds. A kind id becomes one `ofKinds` step over every type a node of that kind can have (`membership.membersOf`: the kind, a supertype's members, a polymorph's arms, an enum kind's member ids), resolved once when the step is added, the test the language's `is.*` guards make; nothing restamps a node's type to pass it. A portable kind or a portable namespace (`portablePathArgument`) becomes an `ofKinds` step over the kinds the language's generated query module gives for its path (`queryPaths`), the same kinds its guard admits. A path those kinds decide needs nothing more; otherwise a `filter` step follows that tests each node, or bare kind id, with the guard's own test, so `ofType` and the guards cannot disagree. The filter is opaque, so the steps after it run over hydrated nodes, and the kinds stay known for a later `where`. A path the language does not read, or a grammar without bindings, gives an empty `ofKinds` step, which yields nothing without a native call. Anything else, a kind name passed by mistake among it, is refused at the call rather than read as an empty result.
 
 The step holds its kinds as a set, which each route reads. Pushed into a walk, or run over the tree's own entries, it reads membership alone: those elements are the tree's, so of its language. Run over elements after an opaque step, which may have put anything in their place, it is the language's kind test (`kindTest`, from `kindTestOf`), the test the language's guards are built with, so an element of another language never passes, as for the guards, and a bare kind id does.
 
@@ -181,10 +181,6 @@ The `where` step. Compiles the condition when the step is added, so a malformed 
 ### `packages/common/src/query.ts::run`
 
 Iterates a view. It splits the plan, runs the early steps over entries (a kind, an address and a way to hydrate) from the source, and hydrates only what survives them. It then runs the late steps over nodes. Being a generator, it stops pulling as soon as the consumer stops.
-
-### `packages/common/src/query-holds.ts::slotItems`
-
-The items a node's slot holds, read through its accessor: the accessor's value, called when it is a method, as an array (a single item wrapped, an absent one empty). The query facet's slot views and the portable guards read slots through it.
 
 ### `packages/common/src/query.ts::slotEntries`
 
@@ -256,15 +252,11 @@ Every accessor of the grammar, for the check a `where` runs before its view's ki
 
 ### `packages/common/src/query.ts::flagRef`
 
-A recorder's `is`: for a known kind, the plan its row of `queryFlags` gives the flag; a flag the kind does not declare is refused naming the kind, and a flag whose row is `null`, one that depends on the node's context, is refused naming both. Before the view's kinds are known it checks only that some kind of the grammar declares the flag (`everyFlag`), recording no plan (`ALWAYS`), and each kind's compilation decides when the view runs, as the slot members' shape check does.
-
-### `packages/common/src/query.ts::everyModifier`
-
-Every flag some kind of the grammar declares, for the check a `where` runs before its view's kinds are known.
+A recorder's `is`: for a known kind, the plan `queryModifiers` gives the flag; a flag the kind does not declare is refused naming the kind, and a flag whose plan is `null`, one that depends on the node's context, is refused naming both. Before the view's kinds are known it checks only that some kind of the grammar declares the flag (`queryModifiers.isDeclared`), recording no plan (`ALWAYS`), and each kind's compilation decides when the view runs, as the slot members' shape check does.
 
 ### `packages/common/src/query.ts::slotFlagRef`
 
-A text slot's `is`: the slot's entry in its kind's row of `querySlotFlags` (generated by `slotFlagsOf`). The entry's `types` record an `is` leaf over the slot, which holds when a value the slot holds is of a kind that always carries the flag: a membership test the native walk runs on the id the read stores for each value, kind-id leaves included, with no text compared at run time. Its `kinds` record a `child` step over the slot whose condition holds on a node that is one of those kinds and passes that kind's own plan for the flag (`carriedBy`). The two combine by `or` (`anyOf`). A flag with no entry is refused naming the slot, and one whose entry is a refusal is refused naming the kind whose context decides it.
+A text slot's `is`: the test `querySlotModifiers` gives for the kind, the slot's accessor and the flag. The test's `types` record an `is` leaf over the slot, which holds when a value the slot holds is of a kind that always carries the flag: a membership test the native walk runs on the id the read stores for each value, kind-id leaves included, with no text compared at run time. Its `kinds` record a `child` step over the slot whose condition holds on a node that is one of those kinds and passes that kind's own plan for the flag (`carriedBy`). The two combine by `or` (`anyOf`). A flag with no test is refused naming the slot, and one whose answer is a refusal is refused naming the kind whose context decides it.
 
 ### `packages/common/src/query.ts::anyOf`
 
@@ -272,15 +264,11 @@ The plan that holds when one of `plans` holds: the plan itself when there is one
 
 ### `packages/common/src/query.ts::carriedBy`
 
-The condition, run on a node a slot holds, that the node is of `kind` (an `is` leaf on the node itself) and passes the kind's plan for `flag` from `queryFlags`. The guard comes first because the kind's plan names slots by that kind's numbers: on a node of another kind its leaves read nothing, and a negation among them would hold. Both tables are generated from one set of flag plans, so a kind the slot table lists without a plan in `queryFlags` is refused as a mismatch.
+The condition, run on a node a slot holds, that the node is of `kind` (an `is` leaf on the node itself) and passes the kind's plan for `flag` from `queryModifiers`. The guard comes first because the kind's plan names slots by that kind's numbers: on a node of another kind its leaves read nothing, and a negation among them would hold. Both functions are generated from one set of plans, so a kind a slot's test lists without a plan of its own is refused as a mismatch.
 
 ### `packages/common/src/query.ts::shapeFlagRef`
 
-A slot's `is` in the check a `where` runs before its view's kinds are known: some kind's slot of that accessor must list the flag (`everySlotFlag`), and the check records no plan (`ALWAYS`); each kind's compilation decides when the view runs.
-
-### `packages/common/src/query.ts::everySlotModifier`
-
-Every flag some kind's slot of one accessor lists in `querySlotFlags`, for the check a `where` runs before its view's kinds are known.
+A slot's `is` in the check a `where` runs before its view's kinds are known: some kind's slot of that accessor must declare the flag (`querySlotModifiers.isDeclared`), and the check records no plan (`ALWAYS`); each kind's compilation decides when the view runs.
 
 ### `packages/common/src/query.ts::ALWAYS`
 
@@ -297,58 +285,6 @@ An accessor's member in the check a `where` runs before its view's kinds are kno
 ### `packages/common/src/query.ts::presenceRef`
 
 The member of a slot that holds a keyword's presence. `eq(true)` records a presence leaf over the slot, and `eq(false)` its negation, so the leaf carries no boolean. A text, and `match`, are refused with a message naming `eq(true)` and `eq(false)`, never compiled to a text leaf that would match the keyword's spelling.
-
-### `packages/common/src/query-holds.ts::holds`
-
-The JavaScript evaluation of a plan over what its `PlanSubjects` read: the texts, the node types for an `is` leaf, and the child subjects for a `child` step. A presence leaf (`present`) holds when its subject reads any text: a child sits in the slot. A `child` step keeps the nodes its slot holds, narrows them by its anchor (`anchored`), and holds when its condition holds on one of them, evaluated with that child as the node. It is the oracle the native evaluator is tested against, and the only evaluator of a portable read test's plans, whose subject may be the node itself.
-
-### `packages/common/src/query-holds.ts::PlanSubjects`
-
-What a caller of `holds` reads for a node: the texts a subject holds, the node types (`$type`) it holds, and the subjects of the nodes a slot holds. A caller that reads no types or no children leaves them out, and an `is` leaf or a `child` step is refused there (`NO_TYPES`, `NO_CHILDREN`).
-
-### `packages/common/src/query-holds.ts::NO_TYPES`
-
-The node-type reader of a caller that reads none: an `is` plan is refused there rather than read as holding nowhere.
-
-### `packages/common/src/query-holds.ts::NO_CHILDREN`
-
-The child reader of a caller that reads none: a `child` step is refused there rather than read as holding nowhere.
-
-### `packages/common/src/query-holds.ts::anchored`
-
-A slot's nodes as an anchored step reads them: the first, the last, the one node when it holds exactly one (none otherwise), or all of them. The portable read tests' `via` steps and `holds`'s `child` step both narrow by it, as the native child step does.
-
-### `packages/common/src/query-holds.ts::refuse`
-
-Throws a query refusal as a `TypeError` with the message given. The query facet and the evaluator refuse through it alike.
-
-### `packages/common/src/query-holds.ts::module`
-
-The query plan evaluator and the slot reader it shares with the portable classifier, kept apart from the query facet so that a module a language descriptor loads (the portable guards) reaches no engine runtime.
-
-### `packages/common/src/query-holds.ts::PlanSubjects::count`
-
-The number of subjects a query plan counts.
-
-### `packages/common/src/query-holds.ts::PlanSubjects::delimiters`
-
-The delimiter subjects a query plan reads through.
-
-### `packages/common/src/query-holds.ts::PlanItems`
-
-How a caller of `planSubjects` reads the items a plan reaches: which items are nodes, a node's items in the slot a subject numbers for its kind, an item's text, its node types, and its delimiter flags. The portable classifier reads live nodes through it. Codegen's family coverage check (`covered.ts::familyCoverageOf`) reads the cases a kind's slots allow through it, and its readers throw for a text, a type or a delimiter the grammar does not fix, so such a case is never taken as decided.
-
-### `packages/common/src/query-holds.ts::reachedBy`
-
-The items a condition's `via` steps reach from the given items: each step keeps the nodes among them (`PlanItems.isNode`) and reads each one's items in the slot the step numbers, narrowed by the step's anchor (`anchored`). A condition (`conditionHolds`) and the classifier's fact texts (`textsAt`) walk through it.
-
-### `packages/common/src/query-holds.ts::planSubjects`
-
-The `PlanSubjects` of reached items, read through `PlanItems`: a subject reads the items themselves (`self`) or the items of the slot it numbers on each reached node, and from those their texts, their node types, the subjects of each node a `child` step holds, and how many there are; the delimiter flags are the reached items' own.
-
-### `packages/common/src/query-holds.ts::conditionHolds`
-
-Whether a portable read entry's condition holds for a value: its plan, run by `holds` over the subjects (`planSubjects`) of everything its `via` steps reach from the value (`reachedBy`). An empty reach leaves every subject empty, so a negated plan over it holds.
 
 ### `packages/common/src/engine-scope.ts::inTreeEngine`
 
@@ -789,7 +725,7 @@ A query result the native matcher returned as a coordinate, as a query entry: it
 
 ### `packages/common/src/query.ts::portablePathArgument`
 
-The vocabulary path an `ofType` argument names: a portable kind's `$path`, or a portable namespace's `$namespace`, as the portable trees stamp them; `undefined` for any other value, which `ofTypeSteps` refuses. The path itself is not checked here; one the language's rows do not hold yields nothing (`ofTypeSteps`).
+The vocabulary path an `ofType` argument names: a portable kind's `$path`, or a portable namespace's `$namespace`, as the language's portable kinds carry them; `undefined` for any other value, which `ofTypeSteps` refuses. The path itself is not checked here; one the language does not read yields nothing (`ofTypeSteps`).
 
 ### `packages/common/src/query.ts::NamedLeaf`
 
@@ -822,54 +758,6 @@ A trivia side as its reader gets it, each entry through `hydrateTriviaEntry` on 
 ### `packages/common/src/read.ts::INDEX_RANGE`
 
 The size of the index field a packed handle holds (`2 ** 32`): the native `encode_handle` multiplies the tree id by it and adds the descendant index, inside a double's exact integer range.
-
-### `packages/common/src/portable/facts.ts::portablePathHasFacts`
-
-Whether a read path names every fact in a guard path (`pathHasFacts`), over the generated `vocabularyNamespaces`. Shared by namespace kind admission, exact-guard derivation and the portable guards' matching of a node's reading. Codegen's bindings, which the pinned reader loads without common's build, ask `pathHasFacts` over the vocabulary's own namespaces, the source the generated list is written from.
-
-### `packages/common/src/portable/facts.ts::entriesHolding`
-
-The read entries that hold for a value, every condition of each (`conditionHolds`), less those another holding entry refines (its `refines` stamp, never path nesting), in entry order. The classifier reads a value as the first one's path. Codegen's family coverage check (`covered.ts::familyCoverageOf`) runs it over each case a kind's slots allow, so a family path it finds covered is one the classifier never returns.
-
-### `packages/common/src/portable/classify.ts::classifierOf`
-
-The classifier of a bound grammar's `PortableRows`, built once per rows object (`classifiers`), so every guard reading nodes of a language shares one. It reads a node as the path of its kind's first read entry, in table order, whose conditions all hold. It reads a bare kind id the same way, the id selecting the entries and a text condition on the id itself reading its `fixedText`, but only through entries whose every condition reads the value itself (`decidesKindId`: no `via` step, and only `self` subjects, `readsItself`). An id shows no slot, so an entry that reads one is skipped for it, as a placed entry is; otherwise an empty slot would make a negated slot test hold (python's `comparison_operator` id would read as a comparison chain). Such an id reads by the first entry it can decide, `expression.binary` for that one: less specific, never wrong. Both filters run once, when the classifier is built (`entriesWhere`): per kind, it keeps the unplaced entries a node reads through (`nodeEntries`) and those a kind id can also decide (`kindIdEntries`), so a call scans only those. An entry that depends on where the node sits, a `within` placement or a condition on an enclosing node (`up > 0`), is skipped (`unplaced`): a node alone carries no context, so it reads as its next entry: the placed reading answers false and the next one true. Only python's decorated methods still read this way: a `@staticmethod` or `@classmethod` as a function, a property's getter or setter as a method. A condition runs `holds`, the one evaluator of a `QueryPlan`, once over every node its `via` steps reach from the node, an anchored step reading only the first, the last or the only node of its slot (`anchored`); a negated plan therefore holds only when no reached node matches. Texts come from a slot's items through `query-holds.ts::slotItems`, the slot found by the number its subject gives the node's kind in the slot table; a kind the subject does not number holds no item. A slot the table stamps with a keyword holds a boolean: `true` reads as that keyword and `false` as no item. A value's text is a kind-id item's `fixedText` entry, a leaf's `$text`, and otherwise, for a parsed structured node, the slice of its tree's source its span covers (`span.ts::spanSlicer`, one slicer per tree); a value's type is its `$type`, or a kind-id item's own number.
-
-### `packages/common/src/portable/classify.ts::hasKind`
-
-Whether a value is an object with a numeric `$type`: the shape a classifier reads as a node, and the first test of a shared portable guard, which therefore refuses a bare kind id. A language's guards (`languageGuardOf`) test for a number first and read it through the language's rows.
-
-### `packages/common/src/portable/index.ts::guardOf`
-
-The shared portable guard of a vocabulary path. It refuses a value without a kind (`hasKind`), and so a bare kind id, which names no language. It then reads the node by the rows of the language whose engine stamped it (`engineOf(node)?.portable`) through `readsAs`; no engine, or a grammar without bindings, answers false. A node of any bound language reads by its own rows, so one tree serves every language.
-
-### `packages/common/src/portable/classify.ts::readsAs`
-
-Whether a node or a bare kind id reads as a vocabulary path by one language's rows. Its kind (a node's `$type`, or the id itself) must be among the ids the rows' table gives the path (`portablePathOf`); an exact path then holds by the kind alone, and otherwise the value's reading (`classifierOf`) must carry every fact of the path or of one of the row's `targets` (`portableRowHasFacts`). The one test the shared guards (`guardOf`), a language's guards (`languageGuardOf`) and a query's `ofType` by a portable kind (`query.ts::ofTypeSteps`) run once they hold the rows.
-
-### `packages/common/src/portable/classify.ts::portablePathOf`
-
-The ids and exactness a bound grammar's rows give a vocabulary path, or `undefined` when the grammar reads nothing at or under it. It reads the table's own keys only, so a path a caller supplies (a query's portable kind) cannot reach a prototype member such as `constructor`.
-
-### `packages/common/src/portable/language-guard.ts::registerPortableRows`
-
-Records a bound grammar's rows in `rowsByLoad`, keyed by the descriptor's `load` function; `loadLanguage` calls it once the hooks resolve. The key is `load` rather than the descriptor object because a copied descriptor (`{ ...rust }`) shares the original's `load`, so rows loaded through either serve both. The map is weak, so a descriptor that goes away takes its rows with it.
-
-### `packages/common/src/portable/language-guard.ts::PortableLanguage`
-
-What a language's portable guards need from a descriptor: its `name`, for the error a guard raises before the language has loaded, and its `load` function, the key its rows are recorded under (`registerPortableRows`). It is structural, so `@sittir/common/portable` does not import the `Language` type and a descriptor satisfies it as it is.
-
-### `packages/common/src/portable/index.ts::portableGuardsOf`
-
-A language's view of the portable guards: `portableTrees` over the same `vocabularyPaths`, each guard built by `languageGuardOf`, so it has the shared tree's keys at every level but guard objects of its own. It is memoized per language object (`views`), so the descriptor's `is.portable`, the `is.portable` of every engine of that descriptor and its portable engine's `is` are one object. An engine of a copied descriptor gets the copy's own view (`guardsOf` rebuilds the shared members through the recorded builder), which finds the same rows. The shared tree, `portable.is`, stays node-only.
-
-### `packages/common/src/portable/index.ts::PortableQueryIds`
-
-The `Ids` of every query view a bound grammar's parsed nodes return (`View<T, Ids>`), from the grammar's `PortableReads`. It is keyed by every vocabulary path, namespace and alias path, read from the generated path list (`vocabularyPaths`, `vocabularyNamespaces`, `vocabularyAliasPaths`), because `ofType` looks a portable kind's `$path` and a portable namespace's `$namespace` up in it: a key the grammar reads nothing at maps to `never`, so the view narrows to nothing, and a value that names no key is refused at compile time.
-
-### `packages/common/src/portable/language-guard.ts::languageGuardOf`
-
-The guard of a vocabulary path in one language's view. A bare kind id reads through the rows recorded for the language's `load` (`rowsByLoad`) by `readsAs`. If no engine of the language, or of a copy sharing its `load`, has loaded them yet, it throws, naming the language and asking for an engine first: answering false there would read as a classification. A node must carry a kind and pass the language check (`ofLanguage`, the `inLanguage` check `portableGuardsOf` builds once per view, the same one the language's kind test makes), and its engine must carry portable rows; it then reads by those rows. A node of another language, or one no engine stamped, answers false.
 
 ### `packages/common/src/node-data.ts::indexOf`
 
@@ -971,11 +859,11 @@ The language check of a language's kind test (`kindTestOf`), which its guards an
 
 ### `packages/common/src/language.ts::languageGuards`
 
-A language's guard table: the grammar's `guardsWith` called with the language's kind test (`kindTestOf`), so every guard holds only for a value of `language`, with the extra arguments of a guard such as `kind` passed through. A node of another grammar whose kind id the guard would accept is rejected, a value with no stamp is rejected, and a node of a disposed engine is accepted, since only the stamped language is read. The guards call the test themselves, so a supertype guard's variant guards (`is.suite.block`) check the language as the supertype guard does, with nothing wrapped around them. The generated descriptor builds its table at import, against the descriptor module itself, so `rust.is` needs no engine and is the object every engine of that descriptor exposes. `shared` builds members added beside the guards as they are. It is called with `language`, so a bound grammar's descriptor passes `(language) => ({ portable: portableGuardsOf(language) })`, the language's view of the portable guards, which checks nodes and kind ids itself. It records each table with the builder, the language and the `shared` builder it was built from, which `guardsOf` reads. The module imports only `engine-scope.ts`, which reaches no native addon, so the descriptor stays light.
+A language's guard table: the grammar's `guardsWith` called with the language's kind test (`kindTestOf`), so every guard holds only for a value of `language`, with the extra arguments of a guard such as `kind` passed through. A node of another grammar whose kind id the guard would accept is rejected, a value with no stamp is rejected, and a node of a disposed engine is accepted, since only the stamped language is read. The guards call the test themselves, so a supertype guard's variant guards (`is.suite.block`) check the language as the supertype guard does, with nothing wrapped around them. The generated descriptor builds its table at import, against the descriptor module itself, so `rust.is` needs no engine and is the object every engine of that descriptor exposes. `shared` builds members added beside the guards as they are. It is called with `language`, so a bound grammar's descriptor passes `(language) => ({ portable: portableGuards(language) })`, the generated portable guards, which check nodes, kind ids and texts themselves. It records each table with the builder, the language and the `shared` builder it was built from, which `guardsOf` reads. The module imports only `engine-scope.ts`, which reaches no native addon, so the descriptor stays light.
 
 ### `packages/common/src/language.ts::guardsOf`
 
-The guards an engine of `language` exposes: `language.is` itself when it was built for `language`, as a generated descriptor's is. Otherwise the same builder called with `language`'s kind test: a descriptor copied from another (`{ ...rust }`) carries guards checking the original, while its engine stamps nodes with the copy, so reusing them would reject the engine's own nodes and pass the original's, disagreeing with `isNode`. The shared members are rebuilt for the copy through the builder recorded with the original, so an engine of the copy exposes the copy's own view of the portable guards (`portableGuardsOf`), which reads the copy's nodes and finds the language's rows through the shared `load`. A hand-built table that no `languageGuards` call recorded has no builder to call, so it is exposed as it is. The result is kept per language, so every engine of one descriptor exposes one object.
+The guards an engine of `language` exposes: `language.is` itself when it was built for `language`, as a generated descriptor's is. Otherwise the same builder called with `language`'s kind test: a descriptor copied from another (`{ ...rust }`) carries guards checking the original, while its engine stamps nodes with the copy, so reusing them would reject the engine's own nodes and pass the original's, disagreeing with `isNode`. The shared members are rebuilt for the copy through the builder recorded with the original, so an engine of the copy exposes portable guards of its own, which take the copy's nodes. A hand-built table that no `languageGuards` call recorded has no builder to call, so it is exposed as it is. The result is kept per language, so every engine of one descriptor exposes one object.
 
 ### `packages/common/src/language.ts::KindTest`
 
@@ -988,18 +876,6 @@ The kind test with no language check: whether the value's kind (`kindOf`) is in 
 ### `packages/common/src/language.ts::kindTestOf`
 
 A language's kind test: the language check (`inLanguage`), then membership (`holdsKinds`). It is the one test the language's guards are built with (`languageGuards`) and an engine's `ofType` runs over elements after an opaque step (the `kindTest` query hook), so a node of another language whose kind id matches passes neither, and a bare kind id passes both, since it carries no language. Kept per language object, so the guards and every engine of the language hold the same function.
-
-### `packages/common/src/portable/tree.ts::ChildrenOf`
-
-The child segments of a path among a union of vocabulary paths: the next segment of each path below it, whether the path that segment ends is a kind or a namespace. With `string` for the union, a tree typed over arbitrary paths is an index signature.
-
-### `packages/common/src/portable/tree.ts::KindAt`
-
-The type of one node of the shared kind tree: a kind's `PortableKind` (its `$path` as a literal) at a kind's path, a `PortableNamespace` (its path as `$namespace`) at a namespace, and each child segment (`ChildrenOf`) as the node one level down. `GuardAt` is the same shape over the guards, where every node, a namespace's too, is a `PortableGuard` holding its children. Both derive from the path union that `portableTrees` is given, which for the exported `portable` is `vocabularyPaths`'s element type, so the generated path list is the one source of the shared trees' types and values.
-
-### `packages/common/src/portable/tree.ts::RootsOf`
-
-The top-level segments of a union of vocabulary paths: each path's first segment, whether it names a kind (`declaration`) or a namespace. `PortableKindTree` and `PortableGuardTree` map over it, and `ChildrenOf` does the same one level down.
 
 ### `packages/common/src/record-cell.ts::cellFormatOf`
 
@@ -1757,18 +1633,6 @@ The input a build reads once the flags that spell a slot's text are applied, in 
 
 The refusal of a structure that no form of a path builds, in the one wording every generated build raises: `portable build: no <language> form of <path> builds this structure (<what it states>)`, then `; it needs <slots>`. What it states is its `$value`, its slot keys (`no slots` when it states neither) and its `$modifiers`. A text, which a generated build's text path takes at its root, states it as the value. The needed slots come from the presence tests passed in: for each test whose absent slots the structure leaves out, the required slots it leaves out too, so rust's construction pattern given neither list needs `fields, or arguments`. The build passes each arm's presence test. The generated root raise passes every arm's, each arm with other tests only when they hold. Both leave out the slots that read empty when absent (`readsEmptyWhenAbsent`). A generated arm that builds one of several forms raises it with no presence tests, where no one form holds every slot stated.
 
-### `packages/common/src/portable/language-guard.ts::PortableLanguage::name`
-
-The language's name.
-
-### `packages/common/src/portable/language-guard.ts::PortableLanguage::load`
-
-Loads the language's builder namespaces.
-
-### `packages/common/src/portable/facts.ts::portableRowHasFacts`
-
-Whether a read lands at or under a path's row: at or under the path itself (`portablePathHasFacts`), or at or under one of the row's `targets`, what the aliases the language holds at or beneath the path reach. `readsAs` asks it of a row its kinds do not decide, and `emitPortableSurface` asks it when stamping `exact`, so the guard and the stamp read an alias one way.
-
 ### `packages/common/src/portable/facts.ts::literalValueIs`
 
 Whether a structure's `$value` is the value a literal arm declares (`PortableBuildArm.literal.value`): the same boolean or number, or a bigint equal to an integer literal, since an integer read can give a bigint. Both readers pick a literal arm with it: the generated build's pick test.
@@ -1805,15 +1669,11 @@ The text a portable build may give a leaf builder at a slot that refuses some wo
 
 Whether a structure states `text` as its `$value` and nothing else a build would route. A build takes a keyword's kind in place of a structure only then; a structure that holds more goes to its arm, which refuses what it cannot route.
 
-### `packages/common/src/portable/facts.ts::readableEntries`
-
-The read entries a kind can read as, in entry order: the unplaced ones, less any an unconditional entry refines (it always holds, so they never read), stopping after the first unconditional entry nothing refines. Refinement is each entry's `refines` stamp, never path nesting. The classifier, the projection's guards and the emitters' exact and coverage checks read from it.
-
-### `packages/common/src/portable/project-values.ts::PresentKeyword`
+### `packages/common/src/portable/slot-values.ts::PresentKeyword`
 
 A keyword slot's value as the generated reader sees it: the keyword's text and kind, standing for a slot that reads `true`.
 
-### `packages/common/src/portable/project-values.ts::PresentKeyword::constructor`
+### `packages/common/src/portable/slot-values.ts::PresentKeyword::constructor`
 
 Takes the keyword's text and its kind, `undefined` when the keyword has no kind of its own.
 
@@ -1825,19 +1685,47 @@ A slot's values read through its public accessor, without nulls. The generated r
 
 A slot's values read from its storage key the way a stored-slot read hydrates them, without nulls. The generated reader reads every other slot this way, so it sees a list slot's wrapper records that the public accessor reads past.
 
-### `packages/common/src/portable/project-values.ts::valueText`
+### `packages/common/src/portable/slot-values.ts::valueText`
 
 A value's text: a keyword's text, a string, a kind's fixed text, or a node's source text, else its rendered text when the node was built and its engine is live.
 
-### `packages/common/src/portable/project-values.ts::valueKind`
+### `packages/common/src/portable/slot-values.ts::valueKind`
 
 The kind a value is: a keyword's kind, a kind id, a node's `$type`, or the `$type` of the element a container sets modifiers on (`Carrying`); -1 for a value of no kind, such as a text, so a comparison with a kind id fails.
 
-### `packages/common/src/portable/project-values.ts::delimitersOf`
+### `packages/common/src/portable/slot-values.ts::hasKind`
+
+Whether a value is an object with a numeric `$type`, the shape of a node. The portable guards test a number and a text before it.
+
+### `packages/common/src/portable/guards.ts::PathTest`
+
+Whether a kind reads at or under one path, given the kind and, for a node, the node itself. A generated guards module (`portable/is.ts`) has one per path. A path the kind decides ignores the node; the others ask the kind's path function about it, and answer for a bare kind id by what the id alone reads as.
+
+### `packages/common/src/portable/guards.ts::PathTree`
+
+A language's vocabulary paths nested by segment, as a function of what makes the entry of a kind's path and of a namespace's. The kinds and the guards are built from one such function, so they have the same paths at the same places, and the paths are written once.
+
+### `packages/common/src/portable/guards.ts::pathKinds`
+
+A language's portable kinds: at each path an object with its `$path`, or its `$namespace` for a namespace, holding the paths under it. The descriptor exposes it as `kinds.portable`.
+
+### `packages/common/src/portable/guards.ts::pathGuards`
+
+A language's portable guards: at each path a function of one value, holding the guards under it. A kind id is tested by its kind, a text by each kind it spells, and a node by its kind and itself, once it carries a kind and an engine of `language` stamped it (`inLanguage`). Any other value, and a node of another language, is refused. The guard's child paths are defined as own properties, so a segment such as `call` or `constructor` names its guard and not a member of `Function.prototype`. The descriptor calls it with itself, and `guardsOf` calls it again for a copied descriptor.
+
+### `packages/common/src/portable/slot-values.ts::module`
+
+The slot and value reads a generated path function makes. They stand apart from the reader's other helpers (`project-values.ts`) because a descriptor loads them, with its guards, before any engine exists: this module reaches the node data and the slot storage and nothing else.
+
+### `packages/common/src/portable/guards.ts::module`
+
+What a grammar's generated guards and path modules import, at `@sittir/common/portable/guards`: the builders of the kinds and guards, and the slot reads the path functions make. It is kept apart from `portable/utils`, which the generated builders and reader import, so that naming a language does not load what only an engine needs.
+
+### `packages/common/src/portable/slot-values.ts::delimitersOf`
 
 The delimiter a list item is stamped with, as a one-item list, else none.
 
-### `packages/common/src/portable/project-values.ts::anchoredValues`
+### `packages/common/src/portable/slot-values.ts::anchoredValues`
 
 The values a step's anchor admits: the first, the last, the only one (none when there are several), or all of them.
 
@@ -1906,6 +1794,10 @@ The native read of a node's slot by accessor, when the node's tree registered on
 ### `packages/common/src/record-view.ts::slotReader`
 
 A node's slot by accessor: the native read when the tree registered one, else the node's own member (an accessor function or a stored value).
+
+### `packages/common/src/record-view.ts::slotItems`
+
+The items a node's slot holds, read through its accessor: the accessor's value, called when it is a method, as an array (a single item wrapped, an absent one empty). The query facet's slot views read slots through it, and the portable reads of a slot whose accessor decides its value (`accessedValues`).
 
 ### `packages/common/src/record-view.ts::recordCount`
 
@@ -2173,7 +2065,7 @@ The words a TextRef takes, from its head: 2 for a whole string, 4 for an extende
 
 The TextRef at word `at` of `words`, by the head split and reserved lengths the addon exports (`TextRefFormat`). It reads what the Rust codec (`arena::text_ref::TextRef::write`) writes; the two read the same shared fixture, `text-ref-forms.json`.
 
-### `packages/common/src/portable/project-values.ts::asList`
+### `packages/common/src/portable/slot-values.ts::asList`
 
 A slot value as a list: the list itself, one item, or nothing.
 
@@ -2197,11 +2089,11 @@ Whether two text lists each hold one text and it is the same.
 
 A hoisted slot as the tree stores it, through the read the grammar generated for it, which the caller names by kind and accessor. That read takes a parsed node's or a built arena's tree for granted, so a node with no tree is read as a stored-slot read reads it.
 
-### `packages/common/src/portable/project-values.ts::presentItems`
+### `packages/common/src/portable/slot-values.ts::presentItems`
 
 A slot value as its items, without nulls.
 
-### `packages/common/src/portable/project-values.ts::keywordItems`
+### `packages/common/src/portable/slot-values.ts::keywordItems`
 
 A keyword slot's values: one `PresentKeyword` for each item that reads `true`.
 
@@ -2329,7 +2221,7 @@ The texts of the content tokens among a node's items, in order: `closer` is the 
 
 Whether the items of a slot an arm did not read hold meaning the read would drop: a node whose meaningful text is not empty, or a kind id where the path's other claims test the slot. `meaning` is the generated function that gives the text of a kind's meaning facets; a kind it answers `undefined` for, and every kind where it is left out, counts by the node's own text.
 
-### `packages/common/src/portable/project-values.ts::Carrying`
+### `packages/common/src/portable/slot-values.ts::Carrying`
 
 An element that a container sets modifiers on, with those modifiers. A read of it reads the element and adds the modifiers.
 
@@ -2345,11 +2237,11 @@ A node of a lexed kind that only a modifier builds, read as the text its content
 
 The text of the first value a token's facet slot holds, or an empty text when it holds none.
 
-### `packages/common/src/portable/project-values.ts::ReadNode`
+### `packages/common/src/portable/slot-values.ts::ReadNode`
 
 A node as a generated reader sees it: its kind id and any accessor, each typed `any` because the accessors are the kind's own and the reader reaches them by a name its table fixed.
 
-### `packages/common/src/portable/project-values.ts::isNode`
+### `packages/common/src/portable/slot-values.ts::isNode`
 
 Whether a value is a node, narrowing it to `ReadNode`, so that a generated reader calls a node's accessors after it. It is `hasKind` itself, at run time one function.
 

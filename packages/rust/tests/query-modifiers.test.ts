@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { queryModifiers } from '../src/portable/index.ts';
+import { queryModifiers } from '../src/portable/query.ts';
 import { TSKindId } from '../src/types.ts';
 import { hooks } from '../src/api.ts';
-import { slotItems } from '../../common/src/query-holds.ts';
+import { slotItems } from '../../common/src/record-view.ts';
 import { createEngine } from '@sittir/common';
 import rust from '../src/index.ts';
 
@@ -15,30 +15,30 @@ const slotOf = (kind: number, accessor: string) => ({ slots: { [kind]: hooks.que
 describe('the query modifier table', () => {
 	it("tests a function's keyword modifier by the presence of the function's own slot for it, default by the slot rustc names defaultness", () => {
 		for (const [flag, slot] of [['default', 'defaultness'], ['const', 'const'], ['async', 'async'], ['unsafe', 'unsafe']] as const)
-			expect(queryModifiers[TSKindId.FunctionItem]![flag]).toEqual({ op: 'present', ...slotOf(TSKindId.FunctionItem, slot) });
-		expect(queryModifiers[TSKindId.FunctionTypePointer]!['unsafe']).toEqual({ op: 'present', ...slotOf(TSKindId.FunctionTypePointer, 'unsafe') });
+			expect(queryModifiers.planOf(TSKindId.FunctionItem, flag)).toEqual({ op: 'present', ...slotOf(TSKindId.FunctionItem, slot) });
+		expect(queryModifiers.planOf(TSKindId.FunctionTypePointer, 'unsafe')).toEqual({ op: 'present', ...slotOf(TSKindId.FunctionTypePointer, 'unsafe') });
 	});
 
 	it('declares no static on a function, a method or a method signature: a method\'s receiver is kept in its path', () => {
-		for (const kind of [TSKindId.FunctionItem, TSKindId.MethodDeclaration, TSKindId.SignatureMethodDeclaration]) expect(queryModifiers[kind]?.['static']).toBeUndefined();
+		for (const kind of [TSKindId.FunctionItem, TSKindId.MethodDeclaration, TSKindId.SignatureMethodDeclaration]) expect(queryModifiers.planOf(kind, 'static')).toBeUndefined();
 	});
 
 	it('holds always for a modifier a variant form spells, whether captured as a token or a node', () => {
-		expect(queryModifiers[TSKindId.ReferenceExpressionRaw]!['raw']).toEqual({ op: 'and', of: [] });
-		expect(queryModifiers[TSKindId.ReferenceExpressionMutable]!['exclusive']).toEqual({ op: 'and', of: [] });
-		expect(queryModifiers[TSKindId.ReferenceExpressionRawMutable]).toEqual({ raw: { op: 'and', of: [] }, writable: { op: 'and', of: [] } });
+		expect(queryModifiers.planOf(TSKindId.ReferenceExpressionRaw, 'raw')).toEqual({ op: 'and', of: [] });
+		expect(queryModifiers.planOf(TSKindId.ReferenceExpressionMutable, 'exclusive')).toEqual({ op: 'and', of: [] });
+		for (const modifier of ['raw', 'writable']) expect(queryModifiers.planOf(TSKindId.ReferenceExpressionRawMutable, modifier)).toEqual({ op: 'and', of: [] });
 	});
 
 	it('tests a captured node by its stamped kind', () => {
-		expect(queryModifiers[TSKindId.Parameter]!['mutable']).toEqual({ op: 'is', types: [TSKindId.MutableSpecifier], ...slotOf(TSKindId.Parameter, 'mutable') });
+		expect(queryModifiers.planOf(TSKindId.Parameter, 'mutable')).toEqual({ op: 'is', types: [TSKindId.MutableSpecifier], ...slotOf(TSKindId.Parameter, 'mutable') });
 	});
 
 	it('keys a member modifier by the stamped kind the reader gives the parsed member, decided once by its fixed text', async () => {
 		using rs = await createEngine(rust);
 		const types = (source: string) => leavesRead((rs.parse(source) as unknown as { $query(): { $descendants: Iterable<{ readonly $type: number }> } }).$query().$descendants);
-		const unsigned = types('fn f(a: u8, b: i8) {}').filter((type) => queryModifiers[type]?.['unsigned'] !== undefined);
+		const unsigned = types('fn f(a: u8, b: i8) {}').filter((type) => queryModifiers.planOf(type, 'unsigned') !== undefined);
 		expect(unsigned).toEqual([TSKindId.U8Keyword]);
-		expect(queryModifiers[TSKindId.U8Keyword]!['unsigned']).toEqual({ op: 'and', of: [] });
-		expect(queryModifiers[TSKindId.I8Keyword]?.['unsigned']).toBeUndefined();
+		expect(queryModifiers.planOf(TSKindId.U8Keyword, 'unsigned')).toEqual({ op: 'and', of: [] });
+		expect(queryModifiers.planOf(TSKindId.I8Keyword, 'unsigned')).toBeUndefined();
 	});
 });

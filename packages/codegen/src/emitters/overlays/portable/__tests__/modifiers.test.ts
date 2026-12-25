@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { PortableCondition, SlotSubject } from '@sittir/types';
+import type { PortableCondition } from '@sittir/model/portable-read-table';
+import type { SlotSubject } from '@sittir/types';
 import type { SlotRoute } from '../../../../bindings/index.ts';
 import { modifierPlansOf } from '../modifiers.ts';
 

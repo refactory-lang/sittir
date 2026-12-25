@@ -172,9 +172,8 @@ export function readKitOf(builders: B, input: PortableReadInput, imports: ReadIm
 
 	const kindSets = new Map<string, string>();
 	const kindSetFunctions: Statement[] = [];
-	const kindIn = (kind: Operand, kinds: readonly number[], inline = 3): Operand => {
-		const sorted = [...new Set(kinds)].sort((a, b) => a - b);
-		if (sorted.length <= inline) return or(sorted.map((k) => binary(kind, '===', num(k))));
+	const sortedKinds = (kinds: readonly number[]): readonly number[] => [...new Set(kinds)].sort((a, b) => a - b);
+	const kindSetOf = (sorted: readonly number[]) => {
 		const key = sorted.join(',');
 		let name = kindSets.get(key);
 		if (name === undefined) {
@@ -195,7 +194,15 @@ export function readKitOf(builders: B, input: PortableReadInput, imports: ReadIm
 				)
 			);
 		}
-		return call(id(name), kind);
+		return id(name);
+	};
+	const kindIn = (kind: Operand, kinds: readonly number[], inline = 3): Operand => {
+		const sorted = sortedKinds(kinds);
+		return sorted.length <= inline ? or(sorted.map((k) => binary(kind, '===', num(k)))) : call(kindSetOf(sorted), kind);
+	};
+	const kindTest = (kinds: readonly number[], inline = 3): Expression => {
+		const sorted = sortedKinds(kinds);
+		return sorted.length <= inline ? lambda(kindIn(id('kind'), sorted), 'kind') : kindSetOf(sorted);
 	};
 	const valueKind = (item: Expression) => call(value('valueKind'), item);
 	const valueIn = (item: Expression, kinds: readonly number[]): Operand => kindIn(valueKind(item), kinds, 1);
@@ -445,7 +452,7 @@ export function readKitOf(builders: B, input: PortableReadInput, imports: ReadIm
 		return t.program({ statements: [imported[0]!.$trivia.leading(t.comment.line(` ${GENERATED_HEADER_TEXT}`)), ...imported.slice(1), ...kept] });
 	};
 	return {
-		t, id, dot, call, str, num, binary, paren, ternary, ret, block, when, constant, constantOf, lambda, not, or, and, some, value, fromPaths, fixed, kindIn, valueKind, valueIn, bind, kindSetFunctions, kindsReading, rowOf, slotFacts, single, directRead, scoped,
+		t, id, dot, call, str, num, binary, paren, ternary, ret, block, when, constant, constantOf, lambda, not, or, and, some, value, fromPaths, fixed, kindIn, kindTest, valueKind, valueIn, bind, kindSetFunctions, kindsReading, rowOf, slotFacts, single, directRead, scoped,
 		readingList, slotRead, itemsIn, listOf, textOf, anchored, planOf, reachedBy, reachedFrom, rootFactsOf, spread, strings, numbers, object, pair, optional, itemKind, moduleOf
 	};
 }

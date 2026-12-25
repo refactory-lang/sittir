@@ -2378,7 +2378,43 @@ Where a grammar package keeps its portable build table, beside the generated bui
 
 ### `packages/model/src/grammars.ts::PORTABLE_PROJECT_FILE`
 
-Where a grammar package keeps its generated portable reader, beside the build module: `portable/project.ts`. It is written after the rows and the table, which its input is read from, and a grammar with no portable table has none.
+Where a grammar package keeps its generated portable reader, beside the build module: `portable/project.ts`. It is written after the read table and the build table, which its input is made from, and a grammar with no portable table has none.
+
+### `packages/model/src/portable-read-table.ts::PortableReadTable`
+
+How a grammar's nodes read as vocabulary paths: the kinds of each path, each kind's read entries in read order, the facts its container spells, the text of each fixed kind, the literal kinds (whose text is a value and not a word of the language), and the modifier plans of each kind and slot. Codegen writes it to `.sittir/portable-read-table.json` beside the build table, emits the path, guard, query and reader modules from it, and tools and tests read it. Nothing a package ships reads it.
+
+### `packages/model/src/portable-read-table.ts::PortablePath`
+
+The kinds read at or under a path; whether the path is a namespace or an alias, which name no kind of their own; and what the aliases the language holds there reach.
+
+### `packages/model/src/portable-read-table.ts::PortableReadEntry`
+
+One claim on a kind: the path it reads as, the kinds that must enclose the node, nearest first (`null` for any), the conditions that must all hold, and the paths it refines.
+
+### `packages/model/src/portable-read-table.ts::PortableCondition`
+
+One condition of a read entry: `up` parents out from the node (0 is the node itself), the `via` steps reached from there, and the plan that must hold over what they reach.
+
+### `packages/model/src/portable-read-table.ts::ModifierPlans`
+
+The plan of each modifier a kind declares, `null` for one that depends on the node's context.
+
+### `packages/model/src/portable-read-table.ts::SlotModifierTests`
+
+How each slot of a kind, by accessor, tests each modifier the kinds it holds declare.
+
+### `packages/model/src/grammars.ts::PORTABLE_IS_FILE`
+
+Where a grammar package keeps its portable guards and kinds: `portable/is.ts`, which its descriptor imports.
+
+### `packages/model/src/grammars.ts::PORTABLE_QUERY_FILE`
+
+Where a grammar package keeps what its queries ask of the vocabulary: `portable/query.ts`, which its `api.ts` imports.
+
+### `packages/model/src/grammars.ts::PORTABLE_READ_TABLE_FILE`
+
+The file in `.sittir` that holds a grammar's read table (`PortableReadTable`).
 
 ### `packages/model/src/grammars.ts::PORTABLE_PATHS_FILE`
 

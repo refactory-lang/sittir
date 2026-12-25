@@ -240,13 +240,11 @@ Every kind is keyed by its `$kind` and carries its own members (each optional or
 
 ### `packages/codegen/src/bindings/vocabulary-paths.ts::VOCABULARY_PATHS_FILE`
 
-Where the vocabulary path list is written: `packages/common/src/portable/vocabulary-paths.ts`. It sits beside the portable trees that read it, in the runtime package, because `@sittir/types` holds no runtime values and every top-level file in the vocabulary folder is read as a vocabulary source (`isVocabularySource`).
+Where the vocabulary path list is written: `packages/common/src/portable/vocabulary-paths.ts`. It sits in the runtime package because `@sittir/types` holds no runtime values and every top-level file in the vocabulary folder is read as a vocabulary source (`isVocabularySource`).
 
 ### `packages/codegen/src/bindings/vocabulary-paths.ts::emitVocabularyPaths`
 
-The source of the vocabulary path list: every kind path of the vocabulary (`readVocabulary`'s `kinds`, which includes the kinds features declare), sorted by code point, one quoted path per line, in a frozen `vocabularyPaths` array declared `as const`, so its element type is the union of the paths and types the shared portable trees (`portable/tree.ts::PortableKindTree`). After it, the same way, `vocabularyNamespaces`: the vocabulary's namespaces (`Vocabulary::namespaces`), which `portableTrees` gives nodes with no `$path`. The text is already in the repository's format, so the committed file and this emitter's output compare byte for byte.
-
-After the namespaces come `vocabularyAliases`, each alias's path, target and owner (null for the base), and `vocabularyAliasPaths`, their paths, which `portableTrees` gives nodes.
+The source of the vocabulary path list: every kind path of the vocabulary (`readVocabulary`'s `kinds`, which includes the kinds features declare), sorted by code point, one quoted path per line, in a frozen `vocabularyPaths` array declared `as const`, so its element type (`VocabularyPath`) is the union of the paths. After it, the same way, `vocabularyNamespaces`: the vocabulary's namespaces (`Vocabulary::namespaces`). The text is already in the repository's format, so the committed file and this emitter's output compare byte for byte.
 
 ### `packages/codegen/src/bindings/vocabulary-paths.ts::writeVocabularyPaths`
 
@@ -2108,10 +2106,6 @@ The routes a read entry offers: its member routes, followed by its value route w
 
 The field name `$value` under which a read entry keeps its own value, beside its members. `entryRoutes` appends the value route under this name after the member routes.
 
-### `packages/codegen/src/bindings/vocabulary-paths.ts::vocabularyModifierPaths`
-
-The flag paths of a vocabulary: each path with its segment and flag.
-
 ### `packages/codegen/src/bindings/facts.ts::ModelList`
 
 A list's facts: its trailing delimiter, its separator, whether a single element still takes a trailing separator, and the kinds whose lone element does not.
@@ -2326,7 +2320,67 @@ Each of a kind's read entries with the paths it refines (`ReadEntry.refines`): t
 
 ### `packages/codegen/src/bindings/routes.ts::ReadEntry::refines`
 
-The paths of the kind's other read entries this one refines: where both hold, this one reads. Stamped once by `stampRefinements`; every consumer reads it and none re-derives it from the paths: the table rows carry it as `PortableReadEntry.refines` for the run time's `readableEntries` and `entriesHolding`, and the emitters' exact sets (`refinedBy`), family coverage, build forms, projection guards and the surface's exact check take it from here.
+The paths of the kind's other read entries this one refines: where both hold, this one reads. Stamped once by `stampRefinements`; every consumer reads it and none re-derives it from the paths: the read table carries it as `PortableReadEntry.refines` for `readableEntries` and `entriesHolding`, and the emitters' exact sets (`refinedBy`), family coverage, build forms, projection guards and the surface's exact check take it from here.
+
+### `packages/codegen/src/bindings/plan-holds.ts::holds`
+
+The JavaScript evaluation of a plan over what its `PlanSubjects` read: the texts, the node types for an `is` leaf, and the child subjects for a `child` step. A presence leaf (`present`) holds when its subject reads any text: a child sits in the slot. A `child` step keeps the nodes its slot holds, narrows them by its anchor (`anchoredValues`), and holds when its condition holds on one of them, evaluated with that child as the node. It is the oracle the native evaluator is tested against, and the only evaluator of a portable read test's plans, whose subject may be the node itself.
+
+### `packages/codegen/src/bindings/plan-holds.ts::PlanSubjects`
+
+What a caller of `holds` reads for a node: the texts a subject holds, the node types (`$type`) it holds, and the subjects of the nodes a slot holds. A caller that reads no types or no children leaves them out, and an `is` leaf or a `child` step is refused there (`NO_TYPES`, `NO_CHILDREN`).
+
+### `packages/codegen/src/bindings/plan-holds.ts::NO_TYPES`
+
+The node-type reader of a caller that reads none: an `is` plan is refused there rather than read as holding nowhere.
+
+### `packages/codegen/src/bindings/plan-holds.ts::NO_CHILDREN`
+
+The child reader of a caller that reads none: a `child` step is refused there rather than read as holding nowhere.
+
+### `packages/codegen/src/bindings/plan-holds.ts::PlanSubjects::count`
+
+The number of subjects a query plan counts.
+
+### `packages/codegen/src/bindings/plan-holds.ts::PlanSubjects::delimiters`
+
+The delimiter subjects a query plan reads through.
+
+### `packages/codegen/src/bindings/read-entries.ts::PlanItems`
+
+How a caller of `planSubjects` reads the items a plan reaches: which items are nodes, a node's items in the slot a subject numbers for its kind, an item's text, its node types, and its delimiter flags. The path of a bare kind id (`id-paths.ts::idPathOf`) reads the id alone through it, and the family coverage check (`covered.ts::familyCoverageOf`) reads the cases a kind's slots allow through it, and its readers throw for a text, a type or a delimiter the grammar does not fix, so such a case is never taken as decided.
+
+### `packages/codegen/src/bindings/read-entries.ts::reachedBy`
+
+The items a condition's `via` steps reach from the given items: each step keeps the nodes among them (`PlanItems.isNode`) and reads each one's items in the slot the step numbers, narrowed by the step's anchor (`anchoredValues`).
+
+### `packages/codegen/src/bindings/read-entries.ts::planSubjects`
+
+The `PlanSubjects` of reached items, read through `PlanItems`: a subject reads the items themselves (`self`) or the items of the slot it numbers on each reached node, and from those their texts, their node types, the subjects of each node a `child` step holds, and how many there are; the delimiter flags are the reached items' own.
+
+### `packages/codegen/src/bindings/read-entries.ts::conditionHolds`
+
+Whether a portable read entry's condition holds for a value: its plan, run by `holds` over the subjects (`planSubjects`) of everything its `via` steps reach from the value (`reachedBy`). An empty reach leaves every subject empty, so a negated plan over it holds.
+
+### `packages/codegen/src/bindings/read-entries.ts::portablePathHasFacts`
+
+Whether a read path names every fact in a guard path (`pathHasFacts`), over the generated `vocabularyNamespaces`. Namespace kind admission and the paths each guard holds for ask it at generation; no guard compares paths by their parts at run time.
+
+### `packages/codegen/src/bindings/read-entries.ts::portableRowHasFacts`
+
+Whether a read lands at or under a path: at or under the path itself (`portablePathHasFacts`), or at or under one of its `targets`, what the aliases the language holds at or beneath the path reach. The guards' paths are listed by it (`guardedPathsOf`), so a guard and `ofType` read an alias one way.
+
+### `packages/codegen/src/bindings/read-entries.ts::readableEntries`
+
+The read entries a kind can read as, in entry order: the unplaced ones, less any an unconditional entry refines (it always holds, so they never read), stopping after the first unconditional entry nothing refines. Refinement is each entry's `refines` stamp, never path nesting. The path functions, the guards and the emitters' exact and coverage checks are written from it.
+
+### `packages/codegen/src/bindings/read-entries.ts::decidesKindId`
+
+Whether a bare kind id decides a read entry: every condition reads the value itself, with no `via` step and only `self` subjects (`readsItself`). An id shows no slot, so an entry that reads one is passed over for it; otherwise an empty slot would make a negated slot test hold, and python's `comparison_operator` id would read as a comparison chain. Such an id reads by the first entry it can decide, `expression.binary` for that one: less specific, never wrong.
+
+### `packages/codegen/src/bindings/read-entries.ts::entriesHolding`
+
+The read entries that hold for a value, every condition of each (`conditionHolds`), less those another holding entry refines (its `refines` stamp, never path nesting), in entry order. A value reads as the first one's path. The path of a bare kind id is decided through it at generation (`idPathOf`), and the family coverage check (`covered.ts::familyCoverageOf`) runs it over each case a kind's slots allow, so a family path it finds covered is one the generated path functions never return.
 
 ### `packages/codegen/src/bindings/vocabulary.ts::DeclaredAlias`
 

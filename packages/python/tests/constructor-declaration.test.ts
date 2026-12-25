@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { portable } from '@sittir/common/portable';
 import python from '../src/index.ts';
 
 const py = await createEngine(python);
@@ -36,9 +35,9 @@ describe('a python constructor declaration', () => {
 	it("queries the constructor, a method and a function each by its own portable kind, function_definition's claim stopping at the constructor", () => {
 		const nodes = py.parse('class A:\n    def __init__(self):\n        pass\n    def m(self):\n        pass\ndef f():\n    pass\n').$query().$descendants;
 		const typesOf = (kind: Parameters<typeof nodes.ofType>[0]) => Array.from(nodes.ofType(kind)).map((node) => (typeof node === 'number' ? node : node.$type));
-		expect(typesOf(portable.kinds.declaration.function)).toEqual([kinds.FunctionDefinition]);
-		expect(typesOf(portable.kinds.declaration.member.constructor)).toEqual([kinds.ConstructorDeclaration]);
-		expect(typesOf(portable.kinds.declaration.member.method)).toEqual([kinds.MethodDeclaration]);
+		expect(typesOf(kinds.portable.declaration.function)).toEqual([kinds.FunctionDefinition]);
+		expect(typesOf(kinds.portable.declaration.member.constructor)).toEqual([kinds.ConstructorDeclaration]);
+		expect(typesOf(kinds.portable.declaration.member.method)).toEqual([kinds.MethodDeclaration]);
 	});
 
 	it('builds from its parameters and body with the name stamped, and reads back as itself', () => {

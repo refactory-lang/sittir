@@ -5,7 +5,7 @@ import rust from '@sittir/rust';
 import typescript from '@sittir/typescript';
 import { createEngine } from '../src/create-engine.ts';
 import { portableOn } from '../src/testing.ts';
-import { portable } from '../src/portable/index.ts';
+import { readPortableReadTable } from '../../codegen/src/grammars.ts';
 
 type Node = { readonly $type: number; readonly $_layout: { readonly at: { readonly $span: { readonly start: number; readonly end: number } } }; $render(): string };
 type Item = Node | number;
@@ -18,13 +18,13 @@ type View = Iterable<Item> & {
 type Parser = { parse(source: string): unknown };
 type Guard = (value: unknown) => boolean;
 
-const { kinds } = portable;
+const [rsKinds, pyKinds, tsKinds] = [rust.kinds.portable, python.kinds.portable, typescript.kinds.portable];
 const descendants = (engine: Parser, source: string): View =>
 	(engine.parse(source) as { $query(): { readonly $descendants: View } }).$query().$descendants;
 const kindOf = (item: Item): number => (typeof item === 'number' ? item : item.$type);
 const texts = (view: View): string[] => [...view].map((item) => (typeof item === 'number' ? `#${item}` : item.$render()));
 const keyOf = (item: Item): string => (typeof item === 'number' ? `#${item}` : `${item.$type}@${item.$_layout.at.$span.start}-${item.$_layout.at.$span.end}`);
-const kindAt = (path: string): unknown => path.split('.').reduce<unknown>((at, segment) => (at as Record<string, unknown>)[segment], kinds);
+const reach = (root: unknown, path: string): unknown => path.split('.').reduce<unknown>((at, segment) => (at as Record<string, unknown>)[segment], root);
 const source = (path: string): string => readFileSync(new URL(`../../../${path}`, import.meta.url), 'utf8');
 
 describe('ofType takes a portable kind', async () => {
@@ -32,23 +32,24 @@ describe('ofType takes a portable kind', async () => {
 	const py = await createEngine(python);
 
 	it('yields the nodes of the language that read as the path', () => {
-		expect([...descendants(rs, 'fn f() {} struct S;').ofType(kinds.declaration.function)].map(kindOf)).toEqual([rs.kinds.FunctionItem]);
-		expect([...descendants(py, 'def f(): pass\n').ofType(kinds.declaration.function)].map(kindOf)).toEqual([py.kinds.FunctionDefinition]);
+		expect([...descendants(rs, 'fn f() {} struct S;').ofType(rsKinds.declaration.function)].map(kindOf)).toEqual([rs.kinds.FunctionItem]);
+		expect([...descendants(py, 'def f(): pass\n').ofType(pyKinds.declaration.function)].map(kindOf)).toEqual([py.kinds.FunctionDefinition]);
 	});
 
-	it('reads a path its kinds do not decide by the classifier', () => {
+	it('reads a path its kinds do not decide by the node', () => {
 		const view = descendants(rs, 'use a; pub use b;');
-		expect(texts(view.ofType(kinds.statement.import))).toEqual(['use a;', 'pub use b;']);
-		expect(texts(view.ofType(kinds.statement.import.public))).toEqual(['pub use b;']);
+		expect(texts(view.ofType(rsKinds.statement.import))).toEqual(['use a;', 'pub use b;']);
+		expect(texts(view.ofType(rsKinds.statement.import.public))).toEqual(['pub use b;']);
 	});
 
 	it('compiles a later where for the kinds the path reads', () => {
-		const view = descendants(rs, 'fn f() {} fn g() {}').ofType(kinds.declaration.function);
+		const view = descendants(rs, 'fn f() {} fn g() {}').ofType(rsKinds.declaration.function);
 		expect(texts(view.where((slots) => slots.name!.eq('g')))).toEqual(['fn g() {}']);
 	});
 
-	it('yields nothing for a path the language does not read', () => {
-		expect(texts(descendants(py, 'import a\n').ofType(kinds.statement.import.public))).toEqual([]);
+	it('yields nothing for a path the language does not read, which its kinds lack', () => {
+		expect(texts(descendants(py, 'import a\n').ofType(rsKinds.statement.import.public))).toEqual([]);
+		expect(reach(pyKinds, 'statement.import')).not.toHaveProperty('public');
 	});
 
 	it('yields nothing for a value whose path is not a vocabulary path', () => {
@@ -63,11 +64,11 @@ describe('ofType takes a portable kind', async () => {
 describe('a guard and ofType read a python method without its decorators', async () => {
 	const py = await createEngine(python, { api: 'strict' });
 	const runtime = await portableOn(py);
-	const { member } = kinds.declaration;
+	const { member } = pyKinds.declaration;
 
 	it.each([
-		['@staticmethod', 'def m(a): pass', 'declaration.member.method.static', kinds.declaration.function, member.method],
-		['@classmethod', 'def m(cls): pass', 'declaration.member.method.class', kinds.declaration.function, member.method],
+		['@staticmethod', 'def m(a): pass', 'declaration.member.method.static', pyKinds.declaration.function, member.method],
+		['@classmethod', 'def m(cls): pass', 'declaration.member.method.class', pyKinds.declaration.function, member.method],
 		['@property', 'def m(self): pass', 'declaration.member.accessor.getter', member.method, member.accessor],
 		['@m.setter', 'def m(self, v): pass', 'declaration.member.accessor.setter', member.method, member.accessor]
 	])('%s: a read gives %3$s, and a guard and a query what the def alone says', (decorator, method, read, alone, decorated) => {
@@ -78,7 +79,7 @@ describe('a guard and ofType read a python method without its decorators', async
 		const [node] = [...view.ofType(py.kinds.MethodDeclaration)];
 		expect([...view.ofType(alone)].map(kindOf)).toEqual([py.kinds.MethodDeclaration]);
 		expect([...view.ofType(decorated)]).toEqual([]);
-		const guardAt = (path: string): Guard => path.split('.').reduce<unknown>((at, segment) => (at as Record<string, unknown>)[segment], portable.is) as Guard;
+		const guardAt = (path: string): Guard => reach(python.is.portable, path) as Guard;
 		expect(guardAt((alone as { readonly $path: string }).$path)(node)).toBe(true);
 		expect(guardAt(read)(node)).toBe(false);
 	});
@@ -92,14 +93,14 @@ describe('ofType takes a namespace as the guards do', async () => {
 	it('selects the nodes the namespace guard holds for, on one tree', () => {
 		const view = descendants(ts, SOURCE);
 		const all = [...view];
-		expect([...view.ofType(kinds.declaration.member)].map(keyOf)).toEqual(all.filter(guards.member).map(keyOf));
-		expect([...view.ofType(kinds.declaration.type)].map(keyOf)).toEqual(all.filter(guards.type).map(keyOf));
+		expect([...view.ofType(tsKinds.declaration.member)].map(keyOf)).toEqual(all.filter(guards.member).map(keyOf));
+		expect([...view.ofType(tsKinds.declaration.type)].map(keyOf)).toEqual(all.filter(guards.type).map(keyOf));
 	});
 
 	it('selects the members of a type body and not the types', () => {
 		const view = descendants(ts, SOURCE);
-		expect(texts(view.ofType(kinds.declaration.member))).toEqual(['x = 1', 'constructor() {}', 'm() {}', 'get g() { return 1; }', 'static {}']);
-		expect(texts(view.ofType(kinds.declaration.type)).map((text) => text.slice(0, 7))).toEqual(['class A', 'class B']);
+		expect(texts(view.ofType(tsKinds.declaration.member))).toEqual(['x = 1', 'constructor() {}', 'm() {}', 'get g() { return 1; }', 'static {}']);
+		expect(texts(view.ofType(tsKinds.declaration.type)).map((text) => text.slice(0, 7))).toEqual(['class A', 'class B']);
 	});
 });
 
@@ -107,42 +108,41 @@ describe('an alias reads as its target in a language that holds it', async () =>
 	const rs = await createEngine(rust);
 	const ts = await createEngine(typescript);
 	const py = await createEngine(python);
-	const is = portable.is as unknown as { expression: Guard & { if: Guard; block: Guard }; type: Guard; statement: Guard & { block: Guard } };
+	const guardIn = (language: object, path: string): Guard => reach((language as { readonly is: { readonly portable: object } }).is.portable, path) as Guard;
 	const first = (view: View): Item => [...view][0]!;
 
 	it('holds for the target where the language holds the alias', () => {
 		const view = descendants(rs, 'fn f() { if a {} }');
-		const node = first(view.ofType(kinds.statement.if));
-		expect(texts(view.ofType(kinds.expression.if))).toEqual(['if a {}']);
-		expect(is.expression.if(node)).toBe(true);
-		expect(is.expression(node)).toBe(true);
+		const node = first(view.ofType(rsKinds.statement.if));
+		expect(texts(view.ofType(rsKinds.expression.if))).toEqual(['if a {}']);
+		expect(guardIn(rust, 'expression.if')(node)).toBe(true);
+		expect(guardIn(rust, 'expression')(node)).toBe(true);
 	});
 
-	it('holds for nothing where the language lacks the alias', () => {
-		const view = descendants(ts, 'if (a) {}');
-		const node = first(view.ofType(kinds.statement.if));
-		expect(texts(view.ofType(kinds.expression.if))).toEqual([]);
-		expect(is.expression.if(node)).toBe(false);
-		expect(is.expression(node)).toBe(false);
+	it('has no place in a language that lacks the alias', () => {
+		const node = first(descendants(ts, 'if (a) {}').ofType(tsKinds.statement.if));
+		expect(texts(descendants(ts, 'if (a) {}').ofType(rsKinds.expression.if))).toEqual([]);
+		expect(tsKinds.expression).not.toHaveProperty('if');
+		expect(guardIn(typescript, 'expression')(node)).toBe(false);
 	});
 
 	it('covers what lies beneath its target', () => {
-		const node = first(descendants(rs, 'fn f() { unsafe {} }').ofType(kinds.statement.block.unsafe));
-		expect(is.statement.block(node)).toBe(true);
-		expect(is.expression.block(node)).toBe(true);
+		const node = first(descendants(rs, 'fn f() { unsafe {} }').ofType(rsKinds.statement.block.unsafe));
+		expect(guardIn(rust, 'statement.block')(node)).toBe(true);
+		expect(guardIn(rust, 'expression.block')(node)).toBe(true);
 	});
 
 	it('reaches through an alias of a namespace that holds another alias', () => {
-		const number = first(descendants(py, 'x = 1\n').ofType(kinds.literal.number.integer));
-		expect(is.statement(number)).toBe(true);
-		expect(is.type(number)).toBe(true);
-		const tsNumber = first(descendants(ts, 'x = 1;').ofType(kinds.literal.number));
-		expect(is.statement(tsNumber)).toBe(true);
+		const number = first(descendants(py, 'x = 1\n').ofType(pyKinds.literal.number.integer));
+		expect(guardIn(python, 'statement')(number)).toBe(true);
+		expect(guardIn(python, 'type')(number)).toBe(true);
+		const tsNumber = first(descendants(ts, 'x = 1;').ofType(tsKinds.literal.number));
+		expect(guardIn(typescript, 'statement')(tsNumber)).toBe(true);
 	});
 
 	it('is a node of the kinds with no path of its own', () => {
-		expect((kinds.expression.if as unknown as { $namespace: string }).$namespace).toBe('expression.if');
-		expect((kinds.expression.if as unknown as { $path?: string }).$path).toBeUndefined();
+		expect((rsKinds.expression.if as unknown as { $namespace: string }).$namespace).toBe('expression.if');
+		expect((rsKinds.expression.if as unknown as { $path?: string }).$path).toBeUndefined();
 	});
 });
 
@@ -156,13 +156,13 @@ describe('ofType selects an element by the kind it reads as', async () => {
 
 	it('selects a keyword leaf of a walk by its keyword id', () => {
 		expect([...descendants(rs, SOURCE).ofType(rs.kinds.TrueKeyword)]).toEqual([rs.kinds.TrueKeyword]);
-		expect([...descendants(rs, SOURCE).ofType(kinds.literal.boolean)]).toEqual([rs.kinds.TrueKeyword, rs.kinds.FalseKeyword]);
+		expect([...descendants(rs, SOURCE).ofType(rsKinds.literal.boolean)]).toEqual([rs.kinds.TrueKeyword, rs.kinds.FalseKeyword]);
 	});
 
 	it('selects a keyword leaf a slot holds', () => {
 		expect([...constType()]).toEqual([rs.kinds.BoolKeyword]);
 		expect([...constType().ofType(rs.kinds.BoolKeyword)]).toEqual([rs.kinds.BoolKeyword]);
-		expect([...constType().ofType(kinds.type.primitive.boolean)]).toEqual([rs.kinds.BoolKeyword]);
+		expect([...constType().ofType(rsKinds.type.primitive.boolean)]).toEqual([rs.kinds.BoolKeyword]);
 	});
 
 	it('selects an enum kind or a supertype by its members, as the guards hold for them', () => {
@@ -178,7 +178,7 @@ describe('ofType selects an element by the kind it reads as', async () => {
 	it('selects a keyword leaf after an opaque step', () => {
 		const late = () => descendants(rs, SOURCE).filter(() => true);
 		expect([...late().ofType(rs.kinds.TrueKeyword)]).toEqual([rs.kinds.TrueKeyword]);
-		expect([...late().ofType(kinds.literal.boolean)]).toEqual([rs.kinds.TrueKeyword, rs.kinds.FalseKeyword]);
+		expect([...late().ofType(rsKinds.literal.boolean)]).toEqual([rs.kinds.TrueKeyword, rs.kinds.FalseKeyword]);
 	});
 });
 
@@ -193,7 +193,7 @@ describe('ofType holds only for an element of the view\'s language, as the guard
 		const is = rust.is as unknown as Record<string, Guard> & { portable: { declaration: { function: { signature: Guard } } } };
 		expect([is.functionSignatureItem!(foreign), is.portable.declaration.function.signature(foreign)]).toEqual([false, false]);
 		expect([...mapped().ofType(rs.kinds.FunctionSignatureItem)]).toEqual([]);
-		expect([...mapped().ofType(kinds.declaration.function.signature)]).toEqual([]);
+		expect([...mapped().ofType(rsKinds.declaration.function.signature)]).toEqual([]);
 	});
 });
 
@@ -201,20 +201,18 @@ describe('ofType keeps exactly what the language guard holds for', () => {
 	const CORPUS = [
 		['rust', rust, 'rust/crates/sittir-core/src/types.rs'],
 		['python', python, 'docs/superpowers/probes/2026-10-13-node-flags/census.py'],
-		['typescript', typescript, 'packages/common/src/portable/classify.ts']
+		['typescript', typescript, 'packages/common/src/portable/project-values.ts']
 	] as const;
 
-	it.each(CORPUS)('%s: every path the language reads, over every descendant', async (_, language, file) => {
+	it.each(CORPUS)('%s: every path the language reads, over every descendant', async (name, language, file) => {
 		const engine = await createEngine(language as typeof rust);
-		const rows = (language as unknown as { hooks?: unknown }) && (await import(`../../${_}/src/portable/index.ts`)).rows as { table: { paths: Record<string, unknown> } };
-		const guards = (language as unknown as { is: { portable: unknown } }).is.portable;
-		const guardAt = (path: string): Guard => path.split('.').reduce<unknown>((at, segment) => (at as Record<string, unknown>)[segment], guards) as Guard;
+		const { is, kinds } = language as unknown as { readonly is: { readonly portable: object }; readonly kinds: { readonly portable: object } };
 		const view = descendants(engine, source(file));
 		const all = [...view];
 		const disagreements: string[] = [];
-		for (const path of Object.keys(rows.table.paths)) {
-			const selected = [...view.ofType(kindAt(path))].map(keyOf);
-			const held = all.filter(guardAt(path)).map(keyOf);
+		for (const path of Object.keys(readPortableReadTable(name)!.paths)) {
+			const selected = [...view.ofType(reach(kinds.portable, path))].map(keyOf);
+			const held = all.filter(reach(is.portable, path) as Guard).map(keyOf);
 			if (JSON.stringify(selected) !== JSON.stringify(held)) disagreements.push(`${path}: ofType ${selected.length}, guard ${held.length}`);
 		}
 		expect(disagreements).toEqual([]);

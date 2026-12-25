@@ -19,6 +19,10 @@ export const REFUSED_WORDS_FILE = 'refused-words.ts';
 
 export const PORTABLE_PATHS_FILE = 'portable/paths.ts';
 
+export const PORTABLE_IS_FILE = 'portable/is.ts';
+
+export const PORTABLE_QUERY_FILE = 'portable/query.ts';
+
 export const PORTABLE_PROJECT_FILE = 'portable/project.ts';
 
 export const PORTABLE_MAP_FILE = 'portable/map.ts';
@@ -28,6 +32,8 @@ export const NODE_MODEL_FILE = 'node-model.json5';
 export const PORTABLE_NODE_MODEL_FILE = 'node-model-portable.json5';
 
 export const PORTABLE_TABLE_FILE = 'portable-build-table.json';
+
+export const PORTABLE_READ_TABLE_FILE = 'portable-read-table.json';
 
 export const GRAMMAR_TYPECHECK_SCRIPT = 'type-check:grammar';
 

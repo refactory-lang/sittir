@@ -13,8 +13,10 @@ import { emitIs } from './guards.ts';
 import { emitOptions } from './options.ts';
 import { emitPortableBuild } from './portable-build.ts';
 import { emitConfig, emitDescriptor, emitIndex, emitReparseHosts } from './small-modules.ts';
+import { emitPortableIs } from './portable-is.ts';
 import { emitPortablePaths } from './portable-paths.ts';
 import { emitPortableProjection } from './portable-project.ts';
+import { emitPortableQuery } from './portable-query.ts';
 import { emitRefusedWords } from './refused-words.ts';
 import { emitBuildRs, emitLibRs } from './native-crate.ts';
 import { emitRenderOptions } from './render-options.ts';
@@ -38,6 +40,8 @@ export type PinnedEmitter<M extends EmitModule> = (
 export const EMITTERS: { readonly [M in EmitModule]: PinnedEmitter<M> } = {
 	'src/portable/build.ts': emitPortableBuild,
 	'src/portable/paths.ts': emitPortablePaths,
+	'src/portable/is.ts': emitPortableIs,
+	'src/portable/query.ts': emitPortableQuery,
 	'src/portable/project.ts': emitPortableProjection,
 	'src/refused-words.ts': emitRefusedWords,
 	'vitest.config.ts': emitConfig,

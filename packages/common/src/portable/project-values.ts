@@ -1,28 +1,11 @@
-import { engineOf, isLive } from '../engine-scope.ts';
-import { slotItems } from '../query-holds.ts';
 import { integerValue } from '../number.ts';
-import type { ErrorRegion, NodeTrivia, PortableCarried, PortableCarry, StepAnchor, UnitSidesWire } from '@sittir/types';
-import { nodeText, parseErrorsOf, sidesOf, sourceTextOf, spanOf, unitSidesOf } from '../node-data.ts';
+import type { ErrorRegion, NodeTrivia, PortableCarried, PortableCarry, UnitSidesWire } from '@sittir/types';
+import { nodeText, parseErrorsOf, sidesOf, spanOf, unitSidesOf } from '../node-data.ts';
 import { TRIVIA_SIDES } from '../trivia.ts';
 import { isErrorNode } from '../utils.ts';
 import { storedSlotRead } from '../stored-slot.ts';
-import { treeOf } from '../tree-token.ts';
-import { hasKind } from './classify.ts';
-import { engineSlotsOf, treeOfNode } from '../record-view.ts';
-
-export interface ReadNode {
-	readonly $type: number;
-	readonly [accessor: string]: any;
-}
-
-export const isNode = hasKind as (value: unknown) => value is ReadNode;
-
-export class PresentKeyword {
-	constructor(
-		readonly text: string,
-		readonly kind: number | undefined
-	) {}
-}
+import { engineSlotsOf, slotItems, treeOfNode } from '../record-view.ts';
+import { asList, Carrying, hasKind, isNode, NO_KIND, presentItems, valueKind, valueText, type ReadNode } from './slot-values.ts';
 
 export const accessedValues = (node: object, accessor: string): readonly unknown[] => slotItems(node, accessor).filter((item) => item !== null);
 
@@ -31,62 +14,14 @@ export const storedValues = (node: object, accessor: string, storage: string): r
 	return (Array.isArray(value) ? value : value === undefined ? [] : [value]).filter((item) => item !== null);
 };
 
-const rendered = new WeakMap<object, string>();
-
-const renderedText = (node: { readonly $type: number }): string | undefined => {
-	if (treeOf(node) !== undefined) return undefined;
-	const engine = engineOf(node);
-	if (engine === undefined || !isLive(engine)) return undefined;
-	let text = rendered.get(node);
-	if (text === undefined) {
-		const output = engine.render(node);
-		try {
-			rendered.set(node, (text = output.toString()));
-		} finally {
-			output[Symbol.dispose]();
-		}
-	}
-	return text;
-};
-
-export const valueText = (item: unknown, fixedText: (kind: number) => string | undefined): string | undefined => {
-	if (item instanceof PresentKeyword) return item.text;
-	if (typeof item === 'string') return item;
-	if (typeof item === 'number') return fixedText(item);
-	return hasKind(item) ? (sourceTextOf(item) ?? renderedText(item)) : undefined;
-};
-
-const NO_KIND = -1;
-
-export const valueKind = (item: unknown): number =>
-	item instanceof PresentKeyword ? (item.kind ?? NO_KIND) : item instanceof Carrying ? item.element.$type : typeof item === 'number' ? item : hasKind(item) ? item.$type : NO_KIND;
-
-export const delimitersOf = (item: unknown): readonly number[] => {
-	const stamped = hasKind(item) ? (item as { readonly delimiter?: unknown }).delimiter : undefined;
-	return typeof stamped === 'number' ? [stamped] : [];
-};
-
-export function anchoredValues<T>(items: readonly T[], anchor: StepAnchor | undefined): readonly T[];
-export function anchoredValues<T>(items: T, anchor: StepAnchor | undefined): T;
-export function anchoredValues(items: unknown, anchor: StepAnchor | undefined): unknown {
-	return !Array.isArray(items) || anchor === undefined ? items : anchor === 'first' ? items.slice(0, 1) : anchor === 'last' ? items.slice(-1) : anchor === 'rest' ? items.slice(1) : items.length === 1 ? items : [];
-}
-
-export const asList = (value: unknown): readonly unknown[] => (Array.isArray(value) ? value : value === undefined || value === null ? [] : [value]);
-
 export const presentValue = (value: unknown): unknown => (value === null || (Array.isArray(value) && value.length === 0) ? undefined : value);
 
 export const storedRead = (node: object, native: (this: object) => unknown, accessor: string, storage: string): unknown =>
 	treeOfNode(node) === undefined ? storedSlotRead(node, accessor, storage) : native.call(node);
 
-export const presentItems = (value: unknown): readonly unknown[] => asList(value).filter((item) => item !== null);
-
 const firstText = (value: unknown): string | undefined => valueText(presentItems(value)[0], () => undefined);
 
 export const facetText = (value: unknown): string => firstText(value) ?? '';
-
-export const keywordItems = (value: unknown, keyword: string, kind: number | undefined): readonly PresentKeyword[] =>
-	asList(value).flatMap((item) => (item === true ? [new PresentKeyword(keyword, kind)] : []));
 
 export const unfit: unique symbol = Symbol('unfit');
 
@@ -292,13 +227,6 @@ export const blockedBy = (node: object, held: readonly unknown[], readOnly?: (it
 
 export const lostIn = (items: unknown, numbered: boolean, meaning?: (item: ReadNode) => string | undefined): boolean =>
 	asList(items).some((item) => (isNode(item) ? (meaning?.(item) ?? valueText(item, () => undefined) ?? '') !== '' : typeof item === 'number' && numbered));
-
-export class Carrying {
-	constructor(
-		readonly element: { readonly $type: number },
-		readonly modifiers: readonly string[]
-	) {}
-}
 
 export const carry = (found: unknown, item: unknown, setsOf: (item: unknown, element: { readonly $type: number }) => readonly string[] | undefined): unknown => {
 	const one = (element: unknown): unknown => {

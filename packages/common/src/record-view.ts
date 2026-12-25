@@ -329,6 +329,12 @@ export function nativeSlotReader(node: object, accessor: string): ((this: object
 	return tree === undefined || typeof kind !== 'number' ? undefined : treeNativeSlots(tree)?.[kind]?.[accessor];
 }
 
+export function slotItems(node: object, accessor: string): readonly unknown[] {
+	const read = slotReader(node, accessor);
+	const value = typeof read === 'function' ? (read as () => unknown).call(node) : read;
+	return Array.isArray(value) ? value : value === undefined ? [] : [value];
+}
+
 export function slotReader(node: object, accessor: string): unknown {
 	return nativeSlotReader(node, accessor) ?? (node as Record<string, unknown>)[accessor];
 }

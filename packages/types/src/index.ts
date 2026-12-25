@@ -12,6 +12,8 @@ export type {
 	PresenceRef,
 	QueryFacet,
 	QueryModifiers,
+	QueryPath,
+	QueryPaths,
 	QuerySlotModifiers,
 	SlotModifierRefusal,
 	SlotModifierTest,
@@ -30,23 +32,15 @@ export type {
 	View
 } from './query.ts';
 export type {
-	PortableDecimalParts,
 	PortableCarried,
 	PortableCarry,
-	PortableCondition,
-	PortableFact,
 	PortableModules,
 	PortableGuard,
 	PortableKind,
 	PortableNamespace,
-	PortablePath,
-	PortableReadEntry,
-	PortableRows,
-	PortableStep,
-	PortableSurface,
-	PortableTable,
-	StepAnchor
+	PortableSurface
 } from './portable.ts';
+export type { PortableDecimalParts, StepAnchor } from './query-plan.ts';
 import type { Admit, HoldsSource, ListItems, WithRefusedWords } from './node-surface.ts';
 import type { ItemOfRead, NarrowedKeys, ReadAt } from './type-utils.ts';
 import type { BooleanKeywordText, IsBooleanKeyword, IsCountedKeyword } from './keyword-presence.ts';

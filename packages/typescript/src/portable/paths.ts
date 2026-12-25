@@ -6,7 +6,7 @@ import {
 	storedSlotRead,
 	valueKind,
 	valueText
-} from '@sittir/common/portable/utils';
+} from '@sittir/common/portable/guards';
 export const fixedText = (kind: number): any => {
 	switch (kind) {
 		case 3:

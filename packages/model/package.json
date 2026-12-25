@@ -143,6 +143,11 @@
 			"import": "./src/portable-forms.ts",
 			"default": "./src/portable-forms.ts"
 		},
+		"./portable-read-table": {
+			"types": "./src/portable-read-table.ts",
+			"import": "./src/portable-read-table.ts",
+			"default": "./src/portable-read-table.ts"
+		},
 		"./portable-seats": {
 			"types": "./src/portable-seats.ts",
 			"import": "./src/portable-seats.ts",
@@ -272,11 +277,6 @@
 				"types": "./dist/multiplicity.d.ts",
 				"import": "./dist/multiplicity.js",
 				"default": "./dist/multiplicity.js"
-			},
-			"./path-facts": {
-				"types": "./dist/path-facts.d.ts",
-				"import": "./dist/path-facts.js",
-				"default": "./dist/path-facts.js"
 			}
 		}
 	}

@@ -8,4 +8,5 @@ export * from './grammar-bindings.ts';
 export * from './leads.ts';
 export * from './module.ts';
 export * from './read.ts';
+export * from './read-entries.ts';
 export * from './vocabulary.ts';
