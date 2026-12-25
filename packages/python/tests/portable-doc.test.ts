@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { portableRuntime } from '@sittir/common/engine';
-import { sharedEngine } from '@sittir/common/testing';
+import { portableOn, sharedEngine } from '@sittir/common/testing';
 import type { NodeStorageOptions } from '@sittir/types';
 import python from '../src/index.ts';
 
@@ -12,7 +11,7 @@ const STORAGES: readonly (readonly [string, NodeStorageOptions])[] = [
 	['object storage', { nodeStorage: 'object' }]
 ];
 
-const runtimes = new Map(await Promise.all(STORAGES.map(async ([name, storage]) => [name, await portableRuntime(await sharedEngine(() => createEngine(python, { api: 'strict', ...storage })))] as const)));
+const runtimes = new Map(await Promise.all(STORAGES.map(async ([name, storage]) => [name, await portableOn(await sharedEngine(() => createEngine(python, { api: 'strict', ...storage })))] as const)));
 
 const doc = { $path: 'literal.string', elements: [{ $path: 'literal.string.text', $value: 'doc' }] };
 

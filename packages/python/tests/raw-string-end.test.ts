@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { portableRuntime } from '@sittir/common/engine';
+import { portableOn } from '@sittir/common/testing';
 import python from '../src/index.ts';
 import { buildStringEnd } from '../src/factories/raw.ts';
 
@@ -26,7 +26,7 @@ describe.each([
 ] as const)('a raw string end the scanner closes after a line break, under %s', (_storage, storage) => {
 	const open = () => createEngine(python, { api: 'strict', ...storage });
 	const readEnd = async (engine: Awaited<ReturnType<typeof open>>, source: string): Promise<{ read: Read; carried: string[]; value: unknown; errors: unknown }> => {
-		const runtime = await portableRuntime(engine);
+		const runtime = await portableOn(engine);
 		const carried: string[] = [];
 		const parsed = engine.parse(source) as unknown as { readonly $errors: unknown };
 		const portable = runtime.read(parsed as never, (node, carry) => carried.push(`${engine.trivia.kindName(node.$type)}:${carry.reason}`)) as { readonly statements: readonly unknown[] };

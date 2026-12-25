@@ -221,7 +221,7 @@ describe('Factory shape — container node', () => {
 	const container = rs.build.declarationList();
 
 	it('container: variadic child slot uses its kind-derived storage key, even when empty', () => {
-		// Kind-named slots (docs/superpowers/specs/2026-05-17-kind-named-slots-design.md)
+		// Kind-named slots (docs/archive/superpowers/specs/2026-05-17-kind-named-slots-design.md)
 		// give every positional slot — including a container's repeated-child
 		// slot — its own kind-derived `_<kind>` storage key, present as a
 		// structural fact regardless of whether the array is empty. There is

@@ -131,14 +131,11 @@ The causes the probe reports, each on the side that owns it:
 
 The vocabulary now declares scalar `$value` contracts directly: `Literal.Number` is `number | bigint`, `Literal.Number.Float` narrows it to `number`, and the arbitrary-precision `Integer.Big` feature narrows it to `bigint`. Integer/base refinements inherit their contract. `Literal.Boolean` is `boolean`, with `True` and `False` narrowed to their respective literal types. Syntax members such as content, prefix, suffix, and the negative literal's operand remain as authored.
 
-- This follow-up belongs to the **high-to-low runtime bindings**: stage 7's portable build entries and stage 8's built-node crossing into the grammar engine. Derive their input types from the inherited interface `$value` contract. `$value` is a scalar value contract, not an ordinary captured member requiring an `@value` route. A varying leaf without such a contract keeps its existing text value.
+- This follow-up belongs to the **high-to-low runtime bindings**: stage 7's portable build entries. Derive their input types from the inherited interface `$value` contract. `$value` is a scalar value contract, not an ordinary captured member requiring an `@value` route. A varying leaf without such a contract keeps its existing text value.
 - Add the scalar-to-grammar adaptation once at that runtime boundary, using the existing low-level builders and routes. Honor the interface type without a numeric-role-name switch, a second scalar-type registry, or a mandatory role/regex agreement check. Numeric vocabulary paths classify syntax; low-level numeric input widening continues to use the grammar's regex shape.
 - Preserve integer precision and honor `number` versus `bigint`, including the selected grammar form's base prefixes and suffixes. Boolean inputs select the appropriate grammar literal rather than being treated as token text or kind IDs.
-- Gates: high-to-low builds and built-node crossings cover ordinary and large integers, base refinements, floats, big integers, both boolean literals, and a nonnumeric text leaf. Assert exact `true`/`false` refinement input types, rejection of incompatible scalars, and the resulting low-level kind and rendered value. The interface change itself adds no runtime behavior and does not change the parser grammar-bindings generator.
+- Gates: high-to-low builds cover ordinary and large integers, base refinements, floats, big integers, both boolean literals, and a nonnumeric text leaf. Assert exact `true`/`false` refinement input types, rejection of incompatible scalars, and the resulting low-level kind and rendered value. The interface change itself adds no runtime behavior and does not change the parser grammar-bindings generator.
 
 ## Stage 8: crossing
 
-- `attach` on both engines, overload-typed from `Backward`, `ViewByKind` and the build map.
-- A parsed node is re-wrapped from its row with no reparse; a built node is rebuilt.
-- A node bound to the engine is returned as is; one bound to another engine of the same surface is re-wrapped or rebuilt.
-- Gate, as tests: a parsed node attached to the other engine is re-wrapped with no reparse and renders the same text; a built node attached is rebuilt and renders the same text; attaching a low-level node of a kind that does not cross on its own is a type error; attaching a node to its own engine returns it.
+Dropped (the user, 2026-12-25: "Attach is subsumed"). `project(node)` reads a node of the language as a structure, and `build` returns the language's own node, so no node moves between surfaces.

@@ -56,6 +56,7 @@ export interface PortableIds {
 		| TSKindId.AssociatedType
 		| TSKindId.Attribute
 		| TSKindId.AttributedOrderedField
+		| TSKindId.AttributedParameter
 		| TSKindId.ClosureParameter
 		| TSKindId.ConstItem
 		| TSKindId.ConstParameter
@@ -194,6 +195,7 @@ export interface PortableIds {
 	'declaration.module.public.parent': TSKindId.ModItemExternal | TSKindId.ModItemInline;
 	'declaration.module.public.restricted': TSKindId.ModItemExternal | TSKindId.ModItemInline;
 	'declaration.parameter':
+		| TSKindId.AttributedParameter
 		| TSKindId.ClosureParameter
 		| TSKindId.Parameter
 		| TSKindId.ReceiverParameterDeclaration
@@ -787,6 +789,7 @@ export interface PortableIds {
 		| TSKindId.AsyncBlock
 		| TSKindId.Attribute
 		| TSKindId.AttributedOrderedField
+		| TSKindId.AttributedParameter
 		| TSKindId.AwaitExpression
 		| TSKindId.BinaryExpression
 		| TSKindId.Block
@@ -912,6 +915,7 @@ export interface PortableIds {
 		| TSKindId.AssociatedType
 		| TSKindId.Attribute
 		| TSKindId.AttributedOrderedField
+		| TSKindId.AttributedParameter
 		| TSKindId.ClosureParameter
 		| TSKindId.ConstItem
 		| TSKindId.ConstParameter
@@ -5717,6 +5721,7 @@ const table: PortableTable = {
 				TSKindId.AssociatedType,
 				TSKindId.Attribute,
 				TSKindId.AttributedOrderedField,
+				TSKindId.AttributedParameter,
 				TSKindId.ClosureParameter,
 				TSKindId.ConstItem,
 				TSKindId.ConstParameter,
@@ -5752,7 +5757,7 @@ const table: PortableTable = {
 				TSKindId.UseAsClause,
 				TSKindId.VariadicParameter
 			],
-			exact: true,
+			exact: false,
 			targets: ['attribute', 'declaration.constant', 'declaration.type.type_alias', 'expression.call.macro']
 		},
 		'declaration.constant': { ids: [TSKindId.ConstItem], exact: true },
@@ -5945,13 +5950,14 @@ const table: PortableTable = {
 		'declaration.module.public.restricted': { ids: [TSKindId.ModItemExternal, TSKindId.ModItemInline], exact: false },
 		'declaration.parameter': {
 			ids: [
+				TSKindId.AttributedParameter,
 				TSKindId.ClosureParameter,
 				TSKindId.Parameter,
 				TSKindId.ReceiverParameterDeclaration,
 				TSKindId.SelfParameter,
 				TSKindId.VariadicParameter
 			],
-			exact: true
+			exact: false
 		},
 		'declaration.parameter.receiver': {
 			ids: [TSKindId.Parameter, TSKindId.ReceiverParameterDeclaration, TSKindId.SelfParameter],
@@ -6701,6 +6707,7 @@ const table: PortableTable = {
 				TSKindId.AsyncBlock,
 				TSKindId.Attribute,
 				TSKindId.AttributedOrderedField,
+				TSKindId.AttributedParameter,
 				TSKindId.AwaitExpression,
 				TSKindId.BinaryExpression,
 				TSKindId.Block,
@@ -6808,7 +6815,7 @@ const table: PortableTable = {
 				TSKindId.WhileExpression,
 				TSKindId.YieldExpression
 			],
-			exact: true,
+			exact: false,
 			targets: [
 				'attribute',
 				'declaration',
@@ -6851,6 +6858,7 @@ const table: PortableTable = {
 				TSKindId.AssociatedType,
 				TSKindId.Attribute,
 				TSKindId.AttributedOrderedField,
+				TSKindId.AttributedParameter,
 				TSKindId.ClosureParameter,
 				TSKindId.ConstItem,
 				TSKindId.ConstParameter,
@@ -6886,7 +6894,7 @@ const table: PortableTable = {
 				TSKindId.UseAsClause,
 				TSKindId.VariadicParameter
 			],
-			exact: true,
+			exact: false,
 			targets: [
 				'attribute',
 				'declaration',
@@ -7332,6 +7340,16 @@ const table: PortableTable = {
 				refines: ['declaration.member.field.public', 'declaration.member.field']
 			},
 			{ path: 'declaration.member.field', within: [], test: [] }
+		],
+		[TSKindId.AttributedParameter]: [
+			{
+				path: 'declaration.parameter',
+				within: [],
+				test: [
+					{ up: 0, via: [], plan: { op: 'not', of: { op: 'is', types: [232, 231, 230], slots: { '430': 1 } } } },
+					{ up: 0, via: [], plan: { op: 'is', types: [190], slots: { '430': 0 } } }
+				]
+			}
 		],
 		[TSKindId.AwaitExpression]: [{ path: 'expression.await', within: [], test: [] }],
 		[TSKindId.BaseFieldInitializer]: [{ path: 'element.struct.base', within: [], test: [] }],

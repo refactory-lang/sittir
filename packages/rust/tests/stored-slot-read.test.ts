@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { portableRuntime } from '@sittir/common/engine';
+import { portableOn } from '@sittir/common/testing';
 import { storedSlotRead } from '@sittir/common/utils';
 import rust from '../src/index.ts';
 
@@ -33,7 +33,7 @@ describe.each(['object', 'arena'] as const)('a stored slot read before its acces
 	});
 
 	it('leaves a list a portable read walks as its accessor reads it', async () => {
-		const runtime = await portableRuntime(await createEngine(rust, { api: 'strict', nodeStorage }));
+		const runtime = await portableOn(await createEngine(rust, { api: 'strict', nodeStorage }));
 		using engine = runtime.engine;
 		const item = firstOf(engine.parse('const A: &str = "a\\n";'), engine.kinds.ConstItem);
 		runtime.read(item as never);

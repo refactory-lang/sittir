@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { portableRuntime } from '@sittir/common/engine';
+import { portableOn } from '@sittir/common/testing';
 import python from '../src/index.ts';
 
-const runtime = await portableRuntime(await createEngine(python, { api: 'strict' }));
+const runtime = await portableOn(await createEngine(python, { api: 'strict' }));
 const bodyOf = (statements?: readonly unknown[]) => runtime.build({ $path: 'declaration.function', name: 'f', parameters: [], ...(statements === undefined ? {} : { statements }) } as never) as unknown as {
 	$render(): string;
 	body(): { $type: number };

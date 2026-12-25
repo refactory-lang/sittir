@@ -1,4 +1,4 @@
-import type { PortableMountCall } from '@sittir/types';
+import type { PortableMountCall } from './portable-table.ts';
 
 export interface Seat {
 	readonly kind: string;

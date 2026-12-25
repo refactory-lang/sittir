@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { PortableSeat, PortableSlotRoute } from '@sittir/types';
+import type { PortableSeat, PortableSlotRoute } from '@sittir/model/portable-table';
 import { bootstrapDir, isBootstrapped } from '../../../bootstrap/bootstrap.ts';
 import type { EmitInputs } from '../../inputs/index.ts';
 import { emitProbe, runThroughPin } from './support.ts';
@@ -19,7 +19,7 @@ const inputOf = (table: BuildInput['table'], slots: BuildInput['slots']): BuildI
 	grammar: 'python',
 	node: 'PythonNode',
 	map: 'PythonMap',
-	imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
+	imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types', words: '../refused-words.js' },
 	table,
 	slots,
 	viewed: Object.keys(table.paths),

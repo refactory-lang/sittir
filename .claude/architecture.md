@@ -1,91 +1,70 @@
-# Architecture and Data Model
+# Architecture and data model
 
-Use this file when the task touches generated packages, runtime data shapes, or public API design.
+Read this when a task touches generated packages, node data or the public API. What a user of sittir sees is in the [README](../README.md), under Architecture. The compiler's phases are in the [codegen glossary](../docs/compiler-phase-glossary.md).
 
-## Package layers
+## Packages
 
-- `@sittir/types` — zero-runtime TypeScript types such as `AnyUntypedNode`, `ConfigOf<T>`, `TreeNodeOf<T>`, `FromInputOf<T>`, `StringIndexRange`, and `RenderContext`.
-- `@sittir/common` — backend-neutral runtime: `readUntypedNode`, the native boundary, and `createNativeEngine` behind the shared engine interface.
-- `@sittir/codegen` — the compiler (evaluate → link → normalize → simplify → assemble → emit) and emitters producing the grammar-specific packages.
-- `@sittir/cli` — the unified `sittir` binary (`gen`, `tool *`, `validate *`).
-- `@sittir/tools` — validator + diagnostic implementations the CLI dispatches to.
-- `@sittir/legacy-core` — not a production engine (native is the source of truth; the name signals this); retained only as diagnostic/validator tooling (lower-level Nunjucks renderer, shared engine option types).
+| Package | What it holds |
+|---|---|
+| `@sittir/types` | types only: a node's surface, the engine's API, and the shared vocabulary |
+| `@sittir/model` | the facts the generator, the runtime and the tools share: grammar names and paths, rule types, render bodies |
+| `@sittir/common` | the runtime: engines, queries, both node storages, the portable engine, and the loading of a native addon |
+| `@sittir/<lang>` | one package per grammar. The hand-written parts are `grammar.sittir.ts` and `bindings.scm`; everything under `src/` is generated |
+| `@sittir/codegen` | the compiler and the emitters (private) |
+| `@sittir/tools`, `@sittir/cli` | validators, diagnostics and benchmarks, and the `sittir` command that runs them (private) |
 
-## Generated grammar packages
+| Crate | What it holds |
+|---|---|
+| `sittir-core` | parsing, typed reads, the query walk, trivia and rendering, for every grammar |
+| `sittir-<lang>` | one addon per grammar, generated whole. `src/render/` holds the node types with their render functions (`node.rs`), the render options, kind and field ids, and the hash |
+| `sittir-engine` | the library all addons of a process share: one tree-sitter runtime, and what a process holds once |
+| `sittir-node-macros` | the derive that turns a generated node declaration into its reader and its codec |
+| `sittir-parity-tests` | fixtures read and rendered in Rust alone |
 
-Each generated package (`@sittir/rust`, `@sittir/typescript`, `@sittir/python`) exposes:
+## Files of a generated package
 
-- `grammar.ts` — grammar type literal for type projections
-- `types.ts` — concrete interfaces, `TSKindId`, config/tree/from projections, unions
-- `factories/raw.ts` — plain strict builders
-- `factories/coerce.ts` — `.from()` coercers and per-field resolvers
-- `factories/loose.ts` / `factories/strict.ts` — the two builder modules: the default engine's (coercers) and the strict engine's (raw builders), each with its seated builders
-- `factories/overlays/routes.ts` — one route function per sub-factory, seat and refine form, with the `Routes` type
-- `factories/overlays/groups.ts` — the group namespaces' types (`Groups`, `Group`)
-- `factories/overlays/ir.ts` — the wiring written once over a builder module (`builderNamespace`), with the `Ir` type
-- `ir-strict.ts` — the strict engine's namespace, `builderNamespace` over the strict builder module
-- `wrap.ts` — tree node → typed node hydration
-- `is.ts` — type guards (`is.*`, `isNode`, `isTree`, `assert.*`)
-- `utils.ts` — per-grammar client helpers
-- `ir.ts` — the default engine's short-name namespace, `builderNamespace` over the loose builder module
-- `consts.ts` — discoverable arrays/maps of kinds, keywords, operators
-- `engine.ts` / `backend.ts` / `hash.ts` — native-only `createEngine()`, backend selection, baked render-module hash
-- `portable/index.ts`, `portable/build.ts`, `portable/map.ts` — a bound grammar's portable surface, build table and grammar map (the map is not built into `dist`)
-- `index.ts` — barrel exports
-- `../.sittir/render-bodies.json` — one render body per renderable kind (the validators' catalog; the same bodies are compiled into the native crate)
-- `../.sittir/node-model.json5`, `../.sittir/node-model-portable.json5` — debug snapshot of the assembled model, and a bound grammar's portable routes
+| File in `src/` | What it is |
+|---|---|
+| `index.ts`, `descriptor.ts` | what a user imports: the language with `createEngine`, `kinds` and `is`, and the types |
+| `api.ts` | the language's types as one shape (`RustAPI`) and the modules an engine loads. The package exports only this and the index |
+| `types.ts`, `types-internal.ts`, `options.ts` | node, input and render option types |
+| `kinds.ts`, `consts.ts`, `utils.ts`, `is.ts`, `refused-words.ts`, `reparse-hosts.ts` | kind ids, per-kind facts and guards |
+| `factories/objects.ts`, `factories/records.ts` | the strict builders, once per node storage |
+| `factories/raw.ts` | the strict builders of whichever storage the running engine has |
+| `factories/coerce.ts` | the loose builders: they coerce input, then call `raw.ts` |
+| `factories/strict.ts`, `factories/loose.ts`, `factories/overlays/`, `ir-strict.ts`, `ir.ts` | the namespace `engine.build`, for each of the two engines |
+| `wrap.ts`, `records.ts` | what makes a node of what the native reader returns, and each kind's record layout |
+| `portable/` | for a grammar with bindings: a build function per vocabulary path, the projection of a parsed node, and the types of both |
+| `backend.ts`, `render-engine.ts`, `hash.ts` | the addon's loading, and the check that it was built from the same generation |
 
-## Current UntypedNode shape
+`.sittir/` beside `src/` holds what the generator and the validators read: the parser, the compiled grammar (`src/grammar.json`), the assembled model (`node-model.json5`) and one render body per kind (`render-bodies.json`). Nothing in it is read at run time.
 
-- UntypedNode is plain data, not an ES class.
-- Branch nodes use `{ $type, $source, $named, _<field>..., $children? }`.
-- Leaf nodes use `{ $type, $source, $named, $text }`.
-- Field storage is top-level `_<raw_name>` data, not `$fields`.
-- `$source` is numeric provenance: `0 = ts`, `1 = sg`, `2 = factory`.
-- Tree-sitter-facing tree nodes keep the unprefixed API (`type`, `text()`, `children()`, `field()`); only the data/factory surface uses `$` metadata and `_` field storage.
+## A node
 
-## Public API surfaces
+- **A node belongs to the engine that built or read it.** Parsed, built and edited nodes have the same accessors, `$with` setters and guards.
+- **`$type` is the kind id** (`TSKindId`), a number. Code compares ids, never names.
+- **Two storages, one surface.** `nodeStorage: 'arena'`, the default, reads a parsed node as a view over its record and builds immutable records in the engine's arena. `'object'` keeps plain objects.
+- **In object storage** a node with slots is `{ $type, _<slot>…, $_layout? }`, with the slot's name as the grammar spells it, and a text leaf is `{ $type, $text, $_layout? }`. `$_layout` holds the place a read node came from and the trivia it owns. Keys that start with `$_` are the engine's own.
+- **Where a node came from** is a stamp under a symbol (`sourceOf`): read from a parse, or made by a builder. A `$with` rebuild counts as made.
 
-Three equivalent ways to reach a per-kind family:
+## How data flows
 
-```ts
-import type { FunctionItem, ConfigFor, NamespaceMap } from '@sittir/rust';
+A file is parsed once into native memory. Reads, edits and renders work against that tree:
 
-FunctionItem.Config;
-ConfigFor<'function_item'>;
-NamespaceMap['function_item']['Config'];
+```mermaid
+flowchart LR
+    S[source text] -->|parse| T[native tree]
+    T -->|typed read, one level at a time| N[node]
+    I[config, text or nodes] -->|builder| N
+    N -->|"$with"| N
+    N -->|"render: slots through the kind's render body, untouched parts from the source bytes"| O[output text]
+    T -->|query walk in Rust| N
 ```
 
-Guarding and narrowing:
+## Decisions to keep
 
-```ts
-import { is, isNode, isTree, assert } from '@sittir/rust';
-
-if (is.functionItem(v) && isNode(v)) v.name();
-if (is.expression(v) && isTree(v)) v.field('name');
-assert.functionItem(v);
-```
-
-IR namespace access stays tree-shakeable:
-
-```ts
-import { ir, expression } from '@sittir/rust';
-
-ir.binaryExpression(config);
-ir.expression.binary(config);
-expression.binary(config);
-```
-
-## Data-flow tiers
-
-- **Factory input** — `Config` uses camelCase ergonomic keys.
-- **Factory output** — UntypedNode with pure getters, `$with` setters, and `withMethods<T>` helpers.
-- **From input/output** — same shape as factory output, with loose resolution layered on top.
-- **readUntypedNode / readNode** — raw tree input mapped into UntypedNode with no ergonomic translation (`readUntypedNode` plain, `readNode` wrapped).
-- **Render input** — runtime reads `_raw_name` fields and `$children` directly.
-
-## Design decisions to preserve
-
-- Prefer one shared shape across factory, wrap, from, and render flows.
-- Generated clients close over the grammar-specific render/to-edit helpers.
-- Supertype unions and namespace aliases are part of the public surface, not just internal codegen details.
+- **Native only.** There is no JavaScript renderer. An engine refuses an addon built from another generation.
+- **An untouched node renders the bytes it was read from.** Only what an edit rebuilds is written anew, with the engine's render options.
+- **Generated code writes the answer as code:** a switch on the kind id, and direct calls to the builders. It reads no generated table and looks up no kind name at run time. The loose builders still read tables until they are generated this way; add no new one.
+- **One fact, one source.** What two generated files need is worked out once in the compiler and written into both.
+- **Generated files are never edited by hand.** The grammar, the bindings or the generator changes, and the output follows.

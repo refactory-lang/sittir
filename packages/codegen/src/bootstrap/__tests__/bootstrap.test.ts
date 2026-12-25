@@ -167,15 +167,15 @@ describe('the pinned build\'s declarations', () => {
 		const dir = pinnedPackages();
 		const root = checkout();
 		mkdirSync(join(root, 'packages', 'types', 'src'), { recursive: true });
-		writeFileSync(join(root, 'packages', 'types', 'package.json'), JSON.stringify({ name: '@sittir/types', exports: { '.': { types: './src/index.ts' }, './portable-build': { types: './src/portable-build.ts' } } }));
+		writeFileSync(join(root, 'packages', 'types', 'package.json'), JSON.stringify({ name: '@sittir/types', exports: { '.': { types: './src/index.ts' }, './query-plan': { types: './src/query-plan.ts' } } }));
 		writeFileSync(join(root, 'packages', 'types', 'src', 'index.ts'), '');
-		writeFileSync(join(root, 'packages', 'types', 'src', 'portable-build.ts'), '');
+		writeFileSync(join(root, 'packages', 'types', 'src', 'query-plan.ts'), '');
 		mkdirSync(join(dir, 'packages', 'types', 'src'), { recursive: true });
-		writeFileSync(join(dir, 'packages', 'types', 'package.json'), JSON.stringify({ name: '@sittir/types', exports: { '.': { types: './src/index.ts' }, './portable-build': { types: './src/portable-build.ts' } } }));
-		writeFileSync(join(dir, 'packages', 'types', 'src', 'portable-build.ts'), '');
+		writeFileSync(join(dir, 'packages', 'types', 'package.json'), JSON.stringify({ name: '@sittir/types', exports: { '.': { types: './src/index.ts' }, './query-plan': { types: './src/query-plan.ts' } } }));
+		writeFileSync(join(dir, 'packages', 'types', 'src', 'query-plan.ts'), '');
 		expect(pinnedTypePaths(dir, root)).toMatchObject({
 			'@sittir/types': [join(dir, 'packages/types/src/index.ts')],
-			'@sittir/types/portable-build': [join(root, 'packages/types/src/portable-build.ts')]
+			'@sittir/types/query-plan': [join(root, 'packages/types/src/query-plan.ts')]
 		});
 	});
 

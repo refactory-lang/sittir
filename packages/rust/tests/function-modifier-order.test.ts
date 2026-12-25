@@ -1,14 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { portableRuntime } from '@sittir/common/engine';
-import { sharedEngine } from '@sittir/common/testing';
+import { portableOn, sharedEngine } from '@sittir/common/testing';
 import rust from '../src/index.ts';
 
 type Read = Readonly<Record<string, unknown>>;
 
 const runtimes = {
-	object: await portableRuntime(await sharedEngine(() => createEngine(rust, { api: 'strict', nodeStorage: 'object' }))),
-	arena: await portableRuntime(await sharedEngine(() => createEngine(rust, { api: 'strict', nodeStorage: 'arena' })))
+	object: await portableOn(await sharedEngine(() => createEngine(rust, { api: 'strict', nodeStorage: 'object' }))),
+	arena: await portableOn(await sharedEngine(() => createEngine(rust, { api: 'strict', nodeStorage: 'arena' })))
 };
 const extern = { $path: 'modifier.extern', abi: { $path: 'literal.string', elements: ['C'] } };
 const fn = { $path: 'declaration.function', name: 'f', parameters: [], statements: [] };

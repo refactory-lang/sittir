@@ -1,6 +1,12 @@
 # Shared arena: one typed node across the native boundary
 
-**Status:** ruled by the maintainer, 2026-10-04: the direction below and the ten open choices plus
+**Status:** built, with `nodeStorage: 'arena'` as the default. Four later specs changed parts of it and
+hold where they differ: an arena parse writes every record at once
+(`2026-11-06-arena-trees-from-records-design.md`), a node's identity is its address
+(`2026-12-01-one-view-per-kind-design.md`), leaves are references to text
+(`2026-12-07-record-deduplication-design.md`), and comments are seated by the parse
+(`2026-11-15-parsed-comments-at-parse-design.md`). The design being built now
+(`2026-12-16-textref-rendered-text-design.md`) replaces its ownership and release by counts. Ruled by the maintainer, 2026-10-04: the direction below and the ten open choices plus
 the one they raised (**Rulings (2026-10-04)**, at the end). Written 2026-10-01 and revised
 2026-10-04 against master `106475358`; later rulings amend it where they change a section. The rest
 follows from the direction, the measurements below, or rulings already made. Where the arena work
@@ -21,7 +27,7 @@ stands and in what order it goes: the arena plan's "Order across the arena work"
 - **This reverses the client-side projection for reads.** The native reader stops handing the
   wrap parser-keyed untyped data; the JavaScript wrap shrinks to attaching members: accessors,
   `$with`, `$render`, `$trivia`, `$query`, `$engine`.
-- **Reads stay lazy.**
+- **Reads stay lazy in object storage.** An arena parse writes every record at once.
 
 The 2026-10-01 draft's read side, a whole-tree image written at parse and projected in
 JavaScript, is withdrawn (§ Alternatives considered). Its render side, records read in place, is
@@ -130,8 +136,8 @@ through the one sink. This design changes how nodes reach each side, not how the
 
 ## Goal
 
-- Reads stay lazy: one level unless a read asks for more, and a child past the depth read is a
-  coordinate.
+- Reads in object storage stay lazy: one level unless a read asks for more, and a child past the
+  depth read is a coordinate.
 - A node is projected once, natively, into its kind's native node. The native node that is read is the
   node that is rendered.
 - The JavaScript wrap attaches members and decides nothing about storage.
@@ -457,10 +463,8 @@ none either (ruling 14).
 - **A built leaf is its cell.** Its holder's cell holds its kind, its text as a string reference,
   and the edges the holder changed beside it, which are facts of the site, as a child cell's are. It
   is never a record and has no address, so a leaf with no sides takes no storage beyond its cell.
-- **The holder keeps the leaf object.** A holder keeps each leaf object its builder was given, and a
-  read of that slot returns it, as it does for every child a builder is given (ruling 11). A slot
-  given a leaf's text holds the leaf object its builder makes from that text when it builds the
-  holder, and a read returns that object; a text slot (a token interior's capture) holds the text
+- **A leaf builder returns a frozen literal,** with no comments and no address. Reading the slot it is
+  placed in makes a view bound to that place. A text slot (a token interior's capture) holds the text
   itself, a built-text cell on records, and a read returns the string. Records and objects match on
   both.
 - **Sides by site.** A leaf's sides are on its object, as object construction holds them, and the
@@ -556,7 +560,7 @@ travel with it.
 
 - **A parsed tree's table** is on the native `ParsedTree`, keyed by (node, side): the sides one
   token walk assigns from the source and the tree. It lands in step 3, ahead of the record wire,
-  which it does not need; the arena-tables plan (`docs/superpowers/plans/2026-10-10-arena-tables.md`)
+  which it does not need; the arena-tables plan (`docs/archive/superpowers/plans/2026-10-10-arena-tables.md`)
   holds the order.
 - **A parsed unit's assigned sides** are keyed by its row, as any parsed node's are: the row is the
   tree's node at the unit's site, which its holder's cell names, so reading them needs no record.
@@ -570,8 +574,8 @@ travel with it.
   with it when it is placed, and a built leaf's are written to each site it is placed at (§ Leaves). The store lands with the record step (ruling 6.3), when built nodes
   get arena storage. Until then a built node keeps its trivia on the node, and `$trivia` reads the
   same on parsed and built nodes.
-- **A parsed node's record holds no trivia:** its tree's table does. Prepare resolves no trivia
-  joins beside the records.
+- **In arena storage the parse writes each side beside the record;** in object storage the tree's
+  table holds it. Prepare resolves no trivia joins beside the records.
 - **The render reads trivia from native storage only.** A node with no edited side within its
   range renders as its source bytes, and its holder prints its leading and trailing around them.
   A node with an edited side within renders from its template and children, printing each child's
@@ -658,8 +662,7 @@ members in the builder's literal — changed all three, and the maintainer ruled
   coordinate.
 - **Relative coordinates.** Placed between the typed reader and the record wire (ruling 6), and
   designed against the tree and index in `2026-10-06-relative-coordinates-design.md`: relative points
-  exist only in snapshot data, identity is the tree and the index through one registry per tree,
-  and an edited-index set replaces the fold walk. That design states what the record layout must
+  exist only in snapshot data, and identity is a node's place, which `a.$equals(b)` compares. That design states what the record layout must
   allow. The trivia table takes over its trivia ownership: a comment's side is assigned once at
   read and kept natively, by node, so prepare joins no trivia. The table's edited sides replace
   the edited-index set.

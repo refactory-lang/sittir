@@ -1,6 +1,6 @@
 # The binding generator
 
-**Status:** Design spec. It implements the bindings map, from a grammar's kinds to the vocabulary's, as the portable engine's read and build over a grammar's typed surface. The portable surface itself belongs to the bindings and vocabulary design: the engine surface and `attach`, structures and `build`, portable nodes, `$value`, role tests and identity. This spec says what the generator emits to realize them, and how. Measurements and the probe they come from are in `docs/superpowers/probes/2026-10-06-binding-generator/`.
+**Status:** Built, in the form the generated-builders spec gives the surface (`2026-11-13-portable-generated-builders-design.md`): `parse` and `project(node)` return plain data, and the builders are generated code. This spec stays the authority on routes (§ 3), on how a build picks its form and its numbers (§ 2.4), and on the causes conformance counts (§ 4). The portable surface itself belongs to the bindings and vocabulary design. Measurements and the probe they come from are in `docs/superpowers/probes/2026-10-06-binding-generator/`.
 
 ## 1. Scope
 
@@ -50,9 +50,11 @@ These go into the grammar package's types module, beside `ParsedByKindId` and `B
   Each entry is one alias per kind (`type VK_FunctionItem = …`), so a container that contains itself, such as a token tree, resolves through its array rather than through a circular indexed access.
 - **`ViewOf<N>`** maps a reader's result type through `ViewByKind`, distributing over the reader's union and keeping `undefined` where the slot is optional. **`EnumViewByKind`** and **`ViewEnumOf<N>`** do the same for a token that is a value of a claimed enum (§2.3).
 - **`Backward`,** the grammar kinds a node crosses low→high on its own: those whose every fact the node itself decides, by its kind, its field literals, its own text and its own tokens, with nothing from its ancestors. No claim is placed (bindings spec §9). A claim a grammar site decides is a kind of its own: rust's methods, with a receiver or without, and signatures inside impls and traits are claims on the alias kinds `method_declaration` and `signature_method_declaration`, which `$type` decides, so `function_item` and `function_signature_item` cross on their own. A fact of a node's position is its parent's member. `Backward` leaves out only a kind with a fact its envelope may set: python's `method_declaration`, which `decorated_definition` makes static from its own `@staticmethod`, is reached through the envelope. The census of the placed claims this replaced is in `docs/superpowers/probes/2026-10-10-placed-claims/`.
-- **`attach` and `is` overloads** are typed from these maps: a portable engine's `attach` from `Backward` and `ViewByKind`, a grammar engine's from the vocabulary kinds the map builds; `is.<role path>` narrows a grammar node to the row's grammar types and a portable node to the vocabulary interface.
+- **`is` overloads** are typed from these maps: `is.<role path>` narrows a grammar node to the row's grammar types and a portable node to the vocabulary interface.
 
 ### 2.2 Portable node literals
+
+The closure form below is what `tool portable-conformance` checks types with. An engine doesn't return it: a portable parse and `project(node)` return plain data (`{ $path: 'file', … }`).
 
 There is one factory per read entry, meaning a grammar kind and one vocabulary kind it can be. It returns that kind's entry in `VocabViews`, an object literal whose one public data member is `$type`:
 
@@ -78,7 +80,7 @@ const FunctionItemAsDeclarationFunction = (n: T.FunctionItem.Parsed, set: readon
 
 ### 2.3 The read dispatch
 
-The portable engine's `parse` enters at the root, and its `attach` accepts a low-level node whose kind is in `Backward`. Behind both, the member closures share one internal dispatch that takes any value:
+The portable engine's `parse` enters at the root, and `project(node)` at the node it is given. Behind both, the member closures share one internal dispatch that takes any value:
 
 - **A node,** by its `$type`. A grammar kind with several entries tests them most specific first: predicate claims, then claims with more field literals. A literal is tested by comparing the slot's stored token with the literal's kind id. A predicate claim (`#eq?`, `#match?`) is tested on the text of the node its capture names, read along that capture's route (python's constructor claim compares `@name`, not the function, with `"__init__"`), and a template fills its holes from the regex's named groups. A container unwraps to its elements with its element slot's reader, and an absent optional list reads as `[]`. An envelope that unwraps its element passes the facts its own captures decide to the element's factory, one level down, into the element's flags (python's `decorated_definition`, from its decorator's text); nothing queries a node's ancestors.
 - **A token kind id,** as the vocabulary's const string for it. Where a slot admits a claimed enum, the slot decides that the id is that enum's value, since the two readings are one number: `bool` as a `primitive_type` value and `bool` as a slot's terminal share a kind id.
@@ -118,13 +120,9 @@ The portable engine's `build` is typed per kind from the vocabulary. A structure
 
 The input is runtime data (a structure can arrive as JSON), so the build side calls the strict builders through one checked boundary, `call(factory, input)`. The per-kind types check what is written in code; the round-trip lane checks the rest. On the low-level surface the same generic build is keyed by `$type`.
 
-### 2.5 Crossing and role tests
+### 2.5 Role tests
 
-`attach` runs on the read and build entries and takes nothing else from the generator.
-
-- **Low→high:** a node of a `Backward` kind is read through its read entries. A parsed node keeps its tree row and is re-wrapped with no reparse; a built node is rebuilt with the portable builders, its members read through the read entries and built through the build entries.
-- **High→low:** a parsed portable node is re-wrapped as its low-level node from the same row; a built one is rebuilt through the build entries.
-- **A node of the engine's own surface:** a node bound to this engine is returned as is; one bound to another engine of the same surface is re-wrapped from its row when parsed, or rebuilt when built, exactly as a crossing is. No identity is promised either way.
+A node of the language, parsed or built, is read through `project(node)`, and a structure goes the other way by being built: `build` returns the language's own node. So nothing here moves a node between surfaces.
 
 `is.<role path>(x)` decides from `$type`, the node's own predicates and its flags. The read entries under the path, a grammar kind set plus slot constraints (`operator: "+="`), text predicates and kind tests, compile into the query facet's plan form, one derivation and no separate kind table, and each of the path's flags into a plan of its own, tested on the node. A kind test is the plan's `is` op, which holds where a slot holds a node of one of its kinds, and a step toward a captured child may take the slot's `first` or `last` value. The plan tests only the node and its captured children, so no query runs over the tree. A guard tests each fact its path names, not the path as a prefix (bindings spec §3.3): it sits under every path that names its facts, so `is.declaration.method.public` passes a public getter, and a flag's guard passes alongside the node's refinement.
 

@@ -994,20 +994,11 @@ The `portable-kind-unclaimed` floor: the kinds a route seats that no claim or co
 
 ```text
 				// object_type_content — a single visible rule whose separator is
-				// itself a nonterminal `choice(',', ';')`. Under the separator-as-
-				// slot model (docs/superpowers/specs/2026-07-12-separator-as-slot-
-				// design.md), a rule-shaped separator's per-instance kind is
-				// captured on the wire (`_separator_kind`) and resynthesized at
-				// render time from a compile-time KindId→literal match — so one
-				// shared rule can correctly preserve either delimiter, unlike the
-				// old comma/semi split this replaces (which needed two rules only
-				// because the previous model could store just one compile-time-
-				// constant separator string per rule). This also lets a genuinely
-				// mixed-delimiter instance (`{ a, b; c }`, legal upstream) parse
-				// and round-trip instead of hitting an ERROR node, though a mixed
-				// instance's per-gap delimiter choice isn't individually preserved
-				// (`_separator_kind` assumes a uniform separator — out of scope,
-				// see the design doc).
+				// itself a `choice(',', ';')`. The reader stamps the list's
+				// separator from the source, and the list's `separator` option
+				// names the one it is written with, so one rule holds both
+				// spellings, and an instance that mixes them (`{ a, b; c }`, legal
+				// upstream) parses as one list.
 ```
 
 ### `interface_body` — no override possible (`packages/typescript/grammar.sittir.ts`)

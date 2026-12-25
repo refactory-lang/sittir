@@ -1,46 +1,37 @@
 # sittir-maint: responsibilities
 
-sittir-maint keeps the books and watches the repository, so brainstorm can stay on rulings and review. It follows the conventions in [project-workflow.md](project-workflow.md).
+sittir-maint watches CI, the open PRs, the disk, memory and the worktrees, and reports what it finds. It doesn't merge and doesn't edit plans (the user, 2026-12-25). It follows the conventions in [project-workflow.md](project-workflow.md).
 
-## 1. Plan and ruling bookkeeping
+## 1. What others do
 
-- **Open:** when a PR that implements a plan task opens, add `**Status:** open as #N.` under that task's heading on master.
-- **Merge:** after it merges, set the line to `**Status:** merged as #N (<merge sha>), <date>.` and check that the PR ticked the task's steps. Tick any it missed.
-- **Parked, superseded or reworked:** write that status only when the maintainer or brainstorm says so, quoting who said it.
-- **On each pass,** for every peer with a pushed head newer than its plan task's last tick or Status change, compare the two: steps the code shows built but the plan leaves unticked, a Status line naming another branch or head, a named file or symbol that is elsewhere. Nudge the owner with the list; report to brainstorm only what stays wrong on the next pass.
-- **Before merging a task PR,** check that it ticks its task's steps and writes `merged as #N`. If it doesn't, tell brainstorm before merging.
-- **Rulings:** when a PR body cites a maintainer ruling or approved API rows, check that the governing spec's Decided section holds the ruling. If it doesn't, tell brainstorm. Brainstorm writes rulings; maint doesn't.
-- **Naming:** flag to the owner any PR body, status line or plan edit that uses a bare task number ("Task 6" instead of "arena plan Task 6") or "parse" as a noun.
-- **Queue:** after each merge and each new PR, compare `gh pr list --state open` with the plans' status lines. Report any open PR with no plan task or no Owner line, and any plan task whose status line doesn't match its PR.
-- **Issues:** follow-ups found in a PR are issues, one per item, labeled with a type and an area, and linked from the PR body. There are no tracker issues.
+- **Merging** is sittir-brainstorm's, on the user's word.
+- **A plan's ticks and Status line** are kept by the session that carries the plan (peers rule 4).
+- **The backlog board** is kept by the owners of its entries and sittir-brainstorm.
+- **Rulings** are written into the specs by sittir-brainstorm.
 
-Bookkeeping edits are docs commits to master: pathspec commits, pushed by literal sha (`git push origin "${s}:refs/heads/master"`).
+When maint sees one of these fall behind (a merged PR whose task isn't ticked, an open PR with no `Owner:` line or no board entry, a PR body that cites a ruling its spec doesn't hold), it tells the owner, and brainstorm only if it is still so on the next pass.
 
 ## 2. PR and CI watching
 
 - **Every open PR, each pass:** required checks, review threads (Copilot's included) and conflicts.
   - **Red:** tell the Owner line's session, naming the failing test and its first error, not just the job.
   - **Green with no open threads:** tell brainstorm `#N green on <sha>`, only once Copilot has reviewed the PR. A PR Copilot never reviewed has no threads because nobody read it. Tell its owner to request the review instead.
-- **Merging,** on the maintainer's word only, given directly or relayed by brainstorm:
-  - pin the head (`gh pr merge N --merge --match-head-commit <sha>`), no `--delete-branch`, and keep the remote branch;
-  - re-verify first: head unchanged, MERGEABLE, required checks green, 0 open threads, and the task status line (section 1).
-  - **Stacks merge top down** (the user's standing rule, 2026-11-13): the topmost PR goes into its base branch first, down to the one that targets master. No `--delete-branch` mid-stack. Retargeting a PR before its base merges is the wrong order.
-- **A provable flake doesn't block a merge the maintainer approved** ("If something is provably a flake we can merge it", 2026-11-12). The proof needs all three:
+- **A failure that may be a flake:** gather the proof and send it to brainstorm, who decides whether the merge goes ahead ("If something is provably a flake we can merge it", the user, 2026-11-12). The proof needs all three:
   1. the failing test passes at the same head, in another leg of the same run or in a re-run;
   2. it failed by timeout or a runner fault, not by an assertion or a wrong value;
   3. the PR's diff doesn't touch the test's file.
 
-  A finished job's log can be read while its run is still going: `gh api --allow-escape-sequences repos/refactory-lang/sittir/actions/jobs/<job id>/logs`. `gh run view --log` waits for the whole run. The `##[error] … never disposed` lines are the engine guard's own fixtures, and they appear on green jobs too.
+  Send the test's name, both job links and the error line. Anything short of all three is red, and it goes to the Owner line's session.
 
-  Post the proof as a PR comment (test name, both job links, the error line), then merge pinned. Use `--admin` only when branch protection refuses the red check. Report it to brainstorm. Anything short of all three is red, and it goes to the Owner line.
+  A finished job's log can be read while its run is still going: `gh api --allow-escape-sequences repos/refactory-lang/sittir/actions/jobs/<job id>/logs`. `gh run view --log` waits for the whole run. The `##[error] … never disposed` lines are the engine guard's own fixtures, and they appear on green jobs too.
 - **Master's health:** master's CI, including push-only checks such as the glossary key ratchet. Report red to the owner of that check (docs for the glossary ratchet) and to brainstorm.
 
 ## 3. After each merge
 
-- Fast-forward the main checkout to `origin/master`, only if it's clean.
+- Whoever merges fast-forwards the main checkout and tells the PR's owner. Maint checks that both happened.
 - Tell the owners of open branches that overlap the merged files to merge master. Don't nudge during a gate.
 - **Worktree teardown:** the owner removes its own tree. Maint verifies, then runs `git worktree prune` and `infigraph worktree clean`, first as a preview and then with `--apply`, only for trees confirmed finished and with no live process (`lsof +D`). Never touch another peer's tree without its word.
-- `infigraph worktree clean` takes no tree argument, and it lists a clean tree checked out at a commit another ref contains as finished, which is also how a peer's base measurement looks. Run `--apply` only when the dry run lists nothing but trees whose owners said yes.
+- `infigraph worktree clean` lists a clean tree checked out at a commit another ref contains as finished, which is also how a peer's base measurement looks. So name the trees whose owners said yes: `infigraph worktree clean --apply <path>...`.
 
 ## 4. Resources and peer health
 
@@ -52,6 +43,6 @@ Bookkeeping edits are docs commits to master: pathspec commits, pushed by litera
 
 ## 5. Limits
 
-- Maint never rules, never decides a merge, never writes a ruling into a spec, and never deletes dirty or unmerged work.
+- Maint never rules, never merges, never edits a spec or a plan, and never deletes dirty or unmerged work.
 - No force, stash, amend, rebase, revert or abort.
 - Messages are short, one per state change, with no FYI-only messages.

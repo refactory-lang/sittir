@@ -1,6 +1,6 @@
 import { asciiJson } from '../../util/generated-source.ts';
 import { isBlankVariantName } from '@sittir/model/variant';
-import type { PortableMountCall } from '@sittir/types';
+import type { PortableMountCall } from '@sittir/model/portable-table';
 import { emitShapeFailure } from '../../compiler/diagnostics/emit-diagnostics.ts';
 import type { NodeMap } from '../../compiler/types.ts';
 import type { InnerSideCtx } from '../../compiler/model/trivia.ts';

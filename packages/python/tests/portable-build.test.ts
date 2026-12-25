@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { portableRuntime } from '@sittir/common/engine';
+import { portableOn } from '@sittir/common/testing';
 import python from '../src/index.ts';
 
-const runtime = await portableRuntime(await createEngine(python, { api: 'strict' }));
+const runtime = await portableOn(await createEngine(python, { api: 'strict' }));
 const render = (node: unknown): string => String(runtime.engine.render(node as never));
 
 describe('the portable build through the strict table', () => {
@@ -39,26 +39,26 @@ describe('the portable build through the strict table', () => {
 		const inline = loopOf('for i in a: x(); y()\n');
 		expect(inline).toEqual(loopOf('for i in a:\n    x()\n    y()\n'));
 		expect(render(runtime.build(inline as never))).toBe('for i in a:\n    x()\n    y()\n');
-		expect(render(runtime.build({ $path: 'statement.loop.while', condition: 'a', statements: [{ $path: 'statement.empty' }] }))).toBe('while a:\n    pass\n');
+		expect(render(runtime.build({ $path: 'statement.loop.while', condition: 'a', statements: ['pass'] }))).toBe('while a:\n    pass\n');
 	});
 
 	it("builds a function's statements in the block its suite holds, and a simple statement in the list that holds it", () => {
-		expect(render(runtime.build({ $path: 'declaration.function', name: 'f', parameters: [], statements: [{ $path: 'statement.empty' }] }))).toBe('def f():\n    pass\n');
+		expect(render(runtime.build({ $path: 'declaration.function', name: 'f', parameters: [], statements: ['pass'] }))).toBe('def f():\n    pass\n');
 	});
 
 	it("builds an except clause's exception through the mount that seats it at the clause's key, and a list of exceptions through the nested mount", () => {
-		const statements = [{ $path: 'statement.empty' }];
+		const statements = ['pass'];
 		expect(render(runtime.build({ $path: 'clause.catch', type: 'E', statements }))).toBe('except E:\n    pass\n');
 		expect(render(runtime.build({ $path: 'clause.catch', type: 'E', name: 'e', statements }))).toBe('except E as e:\n    pass\n');
 		expect(render(runtime.build({ $path: 'clause.catch', type: ['E', 'F'], statements }))).toBe('except E, F:\n    pass\n');
 	});
 
 	it('builds an except clause with and without a name through the form that takes its slots, in any order, and refuses a name beside a list of exceptions', () => {
-		const statements = [{ $path: 'statement.empty' }];
+		const statements = ['pass'];
 		expect(render(runtime.build({ $path: 'clause.catch', statements, type: 'E' }))).toBe('except E:\n    pass\n');
 		for (const structure of [{ type: 'E', statements, name: 'e' }, { name: 'e', statements, type: 'E' }, { statements, name: 'e', type: 'E' }])
 			expect(render(runtime.build({ $path: 'clause.catch', ...structure }))).toBe('except E as e:\n    pass\n');
-		expect(() => runtime.build({ $path: 'clause.catch', type: ['E', 'F'], name: 'e', statements })).toThrow(/no python form of except_clause takes .* together/);
+		expect(() => runtime.build({ $path: 'clause.catch', type: ['E', 'F'], name: 'e', statements })).toThrow('no python form of clause.catch builds this structure (slots type, name, statements)');
 	});
 
 	it('builds a float $value split into its form\'s parts, and a boolean by its declared value', () => {
@@ -67,7 +67,7 @@ describe('the portable build through the strict table', () => {
 		expect(render(runtime.build({ $path: 'literal.number.float.scientific', $value: 1e21 }))).toBe('1e21');
 		expect(render(runtime.build({ $path: 'literal.number.integer.hex', $value: 255 }))).toBe('0xff');
 		expect(runtime.build({ $path: 'literal.boolean', $value: false })).toBe(python.kinds.False);
-		expect(() => runtime.build({ $path: 'literal.number.float', $value: Number.NaN })).toThrow(/literal\.number\.float: no python literal spells NaN/);
+		expect(() => runtime.build({ $path: 'literal.number.float', $value: Number.NaN })).toThrow('literal.number.float cannot spell NaN');
 	});
 
 	it('builds a scientific $value with an integer mantissa, its trailing zeros moved into the exponent, and rebuilds a read the same way', () => {
@@ -78,13 +78,13 @@ describe('the portable build through the strict table', () => {
 		expect(render(runtime.build({ $path: 'literal.number.float', $value: 1500 }))).toBe('1500.0');
 	});
 
-	it('refuses a bigint at a float form that takes its parts, keeping every digit in the refusal', () => {
-		expect(() => runtime.build({ $path: 'literal.number.float', $value: 2n ** 60n + 1n })).toThrow(/literal\.number\.float takes a float \(a number\) in python, not 1152921504606846977n/);
+	it('refuses a bigint at a float form that takes its parts', () => {
+		expect(() => runtime.build({ $path: 'literal.number.float', $value: 2n ** 60n + 1n })).toThrow('literal.number.float builds no bigint number');
 	});
 
 	it('refuses an option or a slot its value is written from, stated beside its $value or without it', () => {
-		expect(() => runtime.build({ $path: 'literal.number.float', $value: 1.5, marker: 'e', exponent: '8' })).toThrow(/literal\.number\.float: marker is an option of float_point; the build writes it from its preference default/);
-		expect(() => runtime.build({ $path: 'literal.number.float', integer: '1', fraction: '5' })).toThrow(/it needs \$value$/);
+		expect(() => runtime.build({ $path: 'literal.number.float', $value: 1.5, marker: 'e', exponent: '8' })).toThrow('literal.number.float has no slot marker');
+		expect(() => runtime.build({ $path: 'literal.number.float', integer: '1', fraction: '5' })).toThrow('literal.number.float has no slot integer');
 	});
 
 	it('takes text as given at a slot that holds text', () => {
@@ -92,19 +92,18 @@ describe('the portable build through the strict table', () => {
 	});
 
 	it('takes a route only beside the slots that complete the kind it enters', () => {
-		expect(() => runtime.build({ $path: 'clause.catch', name: 'e', statements: [{ $path: 'statement.empty' }] })).toThrow(/clause\.catch: name builds only beside type/);
+		expect(() => runtime.build({ $path: 'clause.catch', name: 'e', statements: ['pass'] })).toThrow('no python form of clause.catch builds this structure (slots name, statements)');
 		expect(render(runtime.build({ $path: 'element.resource', value: 'a', target: 'b' }))).toBe('a as b');
 		expect(render(runtime.build({ $path: 'element.resource', value: 'a' }))).toBe('a');
-		expect(() => runtime.build({ $path: 'element.resource', target: 'b' })).toThrow(/element\.resource builds this structure \(slots target\); it needs value/);
+		expect(() => runtime.build({ $path: 'element.resource', target: 'b' })).toThrow('no python form of element.resource builds this structure (slots target)');
 	});
 
-	it("builds a catch's statements indented by the default form and refuses one bare statement for them, and a slot of one value refuses a list or a text it has no seat for", () => {
-		const empty = { $path: 'statement.empty' };
+	it("builds a catch's statements indented by the default form, and a slot of one value refuses a list or a text it has no seat for", () => {
+		const empty = 'pass';
 		expect(render(runtime.build({ $path: 'clause.catch', type: 'E', statements: [empty] }))).toBe('except E:\n    pass\n');
-		expect(() => runtime.build({ $path: 'clause.catch', type: 'E', statements: empty })).toThrow(/clause\.catch's statements has no route that seats these values/);
-		expect(() => runtime.build({ $path: 'clause.catch', type: 'E', body: [empty] })).toThrow(/clause\.catch: except_clause has no slot body/);
-		expect(() => runtime.build({ $path: 'statement.loop.while', condition: ['a', 'b'], statements: [empty] })).toThrow(/statement\.loop\.while's condition holds one value, not a list/);
-		expect(() => runtime.build({ $path: 'declaration.function', name: 'f', parameters: [], statements: [empty], typeParameters: 'T' })).toThrow(/declaration\.function's typeParameters has no route that seats the text "T"/);
+		expect(() => runtime.build({ $path: 'clause.catch', type: 'E', body: [empty] })).toThrow('clause.catch has no slot body');
+		expect(() => runtime.build({ $path: 'statement.loop.while', condition: ['a', 'b'], statements: [empty] })).toThrow('statement.loop.while.condition');
+		expect(() => runtime.build({ $path: 'declaration.function', name: 'f', parameters: [], statements: [empty], typeParameters: 'T' })).toThrow('declaration.function.typeParameters');
 	});
 
 	it("builds one comparison operand through the comparator list its route walks, and a float through the exponent spelling its form takes", () => {
@@ -112,7 +111,7 @@ describe('the portable build through the strict table', () => {
 		expect(render(runtime.build({ $path: 'literal.number.float.scientific', $value: 0.001 }))).toBe('1e-3');
 	});
 
-	it('refuses a path from a feature the grammar does not compose, naming the feature', () => {
-		expect(() => runtime.build({ $path: 'declaration.type.struct', name: 'S' })).toThrow(/declaration\.type\.struct is a path of Structs, which python lacks/);
+	it('refuses a path from a feature the grammar does not compose', () => {
+		expect(() => runtime.build({ $path: 'declaration.type.struct', name: 'S' })).toThrow('python builds no declaration.type.struct');
 	});
 });

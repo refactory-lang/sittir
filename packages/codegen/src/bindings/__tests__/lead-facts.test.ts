@@ -58,7 +58,7 @@ const MODEL: SlotModel = new Map(
 		node('entries_receiver', [slot('receiver', ['receiver_parameter']), slot('entries_receiver_group', ['entries_receiver_group'])]),
 		node('entries_receiver_group', [slot('elements', ['entries'])]),
 		node('parameter', [slot('attribute', ['attribute'], { required: false }), slot('name', ['identifier', 'self']), slot('type', ['type_identifier', 'identifier']), slot('default', ['identifier'])]),
-		node('receiver_parameter', [slot('attribute', ['attribute'], { required: false }), slot('name', ['self']), slot('type', ['type_identifier', 'identifier'])]),
+		node('receiver_parameter', [slot('attribute', ['attribute'], { required: false }), slot('name', ['self'], { required: true }), slot('type', ['type_identifier', 'identifier'])]),
 		node('attribute'),
 		node('identifier'),
 		node('self'),
@@ -242,6 +242,23 @@ describe('lead fact projection', () => {
 		};
 		const claim = projectLeadFacts(facts, [union]).claims[0]!;
 		expect(claim.children).toContainEqual(expect.objectContaining({ kinds: ['self'] }));
+	});
+
+	it.each([
+		['a child of a kind the form holds nowhere', '(parameter default: (identifier) @default) @declaration.parameter'],
+		['no kind the form can hold there', '((parameter name: _ @name) @declaration.parameter (#not-kind-eq? @name "self"))']
+	])('copies a claim onto the receiver form only where the form can meet its tests: %s', async (_tests, pattern) => {
+		const facts = await readBindings(pattern);
+		expect(projectLeadFacts(facts, [effect]).claims).toEqual(facts.claims);
+	});
+
+	it("names a lead's own kind in the receiver form's kind predicates beside the source kind", async () => {
+		const facts = await readBindings('((wrapped parameter: _ @value) @declaration.parameter (#not-kind-eq? @value "parameter"))');
+		const model = new Map([...MODEL, ...[node('wrapped', [slot('parameter', ['parameter', 'identifier'])]), node('wrapped_receiver', [slot('parameter', ['receiver_parameter', 'identifier'])])].map((n) => [n.kind, n] as const)]);
+		const wrapping = { ...effect, item: 'wrapped', variants: { ...effect.variants, wrapped: 'wrapped_receiver' } };
+		const [claim, copy] = projectWith(facts, [wrapping], model, { shortened: new Set(), subNamespaces: new Set() }).claims;
+		expect(claim!.predicates).toEqual(facts.claims[0]!.predicates);
+		expect(copy).toMatchObject({ kind: 'wrapped_receiver', predicates: [{ arguments: [{ text: 'parameter' }, { text: 'receiver_parameter' }] }] });
 	});
 
 	it('does not identify an unrelated anchored capture as the receiver declaration', async () => {

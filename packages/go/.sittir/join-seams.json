@@ -99,6 +99,11 @@
 		{"seam":"type_case:members.3/members.0","next":"proven"},
 		{"seam":"type_conversion_expression:members.2","next":"proven"},
 		{"seam":"type_switch_statement:members.1","next":"proven"},
+		{"seam":"unary_expression:members.0","next":"proven"},
+		{"seam":"unary_expression:members.0/members.0","next":"proven"},
+		{"seam":"unary_expression:members.0/members.0/members.0","next":"proven"},
+		{"seam":"unary_expression:members.0/members.0/members.1","next":"proven"},
+		{"seam":"unary_expression:members.0/members.0/members.5","next":"proven"},
 		{"seam":"unary_expression:members.1","previous":"proven","next":"proven"},
 		{"seam":"var_spec:members.1/members.1/members.1","next":"proven"}
 	],

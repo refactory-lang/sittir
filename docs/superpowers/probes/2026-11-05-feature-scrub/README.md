@@ -1,6 +1,6 @@
 # Feature scrub probe
 
-Scripts behind section 5 of `docs/superpowers/notes/2026-11-05-portable-features-proposal.md` and its matrix
+Scripts behind section 5 of `docs/archive/superpowers/notes/2026-11-05-portable-features-proposal.md` and its matrix
 (`2026-11-05-portable-features-matrix.tsv`). Throwaway: they read absolute scratch paths and the probe grammars on this branch.
 
 - `rows.mts` lists every vocabulary kind and feature-owned or core-gap member, with python, rust and typescript's measured holds.

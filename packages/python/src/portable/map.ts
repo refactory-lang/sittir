@@ -15659,7 +15659,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.declaration.variable'>
-				| V.Read<PythonMap, 'pattern.element.struct.field'>
 				| V.Read<PythonMap, 'pattern.expression.binary.arithmetic.add'>
 				| V.Read<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
 				| V.Read<PythonMap, 'pattern.expression.binary.logical.or'>
@@ -15674,58 +15673,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.String.Parsed;
-			readonly fields:
-				| V.Read<PythonMap, 'identifier.qualified'>
-				| V.Read<PythonMap, 'literal.boolean.false'>
-				| V.Read<PythonMap, 'literal.boolean.true'>
-				| V.Read<PythonMap, 'literal.null'>
-				| V.Read<PythonMap, 'literal.number.float'>
-				| V.Read<PythonMap, 'literal.number.float.leading_point'>
-				| V.Read<PythonMap, 'literal.number.float.scientific'>
-				| V.Read<PythonMap, 'literal.number.integer'>
-				| V.Read<PythonMap, 'literal.number.integer.big'>
-				| V.Read<PythonMap, 'literal.number.integer.big.binary'>
-				| V.Read<PythonMap, 'literal.number.integer.big.hex'>
-				| V.Read<PythonMap, 'literal.number.integer.big.octal'>
-				| V.Read<PythonMap, 'literal.number.integer.binary'>
-				| V.Read<PythonMap, 'literal.number.integer.hex'>
-				| V.Read<PythonMap, 'literal.number.integer.imaginary'>
-				| V.Read<PythonMap, 'literal.number.integer.octal'>
-				| V.Read<PythonMap, 'literal.number.negative'>
-				| V.Read<PythonMap, 'literal.string'>
-				| V.Read<PythonMap, 'literal.string.bytes'>
-				| V.Read<PythonMap, 'literal.string.bytes.multiline'>
-				| V.Read<PythonMap, 'literal.string.bytes.raw'>
-				| V.Read<PythonMap, 'literal.string.bytes.raw.multiline'>
-				| V.Read<PythonMap, 'literal.string.concatenated'>
-				| V.Read<PythonMap, 'literal.string.interpolated'>
-				| V.Read<PythonMap, 'literal.string.interpolated.deferred'>
-				| V.Read<PythonMap, 'literal.string.interpolated.deferred.multiline'>
-				| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw'>
-				| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
-				| V.Read<PythonMap, 'literal.string.interpolated.multiline'>
-				| V.Read<PythonMap, 'literal.string.interpolated.raw'>
-				| V.Read<PythonMap, 'literal.string.interpolated.raw.multiline'>
-				| V.Read<PythonMap, 'literal.string.multiline'>
-				| V.Read<PythonMap, 'literal.string.raw'>
-				| V.Read<PythonMap, 'literal.string.raw.multiline'>
-				| V.Read<PythonMap, 'literal.string.unicode'>
-				| V.Read<PythonMap, 'pattern.declaration.variable'>
-				| V.Read<PythonMap, 'pattern.element.struct.field'>
-				| V.Read<PythonMap, 'pattern.expression.binary.arithmetic.add'>
-				| V.Read<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
-				| V.Read<PythonMap, 'pattern.expression.binary.logical.or'>
-				| V.Read<PythonMap, 'pattern.expression.call.construct'>
-				| V.Read<PythonMap, 'pattern.expression.collection.list'>
-				| V.Read<PythonMap, 'pattern.expression.collection.map'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple'>
-				| V.Read<PythonMap, 'pattern.expression.parenthesized'>
-				| V.Text<PythonMap, 'pattern.wildcard'>
-				| '_'
-				| T.FloatLeadingPoint.Parsed
-				| T.FloatPoint.Parsed
-				| T.FloatScientific.Parsed
-				| T.String.Parsed;
+			readonly fields: V.Read<PythonMap, 'pattern.element.struct.field'>;
 			readonly type: V.Read<PythonMap, 'identifier.qualified'>;
 			readonly $forms: V.Form<'type'>;
 		};
@@ -20078,7 +20026,10 @@ export interface PythonMap extends V.GrammarMap {
 		readonly 'literal.string.interpolated.multiline': { readonly elements: 'expression.interpolation' };
 		readonly 'literal.string.interpolated.raw': { readonly elements: 'expression.interpolation' };
 		readonly 'literal.string.interpolated.raw.multiline': { readonly elements: 'expression.interpolation' };
-		readonly 'pattern.expression.call.construct': { readonly type: 'identifier.qualified' };
+		readonly 'pattern.expression.call.construct': {
+			readonly fields: 'pattern.element.struct.field';
+			readonly type: 'identifier.qualified';
+		};
 		readonly 'statement.match': { readonly arms: 'clause.case.match' };
 		readonly 'statement.resource': { readonly resources: 'element.resource' };
 		readonly 'statement.try': { readonly handlers: 'clause.catch' };
@@ -35604,55 +35555,6 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
 				readonly 'pattern.declaration.variable': 'variable';
-				readonly 'pattern.element.struct.field': 'field';
-				readonly 'pattern.expression.binary.arithmetic.add': 'add';
-				readonly 'pattern.expression.binary.arithmetic.subtract': 'subtract';
-				readonly 'pattern.expression.binary.logical.or': 'or';
-				readonly 'pattern.expression.call.construct': 'construct';
-				readonly 'pattern.expression.collection.list': 'list';
-				readonly 'pattern.expression.collection.map': 'map';
-				readonly 'pattern.expression.collection.tuple': 'tuple';
-				readonly 'pattern.expression.parenthesized': 'parenthesized';
-				readonly 'pattern.wildcard': 'wildcard';
-			};
-			readonly fields: {
-				readonly 'identifier.qualified': 'qualified';
-				readonly 'literal.boolean.false': 'false';
-				readonly 'literal.boolean.true': 'true';
-				readonly 'literal.null': 'null';
-				readonly 'literal.number.float': 'float';
-				readonly 'literal.number.float.leading_point': 'leading_point';
-				readonly 'literal.number.float.scientific': 'scientific';
-				readonly 'literal.number.integer': 'integer';
-				readonly 'literal.number.integer.big': 'big';
-				readonly 'literal.number.integer.big.binary': 'big.binary';
-				readonly 'literal.number.integer.big.hex': 'big.hex';
-				readonly 'literal.number.integer.big.octal': 'big.octal';
-				readonly 'literal.number.integer.binary': 'integer.binary';
-				readonly 'literal.number.integer.hex': 'integer.hex';
-				readonly 'literal.number.integer.imaginary': 'imaginary';
-				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.negative': 'negative';
-				readonly 'literal.string': 'string';
-				readonly 'literal.string.bytes': 'bytes';
-				readonly 'literal.string.bytes.multiline': 'bytes.multiline';
-				readonly 'literal.string.bytes.raw': 'bytes.raw';
-				readonly 'literal.string.bytes.raw.multiline': 'bytes.raw.multiline';
-				readonly 'literal.string.concatenated': 'concatenated';
-				readonly 'literal.string.interpolated': 'interpolated';
-				readonly 'literal.string.interpolated.deferred': 'deferred';
-				readonly 'literal.string.interpolated.deferred.multiline': 'deferred.multiline';
-				readonly 'literal.string.interpolated.deferred.raw': 'deferred.raw';
-				readonly 'literal.string.interpolated.deferred.raw.multiline': 'deferred.raw.multiline';
-				readonly 'literal.string.interpolated.multiline': 'interpolated.multiline';
-				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
-				readonly 'literal.string.interpolated.raw.multiline': 'interpolated.raw.multiline';
-				readonly 'literal.string.multiline': 'string.multiline';
-				readonly 'literal.string.raw': 'string.raw';
-				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
-				readonly 'literal.string.unicode': 'unicode';
-				readonly 'pattern.declaration.variable': 'variable';
-				readonly 'pattern.element.struct.field': 'field';
 				readonly 'pattern.expression.binary.arithmetic.add': 'add';
 				readonly 'pattern.expression.binary.arithmetic.subtract': 'subtract';
 				readonly 'pattern.expression.binary.logical.or': 'or';

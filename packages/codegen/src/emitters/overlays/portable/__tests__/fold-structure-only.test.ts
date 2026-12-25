@@ -9,13 +9,13 @@ import { collectKindEntries } from '../../../../compiler/model/kind-discriminant
 import { buildNodeModel } from '../../../node-model.ts';
 import { exactSlotsOf } from '../exact.ts';
 import { emitPortable } from '../index.ts';
-import type { PortableTypedInput } from '../typed.ts';
+import type { PortableMapInput } from '../portable-map.ts';
 
-let typedInput: PortableTypedInput | undefined;
+let mapInput: PortableMapInput | undefined;
 
-vi.mock('../typed.ts', async (importOriginal) => {
-	const original = await importOriginal<typeof import('../typed.ts')>();
-	return { ...original, emitPortableTyped: (input: PortableTypedInput) => original.emitPortableTyped((typedInput = input)) };
+vi.mock('../portable-map.ts', async (importOriginal) => {
+	const original = await importOriginal<typeof import('../portable-map.ts')>();
+	return { ...original, emitPortableMap: (input: PortableMapInput) => original.emitPortableMap((mapInput = input)) };
 });
 
 const TREE = 'element.tree';
@@ -89,17 +89,17 @@ async function portableOf(shape: Shape = {}) {
 	const kindEntries = collectKindEntries(nodeMap, generatedIdTables);
 	const model = slotModelOf(buildNodeModel(nodeMap, generatedIdTables), raw);
 	const input = { grammar: 'g', bindings: await readBindings(claims.join('\n')), model, textTokens: new Set<string>(), layoutSlots: [], vocabulary: vocabularyOf(slotsIn(shape)) };
-	const { typed, emit, pickDiagnostics } = emitPortable(input, nodeMap, kindEntries, new Map());
+	const { map, emit, pickDiagnostics } = emitPortable(input, nodeMap, kindEntries, new Map());
 	const idOf = (kind: string): number => nodeMap.nodes.get(kind)!.kindId!;
 	const nestIn = (holder: string): readonly number[] =>
 		emit.table.paths[TREE]!.arms.filter((arm) => arm.kind === idOf(holder)).flatMap((arm) => arm.slots.flatMap((slot) => slot.seats.flatMap((seat) => seat.kinds)));
-	return { typed, pickDiagnostics, idOf, nestIn, narrowings: typed.map.slice(typed.map.indexOf('readonly narrowings: {'), typed.map.indexOf('readonly tails: {')) };
+	return { map, pickDiagnostics, idOf, nestIn, narrowings: map.source.slice(map.source.indexOf('readonly narrowings: {'), map.source.indexOf('readonly tails: {')) };
 }
 
 describe('a fold whose kinds each holder narrows apart, so no node of it fits every arm of the slot', () => {
 	it('is taken as a structure only: the slot keeps the path, and the map types a node of it as never', async () => {
-		const { typed, narrowings } = await portableOf();
-		const nest = typed.slots.get(TREE)!.get('nest')!;
+		const { map, narrowings } = await portableOf();
+		const nest = map.slots.get(TREE)!.get('nest')!;
 		expect(nest.kinds).toEqual([NEST, 'identifier']);
 		expect(nest.narrowings).toEqual({ [NEST]: [] });
 		expect(narrowings).toContain(`readonly nest: { readonly "${NEST}": never; };`);
@@ -119,19 +119,19 @@ describe('a fold whose kinds each holder narrows apart, so no node of it fits ev
 	});
 
 	it('is taken so where its kinds part at a list slot', async () => {
-		const { typed } = await portableOf({ item: (kind) => `repeat(${one(kind)})` });
-		expect(typed.slots.get(TREE)!.get('nest')!.narrowings).toEqual({ [NEST]: [] });
+		const { map } = await portableOf({ item: (kind) => `repeat(${one(kind)})` });
+		expect(map.slots.get(TREE)!.get('nest')!.narrowings).toEqual({ [NEST]: [] });
 	});
 
 	it('is taken so for each of two folds one slot holds', async () => {
-		const { typed } = await portableOf({ curly: true });
-		expect(typed.slots.get(TREE)!.get('nest')!.narrowings).toEqual({ [NEST]: [], [CURLY]: [] });
+		const { map } = await portableOf({ curly: true });
+		expect(map.slots.get(TREE)!.get('nest')!.narrowings).toEqual({ [NEST]: [], [CURLY]: [] });
 	});
 
 	it('stops generation only where the slot has nothing left to take: no node fits, no arm builds a structure, and it holds no other kind', async () => {
 		const unbuilt = async (shape: Shape) => {
 			await portableOf(shape);
-			const input = typedInput!;
+			const input = mapInput!;
 			const paths = Object.fromEntries(Object.entries(input.table.paths).map(([path, row]) => [path, path === NEST || path === CURLY ? { ...row, arms: [] } : row]));
 			return () => exactSlotsOf({ ...input, table: { ...input.table, paths } });
 		};
