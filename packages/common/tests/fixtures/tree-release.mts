@@ -74,6 +74,42 @@ delete holder.orphan;
 await settle(base + 2);
 report.afterOrphanCount = native.liveTreeCount() - base;
 
+// A copy of a parsed node and its original have their sides in one native tree until one of them is written to:
+// from then on that one has a tree of its own, which goes with it. The parsed tree goes with the last of the two,
+// since both read their nodes from it.
+type Original = ReturnType<typeof functionItemOf>;
+interface Pair {
+	original?: Original;
+	copy?: ReturnType<Original['$with']['name']>;
+}
+const others = native.liveTreeCount();
+const copies = async (dropped: 'original' | 'copy'): Promise<readonly number[]> => {
+	const pair: Pair = {};
+	(() => {
+		pair.original = functionItemOf(engine.parse('fn h(a: T) {}\n'));
+		pair.copy = pair.original.$with.name(engine.build.identifier('i'));
+	})();
+	const counts = [native.liveTreeCount() - others];
+	const count = async (target: number): Promise<void> => {
+		await settle(others + target);
+		counts.push(native.liveTreeCount() - others);
+	};
+	(() => {
+		pair.copy!.body().$trivia.leading(engine.build.blockComment(engine.build.blockCommentRegular(' c ')));
+	})();
+	counts.push(native.liveTreeCount() - others);
+	delete pair[dropped];
+	await count(dropped === 'copy' ? 1 : 2);
+	const left = String(engine.render(pair.original ?? pair.copy!));
+	report[`${dropped}Dropped`] = left;
+	delete pair.original;
+	delete pair.copy;
+	await count(0);
+	return counts;
+};
+report.copyDroppedCounts = await copies('copy');
+report.originalDroppedCounts = await copies('original');
+
 // Read last, so both built nodes are still in use through every count above.
 report.kept = `${engine.render(held)}; ${engine.render(copied)}`;
 

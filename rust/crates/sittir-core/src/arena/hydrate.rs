@@ -1444,8 +1444,7 @@ fn inner_flanks(placed: &[Placed], at: Address, text: &[u8]) -> crate::layout_ki
     let mut inner = placed.iter().filter(|placed| placed.side == crate::trivia_table::TriviaSide::Inner && placed.site == super::NodeSite::Record(at)).map(|placed| placed.span);
     let Some(first) = inner.next() else { return crate::layout_kinds::Flanks::default() };
     let last = inner.next_back().unwrap_or(first);
-    let kind = |gap: Option<&[u8]>| gap.and_then(crate::classify::whitespace_kind).unwrap_or(crate::layout_kinds::LayoutKinds::NONE);
-    crate::layout_kinds::Flanks { before: kind(text.get(..first.start as usize)), after: kind(text.get(last.end as usize..)) }
+    crate::layout_kinds::Flanks::beside(text, first.start, last.end)
 }
 
 /// `starts` in order, each once.

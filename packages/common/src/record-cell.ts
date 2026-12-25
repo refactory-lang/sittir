@@ -68,7 +68,6 @@ export interface RecordCodecConstants {
 	readonly SIDE_REPLACED_SLOT: number;
 	readonly SIDE_REPLACED_SITE_SHIFT: number;
 	readonly SIDE_FIELD_FLANKS: number;
-	readonly SIDE_FLANK_BITS: number;
 	readonly SIDE_FIELD_SLOTS: number;
 	readonly SIDE_WORDS_SLOT_ENTRY: number;
 	readonly SIDE_FIELD_PARENT: number;
@@ -183,7 +182,7 @@ export interface CellFormat {
 	readonly sideChanged: { readonly leading: number; readonly trailing: number };
 	/** The mask bit of a list's chosen separator, the one word after its delimiters setting. */
 	readonly sideSeparatorKind: number;
-	readonly sideFlanks: { readonly bit: number; readonly kindBits: number };
+	readonly sideFlanks: { readonly bit: number };
 	readonly sideRows: SideRowFields;
 	readonly sideCodes: SideCodes;
 	readonly sideRun: SideRunFormat;
@@ -281,7 +280,6 @@ const CODEC_KEYS = [
 	'SIDE_REPLACED_SLOT',
 	'SIDE_REPLACED_SITE_SHIFT',
 	'SIDE_FIELD_FLANKS',
-	'SIDE_FLANK_BITS',
 	'SIDE_FIELD_SLOTS',
 	'SIDE_WORDS_SLOT_ENTRY',
 	'SIDE_FIELD_PARENT',
@@ -353,7 +351,7 @@ export function cellFormatOf(native: object): CellFormat | undefined {
 		sourceEntry: { headBytes: codec.SOURCE_HEAD_BYTES },
 		sideChanged: { leading: codec.SIDE_FIELD_CHANGED_LEADING, trailing: codec.SIDE_FIELD_CHANGED_TRAILING },
 		sideSeparatorKind: codec.SIDE_FIELD_SEPARATOR_KIND,
-		sideFlanks: { bit: codec.SIDE_FIELD_FLANKS, kindBits: codec.SIDE_FLANK_BITS },
+		sideFlanks: { bit: codec.SIDE_FIELD_FLANKS },
 		sideRows: { next: codec.SIDE_FIELD_NEXT, leading: codec.SIDE_FIELD_LEADING, trailing: codec.SIDE_FIELD_TRAILING, inner: codec.SIDE_FIELD_INNER, sites: codec.SIDE_FIELD_SITES, siteWords: codec.SIDE_WORDS_SITE, siteSideBits: codec.SIDE_SITE_SIDE_BITS },
 		sideCodes: { leading: codec.SIDE_LEADING, trailing: codec.SIDE_TRAILING, inner: codec.SIDE_INNER },
 		sideRun: {

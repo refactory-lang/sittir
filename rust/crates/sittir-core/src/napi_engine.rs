@@ -147,6 +147,26 @@ macro_rules! napi_engine {
             }
         }
 
+        /// A claim on an id for a tree of this process, refused once each is
+        /// taken.
+        fn next_tree_id() -> ::napi::Result<$crate::engine::TreeClaim> {
+            $crate::engine::claim_tree_id().ok_or_else(|| ::napi::Error::from_reason(format!("this process exhausted its {} tree ids", $crate::engine::MAX_TREE_ID)))
+        }
+
+        /// A second tree over the nodes and the source of the live tree
+        /// `treeId`, with the sides written to that one so far as its own
+        /// (`ParsedTree::copied`): the id it answers names the same nodes by
+        /// the same indexes. `disposeTree` drops it. Refuses a tree that is
+        /// not live.
+        #[::napi_derive::napi]
+        pub fn copy_tree(env: ::napi::Env, tree_id: $crate::types::TreeId) -> ::napi::Result<TreeId> {
+            let claim = next_tree_id()?;
+            let copy_id = claim.id();
+            let copy = with_live_tree(&env, tree_id, |parsed| parsed.copied(claim).map_err(::napi::Error::from_reason))?;
+            LIVE_TREES.with(|trees| $crate::engine::change_trees(trees).map(|mut trees| trees.insert(copy_id, copy))).map_err(::napi::Error::from_reason)?;
+            with_live_tree(&env, copy_id, |_| Ok(copy_id.0))
+        }
+
         /// Runs `f` on the live tree `tree_id`, refusing a tree that is not
         /// live, then reports the tree if it grew (`report_tree`).
         fn with_live_tree<R>(
@@ -407,9 +427,7 @@ macro_rules! napi_engine {
             #[::napi_derive::napi]
             pub fn parse(&mut self, env: ::napi::Env, #[napi(ts_arg_type = "string | object")] mut source: $crate::napi_engine::ParseInput, options: Option<NativeParseOptions>) -> ::napi::Result<String> {
                 let source = $crate::napi_engine::parse_input(&mut source)?;
-                let claim = $crate::engine::claim_tree_id().ok_or_else(|| {
-                    ::napi::Error::from_reason(format!("this process exhausted its {} tree ids", $crate::engine::MAX_TREE_ID))
-                })?;
+                let claim = next_tree_id()?;
                 let tree_id = claim.id();
                 let parsed = self
                     .engine
@@ -472,10 +490,11 @@ macro_rules! napi_engine {
         }
 
         /// What `triviaSide`, `unitSides` and `slotLayouts` answer for the
-        /// node at `index` of the live tree `treeId`, in one call: `{ trivia?,
-        /// units?, slots? }`, each field and each side only when it holds
+        /// node at `index` of the live tree `treeId`, and a root's flanks
+        /// (`Flanks::word`), in one call: `{ trivia?, units?, slots?,
+        /// flanks? }`, each field and each side only when it holds
         /// something. Refuses as `triviaSide` does.
-        #[::napi_derive::napi(ts_return_type = "{ trivia?: { leading?: import('@sittir/types').WireNode[]; trailing?: import('@sittir/types').WireNode[]; inner?: import('@sittir/types').WireNode[] }; units?: import('@sittir/types').UnitSidesWire[]; slots?: import('@sittir/types').SlotLayoutWire[] }")]
+        #[::napi_derive::napi(ts_return_type = "{ trivia?: { leading?: import('@sittir/types').WireNode[]; trailing?: import('@sittir/types').WireNode[]; inner?: import('@sittir/types').WireNode[] }; units?: import('@sittir/types').UnitSidesWire[]; slots?: import('@sittir/types').SlotLayoutWire[]; flanks?: number }")]
         pub fn node_layout(env: ::napi::Env, tree_id: $crate::types::TreeId, index: $crate::types::NodeIndex) -> ::napi::Result<$crate::layout::NodeLayout<<$grammar as $crate::engine::EngineGrammar>::Trivia>> {
             with_live_node(&env, tree_id, index, |parsed, index| Ok(parsed.node_layout(index)))
         }
@@ -965,11 +984,6 @@ macro_rules! napi_engine {
             /// (`arena::side::field`, `arena::side::RUN_ROW_WORDS`).
             #[::napi_derive::napi]
             pub const SIDE_FIELD_FLANKS: u32 = $crate::arena::side::field::FLANKS;
-            /// The bits each of a root's two flanks takes in that field's
-            /// word, the one before its first item below the one after its
-            /// last (`layout_kinds::Flanks::word`).
-            #[::napi_derive::napi]
-            pub const SIDE_FLANK_BITS: u32 = $crate::layout_kinds::Flanks::BITS;
             #[::napi_derive::napi]
             pub const SIDE_FIELD_SLOTS: u32 = $crate::arena::side::field::SLOTS;
             #[::napi_derive::napi]
@@ -1437,21 +1451,23 @@ macro_rules! napi_engine {
 
             /// Copies what each pair of `batch` names, a cell and its form, a
             /// record's (`held` 0) or a run's (1), with every record, run and
-            /// side record builders placed under it, and puts the copy's cell
-            /// in its source's place. Four words before the pairs say where to
-            /// write: the words chunk builders append to, its first free word,
-            /// how many of its blocks are ranked, and 1 for a batch that goes
-            /// on; the word and the blocks are moved on past what the call
-            /// placed. Answers 0 once every copy is whole, else the words the
-            /// next entry needs: the same batch then goes on in a chunk with
-            /// that room, and for `longRunWords` or more in one of just that
-            /// length. A cell whose copy is not begun is 0, and each other
-            /// holds a count, also when the call refuses a batch of an odd
-            /// length, an unknown form or a released record. An engine already
-            /// disposed refuses, the batch left as it was.
+            /// side record under it, and puts the copy's cell in its source's
+            /// place. The records of one parsed tree are copied together and
+            /// share nothing with it but the source. Four words before the
+            /// pairs say where to write what builders placed: the words chunk
+            /// they append to, its first free word, how many of its blocks are
+            /// ranked, and 1 for a batch that goes on; the word and the blocks
+            /// are moved on past what the call placed. Answers 0 once every
+            /// copy is whole, else the words the next entry needs: the same
+            /// batch then goes on in a chunk with that room, and for
+            /// `longRunWords` or more in one of just that length. A cell whose
+            /// copy is not begun is 0, and each other holds a count, also when
+            /// the call refuses a batch of an odd length, an unknown form or a
+            /// released record. An engine already disposed refuses, the batch
+            /// left as it was.
             #[::napi_derive::napi]
-            pub fn arena_copy(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, batch: ::napi::bindgen_prelude::Uint32ArraySlice) -> ::napi::Result<u32> {
-                $crate::napi_engine::arena_copy(engine_of(engine)?.written(), batch)
+            pub fn arena_copy(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, env: ::napi::Env, batch: ::napi::bindgen_prelude::Uint32ArraySlice) -> ::napi::Result<u32> {
+                $crate::napi_engine::arena_copy(&env, engine_of(engine)?.written(), batch)
             }
 
             /// The bytes the built arena's chunks take, and of them the
@@ -2220,14 +2236,15 @@ pub fn released_entries(batch: &[f64]) -> napi::Result<Vec<(crate::arena::count:
 
 /// Copies what the pairs of `batch` name (`ArenaChunks::copy_built`), its
 /// first four words `[chunk, word, ranked, resumes]`, of which it moves on
-/// the word and the ranked blocks.
+/// the word and the ranked blocks. A call that opened or freed a chunk of a
+/// read's records settles the store (`settle`).
 ///
 /// # Errors
 ///
-/// A batch without its first words, and what `ArenaChunks::copy_built`
-/// refuses.
+/// A batch without its first words, what `ArenaChunks::copy_built` refuses,
+/// and what `settle` does.
 #[cfg(feature = "arena")]
-pub fn arena_copy<T>(store: &crate::trivia_store::TriviaStore<T>, mut batch: napi::bindgen_prelude::Uint32ArraySlice) -> napi::Result<u32> {
+pub fn arena_copy<T>(env: &napi::Env, store: &crate::trivia_store::TriviaStore<T>, mut batch: napi::bindgen_prelude::Uint32ArraySlice) -> napi::Result<u32> {
     let words = batch.len();
     // SAFETY: a native call runs no JavaScript, no other slice of the batch
     // is live, and JavaScript passes an array of its own, never a view of a
@@ -2236,8 +2253,15 @@ pub fn arena_copy<T>(store: &crate::trivia_store::TriviaStore<T>, mut batch: nap
         return Err(napi::Error::from_reason(format!("a batch of copies starts with 4 numbers, and this one holds {words}")));
     };
     let mut tail = crate::arena::Tail { chunk: *chunk, word: *word, ranked: *ranked };
-    let copied = store.built_mut().copy_built(pairs, &mut tail, *resumes != 0);
+    let (copied, changed) = {
+        let mut built = store.built_mut();
+        let before = built.allocated_bytes();
+        (built.copy_built(pairs, &mut tail, *resumes != 0), built.allocated_bytes() != before)
+    };
     (*word, *ranked) = (tail.word, tail.ranked);
+    if changed {
+        settle(env, store)?;
+    }
     copied.map_err(|e| napi::Error::from_reason(e.to_string()))
 }
 

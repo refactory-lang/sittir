@@ -180,11 +180,59 @@ Gives a root handle the members of the view an edit made of it and drops those t
 
 ### `packages/common/src/tree-token.ts::registerTree`
 
-Records the tree handle a parse made under the tree's token, so anything holding the token reaches the handle (`treeOf`). A weak entry: the handle lives exactly as long as the token, which every node of the tree holds.
+Records the tree handle a call of `parse` made under the tree's token, so anything holding the token reaches the handle (`treeOf`). A weak entry: the handle lives exactly as long as the token, which every node of the tree holds.
 
 ### `packages/common/src/tree-token.ts::treeOf`
 
-The tree handle of the parse a node was read from, through the token the node holds; `undefined` for a node that holds no tree (a built node, a draft, a copy that lost its token).
+The tree handle of the parsed tree a node belongs to, through the token the node holds (`treeOfToken`); `undefined` for a node that holds no tree (a built node, a draft, a copy that lost its token).
+
+### `packages/common/src/tree-token.ts::NativeTree`
+
+A tree the addon holds: its id, and how many tokens have their sides in it. The addon drops the tree once this object is collected.
+
+### `packages/common/src/tree-token.ts::mintTreeToken`
+
+The token of a tree this thread parsed, with the native tree that holds its nodes and, until a copy of it is written to, their sides.
+
+### `packages/common/src/tree-token.ts::copyTreeToken`
+
+A token for copies of the nodes `token` stands for. It shares the native tree until one of the two is written to (`writableTreeOf`), and it keeps the parsed tree's handle, through which its nodes are read.
+
+### `packages/common/src/tree-token.ts::isCopyToken`
+
+Whether a token is that of a copy (`copyTreeToken`), not of the tree `parse` returned.
+
+### `packages/common/src/tree-token.ts::nativeTreeOf`
+
+The native tree that holds the sides of a token.
+
+### `packages/common/src/tree-token.ts::writableTreeOf`
+
+The id of a native tree a side of `token` may be written to. A native tree that several tokens stand for is never written to: the token takes one of its own first (`copied`, the native `copyTree`), which has the sides written so far, and the others go on with the old one. So a comment written on a copy stays off its original, and one written on the original stays off the copies made before. Nothing is copied for a token that is alone with its tree. The number of tokens (`NativeTree.tokens`) is not lowered when a token is collected, which can cost one copy that nobody needed.
+
+### `packages/common/src/tree-token.ts::nativeHandleOf`
+
+The handle a node crosses to native by: the one in the native tree that holds the sides of its token (`nativeTreeOf`). A render reads a node's sides through the tree its handle names, so a node and the nodes below it that hold one token are rendered with the same sides. An entry of a side keeps its handle in the parsed tree instead: its text is the same in every native tree over the source, and every token keeps the parsed one alive.
+
+### `packages/common/src/tree-token.ts::nameInTree`
+
+Gives a coordinate that native answered from a copy's own tree the handle the node has in the parsed tree. JavaScript names a node by that handle alone; the native tree that holds its sides follows from its token (`nativeHandleOf`).
+
+### `packages/common/src/tree-token.ts::nodeNameOf`
+
+What names a parsed node of object storage among all nodes: its handle, and for a copy the number of its token. Two copies of one node, and a copy and its original, have the same handle and are different nodes.
+
+### `packages/common/src/tree-token.ts::holdsTree`
+
+Whether a node holds the token of a parsed tree (`namesTree`): what tells a coordinate that can be read from one that only looks like it.
+
+### `packages/common/src/tree-token.ts::namesTree`
+
+Whether a token stands for a parsed tree of this thread, without making a copy's handle.
+
+### `packages/common/src/tree-token.ts::treeOfToken`
+
+The tree handle a token stands for. A copy's is made when it is first asked for (`TreeHandle.copied`), so a copied node that nobody reads costs no handle.
 
 ### `packages/common/src/query.ts::queryFacet`
 
@@ -471,7 +519,7 @@ Creates a grammar's native engine with object or arena reads. Its diagnostic par
 
 
 
-Renders through the calling engine's native instance, so that engine supplies render defaults for object nodes and record views alike. A view of a built record (`handleArenaOf`) renders from its arena's chunks, which the render handle borrows for one native call each time it renders (`arenaRender`); the arena holds every parsed tree its records name. A view read from a parsed tree supplies its tree and record address; its tree reader owns storage access and carries no render callback. Either renders as a render root whose edges have no neighbour (`rootEdges`). Deferred render handles retain the input node, keeping every source tree it names alive until the render finishes.
+Renders through the calling engine's native instance, so that engine supplies render defaults for object nodes and record views alike. A view of a built record (`handleArenaOf`) renders from its arena's chunks, which the render handle borrows for one native call each time it renders (`arenaRender`); the arena holds every parsed tree its records name. A view read from a parsed tree supplies its tree and record address; its tree reader owns storage access and carries no render callback. Either renders as a render root whose edges have no neighbour (`rootEdges`). Deferred render handles retain the input node, keeping every source tree it names alive until the render finishes, and name the native tree of each parsed node when they run (`nameNativeTrees`).
 
 
 
@@ -623,7 +671,11 @@ The stored layout of a node's list slots (`NodeLayout.slots`), which applies to 
 
 ### `packages/common/src/node-data.ts::layoutOf`
 
-A node's comments and layout as data: its own sides (`sidesOf`), its units' (`unitSidesOf`) and its list slots' stored layout (`slotsOf`), each only where it has any. A parsed node whose tree is in object storage gives all three in one native call (`TreeHandle.nodeLayout`), where each reader would make its own. It is what a copy of a node must be given to print as the node does, since a copy looks nothing up on the node it came from. A snapshot takes them from here, and so does a tool that copies a node into plain data. A comment a read placed is a coordinate that holds its tree, so the data is good while that tree lives.
+A node's comments and layout as data: its own sides (`sidesOf`), its units' (`unitSidesOf`) and its list slots' stored layout (`slotsOf`), each only where it has any. A parsed node whose tree is in object storage gives all three in one native call (`TreeHandle.nodeLayout`), where each reader would make its own, and a file's root with them the gaps beside its inner entries (`flanksBeside`). It is what a copy of a node must be given to print as the node does, since a copy looks nothing up on the node it came from. A snapshot takes them from here, and so does a tool that copies a node into plain data. A comment of the source is a coordinate that holds its tree, so the data is good while that tree lives.
+
+### `packages/common/src/node-data.ts::CarriedLayout`
+
+The part of a node's layout that a node made from it takes over (`layoutOf`, `storedLayoutOf`).
 
 ### `packages/common/src/node-data.ts::itemIdentity`
 
@@ -754,7 +806,19 @@ Where a node sits in its source: a read node's own tree token, tree handle, end,
 
 ### `packages/common/src/node-data.ts::copiedData`
 
-A copy of one node's stored data that shares its children. A copy of read data counts as read and has the same place in its source, neither of which a spread carries over.
+A copy of one node's stored data that shares its children. A copy of parsed data counts as parsed and has the same place in its source, neither of which a spread carries over. With `tokens` that place is named by the token the edit's copies hold (`CopyTokens`), so the copy's own sides are looked up where its children's are.
+
+### `packages/common/src/node-data.ts::CopyTokens`
+
+The tokens the copies one edit makes hold, one for each parsed tree they are of. The children of a node an edit changed are copies of one another's siblings: they share a token, and the native render finds each at the place it had beside the others (`in_frame_of`). So do the parts a draft leaves alone, which spares a token for each item a callback only read. Two placements of one node are two copies with a token each, so a comment written on one isn't on the other.
+
+### `packages/common/src/node-data.ts::CopyTokens::of`
+
+The token for copies of nodes that hold `token`: the same one at each call. Nearly every edit meets one tree, so the first is kept apart from the map of the others.
+
+### `packages/common/src/node-data.ts::copiedPosition`
+
+A copy of a parsed node as object storage keeps it in a slot. It is the node's coordinate under a token of its own (`copyTreeToken`), and it reads on from the parsed tree, so a copy costs the same whatever lies below the node. A leaf brings the text it read along. A node with no coordinate has nothing to be told apart by and is answered as it is, and so is a node of arena storage: an engine's own builders copy its record, and a builder outside any engine goes on naming it.
 
 ### `packages/common/src/node-data.ts::standFor`
 
@@ -1035,7 +1099,15 @@ The edges a render root crosses with. It renders with no neighbour, so both its 
 
 ### `packages/common/src/node-data.ts::coordinateCrossing`
 
-A coordinate as it crosses: its plain fields (`plainCoordinate`) and, when an edge's neighbour changed, `$_layout.changed`, which the native coordinate decode keeps and the render applies to its sides.
+A parsed node as it crosses to a render: its plain fields (`plainCoordinate`), under its handle in the native tree that holds its sides (`nativeHandleOf`). A render that runs later gets the crossing with the node's token (`CrossedNode`), to name the tree again when it runs.
+
+### `packages/common/src/node-data.ts::CrossedNode`
+
+A parsed node that crossed for a render, and the token that says which native tree holds its sides.
+
+### `packages/common/src/node-data.ts::nameNativeTrees`
+
+Names each of these nodes again by the native tree that holds its sides now. The data of a render is made at the call and rendered later. If a node or its copy was written to in between, its token has another native tree since (`writableTreeOf`), and the tree named at the call may hold the other one's comments.
 
 ### `packages/common/src/node-data.ts::PLAIN_KINDS`
 
@@ -1157,7 +1229,7 @@ The required numeric codec exports supplied by each native addon. JavaScript val
 
 ### `packages/common/src/record-cell.ts::CellFormat`
 
-The checked JavaScript decoder format derived from native codec exports. A cell is one word, an address above two edge bits, and what the address names is told by the kind of chunk it lies in, so the format holds no cell tags. It carries the chunk-0 offset a built blank arm's cell names (`blankUnit`), a `TextRef`'s head (`textRef`: the bits of its length field, the reserved length `whole` of a `TextRef` naming its pool entry's whole text, and the reserved length `extended` of one whose length takes a word of its own), the inline-record header size, packed chunk addressing, ordered side fields, the mask bit of the one that holds a parsed record's span (`sideAt`, a `TextRef` whose head gives its words, `SideSpanField`), the way to a parsed record's run and to the site of its own node's cell (`sideRun`, `SideRunFormat`), the fields of a side record of rows (`sideRows`, `SideRowFields`), the side codes key words hold (`sideCodes`, `SideCodes`), a read's own side record's `source` field (`sideSource`), a read record's `read` field (`sideRead`), the word a document's two flanks share (`sideFlanks`: its mask bit and the bits each gap kind takes, the one before the first item lowest), the layout of a read's list of replaced ranges (`sideReplaced`: its mask bit, the words of one entry, and its key word's side bits, slot bit and site shift), the head of a pool entry (`sourceEntry`: its bytes, one word holding the entry's length), the header's layout codes (`layout`, `HeaderLayoutFormat`), and the header bit a released record holds (`released`, the native `RECORD_RELEASED`: the top bit, above the kind, flag and layout codes, which every header reader masks out). A slot's word remains a literal argument from generated accessors rather than a runtime format lookup.
+The checked JavaScript decoder format derived from native codec exports. A cell is one word, an address above two edge bits, and what the address names is told by the kind of chunk it lies in, so the format holds no cell tags. It carries the chunk-0 offset a built blank arm's cell names (`blankUnit`), a `TextRef`'s head (`textRef`: the bits of its length field, the reserved length `whole` of a `TextRef` naming its pool entry's whole text, and the reserved length `extended` of one whose length takes a word of its own), the inline-record header size, packed chunk addressing, ordered side fields, the mask bit of the one that holds a parsed record's span (`sideAt`, a `TextRef` whose head gives its words, `SideSpanField`), the way to a parsed record's run and to the site of its own node's cell (`sideRun`, `SideRunFormat`), the fields of a side record of rows (`sideRows`, `SideRowFields`), the side codes key words hold (`sideCodes`, `SideCodes`), the source side record's `source` field (`sideSource`), a parsed record's `read` field (`sideRead`), the mask bit of the word a document's two flanks share (`sideFlanks`, `flanksBeside`), the layout of a source side record's list of replaced ranges (`sideReplaced`: its mask bit, the words of one entry, and its key word's side bits, slot bit and site shift), the head of a pool entry (`sourceEntry`: its bytes, one word holding the entry's length), the header's layout codes (`layout`, `HeaderLayoutFormat`), and the header bit a released record holds (`released`, the native `RECORD_RELEASED`: the top bit, above the kind, flag and layout codes, which every header reader masks out). A slot's word remains a literal argument from generated accessors rather than a runtime format lookup.
 
 ### `packages/common/src/record-cell.ts::RecordCell`
 
@@ -1357,11 +1429,11 @@ Given a word, the handle's cache starts holding `child` as the slot at that word
 
 A new record of the same kind holding what a record of this arena holds, whether a read or a builder wrote it: each cell its kind's builders write, held once more (`placesOf`), its list's settings and its slots' stored layout, the flanks of a document of comments alone (`BuiltSide`), and the name of the parsed node it stands for. A copied comment lies in no source, so without the flanks such a document would lose its blank start and gain a final line break. A `$with` setter or a draft then changes some of its cells and `view` gives it the comments, copied. What only a read's record has, its run, its place in the read and the text of a token kept as it was spelled (`$verbatim`), is not copied. It refuses a node of another engine and a record of another kind.
 
-`view` then gives the copy its own of each built child and list it still holds, all in one native call (`ArenaRecords::copy`), so the two records share nothing a builder made. A child a read left stays held once more by both. With `holds`, the built children stay shared as well: for a copy that is read once and thrown away. So they do, until the call ends, in a copy whose source may end with the edit: a node of the tree an `$update` is changing (`updating`), and a root a draft puts a changed copy in the place of (`rewriting`). The source is released by then, or it stands somewhere, and a child that two records still hold is copied.
+`view` then gives the copy its own of each child and list it still holds, parsed or built, all in one native call (`ArenaRecords::copy`), so the two records share nothing. Three copies go on holding what their source holds. One made with `holds` is read once and thrown away. One of a node an `$update` rewrites at the one place it stands at takes that node's place, and its source goes with the old tree (`updating`). One of a root a draft puts a changed copy in the place of (`rewriting`) shares the root's built children until the call ends. The root is released by then, or it stands somewhere, and a child that two records still hold is copied.
 
 ### `packages/common/src/built-arena.ts::Arena::memberAt`
 
-What the slot whose cell is at `word` of a record of `kind` reads a text as: the member the text is a spelling of (`spelledMember`), by the slot's row in the engine's slot table, else the text itself. A setter given the member its slot already reads leaves the slot as it is spelled (`patchCell`): `B"a"` given the prefix `b` stays `B"a"`.
+What the slot whose cell is at `word` of a record of `kind` reads a text as: the member the text is a spelling of, else the text itself (`memberIn`). A setter given the member its slot already reads leaves the slot as it is spelled (`patchCell`): `B"a"` given the prefix `b` stays `B"a"`.
 
 ### `packages/common/src/built-arena.ts::Arena::takeOver`
 
@@ -1415,7 +1487,15 @@ A read's identity as JavaScript carries it: `[at, allocation]`, the address of t
 
 ### `packages/common/src/read.ts::NodeLayoutWire`
 
-What `TreeHandle.nodeLayout` answers for a parsed node: its sides, its units' sides and its list slots' stored layouts, each part and each side present only when it holds something. It holds what `triviaSide`, `unitSides` and `slotLayouts` give one by one. An edit in object storage copies all of them onto the edited node, and one crossing for the three costs less than three. An arena tree has no such call: its sides are words JavaScript reads itself.
+What `TreeHandle.nodeLayout` answers for a parsed node: its sides, its units' sides, its list slots' stored layouts and, for the root of a file that holds comments alone or text that did not parse, the gaps beside its inner entries (`flanksBeside`), each part and each side present only when it holds something. The first three are what `triviaSide`, `unitSides` and `slotLayouts` give one by one. An edit in object storage copies all of them onto the edited node, and one crossing for the three costs less than three. An arena tree has no such call: its sides are words JavaScript reads itself.
+
+### `packages/common/src/read.ts::TreeHandle::copied`
+
+The handle of a tree for the copies of its nodes that hold `token`. It reads the same nodes, and the tree itself answers what the source says. The sides are the token's own (`writableTreeOf`): they are the original's until one of the two is written to.
+
+### `packages/common/src/read.ts::flanksBeside`
+
+What stays of a document's two flanks when its inner entries are written. `flanks` is the word native packs (`Flanks::word`): the gap kind before the first entry in the low byte, the one after the last in the next. The gap at an end stays while the entry that lay at that end is among those given, and neither stays once one of them is new. That is what a render of the parsed document finds in its source, so a document and its edit print the same.
 
 ### `packages/common/src/engine.ts::nativeArenaRecords`
 
@@ -1527,7 +1607,7 @@ The view of the record at `at` that a child cell names, minted on each call: a r
 
 ### `packages/common/src/built-arena.ts::Arena::hold`
 
-Takes one more count of the entry at `at` for a holder that only names it, a builder's entry or a read's alike: a side record naming the node an edit was rebuilt from, a rebuild's copy of a cell. A count the handle naming the entry holds (`OWNED`) stays with that handle, so the caller's tree or built node keeps answering after the holder is released. A node a caller gives for a cell goes through `place` instead. A read's records are counted in the read chunk's meta (`ParsedChunk`), as a builder's are in theirs, so a parsed record a built one still names outlives its root's release. No view holds a count: a view is a borrow, and a parsed node named only by views stops answering when its root is released.
+Takes one more count of the entry at `at` for a holder that only names it, a built entry or a parsed one alike: a side record naming the node an edit was rebuilt from, a cell an `$update` leaves as it was. A count the handle naming the entry holds (`OWNED`) stays with that handle, so the caller's tree or built node keeps answering after the holder is released. A node a caller gives for a cell goes through `place` instead. Parsed records are counted in their chunk's meta (`ParsedChunk`), as a builder's are in theirs, so a parsed record a built one still names outlives its root's release. No view holds a count: a view is a borrow, and a parsed node named only by views stops answering when its root is released.
 
 ### `packages/common/src/built-arena.ts::storeFlag`
 
@@ -1543,7 +1623,7 @@ Runs a build callback as one commit. A callback that throws settles its commit a
 
 ### `packages/common/src/built-arena.ts::Arena::errorsOf`
 
-Answers a read node's `$errors` from the arena, since a parse in arena storage keeps no tree to hold them. `parse` keeps each read's regions by its read identity when it has any. The caller supplies the read its node's route starts at, so a node of a released read never answers the errors of a later read at the same address; for a route that names no read, the node's own record names it (`readOf`). Every node of one parse answers the same frozen list, and each of two reads of one text answers its own. `parseErrorsOf` is its caller.
+Answers a parsed node's `$errors` from the arena, since no tree is kept in arena storage to hold them. `parse` keeps the regions of a source that has any by its source entry, which every record parsed from it names, a copy of one included (`sourceOf`). So a copy answers what its original does, as long as either lives, and the regions go when the entry's chunk is freed. The caller supplies the source side record its node's route starts at, so a view whose file was released never answers the errors of a later one at the same address. Every node of one source answers the same frozen list. Two files parsed from one text share the source entry, so the nodes of both answer the list of the later one, whose regions are the same. `parseErrorsOf` is its caller.
 
 ### `packages/common/src/built-arena.ts::Arena::isRoot`
 
@@ -1587,16 +1667,14 @@ What a records parse answers: the address of the root's record, null when the ro
 
 ### `packages/common/src/built-arena.ts::ParsedChunk`
 
-A chunk a read wrote, as the addon answers it (`NativeEngineLike.readWords`): `data`, the words of a chunk of its records, or a TextRef chunk's `refs` (`TextRefChunk`), and `meta`, its count table, both views over native memory with no copy, as `arenaWords` answers a builder's chunk; and `allocation`, the chunk's allocation identity, which the arena keeps by chunk number for the links it makes (`Arena::linkOf`). A chunk of its sources answers its `meta` alone: JavaScript never holds a source's bytes, and reads an entry's text through `ArenaRecords.entryText`; the meta's view tells it whether the chunk is still held. The arena counts a read's records through `meta` as it counts a builder's: a built cell a parsed node is placed in (`Arena.place`) and a side record that names a parsed record each take one more count of it (`Arena.hold`), and drop it when released. Freeing the chunk, once its last live entry is released, detaches both views, so a view over one of its records answers as released.
+A chunk of a parsed source's records or TextRefs, as the addon answers it (`NativeEngineLike.readWords`): `data`, the words of a chunk of its records, or a TextRef chunk's `refs` (`TextRefChunk`), and `meta`, its count table, both views over native memory with no copy, as `arenaWords` answers a builder's chunk; and `allocation`, the chunk's allocation identity, which the arena keeps by chunk number for the links it makes (`Arena::linkOf`). A chunk of its sources answers its `meta` alone: JavaScript never holds a source's bytes, and reads an entry's text through `ArenaRecords.entryText`; the meta's view tells it whether the chunk is still held. The arena counts parsed records through `meta` as it counts a builder's: a cell that names a parsed record and a side record that does each take one more count of it (`Arena.hold`), and drop it when released. Freeing the chunk, once its last live entry is released, detaches both views, so a view over one of its records answers as released.
 
 ### `packages/common/src/built-arena.ts::Arena::place`
 
 The address the cell at `word` and `item` of the drafted `record` gets for `node`, a record's handle.
 
 - A root a builder or an edit made moves there at its first placement. The cell names its own record, the count its handle holds (`OWNED`) becomes the cell's, and the handle, with every view read from it before, becomes a view of that place (`RouteRoot`).
-- A node a read left stays where it was read, and the cell holds its record once more.
-- A node of the tree an `$update` is changing is held once more too, until the update has released the old tree (`updating`).
-- Anything else is copied with everything below it: a node that stands somewhere already, a root a commit scope keeps or one made outside the open scope, and the node a `$with` starts from.
+- Anything else is copied with everything below it (`placeCopy`): a parsed node, a node that stands somewhere already, a root a commit scope keeps or one made outside the open scope, the node a `$with` starts from, and a node of the tree an `$update` is changing that is put in a place of its own there.
 
 A root that would move is refused while the callback of its `$update` still runs, since the update would put another record in its place. One that is copied anyway is not: the node a `$with` starts from, and the root an `$update` puts under itself.
 
@@ -1608,6 +1686,10 @@ Two things leave the records where they are. Then only the handle goes to the fi
 - At the first place, or where the record stands, the root took over the comments of the node it replaced (`takeOver`), so the two records differ.
 
 A build that throws has moved nothing: each root it took stands alone again. When the call ends without an error the moves are final, and the draft whose callback is running learns of them (`noteChange`).
+
+### `packages/common/src/built-arena.ts::Arena::placeCopy`
+
+The address of a copy of the record at `at`, parsed or built, made with everything below it for a cell of the drafted `record`. A record an edit writes notes what each copy was made from (`BuiltDraft.origins`), since a comment beside an item moves with that item.
 
 ### `packages/common/src/built-arena.ts::Arena::holdsRootWithoutView`
 
@@ -2013,7 +2095,7 @@ Whether a node of this kind takes over the comments and layout of the one it rep
 
 ### `packages/common/src/trivia.ts::keepsSource`
 
-Whether trivia of `kind` keeps the source it was read from wherever it is placed (`TriviaFacts.noFullForm`), in both storages.
+Whether trivia of `kind` keeps the source it was read from wherever it is placed: a kind no builder makes whole (`TriviaFacts.noFullForm`), in both storages, and text that did not parse, which no builder makes at all. Arena storage writes the text of an `ERROR` anew instead, and it reads back as one there too.
 
 ### `packages/common/src/record-cell.ts::packedSite`
 
@@ -2031,7 +2113,7 @@ Native crosses the data when the render handle is first asked for text, which ca
 
 ### `packages/common/src/node-data.ts::nodeIdentity`
 
-What says that two values are the same item of one holder, whichever view each came through: a unit's kind id (or `true` for a flag), and for a node its place. In object storage that is the handle a read node names, which holds the number of its tree; in arena storage it is the address of the record or of the leaf's cell, and only in `arena`, since two engines' arenas give out the same addresses. A node of another arena, a node a builder just returned and a raw node are each only themselves. An edited node is not the node it came from, which sets it apart from `itemIdentity`: that one follows a node through a rebuild. `undefined` stands for a value that is no item, such as text.
+What says that two values are the same item of one holder, whichever view each came through: a unit's kind id (or `true` for a flag), and for a node its place. In object storage that is the handle a read node names, which holds the number of its tree, and with a copy also the number of the copy's token (`nodeNameOf`), so a node and its copy are two items; in arena storage it is the address of the record or of the leaf's cell, and only in `arena`, since two engines' arenas give out the same addresses. A node of another arena, a node a builder just returned and a raw node are each only themselves. An edited node is not the node it came from, which sets it apart from `itemIdentity`: that one follows a node through a rebuild. `undefined` stands for a value that is no item, such as text.
 
 ### `packages/common/src/node-data.ts::inOwnWrappers`
 
@@ -2356,6 +2438,10 @@ Reads a stored slot value back. The `BLANK_KIND_ID` marker becomes `null`, and a
 ### `packages/common/src/spelled.ts::spelledMember`
 
 The text in its spelled form: the spelling the text is declared under, or the text itself when no spelling is declared or a `readStored` read is running.
+
+### `packages/common/src/spelled.ts::memberIn`
+
+What the slot stored under `storageKey` reads a text as: the member the text is a spelling of (`spelledMember`), by that slot's row among `rows`, the slot rows of its kind. Both storages ask it before they store a text (`Arena.memberAt`, `ObjectStorage.setSlots`), so a slot given the member it reads already keeps the source's spelling.
 
 ### `packages/common/src/spelled.ts::readStored`
 
@@ -3252,7 +3338,7 @@ A list of a draft is an array and may be a node as well. Builders and assignment
 
 ### `packages/common/src/with-draft.ts::DraftEdit::constructor`
 
-Opens an edit of `root`, and goes down `steps` to the node the callback gets. It reads one slot or item at each step and nothing else. With `copies` the result is a tree beside the old one, as `withDraft` makes it, so what the callback left alone is copied into it. Without it the result takes the old tree's place (`updateDraft`), and what was left alone stays where it is.
+Opens an edit of `root`, and goes down `steps` to the node the callback gets. It reads one slot or item at each step and nothing else. With `copies` the result is a tree beside the old one, as `withDraft` makes it, so what the callback left alone is copied into it; the parts it read and left alone share one set of tokens (`CopyTokens`). Without it the result takes the old tree's place (`updateDraft`), and what was left alone stays where it is.
 
 ### `packages/common/src/with-draft.ts::DraftEdit::draft`
 
@@ -3300,7 +3386,7 @@ Reads a public name: through its wrappers to the content, as the ordinary access
 
 ### `packages/common/src/with-draft.ts::DraftEdit::set`
 
-Assigns a public name. The value is checked for its engine and shape at once. Wrappers the slot needs and does not have are made, and filling a slot clears the arms it excludes. An array sets the items of a list, in place of whatever other form the slot held. A list of the draft does the same, unless the slot takes that kind of list, which it then holds whole. Items the list gave go back in the wrappers they came out of, by the rule of the setters (`inOwnWrappers`), and a wrapper assigned the content it has stays as it is, its text included, while the node around it still counts as changed. A slot that never reads as a list refuses an array. `undefined` clears the outermost wrapper that may be absent, and is refused when none may.
+Assigns a public name. The value is checked for its engine and shape at once. Wrappers the slot needs and does not have are made, and filling a slot clears the arms it excludes. An array sets the items of a list, in place of whatever other form the slot held. A list of the draft does the same, unless the slot takes that kind of list, which it then holds whole. Items the list gave go back in the wrappers they came out of, by the rule of the setters (`inOwnWrappers`), and a wrapper assigned the content it has stays as it is, its text included, while the node around it still counts as changed. A node of the tree given back to the slot or the index it stands at stays the item it is, as long as nothing in it was changed: an update then leaves it at its place, where a node from anywhere else is copied. A slot that never reads as a list refuses an array. `undefined` clears the outermost wrapper that may be absent, and is refused when none may.
 
 ### `packages/common/src/with-draft.ts::DraftEdit::side`
 
@@ -3340,7 +3426,7 @@ Where a list's original items come from: how many there are, how one is read, an
 
 ### `packages/common/src/draft-list.ts::DraftArrayFace`
 
-How a list is shown as an array: `expose` turns an item into what the caller sees, `admit` turns what the caller assigns into an item, and `members` adds the named properties of a list that is itself a node.
+How a list is shown as an array: `expose` turns an item into what the caller sees, `admit` turns what the caller assigns into an item, told the index of the item it replaces when it replaces one, and `members` adds the named properties of a list that is itself a node.
 
 ### `packages/common/src/draft-list.ts::DraftPlace`
 
@@ -3448,7 +3534,7 @@ A stored node read slot by slot without making views of its children, which an e
 
 ### `packages/common/src/stored-node.ts::StoredNode::kept`
 
-What an edit stores for the node when it leaves it as it is. Arena storage gives the node's view, and its writer counts or copies the record. Object storage gives what the holder stores, or a copy of it when `copies` says that the result must share nothing built.
+What an edit stores for the node when it leaves it as it is. Without `copies` the node goes on at its place: arena storage gives its bare position, whose record the writer counts once more, and object storage what its holder stores. With `copies`, the tokens the edit's copies hold, the result must share nothing with the tree it came from: arena storage gives the node's view, which the writer copies as it copies any placed node, and object storage a copy.
 
 ### `packages/common/src/stored-node.ts::StoredNode::keptItem`
 
@@ -3530,6 +3616,10 @@ See `StoredNode::length`.
 
 See `StoredNode::item`.
 
+### `packages/common/src/stored-node.ts::RecordNode::kept`
+
+See `StoredNode::kept`.
+
 ### `packages/common/src/stored-node.ts::AccessorNode`
 
 A record whose kind no builder writes slot by slot, so nothing says where its cells are: read through its view's accessors.
@@ -3554,9 +3644,13 @@ See `StoredNode::length`.
 
 See `StoredNode::item`.
 
+### `packages/common/src/stored-node.ts::AccessorNode::kept`
+
+See `StoredNode::kept`. A node read from a view alone has no position to give and is copied.
+
 ### `packages/common/src/stored-node.ts::storedNodeOf`
 
-The `StoredNode` of a node, by where it is stored. `handle` is the engine's, for stored data that no view shows. A root handle catches up with its owner first (`resolveRoot`).
+The `StoredNode` of a node, by where it is stored. `handle` is the engine's, for stored data that no view shows. A record's bare position, which an edit stores for a node it leaves alone (`kept`), gets a view when one is asked for. A root handle catches up with its owner first (`resolveRoot`).
 
 ### `packages/common/src/list-fills.ts::StoredDecoration`
 
@@ -3600,9 +3694,11 @@ Runs `build`, in which a `$with` makes a changed copy of `receiver`, as one call
 
 Runs `build`, in which a draft puts a changed copy of `node` in the place it was given. If `node` is a root that could move there (`place`), the copy holds the root's children with it until the call ends. If the root was used nowhere as it was given, its handle then goes to the first changed copy, which keeps the children, and the root is released. So a node placed in a draft and changed there is, afterwards, the changed one. If the root does stand somewhere, the copy gets children of its own. No other copy made while `build` runs is treated so.
 
+A node of the tree an `$update` is changing goes on at its place with the children the edit leaves alone. With `repeated`, which says that the node stands in several places of the edited tree, each place gets a copy that shares nothing.
+
 ### `packages/common/src/built-arena.ts::ArenaRecords::copy`
 
-Copies built records and runs with everything a builder placed under them, in the chunk the arena's builders append to (`NativeEngineLike.arenaCopy`). A copy that needs more room than the chunk has stops there and says how much; the arena then opens the next chunk and calls again. So only the arena opens chunks, and each copied run of `longRunWords` or more gets a chunk of its own as a built one does. When a call refuses, the arena drops the copies it had placed. The arena passes one array it keeps for all but the largest batches, because a new small typed array costs more than the crossing. A comment's record that is copied into another node's side is not copied here: its texts end in the string pool, which the arena writes.
+Copies records and runs with everything under them (`NativeEngineLike.arenaCopy`). What a builder placed goes in the chunk the arena's builders append to. A copy that needs more room than the chunk has stops there and says how much; the arena then opens the next chunk and calls again. So only the arena opens chunks of built words, and each copied run of `longRunWords` or more gets a chunk of its own as a built one does. What a parse placed goes in the chunk native appends parsed records to: those of one tree are copied together, with a source side record of their own over the same source. When a call refuses, the arena drops the copies it had placed. The arena passes one array it keeps for all but the largest batches, because a new small typed array costs more than the crossing. A comment's record that is copied into another node's side is not copied here: its texts end in the string pool, which the arena writes.
 
 ### `packages/common/src/runtime.ts::wordAt`
 
@@ -3675,14 +3771,18 @@ What `engine.release` and `[Symbol.dispose]` do to a root in object storage: the
 What a holder's slot or side gets for `node`, a view.
 
 - A root a builder or an edit of this engine made moves there at its first placement: its own data is stored, and its handle, with every view read from it before, becomes a view of that place (`ObjectRoot`).
-- A parsed root is stored as a copy of its data, whose children are coordinates, and a parsed child as it was read.
+- A parsed node is stored as a copy of its position with a token of its own (`copiedPosition`): it reads on from its tree, and what is written on it, or on the node it was made from, stays there.
 - Any other built node is copied with everything built below it (`copyOf`): a node that stands somewhere already, a root of another engine, one made outside the open commit scope, the node a `$with` starts from, and the root an `$update` puts under itself.
 
 A root that would move is refused while the callback of its `$update` runs. A view read before an edit changed its tree is always refused.
 
 ### `packages/common/src/object-storage.ts::ObjectStorage::copyOf`
 
-A copy of built data and of everything built below it and on its sides; what a read left is shared. It keeps its own list of what is still to copy, so a deep tree cannot overflow the stack. A node that took over the comments of the one it replaced is copied as it was given.
+A copy of built data and of everything below it and on its sides, and of a parsed node as `place` copies it. The parsed nodes among them hold the tokens of `tokens`, one for each tree they are of. It keeps its own list of what is still to copy, so a deep tree cannot overflow the stack. A node that took over the comments of the one it replaced is copied as it was given.
+
+### `packages/common/src/object-storage.ts::ObjectStorage::givenData`
+
+What a slot stores for data that no view shows. The coordinate of a parsed node is copied, as `place` copies a view of it. The data a draft hands back unread stands at its place already and is stored as it is: a copy's coordinate, and anything an `$update` leaves alone.
 
 ### `packages/common/src/object-storage.ts::ObjectStorage::editing`
 
@@ -3698,13 +3798,15 @@ Runs `publish`, which makes what an `$update` puts in the place of the tree of `
 
 ### `packages/common/src/object-storage.ts::ObjectStorage::setSlots`
 
-`utils.ts::setSlots` in object storage: new data with the changed slots placed and the rest carried from `source`. A `$with` copies what it carries, so the two nodes share nothing built; an `$update`, and a draft that changes a node it was given, keep it.
+`utils.ts::setSlots` in object storage: new data with the changed slots placed and the rest carried from `source`. A `$with` copies what it carries, parsed or built, so the two nodes share nothing; an `$update`, and a draft that changes a node it was given, keep it. A node made from a file's root takes over the gaps beside its inner entries as well (`flanksBeside`): an entry that did not parse is text, which tells nothing of where it stood.
 
-A value that is what the slot holds already counts as unchanged. A new list or wrapper of a kind an edit builds around existing nodes (`standsForReplaced`) takes over the comments, the layout and the source identity of the one it replaces, unless it has its own. The sides beside a list's units move with the items they stand next to.
+A value that is what the slot holds already counts as unchanged, and so does the member its text reads as (`memberIn`): a prefix spelled `UR` given `ur` stays `UR`. A new list or wrapper of a kind an edit builds around existing nodes (`standsForReplaced`) takes over the comments, the layout and the source identity of the one it replaces, unless it has its own. The sides beside a list's units move with the items they stand next to.
 
 ### `packages/common/src/object-storage.ts::ObjectStorage::writeSides`
 
 Writes the sides `trivia` holds on a built node and leaves the others. A comment the side holds already stays the one it is. Any other becomes the side's own: a built one that stood alone moves there, and one from elsewhere is copied. A copy of a parsed comment names nothing of the source it was read from, so no comment keeps a tree in memory and none brings the blank lines around it along; only trivia whose slots leave out part of its text keeps its source (`keepsSource`).
+
+Writing the inner side of a node made from a file's root also settles the gaps beside its entries (`flanksBeside`).
 
 A view read before an edit is refused, the node's or an entry's, and a write that is refused writes nothing.
 

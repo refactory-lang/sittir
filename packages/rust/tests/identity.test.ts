@@ -237,24 +237,24 @@ function storageOf(node: object): Storage {
 }
 
 describe('a built node over parsed storage', () => {
-	it("reads a list item it stores as a node $equals the parsed holder's", () => {
+	it("reads a list item it stores as a node of its own, not $equals the parsed holder's", () => {
 		const parsed = objects.parse(SOURCE, { depth: 1 });
 		const built = objects.build.sourceFile({ statements: storageOf(parsed)._statements });
 		const rendered = 'fn a() {}\n\nfn b() { let x = 1; }\n';
 		expect(built.$render()).toBe(rendered);
-		expect(asNode(built.statements()[0]).$equals(parsed.statements()[0])).toBe(true);
+		expect(asNode(built.statements()[0]).$equals(parsed.statements()[0])).toBe(false);
 		expect(built.statements()).toBe(built.statements());
 		expect(built.$render()).toBe(rendered);
 	});
 
-	it("reads a single slot it stores as a node $equals the parsed holder's", () => {
+	it("reads a single slot it stores as a node of its own, not $equals the parsed holder's", () => {
 		const parsed = objects.parse(SOURCE, { depth: 1 });
 		const fn = parsed.statements()[1];
 		if (fn === undefined || !objects.is.functionItem(fn)) throw new Error('expected a function');
 		const stored = storageOf(fn);
 		expect(isCoordinate(stored._body)).toBe(true);
 		const built = objects.build.functionItem({ name: objects.build.identifier('c'), parameters: stored._parameters, body: stored._body });
-		expect(built.body().$equals(fn.body())).toBe(true);
+		expect([built.body().$equals(fn.body()), built.body().$equals(built.body())]).toEqual([false, true]);
 		expect(built.$render()).toBe('fn c() { let x = 1; }');
 	});
 
@@ -282,25 +282,25 @@ describe('a built node over parsed storage', () => {
 		expect(built.at(0)).toBe(items[0]);
 		expect(built[1]).toBe(items[1]);
 		expect([...built]).toEqual(items);
-		expect(asNode(built.at(0)).$equals(parsed.items()[0])).toBe(true);
+		expect([asNode(built.at(0)).$equals(items[0]), asNode(built.at(0)).$equals(parsed.items()[0])]).toEqual([true, false]);
 	});
 
-	it('renders a write inside a coordinate it never read, as a holder built from the written node does', () => {
+	it('is not reached by a later write inside a node whose coordinate it was given, as a holder built from the written node is', () => {
 		const parsed = objects.parse(SOURCE, { depth: 1 });
 		const built = objects.build.sourceFile({ statements: storageOf(parsed)._statements });
 		letAt(parsed.statements()[1], 0).$trivia.leading(objects.build.lineComment(' x'));
-		expect(built.$render()).toContain('// x');
+		expect(built.$render()).not.toContain('// x');
 		expect(parsed.$render()).toContain('// x');
 		expect(objects.build.sourceFile({ statements: [...parsed.statements()] }).$render()).toContain('// x');
 	});
 
-	it('renders an outside write on the node a stored coordinate names', () => {
+	it('is not reached by a later write on the node whose coordinate it was given', () => {
 		const parsed = objects.parse(SOURCE, { depth: 1 });
 		const built = objects.build.sourceFile({ statements: storageOf(parsed)._statements });
 		const fn = parsed.statements()[1];
 		if (fn === undefined || !objects.is.functionItem(fn)) throw new Error('expected a function');
 		fn.$trivia.leading(objects.build.lineComment(' own'));
-		expect(built.$render()).toContain('// own\n');
+		expect(built.$render()).not.toContain('// own');
 		expect(objects.build.sourceFile({ statements: [...parsed.statements()] }).$render()).toContain('// own\n');
 	});
 

@@ -35,7 +35,6 @@ pub fn classify_kind(kind: LayoutKinds, allowed: &[KindId], table: &WhitespaceTa
 /// The gap kind of the whitespace `ws`, by how many lines it breaks, for a
 /// stamp to hold in its place (`GeometryGap::kind`): it resolves to the arm
 /// `ws` itself does (`classify_kind`). Text that is not whitespace has none.
-#[cfg(feature = "arena")]
 #[must_use]
 pub(crate) fn whitespace_kind(ws: &[u8]) -> Option<LayoutKinds> {
     let breaks = crate::line_endings::logical_breaks(ws);

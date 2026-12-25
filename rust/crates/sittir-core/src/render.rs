@@ -797,8 +797,10 @@ pub trait RenderSink {
     /// indentation it began with.
     fn close_frame(&mut self) {}
     /// Whether the open frame is `coord`'s node's: an alias envelope rebuilt
-    /// around its read content names one parser node twice, and its sides
-    /// frame the content once.
+    /// around its read content names one parser node twice, as two kinds,
+    /// and its sides frame the content once. A copy of the node itself that
+    /// stands below its rebuilt one has the node's kind, and a frame of its
+    /// own.
     fn in_frame_of(&self, coord: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
         let _ = coord;
         false

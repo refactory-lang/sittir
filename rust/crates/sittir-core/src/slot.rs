@@ -232,6 +232,14 @@ impl<'c> NodeIdOrCoordinate<'c> {
         }
     }
 
+    /// The kind a coordinate says its node was read as; none for a node named by its id.
+    pub(crate) fn own_kind(self) -> Option<crate::types::KindId> {
+        match self {
+            Self::NodeId { .. } => None,
+            Self::Coordinate(coord) => coord.kind,
+        }
+    }
+
     /// The node's bytes, where `sources` holds it.
     #[must_use]
     pub fn span(self, sources: &dyn SourceTable) -> Option<Span> {
@@ -246,7 +254,7 @@ impl<'c> NodeIdOrCoordinate<'c> {
     pub fn stamp(self, sources: &dyn SourceTable) -> Option<crate::types::KindId> {
         match self {
             Self::NodeId { .. } => sources.stamp_of(self),
-            Self::Coordinate(coord) => coord.kind,
+            Self::Coordinate(_) => self.own_kind(),
         }
     }
 

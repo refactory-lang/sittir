@@ -358,9 +358,9 @@ describe.each(['object', 'arena'] as const)('a directive of a C# file, whose spa
 	});
 });
 
-describe.each(['object', 'arena'] as const)('the blank start and the last line break of a document of comments alone in %s storage', (nodeStorage) => {
+describe.each(['object', 'arena'] as const)('the blank start and the last line break of a document of comments alone, or of text that did not parse, in %s storage', (nodeStorage) => {
 	const edit = (root: any): any => root.$with.statements();
-	const documents = ['//! doc', '//! doc\n', '\n//! doc\n', '\n\n/* c */', ' /* c */ ', '//! a\n\n//! b\n'];
+	const documents = ['//! doc', '//! doc\n', '\n//! doc\n', '\n\n/* c */', ' /* c */ ', '//! a\n\n//! b\n', '#', '\n#\n', '\n\n) a', '\n// c\n#\n', ' # '];
 
 	it.each(documents)('stay as the source has them through an edit, and an edit of that: %j', async (source) => {
 		using engine: any = await rust.createEngine({ nodeStorage });

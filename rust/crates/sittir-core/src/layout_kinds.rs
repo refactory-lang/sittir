@@ -137,10 +137,11 @@ impl LayoutKinds {
 
 /// A root's two flanks as its read stamped them: the gap kind before its
 /// first item and after its last, each one kind or `NONE` where the read
-/// stamped none. A snapshot stamps every root's (`ReadCtx::layout`), an
-/// arena read those of a root whose inner side holds entries
-/// (`Hydration::finish`). The render resolves each to the arm its edge site
-/// admits (`classify::classify_kind`).
+/// stamped none. A snapshot stamps every root's (`ReadCtx::layout`), a parsed
+/// tree those of a root whose inner side holds entries, for the edits of it
+/// to carry (`Hydration::finish`, `ParsedTree::node_layout`). The render
+/// resolves each to the arm its edge site admits
+/// (`classify::classify_kind`).
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]
 pub struct Flanks {
     pub before: LayoutKinds,
@@ -162,7 +163,16 @@ impl Flanks {
     }
 
     /// The bits each kind takes in the word that holds both (`word`).
-    pub const BITS: u32 = u8::BITS;
+    const BITS: u32 = u8::BITS;
+
+    /// The flanks beside the bytes from `start` to `end` of `text`: the gap
+    /// kind before them and after them, on each side where nothing but
+    /// whitespace lies between them and the end of `text`.
+    #[must_use]
+    pub(crate) fn beside(text: &[u8], start: u32, end: u32) -> Self {
+        let kind = |gap: Option<&[u8]>| gap.and_then(crate::classify::whitespace_kind).unwrap_or(LayoutKinds::NONE);
+        Self { before: kind(text.get(..start as usize)), after: kind(text.get(end as usize..)) }
+    }
 
     /// The flanks as one word, as a side record and the wire hold them: the
     /// before kind in the low `BITS` bits, the after kind in the next.

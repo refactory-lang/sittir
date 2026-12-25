@@ -105,11 +105,22 @@ impl<'a> ParsedWriter<'a> {
             return Err(ArenaError::Unwritable("a TextRef no read counts"));
         }
         let at = self.chunks.write_text_ref(text)?;
-        if self.text_refs.last() != Some(&at.chunk()) {
+        self.names_text_ref(at)?;
+        Ok(at)
+    }
+
+    /// A parsed record names the `TextRef` at `at`, written for its source or
+    /// for another: its source side record counts the chunk it lies in, once.
+    ///
+    /// # Errors
+    ///
+    /// `ArenaError::OutOfBounds` for an address in no `TextRef` chunk.
+    pub(super) fn names_text_ref(&mut self, at: Address) -> Result<(), ArenaError> {
+        if self.text_refs.last() != Some(&at.chunk()) && !self.text_refs.contains(&at.chunk()) {
             self.chunks.hold_text(at)?;
             self.text_refs.push(at.chunk());
         }
-        Ok(at)
+        Ok(())
     }
 
     /// The read's `TextRef` of `kind` naming the bytes `span` of its source
@@ -261,6 +272,22 @@ impl super::ArenaRead for ParsedWriter<'_> {
 
     fn text_ref_chunk(&self, n: u32) -> Option<&[u32]> {
         super::ArenaRead::text_ref_chunk(&*self.chunks, n)
+    }
+
+    fn released(&self, at: Address) -> bool {
+        super::ArenaRead::released(&*self.chunks, at)
+    }
+
+    fn parsed_chunk(&self, n: u32) -> bool {
+        super::ArenaRead::parsed_chunk(&*self.chunks, n)
+    }
+
+    fn read_entry(&self, at: Address) -> bool {
+        super::ArenaRead::read_entry(&*self.chunks, at)
+    }
+
+    fn freed(&self, n: u32) -> bool {
+        super::ArenaRead::freed(&*self.chunks, n)
     }
 }
 

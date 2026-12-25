@@ -83,6 +83,10 @@ describe('the live tree table of a language', () => {
 			droppedCount: 2,
 			orphanCount: 3,
 			afterOrphanCount: 2,
+			copyDropped: 'fn h(a: T) {}',
+			copyDroppedCounts: [1, 2, 1, 0],
+			originalDropped: 'fn i(a: T) /* c */ {}',
+			originalDroppedCounts: [1, 2, 2, 0],
 			kept: 'g + y; c + y'
 		});
 	}, 60_000);

@@ -480,8 +480,8 @@ impl Placement {
 
     /// Whether the placement placed or read anything under its lock since
     /// the last call, and so may hold more than at the last count.
-    pub fn take_grown(&mut self) -> bool {
-        std::mem::take(self.grown.get_mut())
+    pub fn take_grown(&self) -> bool {
+        self.grown.swap(false, Ordering::Relaxed)
     }
 
     /// The entries no side takes, among the layout owners placed so far, in

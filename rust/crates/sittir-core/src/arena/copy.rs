@@ -1,8 +1,9 @@
-//! Copies of what builders placed: a record or a list with every record, run
-//! and side record under it, each placed anew where builders write next and
-//! held once, so nothing a builder can change is the source's and the copy's
-//! at once. What a read placed and every `TextRef` the copy names as its
-//! source does, held once more.
+//! Copies of a record or a list with every record, run and side record under
+//! it, each held once, so no record is its source's and the copy's at once.
+//! What a builder placed is placed anew where builders write next; the
+//! records of one parsed tree are copied together and take a source side
+//! record of their own (`ArenaChunks::copy_parsed`). A copy names every
+//! `TextRef` its source does, held once more.
 //!
 //! JavaScript opens every chunk builders write in. So a copy stops at an
 //! entry the open chunk has no room for, keeps what it still owes, and goes
@@ -15,7 +16,7 @@
 use super::cell::{header_of, CellWord, ListCell, RELEASED};
 use super::count::held;
 use super::side::{RowFields, SideRecord};
-use super::{Address, ArenaChunks, ArenaError, ArenaRead, ChunkMem, ARENA_RELEASED, LONG_RUN_WORDS};
+use super::{Address, ArenaChunks, ArenaError, ArenaRead, ChunkMem, RunNodes, ARENA_RELEASED, LONG_RUN_WORDS};
 use crate::record::HEADER_WORDS;
 use crate::slot::ChangedEdges;
 use crate::types::narrow;
@@ -45,7 +46,7 @@ enum Word {
 /// What an entry of a copy is made from.
 #[derive(Debug, Clone, Copy)]
 enum Source {
-    /// The record this cell names.
+    /// The record this cell names, which a builder placed.
     Record(CellWord),
     /// The run this list cell names.
     Run(CellWord),
@@ -63,6 +64,9 @@ pub(super) struct Copying {
     /// The entries it still owes, the next one last, each with the word to
     /// name it in.
     owed: Vec<(Source, Word)>,
+    /// The parsed records whose copies it still owes, each by the cell naming
+    /// it, with the word to name its copy in.
+    parsed: Vec<(CellWord, Word)>,
     /// What something an entry it placed holds was refused for.
     refused: Option<ArenaError>,
     /// The room for an entry's words.
@@ -119,6 +123,7 @@ impl ArenaChunks {
     fn ask(&mut self, batch: &mut [u32]) {
         let (pairs, rest) = batch.as_chunks_mut::<2>();
         self.copying.owed.clear();
+        self.copying.parsed.clear();
         self.copying.refused = rest.first().map(|&odd| malformed("copied pair", odd));
         for (n, [cell, form]) in pairs.iter_mut().enumerate().rev() {
             if ![held::RECORD, held::RUN].contains(form) {
@@ -129,13 +134,20 @@ impl ArenaChunks {
     }
 
     /// Copies each entry owed until none is, one is refused, or the chunk
-    /// has no room for the next.
+    /// has no room for the next: what builders placed first, then every
+    /// parsed record.
     fn copy_owed(&mut self, batch: &mut [u32], tail: &mut Tail) -> Result<u32, ArenaError> {
         loop {
             if let Some(refusal) = self.copying.refused.take() {
                 return Err(refusal);
             }
-            let Some((source, to)) = self.copying.owed.pop() else { return Ok(0) };
+            let Some((source, to)) = self.copying.owed.pop() else {
+                if self.copying.parsed.is_empty() {
+                    return Ok(0);
+                }
+                self.copy_owed_parsed(batch)?;
+                continue;
+            };
             let step = match source {
                 Source::Record(cell) => self.copy_record(cell, tail)?,
                 Source::Run(cell) => self.copy_run(cell, tail)?,
@@ -155,6 +167,32 @@ impl ArenaChunks {
         }
     }
 
+    /// Copies the parsed records that are owed, those of one tree together
+    /// (`copy_parsed`), and owes what their sides hold of a builder's or of
+    /// another tree's.
+    fn copy_owed_parsed(&mut self, batch: &mut [u32]) -> Result<(), ArenaError> {
+        let mut owed = Vec::with_capacity(self.copying.parsed.len());
+        for (cell, to) in std::mem::take(&mut self.copying.parsed) {
+            let at = cell.address();
+            if ArenaRead::word(self, at)? & RELEASED != 0 {
+                return Err(ArenaError::Released(at));
+            }
+            owed.push((RunNodes::read_of(self, at)?, cell, to));
+        }
+        owed.sort_by_key(|&(side, ..)| side);
+        for asked in owed.chunk_by(|(one, ..), (next, ..)| one == next) {
+            let records: Vec<Address> = asked.iter().map(|(_, cell, _)| cell.address()).collect();
+            let copied = self.copy_parsed(asked[0].0, &records)?;
+            for (&(_, cell, to), copy) in asked.iter().zip(copied.records) {
+                *self.word_at(to, batch)? = CellWord::of(copy, ChangedEdges::default())?.0 | cell.edges();
+            }
+            for (cell, row, word) in copied.owed {
+                self.owe(cell, false, Word::Held(row, word));
+            }
+        }
+        Ok(())
+    }
+
     fn word_at<'a>(&'a mut self, word: Word, batch: &'a mut [u32]) -> Result<&'a mut u32, ArenaError> {
         match word {
             Word::Asked(at) => batch.get_mut(at),
@@ -163,17 +201,31 @@ impl ArenaChunks {
         .ok_or(malformed("copied word", 0))
     }
 
-    /// Gives the cell at `word` what the copy holds there at first. What a
-    /// read placed, a `TextRef`, a unit and an absent slot stay as they are,
-    /// held once more. For what a builder placed, a run for a `list`, the
-    /// cell is absent and its copy owed to the word `to`; for what is
-    /// refused it is absent.
+    /// Gives the cell at `word` what the copy holds there at first. A
+    /// `TextRef`, a unit and an absent slot stay as they are, held once more.
+    /// For a record, or a run for a `list`, the cell is absent and its copy
+    /// owed to the word `to`; for what is refused it is absent.
     fn begin_cell(&mut self, word: &mut u32, list: bool, to: Word) {
         let cell = CellWord(std::mem::take(word));
-        match self.hold_unless_built(cell.address()) {
-            Ok(true) => *word = cell.0,
-            Ok(false) => self.copying.owed.push((if list { Source::Run(cell) } else { Source::Record(cell) }, to)),
+        if self.words_mem(cell.address().chunk()).is_some() {
+            return self.owe(cell, list, to);
+        }
+        match self.hold_cell(cell.address()) {
+            Ok(()) => *word = cell.0,
             Err(refusal) => self.copying.refused = Some(refusal),
+        }
+    }
+
+    /// Owes the word `to` the copy of the record `cell` names, or of the run
+    /// for a `list`: a list's run is a builder's in every copy, whose holder
+    /// a builder's is too.
+    fn owe(&mut self, cell: CellWord, list: bool, to: Word) {
+        if list {
+            self.copying.owed.push((Source::Run(cell), to));
+        } else if self.parsed_chunk(cell.address().chunk()) {
+            self.copying.parsed.push((cell, to));
+        } else {
+            self.copying.owed.push((Source::Record(cell), to));
         }
     }
 
@@ -299,7 +351,8 @@ impl ArenaChunks {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::arena::cell::{header, kind_field, HeaderLayout};
+    use crate::arena::cell::{header, HeaderLayout};
+    use crate::arena::copy_parsed::tests::{node, parse, parsed_live, Spelling, Under};
     use crate::arena::count::tests::{Builder, LEAF, PAIR};
     use crate::arena::count::{Held, OWNED};
     use crate::arena::side::Sides;
@@ -312,7 +365,7 @@ mod tests {
 
     /// A pair of a leaf and a list, with a comment, a setting and the name of
     /// a parsed node beside it. Under it lie each form a cell holds, records
-    /// and runs a builder placed, a `TextRef`, a read's record and a unit,
+    /// and runs a builder placed, a `TextRef`, two parsed records and a unit,
     /// and a pair with a line apart in its header and rows alone beside it.
     struct Tree {
         root: Address,
@@ -343,7 +396,7 @@ mod tests {
 
     fn tree(built: &mut Builder) -> Tree {
         let text = BuiltWriter::new(&mut built.arena).text_ref(LEAF, "// a").expect("a TextRef");
-        let read = ParsedWriter::new(&mut built.arena).push(&[header(LEAF, 0), 0]).expect("a read's record");
+        let [_, read, other] = parse(&mut built.arena, "read", &node(0..4, vec![Under::Item(node(0..2, Vec::new())), Under::Item(node(2..4, Vec::new()))])).records[..] else { panic!("three records") };
         let unit = CellWord::unit(KindId(9)).expect("a unit").0;
         let (first, inner, comment, item) = (built.place(&[header(LEAF, 0), 0], 1), built.place(&[header(LEAF, 0), 0], 1), built.place(&[header(LEAF, 0), 0], 1), built.place(&[header(LEAF, 0), 0], 1));
         let nested = row(built, &[cell(inner, 0), cell(text, 0)]);
@@ -351,9 +404,9 @@ mod tests {
         let alone = built.place(&alone.words().expect("its words"), 1);
         let apart = HeaderLayout { trailing: LayoutKinds::BLANKLINE, ..HeaderLayout::default() }.onto(header(PAIR, 0)).expect("a header");
         let nested = built.place(&[apart, alone.0, cell(read, 1), nested.0], 1);
-        let items = row(built, &[cell(nested, 0), unit, cell(read, 0), cell(item, 3)]);
-        for _ in 0..3 {
-            built.arena.hold(read).expect("held by two cells and a side");
+        let items = row(built, &[cell(nested, 0), unit, cell(other, 0), cell(item, 3)]);
+        for at in [read, other, read] {
+            built.arena.hold(at).expect("held by a cell each, and one by a side");
         }
         built.arena.hold_text(text).expect("held by a row");
         let settings = SideRecord { sides: Some(Sides::named(NodeId::record(read.0), Span { start: 3, end: 8 })), separator_kind: Some(KindId(7)), ..SideRecord::default() };
@@ -365,40 +418,12 @@ mod tests {
         Tree { root, text, read }
     }
 
-    /// What `at` spells all the way down: an entry a builder placed by its
-    /// words, noted in `own`, and any other by the word that names it.
-    fn spelled(arena: &ArenaChunks, named: u32, list: bool, own: &mut Vec<Address>) -> String {
-        let at = CellWord(named).address();
-        if arena.chunk(at.chunk()).is_none() || arena.parsed_chunk(at.chunk()) {
-            return format!("={named}");
-        }
-        own.push(at);
-        if list {
-            let items: Vec<u32> = ListCell::of_run(at, arena).expect("a run").cells(arena).expect("its items").map(|cell| cell.0).collect();
-            return format!("{:?}", items.into_iter().map(|item| spelled(arena, item, false, own)).collect::<Vec<_>>());
-        }
-        let words = arena.words(at, 2).expect("a header").to_vec();
-        let side = side_spelled(arena, Address(words[1]), own);
-        let cells = if kind_field(words[0]) == PAIR { arena.words(at, 4).expect("its cells")[2..].to_vec() } else { Vec::new() };
-        let cells: Vec<String> = cells.into_iter().zip([false, true]).map(|(cell, list)| spelled(arena, cell, list, own)).collect();
-        format!("{}/{side}{cells:?}^{}", words[0], named & 3)
-    }
-
-    fn side_spelled(arena: &ArenaChunks, side: Address, own: &mut Vec<Address>) -> String {
-        if side == Address::NONE {
-            return String::new();
-        }
-        own.push(side);
-        let Some(rows) = RowFields::read(arena, side).expect("a side record") else { return format!("{:?}", SideRecord::read(arena, side).expect("its fields")) };
-        let cells: Vec<String> = rows.cells().map(|cell| if cell.0 == 0 { "[]".into() } else { spelled(arena, cell.0, true, own) }).collect();
-        let keys: Vec<u32> = rows.sites.iter().map(|&(key, _)| key).collect();
-        format!("({}{cells:?}{keys:?})", rows.next.map_or(String::new(), |next| side_spelled(arena, next, own)))
-    }
-
+    /// What `at`, a record's or a `list`'s run, spells all the way down, and
+    /// each entry it holds.
     fn whole(built: &Builder, at: Address, list: bool) -> (String, Vec<Address>) {
-        let mut own = Vec::new();
-        let spelled = spelled(&built.arena, cell(at, 0), list, &mut own);
-        (spelled, own)
+        let mut spelling = Spelling::of(&built.arena);
+        let spelled = if list { spelling.list(CellWord(cell(at, 0))) } else { spelling.record(at) };
+        (spelled, spelling.met)
     }
 
     impl Builder {
@@ -436,7 +461,7 @@ mod tests {
     }
 
     #[test]
-    fn a_copy_has_its_own_of_what_a_builder_placed_and_names_what_a_read_placed() {
+    fn a_copy_has_its_own_of_every_record_and_names_the_text_its_source_does() {
         let mut built = Builder::new();
         let Tree { root, text, read } = tree(&mut built);
         let (reads, texts) = (built.arena.count_of(read).expect("a count"), built.arena.text_count(text.chunk()).expect("a count"));
@@ -447,7 +472,7 @@ mod tests {
         assert_eq!(copied.len(), own.len());
         assert!(copied.iter().all(|at| !own.contains(at)), "no entry of the source is the copy's");
         assert!(copied.iter().all(|&at| built.arena.count_of(at) == Ok(1)), "each held once, and by no handle");
-        assert_eq!(built.arena.count_of(read), Ok(reads + 3), "a read's record once more by two cells and a side");
+        assert_eq!(built.arena.count_of(read), Ok(reads + 1), "the parsed node once more by the side that names it, and by no cell");
         assert_eq!(built.arena.text_count(text.chunk()), Some(texts + 2), "a TextRef once more by a cell and a row");
     }
 
@@ -456,6 +481,7 @@ mod tests {
         for copy_first in [true, false] {
             let mut built = Builder::new();
             let Tree { root, text, read } = tree(&mut built);
+            let parsed = parsed_live(&built.arena);
             let (copies, _) = built.copies(&[(root, held::RECORD)], ROOMY);
             let kept = whole(&built, root, false).0;
             let order = if copy_first { [(copies[0], false), (root, true)] } else { [(root, true), (copies[0], false)] };
@@ -463,7 +489,8 @@ mod tests {
             assert_eq!(whole(&built, order[1].0, false).0, kept, "what is left is whole");
             built.release(order[1].0, order[1].1).expect("released");
             assert_eq!(built.arena.live_entries(), 0);
-            assert_eq!((built.arena.count_of(read), built.arena.text_count(text.chunk())), (Ok(1), None), "the read's own count alone is left");
+            assert_eq!((built.arena.count_of(read), built.arena.text_count(text.chunk())), (Ok(1), None), "the parsed tree's own count alone is left");
+            assert_eq!(parsed_live(&built.arena), parsed, "and no copy of its records");
         }
     }
 
@@ -520,7 +547,7 @@ mod tests {
         for calls in 1.. {
             let mut built = Builder::new();
             let Tree { root, text, read } = tree(&mut built);
-            let before = (built.arena.live_entries(), built.arena.count_of(read), built.arena.text_count(text.chunk()));
+            let before = (built.arena.live_entries(), parsed_live(&built.arena), built.arena.count_of(read), built.arena.text_count(text.chunk()));
             built.open(4);
             let mut batch = [cell(root, 0), held::RECORD, cell(root, 0), held::RECORD];
             let mut wants = built.copy(&mut batch, None, false).expect("begun");
@@ -533,7 +560,7 @@ mod tests {
             for &copy in batch.iter().step_by(2).filter(|&&copy| copy != 0) {
                 built.arena.release(Held::Record(CellWord(copy).address()), false).expect("released");
             }
-            assert_eq!((built.arena.live_entries(), built.arena.count_of(read), built.arena.text_count(text.chunk())), before, "after {calls} calls");
+            assert_eq!((built.arena.live_entries(), parsed_live(&built.arena), built.arena.count_of(read), built.arena.text_count(text.chunk())), before, "after {calls} calls");
             if wants == 0 {
                 assert!(calls > 20, "{calls} calls: one for each entry");
                 break;

@@ -38,11 +38,11 @@ const elementsOf = (owner: object): object => {
 const rendered = (node: object) => String(Reflect.apply(Reflect.get(node, '$render'), node, []));
 
 describe('builders consuming a parsed list and its items', () => {
-	it('strict construction retains both items and renders them', () => {
+	it('strict construction reads both items of a position of its own and renders them', () => {
 		const built = buildParameters(shallowList());
 		expect(Reflect.get(elementsOf(built), 'length')).toBe(2);
 		expect(rendered(built)).toBe('(a: u8, b: u16)');
-		expect(isCoordinate(Reflect.get(dataOf(built), '_elements'))).toBe(false);
+		expect(isCoordinate(Reflect.get(dataOf(built), '_elements'))).toBe(true);
 	});
 
 	it('loose construction hydrates the same stored list', () => {
@@ -69,12 +69,12 @@ describe('builders consuming a parsed list and its items', () => {
 		}
 	});
 
-	it('builds from a list whose reading engine is disposed, its items rendering from the tree they hold', async () => {
+	it('renders a list whose reading engine is disposed from the tree it holds, and refuses to read it again', async () => {
 		const reader = await createEngine(rust, { nodeStorage: 'object' });
 		const list = shallowList(reader);
 		reader.dispose();
 		const built = buildParameters(list);
-		expect(Reflect.get(elementsOf(built), 'length')).toBe(2);
 		expect(rendered(built)).toBe('(a: u8, b: u16)');
+		expect(() => elementsOf(built)).toThrow(/names tree \d+, which is no longer live: its engine was disposed/);
 	});
 });

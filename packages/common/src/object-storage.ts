@@ -30,6 +30,8 @@ import {
 	carryPlace,
 	coordinateOf,
 	copiedData,
+	copiedPosition,
+	CopyTokens,
 	forEachReadObject,
 	isParsed,
 	isStorageKey,
@@ -44,15 +46,17 @@ import {
 	storedLayoutOf,
 	toDetachedNodeData,
 	treeHandleOf,
+	type CarriedLayout,
 	type NodeDataLayout,
 	type ReadOutput
 } from './node-data.ts';
-import { isCoordinate, type TriviaSideName } from './read.ts';
+import { flanksBeside, isCoordinate, type TriviaSideName } from './read.ts';
 import { Source } from './source.ts';
 import { SOURCE } from './source-stamp.ts';
+import { memberIn } from './spelled.ts';
 import { ObjectNode } from './stored-node.ts';
 import { linked } from './stored-slot.ts';
-import { TREE } from './tree-token.ts';
+import { isCopyToken, TREE, treeTokenOf } from './tree-token.ts';
 import { keepsSource, mapTriviaEntries, standsForReplaced, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
 
 export interface NodeData {
@@ -96,7 +100,7 @@ interface Cell {
 
 type Writable<T> = { -readonly [K in keyof T]: T[K] };
 
-type HeldEntries = Map<unknown, unknown>;
+type HeldEntries = Map<unknown, object>;
 type Stays = (readonly [link: ObjectLink, item: number])[];
 
 const GIVEN_BY_READ = [TREE, '$verbatim', '$errors'] as const;
@@ -164,7 +168,7 @@ function isSameData(held: unknown, data: object): boolean {
 	if (held === data) return true;
 	if (!isObject(held)) return false;
 	const [at, own] = [coordinateOf(held), coordinateOf(data)];
-	return at !== undefined && own !== undefined && at.$treeHandle === own.$treeHandle;
+	return at !== undefined && own !== undefined && at.$treeHandle === own.$treeHandle && treeTokenOf(held) === treeTokenOf(data);
 }
 
 export class ObjectStorage {
@@ -342,17 +346,21 @@ export class ObjectStorage {
 		resolveRoot(node);
 		const data = node[INPUT];
 		const start = node.$link;
+		if (start != null && start.link !== null) refuseExpiredLink(start);
+		if (!isBuilt(data)) return copiedPosition(data);
 		if (start == null) return data;
-		if (start.link === null) {
-			if (!isBuilt(data)) return copiedData(data);
-			if (own && holder !== null && this.#movable(start.root)) {
-				this.#move(start.root, holder, key, item);
-				return data;
-			}
-		} else refuseExpiredLink(start);
+		if (start.link === null && own && holder !== null && this.#movable(start.root)) {
+			this.#move(start.root, holder, key, item);
+			return data;
+		}
 		const copy = this.copyOf(data);
 		if (own && holder !== null && this.#placedHere(start)) this.#claims.push({ node, place: linked(holder, key, item), data: copy as NodeData, made: undefined, from: undefined });
 		return copy;
+	}
+
+	givenData(value: object): object {
+		const token = this.#updated === undefined ? treeTokenOf(value) : undefined;
+		return token === undefined || isCopyToken(token) ? value : copiedPosition(value);
 	}
 
 	#movable(start: ObjectRoot): boolean {
@@ -383,16 +391,16 @@ export class ObjectStorage {
 		return holder !== null && holder.born === this.time;
 	}
 
-	copyOf(data: object): object {
-		if (!isBuilt(data)) return data;
+	copyOf(data: object, tokens = new CopyTokens()): object {
+		if (!isBuilt(data)) return copiedPosition(data, tokens);
 		const open: NodeData[] = [];
-		const copy = this.#copied(data, open);
-		for (let node = open.pop(); node !== undefined; node = open.pop()) this.#ownContent(node, open);
+		const copy = this.#copied(data, open, tokens);
+		for (let node = open.pop(); node !== undefined; node = open.pop()) this.#ownContent(node, open, tokens);
 		return copy;
 	}
 
-	#copied(data: NodeData, open: NodeData[]): NodeData {
-		const copy = copiedData(data);
+	#copied(data: NodeData, open: NodeData[], tokens: CopyTokens): NodeData {
+		const copy = copiedData(data, tokens);
 		if (this.#overwritten.has(data)) {
 			copy.$_layout = this.#overwritten.get(data);
 			standForNothing(copy);
@@ -401,15 +409,15 @@ export class ObjectStorage {
 		return copy;
 	}
 
-	#ownContent(node: NodeData, open: NodeData[]): void {
-		for (const key in node) if (isStorageKey(key)) node[key] = this.#ownValue(node[key], open);
-		if (node.$_layout !== undefined) node.$_layout = mapLayout(node.$_layout, (entry) => this.#ownValue(entry, open));
+	#ownContent(node: NodeData, open: NodeData[], tokens: CopyTokens): void {
+		for (const key in node) if (isStorageKey(key)) node[key] = this.#ownValue(node[key], open, tokens);
+		if (node.$_layout !== undefined) node.$_layout = mapLayout(node.$_layout, (entry) => this.#ownValue(entry, open, tokens));
 	}
 
-	#ownValue(value: unknown, open: NodeData[]): unknown {
+	#ownValue(value: unknown, open: NodeData[], tokens: CopyTokens): unknown {
 		if (!isObject(value)) return value;
-		if (Array.isArray(value)) return value.map((item) => this.#ownValue(item, open));
-		return isBuilt(value) ? this.#copied(value, open) : value;
+		if (Array.isArray(value)) return value.map((item) => this.#ownValue(item, open, tokens));
+		return isBuilt(value) ? this.#copied(value, open, tokens) : copiedPosition(value, tokens);
 	}
 
 	editing<T>(source: object, build: () => T): T {
@@ -462,7 +470,8 @@ export class ObjectStorage {
 		const keeps = survives || moves;
 		const handle = this.#handle!;
 		const start = startOf(handle);
-		const made = copiedData(from);
+		const tokens = keeps ? undefined : new CopyTokens();
+		const made = copiedData(from, tokens);
 		const overwritten = this.#overwritten.has(from);
 		const layout = overwritten ? (this.#overwritten.get(from) ?? {}) : storedLayoutOf(source);
 		made.$type = kind;
@@ -470,31 +479,32 @@ export class ObjectStorage {
 		if (!isBuilt(from)) for (const key of GIVEN_BY_READ) if (made[key] !== undefined) made[key] = undefined;
 		made[SOURCE] = Source.Factory;
 		if (overwritten) standForNothing(made);
-		else carryPlace(source, made);
-		if (!keeps) for (const key in from) if (isStorageKey(key) && !changes.some((change) => change.key === key)) made[key] = this.#ownCopy(from[key]);
+		else carryPlace(source, made, tokens);
+		if (tokens !== undefined) for (const key in from) if (isStorageKey(key) && !changes.some((change) => change.key === key)) made[key] = this.#ownCopy(from[key], tokens);
 		for (const { key, value } of changes) {
 			const held = from[key];
-			if (isObject(value) && isObject(held) && isSameData(held, dataOf(value))) made[key] = keeps && !isObjectNode(value) ? held : this.#ownCopy(held);
+			if (typeof value === 'string' && typeof held === 'string' && memberIn(handle.querySlots[kind], key, held) === value) continue;
+			if (isObject(value) && isObject(held) && isSameData(held, dataOf(value))) made[key] = keeps && !isObjectNode(value) ? held : this.#ownCopy(held, tokens);
 			else {
 				const placed = placeSlot(handle, kind, key, start, key, value);
 				made[key] = placed;
-				if (isObject(placed) && !Array.isArray(placed)) this.#takeOver(held, placed as NodeData);
+				if (isObject(placed) && !Array.isArray(placed)) this.#takeOver(held, placed as NodeData, tokens);
 			}
 		}
 		if (options !== undefined) for (const [at, key] of (['_delimiter', '_separator'] as const).entries()) if (options[at] !== undefined || key in made) made[key] = options[at];
-		made.$_layout = this.#carriedLayout(layout, from, made, changes, keeps);
+		made.$_layout = this.#carriedLayout(layout, from, made, changes, tokens);
 		const view = handle.view(made, handle, start, given) as Held;
-		if (moves || (rewrites && this.#placedHere(link))) this.#claims.push({ node: source, place: start, data: made, made: view, from: moves ? from : undefined });
+		if (moves || (rewrites && isBuilt(from) && this.#placedHere(link))) this.#claims.push({ node: source, place: start, data: made, made: view, from: moves ? from : undefined });
 		return view;
 	}
 
-	#ownCopy(value: unknown): unknown {
-		if (Array.isArray(value)) return value.map((item) => (isObject(item) ? this.copyOf(item) : item));
-		return isObject(value) ? this.copyOf(value) : value;
+	#ownCopy(value: unknown, tokens = new CopyTokens()): unknown {
+		if (Array.isArray(value)) return value.map((item) => (isObject(item) ? this.copyOf(item, tokens) : item));
+		return isObject(value) ? this.copyOf(value, tokens) : value;
 	}
 
-	#carriedLayout({ trivia, units, slots }: Pick<NodeDataLayout, 'trivia' | 'units' | 'slots'>, from: NodeData, made: NodeData, changes: readonly SlotChange[], keeps: boolean): NodeData['$_layout'] {
-		const own = keeps ? (entry: unknown): unknown => entry : (entry: unknown): unknown => this.#ownCopy(entry);
+	#carriedLayout({ trivia, units, slots, flanks }: CarriedLayout, from: NodeData, made: NodeData, changes: readonly SlotChange[], tokens: CopyTokens | undefined): NodeData['$_layout'] {
+		const own = tokens === undefined ? (entry: unknown): unknown => entry : (entry: unknown): unknown => this.#ownCopy(entry, tokens);
 		const carried: NodeDataLayout = {};
 		if (trivia != null) carried.trivia = mapSideEntries(trivia as TriviaSides<unknown>, own);
 		if (units !== undefined && units.length > 0) {
@@ -502,6 +512,7 @@ export class ObjectStorage {
 			if (moved.length > 0) carried.units = mapUnitSides(moved, own);
 		}
 		if (slots !== undefined && slots.length > 0) carried.slots = slots;
+		if (flanks !== undefined) carried.flanks = flanks;
 		return Object.keys(carried).length === 0 ? undefined : carried;
 	}
 
@@ -516,7 +527,7 @@ export class ObjectStorage {
 		return [...units.filter((unit) => !isChanged(unit)), ...realignedUnits(units.filter(isChanged), from, Object.fromEntries(given))];
 	}
 
-	#takeOver(held: unknown, fresh: NodeData): void {
+	#takeOver(held: unknown, fresh: NodeData, tokens = new CopyTokens()): void {
 		if (!isObject(held) || (held as Partial<NodeData>).$type !== fresh.$type || !isBuilt(fresh)) return;
 		if (!standsForReplaced(this.#handle!.current.trivia, fresh.$type) || placeOf(fresh) !== undefined) return;
 		const { trivia, units, slots } = storedLayoutOf(held);
@@ -524,7 +535,7 @@ export class ObjectStorage {
 		if (!parsed && trivia == null && !units?.length && !slots?.length) return;
 		const own = fresh.$_layout;
 		const layout: NodeDataLayout = { ...own };
-		const entries = (entry: unknown): unknown => this.#ownCopy(entry);
+		const entries = (entry: unknown): unknown => this.#ownCopy(entry, tokens);
 		if (trivia != null) layout.trivia = { ...mapSideEntries(trivia as TriviaSides<unknown>, entries), ...(own?.trivia as object | undefined) };
 		if (units !== undefined && units.length > 0) {
 			const moved = realignedUnits(units as readonly UnitSidesWire[], hydrateStored(held) as object, fresh);
@@ -535,7 +546,7 @@ export class ObjectStorage {
 		if (Object.keys(layout).length > 0) fresh.$_layout = layout;
 		if (!parsed) return;
 		carryParsed(held, fresh);
-		carryPlace(held, fresh);
+		carryPlace(held, fresh, tokens);
 	}
 
 	writeSides(node: Held, trivia: TriviaSides<unknown>): void {
@@ -543,7 +554,9 @@ export class ObjectStorage {
 			const data = node[INPUT];
 			const own = data.$_layout?.trivia as TriviaSides<unknown> | undefined;
 			const written = mapTriviaEntries(trivia, (entries, side) => this.#entriesAt(holder, side, entries, heldEntries([{ [side]: own?.[side] }]), stays));
-			data.$_layout = { ...data.$_layout, trivia: { ...own, ...written } };
+			const layout: NodeDataLayout = { ...data.$_layout, trivia: { ...own, ...written } };
+			if (layout.flanks !== undefined && written.inner !== undefined) layout.flanks = flanksBeside(layout.flanks, (own?.inner ?? []).filter(isObject), new Set(written.inner.filter(isObject)));
+			data.$_layout = layout;
 		});
 	}
 
@@ -563,7 +576,7 @@ export class ObjectStorage {
 			if (link?.link != null) refuseExpiredLink(link);
 			const key = entryKey(entry);
 			const own = held.get(key);
-			if (own === undefined) return this.#ownEntry(entry, placeOne(this.#handle, '', side, holder, side, item, entry));
+			if (own === undefined || treeTokenOf(own) !== treeTokenOf(entry)) return this.#ownEntry(entry, placeOne(this.#handle, '', side, holder, side, item, entry));
 			held.delete(key);
 			if (link?.link === holder) stays.push([link!, item]);
 			return own;
@@ -845,7 +858,7 @@ function placeOne(handle: EngineHandle | undefined, kind: string | number, slot:
 	if (!own && handle !== undefined) admitChild(handle.current, undefined, kind, slot, value);
 	if (node[INPUT] === undefined) {
 		const text = node[LEAF_TEXT];
-		return text === undefined ? value : { $type: node.$type, $text: text, $_layout: undefined, [SOURCE]: Source.Factory };
+		return text === undefined ? objectsOf(handle).givenData(value) : { $type: node.$type, $text: text, $_layout: undefined, [SOURCE]: Source.Factory };
 	}
 	return objectsOf(handle).place(node as Held, holder, key, item, own);
 }

@@ -5662,9 +5662,9 @@ pub fn render_source_root(
     render_root(ctx, |w| w.kind_of(at).is_some_and(|kind| kind::ROOT_KINDS.contains(&kind)), |w| write_source_root(at, w))
 }
 
-/// Write the built record `root` names into `w` as a trivia entry in
-/// the side that holds it (`sittir_core::arena::RecordGrammar::render_entry`),
-/// as `render_record` renders it, where `w` stands.
+/// Write the record `root` names into `w` as a trivia entry in the side
+/// that holds it (`sittir_core::arena::RecordGrammar::render_entry`), as
+/// `render_record` renders it, where `w` stands.
 pub fn render_entry_record(
     root: ::sittir_core::arena::CellAt,
     reads: Option<&dyn ::sittir_core::arena::ArenaRead>,
@@ -5674,7 +5674,7 @@ pub fn render_entry_record(
     w: &mut dyn ::sittir_core::render::RenderSink,
 ) -> ::sittir_core::render::RenderResult {
     if let Some(at) = ::sittir_core::arena::source_root(root, built, reads, store, ctx.sources).map_err(::sittir_core::render::RenderError::Record)? {
-        return ::sittir_core::slot::write_coordinate(at, false, w);
+        return ::sittir_core::slot::write_coordinate(::sittir_core::prepare::prepared_source(at, ctx)?, false, w);
     }
     with_record_node(root, reads, built, store, ctx, |node| node.render(w))
 }

@@ -3,8 +3,8 @@ import { createEngine } from '@sittir/common';
 import { sharedEngine } from '@sittir/common/testing';
 import python from '../src/index.ts';
 
-const object = await sharedEngine(() => createEngine(python, { nodeStorage: 'object' }));
-const arenas = {
+const engines = {
+	object: await sharedEngine(() => createEngine(python, { nodeStorage: 'object' })),
 	arena: await sharedEngine(() => createEngine(python, { nodeStorage: 'arena' })),
 	'arena checked at run time': await sharedEngine(() => createEngine(python, { nodeStorage: 'arena', verifyStructure: 'runtime' }))
 };
@@ -12,12 +12,12 @@ const arenas = {
 type StringStart = { prefix(): string | undefined; $with: { quote(quote: string): StringStart; prefix(prefix: string): StringStart } };
 type ReadString = { stringStart(): StringStart };
 
-function stringStartOf(py: typeof object, source: string): StringStart {
+function stringStartOf(py: typeof engines.object, source: string): StringStart {
 	const line = (py.parse(`${source}\n`) as unknown as { statements(): readonly { statements(): readonly { content(): ReadString }[] }[] }).statements()[0]!;
 	return line.statements()[0]!.content().stringStart();
 }
 
-describe.each(Object.entries({ object, ...arenas }))('a $with of a string start keeps the spelling of the prefix it leaves alone (%s)', (_, py) => {
+describe.each(Object.entries(engines))('a $with of a string start keeps the spelling of the prefix it leaves alone (%s)', (_, py) => {
 	it.each([
 		["UR'a'", 'UR"'],
 		['fr"a"', 'fr"'],
@@ -32,7 +32,7 @@ describe.each(Object.entries({ object, ...arenas }))('a $with of a string start 
 	});
 });
 
-describe.each(Object.entries(arenas))('a $with of a string start prefix (%s)', (_, py) => {
+describe.each(Object.entries(engines))('a $with of a string start prefix (%s)', (_, py) => {
 	const parsed = (source: string): StringStart => stringStartOf(py, source);
 	const built = (source: string): StringStart => stringStartOf(py, source).$with.quote("'");
 

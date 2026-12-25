@@ -6,7 +6,7 @@ export interface DraftItems {
 
 export interface DraftArrayFace {
 	readonly expose: (item: unknown) => unknown;
-	readonly admit: (value: unknown) => unknown;
+	readonly admit: (value: unknown, at?: number) => unknown;
 	readonly members?: object;
 }
 
@@ -309,7 +309,7 @@ const shown = new WeakMap<object, Shown>();
 const ARRAY_METHODS = Array.prototype as unknown as Readonly<Record<string, Method>>;
 
 function spliced({ list, face }: Shown, start: number, count: number, values: readonly unknown[]): unknown[] {
-	const removed = list.splice(start, count, values.map(face.admit));
+	const removed = list.splice(start, count, values.map((value, at) => face.admit(value, at < count ? start + at : undefined)));
 	return removed.map(face.expose);
 }
 
@@ -363,7 +363,7 @@ export function draftArray(list: DraftList, face: DraftArrayFace): { readonly pr
 		},
 		set(array, key, value) {
 			const index = indexOf(key);
-			if (index !== undefined) list.set(index, face.admit(value));
+			if (index !== undefined) list.set(index, face.admit(value, index));
 			else if (key === 'length') list.resize(lengthOf(value));
 			else {
 				const own = key in array ? undefined : named(key);

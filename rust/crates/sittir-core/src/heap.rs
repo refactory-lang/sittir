@@ -67,12 +67,6 @@ impl HeapBytes for Box<str> {
     }
 }
 
-impl HeapBytes for Arc<str> {
-    fn heap_bytes(&self) -> usize {
-        ARC_COUNTS + self.len()
-    }
-}
-
 impl<T: HeapBytes> HeapBytes for Box<T> {
     fn heap_bytes(&self) -> usize {
         size_of::<T>() + (**self).heap_bytes()
@@ -393,8 +387,8 @@ mod tests {
     fn nested_heap_is_counted_with_its_holder() {
         let words = vec![String::from("ab"), String::with_capacity(5)];
         assert_eq!(words.heap_bytes(), 2 * size_of::<String>() + 2 + 5);
-        let shared: Arc<str> = Arc::from("abc");
-        assert_eq!(shared.heap_bytes(), ARC_COUNTS + 3);
+        let shared = Arc::new(String::with_capacity(3));
+        assert_eq!(shared.heap_bytes(), ARC_COUNTS + size_of::<String>() + 3);
         let held: Option<Box<String>> = Some(Box::new(String::with_capacity(4)));
         assert_eq!(held.heap_bytes(), size_of::<String>() + 4);
     }

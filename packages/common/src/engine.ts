@@ -16,16 +16,16 @@ import type {
 	WireNode
 } from '@sittir/types';
 import { decodeIndex, decodeTree, readObject, type NodeLayoutWire, type ReadIdentity, type TreeHandle, type TriviaSideName } from './read.ts';
-import { coordinateOf, holdParsedTree, indexOf, namedReads, rootEdges, toNodeData, type KindView, type ReadOutput } from './node-data.ts';
-import { mintTreeToken, registerTree, treeOf } from './tree-token.ts';
+import { coordinateOf, holdParsedTree, indexOf, namedReads, nameNativeTrees, rootEdges, toNodeData, type CrossedNode, type KindView, type ReadOutput } from './node-data.ts';
+import { mintTreeToken, nativeHandleOf, nativeTreeOf, registerTree, treeOf, treeTokenOf, writableTreeOf, type NativeTree, type TreeToken } from './tree-token.ts';
 import type { DescendantBatch, TreeQuery } from './query.ts';
 import { ParseErrors } from './parse-errors.ts';
 import { cellFormatOf, type CellFormat } from './record-cell.ts';
-import { grantBuilderBytes, readOwnEntries, readOwnUnits, type ArenaChunk, type ArenaRecords, type ParsedChunk, type ParsedRecords, type WritableWords } from './built-arena.ts';
+import { copySideHolds, grantBuilderBytes, readOwnEntries, readOwnUnits, type ArenaChunk, type ArenaRecords, type ParsedChunk, type ParsedRecords, type WritableWords } from './built-arena.ts';
 import { mapTriviaEntries, type TriviaSides } from './trivia.ts';
 import { arenaRefOf, handleArenaOf, refuseReleasedLeaf } from './built-ref.ts';
 import type { LeafHandle } from './handle.ts';
-import { nodeStorageOf } from './engine-scope.ts';
+import { bindTree, nodeStorageOf, treeEngineHandle } from './engine-scope.ts';
 import { leafWireSides, type NodeAddress } from './utils.ts';
 import { routeReadOf } from './record-view.ts';
 
@@ -220,11 +220,12 @@ export interface NativeEngineLike<TNode = unknown> {
 	arenaBump?(address: number, more: number): void;
 	/**
 	 * Copies what each pair of `batch` names, a cell and its form (the format's `held.record` or `held.run`), with every record, run
-	 * and side record builders placed under it, and puts the copy's cell in its source's place. Four words before the pairs say where
-	 * to write: the words chunk builders append to, its first free word, how many of its blocks are ranked, and 1 for a batch that goes
-	 * on; the word and the blocks are moved on past what the call placed. Answers 0 once every copy is whole, else the words the next
-	 * entry needs: the same batch then goes on in a chunk with that room, for `longRunWords` or more in one of just that length. A cell
-	 * whose copy is not begun is 0, and each other holds a count, also when the call refuses. Present when the addon carries the record codec.
+	 * and side record under it, and puts the copy's cell in its source's place. The records of one parsed tree are copied together and
+	 * share nothing with it but the source. Four words before the pairs say where to write what builders placed: the words chunk they
+	 * append to, its first free word, how many of its blocks are ranked, and 1 for a batch that goes on; the word and the blocks are
+	 * moved on past what the call placed. Answers 0 once every copy is whole, else the words the next entry needs: the same batch then goes on in a chunk with
+	 * that room, for `longRunWords` or more in one of just that length. A cell whose copy is not begun is 0, and each other holds a
+	 * count, also when the call refuses. Present when the addon carries the record codec.
 	 */
 	arenaCopy?(batch: WritableWords): number;
 	/** One more count of the built entry at `address`, whose count saturated, told to native before the next engine function runs. Present when the addon carries the record codec. */
@@ -409,6 +410,8 @@ export type NativeModuleLike<TNode = unknown, TEngine extends NativeEngineInstan
 	SittirEngine: new (options?: { options?: object }) => TEngine;
 	/** Release one parsed tree of this language. Driven by GC — see `treeDisposalRegistry`. An id that names no tree is ignored. */
 	disposeTree(treeId: number): void;
+	/** A second tree over the nodes and the source of tree `treeId`, with the sides written to that one so far as its own, by the id it answers, which `disposeTree` takes. */
+	copyTree(treeId: number): number;
 	/** Trees of this language still held on this thread. Diagnostics only. */
 	liveTreeCount(): number;
 	/** What this language's live trees hold natively and what their reports have told V8, in bytes. Diagnostics only. */
@@ -703,24 +706,25 @@ export function createNativeEngine<
 		};
 
 		const discardTree = (parsed: NativeParseResult) => status.native.disposeTree(parsed.treeId);
-		const parseTree = (source: string | object, parseOptions?: ParseOptions): TreeHandle => {
-			const parsed = parseResult(engine.parse(source, parseOptions), parseOptions, discardTree);
-			const liveToken = mintTreeToken(parsed.treeId);
-			treeDisposalRegistry.register(liveToken, {
-				release: status.native.disposeTree,
-				treeId: parsed.treeId
-			});
+		const nativeTree = (id: number): NativeTree => {
+			const native = { id, tokens: 1 };
+			treeDisposalRegistry.register(native, { release: status.native.disposeTree, treeId: id });
+			return native;
+		};
+		const copiedTree = (shared: NativeTree): NativeTree => copySideHolds(shared, nativeTree(status.native.copyTree(shared.id)));
+		const treeOn = (token: TreeToken, parsed: NativeTree, errors: TreeHandle['errors']): TreeHandle => {
+			const sides = (): number => nativeTreeOf(token).id;
+			const written = (): number => writableTreeOf(token, copiedTree);
 			const readObjectAt = (index: number, depth: number): WireNode<ReadOutput> => {
-				const node = engine.read(parsed.treeId, index, depth);
-				if (typeof node === 'object') holdParsedTree(node, liveToken);
+				const node = engine.read(parsed.id, index, depth);
+				if (typeof node === 'object') holdParsedTree(node, token);
 				return node;
 			};
 			const roots = new Map<number, unknown>();
-			const errors = Object.freeze(parsed.errors);
 			const tree: TreeHandle = {
-				id: parsed.treeId,
-				token: liveToken,
-				text: (span) => engine.text(parsed.treeId, span),
+				id: parsed.id,
+				token,
+				text: (span) => engine.text(parsed.id, span),
 				read: (index, depth = 1) => {
 					if (index !== 0) return readObjectAt(index, depth);
 					let cached = roots.get(depth);
@@ -731,25 +735,39 @@ export function createNativeEngine<
 					return cached;
 				},
 				errors,
-				snapshotLayouts: (index, _read, holderByte) => engine.snapshotLayouts(parsed.treeId, index, holderByte),
-				triviaSide: (index, side) => readOwnEntries(tree, engine.triviaSide(parsed.treeId, index, side), liveToken),
-				writeTriviaSide: (index, _read, side, entries) => engine.writeTriviaSide(parsed.treeId, index, side, entries),
-				unitSides: (index) => readOwnUnits(tree, engine.unitSides(parsed.treeId, index), liveToken),
-				writeUnitSides: (index, _read, units) => engine.writeUnitSides(parsed.treeId, index, units),
-				slotLayouts: (index) => engine.slotLayouts(parsed.treeId, index),
+				snapshotLayouts: (index, _read, holderByte) => engine.snapshotLayouts(sides(), index, holderByte),
+				triviaSide: (index, side) => readOwnEntries(tree, engine.triviaSide(sides(), index, side), token),
+				writeTriviaSide: (index, _read, side, entries) => engine.writeTriviaSide(written(), index, side, entries),
+				unitSides: (index) => readOwnUnits(tree, engine.unitSides(sides(), index), token),
+				writeUnitSides: (index, _read, units) => engine.writeUnitSides(written(), index, units),
+				slotLayouts: (index) => engine.slotLayouts(parsed.id, index),
 				nodeLayout: (index) => {
-					const { trivia, units, slots } = engine.nodeLayout(parsed.treeId, index);
+					const { trivia, units, slots, flanks } = engine.nodeLayout(sides(), index);
 					return {
 						...(slots !== undefined && { slots }),
-						...(trivia !== undefined && { trivia: mapTriviaEntries(trivia, (entries) => readOwnEntries(tree, entries, liveToken)) }),
-						...(units !== undefined && { units: readOwnUnits(tree, units, liveToken) })
+						...(flanks !== undefined && { flanks }),
+						...(trivia !== undefined && { trivia: mapTriviaEntries(trivia, (entries) => readOwnEntries(tree, entries, token)) }),
+						...(units !== undefined && { units: readOwnUnits(tree, units, token) })
 					};
 				},
-				slotSeparator: (index) => engine.slotSeparator(parsed.treeId, index) ?? undefined,
-				isEmpty: (index) => engine.isEmpty(parsed.treeId, index),
-				query: queryOver(engine.descendants, engine.planHolds)
+				slotSeparator: (index) => engine.slotSeparator(parsed.id, index) ?? undefined,
+				isEmpty: (index) => engine.isEmpty(parsed.id, index),
+				query: queryOver(engine.descendants, engine.planHolds),
+				copied: (copy) => {
+					const other = treeOn(copy, parsed, errors);
+					const handle = treeEngineHandle(tree);
+					if (handle !== undefined) bindTree(other, handle);
+					return other;
+				}
 			};
-			registerTree(liveToken, tree);
+			return tree;
+		};
+		const parseTree = (source: string | object, parseOptions?: ParseOptions): TreeHandle => {
+			const { treeId, errors } = parseResult(engine.parse(source, parseOptions), parseOptions, discardTree);
+			const native = nativeTree(treeId);
+			const token = mintTreeToken(treeId, native);
+			const tree = treeOn(token, native, Object.freeze(errors));
+			registerTree(token, tree);
 			return tree;
 		};
 
@@ -771,7 +789,8 @@ export function createNativeEngine<
 			if (at === undefined) throw new Error('renderTemplates renders a node as a read gave it, and this one was built or edited');
 			const changed = rootEdges(node);
 			if ('$node' in at) return readRendered(node, undefined, true);
-			return engine.renderAt(decodeTree(at.$treeHandle), decodeIndex(at.$treeHandle), changed.leading, changed.trailing, undefined, true);
+			const named = nativeHandleOf(treeTokenOf(node), at.$treeHandle);
+			return engine.renderAt(decodeTree(named), decodeIndex(named), changed.leading, changed.trailing, undefined, true);
 		}
 
 		function renderNativeNode(node: AnyUntypedNode | number, opts?: RenderOptions<O>): Rendered {
@@ -810,17 +829,17 @@ export function createNativeEngine<
 				return createRenderHandle(text, (path, create) => writeText(path, text(), create), writeText);
 			}
 			const nodes: object[] = [];
-			const data = typeof node === 'number' ? node : toNodeData(node, kindView, engine.handle, nodes);
+			const crossed: CrossedNode[] = [];
+			const data = typeof node === 'number' ? node : toNodeData(node, kindView, engine.handle, nodes, crossed);
+			const current = (): typeof data => {
+				holdsTrees();
+				nameNativeTrees(crossed);
+				return data;
+			};
 			const reads = (): (readonly number[])[] | undefined => namedReads(nodes);
 			return createRenderHandle(
-				() => {
-					holdsTrees();
-					return engine.render(data, perCall, reads());
-				},
-				(path, create) => {
-					holdsTrees();
-					return engine.renderToFile(data, path, create, perCall, reads());
-				},
+				() => engine.render(current(), perCall, reads()),
+				(path, create) => engine.renderToFile(current(), path, create, perCall, reads()),
 				writeText
 			);
 		}

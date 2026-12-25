@@ -16,11 +16,11 @@ async function arenaEngine(): Promise<Node> {
 	return (await createEngine(rust, { nodeStorage: 'arena' })) as unknown as Node;
 }
 
-function heldElsewhere(rs: Node): { readonly root: Node; readonly kept: Node; readonly held: Node; readonly released: readonly Node[] } {
+function copiedElsewhere(rs: Node): { readonly root: Node; readonly kept: Node; readonly copied: Node; readonly released: readonly Node[] } {
 	const root = rs.parse(SOURCE);
-	const [held, ...released] = items(root);
-	const kept = rs.build.sourceFile({ statements: [held] });
-	return { root, kept, held: held!, released };
+	const [copied, ...released] = items(root);
+	const kept = rs.build.sourceFile({ statements: [copied] });
+	return { root, kept, copied: copied!, released };
 }
 
 async function sameAddressAfterReuse(rs: Node, at: number): Promise<Node> {
@@ -33,10 +33,10 @@ async function sameAddressAfterReuse(rs: Node, at: number): Promise<Node> {
 	throw new Error(`no parse came back to address ${at}`);
 }
 
-describe('a view after its record is released, arena storage, its chunk held live by another tree', () => {
+describe('a view after its file is released, arena storage, a copy of one of the file\'s nodes in another tree', () => {
 	it('a child accessor of a released root refuses', async () => {
 		using rs = await arenaEngine();
-		const { root, released } = heldElsewhere(rs);
+		const { root, released } = copiedElsewhere(rs);
 		root[Symbol.dispose]();
 		await nextTurn();
 		expect(() => released[0]!.body()).toThrow(RELEASED);
@@ -44,7 +44,7 @@ describe('a view after its record is released, arena storage, its chunk held liv
 
 	it('a leaf text read of a released root refuses, read before or not', async () => {
 		using rs = await arenaEngine();
-		const { root, released } = heldElsewhere(rs);
+		const { root, released } = copiedElsewhere(rs);
 		const unread = released[0]!.name();
 		const read = released[1]!.name();
 		expect(read.$text()).toBe('c');
@@ -56,7 +56,7 @@ describe('a view after its record is released, arena storage, its chunk held liv
 
 	it('a read in the same job as the release refuses', async () => {
 		using rs = await arenaEngine();
-		const { root, released } = heldElsewhere(rs);
+		const { root, released } = copiedElsewhere(rs);
 		const name = released[0]!.name();
 		root[Symbol.dispose]();
 		expect(() => released[1]!.body()).toThrow(RELEASED);
@@ -67,7 +67,7 @@ describe('a view after its record is released, arena storage, its chunk held liv
 
 	it("a released record's trivia refuses, read or written", async () => {
 		using rs = await arenaEngine();
-		const { root, released } = heldElsewhere(rs);
+		const { root, released } = copiedElsewhere(rs);
 		root[Symbol.dispose]();
 		await nextTurn();
 		expect(() => released[0]!.$trivia.leading()).toThrow(RELEASED);
@@ -77,7 +77,7 @@ describe('a view after its record is released, arena storage, its chunk held liv
 
 	it("a released leaf's trivia, render and query refuse, its trivia read or written", async () => {
 		using rs = await arenaEngine();
-		const { root, released } = heldElsewhere(rs);
+		const { root, released } = copiedElsewhere(rs);
 		const name = released[0]!.name();
 		root[Symbol.dispose]();
 		await nextTurn();
@@ -87,25 +87,22 @@ describe('a view after its record is released, arena storage, its chunk held liv
 		expect(() => rs.query(name)).toThrow(RELEASED);
 	});
 
-	it("a record held elsewhere keeps its source's text once its parse's root is released and the arena has freed and reused chunks", async () => {
+	it.each([
+		['at once', 0],
+		['once the arena has freed and reused chunks', 2000]
+	])("the copy answers with its source's text, and the node it was made from refuses, %s", async (_, others) => {
 		using rs = await arenaEngine();
-		const { root, kept, held } = heldElsewhere(rs);
-		const name = held.name();
-		expect(name.$text()).toBe('a');
+		const { root, kept, copied } = copiedElsewhere(rs);
+		const [own] = items(kept);
+		const names = [own!, copied].map((node) => node.name());
+		expect(names.map((name) => name.$text())).toEqual(['a', 'a']);
 		root[Symbol.dispose]();
 		await nextTurn();
-		for (let n = 0; n < 2000; n++) rs.parse(`fn q${n}() { w${n}; }\n`)[Symbol.dispose]();
+		for (let n = 0; n < others; n++) rs.parse(`fn q${n}() { w${n}; }\n`)[Symbol.dispose]();
 		await nextTurn();
-		expect([name.$text(), held.name().$text(), String(held.body().$render()), String(kept.$render())]).toEqual(['a', 'a', '{ x; }', 'fn a() { x; }\n']);
-	});
-
-	it('a record still held elsewhere keeps answering', async () => {
-		using rs = await arenaEngine();
-		const { root, kept, held } = heldElsewhere(rs);
-		const name = held.name();
-		root[Symbol.dispose]();
-		await nextTurn();
-		expect([String(held.body().$render()), name.$text(), String(kept.$render())]).toEqual(['{ x; }', 'a', 'fn a() { x; }\n']);
+		expect([names[0].$text(), items(kept)[0]!.name().$text(), String(own!.body().$render()), String(kept.$render())]).toEqual(['a', 'a', '{ x; }', 'fn a() { x; }\n']);
+		expect(() => names[1].$text()).toThrow(RELEASED);
+		expect(() => copied.body()).toThrow(RELEASED);
 	});
 });
 

@@ -34,10 +34,11 @@ describe.each(allGrammars())('%s: what a parsed node holds beside its slots', (g
 		for (const { name, source } of loadCorpusEntries(grammar)) {
 			withTree(source, (engine, treeId) => {
 				for (let index = 0; namesNode(engine, treeId, index); index++) {
-					const whole = engine.nodeLayout(treeId, index);
-					expect(whole, `${name}, node ${index}`).toStrictEqual(byParts(engine, treeId, index));
+					const { flanks, ...parts } = engine.nodeLayout(treeId, index);
+					expect(parts, `${name}, node ${index}`).toStrictEqual(byParts(engine, treeId, index));
+					expect(flanks !== undefined, `flanks of ${name}, node ${index}`).toBe(index === 0 && parts.trivia?.inner !== undefined);
 					met.nodes++;
-					if (Object.keys(whole).length === 0) met.nothing++;
+					if (Object.keys(parts).length === 0) met.nothing++;
 				}
 			});
 		}
@@ -52,7 +53,7 @@ describe.each(allGrammars())('%s: what a parsed node holds beside its slots', (g
 		using arena = await createEngine(language, { nodeStorage: 'arena' });
 		const presentIn = (engine: typeof objects, source: string): string[] =>
 			wrappedNodesOf(engine.parse(source), accessorOf).map((node) => {
-				const layout = layoutOf(node);
+				const { flanks: _onlyInObjectStorage, ...layout } = layoutOf(node);
 				return [...Object.keys(layout), ...Object.keys(layout.trivia ?? {})].sort().join(' ');
 			});
 		for (const { name, source } of loadCorpusEntries(grammar)) expect(presentIn(arena, source), name).toEqual(presentIn(objects, source));

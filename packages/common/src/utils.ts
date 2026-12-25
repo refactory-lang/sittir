@@ -1,7 +1,7 @@
 import type { CellSite } from './record-cell.ts';
 import type { AnyUntypedNode, ErrorNode, NodeTrivia, NodeCoordinate, Pending, TriviaEntry, TriviaFacts, UnitSidesWire, WireNode } from '@sittir/types';
 import { keepsSource, mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
-import { arenaOf, carryParsed, carryPlace, coordinateOf, couldHold, indexOf, inOwnWrappers, isParsed, isSameItem, PLAIN_KINDS, refuseReleasedCoordinate, setTriviaOf, setUnitSides, sideOf, sideEntries, sitedLeaf, slotOf, slotSeparatorOf, sourceHandleOf, placeOf, tableAt, textOf, toDetachedNodeData, toNodeData, treeHandleOf, triviaOf, unitSideEntries, writtenSides, type SideEntries } from './node-data.ts';
+import { arenaOf, carryParsed, carryPlace, coordinateOf, couldHold, indexOf, inOwnWrappers, isParsed, isSameItem, PLAIN_KINDS, plainCoordinate, refuseReleasedCoordinate, setTriviaOf, setUnitSides, sideOf, sideEntries, sitedLeaf, slotOf, slotSeparatorOf, sourceHandleOf, placeOf, tableAt, textOf, toDetachedNodeData, toNodeData, treeHandleOf, triviaOf, unitSideEntries, writtenSides, type SideEntries } from './node-data.ts';
 import { Source } from './source.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
 import { engineArenaOf as handleArena, currentHandle, engineOf, hydrateOn, hydrateStored, inEngine, isLive, NO_ENGINE, renderText, treeArena, treeEngineHandle, type EngineHandle, type TreeEngineHandle, type ViewNode, admitEngines } from './engine-scope.ts';
@@ -325,7 +325,7 @@ function entryWire(node: object, side: TriviaSideName, unit?: UnitSidesWire): (e
 	let held: ReadonlySet<number | undefined> | undefined;
 	const isOwn = (entry: object): boolean => {
 		held ??= new Set((unit === undefined ? sideEntries(node, side) : unitSideEntries(node, unit.slot, unit.item, side)).entries.map((each) => (typeof each === 'object' ? treeHandleOf(each) : undefined)));
-		if (held.has(treeHandleOf(entry))) return true;
+		if (held.has(treeHandleOf(entry)) && treeTokenOf(entry) === treeTokenOf(node)) return true;
 		const link = isObjectNode(node) ? linkOf(node) : null;
 		return wasReadAt(entry, unit === undefined || link === null ? link : linked(link, unit.slot, unit.item), side);
 	};
@@ -333,7 +333,8 @@ function entryWire(node: object, side: TriviaSideName, unit?: UnitSidesWire): (e
 		if (typeof entry === 'number') return entry;
 		const named = sideEntryOf(entry, arena, holder);
 		if (named === undefined) return toNodeData(snapshotOf(entry) as AnyUntypedNode, PLAIN_KINDS);
-		if (arena !== undefined || isOwn(entry) || (holder !== undefined && keepsSource(holder.trivia, entry.$type as number))) return named;
+		if (arena !== undefined) return named;
+		if (isOwn(entry) || (holder !== undefined && keepsSource(holder.trivia, entry.$type as number))) return plainCoordinate(named as NodeCoordinate) as unknown as WireNode;
 		return toDetachedNodeData(entry as AnyUntypedNode, PLAIN_KINDS);
 	};
 }

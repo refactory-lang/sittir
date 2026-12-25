@@ -11,11 +11,13 @@ export type TriviaSideName = 'leading' | 'trailing' | 'inner';
 /** A read's identity: the address of its directory, the read's own side record, with the allocation identity of the chunk that holds it. */
 export type ReadIdentity = readonly [at: number, allocation: number];
 
-/** A parsed node's sides, its units' sides and its list slots' stored layouts, each part and side only when it holds something. */
+/** A parsed node's sides, its units' sides, its list slots' stored layouts and a root's flanks, each part and side only when it holds something. */
 export interface NodeLayoutWire<Node extends object = object> {
 	readonly trivia?: TriviaSides<WireNode<Node>>;
 	readonly units?: readonly UnitSidesWire<Node>[];
 	readonly slots?: readonly SlotLayoutWire[];
+	/** The gap kinds before a root's first inner entry and after its last (`flanksBeside`). */
+	readonly flanks?: number;
 }
 
 /** A parsed tree: the read of any node in it, and the text of any span of the source it was read from, which stays native. */
@@ -41,7 +43,7 @@ export interface TreeHandle {
 	writeUnitSides?(index: number, read: ReadIdentity | undefined, units: readonly UnitSidesWire[], holder?: object): void;
 	/** The stored layout of each list slot of the node at descendant `index`, reached through `read`, that stores any (`NodeLayout.slots`). */
 	slotLayouts?(index: number, read: ReadIdentity | undefined): SlotLayoutWire[];
-	/** What `triviaSide`, `unitSides` and `slotLayouts` give for the node at descendant `index`, in one call. Only a tree in object storage has it. */
+	/** What `triviaSide`, `unitSides` and `slotLayouts` give for the node at descendant `index`, and its flanks when it is the root, in one call. Only a tree in object storage has it. */
 	nodeLayout?(index: number): NodeLayoutWire;
 	/** The separator the list at descendant `index`, reached through `read`, writes between its items: its slot's stored one, else the read-time options'. */
 	slotSeparator?(index: number, read: ReadIdentity | undefined): number | undefined;
@@ -50,6 +52,8 @@ export interface TreeHandle {
 	/** The built arena whose records this handle's views read, for the handle a built arena reads through (`Arena.tree`). */
 	arena?: Arena;
 	token?: TreeToken;
+	/** The handle for the copies of this tree's nodes that hold `token`: it reads the same nodes, and has sides of its own. Only a tree in object storage has it. */
+	copied?(token: TreeToken): TreeHandle;
 }
 
 export interface ChunkWords {
@@ -65,6 +69,16 @@ export interface RecordWords {
 	words(address: number, length: number): ChunkWords;
 	/** The words of the TextRef chunk `address` lies in, a read's or a builder's; `undefined` for a chunk of any other kind. */
 	textRefs(address: number): ChunkWords | undefined;
+}
+
+const FLANK_RANGE = 2 ** 8;
+
+/** What stays of `flanks`, one word that packs the gap kind before the first of `held`, a root's inner entries, below the one after the last: each while its entry is among `left`, and neither once `left` has one that `held` hasn't. */
+export function flanksBeside(flanks: number, held: readonly unknown[], left: ReadonlySet<unknown>): number | undefined {
+	if (left.size === 0 || !left.isSubsetOf(new Set(held))) return undefined;
+	const before = left.has(held[0]) ? flanks % FLANK_RANGE : 0;
+	const after = left.has(held.at(-1)) ? flanks - (flanks % FLANK_RANGE) : 0;
+	return before + after || undefined;
 }
 
 const INDEX_RANGE = 2 ** 32;

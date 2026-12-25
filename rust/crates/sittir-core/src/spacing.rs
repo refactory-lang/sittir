@@ -197,11 +197,13 @@ pub fn seam_rank(text: &[u8]) -> SeamRank {
 }
 
 /// An open node of a render (`RenderSink::open_frame`): the source node it
-/// was read from, by what names it across the render, when it was, and the excess
+/// was read from, by what names it across the render, when it was, with the
+/// kind it was read as where a coordinate says it, and the excess
 /// indentation it began with, which it restores when it closes.
 #[derive(Debug)]
 struct Frame {
     origin: Option<Result<crate::types::NodeId, crate::types::TreeHandle>>,
+    kind: Option<crate::types::KindId>,
     excess: i32,
 }
 
@@ -975,8 +977,9 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     /// whitespace at the end of a run is the gap before its hole: it is
     /// written before the side's first text, no seam is written there
     /// unless a whitespace entry writes it (`Glued`), and a whitespace entry
-    /// takes its place (`tail`). Before a trailing side, the line a line-terminated
-    /// end of its node's bytes holds is kept. A line the writer breaks
+    /// takes its place (`tail`). Which layout the run's last token takes
+    /// after it is not known, so any may stand there. Before a trailing side,
+    /// the line a line-terminated end of its node's bytes holds is kept. A line the writer breaks
     /// inside a hole takes the indentation of the line the hole's node
     /// starts on, moved as that line is.
     fn spliced(&mut self, coord: crate::slot::NodeIdOrCoordinate<'_>, holes: &[crate::trivia::Hole], sources: &dyn crate::render::SourceTable) -> crate::render::RenderResult {
@@ -1009,6 +1012,9 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
             };
             let body = &text[..text.len() - text.iter().rev().take_while(|&&byte| matches!(byte, b' ' | b'\t' | b'\n')).count()];
             self.write_chunk(body);
+            if !body.is_empty() {
+                self.trailing_accepts = LayoutKinds::ALL;
+            }
             if let Some(kind) = hole.ends_in {
                 crate::render::RenderSink::end_line_after(self, kind);
             }
@@ -2187,7 +2193,7 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
     }
 
     fn open_frame(&mut self, origin: Option<crate::slot::NodeIdOrCoordinate<'_>>) {
-        self.frames.push(Frame { origin: origin.map(crate::slot::NodeIdOrCoordinate::key), excess: self.excess });
+        self.frames.push(Frame { origin: origin.map(crate::slot::NodeIdOrCoordinate::key), kind: origin.and_then(crate::slot::NodeIdOrCoordinate::own_kind), excess: self.excess });
     }
 
     fn close_frame(&mut self) {
@@ -2197,11 +2203,13 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
     }
 
     fn in_frame_of(&self, coord: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
-        self.frames.last().and_then(|frame| frame.origin).is_some_and(|origin| match (origin, coord.key()) {
-            (Ok(one), Ok(other)) => self.sources.map_or(one == other, |sources| sources.same_node(one, other)),
-            (Err(one), Err(other)) => one == other,
+        let Some(frame) = self.frames.last() else { return false };
+        let same_node = match (frame.origin, coord.key()) {
+            (Some(Ok(one)), Ok(other)) => self.sources.map_or(one == other, |sources| sources.same_node(one, other)),
+            (Some(Err(one)), Err(other)) => one == other,
             _ => false,
-        })
+        };
+        same_node && (frame.kind.is_none() || frame.kind != coord.own_kind())
     }
 
     fn layout_depth(&mut self, delta: i32) {
@@ -3336,6 +3344,24 @@ mod sink_tests {
         assert_eq!(after_a_slice(None, JoinArm::PREVIOUS, true), ".. =>");
         assert_eq!(after_a_slice(Some(crate::types::KindId::ERROR), JoinArm::PREVIOUS, true), ".. =>");
         assert_eq!(after_a_slice(Some(CLOSED), JoinArm::PREVIOUS, false), ".. =>");
+    }
+
+    #[test]
+    fn a_frame_is_that_of_its_node_read_as_another_kind_and_not_that_of_the_node_itself_below_it() {
+        use crate::render::RenderSink;
+        let read_as = |index: u32, kind: Option<KindId>| crate::slot::NodeCoordinate {
+            kind,
+            ..crate::slot::NodeCoordinate::new(crate::types::TreeId(1), crate::types::NodeIndex(index), crate::types::NodeIndex(index + 1), crate::types::Span { start: 0, end: 1 })
+        };
+        let mut seen = Vec::new();
+        run(|w| {
+            w.open_frame(Some((&read_as(3, Some(CLOSED))).into()));
+            for below in [read_as(3, Some(JOINING)), read_as(3, None), read_as(3, Some(CLOSED)), read_as(4, Some(JOINING))] {
+                seen.push(w.in_frame_of((&below).into()));
+            }
+            w.close_frame();
+        });
+        assert_eq!(seen, [true, true, false, false], "an envelope's content, a node of no known kind, a copy of the node, another node");
     }
 
     #[test]

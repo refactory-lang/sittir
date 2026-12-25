@@ -147,18 +147,20 @@ export declare function arenaBytes(engine: object, least: number): { chunk: numb
 /**
  * r" Copies what each pair of `batch` names, a cell and its form, a
  * r" record's (`held` 0) or a run's (1), with every record, run and
- * r" side record builders placed under it, and puts the copy's cell
- * r" in its source's place. Four words before the pairs say where to
- * r" write: the words chunk builders append to, its first free word,
- * r" how many of its blocks are ranked, and 1 for a batch that goes
- * r" on; the word and the blocks are moved on past what the call
- * r" placed. Answers 0 once every copy is whole, else the words the
- * r" next entry needs: the same batch then goes on in a chunk with
- * r" that room, and for `longRunWords` or more in one of just that
- * r" length. A cell whose copy is not begun is 0, and each other
- * r" holds a count, also when the call refuses a batch of an odd
- * r" length, an unknown form or a released record. An engine already
- * r" disposed refuses, the batch left as it was.
+ * r" side record under it, and puts the copy's cell in its source's
+ * r" place. The records of one parsed tree are copied together and
+ * r" share nothing with it but the source. Four words before the
+ * r" pairs say where to write what builders placed: the words chunk
+ * r" they append to, its first free word, how many of its blocks are
+ * r" ranked, and 1 for a batch that goes on; the word and the blocks
+ * r" are moved on past what the call placed. Answers 0 once every
+ * r" copy is whole, else the words the next entry needs: the same
+ * r" batch then goes on in a chunk with that room, and for
+ * r" `longRunWords` or more in one of just that length. A cell whose
+ * r" copy is not begun is 0, and each other holds a count, also when
+ * r" the call refuses a batch of an odd length, an unknown form or a
+ * r" released record. An engine already disposed refuses, the batch
+ * r" left as it was.
  */
 export declare function arenaCopy(engine: object, batch: Uint32Array): number
 
@@ -314,6 +316,15 @@ export declare const CELL_BLANK_UNIT: number
 
 /** A child's position under its parent as JavaScript holds it: a whole number. */
 export type ChildPosition = number
+
+/**
+ * A second tree over the nodes and the source of the live tree
+ * `treeId`, with the sides written to that one so far as its own
+ * (`ParsedTree::copied`): the id it answers names the same nodes by
+ * the same indexes. `disposeTree` drops it. Refuses a tree that is
+ * not live.
+ */
+export declare function copyTree(treeId: TreeId): TreeId
 
 /**
  * r" The flag of a built entry's count byte the handle its
@@ -505,11 +516,12 @@ export type NodeIndex = number
 
 /**
  * What `triviaSide`, `unitSides` and `slotLayouts` answer for the
- * node at `index` of the live tree `treeId`, in one call: `{ trivia?,
- * units?, slots? }`, each field and each side only when it holds
+ * node at `index` of the live tree `treeId`, and a root's flanks
+ * (`Flanks::word`), in one call: `{ trivia?, units?, slots?,
+ * flanks? }`, each field and each side only when it holds
  * something. Refuses as `triviaSide` does.
  */
-export declare function nodeLayout(treeId: TreeId, index: NodeIndex): { trivia?: { leading?: import('@sittir/types').WireNode[]; trailing?: import('@sittir/types').WireNode[]; inner?: import('@sittir/types').WireNode[] }; units?: import('@sittir/types').UnitSidesWire[]; slots?: import('@sittir/types').SlotLayoutWire[] }
+export declare function nodeLayout(treeId: TreeId, index: NodeIndex): { trivia?: { leading?: import('@sittir/types').WireNode[]; trailing?: import('@sittir/types').WireNode[]; inner?: import('@sittir/types').WireNode[] }; units?: import('@sittir/types').UnitSidesWire[]; slots?: import('@sittir/types').SlotLayoutWire[]; flanks?: number }
 
 /**
  * r" Parse `source` with `engine` and keep no tree: the read
@@ -719,13 +731,6 @@ export declare const SIDE_FIELD_SOURCE: number
 export declare const SIDE_FIELD_SPAN: number
 
 export declare const SIDE_FIELD_TRAILING: number
-
-/**
- * r" The bits each of a root's two flanks takes in that field's
- * r" word, the one before its first item below the one after its
- * r" last (`layout_kinds::Flanks::word`).
- */
-export declare const SIDE_FLANK_BITS: number
 
 export declare const SIDE_INNER: number
 

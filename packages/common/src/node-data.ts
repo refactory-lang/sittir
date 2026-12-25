@@ -1,7 +1,7 @@
 import type { AnyUntypedNode, ByteSpan, ErrorRegion, NodeLayout, NodeTrivia, NodeCoordinate, TriviaEntry, UnitSidesWire } from '@sittir/types';
 import { packedSite, type CellSite, type NodeIdFormat } from './record-cell.ts';
 import { decodeIndex, isCoordinate, type ReadIdentity, type TreeHandle, type TriviaSideName } from './read.ts';
-import { assertHoldsTree, holdTreeOn, releaseTreeOn, treeOf, treeOfToken, treeTokenOf, type TreeToken } from './tree-token.ts';
+import { assertHoldsTree, copyTreeToken, holdsTree, holdTreeOn, namesTree, nativeHandleOf, nodeNameOf, releaseTreeOn, treeOf, treeOfToken, treeTokenOf, type TreeToken } from './tree-token.ts';
 import { forEachTriviaList, mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
 import { arenaRefOf, handleArenaOf, refuseReleasedLeaf, siteOf, type ArenaRef } from './built-ref.ts';
 import { refuseOtherEngine, type Arena } from './built-arena.ts';
@@ -175,14 +175,43 @@ export function isHeldParsed(node: object): boolean {
 	return (data as ReadStamped)[PARSED] === data || parsedNonExtensible.has(data);
 }
 
-export function copiedData<T extends object>(data: T): T {
+export function copiedData<T extends object>(data: T, tokens?: CopyTokens): T {
 	const copy = { ...data };
 	if ((copy as ReadStamped)[PARSED] === undefined) return copy;
 	(copy as ReadStamped)[PARSED] = undefined;
 	if (!isHeldParsed(data)) return copy;
 	markParsed(copy);
 	const source = places.get(data);
-	if (source !== undefined) places.set(copy, source);
+	if (source !== undefined) places.set(copy, tokens === undefined ? source : { ...source, token: tokens.of(source.token) });
+	return copy;
+}
+
+export class CopyTokens {
+	#from: TreeToken | undefined;
+	#copy: TreeToken | undefined;
+	#others: Map<TreeToken, TreeToken> | undefined;
+
+	of(token: TreeToken): TreeToken {
+		if (token === this.#from) return this.#copy!;
+		if (this.#from === undefined) {
+			this.#from = token;
+			return (this.#copy = copyTreeToken(token));
+		}
+		const others = (this.#others ??= new Map());
+		const known = others.get(token);
+		if (known !== undefined) return known;
+		const copy = copyTreeToken(token);
+		others.set(token, copy);
+		return copy;
+	}
+}
+
+export function copiedPosition(data: object, tokens = new CopyTokens()): object {
+	const at = coordinateOf(data);
+	const token = at?.$treeHandle === undefined ? undefined : treeTokenOf(data);
+	if (token === undefined) return data;
+	const copy = isCoordinate(data) || holdsSlots(data) ? { ...at } : copiedData(data);
+	holdParsed(copy, tokens.of(token));
 	return copy;
 }
 
@@ -320,7 +349,7 @@ export function holdsSlots(node: object): boolean {
 }
 
 /** A coordinate as node data: its four fields, holding no tree. */
-function plainCoordinate(coordinate: { readonly $treeHandle: number; readonly $end: number; readonly $span: { readonly start: number; readonly end: number }; readonly $type?: number }): Record<string, unknown> {
+export function plainCoordinate(coordinate: { readonly $treeHandle: number; readonly $end: number; readonly $span: { readonly start: number; readonly end: number }; readonly $type?: number }): Record<string, unknown> {
 	return { $treeHandle: coordinate.$treeHandle, $end: coordinate.$end, $span: { start: coordinate.$span.start, end: coordinate.$span.end }, $type: coordinate.$type };
 }
 
@@ -379,8 +408,9 @@ export function placeOf(node: object): SourceIdentity | undefined {
 }
 
 /** Make `to` keep the source identity `from` has: the node an edit rebuilt from it. */
-export function carryPlace(from: object, to: object, source: SourceIdentity | undefined = placeOf(from)): void {
-	if (source !== undefined) places.set(dataOf(to), source);
+export function carryPlace(from: object, to: object, tokens?: CopyTokens): void {
+	const source = placeOf(from);
+	if (source !== undefined) places.set(dataOf(to), tokens === undefined ? source : { ...source, token: tokens.of(source.token) });
 }
 
 export function standFor(to: object, source: SourceIdentity | undefined): void {
@@ -463,10 +493,10 @@ export function slotsOf(node: object): readonly unknown[] | undefined {
 	return index === undefined ? undefined : tree?.slotLayouts?.(index, tree.arena?.readOfView(node));
 }
 
-export function layoutOf(node: object): Pick<NodeDataLayout, 'trivia' | 'units' | 'slots'> {
+export function layoutOf(node: object): CarriedLayout {
 	const index = indexOf(node);
 	const read = index === undefined ? undefined : treeOf(node)?.nodeLayout?.(index);
-	if (read !== undefined) return read as Pick<NodeDataLayout, 'trivia' | 'units' | 'slots'>;
+	if (read !== undefined) return read as CarriedLayout;
 	const [slots, trivia, units] = [slotsOf(node), sidesOf(node), unitSidesOf(node)];
 	return {
 		...(slots !== undefined && slots.length > 0 && { slots }),
@@ -573,7 +603,7 @@ export function nodeIdentity(item: unknown, arena: Arena | undefined): unknown {
 	if (isUnitItem(item)) return item;
 	if (!isRecord(item)) return undefined;
 	const at = coordinateOf(item);
-	if (at?.$treeHandle !== undefined) return `node:${at.$treeHandle}`;
+	if (at?.$treeHandle !== undefined) return nodeNameOf(treeTokenOf(item), at.$treeHandle);
 	if (arena === undefined || arenaOf(item) !== arena) return dataOf(item);
 	if (at !== undefined) return `node:${coordinateIndex(at, arena.format.nodeId)}`;
 	const built = arenaRefOf(item)?.at ?? (isLeafHandle(item) && item.$site !== undefined ? siteOf(item.$site).join(':') : undefined);
@@ -737,7 +767,7 @@ export function sideEntries(node: object, side: TriviaSideName, built?: ArenaRef
 	return stored === undefined ? NO_SIDE : { entries: stored, tree: undefined };
 }
 
-export function storedLayoutOf(node: object): Pick<NodeDataLayout, 'trivia' | 'units' | 'slots'> {
+export function storedLayoutOf(node: object): CarriedLayout {
 	return indexOf(node) === undefined ? (layoutIn(node) ?? {}) : layoutOf(node);
 }
 
@@ -790,8 +820,8 @@ export function writtenSides(node: object, resolved?: ArenaRef): NodeTrivia | un
  * sides it holds, and names the node it was rebuilt from (`$_layout.sides`)
  * for the sides it does not hold.
  */
-export function toNodeData(node: AnyUntypedNode, view: KindView, owner?: object, named?: object[]): AnyUntypedNode {
-	return toNodeValue(node, view, rootEdges(node), true, owner, named) as AnyUntypedNode;
+export function toNodeData(node: AnyUntypedNode, view: KindView, owner?: object, named?: object[], crossed?: CrossedNode[]): AnyUntypedNode {
+	return toNodeValue(node, view, rootEdges(node), true, owner, named, crossed) as AnyUntypedNode;
 }
 
 /**
@@ -871,11 +901,11 @@ export interface PointSpanData {
 /**
  * A node's layout as the native node sends it (`$_layout`): the trivia that
  * crosses with it, its list slots' stored layout (`slots`, as a read gives
- * it), a snapshot node's span, a snapshot root's
- * flanks as its read stamped them (`flanks`, opaque here), the node a built node takes its missing sides
- * and slots from (`sides`, a coordinate), and the edges whose neighbour
- * changed (`changed`), where its sides drop their layout runs. Absent when
- * the node has none of these.
+ * it), a snapshot node's span, the flanks of a snapshot's root as its read
+ * stamped them or those an edited root carries (`flanks`), the node a built
+ * node takes its missing sides and slots from (`sides`, a coordinate), and
+ * the edges whose neighbour changed (`changed`), where its sides drop their
+ * layout runs. Absent when the node has none of these.
  */
 export interface NodeDataLayout {
 	trivia?: unknown;
@@ -887,6 +917,8 @@ export interface NodeDataLayout {
 	changed?: ChangedEdges;
 }
 
+export type CarriedLayout = Pick<NodeDataLayout, 'trivia' | 'units' | 'slots' | 'flanks'>;
+
 const DECIDED_LAYOUT_KEYS: ReadonlySet<string> = new Set(['at', 'trivia', 'units', 'slots', 'sides', 'changed']);
 
 function setLayout<K extends keyof NodeDataLayout>(out: Record<string, unknown>, key: K, value: NodeDataLayout[K]): void {
@@ -894,9 +926,21 @@ function setLayout<K extends keyof NodeDataLayout>(out: Record<string, unknown>,
 	layout[key] = value;
 }
 
-/** A coordinate crossing, with the edges whose neighbour changed. */
-function coordinateCrossing(coordinate: Parameters<typeof plainCoordinate>[0], changed: ChangedEdges): Record<string, unknown> {
-	return withChanged(plainCoordinate(coordinate), changed);
+export interface CrossedNode {
+	readonly at: Record<string, unknown>;
+	readonly token: TreeToken;
+}
+
+export function nameNativeTrees(crossed: readonly CrossedNode[]): void {
+	for (const { at, token } of crossed) at.$treeHandle = nativeHandleOf(token, at.$treeHandle as number);
+}
+
+function coordinateCrossing(coordinate: Parameters<typeof plainCoordinate>[0], token: TreeToken | undefined, { crossed }: NodeValueWalk): Record<string, unknown> {
+	const at = plainCoordinate(coordinate);
+	if (token === undefined) return at;
+	at.$treeHandle = nativeHandleOf(token, coordinate.$treeHandle);
+	crossed?.push({ at, token });
+	return at;
 }
 
 function withChanged(out: Record<string, unknown>, changed: ChangedEdges): Record<string, unknown> {
@@ -955,13 +999,14 @@ interface NodeValueWalk {
 	readonly fold: boolean;
 	readonly owner: object | undefined;
 	readonly named: object[] | undefined;
+	readonly crossed: CrossedNode[] | undefined;
 	readonly work: (NodeValueTask | (() => void))[];
 	readonly path: Set<object>;
 }
 
-function toNodeValue(value: unknown, view: KindView, changed: ChangedEdges, fold: boolean, owner?: object, named?: object[]): unknown {
+function toNodeValue(value: unknown, view: KindView, changed: ChangedEdges, fold: boolean, owner?: object, named?: object[], crossed?: CrossedNode[]): unknown {
 	const root: Record<string, unknown> = {};
-	const walk: NodeValueWalk = { view, fold, owner, named, work: [{ value, changed, bearer: undefined, holder: root, key: 'value', slot: undefined }], path: new Set() };
+	const walk: NodeValueWalk = { view, fold, owner, named, crossed, work: [{ value, changed, bearer: undefined, holder: root, key: 'value', slot: undefined }], path: new Set() };
 	while (walk.work.length > 0) {
 		const task = walk.work.pop()!;
 		if (typeof task === 'function') task();
@@ -993,7 +1038,7 @@ function nodeValueStep(task: NodeValueTask, walk: NodeValueWalk): unknown {
 		return builtCrossing(built.at, value.$type, edges);
 	}
 	const at = coordinateOf(data);
-	if (at !== undefined && (isCoordinate(data) || (fold && treeOf(data) !== undefined))) {
+	if (at !== undefined && (isCoordinate(data) || (fold && holdsTree(data)))) {
 		if (fold) assertHoldsTree(value);
 		const named = at as { readonly $node?: number; readonly $site?: CellSite };
 		if (fold && typeof at.$treeHandle !== 'number' && named.$node !== undefined) {
@@ -1001,7 +1046,7 @@ function nodeValueStep(task: NodeValueTask, walk: NodeValueWalk): unknown {
 			return withChanged({ $node: named.$node, $site: named.$site, $span: { start: at.$span.start, end: at.$span.end }, $type: at.$type }, edges);
 		}
 		if (typeof at.$treeHandle !== 'number') throw new Error(`the kind ${at.$type} node in ${slot === undefined ? 'the render root' : `slot ${slot}`} names no tree by its handle, so no render reads it`);
-		return fold ? coordinateCrossing(at, edges) : nodeValueStep({ ...task, value: hydrateStored(value) }, walk);
+		return fold ? withChanged(coordinateCrossing(at, treeTokenOf(data), walk), edges) : nodeValueStep({ ...task, value: hydrateStored(value) }, walk);
 	}
 	enterPath(path, data);
 	const out: Record<string, unknown> = {};
@@ -1021,14 +1066,15 @@ function nodeValueStep(task: NodeValueTask, walk: NodeValueWalk): unknown {
 		children.push({ value: raw, changed: bears ? NO_EDGES : changed, bearer: bears ? undefined : bearer, holder: out, key, slot: key });
 	}
 	work.push(() => {
-		finishNodeValue(value, out, edges, fold, view);
+		finishNodeValue(value, out, edges, walk);
 		path.delete(data);
 	});
 	for (let index = children.length - 1; index >= 0; index -= 1) work.push(children[index]!);
 	return out;
 }
 
-function finishNodeValue(value: Record<string, unknown>, out: Record<string, unknown>, edges: ChangedEdges, fold: boolean, view: KindView): void {
+function finishNodeValue(value: Record<string, unknown>, out: Record<string, unknown>, edges: ChangedEdges, walk: NodeValueWalk): void {
+	const { fold, view } = walk;
 	const entryOf = fold ? entryData : (entry: unknown): unknown => toNodeValue(entry, view, NO_EDGES, false);
 	const given: NodeDataLayout | undefined = layoutIn(value);
 	for (const [key, held] of Object.entries(given ?? {})) {
@@ -1042,8 +1088,8 @@ function finishNodeValue(value: Record<string, unknown>, out: Record<string, unk
 	}
 	if (units !== undefined && units.length > 0) setLayout(out, 'units', mapUnitSides(units, entryOf));
 	const source = fold ? placeOf(value) : undefined;
-	if (source !== undefined && sourceTree(source) !== undefined) {
-		setLayout(out, 'sides', plainCoordinate({ $treeHandle: source.treeHandle, $end: source.end, $span: source.span, $type: source.kind }));
+	if (source !== undefined && namesTree(source.token)) {
+		setLayout(out, 'sides', coordinateCrossing({ $treeHandle: source.treeHandle, $end: source.end, $span: source.span, $type: source.kind }, source.token, walk));
 	}
 	const layout = out.$_layout as NodeDataLayout | undefined;
 	if ((edges.leading || edges.trailing) && (layout?.trivia !== undefined || layout?.sides !== undefined)) setLayout(out, 'changed', edges);

@@ -24,6 +24,7 @@ mod built_image;
 mod built_write;
 #[cfg_attr(not(feature = "napi-bindings"), allow(dead_code, reason = "only the addon copies what builders placed"))]
 mod copy;
+mod copy_parsed;
 #[cfg(test)]
 mod growth;
 pub mod cell;

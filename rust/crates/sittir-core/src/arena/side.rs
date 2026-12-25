@@ -827,6 +827,74 @@ pub fn replaced_list_of_read(arena: &dyn ArenaRead, read: Address) -> Result<Opt
     Ok(Some((read, CellWord(list))))
 }
 
+/// The source side record at `source` takes the list of replaced ranges whose
+/// cell is `list`, in place of the empty one it opened with.
+///
+/// # Errors
+///
+/// `ArenaError::Malformed` for a side record that holds no empty list, and
+/// what reaching its words refuses.
+pub(super) fn fill_replaced(space: &mut dyn RecordSpace, source: Address, list: CellWord) -> Result<(), ArenaError> {
+    let words = space.words_mut(source, 2)?;
+    if words[0] & mask::REPLACED == 0 || words[1] != 0 {
+        return Err(malformed("source side record", words[0]));
+    }
+    words[1] = list.0;
+    Ok(())
+}
+
+/// Puts into `words` the side record of a parsed record's fields at `at` as
+/// a copy of the record holds it: it names the source side record at `to`
+/// where the original names the one at `from`, and each record its run names
+/// is 0 there, and in `named` with the word that is to name its copy. The
+/// parent stays the original's: it only says that the record is not its
+/// source's root.
+///
+/// # Errors
+///
+/// `ArenaError::Malformed` for a side record of rows, and for one that names
+/// no source side record or another; and what reading it refuses.
+pub(super) fn copied_fields(arena: &dyn ArenaRead, at: Address, from: Address, to: Address, words: &mut Vec<u32>, named: &mut Vec<(u32, Address)>) -> Result<(), ArenaError> {
+    words.clear();
+    named.clear();
+    let mut fields = Fields::of(arena, at);
+    let flags = read_mask(&mut fields)?;
+    if flags & mask::ROWS != 0 || flags & mask::READ == 0 {
+        return Err(malformed("copied record's side record", flags));
+    }
+    pass_fields_before(&mut fields, flags, mask::READ)?;
+    let read = fields.offset as usize;
+    let mut fields = Fields { offset: 1, ..Fields::of(arena, at) };
+    let mut run = None;
+    each_field(&mut fields, at, flags, #[inline(always)] |field| {
+        if let Field::Run(found) = field {
+            run = Some(found);
+        }
+        Ok(())
+    })?;
+    words.extend_from_slice(arena.words(at, fields.offset)?);
+    if words[read] != from.0 {
+        return Err(malformed("copied record's source side record", words[read]));
+    }
+    words[read] = to.0;
+    if let Some(run) = run {
+        let first = run.at.0 - at.0;
+        let mut entries = run.in_place(arena)?;
+        loop {
+            let word = first + entries.word() + 1;
+            match entries.next().transpose()? {
+                None => break,
+                Some(RunEntry::Record { at }) => {
+                    words[word as usize] = 0;
+                    named.push((word, at));
+                }
+                Some(RunEntry::Row { .. }) => {}
+            }
+        }
+    }
+    Ok(())
+}
+
 /// The mask of a read's own side record (`SideRecord::of_read`).
 const READ_SIDE_MASK: u32 = mask::REPLACED | mask::SOURCE | mask::SPANS_AND_STARTS;
 

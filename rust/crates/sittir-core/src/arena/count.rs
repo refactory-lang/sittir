@@ -336,25 +336,22 @@ impl ArenaChunks {
     }
 
     /// Takes one more count of what a cell naming `at` holds, the count
-    /// `drop_cell` drops, unless a builder placed it: of a record or a run a
-    /// read placed, or of the chunk of a `TextRef`; a unit and an absent slot
-    /// hold none. False, taking nothing, for what a builder placed.
+    /// `drop_cell` drops: of a record, or of the chunk of a `TextRef`; a unit
+    /// and an absent slot hold none.
     ///
     /// # Errors
     ///
     /// `ArenaError::OutOfBounds` for a chunk that is not live, and what
     /// `hold` refuses.
-    pub(super) fn hold_unless_built(&mut self, at: Address) -> Result<bool, ArenaError> {
+    pub(super) fn hold_cell(&mut self, at: Address) -> Result<(), ArenaError> {
         if at.chunk() == 0 {
-            return Ok(true);
+            return Ok(());
         }
         match self.chunks.get(at.chunk() as usize) {
-            Some(Some(ArenaChunk::Words { parsed: false, .. })) => return Ok(false),
-            Some(Some(ArenaChunk::Words { .. })) => self.hold(at)?,
-            Some(Some(ArenaChunk::Bytes { .. } | ArenaChunk::TextRefs { .. })) => self.hold_text(at)?,
-            _ => return Err(ArenaError::OutOfBounds { chunk: at.chunk(), word: at.word(), len: 1 }),
+            Some(Some(ArenaChunk::Words { .. })) => self.hold(at),
+            Some(Some(ArenaChunk::Bytes { .. } | ArenaChunk::TextRefs { .. })) => self.hold_text(at),
+            _ => Err(ArenaError::OutOfBounds { chunk: at.chunk(), word: at.word(), len: 1 }),
         }
-        Ok(true)
     }
 
     /// The meta of the string or `TextRef` chunk `chunk`, its count first.
@@ -911,7 +908,7 @@ pub(super) mod tests {
             CellShape { word: 3, run: true, key: "_items", ..CellShape::BARE },
         ];
         match kind {
-            PAIR => Some(RecordShape { words: 4, cells: CELLS, ..RecordShape::BARE }),
+            PAIR => Some(RecordShape { words: 4, cells: CELLS, order: &[crate::arena::BodySlot::Cell(0), crate::arena::BodySlot::Cell(1)], ..RecordShape::BARE }),
             LEAF => Some(RecordShape { words: 2, cells: &[], ..RecordShape::BARE }),
             _ => None,
         }

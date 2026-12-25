@@ -1026,8 +1026,6 @@ describe('a built node of another engine, in object storage', () => {
 	});
 });
 
-// Both storages still share a parsed node with each place it is put in. The cases that show it are expected to
-// fail.
 describe.each(['object', 'arena'] as const)('a parsed node and the places it is put in, in %s storage', (nodeStorage) => {
 	let engine: any;
 	let build: any;
@@ -1072,12 +1070,12 @@ describe.each(['object', 'arena'] as const)('a parsed node and the places it is 
 		]
 	];
 
-	it.fails.each(placements)('are nodes of their own: %s', (_, make) => {
+	it.each(placements)('are nodes of their own: %s', (_, make) => {
 		const nodes = make();
 		expect(nodes.map((node) => nodes.map((other) => node.$equals(other)))).toEqual(nodes.map((_node, at) => nodes.map((_other, to) => at === to)));
 	});
 
-	it.fails.each(placements)('each hold the comments set on it, and none of another: %s', (_, make) => {
+	it.each(placements)('each hold the comments set on it, and none of another: %s', (_, make) => {
 		const nodes = make();
 		nodes.forEach((node, at) => node.$trivia.leading(comment(` ${at} `)));
 		expect(nodes.map(comments)).toEqual(nodes.map((_node, at) => [`/* ${at} */`]));

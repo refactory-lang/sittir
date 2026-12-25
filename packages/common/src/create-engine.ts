@@ -35,6 +35,7 @@ import { Arena, type BuiltViews } from './built-arena.ts';
 import { copiedData } from './node-data.ts';
 import { ObjectStorage, objectsOf, startOf, type NodeData } from './object-storage.ts';
 import type { TreeHandle } from './read.ts';
+import { storedNodeOf } from './stored-node.ts';
 import { queryFacet, type QueryHooks } from './query.ts';
 import { refuseReviver } from './json-refusal.ts';
 import { ARENA_FEATURE_REFUSED, createRenderHandle, nativeArenaRecords, saverOf, type TextWriter } from './engine.ts';
@@ -290,7 +291,7 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 	stampEngineStorage(identity, storage);
 	const view = hooks.view as ViewNode;
 	const viewed = (data: object): object => view(data as NodeData, handle, null);
-	const named: NamedMembership = { ...hooks.membership, nameOf: (kind) => hooks.trivia.kindName(kind as API['kindId']), view: viewed };
+	const named: NamedMembership = { ...hooks.membership, nameOf: (kind) => hooks.trivia.kindName(kind as API['kindId']), view: (stored) => storedNodeOf(stored, handle).node };
 	const handle: TreeEngineHandle = {
 		current: identity,
 		hydrate: hooks.hydrate,

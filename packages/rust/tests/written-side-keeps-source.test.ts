@@ -38,6 +38,26 @@ describe.each(['object', 'arena'] as const)('a side written to a parsed node rep
 		rendersAs(root, 'fn f() {\n    a(); // t\n\n    b();\n}\n\n\nfn g() {}\n');
 	});
 
+	describe.each([
+		['a line break', '\n'],
+		['two line breaks', '\n\n'],
+		['spaces', '  ']
+	])('in a file that starts with %s', (_, blank) => {
+		const source = `${blank}fn f() {\n    a();\n}\n`;
+		const block = build.blockComment(build.blockCommentRegular(' c '));
+
+		it.each([
+			['the first item', (root: Root) => root.statements()[0], `${blank}/* c */ fn f() {\n    a();\n}\n`],
+			['a node inside it', (root: Root) => statementAt(root, 0, 0), `${blank}fn f() {\n    /* c */ a();\n}\n`]
+		] as const)('is in the text of the file, on %s', (_on, nodeOf, expected) => {
+			const root = engine.parse(source);
+			const node = nodeOf(root);
+			if (node === undefined || typeof node !== 'object') throw new Error('expected a node');
+			node.$trivia.leading(block);
+			rendersAs(root, expected);
+		});
+	});
+
 	describe("the gap after a trailing side written to a parsed leaf, where the source wrote none", () => {
 		const leafIn = (root: Root, name: string) => {
 			const leaf = [...root.$query().$descendants.ofType(engine.kinds.Identifier)].find((node) => typeof node === 'object' && node.$text() === name);

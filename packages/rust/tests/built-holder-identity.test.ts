@@ -1,6 +1,7 @@
-// A built node read through its holder equals the node its builder was given, a
-// leaf is a view of the given kind and text, and a built node a side holds
-// equals its builder's node.
+// A built node read through its holder equals the built node its builder was
+// given, a leaf is a view of the given kind and text, a parsed node's
+// coordinate is a copy of that node, and a built node a side holds equals its
+// builder's node.
 import { describe, expect, it } from 'vitest';
 import { asNode, constructions, expectGiven, heldCoordinate } from './constructions.mts';
 
@@ -21,7 +22,7 @@ describe.each(constructions)('a built node read through its holder (%s)', (_, rs
 		expect(fn.body().statements()).toBe(fn.body().statements());
 	});
 
-	it("is $equals the parsed holder's node for a coordinate its builder was given, in a slot and in a list", () => {
+	it('is a copy of the parsed node for a coordinate its builder was given, in a slot and in a list', () => {
 		const parsed = rs.parse(SOURCE, { depth: 1 });
 		const fn = parsed.statements()[1];
 		if (fn === undefined || !rs.is.functionItem(fn)) throw new Error('expected a function');
@@ -32,11 +33,12 @@ describe.each(constructions)('a built node read through its holder (%s)', (_, rs
 			parameters: heldCoordinate(held) as never,
 			body: heldCoordinate(fn.body()) as never
 		});
-		expect(asNode(built.parameters()).$equals(fn.parameters())).toBe(true);
+		expect(asNode(built.parameters()).$equals(fn.parameters())).toBe(false);
 		expect(built.parameters()).toHaveLength(1);
-		expect(built.body().$equals(fn.body())).toBe(true);
+		expect(built.body().$equals(fn.body())).toBe(false);
+		expect(rs.render(built).toString()).toBe('fn c(x: u8) { let x = 1; }');
 		const file = b.sourceFile({ statements: parsed.statements().map((statement) => heldCoordinate(statement as object)) as never });
-		expect(asNode(file.statements()[1]).$equals(fn)).toBe(true);
+		expect(asNode(file.statements()[1]).$equals(fn)).toBe(false);
 		expect(file.statements()).toBe(file.statements());
 		expect(rs.render(file).toString()).toBe('fn a() {}\n\nfn b(x: u8) { let x = 1; }\n');
 	});

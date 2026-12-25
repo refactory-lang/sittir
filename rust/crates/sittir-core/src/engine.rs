@@ -308,7 +308,8 @@ pub fn node_at_span(nodes: &mut dyn Nodes<'_>, from: NodeIndex, span: Span, kind
 
 /// Owned parse result — tree + source + format.
 ///
-/// Created by [`Engine::parse`]. Contains all tree-dependent state.
+/// Created by [`Engine::parse`], or by [`ParsedTree::copied`] over the same
+/// parsed source. Contains all tree-dependent state.
 /// Grammar crate napi wrappers own the `ParsedTree` directly.
 ///
 /// # Design
@@ -316,44 +317,14 @@ pub fn node_at_span(nodes: &mut dyn Nodes<'_>, from: NodeIndex, span: Span, kind
 /// A handle names a node by its tree's id and its descendant index, and
 /// resolves through the tree's navigation (`ParsedTree::nodes`).
 pub struct ParsedTree<G: EngineGrammar> {
-    /// The grammar's read facts, consulted by every read of this tree.
-    grammar: G,
-    tree: tree_sitter::Tree,
-    source: Arc<str>,
-    /// Whether the source spells every line break `\n`, holding no `\r`
-    /// (`SourceTable::breaks_spelled_lf`).
-    breaks_lf: bool,
-    /// How many nodes the tree holds, stamped at parse: the descendant
-    /// indexes that name one (`names`).
-    nodes: u32,
+    /// The source it reads its nodes from, which its copies share (`copied`).
+    parsed: Arc<ParsedSource<G>>,
+    /// Whether the tree this one was copied from counts `parsed`.
+    copy: bool,
     /// Identity this tree stamps into every handle it mints. Distinct per
-    /// parse, so a handle names the tree it belongs to and cannot be spent
+    /// tree, so a handle names the tree it belongs to and cannot be spent
     /// against another one.
     tree_id: TreeId,
-    /// What its reads keep once measured.
-    caches: ReadCaches,
-    /// The tree's trivia, placed one layout owner at a time on the first read
-    /// of a side the layout owner holds, each layout owner's sides published
-    /// as a table a read of them reaches without a lock (`cover_side`).
-    trivia: Placement,
-    /// The tree's depth members, found on its first depth move
-    /// (`Lookups::depth_move`).
-    depth_members: std::sync::OnceLock<crate::trivia_table::DepthMembers>,
-    /// Whether the tree can hold an extra or `ERROR` on a side: its grammar
-    /// has trivia that isn't whitespace (`SurfaceKinds::named_extras`) or
-    /// its root holds an `ERROR`. Stamped when the tree is made.
-    entries: bool,
-    /// The engine's options when the tree was read: what its regions record
-    /// under.
-    options: ResolvedOptions,
-    /// The heap the values of `caches`' `slots` and `items` hold, added as
-    /// each is inserted (`count_cached`).
-    cached: std::sync::atomic::AtomicUsize,
-    /// Whether a table the tree counts grew since the last `take_grown`;
-    /// its arena keeps its own.
-    grown: std::sync::atomic::AtomicBool,
-    /// The work its layout reads have done (`layout_work`).
-    work: crate::layout::LayoutWorkCounter,
     /// The store of the engine that parsed the tree: the built arena the
     /// records its written sides name come from.
     store: TriviaStore<G::Trivia>,
@@ -361,6 +332,85 @@ pub struct ParsedTree<G: EngineGrammar> {
     /// `&mut self` alone (`write_trivia_side`), so no read of them ever
     /// meets a write and none takes a lock.
     sides: crate::trivia_store::SideRows<NodeIndex, TriviaEntry<G::Trivia>>,
+    /// Whether its sides grew since the last `take_grown`.
+    grown: bool,
+}
+
+/// A parsed source and what reading it has measured, none of which a write
+/// changes: the same for each tree over it.
+struct ParsedSource<G: EngineGrammar> {
+    /// The grammar's read facts, consulted by every read of the source.
+    grammar: G,
+    tree: tree_sitter::Tree,
+    source: Box<str>,
+    /// Whether the source spells every line break `\n`, holding no `\r`
+    /// (`SourceTable::breaks_spelled_lf`).
+    breaks_lf: bool,
+    /// How many nodes the tree holds, stamped when it is made: the descendant
+    /// indexes that name one (`names`).
+    nodes: u32,
+    /// What its reads keep once measured.
+    caches: ReadCaches,
+    /// The source's trivia, placed one layout owner at a time on the first
+    /// read of a side the layout owner holds, each layout owner's sides
+    /// published as a table a read of them reaches without a lock
+    /// (`cover_side`).
+    trivia: Placement,
+    /// The tree's depth members, found on its first depth move
+    /// (`Lookups::depth_move`).
+    depth_members: std::sync::OnceLock<crate::trivia_table::DepthMembers>,
+    /// Whether the tree can hold an extra or `ERROR` on a side: its grammar
+    /// has trivia that isn't whitespace (`SurfaceKinds::named_extras`) or
+    /// its root holds an `ERROR`. Stamped when it is made.
+    entries: bool,
+    /// The engine's options when the tree was read: what its regions record
+    /// under.
+    options: ResolvedOptions,
+    /// The heap the values of `caches`' `slots` and `items` hold, added as
+    /// each is inserted (`count_cached`).
+    cached: std::sync::atomic::AtomicUsize,
+    /// Whether a table it counts grew since the last `take_grown`.
+    grown: std::sync::atomic::AtomicBool,
+    /// The work its layout reads have done (`layout_work`).
+    work: crate::layout::LayoutWorkCounter,
+}
+
+impl<G: EngineGrammar> ParsedSource<G> {
+    /// Whether a table it counts grew since the last call.
+    fn take_grown(&self) -> bool {
+        self.grown.swap(false, std::sync::atomic::Ordering::Relaxed) | self.trivia.take_grown()
+    }
+}
+
+impl<G: EngineGrammar> HeapBytes for ParsedSource<G> {
+    /// Its source and every table's heap, each counted by its capacity.
+    /// tree-sitter's tree is left out, and so is a B-tree's node slack
+    /// (`heap`).
+    fn heap_bytes(&self) -> usize {
+        let Self {
+            grammar: _,
+            tree: _,
+            source,
+            breaks_lf: _,
+            nodes: _,
+            caches: ReadCaches { lines, slots, items },
+            trivia,
+            depth_members,
+            entries: _,
+            options,
+            cached,
+            grown: _,
+            work: _,
+        } = self;
+        source.heap_bytes()
+            + lines.get().map_or(0, HeapBytes::heap_bytes)
+            + trivia.heap_bytes()
+            + depth_members.get().map_or(0, HeapBytes::heap_bytes)
+            + options.heap_bytes()
+            + locked(slots).allocation()
+            + locked(items).allocation()
+            + cached.load(std::sync::atomic::Ordering::Relaxed)
+    }
 }
 
 /// What a backer's reads of its source keep once measured.
@@ -941,12 +991,12 @@ pub trait Backing<G: EngineGrammar>: Sized {
     /// read routes them (`EngineGrammar::slot_routes`), measured on first
     /// use and kept; `None` where its read routes none.
     fn routed(&self, nodes: &mut Navigation<'_>, index: crate::types::NodeIndex) -> Arc<Option<crate::read::Routed>> {
-        if let Some(routed) = self.caches().items.lock().unwrap_or_else(std::sync::PoisonError::into_inner).get(&index) {
+        if let Some(routed) = locked(&self.caches().items).get(&index) {
             return Arc::clone(routed);
         }
         let at = nodes.kid(index);
         let routed = Arc::new(self.grammar().slot_routes(nodes, &at));
-        let replaced = self.caches().items.lock().unwrap_or_else(std::sync::PoisonError::into_inner).insert(index, Arc::clone(&routed));
+        let replaced = locked(&self.caches().items).insert(index, Arc::clone(&routed));
         self.count_cached(&routed, replaced.as_ref());
         routed
     }
@@ -1057,15 +1107,15 @@ impl<G: EngineGrammar> Backing<G> for ParsedTree<G> {
     const OVER_RECORDS: bool = false;
 
     fn grammar(&self) -> G {
-        self.grammar
+        self.parsed.grammar
     }
 
     fn source(&self) -> crate::utf8::Text<'_> {
-        crate::utf8::Text::Str(&self.source)
+        crate::utf8::Text::Str(&self.parsed.source)
     }
 
     fn breaks_lf(&self) -> bool {
-        self.breaks_lf
+        self.parsed.breaks_lf
     }
 
     fn handle_tree(&self) -> Option<TreeId> {
@@ -1077,7 +1127,7 @@ impl<G: EngineGrammar> Backing<G> for ParsedTree<G> {
     }
 
     fn options(&self) -> &ResolvedOptions {
-        &self.options
+        &self.parsed.options
     }
 
     fn store(&self) -> &TriviaStore<G::Trivia> {
@@ -1085,28 +1135,28 @@ impl<G: EngineGrammar> Backing<G> for ParsedTree<G> {
     }
 
     fn work(&self) -> &crate::layout::LayoutWorkCounter {
-        &self.work
+        &self.parsed.work
     }
 
     fn caches(&self) -> &ReadCaches {
-        &self.caches
+        &self.parsed.caches
     }
 
     fn holds_entries(&self, _: &mut dyn Nodes<'_>, _: NodeIndex) -> bool {
-        self.entries
+        self.parsed.entries
     }
 
     fn count_cached<V: HeapBytes>(&self, value: &V, replaced: Option<&V>) {
         use std::sync::atomic::Ordering::Relaxed;
-        self.cached.fetch_add(value.heap_bytes(), Relaxed);
+        self.parsed.cached.fetch_add(value.heap_bytes(), Relaxed);
         if let Some(replaced) = replaced {
-            self.cached.fetch_sub(replaced.heap_bytes(), Relaxed);
+            self.parsed.cached.fetch_sub(replaced.heap_bytes(), Relaxed);
         }
         self.grew();
     }
 
     fn grew(&self) {
-        self.grown.store(true, std::sync::atomic::Ordering::Relaxed);
+        self.parsed.grown.store(true, std::sync::atomic::Ordering::Relaxed);
     }
 
     fn nodes(&self) -> Navigation<'_> {
@@ -1189,15 +1239,15 @@ impl<G: EngineGrammar> Backing<G> for ParsedTree<G> {
     }
 
     fn cover_side<'t>(&'t self, nodes: &mut Navigation<'t>, index: NodeIndex, side: TriviaSide) -> Option<&'t crate::trivia_table::Table> {
-        let grammar = self.grammar;
-        self.trivia.cover(crate::trivia_table::Source { nodes, routes: &|nodes: &mut dyn Nodes<'_>, at: &Kid| grammar.slot_routes(nodes, at) }, index, side)
+        let grammar = self.parsed.grammar;
+        self.parsed.trivia.cover(crate::trivia_table::Source { nodes, routes: &|nodes: &mut dyn Nodes<'_>, at: &Kid| grammar.slot_routes(nodes, at) }, index, side)
     }
 
     fn depth_members(&self, nodes: &mut Navigation<'_>) -> Option<&crate::trivia_table::DepthMembers> {
-        Some(self.depth_members.get_or_init(|| {
+        Some(self.parsed.depth_members.get_or_init(|| {
             self.grew();
-            let members = crate::trivia_table::DepthMembers::of(nodes, self.grammar.surface_kinds());
-            self.work.depth_nodes(members.walked());
+            let members = crate::trivia_table::DepthMembers::of(nodes, self.parsed.grammar.surface_kinds());
+            self.parsed.work.depth_nodes(members.walked());
             members
         }))
     }
@@ -1383,8 +1433,8 @@ impl<G: EngineGrammar> Backing<G> for Records<'_, G> {
     fn forget_met(&self) -> bool {
         self.table.begin_answer();
         self.asked.with(|asked| *asked = None);
-        self.caches.slots.lock().unwrap_or_else(std::sync::PoisonError::into_inner).empty();
-        self.caches.items.lock().unwrap_or_else(std::sync::PoisonError::into_inner).empty();
+        locked(&self.caches.slots).empty();
+        locked(&self.caches.items).empty();
         true
     }
 
@@ -1661,10 +1711,9 @@ impl<T> PerCall<T> {
     }
 }
 
-/// What `mutex` holds, reached through sole access without a lock,
-/// whether or not a holder panicked.
-fn owned<T>(mutex: &mut std::sync::Mutex<T>) -> &mut T {
-    mutex.get_mut().unwrap_or_else(std::sync::PoisonError::into_inner)
+/// What `mutex` holds, whether or not a holder panicked.
+fn locked<T>(mutex: &std::sync::Mutex<T>) -> std::sync::MutexGuard<'_, T> {
+    mutex.lock().unwrap_or_else(std::sync::PoisonError::into_inner)
 }
 
 /// What a read of a node by its index answers (`ParsedTree::read_node`):
@@ -1755,6 +1804,7 @@ pub fn decode_handle(handle: TreeHandle) -> (TreeId, NodeIndex) {
 
 impl<G: EngineGrammar> ParsedTree<G> {
     /// This tree's identity — the tag carried by every handle it mints.
+    #[must_use]
     pub fn tree_id(&self) -> TreeId {
         self.tree_id
     }
@@ -1849,15 +1899,15 @@ impl<G: EngineGrammar> ParsedTree<G> {
     /// holds other than its last report (`native_bytes`). A new tree has
     /// grown.
     pub fn take_grown(&mut self) -> bool {
-        std::mem::take(self.grown.get_mut()) | self.trivia.take_grown()
+        std::mem::take(&mut self.grown) | (!self.copy && self.parsed.take_grown())
     }
 
     /// What a walk of the read caches finds their values hold: the count
     /// `count_cached` keeps.
     #[cfg(test)]
-    fn cached_by_walk(&mut self) -> usize {
-        owned(&mut self.caches.slots).values().map(HeapBytes::heap_bytes).sum::<usize>()
-            + owned(&mut self.caches.items).values().map(HeapBytes::heap_bytes).sum::<usize>()
+    fn cached_by_walk(&self) -> usize {
+        let ReadCaches { lines: _, slots, items } = &self.parsed.caches;
+        locked(slots).values().map(HeapBytes::heap_bytes).sum::<usize>() + locked(items).values().map(HeapBytes::heap_bytes).sum::<usize>()
     }
 
     /// Drops the tree's written sides, releasing the built records those
@@ -1869,35 +1919,62 @@ impl<G: EngineGrammar> ParsedTree<G> {
         self.store.release_rows(&self.sides.take())
     }
 
+    /// A tree over the same parsed source, under the id `claim` is on, that
+    /// has the sides written to this one so far as its own, holding the built
+    /// records among them: a write to either tree leaves the other's sides,
+    /// and either is dropped without the other. Those sides are all it takes
+    /// up beside its own size, which this one goes on counting without
+    /// (`native_bytes`): what reading either measures of the source is kept
+    /// for both.
+    ///
+    /// # Errors
+    ///
+    /// What holding a built record refuses.
+    pub fn copied(&self, claim: TreeClaim) -> Result<Self, String> {
+        let mut copy = Self {
+            parsed: Arc::clone(&self.parsed),
+            copy: true,
+            tree_id: claim.into_id(),
+            store: self.store.clone(),
+            sides: crate::trivia_store::SideRows::default(),
+            grown: true,
+        };
+        for (&(index, side), entries) in self.sides.range(..) {
+            #[cfg(feature = "arena")]
+            copy.store.adopt(entries).map_err(|e| e.to_string())?;
+            copy.sides.insert(index, side, entries.clone());
+        }
+        Ok(copy)
+    }
+
     /// Whether descendant `index` names a node of the tree.
     #[must_use]
     pub fn names(&self, index: NodeIndex) -> bool {
-        index.index() < self.nodes as usize
+        index.index() < self.parsed.nodes as usize
     }
 
     /// How many steps the tree's placement has taken so far
     /// (`Placement::steps`), placing nothing.
     #[must_use]
     pub fn placement_steps(&self) -> u64 {
-        self.trivia.steps()
+        self.parsed.trivia.steps()
     }
 
     /// The tree's trivia with every layout owner placed.
+    #[must_use]
     pub fn placed_trivia(&self) -> &Placement {
-        let grammar = self.grammar;
-        self.trivia.place_all(crate::trivia_table::Source { nodes: &mut self.nodes(), routes: &|nodes: &mut dyn Nodes<'_>, at: &Kid| grammar.slot_routes(nodes, at) });
-        &self.trivia
+        let grammar = self.parsed.grammar;
+        self.parsed.trivia.place_all(crate::trivia_table::Source { nodes: &mut self.nodes(), routes: &|nodes: &mut dyn Nodes<'_>, at: &Kid| grammar.slot_routes(nodes, at) });
+        &self.parsed.trivia
     }
 }
 
 impl<G: EngineGrammar> ParsedTree<G> {
-    /// The bytes the tree holds natively: its own size and every table's
-    /// heap, each counted by its capacity. tree-sitter's tree is left out,
-    /// and so is a B-tree's node slack (`heap`).
+    /// The bytes the tree holds natively: its own size, its written sides,
+    /// and its parsed source with every table measured of it, which a copy
+    /// leaves to the tree it was copied from.
     ///
-    /// The count takes the tree mutably, so it reads every table without a
-    /// lock, and nothing can hold one of them while it counts. A count is
-    /// refused while anything borrows the tree:
+    /// A count is refused while anything borrows the tree:
     ///
     /// ```compile_fail,E0502
     /// use sittir_core::engine::Backing as _;
@@ -1909,34 +1986,9 @@ impl<G: EngineGrammar> ParsedTree<G> {
     /// ```
     #[must_use]
     pub fn native_bytes(&mut self) -> usize {
-        let Self {
-            grammar: _,
-            tree: _,
-            source,
-            breaks_lf: _,
-            nodes: _,
-            tree_id: _,
-            caches: ReadCaches { lines, slots, items },
-            trivia,
-            depth_members,
-            entries: _,
-            options,
-            cached,
-            grown: _,
-            work: _,
-            store: _,
-            sides,
-        } = self;
-        let tables = owned(slots).allocation() + owned(items).allocation();
-        std::mem::size_of::<Self>()
-            + source.heap_bytes()
-            + lines.get().map_or(0, HeapBytes::heap_bytes)
-            + trivia.heap_bytes()
-            + depth_members.get().map_or(0, HeapBytes::heap_bytes)
-            + options.heap_bytes()
-            + tables
-            + cached.load(std::sync::atomic::Ordering::Relaxed)
-            + sides.bytes()
+        let Self { parsed, copy, tree_id: _, store: _, sides, grown: _ } = self;
+        let source = if *copy { 0 } else { std::mem::size_of::<ParsedSource<G>>() + parsed.heap_bytes() };
+        std::mem::size_of::<Self>() + source + sides.bytes()
     }
 }
 
@@ -1944,9 +1996,10 @@ impl<G: EngineGrammar> ParsedTree<G> {
 impl<G: EngineGrammar> ParsedTree<G> {
     /// The parsed tree-sitter tree, each call counted in the tree's layout
     /// work (`LayoutWork::tree_reads`): every path to the tree passes here.
+    #[must_use]
     pub fn tree(&self) -> &tree_sitter::Tree {
-        self.work.tree_reads(1);
-        &self.tree
+        self.parsed.work.tree_reads(1);
+        &self.parsed.tree
     }
 }
 
@@ -1957,7 +2010,7 @@ impl<G: EngineGrammar> ParsedTree<G> {
     /// through.
     #[must_use]
     pub fn tree_nodes(&self) -> TreeNodes<'_> {
-        TreeNodes::new(self.tree(), self.source.as_bytes(), &self.work)
+        TreeNodes::new(self.tree(), self.parsed.source.as_bytes(), &self.parsed.work)
     }
 }
 
@@ -1992,13 +2045,17 @@ impl<G: EngineGrammar> ParsedTree<G> {
 impl<G: EngineGrammar> ParsedTree<G> {
     /// The layout of the node at `index` that a node rebuilt from it takes
     /// over: each side with entries (`trivia_side`), its units' sides
-    /// (`unit_sides`) and its list slots' stored layouts (`slot_layouts`),
-    /// found through one set of lookups.
+    /// (`unit_sides`), its list slots' stored layouts (`slot_layouts`) and,
+    /// for the source's root, the flanks beside its inner entries
+    /// (`inner_flanks`), found through one set of lookups.
+    #[must_use]
     pub fn node_layout(&self, index: crate::types::NodeIndex) -> crate::layout::NodeLayout<G::Trivia> {
         let seating = self.seating();
         let side = |side| seating.lookups.borrow_mut().side_entries(index, side, false);
+        let inner = side(TriviaSide::Inner);
         crate::layout::NodeLayout {
-            trivia: trivia_of([side(TriviaSide::Leading), side(TriviaSide::Trailing), side(TriviaSide::Inner)]),
+            flanks: if index == NodeIndex::ROOT { inner_flanks(&inner, self.source().as_bytes()) } else { crate::layout_kinds::Flanks::default() },
+            trivia: trivia_of([side(TriviaSide::Leading), side(TriviaSide::Trailing), inner]),
             units: seating.unit_sides(index),
             slots: crate::read::SideLookup::slots(&seating, index),
             ..crate::layout::NodeLayout::default()
@@ -2024,7 +2081,7 @@ impl<G: EngineGrammar> ParsedTree<G> {
         let entries = crate::trivia_store::kept(entries);
         self.store.adopt(&entries).map_err(|e| e.to_string())?;
         let replaced = self.sides.insert(index, side, entries);
-        self.grew();
+        self.grown = true;
         self.store.release_entries(replaced.as_deref().unwrap_or_default()).map_err(|e| e.to_string())
     }
 
@@ -2041,7 +2098,7 @@ impl<G: EngineGrammar> ParsedTree<G> {
             return Err(not_empty(kind));
         }
         self.sides.insert(index, side, crate::trivia_store::kept(entries));
-        self.grew();
+        self.grown = true;
         Ok(())
     }
 
@@ -2221,7 +2278,7 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
     fn node_slots(&mut self, index: crate::types::NodeIndex) -> Arc<NodeSlots> {
         use crate::list_slots::{stored_separator, SlotGaps};
         let tree = self.tree;
-        if let Some(slots) = tree.caches().slots.lock().unwrap_or_else(std::sync::PoisonError::into_inner).get(&index) {
+        if let Some(slots) = locked(&tree.caches().slots).get(&index) {
             return Arc::clone(slots);
         }
         let at = self.nodes.kid(index);
@@ -2238,7 +2295,7 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
             }
         }
         let measured = Arc::new(measured);
-        let replaced = tree.caches().slots.lock().unwrap_or_else(std::sync::PoisonError::into_inner).insert(index, Arc::clone(&measured));
+        let replaced = locked(&tree.caches().slots).insert(index, Arc::clone(&measured));
         tree.count_cached(&measured, replaced.as_ref());
         measured
     }
@@ -2566,6 +2623,14 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
         !self.renders_through_template(index)
     }
 
+    /// The node `at` names, when `at` spans the bytes a coordinate of that
+    /// node spans (`ReadCtx::span_at`): none for a coordinate over other
+    /// bytes, as one of an extra its node holds is.
+    fn named_kid(&mut self, at: Named) -> Option<Kid> {
+        let kid = self.kid(at.index)?;
+        (self.tree.read_ctx().span_at(kid.index, kid.span()) == at.span).then_some(kid)
+    }
+
     /// What `SourceTable::holes` answers for `at`: each side the read's
     /// list names of a node under it that none of its frames holds
     /// (`framed_items`), over its range of the source, filled by its written
@@ -2581,7 +2646,7 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
         if replaced.is_empty() {
             return Vec::new();
         }
-        let Some(holder) = self.kid(at.index).filter(|holder| holder.span() == at.span) else { return Vec::new() };
+        let Some(holder) = self.named_kid(at) else { return Vec::new() };
         let framed = self.framed_items(holder.index);
         let mut holes = Vec::new();
         for (index, unit, side, offset) in replaced {
@@ -2786,7 +2851,7 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
     }
 
     fn spelled_end_kind(&mut self, at: Named) -> Option<KindId> {
-        let kid = self.kid(at.index).filter(|kid| kid.span() == at.span)?;
+        let kid = self.named_kid(at)?;
         self.end_kind(kid)
     }
 
@@ -2805,7 +2870,7 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
         if !tree.grammar().surface_kinds().has_depth_members() {
             return 0;
         }
-        let Some(kid) = self.kid(at.index).filter(|kid| kid.span() == at.span) else {
+        let Some(kid) = self.named_kid(at) else {
             return 0;
         };
         #[cfg(feature = "arena")]
@@ -2935,6 +3000,21 @@ impl<G: EngineGrammar, B: Backing<G>> crate::read::SideLookup for Seating<'_, G,
 fn trivia_of<T: crate::trivia::TriviaItem>(sides: [Vec<SideEntry<T>>; 3]) -> Option<crate::trivia::NodeTrivia<T>> {
     let [leading, trailing, inner] = sides.map(|entries| (!entries.is_empty()).then(|| entries.into_iter().map(SideEntry::into_entry).collect()));
     (leading.is_some() || trailing.is_some() || inner.is_some()).then_some(crate::trivia::NodeTrivia { leading, trailing, inner })
+}
+
+/// The flanks beside the entries the source itself has on `inner`, the inner
+/// side of the root of `text` (`Flanks::beside`); none where a write gave the
+/// side an entry of its own, or where it holds no entry.
+fn inner_flanks<T: crate::trivia::TriviaItem>(inner: &[SideEntry<T>], text: &[u8]) -> crate::layout_kinds::Flanks {
+    let mut extent: Option<Span> = None;
+    for entry in inner {
+        match entry {
+            SideEntry::Source { span, .. } => extent = Some(extent.map_or(*span, |held| Span { start: held.start.min(span.start), end: held.end.max(span.end) })),
+            SideEntry::Written(entry) if !entry.is_layout() => return crate::layout_kinds::Flanks::default(),
+            SideEntry::Layout(_) | SideEntry::Written(_) => {}
+        }
+    }
+    extent.map_or_else(crate::layout_kinds::Flanks::default, |held| crate::layout_kinds::Flanks::beside(text, held.start, held.end))
 }
 
 /// The frames of `levels` that hold any side, outermost first.
@@ -3165,32 +3245,37 @@ impl<G: EngineGrammar> Engine<G> {
             format!("parse failed (source: {snippet:?})")
         })?;
         let nodes = crate::read::descendant_count(&tree.root_node());
-        Ok(self.tree_of(tree, Arc::from(source), !source.contains('\r'), nodes, tree_id))
+        Ok(self.tree_of(tree, Box::from(source), !source.contains('\r'), nodes, tree_id))
     }
 
     /// A tree of this engine over `tree` and its `source`, read under the
     /// engine's options.
-    fn tree_of(&self, tree: tree_sitter::Tree, source: Arc<str>, breaks_lf: bool, nodes: u32, tree_id: TreeId) -> ParsedTree<G> {
-        let mut parsed = ParsedTree {
+    fn tree_of(&self, tree: tree_sitter::Tree, source: Box<str>, breaks_lf: bool, nodes: u32, tree_id: TreeId) -> ParsedTree<G> {
+        let work = crate::layout::LayoutWorkCounter::default();
+        let entries = self.grammar.surface_kinds().named_extras || TreeNodes::new(&tree, source.as_bytes(), &work).holds_error(NodeIndex::ROOT);
+        let parsed = ParsedSource {
             grammar: self.grammar,
             nodes,
             tree,
             source,
             breaks_lf,
-            tree_id,
             caches: ReadCaches::default(),
             trivia: Placement::new(self.grammar.surface_kinds()),
             depth_members: std::sync::OnceLock::new(),
-            entries: true,
+            entries,
             options: self.options.clone(),
             cached: std::sync::atomic::AtomicUsize::new(0),
             grown: std::sync::atomic::AtomicBool::new(true),
-            work: crate::layout::LayoutWorkCounter::default(),
+            work,
+        };
+        ParsedTree {
+            parsed: Arc::new(parsed),
+            copy: false,
+            tree_id,
             store: self.written.clone(),
             sides: crate::trivia_store::SideRows::default(),
-        };
-        parsed.entries = self.grammar.surface_kinds().named_extras || parsed.nodes().holds_error(NodeIndex::ROOT);
-        parsed
+            grown: true,
+        }
     }
 
     #[cfg(feature = "arena")]
@@ -4142,10 +4227,10 @@ mod tests {
     #[test]
     fn each_coordinate_names_its_own_node_by_its_descendant_index() {
         let (tree, root) = parsed(FNS);
-        let expected = indexes(&tree.tree);
+        let expected = indexes(tree.tree());
         for coord in coordinates(&walk(&tree, root, &[], None, u32::MAX)) {
             let index = decode_handle(coord.handle).1;
-            let node = node_at_index(&tree.tree, index).expect("the coordinate names a node");
+            let node = node_at_index(tree.tree(), index).expect("the coordinate names a node");
             assert_eq!(Some(&index), expected.get(&node.id()));
             assert_eq!((Span::of(&node), crate::read::grammar_id(&node)), (coord.span, coord.kind));
         }
@@ -4164,13 +4249,13 @@ mod tests {
     #[test]
     fn a_walk_from_a_deep_start_hands_out_root_indexes() {
         let (tree, root) = parsed(FNS);
-        let expected = indexes(&tree.tree);
+        let expected = indexes(tree.tree());
         let module = tree.descendants(Address::Own { handle: root }, &[kind_id("mod_item")], None, None, 1, None).expect("walk");
         let start = Address::Own { handle: coordinates(&module.items)[0].handle };
         let inner = tree.descendants(start, &[kind_id("function_item")], None, None, 16, None).expect("walk");
         assert_eq!(inner.items.len(), 2, "fn b and fn _c");
         for coord in &coordinates(&inner.items) {
-            let node = node_at_index(&tree.tree, decode_handle(coord.handle).1).expect("the coordinate names a node");
+            let node = node_at_index(tree.tree(), decode_handle(coord.handle).1).expect("the coordinate names a node");
             assert_eq!(Some(&decode_handle(coord.handle).1), expected.get(&node.id()));
             assert_eq!((Span::of(&node), crate::read::grammar_id(&node)), (coord.span, coord.kind));
         }
@@ -4394,15 +4479,32 @@ mod tests {
     }
 
     #[test]
+    fn a_root_s_layout_holds_the_gaps_beside_its_inner_entries_until_a_write_gives_it_another() {
+        use crate::layout_kinds::{Flanks, LayoutKinds};
+        let layout = |tree: &ParsedTree<TestGrammar>| tree.node_layout(NodeIndex::ROOT).flanks;
+        for source in ["\n\n// c\n", "\n\n#\n", "\n\n// a\n#\n"] {
+            let (mut tree, _) = parsed(source);
+            assert_eq!(layout(&tree), Flanks { before: LayoutKinds::BLANKLINE, after: LayoutKinds::NEWLINE }, "{source:?}");
+            let note = TriviaEntry::Value(SlotValue::Node(TestTrivia::Text(TriviaText::of(KindId(3), "// a note"))));
+            tree.write_trivia_side(NodeIndex::ROOT, TriviaSide::Inner, vec![note]).expect("a side write");
+            assert_eq!(layout(&tree), Flanks::default(), "{source:?}, written");
+        }
+        let (tree, _) = parsed("\n// c\nfn f() {}\n");
+        assert_eq!(layout(&tree), Flanks::default(), "a root with an item reads its gaps beside that");
+        let block = index_of_kind(&parsed("fn f() { /* c */ }\n").0, "block", 0);
+        assert_eq!(parsed("fn f() { /* c */ }\n").0.node_layout(block).flanks, Flanks::default(), "no other node has any");
+    }
+
+    #[test]
     fn a_tree_s_trivia_placement_counts_what_a_walk_of_it_finds_as_its_layout_owners_are_placed() {
         let (tree, _) = parsed("// a\nfn f() {\n    let v = [\n        1,\n            2,\n    ];\n    g()\n        .h();\n}\nmod m { fn b() -> u8 { 0 } }\n");
-        assert_eq!(tree.trivia.heap_bytes(), tree.trivia.walked_bytes(), "nothing placed");
+        assert_eq!(tree.parsed.trivia.heap_bytes(), tree.parsed.trivia.walked_bytes(), "nothing placed");
         let _ = tree.trivia_side(index_of_kind(&tree, "function_item", 0), TriviaSide::Leading);
         let _ = tree.trivia_side(index_of_kind(&tree, "block", 0), TriviaSide::Inner);
-        assert!(tree.trivia.walked_bytes() > 0, "the reads placed their layout owners");
-        assert_eq!(tree.trivia.heap_bytes(), tree.trivia.walked_bytes(), "some layout owners placed");
-        tree.placed_trivia();
-        assert_eq!(tree.trivia.heap_bytes(), tree.trivia.walked_bytes(), "every layout owner placed");
+        assert!(tree.parsed.trivia.walked_bytes() > 0, "the reads placed their layout owners");
+        assert_eq!(tree.parsed.trivia.heap_bytes(), tree.parsed.trivia.walked_bytes(), "some layout owners placed");
+        let _ = tree.placed_trivia();
+        assert_eq!(tree.parsed.trivia.heap_bytes(), tree.parsed.trivia.walked_bytes(), "every layout owner placed");
     }
 
     #[test]
@@ -4414,7 +4516,7 @@ mod tests {
                 let _ = tree.trivia_side(index, side);
             }
         }
-        assert!(tree.trivia.tables().next().is_some(), "the reads placed the source's sides");
+        assert!(tree.parsed.trivia.tables().next().is_some(), "the reads placed the source's sides");
         let coordinates: Vec<NodeCoordinate> = (0..count).map(|at| coordinate(&tree, NodeIndex::new(at))).collect();
         let trees = table(tree);
         let sources = ReadSources::new(&trees);
@@ -4439,6 +4541,65 @@ mod tests {
     }
 
     #[test]
+    fn a_copied_tree_has_the_sides_written_so_far_and_neither_sees_what_the_other_is_given_next() {
+        let mut engine = Engine::new(TestGrammar, ResolvedOptions::default()).expect("engine");
+        let mut tree = engine.parse("fn f() {}\n", claim()).expect("parse");
+        let f = index_of_kind(&tree, "function_item", 0);
+        let note = |text: &str| vec![TriviaEntry::Value(SlotValue::Node(TestTrivia::Text(TriviaText::of(KindId(3), text))))];
+        let leading = |tree: &ParsedTree<TestGrammar>| tree.sides.get(f, TriviaSide::Leading).map(<[_]>::to_vec);
+        tree.write_trivia_side(f, TriviaSide::Leading, note("// a")).expect("a side write");
+        let mut copy = tree.copied(claim()).expect("copied");
+        assert_ne!(copy.tree_id(), tree.tree_id());
+        assert_eq!((leading(&copy), copy.sides.bytes()), (leading(&tree), tree.sides.bytes()));
+        copy.write_trivia_side(f, TriviaSide::Leading, note("// b")).expect("a side write");
+        tree.write_trivia_side(f, TriviaSide::Trailing, note("// c")).expect("a side write");
+        assert_eq!((leading(&tree), leading(&copy)), (Some(note("// a")), Some(note("// b"))));
+        assert!(!copy.sides.contains(f, TriviaSide::Trailing), "written after the copy");
+        assert_eq!(node_at_index(copy.tree(), f).map(|node| node.id()), node_at_index(tree.tree(), f).map(|node| node.id()), "the same nodes");
+        drop(tree);
+        assert_eq!(copy.text(Span { start: 0, end: 9 }), Some(&b"fn f() {}"[..]));
+    }
+
+    #[test]
+    fn a_copied_tree_takes_up_its_sides_beside_its_own_size_however_long_the_source() {
+        let mut engine = Engine::new(TestGrammar, ResolvedOptions::default()).expect("engine");
+        let own = std::mem::size_of::<ParsedTree<TestGrammar>>();
+        for count in [1, 400] {
+            let mut tree = engine.parse(&"/* a */ fn f() { a(); }\n\n".repeat(count), claim()).expect("parse");
+            let mut copy = tree.copied(claim()).expect("copied");
+            assert_eq!((copy.take_grown(), copy.native_bytes()), (true, own), "{count} items");
+            assert!(tree.take_grown());
+            let before = tree.native_bytes();
+            let f = index_of_kind(&tree, "function_item", 0);
+            let _ = (copy.trivia_side(f, TriviaSide::Leading), copy.slot_layouts(f), copy.snapshot_layouts(f, None));
+            assert_eq!((copy.take_grown(), copy.native_bytes()), (false, own), "{count} items, what its reads measured is the first tree's");
+            assert!(tree.take_grown() && tree.native_bytes() > before, "{count} items, which counts it");
+            copy.write_trivia_side(f, TriviaSide::Leading, Vec::new()).expect("a side write");
+            assert_eq!((copy.take_grown(), copy.native_bytes()), (true, own + copy.sides.bytes()), "{count} items, written");
+            assert!(!tree.take_grown(), "and its sides are its own");
+        }
+    }
+
+    #[cfg(feature = "arena")]
+    #[test]
+    fn a_copied_tree_holds_the_built_records_of_its_sides_itself() {
+        let mut engine = Engine::new(TestGrammar, ResolvedOptions::default()).expect("engine");
+        let mut tree = engine.parse("fn f() {}\n", claim()).expect("parse");
+        let at = {
+            let mut built = engine.written().built_mut();
+            crate::arena::BuiltWriter::new(&mut built).record(&[crate::arena::header(KindId(1), 0), 0], true).expect("a record")
+        };
+        let record = crate::trivia::RecordEntry { record: crate::trivia::RecordRef { kind: KindId(1), at }, store: None, as_source: None };
+        tree.write_trivia_side(NodeIndex::ROOT, TriviaSide::Leading, vec![TriviaEntry::Record(record)]).expect("a side write");
+        let released = |engine: &Engine<TestGrammar>| crate::arena::ArenaRead::released(&*engine.written().built_mut(), at);
+        let copy = tree.copied(claim()).expect("copied");
+        drop(tree);
+        assert!(!released(&engine), "the copy's side holds it");
+        drop(copy);
+        assert!(released(&engine), "and no other");
+    }
+
+    #[test]
     fn a_tree_counts_what_its_read_caches_and_its_written_rows_hold() {
         let mut engine = Engine::new(TestGrammar, ResolvedOptions::default()).expect("engine");
         let mut tree = engine.parse("fn f() {}\n", claim()).expect("parse");
@@ -4451,7 +4612,7 @@ mod tests {
         assert!(tree.take_grown(), "a read that fills a cache marks its tree grown");
         let read = tree.native_bytes();
         assert!(read > parsed, "the read's caches add to the count");
-        assert_eq!(tree.cached.load(std::sync::atomic::Ordering::Relaxed), tree.cached_by_walk(), "the count kept at each insert is what a walk of the caches finds");
+        assert_eq!(tree.parsed.cached.load(std::sync::atomic::Ordering::Relaxed), tree.cached_by_walk(), "the count kept at each insert is what a walk of the caches finds");
         let note = TriviaEntry::Value(SlotValue::Node(TestTrivia::Text(TriviaText::of(KindId(3), "// a note"))));
         tree.write_trivia_side(f, TriviaSide::Leading, vec![note]).expect("a side write");
         assert!(tree.take_grown(), "a write to a row marks its tree grown");
@@ -4577,6 +4738,23 @@ mod tests {
         assert!(sources.renders_as_source((&f).into()) && !sources.renders_through_template((&f).into()), "a leading side is a hole in its function's bytes");
         assert!(sources.renders_as_source((&g).into()), "the block is a hole in its function's bytes");
         assert!(sources.renders_through_template((&block).into()) && !sources.renders_as_source((&block).into()));
+    }
+
+    #[test]
+    fn the_root_of_a_source_has_the_holes_of_the_sides_written_under_it_wherever_its_first_token_is() {
+        for blank in ["", "\n", "  ", "\r\n"] {
+            let (mut tree, _) = parsed(&format!("{blank}fn f() {{}}\n"));
+            let f = index_of_kind(&tree, "function_item", 0);
+            tree.write_trivia_side(f, TriviaSide::Leading, Vec::new()).expect("a side write");
+            let root = tree.row_coordinate(NodeIndex::ROOT).expect("the root");
+            let trees = table(tree);
+            let sources = ReadSources::new(&trees);
+            let holes = |at: &NodeCoordinate| sources.holes(at.into()).expect("the live trees").into_iter().map(|hole| (hole.range.start, hole.range.end)).collect::<Vec<_>>();
+            let start = crate::types::narrow(blank.len());
+            assert_eq!(holes(&root), [(start, start)], "{blank:?}");
+            let within = NodeCoordinate { span: Span { start: root.span.start, end: root.span.end - 1 }, ..root };
+            assert_eq!(holes(&within), [], "a coordinate over other bytes than its node's: {blank:?}");
+        }
     }
 
     fn at(tree: TreeId, index: NodeIndex) -> NodeCoordinate {

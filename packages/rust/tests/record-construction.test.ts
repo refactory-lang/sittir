@@ -318,13 +318,13 @@ describe('record construction', () => {
 		expect(recordOf(records.build.useWildcard(records.build.identifier('a')))).toBeTypeOf('number');
 	});
 
-	it('holds an untouched parsed child with a record as that record, and names a parsed leaf with no side by its TextRef', () => {
+	it('holds a copy of a parsed child with a record, and names a parsed leaf with no side by its TextRef', () => {
 		const parsed = functionItemOf(records, 'fn f() { g(); }');
 		const name = parsed.name();
 		const body = parsed.body();
 		const fn = records.build.functionItem({ name, parameters: records.build.parameters(), body });
 		expect(recordOf(fn)).toBeTypeOf('number');
-		expect(asNode(fn.body()).$equals(body)).toBe(true);
+		expect([asNode(fn.body()).$equals(body), String(records.render(fn.body()))]).toEqual([false, '{ g(); }']);
 		expect(asNode(fn.name()).$equals(name)).toBe(false);
 		expect([fn.name().$type, String(records.render(fn.name()))]).toEqual([name.$type, 'f']);
 	});

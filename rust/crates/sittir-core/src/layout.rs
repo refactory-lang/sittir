@@ -31,11 +31,13 @@ pub struct NodeLayout<T> {
     /// native node that holds it. A snapshot node has no `at`; a read or built
     /// node has no span.
     pub span: Option<crate::points::PointSpan>,
-    /// A snapshot root's flanks, the gap kinds before its first item and
-    /// after its last as its read classified them from geometry
+    /// The flanks of a snapshot's root, the gap kinds before its first item
+    /// and after its last as its read classified them from geometry, or of an
+    /// edited root, those beside the inner entries its edit copied
     /// (`$_layout.flanks`, `layout_kinds::Flanks`). A root's prepare
     /// resolves them to its edges while its end items are still the
-    /// snapshot's. Every other node stamps none.
+    /// snapshot's, or those entries (`stamped_inner`). Every other node stamps
+    /// none.
     pub flanks: crate::layout_kinds::Flanks,
     /// The node a built node was rebuilt from (`$_layout.sides`). It names the
     /// built node's frame as `at` names a read node's, and a list takes its
@@ -424,7 +426,8 @@ impl<T: Prepare + TriviaSeam> Layout for Option<Box<NodeLayout<T>>> {
     }
 
     fn inner_item(&self) -> Option<crate::prepare::EdgeItem<'_>> {
-        inner_item(self.as_ref()?.trivia.as_ref())
+        let layout = self.as_ref()?;
+        Some(stamped_inner(inner_item(layout.trivia.as_ref())?, || layout.span.is_none() && !layout.flanks.is_none()))
     }
 
     fn flanks(&self) -> crate::layout_kinds::Flanks {
@@ -473,6 +476,13 @@ pub fn inner_item<T: Prepare + TriviaSeam>(trivia: Option<&NodeTrivia<T>>) -> Op
         }));
     }
     extent.map(|span| EdgeItem::Snapshot(SnapshotEdge { span, leading: TriviaReach::Bare, trailing: TriviaReach::Bare }))
+}
+
+/// `item`, what a node's inner entries give its edges (`inner_item`). An
+/// edited root's entries are copies and can lie in no source: while the root
+/// holds a stamp of the gaps beside them, `stamped`, it answers for them.
+pub(crate) fn stamped_inner(item: crate::prepare::EdgeItem<'_>, stamped: impl FnOnce() -> bool) -> crate::prepare::EdgeItem<'_> {
+    if item == crate::prepare::EdgeItem::Rebuilt && stamped() { crate::prepare::EdgeItem::Stamped } else { item }
 }
 
 /// A prepare's handle on a layout (`prepare::LayoutTarget`) reads it as the

@@ -1,4 +1,5 @@
 import type { TriviaFacts } from '@sittir/types';
+import { ERROR_KIND_ID } from './error-kind.ts';
 
 export const TRIVIA_SIDES = ['leading', 'trailing', 'inner'] as const;
 
@@ -39,7 +40,7 @@ export function mapTriviaEntries<In, Out>(
 }
 
 export function keepsSource(facts: TriviaFacts, kind: number): boolean {
-	return facts.noFullForm?.has(kind) === true;
+	return kind === ERROR_KIND_ID || facts.noFullForm?.has(kind) === true;
 }
 
 export function standsForReplaced(facts: TriviaFacts, kind: number): boolean {

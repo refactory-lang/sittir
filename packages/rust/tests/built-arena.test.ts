@@ -99,7 +99,8 @@ const engineHandle = (current: object = {}): never =>
 const arenaOf = (
 	views: Views = NO_VIEWS,
 	chunks: Pick<Builder, 'words' | 'bytes' | 'textRefs'> = chunksOf(),
-	read: Records['read'] = NO_READS.read
+	read: Records['read'] = NO_READS.read,
+	calls: Partial<Pick<Records, 'copy' | 'release'>> = {}
 ): Arena =>
 	new Arena(
 		granted({
@@ -114,7 +115,8 @@ const arenaOf = (
 			crossKeepingFailure: () => undefined,
 			onFreed: () => undefined,
 			...NO_READS,
-			read
+			read,
+			...calls
 		}),
 		(data) => ({ ...data, $words: positionWords(data as never), [Symbol.dispose]: handleDispose }),
 		engineHandle(),
@@ -491,27 +493,13 @@ describe('a built arena', () => {
 	it('gives back the copies a refused copy had placed', () => {
 		const released: number[] = [];
 		let placed: BuiltDraft | undefined;
-		const arena: Arena = new Arena(
-			granted({
-				format: format!,
-				owner: {},
-				kinds: PLAIN_KINDS,
-				...chunksOf(),
-				bump: () => undefined,
-				copy: (batch) => {
-					batch.set([builtCell(placed!.at), format!.held.record, 0], 4);
-					throw new Error('a refused copy');
-				},
-				release: (at: number) => void released.push(at),
-				cross: () => undefined,
-				crossKeepingFailure: () => undefined,
-				onFreed: () => undefined,
-				...NO_READS
-			}),
-			(data) => ({ ...data, $words: positionWords(data as never), [Symbol.dispose]: handleDispose }),
-			engineHandle(),
-			{ ...NO_VIEWS, words: { 9: 4 }, places: { 9: [[2, false, '_first'], [3, false, '_second']] } }
-		);
+		const arena = arenaOf({ ...NO_VIEWS, words: { 9: 4 }, places: { 9: [[2, false, '_first'], [3, false, '_second']] } }, undefined, undefined, {
+			copy: (batch) => {
+				batch.set([builtCell(placed!.at), format!.held.record, 0], 4);
+				throw new Error('a refused copy');
+			},
+			release: (at) => void released.push(at)
+		});
 		const record = arena.record(9);
 		storeCell(arena, record, 2, arena.view(arena.draft(7, 2)));
 		storeCell(arena, record, 3, arena.view(arena.draft(7, 2)));
@@ -521,6 +509,20 @@ describe('a built arena', () => {
 		expect(() => arena.view(arena.copy(node, 9))).toThrow('a refused copy');
 		expect(released).toEqual([placed.at]);
 		for (const at of children) expect(() => arena.refuseReleased(at)).not.toThrow();
+	});
+
+	it('leaves a node to its holder when the copy for a second place is refused before it is begun', () => {
+		const released: number[] = [];
+		const arena = arenaOf({ ...NO_VIEWS, words: { 9: 7 }, places: { 9: [[2, false, '_item']] } }, undefined, undefined, {
+			copy: () => {
+				throw new Error('a refused copy');
+			},
+			release: (at) => void released.push(at)
+		});
+		const node = arena.view(arena.draft(9, 7));
+		storeCell(arena, arena.record(9), 2, node);
+		expect(() => storeCell(arena, arena.record(9), 2, node)).toThrow('a refused copy');
+		expect(released).toEqual([]);
 	});
 
 	it.each([

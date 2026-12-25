@@ -1,5 +1,5 @@
 import type { TreeMember, TreeToken } from '@sittir/types';
-import type { TreeHandle } from './read.ts';
+import { decodeIndex, decodeTree, encodeHandle, type TreeHandle } from './read.ts';
 import { dataOf, isHandle, resolveRoot } from './handle.ts';
 
 export type { TreeToken };
@@ -8,10 +8,58 @@ export const TREE: typeof TreeMember = Symbol('sittir.tree') as typeof TreeMembe
 
 type Holder = { [TREE]?: TreeToken | null };
 
-/** Mint the token of a tree this thread parsed. */
-export function mintTreeToken(treeId: number): TreeToken {
-	return Object.freeze({ treeId });
+export interface NativeTree {
+	readonly id: number;
+	tokens: number;
 }
+
+interface HeldToken extends TreeToken {
+	native: NativeTree;
+	readonly parsed?: TreeHandle;
+	readonly copy?: number;
+}
+
+/** Mint the token of a tree this thread parsed. */
+export function mintTreeToken(treeId: number, native: NativeTree = { id: treeId, tokens: 1 }): TreeToken {
+	return { treeId, native } as TreeToken;
+}
+
+let copies = 0;
+
+export function copyTreeToken(token: TreeToken): TreeToken {
+	const { native, parsed = trees.get(token) } = token as HeldToken;
+	native.tokens++;
+	return { treeId: token.treeId, native, parsed, copy: ++copies } as TreeToken;
+}
+
+export const isCopyToken = (token: TreeToken): boolean => (token as HeldToken).copy !== undefined;
+
+export const nativeTreeOf = (token: TreeToken): NativeTree => (token as HeldToken).native;
+
+export function writableTreeOf(token: TreeToken, copied: (shared: NativeTree) => NativeTree): number {
+	const held = token as HeldToken;
+	const { native } = held;
+	if (native.tokens > 1) {
+		held.native = copied(native);
+		native.tokens--;
+	}
+	return held.native.id;
+}
+
+export function nativeHandleOf(token: TreeToken | undefined, handle: number): number {
+	const id = (token as HeldToken | undefined)?.native?.id;
+	return id === undefined || id === token!.treeId ? handle : encodeHandle(id, decodeIndex(handle));
+}
+
+export function nameInTree(coordinate: { readonly $treeHandle: number } | undefined, { treeId }: TreeToken): void {
+	if (coordinate === undefined || decodeTree(coordinate.$treeHandle) === treeId) return;
+	(coordinate as { $treeHandle: number }).$treeHandle = encodeHandle(treeId, decodeIndex(coordinate.$treeHandle));
+}
+
+export const nodeNameOf = (token: TreeToken | undefined, handle: number): string => {
+	const copy = (token as HeldToken | undefined)?.copy;
+	return copy === undefined ? `node:${handle}` : `node:${handle}:${copy}`;
+};
 
 /** Make `node` hold `token`, and with it the tree the token names. */
 export function holdTreeOn(node: object, token: TreeToken): void {
@@ -53,8 +101,20 @@ export function treeOf(node: object): TreeHandle | undefined {
 
 /** The tree `token` names, while it is registered. */
 export function treeOfToken(token: TreeToken): TreeHandle | undefined {
-	return trees.get(token);
+	const tree = trees.get(token);
+	const { parsed } = token as HeldToken;
+	if (tree !== undefined || parsed === undefined) return tree;
+	const copy = parsed.copied!(token);
+	trees.set(token, copy);
+	return copy;
 }
+
+export function holdsTree(node: object): boolean {
+	const token = treeTokenOf(node);
+	return token !== undefined && namesTree(token);
+}
+
+export const namesTree = (token: TreeToken): boolean => (token as HeldToken).parsed !== undefined || trees.has(token);
 
 /** Make `node` stop holding its tree. */
 export function releaseTreeOn(node: object): void {
