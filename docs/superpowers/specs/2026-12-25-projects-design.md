@@ -2,7 +2,7 @@
 
 How sittir knows what the names in a program mean, how a program is built before it has files, and how it is changed, printed and saved.
 
-**Status:** waits for the user's approval. Nothing of it is built, and nothing starts before the user says so.
+**Status:** approved by the user (2026-12-25). Nothing of it is built, and nothing starts before the user says so (2026-12-23: "We can wait on 1471").
 
 A name means something only among other names. A **project** holds a program, or a part of one, and knows for each name what it refers to. So it can print the program as one file or as ten, rename a function everywhere it is meant and nowhere else, and refuse what would change a meaning.
 

@@ -1028,7 +1028,7 @@ The census at b4956c088:
 
 ### D: a slot's name says its role (the user, 2026-12-10)
 
-The user, 2026-12-10, reviewing the portable resolver (`docs/superpowers/specs/2026-12-10-portable-resolver-design.md`): a slot's name should tell its role. A declaration's identifier-typed `name` is its identity in its parent. A slot that holds a reference "shouldn't be 'name' and it shouldn't be 'reference' since a node may have more than one reference slot"; "maybe it should simply be given the name of the declaration it references". For a call's target the user picked `callee`, over `functionOrMethod` and today's `function`, since a call's target can be a function, a method, a closure held in a variable or another call's result.
+The user, 2026-12-10, reviewing the portable resolver (now in the [projects spec](../specs/2026-12-25-projects-design.md#the-facts)): a slot's name should tell its role. A declaration's identifier-typed `name` is its identity in its parent. A slot that holds a reference "shouldn't be 'name' and it shouldn't be 'reference' since a node may have more than one reference slot"; "maybe it should simply be given the name of the declaration it references". For a call's target the user picked `callee`, over `functionOrMethod` and today's `function`, since a call's target can be a function, a method, a closure held in a variable or another call's result.
 
 The rows below are sittir-brainstorm's census of the vocabulary's authored files at master `35fa14097`, with the names the user approved on 2026-12-10 (open item 7: "Approve all (Recommended)"). Each rename is an API row.
 

@@ -38,7 +38,7 @@ Earlier rulings this design keeps:
 
 ## Non-goals
 
-- The `Project` surface (staged multi-file changes), which has a [spec of its own](2026-12-22-project-context-design.md).
+- The `Project` surface (staged multi-file changes), which has a [spec of its own](2026-12-25-projects-design.md).
 
 ## Anti-goals
 
