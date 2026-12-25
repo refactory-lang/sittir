@@ -8,6 +8,7 @@ export type CellSite = readonly [word: number, item: number];
 
 /** The record codec's constants as an addon built with the `arena` feature exports them. */
 export interface RecordCodecConstants {
+	readonly RECORD_CODEC_VERSION: number;
 	readonly CELL_BLANK_UNIT: number;
 	readonly TEXT_REF_LENGTH_BITS: number;
 	readonly TEXT_REF_WHOLE: number;
@@ -219,7 +220,10 @@ export interface RecordListCell {
 	readonly len: number;
 }
 
+const RECORD_CODEC_VERSION = 1;
+
 const CODEC_KEYS = [
+	'RECORD_CODEC_VERSION',
 	'CELL_BLANK_UNIT',
 	'TEXT_REF_LENGTH_BITS',
 	'TEXT_REF_WHOLE',
@@ -304,7 +308,12 @@ export function leafItemPastNames(item: number, format: NodeIdFormat): string {
 /** The cell format of `native`, `undefined` for an addon built without the record codec. */
 export function cellFormatOf(native: object): CellFormat | undefined {
 	const exported = native as Partial<Record<(typeof CODEC_KEYS)[number], unknown>>;
-	if (!CODEC_KEYS.every((key) => typeof exported[key] === 'number')) return undefined;
+	const missing = CODEC_KEYS.filter((key) => typeof exported[key] !== 'number');
+	if (missing.length === CODEC_KEYS.length) return undefined;
+	const version = exported.RECORD_CODEC_VERSION;
+	if (version !== RECORD_CODEC_VERSION)
+		throw new Error(`the native addon keeps arena records in version ${version ?? 'none'}, and this package reads version ${RECORD_CODEC_VERSION}: build or install both from one version`);
+	if (missing.length > 0) throw new Error(`the native addon exports no ${missing.join(', ')}, which reading arena records needs`);
 	const codec = exported as RecordCodecConstants;
 	const sideBeforeDelimiter: (SideField | SideSpanField)[] = [
 		{ bit: codec.SIDE_FIELD_REPLACED, words: 1 },

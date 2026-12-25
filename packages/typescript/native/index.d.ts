@@ -594,6 +594,12 @@ export declare function readUnitSpan(engine: object, node: number, read: readonl
 export declare function readWords(engine: object, chunk: number): { allocation: number; data: Uint32Array; meta: Uint8Array } | { allocation: number; refs: Uint32Array; meta: Uint8Array } | { allocation: number; meta: Uint8Array } | null
 
 /**
+ * r" The version of the arena's words (`arena::CODEC_VERSION`): the
+ * r" package starts no arena engine on an addon of another version.
+ */
+export declare const RECORD_CODEC_VERSION: number
+
+/**
  * r" The bits above a record header's kind field that no writer
  * r" sets; its layout codes lie above them (`arena::cell::flag::BITS`).
  */

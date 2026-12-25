@@ -689,12 +689,10 @@ export function createNativeEngine<
 	}
 
 	const nodeStorage = nodeStorageOf(options);
-	const cellFormat = nodeStorage === 'arena' ? cellFormatOf(status.native) : undefined;
-	if (nodeStorage === 'arena' && cellFormat === undefined) {
-		return { engine: null, reason: ARENA_FEATURE_REFUSED };
-	}
 
 	try {
+		const cellFormat = nodeStorage === 'arena' ? cellFormatOf(status.native) : undefined;
+		if (nodeStorage === 'arena' && cellFormat === undefined) throw new Error(ARENA_FEATURE_REFUSED);
 		const engine = nativeEngineOf(status.native, options?.options === undefined ? undefined : { options: options.options });
 		if (nodeStorage === 'arena') {
 			if (engine.externalBuffers === undefined) throw new Error(ARENA_FEATURE_REFUSED);

@@ -804,6 +804,10 @@ macro_rules! napi_engine {
         }
 
         $crate::records_codec! {
+            /// The version of the arena's words (`arena::CODEC_VERSION`): the
+            /// package starts no arena engine on an addon of another version.
+            #[::napi_derive::napi]
+            pub const RECORD_CODEC_VERSION: u32 = $crate::arena::CODEC_VERSION;
             /// The chunk-0 offset a built blank arm's cell names
             /// (`arena::cell::BLANK_UNIT`).
             #[::napi_derive::napi]

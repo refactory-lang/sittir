@@ -680,13 +680,13 @@ mod tests {
 
     #[derive(serde::Deserialize)]
     struct Forms {
-        words: Words,
+        words: WordForms,
         tables: Vec<Form>,
         refused: Vec<RefusedForm>,
     }
 
     #[derive(serde::Deserialize)]
-    struct Words {
+    struct WordForms {
         target_words: u32,
         row_words: u32,
         record_tag: u32,
@@ -773,7 +773,7 @@ mod tests {
 
     #[test]
     fn the_shared_words_are_those_a_target_and_a_table_have() {
-        let Words { target_words, row_words, record_tag, text_tag, targets, tables } = forms().words;
+        let WordForms { target_words, row_words, record_tag, text_tag, targets, tables } = forms().words;
         assert_eq!([target_words, row_words, record_tag, text_tag], [TARGET_WORDS, ROW_WORDS, tag::RECORD, tag::TEXT]);
         for TargetWords { names, address, words } in targets {
             let target = match names.as_str() {

@@ -106,6 +106,13 @@ fn entry_by_word<S>(entries: &mut Vec<S>, word: u32, word_of: impl Fn(&S) -> u32
     &mut entries[at]
 }
 
+/// The version of the words that native code and JavaScript both write in an
+/// arena's chunks: records, runs, side records, `TextRef`s, backing entries
+/// and what a chunk's metadata counts. It rises with each change of what one
+/// of them means, here and in `record-cell.ts`, whose engine starts on no
+/// other version.
+pub const CODEC_VERSION: u32 = 1;
+
 /// The bits of a packed address or string offset below its chunk.
 pub const CHUNK_SHIFT: u32 = 14;
 /// The words a shared chunk holds at most, and the bound on a word's index

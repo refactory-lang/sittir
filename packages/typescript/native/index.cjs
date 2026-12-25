@@ -759,6 +759,7 @@ module.exports.read = nativeBinding.read
 module.exports.readEntryText = nativeBinding.readEntryText
 module.exports.readUnitSpan = nativeBinding.readUnitSpan
 module.exports.readWords = nativeBinding.readWords
+module.exports.RECORD_CODEC_VERSION = nativeBinding.RECORD_CODEC_VERSION
 module.exports.RECORD_FLAG_BITS = nativeBinding.RECORD_FLAG_BITS
 module.exports.RECORD_HEADER_WORDS = nativeBinding.RECORD_HEADER_WORDS
 module.exports.RECORD_RELEASED = nativeBinding.RECORD_RELEASED
