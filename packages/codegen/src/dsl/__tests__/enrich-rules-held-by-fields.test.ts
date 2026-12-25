@@ -21,8 +21,8 @@ const alias = (content: Rule, value: string) => rule({ type: ALIAS, named: true,
 
 const items = () => seq(sym('item'), repeat(seq(str(','), sym('item'))));
 
-function enriched(rules: Record<string, Rule>): Record<string, Rule> {
-	const result = enrich({ grammar: { name: 'test', rules: { ...rules, item: str('x') } } });
+function enriched(rules: Record<string, Rule>, inline: readonly string[] = []): Record<string, Rule> {
+	const result = enrich({ grammar: { name: 'test', inline: inline.map(sym), rules: { ...rules, item: str('x') } } });
 	expect(JSON.stringify(enrich(result))).toBe(JSON.stringify(result));
 	return result.grammar.rules;
 }
@@ -55,7 +55,8 @@ describe('enrich labels nothing inside what a field holds', () => {
 
 	it('labels the list of a rule that is a node of its own under the field, visible or aliased', () => {
 		const rules = enriched({
-			loop: seq(str('('), field('update', sym('updates')), str(';'), field('other', alias(sym('_others'), 'others')), str(')')),
+			loop: seq(str('('), field('update', sym('updates')), str(';'), field('other', alias(sym('_others'), 'others')), str(')'), sym('plain')),
+			plain: seq(str('{'), sym('_others'), str('}')),
 			updates: seq(str('<'), items(), str('>')),
 			_others: seq(str('['), items(), str(']'))
 		});
@@ -71,6 +72,112 @@ describe('enrich labels nothing inside what a field holds', () => {
 		const rules = { ...held, other: str('y') };
 		expect(fieldsIn(enriched({ loop: seq(str('('), field('update', sym('_updates')), str(')')), ...rules })._updates)).toEqual([]);
 		expect(fieldsIn(enriched({ loop: seq(str('('), sym('_updates'), str(')')), ...rules })._updates)).not.toEqual([]);
+	});
+
+	it('keeps the label of a list that no field holds beside the same list under a field', () => {
+		const loop = seq(str('('), field('update', optional(items())), str(')'));
+		const plain = seq(str('['), optional(items()), str(']'));
+		for (const rules of [enriched({ loop, plain }), enriched({ plain, loop })]) {
+			expect(fieldsIn(rules._loop_optional1)).toEqual([]);
+			expect(fieldsIn(rules._plain_optional1)).toEqual(['item', 'item']);
+		}
+	});
+
+	it('keeps the label of a list that no field holds beside the same list in a hidden rule under a field', () => {
+		const rules = enriched({
+			loop: seq(str('('), field('update', sym('_updates')), str(')')),
+			_updates: seq(str('<'), optional(items()), str('>')),
+			plain: seq(str('['), optional(items()), str(']'))
+		});
+		expect(fieldsIn(rules.__updates_optional1)).toEqual([]);
+		expect(fieldsIn(rules._plain_optional1)).toEqual(['item', 'item']);
+	});
+
+	it.each<[string, Rule, string[]]>([
+		['a repeated union', repeat(sym('_one')), ['ones']],
+		['a list whose items may be left out', seq(optional(sym('item')), repeat(seq(str(','), optional(sym('item'))))), ['items']]
+	])('labels %s in a hidden rule that ends up in a kind of its own under the field', (_, held, labels) => {
+		const rules = enriched({
+			loop: seq(str('('), field('update', optional(seq(str('<'), sym('_inner'), str('>'), sym('other')))), str(')')),
+			_inner: seq(str('['), held, str(']')),
+			_one: choice(sym('item'), seq(str('!'), sym('other'))),
+			other: str('y')
+		});
+		expect(Object.keys(rules)).toContain('loop_update');
+		expect(fieldsIn(rules._inner)).toEqual(labels);
+	});
+
+	it('leaves the list of a hidden rule to a label that its holder gets there', () => {
+		const rules = enriched({
+			loop: seq(str('('), field('update', optional(seq(str('<'), sym('_inner'), str('>'), sym('other')))), str(')')),
+			_inner: seq(str('['), repeat(sym('_one')), str(']')),
+			_one: choice(sym('other'), seq(str('!'), items())),
+			other: str('y')
+		});
+		expect(fieldsIn(rules._inner)).toEqual(['ones']);
+		expect(fieldsIn(rules._one)).toEqual([]);
+	});
+
+	it.each<[string, Rule, string[]]>([
+		['a sequence', seq(str('<'), sym('item'), str('>')), ['item']],
+		['the arms of a choice', choice(seq(str('<'), sym('item'), str('>')), seq(str('['), sym('other'), str(']'))), ['item', 'other']]
+	])('leaves %s in an inlined rule without a leading underscore to the field that holds the rule', (_, updates, labels) => {
+		const rules = { updates, other: str('y') };
+		expect(fieldsIn(enriched({ loop: seq(str('('), field('update', sym('updates')), str(')')), ...rules }, ['updates']).updates)).toEqual([]);
+		expect(fieldsIn(enriched({ loop: seq(str('('), sym('_held'), str(')')), _held: seq(str('{'), sym('updates'), str('}')), ...rules }, ['updates']).updates)).toEqual(labels);
+	});
+
+	it('leaves a repeated union lifted out of a field to that field', () => {
+		const rules = enriched({
+			loop: seq(str('('), field('update', optional(seq(str('<'), repeat(sym('_one')), str('>')))), str(')')),
+			_one: choice(sym('item'), sym('other')),
+			other: str('y')
+		});
+		expect(fieldsIn(rules._loop_optional1)).toEqual([]);
+	});
+
+	it('leaves the nodes of a hidden rule to the field that enrich itself puts around the rule', () => {
+		const rules = enriched({
+			loop: seq(str('{'), repeat(sym('_member')), str('}')),
+			_member: choice(sym('item'), seq(str('!'), repeat(sym('_one')))),
+			_one: choice(sym('item'), sym('other')),
+			other: str('y')
+		});
+		expect(fieldsIn(rules.loop)).toEqual(['members']);
+		expect(fieldsIn(rules._member)).toEqual([]);
+	});
+
+	describe('under a field that enrich puts around the elements of a list', () => {
+		const element = () => choice(sym('other'), sym('_b'));
+		const list = seq(str('('), element(), repeat(seq(str(','), element())), str(')'));
+
+		it.each<[string, Rule, string[]]>([
+			['leaves the nodes of a hidden element to that field', seq(str('['), items(), str(']')), []],
+			['leaves them to it beside a field of a node of its own', seq(str('['), items(), alias(seq(str('<'), field('name', sym('other')), str('>')), 'named'), str(']')), ['name']],
+			["labels them beside a field of the grammar, whose nodes that field can't hold", seq(str('['), items(), field('name', sym('other')), str(']')), ['item', 'item', 'name']]
+		])('%s', (_, hidden, labels) => {
+			const rules = enriched({ loop: list, _b: hidden, other: str('y') });
+			expect(fieldsIn(rules.loop)).toEqual(['element', 'element']);
+			expect(fieldsIn(rules._b)).toEqual(labels);
+		});
+	});
+
+	it("keeps a hidden rule's label around itself, which is the same for the nodes at every depth", () => {
+		const rules = enriched({
+			loop: seq(str('('), sym('_one'), str(')')),
+			_one: choice(sym('item'), seq(str('['), repeat(sym('_one')), str(']')))
+		});
+		expect(fieldsIn(rules._one)).toEqual(['ones']);
+	});
+
+	it('takes the other labels off such a rule, which nodes at the next depth would carry instead', () => {
+		const rules = enriched({
+			loop: seq(str('('), sym('_one'), str(')')),
+			_one: choice(sym('item'), seq(str('['), repeat(sym('_one')), str(']')), seq(str('<'), repeat(sym('_other')), str('>'))),
+			_other: choice(sym('item'), sym('other')),
+			other: str('y')
+		});
+		expect(fieldsIn(rules._one)).toEqual(['ones']);
 	});
 
 	it('labels an optional keyword there, which is no item of what the field holds', () => {

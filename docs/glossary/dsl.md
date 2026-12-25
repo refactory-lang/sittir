@@ -789,6 +789,8 @@ the list would be split across two nodes.
 
 Records the parent as an owner of the name, whether the name is minted or reused (`recordMintOwner`).
 
+Two places share a hidden rule when their bodies are equal and both or neither stand under a field (`EnrichCtx::insideField`).
+
 ```text
 /**
  * @internal — get or create the synthesized hidden-rule name for a given
@@ -4746,13 +4748,17 @@ minted group.
 
 ### `packages/codegen/src/dsl/enrich.ts::rulesHeldByFields`
 
-The hidden rules that some reference holds under a field, directly or through another hidden rule. tree-sitter gives a child the label nearest to it, so a label that enrichment puts on a node inside such a rule takes the node out of the field. C#'s `for` has the field `update` around its whole list of updates: once the list is hoisted into a hidden rule and its items get a label of their own, only the first one still reads as `update`. So the passes that name nodes leave these rules alone, as they stop at a field within one rule. An optional keyword keeps its label there, because it is a fact beside the nodes and none of them. A visible or aliased rule is a node of its own, and what it holds is not the field's.
+The rules that are no node of their own, hidden or inlined, and that some reference holds under a field, directly or through another such rule; each with the names of the fields that hold it. tree-sitter gives a child the label nearest to it, so a label that enrichment puts on a node inside such a rule takes the node out of the field. C#'s `for` has the field `update` around its whole list of updates: once the list is hoisted into a hidden rule and its items get a label of their own, only the first one still reads as `update`. A visible or aliased rule is a node of its own, and what it holds is not the field's.
 
-`enrich` asks twice: about the rules as written, and again after the hoists, which move what a field holds into new hidden rules.
+A field of the grammar holds whatever stands under it. A label that enrichment puts around a reference holds it only when no field of the grammar lies inside: the nodes of such a field keep its name, so the outer label could never hold them all. C#'s parameter list names its elements around the hidden `_parameter_array`, which has the fields `type` and `name`.
+
+`enrich` asks twice. Before the clause hoist, so that a hoisted rule is not shared between a held place and another one (`EnrichCtx::insideField`). And after the last label, to take its other labels off the held rules (`withoutOtherLabels`), because only then is it known what stands under a field: a hoist can turn what a field holds into a kind of its own, and a late label can hold a rule that got its labels early.
+
+### `packages/codegen/src/dsl/enrich.ts::withoutOtherLabels`
+
+A held rule without the labels of enrichment that differ from a field holding it (`rulesHeldByFields`). A label with the same name as every holder stays, since its nodes read the same either way: a hidden rule that repeats itself has one label at every depth. The grammar's own fields stay, and so does the label of an optional keyword, which is a fact beside the nodes and none of them.
 
 ### `packages/codegen/src/dsl/enrich.ts::applyFieldWrapPasses`
-
-For a rule that a field holds (`rulesHeldByFields`), only the keyword pass runs.
 
 #### body
 
@@ -6353,6 +6359,10 @@ Builds the ctx for one `enrich()` call from the grammar-level inputs, with empty
 ### `packages/codegen/src/dsl/enrich-ctx.ts::EnrichCtx::withHoist`
 
 The clause-hoist view: the same ctx — the registries are shared, not copied, so mints made through the view are the call's mints — with `hoist` set.
+
+### `packages/codegen/src/dsl/enrich-ctx.ts::EnrichCtx::insideField`
+
+The view for what stands under a field: the same ctx, with the names of the sequences hoisted there (`heldClauseDedupeMap`) in place of those hoisted elsewhere. The nodes of a held list keep the field's label, and those of the same list elsewhere get one of their own, so one hidden rule cannot serve both.
 
 ### `packages/codegen/src/dsl/enrich-ctx.ts::ClauseHoistState`
 

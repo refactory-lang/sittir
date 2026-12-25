@@ -235,15 +235,14 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 		if (hoisted !== rule) enrichedRules[name] = hoisted;
 	}
 	const formCtx = ctx.withSupertypes(tokenFormParents);
-	const heldAsWritten = rulesHeldByFields(enrichedRules, ctx.sourceSymbols);
 	for (const name of Object.keys(enrichedRules)) {
 		const rule = enrichedRules[name];
 		if (!rule) continue;
-		enrichedRules[name] = flattenedListBody(applyFieldWrapPasses(name, rule, formCtx, heldAsWritten.has(name)), ctx.sourceSymbols);
+		enrichedRules[name] = flattenedListBody(applyFieldWrapPasses(name, rule, formCtx), ctx.sourceSymbols);
 	}
 	const enrichedSymbols = enrichSymbolSource(formCtx, { ...enrichedRules, ...ctx.kwRules, ...ctx.clauseGroupRules });
 	const unaliased = unaliasOverloadedDisplays(enrichedRules, { symbols: enrichedSymbols, families: authored.displayFamilies ?? new Map() });
-	for (const [name, rule] of Object.entries(unaliased)) enrichedRules[name] = applyFieldWrapPasses(name, rule, formCtx, heldAsWritten.has(name));
+	for (const [name, rule] of Object.entries(unaliased)) enrichedRules[name] = applyFieldWrapPasses(name, rule, formCtx);
 	for (const name of Object.keys(enrichedRules)) {
 		const rule = enrichedRules[name];
 		if (!rule) continue;
@@ -254,10 +253,11 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 		hiddenListPromotionNames: new Map(),
 		ownerPrefixedListSlots: new Map()
 	});
+	const heldBeforeHoist = rulesHeldByFields(enrichedRules, ctx.sourceSymbols);
 	for (const name of Object.keys(enrichedRules)) {
 		const rule = enrichedRules[name];
 		if (!rule) continue;
-		enrichedRules[name] = applyClauseHoist(name, rule, hoistCtx, {
+		enrichedRules[name] = applyClauseHoist(name, rule, heldBeforeHoist.has(name) ? hoistCtx.insideField() : hoistCtx, {
 			opt: 0,
 			grp: 0,
 			arm: 0,
@@ -266,11 +266,10 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 			oneFieldArms: oneFieldArmsOf(rule, authored.fieldSites?.get(name) ?? [])
 		});
 	}
-	const held = rulesHeldByFields({ ...enrichedRules, ...clauseGroupRules }, ctx.sourceSymbols);
 	for (const owners of [enrichedRules, clauseGroupRules]) {
 		for (const name of Object.keys(owners)) {
 			const rule = owners[name];
-			if (!rule || held.has(name)) continue;
+			if (!rule) continue;
 			owners[name] = fieldOwnerPrefixedLists(name, rule, hoistCtx.hoist?.ownerPrefixedListSlots ?? new Map(), authored.fieldSites?.get(name) ?? []);
 		}
 	}
@@ -282,15 +281,16 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 	}
 	for (const groupName of Object.keys(clauseGroupRules)) {
 		const groupBody = clauseGroupRules[groupName];
-		if (groupBody) clauseGroupRules[groupName] = applyFieldWrapPasses(groupName, groupBody, hoistCtx, held.has(groupName));
+		if (groupBody) clauseGroupRules[groupName] = applyFieldWrapPasses(groupName, groupBody, hoistCtx);
 	}
 	const mergedRules = { ...enrichedRules, ...kwRules, ...clauseGroupRules };
 	collapseSingletonMintOrdinals(mergedRules, clauseGroupRules, ruleOrigins);
 	for (const parent of tokenFormParents) annotateTokenFormArms(parent, mergedRules, isSupertypeOwner(parent, mergedRules, formCtx.supertypeNames, inlineNames));
 	for (const name of Object.keys(mergedRules)) {
 		const rule = mergedRules[name];
-		if (rule && !held.has(name)) mergedRules[name] = applyNodeChoiceFieldWrap(name, rule, mergedRules, formCtx);
+		if (rule) mergedRules[name] = applyNodeChoiceFieldWrap(name, rule, mergedRules, formCtx);
 	}
+	for (const [name, holders] of rulesHeldByFields(mergedRules, ctx.sourceSymbols)) mergedRules[name] = withoutOtherLabels(mergedRules[name]!, holders);
 	synthesizeFieldEnumRules(mergedRules, ruleOrigins);
 	const elementSupertypes = [...ruleOrigins].flatMap(([name, origin]) =>
 		origin.kind === 'element-supertype' && name in mergedRules ? [name] : []
@@ -453,36 +453,53 @@ export function getEnrichVisibleSubsequenceSources(grammar: unknown): ReadonlySe
 	return enrichRuleNamesOf(grammar, (origin) => origin.kind === 'visible-subsequence' || origin.kind === 'promoted-group');
 }
 
-function rulesHeldByFields(rules: Readonly<Record<string, Rule>>, symbols: SymbolSource): ReadonlySet<string> {
-	const held = new Set<string>();
-	const visit = (node: Rule, byField: boolean): void => {
+function rulesHeldByFields(rules: Readonly<Record<string, Rule>>, symbols: SymbolSource): ReadonlyMap<string, ReadonlySet<string>> {
+	const nodelessUnder = (node: Rule, reached: Map<string, Rule>): Map<string, Rule> => {
 		if (isSymbolType(node.type)) {
 			const { name } = node as unknown as { name: string };
 			const body = rules[name];
-			if (!byField || body === undefined || held.has(name) || !symbols.isHidden(name)) return;
-			held.add(name);
-			visit(body, true);
-			return;
+			if (body === undefined || reached.has(name) || !(symbols.isHidden(name) || symbols.isInlined(name))) return reached;
+			return nodelessUnder(body, reached.set(name, body));
 		}
-		const inner = isFieldType(node.type) || (byField && !typeEq(node.type, ALIAS));
-		for (const child of syntacticWalker.childrenOf(node)) visit(child, inner);
+		if (typeEq(node.type, ALIAS)) return reached;
+		return syntacticWalker.childrenOf(node).reduce((into, child) => nodelessUnder(child, into), reached);
 	};
-	for (const rule of Object.values(rules)) visit(rule, false);
-	return held;
+	const hasAuthoredField = (node: Rule): boolean =>
+		(isFieldType(node.type) && !isEnrichedField(node)) || (!typeEq(node.type, ALIAS) && syntacticWalker.childrenOf(node).some(hasAuthoredField));
+	const holders = new Map<string, Set<string>>();
+	for (const rule of Object.values(rules)) {
+		syntacticWalker.fold(rule, holders, (held, node) => {
+			if (!isFieldType(node.type)) return held;
+			const under = nodelessUnder(node, new Map());
+			if (isEnrichedField(node) && [node, ...under.values()].some(hasAuthoredField)) return held;
+			const { name: label } = node as unknown as { name: string };
+			for (const name of under.keys()) held.set(name, (held.get(name) ?? new Set()).add(label));
+			return held;
+		});
+	}
+	return holders;
 }
 
-function applyFieldWrapPasses(ruleName: string, rule: Rule, ctx: EnrichCtx, held: boolean): Rule {
+function withoutOtherLabels(rule: Rule, holders: ReadonlySet<string>): Rule {
+	const unlabelled = (node: Rule): Rule => {
+		if (!isEnrichedField(node)) return node;
+		const { name: label, content } = node as unknown as { name: string; content: Rule & { name?: string } };
+		const isKeyword = isSymbolType(content.type) && content.name === keywordRuleName(label);
+		return isKeyword || [...holders].every((holder) => holder === label) ? node : content;
+	};
+	return unlabelled(syntacticWalker.map(rule, unlabelled));
+}
+
+function applyFieldWrapPasses(ruleName: string, rule: Rule, ctx: EnrichCtx): Rule {
 	const MAX_ITERATIONS = 8;
 	let r = rule;
 	let converged = false;
 	for (let i = 0; i < MAX_ITERATIONS; i++) {
 		const before = r;
-		if (!held) {
-			r = applySymbolToField(ruleName, r, ctx);
-			r = applyChoiceArmFieldWrap(ruleName, r, ctx);
-			r = applyRepeatUnionFieldPromotion(ruleName, r, ctx);
-			r = applyElidedListField(ruleName, r, ctx);
-		}
+		r = applySymbolToField(ruleName, r, ctx);
+		r = applyChoiceArmFieldWrap(ruleName, r, ctx);
+		r = applyRepeatUnionFieldPromotion(ruleName, r, ctx);
+		r = applyElidedListField(ruleName, r, ctx);
 		r = applyOptionalKeyword(ruleName, r, ctx);
 		if (r === before) {
 			converged = true;
@@ -2158,7 +2175,7 @@ function applyClauseHoist(
 		const newContent = applyClauseHoist(
 			parentKind,
 			content,
-			ctx,
+			ctx.insideField(),
 			counter,
 			ambientPrecs,
 			(rule as unknown as { name: string }).name
