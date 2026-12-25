@@ -336,7 +336,7 @@ const TESTED = {
 
 describe.skipIf(!isBootstrapped(bootstrapDir())).each(Object.entries(TESTED) as [Grammar, readonly Tested[]][])('a condition of %s reads the same in the generated reader, in the classifier and natively', async (grammar, tested) => {
 	const rows = await rowsOf(grammar);
-	const language = await languageByName(grammar);
+	const language = await languageByName(grammar as string);
 	const kinds = await (async () => {
 		using engine = await createEngine(language);
 		return engine.kinds as unknown as Readonly<Record<string, number>>;
@@ -365,6 +365,116 @@ describe.skipIf(!isBootstrapped(bootstrapDir())).each(Object.entries(TESTED) as 
 				expect({ source, native, classified: conditionReads(rows, node!, condition), generated: isProbe(path(node!)) }).toEqual({ source, native: expected, classified: expected, generated: expected });
 			}
 		});
+	});
+});
+
+interface Together {
+	readonly name: string;
+	readonly kind: string;
+	readonly condition: (subject: ReturnType<typeof slotSubjects>, kinds: Readonly<Record<string, number>>) => PortableCondition;
+	readonly sources: readonly (readonly [source: string, holds: boolean])[];
+}
+
+const TOGETHER: readonly Together[] = [
+	{
+		name: 'the first value among theirs, where the parts of a token are none',
+		kind: 'ArrayExpressionListElements',
+		condition: (subject, kinds) => {
+			const own = (kind: string, slot: string) => subject(kinds[kind]!, slot).slots;
+			const calls: QueryPlan = { op: 'count', min: 1, ...subject(kinds.CallExpression!, 'function') };
+			return {
+				up: 0,
+				via: [subject(kinds.ArrayExpressionListElements!, 'items')],
+				plan: { op: 'child', slots: { ...own('IntegerLiteralDecimal', 'content'), ...own('ReferenceExpressionBare', 'argument') }, anchor: 'first', of: calls }
+			};
+		},
+		sources: [
+			['const Y: u8 = [1u8, &g(y)];\n', true],
+			['const Y: u8 = [1u8, &y];\n', false]
+		]
+	},
+	{
+		name: 'two steps through a slot of one value, which two of the nodes may meet',
+		kind: 'TupleTypeElements',
+		condition: (subject, kinds) => {
+			const target = (type: string): QueryPlan => ({ op: 'child', ...subject(kinds.ReferenceType!, 'type'), of: { op: 'is', self: true, types: [kinds[type]!] } });
+			return { up: 0, via: [subject(kinds.TupleTypeElements!, 'items')], plan: { op: 'and', of: [target('U8Keyword'), target('Identifier')] } };
+		},
+		sources: [
+			['type T = (&u8, &A);\n', true],
+			['type T = (&u8, &u8);\n', false]
+		]
+	}
+];
+
+describe.skipIf(!isBootstrapped(bootstrapDir())).each(['arena', 'object'] as const)('a condition over the nodes its steps reach together reads the same in the generated reader and the classifier, in %s storage', (nodeStorage) => {
+	it.each(TOGETHER)('$name', async ({ kind, condition: conditionOf, sources }) => {
+		const rows = await rowsOf('rust');
+		using engine = await createEngine(rust, { nodeStorage });
+		const kinds = engine.kinds as unknown as Readonly<Record<string, number>>;
+		const condition = conditionOf(slotSubjects(rows.querySlots), kinds);
+		const input = await inputFor('rust', unchanged);
+		const { text, diagnostics } = emitThroughPin('src/portable/project.ts', { ...input, entries: { ...input.entries, [kinds[kind]!]: [{ ...probeOf(condition), refinedBy: [], kindId: false }] }, retain: ['pathOf'] });
+		expect(diagnostics).toEqual([]);
+		const file = join(dir, `together-${kind}-${nodeStorage}.ts`);
+		writeFileSync(file, `${text}\nexport { pathOf };\n`);
+		const { pathOf } = (await import(file)) as { pathOf: (node: object) => string | undefined };
+		for (const [source, expected] of sources) {
+			const [node] = engine.query(engine.parse(source)).$descendants.ofType(kinds[kind] as never) as Iterable<{ readonly $type: number }>;
+			expect({ source, classified: conditionReads(rows, node!, condition), generated: isProbe(pathOf(node!)) }).toEqual({ source, classified: expected, generated: expected });
+		}
+	});
+});
+
+type SubjectsOf = (kind: string, slot: string) => ReturnType<ReturnType<typeof slotSubjects>>['slots'];
+
+const SHARING: readonly { readonly name: string; readonly tests: (of: SubjectsOf) => readonly QueryPlan[]; readonly sources: readonly (readonly [source: string, modifiers: readonly string[]])[] }[] = [
+	{
+		name: 'one accessor on two kinds',
+		tests: (of) => [
+			{ op: 'eq', slots: of('BaseFieldInitializer', 'value'), text: 'nope' },
+			{ op: 'eq', slots: of('FieldInitializer', 'value'), text: 'z' }
+		],
+		sources: [
+			['const S: A = B { a: x, #[q] b: y, c: z };\n', ['m1']],
+			['const S: A = B { a: x, ..z };\n', []]
+		]
+	},
+	{
+		name: 'the same accessors on the same kinds, each kind by another one',
+		tests: (of) => [
+			{ op: 'eq', slots: { ...of('FieldInitializer', 'name'), ...of('BaseFieldInitializer', 'value'), ...of('ShorthandFieldInitializer', 'name') }, text: 'nope' },
+			{ op: 'eq', slots: { ...of('FieldInitializer', 'value'), ...of('BaseFieldInitializer', 'value'), ...of('ShorthandFieldInitializer', 'name') }, text: 'z' }
+		],
+		sources: [
+			['const S: A = B { a: x, b: z };\n', ['m1']],
+			['const S: A = B { z: x, b: y };\n', []]
+		]
+	}
+];
+
+describe.skipIf(!isBootstrapped(bootstrapDir()))('a generated reader whose facts read lists of the same name', () => {
+	it.each(SHARING)('reads each fact its own list, as the classifier does: $name', async ({ name: shared, tests: testsOf, sources }) => {
+		const rows = await rowsOf('rust');
+		using engine = await createEngine(rust, { nodeStorage: 'object' });
+		const kinds = engine.kinds as unknown as Readonly<Record<string, number>>;
+		const subject = slotSubjects(rows.querySlots);
+		const container = kinds.FieldInitializerListElements!;
+		const tests = testsOf((kind, slot) => subject(kinds[kind]!, slot).slots);
+		const input = await inputFor('rust', unchanged);
+		const arm = input.arms.find((found) => found.arm.slots.length > 0)!;
+		const facts = tests.map((test, i) => ({ name: `f${i}`, modifier: `m${i}`, container, slot: 'held', items: subject(container, 'items'), test }));
+		const name = `placed${arm.kind}_${container}`;
+		const { text, diagnostics } = emitThroughPin('src/portable/project.ts', { ...input, arms: input.arms.map((found) => (found === arm ? { ...arm, facts, readable: ['m0', 'm1'] } : found)), retain: [name] });
+		expect(diagnostics).toEqual([]);
+		const file = join(dir, `lists-${SHARING.findIndex((held) => held.name === shared)}.ts`);
+		writeFileSync(file, `${text}\nexport { ${name} as placed };\n`);
+		const { placed } = (await import(file)) as { placed: (node: object, container: object) => { readonly modifiers: readonly string[] } | undefined };
+		for (const [source, expected] of sources) {
+			const [list] = engine.query(engine.parse(source)).$descendants.ofType(container as never) as Iterable<{ readonly $type: number; items(): readonly { readonly $type: number }[] }>;
+			const classified = tests.flatMap((plan, i) => (list!.items().some((item) => conditionReads(rows, item, { up: 0, via: [], plan })) ? [`m${i}`] : []));
+			expect({ source, classified, generated: placed(list!, list!)?.modifiers ?? [] }).toEqual({ source, classified: expected, generated: expected });
+		}
 	});
 });
 

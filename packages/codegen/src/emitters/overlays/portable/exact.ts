@@ -5,7 +5,7 @@ import type { PortableCarry } from '@sittir/types';
 import { type ModelNode, type SlotModel } from '../../../bindings/facts.ts';
 import { type ModelSlot } from '@sittir/model/node-model-portable';
 import { derive, levelSlots, type Derivation, type Scalar } from '../../../bindings/derive.ts';
-import { capturedKinds, concreteKinds, entryRoutes, exceptOf, guaranteedBy, modelNode, partsOf, readEntriesLookup, seatedKindsOf, valueTokensOf, type ReadEntry, type SeatedKinds } from '../../../bindings/routes.ts';
+import { capturedKinds, concreteKinds, entryRoutes, exceptOf, guaranteedBy, heldStepsDown, modelNode, partsOf, readEntriesLookup, seatedKindsOf, valueTokensOf, type ReadEntry, type SeatedKinds } from '../../../bindings/routes.ts';
 import { type SlotStep } from '@sittir/model/node-model-portable';
 import { stringLiteral as q } from '../../../util/string-literal.ts';
 import { fixedTextKinds } from '../../kind-discriminant.ts';
@@ -28,8 +28,17 @@ export function refinedBy(model: SlotModel, entries: readonly ReadEntry[], entry
 							other.present.length === 0 &&
 							other.claim.predicates.length === 0
 					)
-					.map((other) => guaranteedBy(model, other));
-	return (path) => [...new Set(refinements.flatMap((sure) => sure.present(path) ?? []))];
+					.map((other) => takenBy(model, other));
+	return (path) => [...new Set(refinements.flatMap((taken) => taken(path)))];
+}
+
+function takenBy(model: SlotModel, refinement: ReadEntry): (path: readonly SlotStep[]) => readonly string[] {
+	const [child] = refinement.children;
+	const down = child !== undefined && 'kinds' in child ? heldStepsDown(model, refinement.kind, child.subject.down) : undefined;
+	if (down === undefined || typeof down === 'string') return () => [];
+	const tested = down.held.flat().length;
+	const sure = guaranteedBy(model, refinement);
+	return (path) => (path.length === tested ? (sure.present(path) ?? []) : []);
 }
 
 export type RawReason = Exclude<PortableCarry['reason'], 'unclaimed' | 'error'>;

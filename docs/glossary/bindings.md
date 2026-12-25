@@ -1348,27 +1348,45 @@ The slot among these that holds a text: by its terminals, or by a fixed-text kin
 
 ### `packages/codegen/src/bindings/routes.ts::guarantees`
 
-Whether the model already makes a child condition true on a slot: the slot is required and either the condition is presence, or its one fixed value is the condition's text, or every concrete kind it holds is one the condition's kinds match (`matchedKinds`).
+Whether the model already makes a child condition true on a slot: the slot is required and either its one fixed value is the condition's text, or it can hold no anonymous token (`anonymousTokens`) and the condition is presence, or every concrete kind it holds is one the condition's kinds match (`matchedKinds`). A required slot that can hold a token may hold no node at all, which a query's child condition needs.
 
 ### `packages/codegen/src/bindings/routes.ts::slotAnchor`
 
 The narrowing a selector's step takes to its slot in a holder kind: to the slot's first value, a node or a unit, when the pattern pins the child to its parent's first named child, or an anchor joins it to a sibling in an earlier slot; to the last likewise at the other end; to the only one when both hold. A child named by its position alone, after the anchored first one of the same list slot, takes every value after the first (`rest`). Any other child joined to a sibling of its own slot narrows nothing: `siblingTestsAt` counts them.
 
-### `packages/codegen/src/bindings/routes.ts::refuseAnchoredTokens`
+### `packages/codegen/src/bindings/routes.ts::refuseAnchoredTests`
 
-Refuses a read entry with an anchored step whose slot holds many values and can also hold an anonymous token, naming the claim, the slot and the token. A query's anchor skips an anonymous token, while a read's step counts every value the slot holds, so the two would name different nodes: with an anchor on the first statement of java's `block`, `{ ; return; }` matches in the query and not in the read. It checks the steps a read evaluates (`anchoredSteps`: the claim's tests, the captures it compares and the paths of its routes). An anchor the grammar layer turned into a slot of its own leaves no step and is the parser's to decide, and a slot of one value reads the same with an anchor as without. The tokens of a slot (`anonymousTokens`) are its fixed texts, the kinds the parser issues as anonymous, and the members of an enum the parser hides, since the slot stores the member.
+Refuses a claim whose anchors or counts would read a slot that can hold an anonymous token, naming the claim, the slot and the token (`refuseToken`). A query's anchor skips an anonymous token, while a read counts every value the slot holds, so the two would name different nodes: with an anchor on the first statement of java's `block`, `{ ; return; }` matches in the query and not in the read. It checks the claim as the bindings write it, before `childTestsOf` drops what the model guarantees, once a form is chosen to hold the claim (`claimFormsOf`):
+
+- an anchored child in a slot of many (`anchoredSteps`): every child the pattern names, captures or drops, and every capture its predicates compare, on an enclosing kind too, followed through a wildcard or a supertype as `reachedAt` follows them;
+- an anchor past a slot that can hold a node or a token (`siblingPlaces`), whatever it holds at most: the query skips the token and stops at the node;
+- two children in one slot of many, which a read counts even where no anchor joins them.
+
+An anchor the grammar layer turned into a slot of its own leaves no step here and is the parser's to decide. In a slot of one value an anchor narrows nothing.
+
+### `packages/codegen/src/bindings/routes.ts::refuseAnchoredCaptures`
+
+The same refusal for the path of a capture a read entry routes, naming the capture. A capture's pattern need not be the claim's own, so the message names the capture and not the entry's path. A capture of a direct child has no path of steps: its route is the whole slot, so `resolveRoutes` checks its selector where it gives the slot its name.
+
+### `packages/codegen/src/bindings/routes.ts::anonymousTokens`
+
+The texts of the tokens a slot can hold that a query's anchor skips: its fixed texts, the kinds the parser issues as anonymous, and the anonymous members of an enum the parser hides, since the slot stores the member (`storedKinds`). An enum the parser shows is a node, whatever its members are. `namedKinds` is the slot's stored kinds without the anonymous ones.
+
+### `packages/codegen/src/bindings/routes.ts::siblingPlaces`
+
+The slot each of a holder's sibling selectors takes (`placed`), and the slots an anchor steps over that can hold a node (`skipped`): from the start of the node to a child anchored first, from a child anchored last to the end, and between two children an anchor joins. A slot that can hold only anonymous tokens is not among them, since the anchor skips whatever it holds. `undefined` when a sibling has no slot there.
 
 ### `packages/codegen/src/bindings/routes.ts::siblingTestsAt`
 
-The `ChildTest`s a holder kind's node children, in order, need beyond each child's own, as tree-sitter matches them: each child in a slot no earlier than the one before; an optional slot that an edge anchor, or an anchor between children of two slots, steps over holds no node (`excludes` every kind it holds); and two children in one slot need two nodes there, tested as the slot not holding exactly one (`excludes` over the slot's `only` node), which with the child's own condition leaves two or more. Codegen stops with a diagnostic for a claim that never matches (children out of slot order, a required slot stepped over, two children in a slot of one node) and for one no read test can count (two children of one slot that state their own tests or a kind narrower than the slot's, or three or more).
+The `ChildTest`s a holder kind's node children, in order, need beyond each child's own, as tree-sitter matches them: each child in a slot no earlier than the one before; an optional slot an anchor steps over (`siblingPlaces`) holds no node (`excludes` every kind it holds); and two children in one slot need two nodes there, tested as `exactly` two when an anchor joins them and anchors bound the pair at both ends (`slotEdges`), and otherwise as the slot not holding exactly one (`excludes` over the slot's `only` node), which with the child's own condition leaves two or more. A claim the kind can never match gives the reason as a string (children out of slot order, a required slot stepped over, two children in a slot of one node): another form of the claimed kind may match it (`holdsChildTests`), and codegen stops with the reason only where it builds an entry. It stops at once for a claim no read test can count (two children of one slot that state their own tests or a kind narrower than the slot's, or three or more).
 
 ### `packages/codegen/src/bindings/routes.ts::siblingTests`
 
-`siblingTestsAt` on every kind the site's node can be; codegen stops with a diagnostic when they differ.
+`siblingTestsAt` on every kind the site's node can be; codegen stops with a diagnostic when they differ, and a claim none of them can match keeps its reason.
 
 ### `packages/codegen/src/bindings/routes.ts::childTestsOf`
 
-A `ChildFact` narrowed to the `ChildTest`s a read entry runs, none when the model guarantees it on every slot it reaches. A step to a slot's only node (`countsOne`) is a count the model never guarantees, so its test stays unless another of the claim's conditions steps through that node (`reachesThrough`, or a token held there), which already needs the node to be the slot's only one. A siblings fact gives its `siblingTests`. A token fact first becomes a text condition at its `tokenSite`. A text condition tests the text, and a presence condition tests the slot's concrete kinds. A kinds condition tests the kinds, except on an optional slot whose node the pattern captures as a member: matching that pattern does not need the node, so the test only excludes the slot's kinds the condition's kinds do not match, and is dropped when there are none. A kinds test names the kinds as the pattern does.
+A `ChildFact` narrowed to the `ChildTest`s a read entry runs, none when the model guarantees it on every slot it reaches. A step to a slot's only node (`countsOne`) is a count the model never guarantees, so its test stays unless another of the claim's conditions steps through that node (`reachesThrough`, or a token held there), which already needs the node to be the slot's only one. A siblings fact gives its `siblingTests`. A token fact first becomes a text condition at its `tokenSite`. A text condition tests the text, and a presence condition tests the slot's named kinds (`namedKinds`). A presence condition no slot can meet, such as a second `(_)` after the last slot's first, gives a reason as a string, as `siblingTestsAt` does. A kinds condition tests the kinds, except on an optional slot whose node the pattern captures as a member: matching that pattern does not need the node, so the test only excludes the slot's kinds the condition's kinds do not match, and is dropped when there are none. A kinds test names the kinds as the pattern does.
 
 ### `packages/codegen/src/bindings/routes.ts::LayoutSlot`
 
@@ -2246,7 +2264,7 @@ The kinds a `nested` route takes from inside its slot's items, given the kinds t
 
 ### `packages/codegen/src/bindings/routes.ts::holdsChildTests`
 
-Whether a kind can pass every child test of a claim: each tested slot exists on the kind, and where the test names kinds, the slot admits one of them. A test above the kind passes, since the kind doesn't decide it, and so does one on a slot that holds tokens. A read entry whose kind fails it is one no node reaches: typescript's `(required_parameter pattern: (this))` holds only on the receiver's own kind, so an ordinary parameter never reads as a receiver.
+Whether a kind can pass every child test of a claim: no child of the claim is one the kind can never hold (`childTestsOf` gives a reason), each tested slot exists on the kind, and where the test names kinds, the slot admits one of them. A test above the kind passes, since the kind doesn't decide it, and so does one on a slot that holds tokens. A read entry whose kind fails it is one no node reaches: typescript's `(required_parameter pattern: (this))` holds only on the receiver's own kind, so an ordinary parameter never reads as a receiver.
 
 ### `packages/codegen/src/bindings/routes.ts::capturesAny`
 

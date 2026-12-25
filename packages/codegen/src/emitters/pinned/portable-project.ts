@@ -246,12 +246,13 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		readonly body: Statement[];
 		readonly bound: Map<string, number>;
 		readonly standsFor: Map<string, string>;
+		readonly lists: Map<string, string>;
 		list?: string;
 	}
 	let scope: Scope | undefined;
 	const scoped = <T>(body: Statement[], compile: () => T): T => {
 		const outer = scope;
-		scope = { body, bound: new Map(), standsFor: new Map() };
+		scope = { body, bound: new Map(), standsFor: new Map(), lists: new Map() };
 		try {
 			return compile();
 		} finally {
@@ -313,7 +314,10 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		const list = scope?.list;
 		if (at !== 'decoration' || list === undefined) return itemsByKind(at, subject, known);
 		const accessors = Object.entries(subject.slots).flatMap(([kind, slot]) => input.querySlots[Number(kind)]?.find(([, n]) => n === slot)?.[0] ?? []);
-		const name = `${list}_${[...new Set(accessors)].join('_')}`;
+		const plain = `${list}_${[...new Set(accessors)].join('_')}`;
+		const slots = Object.entries(subject.slots).flat().join('_');
+		const name = (scope!.lists.get(plain) ?? slots) === slots ? plain : `${plain}_${slots}`;
+		scope!.lists.set(name, slots);
 		bind(name, () => call(dot(id(list), 'map'), lambda(itemsByKind('decoration', subject, known), 'decoration')));
 		return t.nonNullExpression(t.subscriptExpression({ object: id(name), index: id('position') }));
 	};
@@ -335,12 +339,12 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 	const anchored = <L extends Expression>(list: L, anchor: StepAnchor | undefined): L | ReturnType<typeof call> => (anchor === undefined ? list : call(value('anchoredValues'), list, str(anchor)));
 
 	type Plan = QueryPlan<QuerySubject>;
-	const merged = (parts: readonly Plan[]): readonly Plan[] => {
+	const merged = (parts: readonly Plan[], reached: Reached): readonly Plan[] => {
 		const out: Plan[] = [];
 		const groups = new Map<string, number>();
 		for (const part of parts.flatMap((held) => (held.op === 'and' ? held.of : [held]))) {
 			const one =
-				part.op === 'child' && ((part.anchor !== undefined && part.anchor !== 'rest') || Object.entries(part.slots).every(([kind, slot]) => single(Number(kind), input.querySlots[Number(kind)]?.find(([, n]) => n === slot)?.[0] ?? '')));
+				part.op === 'child' && ((part.anchor !== undefined && part.anchor !== 'rest') || (reached.node !== undefined && Object.entries(part.slots).every(([kind, slot]) => single(Number(kind), input.querySlots[Number(kind)]?.find(([, n]) => n === slot)?.[0] ?? ''))));
 			if (part.op !== 'child' || !one) {
 				out.push(part);
 				continue;
@@ -434,7 +438,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 				const child = fresh('child');
 				const nodes = holdsOnNodesAlone(plan.of);
 				const held = subjectsOf(reached, plan);
-				const items = anchored(nodes ? held : call(dot(held, 'filter'), lambda(binary(dot(call(value('valueKinds'), id('item')), 'length'), '>', num(0)), 'item')), plan.anchor);
+				const items = anchored(nodes && (reached.node !== undefined || plan.anchor === undefined) ? held : call(dot(held, 'filter'), lambda(binary(dot(call(value('valueKinds'), id('item')), 'length'), '>', num(0)), 'item')), plan.anchor);
 				const only = reached.node === undefined || !nodes ? undefined : onlyValue(reached.node, reached.kind, plan);
 				if (only !== undefined) scope!.standsFor.set(child, only);
 				depth++;
@@ -448,7 +452,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 			case 'not':
 				return not(paren(planOf(plan.of, reached)));
 			case 'and':
-				return and(merged(plan.of).map((part) => paren(planOf(part, reached))));
+				return and(merged(plan.of, reached).map((part) => paren(planOf(part, reached))));
 			case 'or':
 				return or(plan.of.map((part) => paren(planOf(part, reached))));
 		}

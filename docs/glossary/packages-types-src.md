@@ -536,7 +536,7 @@ Each kind's slot flags by stamped kind id and slot accessor (`slotFlagsOf`): for
 
 ### `packages/types/src/query-plan.ts::StepAnchor`
 
-The one anchor vocabulary shared by a portable read test's `via` step, a plan's `child` step and a build table's step (`PortableSlotStep::anchor`), declared beside the table so the pinned emitter's input imports nothing: `first`, `last`, `rest`, which reaches every value after the first, or `only`, which reaches the value only when the slot holds exactly one.
+The one anchor vocabulary shared by a portable read test's `via` step, a plan's `child` step and a build table's step (`PortableSlotStep::anchor`), declared with the query plan, which the build table's module in `@sittir/model` imports it from: `first`, `last`, `rest`, which reaches every value after the first, or `only`, which reaches the value only when the slot holds exactly one.
 
 ### `packages/types/src/query-plan.ts::SlotSubject`
 
