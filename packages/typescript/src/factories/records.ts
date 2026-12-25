@@ -2062,7 +2062,6 @@ function leafUnescapedDoubleStringFragment(
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	(node as { [SELF]?: object })[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
@@ -2102,7 +2101,6 @@ function leafUnescapedSingleStringFragment(
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	(node as { [SELF]?: object })[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
@@ -2218,7 +2216,6 @@ function leafRegexPattern(
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	(node as { [SELF]?: object })[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
@@ -2255,7 +2252,6 @@ function leafRegexFlags(
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	(node as { [SELF]?: object })[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
@@ -2293,7 +2289,6 @@ function leafIdentifier(
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	(node as { [SELF]?: object })[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
@@ -5544,7 +5539,6 @@ function leafNumberDecimal(
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	(node as { [SELF]?: object })[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
@@ -7771,7 +7765,6 @@ function leafJsxText(
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	(node as { [SELF]?: object })[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
@@ -7808,7 +7801,6 @@ function leafTemplateChars(
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	(node as { [SELF]?: object })[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
@@ -8058,7 +8050,6 @@ function leafTernaryQmark(
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	(node as { [SELF]?: object })[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
@@ -8095,7 +8086,6 @@ function leafErrorRecovery(
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	(node as { [SELF]?: object })[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }

@@ -14418,6 +14418,10 @@ A kind's accessor functions, written once in the objects module beside the kind'
 
 The name of the function every `$with.<name>` of a grammar is. All kinds with a setter of that name share it, because it only hands its node, the name and the arguments on (`callSetter`).
 
+### `packages/codegen/src/emitters/node-members.ts::triviaMembers`
+
+The line of a view's maker that gives the view its `$trivia`: one member per side the kind takes, named by `member`, and the view itself as their receiver. A kind that takes no trivia gets the line that stores the view under `SELF` instead, since `nodeEquals` needs one of the two. The arena's, the built leaves' and the object views are all written with it.
+
 ### `packages/codegen/src/emitters/node-members.ts::ObjectView`
 
 What a kind's object view is written from: the name its functions start with (`objectMembersOf`), its `$type`, its accessors, its setters' names, its group seats, the parts that make it a list (`ListViewParts`), its trivia positions, whether it has arms to ask for (`$has`), whether it is the grammar's root, and whether it is a token that can read verbatim (`recordVerbatimPlaceOf`), whose view shows that text (`$verbatim`).

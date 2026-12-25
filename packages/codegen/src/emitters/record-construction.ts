@@ -2,7 +2,7 @@ import { asciiJson } from '../util/generated-source.ts';
 import { storageNodeOf } from '../compiler/model/node-map.ts';
 import type { AssembledAlias, AssembledList, AssembledNonterminal, AuthoredCompound } from '../compiler/model/node-map.ts';
 import type { NodeMap } from '../compiler/types.ts';
-import { receivedMembers, triviaSides, withLines, type HeldRead, type SetterEntry, type TriviaPositions, type TriviaSide } from './node-members.ts';
+import { triviaMembers, withLines, type HeldRead, type SetterEntry, type TriviaPositions, type TriviaSide } from './node-members.ts';
 
 import type { RecordLayout, RecordPlace } from './record-layout.ts';
 import { VERBATIM_FIELD, nodeRecordLayout } from './render-module.ts';
@@ -187,8 +187,7 @@ function leafMakerLines(name: string, typeExpr: string, trivia: TriviaPositions 
 		'    $engine: handleEngine,',
 		'    [Symbol.dispose]: handleDispose',
 		'  };',
-		'  (node as { [SELF]?: object })[SELF] = node;',
-		...(trivia === undefined ? [] : [receivedMembers('$trivia', triviaSides(trivia).map((side) => `${side}: ${LEAF_TRIVIA[side]}`))]),
+		triviaMembers(trivia, (side) => LEAF_TRIVIA[side]),
 		'  return node;',
 		'}'
 	];

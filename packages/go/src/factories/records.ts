@@ -25,7 +25,6 @@ import {
 	refuseJSON,
 	nodeEquals,
 	RECEIVER,
-	SELF,
 	handleToString,
 	leafLiteral,
 	restItems,
@@ -105,7 +104,6 @@ function leafSourceFileText(
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	(node as { [SELF]?: object })[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
@@ -2406,7 +2404,6 @@ function leafIdentifier(
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	(node as { [SELF]?: object })[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
@@ -2498,7 +2495,6 @@ function leafRawStringLiteralContent(
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	(node as { [SELF]?: object })[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
@@ -2538,7 +2534,6 @@ function leafInterpretedStringLiteralContent(
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	(node as { [SELF]?: object })[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
@@ -2664,7 +2659,6 @@ function leafIntLiteralArm1(
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	(node as { [SELF]?: object })[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
@@ -2706,7 +2700,6 @@ function leafIntLiteralArm3(
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	(node as { [SELF]?: object })[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
@@ -2746,7 +2739,6 @@ function leafIntLiteralArm4(
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	(node as { [SELF]?: object })[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
@@ -2786,7 +2778,6 @@ function leafIntLiteralArm5(
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	(node as { [SELF]?: object })[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
@@ -2857,7 +2848,6 @@ function leafFloatLiteralArm2(
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	(node as { [SELF]?: object })[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
@@ -3875,7 +3865,6 @@ function leafImportSpecListArm(
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	(node as { [SELF]?: object })[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }

@@ -25,7 +25,6 @@ import {
 	refuseJSON,
 	nodeEquals,
 	RECEIVER,
-	SELF,
 	handleToString,
 	leafLiteral,
 	restItems,
@@ -112,7 +111,6 @@ function leafHexIntegerLiteral(
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	(node as { [SELF]?: object })[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
@@ -237,7 +235,6 @@ function leafStringFragment(
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	(node as { [SELF]?: object })[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
@@ -275,7 +272,6 @@ function leafMultilineStringFragment(
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	(node as { [SELF]?: object })[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
@@ -3922,7 +3918,6 @@ function leafIdentifier(
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	(node as { [SELF]?: object })[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
@@ -3999,7 +3994,6 @@ function leafDecimalIntegerLiteralArm1(
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	(node as { [SELF]?: object })[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
@@ -4042,7 +4036,6 @@ function leafDecimalIntegerLiteralArm2(
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	(node as { [SELF]?: object })[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
@@ -4215,7 +4208,6 @@ function leafDecimalFloatingPointLiteralArm4Arm1(
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	(node as { [SELF]?: object })[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
@@ -4255,7 +4247,6 @@ function leafDecimalFloatingPointLiteralArm4Arm2(
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	(node as { [SELF]?: object })[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
@@ -4295,7 +4286,6 @@ function leafHexFloatingPointLiteralArm1(
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	(node as { [SELF]?: object })[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
@@ -5048,7 +5038,6 @@ function leafTextBlockWhiteSpace(
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	(node as { [SELF]?: object })[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }

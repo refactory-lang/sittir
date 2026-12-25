@@ -7,7 +7,7 @@ import { AbstractAssembledCompound, AssembledList, AssembledNonterminal, isNodeR
 import { envelopeListOf, envelopesOverList } from './node-projection.ts';
 import type { AssembledNode } from '../compiler/model/node-map.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
-import { LIST_SURFACE_LINES, LIST_SYMBOL_LINES, ROOT_ERRORS_LINE, ROOT_SAVE_LINE, triviaPositionsOf, listReadLines, listReadPostlude, receivedMembers, setterMember, triviaSides } from './node-members.ts';
+import { LIST_SURFACE_LINES, LIST_SYMBOL_LINES, ROOT_ERRORS_LINE, ROOT_SAVE_LINE, triviaPositionsOf, listReadLines, listReadPostlude, receivedMembers, setterMember, triviaMembers } from './node-members.ts';
 import { viewedKinds, type ViewedNode } from './viewed-kinds.ts';
 import { DELIMITER_IMPORT, isMultiple, isRequired, classifyWrapEmission, canonicalSeparatedListField, reportSkippedParserSymbol, aliasEnvelopesOf, aliasEnvelopeIds, pruneUnusedImports, blankArmImports, blankForRead, spelledReadImports } from './shared.ts';
 import { chainReadsAsList, wrapperChainFor } from '../compiler/model/wrapper-chain.ts';
@@ -422,9 +422,8 @@ function emitRecordHandle(node: AuthoredCompound | AssembledList | AssembledAlia
 		...list.tail,
 		'    [Symbol.dispose]: handleDispose',
 		'  };',
-		'  (node as { [SELF]?: object })[SELF] = node;',
 		receivedMembers('$with', ctx.settersOf(node.kind).map((name) => `${name}: O.${setterMember(name)}`)),
-		...(trivia === undefined ? [] : [receivedMembers('$trivia', triviaSides(trivia).map((side) => `${side}: $trivia$${side}`))]),
+		triviaMembers(trivia, (side) => `$trivia$${side}`),
 		...(verbatim === undefined ? [] : [`  node.$verbatim = viewSlot<string | undefined>(node, ${cellArgs(verbatim)});`]),
 		...presence,
 		...list.after,

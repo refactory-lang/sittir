@@ -173,7 +173,6 @@ export function leafView(data: NodeData, handle: EngineHandle | undefined, route
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
 	};
-	(node as { [SELF]?: object })[SELF] = node;
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node;
 }

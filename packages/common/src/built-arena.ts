@@ -743,7 +743,7 @@ export class Arena {
 		try {
 			const built = build();
 			if (publishes) {
-				this.#settlePlaces(built, claims, shared, moved);
+				if (this.#claims.length !== claims || this.#sharedAt.length !== shared || this.#movedCount !== moved) this.#settlePlaces(built, claims, shared, moved);
 				if (this.#scopes > 1) this.#keepPublished(minted);
 			}
 			return built;
@@ -755,7 +755,7 @@ export class Arena {
 		} finally {
 			if (--this.#scopes === 0) {
 				if (this.#commits.length === 0) this.#forgetMinted(0);
-				this.#published.length = 0;
+				if (this.#published.length > 0) this.#published.length = 0;
 			}
 		}
 	}

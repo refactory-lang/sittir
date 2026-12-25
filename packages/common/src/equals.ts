@@ -1,6 +1,6 @@
 import type { NodeCoordinate, NodeLayout } from '@sittir/types';
 import { leafIsLive, sameLeafSite } from './built-ref.ts';
-import { dataOf, isExpired, isObjectNode, LINK, resolveRoot, SELF, type LeafSite, type Link } from './handle.ts';
+import { dataOf, isExpired, isObjectNode, LINK, RECEIVER, resolveRoot, SELF, type LeafSite, type Link, type Received } from './handle.ts';
 import type { ChunkWords, TreeHandle } from './read.ts';
 import type { CellSite } from './record-cell.ts';
 import { treeOf, treeTokenOf } from './tree-token.ts';
@@ -11,6 +11,7 @@ interface Addressed {
 	readonly $at?: number;
 	readonly $site?: LeafSite;
 	readonly $link?: Link | null;
+	readonly $trivia?: Received<object>;
 	readonly [SELF]?: object;
 }
 
@@ -30,6 +31,8 @@ function sameCoordinate(at: Named, other: Named): boolean {
 	return site[0] === otherSite[0] && site[1] === otherSite[1];
 }
 
+const originalOf = (node: Addressed): object | undefined => node[SELF] ?? node.$trivia?.[RECEIVER];
+
 const coordinateIn = (node: Addressed): Named | undefined => (dataOf(node) as Placed).$_layout?.at as Named | undefined;
 
 function hasExpired(node: Addressed): boolean {
@@ -45,7 +48,7 @@ function liveView(node: Addressed, at: number | undefined, words: ChunkWords | u
 /**
  * Whether `other` is the node `this` is, by address: the same engine's node at the same record, leaf site or
  * tree row, of the same kind, or in object storage a view of the same data. Allocates nothing and never throws. A
- * copy of a node carries the original's self-pointer (`SELF`), so it equals nothing but itself. In arena storage a
+ * copy of a node still names the original (`originalOf`), so it equals nothing but itself. In arena storage a
  * view of a released record, of a freed chunk or of a disposed engine equals only itself (`Arena.holdsView`), and a
  * view kept past the free of the chunk its record was in never equals the node a later chunk holds at its address;
  * object storage ignores expiry.
@@ -58,7 +61,7 @@ export function nodeEquals(this: object, other: unknown): boolean {
 	if (other === null || typeof other !== 'object' || (other as { readonly $equals?: unknown }).$equals !== nodeEquals) return false;
 	const self = this as Addressed;
 	const node = other as Addressed;
-	if (self[SELF] !== self || node[SELF] !== node) return false;
+	if (originalOf(self) !== self || originalOf(node) !== node) return false;
 	if (dataOf(self) === dataOf(node)) return true;
 	if (!isObjectNode(self)) resolveRoot(self);
 	if (!isObjectNode(node)) resolveRoot(node);

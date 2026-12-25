@@ -115,6 +115,11 @@ export function receivedMembers(member: '$with' | '$trivia', entries: readonly s
 	return `  node.${member} = { ${[...entries, '[RECEIVER]: node'].join(', ')} };`;
 }
 
+export function triviaMembers(trivia: TriviaPositions | undefined, member: (side: TriviaSide) => string): string {
+	if (trivia === undefined) return '  (node as { [SELF]?: object })[SELF] = node;';
+	return receivedMembers('$trivia', triviaSides(trivia).map((side) => `${side}: ${member(side)}`));
+}
+
 export function setterMember(name: string): string {
 	return `$with$${name}`;
 }
@@ -195,9 +200,8 @@ export function objectViewLines({ members, type, accessors, setters, plan, list,
 		'    [INPUT]: data,',
 		'    [Symbol.dispose]: objectDispose',
 		'  };',
-		'  (node as { [SELF]?: object })[SELF] = node;',
 		receivedMembers('$with', setters.map((name) => `${name}: ${setterMember(name)}`)),
-		...(trivia === undefined ? [] : [receivedMembers('$trivia', triviaSides(trivia).map((side) => `${side}: ${OBJECT_TRIVIA[side]}`))]),
+		triviaMembers(trivia, (side) => OBJECT_TRIVIA[side]),
 		'  if (data.$_layout?.at !== undefined) showPosition(node);',
 		...(list?.postlude ?? []),
 		'  return node;',
