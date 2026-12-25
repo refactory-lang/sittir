@@ -6338,6 +6338,14 @@ Records `owner` as a rule `name` was minted from, under `kind`. A name minted ag
 
 The rules a mint was minted from: the `owners` of an `OwnedMintKind` origin, and none for any other origin.
 
+### `packages/codegen/src/dsl/enrich-ctx.ts::LiftCopy`
+
+A copy of a lift: the lift it is of, and the rule that keeps it.
+
+### `packages/codegen/src/dsl/enrich-ctx.ts::withLiftCopies`
+
+The origins with one added for each lift copy: the origin of the lift it is of, owned by the rule that keeps it. A copy of a lift enrich did not mint gets none.
+
 ### `packages/codegen/src/dsl/enrich-ctx.ts::isMintOrigin`
 
 Whether an origin records a rule enrich minted, as opposed to an authored hidden rule it promoted to a visible group. `getEnrichMints` and `EnrichCtx.isPriorMint` share it.
@@ -7600,7 +7608,7 @@ The keys of enrich's three sidecars: whitespace, rule origins and automatic vari
 
 ### `packages/codegen/src/dsl/enrich.ts::withEnrichSidecarsOf`
 
-A shallow copy of a grammar carrying the three sidecars an enrich result holds (whitespace, rule origins, automatic variants), read from `enriched`. `grammar()` does not carry them, so a later enrich over a wired grammar needs them to recognise its own earlier work: without them it re-mints the layout supertype over the body wire decorated and re-aliases visible groups.
+A shallow copy of a grammar carrying the three sidecars an enrich result holds (whitespace, rule origins, automatic variants), read from `enriched`. `grammar()` does not carry them, so a later enrich over a wired grammar needs them to recognise its own earlier work: without them it re-mints the layout supertype over the body wire decorated and re-aliases visible groups. `copies` names the lift copies the wire pass made, which get the origin of the lift they are of (`withLiftCopies`).
 
 ### `packages/codegen/src/dsl/automatic-groups.ts::AutomaticGroupContext`
 
