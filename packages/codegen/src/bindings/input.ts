@@ -160,7 +160,7 @@ export function slotModelOf(record: NodeModelRecord, grammar: Pick<EvaluatedGram
 				...seatShapesOf(s),
 				...(s.chain === undefined ? {} : { chain: s.chain })
 			})),
-			subtypes: 'subtypes' in n ? n.subtypes : (n.foldedKinds?.filter((kind) => kind !== n.kind && !copiesIn(n).includes(kind)) ?? []),
+			subtypes: 'subtypes' in n ? n.subtypes : n.foldedKinds === undefined || n.foldedKinds.includes(n.kind) ? [] : n.foldedKinds.filter((kind) => !copiesIn(n).includes(kind)),
 			elementKinds: n.modelType === 'list' ? slotsOf(n).filter((s) => s.multiple).flatMap(slotKindsOf) : [],
 			enumMembers: 'members' in n ? n.members : [],
 			text: textOf(n),

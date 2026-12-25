@@ -3,7 +3,7 @@ import type { SlotBearingCompound } from '../compiler/model/node-map.ts';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import { CHOICE, DEDENT, EOF, INDENT, NEWLINE, PATTERN, SEQ, STRING, SUPERTYPE, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { isBuilderTextLeaf, layoutNodeOf, ownedSlotsOf, seamNeedsSpace, slotWrittenAt, wordCharPredicate } from '../compiler/model/node-map.ts';
-import { isNonterminalRuleType, collectFixedLiteral, ruleListParts } from '../dsl/rule-patterns.ts';
+import { isNonterminalRuleType, collectFixedLiteral, isFixedToken, ruleListParts } from '../dsl/rule-patterns.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import {
 	AbstractAssembledCompound, AssembledLexedPattern, storageNodeOf,
@@ -1286,9 +1286,11 @@ function armSlotKinds(arm: RenderRule): readonly string[] | undefined {
 				carriers = before + most;
 				return;
 			}
-			case SEQ:
-				for (const member of rule.members) walk(member);
+			case SEQ: {
+				const written = rule.members.filter((member) => !isSeamChoice(member));
+				for (const member of written) if (written.length === 1 || !isFixedToken(member)) walk(member);
 				return;
+			}
 			default:
 				return;
 		}
@@ -1323,7 +1325,7 @@ export function emitKindGatedLiterals(
 	ctx: EmitCtx
 ): Body | undefined {
 	if (rule.members.length < 2) return undefined;
-	if (!rule.members.some((m) => m.type === SEQ && m.members.some((x) => x.type === STRING))) return undefined;
+	if (!rule.members.some((m) => m.type === SEQ && m.members.some(isFixedToken))) return undefined;
 	const trace = process.env.SITTIR_TRACE_GATED !== undefined && ctx.currentKind === process.env.SITTIR_TRACE_GATED;
 	const bail = (why: string): undefined => {
 		if (trace) process.stderr.write(`[gated] ${ctx.currentKind} field=${fieldName}: ${why}\n`);
