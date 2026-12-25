@@ -194,7 +194,6 @@ const IMPORT_CANDIDATES: readonly ModuleImport[] = [
 		'listStorage',
 		'memberStorage',
 		'numberRefusal',
-		'ownNode',
 		'restItems',
 		'withOptions'
 	])
@@ -439,20 +438,20 @@ function factoryReturnTypeExpr(factory: string): string {
 	return printTypeExpression(factoryReturnType(factory));
 }
 
-function ownNodeExpr(node: { readonly kind: string; readonly typeName: string }, kindEntries: readonly KindEnumEntry[], nodeMap: NodeMap): string {
-	return hasCatalogEntry(kindEntries, node.kind) ? `ownNode(input, ${kindDiscriminantCheck(node.kind, kindEntries, nodeMap)}, ${asciiJson(node.typeName)})` : 'input';
+function returnOwnNode(node: { readonly kind: string }, returnType: string, kindEntries: readonly KindEnumEntry[], nodeMap: NodeMap): string {
+	const given = `return input as unknown as ${returnType};`;
+	return hasCatalogEntry(kindEntries, node.kind) ? `{ currentHandle()?.admitOwn?.(${kindDiscriminantCheck(node.kind, kindEntries, nodeMap)}, input); ${given} }` : given;
 }
 
 function emitBranchUntypedNodePassthrough(
 	lines: string[],
 	inputOptional: boolean,
-	returnType: string,
 	typeName: string,
 	own: string,
 	bare: false | 'text' | NumberShape = false
 ): void {
 	const configType = `T.${typeName}.LooseConfig${bare ? ' | string' : ''}${typeof bare === 'object' ? ` | ${numberInputType(bare)}` : ''}${inputOptional ? ' | undefined' : ''}`;
-	lines.push(`  if (!_isLooseConfig<${configType}>(input)) return ${own} as unknown as ${returnType};`);
+	lines.push(`  if (!_isLooseConfig<${configType}>(input)) ${own}`);
 }
 
 function refuseSiblingLeadExpr(interior: string, siblings: readonly TriviaSibling[]): string {
@@ -740,7 +739,8 @@ function emitBranchFrom(
 						`  if (${builtTest} && ${givenOptions}) throw new TypeError('${typeName}: a built node carries its own options; pass them when the node is built');`
 					);
 				}
-				body.push(`  if (${builtTest}) return ${holdsNoNode ? ownNodeExpr(node, kindEntries, nodeMap) : 'input'} as unknown as ${typeText(spelledType ?? widest)};`);
+				const given = typeText(spelledType ?? widest);
+				body.push(`  if (${builtTest}) ${holdsNoNode ? returnOwnNode(node, given, kindEntries, nodeMap) : `return input as unknown as ${given};`}`);
 			}
 		} else {
 			const bareKind =
@@ -749,7 +749,7 @@ function emitBranchFrom(
 					: bareContent === undefined
 						? false
 						: (numericSlotShape(bareContent) ?? 'text');
-			emitBranchUntypedNodePassthrough(body, inputOptional, returnType, typeName, ownNodeExpr(node, kindEntries, nodeMap), bareKind);
+			emitBranchUntypedNodePassthrough(body, inputOptional, typeName, returnOwnNode(node, returnType, kindEntries, nodeMap), bareKind);
 			body.push(...admitStatement(node.kind, nodeMap, kindEntries, '[input]', 'config'));
 		}
 		if (bareInterior !== undefined) {
@@ -842,7 +842,7 @@ function emitBranchFrom(
 			}
 		}
 	} else {
-		emitBranchUntypedNodePassthrough(body, inputOptional, returnType, typeName, ownNodeExpr(node, kindEntries, nodeMap));
+		emitBranchUntypedNodePassthrough(body, inputOptional, typeName, returnOwnNode(node, returnType, kindEntries, nodeMap));
 		body.push(
 			classifyFactoryShape(node, nodeMap) === 'nullary'
 				? `  return ${factory}();`
@@ -1164,7 +1164,7 @@ function emitStringLikeFrom(node: LeafFromNode, shape: NumberShape | undefined, 
 		params: [{ label: 'input', type: input }],
 		returnType: factoryReturnType(factory),
 		body: [
-			`  if (typeof input !== 'string'${shape === undefined ? '' : ` && !${numberInputTest(shape, 'input')}`}) return ${ownNodeExpr(node, kindEntries, nodeMap)} as unknown as ${returnType};`,
+			`  if (typeof input !== 'string'${shape === undefined ? '' : ` && !${numberInputTest(shape, 'input')}`}) ${returnOwnNode(node, returnType, kindEntries, nodeMap)}`,
 			`  return ${factory}(input as Parameters<typeof ${factory}>[0]);`
 		]
 	}));

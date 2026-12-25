@@ -12,6 +12,8 @@ export function each<A extends readonly unknown[]>(items: A, place: (item: unkno
 
 export function place0<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Term:
+			return value;
 		case TSKindId.AnyCharacter:
 		case TSKindId.EndAssertion:
 		case TSKindId.BoundaryAssertion:
@@ -49,6 +51,8 @@ export function place0<T>(value: T): T {
 
 export function place1<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.TermGroup:
+			return value;
 		case TSKindId.AnyCharacter:
 		case TSKindId.EndAssertion:
 		case TSKindId.BoundaryAssertion:
@@ -85,6 +89,8 @@ export function place1<T>(value: T): T {
 
 export function place2<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Pattern:
+			return value;
 		case TSKindId.Alternation:
 		case TSKindId.Term:
 			return F.buildPattern(value as never) as T;

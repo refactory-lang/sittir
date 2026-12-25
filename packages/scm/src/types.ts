@@ -535,7 +535,7 @@ export interface String {
 		readonly string_content?: NonEmptyArray<StringContentText | EscapeSequence>;
 	};
 	readonly __bareNodes__?: {
-		readonly string_content: never;
+		readonly string_content: _N1;
 	};
 	readonly __slotHints__?: {
 		readonly stringContent: SlotHint<
@@ -568,7 +568,7 @@ export interface ImmediateString {
 		readonly string_content?: NonEmptyArray<StringContentText | EscapeSequence>;
 	};
 	readonly __bareNodes__?: {
-		readonly string_content: never;
+		readonly string_content: _N1;
 	};
 	readonly __slotHints__?: {
 		readonly stringContent: SlotHint<
@@ -607,7 +607,7 @@ export interface Parameters {
 		readonly _elements: 'elements';
 	};
 	readonly __bareNodes__?: {
-		readonly elements: _N1;
+		readonly elements: _N2;
 	};
 	readonly __slotHints__?: {
 		readonly elements: SlotHint<NonEmptyArray<T.Capture | T.String | T.Identifier>, false, true>;
@@ -640,14 +640,14 @@ export interface List {
 	};
 	readonly __bareNodes__?: {
 		readonly definitions: _N0;
-		readonly elements: _N2;
+		readonly elements: _N3;
 	};
 	readonly __slotHints__?: {
 		readonly definitions: SlotHint<NonEmptyArray<T.Definition>, false, true>;
 		readonly elements: SlotHint<T.ListElement[], true, true>;
 		readonly $placed: {
 			readonly definitions: PlacedHint<T.List.LooseConfig['definitions'], never, never>;
-			readonly elements: PlacedHint<T.List.LooseConfig['elements'], _N3, _N3>;
+			readonly elements: PlacedHint<T.List.LooseConfig['elements'], _N4, _N4>;
 		};
 	};
 	readonly definitions: () => NonEmptyArray<Definition>;
@@ -663,15 +663,15 @@ export interface Grouping {
 		readonly _elements: 'elements';
 	};
 	readonly __bareNodes__?: {
-		readonly grouping_group: _N4;
-		readonly elements: _N2;
+		readonly grouping_group: _N5;
+		readonly elements: _N3;
 	};
 	readonly __slotHints__?: {
 		readonly groupingGroups: SlotHint<NonEmptyArray<T.GroupingGroup>, false, true, T.GroupingGroup.Config>;
 		readonly elements: SlotHint<T.ListElement[], true, true>;
 		readonly $placed: {
 			readonly groupingGroups: PlacedHint<T.Grouping.LooseConfig['groupingGroups'], never, never>;
-			readonly elements: PlacedHint<T.Grouping.LooseConfig['elements'], _N3, _N3>;
+			readonly elements: PlacedHint<T.Grouping.LooseConfig['elements'], _N4, _N4>;
 		};
 	};
 	readonly groupingGroups: () => NonEmptyArray<GroupingGroup>;
@@ -687,15 +687,15 @@ export interface MissingNode {
 		readonly _elements: 'elements';
 	};
 	readonly __bareNodes__?: {
-		readonly name: _N5;
-		readonly elements: _N2;
+		readonly name: _N6;
+		readonly elements: _N3;
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Identifier | T.String, true>;
 		readonly elements: SlotHint<T.ListElement[], true, true>;
 		readonly $placed: {
 			readonly name: PlacedHint<T.MissingNode.LooseConfig['name'], never, never>;
-			readonly elements: PlacedHint<T.MissingNode.LooseConfig['elements'], _N3, _N3>;
+			readonly elements: PlacedHint<T.MissingNode.LooseConfig['elements'], _N4, _N4>;
 		};
 		readonly $listSlots: {
 			readonly name: ListSlotHint<ArrayArgs<T.String.BuildArgs>, true>;
@@ -720,15 +720,15 @@ export interface AnonymousNode {
 		readonly name: NonEmptyArray<StringContentText | EscapeSequence>;
 	};
 	readonly __bareNodes__?: {
-		readonly name: _N6;
-		readonly elements: _N2;
+		readonly name: _N7;
+		readonly elements: _N3;
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<NonNullable<T.AnonymousNode.Config>['name']>;
 		readonly elements: SlotHint<T.ListElement[], true, true>;
 		readonly $placed: {
 			readonly name: PlacedHint<T.AnonymousNode.LooseConfig['name'], never, never>;
-			readonly elements: PlacedHint<T.AnonymousNode.LooseConfig['elements'], _N3, _N3>;
+			readonly elements: PlacedHint<T.AnonymousNode.LooseConfig['elements'], _N4, _N4>;
 		};
 		readonly $listSlots: {
 			readonly name: ListSlotHint<ArrayArgs<T.String.BuildArgs> | [readonly []]>;
@@ -796,7 +796,7 @@ export interface Predicate {
 		readonly parameters?: NonEmptyArray<Capture | String | Identifier>;
 	};
 	readonly __bareNodes__?: {
-		readonly parameters: _N1;
+		readonly parameters: _N8;
 	};
 	readonly __slotHints__?: {
 		readonly prefix: SlotHint<NonNullable<T.Predicate.Config>['prefix']>;
@@ -868,8 +868,8 @@ export interface NamedNodeExpressionArm {
 		readonly _right: 'right';
 	};
 	readonly __bareNodes__?: {
-		readonly left: _N7;
-		readonly right: _N7;
+		readonly left: _N9;
+		readonly right: _N9;
 	};
 	readonly __slotHints__?: {
 		readonly left: SlotHint<T.Definition | T.NegatedField | T.NamedNodeExpressionArm>;
@@ -923,14 +923,14 @@ export interface NamedNodePlain {
 	};
 	readonly __bareNodes__?: {
 		readonly named_node_group: never;
-		readonly elements: _N2;
+		readonly elements: _N3;
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<NonNullable<T.NamedNodePlain.Config>['name']>;
 		readonly namedNodeGroup: SlotHint<T.NamedNodeGroup, true>;
 		readonly elements: SlotHint<T.ListElement[], true, true>;
 		readonly $placed: {
-			readonly elements: PlacedHint<T.NamedNodePlain.LooseConfig['elements'], _N3, _N3>;
+			readonly elements: PlacedHint<T.NamedNodePlain.LooseConfig['elements'], _N4, _N4>;
 		};
 	};
 	readonly name: () => Identifier | TSKindId.Underscore;
@@ -951,9 +951,9 @@ export interface NamedNodeSupertyped {
 		readonly _elements: 'elements';
 	};
 	readonly __bareNodes__?: {
-		readonly name: _N5;
+		readonly name: _N6;
 		readonly named_node_group: never;
-		readonly elements: _N2;
+		readonly elements: _N3;
 	};
 	readonly __slotHints__?: {
 		readonly supertype: SlotHint<T.Identifier>;
@@ -962,7 +962,7 @@ export interface NamedNodeSupertyped {
 		readonly elements: SlotHint<T.ListElement[], true, true>;
 		readonly $placed: {
 			readonly name: PlacedHint<T.NamedNodeSupertyped.LooseConfig['name'], never, never>;
-			readonly elements: PlacedHint<T.NamedNodeSupertyped.LooseConfig['elements'], _N3, _N3>;
+			readonly elements: PlacedHint<T.NamedNodeSupertyped.LooseConfig['elements'], _N4, _N4>;
 		};
 		readonly $listSlots: {
 			readonly name: ListSlotHint<ArrayArgs<T.ImmediateString.BuildArgs> | [readonly []]>;
@@ -986,7 +986,7 @@ export interface NamedNodeGroupChildren {
 		readonly anchor?: BaseBooleanKeyword<'.'>;
 	};
 	readonly __bareNodes__?: {
-		readonly named_node_expressions: _N7;
+		readonly named_node_expressions: _N9;
 	};
 	readonly __slotHints__?: {
 		readonly anchor: SlotHint<NonNullable<T.NamedNodeGroupChildren.Config>['anchor'], true>;
@@ -1022,8 +1022,8 @@ export interface NamedNodeGroupAnchoredLast {
 		readonly anchor?: BaseBooleanKeyword<'.'>;
 	};
 	readonly __bareNodes__?: {
-		readonly named_node_expressions: _N7;
-		readonly last: _N7;
+		readonly named_node_expressions: _N9;
+		readonly last: _N9;
 	};
 	readonly __slotHints__?: {
 		readonly anchor: SlotHint<NonNullable<T.NamedNodeGroupAnchoredLast.Config>['anchor'], true>;
@@ -1049,10 +1049,11 @@ export interface NamedNodeGroupAnchoredLast {
 }
 
 type _N0 = TSKindId.String;
-type _N1 = TSKindId.ImmediateIdentifier | TSKindId.StringContent;
-type _N2 = TSKindId.Star | TSKindId.Plus | TSKindId.Qmark | TSKindId.ImmediateIdentifier;
-type _N3 = TSKindId.Star | TSKindId.Plus | TSKindId.Qmark;
-type _N4 =
+type _N1 = TSKindId.EscapeSequence | TSKindId.StringContentText;
+type _N2 = TSKindId.ImmediateIdentifier | TSKindId.StringContent;
+type _N3 = TSKindId.Star | TSKindId.Plus | TSKindId.Qmark | TSKindId.ImmediateIdentifier;
+type _N4 = TSKindId.Star | TSKindId.Plus | TSKindId.Qmark;
+type _N5 =
 	| TSKindId.String
 	| TSKindId.List
 	| TSKindId.Grouping
@@ -1063,9 +1064,15 @@ type _N4 =
 	| TSKindId.GroupExpressionArm
 	| TSKindId.NamedNodePlain
 	| TSKindId.NamedNodeSupertyped;
-type _N5 = TSKindId.EscapeSequence | TSKindId.StringContentText | TSKindId.StringContent;
-type _N6 = TSKindId.StringContent;
-type _N7 = TSKindId.Identifier | TSKindId.String;
+type _N6 = TSKindId.EscapeSequence | TSKindId.StringContentText | TSKindId.StringContent;
+type _N7 = TSKindId.StringContent;
+type _N8 =
+	| TSKindId.Identifier
+	| TSKindId.ImmediateIdentifier
+	| TSKindId.Capture
+	| TSKindId.String
+	| TSKindId.StringContent;
+type _N9 = TSKindId.Identifier | TSKindId.String;
 // Leaf node types
 export type Quantifier = TSKindId.Star | TSKindId.Plus | TSKindId.Qmark;
 

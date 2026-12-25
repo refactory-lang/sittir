@@ -1,10 +1,10 @@
 import { createEngine } from '@sittir/common';
 import { describe, expect, it } from 'vitest';
 import { loadCorpusEntries } from '../../src/validate/common.ts';
-import { calleeOf, GRAMMARS, isNode, outcomeOf, written, type Builder, type Node, type Root } from './typed-calls.ts';
+import { calleeOf, GRAMMARS, isNode, outcomeOf, refusals, written, type Builder, type Call, type Node, type Root } from './typed-calls.ts';
 
 describe.each(GRAMMARS)('a builder given one node of another kind (%s)', (grammar) => {
-	it.each(['compileTimeOnly', 'runtime'] as const)('holds it or throws, and never returns or drops it (%s)', async (verifyStructure) => {
+	it.each(['compileTimeOnly', 'runtime'] as const)('holds it, and drops it never; what it gives back, the types refuse and the structure check throws for (%s)', async (verifyStructure) => {
 		const lang = (await import(`../../../${grammar}/src/index.ts`)).default;
 		using engine = await createEngine(lang, { nodeStorage: 'object', verifyStructure });
 		const kinds = engine.kinds as unknown as Record<string, number>;
@@ -38,12 +38,16 @@ describe.each(GRAMMARS)('a builder given one node of another kind (%s)', (gramma
 				else if (!text.includes(written(String(node)))) dropped.set(calleeOf(name), given);
 			}
 		}
-		expect({ returned: [...returned], dropped: [...dropped] }).toEqual({ returned: [], dropped: [] });
+		expect([...dropped]).toEqual([]);
+		if (verifyStructure === 'runtime') return expect([...returned]).toEqual([]);
+		const calls = [...returned].map(([builder, given]): Call => ({ what: `${builder}(<${given}>)`, text: `build.${builder}(null as never as T.${given}.Bound);`, build: () => undefined }));
+		const refused = refusals(grammar, calls);
+		expect(calls.filter((call) => !refused.has(call)).map(({ what }) => what)).toEqual([]);
 	}, 240_000);
 
 	it.each(['object', 'arena'] as const)('takes as its own every node its guard takes, a form of a choice among them (%s storage)', async (nodeStorage) => {
 		const lang = (await import(`../../../${grammar}/src/index.ts`)).default;
-		using engine = await createEngine(lang, { nodeStorage });
+		using engine = await createEngine(lang, { nodeStorage, verifyStructure: 'runtime' });
 		const names = new Map(Object.entries(engine.kinds as unknown as Record<string, number>).map(([name, kind]) => [kind, name]));
 		const builders = engine.build as unknown as Record<string, Builder | undefined>;
 		const guards = Object.entries(engine.is as unknown as Record<string, ((node: Node) => boolean) | undefined>).filter(([name, guard]) => typeof guard === 'function' && typeof builders[name] === 'function');

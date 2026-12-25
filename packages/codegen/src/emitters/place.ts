@@ -114,20 +114,23 @@ function placedInText({ slot, arms }: Placer, taker: string, kinds: readonly str
 
 function placerItem(placer: Placer, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): FunctionItem {
 	const byTaker = Map.groupBy(nodePlacementsAt(placer.slot, nodeMap), ({ taker }) => taker);
-	const placed = new Set(storedIdsOf([...placer.arms.leafKinds, ...placer.arms.branchKinds], nodeMap, kindEntries));
+	const own = storedIdsOf([...placer.arms.leafKinds, ...placer.arms.branchKinds], nodeMap, kindEntries);
+	const placed = new Set(own);
+	const labels = (ids: readonly number[]): string[] => ids.map((id) => `    case ${kindDiscriminantExprForId(id, kindEntries)}:`);
 	const cases = [...byTaker].flatMap(([taker, placements]) => {
 		const kinds = placements.map(({ kind }) => kind);
 		const ids = storedIdsOf(kinds, nodeMap, kindEntries).filter((id) => !placed.has(id));
 		for (const id of ids) placed.add(id);
-		return ids.length === 0 ? [] : [...ids.map((id) => `    case ${kindDiscriminantExprForId(id, kindEntries)}:`), `      return ${placedInText(placer, taker, kinds, nodeMap)} as T;`];
+		return ids.length === 0 ? [] : [...labels(ids), `      return ${placedInText(placer, taker, kinds, nodeMap)} as T;`];
 	});
+	const ownFirst = own.length < placed.size - own.length ? [...labels(own), '      return value;'] : [];
 	return {
 		kind: 'function',
 		name: placer.name,
 		writer: 'node placer',
 		overloads: [],
 		implementation: { typeParameters: [{ name: 'T' }], parameters: [{ name: 'value', type: typeIdentifier('T') }], returnType: typeIdentifier('T') },
-		body: ['  switch (typeof value === "number" ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {', ...cases, '    default:', '      return value;', '  }']
+		body: ['  switch (typeof value === "number" ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {', ...ownFirst, ...cases, '    default:', '      return value;', '  }']
 	};
 }
 

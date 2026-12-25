@@ -12,6 +12,17 @@ export function each<A extends readonly unknown[]>(items: A, place: (item: unkno
 
 export function placeStatement<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.SimpleStatements:
+		case TSKindId.IfStatement:
+		case TSKindId.MatchStatement:
+		case TSKindId.ForStatement:
+		case TSKindId.WhileStatement:
+		case TSKindId.TryStatement:
+		case TSKindId.WithStatement:
+		case TSKindId.FunctionDefinition:
+		case TSKindId.ClassDefinition:
+		case TSKindId.DecoratedDefinition:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.Ellipsis:
 		case TSKindId.True:
@@ -94,6 +105,8 @@ export function placeStatement<T>(value: T): T {
 
 export function place0<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.SimpleStatementsElements:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.Ellipsis:
 		case TSKindId.True:
@@ -175,6 +188,8 @@ export function place0<T>(value: T): T {
 
 export function place1<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Names:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.DottedName:
 		case TSKindId.NamespaceImportDeclaration:
@@ -195,6 +210,9 @@ export function place2<T>(value: T): T {
 
 export function place3<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ImportList:
+		case TSKindId.ParenthesizedImportList:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.AliasedImport:
 		case TSKindId.DottedName:
@@ -237,6 +255,9 @@ export function place6<T>(value: T): T {
 
 export function place7<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.PrintStatementChevron:
+		case TSKindId.PrintStatementPlain:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.Ellipsis:
 		case TSKindId.True:
@@ -297,6 +318,10 @@ export function place8<T>(value: T): T {
 
 export function placeSuite<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.SuiteInline:
+		case TSKindId.SuiteBlock:
+		case TSKindId.SuiteEmpty:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.Ellipsis:
 		case TSKindId.True:
@@ -393,6 +418,9 @@ export function placeSuite<T>(value: T): T {
 
 export function place9<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ElifClause:
+		case TSKindId.ElseClause:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.Ellipsis:
 		case TSKindId.True:
@@ -489,6 +517,9 @@ export function place10<T>(value: T): T {
 
 export function place11<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.CasePattern:
+		case TSKindId.BareTuplePattern:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.True:
 		case TSKindId.False:
@@ -530,6 +561,8 @@ export function place11<T>(value: T): T {
 
 export function place12<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.IfClause:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.Ellipsis:
 		case TSKindId.True:
@@ -580,6 +613,8 @@ export function place12<T>(value: T): T {
 
 export function place13<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ElseClause:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.Ellipsis:
 		case TSKindId.True:
@@ -677,6 +712,8 @@ export function place13<T>(value: T): T {
 
 export function place14<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.FinallyClause:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.Ellipsis:
 		case TSKindId.True:
@@ -774,6 +811,8 @@ export function place14<T>(value: T): T {
 
 export function place15<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ExceptClauseException:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.Ellipsis:
 		case TSKindId.True:
@@ -826,6 +865,9 @@ export function place15<T>(value: T): T {
 
 export function placeWithClause<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.WithClauseBare:
+		case TSKindId.WithClauseParenthesized:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.Ellipsis:
 		case TSKindId.True:
@@ -879,6 +921,8 @@ export function placeWithClause<T>(value: T): T {
 
 export function place16<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.TypeParams:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.TypeParamsItems:
 		case TSKindId.TypeParamTypeVar:
@@ -892,6 +936,8 @@ export function place16<T>(value: T): T {
 
 export function place17<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Parameters:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.ParametersElements:
 		case TSKindId.TuplePattern:
@@ -913,6 +959,8 @@ export function place17<T>(value: T): T {
 
 export function place18<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Type:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.Ellipsis:
 		case TSKindId.True:
@@ -968,6 +1016,8 @@ export function place18<T>(value: T): T {
 
 export function place19<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ParametersElements:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.TuplePattern:
 		case TSKindId.ListPattern:
@@ -988,6 +1038,8 @@ export function place19<T>(value: T): T {
 
 export function place20<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ArgumentList:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.Ellipsis:
 		case TSKindId.True:
@@ -1043,6 +1095,10 @@ export function place20<T>(value: T): T {
 
 export function place21<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.SuiteInline:
+		case TSKindId.SuiteEmpty:
+		case TSKindId.SuiteBlockClassDeclaration:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.Ellipsis:
 		case TSKindId.True:
@@ -1140,6 +1196,8 @@ export function place21<T>(value: T): T {
 
 export function place22<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Types:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.Ellipsis:
 		case TSKindId.True:
@@ -1196,6 +1254,8 @@ export function place22<T>(value: T): T {
 
 export function place23<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ArgumentListElements:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.Ellipsis:
 		case TSKindId.True:
@@ -1250,6 +1310,8 @@ export function place23<T>(value: T): T {
 
 export function place24<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Decorator:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.Ellipsis:
 		case TSKindId.True:
@@ -1300,6 +1362,10 @@ export function place24<T>(value: T): T {
 
 export function place25<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.SimplePattern:
+		case TSKindId.CaseAsPattern:
+		case TSKindId.KeywordPattern:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.True:
 		case TSKindId.False:
@@ -1347,6 +1413,8 @@ export function place26<T>(value: T): T {
 
 export function place27<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.CasePattern:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.True:
 		case TSKindId.False:
@@ -1388,6 +1456,8 @@ export function place27<T>(value: T): T {
 
 export function place28<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.DictPatternElements:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.KeyValuePattern:
 		case TSKindId.MapSpreadPattern:
@@ -1399,6 +1469,8 @@ export function place28<T>(value: T): T {
 
 export function place29<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ClassPatternArguments:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.True:
 		case TSKindId.False:
@@ -1452,6 +1524,8 @@ export function placeParameter<T>(value: T): T {
 
 export function place30<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.TuplePatternElements:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.TuplePattern:
 		case TSKindId.ListPattern:
@@ -1467,6 +1541,8 @@ export function place30<T>(value: T): T {
 
 export function place31<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Patterns:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.TuplePattern:
 		case TSKindId.ListPattern:
@@ -1482,6 +1558,9 @@ export function place31<T>(value: T): T {
 
 export function place32<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Identifier:
+		case TSKindId.TuplePattern:
+			return value;
 		case TSKindId.ListPattern:
 		case TSKindId.SpreadPattern:
 		case TSKindId.Attribute:
@@ -1496,6 +1575,8 @@ export function place32<T>(value: T): T {
 
 export function place33<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.AsPatternTarget:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.Ellipsis:
 		case TSKindId.True:
@@ -1546,6 +1627,8 @@ export function place33<T>(value: T): T {
 
 export function place34<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.LambdaParameters:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.ParametersElements:
 		case TSKindId.TuplePattern:
@@ -1579,6 +1662,8 @@ export function place35<T>(value: T): T {
 
 export function place36<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Subscripts:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.Ellipsis:
 		case TSKindId.True:
@@ -1631,6 +1716,8 @@ export function place36<T>(value: T): T {
 
 export function place37<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.SliceGroup:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.Ellipsis:
 		case TSKindId.True:
@@ -1681,6 +1768,9 @@ export function place37<T>(value: T): T {
 
 export function place38<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ArgumentList:
+		case TSKindId.GeneratorExpression:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.Ellipsis:
 		case TSKindId.True:
@@ -1735,6 +1825,8 @@ export function place38<T>(value: T): T {
 
 export function place39<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.TypeParameter:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.Ellipsis:
 		case TSKindId.True:
@@ -1792,6 +1884,8 @@ export function place39<T>(value: T): T {
 
 export function place40<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.CollectionElements:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.Ellipsis:
 		case TSKindId.True:
@@ -1845,6 +1939,8 @@ export function place40<T>(value: T): T {
 
 export function place41<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.TupleElements:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.Ellipsis:
 		case TSKindId.True:
@@ -1898,6 +1994,8 @@ export function place41<T>(value: T): T {
 
 export function place42<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.DictionaryElements:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.Ellipsis:
 		case TSKindId.True:
@@ -1950,6 +2048,8 @@ export function place42<T>(value: T): T {
 
 export function place43<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ComprehensionClauses:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.Ellipsis:
 		case TSKindId.True:
@@ -2002,6 +2102,9 @@ export function place43<T>(value: T): T {
 
 export function place44<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.DictionarySplat:
+		case TSKindId.Pair:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.Ellipsis:
 		case TSKindId.True:
@@ -2052,6 +2155,8 @@ export function place44<T>(value: T): T {
 
 export function place45<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.FormatSpecifier:
+			return value;
 		case TSKindId.FormatSpecifierText:
 		case TSKindId.FormatExpression:
 			return F.buildFormatSpecifier(value as never) as T;
@@ -2062,6 +2167,23 @@ export function place45<T>(value: T): T {
 
 export function placeSimpleStatement<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ImportStatement:
+		case TSKindId.FutureImportStatement:
+		case TSKindId.ImportFromStatement:
+		case TSKindId.PrintStatement:
+		case TSKindId.AssertStatement:
+		case TSKindId.ExpressionStatement:
+		case TSKindId.ReturnStatement:
+		case TSKindId.DeleteStatement:
+		case TSKindId.RaiseStatement:
+		case TSKindId.PassStatement:
+		case TSKindId.BreakStatement:
+		case TSKindId.ContinueStatement:
+		case TSKindId.GlobalStatement:
+		case TSKindId.NonlocalStatement:
+		case TSKindId.ExecStatement:
+		case TSKindId.TypeAliasStatement:
+			return value;
 		case TSKindId.ImportList:
 		case TSKindId.AliasedImport:
 		case TSKindId.ParenthesizedImportList:
@@ -2130,6 +2252,8 @@ export function placeSimpleStatement<T>(value: T): T {
 
 export function place46<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.WithItem:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.Ellipsis:
 		case TSKindId.True:
@@ -2180,6 +2304,9 @@ export function place46<T>(value: T): T {
 
 export function place47<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.CasePattern:
+		case TSKindId.SpreadPattern:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.True:
 		case TSKindId.False:
@@ -2230,6 +2357,8 @@ export function place48<T>(value: T): T {
 
 export function place49<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.TypeParamsItems:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.TypeParamTypeVar:
 		case TSKindId.TypeParamTypeVarTuple:
@@ -2251,6 +2380,8 @@ export function placeTypeParam<T>(value: T): T {
 
 export function place50<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Chevron:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.Ellipsis:
 		case TSKindId.True:
@@ -2301,6 +2432,8 @@ export function place50<T>(value: T): T {
 
 export function place51<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.PrintChevronArguments:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.Ellipsis:
 		case TSKindId.True:
@@ -2351,6 +2484,8 @@ export function place51<T>(value: T): T {
 
 export function place52<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.PrintArguments:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.Ellipsis:
 		case TSKindId.True:
@@ -2401,6 +2536,9 @@ export function place52<T>(value: T): T {
 
 export function place53<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ForInClause:
+		case TSKindId.IfClause:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.Ellipsis:
 		case TSKindId.True:
@@ -2451,6 +2589,9 @@ export function place53<T>(value: T): T {
 
 export function place54<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ExceptClauseExceptionNamed:
+		case TSKindId.ExceptClauseExceptionList:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.Ellipsis:
 		case TSKindId.True:
@@ -2501,6 +2642,8 @@ export function place54<T>(value: T): T {
 
 export function place55<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ImportList:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.AliasedImport:
 		case TSKindId.DottedName:
@@ -2524,6 +2667,8 @@ export function place56<T>(value: T): T {
 
 export function place57<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.WithClauseWithItems:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.Ellipsis:
 		case TSKindId.True:
@@ -2575,6 +2720,8 @@ export function place57<T>(value: T): T {
 
 export function place58<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Block:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.Ellipsis:
 		case TSKindId.True:
@@ -2667,6 +2814,8 @@ export function place58<T>(value: T): T {
 
 export function place59<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ListPatternCasePatterns:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.True:
 		case TSKindId.False:
@@ -2710,6 +2859,8 @@ export function place59<T>(value: T): T {
 
 export function place60<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.CaseTuplePatternElements:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.True:
 		case TSKindId.False:
@@ -2762,6 +2913,18 @@ export function place61<T>(value: T): T {
 
 export function place62<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.SimpleStatements:
+		case TSKindId.IfStatement:
+		case TSKindId.MatchStatement:
+		case TSKindId.ForStatement:
+		case TSKindId.WhileStatement:
+		case TSKindId.TryStatement:
+		case TSKindId.WithStatement:
+		case TSKindId.ClassDefinition:
+		case TSKindId.ConstructorDeclaration:
+		case TSKindId.DecoratedDefinitionClassDeclaration:
+		case TSKindId.MethodDeclaration:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.Ellipsis:
 		case TSKindId.True:
@@ -2844,6 +3007,8 @@ export function place62<T>(value: T): T {
 
 export function place63<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.BlockClassDeclaration:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.Ellipsis:
 		case TSKindId.True:
@@ -2937,6 +3102,15 @@ export function place63<T>(value: T): T {
 
 export function place64<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Identifier:
+		case TSKindId.CasePattern:
+		case TSKindId.TuplePattern:
+		case TSKindId.ListPattern:
+		case TSKindId.SpreadPattern:
+		case TSKindId.Attribute:
+		case TSKindId.Subscript:
+		case TSKindId.ParenthesizedPattern:
+			return value;
 		case TSKindId.True:
 		case TSKindId.False:
 		case TSKindId.None:

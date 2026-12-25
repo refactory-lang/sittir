@@ -21,6 +21,8 @@ export function placeDefinition<T>(value: T): T {
 
 export function place0<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.StringContent:
+			return value;
 		case TSKindId.EscapeSequence:
 		case TSKindId.StringContentText:
 			return F.buildStringContent(value as never) as T;
@@ -42,6 +44,9 @@ export function place1<T>(value: T): T {
 
 export function placeListElement<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Capture:
+		case TSKindId.ListElementQuantifier:
+			return value;
 		case TSKindId.ImmediateIdentifier:
 			return F.buildCapture(value as never) as T;
 		case TSKindId.Star:
@@ -55,6 +60,8 @@ export function placeListElement<T>(value: T): T {
 
 export function place2<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.GroupingGroup:
+			return value;
 		case TSKindId.String:
 		case TSKindId.List:
 		case TSKindId.Grouping:
@@ -73,6 +80,9 @@ export function place2<T>(value: T): T {
 
 export function place3<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Identifier:
+		case TSKindId.String:
+			return value;
 		case TSKindId.EscapeSequence:
 		case TSKindId.StringContentText:
 		case TSKindId.StringContent:
@@ -84,6 +94,8 @@ export function place3<T>(value: T): T {
 
 export function place4<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.String:
+			return value;
 		case TSKindId.EscapeSequence:
 		case TSKindId.StringContentText:
 		case TSKindId.StringContent:
@@ -95,6 +107,8 @@ export function place4<T>(value: T): T {
 
 export function place5<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Parameters:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.ImmediateIdentifier:
 		case TSKindId.Capture:
@@ -128,6 +142,9 @@ export function place7<T>(value: T): T {
 
 export function place8<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ImmediateIdentifier:
+		case TSKindId.ImmediateString:
+			return value;
 		case TSKindId.EscapeSequence:
 		case TSKindId.StringContentText:
 		case TSKindId.StringContent:

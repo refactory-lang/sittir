@@ -5,7 +5,8 @@ import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { readFileSync } from 'node:fs';
 import { compileGrammar } from '../../compiler/compile.ts';
 import { allGrammars, grammarPackage } from '../../grammars.ts';
-import { heldArgumentsText, listOptionKeys, listSlotHints, listViewHint, listViewPlanOf } from '../factories.ts';
+import type { AssembledNode } from '../../compiler/model/node-map.ts';
+import { groupSeatHints, heldArgumentsText, listOptionKeys, listSlotHints, listViewHint, listViewPlanOf } from '../factories.ts';
 
 const compact = (text: string): string => text.replace(/\s+/g, '').replace(/<[|(]+/g, '<').replace(/\)>/g, '>');
 
@@ -89,12 +90,14 @@ describe('every kind that reads as a list is stamped, wired and typed from one f
 					expect(block, `${node.kind}.${hint.slot}`).toContain(`readonly${hint.slot}:ListSlotHint<${hint.arrays === undefined ? '' : 'ArrayArgs<'}${compact(heldArgumentsText(hint.arrays?.holder ?? hint.holder, hint.arrays?.kind ?? hint.kind, 'BuildArgs', nodeMap, kindEntriesOf[grammar]!))}${hint.arrays === undefined ? '' : '>'}${{ refused: '', cleared: ',true', kept: '|[readonly[]]', emptied: '|[]|[readonly[]]' }[hint.empty]}>;`);
 				}
 			}
+			const listsOf = (node: AssembledNode): readonly string[] => listSlotHints(node, { nodeMap }, kindEntriesOf[grammar]!).map(({ slot }) => slot);
+			const absentLists = [...nodeMap.nodes.values()].flatMap((node) => groupSeatHints(node, nodeMap, kindEntriesOf[grammar]!)).flatMap(({ optional, kind, keys }) => (optional ? keys.filter(({ field }) => listsOf(nodeMap.nodes.get(kind)!).includes(field)) : []));
 			const stamped = [...types.matchAll(/readonly \$listSlots: \{/g)];
 			expect(stamped).toHaveLength(parents.length);
 			for (const file of ['wrap.ts', 'factories/objects.ts']) {
 				const text = read(grammar, file);
 				const wired = [...text.matchAll(/kind: TSKindId\.(\w+) as const,\s*items: '(\w+)',\s*(?:nests: true,\s*)?optional: (?:true|false),\s*(?:empty: \(\) => [\w.()]+,\s*)?make:/g)];
-				expect(wired, file).toHaveLength(parents.reduce((total, node) => total + listSlotHints(node, { nodeMap }, kindEntriesOf[grammar]!).length, 0));
+				expect(wired, file).toHaveLength(parents.reduce((total, node) => total + listsOf(node).length, 0) + absentLists.length);
 				for (const [, kind, items] of wired) expect(functionsOf(text, new RegExp(`^function (?:build|wrap)${kind}\\$with\\(`)).join(''), `${kind}.${items} takes the list's items`).toContain(`case '${items}':`);
 			}
 		});

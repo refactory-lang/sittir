@@ -12,6 +12,36 @@ export function each<A extends readonly unknown[]>(items: A, place: (item: unkno
 
 export function place0<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.SwitchExpression:
+		case TSKindId.Block:
+		case TSKindId.ExpressionStatement:
+		case TSKindId.LabeledStatement:
+		case TSKindId.AssertStatement:
+		case TSKindId.DoStatement:
+		case TSKindId.BreakStatement:
+		case TSKindId.ContinueStatement:
+		case TSKindId.ReturnStatement:
+		case TSKindId.YieldStatement:
+		case TSKindId.SynchronizedStatement:
+		case TSKindId.ThrowStatement:
+		case TSKindId.TryWithResourcesStatement:
+		case TSKindId.IfStatement:
+		case TSKindId.WhileStatement:
+		case TSKindId.ForStatement:
+		case TSKindId.EnhancedForStatement:
+		case TSKindId.ModuleDeclaration:
+		case TSKindId.PackageDeclaration:
+		case TSKindId.ImportDeclaration:
+		case TSKindId.EnumDeclaration:
+		case TSKindId.ClassDeclaration:
+		case TSKindId.RecordDeclaration:
+		case TSKindId.AnnotationTypeDeclaration:
+		case TSKindId.InterfaceDeclaration:
+		case TSKindId.LocalVariableDeclaration:
+		case TSKindId.MethodDeclaration:
+		case TSKindId.TryStatementCatches:
+		case TSKindId.TryStatementFinally:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.HexIntegerLiteral:
 		case TSKindId.OctalIntegerLiteral:
@@ -118,6 +148,8 @@ export function place4<T>(value: T): T {
 
 export function place5<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ArgumentList:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.HexIntegerLiteral:
 		case TSKindId.OctalIntegerLiteral:
@@ -169,6 +201,8 @@ export function place5<T>(value: T): T {
 
 export function place6<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ClassBody:
+			return value;
 		case TSKindId.Block:
 		case TSKindId.EnumDeclaration:
 		case TSKindId.ClassDeclaration:
@@ -230,6 +264,9 @@ export function placePrimaryExpression<T>(value: T): T {
 
 export function placeStringLiteral<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.StringLiteralLine:
+		case TSKindId.StringLiteralTextBlock:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.HexIntegerLiteral:
 		case TSKindId.OctalIntegerLiteral:
@@ -307,6 +344,8 @@ export function place8<T>(value: T): T {
 
 export function place9<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.WildcardBounds:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.ByteKeyword:
 		case TSKindId.ShortKeyword:
@@ -329,6 +368,8 @@ export function place9<T>(value: T): T {
 
 export function place10<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ParenthesizedExpression:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.HexIntegerLiteral:
 		case TSKindId.OctalIntegerLiteral:
@@ -379,6 +420,8 @@ export function place10<T>(value: T): T {
 
 export function place11<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.SwitchBlock:
+			return value;
 		case TSKindId.SwitchBlockStatementGroup:
 		case TSKindId.SwitchRule:
 			return F.buildSwitchBlock(value as never) as T;
@@ -398,6 +441,35 @@ export function place12<T>(value: T): T {
 
 export function placeStatement<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.SwitchExpression:
+		case TSKindId.Block:
+		case TSKindId.ExpressionStatement:
+		case TSKindId.LabeledStatement:
+		case TSKindId.AssertStatement:
+		case TSKindId.DoStatement:
+		case TSKindId.BreakStatement:
+		case TSKindId.ContinueStatement:
+		case TSKindId.ReturnStatement:
+		case TSKindId.YieldStatement:
+		case TSKindId.SynchronizedStatement:
+		case TSKindId.ThrowStatement:
+		case TSKindId.TryWithResourcesStatement:
+		case TSKindId.IfStatement:
+		case TSKindId.WhileStatement:
+		case TSKindId.ForStatement:
+		case TSKindId.EnhancedForStatement:
+		case TSKindId.ModuleDeclaration:
+		case TSKindId.PackageDeclaration:
+		case TSKindId.ImportDeclaration:
+		case TSKindId.EnumDeclaration:
+		case TSKindId.ClassDeclaration:
+		case TSKindId.RecordDeclaration:
+		case TSKindId.AnnotationTypeDeclaration:
+		case TSKindId.InterfaceDeclaration:
+		case TSKindId.LocalVariableDeclaration:
+		case TSKindId.TryStatementCatches:
+		case TSKindId.TryStatementFinally:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.HexIntegerLiteral:
 		case TSKindId.OctalIntegerLiteral:
@@ -450,6 +522,10 @@ export function placeStatement<T>(value: T): T {
 
 export function place13<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Block:
+		case TSKindId.ExpressionStatement:
+		case TSKindId.ThrowStatement:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.HexIntegerLiteral:
 		case TSKindId.OctalIntegerLiteral:
@@ -501,6 +577,8 @@ export function place13<T>(value: T): T {
 
 export function place14<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.RecordPatternBody:
+			return value;
 		case TSKindId.UnderscorePattern:
 		case TSKindId.RecordPattern:
 		case TSKindId.RecordPatternComponent:
@@ -533,6 +611,8 @@ export function place16<T>(value: T): T {
 
 export function place17<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Block:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.HexIntegerLiteral:
 		case TSKindId.OctalIntegerLiteral:
@@ -612,6 +692,8 @@ export function place17<T>(value: T): T {
 
 export function place18<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Modifiers:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.MarkerAnnotation:
 		case TSKindId.Annotation:
@@ -624,6 +706,8 @@ export function place18<T>(value: T): T {
 
 export function place19<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.CatchType:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.ByteKeyword:
 		case TSKindId.ShortKeyword:
@@ -644,6 +728,8 @@ export function place19<T>(value: T): T {
 
 export function place20<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Dimensions:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.MarkerAnnotation:
 		case TSKindId.Annotation:
@@ -656,6 +742,8 @@ export function place20<T>(value: T): T {
 
 export function place21<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ResourceSpecification:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.FieldAccess:
 		case TSKindId.Resource:
@@ -669,6 +757,8 @@ export function place21<T>(value: T): T {
 
 export function place22<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.FinallyClause:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.HexIntegerLiteral:
 		case TSKindId.OctalIntegerLiteral:
@@ -749,6 +839,8 @@ export function place22<T>(value: T): T {
 
 export function place23<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Resources:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.FieldAccess:
 		case TSKindId.Resource:
@@ -761,6 +853,8 @@ export function place23<T>(value: T): T {
 
 export function place24<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.AnnotationArgumentList:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.HexIntegerLiteral:
 		case TSKindId.OctalIntegerLiteral:
@@ -841,6 +935,8 @@ export function place26<T>(value: T): T {
 
 export function place27<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ElementValues:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.HexIntegerLiteral:
 		case TSKindId.OctalIntegerLiteral:
@@ -895,6 +991,8 @@ export function place27<T>(value: T): T {
 
 export function place28<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ModuleBody:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.RequiresModuleDirective:
 		case TSKindId.ExportsModuleDirective:
@@ -920,6 +1018,8 @@ export function placeModuleDirective<T>(value: T): T {
 
 export function place29<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.SuperInterfaces:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.ByteKeyword:
 		case TSKindId.ShortKeyword:
@@ -942,6 +1042,8 @@ export function place29<T>(value: T): T {
 
 export function place30<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.EnumConstants:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.EnumConstant:
 			return F.buildEnumConstants(place49(value) as never) as T;
@@ -952,6 +1054,8 @@ export function place30<T>(value: T): T {
 
 export function place31<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.EnumBodyDeclarations:
+			return value;
 		case TSKindId.Block:
 		case TSKindId.EnumDeclaration:
 		case TSKindId.ClassDeclaration:
@@ -971,6 +1075,8 @@ export function place31<T>(value: T): T {
 
 export function place32<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.TypeParameters:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.TypeParameter:
 			return F.buildTypeParameters(place35(value) as never) as T;
@@ -981,6 +1087,8 @@ export function place32<T>(value: T): T {
 
 export function place33<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Superclass:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.ByteKeyword:
 		case TSKindId.ShortKeyword:
@@ -1002,6 +1110,8 @@ export function place33<T>(value: T): T {
 
 export function place34<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Permits:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.ByteKeyword:
 		case TSKindId.ShortKeyword:
@@ -1033,6 +1143,8 @@ export function place35<T>(value: T): T {
 
 export function place36<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.TypeBound:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.ByteKeyword:
 		case TSKindId.ShortKeyword:
@@ -1054,6 +1166,8 @@ export function place36<T>(value: T): T {
 
 export function place37<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.TypeList:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.ByteKeyword:
 		case TSKindId.ShortKeyword:
@@ -1084,6 +1198,8 @@ export function placeFormalParameters<T>(value: T): T {
 
 export function place38<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Throws:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.ByteKeyword:
 		case TSKindId.ShortKeyword:
@@ -1115,6 +1231,8 @@ export function place39<T>(value: T): T {
 
 export function place40<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.VariableDeclarator:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.UnderscorePattern:
 			return F.buildVariableDeclarator({ name: value } as never) as T;
@@ -1125,6 +1243,8 @@ export function place40<T>(value: T): T {
 
 export function place41<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.AnnotationTypeBody:
+			return value;
 		case TSKindId.EnumDeclaration:
 		case TSKindId.ClassDeclaration:
 		case TSKindId.AnnotationTypeDeclaration:
@@ -1139,6 +1259,8 @@ export function place41<T>(value: T): T {
 
 export function place42<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ExtendsInterfaces:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.ByteKeyword:
 		case TSKindId.ShortKeyword:
@@ -1161,6 +1283,8 @@ export function place42<T>(value: T): T {
 
 export function place43<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.InterfaceBody:
+			return value;
 		case TSKindId.EnumDeclaration:
 		case TSKindId.ClassDeclaration:
 		case TSKindId.RecordDeclaration:
@@ -1188,6 +1312,8 @@ export function place44<T>(value: T): T {
 
 export function place45<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.VariableInitializers:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.HexIntegerLiteral:
 		case TSKindId.OctalIntegerLiteral:
@@ -1240,6 +1366,8 @@ export function place45<T>(value: T): T {
 
 export function place46<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.TypeArguments:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.ByteKeyword:
 		case TSKindId.ShortKeyword:
@@ -1262,6 +1390,8 @@ export function place46<T>(value: T): T {
 
 export function place47<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ArrayInitializer:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.HexIntegerLiteral:
 		case TSKindId.OctalIntegerLiteral:
@@ -1314,6 +1444,8 @@ export function place47<T>(value: T): T {
 
 export function place48<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Resource:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.FieldAccess:
 		case TSKindId.ResourceArm:
@@ -1347,6 +1479,8 @@ export function place50<T>(value: T): T {
 
 export function place51<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Guard:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.HexIntegerLiteral:
 		case TSKindId.OctalIntegerLiteral:
@@ -1398,6 +1532,14 @@ export function place51<T>(value: T): T {
 
 export function place52<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.StringFragment:
+		case TSKindId.EscapeSequenceArm1:
+		case TSKindId.EscapeSequenceArm2:
+		case TSKindId.EscapeSequenceArm3:
+		case TSKindId.EscapeSequenceArm4:
+		case TSKindId.EscapeSequenceArm5:
+		case TSKindId.StringInterpolation:
+			return value;
 		case TSKindId.Identifier:
 		case TSKindId.HexIntegerLiteral:
 		case TSKindId.OctalIntegerLiteral:
@@ -1449,6 +1591,10 @@ export function place52<T>(value: T): T {
 
 export function place53<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.MultilineStringFragment:
+		case TSKindId.StringInterpolation:
+		case TSKindId.MultilineStringLiteralArm1:
+			return value;
 		case TSKindId.EscapeSequenceText:
 		case TSKindId.EscapeSequenceArm1:
 		case TSKindId.EscapeSequenceArm2:

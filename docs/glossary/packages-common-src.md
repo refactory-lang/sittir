@@ -38,6 +38,10 @@ The handle's `settle`, chosen once when the engine is assembled: the identity in
 
 The handle's `admit`, chosen once at assembly like `settle`: `undefined` in the default `'compileTimeOnly'` mode, so a generated site (`currentHandle()?.admit?.(…)`) evaluates none of its arguments and the check costs nothing when it is off, and in `'runtime'` mode a lookup of the kind's row in the structure table followed by `checkInput`, passing the optional key list a refine form supplies. A kind id with no row, or one that is not a number, admits anything. The mode is never read per call, and every caller calls `handle.admit` rather than `checkInput`.
 
+### `packages/common/src/create-engine.ts::ownAdmitterOf`
+
+The handle's `admitOwn`, chosen once at assembly: `undefined` in the default mode, and in `'runtime'` mode a check that throws for a node of another kind, naming the builder's kind and the node's.
+
 ### `packages/common/src/create-engine.ts::scopedBuild`
 
 The builder namespace with every call, including its build middleware, run inside the engine's handle. Each function and namespace it reaches through an own property is wrapped once, so nested variant builders and their `strict` and `coerce` flavours are scoped like the top-level ones, and a builder that calls another builder keeps the same handle. The result of each call, after its middleware, passes through the handle's `settle`.
@@ -72,7 +76,7 @@ An engine's identity plus its `render` and `query`: what a node's `$render` and 
 
 ### `packages/common/src/engine-scope.ts::EngineHandle`
 
-The one object an engine shares with every node it stamps. `current` is the live engine, or its identity once the engine is disposed, so swapping it detaches every node of that engine at once with no registry of nodes and no walk over them. A node holds the handle strongly, so `$render` never depends on when the collector runs. `lineGapsOf` is the engine's line-gap query while it lives, the one `readTrivia` derives a read node's whitespace from; dispose removes it, so a detached node reads only the trivia it stores. `settle` is what a build or rebuild hands its result through before returning it (`settlerOf`). `structure` is the language's structure table, present in every verify mode; `refuseLostArm` reads it when a setter may have left a node in no arm. `admit(kindId, args, declared?, keysOnly?)`, present only when the engine verifies structure at run time, is what a call's input is handed to before the build is trusted (`admitterOf`); `keysOnly` checks the config keys and not the membership of unresolved values; `declared` is the key list a refine form passes, since the parent kind's row would refuse its valid keys: each generated raw builder and loose coercer of a kind whose row has `config` or `lists` calls it first, through `currentHandle()`, with its own kind id and the arguments it was given (`admitStatement`).
+The one object an engine shares with every node it stamps. `current` is the live engine, or its identity once the engine is disposed, so swapping it detaches every node of that engine at once with no registry of nodes and no walk over them. A node holds the handle strongly, so `$render` never depends on when the collector runs. `lineGapsOf` is the engine's line-gap query while it lives, the one `readTrivia` derives a read node's whitespace from; dispose removes it, so a detached node reads only the trivia it stores. `settle` is what a build or rebuild hands its result through before returning it (`settlerOf`). `structure` is the language's structure table, present in every verify mode; `refuseLostArm` reads it when a setter may have left a node in no arm. `admit(kindId, args, declared?, keysOnly?)`, present only when the engine verifies structure at run time, is what a call's input is handed to before the build is trusted (`admitterOf`); `keysOnly` checks the config keys and not the membership of unresolved values; `declared` is the key list a refine form passes, since the parent kind's row would refuse its valid keys: each generated raw builder and loose coercer of a kind whose row has `config` or `lists` calls it first, through `currentHandle()`, with its own kind id and the arguments it was given (`admitStatement`). `admitOwn(kindId, input)`, present only when the engine verifies structure at run time, is what a loose builder hands a node it is given in place of its input: such a node is the builder's result, so one of another kind would be a wrong result. By default the builder gives the node back and asks nothing. Only the branch that returns a node calls it, so a build from a config or a text pays nothing in either mode.
 
 `records` and `builtArena`, when present, are the record builder module the engine's builders dispatch to and the arena those builders write into (`useRecordConstruction`); `verifyStored` is the writer check a record builder runs on the values it stores (`storedVerifierOf`).
 
@@ -491,10 +495,6 @@ Storage for a slot that holds only kind ids: text, or a node's text, in the slot
 
 Whether a value is a node of one kind id, a coordinate of that kind included (`isNodeValue`). It answers a boolean and never narrows. Narrowing an argument typed as a union that holds a node's `.Bound` beside its storage type filters the members against each other, and that comparison exceeds the checker's depth on deeply nested grammars; a caller that already knows what it will do with a hit casts once instead.
 
-### `packages/common/src/utils.ts::ownNode`
-
-The node a builder was given in place of its input, when it is of the builder's own kind; a node of any other kind throws, naming the builder and the kind. Without it the coercer handed the other node back as its own result, and nothing said so. Only the branch that returns a node asks, so a build from a config or a text pays nothing.
-
 ### `packages/common/src/utils.ts::nodeOfKind`
 
 The value when it is a node of the kind, and `undefined` otherwise, so that a generated check for one of several kinds can be written as a chain of `??`.
@@ -517,7 +517,7 @@ Whether what a form that leaves one slot was given is the config holding that sl
 
 ### `packages/common/src/utils.ts::formConfig`
 
-The config a form was given, after the engine's check has seen it: a slot the form sets is refused as a key the kind does not declare there, under `'runtime'` only. The key list is built only when an engine checks. Returns the config itself. A node throws in every mode, one of the form's own kind too: it would be copied into the config the form builds from, and the kind's builder gives back a copy of a node with the slots it had, without what the form sets.
+The config a form was given, after the engine's check has seen it: a slot the form sets is refused as a key the kind does not declare there, under `'runtime'` only. A node is refused there too, one of the form's own kind as well: it would be copied into the config the form builds from, and the kind's builder gives back a copy of a node with the slots it had, without what the form sets. The key list is built only when an engine checks. Returns the config itself.
 
 ### `packages/common/src/utils.ts::formArgument`
 

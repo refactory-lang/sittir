@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { stripTypes } from '../../__tests__/helpers/strip-types.ts';
-import { configFieldOr, isNodeValue, isWrapperConfig, ownNode, SOURCE, spelledForm } from '@sittir/common/utils';
+import { configFieldOr, isNodeValue, isWrapperConfig, SOURCE, spelledForm } from '@sittir/common/utils';
 import { Source } from '@sittir/common';
 import { assemblePredicted, rawIdTablesOf, withFixtureLexicalRanks } from '../../__tests__/helpers/linked.ts';
 import { emitFrom } from '../../__tests__/helpers/emit-from.ts';
@@ -79,17 +79,16 @@ type Built = { readonly content: unknown; readonly options: unknown };
 const PASSED = { $type: 1, [SOURCE]: Source.Factory };
 const FOREIGN = { $type: 2, [SOURCE]: Source.Factory };
 
-function runLong(emitted: string): (input: unknown, options?: unknown) => Built | typeof PASSED {
+function runLong(emitted: string, handle?: { readonly admitOwn: (kind: number, input: unknown) => void }): (input: unknown, options?: unknown) => Built | typeof PASSED {
 	const source = stripTypes(coercerOf(emitted, 'coerceToLong').replace(/^export /gm, ''));
 	const F = { buildLong: (content: unknown, options: unknown): Built => ({ content, options }) };
-	return new Function('F', 'isNodeValue', 'ownNode', 'spelledForm', 'configFieldOr', 'isWrapperConfig', 'currentHandle', 'TSKindId', '_resolveOne', '_K0', '_isConfigBag', '_K1', '_K2', '_K3', '_K4', `${source}\nreturn coerceToLong;`)(
+	return new Function('F', 'isNodeValue', 'spelledForm', 'configFieldOr', 'isWrapperConfig', 'currentHandle', 'TSKindId', '_resolveOne', '_K0', '_isConfigBag', '_K1', '_K2', '_K3', '_K4', `${source}\nreturn coerceToLong;`)(
 		F,
 		isNodeValue,
-		ownNode,
 		spelledForm,
 		configFieldOr,
 		isWrapperConfig,
-		() => undefined,
+		() => handle,
 		{ Long: 1 },
 		(value: unknown) => value,
 		0,
@@ -121,9 +120,12 @@ describe('a coercer that reads a spelled closing delimiter', () => {
 		expect(coerce(PASSED, { suffix: 'L' })).toBe(PASSED);
 	});
 
-	it('refuses a node of another kind', async () => {
-		const coerce = runLong(await emittedFor(upstream, config));
-		expect(() => coerce(FOREIGN)).toThrow('Long: takes its own input or a node of its own kind, not a node of kind 2');
+	it('gives a node of another kind back, after an engine that checks has seen it', async () => {
+		const long = await emittedFor(upstream, config);
+		expect(runLong(long)(FOREIGN)).toBe(FOREIGN);
+		const seen: unknown[] = [];
+		runLong(long, { admitOwn: (kind, input) => void seen.push([kind, input]) })(FOREIGN);
+		expect(seen).toEqual([[1, FOREIGN]]);
 	});
 
 	it('builds absent optional content from a text that is only the spelling', async () => {

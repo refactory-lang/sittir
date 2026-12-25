@@ -54,16 +54,14 @@ const WHOLE: readonly Whole[] = [
 ];
 
 describe('a builder that sets a slot of its kind itself, given a whole node', () => {
-	it.each(WHOLE)('$grammar $builder $form throws, and does not return the node without what it sets', async ({ grammar, source, kind, builder, form }) => {
+	it.each(WHOLE)('$grammar $builder $form throws under runtime verification', async ({ grammar, source, kind, builder, form }) => {
 		const lang = (await import(`../../../${grammar}/src/index.ts`)).default;
-		for (const verifyStructure of ['runtime', 'compileTimeOnly'] as const) {
-			using engine = await createEngine(lang, { nodeStorage: 'object', verifyStructure });
-			const root = engine.parse(source) as unknown as Root;
-			const own = (engine.kinds as unknown as Record<string, number>)[kind];
-			const node = [...root.$query().$descendants].findLast((found) => found.$type === own)!;
-			const build = (engine.build as unknown as Record<string, Record<string, Builder>>)[builder]![form]!;
-			expect(outcomeOf(() => build(node as never)), verifyStructure).toMatch(/^throws.*takes a config, not a node/);
-		}
+		using engine = await createEngine(lang, { nodeStorage: 'object', verifyStructure: 'runtime' });
+		const root = engine.parse(source) as unknown as Root;
+		const own = (engine.kinds as unknown as Record<string, number>)[kind];
+		const node = [...root.$query().$descendants].findLast((found) => found.$type === own)!;
+		const build = (engine.build as unknown as Record<string, Record<string, Builder>>)[builder]![form]!;
+		expect(outcomeOf(() => build(node as never))).toMatch(/^throws.*takes a config, not a node/);
 	});
 
 	it.each(WHOLE)('$grammar $builder $form takes a config by type, and refuses a node', ({ grammar, kind, builder, form, config }) => {

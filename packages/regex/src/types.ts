@@ -618,7 +618,7 @@ export interface LookaheadAssertion {
 		readonly pattern: Pattern;
 	};
 	readonly __bareNodes__?: {
-		readonly pattern: never;
+		readonly pattern: _N2;
 	};
 	readonly __slotHints__?: {
 		readonly operator: SlotHint<NonNullable<T.LookaheadAssertion.Config>['operator']>;
@@ -647,7 +647,7 @@ export interface LookbehindAssertion {
 		readonly pattern: Pattern;
 	};
 	readonly __bareNodes__?: {
-		readonly pattern: never;
+		readonly pattern: _N2;
 	};
 	readonly __slotHints__?: {
 		readonly operator: SlotHint<NonNullable<T.LookbehindAssertion.Config>['operator']>;
@@ -686,7 +686,7 @@ export interface CharacterClass {
 		readonly trailing?: BaseBooleanKeyword<'-'>;
 	};
 	readonly __bareNodes__?: {
-		readonly class_atoms: _N2;
+		readonly class_atoms: _N3;
 	};
 	readonly __slotHints__?: {
 		readonly negation: SlotHint<NonNullable<T.CharacterClass.Config>['negation'], true>;
@@ -748,8 +748,8 @@ export interface ClassRange {
 		readonly end: KindEnum<'-', TSKindId.Dash> | ClassCharacter | CharacterClassEscape | ControlEscape;
 	};
 	readonly __bareNodes__?: {
-		readonly start: _N3;
-		readonly end: _N3;
+		readonly start: _N4;
+		readonly end: _N4;
 	};
 	readonly __slotHints__?: {
 		readonly start: SlotHint<NonNullable<T.ClassRange.Config>['start']>;
@@ -776,7 +776,7 @@ export interface AnonymousCapturingGroup {
 		readonly pattern: Pattern;
 	};
 	readonly __bareNodes__?: {
-		readonly pattern: never;
+		readonly pattern: _N2;
 	};
 	readonly __slotHints__?: {
 		readonly pattern: SlotHint<NonNullable<T.Pattern>>;
@@ -805,7 +805,7 @@ export interface NamedCapturingGroup {
 		readonly pattern: Pattern;
 	};
 	readonly __bareNodes__?: {
-		readonly pattern: never;
+		readonly pattern: _N2;
 	};
 	readonly __slotHints__?: {
 		readonly operator: SlotHint<NonNullable<T.NamedCapturingGroup.Config>['operator']>;
@@ -833,7 +833,7 @@ export interface NonCapturingGroup {
 		readonly pattern: Pattern;
 	};
 	readonly __bareNodes__?: {
-		readonly pattern: never;
+		readonly pattern: _N2;
 	};
 	readonly __slotHints__?: {
 		readonly pattern: SlotHint<NonNullable<T.Pattern>>;
@@ -1041,7 +1041,7 @@ export interface TermGroup {
 			| InlineFlagsGroup;
 	};
 	readonly __bareNodes__?: {
-		readonly content: _N4;
+		readonly content: _N5;
 		readonly quantifier: never;
 	};
 	readonly __slotHints__?: {
@@ -1156,7 +1156,7 @@ export interface InlineFlagsGroupEnable {
 		readonly pattern: Pattern;
 	};
 	readonly __bareNodes__?: {
-		readonly pattern: never;
+		readonly pattern: _N2;
 	};
 	readonly __slotHints__?: {
 		readonly enabled: SlotHint<T.Flags>;
@@ -1186,7 +1186,7 @@ export interface InlineFlagsGroupToggle {
 		readonly pattern: Pattern;
 	};
 	readonly __bareNodes__?: {
-		readonly pattern: never;
+		readonly pattern: _N2;
 	};
 	readonly __slotHints__?: {
 		readonly enabled: SlotHint<T.Flags>;
@@ -1216,7 +1216,7 @@ export interface InlineFlagsGroupDisable {
 		readonly pattern: Pattern;
 	};
 	readonly __bareNodes__?: {
-		readonly pattern: never;
+		readonly pattern: _N2;
 	};
 	readonly __slotHints__?: {
 		readonly disabled: SlotHint<T.Flags>;
@@ -1264,13 +1264,14 @@ type _N1 =
 	| TSKindId.InlineFlagsGroupEnable
 	| TSKindId.InlineFlagsGroupToggle
 	| TSKindId.InlineFlagsGroupDisable;
-type _N2 =
+type _N2 = TSKindId.Alternation | TSKindId.Term;
+type _N3 =
 	| TSKindId.CharacterClassEscapeText1
 	| TSKindId.PosixClassName
 	| TSKindId.UnicodeCharacterEscape
 	| TSKindId.CharacterClassEscapeArm;
-type _N3 = TSKindId.CharacterClassEscapeText1 | TSKindId.UnicodeCharacterEscape | TSKindId.CharacterClassEscapeArm;
-type _N4 =
+type _N4 = TSKindId.CharacterClassEscapeText1 | TSKindId.UnicodeCharacterEscape | TSKindId.CharacterClassEscapeArm;
+type _N5 =
 	| TSKindId.CharacterClassEscapeText1
 	| TSKindId.LookaheadAssertion
 	| TSKindId.LookbehindAssertion

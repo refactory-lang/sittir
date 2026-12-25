@@ -761,14 +761,15 @@ export function storedIdsOf(kinds: Iterable<string>, nodeMap: NodeMap, kindEntri
 }
 
 function bareNodeKindsAt(owner: string, slot: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly string[] | undefined {
-	const content = wrapperChainFor(nodeMap, owner, slot.name)?.slots.at(-1) ?? slot;
+	const seated = wrapperChainFor(nodeMap, owner, slot.name)?.slots.at(-1);
+	const content = seated ?? slot;
 	const wrapped = soleWrappedKindOf(content, nodeMap, kindEntries);
 	const held = wrapped?.list ?? content;
 	const kinds = slotKindNames(held);
 	const within = kinds.length === 1 ? transparentWrapperContentSlot(kinds[0]!, nodeMap) : undefined;
 	const taken = bareNodeKindsOf(within ?? held, nodeMap);
 	if (taken === undefined) return undefined;
-	const above = [...(wrapped?.list === undefined ? [] : [wrapped.holder]), ...(within === undefined ? [] : [within])].map((at) => slotResolverKinds(at, nodeMap));
+	const above = [...(seated === undefined ? [] : [seated]), ...(wrapped?.list === undefined ? [] : [wrapped.holder]), ...(within === undefined ? [] : [within])].map((at) => slotResolverKinds(at, nodeMap));
 	return [...new Set([...taken, ...above.flatMap(({ leafKinds, branchKinds }) => [...leafKinds, ...branchKinds])])];
 }
 

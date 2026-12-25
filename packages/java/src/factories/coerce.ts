@@ -32,7 +32,6 @@ import {
 	listStorage,
 	memberStorage,
 	numberRefusal,
-	ownNode,
 	restItems,
 	withOptions
 } from '@sittir/common/utils';
@@ -2524,10 +2523,10 @@ export function coerceToHexIntegerLiteral<const I extends T.HexIntegerLiteral.Lo
 export function coerceToHexIntegerLiteral(
 	input: T.HexIntegerLiteral.Loose
 ): ReturnType<typeof F.buildHexIntegerLiteral> {
-	if (typeof input !== 'string' && !(typeof input === 'number' || typeof input === 'bigint'))
-		return ownNode(input, TSKindId.HexIntegerLiteral, 'HexIntegerLiteral') as unknown as ReturnType<
-			typeof F.buildHexIntegerLiteral
-		>;
+	if (typeof input !== 'string' && !(typeof input === 'number' || typeof input === 'bigint')) {
+		currentHandle()?.admitOwn?.(TSKindId.HexIntegerLiteral, input);
+		return input as unknown as ReturnType<typeof F.buildHexIntegerLiteral>;
+	}
 	return F.buildHexIntegerLiteral(input as Parameters<typeof F.buildHexIntegerLiteral>[0]);
 }
 
@@ -2566,10 +2565,10 @@ export function coerceToOctalIntegerLiteral<const I extends T.OctalIntegerLitera
 export function coerceToOctalIntegerLiteral(
 	input: T.OctalIntegerLiteral.Loose
 ): ReturnType<typeof F.buildOctalIntegerLiteral> {
-	if (!_isLooseConfig<T.OctalIntegerLiteral.LooseConfig | string | number | bigint>(input))
-		return ownNode(input, TSKindId.OctalIntegerLiteral, 'OctalIntegerLiteral') as unknown as ReturnType<
-			typeof F.buildOctalIntegerLiteral
-		>;
+	if (!_isLooseConfig<T.OctalIntegerLiteral.LooseConfig | string | number | bigint>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.OctalIntegerLiteral, input);
+		return input as unknown as ReturnType<typeof F.buildOctalIntegerLiteral>;
+	}
 	currentHandle()?.admit?.(TSKindId.OctalIntegerLiteral, [input], undefined, true);
 	const _cfg = (
 		typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint' ? { content: input } : input
@@ -2616,10 +2615,10 @@ export function coerceToBinaryIntegerLiteral<const I extends T.BinaryIntegerLite
 export function coerceToBinaryIntegerLiteral(
 	input: T.BinaryIntegerLiteral.Loose
 ): ReturnType<typeof F.buildBinaryIntegerLiteral> {
-	if (!_isLooseConfig<T.BinaryIntegerLiteral.LooseConfig | string | number | bigint>(input))
-		return ownNode(input, TSKindId.BinaryIntegerLiteral, 'BinaryIntegerLiteral') as unknown as ReturnType<
-			typeof F.buildBinaryIntegerLiteral
-		>;
+	if (!_isLooseConfig<T.BinaryIntegerLiteral.LooseConfig | string | number | bigint>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.BinaryIntegerLiteral, input);
+		return input as unknown as ReturnType<typeof F.buildBinaryIntegerLiteral>;
+	}
 	currentHandle()?.admit?.(TSKindId.BinaryIntegerLiteral, [input], undefined, true);
 	const _cfg = (
 		typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint' ? { content: input } : input
@@ -2650,10 +2649,10 @@ export function coerceToCharacterLiteral<const I extends T.CharacterLiteral.Loos
 ): ReturnType<typeof F.buildCharacterLiteral>;
 
 export function coerceToCharacterLiteral(input: T.CharacterLiteral.Loose): ReturnType<typeof F.buildCharacterLiteral> {
-	if (isNodeValue(input))
-		return ownNode(input, TSKindId.CharacterLiteral, 'CharacterLiteral') as unknown as ReturnType<
-			typeof F.buildCharacterLiteral
-		>;
+	if (isNodeValue(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.CharacterLiteral, input);
+		return input as unknown as ReturnType<typeof F.buildCharacterLiteral>;
+	}
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.CharacterLiteral))
 		currentHandle()?.admit?.(TSKindId.CharacterLiteral, [input], undefined, true);
 	return F.buildCharacterLiteral(
@@ -2676,10 +2675,10 @@ export function coerceToStringFragment<const I extends T.StringFragment.Loose>(
 ): ReturnType<typeof F.buildStringFragment>;
 
 export function coerceToStringFragment(input: T.StringFragment.Loose): ReturnType<typeof F.buildStringFragment> {
-	if (typeof input !== 'string')
-		return ownNode(input, TSKindId.StringFragment, 'StringFragment') as unknown as ReturnType<
-			typeof F.buildStringFragment
-		>;
+	if (typeof input !== 'string') {
+		currentHandle()?.admitOwn?.(TSKindId.StringFragment, input);
+		return input as unknown as ReturnType<typeof F.buildStringFragment>;
+	}
 	return F.buildStringFragment(input as Parameters<typeof F.buildStringFragment>[0]);
 }
 
@@ -2690,10 +2689,10 @@ export function coerceToMultilineStringFragment<const I extends T.MultilineStrin
 export function coerceToMultilineStringFragment(
 	input: T.MultilineStringFragment.Loose
 ): ReturnType<typeof F.buildMultilineStringFragment> {
-	if (typeof input !== 'string')
-		return ownNode(input, TSKindId.MultilineStringFragment, 'MultilineStringFragment') as unknown as ReturnType<
-			typeof F.buildMultilineStringFragment
-		>;
+	if (typeof input !== 'string') {
+		currentHandle()?.admitOwn?.(TSKindId.MultilineStringFragment, input);
+		return input as unknown as ReturnType<typeof F.buildMultilineStringFragment>;
+	}
 	return F.buildMultilineStringFragment(input as Parameters<typeof F.buildMultilineStringFragment>[0]);
 }
 
@@ -2790,10 +2789,10 @@ export function coerceToEscapeSequenceText<const I extends T.EscapeSequenceText.
 export function coerceToEscapeSequenceText(
 	input: T.EscapeSequenceText.Loose
 ): ReturnType<typeof F.buildEscapeSequenceText> {
-	if (isNodeValue(input))
-		return ownNode(input, TSKindId.EscapeSequenceText, 'EscapeSequenceText') as unknown as ReturnType<
-			typeof F.buildEscapeSequenceText
-		>;
+	if (isNodeValue(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.EscapeSequenceText, input);
+		return input as unknown as ReturnType<typeof F.buildEscapeSequenceText>;
+	}
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.EscapeSequenceText))
 		currentHandle()?.admit?.(TSKindId.EscapeSequenceText, [input], undefined, true);
 	return F.buildEscapeSequenceText(
@@ -2851,10 +2850,10 @@ export function coerceToCastExpression<const I extends T.CastExpression.Loose>(
 ): ReturnType<typeof F.buildCastExpression>;
 
 export function coerceToCastExpression(input: T.CastExpression.Loose): ReturnType<typeof F.buildCastExpression> {
-	if (!_isLooseConfig<T.CastExpression.LooseConfig>(input))
-		return ownNode(input, TSKindId.CastExpression, 'CastExpression') as unknown as ReturnType<
-			typeof F.buildCastExpression
-		>;
+	if (!_isLooseConfig<T.CastExpression.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.CastExpression, input);
+		return input as unknown as ReturnType<typeof F.buildCastExpression>;
+	}
 	currentHandle()?.admit?.(TSKindId.CastExpression, [input], undefined, true);
 	return F.buildCastExpression({
 		types: resolveCastExpression_types(input.types),
@@ -2939,10 +2938,10 @@ export function coerceToAssignmentExpression<const I extends T.AssignmentExpress
 export function coerceToAssignmentExpression(
 	input: T.AssignmentExpression.Loose
 ): ReturnType<typeof F.buildAssignmentExpression> {
-	if (!_isLooseConfig<T.AssignmentExpression.LooseConfig>(input))
-		return ownNode(input, TSKindId.AssignmentExpression, 'AssignmentExpression') as unknown as ReturnType<
-			typeof F.buildAssignmentExpression
-		>;
+	if (!_isLooseConfig<T.AssignmentExpression.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.AssignmentExpression, input);
+		return input as unknown as ReturnType<typeof F.buildAssignmentExpression>;
+	}
 	currentHandle()?.admit?.(TSKindId.AssignmentExpression, [input], undefined, true);
 	return F.buildAssignmentExpression({
 		left: resolveAssignmentExpression_left(input.left),
@@ -3049,10 +3048,10 @@ export function coerceToBinaryExpression<const I extends T.BinaryExpression.Loos
 ): ReturnType<typeof F.buildBinaryExpression>;
 
 export function coerceToBinaryExpression(input: T.BinaryExpression.Loose): ReturnType<typeof F.buildBinaryExpression> {
-	if (!_isLooseConfig<T.BinaryExpression.LooseConfig>(input))
-		return ownNode(input, TSKindId.BinaryExpression, 'BinaryExpression') as unknown as ReturnType<
-			typeof F.buildBinaryExpression
-		>;
+	if (!_isLooseConfig<T.BinaryExpression.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.BinaryExpression, input);
+		return input as unknown as ReturnType<typeof F.buildBinaryExpression>;
+	}
 	currentHandle()?.admit?.(TSKindId.BinaryExpression, [input], undefined, true);
 	return F.buildBinaryExpression({
 		left: resolveBinaryExpression_left(input.left),
@@ -3107,10 +3106,10 @@ export function coerceToInstanceofExpression<const I extends T.InstanceofExpress
 export function coerceToInstanceofExpression(
 	input: T.InstanceofExpression.Loose
 ): ReturnType<typeof F.buildInstanceofExpression> {
-	if (!_isLooseConfig<T.InstanceofExpression.LooseConfig>(input))
-		return ownNode(input, TSKindId.InstanceofExpression, 'InstanceofExpression') as unknown as ReturnType<
-			typeof F.buildInstanceofExpression
-		>;
+	if (!_isLooseConfig<T.InstanceofExpression.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.InstanceofExpression, input);
+		return input as unknown as ReturnType<typeof F.buildInstanceofExpression>;
+	}
 	currentHandle()?.admit?.(TSKindId.InstanceofExpression, [input], undefined, true);
 	return F.buildInstanceofExpression({
 		left: resolveInstanceofExpression_left(input.left),
@@ -3158,10 +3157,10 @@ export function coerceToLambdaExpression<const I extends T.LambdaExpression.Loos
 ): ReturnType<typeof F.buildLambdaExpression>;
 
 export function coerceToLambdaExpression(input: T.LambdaExpression.Loose): ReturnType<typeof F.buildLambdaExpression> {
-	if (!_isLooseConfig<T.LambdaExpression.LooseConfig>(input))
-		return ownNode(input, TSKindId.LambdaExpression, 'LambdaExpression') as unknown as ReturnType<
-			typeof F.buildLambdaExpression
-		>;
+	if (!_isLooseConfig<T.LambdaExpression.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.LambdaExpression, input);
+		return input as unknown as ReturnType<typeof F.buildLambdaExpression>;
+	}
 	currentHandle()?.admit?.(TSKindId.LambdaExpression, [input], undefined, true);
 	return F.buildLambdaExpression({
 		parameters: resolveLambdaExpression_parameters(input.parameters),
@@ -3261,10 +3260,10 @@ export function coerceToTernaryExpression<const I extends T.TernaryExpression.Lo
 export function coerceToTernaryExpression(
 	input: T.TernaryExpression.Loose
 ): ReturnType<typeof F.buildTernaryExpression> {
-	if (!_isLooseConfig<T.TernaryExpression.LooseConfig>(input))
-		return ownNode(input, TSKindId.TernaryExpression, 'TernaryExpression') as unknown as ReturnType<
-			typeof F.buildTernaryExpression
-		>;
+	if (!_isLooseConfig<T.TernaryExpression.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.TernaryExpression, input);
+		return input as unknown as ReturnType<typeof F.buildTernaryExpression>;
+	}
 	currentHandle()?.admit?.(TSKindId.TernaryExpression, [input], undefined, true);
 	return F.buildTernaryExpression({
 		condition: resolveTernaryExpression_condition(input.condition),
@@ -3312,10 +3311,10 @@ export function coerceToUnaryExpression<const I extends T.UnaryExpression.Loose>
 ): ReturnType<typeof F.buildUnaryExpression>;
 
 export function coerceToUnaryExpression(input: T.UnaryExpression.Loose): ReturnType<typeof F.buildUnaryExpression> {
-	if (!_isLooseConfig<T.UnaryExpression.LooseConfig>(input))
-		return ownNode(input, TSKindId.UnaryExpression, 'UnaryExpression') as unknown as ReturnType<
-			typeof F.buildUnaryExpression
-		>;
+	if (!_isLooseConfig<T.UnaryExpression.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.UnaryExpression, input);
+		return input as unknown as ReturnType<typeof F.buildUnaryExpression>;
+	}
 	currentHandle()?.admit?.(TSKindId.UnaryExpression, [input], undefined, true);
 	return F.buildUnaryExpression({
 		operator: resolveUnaryExpression_operator(input.operator),
@@ -3362,10 +3361,10 @@ export function coerceToArrayCreationExpression<const I extends T.ArrayCreationE
 export function coerceToArrayCreationExpression(
 	input: T.ArrayCreationExpression.Loose
 ): ReturnType<typeof F.buildArrayCreationExpression> {
-	if (!_isLooseConfig<T.ArrayCreationExpression.LooseConfig>(input))
-		return ownNode(input, TSKindId.ArrayCreationExpression, 'ArrayCreationExpression') as unknown as ReturnType<
-			typeof F.buildArrayCreationExpression
-		>;
+	if (!_isLooseConfig<T.ArrayCreationExpression.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.ArrayCreationExpression, input);
+		return input as unknown as ReturnType<typeof F.buildArrayCreationExpression>;
+	}
 	currentHandle()?.admit?.(TSKindId.ArrayCreationExpression, [input], undefined, true);
 	return F.buildArrayCreationExpression({
 		annotations: resolveArrayCreationExpression_annotations(input.annotations),
@@ -3414,10 +3413,10 @@ export function coerceToDimensionsExpr<const I extends T.DimensionsExpr.Loose>(
 ): ReturnType<typeof F.buildDimensionsExpr>;
 
 export function coerceToDimensionsExpr(input: T.DimensionsExpr.Loose): ReturnType<typeof F.buildDimensionsExpr> {
-	if (!_isLooseConfig<T.DimensionsExpr.LooseConfig>(input))
-		return ownNode(input, TSKindId.DimensionsExpr, 'DimensionsExpr') as unknown as ReturnType<
-			typeof F.buildDimensionsExpr
-		>;
+	if (!_isLooseConfig<T.DimensionsExpr.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.DimensionsExpr, input);
+		return input as unknown as ReturnType<typeof F.buildDimensionsExpr>;
+	}
 	currentHandle()?.admit?.(TSKindId.DimensionsExpr, [input], undefined, true);
 	return F.buildDimensionsExpr({
 		annotations: resolveDimensionsExpr_annotations(input.annotations),
@@ -3616,12 +3615,10 @@ export function coerceToUnqualifiedObjectCreationExpression<
 export function coerceToUnqualifiedObjectCreationExpression(
 	input: T.UnqualifiedObjectCreationExpression.Loose
 ): ReturnType<typeof F.buildUnqualifiedObjectCreationExpression> {
-	if (!_isLooseConfig<T.UnqualifiedObjectCreationExpression.LooseConfig>(input))
-		return ownNode(
-			input,
-			TSKindId.UnqualifiedObjectCreationExpression,
-			'UnqualifiedObjectCreationExpression'
-		) as unknown as ReturnType<typeof F.buildUnqualifiedObjectCreationExpression>;
+	if (!_isLooseConfig<T.UnqualifiedObjectCreationExpression.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.UnqualifiedObjectCreationExpression, input);
+		return input as unknown as ReturnType<typeof F.buildUnqualifiedObjectCreationExpression>;
+	}
 	currentHandle()?.admit?.(TSKindId.UnqualifiedObjectCreationExpression, [input], undefined, true);
 	return F.buildUnqualifiedObjectCreationExpression({
 		typeArguments: resolveUnqualifiedObjectCreationExpression_typeArguments(input.typeArguments),
@@ -3663,8 +3660,10 @@ export function coerceToFieldAccess<const I extends T.FieldAccess.Loose>(
 ): ReturnType<typeof F.buildFieldAccess>;
 
 export function coerceToFieldAccess(input: T.FieldAccess.Loose): ReturnType<typeof F.buildFieldAccess> {
-	if (!_isLooseConfig<T.FieldAccess.LooseConfig>(input))
-		return ownNode(input, TSKindId.FieldAccess, 'FieldAccess') as unknown as ReturnType<typeof F.buildFieldAccess>;
+	if (!_isLooseConfig<T.FieldAccess.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.FieldAccess, input);
+		return input as unknown as ReturnType<typeof F.buildFieldAccess>;
+	}
 	currentHandle()?.admit?.(TSKindId.FieldAccess, [input], undefined, true);
 	return F.buildFieldAccess({
 		object: resolveFieldAccess_object(input.object),
@@ -3714,10 +3713,10 @@ export function coerceToTemplateExpression<const I extends T.TemplateExpression.
 export function coerceToTemplateExpression(
 	input: T.TemplateExpression.Loose
 ): ReturnType<typeof F.buildTemplateExpression> {
-	if (!_isLooseConfig<T.TemplateExpression.LooseConfig>(input))
-		return ownNode(input, TSKindId.TemplateExpression, 'TemplateExpression') as unknown as ReturnType<
-			typeof F.buildTemplateExpression
-		>;
+	if (!_isLooseConfig<T.TemplateExpression.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.TemplateExpression, input);
+		return input as unknown as ReturnType<typeof F.buildTemplateExpression>;
+	}
 	currentHandle()?.admit?.(TSKindId.TemplateExpression, [input], undefined, true);
 	return F.buildTemplateExpression({
 		templateProcessor: resolveTemplateExpression_templateProcessor(input.templateProcessor),
@@ -3757,8 +3756,10 @@ export function coerceToArrayAccess<const I extends T.ArrayAccess.Loose>(
 ): ReturnType<typeof F.buildArrayAccess>;
 
 export function coerceToArrayAccess(input: T.ArrayAccess.Loose): ReturnType<typeof F.buildArrayAccess> {
-	if (!_isLooseConfig<T.ArrayAccess.LooseConfig>(input))
-		return ownNode(input, TSKindId.ArrayAccess, 'ArrayAccess') as unknown as ReturnType<typeof F.buildArrayAccess>;
+	if (!_isLooseConfig<T.ArrayAccess.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.ArrayAccess, input);
+		return input as unknown as ReturnType<typeof F.buildArrayAccess>;
+	}
 	currentHandle()?.admit?.(TSKindId.ArrayAccess, [input], undefined, true);
 	return F.buildArrayAccess({
 		array: resolveArrayAccess_array(input.array),
@@ -3792,10 +3793,10 @@ export function coerceToMethodInvocation<const I extends T.MethodInvocation.Loos
 ): ReturnType<typeof F.buildMethodInvocation>;
 
 export function coerceToMethodInvocation(input: T.MethodInvocation.Loose): ReturnType<typeof F.buildMethodInvocation> {
-	if (!_isLooseConfig<T.MethodInvocation.LooseConfig>(input))
-		return ownNode(input, TSKindId.MethodInvocation, 'MethodInvocation') as unknown as ReturnType<
-			typeof F.buildMethodInvocation
-		>;
+	if (!_isLooseConfig<T.MethodInvocation.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.MethodInvocation, input);
+		return input as unknown as ReturnType<typeof F.buildMethodInvocation>;
+	}
 	currentHandle()?.admit?.(TSKindId.MethodInvocation, [input], undefined, true);
 	return F.buildMethodInvocation({
 		content: resolveMethodInvocation_content(input.content),
@@ -3886,10 +3887,10 @@ export function coerceToMethodReference<const I extends T.MethodReference.Loose>
 ): ReturnType<typeof F.buildMethodReference>;
 
 export function coerceToMethodReference(input: T.MethodReference.Loose): ReturnType<typeof F.buildMethodReference> {
-	if (!_isLooseConfig<T.MethodReference.LooseConfig>(input))
-		return ownNode(input, TSKindId.MethodReference, 'MethodReference') as unknown as ReturnType<
-			typeof F.buildMethodReference
-		>;
+	if (!_isLooseConfig<T.MethodReference.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.MethodReference, input);
+		return input as unknown as ReturnType<typeof F.buildMethodReference>;
+	}
 	currentHandle()?.admit?.(TSKindId.MethodReference, [input], undefined, true);
 	return F.buildMethodReference({
 		content: resolveMethodReference_content(input.content),
@@ -3956,8 +3957,10 @@ export function coerceToWildcard<const I extends T.Wildcard.Loose | undefined>(
 export function coerceToWildcard(input?: undefined): ReturnType<typeof F.buildWildcard>;
 
 export function coerceToWildcard(input?: T.Wildcard.Loose): ReturnType<typeof F.buildWildcard> {
-	if (!_isLooseConfig<T.Wildcard.LooseConfig | undefined>(input))
-		return ownNode(input, TSKindId.Wildcard, 'Wildcard') as unknown as ReturnType<typeof F.buildWildcard>;
+	if (!_isLooseConfig<T.Wildcard.LooseConfig | undefined>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.Wildcard, input);
+		return input as unknown as ReturnType<typeof F.buildWildcard>;
+	}
 	currentHandle()?.admit?.(TSKindId.Wildcard, [input], undefined, true);
 	return F.buildWildcard({
 		annotations: resolveWildcard_annotations(input?.annotations),
@@ -4057,10 +4060,10 @@ export function coerceToSwitchExpression<const I extends T.SwitchExpression.Loos
 ): ReturnType<typeof F.buildSwitchExpression>;
 
 export function coerceToSwitchExpression(input: T.SwitchExpression.Loose): ReturnType<typeof F.buildSwitchExpression> {
-	if (!_isLooseConfig<T.SwitchExpression.LooseConfig>(input))
-		return ownNode(input, TSKindId.SwitchExpression, 'SwitchExpression') as unknown as ReturnType<
-			typeof F.buildSwitchExpression
-		>;
+	if (!_isLooseConfig<T.SwitchExpression.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.SwitchExpression, input);
+		return input as unknown as ReturnType<typeof F.buildSwitchExpression>;
+	}
 	currentHandle()?.admit?.(TSKindId.SwitchExpression, [input], undefined, true);
 	return F.buildSwitchExpression({
 		condition: resolveSwitchExpression_condition(input.condition),
@@ -4123,10 +4126,10 @@ export function coerceToSwitchBlockStatementGroup<const I extends T.SwitchBlockS
 export function coerceToSwitchBlockStatementGroup(
 	input: T.SwitchBlockStatementGroup.Loose
 ): ReturnType<typeof F.buildSwitchBlockStatementGroup> {
-	if (!_isLooseConfig<T.SwitchBlockStatementGroup.LooseConfig>(input))
-		return ownNode(input, TSKindId.SwitchBlockStatementGroup, 'SwitchBlockStatementGroup') as unknown as ReturnType<
-			typeof F.buildSwitchBlockStatementGroup
-		>;
+	if (!_isLooseConfig<T.SwitchBlockStatementGroup.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.SwitchBlockStatementGroup, input);
+		return input as unknown as ReturnType<typeof F.buildSwitchBlockStatementGroup>;
+	}
 	currentHandle()?.admit?.(TSKindId.SwitchBlockStatementGroup, [input], undefined, true);
 	return F.buildSwitchBlockStatementGroup({
 		switchLabels: resolveSwitchBlockStatementGroup_switchLabels(input.switchLabels),
@@ -4158,8 +4161,10 @@ export function coerceToSwitchRule<const I extends T.SwitchRule.Loose>(
 ): ReturnType<typeof F.buildSwitchRule>;
 
 export function coerceToSwitchRule(input: T.SwitchRule.Loose): ReturnType<typeof F.buildSwitchRule> {
-	if (!_isLooseConfig<T.SwitchRule.LooseConfig>(input))
-		return ownNode(input, TSKindId.SwitchRule, 'SwitchRule') as unknown as ReturnType<typeof F.buildSwitchRule>;
+	if (!_isLooseConfig<T.SwitchRule.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.SwitchRule, input);
+		return input as unknown as ReturnType<typeof F.buildSwitchRule>;
+	}
 	currentHandle()?.admit?.(TSKindId.SwitchRule, [input], undefined, true);
 	return F.buildSwitchRule({
 		switchLabel: resolveSwitchRule_switchLabel(input.switchLabel),
@@ -4255,8 +4260,10 @@ export function coerceToTypePattern<const I extends T.TypePattern.Loose>(
 ): ReturnType<typeof F.buildTypePattern>;
 
 export function coerceToTypePattern(input: T.TypePattern.Loose): ReturnType<typeof F.buildTypePattern> {
-	if (!_isLooseConfig<T.TypePattern.LooseConfig>(input))
-		return ownNode(input, TSKindId.TypePattern, 'TypePattern') as unknown as ReturnType<typeof F.buildTypePattern>;
+	if (!_isLooseConfig<T.TypePattern.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.TypePattern, input);
+		return input as unknown as ReturnType<typeof F.buildTypePattern>;
+	}
 	currentHandle()?.admit?.(TSKindId.TypePattern, [input], undefined, true);
 	return F.buildTypePattern({
 		final: resolveTypePattern_final(input.final),
@@ -4287,10 +4294,10 @@ export function coerceToRecordPattern<const I extends T.RecordPattern.Loose>(
 ): ReturnType<typeof F.buildRecordPattern>;
 
 export function coerceToRecordPattern(input: T.RecordPattern.Loose): ReturnType<typeof F.buildRecordPattern> {
-	if (!_isLooseConfig<T.RecordPattern.LooseConfig>(input))
-		return ownNode(input, TSKindId.RecordPattern, 'RecordPattern') as unknown as ReturnType<
-			typeof F.buildRecordPattern
-		>;
+	if (!_isLooseConfig<T.RecordPattern.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.RecordPattern, input);
+		return input as unknown as ReturnType<typeof F.buildRecordPattern>;
+	}
 	currentHandle()?.admit?.(TSKindId.RecordPattern, [input], undefined, true);
 	return F.buildRecordPattern({
 		content: resolveRecordPattern_content(input.content),
@@ -4534,10 +4541,10 @@ export function coerceToLabeledStatement<const I extends T.LabeledStatement.Loos
 ): ReturnType<typeof F.buildLabeledStatement>;
 
 export function coerceToLabeledStatement(input: T.LabeledStatement.Loose): ReturnType<typeof F.buildLabeledStatement> {
-	if (!_isLooseConfig<T.LabeledStatement.LooseConfig>(input))
-		return ownNode(input, TSKindId.LabeledStatement, 'LabeledStatement') as unknown as ReturnType<
-			typeof F.buildLabeledStatement
-		>;
+	if (!_isLooseConfig<T.LabeledStatement.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.LabeledStatement, input);
+		return input as unknown as ReturnType<typeof F.buildLabeledStatement>;
+	}
 	currentHandle()?.admit?.(TSKindId.LabeledStatement, [input], undefined, true);
 	return F.buildLabeledStatement({
 		identifier: resolveLabeledStatement_identifier(input.identifier),
@@ -4628,8 +4635,10 @@ export function coerceToDoStatement<const I extends T.DoStatement.Loose>(
 ): ReturnType<typeof F.buildDoStatement>;
 
 export function coerceToDoStatement(input: T.DoStatement.Loose): ReturnType<typeof F.buildDoStatement> {
-	if (!_isLooseConfig<T.DoStatement.LooseConfig>(input))
-		return ownNode(input, TSKindId.DoStatement, 'DoStatement') as unknown as ReturnType<typeof F.buildDoStatement>;
+	if (!_isLooseConfig<T.DoStatement.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.DoStatement, input);
+		return input as unknown as ReturnType<typeof F.buildDoStatement>;
+	}
 	currentHandle()?.admit?.(TSKindId.DoStatement, [input], undefined, true);
 	return F.buildDoStatement({
 		body: resolveDoStatement_body(input.body),
@@ -4826,10 +4835,10 @@ export function coerceToSynchronizedStatement<const I extends T.SynchronizedStat
 export function coerceToSynchronizedStatement(
 	input: T.SynchronizedStatement.Loose
 ): ReturnType<typeof F.buildSynchronizedStatement> {
-	if (!_isLooseConfig<T.SynchronizedStatement.LooseConfig>(input))
-		return ownNode(input, TSKindId.SynchronizedStatement, 'SynchronizedStatement') as unknown as ReturnType<
-			typeof F.buildSynchronizedStatement
-		>;
+	if (!_isLooseConfig<T.SynchronizedStatement.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.SynchronizedStatement, input);
+		return input as unknown as ReturnType<typeof F.buildSynchronizedStatement>;
+	}
 	currentHandle()?.admit?.(TSKindId.SynchronizedStatement, [input], undefined, true);
 	return F.buildSynchronizedStatement({
 		parenthesizedExpression: resolveSynchronizedStatement_parenthesizedExpression(input.parenthesizedExpression),
@@ -4904,8 +4913,10 @@ export function coerceToCatchClause<const I extends T.CatchClause.Loose>(
 ): ReturnType<typeof F.buildCatchClause>;
 
 export function coerceToCatchClause(input: T.CatchClause.Loose): ReturnType<typeof F.buildCatchClause> {
-	if (!_isLooseConfig<T.CatchClause.LooseConfig>(input))
-		return ownNode(input, TSKindId.CatchClause, 'CatchClause') as unknown as ReturnType<typeof F.buildCatchClause>;
+	if (!_isLooseConfig<T.CatchClause.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.CatchClause, input);
+		return input as unknown as ReturnType<typeof F.buildCatchClause>;
+	}
 	currentHandle()?.admit?.(TSKindId.CatchClause, [input], undefined, true);
 	return F.buildCatchClause({
 		catchFormalParameter: resolveCatchClause_catchFormalParameter(input.catchFormalParameter),
@@ -4960,10 +4971,10 @@ export function coerceToCatchFormalParameter<const I extends T.CatchFormalParame
 export function coerceToCatchFormalParameter(
 	input: T.CatchFormalParameter.Loose
 ): ReturnType<typeof F.buildCatchFormalParameter> {
-	if (!_isLooseConfig<T.CatchFormalParameter.LooseConfig>(input))
-		return ownNode(input, TSKindId.CatchFormalParameter, 'CatchFormalParameter') as unknown as ReturnType<
-			typeof F.buildCatchFormalParameter
-		>;
+	if (!_isLooseConfig<T.CatchFormalParameter.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.CatchFormalParameter, input);
+		return input as unknown as ReturnType<typeof F.buildCatchFormalParameter>;
+	}
 	currentHandle()?.admit?.(TSKindId.CatchFormalParameter, [input], undefined, true);
 	return F.buildCatchFormalParameter({
 		modifiers: resolveCatchFormalParameter_modifiers(input.modifiers),
@@ -5066,10 +5077,10 @@ export function coerceToTryWithResourcesStatement<const I extends T.TryWithResou
 export function coerceToTryWithResourcesStatement(
 	input: T.TryWithResourcesStatement.Loose
 ): ReturnType<typeof F.buildTryWithResourcesStatement> {
-	if (!_isLooseConfig<T.TryWithResourcesStatement.LooseConfig>(input))
-		return ownNode(input, TSKindId.TryWithResourcesStatement, 'TryWithResourcesStatement') as unknown as ReturnType<
-			typeof F.buildTryWithResourcesStatement
-		>;
+	if (!_isLooseConfig<T.TryWithResourcesStatement.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.TryWithResourcesStatement, input);
+		return input as unknown as ReturnType<typeof F.buildTryWithResourcesStatement>;
+	}
 	currentHandle()?.admit?.(TSKindId.TryWithResourcesStatement, [input], undefined, true);
 	return F.buildTryWithResourcesStatement({
 		resources: resolveTryWithResourcesStatement_resources(input.resources),
@@ -5194,8 +5205,10 @@ export function coerceToIfStatement<const I extends T.IfStatement.Loose>(
 ): ReturnType<typeof F.buildIfStatement>;
 
 export function coerceToIfStatement(input: T.IfStatement.Loose): ReturnType<typeof F.buildIfStatement> {
-	if (!_isLooseConfig<T.IfStatement.LooseConfig>(input))
-		return ownNode(input, TSKindId.IfStatement, 'IfStatement') as unknown as ReturnType<typeof F.buildIfStatement>;
+	if (!_isLooseConfig<T.IfStatement.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.IfStatement, input);
+		return input as unknown as ReturnType<typeof F.buildIfStatement>;
+	}
 	currentHandle()?.admit?.(TSKindId.IfStatement, [input], undefined, true);
 	return F.buildIfStatement({
 		condition: resolveIfStatement_condition(input.condition),
@@ -5238,10 +5251,10 @@ export function coerceToWhileStatement<const I extends T.WhileStatement.Loose>(
 ): ReturnType<typeof F.buildWhileStatement>;
 
 export function coerceToWhileStatement(input: T.WhileStatement.Loose): ReturnType<typeof F.buildWhileStatement> {
-	if (!_isLooseConfig<T.WhileStatement.LooseConfig>(input))
-		return ownNode(input, TSKindId.WhileStatement, 'WhileStatement') as unknown as ReturnType<
-			typeof F.buildWhileStatement
-		>;
+	if (!_isLooseConfig<T.WhileStatement.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.WhileStatement, input);
+		return input as unknown as ReturnType<typeof F.buildWhileStatement>;
+	}
 	currentHandle()?.admit?.(TSKindId.WhileStatement, [input], undefined, true);
 	return F.buildWhileStatement({
 		condition: resolveWhileStatement_condition(input.condition),
@@ -5300,8 +5313,10 @@ export function coerceToForStatement<const I extends T.ForStatement.Loose>(
 ): ReturnType<typeof F.buildForStatement>;
 
 export function coerceToForStatement(input: T.ForStatement.Loose): ReturnType<typeof F.buildForStatement> {
-	if (!_isLooseConfig<T.ForStatement.LooseConfig>(input))
-		return ownNode(input, TSKindId.ForStatement, 'ForStatement') as unknown as ReturnType<typeof F.buildForStatement>;
+	if (!_isLooseConfig<T.ForStatement.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.ForStatement, input);
+		return input as unknown as ReturnType<typeof F.buildForStatement>;
+	}
 	currentHandle()?.admit?.(TSKindId.ForStatement, [input], undefined, true);
 	return F.buildForStatement({
 		content: resolveForStatement_content(input.content),
@@ -5401,10 +5416,10 @@ export function coerceToEnhancedForStatement<const I extends T.EnhancedForStatem
 export function coerceToEnhancedForStatement(
 	input: T.EnhancedForStatement.Loose
 ): ReturnType<typeof F.buildEnhancedForStatement> {
-	if (!_isLooseConfig<T.EnhancedForStatement.LooseConfig>(input))
-		return ownNode(input, TSKindId.EnhancedForStatement, 'EnhancedForStatement') as unknown as ReturnType<
-			typeof F.buildEnhancedForStatement
-		>;
+	if (!_isLooseConfig<T.EnhancedForStatement.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.EnhancedForStatement, input);
+		return input as unknown as ReturnType<typeof F.buildEnhancedForStatement>;
+	}
 	currentHandle()?.admit?.(TSKindId.EnhancedForStatement, [input], undefined, true);
 	return F.buildEnhancedForStatement({
 		modifiers: resolveEnhancedForStatement_modifiers(input.modifiers),
@@ -5463,8 +5478,10 @@ export function coerceToAnnotation<const I extends T.Annotation.Loose>(
 ): ReturnType<typeof F.buildAnnotation>;
 
 export function coerceToAnnotation(input: T.Annotation.Loose): ReturnType<typeof F.buildAnnotation> {
-	if (!_isLooseConfig<T.Annotation.LooseConfig>(input))
-		return ownNode(input, TSKindId.Annotation, 'Annotation') as unknown as ReturnType<typeof F.buildAnnotation>;
+	if (!_isLooseConfig<T.Annotation.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.Annotation, input);
+		return input as unknown as ReturnType<typeof F.buildAnnotation>;
+	}
 	currentHandle()?.admit?.(TSKindId.Annotation, [input], undefined, true);
 	return F.buildAnnotation({
 		path: resolveAnnotation_path(input.path),
@@ -5541,10 +5558,10 @@ export function coerceToElementValuePair<const I extends T.ElementValuePair.Loos
 ): ReturnType<typeof F.buildElementValuePair>;
 
 export function coerceToElementValuePair(input: T.ElementValuePair.Loose): ReturnType<typeof F.buildElementValuePair> {
-	if (!_isLooseConfig<T.ElementValuePair.LooseConfig>(input))
-		return ownNode(input, TSKindId.ElementValuePair, 'ElementValuePair') as unknown as ReturnType<
-			typeof F.buildElementValuePair
-		>;
+	if (!_isLooseConfig<T.ElementValuePair.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.ElementValuePair, input);
+		return input as unknown as ReturnType<typeof F.buildElementValuePair>;
+	}
 	currentHandle()?.admit?.(TSKindId.ElementValuePair, [input], undefined, true);
 	return F.buildElementValuePair({
 		parameter: resolveElementValuePair_parameter(input.parameter),
@@ -5644,10 +5661,10 @@ export function coerceToModuleDeclaration<const I extends T.ModuleDeclaration.Lo
 export function coerceToModuleDeclaration(
 	input: T.ModuleDeclaration.Loose
 ): ReturnType<typeof F.buildModuleDeclaration> {
-	if (!_isLooseConfig<T.ModuleDeclaration.LooseConfig>(input))
-		return ownNode(input, TSKindId.ModuleDeclaration, 'ModuleDeclaration') as unknown as ReturnType<
-			typeof F.buildModuleDeclaration
-		>;
+	if (!_isLooseConfig<T.ModuleDeclaration.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.ModuleDeclaration, input);
+		return input as unknown as ReturnType<typeof F.buildModuleDeclaration>;
+	}
 	currentHandle()?.admit?.(TSKindId.ModuleDeclaration, [input], undefined, true);
 	return F.buildModuleDeclaration({
 		annotations: resolveModuleDeclaration_annotations(input.annotations),
@@ -5717,10 +5734,10 @@ export function coerceToRequiresModuleDirective<const I extends T.RequiresModule
 export function coerceToRequiresModuleDirective(
 	input: T.RequiresModuleDirective.Loose
 ): ReturnType<typeof F.buildRequiresModuleDirective> {
-	if (!_isLooseConfig<T.RequiresModuleDirective.LooseConfig>(input))
-		return ownNode(input, TSKindId.RequiresModuleDirective, 'RequiresModuleDirective') as unknown as ReturnType<
-			typeof F.buildRequiresModuleDirective
-		>;
+	if (!_isLooseConfig<T.RequiresModuleDirective.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.RequiresModuleDirective, input);
+		return input as unknown as ReturnType<typeof F.buildRequiresModuleDirective>;
+	}
 	currentHandle()?.admit?.(TSKindId.RequiresModuleDirective, [input], undefined, true);
 	return F.buildRequiresModuleDirective({
 		modifiers: resolveRequiresModuleDirective_modifiers(input.modifiers),
@@ -5761,10 +5778,10 @@ export function coerceToExportsModuleDirective<const I extends T.ExportsModuleDi
 export function coerceToExportsModuleDirective(
 	input: T.ExportsModuleDirective.Loose
 ): ReturnType<typeof F.buildExportsModuleDirective> {
-	if (!_isLooseConfig<T.ExportsModuleDirective.LooseConfig>(input))
-		return ownNode(input, TSKindId.ExportsModuleDirective, 'ExportsModuleDirective') as unknown as ReturnType<
-			typeof F.buildExportsModuleDirective
-		>;
+	if (!_isLooseConfig<T.ExportsModuleDirective.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.ExportsModuleDirective, input);
+		return input as unknown as ReturnType<typeof F.buildExportsModuleDirective>;
+	}
 	currentHandle()?.admit?.(TSKindId.ExportsModuleDirective, [input], undefined, true);
 	return F.buildExportsModuleDirective({
 		package: resolveExportsModuleDirective_package(input.package),
@@ -5805,10 +5822,10 @@ export function coerceToOpensModuleDirective<const I extends T.OpensModuleDirect
 export function coerceToOpensModuleDirective(
 	input: T.OpensModuleDirective.Loose
 ): ReturnType<typeof F.buildOpensModuleDirective> {
-	if (!_isLooseConfig<T.OpensModuleDirective.LooseConfig>(input))
-		return ownNode(input, TSKindId.OpensModuleDirective, 'OpensModuleDirective') as unknown as ReturnType<
-			typeof F.buildOpensModuleDirective
-		>;
+	if (!_isLooseConfig<T.OpensModuleDirective.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.OpensModuleDirective, input);
+		return input as unknown as ReturnType<typeof F.buildOpensModuleDirective>;
+	}
 	currentHandle()?.admit?.(TSKindId.OpensModuleDirective, [input], undefined, true);
 	return F.buildOpensModuleDirective({
 		package: resolveOpensModuleDirective_package(input.package),
@@ -5878,10 +5895,10 @@ export function coerceToProvidesModuleDirective<const I extends T.ProvidesModule
 export function coerceToProvidesModuleDirective(
 	input: T.ProvidesModuleDirective.Loose
 ): ReturnType<typeof F.buildProvidesModuleDirective> {
-	if (!_isLooseConfig<T.ProvidesModuleDirective.LooseConfig>(input))
-		return ownNode(input, TSKindId.ProvidesModuleDirective, 'ProvidesModuleDirective') as unknown as ReturnType<
-			typeof F.buildProvidesModuleDirective
-		>;
+	if (!_isLooseConfig<T.ProvidesModuleDirective.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.ProvidesModuleDirective, input);
+		return input as unknown as ReturnType<typeof F.buildProvidesModuleDirective>;
+	}
 	currentHandle()?.admit?.(TSKindId.ProvidesModuleDirective, [input], undefined, true);
 	return F.buildProvidesModuleDirective({
 		provided: resolveProvidesModuleDirective_provided(input.provided),
@@ -5917,10 +5934,10 @@ export function coerceToPackageDeclaration<const I extends T.PackageDeclaration.
 export function coerceToPackageDeclaration(
 	input: T.PackageDeclaration.Loose
 ): ReturnType<typeof F.buildPackageDeclaration> {
-	if (!_isLooseConfig<T.PackageDeclaration.LooseConfig>(input))
-		return ownNode(input, TSKindId.PackageDeclaration, 'PackageDeclaration') as unknown as ReturnType<
-			typeof F.buildPackageDeclaration
-		>;
+	if (!_isLooseConfig<T.PackageDeclaration.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.PackageDeclaration, input);
+		return input as unknown as ReturnType<typeof F.buildPackageDeclaration>;
+	}
 	currentHandle()?.admit?.(TSKindId.PackageDeclaration, [input], undefined, true);
 	return F.buildPackageDeclaration({
 		annotations: resolvePackageDeclaration_annotations(input.annotations),
@@ -5954,10 +5971,10 @@ export function coerceToImportDeclaration<const I extends T.ImportDeclaration.Lo
 export function coerceToImportDeclaration(
 	input: T.ImportDeclaration.Loose
 ): ReturnType<typeof F.buildImportDeclaration> {
-	if (!_isLooseConfig<T.ImportDeclaration.LooseConfig>(input))
-		return ownNode(input, TSKindId.ImportDeclaration, 'ImportDeclaration') as unknown as ReturnType<
-			typeof F.buildImportDeclaration
-		>;
+	if (!_isLooseConfig<T.ImportDeclaration.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.ImportDeclaration, input);
+		return input as unknown as ReturnType<typeof F.buildImportDeclaration>;
+	}
 	currentHandle()?.admit?.(TSKindId.ImportDeclaration, [input], undefined, true);
 	return F.buildImportDeclaration({
 		static: resolveImportDeclaration_static(input.static),
@@ -6025,10 +6042,10 @@ export function coerceToEnumDeclaration<const I extends T.EnumDeclaration.Loose>
 ): ReturnType<typeof F.buildEnumDeclaration>;
 
 export function coerceToEnumDeclaration(input: T.EnumDeclaration.Loose): ReturnType<typeof F.buildEnumDeclaration> {
-	if (!_isLooseConfig<T.EnumDeclaration.LooseConfig>(input))
-		return ownNode(input, TSKindId.EnumDeclaration, 'EnumDeclaration') as unknown as ReturnType<
-			typeof F.buildEnumDeclaration
-		>;
+	if (!_isLooseConfig<T.EnumDeclaration.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.EnumDeclaration, input);
+		return input as unknown as ReturnType<typeof F.buildEnumDeclaration>;
+	}
 	currentHandle()?.admit?.(TSKindId.EnumDeclaration, [input], undefined, true);
 	return F.buildEnumDeclaration({
 		modifiers: resolveEnumDeclaration_modifiers(input.modifiers),
@@ -6066,8 +6083,10 @@ export function coerceToEnumBody<const I extends T.EnumBody.Loose | undefined>(
 export function coerceToEnumBody(input?: undefined): ReturnType<typeof F.buildEnumBody>;
 
 export function coerceToEnumBody(input?: T.EnumBody.Loose): ReturnType<typeof F.buildEnumBody> {
-	if (!_isLooseConfig<T.EnumBody.LooseConfig | undefined>(input))
-		return ownNode(input, TSKindId.EnumBody, 'EnumBody') as unknown as ReturnType<typeof F.buildEnumBody>;
+	if (!_isLooseConfig<T.EnumBody.LooseConfig | undefined>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.EnumBody, input);
+		return input as unknown as ReturnType<typeof F.buildEnumBody>;
+	}
 	currentHandle()?.admit?.(TSKindId.EnumBody, [input], undefined, true);
 	return F.buildEnumBody({
 		enumConstants: resolveEnumBody_enumConstants(input?.enumConstants),
@@ -6138,8 +6157,10 @@ export function coerceToEnumConstant<const I extends T.EnumConstant.Loose>(
 ): ReturnType<typeof F.buildEnumConstant>;
 
 export function coerceToEnumConstant(input: T.EnumConstant.Loose): ReturnType<typeof F.buildEnumConstant> {
-	if (!_isLooseConfig<T.EnumConstant.LooseConfig>(input))
-		return ownNode(input, TSKindId.EnumConstant, 'EnumConstant') as unknown as ReturnType<typeof F.buildEnumConstant>;
+	if (!_isLooseConfig<T.EnumConstant.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.EnumConstant, input);
+		return input as unknown as ReturnType<typeof F.buildEnumConstant>;
+	}
 	currentHandle()?.admit?.(TSKindId.EnumConstant, [input], undefined, true);
 	return F.buildEnumConstant({
 		modifiers: resolveEnumConstant_modifiers(input.modifiers),
@@ -6222,10 +6243,10 @@ export function coerceToClassDeclaration<const I extends T.ClassDeclaration.Loos
 ): ReturnType<typeof F.buildClassDeclaration>;
 
 export function coerceToClassDeclaration(input: T.ClassDeclaration.Loose): ReturnType<typeof F.buildClassDeclaration> {
-	if (!_isLooseConfig<T.ClassDeclaration.LooseConfig>(input))
-		return ownNode(input, TSKindId.ClassDeclaration, 'ClassDeclaration') as unknown as ReturnType<
-			typeof F.buildClassDeclaration
-		>;
+	if (!_isLooseConfig<T.ClassDeclaration.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.ClassDeclaration, input);
+		return input as unknown as ReturnType<typeof F.buildClassDeclaration>;
+	}
 	currentHandle()?.admit?.(TSKindId.ClassDeclaration, [input], undefined, true);
 	return F.buildClassDeclaration({
 		modifiers: resolveClassDeclaration_modifiers(input.modifiers),
@@ -6389,10 +6410,10 @@ export function coerceToTypeParameter<const I extends T.TypeParameter.Loose>(
 ): ReturnType<typeof F.buildTypeParameter>;
 
 export function coerceToTypeParameter(input: T.TypeParameter.Loose): ReturnType<typeof F.buildTypeParameter> {
-	if (!_isLooseConfig<T.TypeParameter.LooseConfig>(input))
-		return ownNode(input, TSKindId.TypeParameter, 'TypeParameter') as unknown as ReturnType<
-			typeof F.buildTypeParameter
-		>;
+	if (!_isLooseConfig<T.TypeParameter.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.TypeParameter, input);
+		return input as unknown as ReturnType<typeof F.buildTypeParameter>;
+	}
 	currentHandle()?.admit?.(TSKindId.TypeParameter, [input], undefined, true);
 	return F.buildTypeParameter({
 		annotations: resolveTypeParameter_annotations(input.annotations),
@@ -6695,10 +6716,10 @@ export function coerceToConstructorDeclaration<const I extends T.ConstructorDecl
 export function coerceToConstructorDeclaration(
 	input: T.ConstructorDeclaration.Loose
 ): ReturnType<typeof F.buildConstructorDeclaration> {
-	if (!_isLooseConfig<T.ConstructorDeclaration.LooseConfig>(input))
-		return ownNode(input, TSKindId.ConstructorDeclaration, 'ConstructorDeclaration') as unknown as ReturnType<
-			typeof F.buildConstructorDeclaration
-		>;
+	if (!_isLooseConfig<T.ConstructorDeclaration.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.ConstructorDeclaration, input);
+		return input as unknown as ReturnType<typeof F.buildConstructorDeclaration>;
+	}
 	currentHandle()?.admit?.(TSKindId.ConstructorDeclaration, [input], undefined, true);
 	return F.buildConstructorDeclaration({
 		modifiers: resolveConstructorDeclaration_modifiers(input.modifiers),
@@ -6745,10 +6766,10 @@ export function coerceToConstructorBody<const I extends T.ConstructorBody.Loose 
 export function coerceToConstructorBody(input?: undefined): ReturnType<typeof F.buildConstructorBody>;
 
 export function coerceToConstructorBody(input?: T.ConstructorBody.Loose): ReturnType<typeof F.buildConstructorBody> {
-	if (!_isLooseConfig<T.ConstructorBody.LooseConfig | undefined>(input))
-		return ownNode(input, TSKindId.ConstructorBody, 'ConstructorBody') as unknown as ReturnType<
-			typeof F.buildConstructorBody
-		>;
+	if (!_isLooseConfig<T.ConstructorBody.LooseConfig | undefined>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.ConstructorBody, input);
+		return input as unknown as ReturnType<typeof F.buildConstructorBody>;
+	}
 	currentHandle()?.admit?.(TSKindId.ConstructorBody, [input], undefined, true);
 	return F.buildConstructorBody({
 		explicitConstructorInvocation: resolveConstructorBody_explicitConstructorInvocation(
@@ -6791,12 +6812,10 @@ export function coerceToExplicitConstructorInvocation<const I extends T.Explicit
 export function coerceToExplicitConstructorInvocation(
 	input: T.ExplicitConstructorInvocation.Loose
 ): ReturnType<typeof F.buildExplicitConstructorInvocation> {
-	if (!_isLooseConfig<T.ExplicitConstructorInvocation.LooseConfig>(input))
-		return ownNode(
-			input,
-			TSKindId.ExplicitConstructorInvocation,
-			'ExplicitConstructorInvocation'
-		) as unknown as ReturnType<typeof F.buildExplicitConstructorInvocation>;
+	if (!_isLooseConfig<T.ExplicitConstructorInvocation.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.ExplicitConstructorInvocation, input);
+		return input as unknown as ReturnType<typeof F.buildExplicitConstructorInvocation>;
+	}
 	currentHandle()?.admit?.(TSKindId.ExplicitConstructorInvocation, [input], undefined, true);
 	return F.buildExplicitConstructorInvocation({
 		content: resolveExplicitConstructorInvocation_content(input.content),
@@ -6821,10 +6840,10 @@ export function coerceToScopedIdentifier<const I extends T.ScopedIdentifier.Loos
 ): ReturnType<typeof F.buildScopedIdentifier>;
 
 export function coerceToScopedIdentifier(input: T.ScopedIdentifier.Loose): ReturnType<typeof F.buildScopedIdentifier> {
-	if (!_isLooseConfig<T.ScopedIdentifier.LooseConfig>(input))
-		return ownNode(input, TSKindId.ScopedIdentifier, 'ScopedIdentifier') as unknown as ReturnType<
-			typeof F.buildScopedIdentifier
-		>;
+	if (!_isLooseConfig<T.ScopedIdentifier.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.ScopedIdentifier, input);
+		return input as unknown as ReturnType<typeof F.buildScopedIdentifier>;
+	}
 	currentHandle()?.admit?.(TSKindId.ScopedIdentifier, [input], undefined, true);
 	return F.buildScopedIdentifier({
 		scope: resolveScopedIdentifier_scope(input.scope),
@@ -6862,10 +6881,10 @@ export function coerceToFieldDeclaration<const I extends T.FieldDeclaration.Loos
 ): ReturnType<typeof F.buildFieldDeclaration>;
 
 export function coerceToFieldDeclaration(input: T.FieldDeclaration.Loose): ReturnType<typeof F.buildFieldDeclaration> {
-	if (!_isLooseConfig<T.FieldDeclaration.LooseConfig>(input))
-		return ownNode(input, TSKindId.FieldDeclaration, 'FieldDeclaration') as unknown as ReturnType<
-			typeof F.buildFieldDeclaration
-		>;
+	if (!_isLooseConfig<T.FieldDeclaration.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.FieldDeclaration, input);
+		return input as unknown as ReturnType<typeof F.buildFieldDeclaration>;
+	}
 	currentHandle()?.admit?.(TSKindId.FieldDeclaration, [input], undefined, true);
 	return F.buildFieldDeclaration({
 		modifiers: resolveFieldDeclaration_modifiers(input.modifiers),
@@ -6940,10 +6959,10 @@ export function coerceToRecordDeclaration<const I extends T.RecordDeclaration.Lo
 export function coerceToRecordDeclaration(
 	input: T.RecordDeclaration.Loose
 ): ReturnType<typeof F.buildRecordDeclaration> {
-	if (!_isLooseConfig<T.RecordDeclaration.LooseConfig>(input))
-		return ownNode(input, TSKindId.RecordDeclaration, 'RecordDeclaration') as unknown as ReturnType<
-			typeof F.buildRecordDeclaration
-		>;
+	if (!_isLooseConfig<T.RecordDeclaration.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.RecordDeclaration, input);
+		return input as unknown as ReturnType<typeof F.buildRecordDeclaration>;
+	}
 	currentHandle()?.admit?.(TSKindId.RecordDeclaration, [input], undefined, true);
 	return F.buildRecordDeclaration({
 		modifiers: resolveRecordDeclaration_modifiers(input.modifiers),
@@ -6980,10 +6999,10 @@ export function coerceToAnnotationTypeDeclaration<const I extends T.AnnotationTy
 export function coerceToAnnotationTypeDeclaration(
 	input: T.AnnotationTypeDeclaration.Loose
 ): ReturnType<typeof F.buildAnnotationTypeDeclaration> {
-	if (!_isLooseConfig<T.AnnotationTypeDeclaration.LooseConfig>(input))
-		return ownNode(input, TSKindId.AnnotationTypeDeclaration, 'AnnotationTypeDeclaration') as unknown as ReturnType<
-			typeof F.buildAnnotationTypeDeclaration
-		>;
+	if (!_isLooseConfig<T.AnnotationTypeDeclaration.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.AnnotationTypeDeclaration, input);
+		return input as unknown as ReturnType<typeof F.buildAnnotationTypeDeclaration>;
+	}
 	currentHandle()?.admit?.(TSKindId.AnnotationTypeDeclaration, [input], undefined, true);
 	return F.buildAnnotationTypeDeclaration({
 		modifiers: resolveAnnotationTypeDeclaration_modifiers(input.modifiers),
@@ -7091,12 +7110,10 @@ export function coerceToAnnotationTypeElementDeclaration<const I extends T.Annot
 export function coerceToAnnotationTypeElementDeclaration(
 	input: T.AnnotationTypeElementDeclaration.Loose
 ): ReturnType<typeof F.buildAnnotationTypeElementDeclaration> {
-	if (!_isLooseConfig<T.AnnotationTypeElementDeclaration.LooseConfig>(input))
-		return ownNode(
-			input,
-			TSKindId.AnnotationTypeElementDeclaration,
-			'AnnotationTypeElementDeclaration'
-		) as unknown as ReturnType<typeof F.buildAnnotationTypeElementDeclaration>;
+	if (!_isLooseConfig<T.AnnotationTypeElementDeclaration.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.AnnotationTypeElementDeclaration, input);
+		return input as unknown as ReturnType<typeof F.buildAnnotationTypeElementDeclaration>;
+	}
 	currentHandle()?.admit?.(TSKindId.AnnotationTypeElementDeclaration, [input], undefined, true);
 	return F.buildAnnotationTypeElementDeclaration({
 		modifiers: resolveAnnotationTypeElementDeclaration_modifiers(input.modifiers),
@@ -7171,10 +7188,10 @@ export function coerceToInterfaceDeclaration<const I extends T.InterfaceDeclarat
 export function coerceToInterfaceDeclaration(
 	input: T.InterfaceDeclaration.Loose
 ): ReturnType<typeof F.buildInterfaceDeclaration> {
-	if (!_isLooseConfig<T.InterfaceDeclaration.LooseConfig>(input))
-		return ownNode(input, TSKindId.InterfaceDeclaration, 'InterfaceDeclaration') as unknown as ReturnType<
-			typeof F.buildInterfaceDeclaration
-		>;
+	if (!_isLooseConfig<T.InterfaceDeclaration.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.InterfaceDeclaration, input);
+		return input as unknown as ReturnType<typeof F.buildInterfaceDeclaration>;
+	}
 	currentHandle()?.admit?.(TSKindId.InterfaceDeclaration, [input], undefined, true);
 	return F.buildInterfaceDeclaration({
 		modifiers: resolveInterfaceDeclaration_modifiers(input.modifiers),
@@ -7289,10 +7306,10 @@ export function coerceToConstantDeclaration<const I extends T.ConstantDeclaratio
 export function coerceToConstantDeclaration(
 	input: T.ConstantDeclaration.Loose
 ): ReturnType<typeof F.buildConstantDeclaration> {
-	if (!_isLooseConfig<T.ConstantDeclaration.LooseConfig>(input))
-		return ownNode(input, TSKindId.ConstantDeclaration, 'ConstantDeclaration') as unknown as ReturnType<
-			typeof F.buildConstantDeclaration
-		>;
+	if (!_isLooseConfig<T.ConstantDeclaration.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.ConstantDeclaration, input);
+		return input as unknown as ReturnType<typeof F.buildConstantDeclaration>;
+	}
 	currentHandle()?.admit?.(TSKindId.ConstantDeclaration, [input], undefined, true);
 	return F.buildConstantDeclaration({
 		modifiers: resolveConstantDeclaration_modifiers(input.modifiers),
@@ -7354,10 +7371,10 @@ export function coerceToVariableDeclarator<const I extends T.VariableDeclarator.
 export function coerceToVariableDeclarator(
 	input: T.VariableDeclarator.Loose
 ): ReturnType<typeof F.buildVariableDeclarator> {
-	if (!_isLooseConfig<T.VariableDeclarator.LooseConfig>(input))
-		return ownNode(input, TSKindId.VariableDeclarator, 'VariableDeclarator') as unknown as ReturnType<
-			typeof F.buildVariableDeclarator
-		>;
+	if (!_isLooseConfig<T.VariableDeclarator.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.VariableDeclarator, input);
+		return input as unknown as ReturnType<typeof F.buildVariableDeclarator>;
+	}
 	currentHandle()?.admit?.(TSKindId.VariableDeclarator, [input], undefined, true);
 	return F.buildVariableDeclarator({
 		name: resolveVariableDeclarator_name(input.name),
@@ -7440,10 +7457,10 @@ export function coerceToAnnotatedType<const I extends T.AnnotatedType.Loose>(
 ): ReturnType<typeof F.buildAnnotatedType>;
 
 export function coerceToAnnotatedType(input: T.AnnotatedType.Loose): ReturnType<typeof F.buildAnnotatedType> {
-	if (!_isLooseConfig<T.AnnotatedType.LooseConfig>(input))
-		return ownNode(input, TSKindId.AnnotatedType, 'AnnotatedType') as unknown as ReturnType<
-			typeof F.buildAnnotatedType
-		>;
+	if (!_isLooseConfig<T.AnnotatedType.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.AnnotatedType, input);
+		return input as unknown as ReturnType<typeof F.buildAnnotatedType>;
+	}
 	currentHandle()?.admit?.(TSKindId.AnnotatedType, [input], undefined, true);
 	return F.buildAnnotatedType({
 		annotations: resolveAnnotatedType_annotations(input.annotations),
@@ -7492,10 +7509,10 @@ export function coerceToScopedTypeIdentifier<const I extends T.ScopedTypeIdentif
 export function coerceToScopedTypeIdentifier(
 	input: T.ScopedTypeIdentifier.Loose
 ): ReturnType<typeof F.buildScopedTypeIdentifier> {
-	if (!_isLooseConfig<T.ScopedTypeIdentifier.LooseConfig>(input))
-		return ownNode(input, TSKindId.ScopedTypeIdentifier, 'ScopedTypeIdentifier') as unknown as ReturnType<
-			typeof F.buildScopedTypeIdentifier
-		>;
+	if (!_isLooseConfig<T.ScopedTypeIdentifier.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.ScopedTypeIdentifier, input);
+		return input as unknown as ReturnType<typeof F.buildScopedTypeIdentifier>;
+	}
 	currentHandle()?.admit?.(TSKindId.ScopedTypeIdentifier, [input], undefined, true);
 	return F.buildScopedTypeIdentifier({
 		qualifier: resolveScopedTypeIdentifier_qualifier(input.qualifier),
@@ -7523,8 +7540,10 @@ export function coerceToGenericType<const I extends T.GenericType.Loose>(
 ): ReturnType<typeof F.buildGenericType>;
 
 export function coerceToGenericType(input: T.GenericType.Loose): ReturnType<typeof F.buildGenericType> {
-	if (!_isLooseConfig<T.GenericType.LooseConfig>(input))
-		return ownNode(input, TSKindId.GenericType, 'GenericType') as unknown as ReturnType<typeof F.buildGenericType>;
+	if (!_isLooseConfig<T.GenericType.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.GenericType, input);
+		return input as unknown as ReturnType<typeof F.buildGenericType>;
+	}
 	currentHandle()?.admit?.(TSKindId.GenericType, [input], undefined, true);
 	return F.buildGenericType({
 		content: resolveGenericType_content(input.content),
@@ -7552,8 +7571,10 @@ export function coerceToArrayType<const I extends T.ArrayType.Loose>(
 ): ReturnType<typeof F.buildArrayType>;
 
 export function coerceToArrayType(input: T.ArrayType.Loose): ReturnType<typeof F.buildArrayType> {
-	if (!_isLooseConfig<T.ArrayType.LooseConfig>(input))
-		return ownNode(input, TSKindId.ArrayType, 'ArrayType') as unknown as ReturnType<typeof F.buildArrayType>;
+	if (!_isLooseConfig<T.ArrayType.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.ArrayType, input);
+		return input as unknown as ReturnType<typeof F.buildArrayType>;
+	}
 	currentHandle()?.admit?.(TSKindId.ArrayType, [input], undefined, true);
 	return F.buildArrayType({
 		element: resolveArrayType_element(input.element),
@@ -7610,10 +7631,10 @@ export function coerceToFormalParameter<const I extends T.FormalParameter.Loose>
 ): ReturnType<typeof F.buildFormalParameter>;
 
 export function coerceToFormalParameter(input: T.FormalParameter.Loose): ReturnType<typeof F.buildFormalParameter> {
-	if (!_isLooseConfig<T.FormalParameter.LooseConfig>(input))
-		return ownNode(input, TSKindId.FormalParameter, 'FormalParameter') as unknown as ReturnType<
-			typeof F.buildFormalParameter
-		>;
+	if (!_isLooseConfig<T.FormalParameter.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.FormalParameter, input);
+		return input as unknown as ReturnType<typeof F.buildFormalParameter>;
+	}
 	currentHandle()?.admit?.(TSKindId.FormalParameter, [input], undefined, true);
 	return F.buildFormalParameter({
 		modifiers: resolveFormalParameter_modifiers(input.modifiers),
@@ -7662,10 +7683,10 @@ export function coerceToReceiverParameter<const I extends T.ReceiverParameter.Lo
 export function coerceToReceiverParameter(
 	input: T.ReceiverParameter.Loose
 ): ReturnType<typeof F.buildReceiverParameter> {
-	if (!_isLooseConfig<T.ReceiverParameter.LooseConfig>(input))
-		return ownNode(input, TSKindId.ReceiverParameter, 'ReceiverParameter') as unknown as ReturnType<
-			typeof F.buildReceiverParameter
-		>;
+	if (!_isLooseConfig<T.ReceiverParameter.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.ReceiverParameter, input);
+		return input as unknown as ReturnType<typeof F.buildReceiverParameter>;
+	}
 	currentHandle()?.admit?.(TSKindId.ReceiverParameter, [input], undefined, true);
 	return F.buildReceiverParameter({
 		annotations: resolveReceiverParameter_annotations(input.annotations),
@@ -7717,10 +7738,10 @@ export function coerceToSpreadParameter<const I extends T.SpreadParameter.Loose>
 ): ReturnType<typeof F.buildSpreadParameter>;
 
 export function coerceToSpreadParameter(input: T.SpreadParameter.Loose): ReturnType<typeof F.buildSpreadParameter> {
-	if (!_isLooseConfig<T.SpreadParameter.LooseConfig>(input))
-		return ownNode(input, TSKindId.SpreadParameter, 'SpreadParameter') as unknown as ReturnType<
-			typeof F.buildSpreadParameter
-		>;
+	if (!_isLooseConfig<T.SpreadParameter.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.SpreadParameter, input);
+		return input as unknown as ReturnType<typeof F.buildSpreadParameter>;
+	}
 	currentHandle()?.admit?.(TSKindId.SpreadParameter, [input], undefined, true);
 	return F.buildSpreadParameter({
 		modifiers: resolveSpreadParameter_modifiers(input.modifiers),
@@ -7785,10 +7806,10 @@ export function coerceToLocalVariableDeclaration<const I extends T.LocalVariable
 export function coerceToLocalVariableDeclaration(
 	input: T.LocalVariableDeclaration.Loose
 ): ReturnType<typeof F.buildLocalVariableDeclaration> {
-	if (!_isLooseConfig<T.LocalVariableDeclaration.LooseConfig>(input))
-		return ownNode(input, TSKindId.LocalVariableDeclaration, 'LocalVariableDeclaration') as unknown as ReturnType<
-			typeof F.buildLocalVariableDeclaration
-		>;
+	if (!_isLooseConfig<T.LocalVariableDeclaration.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.LocalVariableDeclaration, input);
+		return input as unknown as ReturnType<typeof F.buildLocalVariableDeclaration>;
+	}
 	currentHandle()?.admit?.(TSKindId.LocalVariableDeclaration, [input], undefined, true);
 	return F.buildLocalVariableDeclaration({
 		modifiers: resolveLocalVariableDeclaration_modifiers(input.modifiers),
@@ -7900,10 +7921,10 @@ export function coerceToMethodDeclaration<const I extends T.MethodDeclaration.Lo
 export function coerceToMethodDeclaration(
 	input: T.MethodDeclaration.Loose
 ): ReturnType<typeof F.buildMethodDeclaration> {
-	if (!_isLooseConfig<T.MethodDeclaration.LooseConfig>(input))
-		return ownNode(input, TSKindId.MethodDeclaration, 'MethodDeclaration') as unknown as ReturnType<
-			typeof F.buildMethodDeclaration
-		>;
+	if (!_isLooseConfig<T.MethodDeclaration.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.MethodDeclaration, input);
+		return input as unknown as ReturnType<typeof F.buildMethodDeclaration>;
+	}
 	currentHandle()?.admit?.(TSKindId.MethodDeclaration, [input], undefined, true);
 	return F.buildMethodDeclaration({
 		modifiers: resolveMethodDeclaration_modifiers(input.modifiers),
@@ -7945,12 +7966,10 @@ export function coerceToCompactConstructorDeclaration<const I extends T.CompactC
 export function coerceToCompactConstructorDeclaration(
 	input: T.CompactConstructorDeclaration.Loose
 ): ReturnType<typeof F.buildCompactConstructorDeclaration> {
-	if (!_isLooseConfig<T.CompactConstructorDeclaration.LooseConfig>(input))
-		return ownNode(
-			input,
-			TSKindId.CompactConstructorDeclaration,
-			'CompactConstructorDeclaration'
-		) as unknown as ReturnType<typeof F.buildCompactConstructorDeclaration>;
+	if (!_isLooseConfig<T.CompactConstructorDeclaration.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.CompactConstructorDeclaration, input);
+		return input as unknown as ReturnType<typeof F.buildCompactConstructorDeclaration>;
+	}
 	currentHandle()?.admit?.(TSKindId.CompactConstructorDeclaration, [input], undefined, true);
 	return F.buildCompactConstructorDeclaration({
 		modifiers: resolveCompactConstructorDeclaration_modifiers(input.modifiers),
@@ -7972,8 +7991,10 @@ export function coerceToIdentifier<const I extends T.Identifier.Loose>(
 ): ReturnType<typeof F.buildIdentifier>;
 
 export function coerceToIdentifier(input: T.Identifier.Loose): ReturnType<typeof F.buildIdentifier> {
-	if (typeof input !== 'string')
-		return ownNode(input, TSKindId.Identifier, 'Identifier') as unknown as ReturnType<typeof F.buildIdentifier>;
+	if (typeof input !== 'string') {
+		currentHandle()?.admitOwn?.(TSKindId.Identifier, input);
+		return input as unknown as ReturnType<typeof F.buildIdentifier>;
+	}
 	return F.buildIdentifier(input as Parameters<typeof F.buildIdentifier>[0]);
 }
 
@@ -7988,8 +8009,10 @@ export function coerceToLineComment<const I extends T.LineComment.Loose>(
 ): ReturnType<typeof F.buildLineComment>;
 
 export function coerceToLineComment(input: T.LineComment.Loose): ReturnType<typeof F.buildLineComment> {
-	if (isNodeValue(input))
-		return ownNode(input, TSKindId.LineComment, 'LineComment') as unknown as ReturnType<typeof F.buildLineComment>;
+	if (isNodeValue(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.LineComment, input);
+		return input as unknown as ReturnType<typeof F.buildLineComment>;
+	}
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.LineComment))
 		currentHandle()?.admit?.(TSKindId.LineComment, [input], undefined, true);
 	return F.buildLineComment(
@@ -8018,8 +8041,10 @@ export function coerceToBlockComment<const I extends T.BlockComment.Loose>(
 ): ReturnType<typeof F.buildBlockComment>;
 
 export function coerceToBlockComment(input: T.BlockComment.Loose): ReturnType<typeof F.buildBlockComment> {
-	if (isNodeValue(input))
-		return ownNode(input, TSKindId.BlockComment, 'BlockComment') as unknown as ReturnType<typeof F.buildBlockComment>;
+	if (isNodeValue(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.BlockComment, input);
+		return input as unknown as ReturnType<typeof F.buildBlockComment>;
+	}
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.BlockComment))
 		currentHandle()?.admit?.(TSKindId.BlockComment, [input], undefined, true);
 	return F.buildBlockComment(
@@ -8044,10 +8069,10 @@ export function coerceToDecimalIntegerLiteralArm1<const I extends T.DecimalInteg
 export function coerceToDecimalIntegerLiteralArm1(
 	input: T.DecimalIntegerLiteralArm1.Loose
 ): ReturnType<typeof F.buildDecimalIntegerLiteralArm1> {
-	if (typeof input !== 'string')
-		return ownNode(input, TSKindId.DecimalIntegerLiteralArm1, 'DecimalIntegerLiteralArm1') as unknown as ReturnType<
-			typeof F.buildDecimalIntegerLiteralArm1
-		>;
+	if (typeof input !== 'string') {
+		currentHandle()?.admitOwn?.(TSKindId.DecimalIntegerLiteralArm1, input);
+		return input as unknown as ReturnType<typeof F.buildDecimalIntegerLiteralArm1>;
+	}
 	return F.buildDecimalIntegerLiteralArm1(input as Parameters<typeof F.buildDecimalIntegerLiteralArm1>[0]);
 }
 
@@ -8058,10 +8083,10 @@ export function coerceToDecimalIntegerLiteralArm2<const I extends T.DecimalInteg
 export function coerceToDecimalIntegerLiteralArm2(
 	input: T.DecimalIntegerLiteralArm2.Loose
 ): ReturnType<typeof F.buildDecimalIntegerLiteralArm2> {
-	if (typeof input !== 'string' && !(typeof input === 'number' || typeof input === 'bigint'))
-		return ownNode(input, TSKindId.DecimalIntegerLiteralArm2, 'DecimalIntegerLiteralArm2') as unknown as ReturnType<
-			typeof F.buildDecimalIntegerLiteralArm2
-		>;
+	if (typeof input !== 'string' && !(typeof input === 'number' || typeof input === 'bigint')) {
+		currentHandle()?.admitOwn?.(TSKindId.DecimalIntegerLiteralArm2, input);
+		return input as unknown as ReturnType<typeof F.buildDecimalIntegerLiteralArm2>;
+	}
 	return F.buildDecimalIntegerLiteralArm2(input as Parameters<typeof F.buildDecimalIntegerLiteralArm2>[0]);
 }
 
@@ -8094,12 +8119,10 @@ export function coerceToDecimalFloatingPointLiteralArm1<const I extends T.Decima
 export function coerceToDecimalFloatingPointLiteralArm1(
 	input: T.DecimalFloatingPointLiteralArm1.Loose
 ): ReturnType<typeof F.buildDecimalFloatingPointLiteralArm1> {
-	if (!_isLooseConfig<T.DecimalFloatingPointLiteralArm1.LooseConfig | string | number>(input))
-		return ownNode(
-			input,
-			TSKindId.DecimalFloatingPointLiteralArm1,
-			'DecimalFloatingPointLiteralArm1'
-		) as unknown as ReturnType<typeof F.buildDecimalFloatingPointLiteralArm1>;
+	if (!_isLooseConfig<T.DecimalFloatingPointLiteralArm1.LooseConfig | string | number>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.DecimalFloatingPointLiteralArm1, input);
+		return input as unknown as ReturnType<typeof F.buildDecimalFloatingPointLiteralArm1>;
+	}
 	currentHandle()?.admit?.(TSKindId.DecimalFloatingPointLiteralArm1, [input], undefined, true);
 	const _cfg = (
 		typeof input === 'string' || typeof input === 'number'
@@ -8139,12 +8162,10 @@ export function coerceToDecimalFloatingPointLiteralArm2<const I extends T.Decima
 export function coerceToDecimalFloatingPointLiteralArm2(
 	input: T.DecimalFloatingPointLiteralArm2.Loose
 ): ReturnType<typeof F.buildDecimalFloatingPointLiteralArm2> {
-	if (isNodeValue(input))
-		return ownNode(
-			input,
-			TSKindId.DecimalFloatingPointLiteralArm2,
-			'DecimalFloatingPointLiteralArm2'
-		) as unknown as ReturnType<typeof F.buildDecimalFloatingPointLiteralArm2>;
+	if (isNodeValue(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.DecimalFloatingPointLiteralArm2, input);
+		return input as unknown as ReturnType<typeof F.buildDecimalFloatingPointLiteralArm2>;
+	}
 	if (
 		currentHandle()?.admit !== undefined &&
 		isWrapperConfig(input, 'content', TSKindId.DecimalFloatingPointLiteralArm2)
@@ -8201,12 +8222,10 @@ export function coerceToDecimalFloatingPointLiteralArm3Arm1<
 export function coerceToDecimalFloatingPointLiteralArm3Arm1(
 	input: T.DecimalFloatingPointLiteralArm3Arm1.Loose
 ): ReturnType<typeof F.buildDecimalFloatingPointLiteralArm3Arm1> {
-	if (!_isLooseConfig<T.DecimalFloatingPointLiteralArm3Arm1.LooseConfig | string>(input))
-		return ownNode(
-			input,
-			TSKindId.DecimalFloatingPointLiteralArm3Arm1,
-			'DecimalFloatingPointLiteralArm3Arm1'
-		) as unknown as ReturnType<typeof F.buildDecimalFloatingPointLiteralArm3Arm1>;
+	if (!_isLooseConfig<T.DecimalFloatingPointLiteralArm3Arm1.LooseConfig | string>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.DecimalFloatingPointLiteralArm3Arm1, input);
+		return input as unknown as ReturnType<typeof F.buildDecimalFloatingPointLiteralArm3Arm1>;
+	}
 	currentHandle()?.admit?.(TSKindId.DecimalFloatingPointLiteralArm3Arm1, [input], undefined, true);
 	const _cfg = (
 		typeof input === 'string'
@@ -8261,12 +8280,10 @@ export function coerceToDecimalFloatingPointLiteralArm3Arm2<
 export function coerceToDecimalFloatingPointLiteralArm3Arm2(
 	input: T.DecimalFloatingPointLiteralArm3Arm2.Loose
 ): ReturnType<typeof F.buildDecimalFloatingPointLiteralArm3Arm2> {
-	if (!_isLooseConfig<T.DecimalFloatingPointLiteralArm3Arm2.LooseConfig | string | number>(input))
-		return ownNode(
-			input,
-			TSKindId.DecimalFloatingPointLiteralArm3Arm2,
-			'DecimalFloatingPointLiteralArm3Arm2'
-		) as unknown as ReturnType<typeof F.buildDecimalFloatingPointLiteralArm3Arm2>;
+	if (!_isLooseConfig<T.DecimalFloatingPointLiteralArm3Arm2.LooseConfig | string | number>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.DecimalFloatingPointLiteralArm3Arm2, input);
+		return input as unknown as ReturnType<typeof F.buildDecimalFloatingPointLiteralArm3Arm2>;
+	}
 	currentHandle()?.admit?.(TSKindId.DecimalFloatingPointLiteralArm3Arm2, [input], undefined, true);
 	const _cfg = (
 		typeof input === 'string' || typeof input === 'number'
@@ -8293,12 +8310,10 @@ export function coerceToDecimalFloatingPointLiteralArm4Arm1<
 export function coerceToDecimalFloatingPointLiteralArm4Arm1(
 	input: T.DecimalFloatingPointLiteralArm4Arm1.Loose
 ): ReturnType<typeof F.buildDecimalFloatingPointLiteralArm4Arm1> {
-	if (typeof input !== 'string')
-		return ownNode(
-			input,
-			TSKindId.DecimalFloatingPointLiteralArm4Arm1,
-			'DecimalFloatingPointLiteralArm4Arm1'
-		) as unknown as ReturnType<typeof F.buildDecimalFloatingPointLiteralArm4Arm1>;
+	if (typeof input !== 'string') {
+		currentHandle()?.admitOwn?.(TSKindId.DecimalFloatingPointLiteralArm4Arm1, input);
+		return input as unknown as ReturnType<typeof F.buildDecimalFloatingPointLiteralArm4Arm1>;
+	}
 	return F.buildDecimalFloatingPointLiteralArm4Arm1(
 		input as Parameters<typeof F.buildDecimalFloatingPointLiteralArm4Arm1>[0]
 	);
@@ -8313,12 +8328,10 @@ export function coerceToDecimalFloatingPointLiteralArm4Arm2<
 export function coerceToDecimalFloatingPointLiteralArm4Arm2(
 	input: T.DecimalFloatingPointLiteralArm4Arm2.Loose
 ): ReturnType<typeof F.buildDecimalFloatingPointLiteralArm4Arm2> {
-	if (typeof input !== 'string')
-		return ownNode(
-			input,
-			TSKindId.DecimalFloatingPointLiteralArm4Arm2,
-			'DecimalFloatingPointLiteralArm4Arm2'
-		) as unknown as ReturnType<typeof F.buildDecimalFloatingPointLiteralArm4Arm2>;
+	if (typeof input !== 'string') {
+		currentHandle()?.admitOwn?.(TSKindId.DecimalFloatingPointLiteralArm4Arm2, input);
+		return input as unknown as ReturnType<typeof F.buildDecimalFloatingPointLiteralArm4Arm2>;
+	}
 	return F.buildDecimalFloatingPointLiteralArm4Arm2(
 		input as Parameters<typeof F.buildDecimalFloatingPointLiteralArm4Arm2>[0]
 	);
@@ -8331,10 +8344,10 @@ export function coerceToHexFloatingPointLiteralArm1<const I extends T.HexFloatin
 export function coerceToHexFloatingPointLiteralArm1(
 	input: T.HexFloatingPointLiteralArm1.Loose
 ): ReturnType<typeof F.buildHexFloatingPointLiteralArm1> {
-	if (typeof input !== 'string')
-		return ownNode(input, TSKindId.HexFloatingPointLiteralArm1, 'HexFloatingPointLiteralArm1') as unknown as ReturnType<
-			typeof F.buildHexFloatingPointLiteralArm1
-		>;
+	if (typeof input !== 'string') {
+		currentHandle()?.admitOwn?.(TSKindId.HexFloatingPointLiteralArm1, input);
+		return input as unknown as ReturnType<typeof F.buildHexFloatingPointLiteralArm1>;
+	}
 	return F.buildHexFloatingPointLiteralArm1(input as Parameters<typeof F.buildHexFloatingPointLiteralArm1>[0]);
 }
 
@@ -8363,10 +8376,10 @@ export function coerceToHexFloatingPointLiteralArm2<const I extends T.HexFloatin
 export function coerceToHexFloatingPointLiteralArm2(
 	input: T.HexFloatingPointLiteralArm2.Loose
 ): ReturnType<typeof F.buildHexFloatingPointLiteralArm2> {
-	if (!_isLooseConfig<T.HexFloatingPointLiteralArm2.LooseConfig | string>(input))
-		return ownNode(input, TSKindId.HexFloatingPointLiteralArm2, 'HexFloatingPointLiteralArm2') as unknown as ReturnType<
-			typeof F.buildHexFloatingPointLiteralArm2
-		>;
+	if (!_isLooseConfig<T.HexFloatingPointLiteralArm2.LooseConfig | string>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.HexFloatingPointLiteralArm2, input);
+		return input as unknown as ReturnType<typeof F.buildHexFloatingPointLiteralArm2>;
+	}
 	currentHandle()?.admit?.(TSKindId.HexFloatingPointLiteralArm2, [input], undefined, true);
 	const _cfg = (
 		typeof input === 'string'
@@ -8393,10 +8406,10 @@ export function coerceToEscapeSequenceArm1<const I extends T.EscapeSequenceArm1.
 export function coerceToEscapeSequenceArm1(
 	input: T.EscapeSequenceArm1.Loose
 ): ReturnType<typeof F.buildEscapeSequenceArm1> {
-	if (isNodeValue(input))
-		return ownNode(input, TSKindId.EscapeSequenceArm1, 'EscapeSequenceArm1') as unknown as ReturnType<
-			typeof F.buildEscapeSequenceArm1
-		>;
+	if (isNodeValue(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.EscapeSequenceArm1, input);
+		return input as unknown as ReturnType<typeof F.buildEscapeSequenceArm1>;
+	}
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.EscapeSequenceArm1))
 		currentHandle()?.admit?.(TSKindId.EscapeSequenceArm1, [input], undefined, true);
 	return F.buildEscapeSequenceArm1(
@@ -8439,10 +8452,10 @@ export function coerceToEscapeSequenceArm2<const I extends T.EscapeSequenceArm2.
 export function coerceToEscapeSequenceArm2(
 	input: T.EscapeSequenceArm2.Loose
 ): ReturnType<typeof F.buildEscapeSequenceArm2> {
-	if (isNodeValue(input))
-		return ownNode(input, TSKindId.EscapeSequenceArm2, 'EscapeSequenceArm2') as unknown as ReturnType<
-			typeof F.buildEscapeSequenceArm2
-		>;
+	if (isNodeValue(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.EscapeSequenceArm2, input);
+		return input as unknown as ReturnType<typeof F.buildEscapeSequenceArm2>;
+	}
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.EscapeSequenceArm2))
 		currentHandle()?.admit?.(TSKindId.EscapeSequenceArm2, [input], undefined, true);
 	const _value = configFieldOr(
@@ -8470,10 +8483,10 @@ export function coerceToEscapeSequenceArm3<const I extends T.EscapeSequenceArm3.
 export function coerceToEscapeSequenceArm3(
 	input: T.EscapeSequenceArm3.Loose
 ): ReturnType<typeof F.buildEscapeSequenceArm3> {
-	if (isNodeValue(input))
-		return ownNode(input, TSKindId.EscapeSequenceArm3, 'EscapeSequenceArm3') as unknown as ReturnType<
-			typeof F.buildEscapeSequenceArm3
-		>;
+	if (isNodeValue(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.EscapeSequenceArm3, input);
+		return input as unknown as ReturnType<typeof F.buildEscapeSequenceArm3>;
+	}
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.EscapeSequenceArm3))
 		currentHandle()?.admit?.(TSKindId.EscapeSequenceArm3, [input], undefined, true);
 	return F.buildEscapeSequenceArm3(
@@ -8506,10 +8519,10 @@ export function coerceToEscapeSequenceArm4<const I extends T.EscapeSequenceArm4.
 export function coerceToEscapeSequenceArm4(
 	input: T.EscapeSequenceArm4.Loose
 ): ReturnType<typeof F.buildEscapeSequenceArm4> {
-	if (isNodeValue(input))
-		return ownNode(input, TSKindId.EscapeSequenceArm4, 'EscapeSequenceArm4') as unknown as ReturnType<
-			typeof F.buildEscapeSequenceArm4
-		>;
+	if (isNodeValue(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.EscapeSequenceArm4, input);
+		return input as unknown as ReturnType<typeof F.buildEscapeSequenceArm4>;
+	}
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.EscapeSequenceArm4))
 		currentHandle()?.admit?.(TSKindId.EscapeSequenceArm4, [input], undefined, true);
 	return F.buildEscapeSequenceArm4(
@@ -8542,10 +8555,10 @@ export function coerceToEscapeSequenceArm5<const I extends T.EscapeSequenceArm5.
 export function coerceToEscapeSequenceArm5(
 	input: T.EscapeSequenceArm5.Loose
 ): ReturnType<typeof F.buildEscapeSequenceArm5> {
-	if (isNodeValue(input))
-		return ownNode(input, TSKindId.EscapeSequenceArm5, 'EscapeSequenceArm5') as unknown as ReturnType<
-			typeof F.buildEscapeSequenceArm5
-		>;
+	if (isNodeValue(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.EscapeSequenceArm5, input);
+		return input as unknown as ReturnType<typeof F.buildEscapeSequenceArm5>;
+	}
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.EscapeSequenceArm5))
 		currentHandle()?.admit?.(TSKindId.EscapeSequenceArm5, [input], undefined, true);
 	return F.buildEscapeSequenceArm5(
@@ -8619,10 +8632,10 @@ export function coerceToArrayCreationExpressionArm2(
 export function coerceToArrayCreationExpressionArm2(
 	input?: T.ArrayCreationExpressionArm2.Loose
 ): ReturnType<typeof F.buildArrayCreationExpressionArm2> {
-	if (!_isLooseConfig<T.ArrayCreationExpressionArm2.LooseConfig | undefined>(input))
-		return ownNode(input, TSKindId.ArrayCreationExpressionArm2, 'ArrayCreationExpressionArm2') as unknown as ReturnType<
-			typeof F.buildArrayCreationExpressionArm2
-		>;
+	if (!_isLooseConfig<T.ArrayCreationExpressionArm2.LooseConfig | undefined>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.ArrayCreationExpressionArm2, input);
+		return input as unknown as ReturnType<typeof F.buildArrayCreationExpressionArm2>;
+	}
 	currentHandle()?.admit?.(TSKindId.ArrayCreationExpressionArm2, [input], undefined, true);
 	return F.buildArrayCreationExpressionArm2({
 		dimensions: resolveArrayCreationExpressionArm2_dimensions(input?.dimensions) ?? F.buildDimensions(),
@@ -8818,12 +8831,10 @@ export function coerceToExplicitConstructorInvocationArm1<const I extends T.Expl
 export function coerceToExplicitConstructorInvocationArm1(
 	input: T.ExplicitConstructorInvocationArm1.Loose
 ): ReturnType<typeof F.buildExplicitConstructorInvocationArm1> {
-	if (!_isLooseConfig<T.ExplicitConstructorInvocationArm1.LooseConfig>(input))
-		return ownNode(
-			input,
-			TSKindId.ExplicitConstructorInvocationArm1,
-			'ExplicitConstructorInvocationArm1'
-		) as unknown as ReturnType<typeof F.buildExplicitConstructorInvocationArm1>;
+	if (!_isLooseConfig<T.ExplicitConstructorInvocationArm1.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.ExplicitConstructorInvocationArm1, input);
+		return input as unknown as ReturnType<typeof F.buildExplicitConstructorInvocationArm1>;
+	}
 	currentHandle()?.admit?.(TSKindId.ExplicitConstructorInvocationArm1, [input], undefined, true);
 	return F.buildExplicitConstructorInvocationArm1({
 		typeArguments: resolveExplicitConstructorInvocationArm1_typeArguments(input.typeArguments),
@@ -8867,12 +8878,10 @@ export function coerceToExplicitConstructorInvocationArm2<const I extends T.Expl
 export function coerceToExplicitConstructorInvocationArm2(
 	input: T.ExplicitConstructorInvocationArm2.Loose
 ): ReturnType<typeof F.buildExplicitConstructorInvocationArm2> {
-	if (!_isLooseConfig<T.ExplicitConstructorInvocationArm2.LooseConfig>(input))
-		return ownNode(
-			input,
-			TSKindId.ExplicitConstructorInvocationArm2,
-			'ExplicitConstructorInvocationArm2'
-		) as unknown as ReturnType<typeof F.buildExplicitConstructorInvocationArm2>;
+	if (!_isLooseConfig<T.ExplicitConstructorInvocationArm2.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.ExplicitConstructorInvocationArm2, input);
+		return input as unknown as ReturnType<typeof F.buildExplicitConstructorInvocationArm2>;
+	}
 	currentHandle()?.admit?.(TSKindId.ExplicitConstructorInvocationArm2, [input], undefined, true);
 	return F.buildExplicitConstructorInvocationArm2({
 		object: resolveExplicitConstructorInvocationArm2_object(input.object),
@@ -9053,10 +9062,10 @@ export function coerceToObjectCreationExpressionArm<const I extends T.ObjectCrea
 export function coerceToObjectCreationExpressionArm(
 	input: T.ObjectCreationExpressionArm.Loose
 ): ReturnType<typeof F.buildObjectCreationExpressionArm> {
-	if (!_isLooseConfig<T.ObjectCreationExpressionArm.LooseConfig>(input))
-		return ownNode(input, TSKindId.ObjectCreationExpressionArm, 'ObjectCreationExpressionArm') as unknown as ReturnType<
-			typeof F.buildObjectCreationExpressionArm
-		>;
+	if (!_isLooseConfig<T.ObjectCreationExpressionArm.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.ObjectCreationExpressionArm, input);
+		return input as unknown as ReturnType<typeof F.buildObjectCreationExpressionArm>;
+	}
 	currentHandle()?.admit?.(TSKindId.ObjectCreationExpressionArm, [input], undefined, true);
 	return F.buildObjectCreationExpressionArm({
 		primaryExpression: resolveObjectCreationExpressionArm_primaryExpression(input.primaryExpression),
@@ -9112,10 +9121,10 @@ export function coerceToMethodInvocationArm<const I extends T.MethodInvocationAr
 export function coerceToMethodInvocationArm(
 	input: T.MethodInvocationArm.Loose
 ): ReturnType<typeof F.buildMethodInvocationArm> {
-	if (!_isLooseConfig<T.MethodInvocationArm.LooseConfig>(input))
-		return ownNode(input, TSKindId.MethodInvocationArm, 'MethodInvocationArm') as unknown as ReturnType<
-			typeof F.buildMethodInvocationArm
-		>;
+	if (!_isLooseConfig<T.MethodInvocationArm.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.MethodInvocationArm, input);
+		return input as unknown as ReturnType<typeof F.buildMethodInvocationArm>;
+	}
 	currentHandle()?.admit?.(TSKindId.MethodInvocationArm, [input], undefined, true);
 	return F.buildMethodInvocationArm({
 		object: resolveMethodInvocationArm_object(input.object),
@@ -9203,10 +9212,10 @@ export function coerceToSwitchLabelArm<const I extends T.SwitchLabelArm.Loose>(
 ): ReturnType<typeof F.buildSwitchLabelArm>;
 
 export function coerceToSwitchLabelArm(input: T.SwitchLabelArm.Loose): ReturnType<typeof F.buildSwitchLabelArm> {
-	if (!_isLooseConfig<T.SwitchLabelArm.LooseConfig>(input))
-		return ownNode(input, TSKindId.SwitchLabelArm, 'SwitchLabelArm') as unknown as ReturnType<
-			typeof F.buildSwitchLabelArm
-		>;
+	if (!_isLooseConfig<T.SwitchLabelArm.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.SwitchLabelArm, input);
+		return input as unknown as ReturnType<typeof F.buildSwitchLabelArm>;
+	}
 	currentHandle()?.admit?.(TSKindId.SwitchLabelArm, [input], undefined, true);
 	return F.buildSwitchLabelArm({
 		contents: resolveSwitchLabelArm_contents(input.contents),
@@ -9246,10 +9255,10 @@ export function coerceToRecordPatternComponentArm<const I extends T.RecordPatter
 export function coerceToRecordPatternComponentArm(
 	input: T.RecordPatternComponentArm.Loose
 ): ReturnType<typeof F.buildRecordPatternComponentArm> {
-	if (!_isLooseConfig<T.RecordPatternComponentArm.LooseConfig>(input))
-		return ownNode(input, TSKindId.RecordPatternComponentArm, 'RecordPatternComponentArm') as unknown as ReturnType<
-			typeof F.buildRecordPatternComponentArm
-		>;
+	if (!_isLooseConfig<T.RecordPatternComponentArm.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.RecordPatternComponentArm, input);
+		return input as unknown as ReturnType<typeof F.buildRecordPatternComponentArm>;
+	}
 	currentHandle()?.admit?.(TSKindId.RecordPatternComponentArm, [input], undefined, true);
 	return F.buildRecordPatternComponentArm({
 		unannotatedType: resolveRecordPatternComponentArm_unannotatedType(input.unannotatedType),
@@ -9304,10 +9313,10 @@ export function coerceToAssertStatementArm<const I extends T.AssertStatementArm.
 export function coerceToAssertStatementArm(
 	input: T.AssertStatementArm.Loose
 ): ReturnType<typeof F.buildAssertStatementArm> {
-	if (!_isLooseConfig<T.AssertStatementArm.LooseConfig>(input))
-		return ownNode(input, TSKindId.AssertStatementArm, 'AssertStatementArm') as unknown as ReturnType<
-			typeof F.buildAssertStatementArm
-		>;
+	if (!_isLooseConfig<T.AssertStatementArm.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.AssertStatementArm, input);
+		return input as unknown as ReturnType<typeof F.buildAssertStatementArm>;
+	}
 	currentHandle()?.admit?.(TSKindId.AssertStatementArm, [input], undefined, true);
 	return F.buildAssertStatementArm({
 		condition: resolveAssertStatementArm_condition(input.condition),
@@ -9361,8 +9370,10 @@ export function coerceToResourceArm<const I extends T.ResourceArm.Loose>(
 ): ReturnType<typeof F.buildResourceArm>;
 
 export function coerceToResourceArm(input: T.ResourceArm.Loose): ReturnType<typeof F.buildResourceArm> {
-	if (!_isLooseConfig<T.ResourceArm.LooseConfig>(input))
-		return ownNode(input, TSKindId.ResourceArm, 'ResourceArm') as unknown as ReturnType<typeof F.buildResourceArm>;
+	if (!_isLooseConfig<T.ResourceArm.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.ResourceArm, input);
+		return input as unknown as ReturnType<typeof F.buildResourceArm>;
+	}
 	currentHandle()?.admit?.(TSKindId.ResourceArm, [input], undefined, true);
 	return F.buildResourceArm({
 		modifiers: resolveResourceArm_modifiers(input.modifiers),
@@ -9457,10 +9468,10 @@ export function coerceToTextBlockWhiteSpace<const I extends T.TextBlockWhiteSpac
 export function coerceToTextBlockWhiteSpace(
 	input: T.TextBlockWhiteSpace.Loose
 ): ReturnType<typeof F.buildTextBlockWhiteSpace> {
-	if (typeof input !== 'string')
-		return ownNode(input, TSKindId.TextBlockWhiteSpace, 'TextBlockWhiteSpace') as unknown as ReturnType<
-			typeof F.buildTextBlockWhiteSpace
-		>;
+	if (typeof input !== 'string') {
+		currentHandle()?.admitOwn?.(TSKindId.TextBlockWhiteSpace, input);
+		return input as unknown as ReturnType<typeof F.buildTextBlockWhiteSpace>;
+	}
 	return F.buildTextBlockWhiteSpace(input as Parameters<typeof F.buildTextBlockWhiteSpace>[0]);
 }
 
@@ -9520,10 +9531,10 @@ export function coerceToFormalParametersList(input?: undefined): ReturnType<type
 export function coerceToFormalParametersList(
 	input?: T.FormalParametersList.Loose
 ): ReturnType<typeof F.buildFormalParametersList> {
-	if (!_isLooseConfig<T.FormalParametersList.LooseConfig | undefined>(input))
-		return ownNode(input, TSKindId.FormalParametersList, 'FormalParametersList') as unknown as ReturnType<
-			typeof F.buildFormalParametersList
-		>;
+	if (!_isLooseConfig<T.FormalParametersList.LooseConfig | undefined>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.FormalParametersList, input);
+		return input as unknown as ReturnType<typeof F.buildFormalParametersList>;
+	}
 	currentHandle()?.admit?.(TSKindId.FormalParametersList, [input], undefined, true);
 	return F.buildFormalParametersList({
 		receiverParameter: resolveFormalParametersList_receiverParameter(input?.receiverParameter),
@@ -9590,10 +9601,10 @@ export function coerceToStringLiteralTextBlock(input?: undefined): ReturnType<ty
 export function coerceToStringLiteralTextBlock(
 	input?: T.StringLiteralTextBlock.Loose
 ): ReturnType<typeof F.buildStringLiteralTextBlock> {
-	if (!_isLooseConfig<T.StringLiteralTextBlock.LooseConfig | undefined>(input))
-		return ownNode(input, TSKindId.StringLiteralTextBlock, 'StringLiteralTextBlock') as unknown as ReturnType<
-			typeof F.buildStringLiteralTextBlock
-		>;
+	if (!_isLooseConfig<T.StringLiteralTextBlock.LooseConfig | undefined>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.StringLiteralTextBlock, input);
+		return input as unknown as ReturnType<typeof F.buildStringLiteralTextBlock>;
+	}
 	currentHandle()?.admit?.(TSKindId.StringLiteralTextBlock, [input], undefined, true);
 	return F.buildStringLiteralTextBlock({
 		whiteSpace: resolveStringLiteralTextBlock_whiteSpace(input?.whiteSpace),
@@ -9622,10 +9633,10 @@ export function coerceToTryStatementCatches<const I extends T.TryStatementCatche
 export function coerceToTryStatementCatches(
 	input: T.TryStatementCatches.Loose
 ): ReturnType<typeof F.buildTryStatementCatches> {
-	if (!_isLooseConfig<T.TryStatementCatches.LooseConfig>(input))
-		return ownNode(input, TSKindId.TryStatementCatches, 'TryStatementCatches') as unknown as ReturnType<
-			typeof F.buildTryStatementCatches
-		>;
+	if (!_isLooseConfig<T.TryStatementCatches.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.TryStatementCatches, input);
+		return input as unknown as ReturnType<typeof F.buildTryStatementCatches>;
+	}
 	currentHandle()?.admit?.(TSKindId.TryStatementCatches, [input], undefined, true);
 	return F.buildTryStatementCatches({
 		body: resolveTryStatementCatches_body(input.body),
@@ -9667,10 +9678,10 @@ export function coerceToTryStatementFinally(input?: undefined): ReturnType<typeo
 export function coerceToTryStatementFinally(
 	input?: T.TryStatementFinally.Loose
 ): ReturnType<typeof F.buildTryStatementFinally> {
-	if (!_isLooseConfig<T.TryStatementFinally.LooseConfig | undefined>(input))
-		return ownNode(input, TSKindId.TryStatementFinally, 'TryStatementFinally') as unknown as ReturnType<
-			typeof F.buildTryStatementFinally
-		>;
+	if (!_isLooseConfig<T.TryStatementFinally.LooseConfig | undefined>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.TryStatementFinally, input);
+		return input as unknown as ReturnType<typeof F.buildTryStatementFinally>;
+	}
 	currentHandle()?.admit?.(TSKindId.TryStatementFinally, [input], undefined, true);
 	return F.buildTryStatementFinally({
 		body: resolveTryStatementFinally_body(input?.body),
@@ -9715,10 +9726,10 @@ export function coerceToUpdateExpressionPostfix<const I extends T.UpdateExpressi
 export function coerceToUpdateExpressionPostfix(
 	input: T.UpdateExpressionPostfix.Loose
 ): ReturnType<typeof F.buildUpdateExpressionPostfix> {
-	if (!_isLooseConfig<T.UpdateExpressionPostfix.LooseConfig>(input))
-		return ownNode(input, TSKindId.UpdateExpressionPostfix, 'UpdateExpressionPostfix') as unknown as ReturnType<
-			typeof F.buildUpdateExpressionPostfix
-		>;
+	if (!_isLooseConfig<T.UpdateExpressionPostfix.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.UpdateExpressionPostfix, input);
+		return input as unknown as ReturnType<typeof F.buildUpdateExpressionPostfix>;
+	}
 	currentHandle()?.admit?.(TSKindId.UpdateExpressionPostfix, [input], undefined, true);
 	return F.buildUpdateExpressionPostfix({
 		expression: resolveUpdateExpressionPostfix_expression(input.expression),
@@ -9762,10 +9773,10 @@ export function coerceToUpdateExpressionPrefix<const I extends T.UpdateExpressio
 export function coerceToUpdateExpressionPrefix(
 	input: T.UpdateExpressionPrefix.Loose
 ): ReturnType<typeof F.buildUpdateExpressionPrefix> {
-	if (!_isLooseConfig<T.UpdateExpressionPrefix.LooseConfig>(input))
-		return ownNode(input, TSKindId.UpdateExpressionPrefix, 'UpdateExpressionPrefix') as unknown as ReturnType<
-			typeof F.buildUpdateExpressionPrefix
-		>;
+	if (!_isLooseConfig<T.UpdateExpressionPrefix.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.UpdateExpressionPrefix, input);
+		return input as unknown as ReturnType<typeof F.buildUpdateExpressionPrefix>;
+	}
 	currentHandle()?.admit?.(TSKindId.UpdateExpressionPrefix, [input], undefined, true);
 	return F.buildUpdateExpressionPrefix({
 		operator: resolveUpdateExpressionPrefix_operator(input.operator),

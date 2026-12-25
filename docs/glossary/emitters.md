@@ -1540,6 +1540,10 @@ A coercer whose public signature is a row call is declared by `Seat`'s signature
 
 A direct coercer whose sole slot is an interior text slot (it has an `interiorSlotGuards` entry) returns any read node as it is (`isNodeValue`), where every other direct coercer returns only a node of its own kind. A text slot cannot hold a node, so a node reaching it can only be a read leaf of another stored kind: an in-place leaf alias reads as the shared anonymous token, and `from` on that read must not rebuild it and lose its handle. This is the same scope as the text-shaped leaf coercers, which pass any non-string through. A config object `{ content }` and a string still reach the slot, spelled through `spelledInterior` and checked by the slot guard.
 
+### `packages/codegen/src/emitters/from.ts::returnOwnNode`
+
+What a loose builder does with a node it is given in place of its input: it gives the node back, after the engine's `admitOwn` has seen it. That check exists only when the engine verifies structure at run time, and throws for a node of another kind. A kind with no id in the catalog gives the node back without it.
+
 ### `packages/codegen/src/emitters/from.ts::refuseSiblingLeadExpr`
 
 An interior expression wrapped in `refuseSiblingLead` with each sibling's leading regex literal and builder, or the expression itself when there are none.
@@ -6655,7 +6659,7 @@ What a one-kind slot's value is built from: the slot that holds the kind whose b
 
 ### `packages/codegen/src/emitters/shared.ts::bareNodeKindsAt`
 
-The node kinds the slot takes besides its own (`from.ts::bareNodeKindsOf`), for the slot the input really goes to: the last slot of the wrapper chain, and there the repeated slot of its one kind. The kind that holds that repeated slot is among them, since the slot takes its node through the wrappers above it: rust's `extern` takes a string literal, and the items are the string's parts. A list whose item sits in a wrapper also takes the wrapper's content as an item, as C#'s arguments take an expression, so the wrapper's content slot answers for it, and the kinds that slot holds are among the ids: C#'s property pattern takes a pattern alone.
+The node kinds the slot takes besides its own (`from.ts::bareNodeKindsOf`), for the slot the input really goes to: the last slot of the wrapper chain, and there the repeated slot of its one kind. The kind that holds that repeated slot is among them, and so are the kinds the last slot of the wrapper chain holds, since the slot takes their nodes through the wrappers above: rust's `extern` takes a string literal, and the items are the string's parts, and python's `withClauseBare` takes one of its items alone. A list whose item sits in a wrapper also takes the wrapper's content as an item, as C#'s arguments take an expression, so the wrapper's content slot answers for it, and the kinds that slot holds are among the ids: C#'s property pattern takes a pattern alone.
 
 ### `packages/codegen/src/emitters/shared.ts::bareNodesType`
 
@@ -6671,7 +6675,7 @@ The ids a node of one of these kinds can carry: each kind's own id, the ids of t
 
 ### `packages/codegen/src/emitters/place.ts::placeEmitInput`
 
-The module `src/factories/place.ts` of a grammar package: one function per distinct slot, and `each`, which runs one over the items of an array. Such a function takes a value and gives back the value the slot stores: a `switch` on the value's kind id has a case for each kind the slot doesn't hold but one of its kinds takes, and builds that kind around it. Everything else, the slot's own kinds among them, is given back as it is. Two slots that hold the same kinds, with the same default and the same forms, share one function.
+The module `src/factories/place.ts` of a grammar package: one function per distinct slot, and `each`, which runs one over the items of an array. Such a function takes a value and gives back the value the slot stores: a `switch` on the value's kind id has a case for each kind the slot doesn't hold but one of its kinds takes, and builds that kind around it. The slot's own kinds are given back as they are, and so is every value the `switch` doesn't name: the function refuses nothing, and an engine that verifies structure at run time throws for such a value where the node is built. The own kinds are the first case where they are fewer than the kinds it places, so that a value that needs nothing leaves the function first; where they are more, `default` answers for them, which keeps the `switch` short. Two slots that hold the same kinds, with the same default and the same forms, share one function.
 
 The raw builders' setters, a parsed node's setters and the coercers all call these functions, so a node is put into the same kind wherever it is given. A slot that takes nothing besides its own kinds has no function and its setters call none.
 
