@@ -986,7 +986,7 @@ const EDGE_SET: u32 = 1 << 31;
 /// that a header could be read at.
 const SPAN_WORD: u32 = 1 << 31;
 
-fn malformed(what: &'static str, word: u32) -> ArenaError {
+pub(super) fn malformed(what: &'static str, word: u32) -> ArenaError {
     ArenaError::Malformed { what, word }
 }
 

@@ -3922,3 +3922,63 @@ The text a slot's value states, however it is given: a string as it is, a struct
 ### `packages/common/src/portable/facts.ts::takesOneAfterFirst`
 
 Whether a slot route holds the one item after a preset first item: it ends in a `rest` step and the slot is neither a list nor repeated. A build places the value behind the preset in the same list, where a lone value would replace it.
+
+### `packages/common/src/replacement-table.ts::ReplacementRow`
+
+One row of a replacement table: `length` bytes from `start`, and the target written in their place. Offsets and lengths count UTF-8 bytes of the backing entry that the holders' base slices name, never of a slice, of a child on its own or of an output, so one row holds for a list and for the call inside it. `T` is whatever a target is in the storage at hand: the address of a target entry in arena storage, a value in object storage. Nothing in this module looks into it.
+
+`depth` says which node of those with these bounds the row stands for: how many nodes enclose it, counted from one holder for all rows of a table. A parent and its only child can have the same bounds, as the statement `f(x)` and its call do, and then the depth alone tells them apart. The words of a table in the arena don't have it. JavaScript, which makes the edits and says which holders are still written through a table, keeps it beside them.
+
+### `packages/common/src/replacement-table.ts::ReplacementRows`
+
+The rows of one table, in the order of their starts, disjoint, each of at least one byte. The merge and the search rely on that and don't check it again: `composeReplacements` and `projectRows` answer no others, and in the arena `replacement::Table::read` refuses the words of any other. An array of rows is never written to once it is made. A further edit makes another.
+
+### `packages/common/src/replacement-table.ts::HolderSlice`
+
+The base slice of a holder and how many nodes enclose the holder, counted from where the depths of the rows are (`ReplacementRow`). What asks a table for a holder needs both, since a parent and its only child can have one slice.
+
+### `packages/common/src/replacement-table.ts::NoTable`
+
+Why no table holds an edit, and `span`, which an edit made instead has to cover. The caller widens the edit to a holder that covers it, or writes that region from its structure.
+
+- `empty`: the edit replaces no byte. It is an insertion, and its offset lies between two neighbours without naming either, so the caller makes it a part of the edit of the neighbour that owns it. `span` is empty, at that offset.
+- `splits`: a bound of the edit lies inside a character, between the two bytes of a CRLF, or outside the text. `span` is the edit's own interval. A holder with the same bounds would be refused again, so the caller goes on to one that reaches further.
+- `crosses-row`: the edit covers only a part of a row. `span` takes in the edit and the rows it cuts, at both of its ends. An edit of a node inside the one a row stands for is refused with this too, also where both have the same bounds. `depth` is then the row's: the caller widens to the node at that depth or to one above it. A node further in covers `span` as well, but putting it there would lose the edit that the row holds.
+- `crosses-edit`: two edits overlap and neither lies inside the other. `span` takes in both.
+- `same-place`: two edits replace one node, whose interval is `span`.
+
+### `packages/common/src/replacement-table.ts::composeReplacements`
+
+The rows of a table after `edits`, which replace intervals of the same backing entry, together with the targets that no row names any more; or, where a table can't hold one of the edits, the reason (`NoTable`). The answer counts in the offsets of the entry, however many tables came before it, so an edit after an edit needs no translation.
+
+The edits of one callback come together, in any order. They are sorted once and merged once with the rows, so 6,400 edits cost one table and not 6,400 of them. An edit inside another is dropped, since the outer one's target holds what became of it, and the rows that an edit covers whole are dropped for the same reason. Only the bounds of a dropped edit are checked: an insertion, or a bound that `cuts` refuses, refuses the batch inside a larger edit too, while a dropped edit may cut a row that the outer edit covers or overlap another dropped one.
+
+Every other row keeps its target, which the table before and the table after then both name. When they change places, what is released is the table before, without its targets, and the targets in `displaced`: those of the covered rows and those of the dropped edits. Each target that came in, by a row or by an edit, comes back exactly once, in a row or in `displaced`. An edit therefore brings a target of its own. A target that a row names already would come back in both places and be released while it is in use.
+
+An edit takes the place of a row that stands for the same node or for one inside it. It never takes the place of one that stands for a node around it: a comment before the statement `f(x)` would be lost to an edit of its call, which has the same bounds. The depths tell (`ReplacementRow`). Of two edits with the same bounds in one batch the outer one stays, as it does with other bounds.
+
+`cuts(offset)` tells whether a bound may stand at an offset: within the text, inside no character and not between the two bytes of a CRLF. It is asked for the two bounds of each edit and for nothing else, so a caller that holds a window of the text needs only the bytes around them.
+
+The merge ends at the first edit that no table holds, in the order of the edits' starts, and the answer tells of that edit alone. A caller that widens one edit after another composes once for each.
+
+Nothing is written to and nothing is released here. After a refusal the rows stand as they were, and the targets that were made for the edits are the caller's to give back.
+
+### `packages/common/src/replacement-table.ts::rowsWithin`
+
+The rows within the holder's `slice`, as the index of the first and the index past the last, equal where there is none. `undefined` where the slice holds only a part of a row, because such a slice can't be written through the table. The search is for the first row that ends after the slice's start, which also finds a row that starts before the slice and reaches into it. With one row that is one comparison.
+
+An empty slice at the bound of a row holds none of it. An empty slice inside a row holds a part of it.
+
+After a composition this tells which base slices can still be used: with rows inside, through the table; with none, as they are. A holder below a replaced interval gets `undefined` and is written from its structure. So does one with the interval's own bounds when the row stands for a node around it, which its depth tells: the call of the statement `f(x)` would print the statement's comment otherwise. A holder that the row itself stands for gets that row, and its caller doesn't write it through the table, because a target is never written through the table it stands in.
+
+### `packages/common/src/replacement-table.ts::projectRows`
+
+The rows that a copy of the holder at `slice` keeps, each with the target that `copy` makes from the one it has. Rows outside the slice are left out. The starts stay as they are, since the copy has the same base slice through a TextRef of its own. The depths count from the copied node, as those of the next edit in the copy do. An empty answer means that the copy needs no table.
+
+`undefined` where `rowsWithin` answers none for the slice, which is known before any target is copied, or where `copy` answers `undefined` for a target that has no counterpart in the copy. The targets that `copy` made until then are its caller's to give back. The copy names neither the source's table nor any target of it, so the two can be released in either order.
+
+### `packages/common/src/replacement-table.ts::translateSpan`
+
+Where `span` of the backing entry lies in what the table makes of the whole entry, `width` telling the bytes a target wrote. A row before the span moves both of its ends, a row inside it moves its end alone, so no single distance moves a span. In an output that holds one slice only, the rows are those within that slice (`rowsWithin`), and the answer less the slice's start is the place in that output.
+
+`span` is a node's or a token's, with its depth. `undefined` where it holds only a part of a row, or where a row with its bounds stands for a node around it: what stood there was replaced, and the table doesn't know where its parts went. The widths of all rows up to the span's end are asked for on each call, so a caller that moves many spans of one output keeps the sums, or the bounds of the runs it copied, instead of asking once for each span.

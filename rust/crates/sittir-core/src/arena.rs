@@ -33,6 +33,8 @@ pub mod memory;
 mod parsed;
 mod prep;
 mod prepared;
+#[cfg(test)]
+mod replacement;
 pub mod run_nodes;
 mod view;
 pub mod side;
