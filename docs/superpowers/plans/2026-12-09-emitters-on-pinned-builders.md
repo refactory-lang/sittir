@@ -656,6 +656,8 @@ Done. The eight shapes hold the same tokens as before; the render writes a short
 
 ### Task 22b: The bindings modules
 
+**Status:** done, in its PR. The five files are formatted like every other generated module (ruled 2026-12-25): the builders break lines in other places than the old writer did, so the unformatted text could not stay byte-identical at any width. Old and new, both formatted, differ by one blank line after the imports, and all eight grammars regenerate with no change.
+
 The recipe, for `packages/<g>/grammar.bindings.ts` in go, java, python, rust and typescript (`packages/tools/src/inventory/index.ts::bindingsModule`, run by `sittir tool bindings-inventory --write`). Module key: `grammar.bindings.ts`. The tool calls `emitModule`, which this task exports from `packages/codegen/src/bindings/index.ts` (`@sittir/codegen/bindings`).
 - tree-sitter's CLI runs the file through `.sittir/grammar.js`, with Node stripping its types, so it keeps to erasable syntax. Byte-identical output already holds it there.
 - The gate is `pnpm exec tsx packages/cli/src/cli.ts tool bindings-inventory --write` leaving the five files byte-identical, then the recipe's step 8.
