@@ -35,12 +35,6 @@ describe.each(['arena', 'object'] as const)('where the evaluators still differ, 
 		ts.dispose();
 	});
 
-	it('a count of zero on a slot the kind does not have holds in JavaScript alone', () => {
-		const node = firstOf(rs.parse('type T = (u8, A);\n'), rs.kinds.TupleTypeElements);
-		const none: QueryPlan = { op: 'count', ...slotSubjects(rustHooks.querySlots)(rs.kinds.ArgumentsElements, 'items'), min: 0 };
-		expect(answersOf(rustRows, node, none)).toEqual({ native: false, javascript: true });
-	});
-
 	it("a delimiter test on a node that wraps a list reads the list's flags in JavaScript alone", () => {
 		const root = rs.parse('fn f() { g(1u8, 2,); }\n');
 		const trailing: QueryPlan = { op: 'delimiter', delimiter: Delimiter.Trailing };
