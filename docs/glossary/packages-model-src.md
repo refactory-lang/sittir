@@ -2660,7 +2660,7 @@ The call shape of the member's seats.
 
 ### `packages/model/src/portable-table.ts::PortableSlotRoute::requires`
 
-The member sets the member needs present, as lists of names.
+The member sets the member needs present, as lists of names. A build picks its arm by them. A read asks none of them: the node is already of the form that holds the slot, and a needed slot can be there and empty, as the parameters of typescript's `(): T => 1` are.
 
 ### `packages/model/src/portable-table.ts::PortablePreset`
 

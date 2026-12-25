@@ -66,6 +66,10 @@ const untold = (grammar: string, read: Told, leaves: readonly { readonly text: s
 	});
 };
 
+const NOT_IN_CORPUS: Readonly<Record<string, readonly string[]>> = {
+	typescript: ['const f = (): T => 1;\n', 'const f = <T>() => 1;\n', 'const f = <T>(): U => { return a; };\n']
+};
+
 const KNOWN_DIFFERENCES: Readonly<Record<string, readonly string[]>> = {
 	go: ['[...]int -> []int'],
 	java: ['yield 1; -> 1', 'yield 2; -> 2']
@@ -73,14 +77,14 @@ const KNOWN_DIFFERENCES: Readonly<Record<string, readonly string[]>> = {
 
 const spelled = (text: string): string => text.replace(/\/\*[^]*?\*\/|\/\/.*$/gm, '').replace(/\s+/g, '');
 
-describe.each(['python', 'rust', 'typescript', 'go', 'java'])('what reads without a raw part, at every node of the %s corpus', (grammar) => {
+describe.each(['python', 'rust', 'typescript', 'go', 'java'])('what reads without a raw part, at every node of the %s corpus and of what it lacks', (grammar) => {
 	const read: { readonly node: Node; readonly told: Told; readonly value: unknown }[] = [];
 	let strict: Engine;
 	let portable: Engine;
 	beforeAll(async () => {
 		strict = await engineOn(grammar, 'strict');
 		portable = await engineOn(grammar, 'portable');
-		for (const { source } of loadCorpusEntries(grammar)) {
+		for (const source of [...loadCorpusEntries(grammar).map((entry) => entry.source), ...(NOT_IN_CORPUS[grammar] ?? [])]) {
 			const file = strict.parse(source);
 			for (const node of [file, ...file.$query().$descendants]) {
 				if (!hasKind(node)) continue;

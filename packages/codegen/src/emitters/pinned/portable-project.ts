@@ -942,7 +942,6 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 			const collected = new Map(names.map((name) => [name, [...routes, ...fallbackRoutes].filter((route) => route.name === name)] as const));
 			const owned = new Map(names.map((name) => [name, [...collected.get(name)!].sort((a, b) => b.steps.length - a.steps.length)] as const));
 			const isFallback = (name: string, i: number): boolean => fallbackSet.has(owned.get(name)![i]!);
-			const gated = names.filter((name) => owned.get(name)!.some((route) => route.requires !== undefined));
 			const candidateOf = (name: string, i: number, into: Statement[] = body): Expression => {
 				const route = owned.get(name)![i]!;
 				const { statements, last } = hopsOf(route, 'node', arm.kind, `${name}${i}`);
@@ -956,11 +955,8 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 			const defined = (id_: string) => binary(id(id_), '!==', id('undefined'));
 			const candidates = new Map(names.map((name) => [name, owned.get(name)!.map((_, i) => (isFallback(name, i) ? undefined : candidateOf(name, i)))] as const));
 			const choosers = new Map<string, (held: (i: number) => Expression) => Expression>();
-			const metFor = new Map<string, (k: number) => Operand>();
 			const several = hasFallback ? [...names] : names.filter((name) => owned.get(name)!.length > 1 || joinedNames.has(name));
-			if (gated.length > 0 || several.length > 0) {
-				const heldAt = (name: string, round: number): Operand => (candidates.has(name) ? id(gated.includes(name) ? `${name}_has${round}` : `${name}_has0`) : t.false);
-				const met = (name: string, i: number, round: number): Operand => and((owned.get(name)![i]!.requires ?? []).map((group) => paren(or(group.map((member) => heldAt(member, round))))));
+			if (several.length > 0) {
 				const fitOf = (name: string, i: number): Statement => constant(`${name}_f${i}`, and([defined(`${name}_c${i}`), fitsIn(name, i)])!);
 				const fitsIn = (name: string, i: number): Expression => {
 					const route = owned.get(name)![i]!;
@@ -978,21 +974,17 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 					body.push(constant('fallback', ternary(id('fallback_need'), call(paren(unit)), id('undefined'))));
 					names.forEach((name) => owned.get(name)!.forEach((_, i) => isFallback(name, i) && body.push(constant(`${name}_c${i}`, ternary(binary(id('fallback'), '===', id('undefined')), id('undefined'), dot(id('fallback'), `${name}_c${i}`))))));
 				}
-				names.forEach((name) => body.push(constant(`${name}_has0`, or(owned.get(name)!.map((_, i) => defined(`${name}_c${i}`))))));
 				for (const name of several) owned.get(name)!.forEach((_, i) => (hasFallback && !isFallback(name, i) ? undefined : body.push(fitOf(name, i))));
-				for (let round = 1; round <= gated.length; round++)
-					for (const name of gated) body.push(constant(`${name}_has${round}`, or(owned.get(name)!.map((_, i) => paren(and([defined(`${name}_c${i}`), met(name, i, round - 1)]))))));
 				for (const name of names) {
 					const count = owned.get(name)!.length;
 					const unfitted = Array.from({ length: count }, (_, i) => i).sort((a, b) => collected.get(name)!.indexOf(owned.get(name)![a]!) - collected.get(name)!.indexOf(owned.get(name)![b]!));
 					const passes = [...(several.includes(name) ? Array.from({ length: count }, (_, i) => [true, i] as const) : []), ...unfitted.map((i) => [false, i] as const)];
 					const choose = (held: (i: number) => Expression) =>
 						passes.reduceRight<Expression>(
-							(otherwise, [fitted, i]) => ternary(and([defined(`${name}_c${i}`), ...(fitted ? [id(`${name}_f${i}`)] : []), ...(owned.get(name)![i]!.requires === undefined ? [] : [met(name, i, gated.length)])]), held(i), otherwise),
+							(otherwise, [fitted, i]) => ternary(and([defined(`${name}_c${i}`), ...(fitted ? [id(`${name}_f${i}`)] : [])]), held(i), otherwise),
 							id('undefined')
 						);
 					choosers.set(name, choose);
-					metFor.set(name, (k) => met(name, k, gated.length));
 					if (inlined || owned.get(name)!.length === 1) body.push(constant(`${name}_value`, choose((i) => id(`${name}_c${i}`))));
 				}
 			} else for (const name of names) body.push(constant(`${name}_value`, candidates.get(name)![0]!));
@@ -1027,7 +1019,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 				body.push(constant(`${name}_at`, choosers.get(name)!((i) => num(i))));
 				own.forEach((route, k) => {
 					const before = own.slice(0, k).flatMap((other, j) => (reachApart(other, route) ? [] : [not(id(`${name}_t${j}`))]));
-					const holds = [id(`${name}_f${k}`), call(dot(id('Array'), 'isArray'), id(`${name}_s${k}`)), ...(route.requires === undefined ? [] : [metFor.get(name)!(k)]), ...before];
+					const holds = [id(`${name}_f${k}`), call(dot(id('Array'), 'isArray'), id(`${name}_s${k}`)), ...before];
 					body.push(constant(`${name}_t${k}`, route.anchored === undefined ? and(holds) : t.false));
 				});
 				body.push(constant(`${name}_j`, own.reduceRight<Expression>((otherwise, _, k) => ternary(binary(id(`${name}_at`), '===', num(k)), id(`${name}_t${k}`), otherwise), t.false)));
@@ -1060,7 +1052,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 			}
 		};
 		const heldOwners = (name: string) => routes.filter((route) => route.name === name);
-		const inline = built.scalar !== undefined || hasFallback || routes.some((route) => route.requires !== undefined) || joinedNames.size > 0;
+		const inline = built.scalar !== undefined || hasFallback || joinedNames.size > 0;
 		if (inline) section(allNames, body, routeMembers, absent, true);
 		else {
 			for (const name of allNames) {

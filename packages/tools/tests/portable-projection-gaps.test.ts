@@ -59,7 +59,6 @@ const ASSOCIATED = 'declaration.type.type_alias.associated';
 const ownArmMissing = onArms(LAMBDA, (arm, table) =>
 	table.folds?.[arm.kind] === undefined ? arm : { ...arm, slots: arm.slots.map((slot) => (slot.name === 'parameters' ? { ...slot, seats: slot.seats.filter((seat) => seat.within === undefined) } : slot)) }
 );
-const withoutRequires = onSlots(RESOURCE, ({ requires, ...slot }) => (slot.steps.length > 1 && slot.steps[0]!.builder === 'asPattern' ? slot : { ...slot, ...(requires === undefined ? {} : { requires }) }));
 const withJoinedParameters = onArms(FUNCTION, (arm) => {
 	const [parameters, generics] = ['parameters', 'typeParameters'].map((name) => arm.slots.find((route) => route.name === name)!);
 	return { ...arm, slots: [...arm.slots, { ...generics!, name: parameters!.name }] };
@@ -111,7 +110,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir())).each(['object', 'arena'] as con
 		const read = project(engine.parse(source), (node, carry) => carries.push({ text: String(engine.render(node as never)).trim(), carry })) as { readonly statements: readonly Read[] };
 		return { statements: read.statements, carries };
 	};
-	const pythonOnce = () => generated('python', 'python-own-arm', through(ownArmMissing, withoutRequires));
+	const pythonOnce = () => generated('python', 'python-own-arm', ownArmMissing);
 	const rustOnce = () => generated('rust', 'rust-missing', through(withoutListStamp, withoutName, untoldCharacter, floatWithoutSlots));
 	const rustTwice = () =>
 		generated('rust', 'rust-other', through(textOnInline, holdingItsContainer, floatArmWithoutNumber), (input) => ({
