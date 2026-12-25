@@ -11,3 +11,5 @@ export const printedText = (value: Printed | string): string => printValueExpres
 export const rebuiltText = (value: unknown, ctx: PrintContext): string => printValueExpression(rebuildValue(value, ctx));
 
 export const printedAs = (kindId: number, text: string, kind?: string): Printed => new Printed(kindId, verbatimValue(text), kind);
+
+export const withoutLayout = (source: string): string => source.replace(/\s+/g, '').replace(/,([)\]}])/g, '$1');

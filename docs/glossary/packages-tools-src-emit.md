@@ -313,7 +313,7 @@ The one required slot of a seat kind, or nothing when it has none or several. It
 ### `packages/tools/src/emit/factory-source.ts::ModelFacts::kindIdOfName`
 
 ```text
-/** A kind's parser id; an alias shares its target's, and the runtime admits by id. */
+/** A kind's parser id; an alias shares its target's, and the runtime admits by id. A kind's own name comes before another kind's display name: in Rust, `block` is the block, not the keyword token displayed as `block`. */
 ```
 
 ### `packages/tools/src/emit/factory-source.ts::Printed.$_trivia`
@@ -582,7 +582,7 @@ The no-argument call of a config-shaped node whose config printed empty.
 ### `packages/tools/src/emit/factory-source.ts::EmitSurfaceOptions::nested`
 
 ```text
-/** On the loose surface, whether a nested compound prints as its builder call or as a config object. */
+/** On the loose surface, whether a nested compound prints as its builder call or as a config object. A call that passes options stays a call: a config object has no place for them. */
 ```
 
 ### `packages/tools/src/emit/factory-source.ts::rebuildOf`

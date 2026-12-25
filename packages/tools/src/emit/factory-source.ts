@@ -684,7 +684,7 @@ export function printingFactoryMap(
 					const config = rebuildValue(wrapped, ctx);
 					const values = isPlainObject(args[1]) ? [config, rebuildValue(args[1], ctx)] : [config];
 					const emptyCall = values.length === 1 && config.kind === 'objectValue' && config.members.length === 0 ? callValue(spelled()) : undefined;
-					return new Printed(id, (isLoose(ctx) ? emptyCall : undefined) ?? callValue(spelled(), ...values), kind, values, { config, emptyCall });
+					return new Printed(id, (isLoose(ctx) ? emptyCall : undefined) ?? callValue(spelled(), ...values), kind, values, { config: values.length === 1 ? config : undefined, emptyCall });
 				}
 			}
 		};
@@ -1014,11 +1014,11 @@ export async function emitFactorySourceText(
 	const displayNameFromId = await loadKindNameFromId(grammar);
 	const kindNameFromId = (id: number): string => types.KIND_NAMES.get(id) ?? displayNameFromId(id);
 	const idOfName = new Map<string, number>();
-	for (const [id, name] of types.KIND_NAMES) {
-		if (!idOfName.has(name)) idOfName.set(name, id);
-		const display = displayNameFromId?.(id);
-		if (display !== undefined && !idOfName.has(display)) idOfName.set(display, id);
-	}
+	const nameKind = (name: string | undefined, id: number): void => {
+		if (name !== undefined && !idOfName.has(name)) idOfName.set(name, id);
+	};
+	for (const [id, name] of types.KIND_NAMES) nameKind(name, id);
+	for (const id of types.KIND_NAMES.keys()) nameKind(displayNameFromId(id), id);
 	const memberOf = (table: Record<number, string | number>, id: number): string | undefined =>
 		typeof table[id] === 'string' ? (table[id] as string) : undefined;
 	const catalog = catalogEntriesOf(await invoke('generatedMetadata', 'loadGeneratedIdTables', grammar));
