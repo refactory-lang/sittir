@@ -221,7 +221,7 @@ It imports no wrapper: built nodes render themselves, so `factories â†’ utils â†
 
 ### `packages/codegen/src/emitters/pinned/engine-modules.ts::emitApi`
 
-The grammar's `api.ts`: the implementation a language descriptor loads. It declares the grammar's `LanguageAPI` (the builder namespaces, the guards' and kind ids' types, `kindId`, the grammar's `TSKindId`, the kind-to-node-type map keyed by each kind's ir key, the parsed root, the node union, the render options, and `indentChar`, which names the grammar's `IndentChar` alias from `options.ts`, and `empty`, the grammar's type-map member naming each kind's empty form) and exports `hooks`, which wire the package's render module hash, the builder table and trivia facts (joined by the grammar's comment coercer, `commentCoercer`, when it has a default trivia form, so a loose trivia string builds a comment), a native engine per engine through the shared `nativeLanguageEngine` adapter over `createRenderEngine`, and `wrapNode` for a parsed root and its tree, and `membership` (`isMember`, `membersOf`), the guards' member sets, from which a query's `ofType` takes the kinds it selects. The `hydrate` hook points to the existing `hydrateChild`, so factories resolve bound list stubs through the grammar's single child-hydration implementation. A grammar with bindings (`portable`) also declares the types of its `portable` surface (the portable surface's `PortableKinds` and `PortableIs`; the declaration is type-only), adds them as `portable` to its `kinds` and `is` types, and hands over the portable surface's `rows`, as the `portable` hook, and `queryFlags`; the others carry neither.
+The grammar's `api.ts`: the implementation a language descriptor loads. It declares the grammar's `LanguageAPI` (the builder namespaces, the guards' and kind ids' types, `kindId`, the grammar's `TSKindId`, the kind-to-node-type map keyed by each kind's ir key, the parsed root, the node union, the render options, and `indentChar`, which names the grammar's `IndentChar` alias from `options.ts`, and `empty`, the grammar's type-map member naming each kind's empty form) and exports `hooks`, which wire the package's render module hash, the builder table and trivia facts (joined by the grammar's comment coercer, `commentCoercer`, when it has a default trivia form, so a loose trivia string builds a comment), a native engine per engine through the shared `nativeLanguageEngine` adapter over `createRenderEngine`, and `wrapNode` for a parsed root and its tree, and `membership` (`isMember`, `membersOf`), the guards' member sets, from which a query's `ofType` takes the kinds it selects. The `hydrate` hook points to the existing `hydrateChild`, so factories resolve bound list stubs through the grammar's single child-hydration implementation. A grammar with bindings (`portable`) also declares the types of its `portable` surface (the portable surface's `PortableKinds` and `PortableIs`; the declaration is type-only), adds them as `portable` to its `kinds` and `is` types, and hands over its build and projection modules, loaded on demand, and the query module's `queryPaths`, `queryModifiers` and `querySlotModifiers`; the others carry none of them.
 
 `hooks` is frozen, and so is the trivia hook it carries (the grammar's facts, joined by the comment coercer when there is one), so every engine of the language shares facts that none can change.
 
@@ -14381,9 +14381,17 @@ Each module's pinned emitter.
 
 Emits one module in the current process: it loads the pinned build, opens an engine of the module's language, runs the module's emitter and renders what it built. A pinned gap gives no text: one the emitter throws becomes an `emit-pinned-gap` diagnostic, and one it reports for a part it left out is returned with the others. Any other error propagates. The engine is disposed when the call returns. The pinned child calls it for its `emit` mode, through `EMITTERS_ENTRY`.
 
-### `packages/codegen/src/emitters/projection-input.ts::projectionInputOf`
+### `packages/codegen/src/emitters/projection-input.ts::portableModuleInputsOf`
 
-The input of the portable projection module, read from what a generation has already written: the rows and the build table of the grammar's portable modules, the native slot readers of its wrap module and its node model. The kinds each arm reads, the slots its tests cover, the containers that wrap an element and the folds are derived from the table once, here, so a test and `gen` emit the same module.
+The emit inputs of a grammar's path, guards, query and reader modules, made from its read table, its build table, the native slot readers of its wrap module and its node model. The kinds each arm reads, the slots its tests cover, the containers that wrap an element and the folds are derived from the tables once, here, so a test and `gen` emit the same modules.
+
+### `packages/codegen/src/emitters/projection-input.ts::PortableModuleInputs`
+
+The emit inputs of a grammar's four portable read modules, from one reading of its tables.
+
+### `packages/codegen/src/emitters/projection-input.ts::PortableTables`
+
+A grammar's two portable tables: how its nodes read (`PortableReadTable`) and how each path is built (`PortableBuildTable`).
 
 ### `packages/codegen/src/emitters/inputs/small-modules.ts::ConfigEmitInput`
 
@@ -14395,7 +14403,27 @@ The emit input of `src/index.ts`, which holds no fact.
 
 ### `packages/codegen/src/emitters/inputs/small-modules.ts::DescriptorEmitInput`
 
-The emit input of `src/descriptor.ts`. `portableSurface` is present where the grammar has a portable surface.
+The emit input of `src/descriptor.ts`. `portable` is present where the grammar has bindings.
+
+### `packages/codegen/src/emitters/inputs/small-modules.ts::PortableGuardsInput`
+
+The modules a bound grammar's descriptor imports its portable guards and kinds from: `surface` for their types, `is` for their values.
+
+### `packages/codegen/src/emitters/inputs/portable-is.ts::PortableIsEmitInput`
+
+What a grammar's guards module (`portable/is.ts`) is emitted from: its paths, and the kinds each token text spells.
+
+### `packages/codegen/src/emitters/inputs/portable-is.ts::GuardedPath`
+
+One path a guard is written for: the kinds that decide it, those of which only some nodes read there, and, where there are any of those, the name of its test, which the guards module declares and the query module imports.
+
+### `packages/codegen/src/emitters/inputs/portable-is.ts::GuardedKind`
+
+A kind of which only some nodes read at a path: the paths it can read as that hold the guard's path, those that do not (`null` where it may read as none), and whether its bare id holds.
+
+### `packages/codegen/src/emitters/inputs/portable-query.ts::PortableQueryEmitInput`
+
+What a grammar's query module (`portable/query.ts`) is emitted from: the guards' paths, and the modifier plans of each kind and slot.
 
 ### `packages/codegen/src/emitters/inputs/small-modules.ts::ReparseHostsEmitInput`
 
@@ -14411,7 +14439,15 @@ The grammar's `index.ts`: the descriptor module (`emitDescriptor`) as the defaul
 
 ### `packages/codegen/src/emitters/pinned/small-modules.ts::emitDescriptor`
 
-The grammar's `descriptor.ts`, the language descriptor. A namespace cannot merge with a `const`, so the descriptor is a module: its values are `name`, `fileTypes` (the model's file types, an empty list for a grammar with none), `kinds` (the grammar's `TSKindId`; a bound grammar's adds `portable`, the shared portable kinds typed by its `PortableKinds`), `is` (the grammar's guards, built by its `guardsWith` with the language's kind test against the module itself, `languageGuards`; a bound grammar's adds `portable`, the language's view of the portable guards, typed by its `PortableIs` and built by `languageGuards`' `shared` builder (`portableGuardsOf`), which reads a node of the language or a bare kind id of it and checks the language itself), `load`, which imports `./api.js` on demand, and `createEngine`, which imports `@sittir/common` on the first call and delegates to the one `createEngine` there. Its types are the grammar's types, its options, `IsGuards`, the language API type and `Engine`, the engine type for a surface. At import it loads only the kind-id module, the guards, `@sittir/common/language` and, for a bound grammar, `@sittir/common/portable` (the grammar's `portable.ts` is imported for its types only), so naming the language loads no factories, no wrap, no 824 KB types module and no native binding; `rust.is` and `rust.kinds` work before any engine exists, and every engine's `is` and `kinds` are these objects. The module checks itself against `Language` (`satisfies`).
+The grammar's `descriptor.ts`, the language descriptor. A namespace cannot merge with a `const`, so the descriptor is a module: its values are `name`, `fileTypes` (the model's file types, an empty list for a grammar with none), `kinds` (the grammar's `TSKindId`; a bound grammar's adds `portable`, its portable kinds typed by `PortableKinds`), `is` (the grammar's guards, built by its `guardsWith` with the language's kind test against the module itself, `languageGuards`; a bound grammar's adds `portable`, its generated portable guards, typed by its `PortableIs` and built by `languageGuards`' `shared` builder (`portableGuards`), which checks the language itself), `load`, which imports `./api.js` on demand, and `createEngine`, which imports `@sittir/common` on the first call and delegates to the one `createEngine` there. Its types are the grammar's types, its options, `IsGuards`, the language API type and `Engine`, the engine type for a surface. At import it loads only the kind-id module, the guards, `@sittir/common/language` and, for a bound grammar, its guards and path modules with `@sittir/common/portable/utils` (the portable surface is imported for its types only), so naming the language loads no factories, no wrap, no 824 KB types module and no native binding; `rust.is` and `rust.kinds` work before any engine exists, and every engine's `is` and `kinds` are these objects. The module checks itself against `Language` (`satisfies`).
+
+### `packages/codegen/src/emitters/pinned/portable-is.ts::emitPortableIs`
+
+Writes a grammar's guards module through the pinned builders: the paths nested by segment as one function (`PathTree`), each with its test (`PathTest`), and the grammar's `portableKinds` and `portableGuards`, both made from that function. A test compares the kind id with the kinds that decide the path, and for the others compares the path the kind's path function returns with the paths that hold, each listed: no path is tested by its beginning. Where only one path of a kind fails, it compares with that one. A set of paths or of more than three kinds is one shared function. A test that reads the node is a constant of its own, exported for the query module and shared by the paths that have the same one (`GuardedPath.test`); a test of the kind alone stands where it is used. A descriptor loads the module before any engine exists, so its size counts.
+
+### `packages/codegen/src/emitters/pinned/portable-query.ts::emitPortableQuery`
+
+Writes a grammar's query module through the pinned builders: `queryPaths`, which gives the kinds of a path and its guard's test where they do not decide it, and `queryModifiers` and `querySlotModifiers`, which give the plan of a modifier. Each is a `switch`. A plan that several kinds or slots share is one constant, handed to the native walk as it is.
 
 ### `packages/codegen/src/emitters/pinned/small-modules.ts::emitReparseHosts`
 
@@ -14443,7 +14479,7 @@ The emit input of `src/api.ts`. `portable` is present for a grammar with a porta
 
 ### `packages/codegen/src/emitters/inputs/engine-modules.ts::PortableModulesInput`
 
-The portable modules a bound grammar's `api.ts` names: the modules of the language's rows, its build functions and its projection, each loaded on demand, and the module and name of the type that maps the grammar's paths.
+The portable modules a bound grammar's `api.ts` names: the types of its surface, its query module, and its build functions and projection, which are loaded on demand, and the module and name of the type that maps the grammar's paths.
 
 ### `packages/codegen/src/emitters/inputs/refused-words.ts::RefusedWordsEmitInput`
 

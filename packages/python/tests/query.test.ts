@@ -1,14 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { holds } from '../../common/src/query-holds.ts';
+import { holds } from '../../codegen/src/bindings/plan-holds.ts';
 import { identityOf } from '../../common/tests/support/occurrences.ts';
-import { conditionReads } from '../../common/tests/support/probed.ts';
+import { conditionReads, readRowsOf } from '../../common/tests/support/probed.ts';
 import { slotSubjects } from '../../common/tests/support/slot-subjects.ts';
 import python from '../src/index.ts';
 import { hooks } from '../src/api.ts';
 import { createEngine } from '@sittir/common';
 import { nodeAddressOf, treeOf } from '@sittir/common/utils';
 import type { QueryPlan } from '@sittir/types';
-import { rows } from '../src/portable/index.ts';
 
 const py = await createEngine(python);
 const K = py.kinds;
@@ -213,7 +212,7 @@ describe('where', () => {
 		];
 		const natively = plans.map(([plan]) => treeOf(prefix!)!.query!.planHolds([nodeAddressOf(prefix!)!], plan)[0]);
 		expect(natively).toEqual(plans.map(([, expected]) => expected));
-		expect(plans.map(([plan]) => conditionReads(rows, prefix!, { up: 0, via: [], plan }))).toEqual(natively);
+		expect(plans.map(([plan]) => conditionReads(readRowsOf('python', hooks.querySlots), prefix!, { up: 0, via: [], plan }))).toEqual(natively);
 	});
 
 	it('evaluates over a slot view and over the children', () => {

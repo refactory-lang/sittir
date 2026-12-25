@@ -2,7 +2,7 @@ import type { PortableBuildTable } from '@sittir/model/portable-table';
 import { readFileSync } from 'node:fs';
 import type { PortableNodeModel } from '@sittir/model/node-model-portable';
 import { describe, expect, it } from 'vitest';
-import type { PortableCondition } from '@sittir/types';
+import type { PortableCondition } from '@sittir/model/portable-read-table';
 import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { resolveRoutes, type ReadEntry } from '../../../codegen/src/bindings/routes.ts';
 import { compileGrammar } from '../../../codegen/src/compiler/compile.ts';

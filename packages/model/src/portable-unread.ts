@@ -19,6 +19,8 @@ export const slotClaimsOf = (entries: readonly (Omit<SlotClaim, 'refinedBy'> & {
 		refinedBy: entries.flatMap(({ refines }, by) => (refines?.includes(path) === true ? [by] : []))
 	}));
 
+export const onlyPathOf = (claims: readonly SlotClaim[]): string | undefined => (claims.length === 1 && claims[0]!.test.length === 0 ? claims[0]!.path : undefined);
+
 export interface SeatFacts {
 	readonly folds: Readonly<Record<number, readonly number[]>>;
 	readonly arms: readonly PortableBuildArm[];

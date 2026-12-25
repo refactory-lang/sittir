@@ -1,0 +1,50 @@
+import { anchoredValues } from '@sittir/common/portable/utils';
+import type { QueryPlan, QuerySubject, SlotSubject } from '@sittir/types/query-plan';
+
+function fail(message: string): never {
+	throw new TypeError(message);
+}
+
+const NO_TYPES = (): never => fail('query: an is plan tests node types, and this caller reads none');
+
+const NO_CHILDREN = (): never => fail('query: a child plan tests a node\'s children, and this caller reads none');
+
+const NO_COUNT = (): never => fail('query: a count plan counts a slot\'s values, and this caller reads none');
+
+const NO_DELIMITERS = (): never => fail('query: a delimiter plan tests a list\'s delimiter flags, and this caller reads none');
+
+export interface PlanSubjects {
+	readonly texts: (subject: QuerySubject) => readonly string[];
+	readonly types?: (subject: QuerySubject) => readonly number[];
+	readonly children?: (subject: SlotSubject) => readonly PlanSubjects[];
+	readonly count?: (subject: SlotSubject) => number;
+	readonly delimiters?: () => readonly number[];
+}
+
+export function holds(plan: QueryPlan<QuerySubject>, subjects: PlanSubjects): boolean {
+	const { texts, types = NO_TYPES, children = NO_CHILDREN, count = NO_COUNT, delimiters = NO_DELIMITERS } = subjects;
+	switch (plan.op) {
+		case 'eq':
+			return texts(plan).includes(plan.text);
+		case 'match': {
+			const pattern = new RegExp(plan.pattern, 'u');
+			return texts(plan).some((text) => pattern.test(text));
+		}
+		case 'present':
+			return texts(plan).length > 0;
+		case 'count':
+			return count(plan) >= plan.min;
+		case 'delimiter':
+			return delimiters().some((stamped) => (stamped & plan.delimiter) !== 0);
+		case 'is':
+			return types(plan).some((type) => plan.types.includes(type));
+		case 'child':
+			return anchoredValues(children(plan), plan.anchor).some((child) => holds(plan.of, child));
+		case 'not':
+			return !holds(plan.of, subjects);
+		case 'and':
+			return plan.of.every((p) => holds(p, subjects));
+		case 'or':
+			return plan.of.some((p) => holds(p, subjects));
+	}
+}

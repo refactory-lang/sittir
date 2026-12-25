@@ -1,14 +1,14 @@
 import { afterAll, describe, expect, it } from 'vitest';
-import type { PortableCondition, PortableStep, QueryPlan, SlotSubject, StepAnchor } from '@sittir/types';
+import type { PortableCondition } from '@sittir/model/portable-read-table';
+import type { QueryPlan, SlotSubject, StepAnchor } from '@sittir/types';
 import rust from '@sittir/rust';
 import { createEngine } from '../src/create-engine.ts';
 import { sourceTextOf } from '../src/node-data.ts';
 import { nodeAddressOf, treeOf } from '../src/utils.ts';
 import { hooks } from '../../rust/src/api.ts';
-import { rows } from '../../rust/src/portable/index.ts';
 import { TSKindId } from '../../rust/src/types.ts';
 import { Labelled, occurrences, type Occurrence } from './support/occurrences.ts';
-import { conditionReads } from './support/probed.ts';
+import { conditionReads, readRowsOf } from './support/probed.ts';
 import { slotSubjects } from './support/slot-subjects.ts';
 
 type KindName = Extract<keyof typeof TSKindId, string>;
@@ -40,6 +40,9 @@ interface Condition {
 
 const K = TSKindId as unknown as Record<string, number>;
 
+type PortableStep = PortableCondition['via'][number];
+
+const rows = readRowsOf('rust', hooks.querySlots);
 const subject = slotSubjects(hooks.querySlots);
 const slotOf = (kind: KindName, accessor: string): SlotSubject => subject(K[kind]!, accessor);
 

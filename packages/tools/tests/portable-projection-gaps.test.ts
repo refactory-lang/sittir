@@ -1,20 +1,23 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { REPO_ROOT, readPortableTable } from '@sittir/codegen/grammars';
+import { REPO_ROOT } from '@sittir/codegen/grammars';
 import type { PortableBuildArm, PortableBuildTable, PortableSlotRoute } from '@sittir/model/portable-table';
+import type { PortableCondition } from '@sittir/model/portable-read-table';
+import { slotClaimsOf } from '@sittir/model/portable-unread';
 import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import rust from '@sittir/rust';
-import type { PortableCondition, PortableRows, QueryPlan } from '@sittir/types';
+import type { QueryPlan } from '@sittir/types';
 import { bootstrapDir, isBootstrapped } from '../../codegen/src/bootstrap/bootstrap.ts';
 import type { ProjectionEmitInput } from '../../codegen/src/emitters/inputs/portable-project.ts';
 import { emitThroughPin } from '../../codegen/src/emitters/pinned/__tests__/support.ts';
-import { projectionInputOf } from '../../codegen/src/emitters/projection-input.ts';
-import { conditionReads, isProbe, probeOf } from '../../common/tests/support/probed.ts';
+import { emittedPathReader } from '../../codegen/src/emitters/pinned/__tests__/support.ts';
+import { conditionReads, isProbe, probeOf, readRowsOf, type ReadRows } from '../../common/tests/support/probed.ts';
 import { slotSubjects } from '../../common/tests/support/slot-subjects.ts';
 import { nodeAddressOf, treeOf } from '../../common/src/utils.ts';
 import { languageByName } from '../src/languages.ts';
+import { emittedReader, projectionInputFor } from './helpers/emitted-reader.ts';
 
 type Node = { readonly $type: number };
 type Project = (value: unknown, carried?: (node: Node, carry: unknown) => void) => unknown;
@@ -29,20 +32,20 @@ mkdirSync(join(REPO_ROOT, 'packages/tools/node_modules/.cache'), { recursive: tr
 const dir = mkdtempSync(join(REPO_ROOT, 'packages/tools/node_modules/.cache/portable-projection-gaps-'));
 afterAll(() => rmSync(dir, { recursive: true, force: true }));
 
-const rowsOf = async (grammar: Grammar): Promise<PortableRows> => ((await import(join(REPO_ROOT, 'packages', grammar, 'src/portable/index.ts'))) as { rows: PortableRows }).rows;
-const inputFor = (grammar: Grammar, change: Change): Promise<ProjectionEmitInput> =>
-	projectionInputOf(grammar, join(REPO_ROOT, 'packages', grammar, 'src'), join(REPO_ROOT, 'packages', grammar, '.sittir'), join(REPO_ROOT, 'packages', grammar, 'src/wrap.ts'), change(readPortableTable(grammar)!));
+const rowsOf = async (grammar: Grammar): Promise<ReadRows> => readRowsOf(grammar, (await projectionInputFor(grammar)).querySlots);
+
+/** What a kind's nodes read as when a condition is the only thing they are read by, in the generated path functions. */
+const probedPath = async (grammar: Grammar, kind: number, condition: PortableCondition): Promise<(node: { readonly $type: number }) => string | undefined> => {
+	const { hoisted, querySlots, slots, fixedText, entries, imports } = await projectionInputFor(grammar);
+	return emittedPathReader({ hoisted, querySlots, slots, fixedText, imports: { values: imports.values }, entries: { ...entries, [kind]: slotClaimsOf([probeOf(condition)]) } });
+};
 
 const projects = new Map<string, Promise<Project>>();
 const generated = (grammar: Grammar, name: string, change: Change, edit: (input: ProjectionEmitInput) => ProjectionEmitInput = (input) => input): Promise<Project> => {
 	const known = projects.get(name);
 	if (known !== undefined) return known;
 	const emitting = (async () => {
-		const { text, diagnostics } = emitThroughPin('src/portable/project.ts', edit(await inputFor(grammar, change)));
-		expect(diagnostics).toEqual([]);
-		const file = join(dir, `${name}.ts`);
-		writeFileSync(file, text!);
-		return ((await import(file)) as { project: Project }).project;
+		return ((await import(emittedReader(dir, name, edit(await projectionInputFor(grammar, change))))) as { project: Project }).project;
 	})();
 	projects.set(name, emitting);
 	return emitting;
@@ -123,7 +126,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir())).each(['object', 'arena'] as con
 	const rustTwice = () =>
 		generated('rust', 'rust-other', through(textOnInline, holdingItsContainer, floatArmWithoutNumber), (input) => ({
 			...input,
-			entries: { ...input.entries, [rust.kinds.StringLiteral]: [{ path: 'literal.string', test: [], refinedBy: [], kindId: false }] }
+			entries: { ...input.entries, [rust.kinds.StringLiteral]: [{ path: 'literal.string', test: [], refinedBy: [] }] }
 		}));
 	const committed = (grammar: Grammar = 'rust') => generated(grammar, `${grammar}-committed`, unchanged);
 	const readOf = async (grammar: Grammar, source: string, kind: string) => {
@@ -150,7 +153,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir())).each(['object', 'arena'] as con
 	});
 
 	it('throws for a verbatim node of a kind that lists no scanned slot', async () => {
-		const input = await inputFor('python', unchanged);
+		const input = await projectionInputFor('python', unchanged);
 		const { kind } = input.arms.find((arm) => input.tokens[arm.kind] === undefined)!;
 		const project = await pythonOnce();
 		expect(() => project({ $type: kind, $verbatim: 'text' })).toThrow(`portable read: python's ${input.kindNames[kind]} token "text" reads verbatim`);
@@ -213,7 +216,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir())).each(['object', 'arena'] as con
 	});
 
 	it('projects the parts of a joined name only when more than one contributes or a split is counted', async () => {
-		const { text } = emitThroughPin('src/portable/project.ts', await inputFor('rust', unchanged));
+		const { text } = emitThroughPin('src/portable/project.ts', await projectionInputFor('rust', unchanged));
 		const reads = text!.match(/const bounds_i\d+ = .*/g) ?? [];
 		expect(reads.length).toBeGreaterThan(1);
 		expect(reads.filter((line) => !line.includes('= bounds_flat && '))).toEqual([]);
@@ -342,15 +345,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir())).each(Object.entries(TESTED) as 
 		return engine.kinds as unknown as Readonly<Record<string, number>>;
 	})();
 	const conditionOf = ({ plan }: Tested): PortableCondition => ({ up: 0, via: [], plan: plan(slotSubjects(rows.querySlots), kinds) });
-	const pathOf = async (each: Tested): Promise<(node: object) => string | undefined> => {
-		const input = await inputFor(grammar, unchanged);
-		const entries = { ...input.entries, [kinds[each.kind]!]: [{ ...probeOf(conditionOf(each)), refinedBy: [], kindId: false }] };
-		const { text, diagnostics } = emitThroughPin('src/portable/project.ts', { ...input, entries, retain: ['pathOf'] });
-		expect(diagnostics).toEqual([]);
-		const file = join(dir, `condition-${grammar}-${tested.indexOf(each)}.ts`);
-		writeFileSync(file, `${text}\nexport { pathOf };\n`);
-		return ((await import(file)) as { pathOf: (node: object) => string | undefined }).pathOf;
-	};
+	const pathOf = (each: Tested) => probedPath(grammar, kinds[each.kind]!, conditionOf(each));
 	const generated = new Map<Tested, ReturnType<typeof pathOf>>();
 	const generatedPath = (each: Tested) => generated.get(each) ?? generated.set(each, pathOf(each)).get(each)!;
 
@@ -413,12 +408,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir())).each(['arena', 'object'] as con
 		using engine = await createEngine(rust, { nodeStorage });
 		const kinds = engine.kinds as unknown as Readonly<Record<string, number>>;
 		const condition = conditionOf(slotSubjects(rows.querySlots), kinds);
-		const input = await inputFor('rust', unchanged);
-		const { text, diagnostics } = emitThroughPin('src/portable/project.ts', { ...input, entries: { ...input.entries, [kinds[kind]!]: [{ ...probeOf(condition), refinedBy: [], kindId: false }] }, retain: ['pathOf'] });
-		expect(diagnostics).toEqual([]);
-		const file = join(dir, `together-${kind}-${nodeStorage}.ts`);
-		writeFileSync(file, `${text}\nexport { pathOf };\n`);
-		const { pathOf } = (await import(file)) as { pathOf: (node: object) => string | undefined };
+		const pathOf = await probedPath('rust', kinds[kind]!, condition);
 		for (const [source, expected] of sources) {
 			const [node] = engine.query(engine.parse(source)).$descendants.ofType(kinds[kind] as never) as Iterable<{ readonly $type: number }>;
 			expect({ source, classified: conditionReads(rows, node!, condition), generated: isProbe(pathOf(node!)) }).toEqual({ source, classified: expected, generated: expected });
@@ -461,14 +451,16 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('a generated reader whose facts
 		const subject = slotSubjects(rows.querySlots);
 		const container = kinds.FieldInitializerListElements!;
 		const tests = testsOf((kind, slot) => subject(kinds[kind]!, slot).slots);
-		const input = await inputFor('rust', unchanged);
+		const input = await projectionInputFor('rust');
 		const arm = input.arms.find((found) => found.arm.slots.length > 0)!;
 		const facts = tests.map((test, i) => ({ name: `f${i}`, modifier: `m${i}`, container, slot: 'held', items: subject(container, 'items'), test }));
 		const name = `placed${arm.kind}_${container}`;
-		const { text, diagnostics } = emitThroughPin('src/portable/project.ts', { ...input, arms: input.arms.map((found) => (found === arm ? { ...arm, facts, readable: ['m0', 'm1'] } : found)), retain: [name] });
-		expect(diagnostics).toEqual([]);
-		const file = join(dir, `lists-${SHARING.findIndex((held) => held.name === shared)}.ts`);
-		writeFileSync(file, `${text}\nexport { ${name} as placed };\n`);
+		const file = emittedReader(
+			dir,
+			`lists-${SHARING.findIndex((held) => held.name === shared)}`,
+			{ ...input, arms: input.arms.map((found) => (found === arm ? { ...arm, facts, readable: ['m0', 'm1'] } : found)), retain: [name] },
+			(text) => `${text}\nexport { ${name} as placed };\n`
+		);
 		const { placed } = (await import(file)) as { placed: (node: object, container: object) => { readonly modifiers: readonly string[] } | undefined };
 		for (const [source, expected] of sources) {
 			const [list] = engine.query(engine.parse(source)).$descendants.ofType(container as never) as Iterable<{ readonly $type: number; items(): readonly { readonly $type: number }[] }>;
@@ -480,7 +472,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('a generated reader whose facts
 
 describe.skipIf(!isBootstrapped(bootstrapDir()))('a generated reader whose decorator facts set one modifier', () => {
 	it('writes the modifier list as the one conditional list, not a spread of it', async () => {
-		const input = await inputFor('python', unchanged);
+		const input = await projectionInputFor('python', unchanged);
 		const single = { ...input, arms: input.arms.map((arm) => ({ ...arm, facts: arm.facts.filter((fact) => fact.modifier !== 'static') })) };
 		const { text, diagnostics } = emitThroughPin('src/portable/project.ts', single);
 		expect(diagnostics).toEqual([]);

@@ -2,10 +2,6 @@ import type { PortableBuildArm, PortableBuildTable, PortableSeat, PortableSlotRo
 import type { SlotClaim } from '@sittir/model/portable-unread';
 import type { PortableFact, QueryPlan, QuerySlotEntry, QuerySubject } from '@sittir/types/query-plan';
 
-export interface ProjectionEntry extends SlotClaim {
-	readonly kindId: boolean;
-}
-
 export interface ProjectionArm {
 	readonly path: string;
 	readonly kind: number;
@@ -28,22 +24,32 @@ export interface ProjectionContainer {
 	readonly tokens: Readonly<Record<number, string>>;
 }
 
-export interface ProjectionEmitInput {
+export interface PortableReadInput {
+	readonly hoisted: Readonly<Record<number, readonly string[]>>;
+	readonly querySlots: Readonly<Record<number, readonly QuerySlotEntry[]>>;
+	readonly slots: NonNullable<PortableBuildTable['slots']>;
+}
+
+export interface PathsEmitInput extends PortableReadInput {
+	readonly imports: { readonly values: string };
+	readonly fixedText: Readonly<Record<number, string>>;
+	readonly entries: Readonly<Record<number, readonly SlotClaim[]>>;
+}
+
+export interface ProjectionEmitInput extends PortableReadInput {
 	readonly retain?: readonly string[];
 	readonly arms: readonly ProjectionArm[];
 	readonly containers: readonly ProjectionContainer[];
 	readonly grammar: string;
 	readonly root: number;
 	readonly kindNames: Readonly<Record<number, string>>;
-	readonly imports: { readonly values: string; readonly natives: string };
-	readonly hoisted: Readonly<Record<number, readonly string[]>>;
-	readonly querySlots: Readonly<Record<number, readonly QuerySlotEntry[]>>;
+	readonly imports: { readonly values: string; readonly natives: string; readonly paths: string };
 	readonly fixedText: Readonly<Record<number, string>>;
 	readonly tokens: Readonly<Record<number, readonly string[]>>;
 	readonly readOnly: Readonly<Record<number, readonly { readonly facet: string; readonly slots: readonly string[]; readonly spellings?: Readonly<Record<string, string>> }[]>>;
 	readonly meaning: Readonly<Record<number, readonly string[]>>;
 	readonly folds: Readonly<Record<number, readonly number[]>>;
-	readonly slots: NonNullable<PortableBuildTable['slots']>;
 	readonly contentTokens: Readonly<Record<number, { readonly facet: string; readonly reads: number }>>;
-	readonly entries: Readonly<Record<number, readonly ProjectionEntry[]>>;
+	readonly entries: Readonly<Record<number, readonly SlotClaim[]>>;
+	readonly idPaths: Readonly<Record<number, string>>;
 }

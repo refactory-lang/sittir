@@ -1,5 +1,8 @@
-import type { PortableCondition, PortableReadEntry, PortableRows } from '@sittir/types';
-import { classifierOf } from '../../src/portable/classify.ts';
+import { readPortableReadTable } from '@sittir/codegen/grammars';
+import type { PortableCondition, PortableReadEntry, PortableReadTable } from '@sittir/model/portable-read-table';
+import type { GrammarName } from '@sittir/model/grammars';
+import type { QuerySlots } from '@sittir/types';
+import { tableReader } from './table-reader.ts';
 
 const PROBE = 'probe';
 
@@ -8,6 +11,14 @@ export const probeOf = (condition: PortableCondition): PortableReadEntry => ({ p
 
 export const isProbe = (path: string | undefined): boolean => path === PROBE;
 
-/** Whether a condition holds on a node as the JavaScript evaluator reads it, through the grammar's own rows. */
-export const conditionReads = (rows: PortableRows, node: { readonly $type: number }, condition: PortableCondition): boolean =>
-	isProbe(classifierOf({ ...rows, table: { ...rows.table, entries: { ...rows.table.entries, [node.$type]: [probeOf(condition)] } } })(node));
+/** What a grammar's nodes are read by in JavaScript: its read table and its query slots. */
+export interface ReadRows {
+	readonly table: PortableReadTable;
+	readonly querySlots: QuerySlots;
+}
+
+export const readRowsOf = (grammar: GrammarName, querySlots: QuerySlots): ReadRows => ({ table: readPortableReadTable(grammar)!, querySlots });
+
+/** Whether a condition holds on a node as JavaScript reads it, through the grammar's own rows. */
+export const conditionReads = ({ table, querySlots }: ReadRows, node: { readonly $type: number }, condition: PortableCondition): boolean =>
+	isProbe(tableReader({ ...table, entries: { [node.$type]: [probeOf(condition)] } }, querySlots)(node));

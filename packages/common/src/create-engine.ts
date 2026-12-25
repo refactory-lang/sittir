@@ -41,7 +41,6 @@ import { queryFacet, type QueryHooks } from './query.ts';
 import { refuseReviver } from './json-refusal.ts';
 import { ARENA_FEATURE_REFUSED, createRenderHandle, nativeArenaRecords, saverOf, type TextWriter } from './engine.ts';
 import { currentText, pendingFile, type FileVerb } from './pending.ts';
-import { portable, portableGuardsOf, registerPortableRows } from './portable/index.ts';
 import { isEmptyNode as isEmptyUntypedNode, isErrorNode, isFactoryNode, isNode, isParsedNode } from './utils.ts';
 
 type Middleware<Call, Result> = (call: Call, next: () => Result) => Result;
@@ -67,16 +66,10 @@ const loaded = new WeakMap<LanguageIdentity<LanguageAPI>, Promise<LanguageHooks<
 function loadLanguage<API extends LanguageAPI>(language: LanguageIdentity<API>): Promise<LanguageHooks<API>> {
 	const cached = loaded.get(language);
 	if (cached !== undefined) return cached as Promise<LanguageHooks<API>>;
-	const loading = language.load().then(
-		(hooks) => {
-			if (hooks.portable !== undefined) registerPortableRows(language.load, hooks.portable);
-			return hooks;
-		},
-		(cause: unknown) => {
-			loaded.delete(language);
-			throw new Error(`failed to load language "${language.name}"`, { cause });
-		}
-	);
+	const loading = language.load().catch((cause: unknown) => {
+		loaded.delete(language);
+		throw new Error(`failed to load language "${language.name}"`, { cause });
+	});
 	loaded.set(language, loading);
 	return loading;
 }
@@ -249,8 +242,7 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 		renderModuleHash: hooks.renderModuleHash,
 		options: options?.render,
 		trivia: hooks.trivia,
-		rootKinds: hooks.rootKinds,
-		portable: hooks.portable
+		rootKinds: hooks.rootKinds
 	});
 	stampEngineStorage(identity, storage);
 	const named: NamedMembership = { ...hooks.membership, nameOf: (kind) => hooks.trivia.kindName(kind as API['kindId']) };
@@ -364,11 +356,11 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 		);
 	const queryHooks: QueryHooks = {
 		querySlots: hooks.querySlots,
-		queryModifiers: hooks.queryModifiers ?? {},
-		querySlotModifiers: hooks.querySlotModifiers ?? {},
+		queryPaths: hooks.queryPaths,
+		queryModifiers: hooks.queryModifiers,
+		querySlotModifiers: hooks.querySlotModifiers,
 		membership: hooks.membership,
 		kindTest: kindTestOf(language),
-		portable: hooks.portable,
 		kindName: (kind) => hooks.trivia.kindName(kind),
 		wrap: hooks.wrap
 	};
@@ -480,7 +472,7 @@ function noFile(language: string, source: string | Uint8Array, errors: readonly 
 
 async function assemblePortableEngine<API extends PortableLanguageAPI>(language: Language<API>, options: PortableEngineOptions<API>): Promise<PortableEngine<API>> {
 	const hooks = await loadLanguage(language);
-	if (hooks.portable === undefined || hooks.portableModules === undefined) throw new Error(`language "${language.name}" has no portable surface: its grammar has no bindings`);
+	if (hooks.portableModules === undefined) throw new Error(`language "${language.name}" has no portable surface: its grammar has no bindings`);
 	const storage = nodeStorageOf(options);
 	const [[build, project], records] = await Promise.all([loadPortableModules(language, hooks.portableModules), storage === 'arena' ? loadRecords(language, hooks) : undefined]);
 	const engine = assembleEngine<API, 'strict'>(language, hooks, build as API['build']['strict'], options, storage, records);
@@ -509,10 +501,9 @@ async function assemblePortableEngine<API extends PortableLanguageAPI>(language:
 		options: engine.options,
 		trivia: engine.trivia,
 		rootKinds: engine.rootKinds,
-		portable: engine.portable,
 		build: engine.build as API['portable']['build'],
-		kinds: portable.kinds as API['portable']['kinds'],
-		is: portableGuardsOf(language) as API['portable']['is'],
+		kinds: language.kinds.portable as API['portable']['kinds'],
+		is: guardsOf(language).portable as API['portable']['is'],
 		parse,
 		project: projected,
 		render: (node, renderOptions) => engine.render(node as RenderArgument<API, 'strict'>, renderOptions),

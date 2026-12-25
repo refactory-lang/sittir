@@ -3,15 +3,15 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { classifierOf } from '@sittir/common/portable';
-import type { PortableReadEntry, PortableRows } from '@sittir/types';
 import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { bindingsPath } from '../../bindings/facts.ts';
+import { portableModuleInputsOf } from '../../emitters/projection-input.ts';
+import { emittedPathReader } from '../../emitters/pinned/__tests__/support.ts';
 import { generate } from '../../generate.ts';
+import { REPO_ROOT, readPortableReadTable } from '../../grammars.ts';
+import type { GrammarName } from '@sittir/model/grammars';
 import go from '../../../../go/src/index.ts';
-import { rows as goRows } from '../../../../go/src/portable/index.ts';
 import typescript from '../../../../typescript/src/index.ts';
-import { rows as typescriptRows } from '../../../../typescript/src/portable/index.ts';
 
 const NAMES_ON_STATEMENT = '(import_statement module_specifier: (import_statement_clause)) @declaration.import.clause';
 
@@ -31,16 +31,8 @@ vi.mock('../../bindings/input.ts', async (importOriginal) => {
 type Node = { readonly $type: number };
 type Language = typeof typescript;
 
-const generatedRows = (surface: string, kind: string): readonly PortableReadEntry[] => {
-	const line = surface.split('\n').find((at) => at.trimStart().startsWith(`[TSKindId.${kind}]: [`));
-	if (line === undefined) throw new Error(`no read entries for ${kind}`);
-	const list = line.slice(line.indexOf(']: ') + 3).replace(/,\s*$/, '');
-	return new Function(`return ${list}`)() as readonly PortableReadEntry[];
-};
-
-async function readsOf(language: Language, rows: PortableRows, grammar: string, kind: string, kindName: string, sources: readonly string[]): Promise<readonly (string | undefined)[]> {
+async function readsOf(language: Language, grammar: GrammarName, kindName: string, sources: readonly string[]): Promise<readonly (string | undefined)[]> {
 	const generated = await generate({ grammar, outputDir: join(mkdtempSync(join(tmpdir(), 'sittir-outside-base-out-')), 'src') });
-	const entries = generatedRows(generated.portable ?? '', kind);
 	using engine = await createEngine(language);
 	const nodesOf = (source: string): Node[] => {
 		const out: Node[] = [];
@@ -51,17 +43,23 @@ async function readsOf(language: Language, rows: PortableRows, grammar: string, 
 		walk(engine.parse(source) as unknown as Node);
 		return out;
 	};
-	return sources.map((source) => {
+	const nodes = sources.map((source) => {
 		const node = nodesOf(source).find((at) => engine.trivia.kindName(at.$type) === kindName);
 		if (node === undefined) throw new Error(`no ${kindName} in ${JSON.stringify(source)}`);
-		const read = classifierOf({ ...rows, table: { ...rows.table, entries: { ...rows.table.entries, [node.$type]: entries } } });
-		return read(node as never);
+		return node;
 	});
+	const { build, read } = generated.portableTables!;
+	const own = readPortableReadTable(grammar)!;
+	const kind = nodes[0]!.$type;
+	const at = join(REPO_ROOT, 'packages', grammar);
+	const changed = { ...own, entries: { ...own.entries, [kind]: read.entries[kind]! } };
+	const { paths } = await portableModuleInputsOf(grammar, join(at, 'src'), join(at, '.sittir'), { read: changed, build }, { natives: join(at, 'src/wrap.ts'), paths: './paths.js', is: './is.js' });
+	return nodes.map(await emittedPathReader(paths));
 }
 
 describe('a claim outside its kind\'s base path reads where its test holds', () => {
 	it('typescript: the form that imports names, claimed on import_statement as declaration.import.clause, reads so, and an import of a module alone as the base', async () => {
-		expect(await readsOf(typescript, typescriptRows, 'typescript', 'ImportStatement', 'import_statement', ["import x from 'm';", "import { y } from 'm';", "import 'm';"])).toEqual([
+		expect(await readsOf(typescript, 'typescript', 'import_statement', ["import x from 'm';", "import { y } from 'm';", "import 'm';"])).toEqual([
 			'declaration.import.clause',
 			'declaration.import.clause',
 			'statement.import'
@@ -69,7 +67,7 @@ describe('a claim outside its kind\'s base path reads where its test holds', () 
 	}, FULL_PIPELINE_TIMEOUT);
 
 	it('go: the address-of form reads as expression.reference, a negation as before', async () => {
-		expect(await readsOf(go as unknown as Language, goRows, 'go', 'UnaryExpression', 'unary_expression', ['package p\nvar a = &x', 'package p\nvar a = -x'])).toEqual([
+		expect(await readsOf(go as unknown as Language, 'go', 'unary_expression', ['package p\nvar a = &x', 'package p\nvar a = -x'])).toEqual([
 			'expression.reference',
 			'expression.unary.negation'
 		]);
