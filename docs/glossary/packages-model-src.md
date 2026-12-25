@@ -141,7 +141,7 @@ them; `'override'` otherwise. `factory-map.ts`'s `collectVariantAdoptedBranches`
 computes it by ANDing every one of the kind's `VariantChild.definedBy`
 values.
 
-`childKind` maps each child kind to the variant it stands for. The node map holds one descriptor per kind with variants (`polymorphVariants`).
+`childKind` maps each child kind to the variant it stands for. The node map holds one descriptor per kind with variants (`polymorphVariants`), and `node-model.json5` carries the same map, where the validators read which child kinds a kind adopts (`read-render-parse.ts::loadVariantChildKindsByOwner` and `loadVariantAdoptedKinds`, `template-coverage.ts::computeChildDelegatedFields`).
 
 ### `packages/model/src/node-model-members.ts::DisplayUnionMember`
 
