@@ -2,16 +2,16 @@ import { describe, expect, it } from 'vitest';
 import { completeRenderModule, type RustRenderModuleParts } from '../render-module.ts';
 import type { NodeRsEmitInput, RenderHashEmitInput } from '../inputs/render-module.ts';
 
-const parts = (nodeRs: string): RustRenderModuleParts => ({
-	nodeInput: { items: [{ kind: 'text', text: nodeRs }] },
+const parts = (type: string): RustRenderModuleParts => ({
+	nodeInput: { items: [{ kind: 'edged', type, kindId: 1 }] },
 	helperSlotReads: [],
 	optionsInput: {} as RustRenderModuleParts['optionsInput'],
 	recordsInput: {} as RustRenderModuleParts['recordsInput']
 });
 
-async function complete(grammar: 'rust' | 'python', nodeRs = 'fn render_a() {}') {
+async function complete(grammar: 'rust' | 'python', type = 'ANode') {
 	const inputs = new Map<string, unknown>();
-	const emit = await completeRenderModule(grammar, parts(nodeRs), async (module, _path, input) => {
+	const emit = await completeRenderModule(grammar, parts(type), async (module, _path, input) => {
 		inputs.set(module, input);
 		return module === 'src/render/node.rs' ? JSON.stringify((input as NodeRsEmitInput).items) : module;
 	});
@@ -31,7 +31,7 @@ describe('completeRenderModule', () => {
 
 	it('bakes one hash of node.rs and options.rs into both hash files', async () => {
 		const { hashRs, hashTs } = await complete('python');
-		const other = await complete('python', 'fn render_b() {}');
+		const other = await complete('python', 'BNode');
 		expect(hashRs.hash).toMatch(/^[0-9a-f]{64}$/);
 		expect(hashTs).toEqual(hashRs);
 		expect(other.hashRs.hash).not.toBe(hashRs.hash);

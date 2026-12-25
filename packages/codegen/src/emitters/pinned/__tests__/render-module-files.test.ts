@@ -49,22 +49,11 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the render module hash and rec
 });
 
 describe.skipIf(!isBootstrapped(bootstrapDir()))('node.rs through the pinned builders', () => {
-	it('splices the items still given as Rust text, keeping their comments', () => {
-		const { text, diagnostics } = emitThroughPin('src/render/node.rs', {
-			items: [
-				{ kind: 'text', text: '// the header\n\nuse a::B;\n' },
-				{ kind: 'text', text: '/// Held.\n// Kept.\npub struct C {\n    pub d: u8,\n}\n' }
-			]
-		});
-		expect(diagnostics).toEqual([]);
-		expect(text).toBe('// the header\n\nuse a::B;\n\n/// Held.\n// Kept.\npub struct C {\n    pub d: u8,\n}\n');
-	});
-
 	it('writes a struct and an enum from their declarations, a blank line from what stands before them', () => {
 		const name = (at: string, ...args: RustTypeInput['args']): RustTypeInput => ({ name: at, args });
 		const { text, diagnostics } = emitThroughPin('src/render/node.rs', {
 			items: [
-				{ kind: 'text', text: 'use a::B;' },
+				{ kind: 'alias', name: 'Before', type: name('u8') },
 				{
 					kind: 'declaration',
 					tag: 'struct',
@@ -90,13 +79,13 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('node.rs through the pinned bui
 						{ attributes: [], name: 'Blank' }
 					]
 				},
-				{ kind: 'text', text: 'impl A for Choice {}' }
+				{ kind: 'alias', name: 'After', type: name('u16') }
 			]
 		});
 		expect(diagnostics).toEqual([]);
 		expect(text).toBe(
 			[
-				'use a::B;',
+				'pub type Before = u8;',
 				'',
 				'#[derive(Debug,::sittir_core::Node)]',
 				'#[node(kind = kind::A)]',
@@ -113,7 +102,8 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('node.rs through the pinned bui
 				'    Blank,',
 				'}',
 				'',
-				'impl A for Choice {}'
+				'pub type After = u16;',
+				''
 			].join('\n')
 		);
 	});

@@ -12,43 +12,25 @@ import type {
 	SeparatorSpacingInput
 } from '../inputs/render-module.ts';
 import type { PinnedRustBuilders, PinnedRustKinds } from './engine.ts';
-import { rustKit } from './rust-code.ts';
+import { rustCodeOf, type RustItem as Item, type RustStatement as Statement } from './rust-code.ts';
 
-type Item = string | Rust.Expression.Bound;
-type Statement = Rust.Statement.Bound | Rust.IfExpression.Bound | Rust.ForExpression.Bound;
 type Arm = Extract<RenderStatementInput, { readonly tag: 'if' }>['arms'][number];
 
 export const renderFunctionsOf = (t: PinnedRustBuilders, kinds: PinnedRustKinds) => {
-	const { path, num, str, inCore, coreMember, layoutKinds } = rustKit(t);
+	const { path, num, str, inCore, coreMember, layoutKinds, call, on, ref, array, kindId, option, some, ok, done, tried, bind, block, field, shared, types, parameter } = rustCodeOf(t, kinds);
 
-	type Called = string | ReturnType<typeof path> | ReturnType<typeof inCore> | ReturnType<typeof coreMember> | Rust.GenericFunction.Bound | Rust.FieldExpression.Bound;
-	const call = (called: Called, ...[first, ...rest]: readonly Item[]) =>
-		t.callExpression({ function: called, arguments: first === undefined ? t.arguments() : t.arguments(first, ...rest) });
-	const on = (object: Item, method: string, ...args: Item[]) => call(t.fieldExpression({ object, property: method }), ...args);
 	const read = (name: string) => on('node', name);
 	const layout = () => read('layout');
 	const inLayout = (name: string) => coreMember('layout', 'BodyLayout', name);
 	const ofItems = (name: string) => coreMember('view', 'SlotItems', name);
-	const kindId = (id: number) => call(inCore('types', 'KindId'), num(id));
-	const option = (name: string) => path('options', name);
-	const some = (value: Item) => call('Some', value);
 	const maybeOption = (name: string | undefined) => (name === undefined ? 'None' : some(option(name)));
 	const joinArm = (arm: JoinArmMember) => coreMember('render', 'JoinArm', arm);
-	const ref = (argument: Item) => t.referenceExpression.bare({ argument });
-	const kindSlice = (ids: readonly number[]) => {
-		const [first, ...rest] = ids.map(kindId);
-		return ref(first === undefined ? t.arrayExpression.list() : t.arrayExpression.list(first, ...rest));
-	};
+	const kindSlice = (ids: readonly number[]) => ref(array(ids.map(kindId)));
 	const sinkRead = () => ref(t.unaryExpression({ operator: kinds.Star, argument: 'w' }));
-	const ok = () => call('Ok', kinds.UnitExpression);
 
-	const done = (expression: Item) => t.expressionStatement.withSemi(expression);
-	const tried = (expression: Item) => done(t.tryExpression(expression));
 	const sink = (method: string, ...args: Item[]) => on('w', method, ...args);
-	const bind = (name: string, value: Item) => t.letDeclaration({ name, value });
-	const field = (name: string, value: Item) => t.fieldInitializer({ name, value });
 	const either = (condition: Item, held: Item, otherwise: Item) =>
-		t.ifExpression({ condition, consequence: t.block({ trailingExpression: held }), alternative: t.block({ trailingExpression: otherwise }) });
+		t.ifExpression({ condition, consequence: block([], held), alternative: block([], otherwise) });
 	const joined = (operator: typeof kinds.PipePipe | typeof kinds.AmpAmp, first: Item, ...rest: readonly Item[]) => rest.reduce<Item>((left, right) => t.binaryExpression({ left, operator, right }), first);
 
 	const testOf = (test: RenderTestInput): Item => {
@@ -60,8 +42,8 @@ export const renderFunctionsOf = (t: PinnedRustBuilders, kinds: PinnedRustKinds)
 	const writeSlot = (value: Item) => tried(call(coreMember('view', 'Slot', 'write_slot'), ref(value), str(''), str(''), 'w'));
 
 	const branch = ([arm, ...rest]: readonly Arm[], fallback: readonly RenderStatementInput[] | undefined): Rust.IfExpression.Bound => {
-		const alternative = rest.length > 0 ? branch(rest, fallback) : fallback === undefined ? undefined : t.block({ statements: statementsOf(fallback) });
-		return t.ifExpression({ condition: testOf(arm!.when), consequence: t.block({ statements: statementsOf(arm!.body) }), ...(alternative === undefined ? {} : { alternative }) });
+		const alternative = rest.length > 0 ? branch(rest, fallback) : fallback === undefined ? undefined : block(statementsOf(fallback));
+		return t.ifExpression({ condition: testOf(arm!.when), consequence: block(statementsOf(arm!.body)), ...(alternative === undefined ? {} : { alternative }) });
 	};
 
 	const statementOf = (statement: RenderStatementInput): readonly Statement[] => {
@@ -105,7 +87,7 @@ export const renderFunctionsOf = (t: PinnedRustBuilders, kinds: PinnedRustKinds)
 					t.forExpression({
 						target: 'index',
 						iterable: t.rangeExpression.bounded({ start: num(0), operator: kinds.DotDot, end: call(ofItems('count'), ref(items)) }),
-						body: t.block({ statements: [t.ifExpression({ condition: item, consequence: t.block({ statements: [writeSlot('item')] }) })] })
+						body: block([t.ifExpression({ condition: item, consequence: block([writeSlot('item')]) })])
 					})
 				];
 			}
@@ -116,7 +98,7 @@ export const renderFunctionsOf = (t: PinnedRustBuilders, kinds: PinnedRustKinds)
 					t.forExpression({
 						target: kinds.WildcardPattern,
 						iterable: t.rangeExpression.bounded({ start: num(0), operator: kinds.DotDot, end: statement.count }),
-						body: t.block({ statements: statementsOf(statement.body) })
+						body: block(statementsOf(statement.body))
 					})
 				];
 		}
@@ -206,24 +188,23 @@ export const renderFunctionsOf = (t: PinnedRustBuilders, kinds: PinnedRustKinds)
 		}
 	};
 
-	const parameter = (name: string, type: string) => t.parameter({ name, type: t.referenceType({ type }) });
 	const written = (name: string, from: { readonly parameter: ReturnType<typeof parameter>; readonly fields?: string } | undefined, statements: readonly Statement[], trailingExpression: Item) => {
-		const sinkParameter = t.parameter({ name: 'w', type: t.referenceType({ exclusive: true, type: t.dynamicType(inCore('render', 'RenderSink')) }) });
+		const sinkParameter = parameter('w', types.sink);
 		return t.functionItem({
 			name,
 			...(from?.fields === undefined ? {} : { typeParameters: t.typeParameters(t.typeParameter({ name: 'N', bounds: t.traitBounds(from.fields, t.removedTraitBound('Sized')) })) }),
 			parameters: t.parameters(from === undefined ? t.parametersElements(sinkParameter) : t.parametersElements(from.parameter, sinkParameter)),
-			returnType: inCore('render', 'RenderResult'),
-			body: t.block({ statements, trailingExpression })
+			returnType: types.renderResult,
+			body: block(statements, trailingExpression)
 		});
 	};
 
-	const render = ({ name, fields, views, body }: RenderFunctionInput) => written(name, { parameter: parameter('node', 'N'), fields }, [...views.flatMap(viewOf), ...statementsOf(body)], ok());
+	const render = ({ name, fields, views, body }: RenderFunctionInput) => written(name, { parameter: parameter('node', shared('N')), fields }, [...views.flatMap(viewOf), ...statementsOf(body)], ok());
 
 	const leaf = (input: LeafFunctionInput) =>
 		written(
 			input.name,
-			input.writes === 'text' ? { parameter: parameter('t', 'N'), fields: input.fields } : { parameter: parameter('t', input.type) },
+			input.writes === 'text' ? { parameter: parameter('t', shared('N')), fields: input.fields } : { parameter: parameter('t', shared(input.type)) },
 			input.kindId === undefined ? [] : [done(sink('leaf_kind', kindId(input.kindId)))],
 			input.writes === 'text' ? sink('text', on('t', 'text')) : on('t', 'render', 'w')
 		);
@@ -231,18 +212,18 @@ export const renderFunctionsOf = (t: PinnedRustBuilders, kinds: PinnedRustKinds)
 	const literal = (body: readonly RenderStatementInput[]) => {
 		const last = body.at(-1);
 		if (last?.tag !== 'text') {
-			const result = t.genericFunction({ function: 'Ok', typeArguments: [kinds.UnitType, inCore('render', 'RenderError')] });
-			return t.block({ statements: statementsOf(body), trailingExpression: call(result, kinds.UnitExpression) });
+			const result = t.genericFunction({ function: 'Ok', typeArguments: [kinds.UnitType, types.renderError] });
+			return block(statementsOf(body), call(result, kinds.UnitExpression));
 		}
 		const text = sink('text', str(last.text));
-		return body.length === 1 ? text : t.block({ statements: statementsOf(body.slice(0, -1)), trailingExpression: text });
+		return body.length === 1 ? text : block(statementsOf(body.slice(0, -1)), text);
 	};
 	const fixed = ({ name, own, role, body }: FixedLiteralFunctionInput) =>
 		written(
 			name,
 			undefined,
 			own?.depth === true
-				? [t.ifExpression({ condition: sink('standalone_depth', kindId(own.kindId)), consequence: t.block({ statements: [done(t.returnExpression(ok()))] }) })]
+				? [t.ifExpression({ condition: sink('standalone_depth', kindId(own.kindId)), consequence: block([done(t.returnExpression(ok()))]) })]
 				: [],
 			call(
 				path('NodeLayout', 'render'),

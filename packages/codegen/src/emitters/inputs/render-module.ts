@@ -129,12 +129,159 @@ export interface FixedLiteralFunctionInput {
 	readonly body: readonly RenderStatementInput[];
 }
 
+export interface ImplSubjectInput {
+	readonly type: string;
+	readonly view?: true;
+}
+
+export type KindOfImplInput = ImplSubjectInput &
+	(
+		| { readonly by: 'field' }
+		| { readonly by: 'kindIds'; readonly kindIds: readonly number[] }
+		| { readonly by: 'variants'; readonly arms: readonly { readonly variant: string; readonly holds?: true; readonly kindIds?: readonly number[] }[] }
+	);
+
+export type RenderArmInput = { readonly variant: string } & (
+	| { readonly tag: 'held'; readonly boxed?: true; readonly tight?: true }
+	| { readonly tag: 'fixed'; readonly call: string; readonly edgedKindId?: number; readonly tight?: true; readonly before?: string; readonly after?: string }
+	| { readonly tag: 'depth'; readonly delta: number }
+	| { readonly tag: 'blank' }
+);
+
+export interface RenderMatchInput {
+	readonly path: string;
+	readonly held: 't' | 'inner';
+	readonly arms: readonly RenderArmInput[];
+}
+
+export type RenderImplInput = ImplSubjectInput &
+	(
+		| ({ readonly by: 'variants' } & RenderMatchInput)
+		| { readonly by: 'choice' | 'literal'; readonly call: string }
+		| { readonly by: 'layout'; readonly fields: string; readonly call: string; readonly kindId?: number; readonly role: 'Owner' | 'Token'; readonly verbatim?: string }
+		| { readonly by: 'texts'; readonly arms: readonly { readonly variant: string; readonly text: string; readonly sites?: { readonly before: string; readonly after: string } }[] }
+	);
+
+export interface ChoiceFunctionInput extends ImplSubjectInput, RenderMatchInput {
+	readonly name: string;
+}
+
+export type PrepareImplInput = { readonly type: string } & (
+	| { readonly by: 'nothing' }
+	| { readonly by: 'function'; readonly call: string }
+	| { readonly by: 'variants'; readonly arms: readonly { readonly variant: string; readonly holds?: 'node' | 'edges' }[]; readonly codecOnly?: true }
+);
+
+export type SeatTargetImplInput = { readonly type: string } & (
+	| { readonly by: 'node'; readonly kindId?: number; readonly through?: { readonly field: string; readonly optional?: true } }
+	| { readonly by: 'variants'; readonly arms: readonly { readonly variant: string; readonly edgedKindId?: number }[]; readonly rest: readonly string[] }
+);
+
+export interface EdgedImplInput {
+	readonly type: string;
+	readonly kindId: number;
+}
+
+export interface DelimiterTokenImplInput extends ImplSubjectInput {
+	readonly fields: string;
+	readonly facet: string;
+	readonly content?: string;
+	readonly gate?: string;
+	readonly verbatim: string;
+}
+
+export interface SetFacetImplInput {
+	readonly type: string;
+	readonly facet: string;
+}
+
+export interface FromTriviaTextImplInput {
+	readonly type: string;
+	readonly layouts: readonly { readonly kind: string; readonly variant: string; readonly holdsText?: true }[];
+}
+
+export interface TriviaSeamImplInput {
+	readonly type: string;
+	readonly gaps: readonly { readonly variant: string; readonly kinds: LayoutKindsRef }[];
+	readonly depths: readonly { readonly variant: string; readonly delta: number }[];
+}
+
+export interface TypeAliasInput {
+	readonly name: string;
+	readonly type: RustTypeInput;
+}
+
+export interface DelimiterSpecInput {
+	readonly kind: string;
+	readonly kindId: number;
+	readonly arms: readonly { readonly text: string; readonly singleLine: boolean }[];
+	readonly run?: string;
+	readonly maxRun?: number;
+	readonly closeLead: string;
+	readonly escape?: string;
+	readonly freeText: readonly ContentKindInput[];
+	readonly excluded: readonly (readonly [number, number])[];
+	readonly opened: readonly ContentKindInput[];
+	readonly gate?: readonly string[];
+}
+
+export interface ContentKindInput {
+	readonly kind: string;
+	readonly kindId: number;
+}
+
+export interface PrepareFunctionInput {
+	readonly name: string;
+	readonly parts: string;
+	readonly rootFlanks?: { readonly fields: readonly string[]; readonly before?: string; readonly after?: string };
+	readonly edges?: { readonly kindId: number; readonly before?: string; readonly after?: string };
+	readonly gaps: readonly { readonly field: string; readonly key: string }[];
+	readonly seats: readonly { readonly field: string; readonly table: string; readonly runs?: { readonly table: string; readonly any: string } }[];
+	readonly delimiter?: { readonly site: string; readonly sourceKindId?: number };
+	readonly separator?: { readonly type: string; readonly key: string; readonly site: string };
+	readonly units: readonly { readonly field: string; readonly site: string }[];
+	readonly slots: readonly string[];
+	readonly delimiters?: { readonly open: string; readonly close: string; readonly contents: readonly string[]; readonly spec: DelimiterSpecInput };
+}
+
+export interface WordMatcherInput {
+	readonly ascii: readonly boolean[];
+	readonly joinPairs: readonly string[];
+}
+
+export interface RenderEntriesInput {
+	readonly node: string;
+	readonly view: string;
+	readonly trivia: string;
+}
+
+export type RecordsCodecItem =
+	| ({ readonly kind: 'kindOf' } & KindOfImplInput)
+	| ({ readonly kind: 'renderImpl' } & RenderImplInput)
+	| ({ readonly kind: 'choiceFunction' } & ChoiceFunctionInput)
+	| ({ readonly kind: 'delimiterToken' } & DelimiterTokenImplInput)
+	| ({ readonly kind: 'renderRecord' } & RenderEntriesInput);
+
 export type NodeRsItem =
-	| { readonly kind: 'text'; readonly text: string }
+	| RecordsCodecItem
+	| { readonly kind: 'recordsCodec'; readonly items: readonly RecordsCodecItem[] }
+	| { readonly kind: 'head'; readonly grammar: string }
 	| ({ readonly kind: 'declaration' } & RustDeclarationInput)
+	| ({ readonly kind: 'alias' } & TypeAliasInput)
+	| ({ readonly kind: 'prepareImpl' } & PrepareImplInput)
+	| ({ readonly kind: 'prepareFunction' } & PrepareFunctionInput)
+	| ({ readonly kind: 'seatTarget' } & SeatTargetImplInput)
+	| ({ readonly kind: 'edged' } & EdgedImplInput)
+	| ({ readonly kind: 'setFacet' } & SetFacetImplInput)
+	| ({ readonly kind: 'fromTriviaText' } & FromTriviaTextImplInput)
+	| ({ readonly kind: 'triviaSeam' } & TriviaSeamImplInput)
 	| ({ readonly kind: 'render' } & RenderFunctionInput)
 	| ({ readonly kind: 'renderLeaf' } & LeafFunctionInput)
 	| ({ readonly kind: 'renderFixed' } & FixedLiteralFunctionInput)
+	| ({ readonly kind: 'wordMatcher' } & WordMatcherInput)
+	| { readonly kind: 'dispatch' }
+	| ({ readonly kind: 'nodeParts' } & RenderEntriesInput)
+	| { readonly kind: 'grammarNodes'; readonly trivia: string; readonly nodes: readonly string[] }
 	| ({ readonly kind: 'size' } & SizeAssertionInput);
 
 export interface NodeRsEmitInput {

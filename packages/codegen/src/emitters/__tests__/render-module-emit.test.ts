@@ -465,14 +465,12 @@ describe('the typed sink replaces the mark-based Display path', () => {
 
 	it("gives a list slot's gaps its stored layout before the seats fill them", async () => {
 		const nodeRs = await getRustTemplatesRs();
-		const body = prepareBody(nodeRs, 'ArgumentsElements');
-		expect(body).toContain(
-			'{ let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_item"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.item, overlay, slot.as_deref()); }'
-		);
+		const { gaps, seats } = functionOf({ nodeInput: _nodeInput.get('rust')! }, 'prepareFunction', 'prepare_arguments_elements');
 		// The stored layout is set first: the seats fill only the gaps it left unset, and the view
 		// resolves the list's separator sites as it writes.
-		expect(body).not.toContain('SEPARATOR_SPACE');
-		expect(body.indexOf('SlotTarget::fill_gaps')).toBeLessThan(body.indexOf('SeatSlot::fill_seats'));
+		expect(gaps).toEqual([{ field: 'item', key: '_item' }]);
+		expect(seats.map(({ field }) => field)).toEqual(['item']);
+		expect(prepareBody(nodeRs, 'ArgumentsElements')).not.toContain('SEPARATOR_SPACE');
 		expect(nodeRs).not.toContain('fill_list_gaps');
 		expect(nodeRs).not.toContain('fn source_gap(');
 		expect(nodeRs).not.toContain('classify_list_gaps');
@@ -1110,41 +1108,6 @@ describe('the render module emitter', () => {
 		const joined = new RenderModuleEmitter({ grammar: 'typescript', nodeMap, generatedIdTables, ...inputs }).finalize(templates);
 		expect(await nodeRsText(joined.emit, 'test typescript joins')).toContain('.with_join_pairs(&[(61, 62)]); // "=>"');
 	}, 120_000);
-});
-
-/** The Rust item a line at the left margin starts, without the names it declares. */
-function rustForm(line: string): string | undefined {
-	const macro = /^(?:::)?(?:\w+::)*(\w+!)/.exec(line);
-	if (macro !== null) return macro[1];
-	const trait = /^impl(?:<[^>]*>)? (?:::)?(?:\w+::)*(\w+)(?:<[^>]*>)? for /.exec(line);
-	if (trait !== null) return `impl ${trait[1]}`;
-	return /^(?:pub )?(\w+) /.exec(line)?.[1] ?? /^#!\[\w+/.exec(line)?.[0];
-}
-
-describe('the node.rs input', () => {
-	it('gives as text only these forms, and no declaration', async () => {
-		await getRustTemplatesRs();
-		const { items } = _nodeInput.get('rust')!;
-		const forms = items.flatMap((item) => (item.kind === 'text' ? item.text.split('\n').flatMap((line) => rustForm(line) ?? []) : []));
-		expect([...new Set(forms)].sort()).toEqual([
-			'#![allow',
-			'fn',
-			'grammar_nodes!',
-			'impl DelimiterToken',
-			'impl Edged',
-			'impl FromTriviaText',
-			'impl KindOf',
-			'impl Prepare',
-			'impl Render',
-			'impl SeatTarget',
-			'impl SetFacet',
-			'impl TriviaSeam',
-			'records_codec!',
-			'static',
-			'type',
-			'use'
-		]);
-	});
 });
 
 describe('the payload ceiling', () => {

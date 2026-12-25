@@ -19,3 +19,5 @@ export type PinnedRustBuilders = Awaited<ReturnType<typeof pinnedRustEngine>>['b
 export type PinnedRustKinds = Awaited<ReturnType<typeof pinnedRustEngine>>['kinds'];
 
 export type PinnedRead = (text: string) => ReturnType<Awaited<ReturnType<typeof pinnedEngine>>['parse']>['statements'] extends () => infer R ? R : never;
+
+export type PinnedPrint = (node: object) => string;
