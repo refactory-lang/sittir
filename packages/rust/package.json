@@ -54,7 +54,7 @@
 	},
 	"engines": {
 		"bun": ">=1.5.0",
-		"node": ">=24.12.0"
+		"node": ">=26.0.0"
 	},
 	"//native": "Native artifacts are grammar-local implementation details for @sittir/rust, built from rust/crates/sittir-rust: native/ holds the loader and its typings, and each platform's binary ships in its own sittir-rust-<platform> package with the engine and std it links.",
 	"sittir": {

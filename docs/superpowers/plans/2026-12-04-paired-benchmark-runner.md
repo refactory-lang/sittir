@@ -15,7 +15,7 @@
 
 Its worker imports the corpus and built batches from `scripts/ci/paired-refs/` by URL, so the old CI harness and the new runner time the same code until Task 10 moves it.
 
-**Tech Stack:** TypeScript (ESM, `.ts` imports), Node 24+, plain `node` on `dist`, vitest from the repo root, `tsrs` for builds.
+**Tech Stack:** TypeScript (ESM, `.ts` imports), Node 26+, plain `node` on `dist`, vitest from the repo root, `tsrs` for builds.
 
 **Spec:** `docs/superpowers/specs/2026-12-04-paired-benchmark-runner-design.md` (approved by the user 2026-12-04).
 

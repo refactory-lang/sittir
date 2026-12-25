@@ -66,7 +66,7 @@ export const NATIVE_TARGETS = [
 	'x86_64-pc-windows-msvc'
 ] as const;
 
-export const NODE_ENGINES = '>=24.12.0';
+export const NODE_ENGINES = '>=26.0.0';
 export const BUN_ENGINES = '>=1.5.0';
 
 export function nativeBinaryName(name: GrammarName): string {
