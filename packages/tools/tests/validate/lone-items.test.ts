@@ -64,10 +64,6 @@ function takenByTypes(grammar: string, { slots }: Corpus, offers: readonly Offer
 	return single.length === 0 ? [] : [...refusals(grammar, single)].map(({ what }) => what);
 }
 
-const KNOWN: Readonly<Record<string, readonly string[]>> = {
-	go: ['ImportSpecList.importSpecListGroup: RawStringLiteralContent']
-};
-
 describe.each(GRAMMARS)('a node alone in a slot (%s)', (grammar) => {
 	it('is the only item of the list an array of it builds, unless the slot takes the node itself', async () => {
 		const lang = (await import(`../../../${grammar}/src/index.ts`)).default;
@@ -100,7 +96,7 @@ describe.each(GRAMMARS)('a node alone in a slot (%s)', (grammar) => {
 				refused.push({ slot, what: `${slot}: ${item} ${outcome}`, value: `T.${item}.Bound` });
 			}
 		}
-		expect(takenByTypes(grammar, checked, refused).map((what) => what.split(' throws')[0])).toEqual(KNOWN[grammar] ?? []);
+		expect(takenByTypes(grammar, checked, refused)).toEqual([]);
 	}, 240_000);
 });
 
