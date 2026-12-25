@@ -8,7 +8,7 @@ import { REGENERATE_BINDINGS_COMMAND } from '@sittir/model/hash';
 import type { AbsentField, Split, SplitStep } from '../dsl/bind.ts';
 import type { GrammarBindings, GrammarBindingsEdit, GrammarBindingsPatch } from './grammar-bindings.ts';
 import { runPinned } from './read.ts';
-import { emitGenerated, formattedSource } from '../emit-generated.ts';
+import { emitFormatted } from '../emit-generated.ts';
 import type { BindingsEditInput, BindingsEditSetInput, BindingsRuleEditsInput, BindingsRuleInput, GrammarBindingsEmitInput } from '../emitters/inputs/grammar-bindings.ts';
 
 export const bindingsModulePath = (grammar: GrammarName): string => join(grammarPackageDir(grammar), BINDINGS_MODULE);
@@ -118,7 +118,5 @@ export function grammarBindingsEmitInput(bindings: GrammarBindings, hash: string
 	return { command: REGENERATE_BINDINGS_COMMAND, base: `./${GRAMMAR_ENTRY}`, hash, renames: bindings.renames, edits: editSets(bindings) };
 }
 
-export async function printBindingsModule(grammar: string, bindings: GrammarBindings, hash: string): Promise<string> {
-	const { text } = await emitGenerated(grammar, { module: BINDINGS_MODULE, input: grammarBindingsEmitInput(bindings, hash) });
-	return formattedSource(BINDINGS_MODULE, text);
-}
+export const printBindingsModule = (grammar: string, bindings: GrammarBindings, hash: string): Promise<string> =>
+	emitFormatted(grammar, BINDINGS_MODULE, { module: BINDINGS_MODULE, input: grammarBindingsEmitInput(bindings, hash) });

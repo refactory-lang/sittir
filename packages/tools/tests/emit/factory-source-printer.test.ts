@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest';
+import { callValue, dottedValue, memberValue, stringValue } from '@sittir/codegen/value-expression';
 import {
 	Printed,
-	printValue,
 	printingFactoryMap,
 	printingIrSurface,
-	printFactorySource,
+	rebuildOf,
 	engineBinding,
 	type PrintContext
 } from '../../src/emit/factory-source.ts';
-import { expectPrinted } from './expect-printed.ts';
+import { printedAs, printedText, rebuiltText } from './expect-printed.ts';
 
 const ctx: PrintContext = {
 	grammar: 'test',
@@ -34,21 +34,18 @@ const ctx: PrintContext = {
 	kindNameFromId: (id) =>
 		({ 1: 'source_file', 2: 'function_item', 3: 'identifier', 4: 'comma', 5: 'arguments' })[id],
 	memberNameOfId: (id) => ({ 1: 'SourceFile', 2: 'FunctionItem', 3: 'Identifier', 4: 'Comma', 5: 'Arguments' })[id],
-	irPathOfKind: (kind) =>
-		({ source_file: 'ir.sourceFile', function_item: 'ir.functionItem', identifier: 'ir.identifier', arguments: 'ir.arguments' })[
-			kind
-		] ?? `ir.${kind}`,
+	builderPathOf: (kind) => [{ source_file: 'sourceFile', function_item: 'functionItem' }[kind] ?? kind],
 	delimiterArmOfId: (id) => ({ 8: 'Delimiter.Trailing' })[id]
 };
 
-describe('printValue', () => {
+describe('rebuildValue', () => {
 	it('prints a catalog kind id as a member of the engine kinds', () => {
-		expect(printValue(4, ctx, 0)).toBe('rs.kinds.Comma');
+		expect(rebuiltText(4, ctx)).toBe('rs.kinds.Comma');
 	});
 	it('prints strings, booleans and arrays', () => {
-		expect(printValue('a"b', ctx, 0)).toBe('"a\\"b"');
-		expect(printValue(true, ctx, 0)).toBe('true');
-		expect(printValue([4, 'x'], ctx, 0)).toBe('[rs.kinds.Comma, "x"]');
+		expect(rebuiltText('a"b', ctx)).toBe(`'a"b'`);
+		expect(rebuiltText(true, ctx)).toBe('true');
+		expect(rebuiltText([4, 'x'], ctx)).toBe("[rs.kinds.Comma, 'x']");
 	});
 	it('refuses to print a kind with no parser id, naming the kind', () => {
 		expect(() => printingFactoryMap({ function_item: 'config' }, () => undefined, ctx)).toThrow(
@@ -56,7 +53,7 @@ describe('printValue', () => {
 		);
 	});
 	it('prints a printed marker as its source', () => {
-		expect(printValue(new Printed(3, 'ir.identifier("f")'), ctx, 0)).toBe('ir.identifier("f")');
+		expect(rebuiltText(printedAs(3, "rs.build.identifier('f')"), ctx)).toBe("rs.build.identifier('f')");
 	});
 	it('prints a config as a strict call and omits undefined slots', () => {
 		const map = printingFactoryMap(
@@ -65,14 +62,14 @@ describe('printValue', () => {
 			ctx
 		);
 		const printed = map.function_item!({ name: map.identifier!('main'), body: undefined });
-		expect(expectPrinted(printed).source).toBe('ir.functionItem({\n\tname: ir.identifier("main"),\n})');
+		expect(printedText(printed)).toBe("rs.build.functionItem({ name: rs.build.identifier('main') })");
 	});
 	it('prints an alias envelope over a kind id as that kind id, not as text', () => {
 		const aliasCtx: PrintContext = { ...ctx, aliasKinds: new Set(['wrapper']) };
 		const map = printingFactoryMap({ wrapper: 'direct', bag: 'spread' }, (k) => ({ wrapper: 9, bag: 10 })[k], aliasCtx);
 		const content = map.wrapper!(4);
-		expect(expectPrinted(content).source).toBe('rs.kinds.Comma');
-		expect(expectPrinted(map.bag!(content)).source).toBe('ir.bag(rs.kinds.Comma)');
+		expect(printedText(content)).toBe('rs.kinds.Comma');
+		expect(printedText(map.bag!(content))).toBe('rs.build.bag(rs.kinds.Comma)');
 	});
 	it('prints direct, spread and elements shapes', () => {
 		const map = printingFactoryMap(
@@ -80,14 +77,14 @@ describe('printValue', () => {
 			(k) => ({ wrapper: 9, bag: 10, arguments: 5, identifier: 3 })[k],
 			ctx
 		);
-		expect(expectPrinted(map.wrapper!(map.identifier!('x'))).source).toBe('ir.wrapper(ir.identifier("x"))');
-		expect(expectPrinted(map.bag!(map.identifier!('x'), map.identifier!('y'))).source).toBe(
-			'ir.bag(ir.identifier("x"), ir.identifier("y"))'
+		expect(printedText(map.wrapper!(map.identifier!('x')))).toBe("rs.build.wrapper(rs.build.identifier('x'))");
+		expect(printedText(map.bag!(map.identifier!('x'), map.identifier!('y')))).toBe(
+			"rs.build.bag(rs.build.identifier('x'), rs.build.identifier('y'))"
 		);
-		expect(expectPrinted(map.arguments!({ delimiter: 8 }, map.identifier!('x'))).source).toBe(
-			'ir.arguments({ delimiter: Delimiter.Trailing }, ir.identifier("x"))'
+		expect(printedText(map.arguments!({ delimiter: 8 }, map.identifier!('x')))).toBe(
+			"rs.build.arguments({ delimiter: Delimiter.Trailing }, rs.build.identifier('x'))"
 		);
-		expect(expectPrinted(map.arguments!(map.identifier!('x'))).source).toBe('ir.arguments(ir.identifier("x"))');
+		expect(printedText(map.arguments!(map.identifier!('x')))).toBe("rs.build.arguments(rs.build.identifier('x'))");
 	});
 	it('prints a keyword kind as its kind id, and a text kind with its text', () => {
 		const map = printingFactoryMap(
@@ -99,12 +96,12 @@ describe('printValue', () => {
 				facts: { ...ctx.facts, unitKinds: new Set(['pass_statement']) }
 			}
 		);
-		expect(expectPrinted(map.pass_statement!('pass')).source).toBe('rs.kinds.PassStatement');
-		expect(expectPrinted(map.identifier!('x')).source).toBe('ir.identifier("x")');
+		expect(printedText(map.pass_statement!('pass'))).toBe('rs.kinds.PassStatement');
+		expect(printedText(map.identifier!('x'))).toBe("rs.build.identifier('x')");
 	});
 	it('prints a constant-shaped kind as its build entry, with no call', () => {
 		const map = printingFactoryMap({ pass_statement: 'constant' }, (k) => ({ pass_statement: 11 })[k], ctx);
-		expect(expectPrinted(map.pass_statement!()).source).toBe('ir.pass_statement');
+		expect(printedText(map.pass_statement!())).toBe('rs.build.pass_statement');
 	});
 	it('prints a mounted form with its given arguments and no trailing undefined', () => {
 		const map = printingFactoryMap(
@@ -116,7 +113,7 @@ describe('printValue', () => {
 			map,
 			{
 				...ctx,
-				irPathOfKind: (kind) => (kind === 'visibility_modifier' ? 'ir.visibilityModifier' : ctx.irPathOfKind(kind)),
+				builderPathOf: (kind) => (kind === 'visibility_modifier' ? ['visibilityModifier'] : ctx.builderPathOf(kind)),
 				seats: {
 					visibility_modifier: {
 						modifier: { visibility_modifier_public: { kind: 'visibility_modifier_public', shape: 'arm', mount: 'public' } }
@@ -125,18 +122,18 @@ describe('printValue', () => {
 			}
 		);
 		const pub = (surface.entries.visibility_modifier as unknown as Record<string, (...a: unknown[]) => Printed>).public!;
-		expect(pub(undefined).source).toBe('ir.visibilityModifier.public()');
-		expect(pub().source).toBe('ir.visibilityModifier.public()');
-		expect(pub(map.identifier!('x')).source).toBe('ir.visibilityModifier.public(ir.identifier("x"))');
+		expect(printedText(pub(undefined))).toBe('rs.build.visibilityModifier.public()');
+		expect(printedText(pub())).toBe('rs.build.visibilityModifier.public()');
+		expect(printedText(pub(map.identifier!('x')))).toBe("rs.build.visibilityModifier.public(rs.build.identifier('x'))");
 	});
 	it('appends a node trivia call from the trivia the value carries', () => {
-		const printed = new Printed(2, 'ir.functionItem({})', 'function_item');
-		printed.$_layout = { trivia: { leading: [new Printed(3, 'ir.lineComment(" a")', 'line_comment')] } } as never;
-		expect(printValue(printed, ctx, 0)).toBe('ir.functionItem({}).$trivia.leading(ir.lineComment(" a"))');
+		const printed = printedAs(2, 'rs.build.functionItem({  })', 'function_item');
+		printed.$_layout = { trivia: { leading: [printedAs(3, "rs.build.lineComment(' a')", 'line_comment')] } } as never;
+		expect(rebuiltText(printed, ctx)).toBe("rs.build.functionItem({  }).$trivia.leading(rs.build.lineComment(' a'))");
 	});
 });
 
-describe('printFactorySource', () => {
+describe('rebuildOf', () => {
 	it('prints a leaf root through the validator dispatcher', () => {
 		const artifacts = {
 			factoryMap: printingFactoryMap({ identifier: 'text' }, (k) => ({ identifier: 3 })[k], ctx),
@@ -146,14 +143,14 @@ describe('printFactorySource', () => {
 			factorySlots: {},
 			polymorphVariants: {}
 		};
-		const source = printFactorySource(
+		const value = rebuildOf(
 			{ $type: 3, $text: 'main' },
 			'identifier',
 			artifacts,
 			{ kindNameFromId: ctx.kindNameFromId, accessorOf: (typeId) => ({ kind: String(typeId), slots: [], accessors: {}, separator: false }) },
 			ctx
 		);
-		expect(source).toBe('ir.identifier("main")');
+		expect(value).toEqual(callValue(memberValue(dottedValue('rs', 'build'), 'identifier'), stringValue('main')));
 	});
 });
 

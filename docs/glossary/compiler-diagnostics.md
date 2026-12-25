@@ -866,7 +866,7 @@ One blocking `expect-diagnostics-stale` record per `expectDiagnostics` entry (a 
 
 ### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::REFUSED_PORTABLE_CODES`
 
-The pick diagnostic codes that stop generation: `portable-presence-unflagged`, `portable-preset-stepless` and `portable-wrapper-seats-differ`. Each names a table entry that no read or build can apply, so `generate.ts::generate` raises it as an error with `canProceed: false`; every other pick diagnostic is a warning. `UNEXPECTABLE_CODES` holds them too, so no grammar's `expectDiagnostics` can silence one for good. A one-run `allowDiagnostics` still lets a run through, as for every refused code, and that run's table holds the entry no read or build can apply.
+The pick diagnostic codes that stop generation: `portable-presence-unflagged`, `portable-preset-stepless`, `portable-wrapper-seats-differ` and `portable-claim-unread`. Each names a table entry that no read or build can apply, or a claim no read reaches (`routes.ts::unreadClaims`), so `generate.ts::generate` raises it as an error with `canProceed: false`; every other pick diagnostic is a warning. `UNEXPECTABLE_CODES` holds them too, so no grammar's `expectDiagnostics` can silence one for good. A one-run `allowDiagnostics` still lets a run through, as for every refused code, and that run's table holds the entry no read or build can apply.
 
 ### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::FLOORED_PORTABLE_CODES`
 

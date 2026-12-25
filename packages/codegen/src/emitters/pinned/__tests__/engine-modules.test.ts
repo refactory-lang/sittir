@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { bootstrapDir, isBootstrapped } from '../../../bootstrap/bootstrap.ts';
-import { formatSource } from '../../../run-codegen.ts';
+import { formatSource } from '../../../format-source.ts';
 import { apiEmitInput } from '../../engine.ts';
 import { backendEmitInput } from '../../grammar-runtime.ts';
 import type { EmitInputs, EmitModule } from '../../inputs/index.ts';

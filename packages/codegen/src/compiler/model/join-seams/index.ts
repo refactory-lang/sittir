@@ -540,14 +540,21 @@ export function deriveJoinSeams(input: JoinSeamInput): JoinSeamsFile {
 		}
 		return out;
 	};
-	const keptKeys = new Set(kept.map(({ seam, state, symbol, next }) => checkKey(seam, state, symbol, next)));
 	const statesOf = new Map(seams.map(({ key, pairs }) => [key, Map.groupBy(pairs, (pair) => walk.symbolOfPair(pair))]));
-	const joinsInEveryState = ({ seam, symbol, next }: JoinCheck): boolean =>
-		statesOf.get(seam)!.get(symbol)!.every((pair) => keptKeys.has(checkKey(seam, walk.sourceOfPair(pair), symbol, next)));
+	const anyStateKey = ({ seam, symbol, next }: JoinCheck): string => `${seam}|${symbol}|${next}`;
+	const inEveryState = new Set(
+		[...Map.groupBy(kept, anyStateKey)].flatMap(([key, checks]) => {
+			const joining = new Set(checks.map((check) => check.state));
+			const { seam, symbol } = checks[0]!;
+			return statesOf.get(seam)!.get(symbol)!.every((pair) => joining.has(walk.sourceOfPair(pair))) ? [key] : [];
+		})
+	);
 	const firstsOf = (list: readonly JoinCheck[]): string[] => {
 		const always = new Map<string, boolean>();
-		for (const check of list)
-			for (const first of closure.firstsBefore(check.seam, check.state, check.symbol)) always.set(first, always.get(first) !== false && joinsInEveryState(check));
+		for (const check of list) {
+			const joined = inEveryState.has(anyStateKey(check));
+			for (const first of closure.firstsBefore(check.seam, check.state, check.symbol)) always.set(first, always.get(first) !== false && joined);
+		}
 		return [...always].flatMap(([first, joined]) => (joined ? [first] : []));
 	};
 	const armsOf = (list: readonly JoinCheck[]): SeamArms => ({

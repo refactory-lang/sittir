@@ -87,7 +87,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('one list a holder keeps in two
 		const contained = { ...declarations, multiple: false, steps: [{ key: 'tail', builder: 'tail', optional: true as const }, { key: 'items', optional: true as const }], emptyContainer: true as const };
 		const { text, diagnostics } = emitted(['declaration.constant', 'declaration.method'], { slots: [constants, contained] });
 		expect(diagnostics).toEqual([]);
-		expect(text).toContain('tail: members$trailing$first === undefined ? undefined : b.tail(');
+		expect(text).toContain("tail: holdsNone('declaration.type.enum.members', members$trailing$first, (members$divided.trailing ?? [])) ? undefined : b.tail(");
 	}, 150_000);
 
 	describe('when one of the two holds a single item, a fixed text', () => {
@@ -117,7 +117,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('one list a holder keeps in two
 			expect(diagnostics).toEqual([]);
 			expect(text).toContain(divided);
 			expect(text).toMatch(/const members\$only = \w+\$8_members\$only\(input\.members\)/);
-			expect(text).toMatch(/b\.ledParameters\(\{ names: members\$leading\$first/);
+			expect(text).toMatch(/b\.ledParameters\(\{ names: holdsNone\('declaration\.type\.enum\.members', members\$leading\$first/);
 		}, 150_000);
 	});
 

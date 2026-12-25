@@ -145,6 +145,7 @@ export function codeKit(t: B, kinds: PinnedKinds) {
 	const typeImported = (source: string, ...specifiers: Parameters<typeof clause>[0]) => t.importStatement.clauseFrom({ typeOnly: true, importClause: clause(specifiers), source: str(source) });
 	const values = (source: string, ...names: string[]) => imported(source, ...names.map(specifier));
 	const types = (source: string, ...names: string[]) => typeImported(source, ...names.map(specifier));
+	const defaultImport = (source: string, name: string) => t.importStatement.clauseFrom({ importClause: t.importClause.defaultImport({ identifier: id(name) }), source: str(source) });
 	const literal = (text: string) => t.literalType(str(text));
 	const member = (name: string, type: Annotated) => t.propertySignature({ readonly: true, name, type: t.typeAnnotation(type) });
 	const lambda = (names: readonly string[], body: Expression, type?: string) => {
@@ -152,5 +153,5 @@ export function codeKit(t: B, kinds: PinnedKinds) {
 		return t.arrowFunction.callSignature({ parameters: first === undefined ? t.formalParameters() : t.formalParameters(t.formalParametersElements(first, ...rest)), body });
 	};
 	const freeze = (value: Expression) => call(dot(id('Object'), 'freeze'), value);
-	return { header, doc, specifier, typeSpecifier, renamed, imported, typeImported, values, types, literal, member, lambda, freeze, id, dot, call, builderRef, str, num, key, obj, objectOf, binary, and, paren, typeIs, ternary, ret, block, when, constant, typeRef, queried, builtType, union, intersection, arrow, listOf, flagged, shaped, raise, kindOf };
+	return { defaultImport, header, doc, specifier, typeSpecifier, renamed, imported, typeImported, values, types, literal, member, lambda, freeze, id, dot, call, builderRef, str, num, key, obj, objectOf, binary, and, paren, typeIs, ternary, ret, block, when, constant, typeRef, queried, builtType, union, intersection, arrow, listOf, flagged, shaped, raise, kindOf };
 }

@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { compileForGeneration } from '../../generate.ts';
 import { grammarPackage } from '../../grammars.ts';
 import { loadPackageIdTables } from '../../compiler/generated-metadata.ts';
-import { formatSource } from '../../run-codegen.ts';
+import { formatSource } from '../../format-source.ts';
 import type { AssembledNonterminal } from '../../compiler/model/node-map.ts';
 import { bitflagEnumsOf, constsEmitInput } from '../consts.ts';
 import { bootstrapDir, isBootstrapped } from '../../bootstrap/bootstrap.ts';

@@ -1,5 +1,7 @@
 import { asciiJson } from '../util/generated-source.ts';
 import type { ArrowParameter, ObjectValueMember, ValueExpression } from './inputs/value-expression.ts';
+
+export type { ValueExpression } from './inputs/value-expression.ts';
 import type { TypeExpression } from './inputs/type-expression.ts';
 import { wordsOf } from './type-expression.ts';
 import { quoteKey } from '../util/identifier-shape.ts';
@@ -23,6 +25,8 @@ export const spreadValue = (expression: ValueExpression): ValueExpression => ({ 
 export const newValue = (callee: ValueExpression, ...args: ValueExpression[]): ValueExpression => ({ kind: 'newValue', callee, arguments: args });
 
 export const arrowValue = (parameters: readonly ArrowParameter[], body: ValueExpression): ValueExpression => ({ kind: 'arrowValue', parameters, body });
+
+export const sequenceValue = (expressions: readonly ValueExpression[]): ValueExpression => ({ kind: 'sequenceValue', expressions });
 
 export const memberValuesOf = (member: ObjectValueMember): readonly ValueExpression[] => ('spread' in member ? [member.spread] : 'computed' in member ? [member.computed, member.value] : [member.value]);
 
@@ -71,6 +75,8 @@ export function verbatimValueTexts(value: ValueExpression): string[] {
 			return [...verbatimValueTexts(value.callee), ...value.arguments.flatMap(verbatimValueTexts)];
 		case 'arrayValue':
 			return value.elements.flatMap(verbatimValueTexts);
+		case 'sequenceValue':
+			return value.expressions.flatMap(verbatimValueTexts);
 		case 'arrowValue':
 			return verbatimValueTexts(value.body);
 		case 'subscriptValue':
@@ -103,6 +109,8 @@ export function referencedValueNames(value: ValueExpression): string[] {
 			return [...referencedValueNames(value.callee), ...value.arguments.flatMap(referencedValueNames)];
 		case 'arrayValue':
 			return value.elements.flatMap(referencedValueNames);
+		case 'sequenceValue':
+			return value.expressions.flatMap(referencedValueNames);
 		case 'subscriptValue':
 			return [...referencedValueNames(value.object), ...referencedValueNames(value.index)];
 		case 'arrowValue':
@@ -155,6 +163,8 @@ export function printValueExpression(value: ValueExpression): string {
 			return `new ${printObject(value.callee)}(${value.arguments.map(printValueExpression).join(', ')})`;
 		case 'arrayValue':
 			return `[${value.elements.map(printValueExpression).join(', ')}]`;
+		case 'sequenceValue':
+			return `(${value.expressions.map(printValueExpression).join(', ')})`;
 		case 'subscriptValue':
 			return `${printObject(value.object)}[${printValueExpression(value.index)}]`;
 		case 'nullValue':
@@ -162,7 +172,7 @@ export function printValueExpression(value: ValueExpression): string {
 		case 'booleanValue':
 			return String(value.value);
 		case 'arrowValue':
-			return `(${value.parameters.map((parameter) => `${parameter.name}: ${parameter.type}`).join(', ')}) => ${printValueExpression(value.body)}`;
+			return `(${value.parameters.map((parameter) => (parameter.type === undefined ? parameter.name : `${parameter.name}: ${parameter.type}`)).join(', ')}) => ${printValueExpression(value.body)}`;
 		case 'stringValue':
 			return printStringValue(value.value);
 		case 'verbatimValue':
