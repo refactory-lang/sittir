@@ -561,7 +561,7 @@ Sizes on `master` at 98bdbfd90, distinct slots out of all calls:
 
 Nearly all of the text's time goes to `_resolveBareText`, which tries every text kind of the grammar (45 in csharp) against the slot's list of kinds. A slot's own function tries only the texts and patterns that slot takes, so each should come below 1 µs. The PR reports the same row.
 
-**Behaviour.** Every input builds what it builds today, and what is refused today is refused. A refusal's text may change: it names the slot and what the slot takes, in place of a helper's name. This is the one task whose generated file says something else than before, so the constraint that only layout moves doesn't apply to `coerce.ts`.
+**Behaviour.** Every input builds what it builds today, and what is refused today is refused. One exception: a kind id that the slot neither holds nor places is refused, as the strict builder and the setter refuse it. Today the loose builder looks for any kind of the slot that could hold it, which in all eight grammars gives 41 answers, each a bare Python tuple nobody asked for: `assignmentUntyped({ name: 'x', value: kinds.WildcardPattern })` writes `x = _,` (issue 1707). The PR lists them as a row for the user. A refusal's text may change: it names the slot and what the slot takes, in place of a helper's name. This is the one task whose generated file says something else than before, so the constraint that only layout moves doesn't apply to `coerce.ts`.
 
 **Readers of today's tables, outside the module**
 - `packages/tools/src/validate/from.ts` and `packages/tools/src/grammar-internals.ts` read `_fromMap`. They take a kind's coercer from the module's exports, by the name the model stamps (`fromFunctionName`), which `node-model.json5` then carries.
