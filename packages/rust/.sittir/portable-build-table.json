@@ -70218,6 +70218,9 @@
 									"presence": true
 								}
 							]
+						},
+						"static": {
+							"presets": []
 						}
 					},
 					"when": [
@@ -70524,6 +70527,9 @@
 									"presence": true
 								}
 							]
+						},
+						"static": {
+							"presets": []
 						}
 					},
 					"when": [
@@ -70847,6 +70853,9 @@
 									"presence": true
 								}
 							]
+						},
+						"static": {
+							"presets": []
 						}
 					},
 					"when": [
@@ -71170,6 +71179,9 @@
 									"presence": true
 								}
 							]
+						},
+						"static": {
+							"presets": []
 						}
 					},
 					"when": [
@@ -71572,6 +71584,9 @@
 									"presence": true
 								}
 							]
+						},
+						"static": {
+							"presets": []
 						}
 					},
 					"when": [

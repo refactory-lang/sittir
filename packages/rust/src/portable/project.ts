@@ -25654,8 +25654,6 @@ const declaration_variable_private$206 = (
 	const name_seated = route135(node);
 	const type_seated = route136(node);
 	const value_seated = route137(node);
-	const unreadable = ['static'];
-	if (unreadable.length > 0) return kept(node, { reason: 'modifiers', modifiers: unreadable }, carried);
 	const node_mutable = node.mutable();
 	const node_byReference = node.byReference();
 	const flags = [
@@ -25664,7 +25662,8 @@ const declaration_variable_private$206 = (
 			: []),
 		...(keywordItems(node_byReference, 'ref', 132).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['byReference']
-			: [])
+			: []),
+		'static'
 	];
 	const structure0 = {
 		$path: 'declaration.variable.private',
@@ -25695,8 +25694,6 @@ const declaration_variable_public$206 = (
 	const name_seated = route135(node);
 	const type_seated = route136(node);
 	const value_seated = route137(node);
-	const unreadable = ['static'];
-	if (unreadable.length > 0) return kept(node, { reason: 'modifiers', modifiers: unreadable }, carried);
 	const node_mutable = node.mutable();
 	const node_byReference = node.byReference();
 	const flags = [
@@ -25705,7 +25702,8 @@ const declaration_variable_public$206 = (
 			: []),
 		...(keywordItems(node_byReference, 'ref', 132).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['byReference']
-			: [])
+			: []),
+		'static'
 	];
 	const structure0 = {
 		$path: 'declaration.variable.public',
@@ -25756,8 +25754,6 @@ const declaration_variable_public_internal$206 = (
 	const name_seated = route135(node);
 	const type_seated = route136(node);
 	const value_seated = route137(node);
-	const unreadable = ['static'];
-	if (unreadable.length > 0) return kept(node, { reason: 'modifiers', modifiers: unreadable }, carried);
 	const node_mutable = node.mutable();
 	const node_byReference = node.byReference();
 	const flags = [
@@ -25766,7 +25762,8 @@ const declaration_variable_public_internal$206 = (
 			: []),
 		...(keywordItems(node_byReference, 'ref', 132).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['byReference']
-			: [])
+			: []),
+		'static'
 	];
 	const structure0 = {
 		$path: 'declaration.variable.public.internal',
@@ -25817,8 +25814,6 @@ const declaration_variable_public_parent$206 = (
 	const name_seated = route135(node);
 	const type_seated = route136(node);
 	const value_seated = route137(node);
-	const unreadable = ['static'];
-	if (unreadable.length > 0) return kept(node, { reason: 'modifiers', modifiers: unreadable }, carried);
 	const node_mutable = node.mutable();
 	const node_byReference = node.byReference();
 	const flags = [
@@ -25827,7 +25822,8 @@ const declaration_variable_public_parent$206 = (
 			: []),
 		...(keywordItems(node_byReference, 'ref', 132).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['byReference']
-			: [])
+			: []),
+		'static'
 	];
 	const structure0 = {
 		$path: 'declaration.variable.public.parent',
@@ -25859,8 +25855,6 @@ const declaration_variable_public_restricted$206 = (
 	const type_seated = route136(node);
 	const value_seated = route137(node);
 	const path_seated = route142(node);
-	const unreadable = ['static'];
-	if (unreadable.length > 0) return kept(node, { reason: 'modifiers', modifiers: unreadable }, carried);
 	const node_mutable = node.mutable();
 	const node_byReference = node.byReference();
 	const flags = [
@@ -25869,7 +25863,8 @@ const declaration_variable_public_restricted$206 = (
 			: []),
 		...(keywordItems(node_byReference, 'ref', 132).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['byReference']
-			: [])
+			: []),
+		'static'
 	];
 	const structure0 = {
 		$path: 'declaration.variable.public.restricted',

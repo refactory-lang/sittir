@@ -23,9 +23,9 @@ export const triviaFacts = Object.freeze({
 	]),
 	innerKinds: INNER_SITES,
 	rebuildWrappers: new Set<number>([
-		90, 91, 92, 93, 94, 95, 96, 97, 98, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 264, 265, 266, 267, 268, 269,
-		270, 271, 272, 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 312, 313, 321, 322,
-		323, 330, 371
+		90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 264, 265, 266, 267, 268,
+		269, 270, 271, 272, 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 312, 313, 321,
+		322, 323, 330, 371
 	]),
 	listKinds: new Set<number>([
 		141, 186, 197, 198, 222, 222, 247, 264, 265, 266, 267, 268, 269, 270, 271, 278, 279, 280, 281, 282, 283, 284, 288,
@@ -88,6 +88,10 @@ export const querySlots: QuerySlots = Object.freeze({
 	],
 	97: [['content', 0, undefined, '_content']],
 	98: [
+		['content', 0, undefined, '_content'],
+		['marker', 1, undefined, '_marker']
+	],
+	99: [
 		['content', 0, undefined, '_content'],
 		['marker', 1, undefined, '_marker']
 	],
@@ -688,6 +692,17 @@ export const structure: StructureTable = Object.freeze({
 			['_marker', 'IntegerDecimalLong.marker']
 		],
 		texts: [['_marker', 'IntegerDecimalLong.marker', ['L', 'l']]],
+		config: ['content', 'marker'],
+		options: ['marker']
+	},
+	99: {
+		kind: 'integer_decimal_imaginary',
+		required: [['_content', 'content']],
+		single: [
+			['_content', 'IntegerDecimalImaginary.content'],
+			['_marker', 'IntegerDecimalImaginary.marker']
+		],
+		texts: [['_marker', 'IntegerDecimalImaginary.marker', ['j', 'J']]],
 		config: ['content', 'marker'],
 		options: ['marker']
 	},

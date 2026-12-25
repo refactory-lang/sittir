@@ -100,6 +100,8 @@ type FormsAt<G extends GrammarMap, P> = [P] extends [keyof G['overrides']]
 		: []
 	: [];
 
+type ArmsAt<G extends GrammarMap, P, A> = P extends keyof G['overrides'] ? (G['overrides'][P] extends { readonly $arms: infer Arms } ? (A extends keyof Arms ? Arms[A] : never) : never) : never;
+
 type NonEmptyOf<T> = T extends readonly (infer E)[] ? NonEmptyArray<E> : T;
 
 type TwoOrMoreOf<T> = T extends readonly (infer E)[] ? TwoOrMoreArray<E> : T;
@@ -123,7 +125,18 @@ export type Formed<G extends GrammarMap, R> = R extends { readonly $path: infer 
 		: R
 	: R;
 
-export type Read<G extends GrammarMap, P extends keyof Paths<G>> = NamedModifiers<G, Formed<G, Paths<G>[P]>> | Valued<G, Paths<G>[P]>;
+export type FormsRead<G extends GrammarMap, P extends keyof Paths<G>, A extends string> = [A] extends [never] ? Formed<G, Paths<G>[P]> : Applied<Paths<G>[P], ArmsAt<G, P, A>>;
+
+/**
+ * What the portable reader returns for the path `P` in the language whose map is `G`: `V.Read<PythonMap, 'expression.call'>`.
+ *
+ * Some paths read from several kinds of node, and a place may hold only some of them. The generated map writes those kinds
+ * as the third argument. To name what a place holds, index the place instead of writing kinds yourself:
+ * `V.Read<PythonMap, 'expression.subscript'>['index']`.
+ */
+export type Read<G extends GrammarMap, P extends keyof Paths<G>, A extends string = never> =
+	| NamedModifiers<G, FormsRead<G, P, A>>
+	| Valued<G, Paths<G>[P]>;
 
 type Defaults<G extends GrammarMap> = Paths<Contract<G['features']>>;
 
@@ -143,7 +156,7 @@ interface Misfit<P, M> {
 	readonly fitsNoDefault: `${P & string}.${M & string}`;
 }
 
-type FormMisfit<G extends GrammarMap, P extends keyof Defaults<G>, F> =
+type FormMisfit<G extends GrammarMap, P extends keyof Defaults<G>, F, N extends string = '$forms'> =
 	F extends Form<PropertyKey, PropertyKey, infer Members, PropertyKey, PropertyKey>
 		? {
 				readonly [M in keyof Members]-?: M extends keyof Defaults<G>[P]
@@ -155,7 +168,13 @@ type FormMisfit<G extends GrammarMap, P extends keyof Defaults<G>, F> =
 						: Misfit<P, M>
 					: Misfit<P, M>;
 			}[keyof Members]
-		: Misfit<P, '$forms'>;
+		: Misfit<P, N>;
+
+type ArmMisfit<G extends GrammarMap, P extends keyof Defaults<G>, Arms> = {
+	readonly [A in keyof Arms & string]-?:
+		| FormMisfit<G, P, Arms[A], `$arms.${A}`>
+		| (P extends keyof Paths<G> ? ([Applied<Paths<G>[P], Arms[A]>] extends [Formed<G, Paths<G>[P]>] ? never : Misfit<P, `$arms.${A}`>) : never);
+}[keyof Arms & string];
 
 type MemberMisfit<
 	G extends GrammarMap,
@@ -164,6 +183,8 @@ type MemberMisfit<
 > = P extends keyof Defaults<G>
 	? M extends '$forms'
 		? FormMisfit<G, P, G['overrides'][P][M]>
+		: M extends '$arms'
+		? ArmMisfit<G, P, G['overrides'][P][M]>
 		: M extends '$text'
 			? [G['overrides'][P][M]] extends [string]
 				? P extends keyof TextPaths['texts']

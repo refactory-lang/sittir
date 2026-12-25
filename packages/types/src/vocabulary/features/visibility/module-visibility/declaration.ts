@@ -20,10 +20,6 @@ export namespace Declaration {
 				// claimed by r
 				readonly $path: K;
 			}
-			export interface Restricted<G extends GrammarMap, K extends Under<'declaration.constant.public.restricted'> = 'declaration.constant.public.restricted'> extends RefinedBy<V.Declaration.Constant.Public<G, K>, V.Modifier.Visibility.Public.Restricted<G>> {
-				// claimed by r
-				readonly $path: K;
-			}
 		}
 	}
 	export namespace Type {
@@ -42,10 +38,6 @@ export namespace Declaration {
 					readonly $path: K;
 				}
 				export interface Parent<G extends GrammarMap, K extends Under<'declaration.type.enum.public.parent'> = 'declaration.type.enum.public.parent'> extends RefinedBy<V.Declaration.Type.Enum.Public<G, K>, V.Modifier.Visibility.Public.Parent<G>> {
-					// claimed by r
-					readonly $path: K;
-				}
-				export interface Restricted<G extends GrammarMap, K extends Under<'declaration.type.enum.public.restricted'> = 'declaration.type.enum.public.restricted'> extends RefinedBy<V.Declaration.Type.Enum.Public<G, K>, V.Modifier.Visibility.Public.Restricted<G>> {
 					// claimed by r
 					readonly $path: K;
 				}
@@ -71,10 +63,6 @@ export namespace Declaration {
 					// claimed by r
 					readonly $path: K;
 				}
-				export interface Restricted<G extends GrammarMap, K extends Under<'declaration.member.enum_member.public.restricted'> = 'declaration.member.enum_member.public.restricted'> extends RefinedBy<V.Declaration.Member.EnumMember.Public<G, K>, V.Modifier.Visibility.Public.Restricted<G>> {
-					// claimed by r
-					readonly $path: K;
-				}
 			}
 			export namespace Struct {
 				export interface Private<G extends GrammarMap, K extends Under<'declaration.member.enum_member.struct.private'> = 'declaration.member.enum_member.struct.private'> extends RefinedBy<V.Declaration.Member.EnumMember.Struct<G, K>, V.Modifier.Visibility.Private<G>> {
@@ -91,10 +79,6 @@ export namespace Declaration {
 						readonly $path: K;
 					}
 					export interface Parent<G extends GrammarMap, K extends Under<'declaration.member.enum_member.struct.public.parent'> = 'declaration.member.enum_member.struct.public.parent'> extends RefinedBy<V.Declaration.Member.EnumMember.Struct.Public<G, K>, V.Modifier.Visibility.Public.Parent<G>> {
-						// claimed by r
-						readonly $path: K;
-					}
-					export interface Restricted<G extends GrammarMap, K extends Under<'declaration.member.enum_member.struct.public.restricted'> = 'declaration.member.enum_member.struct.public.restricted'> extends RefinedBy<V.Declaration.Member.EnumMember.Struct.Public<G, K>, V.Modifier.Visibility.Public.Restricted<G>> {
 						// claimed by r
 						readonly $path: K;
 					}
@@ -118,10 +102,6 @@ export namespace Declaration {
 						// claimed by r
 						readonly $path: K;
 					}
-					export interface Restricted<G extends GrammarMap, K extends Under<'declaration.member.enum_member.tuple.public.restricted'> = 'declaration.member.enum_member.tuple.public.restricted'> extends RefinedBy<V.Declaration.Member.EnumMember.Tuple.Public<G, K>, V.Modifier.Visibility.Public.Restricted<G>> {
-						// claimed by r
-						readonly $path: K;
-					}
 				}
 			}
 		}
@@ -132,10 +112,6 @@ export namespace Declaration {
 					readonly $path: K;
 				}
 				export interface Parent<G extends GrammarMap, K extends Under<'declaration.member.field.public.parent'> = 'declaration.member.field.public.parent'> extends RefinedBy<V.Declaration.Member.Field.Public<G, K>, V.Modifier.Visibility.Public.Parent<G>> {
-					// claimed by r
-					readonly $path: K;
-				}
-				export interface Restricted<G extends GrammarMap, K extends Under<'declaration.member.field.public.restricted'> = 'declaration.member.field.public.restricted'> extends RefinedBy<V.Declaration.Member.Field.Public<G, K>, V.Modifier.Visibility.Public.Restricted<G>> {
 					// claimed by r
 					readonly $path: K;
 				}
@@ -160,10 +136,6 @@ export namespace Declaration {
 				// claimed by r
 				readonly $path: K;
 			}
-			export interface Restricted<G extends GrammarMap, K extends Under<'declaration.function.public.restricted'> = 'declaration.function.public.restricted'> extends RefinedBy<V.Declaration.Function.Public<G, K>, V.Modifier.Visibility.Public.Restricted<G>> {
-				// claimed by r
-				readonly $path: K;
-			}
 		}
 		export namespace Signature {
 			export interface Private<G extends GrammarMap, K extends Under<'declaration.function.signature.private'> = 'declaration.function.signature.private'> extends RefinedBy<V.Declaration.Function.Signature<G, K>, V.Modifier.Visibility.Private<G>> {
@@ -180,10 +152,6 @@ export namespace Declaration {
 					readonly $path: K;
 				}
 				export interface Parent<G extends GrammarMap, K extends Under<'declaration.function.signature.public.parent'> = 'declaration.function.signature.public.parent'> extends RefinedBy<V.Declaration.Function.Signature.Public<G, K>, V.Modifier.Visibility.Public.Parent<G>> {
-					// claimed by r
-					readonly $path: K;
-				}
-				export interface Restricted<G extends GrammarMap, K extends Under<'declaration.function.signature.public.restricted'> = 'declaration.function.signature.public.restricted'> extends RefinedBy<V.Declaration.Function.Signature.Public<G, K>, V.Modifier.Visibility.Public.Restricted<G>> {
 					// claimed by r
 					readonly $path: K;
 				}
@@ -210,10 +178,6 @@ export namespace Declaration {
 						// claimed by r
 						readonly $path: K;
 					}
-					export interface Restricted<G extends GrammarMap, K extends Under<'declaration.type.interface.trait.public.restricted'> = 'declaration.type.interface.trait.public.restricted'> extends RefinedBy<V.Declaration.Type.Interface.Trait.Public<G, K>, V.Modifier.Visibility.Public.Restricted<G>> {
-						// claimed by r
-						readonly $path: K;
-					}
 				}
 			}
 		}
@@ -229,10 +193,6 @@ export namespace Declaration {
 					// claimed by r
 					readonly $path: K;
 				}
-				export interface Restricted<G extends GrammarMap, K extends Under<'declaration.member.method.public.restricted'> = 'declaration.member.method.public.restricted'> extends RefinedBy<V.Declaration.Member.Method.Public<G, K>, V.Modifier.Visibility.Public.Restricted<G>> {
-					// claimed by r
-					readonly $path: K;
-				}
 			}
 			export namespace Static {
 				export namespace Public {
@@ -241,10 +201,6 @@ export namespace Declaration {
 						readonly $path: K;
 					}
 					export interface Parent<G extends GrammarMap, K extends Under<'declaration.member.method.static.public.parent'> = 'declaration.member.method.static.public.parent'> extends RefinedBy<V.Declaration.Member.Method.Static.Public<G, K>, V.Modifier.Visibility.Public.Parent<G>> {
-						// claimed by r
-						readonly $path: K;
-					}
-					export interface Restricted<G extends GrammarMap, K extends Under<'declaration.member.method.static.public.restricted'> = 'declaration.member.method.static.public.restricted'> extends RefinedBy<V.Declaration.Member.Method.Static.Public<G, K>, V.Modifier.Visibility.Public.Restricted<G>> {
 						// claimed by r
 						readonly $path: K;
 					}
@@ -260,10 +216,6 @@ export namespace Declaration {
 						// claimed by r
 						readonly $path: K;
 					}
-					export interface Restricted<G extends GrammarMap, K extends Under<'declaration.member.method.signature.public.restricted'> = 'declaration.member.method.signature.public.restricted'> extends RefinedBy<V.Declaration.Member.Method.Signature.Public<G, K>, V.Modifier.Visibility.Public.Restricted<G>> {
-						// claimed by r
-						readonly $path: K;
-					}
 				}
 				export namespace Static {
 					export namespace Public {
@@ -272,10 +224,6 @@ export namespace Declaration {
 							readonly $path: K;
 						}
 						export interface Parent<G extends GrammarMap, K extends Under<'declaration.member.method.signature.static.public.parent'> = 'declaration.member.method.signature.static.public.parent'> extends RefinedBy<V.Declaration.Member.Method.Signature.Static.Public<G, K>, V.Modifier.Visibility.Public.Parent<G>> {
-							// claimed by r
-							readonly $path: K;
-						}
-						export interface Restricted<G extends GrammarMap, K extends Under<'declaration.member.method.signature.static.public.restricted'> = 'declaration.member.method.signature.static.public.restricted'> extends RefinedBy<V.Declaration.Member.Method.Signature.Static.Public<G, K>, V.Modifier.Visibility.Public.Restricted<G>> {
 							// claimed by r
 							readonly $path: K;
 						}
@@ -303,10 +251,6 @@ export namespace Declaration {
 					// claimed by r
 					readonly $path: K;
 				}
-				export interface Restricted<G extends GrammarMap, K extends Under<'declaration.import.package.public.restricted'> = 'declaration.import.package.public.restricted'> extends RefinedBy<V.Declaration.Import.Package.Public<G, K>, V.Modifier.Visibility.Public.Restricted<G>> {
-					// claimed by r
-					readonly $path: K;
-				}
 			}
 		}
 	}
@@ -325,10 +269,6 @@ export namespace Declaration {
 				readonly $path: K;
 			}
 			export interface Parent<G extends GrammarMap, K extends Under<'declaration.module.public.parent'> = 'declaration.module.public.parent'> extends RefinedBy<V.Declaration.Module.Public<G, K>, V.Modifier.Visibility.Public.Parent<G>> {
-				// claimed by r
-				readonly $path: K;
-			}
-			export interface Restricted<G extends GrammarMap, K extends Under<'declaration.module.public.restricted'> = 'declaration.module.public.restricted'> extends RefinedBy<V.Declaration.Module.Public<G, K>, V.Modifier.Visibility.Public.Restricted<G>> {
 				// claimed by r
 				readonly $path: K;
 			}
@@ -353,10 +293,6 @@ export namespace Declaration {
 					// claimed by r
 					readonly $path: K;
 				}
-				export interface Restricted<G extends GrammarMap, K extends Under<'declaration.type.struct.public.restricted'> = 'declaration.type.struct.public.restricted'> extends RefinedBy<V.Declaration.Type.Struct.Public<G, K>, V.Modifier.Visibility.Public.Restricted<G>> {
-					// claimed by r
-					readonly $path: K;
-				}
 			}
 			export namespace Tuple {
 				export interface Private<G extends GrammarMap, K extends Under<'declaration.type.struct.tuple.private'> = 'declaration.type.struct.tuple.private'> extends RefinedBy<V.Declaration.Type.Struct.Tuple<G, K>, V.Modifier.Visibility.Private<G>> {
@@ -373,10 +309,6 @@ export namespace Declaration {
 						readonly $path: K;
 					}
 					export interface Parent<G extends GrammarMap, K extends Under<'declaration.type.struct.tuple.public.parent'> = 'declaration.type.struct.tuple.public.parent'> extends RefinedBy<V.Declaration.Type.Struct.Tuple.Public<G, K>, V.Modifier.Visibility.Public.Parent<G>> {
-						// claimed by r
-						readonly $path: K;
-					}
-					export interface Restricted<G extends GrammarMap, K extends Under<'declaration.type.struct.tuple.public.restricted'> = 'declaration.type.struct.tuple.public.restricted'> extends RefinedBy<V.Declaration.Type.Struct.Tuple.Public<G, K>, V.Modifier.Visibility.Public.Restricted<G>> {
 						// claimed by r
 						readonly $path: K;
 					}
@@ -397,10 +329,6 @@ export namespace Declaration {
 						readonly $path: K;
 					}
 					export interface Parent<G extends GrammarMap, K extends Under<'declaration.type.struct.unit.public.parent'> = 'declaration.type.struct.unit.public.parent'> extends RefinedBy<V.Declaration.Type.Struct.Unit.Public<G, K>, V.Modifier.Visibility.Public.Parent<G>> {
-						// claimed by r
-						readonly $path: K;
-					}
-					export interface Restricted<G extends GrammarMap, K extends Under<'declaration.type.struct.unit.public.restricted'> = 'declaration.type.struct.unit.public.restricted'> extends RefinedBy<V.Declaration.Type.Struct.Unit.Public<G, K>, V.Modifier.Visibility.Public.Restricted<G>> {
 						// claimed by r
 						readonly $path: K;
 					}
@@ -425,10 +353,6 @@ export namespace Declaration {
 					// claimed by r
 					readonly $path: K;
 				}
-				export interface Restricted<G extends GrammarMap, K extends Under<'declaration.type.type_alias.public.restricted'> = 'declaration.type.type_alias.public.restricted'> extends RefinedBy<V.Declaration.Type.TypeAlias.Public<G, K>, V.Modifier.Visibility.Public.Restricted<G>> {
-					// claimed by r
-					readonly $path: K;
-				}
 			}
 		}
 		export namespace Union {
@@ -446,10 +370,6 @@ export namespace Declaration {
 					readonly $path: K;
 				}
 				export interface Parent<G extends GrammarMap, K extends Under<'declaration.type.union.public.parent'> = 'declaration.type.union.public.parent'> extends RefinedBy<V.Declaration.Type.Union.Public<G, K>, V.Modifier.Visibility.Public.Parent<G>> {
-					// claimed by r
-					readonly $path: K;
-				}
-				export interface Restricted<G extends GrammarMap, K extends Under<'declaration.type.union.public.restricted'> = 'declaration.type.union.public.restricted'> extends RefinedBy<V.Declaration.Type.Union.Public<G, K>, V.Modifier.Visibility.Public.Restricted<G>> {
 					// claimed by r
 					readonly $path: K;
 				}
@@ -471,10 +391,6 @@ export namespace Declaration {
 				readonly $path: K;
 			}
 			export interface Parent<G extends GrammarMap, K extends Under<'declaration.variable.public.parent'> = 'declaration.variable.public.parent'> extends RefinedBy<V.Declaration.Variable.Public<G, K>, V.Modifier.Visibility.Public.Parent<G>> {
-				// claimed by r
-				readonly $path: K;
-			}
-			export interface Restricted<G extends GrammarMap, K extends Under<'declaration.variable.public.restricted'> = 'declaration.variable.public.restricted'> extends RefinedBy<V.Declaration.Variable.Public<G, K>, V.Modifier.Visibility.Public.Restricted<G>> {
 				// claimed by r
 				readonly $path: K;
 			}
