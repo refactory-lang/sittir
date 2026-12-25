@@ -23,42 +23,27 @@ import {
 	atLeast,
 	decimalSpelling,
 	noFormBuildsError,
+	refuseOtherPath,
+	refuseUnheld,
 	respelled,
 	spelledValueIs,
 	statesOnly,
 	textIsOneOf,
-	textMatches
+	textMatches,
+	unbuilt,
+	unrouted,
+	unset
 } from '@sittir/common/portable/utils';
 import { refusedWords0, refusedWords1 } from '../refused-words.js';
 import type { PythonNode } from '../types.js';
 import { isNode as isAnyNode } from '@sittir/common/utils';
 const isNode = (value: unknown): value is PythonNode => isAnyNode(value);
-const unbuilt = (
-	owner: string,
-	value: {
-		readonly $path?: string;
-	}
-): never => {
-	throw new Error(
-		owner + ' takes no ' + (value.$path ?? (typeof value === 'object' ? 'structure with no $path' : typeof value))
-	);
-};
 const missing = (owner: string): never => {
 	throw new Error(owner + ' is required');
 };
 const unlisted = (owner: string): never => {
 	throw new Error(owner + ' holds one value, not a list');
 };
-const unrouted = (owner: string, slot: string): never => {
-	throw new Error(owner + ' has no slot ' + slot);
-};
-const unroutedIn = (input: unknown, routed: ReadonlyArray<string>): string | undefined =>
-	typeof input === 'object' && input !== null
-		? Object.entries(input).find(
-				(entry) =>
-					entry[1] !== undefined && (!entry[0].startsWith('$') || entry[0] === '$value') && !routed.includes(entry[0])
-			)?.[0]
-		: undefined;
 const unbranched = (owner: string, slot: string, needed: string): never => {
 	throw new Error(owner + ': ' + slot + ' needs ' + needed);
 };
@@ -69,9 +54,6 @@ const sitsIn = (value: unknown, paths: ReadonlyArray<unknown>, kinds: ReadonlyAr
 		readonly $type?: unknown;
 	} = value;
 	return held.$type === undefined ? paths.includes(held.$path) : kinds.includes(held.$type);
-};
-const unset = (owner: string, fact: string): never => {
-	throw new Error(owner + ': $at names ' + fact + ', which it does not set');
 };
 const seated = <
 	V extends
@@ -87852,8 +87834,7 @@ const type_rest$231_type = (value: type_rest$Slots['type']) => {
 const argument_named$236 = (
 	input: ArmInput<PathInput<PythonMap, 'argument.named', 'named'>, argument_named$Slots>
 ): ReturnType<typeof b.keywordArgument> => {
-	const unroutedSlot = unroutedIn(input, ['parameter', 'value']);
-	if (unroutedSlot !== undefined) return unrouted('argument.named', unroutedSlot);
+	refuseUnheld('argument.named', input, ['parameter', 'value']);
 	return b.keywordArgument({
 		parameter: argument_named$236_parameter(input.parameter),
 		value: argument_named$236_value(input.value)
@@ -87862,8 +87843,7 @@ const argument_named$236 = (
 const clause_case_match$161 = (
 	input: ArmInput<PathInput<PythonMap, 'clause.case.match'>, clause_case_match$Slots>
 ): ReturnType<typeof b.caseClause> => {
-	const unroutedSlot = unroutedIn(input, ['guard', 'pattern', 'statements']);
-	if (unroutedSlot !== undefined) return unrouted('clause.case.match', unroutedSlot);
+	refuseUnheld('clause.case.match', input, ['guard', 'pattern', 'statements']);
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.caseClause({
@@ -87883,8 +87863,7 @@ const clause_case_match$161 = (
 const clause_catch$165 = (
 	input: ArmInput<PathInput<PythonMap, 'clause.catch'>, clause_catch$Slots>
 ): ReturnType<typeof b.exceptClause> => {
-	const unroutedSlot = unroutedIn(input, ['name', 'statements', 'type']);
-	if (unroutedSlot !== undefined) return unrouted('clause.catch', unroutedSlot);
+	refuseUnheld('clause.catch', input, ['name', 'statements', 'type'], ['group']);
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	const type$first = (listed(input.type) ? input.type : [])[0];
@@ -87956,8 +87935,7 @@ const clause_catch$165 = (
 const clause_comprehension_for$248 = (
 	input: ArmInput<PathInput<PythonMap, 'clause.comprehension.for', 'for'>, clause_comprehension_for$Slots>
 ): ReturnType<typeof b.forInClause> => {
-	const unroutedSlot = unroutedIn(input, ['iterables', 'target']);
-	if (unroutedSlot !== undefined) return unrouted('clause.comprehension.for', unroutedSlot);
+	refuseUnheld('clause.comprehension.for', input, ['iterables', 'target'], ['async', 'trailingComma']);
 	return b.forInClause(
 		{
 			target: clause_comprehension_for$248_target(input.target),
@@ -87974,15 +87952,13 @@ const clause_comprehension_for$248 = (
 const clause_comprehension_if$249 = (
 	input: ArmInput<PathInput<PythonMap, 'clause.comprehension.if', 'if'>, clause_comprehension_if$Slots>
 ): ReturnType<typeof b.ifClause> => {
-	const unroutedSlot = unroutedIn(input, ['condition']);
-	if (unroutedSlot !== undefined) return unrouted('clause.comprehension.if', unroutedSlot);
+	refuseUnheld('clause.comprehension.if', input, ['condition']);
 	return b.ifClause(clause_comprehension_if$249_condition(input.condition));
 };
 const clause_import_relative$138 = (
 	input: ArmInput<PathInput<PythonMap, 'clause.import.relative', 'relative'>, clause_import_relative$Slots>
 ): ReturnType<typeof b.relativeImport> => {
-	const unroutedSlot = unroutedIn(input, ['level', 'module']);
-	if (unroutedSlot !== undefined) return unrouted('clause.import.relative', unroutedSlot);
+	refuseUnheld('clause.import.relative', input, ['level', 'module']);
 	return b.relativeImport({
 		module: input.module === undefined ? undefined : clause_import_relative$138_module(input.module),
 		level: b.importPrefix({
@@ -87994,21 +87970,18 @@ const clause_import_relative$138 = (
 	});
 };
 const clause_import_wildcard$143 = (input: PathInput<PythonMap, 'clause.import.wildcard', 'wildcard'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('clause.import.wildcard', unroutedSlot);
+	refuseUnheld('clause.import.wildcard', input);
 	return 143;
 };
 const comment_line$72 = (input: PathInput<PythonMap, 'comment.line'>): ReturnType<typeof b.comment> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('comment.line', unroutedSlot);
+	refuseUnheld('comment.line', input, ['$value']);
 	const text = input.$value;
 	return b.comment(text);
 };
 const declaration_constant$302 = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.constant', 'constant'>, declaration_constant$Slots>
 ): ReturnType<typeof b.assignmentUntyped> => {
-	const unroutedSlot = unroutedIn(input, ['name', 'value']);
-	if (unroutedSlot !== undefined) return unrouted('declaration.constant', unroutedSlot);
+	refuseUnheld('declaration.constant', input, ['name', 'value']);
 	if (input.name === undefined) return missing('declaration.constant.name');
 	if (!textMatches(input.name, /^[A-Z][A-Z_0-9]*$/u))
 		throw new Error('portable build: declaration.constant with the stated name does not read as declaration.constant');
@@ -88026,8 +87999,7 @@ const declaration_constant$302 = (
 const declaration_constant$303 = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.constant', 'constant'>, declaration_constant$Slots>
 ): ReturnType<typeof b.assignmentUninitialized> => {
-	const unroutedSlot = unroutedIn(input, ['name', 'type']);
-	if (unroutedSlot !== undefined) return unrouted('declaration.constant', unroutedSlot);
+	refuseUnheld('declaration.constant', input, ['name', 'type']);
 	if (input.name === undefined) return missing('declaration.constant.name');
 	if (!textMatches(input.name, /^[A-Z][A-Z_0-9]*$/u))
 		throw new Error('portable build: declaration.constant with the stated name does not read as declaration.constant');
@@ -88044,8 +88016,7 @@ const declaration_constant$303 = (
 const declaration_constant$304 = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.constant', 'constant'>, declaration_constant$Slots>
 ): ReturnType<typeof b.assignmentTyped> => {
-	const unroutedSlot = unroutedIn(input, ['name', 'type', 'value']);
-	if (unroutedSlot !== undefined) return unrouted('declaration.constant', unroutedSlot);
+	refuseUnheld('declaration.constant', input, ['name', 'type', 'value']);
 	if (input.name === undefined) return missing('declaration.constant.name');
 	if (!textMatches(input.name, /^[A-Z][A-Z_0-9]*$/u))
 		throw new Error('portable build: declaration.constant with the stated name does not read as declaration.constant');
@@ -88064,16 +88035,12 @@ const declaration_constant$304 = (
 const declaration_function$170 = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.function', 'function'>, declaration_function$Slots>
 ): ReturnType<typeof b.functionDefinition> => {
-	const unroutedSlot = unroutedIn(input, [
-		'decorators',
-		'doc',
-		'name',
-		'parameters',
-		'returnType',
-		'statements',
-		'typeParameters'
-	]);
-	if (unroutedSlot !== undefined) return unrouted('declaration.function', unroutedSlot);
+	refuseUnheld(
+		'declaration.function',
+		input,
+		['decorators', 'doc', 'name', 'parameters', 'returnType', 'statements', 'typeParameters'],
+		['async']
+	);
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -88127,16 +88094,12 @@ const declaration_function$170 = (
 const declaration_function$327 = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.function', 'function'>, declaration_function$327_373$Slots>
 ): ReturnType<typeof b.constructorDeclaration> => {
-	const unroutedSlot = unroutedIn(input, [
-		'decorators',
-		'doc',
-		'name',
-		'parameters',
-		'returnType',
-		'statements',
-		'typeParameters'
-	]);
-	if (unroutedSlot !== undefined) return unrouted('declaration.function', unroutedSlot);
+	refuseUnheld(
+		'declaration.function',
+		input,
+		['decorators', 'doc', 'name', 'parameters', 'returnType', 'statements', 'typeParameters'],
+		['async']
+	);
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -88193,16 +88156,12 @@ const declaration_function$327 = (
 const declaration_function$373 = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.function', 'function'>, declaration_function$327_373$Slots>
 ): ReturnType<typeof b.methodDeclaration> => {
-	const unroutedSlot = unroutedIn(input, [
-		'decorators',
-		'doc',
-		'name',
-		'parameters',
-		'returnType',
-		'statements',
-		'typeParameters'
-	]);
-	if (unroutedSlot !== undefined) return unrouted('declaration.function', unroutedSlot);
+	refuseUnheld(
+		'declaration.function',
+		input,
+		['decorators', 'doc', 'name', 'parameters', 'returnType', 'statements', 'typeParameters'],
+		['async']
+	);
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
@@ -88262,8 +88221,7 @@ const declaration_function$373 = (
 const declaration_import_namespace$311 = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.import.namespace', 'namespace'>, declaration_import_namespace$Slots>
 ): ReturnType<typeof b.namespaceImportDeclaration> => {
-	const unroutedSlot = unroutedIn(input, ['module', 'name']);
-	if (unroutedSlot !== undefined) return unrouted('declaration.import.namespace', unroutedSlot);
+	refuseUnheld('declaration.import.namespace', input, ['module', 'name']);
 	return b.namespaceImportDeclaration({
 		module:
 			input.module === undefined
@@ -88278,8 +88236,7 @@ const declaration_import_namespace$311 = (
 const declaration_import_specifier$142 = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.import.specifier', 'specifier'>, declaration_import_specifier$Slots>
 ): ReturnType<typeof b.aliasedImport> => {
-	const unroutedSlot = unroutedIn(input, ['export', 'name']);
-	if (unroutedSlot !== undefined) return unrouted('declaration.import.specifier', unroutedSlot);
+	refuseUnheld('declaration.import.specifier', input, ['export', 'name']);
 	return b.aliasedImport({
 		export:
 			input.export === undefined
@@ -88294,8 +88251,13 @@ const declaration_member_accessor_getter$373 = (
 		declaration_member_accessor_getter$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
-	const unroutedSlot = unroutedIn(input, ['decorators', 'doc', 'name', 'statements', 'type', 'typeParameters']);
-	if (unroutedSlot !== undefined) return unrouted('declaration.member.accessor.getter', unroutedSlot);
+	refuseUnheld(
+		'declaration.member.accessor.getter',
+		input,
+		['decorators', 'doc', 'name', 'statements', 'type', 'typeParameters'],
+		['async', 'override'],
+		['getter', 'override']
+	);
 	if (input.$at?.override !== undefined && !(input.$modifiers ?? []).includes('override'))
 		return unset('declaration.member.accessor.getter', 'override');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -88342,16 +88304,13 @@ const declaration_member_accessor_setter$373 = (
 		declaration_member_accessor_setter$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
-	const unroutedSlot = unroutedIn(input, [
-		'decorators',
-		'doc',
-		'name',
-		'parameter',
-		'returnType',
-		'statements',
-		'typeParameters'
-	]);
-	if (unroutedSlot !== undefined) return unrouted('declaration.member.accessor.setter', unroutedSlot);
+	refuseUnheld(
+		'declaration.member.accessor.setter',
+		input,
+		['decorators', 'doc', 'name', 'parameter', 'returnType', 'statements', 'typeParameters'],
+		['async', 'override'],
+		['override', 'setter']
+	);
 	if (input.$at?.override !== undefined && !(input.$modifiers ?? []).includes('override'))
 		return unset('declaration.member.accessor.setter', 'override');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -88408,15 +88367,12 @@ const declaration_member_constructor$327 = (
 		declaration_member_constructor$Slots
 	>
 ): ReturnType<typeof b.constructorDeclaration> => {
-	const unroutedSlot = unroutedIn(input, [
-		'decorators',
-		'doc',
-		'parameters',
-		'returnType',
-		'statements',
-		'typeParameters'
-	]);
-	if (unroutedSlot !== undefined) return unrouted('declaration.member.constructor', unroutedSlot);
+	refuseUnheld(
+		'declaration.member.constructor',
+		input,
+		['decorators', 'doc', 'parameters', 'returnType', 'statements', 'typeParameters'],
+		['async']
+	);
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -88466,16 +88422,13 @@ const declaration_member_constructor$327 = (
 const declaration_member_method$373 = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.member.method', 'method'>, declaration_member_method$Slots>
 ): ReturnType<typeof b.methodDeclaration> => {
-	const unroutedSlot = unroutedIn(input, [
-		'decorators',
-		'doc',
-		'name',
-		'parameters',
-		'returnType',
-		'statements',
-		'typeParameters'
-	]);
-	if (unroutedSlot !== undefined) return unrouted('declaration.member.method', unroutedSlot);
+	refuseUnheld(
+		'declaration.member.method',
+		input,
+		['decorators', 'doc', 'name', 'parameters', 'returnType', 'statements', 'typeParameters'],
+		['async', 'override', 'privateName'],
+		['override']
+	);
 	if (input.$at?.override !== undefined && !(input.$modifiers ?? []).includes('override'))
 		return unset('declaration.member.method', 'override');
 	const spelled = respelled('declaration.member.method', input, {
@@ -88534,16 +88487,13 @@ const declaration_member_method_class$373 = (
 		declaration_member_method_class$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
-	const unroutedSlot = unroutedIn(input, [
-		'decorators',
-		'doc',
-		'name',
-		'parameters',
-		'returnType',
-		'statements',
-		'typeParameters'
-	]);
-	if (unroutedSlot !== undefined) return unrouted('declaration.member.method.class', unroutedSlot);
+	refuseUnheld(
+		'declaration.member.method.class',
+		input,
+		['decorators', 'doc', 'name', 'parameters', 'returnType', 'statements', 'typeParameters'],
+		['async', 'override'],
+		['class', 'override']
+	);
 	if (input.$at?.override !== undefined && !(input.$modifiers ?? []).includes('override'))
 		return unset('declaration.member.method.class', 'override');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
@@ -88599,16 +88549,13 @@ const declaration_member_method_special$373 = (
 		declaration_member_method_special$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
-	const unroutedSlot = unroutedIn(input, [
-		'decorators',
-		'doc',
-		'name',
-		'parameters',
-		'returnType',
-		'statements',
-		'typeParameters'
-	]);
-	if (unroutedSlot !== undefined) return unrouted('declaration.member.method.special', unroutedSlot);
+	refuseUnheld(
+		'declaration.member.method.special',
+		input,
+		['decorators', 'doc', 'name', 'parameters', 'returnType', 'statements', 'typeParameters'],
+		['async', 'override'],
+		['override']
+	);
 	if (input.$at?.override !== undefined && !(input.$modifiers ?? []).includes('override'))
 		return unset('declaration.member.method.special', 'override');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
@@ -88668,16 +88615,13 @@ const declaration_member_method_special$373$1 = (
 		declaration_member_method_special$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
-	const unroutedSlot = unroutedIn(input, [
-		'decorators',
-		'doc',
-		'name',
-		'parameters',
-		'returnType',
-		'statements',
-		'typeParameters'
-	]);
-	if (unroutedSlot !== undefined) return unrouted('declaration.member.method.special', unroutedSlot);
+	refuseUnheld(
+		'declaration.member.method.special',
+		input,
+		['decorators', 'doc', 'name', 'parameters', 'returnType', 'statements', 'typeParameters'],
+		['async', 'override'],
+		['override']
+	);
 	if (input.$at?.override !== undefined && !(input.$modifiers ?? []).includes('override'))
 		return unset('declaration.member.method.special', 'override');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
@@ -88740,16 +88684,13 @@ const declaration_member_method_static$373 = (
 		declaration_member_method_static$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
-	const unroutedSlot = unroutedIn(input, [
-		'decorators',
-		'doc',
-		'name',
-		'parameters',
-		'returnType',
-		'statements',
-		'typeParameters'
-	]);
-	if (unroutedSlot !== undefined) return unrouted('declaration.member.method.static', unroutedSlot);
+	refuseUnheld(
+		'declaration.member.method.static',
+		input,
+		['decorators', 'doc', 'name', 'parameters', 'returnType', 'statements', 'typeParameters'],
+		['async', 'override'],
+		['override', 'static']
+	);
 	if (input.$at?.override !== undefined && !(input.$modifiers ?? []).includes('override'))
 		return unset('declaration.member.method.static', 'override');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
@@ -88806,8 +88747,7 @@ const declaration_member_method_static$373 = (
 const declaration_parameter$203 = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.parameter', 'parameter'>, declaration_parameter$Slots>
 ): ReturnType<typeof b.defaultParameter> => {
-	const unroutedSlot = unroutedIn(input, ['default', 'name']);
-	if (unroutedSlot !== undefined) return unrouted('declaration.parameter', unroutedSlot);
+	refuseUnheld('declaration.parameter', input, ['default', 'name']);
 	return b.defaultParameter({
 		name: input.name === undefined ? missing('declaration.parameter.name') : declaration_parameter$203_name(input.name),
 		default:
@@ -88819,8 +88759,7 @@ const declaration_parameter$203 = (
 const declaration_parameter$204 = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.parameter', 'parameter'>, declaration_parameter$Slots>
 ): ReturnType<typeof b.typedDefaultParameter> => {
-	const unroutedSlot = unroutedIn(input, ['default', 'name', 'type']);
-	if (unroutedSlot !== undefined) return unrouted('declaration.parameter', unroutedSlot);
+	refuseUnheld('declaration.parameter', input, ['default', 'name', 'type']);
 	return b.typedDefaultParameter({
 		name: input.name === undefined ? missing('declaration.parameter.name') : declaration_parameter$204_name(input.name),
 		type: input.type === undefined ? missing('declaration.parameter.type') : declaration_parameter$204_type(input.type),
@@ -88833,8 +88772,7 @@ const declaration_parameter$204 = (
 const declaration_parameter$229 = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.parameter', 'parameter'>, declaration_parameter$Slots>
 ): ReturnType<typeof b.typedParameter> => {
-	const unroutedSlot = unroutedIn(input, ['name', 'type']);
-	if (unroutedSlot !== undefined) return unrouted('declaration.parameter', unroutedSlot);
+	refuseUnheld('declaration.parameter', input, ['name', 'type']);
 	return b.typedParameter({
 		name: input.name === undefined ? missing('declaration.parameter.name') : declaration_parameter$229_name(input.name),
 		type: input.type === undefined ? missing('declaration.parameter.type') : declaration_parameter$229_type(input.type)
@@ -88843,8 +88781,7 @@ const declaration_parameter$229 = (
 const declaration_type_class$179 = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.type.class', 'class' | 'type.class'>, declaration_type_class$Slots>
 ): ReturnType<typeof b.classDefinition> => {
-	const unroutedSlot = unroutedIn(input, ['bases', 'decorators', 'doc', 'members', 'name', 'typeParameters']);
-	if (unroutedSlot !== undefined) return unrouted('declaration.type.class', unroutedSlot);
+	refuseUnheld('declaration.type.class', input, ['bases', 'decorators', 'doc', 'members', 'name', 'typeParameters']);
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const bases$first = (input.bases ?? [])[0];
@@ -88900,8 +88837,7 @@ const declaration_type_parameter$321 = (
 		declaration_type_parameter$Slots
 	>
 ): ReturnType<typeof b.typeParamTypeVar> => {
-	const unroutedSlot = unroutedIn(input, ['bounds', 'name']);
-	if (unroutedSlot !== undefined) return unrouted('declaration.type_parameter', unroutedSlot);
+	refuseUnheld('declaration.type_parameter', input, ['bounds', 'name']);
 	const bounds$only = declaration_type_parameter$321_bounds$only(input.bounds);
 	if (bounds$only !== undefined || (input.bounds ?? []).length === 0)
 		return b.typeParamTypeVar({
@@ -88916,22 +88852,19 @@ const declaration_type_parameter$321 = (
 const declaration_type_parameter_parameters$323 = (
 	input: PathInput<PythonMap, 'declaration.type_parameter.parameters', 'parameters'>
 ): ReturnType<typeof b.typeParamParamSpec> => {
-	const unroutedSlot = unroutedIn(input, ['name']);
-	if (unroutedSlot !== undefined) return unrouted('declaration.type_parameter.parameters', unroutedSlot);
+	refuseUnheld('declaration.type_parameter.parameters', input, ['name']);
 	return b.typeParamParamSpec(declaration_type_parameter_parameters$323_name(input.name));
 };
 const declaration_type_parameter_variadic$322 = (
 	input: PathInput<PythonMap, 'declaration.type_parameter.variadic', 'variadic'>
 ): ReturnType<typeof b.typeParamTypeVarTuple> => {
-	const unroutedSlot = unroutedIn(input, ['name']);
-	if (unroutedSlot !== undefined) return unrouted('declaration.type_parameter.variadic', unroutedSlot);
+	refuseUnheld('declaration.type_parameter.variadic', input, ['name']);
 	return b.typeParamTypeVarTuple(declaration_type_parameter_variadic$322_name(input.name));
 };
 const declaration_type_type_alias$178 = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
 ): ReturnType<typeof b.typeAliasStatement> => {
-	const unroutedSlot = unroutedIn(input, ['name', 'typeParameters', 'value']);
-	if (unroutedSlot !== undefined) return unrouted('declaration.type.type_alias', unroutedSlot);
+	refuseUnheld('declaration.type.type_alias', input, ['name', 'typeParameters', 'value']);
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	return b.typeAliasStatement({
@@ -88957,8 +88890,7 @@ const declaration_type_type_alias$178 = (
 const declaration_variable$302 = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.variable', 'variable'>, declaration_variable$Slots>
 ): ReturnType<typeof b.assignmentUntyped> => {
-	const unroutedSlot = unroutedIn(input, ['name', 'value']);
-	if (unroutedSlot !== undefined) return unrouted('declaration.variable', unroutedSlot);
+	refuseUnheld('declaration.variable', input, ['name', 'value']);
 	if (textMatches(input.name, /^[A-Z][A-Z_0-9]*$/u))
 		throw new Error('portable build: declaration.variable with the stated name does not read as declaration.variable');
 	return b.assignmentUntyped({
@@ -88970,8 +88902,7 @@ const declaration_variable$302 = (
 const declaration_variable$303 = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.variable', 'variable'>, declaration_variable$Slots>
 ): ReturnType<typeof b.assignmentUninitialized> => {
-	const unroutedSlot = unroutedIn(input, ['name', 'type']);
-	if (unroutedSlot !== undefined) return unrouted('declaration.variable', unroutedSlot);
+	refuseUnheld('declaration.variable', input, ['name', 'type']);
 	if (textMatches(input.name, /^[A-Z][A-Z_0-9]*$/u))
 		throw new Error('portable build: declaration.variable with the stated name does not read as declaration.variable');
 	return b.assignmentUninitialized({
@@ -88982,8 +88913,7 @@ const declaration_variable$303 = (
 const declaration_variable$304 = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.variable', 'variable'>, declaration_variable$Slots>
 ): ReturnType<typeof b.assignmentTyped> => {
-	const unroutedSlot = unroutedIn(input, ['name', 'type', 'value']);
-	if (unroutedSlot !== undefined) return unrouted('declaration.variable', unroutedSlot);
+	refuseUnheld('declaration.variable', input, ['name', 'type', 'value']);
 	if (textMatches(input.name, /^[A-Z][A-Z_0-9]*$/u))
 		throw new Error('portable build: declaration.variable with the stated name does not read as declaration.variable');
 	return b.assignmentTyped({
@@ -88999,8 +88929,7 @@ const element_comparator_comparison_equal$312 = (
 		element_comparator_comparison_equal$Slots
 	>
 ) => {
-	const unroutedSlot = unroutedIn(input, ['right']);
-	if (unroutedSlot !== undefined) return unrouted('element.comparator.comparison.equal', unroutedSlot);
+	refuseUnheld('element.comparator.comparison.equal', input, ['right']);
 	return { primaryExpression: element_comparator_comparison_equal$312_right(input.right), operators: 115 };
 };
 const element_comparator_comparison_greater$312 = (
@@ -89009,8 +88938,7 @@ const element_comparator_comparison_greater$312 = (
 		element_comparator_comparison_greater$Slots
 	>
 ) => {
-	const unroutedSlot = unroutedIn(input, ['right']);
-	if (unroutedSlot !== undefined) return unrouted('element.comparator.comparison.greater', unroutedSlot);
+	refuseUnheld('element.comparator.comparison.greater', input, ['right']);
 	return { primaryExpression: element_comparator_comparison_greater$312_right(input.right), operators: 118 };
 };
 const element_comparator_comparison_greater_equal$312 = (
@@ -89019,8 +88947,7 @@ const element_comparator_comparison_greater_equal$312 = (
 		element_comparator_comparison_greater_equal$Slots
 	>
 ) => {
-	const unroutedSlot = unroutedIn(input, ['right']);
-	if (unroutedSlot !== undefined) return unrouted('element.comparator.comparison.greater_equal', unroutedSlot);
+	refuseUnheld('element.comparator.comparison.greater_equal', input, ['right']);
 	return { primaryExpression: element_comparator_comparison_greater_equal$312_right(input.right), operators: 117 };
 };
 const element_comparator_comparison_less$312 = (
@@ -89029,8 +88956,7 @@ const element_comparator_comparison_less$312 = (
 		element_comparator_comparison_less$Slots
 	>
 ) => {
-	const unroutedSlot = unroutedIn(input, ['right']);
-	if (unroutedSlot !== undefined) return unrouted('element.comparator.comparison.less', unroutedSlot);
+	refuseUnheld('element.comparator.comparison.less', input, ['right']);
 	return { primaryExpression: element_comparator_comparison_less$312_right(input.right), operators: 113 };
 };
 const element_comparator_comparison_less_equal$312 = (
@@ -89039,8 +88965,7 @@ const element_comparator_comparison_less_equal$312 = (
 		element_comparator_comparison_less_equal$Slots
 	>
 ) => {
-	const unroutedSlot = unroutedIn(input, ['right']);
-	if (unroutedSlot !== undefined) return unrouted('element.comparator.comparison.less_equal', unroutedSlot);
+	refuseUnheld('element.comparator.comparison.less_equal', input, ['right']);
 	return { primaryExpression: element_comparator_comparison_less_equal$312_right(input.right), operators: 114 };
 };
 const element_comparator_comparison_not_equal$312 = (
@@ -89049,8 +88974,7 @@ const element_comparator_comparison_not_equal$312 = (
 		element_comparator_comparison_not_equal$Slots
 	>
 ) => {
-	const unroutedSlot = unroutedIn(input, ['right']);
-	if (unroutedSlot !== undefined) return unrouted('element.comparator.comparison.not_equal', unroutedSlot);
+	refuseUnheld('element.comparator.comparison.not_equal', input, ['right']);
 	return { primaryExpression: element_comparator_comparison_not_equal$312_right(input.right), operators: 116 };
 };
 const element_comparator_comparison_not_equal_legacy$312 = (
@@ -89059,15 +88983,13 @@ const element_comparator_comparison_not_equal_legacy$312 = (
 		element_comparator_comparison_not_equal_legacy$Slots
 	>
 ) => {
-	const unroutedSlot = unroutedIn(input, ['right']);
-	if (unroutedSlot !== undefined) return unrouted('element.comparator.comparison.not_equal.legacy', unroutedSlot);
+	refuseUnheld('element.comparator.comparison.not_equal.legacy', input, ['right']);
 	return { primaryExpression: element_comparator_comparison_not_equal_legacy$312_right(input.right), operators: 119 };
 };
 const element_comparator_identity_is$312 = (
 	input: ArmInput<PathInput<PythonMap, 'element.comparator.identity.is', 'is'>, element_comparator_identity_is$Slots>
 ) => {
-	const unroutedSlot = unroutedIn(input, ['right']);
-	if (unroutedSlot !== undefined) return unrouted('element.comparator.identity.is', unroutedSlot);
+	refuseUnheld('element.comparator.identity.is', input, ['right']);
 	return { primaryExpression: element_comparator_identity_is$312_right(input.right), operators: 60 };
 };
 const element_comparator_identity_is_not$312 = (
@@ -89076,8 +88998,7 @@ const element_comparator_identity_is_not$312 = (
 		element_comparator_identity_is_not$Slots
 	>
 ) => {
-	const unroutedSlot = unroutedIn(input, ['right']);
-	if (unroutedSlot !== undefined) return unrouted('element.comparator.identity.is_not', unroutedSlot);
+	refuseUnheld('element.comparator.identity.is_not', input, ['right']);
 	return { primaryExpression: element_comparator_identity_is_not$312_right(input.right), operators: 216 };
 };
 const element_comparator_membership_in$312 = (
@@ -89086,8 +89007,7 @@ const element_comparator_membership_in$312 = (
 		element_comparator_membership_in$Slots
 	>
 ) => {
-	const unroutedSlot = unroutedIn(input, ['right']);
-	if (unroutedSlot !== undefined) return unrouted('element.comparator.membership.in', unroutedSlot);
+	refuseUnheld('element.comparator.membership.in', input, ['right']);
 	return { primaryExpression: element_comparator_membership_in$312_right(input.right), operators: 25 };
 };
 const element_comparator_membership_not_in$312 = (
@@ -89096,15 +89016,13 @@ const element_comparator_membership_not_in$312 = (
 		element_comparator_membership_not_in$Slots
 	>
 ) => {
-	const unroutedSlot = unroutedIn(input, ['right']);
-	if (unroutedSlot !== undefined) return unrouted('element.comparator.membership.not_in', unroutedSlot);
+	refuseUnheld('element.comparator.membership.not_in', input, ['right']);
 	return { primaryExpression: element_comparator_membership_not_in$312_right(input.right), operators: 215 };
 };
 const element_pair$241 = (
 	input: ArmInput<PathInput<PythonMap, 'element.pair', 'pair'>, element_pair$Slots>
 ): ReturnType<typeof b.pair> => {
-	const unroutedSlot = unroutedIn(input, ['key', 'value']);
-	if (unroutedSlot !== undefined) return unrouted('element.pair', unroutedSlot);
+	refuseUnheld('element.pair', input, ['key', 'value']);
 	return b.pair({
 		key: element_pair$241_key(input.key),
 		value: input.value === undefined ? missing('element.pair.value') : element_pair$241_value(input.value)
@@ -89113,8 +89031,7 @@ const element_pair$241 = (
 const element_resource$169 = (
 	input: ArmInput<PathInput<PythonMap, 'element.resource'>, element_resource$Slots>
 ): ReturnType<typeof b.withItem> => {
-	const unroutedSlot = unroutedIn(input, ['target', 'value']);
-	if (unroutedSlot !== undefined) return unrouted('element.resource', unroutedSlot);
+	refuseUnheld('element.resource', input, ['target', 'value']);
 	if (input.target === undefined) return b.withItem(element_resource$169_value(input.value));
 	if (
 		(input.value === undefined || input.target !== undefined) &&
@@ -89132,8 +89049,7 @@ const element_resource$169 = (
 const element_spread$173 = (
 	input: ArmInput<PathInput<PythonMap, 'element.spread', 'spread'>, element_spread$Slots>
 ): ReturnType<typeof b.listSplat> => {
-	const unroutedSlot = unroutedIn(input, ['expression']);
-	if (unroutedSlot !== undefined) return unrouted('element.spread', unroutedSlot);
+	refuseUnheld('element.spread', input, ['expression']);
 	return b.listSplat(
 		input.expression === undefined
 			? missing('element.spread.expression')
@@ -89143,8 +89059,7 @@ const element_spread$173 = (
 const element_spread_map$174 = (
 	input: ArmInput<PathInput<PythonMap, 'element.spread.map', 'map' | 'spread.map'>, element_spread_map$Slots>
 ): ReturnType<typeof b.dictionarySplat> => {
-	const unroutedSlot = unroutedIn(input, ['expression']);
-	if (unroutedSlot !== undefined) return unrouted('element.spread.map', unroutedSlot);
+	refuseUnheld('element.spread.map', input, ['expression']);
 	return b.dictionarySplat(element_spread_map$174_expression(input.expression));
 };
 const element_spread_parenthesized$181 = (
@@ -89153,15 +89068,13 @@ const element_spread_parenthesized$181 = (
 		element_spread_parenthesized$Slots
 	>
 ): ReturnType<typeof b.parenthesizedListSplat> => {
-	const unroutedSlot = unroutedIn(input, ['expression']);
-	if (unroutedSlot !== undefined) return unrouted('element.spread.parenthesized', unroutedSlot);
+	refuseUnheld('element.spread.parenthesized', input, ['expression']);
 	return b.parenthesizedListSplat(element_spread_parenthesized$181_expression(input.expression));
 };
 const expression_assignment$148 = (
 	input: ArmInput<PathInput<PythonMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
 ): ReturnType<typeof b.namedExpression> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.assignment', unroutedSlot);
+	refuseUnheld('expression.assignment', input, ['left', 'right']);
 	return b.namedExpression({
 		left: input.left === undefined ? missing('expression.assignment.left') : expression_assignment$148_left(input.left),
 		right:
@@ -89174,8 +89087,7 @@ const expression_assignment_compound_add$221 = (
 		expression_assignment_compound_add$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignment> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.assignment.compound.add', unroutedSlot);
+	refuseUnheld('expression.assignment.compound.add', input, ['left', 'right']);
 	return b.augmentedAssignment({
 		left: expression_assignment_compound_add$221_left(input.left),
 		right: expression_assignment_compound_add$221_right(input.right),
@@ -89188,8 +89100,7 @@ const expression_assignment_compound_bitwise_and$221 = (
 		expression_assignment_compound_bitwise_and$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignment> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.assignment.compound.bitwise_and', unroutedSlot);
+	refuseUnheld('expression.assignment.compound.bitwise_and', input, ['left', 'right']);
 	return b.augmentedAssignment({
 		left: expression_assignment_compound_bitwise_and$221_left(input.left),
 		right: expression_assignment_compound_bitwise_and$221_right(input.right),
@@ -89202,8 +89113,7 @@ const expression_assignment_compound_bitwise_or$221 = (
 		expression_assignment_compound_bitwise_or$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignment> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.assignment.compound.bitwise_or', unroutedSlot);
+	refuseUnheld('expression.assignment.compound.bitwise_or', input, ['left', 'right']);
 	return b.augmentedAssignment({
 		left: expression_assignment_compound_bitwise_or$221_left(input.left),
 		right: expression_assignment_compound_bitwise_or$221_right(input.right),
@@ -89216,8 +89126,7 @@ const expression_assignment_compound_bitwise_xor$221 = (
 		expression_assignment_compound_bitwise_xor$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignment> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.assignment.compound.bitwise_xor', unroutedSlot);
+	refuseUnheld('expression.assignment.compound.bitwise_xor', input, ['left', 'right']);
 	return b.augmentedAssignment({
 		left: expression_assignment_compound_bitwise_xor$221_left(input.left),
 		right: expression_assignment_compound_bitwise_xor$221_right(input.right),
@@ -89230,8 +89139,7 @@ const expression_assignment_compound_divide$221 = (
 		expression_assignment_compound_divide$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignment> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.assignment.compound.divide', unroutedSlot);
+	refuseUnheld('expression.assignment.compound.divide', input, ['left', 'right']);
 	return b.augmentedAssignment({
 		left: expression_assignment_compound_divide$221_left(input.left),
 		right: expression_assignment_compound_divide$221_right(input.right),
@@ -89244,8 +89152,7 @@ const expression_assignment_compound_exponent$221 = (
 		expression_assignment_compound_exponent$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignment> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.assignment.compound.exponent', unroutedSlot);
+	refuseUnheld('expression.assignment.compound.exponent', input, ['left', 'right']);
 	return b.augmentedAssignment({
 		left: expression_assignment_compound_exponent$221_left(input.left),
 		right: expression_assignment_compound_exponent$221_right(input.right),
@@ -89258,8 +89165,7 @@ const expression_assignment_compound_floor_divide$221 = (
 		expression_assignment_compound_floor_divide$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignment> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.assignment.compound.floor_divide', unroutedSlot);
+	refuseUnheld('expression.assignment.compound.floor_divide', input, ['left', 'right']);
 	return b.augmentedAssignment({
 		left: expression_assignment_compound_floor_divide$221_left(input.left),
 		right: expression_assignment_compound_floor_divide$221_right(input.right),
@@ -89272,8 +89178,7 @@ const expression_assignment_compound_matrix_multiply$221 = (
 		expression_assignment_compound_matrix_multiply$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignment> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.assignment.compound.matrix_multiply', unroutedSlot);
+	refuseUnheld('expression.assignment.compound.matrix_multiply', input, ['left', 'right']);
 	return b.augmentedAssignment({
 		left: expression_assignment_compound_matrix_multiply$221_left(input.left),
 		right: expression_assignment_compound_matrix_multiply$221_right(input.right),
@@ -89286,8 +89191,7 @@ const expression_assignment_compound_modulo$221 = (
 		expression_assignment_compound_modulo$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignment> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.assignment.compound.modulo', unroutedSlot);
+	refuseUnheld('expression.assignment.compound.modulo', input, ['left', 'right']);
 	return b.augmentedAssignment({
 		left: expression_assignment_compound_modulo$221_left(input.left),
 		right: expression_assignment_compound_modulo$221_right(input.right),
@@ -89300,8 +89204,7 @@ const expression_assignment_compound_multiply$221 = (
 		expression_assignment_compound_multiply$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignment> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.assignment.compound.multiply', unroutedSlot);
+	refuseUnheld('expression.assignment.compound.multiply', input, ['left', 'right']);
 	return b.augmentedAssignment({
 		left: expression_assignment_compound_multiply$221_left(input.left),
 		right: expression_assignment_compound_multiply$221_right(input.right),
@@ -89314,8 +89217,7 @@ const expression_assignment_compound_shift_left$221 = (
 		expression_assignment_compound_shift_left$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignment> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.assignment.compound.shift_left', unroutedSlot);
+	refuseUnheld('expression.assignment.compound.shift_left', input, ['left', 'right']);
 	return b.augmentedAssignment({
 		left: expression_assignment_compound_shift_left$221_left(input.left),
 		right: expression_assignment_compound_shift_left$221_right(input.right),
@@ -89328,8 +89230,7 @@ const expression_assignment_compound_shift_right$221 = (
 		expression_assignment_compound_shift_right$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignment> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.assignment.compound.shift_right', unroutedSlot);
+	refuseUnheld('expression.assignment.compound.shift_right', input, ['left', 'right']);
 	return b.augmentedAssignment({
 		left: expression_assignment_compound_shift_right$221_left(input.left),
 		right: expression_assignment_compound_shift_right$221_right(input.right),
@@ -89342,8 +89243,7 @@ const expression_assignment_compound_subtract$221 = (
 		expression_assignment_compound_subtract$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignment> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.assignment.compound.subtract', unroutedSlot);
+	refuseUnheld('expression.assignment.compound.subtract', input, ['left', 'right']);
 	return b.augmentedAssignment({
 		left: expression_assignment_compound_subtract$221_left(input.left),
 		right: expression_assignment_compound_subtract$221_right(input.right),
@@ -89353,8 +89253,7 @@ const expression_assignment_compound_subtract$221 = (
 const expression_await$261 = (
 	input: ArmInput<PathInput<PythonMap, 'expression.await', 'await'>, expression_await$Slots>
 ): ReturnType<typeof b.await> => {
-	const unroutedSlot = unroutedIn(input, ['expression']);
-	if (unroutedSlot !== undefined) return unrouted('expression.await', unroutedSlot);
+	refuseUnheld('expression.await', input, ['expression']);
 	return b.await(expression_await$261_expression(input.expression));
 };
 const expression_binary_arithmetic_add$213 = (
@@ -89363,8 +89262,7 @@ const expression_binary_arithmetic_add$213 = (
 		expression_binary_arithmetic_add$Slots
 	>
 ): ReturnType<typeof b.binaryOperator> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.binary.arithmetic.add', unroutedSlot);
+	refuseUnheld('expression.binary.arithmetic.add', input, ['left', 'right']);
 	return b.binaryOperator({
 		left:
 			input.left === undefined
@@ -89383,8 +89281,7 @@ const expression_binary_arithmetic_divide$213 = (
 		expression_binary_arithmetic_divide$Slots
 	>
 ): ReturnType<typeof b.binaryOperator> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.binary.arithmetic.divide', unroutedSlot);
+	refuseUnheld('expression.binary.arithmetic.divide', input, ['left', 'right']);
 	return b.binaryOperator({
 		left:
 			input.left === undefined
@@ -89403,8 +89300,7 @@ const expression_binary_arithmetic_exponent$213 = (
 		expression_binary_arithmetic_exponent$Slots
 	>
 ): ReturnType<typeof b.binaryOperator> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.binary.arithmetic.exponent', unroutedSlot);
+	refuseUnheld('expression.binary.arithmetic.exponent', input, ['left', 'right']);
 	return b.binaryOperator({
 		left:
 			input.left === undefined
@@ -89423,8 +89319,7 @@ const expression_binary_arithmetic_floor_divide$213 = (
 		expression_binary_arithmetic_floor_divide$Slots
 	>
 ): ReturnType<typeof b.binaryOperator> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.binary.arithmetic.floor_divide', unroutedSlot);
+	refuseUnheld('expression.binary.arithmetic.floor_divide', input, ['left', 'right']);
 	return b.binaryOperator({
 		left:
 			input.left === undefined
@@ -89443,8 +89338,7 @@ const expression_binary_arithmetic_modulo$213 = (
 		expression_binary_arithmetic_modulo$Slots
 	>
 ): ReturnType<typeof b.binaryOperator> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.binary.arithmetic.modulo', unroutedSlot);
+	refuseUnheld('expression.binary.arithmetic.modulo', input, ['left', 'right']);
 	return b.binaryOperator({
 		left:
 			input.left === undefined
@@ -89463,8 +89357,7 @@ const expression_binary_arithmetic_multiply$213 = (
 		expression_binary_arithmetic_multiply$Slots
 	>
 ): ReturnType<typeof b.binaryOperator> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.binary.arithmetic.multiply', unroutedSlot);
+	refuseUnheld('expression.binary.arithmetic.multiply', input, ['left', 'right']);
 	return b.binaryOperator({
 		left:
 			input.left === undefined
@@ -89483,8 +89376,7 @@ const expression_binary_arithmetic_subtract$213 = (
 		expression_binary_arithmetic_subtract$Slots
 	>
 ): ReturnType<typeof b.binaryOperator> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.binary.arithmetic.subtract', unroutedSlot);
+	refuseUnheld('expression.binary.arithmetic.subtract', input, ['left', 'right']);
 	return b.binaryOperator({
 		left:
 			input.left === undefined
@@ -89503,8 +89395,7 @@ const expression_binary_bitwise_and$213 = (
 		expression_binary_bitwise_and$Slots
 	>
 ): ReturnType<typeof b.binaryOperator> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.binary.bitwise.and', unroutedSlot);
+	refuseUnheld('expression.binary.bitwise.and', input, ['left', 'right']);
 	return b.binaryOperator({
 		left:
 			input.left === undefined
@@ -89523,8 +89414,7 @@ const expression_binary_bitwise_or$213 = (
 		expression_binary_bitwise_or$Slots
 	>
 ): ReturnType<typeof b.binaryOperator> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.binary.bitwise.or', unroutedSlot);
+	refuseUnheld('expression.binary.bitwise.or', input, ['left', 'right']);
 	return b.binaryOperator({
 		left:
 			input.left === undefined
@@ -89540,8 +89430,7 @@ const expression_binary_bitwise_or$213 = (
 const expression_binary_bitwise_xor$213 = (
 	input: ArmInput<PathInput<PythonMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
 ): ReturnType<typeof b.binaryOperator> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.binary.bitwise.xor', unroutedSlot);
+	refuseUnheld('expression.binary.bitwise.xor', input, ['left', 'right']);
 	return b.binaryOperator({
 		left:
 			input.left === undefined
@@ -89560,8 +89449,7 @@ const expression_binary_comparison_chain$217 = (
 		expression_binary_comparison_chain$Slots
 	>
 ): ReturnType<typeof b.comparisonOperator> => {
-	const unroutedSlot = unroutedIn(input, ['comparators', 'left']);
-	if (unroutedSlot !== undefined) return unrouted('expression.binary.comparison.chain', unroutedSlot);
+	refuseUnheld('expression.binary.comparison.chain', input, ['comparators', 'left']);
 	return b.comparisonOperator({
 		left:
 			input.left === undefined
@@ -89580,8 +89468,7 @@ const expression_binary_comparison_equal$217 = (
 		expression_binary_comparison_equal$Slots
 	>
 ): ReturnType<typeof b.comparisonOperator> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.binary.comparison.equal', unroutedSlot);
+	refuseUnheld('expression.binary.comparison.equal', input, ['left', 'right']);
 	return b.comparisonOperator({
 		left:
 			input.left === undefined
@@ -89604,8 +89491,7 @@ const expression_binary_comparison_greater$217 = (
 		expression_binary_comparison_greater$Slots
 	>
 ): ReturnType<typeof b.comparisonOperator> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.binary.comparison.greater', unroutedSlot);
+	refuseUnheld('expression.binary.comparison.greater', input, ['left', 'right']);
 	return b.comparisonOperator({
 		left:
 			input.left === undefined
@@ -89628,8 +89514,7 @@ const expression_binary_comparison_greater_equal$217 = (
 		expression_binary_comparison_greater_equal$Slots
 	>
 ): ReturnType<typeof b.comparisonOperator> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.binary.comparison.greater_equal', unroutedSlot);
+	refuseUnheld('expression.binary.comparison.greater_equal', input, ['left', 'right']);
 	return b.comparisonOperator({
 		left:
 			input.left === undefined
@@ -89652,8 +89537,7 @@ const expression_binary_comparison_less$217 = (
 		expression_binary_comparison_less$Slots
 	>
 ): ReturnType<typeof b.comparisonOperator> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.binary.comparison.less', unroutedSlot);
+	refuseUnheld('expression.binary.comparison.less', input, ['left', 'right']);
 	return b.comparisonOperator({
 		left:
 			input.left === undefined
@@ -89676,8 +89560,7 @@ const expression_binary_comparison_less_equal$217 = (
 		expression_binary_comparison_less_equal$Slots
 	>
 ): ReturnType<typeof b.comparisonOperator> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.binary.comparison.less_equal', unroutedSlot);
+	refuseUnheld('expression.binary.comparison.less_equal', input, ['left', 'right']);
 	return b.comparisonOperator({
 		left:
 			input.left === undefined
@@ -89700,8 +89583,7 @@ const expression_binary_comparison_not_equal$217 = (
 		expression_binary_comparison_not_equal$Slots
 	>
 ): ReturnType<typeof b.comparisonOperator> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.binary.comparison.not_equal', unroutedSlot);
+	refuseUnheld('expression.binary.comparison.not_equal', input, ['left', 'right']);
 	return b.comparisonOperator({
 		left:
 			input.left === undefined
@@ -89724,8 +89606,7 @@ const expression_binary_comparison_not_equal_legacy$217 = (
 		expression_binary_comparison_not_equal_legacy$Slots
 	>
 ): ReturnType<typeof b.comparisonOperator> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.binary.comparison.not_equal.legacy', unroutedSlot);
+	refuseUnheld('expression.binary.comparison.not_equal.legacy', input, ['left', 'right']);
 	return b.comparisonOperator({
 		left:
 			input.left === undefined
@@ -89745,8 +89626,7 @@ const expression_binary_comparison_not_equal_legacy$217 = (
 const expression_binary_identity_is$217 = (
 	input: ArmInput<PathInput<PythonMap, 'expression.binary.identity.is', 'is'>, expression_binary_identity_is$Slots>
 ): ReturnType<typeof b.comparisonOperator> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.binary.identity.is', unroutedSlot);
+	refuseUnheld('expression.binary.identity.is', input, ['left', 'right']);
 	return b.comparisonOperator({
 		left: expression_binary_identity_is$217_left(input.left),
 		comparators: [
@@ -89766,8 +89646,7 @@ const expression_binary_identity_is_not$217 = (
 		expression_binary_identity_is_not$Slots
 	>
 ): ReturnType<typeof b.comparisonOperator> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.binary.identity.is_not', unroutedSlot);
+	refuseUnheld('expression.binary.identity.is_not', input, ['left', 'right']);
 	return b.comparisonOperator({
 		left: expression_binary_identity_is_not$217_left(input.left),
 		comparators: [
@@ -89787,8 +89666,7 @@ const expression_binary_logical_and$212 = (
 		expression_binary_logical_and$Slots
 	>
 ): ReturnType<typeof b.booleanOperator> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.binary.logical.and', unroutedSlot);
+	refuseUnheld('expression.binary.logical.and', input, ['left', 'right']);
 	return b.booleanOperator({
 		left:
 			input.left === undefined
@@ -89807,8 +89685,7 @@ const expression_binary_logical_or$212 = (
 		expression_binary_logical_or$Slots
 	>
 ): ReturnType<typeof b.booleanOperator> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.binary.logical.or', unroutedSlot);
+	refuseUnheld('expression.binary.logical.or', input, ['left', 'right']);
 	return b.booleanOperator({
 		left:
 			input.left === undefined
@@ -89827,8 +89704,7 @@ const expression_binary_matrix_multiply$213 = (
 		expression_binary_matrix_multiply$Slots
 	>
 ): ReturnType<typeof b.binaryOperator> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.binary.matrix_multiply', unroutedSlot);
+	refuseUnheld('expression.binary.matrix_multiply', input, ['left', 'right']);
 	return b.binaryOperator({
 		left:
 			input.left === undefined
@@ -89844,8 +89720,7 @@ const expression_binary_matrix_multiply$213 = (
 const expression_binary_membership_in$217 = (
 	input: ArmInput<PathInput<PythonMap, 'expression.binary.membership.in', 'in'>, expression_binary_membership_in$Slots>
 ): ReturnType<typeof b.comparisonOperator> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.binary.membership.in', unroutedSlot);
+	refuseUnheld('expression.binary.membership.in', input, ['left', 'right']);
 	return b.comparisonOperator({
 		left:
 			input.left === undefined
@@ -89868,8 +89743,7 @@ const expression_binary_membership_not_in$217 = (
 		expression_binary_membership_not_in$Slots
 	>
 ): ReturnType<typeof b.comparisonOperator> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.binary.membership.not_in', unroutedSlot);
+	refuseUnheld('expression.binary.membership.not_in', input, ['left', 'right']);
 	return b.comparisonOperator({
 		left: expression_binary_membership_not_in$217_left(input.left),
 		comparators: [
@@ -89886,8 +89760,7 @@ const expression_binary_membership_not_in$217 = (
 const expression_binary_shift_left$213 = (
 	input: ArmInput<PathInput<PythonMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
 ): ReturnType<typeof b.binaryOperator> => {
-	const unroutedSlot = unroutedIn(input, ['count', 'operand']);
-	if (unroutedSlot !== undefined) return unrouted('expression.binary.shift.left', unroutedSlot);
+	refuseUnheld('expression.binary.shift.left', input, ['count', 'operand']);
 	return b.binaryOperator({
 		left:
 			input.operand === undefined
@@ -89903,8 +89776,7 @@ const expression_binary_shift_left$213 = (
 const expression_binary_shift_right$213 = (
 	input: ArmInput<PathInput<PythonMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
 ): ReturnType<typeof b.binaryOperator> => {
-	const unroutedSlot = unroutedIn(input, ['count', 'operand']);
-	if (unroutedSlot !== undefined) return unrouted('expression.binary.shift.right', unroutedSlot);
+	refuseUnheld('expression.binary.shift.right', input, ['count', 'operand']);
 	return b.binaryOperator({
 		left:
 			input.operand === undefined
@@ -89920,8 +89792,7 @@ const expression_binary_shift_right$213 = (
 const expression_call$228 = (
 	input: ArmInput<PathInput<PythonMap, 'expression.call', 'call'>, expression_call$Slots>
 ): ReturnType<typeof b.call> => {
-	const unroutedSlot = unroutedIn(input, ['arguments', 'callee']);
-	if (unroutedSlot !== undefined) return unrouted('expression.call', unroutedSlot);
+	refuseUnheld('expression.call', input, ['arguments', 'callee']);
 	const arguments$first = (listed(input.arguments) ? input.arguments : [])[0];
 	const arguments$rest = (listed(input.arguments) ? input.arguments : []).slice(1);
 	return b.call({
@@ -89946,8 +89817,7 @@ const expression_call_member$228 = (
 		expression_call_member$Slots
 	>
 ): ReturnType<typeof b.call> => {
-	const unroutedSlot = unroutedIn(input, ['arguments', 'callee']);
-	if (unroutedSlot !== undefined) return unrouted('expression.call.member', unroutedSlot);
+	refuseUnheld('expression.call.member', input, ['arguments', 'callee']);
 	const arguments$first = (listed(input.arguments) ? input.arguments : [])[0];
 	const arguments$rest = (listed(input.arguments) ? input.arguments : []).slice(1);
 	return b.call({
@@ -89970,8 +89840,7 @@ const expression_collection_list$237 = (
 		expression_collection_list$Slots
 	>
 ): ReturnType<typeof b.list> => {
-	const unroutedSlot = unroutedIn(input, ['elements']);
-	if (unroutedSlot !== undefined) return unrouted('expression.collection.list', unroutedSlot);
+	refuseUnheld('expression.collection.list', input, ['elements']);
 	const elements$first = (input.elements ?? [])[0];
 	const elements$rest = (input.elements ?? []).slice(1);
 	return b.list(
@@ -89986,8 +89855,7 @@ const expression_collection_list$237 = (
 const expression_collection_map$240 = (
 	input: ArmInput<PathInput<PythonMap, 'expression.collection.map', 'collection.map'>, expression_collection_map$Slots>
 ): ReturnType<typeof b.dictionary> => {
-	const unroutedSlot = unroutedIn(input, ['elements']);
-	if (unroutedSlot !== undefined) return unrouted('expression.collection.map', unroutedSlot);
+	refuseUnheld('expression.collection.map', input, ['elements']);
 	const elements$first = (input.elements ?? [])[0];
 	const elements$rest = (input.elements ?? []).slice(1);
 	return b.dictionary(
@@ -90002,8 +89870,7 @@ const expression_collection_map$240 = (
 const expression_collection_set$238 = (
 	input: ArmInput<PathInput<PythonMap, 'expression.collection.set', 'collection.set'>, expression_collection_set$Slots>
 ): ReturnType<typeof b.set> => {
-	const unroutedSlot = unroutedIn(input, ['elements']);
-	if (unroutedSlot !== undefined) return unrouted('expression.collection.set', unroutedSlot);
+	refuseUnheld('expression.collection.set', input, ['elements']);
 	return b.set(
 		b.collectionElements(
 			...atLeast(
@@ -90017,8 +89884,7 @@ const expression_collection_set$238 = (
 const expression_collection_tuple$239 = (
 	input: ArmInput<PathInput<PythonMap, 'expression.collection.tuple', 'tuple'>, expression_collection_tuple$Slots>
 ): ReturnType<typeof b.tuple> => {
-	const unroutedSlot = unroutedIn(input, ['elements']);
-	if (unroutedSlot !== undefined) return unrouted('expression.collection.tuple', unroutedSlot);
+	refuseUnheld('expression.collection.tuple', input, ['elements']);
 	const elements$first = (input.elements ?? [])[0];
 	const elements$rest = (input.elements ?? []).slice(1);
 	return b.tuple(
@@ -90036,8 +89902,7 @@ const expression_collection_tuple_bare$186 = (
 		expression_collection_tuple_bare$Slots
 	>
 ): ReturnType<typeof b.expressionList> => {
-	const unroutedSlot = unroutedIn(input, ['elements']);
-	if (unroutedSlot !== undefined) return unrouted('expression.collection.tuple.bare', unroutedSlot);
+	refuseUnheld('expression.collection.tuple.bare', input, ['elements'], ['trailingComma']);
 	return (input.$modifiers ?? []).includes('trailingComma')
 		? b.expressionList(
 				{ delimiter: 2 },
@@ -90061,8 +89926,7 @@ const expression_collection_tuple_bare$270 = (
 		expression_collection_tuple_bare$270$Slots
 	>
 ): ReturnType<typeof b.subscripts> => {
-	const unroutedSlot = unroutedIn(input, ['elements']);
-	if (unroutedSlot !== undefined) return unrouted('expression.collection.tuple.bare', unroutedSlot);
+	refuseUnheld('expression.collection.tuple.bare', input, ['elements'], ['trailingComma']);
 	return (input.$modifiers ?? []).includes('trailingComma') || (input.elements ?? []).length === 1
 		? b.subscripts(
 				{ delimiter: 2 },
@@ -90086,8 +89950,7 @@ const expression_collection_tuple_bare$305$147 = (
 		expression_collection_tuple_bare$305$147$Slots
 	>
 ): ReturnType<typeof b.expressionStatement.tuple> => {
-	const unroutedSlot = unroutedIn(input, ['elements']);
-	if (unroutedSlot !== undefined) return unrouted('expression.collection.tuple.bare', unroutedSlot);
+	refuseUnheld('expression.collection.tuple.bare', input, ['elements'], ['trailingComma']);
 	return (input.$modifiers ?? []).includes('trailingComma') || (input.elements ?? []).length === 1
 		? b.expressionStatement.tuple(
 				{ delimiter: 2 },
@@ -90111,8 +89974,7 @@ const expression_comprehension_generator$245 = (
 		expression_comprehension_generator$Slots
 	>
 ): ReturnType<typeof b.generatorExpression> => {
-	const unroutedSlot = unroutedIn(input, ['body', 'clauses']);
-	if (unroutedSlot !== undefined) return unrouted('expression.comprehension.generator', unroutedSlot);
+	refuseUnheld('expression.comprehension.generator', input, ['body', 'clauses']);
 	return b.generatorExpression({
 		body: expression_comprehension_generator$245_body(input.body),
 		clauses: b.comprehensionClauses(
@@ -90130,8 +89992,7 @@ const expression_comprehension_list$242 = (
 		expression_comprehension_list$Slots
 	>
 ): ReturnType<typeof b.listComprehension> => {
-	const unroutedSlot = unroutedIn(input, ['body', 'clauses']);
-	if (unroutedSlot !== undefined) return unrouted('expression.comprehension.list', unroutedSlot);
+	refuseUnheld('expression.comprehension.list', input, ['body', 'clauses']);
 	return b.listComprehension({
 		body: expression_comprehension_list$242_body(input.body),
 		clauses: b.comprehensionClauses(
@@ -90149,8 +90010,7 @@ const expression_comprehension_map$243 = (
 		expression_comprehension_map$Slots
 	>
 ): ReturnType<typeof b.dictionaryComprehension> => {
-	const unroutedSlot = unroutedIn(input, ['body', 'clauses']);
-	if (unroutedSlot !== undefined) return unrouted('expression.comprehension.map', unroutedSlot);
+	refuseUnheld('expression.comprehension.map', input, ['body', 'clauses']);
 	return b.dictionaryComprehension({
 		body: expression_comprehension_map$243_body(input.body),
 		clauses: b.comprehensionClauses(
@@ -90168,8 +90028,7 @@ const expression_comprehension_set$244 = (
 		expression_comprehension_set$Slots
 	>
 ): ReturnType<typeof b.setComprehension> => {
-	const unroutedSlot = unroutedIn(input, ['body', 'clauses']);
-	if (unroutedSlot !== undefined) return unrouted('expression.comprehension.set', unroutedSlot);
+	refuseUnheld('expression.comprehension.set', input, ['body', 'clauses']);
 	return b.setComprehension({
 		body: expression_comprehension_set$244_body(input.body),
 		clauses: b.comprehensionClauses(
@@ -90184,8 +90043,7 @@ const expression_comprehension_set$244 = (
 const expression_conditional$250 = (
 	input: ArmInput<PathInput<PythonMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 ): ReturnType<typeof b.conditionalExpression> => {
-	const unroutedSlot = unroutedIn(input, ['alternative', 'condition', 'consequence']);
-	if (unroutedSlot !== undefined) return unrouted('expression.conditional', unroutedSlot);
+	refuseUnheld('expression.conditional', input, ['alternative', 'condition', 'consequence']);
 	return b.conditionalExpression({
 		consequence: expression_conditional$250_consequence(input.consequence),
 		condition: expression_conditional$250_condition(input.condition),
@@ -90195,8 +90053,7 @@ const expression_conditional$250 = (
 const expression_interpolation$254 = (
 	input: ArmInput<PathInput<PythonMap, 'expression.interpolation', 'interpolation'>, expression_interpolation$254$Slots>
 ): ReturnType<typeof b.interpolation> => {
-	const unroutedSlot = unroutedIn(input, ['conversion', 'expression', 'formatSpec']);
-	if (unroutedSlot !== undefined) return unrouted('expression.interpolation', unroutedSlot);
+	refuseUnheld('expression.interpolation', input, ['conversion', 'expression', 'formatSpec'], ['debug']);
 	return b.interpolation({
 		expression:
 			input.expression === undefined
@@ -90210,8 +90067,7 @@ const expression_interpolation$254 = (
 const expression_interpolation$372 = (
 	input: ArmInput<PathInput<PythonMap, 'expression.interpolation', 'interpolation'>, expression_interpolation$372$Slots>
 ): ReturnType<typeof b.formatExpression> => {
-	const unroutedSlot = unroutedIn(input, ['conversion', 'expression', 'formatSpec']);
-	if (unroutedSlot !== undefined) return unrouted('expression.interpolation', unroutedSlot);
+	refuseUnheld('expression.interpolation', input, ['conversion', 'expression', 'formatSpec'], ['debug']);
 	return b.formatExpression({
 		expression:
 			input.expression === undefined
@@ -90225,22 +90081,19 @@ const expression_interpolation$372 = (
 const expression_interpolation_conversion$66 = (
 	input: PathInput<PythonMap, 'expression.interpolation.conversion'>
 ): ReturnType<typeof b.typeConversion> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('expression.interpolation.conversion', unroutedSlot);
+	refuseUnheld('expression.interpolation.conversion', input, ['$value']);
 	return b.typeConversion(typeof input === 'string' ? input : input.$value);
 };
 const expression_interpolation_format$258 = (
 	input: ArmInput<PathInput<PythonMap, 'expression.interpolation.format'>, expression_interpolation_format$Slots>
 ): ReturnType<typeof b.formatSpecifier> => {
-	const unroutedSlot = unroutedIn(input, ['elements']);
-	if (unroutedSlot !== undefined) return unrouted('expression.interpolation.format', unroutedSlot);
+	refuseUnheld('expression.interpolation.format', input, ['elements']);
 	return b.formatSpecifier(...(input.elements ?? []).map(expression_interpolation_format$258_elements));
 };
 const expression_lambda$218 = (
 	input: ArmInput<PathInput<PythonMap, 'expression.lambda', 'lambda'>, expression_lambda$218_219$Slots>
 ): SupertypeSurface<Lambda, BoundByKindId> => {
-	const unroutedSlot = unroutedIn(input, ['body', 'parameters']);
-	if (unroutedSlot !== undefined) return unrouted('expression.lambda', unroutedSlot);
+	refuseUnheld('expression.lambda', input, ['body', 'parameters']);
 	const parameters$first = (listed(input.parameters) ? input.parameters : [])[0];
 	const parameters$rest = (listed(input.parameters) ? input.parameters : []).slice(1);
 	return b.lambdaExpression({
@@ -90262,8 +90115,7 @@ const expression_lambda$218 = (
 const expression_lambda$219 = (
 	input: ArmInput<PathInput<PythonMap, 'expression.lambda', 'lambda'>, expression_lambda$218_219$Slots>
 ): Built$LambdaExpression.Bound => {
-	const unroutedSlot = unroutedIn(input, ['body', 'parameters']);
-	if (unroutedSlot !== undefined) return unrouted('expression.lambda', unroutedSlot);
+	refuseUnheld('expression.lambda', input, ['body', 'parameters']);
 	const parameters$first = (listed(input.parameters) ? input.parameters : [])[0];
 	const parameters$rest = (listed(input.parameters) ? input.parameters : []).slice(1);
 	return b.lambdaExpression({
@@ -90285,8 +90137,7 @@ const expression_lambda$219 = (
 const expression_member$225 = (
 	input: ArmInput<PathInput<PythonMap, 'expression.member', 'member'>, expression_member$Slots>
 ): ReturnType<typeof b.attribute> => {
-	const unroutedSlot = unroutedIn(input, ['object', 'property']);
-	if (unroutedSlot !== undefined) return unrouted('expression.member', unroutedSlot);
+	refuseUnheld('expression.member', input, ['object', 'property'], ['privateName']);
 	const spelled = respelled('expression.member', input, {
 		privateName: { slot: 'property', pattern: '__${string}', holes: ['property'], match: '^__(?<property>.*[^_]_?)$' }
 	});
@@ -90298,15 +90149,13 @@ const expression_member$225 = (
 const expression_parenthesized$246 = (
 	input: ArmInput<PathInput<PythonMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
 ): ReturnType<typeof b.parenthesizedExpression> => {
-	const unroutedSlot = unroutedIn(input, ['expression']);
-	if (unroutedSlot !== undefined) return unrouted('expression.parenthesized', unroutedSlot);
+	refuseUnheld('expression.parenthesized', input, ['expression']);
 	return b.parenthesizedExpression(expression_parenthesized$246_expression(input.expression));
 };
 const expression_slice$227 = (
 	input: ArmInput<PathInput<PythonMap, 'expression.slice', 'slice'>, expression_slice$Slots>
 ): ReturnType<typeof b.slice> => {
-	const unroutedSlot = unroutedIn(input, ['start', 'step', 'stop']);
-	if (unroutedSlot !== undefined) return unrouted('expression.slice', unroutedSlot);
+	refuseUnheld('expression.slice', input, ['start', 'step', 'stop']);
 	return b.slice({
 		start: input.start === undefined ? undefined : expression_slice$227_start(input.start),
 		stop: input.stop === undefined ? undefined : expression_slice$227_stop(input.stop),
@@ -90316,8 +90165,7 @@ const expression_slice$227 = (
 const expression_subscript$226 = (
 	input: ArmInput<PathInput<PythonMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
 ): ReturnType<typeof b.subscript> => {
-	const unroutedSlot = unroutedIn(input, ['index', 'object']);
-	if (unroutedSlot !== undefined) return unrouted('expression.subscript', unroutedSlot);
+	refuseUnheld('expression.subscript', input, ['index', 'object']);
 	return b.subscript({
 		object: expression_subscript$226_object(input.object),
 		index:
@@ -90330,60 +90178,51 @@ const expression_unary_bitwise_not$214 = (
 		expression_unary_bitwise_not$Slots
 	>
 ): ReturnType<typeof b.unaryOperator> => {
-	const unroutedSlot = unroutedIn(input, ['argument']);
-	if (unroutedSlot !== undefined) return unrouted('expression.unary.bitwise_not', unroutedSlot);
+	refuseUnheld('expression.unary.bitwise_not', input, ['argument']);
 	return b.unaryOperator({ argument: expression_unary_bitwise_not$214_argument(input.argument), operator: 59 });
 };
 const expression_unary_negation$214 = (
 	input: ArmInput<PathInput<PythonMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
 ): ReturnType<typeof b.unaryOperator> => {
-	const unroutedSlot = unroutedIn(input, ['argument']);
-	if (unroutedSlot !== undefined) return unrouted('expression.unary.negation', unroutedSlot);
+	refuseUnheld('expression.unary.negation', input, ['argument']);
 	return b.unaryOperator({ argument: expression_unary_negation$214_argument(input.argument), operator: 49 });
 };
 const expression_unary_not$211 = (
 	input: ArmInput<PathInput<PythonMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
 ): ReturnType<typeof b.notOperator> => {
-	const unroutedSlot = unroutedIn(input, ['argument']);
-	if (unroutedSlot !== undefined) return unrouted('expression.unary.not', unroutedSlot);
+	refuseUnheld('expression.unary.not', input, ['argument']);
 	return b.notOperator(expression_unary_not$211_argument(input.argument));
 };
 const expression_unary_plus$214 = (
 	input: ArmInput<PathInput<PythonMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
 ): ReturnType<typeof b.unaryOperator> => {
-	const unroutedSlot = unroutedIn(input, ['argument']);
-	if (unroutedSlot !== undefined) return unrouted('expression.unary.plus', unroutedSlot);
+	refuseUnheld('expression.unary.plus', input, ['argument']);
 	return b.unaryOperator({ argument: expression_unary_plus$214_argument(input.argument), operator: 48 });
 };
 const expression_yield$224 = (
 	input: ArmInput<PathInput<PythonMap, 'expression.yield', 'yield'>, expression_yield$Slots>
 ): ReturnType<typeof b.yield> => {
-	const unroutedSlot = unroutedIn(input, ['expression']);
-	if (unroutedSlot !== undefined) return unrouted('expression.yield', unroutedSlot);
+	refuseUnheld('expression.yield', input, ['expression']);
 	return b.yield(input.expression === undefined ? undefined : expression_yield$224_expression(input.expression));
 };
 const expression_yield_delegate$224 = (
 	input: ArmInput<PathInput<PythonMap, 'expression.yield.delegate', 'delegate'>, expression_yield_delegate$Slots>
 ): ReturnType<typeof b.yield> => {
-	const unroutedSlot = unroutedIn(input, ['expression']);
-	if (unroutedSlot !== undefined) return unrouted('expression.yield.delegate', unroutedSlot);
+	refuseUnheld('expression.yield.delegate', input, ['expression']);
 	return b.yield.fromClause(expression_yield_delegate$224_expression(input.expression));
 };
 const file$133 = (input: ArmInput<PathInput<PythonMap, 'file'>, file$Slots>): ReturnType<typeof b.module> => {
-	const unroutedSlot = unroutedIn(input, ['statements']);
-	if (unroutedSlot !== undefined) return unrouted('file', unroutedSlot);
+	refuseUnheld('file', input, ['statements']);
 	return b.module(...(input.statements ?? []).map(file$133_statements));
 };
 const identifier$1 = (input: PathInput<PythonMap, 'identifier'>): ReturnType<typeof b.identifier> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('identifier', unroutedSlot);
+	refuseUnheld('identifier', input, ['$value']);
 	return b.identifier(typeof input === 'string' ? input : input.$value);
 };
 const identifier_qualified$187 = (
 	input: ArmInput<PathInput<PythonMap, 'identifier.qualified', 'qualified'>, identifier_qualified$187$Slots>
 ): Built$DottedName.Bound => {
-	const unroutedSlot = unroutedIn(input, ['name', 'qualifier']);
-	if (unroutedSlot !== undefined) return unrouted('identifier.qualified', unroutedSlot);
+	refuseUnheld('identifier.qualified', input, ['name', 'qualifier']);
 	return b.dottedName({
 		qualifier: input.qualifier === undefined ? undefined : identifier_qualified$187_qualifier(input.qualifier),
 		name: identifier_qualified$187_name(input.name)
@@ -90392,8 +90231,7 @@ const identifier_qualified$187 = (
 const identifier_qualified$235 = (
 	input: ArmInput<PathInput<PythonMap, 'identifier.qualified', 'qualified'>, identifier_qualified$235$Slots>
 ): ReturnType<typeof b.memberType> => {
-	const unroutedSlot = unroutedIn(input, ['name', 'qualifier']);
-	if (unroutedSlot !== undefined) return unrouted('identifier.qualified', unroutedSlot);
+	refuseUnheld('identifier.qualified', input, ['name', 'qualifier']);
 	return b.memberType({
 		qualifier:
 			input.qualifier === undefined
@@ -90405,8 +90243,7 @@ const identifier_qualified$235 = (
 const identifier_qualified$319 = (
 	input: ArmInput<PathInput<PythonMap, 'identifier.qualified', 'qualified'>, identifier_qualified$319$Slots>
 ): SupertypeSurface<DottedName$319, BoundByKindId> => {
-	const unroutedSlot = unroutedIn(input, ['name', 'qualifier']);
-	if (unroutedSlot !== undefined) return unrouted('identifier.qualified', unroutedSlot);
+	refuseUnheld('identifier.qualified', input, ['name', 'qualifier']);
 	return b.dottedName({
 		qualifier:
 			input.qualifier === undefined
@@ -90416,30 +90253,25 @@ const identifier_qualified$319 = (
 	});
 };
 const literal_boolean_false$69 = (input: PathInput<PythonMap, 'literal.boolean.false', 'false'>) => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.boolean.false', unroutedSlot);
+	refuseUnheld('literal.boolean.false', input, ['$value']);
 	return 69;
 };
 const literal_boolean_true$68 = (input: PathInput<PythonMap, 'literal.boolean.true', 'true'>) => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.boolean.true', unroutedSlot);
+	refuseUnheld('literal.boolean.true', input, ['$value']);
 	return 68;
 };
 const literal_ellipsis$63 = (input: PathInput<PythonMap, 'literal.ellipsis', 'ellipsis'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('literal.ellipsis', unroutedSlot);
+	refuseUnheld('literal.ellipsis', input);
 	return 63;
 };
 const literal_null$70 = (input: PathInput<PythonMap, 'literal.null', 'null'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('literal.null', unroutedSlot);
+	refuseUnheld('literal.null', input);
 	return 70;
 };
 const literal_number_float$101 = (
 	input: PathInput<PythonMap, 'literal.number.float', 'float'>
 ): ReturnType<typeof b.floatPoint> => {
-	const unroutedSlot = unroutedIn(input, ['$value', 'imaginary']);
-	if (unroutedSlot !== undefined) return unrouted('literal.number.float', unroutedSlot);
+	refuseUnheld('literal.number.float', input, ['$value', 'imaginary']);
 	if (typeof input.$value === 'bigint') return unnumbered('literal.number.float', 'bigint');
 	const parts = decimalSpelling(
 		input.$value,
@@ -90466,8 +90298,7 @@ const literal_number_float$101 = (
 const literal_number_float_leading_point$102 = (
 	input: PathInput<PythonMap, 'literal.number.float.leading_point', 'leading_point'>
 ): ReturnType<typeof b.floatLeadingPoint> => {
-	const unroutedSlot = unroutedIn(input, ['$value', 'imaginary']);
-	if (unroutedSlot !== undefined) return unrouted('literal.number.float.leading_point', unroutedSlot);
+	refuseUnheld('literal.number.float.leading_point', input, ['$value', 'imaginary']);
 	if (typeof input.$value === 'bigint') return unnumbered('literal.number.float.leading_point', 'bigint');
 	const parts = decimalSpelling(
 		input.$value,
@@ -90496,8 +90327,7 @@ const literal_number_float_leading_point$102 = (
 const literal_number_float_scientific$103 = (
 	input: PathInput<PythonMap, 'literal.number.float.scientific', 'scientific'>
 ): ReturnType<typeof b.floatScientific> => {
-	const unroutedSlot = unroutedIn(input, ['$value', 'imaginary']);
-	if (unroutedSlot !== undefined) return unrouted('literal.number.float.scientific', unroutedSlot);
+	refuseUnheld('literal.number.float.scientific', input, ['$value', 'imaginary']);
 	if (typeof input.$value === 'bigint') return unnumbered('literal.number.float.scientific', 'bigint');
 	const parts = decimalSpelling(
 		input.$value,
@@ -90516,95 +90346,82 @@ const literal_number_float_scientific$103 = (
 const literal_number_integer$100 = (
 	input: PathInput<PythonMap, 'literal.number.integer', 'integer'>
 ): ReturnType<typeof b.integerDecimal.plain> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.number.integer', unroutedSlot);
+	refuseUnheld('literal.number.integer', input, ['$value']);
 	const value = input.$value;
 	return typeof value === 'bigint' ? b.integerDecimal.plain(value) : b.integerDecimal.plain(value);
 };
 const literal_number_integer_big$98 = (
 	input: PathInput<PythonMap, 'literal.number.integer.big', 'big'>
 ): ReturnType<typeof b.integerDecimalLong> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.number.integer.big', unroutedSlot);
+	refuseUnheld('literal.number.integer.big', input, ['$value']);
 	return b.integerDecimalLong(input.$value);
 };
 const literal_number_integer_big_binary$94 = (
 	input: PathInput<PythonMap, 'literal.number.integer.big.binary', 'big.binary'>
 ): ReturnType<typeof b.integerBinaryLong> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.number.integer.big.binary', unroutedSlot);
+	refuseUnheld('literal.number.integer.big.binary', input, ['$value']);
 	return b.integerBinaryLong(input.$value);
 };
 const literal_number_integer_big_hex$90 = (
 	input: PathInput<PythonMap, 'literal.number.integer.big.hex', 'big.hex'>
 ): ReturnType<typeof b.integerHexLong> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.number.integer.big.hex', unroutedSlot);
+	refuseUnheld('literal.number.integer.big.hex', input, ['$value']);
 	return b.integerHexLong(input.$value);
 };
 const literal_number_integer_big_octal$92 = (
 	input: PathInput<PythonMap, 'literal.number.integer.big.octal', 'big.octal'>
 ): ReturnType<typeof b.integerOctalLong> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.number.integer.big.octal', unroutedSlot);
+	refuseUnheld('literal.number.integer.big.octal', input, ['$value']);
 	return b.integerOctalLong(input.$value);
 };
 const literal_number_integer_binary$95 = (
 	input: PathInput<PythonMap, 'literal.number.integer.binary', 'integer.binary'>
 ): ReturnType<typeof b.integerBinaryPlain> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.number.integer.binary', unroutedSlot);
+	refuseUnheld('literal.number.integer.binary', input, ['$value']);
 	const value = input.$value;
 	return typeof value === 'bigint' ? b.integerBinaryPlain(value) : b.integerBinaryPlain(value);
 };
 const literal_number_integer_hex$91 = (
 	input: PathInput<PythonMap, 'literal.number.integer.hex', 'integer.hex'>
 ): ReturnType<typeof b.integerHexPlain> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.number.integer.hex', unroutedSlot);
+	refuseUnheld('literal.number.integer.hex', input, ['$value']);
 	const value = input.$value;
 	return typeof value === 'bigint' ? b.integerHexPlain(value) : b.integerHexPlain(value);
 };
 const literal_number_integer_imaginary$99 = (
 	input: PathInput<PythonMap, 'literal.number.integer.imaginary', 'imaginary'>
 ): ReturnType<typeof b.integerDecimalImaginary> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.number.integer.imaginary', unroutedSlot);
+	refuseUnheld('literal.number.integer.imaginary', input, ['$value']);
 	const value = input.$value;
 	return typeof value === 'bigint' ? b.integerDecimalImaginary(value) : b.integerDecimalImaginary(value);
 };
 const literal_number_integer_octal$93 = (
 	input: PathInput<PythonMap, 'literal.number.integer.octal', 'integer.octal'>
 ): ReturnType<typeof b.integerOctalPlain> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.number.integer.octal', unroutedSlot);
+	refuseUnheld('literal.number.integer.octal', input, ['$value']);
 	const value = input.$value;
 	return typeof value === 'bigint' ? b.integerOctalPlain(value) : b.integerOctalPlain(value);
 };
 const literal_number_negative$295$189 = (
 	input: PathInput<PythonMap, 'literal.number.negative', 'negative'>
 ): ReturnType<typeof b.simplePattern.negative> => {
-	const unroutedSlot = unroutedIn(input, ['value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.number.negative', unroutedSlot);
+	refuseUnheld('literal.number.negative', input, ['value']);
 	return b.simplePattern.negative(literal_number_negative$295$189_value(input.value));
 };
 const literal_string$252 = (input: PathInput<PythonMap, 'literal.string', 'string'>): ReturnType<typeof b.string> => {
-	const unroutedSlot = unroutedIn(input, ['elements']);
-	if (unroutedSlot !== undefined) return unrouted('literal.string', unroutedSlot);
+	refuseUnheld('literal.string', input, ['elements']);
 	return b.string({ contents: (input.elements ?? []).map(literal_string$252_elements) });
 };
 const literal_string_bytes$252 = (
 	input: PathInput<PythonMap, 'literal.string.bytes', 'bytes'>
 ): ReturnType<typeof b.string> => {
-	const unroutedSlot = unroutedIn(input, ['elements']);
-	if (unroutedSlot !== undefined) return unrouted('literal.string.bytes', unroutedSlot);
+	refuseUnheld('literal.string.bytes', input, ['elements']);
 	return b.string({ contents: (input.elements ?? []).map(literal_string_bytes$252_elements), prefix: 'b' });
 };
 const literal_string_bytes_multiline$252 = (
 	input: PathInput<PythonMap, 'literal.string.bytes.multiline', 'bytes.multiline'>
 ): ReturnType<typeof b.string> => {
-	const unroutedSlot = unroutedIn(input, ['elements']);
-	if (unroutedSlot !== undefined) return unrouted('literal.string.bytes.multiline', unroutedSlot);
+	refuseUnheld('literal.string.bytes.multiline', input, ['elements']);
 	return b.string(
 		{ contents: (input.elements ?? []).map(literal_string_bytes_multiline$252_elements), prefix: 'b' },
 		{ quote: '"""' }
@@ -90613,8 +90430,7 @@ const literal_string_bytes_multiline$252 = (
 const literal_string_bytes_raw$252 = (
 	input: PathInput<PythonMap, 'literal.string.bytes.raw', 'bytes.raw'>
 ): ReturnType<typeof b.string> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.string.bytes.raw', unroutedSlot);
+	refuseUnheld('literal.string.bytes.raw', input, ['$value']);
 	const text = input.$value;
 	return b.string({
 		contents: text === '' ? undefined : [b.stringContent(text === '\\' ? 257 : b.stringFragment(text))],
@@ -90624,8 +90440,7 @@ const literal_string_bytes_raw$252 = (
 const literal_string_bytes_raw_multiline$252 = (
 	input: PathInput<PythonMap, 'literal.string.bytes.raw.multiline', 'bytes.raw.multiline'>
 ): ReturnType<typeof b.string> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.string.bytes.raw.multiline', unroutedSlot);
+	refuseUnheld('literal.string.bytes.raw.multiline', input, ['$value']);
 	const text = input.$value;
 	return b.string(
 		{
@@ -90641,8 +90456,7 @@ const literal_string_concatenated$251 = (
 		literal_string_concatenated$Slots
 	>
 ): ReturnType<typeof b.concatenatedString> => {
-	const unroutedSlot = unroutedIn(input, ['strings']);
-	if (unroutedSlot !== undefined) return unrouted('literal.string.concatenated', unroutedSlot);
+	refuseUnheld('literal.string.concatenated', input, ['strings']);
 	return b.concatenatedString(
 		...atLeast(
 			'literal.string.concatenated.strings',
@@ -90654,64 +90468,56 @@ const literal_string_concatenated$251 = (
 const literal_string_escape$104 = (
 	input: PathInput<PythonMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceUnicodeFixed> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.string.escape', unroutedSlot);
+	refuseUnheld('literal.string.escape', input, ['$value']);
 	const text = typeof input === 'string' ? input : input.$value;
 	return b.escapeSequenceUnicodeFixed(text);
 };
 const literal_string_escape$105 = (
 	input: PathInput<PythonMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceUnicodeWide> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.string.escape', unroutedSlot);
+	refuseUnheld('literal.string.escape', input, ['$value']);
 	const text = typeof input === 'string' ? input : input.$value;
 	return b.escapeSequenceUnicodeWide(text);
 };
 const literal_string_escape$106 = (
 	input: PathInput<PythonMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceHex> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.string.escape', unroutedSlot);
+	refuseUnheld('literal.string.escape', input, ['$value']);
 	const text = typeof input === 'string' ? input : input.$value;
 	return b.escapeSequenceHex(text);
 };
 const literal_string_escape$107 = (
 	input: PathInput<PythonMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceOctal> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.string.escape', unroutedSlot);
+	refuseUnheld('literal.string.escape', input, ['$value']);
 	const text = typeof input === 'string' ? input : input.$value;
 	return b.escapeSequenceOctal(text);
 };
 const literal_string_escape$108 = (
 	input: PathInput<PythonMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceLineBreak> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.string.escape', unroutedSlot);
+	refuseUnheld('literal.string.escape', input, ['$value']);
 	const text = typeof input === 'string' ? input : input.$value;
 	return b.escapeSequenceLineBreak(text);
 };
 const literal_string_escape$109 = (
 	input: PathInput<PythonMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceSimple> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.string.escape', unroutedSlot);
+	refuseUnheld('literal.string.escape', input, ['$value']);
 	const text = typeof input === 'string' ? input : input.$value;
 	return b.escapeSequenceSimple(text);
 };
 const literal_string_escape$110 = (
 	input: PathInput<PythonMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceNamed> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.string.escape', unroutedSlot);
+	refuseUnheld('literal.string.escape', input, ['$value']);
 	const text = typeof input === 'string' ? input : input.$value;
 	return b.escapeSequenceNamed(text);
 };
 const literal_string_escape$126 = (
 	input: PathInput<PythonMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeInterpolation> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.string.escape', unroutedSlot);
+	refuseUnheld('literal.string.escape', input, ['$value']);
 	return b.escapeInterpolation(typeof input === 'string' ? input : input.$value);
 };
 const literal_string_interpolated$252 = (
@@ -90720,8 +90526,7 @@ const literal_string_interpolated$252 = (
 		literal_string_interpolated$Slots
 	>
 ): ReturnType<typeof b.string> => {
-	const unroutedSlot = unroutedIn(input, ['elements']);
-	if (unroutedSlot !== undefined) return unrouted('literal.string.interpolated', unroutedSlot);
+	refuseUnheld('literal.string.interpolated', input, ['elements']);
 	return b.string({ contents: (input.elements ?? []).map(literal_string_interpolated$252_elements), prefix: 'f' });
 };
 const literal_string_interpolated_deferred$252 = (
@@ -90730,8 +90535,7 @@ const literal_string_interpolated_deferred$252 = (
 		literal_string_interpolated_deferred$Slots
 	>
 ): ReturnType<typeof b.string> => {
-	const unroutedSlot = unroutedIn(input, ['elements']);
-	if (unroutedSlot !== undefined) return unrouted('literal.string.interpolated.deferred', unroutedSlot);
+	refuseUnheld('literal.string.interpolated.deferred', input, ['elements']);
 	return b.string({
 		contents: (input.elements ?? []).map(literal_string_interpolated_deferred$252_elements),
 		prefix: 't'
@@ -90743,8 +90547,7 @@ const literal_string_interpolated_deferred_multiline$252 = (
 		literal_string_interpolated_deferred_multiline$Slots
 	>
 ): ReturnType<typeof b.string> => {
-	const unroutedSlot = unroutedIn(input, ['elements']);
-	if (unroutedSlot !== undefined) return unrouted('literal.string.interpolated.deferred.multiline', unroutedSlot);
+	refuseUnheld('literal.string.interpolated.deferred.multiline', input, ['elements']);
 	return b.string(
 		{ contents: (input.elements ?? []).map(literal_string_interpolated_deferred_multiline$252_elements), prefix: 't' },
 		{ quote: '"""' }
@@ -90756,8 +90559,7 @@ const literal_string_interpolated_deferred_raw$252 = (
 		literal_string_interpolated_deferred_raw$Slots
 	>
 ): ReturnType<typeof b.string> => {
-	const unroutedSlot = unroutedIn(input, ['elements']);
-	if (unroutedSlot !== undefined) return unrouted('literal.string.interpolated.deferred.raw', unroutedSlot);
+	refuseUnheld('literal.string.interpolated.deferred.raw', input, ['elements']);
 	return b.string({
 		contents: (input.elements ?? []).map(literal_string_interpolated_deferred_raw$252_elements),
 		prefix: 'rt'
@@ -90769,8 +90571,7 @@ const literal_string_interpolated_deferred_raw_multiline$252 = (
 		literal_string_interpolated_deferred_raw_multiline$Slots
 	>
 ): ReturnType<typeof b.string> => {
-	const unroutedSlot = unroutedIn(input, ['elements']);
-	if (unroutedSlot !== undefined) return unrouted('literal.string.interpolated.deferred.raw.multiline', unroutedSlot);
+	refuseUnheld('literal.string.interpolated.deferred.raw.multiline', input, ['elements']);
 	return b.string(
 		{
 			contents: (input.elements ?? []).map(literal_string_interpolated_deferred_raw_multiline$252_elements),
@@ -90785,8 +90586,7 @@ const literal_string_interpolated_multiline$252 = (
 		literal_string_interpolated_multiline$Slots
 	>
 ): ReturnType<typeof b.string> => {
-	const unroutedSlot = unroutedIn(input, ['elements']);
-	if (unroutedSlot !== undefined) return unrouted('literal.string.interpolated.multiline', unroutedSlot);
+	refuseUnheld('literal.string.interpolated.multiline', input, ['elements']);
 	return b.string(
 		{ contents: (input.elements ?? []).map(literal_string_interpolated_multiline$252_elements), prefix: 'f' },
 		{ quote: '"""' }
@@ -90798,8 +90598,7 @@ const literal_string_interpolated_raw$252 = (
 		literal_string_interpolated_raw$Slots
 	>
 ): ReturnType<typeof b.string> => {
-	const unroutedSlot = unroutedIn(input, ['elements']);
-	if (unroutedSlot !== undefined) return unrouted('literal.string.interpolated.raw', unroutedSlot);
+	refuseUnheld('literal.string.interpolated.raw', input, ['elements']);
 	return b.string({ contents: (input.elements ?? []).map(literal_string_interpolated_raw$252_elements), prefix: 'rf' });
 };
 const literal_string_interpolated_raw_multiline$252 = (
@@ -90808,8 +90607,7 @@ const literal_string_interpolated_raw_multiline$252 = (
 		literal_string_interpolated_raw_multiline$Slots
 	>
 ): ReturnType<typeof b.string> => {
-	const unroutedSlot = unroutedIn(input, ['elements']);
-	if (unroutedSlot !== undefined) return unrouted('literal.string.interpolated.raw.multiline', unroutedSlot);
+	refuseUnheld('literal.string.interpolated.raw.multiline', input, ['elements']);
 	return b.string(
 		{ contents: (input.elements ?? []).map(literal_string_interpolated_raw_multiline$252_elements), prefix: 'rf' },
 		{ quote: '"""' }
@@ -90818,15 +90616,13 @@ const literal_string_interpolated_raw_multiline$252 = (
 const literal_string_multiline$252 = (
 	input: PathInput<PythonMap, 'literal.string.multiline', 'string.multiline'>
 ): ReturnType<typeof b.string> => {
-	const unroutedSlot = unroutedIn(input, ['elements']);
-	if (unroutedSlot !== undefined) return unrouted('literal.string.multiline', unroutedSlot);
+	refuseUnheld('literal.string.multiline', input, ['elements']);
 	return b.string({ contents: (input.elements ?? []).map(literal_string_multiline$252_elements) }, { quote: '"""' });
 };
 const literal_string_raw$252 = (
 	input: PathInput<PythonMap, 'literal.string.raw', 'string.raw'>
 ): ReturnType<typeof b.string> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.string.raw', unroutedSlot);
+	refuseUnheld('literal.string.raw', input, ['$value']);
 	const text = input.$value;
 	return b.string({
 		contents: text === '' ? undefined : [b.stringContent(text === '\\' ? 257 : b.stringFragment(text))],
@@ -90836,8 +90632,7 @@ const literal_string_raw$252 = (
 const literal_string_raw_multiline$252 = (
 	input: PathInput<PythonMap, 'literal.string.raw.multiline', 'string.raw.multiline'>
 ): ReturnType<typeof b.string> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.string.raw.multiline', unroutedSlot);
+	refuseUnheld('literal.string.raw.multiline', input, ['$value']);
 	const text = input.$value;
 	return b.string(
 		{
@@ -90850,22 +90645,19 @@ const literal_string_raw_multiline$252 = (
 const literal_string_text$125 = (
 	input: PathInput<PythonMap, 'literal.string.text', 'text'>
 ): ReturnType<typeof b.stringFragment> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.string.text', unroutedSlot);
+	refuseUnheld('literal.string.text', input, ['$value']);
 	return b.stringFragment(typeof input === 'string' ? input : input.$value);
 };
 const literal_string_unicode$252 = (
 	input: PathInput<PythonMap, 'literal.string.unicode', 'unicode'>
 ): ReturnType<typeof b.string> => {
-	const unroutedSlot = unroutedIn(input, ['elements']);
-	if (unroutedSlot !== undefined) return unrouted('literal.string.unicode', unroutedSlot);
+	refuseUnheld('literal.string.unicode', input, ['elements']);
 	return b.string({ contents: (input.elements ?? []).map(literal_string_unicode$252_elements), prefix: 'u' });
 };
 const pattern_declaration_variable$190 = (
 	input: ArmInput<PathInput<PythonMap, 'pattern.declaration.variable', 'variable'>, pattern_declaration_variable$Slots>
 ): ReturnType<typeof b.caseAsPattern> => {
-	const unroutedSlot = unroutedIn(input, ['name', 'pattern']);
-	if (unroutedSlot !== undefined) return unrouted('pattern.declaration.variable', unroutedSlot);
+	refuseUnheld('pattern.declaration.variable', input, ['name', 'pattern']);
 	return b.caseAsPattern({
 		casePattern:
 			input.pattern === undefined
@@ -90877,16 +90669,14 @@ const pattern_declaration_variable$190 = (
 const pattern_element_pair$193 = (
 	input: ArmInput<PathInput<PythonMap, 'pattern.element.pair', 'pair'>, pattern_element_pair$Slots>
 ): ReturnType<typeof b.keyValuePattern> => {
-	const unroutedSlot = unroutedIn(input, ['key', 'value']);
-	if (unroutedSlot !== undefined) return unrouted('pattern.element.pair', unroutedSlot);
+	refuseUnheld('pattern.element.pair', input, ['key', 'value']);
 	const key$given = input.key;
 	if (
 		typeof key$given === 'object' &&
 		!isNode(key$given) &&
 		(key$given.$path === 'literal.number.negative' || key$given.$path === 'negative')
 	) {
-		const unroutedSlot = unroutedIn(key$given, ['value']);
-		if (unroutedSlot !== undefined) return unrouted('literal.number.negative', unroutedSlot);
+		refuseUnheld('literal.number.negative', key$given, ['value']);
 		return b.keyValuePattern.negative({
 			value:
 				input.value === undefined ? missing('pattern.element.pair.value') : pattern_element_pair$193_value(input.value),
@@ -90902,44 +90692,38 @@ const pattern_element_pair$193 = (
 const pattern_element_spread$205 = (
 	input: ArmInput<PathInput<PythonMap, 'pattern.element.spread', 'spread'>, pattern_element_spread$205_300$Slots>
 ): SupertypeSurface<ListSplatPattern, BoundByKindId> => {
-	const unroutedSlot = unroutedIn(input, ['pattern']);
-	if (unroutedSlot !== undefined) return unrouted('pattern.element.spread', unroutedSlot);
+	refuseUnheld('pattern.element.spread', input, ['pattern']);
 	return b.spreadPattern(pattern_element_spread$205_pattern(input.pattern));
 };
 const pattern_element_spread$300 = (
 	input: ArmInput<PathInput<PythonMap, 'pattern.element.spread', 'spread'>, pattern_element_spread$205_300$Slots>
 ): SupertypeSurface<SplatPatternList, BoundByKindId> => {
-	const unroutedSlot = unroutedIn(input, ['pattern']);
-	if (unroutedSlot !== undefined) return unrouted('pattern.element.spread', unroutedSlot);
+	refuseUnheld('pattern.element.spread', input, ['pattern']);
 	return b.spreadPattern(pattern_element_spread$300_pattern(input.pattern));
 };
 const pattern_element_spread_map$206 = (
 	input: ArmInput<PathInput<PythonMap, 'pattern.element.spread.map', 'map'>, pattern_element_spread_map$Slots>
 ): Built$MapSpreadPattern.Bound => {
-	const unroutedSlot = unroutedIn(input, ['pattern']);
-	if (unroutedSlot !== undefined) return unrouted('pattern.element.spread.map', unroutedSlot);
+	refuseUnheld('pattern.element.spread.map', input, ['pattern']);
 	return b.mapSpreadPattern(pattern_element_spread_map$206_pattern(input.pattern));
 };
 const pattern_element_spread_map$301 = (
 	input: ArmInput<PathInput<PythonMap, 'pattern.element.spread.map', 'map'>, pattern_element_spread_map$301$Slots>
 ): SupertypeSurface<SplatPatternDictionary, BoundByKindId> => {
-	const unroutedSlot = unroutedIn(input, ['pattern']);
-	if (unroutedSlot !== undefined) return unrouted('pattern.element.spread.map', unroutedSlot);
+	refuseUnheld('pattern.element.spread.map', input, ['pattern']);
 	return b.mapSpreadPattern(pattern_element_spread_map$301_pattern(input.pattern));
 };
 const pattern_element_struct_field$194 = (
 	input: ArmInput<PathInput<PythonMap, 'pattern.element.struct.field', 'field'>, pattern_element_struct_field$Slots>
 ): ReturnType<typeof b.keywordPattern> => {
-	const unroutedSlot = unroutedIn(input, ['member', 'pattern']);
-	if (unroutedSlot !== undefined) return unrouted('pattern.element.struct.field', unroutedSlot);
+	refuseUnheld('pattern.element.struct.field', input, ['member', 'pattern']);
 	const pattern$given = input.pattern;
 	if (
 		typeof pattern$given === 'object' &&
 		!isNode(pattern$given) &&
 		(pattern$given.$path === 'literal.number.negative' || pattern$given.$path === 'negative')
 	) {
-		const unroutedSlot = unroutedIn(pattern$given, ['value']);
-		if (unroutedSlot !== undefined) return unrouted('literal.number.negative', unroutedSlot);
+		refuseUnheld('literal.number.negative', pattern$given, ['value']);
 		return b.keywordPattern.negative({
 			member: pattern_element_struct_field$194_member(input.member),
 			pattern: literal_number_negative$295$194_value(pattern$given.value)
@@ -90956,8 +90740,7 @@ const pattern_element_struct_field$194 = (
 const pattern_expression_binary_arithmetic_add$196 = (
 	input: PathInput<PythonMap, 'pattern.expression.binary.arithmetic.add', 'add'>
 ): ReturnType<typeof b.complexPattern> => {
-	const unroutedSlot = unroutedIn(input, ['imaginary', 'real']);
-	if (unroutedSlot !== undefined) return unrouted('pattern.expression.binary.arithmetic.add', unroutedSlot);
+	refuseUnheld('pattern.expression.binary.arithmetic.add', input, ['imaginary', 'real'], ['negative']);
 	return b.complexPattern({
 		real: pattern_expression_binary_arithmetic_add$196_real(input.real),
 		imaginary: pattern_expression_binary_arithmetic_add$196_imaginary(input.imaginary),
@@ -90968,8 +90751,7 @@ const pattern_expression_binary_arithmetic_add$196 = (
 const pattern_expression_binary_arithmetic_subtract$196 = (
 	input: PathInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract', 'subtract'>
 ): ReturnType<typeof b.complexPattern> => {
-	const unroutedSlot = unroutedIn(input, ['imaginary', 'real']);
-	if (unroutedSlot !== undefined) return unrouted('pattern.expression.binary.arithmetic.subtract', unroutedSlot);
+	refuseUnheld('pattern.expression.binary.arithmetic.subtract', input, ['imaginary', 'real'], ['negative']);
 	return b.complexPattern({
 		real: pattern_expression_binary_arithmetic_subtract$196_real(input.real),
 		imaginary: pattern_expression_binary_arithmetic_subtract$196_imaginary(input.imaginary),
@@ -90983,8 +90765,7 @@ const pattern_expression_binary_logical_or$191 = (
 		pattern_expression_binary_logical_or$Slots
 	>
 ): ReturnType<typeof b.unionPattern> => {
-	const unroutedSlot = unroutedIn(input, ['patterns']);
-	if (unroutedSlot !== undefined) return unrouted('pattern.expression.binary.logical.or', unroutedSlot);
+	refuseUnheld('pattern.expression.binary.logical.or', input, ['patterns']);
 	return b.unionPattern(
 		...atLeast(
 			'pattern.expression.binary.logical.or.patterns',
@@ -90999,8 +90780,7 @@ const pattern_expression_call_construct$195 = (
 		pattern_expression_call_construct$Slots
 	>
 ): ReturnType<typeof b.classPattern> => {
-	const unroutedSlot = unroutedIn(input, ['arguments', 'fields', 'type']);
-	if (unroutedSlot !== undefined) return unrouted('pattern.expression.call.construct', unroutedSlot);
+	refuseUnheld('pattern.expression.call.construct', input, ['arguments', 'fields', 'type']);
 	const arguments$first = (input.arguments ?? [])[0];
 	const arguments$rest = (input.arguments ?? []).slice(1);
 	const fields$first = (input.fields ?? [])[0];
@@ -91037,8 +90817,7 @@ const pattern_expression_collection_list$202 = (
 		pattern_expression_collection_list$202_315$Slots
 	>
 ): ReturnType<typeof b.listPattern> => {
-	const unroutedSlot = unroutedIn(input, ['elements']);
-	if (unroutedSlot !== undefined) return unrouted('pattern.expression.collection.list', unroutedSlot);
+	refuseUnheld('pattern.expression.collection.list', input, ['elements']);
 	const elements$first = (input.elements ?? [])[0];
 	const elements$rest = (input.elements ?? []).slice(1);
 	return b.listPattern(
@@ -91056,8 +90835,7 @@ const pattern_expression_collection_list$315 = (
 		pattern_expression_collection_list$202_315$Slots
 	>
 ): ReturnType<typeof b.caseListPattern> => {
-	const unroutedSlot = unroutedIn(input, ['elements']);
-	if (unroutedSlot !== undefined) return unrouted('pattern.expression.collection.list', unroutedSlot);
+	refuseUnheld('pattern.expression.collection.list', input, ['elements']);
 	const elements$first = (input.elements ?? [])[0];
 	const elements$rest = (input.elements ?? []).slice(1);
 	return b.caseListPattern(
@@ -91075,8 +90853,7 @@ const pattern_expression_collection_map$192 = (
 		pattern_expression_collection_map$Slots
 	>
 ): ReturnType<typeof b.dictPattern> => {
-	const unroutedSlot = unroutedIn(input, ['elements']);
-	if (unroutedSlot !== undefined) return unrouted('pattern.expression.collection.map', unroutedSlot);
+	refuseUnheld('pattern.expression.collection.map', input, ['elements']);
 	const elements$last = (input.elements ?? []).at(-1);
 	const elements$before = (input.elements ?? []).slice(0, -1);
 	return b.dictPattern(
@@ -91094,8 +90871,7 @@ const pattern_expression_collection_tuple$201 = (
 		pattern_expression_collection_tuple$201_316$Slots
 	>
 ): ReturnType<typeof b.tuplePattern> => {
-	const unroutedSlot = unroutedIn(input, ['elements']);
-	if (unroutedSlot !== undefined) return unrouted('pattern.expression.collection.tuple', unroutedSlot);
+	refuseUnheld('pattern.expression.collection.tuple', input, ['elements']);
 	const elements$first = (input.elements ?? [])[0];
 	const elements$rest = (input.elements ?? []).slice(1);
 	return b.tuplePattern(
@@ -91113,8 +90889,7 @@ const pattern_expression_collection_tuple$316 = (
 		pattern_expression_collection_tuple$201_316$Slots
 	>
 ): ReturnType<typeof b.caseTuplePattern> => {
-	const unroutedSlot = unroutedIn(input, ['elements']);
-	if (unroutedSlot !== undefined) return unrouted('pattern.expression.collection.tuple', unroutedSlot);
+	refuseUnheld('pattern.expression.collection.tuple', input, ['elements']);
 	const elements$first = (input.elements ?? [])[0];
 	const elements$rest = (input.elements ?? []).slice(1);
 	return b.caseTuplePattern(
@@ -91132,8 +90907,7 @@ const pattern_expression_collection_tuple_bare$222 = (
 		pattern_expression_collection_tuple_bare$Slots
 	>
 ): SupertypeSurface<PatternList, BoundByKindId> => {
-	const unroutedSlot = unroutedIn(input, ['elements']);
-	if (unroutedSlot !== undefined) return unrouted('pattern.expression.collection.tuple.bare', unroutedSlot);
+	refuseUnheld('pattern.expression.collection.tuple.bare', input, ['elements'], ['trailingComma']);
 	return (input.$modifiers ?? []).includes('trailingComma')
 		? b.bareTuplePattern(
 				{ delimiter: 2 },
@@ -91157,8 +90931,7 @@ const pattern_expression_collection_tuple_bare$280 = (
 		pattern_expression_collection_tuple_bare$Slots
 	>
 ): SupertypeSurface<CasePatternList, BoundByKindId> => {
-	const unroutedSlot = unroutedIn(input, ['elements']);
-	if (unroutedSlot !== undefined) return unrouted('pattern.expression.collection.tuple.bare', unroutedSlot);
+	refuseUnheld('pattern.expression.collection.tuple.bare', input, ['elements'], ['trailingComma']);
 	return (input.$modifiers ?? []).includes('trailingComma')
 		? b.bareTuplePattern(
 				{ delimiter: 2 },
@@ -91182,8 +90955,7 @@ const pattern_expression_parenthesized$317 = (
 		pattern_expression_parenthesized$Slots
 	>
 ): ReturnType<typeof b.caseParenthesizedPattern> => {
-	const unroutedSlot = unroutedIn(input, ['pattern']);
-	if (unroutedSlot !== undefined) return unrouted('pattern.expression.parenthesized', unroutedSlot);
+	refuseUnheld('pattern.expression.parenthesized', input, ['pattern']);
 	return b.caseParenthesizedPattern(pattern_expression_parenthesized$317_pattern(input.pattern));
 };
 const pattern_expression_parenthesized$325 = (
@@ -91192,52 +90964,44 @@ const pattern_expression_parenthesized$325 = (
 		pattern_expression_parenthesized$Slots
 	>
 ): ReturnType<typeof b.parenthesizedPattern> => {
-	const unroutedSlot = unroutedIn(input, ['pattern']);
-	if (unroutedSlot !== undefined) return unrouted('pattern.expression.parenthesized', unroutedSlot);
+	refuseUnheld('pattern.expression.parenthesized', input, ['pattern']);
 	return b.parenthesizedPattern(pattern_expression_parenthesized$325_pattern(input.pattern));
 };
 const pattern_wildcard$287 = (input: PathInput<PythonMap, 'pattern.wildcard', 'wildcard'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('pattern.wildcard', unroutedSlot);
+	refuseUnheld('pattern.wildcard', input);
 	return 287;
 };
 const statement_assert$146 = (
 	input: ArmInput<PathInput<PythonMap, 'statement.assert', 'assert'>, statement_assert$Slots>
 ): ReturnType<typeof b.assertStatement> => {
-	const unroutedSlot = unroutedIn(input, ['condition', 'message']);
-	if (unroutedSlot !== undefined) return unrouted('statement.assert', unroutedSlot);
+	refuseUnheld('statement.assert', input, ['condition', 'message']);
 	return b.assertStatement({
 		condition: statement_assert$146_condition(input.condition),
 		message: input.message === undefined ? undefined : statement_assert$146_message(input.message)
 	});
 };
 const statement_break$154 = (input: PathInput<PythonMap, 'statement.break', 'break'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('statement.break', unroutedSlot);
+	refuseUnheld('statement.break', input);
 	return 154;
 };
 const statement_continue$155 = (input: PathInput<PythonMap, 'statement.continue', 'continue'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('statement.continue', unroutedSlot);
+	refuseUnheld('statement.continue', input);
 	return 155;
 };
 const statement_delete$151 = (
 	input: ArmInput<PathInput<PythonMap, 'statement.delete', 'delete'>, statement_delete$Slots>
 ): ReturnType<typeof b.deleteStatement> => {
-	const unroutedSlot = unroutedIn(input, ['targets']);
-	if (unroutedSlot !== undefined) return unrouted('statement.delete', unroutedSlot);
+	refuseUnheld('statement.delete', input, ['targets']);
 	return b.deleteStatement(statement_delete$151_targets(input.targets));
 };
 const statement_empty$153 = (input: PathInput<PythonMap, 'statement.empty', 'empty'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('statement.empty', unroutedSlot);
+	refuseUnheld('statement.empty', input);
 	return 153;
 };
 const statement_exec$177 = (
 	input: ArmInput<PathInput<PythonMap, 'statement.exec', 'exec'>, statement_exec$Slots>
 ): ReturnType<typeof b.execStatement> => {
-	const unroutedSlot = unroutedIn(input, ['code', 'globals', 'locals']);
-	if (unroutedSlot !== undefined) return unrouted('statement.exec', unroutedSlot);
+	refuseUnheld('statement.exec', input, ['code', 'globals', 'locals']);
 	return input.globals === undefined
 		? input.locals !== undefined
 			? unbranched('statement.exec', 'locals', 'globals')
@@ -91251,8 +91015,7 @@ const statement_exec$177 = (
 const statement_global$175 = (
 	input: PathInput<PythonMap, 'statement.global', 'global'>
 ): ReturnType<typeof b.globalStatement> => {
-	const unroutedSlot = unroutedIn(input, ['names']);
-	if (unroutedSlot !== undefined) return unrouted('statement.global', unroutedSlot);
+	refuseUnheld('statement.global', input, ['names']);
 	return b.globalStatement(
 		...atLeast('statement.global.names', 1, (input.names ?? []).map(statement_global$175_names))
 	);
@@ -91260,8 +91023,7 @@ const statement_global$175 = (
 const statement_if$156 = (
 	input: ArmInput<PathInput<PythonMap, 'statement.if', 'if'>, statement_if$156_157$Slots>
 ): ReturnType<typeof b.ifStatement> => {
-	const unroutedSlot = unroutedIn(input, ['alternative', 'condition', 'statements']);
-	if (unroutedSlot !== undefined) return unrouted('statement.if', unroutedSlot);
+	refuseUnheld('statement.if', input, ['alternative', 'condition', 'statements']);
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	const alternative$first = (input.alternative ?? [])[0];
@@ -91307,8 +91069,7 @@ const statement_if$156 = (
 const statement_if$157 = (
 	input: ArmInput<PathInput<PythonMap, 'statement.if', 'if'>, statement_if$156_157$Slots>
 ): ReturnType<typeof b.elifClause> => {
-	const unroutedSlot = unroutedIn(input, ['alternative', 'condition', 'statements']);
-	if (unroutedSlot !== undefined) return unrouted('statement.if', unroutedSlot);
+	refuseUnheld('statement.if', input, ['alternative', 'condition', 'statements']);
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	const alternative$first = (input.alternative ?? [])[0];
@@ -91354,8 +91115,7 @@ const statement_if$157 = (
 const statement_import$136 = (
 	input: ArmInput<PathInput<PythonMap, 'statement.import', 'import'>, statement_import$Slots>
 ): ReturnType<typeof b.importStatement> => {
-	const unroutedSlot = unroutedIn(input, ['names']);
-	if (unroutedSlot !== undefined) return unrouted('statement.import', unroutedSlot);
+	refuseUnheld('statement.import', input, ['names']);
 	return b.importStatement(
 		b.names(...atLeast('statement.import.names', 1, (input.names ?? []).map(statement_import$136_names$item)))
 	);
@@ -91363,8 +91123,7 @@ const statement_import$136 = (
 const statement_import_from$140 = (
 	input: ArmInput<PathInput<PythonMap, 'statement.import.from', 'from'>, statement_import_from$Slots>
 ): ReturnType<typeof b.importFromStatement> => {
-	const unroutedSlot = unroutedIn(input, ['module', 'names']);
-	if (unroutedSlot !== undefined) return unrouted('statement.import.from', unroutedSlot);
+	refuseUnheld('statement.import.from', input, ['module', 'names']);
 	const names$first = (input.names ?? [])[0];
 	const names$rest = (input.names ?? []).slice(1);
 	return b.importFromStatement({
@@ -91382,8 +91141,7 @@ const statement_import_from$140 = (
 const statement_import_future$139 = (
 	input: ArmInput<PathInput<PythonMap, 'statement.import.future', 'future'>, statement_import_future$Slots>
 ): ReturnType<typeof b.futureImportStatement> => {
-	const unroutedSlot = unroutedIn(input, ['names']);
-	if (unroutedSlot !== undefined) return unrouted('statement.import.future', unroutedSlot);
+	refuseUnheld('statement.import.future', input, ['names']);
 	return b.futureImportStatement(
 		b.importList(
 			...atLeast('statement.import.future.names', 1, (input.names ?? []).map(statement_import_future$139_names$item))
@@ -91393,8 +91151,7 @@ const statement_import_future$139 = (
 const statement_loop_for_each$162 = (
 	input: ArmInput<PathInput<PythonMap, 'statement.loop.for_each', 'for_each'>, statement_loop_for_each$Slots>
 ): ReturnType<typeof b.forStatement> => {
-	const unroutedSlot = unroutedIn(input, ['alternative', 'iterable', 'statements', 'target']);
-	if (unroutedSlot !== undefined) return unrouted('statement.loop.for_each', unroutedSlot);
+	refuseUnheld('statement.loop.for_each', input, ['alternative', 'iterable', 'statements', 'target'], ['async']);
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	const alternative$first = (input.alternative ?? [])[0];
@@ -91434,8 +91191,7 @@ const statement_loop_for_each$162 = (
 const statement_loop_while$163 = (
 	input: ArmInput<PathInput<PythonMap, 'statement.loop.while', 'while'>, statement_loop_while$Slots>
 ): ReturnType<typeof b.whileStatement> => {
-	const unroutedSlot = unroutedIn(input, ['alternative', 'condition', 'statements']);
-	if (unroutedSlot !== undefined) return unrouted('statement.loop.while', unroutedSlot);
+	refuseUnheld('statement.loop.while', input, ['alternative', 'condition', 'statements']);
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	const alternative$first = (input.alternative ?? [])[0];
@@ -91467,8 +91223,7 @@ const statement_loop_while$163 = (
 const statement_match$159 = (
 	input: ArmInput<PathInput<PythonMap, 'statement.match', 'match'>, statement_match$Slots>
 ): ReturnType<typeof b.matchStatement> => {
-	const unroutedSlot = unroutedIn(input, ['arms', 'subject']);
-	if (unroutedSlot !== undefined) return unrouted('statement.match', unroutedSlot);
+	refuseUnheld('statement.match', input, ['arms', 'subject']);
 	const arms$first = (input.arms ?? [])[0];
 	const arms$rest = (input.arms ?? []).slice(1);
 	return b.matchStatement({
@@ -91483,8 +91238,7 @@ const statement_match$159 = (
 const statement_nonlocal$176 = (
 	input: PathInput<PythonMap, 'statement.nonlocal', 'nonlocal'>
 ): ReturnType<typeof b.nonlocalStatement> => {
-	const unroutedSlot = unroutedIn(input, ['names']);
-	if (unroutedSlot !== undefined) return unrouted('statement.nonlocal', unroutedSlot);
+	refuseUnheld('statement.nonlocal', input, ['names']);
 	return b.nonlocalStatement(
 		...atLeast('statement.nonlocal.names', 1, (input.names ?? []).map(statement_nonlocal$176_names))
 	);
@@ -91492,8 +91246,7 @@ const statement_nonlocal$176 = (
 const statement_print$285 = (
 	input: ArmInput<PathInput<PythonMap, 'statement.print', 'print'>, statement_print$Slots>
 ): ReturnType<typeof b.printStatementChevron> => {
-	const unroutedSlot = unroutedIn(input, ['arguments', 'destination']);
-	if (unroutedSlot !== undefined) return unrouted('statement.print', unroutedSlot);
+	refuseUnheld('statement.print', input, ['arguments', 'destination'], ['suppressNewline']);
 	const arguments$first = (input.arguments ?? [])[0];
 	const arguments$rest = (input.arguments ?? []).slice(1);
 	if ((input.$modifiers ?? []).includes('suppressNewline') && (input.arguments ?? []).length === 0)
@@ -91524,8 +91277,7 @@ const statement_print$285 = (
 const statement_print$286 = (
 	input: ArmInput<PathInput<PythonMap, 'statement.print', 'print'>, statement_print$Slots>
 ): ReturnType<typeof b.printStatementPlain> => {
-	const unroutedSlot = unroutedIn(input, ['arguments']);
-	if (unroutedSlot !== undefined) return unrouted('statement.print', unroutedSlot);
+	refuseUnheld('statement.print', input, ['arguments'], ['suppressNewline']);
 	if ((input.$modifiers ?? []).includes('suppressNewline') && (input.arguments ?? []).length === 0)
 		throw new Error(
 			'portable build: statement.print: suppressNewline is the trailing separator of arguments, which holds nothing'
@@ -91544,8 +91296,7 @@ const statement_print$286 = (
 const statement_resource$167 = (
 	input: ArmInput<PathInput<PythonMap, 'statement.resource', 'resource'>, statement_resource$Slots>
 ): ReturnType<typeof b.withStatement> => {
-	const unroutedSlot = unroutedIn(input, ['resources', 'statements']);
-	if (unroutedSlot !== undefined) return unrouted('statement.resource', unroutedSlot);
+	refuseUnheld('statement.resource', input, ['resources', 'statements'], ['async']);
 	const resources$first = (input.resources ?? [])[0];
 	const resources$rest = (input.resources ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -91576,8 +91327,7 @@ const statement_resource$167 = (
 const statement_return$150 = (
 	input: ArmInput<PathInput<PythonMap, 'statement.return', 'return'>, statement_return$Slots>
 ): ReturnType<typeof b.returnStatement> => {
-	const unroutedSlot = unroutedIn(input, ['expression']);
-	if (unroutedSlot !== undefined) return unrouted('statement.return', unroutedSlot);
+	refuseUnheld('statement.return', input, ['expression']);
 	return b.returnStatement(
 		input.expression === undefined ? undefined : statement_return$150_expression(input.expression)
 	);
@@ -91585,8 +91335,7 @@ const statement_return$150 = (
 const statement_throw$152 = (
 	input: ArmInput<PathInput<PythonMap, 'statement.throw', 'throw'>, statement_throw$Slots>
 ): ReturnType<typeof b.raiseStatement> => {
-	const unroutedSlot = unroutedIn(input, ['cause', 'expression']);
-	if (unroutedSlot !== undefined) return unrouted('statement.throw', unroutedSlot);
+	refuseUnheld('statement.throw', input, ['cause', 'expression']);
 	return b.raiseStatement({
 		expressions: input.expression === undefined ? undefined : statement_throw$152_expression(input.expression),
 		cause: input.cause === undefined ? undefined : statement_throw$152_cause(input.cause)
@@ -91595,8 +91344,7 @@ const statement_throw$152 = (
 const statement_try$164 = (
 	input: ArmInput<PathInput<PythonMap, 'statement.try', 'try'>, statement_try$Slots>
 ): ReturnType<typeof b.tryStatement> => {
-	const unroutedSlot = unroutedIn(input, ['alternative', 'finalizer', 'handlers', 'statements']);
-	if (unroutedSlot !== undefined) return unrouted('statement.try', unroutedSlot);
+	refuseUnheld('statement.try', input, ['alternative', 'finalizer', 'handlers', 'statements']);
 	const alternative$first = (input.alternative ?? [])[0];
 	const alternative$rest = (input.alternative ?? []).slice(1);
 	const finalizer$first = (input.finalizer ?? [])[0];
@@ -91638,8 +91386,7 @@ const statement_try$164 = (
 const type_constrained$234 = (
 	input: ArmInput<PathInput<PythonMap, 'type.constrained', 'constrained'>, type_constrained$Slots>
 ): ReturnType<typeof b.constrainedType> => {
-	const unroutedSlot = unroutedIn(input, ['baseType', 'constraint']);
-	if (unroutedSlot !== undefined) return unrouted('type.constrained', unroutedSlot);
+	refuseUnheld('type.constrained', input, ['baseType', 'constraint']);
 	return b.constrainedType({
 		baseType: type_constrained$234_baseType(input.baseType),
 		constraint: type_constrained$234_constraint(input.constraint)
@@ -91648,8 +91395,7 @@ const type_constrained$234 = (
 const type_expression_binary_logical_or$233 = (
 	input: ArmInput<PathInput<PythonMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 ): ReturnType<typeof b.unionType> => {
-	const unroutedSlot = unroutedIn(input, ['types']);
-	if (unroutedSlot !== undefined) return unrouted('type.expression.binary.logical.or', unroutedSlot);
+	refuseUnheld('type.expression.binary.logical.or', input, ['types']);
 	return b.unionType(
 		...atLeast(
 			'type.expression.binary.logical.or.types',
@@ -91664,8 +91410,7 @@ const type_expression_instantiation$232 = (
 		type_expression_instantiation$Slots
 	>
 ): ReturnType<typeof b.genericType> => {
-	const unroutedSlot = unroutedIn(input, ['type', 'typeArguments']);
-	if (unroutedSlot !== undefined) return unrouted('type.expression.instantiation', unroutedSlot);
+	refuseUnheld('type.expression.instantiation', input, ['type', 'typeArguments']);
 	return b.genericType({
 		type:
 			input.type === undefined
@@ -91688,8 +91433,7 @@ const type_expression_instantiation_nullable$232 = (
 		type_expression_instantiation_nullable$Slots
 	>
 ): ReturnType<typeof b.genericType> => {
-	const unroutedSlot = unroutedIn(input, ['type']);
-	if (unroutedSlot !== undefined) return unrouted('type.expression.instantiation.nullable', unroutedSlot);
+	refuseUnheld('type.expression.instantiation.nullable', input, ['type']);
 	return b.genericType({
 		typeParameter: b.typeParameter(
 			b.types(
@@ -91704,72 +91448,75 @@ const type_expression_instantiation_nullable$232 = (
 const type_primitive_boolean$230 = (
 	input: PathInput<PythonMap, 'type.primitive.boolean', 'boolean'>
 ): ReturnType<typeof b.type> => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('type.primitive.boolean', unroutedSlot);
+	refuseUnheld('type.primitive.boolean', input);
 	return b.type(b.identifier('bool'));
 };
 const type_primitive_floating_float64$230 = (
 	input: PathInput<PythonMap, 'type.primitive.floating.float64', 'float64'>
 ): ReturnType<typeof b.type> => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('type.primitive.floating.float64', unroutedSlot);
+	refuseUnheld('type.primitive.floating.float64', input);
 	return b.type(b.identifier('float'));
 };
 const type_primitive_integral$230 = (
 	input: PathInput<PythonMap, 'type.primitive.integral', 'integral'>
 ): ReturnType<typeof b.type> => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral', unroutedSlot);
+	refuseUnheld('type.primitive.integral', input);
 	return b.type(b.identifier('int'));
 };
 const type_primitive_string$230 = (
 	input: PathInput<PythonMap, 'type.primitive.string', 'primitive.string'>
 ): ReturnType<typeof b.type> => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('type.primitive.string', unroutedSlot);
+	refuseUnheld('type.primitive.string', input);
 	return b.type(b.identifier('str'));
 };
 const type_rest$231 = (
 	input: ArmInput<PathInput<PythonMap, 'type.rest', 'rest'>, type_rest$Slots>
 ): ReturnType<typeof b.splatType> => {
-	const unroutedSlot = unroutedIn(input, ['type']);
-	if (unroutedSlot !== undefined) return unrouted('type.rest', unroutedSlot);
+	refuseUnheld('type.rest', input, ['type']);
 	return b.splatType(type_rest$231_type(input.type));
 };
 const argument_named = (
 	input: ArmInput<PathInput<PythonMap, 'argument.named'>, argument_named$Slots>
 ): ReturnType<typeof b.keywordArgument> => {
+	refuseOtherPath('argument.named', input);
 	return argument_named$236(input);
 };
 const clause_case_match = (
 	input: ArmInput<PathInput<PythonMap, 'clause.case.match'>, clause_case_match$Slots>
 ): ReturnType<typeof b.caseClause> => {
+	refuseOtherPath('clause.case.match', input);
 	return clause_case_match$161(input);
 };
 const clause_catch = (
 	input: ArmInput<PathInput<PythonMap, 'clause.catch'>, clause_catch$Slots>
 ): ReturnType<typeof b.exceptClause> => {
+	refuseOtherPath('clause.catch', input);
 	return clause_catch$165(input);
 };
 const clause_comprehension_for = (
 	input: ArmInput<PathInput<PythonMap, 'clause.comprehension.for'>, clause_comprehension_for$Slots>
 ): ReturnType<typeof b.forInClause> => {
+	refuseOtherPath('clause.comprehension.for', input);
 	return clause_comprehension_for$248(input);
 };
 const clause_comprehension_if = (
 	input: ArmInput<PathInput<PythonMap, 'clause.comprehension.if'>, clause_comprehension_if$Slots>
 ): ReturnType<typeof b.ifClause> => {
+	refuseOtherPath('clause.comprehension.if', input);
 	return clause_comprehension_if$249(input);
 };
 const clause_import_relative = (
 	input: ArmInput<PathInput<PythonMap, 'clause.import.relative'>, clause_import_relative$Slots>
 ): ReturnType<typeof b.relativeImport> => {
+	refuseOtherPath('clause.import.relative', input);
 	return clause_import_relative$138(input);
 };
 const clause_import_wildcard = (input: PathInput<PythonMap, 'clause.import.wildcard'>) => {
+	refuseOtherPath('clause.import.wildcard', input);
 	return clause_import_wildcard$143(input);
 };
 const comment_line = (input: PathInput<PythonMap, 'comment.line'>): ReturnType<typeof b.comment> => {
+	refuseOtherPath('comment.line', input);
 	return comment_line$72(input);
 };
 const declaration_constant = (
@@ -91778,6 +91525,7 @@ const declaration_constant = (
 	| ReturnType<typeof b.assignmentUntyped>
 	| ReturnType<typeof b.assignmentUninitialized>
 	| ReturnType<typeof b.assignmentTyped> => {
+	refuseOtherPath('declaration.constant', input);
 	if (input.name !== undefined && input.value !== undefined && input.type === undefined)
 		return declaration_constant$302(input);
 	if (input.name !== undefined && input.type !== undefined && input.value === undefined)
@@ -91787,6 +91535,7 @@ const declaration_constant = (
 const declaration_function = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.function'>, declaration_function$Slots>
 ): ReturnType<typeof b.functionDefinition> => {
+	refuseOtherPath('declaration.function', input);
 	if (spelledValueIs(input.name, '__init__', false))
 		throw new Error(
 			'portable build: declaration.function\'s name "__init__" builds only in its holder\'s members or statements slot'
@@ -91797,16 +91546,19 @@ const declaration_function = (
 const declaration_import_namespace = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.import.namespace'>, declaration_import_namespace$Slots>
 ): ReturnType<typeof b.namespaceImportDeclaration> => {
+	refuseOtherPath('declaration.import.namespace', input);
 	return declaration_import_namespace$311(input);
 };
 const declaration_import_specifier = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.import.specifier'>, declaration_import_specifier$Slots>
 ): ReturnType<typeof b.aliasedImport> => {
+	refuseOtherPath('declaration.import.specifier', input);
 	return declaration_import_specifier$142(input);
 };
 const declaration_member_accessor_getter = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.member.accessor.getter'>, declaration_member_accessor_getter$Slots>
 ) => {
+	refuseOtherPath('declaration.member.accessor.getter', input);
 	return b.decoratedDefinitionClassDeclaration({
 		definition: declaration_member_accessor_getter$373(input),
 		decorators: atLeast(
@@ -91846,6 +91598,7 @@ const declaration_member_accessor_getter = (
 const declaration_member_accessor_setter = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.member.accessor.setter'>, declaration_member_accessor_setter$Slots>
 ) => {
+	refuseOtherPath('declaration.member.accessor.setter', input);
 	return b.decoratedDefinitionClassDeclaration({
 		definition: declaration_member_accessor_setter$373(input),
 		decorators: atLeast(
@@ -91895,12 +91648,14 @@ const declaration_member_accessor_setter = (
 const declaration_member_constructor = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.member.constructor'>, declaration_member_constructor$Slots>
 ): ReturnType<typeof b.constructorDeclaration> => {
+	refuseOtherPath('declaration.member.constructor', input);
 	if (input.decorators !== undefined) return unrouted('declaration.member.constructor', 'decorators');
 	return declaration_member_constructor$327(input);
 };
 const declaration_member_method = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.member.method'>, declaration_member_method$Slots>
 ) => {
+	refuseOtherPath('declaration.member.method', input);
 	if ((input.decorators ?? []).length === 0 && !(input.$modifiers ?? []).includes('override'))
 		return declaration_member_method$373(input);
 	return b.decoratedDefinitionClassDeclaration({
@@ -91933,6 +91688,7 @@ const declaration_member_method = (
 const declaration_member_method_class = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.member.method.class'>, declaration_member_method_class$Slots>
 ) => {
+	refuseOtherPath('declaration.member.method.class', input);
 	return b.decoratedDefinitionClassDeclaration({
 		definition: declaration_member_method_class$373(input),
 		decorators: atLeast(
@@ -91972,6 +91728,7 @@ const declaration_member_method_class = (
 const declaration_member_method_special = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.member.method.special'>, declaration_member_method_special$Slots>
 ) => {
+	refuseOtherPath('declaration.member.method.special', input);
 	if (textIsOneOf(input.name, ['__class_getitem__', '__init_subclass__', '__new__']) && input.name !== undefined) {
 		if ((input.decorators ?? []).length === 0 && !(input.$modifiers ?? []).includes('override'))
 			return declaration_member_method_special$373(input);
@@ -92034,6 +91791,7 @@ const declaration_member_method_special = (
 const declaration_member_method_static = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.member.method.static'>, declaration_member_method_static$Slots>
 ) => {
+	refuseOtherPath('declaration.member.method.static', input);
 	return b.decoratedDefinitionClassDeclaration({
 		definition: declaration_member_method_static$373(input),
 		decorators: atLeast(
@@ -92076,6 +91834,7 @@ const declaration_parameter = (
 	| ReturnType<typeof b.typedParameter>
 	| ReturnType<typeof b.defaultParameter>
 	| ReturnType<typeof b.typedDefaultParameter> => {
+	refuseOtherPath('declaration.parameter', input);
 	if (input.name !== undefined && input.type !== undefined && input.default === undefined)
 		return declaration_parameter$229(input);
 	if (input.default !== undefined && input.name !== undefined && input.type === undefined)
@@ -92085,27 +91844,32 @@ const declaration_parameter = (
 const declaration_type_class = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.type.class'>, declaration_type_class$Slots>
 ): ReturnType<typeof b.classDefinition> => {
+	refuseOtherPath('declaration.type.class', input);
 	if (input.decorators !== undefined) return unrouted('declaration.type.class', 'decorators');
 	return declaration_type_class$179(input);
 };
 const declaration_type_type_alias = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
 ): ReturnType<typeof b.typeAliasStatement> => {
+	refuseOtherPath('declaration.type.type_alias', input);
 	return declaration_type_type_alias$178(input);
 };
 const declaration_type_parameter = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.type_parameter'>, declaration_type_parameter$Slots>
 ): ReturnType<typeof b.typeParamTypeVar> => {
+	refuseOtherPath('declaration.type_parameter', input);
 	return declaration_type_parameter$321(input);
 };
 const declaration_type_parameter_parameters = (
 	input: PathInput<PythonMap, 'declaration.type_parameter.parameters'>
 ): ReturnType<typeof b.typeParamParamSpec> => {
+	refuseOtherPath('declaration.type_parameter.parameters', input);
 	return declaration_type_parameter_parameters$323(input);
 };
 const declaration_type_parameter_variadic = (
 	input: PathInput<PythonMap, 'declaration.type_parameter.variadic'>
 ): ReturnType<typeof b.typeParamTypeVarTuple> => {
+	refuseOtherPath('declaration.type_parameter.variadic', input);
 	return declaration_type_parameter_variadic$322(input);
 };
 const declaration_variable = (
@@ -92114,6 +91878,7 @@ const declaration_variable = (
 	| ReturnType<typeof b.assignmentUntyped>
 	| ReturnType<typeof b.assignmentUninitialized>
 	| ReturnType<typeof b.assignmentTyped> => {
+	refuseOtherPath('declaration.variable', input);
 	if (input.name !== undefined && input.value !== undefined && input.type === undefined)
 		return declaration_variable$302(input);
 	if (input.name !== undefined && input.type !== undefined && input.value === undefined)
@@ -92123,36 +91888,43 @@ const declaration_variable = (
 const element_pair = (
 	input: ArmInput<PathInput<PythonMap, 'element.pair'>, element_pair$Slots>
 ): ReturnType<typeof b.pair> => {
+	refuseOtherPath('element.pair', input);
 	return element_pair$241(input);
 };
 const element_resource = (
 	input: ArmInput<PathInput<PythonMap, 'element.resource'>, element_resource$Slots>
 ): ReturnType<typeof b.withItem> => {
+	refuseOtherPath('element.resource', input);
 	return element_resource$169(input);
 };
 const element_spread = (
 	input: ArmInput<PathInput<PythonMap, 'element.spread'>, element_spread$Slots>
 ): ReturnType<typeof b.listSplat> => {
+	refuseOtherPath('element.spread', input);
 	return element_spread$173(input);
 };
 const element_spread_map = (
 	input: ArmInput<PathInput<PythonMap, 'element.spread.map'>, element_spread_map$Slots>
 ): ReturnType<typeof b.dictionarySplat> => {
+	refuseOtherPath('element.spread.map', input);
 	return element_spread_map$174(input);
 };
 const element_spread_parenthesized = (
 	input: ArmInput<PathInput<PythonMap, 'element.spread.parenthesized'>, element_spread_parenthesized$Slots>
 ): ReturnType<typeof b.parenthesizedListSplat> => {
+	refuseOtherPath('element.spread.parenthesized', input);
 	return element_spread_parenthesized$181(input);
 };
 const expression_assignment = (
 	input: ArmInput<PathInput<PythonMap, 'expression.assignment'>, expression_assignment$Slots>
 ): ReturnType<typeof b.namedExpression> => {
+	refuseOtherPath('expression.assignment', input);
 	return expression_assignment$148(input);
 };
 const expression_assignment_compound_add = (
 	input: ArmInput<PathInput<PythonMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
 ): ReturnType<typeof b.augmentedAssignment> => {
+	refuseOtherPath('expression.assignment.compound.add', input);
 	return expression_assignment_compound_add$221(input);
 };
 const expression_assignment_compound_bitwise_and = (
@@ -92161,6 +91933,7 @@ const expression_assignment_compound_bitwise_and = (
 		expression_assignment_compound_bitwise_and$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignment> => {
+	refuseOtherPath('expression.assignment.compound.bitwise_and', input);
 	return expression_assignment_compound_bitwise_and$221(input);
 };
 const expression_assignment_compound_bitwise_or = (
@@ -92169,6 +91942,7 @@ const expression_assignment_compound_bitwise_or = (
 		expression_assignment_compound_bitwise_or$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignment> => {
+	refuseOtherPath('expression.assignment.compound.bitwise_or', input);
 	return expression_assignment_compound_bitwise_or$221(input);
 };
 const expression_assignment_compound_bitwise_xor = (
@@ -92177,6 +91951,7 @@ const expression_assignment_compound_bitwise_xor = (
 		expression_assignment_compound_bitwise_xor$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignment> => {
+	refuseOtherPath('expression.assignment.compound.bitwise_xor', input);
 	return expression_assignment_compound_bitwise_xor$221(input);
 };
 const expression_assignment_compound_divide = (
@@ -92185,6 +91960,7 @@ const expression_assignment_compound_divide = (
 		expression_assignment_compound_divide$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignment> => {
+	refuseOtherPath('expression.assignment.compound.divide', input);
 	return expression_assignment_compound_divide$221(input);
 };
 const expression_assignment_compound_exponent = (
@@ -92193,6 +91969,7 @@ const expression_assignment_compound_exponent = (
 		expression_assignment_compound_exponent$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignment> => {
+	refuseOtherPath('expression.assignment.compound.exponent', input);
 	return expression_assignment_compound_exponent$221(input);
 };
 const expression_assignment_compound_floor_divide = (
@@ -92201,6 +91978,7 @@ const expression_assignment_compound_floor_divide = (
 		expression_assignment_compound_floor_divide$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignment> => {
+	refuseOtherPath('expression.assignment.compound.floor_divide', input);
 	return expression_assignment_compound_floor_divide$221(input);
 };
 const expression_assignment_compound_matrix_multiply = (
@@ -92209,6 +91987,7 @@ const expression_assignment_compound_matrix_multiply = (
 		expression_assignment_compound_matrix_multiply$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignment> => {
+	refuseOtherPath('expression.assignment.compound.matrix_multiply', input);
 	return expression_assignment_compound_matrix_multiply$221(input);
 };
 const expression_assignment_compound_modulo = (
@@ -92217,6 +91996,7 @@ const expression_assignment_compound_modulo = (
 		expression_assignment_compound_modulo$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignment> => {
+	refuseOtherPath('expression.assignment.compound.modulo', input);
 	return expression_assignment_compound_modulo$221(input);
 };
 const expression_assignment_compound_multiply = (
@@ -92225,6 +92005,7 @@ const expression_assignment_compound_multiply = (
 		expression_assignment_compound_multiply$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignment> => {
+	refuseOtherPath('expression.assignment.compound.multiply', input);
 	return expression_assignment_compound_multiply$221(input);
 };
 const expression_assignment_compound_shift_left = (
@@ -92233,6 +92014,7 @@ const expression_assignment_compound_shift_left = (
 		expression_assignment_compound_shift_left$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignment> => {
+	refuseOtherPath('expression.assignment.compound.shift_left', input);
 	return expression_assignment_compound_shift_left$221(input);
 };
 const expression_assignment_compound_shift_right = (
@@ -92241,6 +92023,7 @@ const expression_assignment_compound_shift_right = (
 		expression_assignment_compound_shift_right$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignment> => {
+	refuseOtherPath('expression.assignment.compound.shift_right', input);
 	return expression_assignment_compound_shift_right$221(input);
 };
 const expression_assignment_compound_subtract = (
@@ -92249,16 +92032,19 @@ const expression_assignment_compound_subtract = (
 		expression_assignment_compound_subtract$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignment> => {
+	refuseOtherPath('expression.assignment.compound.subtract', input);
 	return expression_assignment_compound_subtract$221(input);
 };
 const expression_await = (
 	input: ArmInput<PathInput<PythonMap, 'expression.await'>, expression_await$Slots>
 ): ReturnType<typeof b.await> => {
+	refuseOtherPath('expression.await', input);
 	return expression_await$261(input);
 };
 const expression_binary_arithmetic_add = (
 	input: ArmInput<PathInput<PythonMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 ): ReturnType<typeof b.binaryOperator> => {
+	refuseOtherPath('expression.binary.arithmetic.add', input);
 	return expression_binary_arithmetic_add$213(input);
 };
 const expression_binary_arithmetic_divide = (
@@ -92267,6 +92053,7 @@ const expression_binary_arithmetic_divide = (
 		expression_binary_arithmetic_divide$Slots
 	>
 ): ReturnType<typeof b.binaryOperator> => {
+	refuseOtherPath('expression.binary.arithmetic.divide', input);
 	return expression_binary_arithmetic_divide$213(input);
 };
 const expression_binary_arithmetic_exponent = (
@@ -92275,6 +92062,7 @@ const expression_binary_arithmetic_exponent = (
 		expression_binary_arithmetic_exponent$Slots
 	>
 ): ReturnType<typeof b.binaryOperator> => {
+	refuseOtherPath('expression.binary.arithmetic.exponent', input);
 	return expression_binary_arithmetic_exponent$213(input);
 };
 const expression_binary_arithmetic_floor_divide = (
@@ -92283,6 +92071,7 @@ const expression_binary_arithmetic_floor_divide = (
 		expression_binary_arithmetic_floor_divide$Slots
 	>
 ): ReturnType<typeof b.binaryOperator> => {
+	refuseOtherPath('expression.binary.arithmetic.floor_divide', input);
 	return expression_binary_arithmetic_floor_divide$213(input);
 };
 const expression_binary_arithmetic_modulo = (
@@ -92291,6 +92080,7 @@ const expression_binary_arithmetic_modulo = (
 		expression_binary_arithmetic_modulo$Slots
 	>
 ): ReturnType<typeof b.binaryOperator> => {
+	refuseOtherPath('expression.binary.arithmetic.modulo', input);
 	return expression_binary_arithmetic_modulo$213(input);
 };
 const expression_binary_arithmetic_multiply = (
@@ -92299,6 +92089,7 @@ const expression_binary_arithmetic_multiply = (
 		expression_binary_arithmetic_multiply$Slots
 	>
 ): ReturnType<typeof b.binaryOperator> => {
+	refuseOtherPath('expression.binary.arithmetic.multiply', input);
 	return expression_binary_arithmetic_multiply$213(input);
 };
 const expression_binary_arithmetic_subtract = (
@@ -92307,31 +92098,37 @@ const expression_binary_arithmetic_subtract = (
 		expression_binary_arithmetic_subtract$Slots
 	>
 ): ReturnType<typeof b.binaryOperator> => {
+	refuseOtherPath('expression.binary.arithmetic.subtract', input);
 	return expression_binary_arithmetic_subtract$213(input);
 };
 const expression_binary_bitwise_and = (
 	input: ArmInput<PathInput<PythonMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 ): ReturnType<typeof b.binaryOperator> => {
+	refuseOtherPath('expression.binary.bitwise.and', input);
 	return expression_binary_bitwise_and$213(input);
 };
 const expression_binary_bitwise_or = (
 	input: ArmInput<PathInput<PythonMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 ): ReturnType<typeof b.binaryOperator> => {
+	refuseOtherPath('expression.binary.bitwise.or', input);
 	return expression_binary_bitwise_or$213(input);
 };
 const expression_binary_bitwise_xor = (
 	input: ArmInput<PathInput<PythonMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 ): ReturnType<typeof b.binaryOperator> => {
+	refuseOtherPath('expression.binary.bitwise.xor', input);
 	return expression_binary_bitwise_xor$213(input);
 };
 const expression_binary_comparison_chain = (
 	input: ArmInput<PathInput<PythonMap, 'expression.binary.comparison.chain'>, expression_binary_comparison_chain$Slots>
 ): ReturnType<typeof b.comparisonOperator> => {
+	refuseOtherPath('expression.binary.comparison.chain', input);
 	return expression_binary_comparison_chain$217(input);
 };
 const expression_binary_comparison_equal = (
 	input: ArmInput<PathInput<PythonMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 ): ReturnType<typeof b.comparisonOperator> => {
+	refuseOtherPath('expression.binary.comparison.equal', input);
 	return expression_binary_comparison_equal$217(input);
 };
 const expression_binary_comparison_greater = (
@@ -92340,6 +92137,7 @@ const expression_binary_comparison_greater = (
 		expression_binary_comparison_greater$Slots
 	>
 ): ReturnType<typeof b.comparisonOperator> => {
+	refuseOtherPath('expression.binary.comparison.greater', input);
 	return expression_binary_comparison_greater$217(input);
 };
 const expression_binary_comparison_greater_equal = (
@@ -92348,11 +92146,13 @@ const expression_binary_comparison_greater_equal = (
 		expression_binary_comparison_greater_equal$Slots
 	>
 ): ReturnType<typeof b.comparisonOperator> => {
+	refuseOtherPath('expression.binary.comparison.greater_equal', input);
 	return expression_binary_comparison_greater_equal$217(input);
 };
 const expression_binary_comparison_less = (
 	input: ArmInput<PathInput<PythonMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 ): ReturnType<typeof b.comparisonOperator> => {
+	refuseOtherPath('expression.binary.comparison.less', input);
 	return expression_binary_comparison_less$217(input);
 };
 const expression_binary_comparison_less_equal = (
@@ -92361,6 +92161,7 @@ const expression_binary_comparison_less_equal = (
 		expression_binary_comparison_less_equal$Slots
 	>
 ): ReturnType<typeof b.comparisonOperator> => {
+	refuseOtherPath('expression.binary.comparison.less_equal', input);
 	return expression_binary_comparison_less_equal$217(input);
 };
 const expression_binary_comparison_not_equal = (
@@ -92369,6 +92170,7 @@ const expression_binary_comparison_not_equal = (
 		expression_binary_comparison_not_equal$Slots
 	>
 ): ReturnType<typeof b.comparisonOperator> => {
+	refuseOtherPath('expression.binary.comparison.not_equal', input);
 	return expression_binary_comparison_not_equal$217(input);
 };
 const expression_binary_comparison_not_equal_legacy = (
@@ -92377,36 +92179,43 @@ const expression_binary_comparison_not_equal_legacy = (
 		expression_binary_comparison_not_equal_legacy$Slots
 	>
 ): ReturnType<typeof b.comparisonOperator> => {
+	refuseOtherPath('expression.binary.comparison.not_equal.legacy', input);
 	return expression_binary_comparison_not_equal_legacy$217(input);
 };
 const expression_binary_identity_is = (
 	input: ArmInput<PathInput<PythonMap, 'expression.binary.identity.is'>, expression_binary_identity_is$Slots>
 ): ReturnType<typeof b.comparisonOperator> => {
+	refuseOtherPath('expression.binary.identity.is', input);
 	return expression_binary_identity_is$217(input);
 };
 const expression_binary_identity_is_not = (
 	input: ArmInput<PathInput<PythonMap, 'expression.binary.identity.is_not'>, expression_binary_identity_is_not$Slots>
 ): ReturnType<typeof b.comparisonOperator> => {
+	refuseOtherPath('expression.binary.identity.is_not', input);
 	return expression_binary_identity_is_not$217(input);
 };
 const expression_binary_logical_and = (
 	input: ArmInput<PathInput<PythonMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 ): ReturnType<typeof b.booleanOperator> => {
+	refuseOtherPath('expression.binary.logical.and', input);
 	return expression_binary_logical_and$212(input);
 };
 const expression_binary_logical_or = (
 	input: ArmInput<PathInput<PythonMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 ): ReturnType<typeof b.booleanOperator> => {
+	refuseOtherPath('expression.binary.logical.or', input);
 	return expression_binary_logical_or$212(input);
 };
 const expression_binary_matrix_multiply = (
 	input: ArmInput<PathInput<PythonMap, 'expression.binary.matrix_multiply'>, expression_binary_matrix_multiply$Slots>
 ): ReturnType<typeof b.binaryOperator> => {
+	refuseOtherPath('expression.binary.matrix_multiply', input);
 	return expression_binary_matrix_multiply$213(input);
 };
 const expression_binary_membership_in = (
 	input: ArmInput<PathInput<PythonMap, 'expression.binary.membership.in'>, expression_binary_membership_in$Slots>
 ): ReturnType<typeof b.comparisonOperator> => {
+	refuseOtherPath('expression.binary.membership.in', input);
 	return expression_binary_membership_in$217(input);
 };
 const expression_binary_membership_not_in = (
@@ -92415,243 +92224,295 @@ const expression_binary_membership_not_in = (
 		expression_binary_membership_not_in$Slots
 	>
 ): ReturnType<typeof b.comparisonOperator> => {
+	refuseOtherPath('expression.binary.membership.not_in', input);
 	return expression_binary_membership_not_in$217(input);
 };
 const expression_binary_shift_left = (
 	input: ArmInput<PathInput<PythonMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 ): ReturnType<typeof b.binaryOperator> => {
+	refuseOtherPath('expression.binary.shift.left', input);
 	return expression_binary_shift_left$213(input);
 };
 const expression_binary_shift_right = (
 	input: ArmInput<PathInput<PythonMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 ): ReturnType<typeof b.binaryOperator> => {
+	refuseOtherPath('expression.binary.shift.right', input);
 	return expression_binary_shift_right$213(input);
 };
 const expression_call = (
 	input: ArmInput<PathInput<PythonMap, 'expression.call'>, expression_call$Slots>
 ): ReturnType<typeof b.call> => {
+	refuseOtherPath('expression.call', input);
 	return expression_call$228(input);
 };
 const expression_call_member = (
 	input: ArmInput<PathInput<PythonMap, 'expression.call.member'>, expression_call_member$Slots>
 ): ReturnType<typeof b.call> => {
+	refuseOtherPath('expression.call.member', input);
 	return expression_call_member$228(input);
 };
 const expression_collection_list = (
 	input: ArmInput<PathInput<PythonMap, 'expression.collection.list'>, expression_collection_list$Slots>
 ): ReturnType<typeof b.list> => {
+	refuseOtherPath('expression.collection.list', input);
 	return expression_collection_list$237(input);
 };
 const expression_collection_map = (
 	input: ArmInput<PathInput<PythonMap, 'expression.collection.map'>, expression_collection_map$Slots>
 ): ReturnType<typeof b.dictionary> => {
+	refuseOtherPath('expression.collection.map', input);
 	return expression_collection_map$240(input);
 };
 const expression_collection_set = (
 	input: ArmInput<PathInput<PythonMap, 'expression.collection.set'>, expression_collection_set$Slots>
 ): ReturnType<typeof b.set> => {
+	refuseOtherPath('expression.collection.set', input);
 	return expression_collection_set$238(input);
 };
 const expression_collection_tuple = (
 	input: ArmInput<PathInput<PythonMap, 'expression.collection.tuple'>, expression_collection_tuple$Slots>
 ): ReturnType<typeof b.tuple> => {
+	refuseOtherPath('expression.collection.tuple', input);
 	return expression_collection_tuple$239(input);
 };
 const expression_collection_tuple_bare = (
 	input: ArmInput<PathInput<PythonMap, 'expression.collection.tuple.bare'>, expression_collection_tuple_bare$Slots>
 ): ReturnType<typeof b.expressionList> => {
+	refuseOtherPath('expression.collection.tuple.bare', input);
 	return expression_collection_tuple_bare$186(input);
 };
 const expression_comprehension_generator = (
 	input: ArmInput<PathInput<PythonMap, 'expression.comprehension.generator'>, expression_comprehension_generator$Slots>
 ): ReturnType<typeof b.generatorExpression> => {
+	refuseOtherPath('expression.comprehension.generator', input);
 	return expression_comprehension_generator$245(input);
 };
 const expression_comprehension_list = (
 	input: ArmInput<PathInput<PythonMap, 'expression.comprehension.list'>, expression_comprehension_list$Slots>
 ): ReturnType<typeof b.listComprehension> => {
+	refuseOtherPath('expression.comprehension.list', input);
 	return expression_comprehension_list$242(input);
 };
 const expression_comprehension_map = (
 	input: ArmInput<PathInput<PythonMap, 'expression.comprehension.map'>, expression_comprehension_map$Slots>
 ): ReturnType<typeof b.dictionaryComprehension> => {
+	refuseOtherPath('expression.comprehension.map', input);
 	return expression_comprehension_map$243(input);
 };
 const expression_comprehension_set = (
 	input: ArmInput<PathInput<PythonMap, 'expression.comprehension.set'>, expression_comprehension_set$Slots>
 ): ReturnType<typeof b.setComprehension> => {
+	refuseOtherPath('expression.comprehension.set', input);
 	return expression_comprehension_set$244(input);
 };
 const expression_conditional = (
 	input: ArmInput<PathInput<PythonMap, 'expression.conditional'>, expression_conditional$Slots>
 ): ReturnType<typeof b.conditionalExpression> => {
+	refuseOtherPath('expression.conditional', input);
 	return expression_conditional$250(input);
 };
 const expression_interpolation_conversion = (
 	input: PathInput<PythonMap, 'expression.interpolation.conversion'>
 ): ReturnType<typeof b.typeConversion> => {
+	refuseOtherPath('expression.interpolation.conversion', input);
 	return expression_interpolation_conversion$66(input);
 };
 const expression_interpolation_format = (
 	input: ArmInput<PathInput<PythonMap, 'expression.interpolation.format'>, expression_interpolation_format$Slots>
 ): ReturnType<typeof b.formatSpecifier> => {
+	refuseOtherPath('expression.interpolation.format', input);
 	return expression_interpolation_format$258(input);
 };
 const expression_lambda = (
 	input: ArmInput<PathInput<PythonMap, 'expression.lambda'>, expression_lambda$Slots>
 ): SupertypeSurface<Lambda, BoundByKindId> => {
+	refuseOtherPath('expression.lambda', input);
 	return expression_lambda$218(input);
 };
 const expression_member = (
 	input: ArmInput<PathInput<PythonMap, 'expression.member'>, expression_member$Slots>
 ): ReturnType<typeof b.attribute> => {
+	refuseOtherPath('expression.member', input);
 	return expression_member$225(input);
 };
 const expression_parenthesized = (
 	input: ArmInput<PathInput<PythonMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 ): ReturnType<typeof b.parenthesizedExpression> => {
+	refuseOtherPath('expression.parenthesized', input);
 	return expression_parenthesized$246(input);
 };
 const expression_slice = (
 	input: ArmInput<PathInput<PythonMap, 'expression.slice'>, expression_slice$Slots>
 ): ReturnType<typeof b.slice> => {
+	refuseOtherPath('expression.slice', input);
 	return expression_slice$227(input);
 };
 const expression_subscript = (
 	input: ArmInput<PathInput<PythonMap, 'expression.subscript'>, expression_subscript$Slots>
 ): ReturnType<typeof b.subscript> => {
+	refuseOtherPath('expression.subscript', input);
 	return expression_subscript$226(input);
 };
 const expression_unary_bitwise_not = (
 	input: ArmInput<PathInput<PythonMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 ): ReturnType<typeof b.unaryOperator> => {
+	refuseOtherPath('expression.unary.bitwise_not', input);
 	return expression_unary_bitwise_not$214(input);
 };
 const expression_unary_negation = (
 	input: ArmInput<PathInput<PythonMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 ): ReturnType<typeof b.unaryOperator> => {
+	refuseOtherPath('expression.unary.negation', input);
 	return expression_unary_negation$214(input);
 };
 const expression_unary_not = (
 	input: ArmInput<PathInput<PythonMap, 'expression.unary.not'>, expression_unary_not$Slots>
 ): ReturnType<typeof b.notOperator> => {
+	refuseOtherPath('expression.unary.not', input);
 	return expression_unary_not$211(input);
 };
 const expression_unary_plus = (
 	input: ArmInput<PathInput<PythonMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 ): ReturnType<typeof b.unaryOperator> => {
+	refuseOtherPath('expression.unary.plus', input);
 	return expression_unary_plus$214(input);
 };
 const expression_yield = (
 	input: ArmInput<PathInput<PythonMap, 'expression.yield'>, expression_yield$Slots>
 ): ReturnType<typeof b.yield> => {
+	refuseOtherPath('expression.yield', input);
 	return expression_yield$224(input);
 };
 const expression_yield_delegate = (
 	input: ArmInput<PathInput<PythonMap, 'expression.yield.delegate'>, expression_yield_delegate$Slots>
 ): ReturnType<typeof b.yield> => {
+	refuseOtherPath('expression.yield.delegate', input);
 	return expression_yield_delegate$224(input);
 };
 const file = (input: ArmInput<PathInput<PythonMap, 'file'>, file$Slots>): ReturnType<typeof b.module> => {
+	refuseOtherPath('file', input);
 	return file$133(input);
 };
 const identifier = (input: PathInput<PythonMap, 'identifier'>): ReturnType<typeof b.identifier> => {
+	refuseOtherPath('identifier', input);
 	return identifier$1(input);
 };
 const literal_boolean_false = (input: PathInput<PythonMap, 'literal.boolean.false'>) => {
+	refuseOtherPath('literal.boolean.false', input);
 	return literal_boolean_false$69(input);
 };
 const literal_boolean_true = (input: PathInput<PythonMap, 'literal.boolean.true'>) => {
+	refuseOtherPath('literal.boolean.true', input);
 	return literal_boolean_true$68(input);
 };
 const literal_ellipsis = (input: PathInput<PythonMap, 'literal.ellipsis'>) => {
+	refuseOtherPath('literal.ellipsis', input);
 	return literal_ellipsis$63(input);
 };
 const literal_null = (input: PathInput<PythonMap, 'literal.null'>) => {
+	refuseOtherPath('literal.null', input);
 	return literal_null$70(input);
 };
 const literal_number_float = (input: PathInput<PythonMap, 'literal.number.float'>): ReturnType<typeof b.floatPoint> => {
+	refuseOtherPath('literal.number.float', input);
 	return literal_number_float$101(input);
 };
 const literal_number_float_leading_point = (
 	input: PathInput<PythonMap, 'literal.number.float.leading_point'>
 ): ReturnType<typeof b.floatLeadingPoint> => {
+	refuseOtherPath('literal.number.float.leading_point', input);
 	return literal_number_float_leading_point$102(input);
 };
 const literal_number_float_scientific = (
 	input: PathInput<PythonMap, 'literal.number.float.scientific'>
 ): ReturnType<typeof b.floatScientific> => {
+	refuseOtherPath('literal.number.float.scientific', input);
 	return literal_number_float_scientific$103(input);
 };
 const literal_number_integer = (
 	input: PathInput<PythonMap, 'literal.number.integer'>
 ): ReturnType<typeof b.integerDecimal.plain> => {
+	refuseOtherPath('literal.number.integer', input);
 	return literal_number_integer$100(input);
 };
 const literal_number_integer_big = (
 	input: PathInput<PythonMap, 'literal.number.integer.big'>
 ): ReturnType<typeof b.integerDecimalLong> => {
+	refuseOtherPath('literal.number.integer.big', input);
 	return literal_number_integer_big$98(input);
 };
 const literal_number_integer_big_binary = (
 	input: PathInput<PythonMap, 'literal.number.integer.big.binary'>
 ): ReturnType<typeof b.integerBinaryLong> => {
+	refuseOtherPath('literal.number.integer.big.binary', input);
 	return literal_number_integer_big_binary$94(input);
 };
 const literal_number_integer_big_hex = (
 	input: PathInput<PythonMap, 'literal.number.integer.big.hex'>
 ): ReturnType<typeof b.integerHexLong> => {
+	refuseOtherPath('literal.number.integer.big.hex', input);
 	return literal_number_integer_big_hex$90(input);
 };
 const literal_number_integer_big_octal = (
 	input: PathInput<PythonMap, 'literal.number.integer.big.octal'>
 ): ReturnType<typeof b.integerOctalLong> | ReturnType<typeof b.integerLegacyOctalLong> => {
+	refuseOtherPath('literal.number.integer.big.octal', input);
 	return literal_number_integer_big_octal$92(input);
 };
 const literal_number_integer_binary = (
 	input: PathInput<PythonMap, 'literal.number.integer.binary'>
 ): ReturnType<typeof b.integerBinaryPlain> => {
+	refuseOtherPath('literal.number.integer.binary', input);
 	return literal_number_integer_binary$95(input);
 };
 const literal_number_integer_hex = (
 	input: PathInput<PythonMap, 'literal.number.integer.hex'>
 ): ReturnType<typeof b.integerHexPlain> => {
+	refuseOtherPath('literal.number.integer.hex', input);
 	return literal_number_integer_hex$91(input);
 };
 const literal_number_integer_imaginary = (
 	input: PathInput<PythonMap, 'literal.number.integer.imaginary'>
 ): ReturnType<typeof b.integerDecimalImaginary> => {
+	refuseOtherPath('literal.number.integer.imaginary', input);
 	return literal_number_integer_imaginary$99(input);
 };
 const literal_number_integer_octal = (
 	input: PathInput<PythonMap, 'literal.number.integer.octal'>
 ): ReturnType<typeof b.integerOctalPlain> | ReturnType<typeof b.integerLegacyOctalPlain> => {
+	refuseOtherPath('literal.number.integer.octal', input);
 	return literal_number_integer_octal$93(input);
 };
 const literal_string = (input: PathInput<PythonMap, 'literal.string'>): ReturnType<typeof b.string> => {
+	refuseOtherPath('literal.string', input);
 	return literal_string$252(input);
 };
 const literal_string_bytes = (input: PathInput<PythonMap, 'literal.string.bytes'>): ReturnType<typeof b.string> => {
+	refuseOtherPath('literal.string.bytes', input);
 	return literal_string_bytes$252(input);
 };
 const literal_string_bytes_multiline = (
 	input: PathInput<PythonMap, 'literal.string.bytes.multiline'>
 ): ReturnType<typeof b.string> => {
+	refuseOtherPath('literal.string.bytes.multiline', input);
 	return literal_string_bytes_multiline$252(input);
 };
 const literal_string_bytes_raw = (
 	input: PathInput<PythonMap, 'literal.string.bytes.raw'>
 ): ReturnType<typeof b.string> => {
+	refuseOtherPath('literal.string.bytes.raw', input);
 	return literal_string_bytes_raw$252(input);
 };
 const literal_string_bytes_raw_multiline = (
 	input: PathInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 ): ReturnType<typeof b.string> => {
+	refuseOtherPath('literal.string.bytes.raw.multiline', input);
 	return literal_string_bytes_raw_multiline$252(input);
 };
 const literal_string_concatenated = (
 	input: ArmInput<PathInput<PythonMap, 'literal.string.concatenated'>, literal_string_concatenated$Slots>
 ): ReturnType<typeof b.concatenatedString> => {
+	refuseOtherPath('literal.string.concatenated', input);
 	return literal_string_concatenated$251(input);
 };
 const literal_string_escape = (
@@ -92665,6 +92526,7 @@ const literal_string_escape = (
 	| ReturnType<typeof b.escapeSequenceUnicodeFixed>
 	| ReturnType<typeof b.escapeSequenceUnicodeWide>
 	| ReturnType<typeof b.escapeInterpolation> => {
+	refuseOtherPath('literal.string.escape', input);
 	if (
 		(typeof (typeof input === 'string' ? input : input.$value) !== 'string' ||
 			/^(?:(?:['"abfrntv\\]))$/u.test(typeof input === 'string' ? input : input.$value)) &&
@@ -92712,6 +92574,7 @@ const literal_string_escape = (
 const literal_string_interpolated = (
 	input: ArmInput<PathInput<PythonMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
 ): ReturnType<typeof b.string> => {
+	refuseOtherPath('literal.string.interpolated', input);
 	return literal_string_interpolated$252(input);
 };
 const literal_string_interpolated_deferred = (
@@ -92720,6 +92583,7 @@ const literal_string_interpolated_deferred = (
 		literal_string_interpolated_deferred$Slots
 	>
 ): ReturnType<typeof b.string> => {
+	refuseOtherPath('literal.string.interpolated.deferred', input);
 	return literal_string_interpolated_deferred$252(input);
 };
 const literal_string_interpolated_deferred_multiline = (
@@ -92728,6 +92592,7 @@ const literal_string_interpolated_deferred_multiline = (
 		literal_string_interpolated_deferred_multiline$Slots
 	>
 ): ReturnType<typeof b.string> => {
+	refuseOtherPath('literal.string.interpolated.deferred.multiline', input);
 	return literal_string_interpolated_deferred_multiline$252(input);
 };
 const literal_string_interpolated_deferred_raw = (
@@ -92736,6 +92601,7 @@ const literal_string_interpolated_deferred_raw = (
 		literal_string_interpolated_deferred_raw$Slots
 	>
 ): ReturnType<typeof b.string> => {
+	refuseOtherPath('literal.string.interpolated.deferred.raw', input);
 	return literal_string_interpolated_deferred_raw$252(input);
 };
 const literal_string_interpolated_deferred_raw_multiline = (
@@ -92744,6 +92610,7 @@ const literal_string_interpolated_deferred_raw_multiline = (
 		literal_string_interpolated_deferred_raw_multiline$Slots
 	>
 ): ReturnType<typeof b.string> => {
+	refuseOtherPath('literal.string.interpolated.deferred.raw.multiline', input);
 	return literal_string_interpolated_deferred_raw_multiline$252(input);
 };
 const literal_string_interpolated_multiline = (
@@ -92752,11 +92619,13 @@ const literal_string_interpolated_multiline = (
 		literal_string_interpolated_multiline$Slots
 	>
 ): ReturnType<typeof b.string> => {
+	refuseOtherPath('literal.string.interpolated.multiline', input);
 	return literal_string_interpolated_multiline$252(input);
 };
 const literal_string_interpolated_raw = (
 	input: ArmInput<PathInput<PythonMap, 'literal.string.interpolated.raw'>, literal_string_interpolated_raw$Slots>
 ): ReturnType<typeof b.string> => {
+	refuseOtherPath('literal.string.interpolated.raw', input);
 	return literal_string_interpolated_raw$252(input);
 };
 const literal_string_interpolated_raw_multiline = (
@@ -92765,57 +92634,69 @@ const literal_string_interpolated_raw_multiline = (
 		literal_string_interpolated_raw_multiline$Slots
 	>
 ): ReturnType<typeof b.string> => {
+	refuseOtherPath('literal.string.interpolated.raw.multiline', input);
 	return literal_string_interpolated_raw_multiline$252(input);
 };
 const literal_string_multiline = (
 	input: PathInput<PythonMap, 'literal.string.multiline'>
 ): ReturnType<typeof b.string> => {
+	refuseOtherPath('literal.string.multiline', input);
 	return literal_string_multiline$252(input);
 };
 const literal_string_raw = (input: PathInput<PythonMap, 'literal.string.raw'>): ReturnType<typeof b.string> => {
+	refuseOtherPath('literal.string.raw', input);
 	return literal_string_raw$252(input);
 };
 const literal_string_raw_multiline = (
 	input: PathInput<PythonMap, 'literal.string.raw.multiline'>
 ): ReturnType<typeof b.string> => {
+	refuseOtherPath('literal.string.raw.multiline', input);
 	return literal_string_raw_multiline$252(input);
 };
 const literal_string_text = (
 	input: PathInput<PythonMap, 'literal.string.text'>
 ): ReturnType<typeof b.stringFragment> => {
+	refuseOtherPath('literal.string.text', input);
 	return literal_string_text$125(input);
 };
 const literal_string_unicode = (input: PathInput<PythonMap, 'literal.string.unicode'>): ReturnType<typeof b.string> => {
+	refuseOtherPath('literal.string.unicode', input);
 	return literal_string_unicode$252(input);
 };
 const pattern_declaration_variable = (
 	input: ArmInput<PathInput<PythonMap, 'pattern.declaration.variable'>, pattern_declaration_variable$Slots>
 ): ReturnType<typeof b.caseAsPattern> => {
+	refuseOtherPath('pattern.declaration.variable', input);
 	return pattern_declaration_variable$190(input);
 };
 const pattern_element_pair = (
 	input: ArmInput<PathInput<PythonMap, 'pattern.element.pair'>, pattern_element_pair$Slots>
 ): ReturnType<typeof b.keyValuePattern> => {
+	refuseOtherPath('pattern.element.pair', input);
 	return pattern_element_pair$193(input);
 };
 const pattern_element_spread_map = (
 	input: ArmInput<PathInput<PythonMap, 'pattern.element.spread.map'>, pattern_element_spread_map$Slots>
 ): Built$MapSpreadPattern.Bound => {
+	refuseOtherPath('pattern.element.spread.map', input);
 	return pattern_element_spread_map$206(input);
 };
 const pattern_element_struct_field = (
 	input: ArmInput<PathInput<PythonMap, 'pattern.element.struct.field'>, pattern_element_struct_field$Slots>
 ): ReturnType<typeof b.keywordPattern> => {
+	refuseOtherPath('pattern.element.struct.field', input);
 	return pattern_element_struct_field$194(input);
 };
 const pattern_expression_binary_arithmetic_add = (
 	input: PathInput<PythonMap, 'pattern.expression.binary.arithmetic.add'>
 ): ReturnType<typeof b.complexPattern> => {
+	refuseOtherPath('pattern.expression.binary.arithmetic.add', input);
 	return pattern_expression_binary_arithmetic_add$196(input);
 };
 const pattern_expression_binary_arithmetic_subtract = (
 	input: PathInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
 ): ReturnType<typeof b.complexPattern> => {
+	refuseOtherPath('pattern.expression.binary.arithmetic.subtract', input);
 	return pattern_expression_binary_arithmetic_subtract$196(input);
 };
 const pattern_expression_binary_logical_or = (
@@ -92824,16 +92705,19 @@ const pattern_expression_binary_logical_or = (
 		pattern_expression_binary_logical_or$Slots
 	>
 ): ReturnType<typeof b.unionPattern> => {
+	refuseOtherPath('pattern.expression.binary.logical.or', input);
 	return pattern_expression_binary_logical_or$191(input);
 };
 const pattern_expression_call_construct = (
 	input: ArmInput<PathInput<PythonMap, 'pattern.expression.call.construct'>, pattern_expression_call_construct$Slots>
 ): ReturnType<typeof b.classPattern> => {
+	refuseOtherPath('pattern.expression.call.construct', input);
 	return pattern_expression_call_construct$195(input);
 };
 const pattern_expression_collection_map = (
 	input: ArmInput<PathInput<PythonMap, 'pattern.expression.collection.map'>, pattern_expression_collection_map$Slots>
 ): ReturnType<typeof b.dictPattern> => {
+	refuseOtherPath('pattern.expression.collection.map', input);
 	return pattern_expression_collection_map$192(input);
 };
 const pattern_expression_collection_tuple_bare = (
@@ -92842,6 +92726,7 @@ const pattern_expression_collection_tuple_bare = (
 		pattern_expression_collection_tuple_bare$Slots
 	>
 ): SupertypeSurface<PatternList, BoundByKindId> | SupertypeSurface<CasePatternList, BoundByKindId> => {
+	refuseOtherPath('pattern.expression.collection.tuple.bare', input);
 	if (
 		(input.elements ?? []).every((item) =>
 			[1, 200, 201, 202, 205, 225, 226, 325].includes(
@@ -92855,6 +92740,7 @@ const pattern_expression_collection_tuple_bare = (
 const pattern_expression_parenthesized = (
 	input: ArmInput<PathInput<PythonMap, 'pattern.expression.parenthesized'>, pattern_expression_parenthesized$Slots>
 ): ReturnType<typeof b.parenthesizedPattern> | ReturnType<typeof b.caseParenthesizedPattern> => {
+	refuseOtherPath('pattern.expression.parenthesized', input);
 	if (
 		(input.pattern === undefined ||
 			[1, 201, 202, 225, 226, 325].includes(pattern_expression_parenthesized$325_pattern$kind(input.pattern) ?? -1)) &&
@@ -92864,114 +92750,138 @@ const pattern_expression_parenthesized = (
 	return pattern_expression_parenthesized$317(input);
 };
 const pattern_wildcard = (input: PathInput<PythonMap, 'pattern.wildcard'>) => {
+	refuseOtherPath('pattern.wildcard', input);
 	return pattern_wildcard$287(input);
 };
 const statement_assert = (
 	input: ArmInput<PathInput<PythonMap, 'statement.assert'>, statement_assert$Slots>
 ): ReturnType<typeof b.assertStatement> => {
+	refuseOtherPath('statement.assert', input);
 	return statement_assert$146(input);
 };
 const statement_break = (input: PathInput<PythonMap, 'statement.break'>) => {
+	refuseOtherPath('statement.break', input);
 	return statement_break$154(input);
 };
 const statement_continue = (input: PathInput<PythonMap, 'statement.continue'>) => {
+	refuseOtherPath('statement.continue', input);
 	return statement_continue$155(input);
 };
 const statement_delete = (
 	input: ArmInput<PathInput<PythonMap, 'statement.delete'>, statement_delete$Slots>
 ): ReturnType<typeof b.deleteStatement> => {
+	refuseOtherPath('statement.delete', input);
 	return statement_delete$151(input);
 };
 const statement_empty = (input: PathInput<PythonMap, 'statement.empty'>) => {
+	refuseOtherPath('statement.empty', input);
 	return statement_empty$153(input);
 };
 const statement_exec = (
 	input: ArmInput<PathInput<PythonMap, 'statement.exec'>, statement_exec$Slots>
 ): ReturnType<typeof b.execStatement> => {
+	refuseOtherPath('statement.exec', input);
 	return statement_exec$177(input);
 };
 const statement_global = (input: PathInput<PythonMap, 'statement.global'>): ReturnType<typeof b.globalStatement> => {
+	refuseOtherPath('statement.global', input);
 	return statement_global$175(input);
 };
 const statement_if = (
 	input: ArmInput<PathInput<PythonMap, 'statement.if'>, statement_if$Slots>
 ): ReturnType<typeof b.ifStatement> => {
+	refuseOtherPath('statement.if', input);
 	return statement_if$156(input);
 };
 const statement_import = (
 	input: ArmInput<PathInput<PythonMap, 'statement.import'>, statement_import$Slots>
 ): ReturnType<typeof b.importStatement> => {
+	refuseOtherPath('statement.import', input);
 	return statement_import$136(input);
 };
 const statement_import_from = (
 	input: ArmInput<PathInput<PythonMap, 'statement.import.from'>, statement_import_from$Slots>
 ): ReturnType<typeof b.importFromStatement> => {
+	refuseOtherPath('statement.import.from', input);
 	return statement_import_from$140(input);
 };
 const statement_import_future = (
 	input: ArmInput<PathInput<PythonMap, 'statement.import.future'>, statement_import_future$Slots>
 ): ReturnType<typeof b.futureImportStatement> => {
+	refuseOtherPath('statement.import.future', input);
 	return statement_import_future$139(input);
 };
 const statement_loop_for_each = (
 	input: ArmInput<PathInput<PythonMap, 'statement.loop.for_each'>, statement_loop_for_each$Slots>
 ): ReturnType<typeof b.forStatement> => {
+	refuseOtherPath('statement.loop.for_each', input);
 	return statement_loop_for_each$162(input);
 };
 const statement_loop_while = (
 	input: ArmInput<PathInput<PythonMap, 'statement.loop.while'>, statement_loop_while$Slots>
 ): ReturnType<typeof b.whileStatement> => {
+	refuseOtherPath('statement.loop.while', input);
 	return statement_loop_while$163(input);
 };
 const statement_match = (
 	input: ArmInput<PathInput<PythonMap, 'statement.match'>, statement_match$Slots>
 ): ReturnType<typeof b.matchStatement> => {
+	refuseOtherPath('statement.match', input);
 	return statement_match$159(input);
 };
 const statement_nonlocal = (
 	input: PathInput<PythonMap, 'statement.nonlocal'>
 ): ReturnType<typeof b.nonlocalStatement> => {
+	refuseOtherPath('statement.nonlocal', input);
 	return statement_nonlocal$176(input);
 };
 const statement_print = (
 	input: ArmInput<PathInput<PythonMap, 'statement.print'>, statement_print$Slots>
 ): ReturnType<typeof b.printStatementPlain> | ReturnType<typeof b.printStatementChevron> => {
+	refuseOtherPath('statement.print', input);
 	if (input.destination === undefined) return statement_print$286(input);
 	return statement_print$285(input);
 };
 const statement_resource = (
 	input: ArmInput<PathInput<PythonMap, 'statement.resource'>, statement_resource$Slots>
 ): ReturnType<typeof b.withStatement> => {
+	refuseOtherPath('statement.resource', input);
 	return statement_resource$167(input);
 };
 const statement_return = (
 	input: ArmInput<PathInput<PythonMap, 'statement.return'>, statement_return$Slots>
 ): ReturnType<typeof b.returnStatement> => {
+	refuseOtherPath('statement.return', input);
 	return statement_return$150(input);
 };
 const statement_throw = (
 	input: ArmInput<PathInput<PythonMap, 'statement.throw'>, statement_throw$Slots>
 ): ReturnType<typeof b.raiseStatement> => {
+	refuseOtherPath('statement.throw', input);
 	return statement_throw$152(input);
 };
 const statement_try = (
 	input: ArmInput<PathInput<PythonMap, 'statement.try'>, statement_try$Slots>
 ): ReturnType<typeof b.tryStatement> => {
+	refuseOtherPath('statement.try', input);
 	return statement_try$164(input);
 };
 const type_constrained = (
 	input: ArmInput<PathInput<PythonMap, 'type.constrained'>, type_constrained$Slots>
 ): ReturnType<typeof b.constrainedType> => {
+	refuseOtherPath('type.constrained', input);
 	return type_constrained$234(input);
 };
 const type_expression_binary_logical_or = (
 	input: ArmInput<PathInput<PythonMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 ): ReturnType<typeof b.unionType> => {
+	refuseOtherPath('type.expression.binary.logical.or', input);
 	return type_expression_binary_logical_or$233(input);
 };
 const type_expression_instantiation = (
 	input: ArmInput<PathInput<PythonMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 ): ReturnType<typeof b.genericType> => {
+	refuseOtherPath('type.expression.instantiation', input);
 	return type_expression_instantiation$232(input);
 };
 const type_expression_instantiation_nullable = (
@@ -92980,37 +92890,43 @@ const type_expression_instantiation_nullable = (
 		type_expression_instantiation_nullable$Slots
 	>
 ): ReturnType<typeof b.genericType> => {
+	refuseOtherPath('type.expression.instantiation.nullable', input);
 	return type_expression_instantiation_nullable$232(input);
 };
 const type_primitive_boolean = (input: PathInput<PythonMap, 'type.primitive.boolean'>): ReturnType<typeof b.type> => {
+	refuseOtherPath('type.primitive.boolean', input);
 	return type_primitive_boolean$230(input);
 };
 const type_primitive_floating_float64 = (
 	input: PathInput<PythonMap, 'type.primitive.floating.float64'>
 ): ReturnType<typeof b.type> => {
+	refuseOtherPath('type.primitive.floating.float64', input);
 	return type_primitive_floating_float64$230(input);
 };
 const type_primitive_integral = (input: PathInput<PythonMap, 'type.primitive.integral'>): ReturnType<typeof b.type> => {
+	refuseOtherPath('type.primitive.integral', input);
 	return type_primitive_integral$230(input);
 };
 const type_primitive_string = (input: PathInput<PythonMap, 'type.primitive.string'>): ReturnType<typeof b.type> => {
+	refuseOtherPath('type.primitive.string', input);
 	return type_primitive_string$230(input);
 };
 const type_rest = (
 	input: ArmInput<PathInput<PythonMap, 'type.rest'>, type_rest$Slots>
 ): ReturnType<typeof b.splatType> => {
+	refuseOtherPath('type.rest', input);
 	return type_rest$231(input);
 };
 const literal_boolean = (input: PathInput<PythonMap, 'literal.boolean'>) => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.boolean', unroutedSlot);
+	refuseOtherPath('literal.boolean', input);
+	refuseUnheld('literal.boolean', input, ['$value']);
 	if (input.$value === true) return literal_boolean_true({ $path: 'literal.boolean.true', $value: input.$value });
 	if (input.$value === false) return literal_boolean_false({ $path: 'literal.boolean.false', $value: input.$value });
 	throw noFormBuildsError('python', 'literal.boolean', input, []);
 };
 const literal_number = (input: PathInput<PythonMap, 'literal.number'>) => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.number', unroutedSlot);
+	refuseOtherPath('literal.number', input);
+	refuseUnheld('literal.number', input, ['$value']);
 	if (typeof input.$value === 'bigint' || Number.isSafeInteger(input.$value))
 		return literal_number_integer({ $path: 'literal.number.integer', $value: input.$value });
 	if (typeof input.$value === 'number')

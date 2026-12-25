@@ -1990,7 +1990,7 @@ text, or a pattern's single fixed literal (`_semicolon` → ";").
 Content-bearing patterns (identifier, number, …) have none. A depth token
 (`isDepthText`) has none either: its render never reads text — the sink
 dispatches on the kind id (`w.indent()` / `w.dedent(seam)` through
-`literalWrite`). A spacing sentinel (Tight) has no text at all. How the
+`fixedWrites`). A spacing sentinel (Tight) has no text at all. How the
 kind is stored does not enter into it. The fact types `engine.render`'s
 kind-id argument (the `FixedTextKindId` union, `emitTypes`) and a pattern
 leaf's kind-id arm (`renderLeafNodeNapiImpls`). A fixed-text leaf
@@ -2664,7 +2664,7 @@ all read it.
 	 * runtime capture or a factory option — both are compile-time known);
 	 * they differ only at render time, where `'mandatory'` must always emit
 	 * the separator and `'none'` must never emit it — see
-	 * `render-module.ts`'s `delimiterExpr`.
+	 * `render-module.ts`'s list view.
 	 * `isSeparatedListShape` (assemble.ts) only routes a rule here for a
 	 * literal separator when at least one flank is genuinely `'optional'`
 	 * (a nonterminal separator routes here regardless of flank state) — a

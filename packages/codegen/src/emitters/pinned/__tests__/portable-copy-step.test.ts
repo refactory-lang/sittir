@@ -27,7 +27,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('a read that goes on through a 
 	it('takes the node by the kind the copy is shown under, since a parsed node carries that kind', () => {
 		const { text, diagnostics } = projected();
 		expect(diagnostics).toEqual([]);
-		expect(text).toMatch(new RegExp(`valueKinds\\(parameters\\d?_0_read\\)\\s*\\.some\\(\\(kind: number\\) => kind === ${LIST}\\)`));
+		expect(text).toMatch(new RegExp(`valueKind\\(parameters\\d?_0_read\\) === ${LIST}\\b`));
 	}, 150_000);
 
 	it('counts what stands in that node as read, so the holder is not kept whole for it', () => {

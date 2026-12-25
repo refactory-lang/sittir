@@ -11,35 +11,18 @@ import {
 	literalValueIs,
 	noFormBuildsError,
 	partIs,
-	statesOnly
+	refuseOtherPath,
+	refuseUnheld,
+	statesOnly,
+	unbuilt
 } from '@sittir/common/portable/utils';
 import { refusedWords0 } from '../refused-words.js';
 import type { GoNode } from '../types.js';
 import { isNode as isAnyNode } from '@sittir/common/utils';
 const isNode = (value: unknown): value is GoNode => isAnyNode(value);
-const unbuilt = (
-	owner: string,
-	value: {
-		readonly $path?: string;
-	}
-): never => {
-	throw new Error(
-		owner + ' takes no ' + (value.$path ?? (typeof value === 'object' ? 'structure with no $path' : typeof value))
-	);
-};
 const missing = (owner: string): never => {
 	throw new Error(owner + ' is required');
 };
-const unrouted = (owner: string, slot: string): never => {
-	throw new Error(owner + ' has no slot ' + slot);
-};
-const unroutedIn = (input: unknown, routed: ReadonlyArray<string>): string | undefined =>
-	typeof input === 'object' && input !== null
-		? Object.entries(input).find(
-				(entry) =>
-					entry[1] !== undefined && (!entry[0].startsWith('$') || entry[0] === '$value') && !routed.includes(entry[0])
-			)?.[0]
-		: undefined;
 const seated = <
 	V extends
 		| number
@@ -3295,8 +3278,7 @@ const type_expression_reference$160_type = (value: type_expression_reference$160
 const clause_import_wildcard$136 = (
 	input: PathInput<GoMap, 'clause.import.wildcard'>
 ): ReturnType<typeof b.importSpec> => {
-	const unroutedSlot = unroutedIn(input, ['module']);
-	if (unroutedSlot !== undefined) return unrouted('clause.import.wildcard', unroutedSlot);
+	refuseUnheld('clause.import.wildcard', input, ['module']);
 	return b.importSpec({
 		module:
 			input.module === undefined
@@ -3306,22 +3288,19 @@ const clause_import_wildcard$136 = (
 	});
 };
 const comment_block$103 = (input: PathInput<GoMap, 'comment.block'>): ReturnType<typeof b.commentArm2> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('comment.block', unroutedSlot);
+	refuseUnheld('comment.block', input, ['$value']);
 	const text = input.$value;
 	return b.commentArm2(text);
 };
 const comment_line$102 = (input: PathInput<GoMap, 'comment.line'>): ReturnType<typeof b.commentArm1> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('comment.line', unroutedSlot);
+	refuseUnheld('comment.line', input, ['$value']);
 	const text = input.$value;
 	return b.commentArm1(text);
 };
 const declaration_import_namespace$136 = (
 	input: PathInput<GoMap, 'declaration.import.namespace'>
 ): ReturnType<typeof b.importSpec> => {
-	const unroutedSlot = unroutedIn(input, ['module', 'name']);
-	if (unroutedSlot !== undefined) return unrouted('declaration.import.namespace', unroutedSlot);
+	refuseUnheld('declaration.import.namespace', input, ['module', 'name']);
 	return b.importSpec({
 		name: input.name === undefined ? undefined : declaration_import_namespace$136_name(input.name),
 		module:
@@ -3333,8 +3312,7 @@ const declaration_import_namespace$136 = (
 const declaration_parameter$150 = (
 	input: PathInput<GoMap, 'declaration.parameter', 'parameter'>
 ): ReturnType<typeof b.parameterDeclaration> => {
-	const unroutedSlot = unroutedIn(input, ['names', 'type']);
-	if (unroutedSlot !== undefined) return unrouted('declaration.parameter', unroutedSlot);
+	refuseUnheld('declaration.parameter', input, ['names', 'type']);
 	return b.parameterDeclaration({
 		names: (input.names ?? []).map(declaration_parameter$150_names),
 		type: input.type === undefined ? missing('declaration.parameter.type') : declaration_parameter$150_type(input.type)
@@ -3343,8 +3321,7 @@ const declaration_parameter$150 = (
 const declaration_parameter_variadic$151 = (
 	input: PathInput<GoMap, 'declaration.parameter.variadic', 'variadic'>
 ): ReturnType<typeof b.variadicParameterDeclaration> => {
-	const unroutedSlot = unroutedIn(input, ['name', 'type']);
-	if (unroutedSlot !== undefined) return unrouted('declaration.parameter.variadic', unroutedSlot);
+	refuseUnheld('declaration.parameter.variadic', input, ['name', 'type']);
 	return b.variadicParameterDeclaration({
 		name: input.name === undefined ? undefined : declaration_parameter_variadic$151_name(input.name),
 		type:
@@ -3356,8 +3333,7 @@ const declaration_parameter_variadic$151 = (
 const declaration_type_parameter$148 = (
 	input: PathInput<GoMap, 'declaration.type_parameter'>
 ): ReturnType<typeof b.typeParameterDeclaration> => {
-	const unroutedSlot = unroutedIn(input, ['bounds', 'names']);
-	if (unroutedSlot !== undefined) return unrouted('declaration.type_parameter', unroutedSlot);
+	refuseUnheld('declaration.type_parameter', input, ['bounds', 'names']);
 	const bounds$only = declaration_type_parameter$148_bounds$only(input.bounds);
 	if (bounds$only !== undefined)
 		return b.typeParameterDeclaration({
@@ -3371,25 +3347,21 @@ const declaration_type_parameter$148 = (
 	throw noFormBuildsError('go', 'declaration.type_parameter', input, []);
 };
 const identifier$1 = (input: PathInput<GoMap, 'identifier'>): ReturnType<typeof b.identifier> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('identifier', unroutedSlot);
+	refuseUnheld('identifier', input, ['$value']);
 	return b.identifier(typeof input === 'string' ? input : input.$value);
 };
 const literal_boolean_false$71 = (input: PathInput<GoMap, 'literal.boolean.false', 'false'>) => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.boolean.false', unroutedSlot);
+	refuseUnheld('literal.boolean.false', input, ['$value']);
 	return 71;
 };
 const literal_boolean_true$70 = (input: PathInput<GoMap, 'literal.boolean.true', 'true'>) => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.boolean.true', unroutedSlot);
+	refuseUnheld('literal.boolean.true', input, ['$value']);
 	return 70;
 };
 const literal_character$117 = (
 	input: PathInput<GoMap, 'literal.character', 'character'>
 ): ReturnType<typeof b.runeLiteralPlain> => {
-	const unroutedSlot = unroutedIn(input, ['content']);
-	if (unroutedSlot !== undefined) return unrouted('literal.character', unroutedSlot);
+	refuseUnheld('literal.character', input, ['content']);
 	return b.runeLiteralPlain(
 		input.content === undefined ? missing('literal.character.content') : literal_character$117_content(input.content)
 	);
@@ -3397,8 +3369,7 @@ const literal_character$117 = (
 const literal_character$118 = (
 	input: PathInput<GoMap, 'literal.character', 'character'>
 ): ReturnType<typeof b.runeLiteralEscapedHexByte> => {
-	const unroutedSlot = unroutedIn(input, ['content']);
-	if (unroutedSlot !== undefined) return unrouted('literal.character', unroutedSlot);
+	refuseUnheld('literal.character', input, ['content']);
 	return b.runeLiteralEscapedHexByte(
 		input.content === undefined ? missing('literal.character.content') : literal_character$118_content(input.content)
 	);
@@ -3406,8 +3377,7 @@ const literal_character$118 = (
 const literal_character$119 = (
 	input: PathInput<GoMap, 'literal.character', 'character'>
 ): ReturnType<typeof b.runeLiteralEscapedOctalByte> => {
-	const unroutedSlot = unroutedIn(input, ['content']);
-	if (unroutedSlot !== undefined) return unrouted('literal.character', unroutedSlot);
+	refuseUnheld('literal.character', input, ['content']);
 	return b.runeLiteralEscapedOctalByte(
 		input.content === undefined ? missing('literal.character.content') : literal_character$119_content(input.content)
 	);
@@ -3415,8 +3385,7 @@ const literal_character$119 = (
 const literal_character$120 = (
 	input: PathInput<GoMap, 'literal.character', 'character'>
 ): ReturnType<typeof b.runeLiteralEscapedLittleU> => {
-	const unroutedSlot = unroutedIn(input, ['content']);
-	if (unroutedSlot !== undefined) return unrouted('literal.character', unroutedSlot);
+	refuseUnheld('literal.character', input, ['content']);
 	return b.runeLiteralEscapedLittleU(
 		input.content === undefined ? missing('literal.character.content') : literal_character$120_content(input.content)
 	);
@@ -3424,8 +3393,7 @@ const literal_character$120 = (
 const literal_character$121 = (
 	input: PathInput<GoMap, 'literal.character', 'character'>
 ): ReturnType<typeof b.runeLiteralEscapedBigU> => {
-	const unroutedSlot = unroutedIn(input, ['content']);
-	if (unroutedSlot !== undefined) return unrouted('literal.character', unroutedSlot);
+	refuseUnheld('literal.character', input, ['content']);
 	return b.runeLiteralEscapedBigU(
 		input.content === undefined ? missing('literal.character.content') : literal_character$121_content(input.content)
 	);
@@ -3433,143 +3401,123 @@ const literal_character$121 = (
 const literal_character$122 = (
 	input: PathInput<GoMap, 'literal.character', 'character'>
 ): ReturnType<typeof b.runeLiteralEscapedChar> => {
-	const unroutedSlot = unroutedIn(input, ['content']);
-	if (unroutedSlot !== undefined) return unrouted('literal.character', unroutedSlot);
+	refuseUnheld('literal.character', input, ['content']);
 	return b.runeLiteralEscapedChar(
 		input.content === undefined ? missing('literal.character.content') : literal_character$122_content(input.content)
 	);
 };
 const literal_null$69 = (input: PathInput<GoMap, 'literal.null', 'null'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('literal.null', unroutedSlot);
+	refuseUnheld('literal.null', input);
 	return 69;
 };
 const literal_number_integer$81 = (input: PathInput<GoMap, 'literal.number.integer', 'integer'>) => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.number.integer', unroutedSlot);
+	refuseUnheld('literal.number.integer', input, ['$value']);
 	return 81;
 };
 const literal_number_integer$82 = (
 	input: PathInput<GoMap, 'literal.number.integer', 'integer'>
 ): ReturnType<typeof b.intLiteral.arm3> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.number.integer', unroutedSlot);
+	refuseUnheld('literal.number.integer', input, ['$value']);
 	const value = input.$value;
 	return typeof value === 'bigint' ? b.intLiteral.arm3(value) : b.intLiteral.arm3(value);
 };
 const literal_number_integer_binary$80 = (
 	input: PathInput<GoMap, 'literal.number.integer.binary', 'integer.binary'>
 ): ReturnType<typeof b.intLiteral.arm1> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.number.integer.binary', unroutedSlot);
+	refuseUnheld('literal.number.integer.binary', input, ['$value']);
 	const value = input.$value;
 	return typeof value === 'bigint' ? b.intLiteral.arm1(value) : b.intLiteral.arm1(value);
 };
 const literal_number_integer_hex$84 = (
 	input: PathInput<GoMap, 'literal.number.integer.hex', 'hex'>
 ): ReturnType<typeof b.intLiteral.arm5> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.number.integer.hex', unroutedSlot);
+	refuseUnheld('literal.number.integer.hex', input, ['$value']);
 	const value = input.$value;
 	return typeof value === 'bigint' ? b.intLiteral.arm5(value) : b.intLiteral.arm5(value);
 };
 const literal_number_integer_octal$83 = (
 	input: PathInput<GoMap, 'literal.number.integer.octal', 'octal'>
 ): ReturnType<typeof b.intLiteral.arm4> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.number.integer.octal', unroutedSlot);
+	refuseUnheld('literal.number.integer.octal', input, ['$value']);
 	const value = input.$value;
 	return typeof value === 'bigint' ? b.intLiteral.arm4(value) : b.intLiteral.arm4(value);
 };
 const literal_string$228 = (
 	input: PathInput<GoMap, 'literal.string', 'string'>
 ): ReturnType<typeof b.interpretedStringLiteral> => {
-	const unroutedSlot = unroutedIn(input, ['elements']);
-	if (unroutedSlot !== undefined) return unrouted('literal.string', unroutedSlot);
+	refuseUnheld('literal.string', input, ['elements']);
 	return b.interpretedStringLiteral(...(input.elements ?? []).map(literal_string$228_elements));
 };
 const literal_string_escape$75 = (
 	input: PathInput<GoMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceArm1> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.string.escape', unroutedSlot);
+	refuseUnheld('literal.string.escape', input, ['$value']);
 	const text = input.$value;
 	return b.escapeSequenceArm1(text);
 };
 const literal_string_escape$76 = (
 	input: PathInput<GoMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceArm2> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.string.escape', unroutedSlot);
+	refuseUnheld('literal.string.escape', input, ['$value']);
 	const text = input.$value;
 	return b.escapeSequenceArm2(text);
 };
 const literal_string_escape$77 = (
 	input: PathInput<GoMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceArm3> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.string.escape', unroutedSlot);
+	refuseUnheld('literal.string.escape', input, ['$value']);
 	const text = input.$value;
 	return b.escapeSequenceArm3(text);
 };
 const literal_string_escape$78 = (
 	input: PathInput<GoMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceArm4> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.string.escape', unroutedSlot);
+	refuseUnheld('literal.string.escape', input, ['$value']);
 	const text = input.$value;
 	return b.escapeSequenceArm4(text);
 };
 const literal_string_escape$79 = (
 	input: PathInput<GoMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceArm5> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.string.escape', unroutedSlot);
+	refuseUnheld('literal.string.escape', input, ['$value']);
 	const text = input.$value;
 	return b.escapeSequenceArm5(text);
 };
 const literal_string_raw$227 = (
 	input: PathInput<GoMap, 'literal.string.raw', 'raw'>
 ): ReturnType<typeof b.rawStringLiteral> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.string.raw', unroutedSlot);
+	refuseUnheld('literal.string.raw', input, ['$value']);
 	const text = input.$value;
 	return b.rawStringLiteral(b.rawStringLiteralContent(text));
 };
 const literal_string_text$74 = (
 	input: PathInput<GoMap, 'literal.string.text', 'text'>
 ): ReturnType<typeof b.interpretedStringLiteralContent> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.string.text', unroutedSlot);
+	refuseUnheld('literal.string.text', input, ['$value']);
 	return b.interpretedStringLiteralContent(typeof input === 'string' ? input : input.$value);
 };
 const pattern_wildcard$6 = (input: PathInput<GoMap, 'pattern.wildcard', 'wildcard'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('pattern.wildcard', unroutedSlot);
+	refuseUnheld('pattern.wildcard', input);
 	return 6;
 };
 const statement_break$189 = (input: PathInput<GoMap, 'statement.break'>): ReturnType<typeof b.breakStatement> => {
-	const unroutedSlot = unroutedIn(input, ['label']);
-	if (unroutedSlot !== undefined) return unrouted('statement.break', unroutedSlot);
+	refuseUnheld('statement.break', input, ['label']);
 	return b.breakStatement(input.label === undefined ? undefined : statement_break$189_label(input.label));
 };
 const statement_continue$190 = (
 	input: PathInput<GoMap, 'statement.continue'>
 ): ReturnType<typeof b.continueStatement> => {
-	const unroutedSlot = unroutedIn(input, ['label']);
-	if (unroutedSlot !== undefined) return unrouted('statement.continue', unroutedSlot);
+	refuseUnheld('statement.continue', input, ['label']);
 	return b.continueStatement(input.label === undefined ? undefined : statement_continue$190_label(input.label));
 };
 const statement_empty$177 = (input: PathInput<GoMap, 'statement.empty'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('statement.empty', unroutedSlot);
+	refuseUnheld('statement.empty', input);
 	return 177;
 };
 const type_expression_collection_list$163 = (
 	input: PathInput<GoMap, 'type.expression.collection.list', 'list'>
 ): ReturnType<typeof b.sliceType> => {
-	const unroutedSlot = unroutedIn(input, ['element']);
-	if (unroutedSlot !== undefined) return unrouted('type.expression.collection.list', unroutedSlot);
+	refuseUnheld('type.expression.collection.list', input, ['element']);
 	return b.sliceType(
 		input.element === undefined
 			? missing('type.expression.collection.list.element')
@@ -3579,8 +3527,7 @@ const type_expression_collection_list$163 = (
 const type_expression_instantiation$158 = (
 	input: PathInput<GoMap, 'type.expression.instantiation', 'instantiation'>
 ): ReturnType<typeof b.genericType> => {
-	const unroutedSlot = unroutedIn(input, ['type', 'typeArguments']);
-	if (unroutedSlot !== undefined) return unrouted('type.expression.instantiation', unroutedSlot);
+	refuseUnheld('type.expression.instantiation', input, ['type', 'typeArguments']);
 	return b.genericType({
 		type:
 			input.type === undefined
@@ -3600,53 +3547,61 @@ const type_expression_instantiation$158 = (
 const type_expression_parenthesized$156 = (
 	input: PathInput<GoMap, 'type.expression.parenthesized', 'parenthesized'>
 ): ReturnType<typeof b.parenthesizedType> => {
-	const unroutedSlot = unroutedIn(input, ['type']);
-	if (unroutedSlot !== undefined) return unrouted('type.expression.parenthesized', unroutedSlot);
+	refuseUnheld('type.expression.parenthesized', input, ['type']);
 	return b.parenthesizedType(type_expression_parenthesized$156_type(input.type));
 };
 const type_expression_reference$160 = (
 	input: PathInput<GoMap, 'type.expression.reference', 'reference'>
 ): Built$PointerType.Bound => {
-	const unroutedSlot = unroutedIn(input, ['type']);
-	if (unroutedSlot !== undefined) return unrouted('type.expression.reference', unroutedSlot);
+	refuseUnheld('type.expression.reference', input, ['type']);
 	return b.pointerType(type_expression_reference$160_type(input.type));
 };
 const clause_import_wildcard = (input: PathInput<GoMap, 'clause.import.wildcard'>): ReturnType<typeof b.importSpec> => {
+	refuseOtherPath('clause.import.wildcard', input);
 	return clause_import_wildcard$136(input);
 };
 const comment_block = (input: PathInput<GoMap, 'comment.block'>): ReturnType<typeof b.commentArm2> => {
+	refuseOtherPath('comment.block', input);
 	return comment_block$103(input);
 };
 const comment_line = (input: PathInput<GoMap, 'comment.line'>): ReturnType<typeof b.commentArm1> => {
+	refuseOtherPath('comment.line', input);
 	return comment_line$102(input);
 };
 const declaration_import_namespace = (
 	input: PathInput<GoMap, 'declaration.import.namespace'>
 ): ReturnType<typeof b.importSpec> => {
+	refuseOtherPath('declaration.import.namespace', input);
 	return declaration_import_namespace$136(input);
 };
 const declaration_parameter = (
 	input: PathInput<GoMap, 'declaration.parameter'>
 ): ReturnType<typeof b.parameterDeclaration> => {
+	refuseOtherPath('declaration.parameter', input);
 	return declaration_parameter$150(input);
 };
 const declaration_parameter_variadic = (
 	input: PathInput<GoMap, 'declaration.parameter.variadic'>
 ): ReturnType<typeof b.variadicParameterDeclaration> => {
+	refuseOtherPath('declaration.parameter.variadic', input);
 	return declaration_parameter_variadic$151(input);
 };
 const declaration_type_parameter = (
 	input: PathInput<GoMap, 'declaration.type_parameter'>
 ): ReturnType<typeof b.typeParameterDeclaration> => {
+	refuseOtherPath('declaration.type_parameter', input);
 	return declaration_type_parameter$148(input);
 };
 const identifier = (input: PathInput<GoMap, 'identifier'>): ReturnType<typeof b.identifier> => {
+	refuseOtherPath('identifier', input);
 	return identifier$1(input);
 };
 const literal_boolean_false = (input: PathInput<GoMap, 'literal.boolean.false'>) => {
+	refuseOtherPath('literal.boolean.false', input);
 	return literal_boolean_false$71(input);
 };
 const literal_boolean_true = (input: PathInput<GoMap, 'literal.boolean.true'>) => {
+	refuseOtherPath('literal.boolean.true', input);
 	return literal_boolean_true$70(input);
 };
 const literal_character = (
@@ -3658,6 +3613,7 @@ const literal_character = (
 	| ReturnType<typeof b.runeLiteralEscapedHexByte>
 	| ReturnType<typeof b.runeLiteralEscapedLittleU>
 	| ReturnType<typeof b.runeLiteralEscapedOctalByte> => {
+	refuseOtherPath('literal.character', input);
 	if (
 		(typeof input.content !== 'string'
 			? !partIs(input.content, 'literal.string.escape')
@@ -3692,28 +3648,34 @@ const literal_character = (
 	return literal_character$119(input);
 };
 const literal_null = (input: PathInput<GoMap, 'literal.null'>) => {
+	refuseOtherPath('literal.null', input);
 	return literal_null$69(input);
 };
 const literal_number_integer = (input: PathInput<GoMap, 'literal.number.integer'>) => {
+	refuseOtherPath('literal.number.integer', input);
 	if (literalValueIs(input.$value, 0)) return literal_number_integer$81(input);
 	return literal_number_integer$82(input);
 };
 const literal_number_integer_binary = (
 	input: PathInput<GoMap, 'literal.number.integer.binary'>
 ): ReturnType<typeof b.intLiteral.arm1> => {
+	refuseOtherPath('literal.number.integer.binary', input);
 	return literal_number_integer_binary$80(input);
 };
 const literal_number_integer_hex = (
 	input: PathInput<GoMap, 'literal.number.integer.hex'>
 ): ReturnType<typeof b.intLiteral.arm5> => {
+	refuseOtherPath('literal.number.integer.hex', input);
 	return literal_number_integer_hex$84(input);
 };
 const literal_number_integer_octal = (
 	input: PathInput<GoMap, 'literal.number.integer.octal'>
 ): ReturnType<typeof b.intLiteral.arm4> => {
+	refuseOtherPath('literal.number.integer.octal', input);
 	return literal_number_integer_octal$83(input);
 };
 const literal_string = (input: PathInput<GoMap, 'literal.string'>): ReturnType<typeof b.interpretedStringLiteral> => {
+	refuseOtherPath('literal.string', input);
 	return literal_string$228(input);
 };
 const literal_string_escape = (
@@ -3724,6 +3686,7 @@ const literal_string_escape = (
 	| ReturnType<typeof b.escapeSequenceArm3>
 	| ReturnType<typeof b.escapeSequenceArm4>
 	| ReturnType<typeof b.escapeSequenceArm5> => {
+	refuseOtherPath('literal.string.escape', input);
 	if ((typeof input.$value !== 'string' || /^(?:(?:[^xuU]))$/u.test(input.$value)) && input.$value !== undefined)
 		return literal_string_escape$75(input);
 	if ((typeof input.$value !== 'string' || /^(?:(?:[0-9]{2,3}))$/u.test(input.$value)) && input.$value !== undefined)
@@ -3741,33 +3704,41 @@ const literal_string_escape = (
 	return literal_string_escape$79(input);
 };
 const literal_string_raw = (input: PathInput<GoMap, 'literal.string.raw'>): ReturnType<typeof b.rawStringLiteral> => {
+	refuseOtherPath('literal.string.raw', input);
 	return literal_string_raw$227(input);
 };
 const pattern_wildcard = (input: PathInput<GoMap, 'pattern.wildcard'>) => {
+	refuseOtherPath('pattern.wildcard', input);
 	return pattern_wildcard$6(input);
 };
 const statement_break = (input: PathInput<GoMap, 'statement.break'>): ReturnType<typeof b.breakStatement> => {
+	refuseOtherPath('statement.break', input);
 	return statement_break$189(input);
 };
 const statement_continue = (input: PathInput<GoMap, 'statement.continue'>): ReturnType<typeof b.continueStatement> => {
+	refuseOtherPath('statement.continue', input);
 	return statement_continue$190(input);
 };
 const statement_empty = (input: PathInput<GoMap, 'statement.empty'>) => {
+	refuseOtherPath('statement.empty', input);
 	return statement_empty$177(input);
 };
 const type_expression_collection_list = (
 	input: PathInput<GoMap, 'type.expression.collection.list'>
 ): ReturnType<typeof b.sliceType> => {
+	refuseOtherPath('type.expression.collection.list', input);
 	return type_expression_collection_list$163(input);
 };
 const type_expression_instantiation = (
 	input: PathInput<GoMap, 'type.expression.instantiation'>
 ): ReturnType<typeof b.genericType> => {
+	refuseOtherPath('type.expression.instantiation', input);
 	return type_expression_instantiation$158(input);
 };
 const type_expression_parenthesized = (
 	input: PathInput<GoMap, 'type.expression.parenthesized'>
 ): ReturnType<typeof b.parenthesizedType> => {
+	refuseOtherPath('type.expression.parenthesized', input);
 	return type_expression_parenthesized$156(input);
 };
 export const portableBuild = {

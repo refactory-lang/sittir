@@ -1,6 +1,6 @@
 # Layout table: probes
 
-Measurements for the width setting's layout table. The note is `docs/superpowers/specs/2026-10-02-layout-table-design.md`. The oracle records and logs of the original runs (53 MB) are not kept here; the scripts regenerate them.
+Measurements for the width setting's layout table. The design they belong to is the [formatting spec](../../specs/2026-12-25-formatting-design.md). The oracle records and logs of the original runs (53 MB) are not kept here; the scripts regenerate them.
 
 - The design note: Its "Tools" section says which of these scripts should become real tools and why; its open questions are at the end.
 - `probes/`: every measurement script. Each header says what it measures, how to run it and what it prints.

@@ -778,6 +778,10 @@ Where a grammar package keeps its upstream parser: `.sittir/upstream.wasm`, the 
 
 A grammar's build table, read from `.sittir/portable-build-table.json`, or `undefined` for a grammar with no bindings. The table is codegen's record of how each path is built, beside the portable node model; tests and tools read it, and nothing a package ships does.
 
+### `packages/codegen/src/grammars.ts::readPortableReadTable`
+
+A grammar's read table, read from `.sittir/portable-read-table.json`, or `undefined` for a grammar with no bindings.
+
 ### `packages/codegen/src/corpus.ts::CORPUS_ROOT`
 
 `packages/codegen/fixtures/`. Each grammar owns `<grammar>/upstream/` (the
@@ -1264,3 +1268,7 @@ An emit diagnostic as one line: the path and slot it names, or its module, then 
 ### `packages/codegen/src/emit-generated.ts::emitGenerated`
 
 One module's text from its pinned emitter (`emitModule`). A pinned gap throws `GrammarDiagnosticError`, so a grammar is never left half written: `generate` returns nothing for its caller to write. An emit with no text and no gap is a bug of the emitter and throws an error naming the module.
+
+### `packages/codegen/src/emit-generated.ts::formattedSource`
+
+A generated TypeScript module's text, formatted for the path it is written to. A text the formatter can't read throws, and so does a character past ASCII (`assertAsciiSource`).

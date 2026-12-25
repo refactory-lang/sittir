@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const PACKAGE = resolve(import.meta.dirname, '../../../python');
-const PORTABLE_MODULE = /python\/src\/portable\/(?:build|project|index)\.ts$/;
+const PORTABLE_MODULE = /python\/src\/portable\/(?:build|index|is|paths|project|query)\.ts$/;
 
 async function bundled(contents: string): Promise<{ readonly upFront: readonly string[]; readonly later: readonly string[] }> {
 	const { metafile } = await build({
@@ -37,17 +37,17 @@ describe('what a bundle carries of the portable modules', () => {
 	it.each([
 		['the ordinary engine', '{}'],
 		['the strict engine', "{ api: 'strict' }"]
-	])('%s loads none of them up front', async (_, options) => {
+	])('%s loads the guards up front, and what an engine or a portable engine reads later', async (_, options) => {
 		const { upFront, later } = await bundled(`import python from './src/index.ts';\nusing engine = await python.createEngine(${options});\nconsole.log(engine.parse('x').$type);\n`);
-		expect(upFront).toEqual([]);
-		expect(later).toEqual(['build.ts', 'index.ts', 'project.ts']);
+		expect(upFront).toEqual(['is.ts', 'paths.ts']);
+		expect(later).toEqual(['build.ts', 'project.ts', 'query.ts']);
 	});
 
-	it('an ordinary engine that builds through the portable builders carries them and no projection', async () => {
+	it('an ordinary engine that builds through the portable builders carries them, its guards and no projection', async () => {
 		const { upFront } = await bundled(
 			"import python from './src/index.ts';\nimport { scopeBuilders } from '@sittir/common/engine';\nimport { portableBuild } from './src/portable/build.ts';\nusing engine = await python.createEngine();\nconsole.log(String(engine.render(scopeBuilders(engine, portableBuild).statement.empty())));\n"
 		);
-		expect(upFront).toEqual(['build.ts']);
+		expect(upFront).toEqual(['build.ts', 'is.ts', 'paths.ts']);
 	});
 
 	it('a module that imports the projection and uses none of it carries nothing of it', async () => {

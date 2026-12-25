@@ -60,6 +60,8 @@ import {
 import { classifySlot, buildSupertypeNodeSet, slotKindNames } from '../../compiler/model/slot-kinds.ts';
 import type { SlotClass } from '../../compiler/model/slot-kinds.ts';
 import { nodeRsText } from './node-rs-text.ts';
+import { functionOf } from './render-functions.ts';
+import { argumentsText } from './rust-arguments-text.ts';
 
 // ---------------------------------------------------------------------------
 // classifySlot — exported helper
@@ -389,9 +391,13 @@ describe('render options on nodes', () => {
 		expect(choice).toBeDefined();
 		const enumSrc = src.slice(src.indexOf(`pub enum ${choice} {`));
 		expect(enumSrc.slice(0, enumSrc.indexOf('\n}\n'))).toMatch(/^    Semi,$/m);
-		expect(extractFnBody(src, 'render_lexical_declaration')).toMatch(
-			/if terminator\.kind_in\(&\*w, &\[::sittir_core::types::KindId\(\d+\)\]\) \{ w\.site_at\(options::SITE_LEXICAL_DECLARATION_SEMI_BEFORE\); \}\s*::sittir_core::layout::BodyLayout::render_unit\(node\.layout\(\), "_terminator", ::sittir_core::types::ItemIndex\(0\), w, \|w\| terminator\.render\(w\)\)\?;/
-		);
+		const { body } = functionOf({ nodeInput: _nodeInput.get('typescript')! }, 'render', 'render_lexical_declaration');
+		const at = body.findIndex((statement) => statement.tag === 'slot' && statement.field === 'terminator');
+		expect(body[at - 1]).toEqual({
+			tag: 'if',
+			arms: [{ when: { tag: 'kindIn', field: 'terminator', kindIds: [expect.any(Number)] }, body: [{ tag: 'site', site: 'SITE_LEXICAL_DECLARATION_SEMI_BEFORE' }] }]
+		});
+		expect(body[at]).toEqual({ tag: 'slot', field: 'terminator', unit: '_terminator' });
 		const render = src.slice(src.indexOf(`impl ::sittir_core::render::Render for ${choice} {`));
 		const arms = render.slice(0, render.indexOf('\n}\n'));
 		expect(arms).toMatch(/::Semi => render_semi\(w\),/);
@@ -459,14 +465,12 @@ describe('the typed sink replaces the mark-based Display path', () => {
 
 	it("gives a list slot's gaps its stored layout before the seats fill them", async () => {
 		const nodeRs = await getRustTemplatesRs();
-		const body = prepareBody(nodeRs, 'ArgumentsElements');
-		expect(body).toContain(
-			'{ let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_item"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.item, overlay, slot.as_deref()); }'
-		);
+		const { gaps, seats } = functionOf({ nodeInput: _nodeInput.get('rust')! }, 'prepareFunction', 'prepare_arguments_elements');
 		// The stored layout is set first: the seats fill only the gaps it left unset, and the view
 		// resolves the list's separator sites as it writes.
-		expect(body).not.toContain('SEPARATOR_SPACE');
-		expect(body.indexOf('SlotTarget::fill_gaps')).toBeLessThan(body.indexOf('SeatSlot::fill_seats'));
+		expect(gaps).toEqual([{ field: 'item', key: '_item' }]);
+		expect(seats.map(({ field }) => field)).toEqual(['item']);
+		expect(prepareBody(nodeRs, 'ArgumentsElements')).not.toContain('SEPARATOR_SPACE');
 		expect(nodeRs).not.toContain('fill_list_gaps');
 		expect(nodeRs).not.toContain('fn source_gap(');
 		expect(nodeRs).not.toContain('classify_list_gaps');
@@ -539,7 +543,10 @@ describe('the typed sink replaces the mark-based Display path', () => {
 	it('reads a depth token off its kind and not off a sentinel default', async () => {
 		const nodeRs = await getRustTemplatesRs();
 		expect(nodeRs).not.toMatch(/[\u{FFFE}\u{FDD0}-\u{FDD3}]/u);
-		expect(nodeRs).toContain('{ w.dedent(::sittir_core::layout_kinds::LayoutKinds::NEWLINE); Ok::<(), ::sittir_core::render::RenderError>(()) }');
+		expect(functionOf({ nodeInput: _nodeInput.get('rust')! }, 'renderFixed', 'render_dedent')).toMatchObject({
+			own: { depth: true },
+			body: [{ tag: 'dedent', kinds: { member: 'NEWLINE' } }]
+		});
 	});
 
 	it('prepares every node through the render context and renders with its sources', async () => {
@@ -664,7 +671,7 @@ describe('node read facts', () => {
 	const ownId = (n: AssembledNode): number => findKindEntry(model.kindEntries, n.kind)!.id;
 	const args = (struct: string): string => {
 		const n = node(struct);
-		return nodeArgs(n, ownId(n), ctx, storageNodeOf(n).slots);
+		return argumentsText(nodeArgs(n, ownId(n), ctx, storageNodeOf(n).slots));
 	};
 	const slot = (struct: string, storageName: string) => storageNodeOf(node(struct)).slots.find((s) => s.storageName === storageName)!;
 	const shape = (s: AssembledNonterminal) => nodeSlotShapeOf(s, model.nodeMap);
@@ -689,8 +696,8 @@ describe('node read facts', () => {
 	it('selects list reading from its item slot and preserves its separator and optional flank', () => {
 		const list = node('ParametersElementsNode') as AssembledList;
 		expect(args('ParametersElementsNode')).toBe('kind = kind::PARAMETERS_ELEMENTS, item = item, wrapped_items');
-		expect(slotArgs(slot('ParametersElementsNode', 'item'), list, shape(slot('ParametersElementsNode', 'item')), ctx)).toBe('field = field::ITEM, separator = kind::COMMA');
-		expect(flankArgs(list)).toBe('trailing = 0');
+		expect(argumentsText(slotArgs(slot('ParametersElementsNode', 'item'), list, shape(slot('ParametersElementsNode', 'item')), ctx))).toBe('field = field::ITEM, separator = kind::COMMA');
+		expect(argumentsText(flankArgs(list)!)).toBe('trailing = 0');
 	});
 
 	it('marks a list whose items are wrappers its view reads through, and only such a list', () => {
@@ -766,11 +773,11 @@ describe('node read facts', () => {
 		const [content] = envelopeStorage.slots.flatMap((s) => slotKindNames(s));
 		const nodes = new Map([...model.nodeMap.nodes, [item!, envelope], [content!, list]]);
 		const over = { ...ctx, nodeMap: { ...ctx.nodeMap, nodes } };
-		expect(nodeArgs(envelope, ownId(envelope), over, envelopeStorage.slots)).toMatch(/, display, content = content, content_list$/);
-		expect(nodeArgs(envelope, ownId(envelope), ctx, envelopeStorage.slots)).not.toMatch(/content_list/);
+		expect(argumentsText(nodeArgs(envelope, ownId(envelope), over, envelopeStorage.slots))).toMatch(/, display, content = content, content_list$/);
+		expect(argumentsText(nodeArgs(envelope, ownId(envelope), ctx, envelopeStorage.slots))).not.toMatch(/content_list/);
 		expect(() => nodeArgs(list, ownId(list), over, listStorage.slots)).not.toThrow();
-		expect(nodeArgs(list, ownId(list), over, listStorage.slots)).toMatch(/, shown_as = \[kind::_CLOSURE_PARAMETER\]/);
-		expect(nodeArgs(list, ownId(list), ctx, listStorage.slots)).not.toMatch(/shown_as/);
+		expect(argumentsText(nodeArgs(list, ownId(list), over, listStorage.slots))).toMatch(/, shown_as = \[kind::_CLOSURE_PARAMETER\]/);
+		expect(argumentsText(nodeArgs(list, ownId(list), ctx, listStorage.slots))).not.toMatch(/shown_as/);
 		if (envelope.modelType !== 'supertypeEnvelope') throw new Error('the envelope is an alias');
 		expect(envelopeListOf(envelope, over.nodeMap)).toBe(list);
 		expect(envelopeListOf(envelope, ctx.nodeMap)).toBeUndefined();
@@ -827,7 +834,7 @@ describe('node read facts', () => {
 		expect(args('ShebangNode')).toMatch(/, affixes = \("#!", "\\n"\)$/);
 		const leaf = node('EscapeSequenceSimpleNode');
 		const scanned: ReadFactsCtx = { ...ctx, nodeMap: { ...ctx.nodeMap, externals: [...(ctx.nodeMap.externals ?? []), { type: SYMBOL, name: leaf.kind }] } };
-		expect(nodeArgs(leaf, ownId(leaf), scanned, (leaf as AbstractAssembledCompound).slots)).toMatch(/, affixes = \("\\\\", ""\), scanned$/);
+		expect(argumentsText(nodeArgs(leaf, ownId(leaf), scanned, (leaf as AbstractAssembledCompound).slots))).toMatch(/, affixes = \("\\\\", ""\), scanned$/);
 	});
 
 	it('reads an own-text leaf whose interior spells an affix as several literals', () => {
@@ -837,7 +844,7 @@ describe('node read facts', () => {
 		const split = Object.assign(Object.create(Object.getPrototypeOf(leaf) as object) as object, leaf, {
 			interiorTree: [{ lit: '#' }, { lit: '!' }, ...rest]
 		}) as AssembledNode;
-		expect(nodeArgs(split, ownId(leaf), ctx, (split as AbstractAssembledCompound).slots)).toMatch(/, affixes = \("#!", "\\n"\)$/);
+		expect(argumentsText(nodeArgs(split, ownId(leaf), ctx, (split as AbstractAssembledCompound).slots))).toMatch(/, affixes = \("#!", "\\n"\)$/);
 	});
 
 	it('refuses an own-text leaf whose interior is not its affixes around its one slot', () => {
@@ -875,7 +882,7 @@ describe('node read facts', () => {
 			const holds = holdsText.get(rustNodeStructName(n));
 			if (holds === undefined || n.foldedInto !== undefined) continue;
 			structs++;
-			const reads = /^kind = [\w:]+, text\b/.test(nodeArgs(n, ownId(n), ctx, storageNodeOf(n).slots));
+			const reads = /^kind = [\w:]+, text\b/.test(argumentsText(nodeArgs(n, ownId(n), ctx, storageNodeOf(n).slots)));
 			expect(reads, n.kind).toBe(holds);
 		}
 		expect(structs).toBeGreaterThan(0);
@@ -890,13 +897,13 @@ describe('node read facts', () => {
 	});
 
 	it('routes a presence slot by its field and names its keyword', () => {
-		expect(slotArgs(slot('LetDeclarationNode', 'mutable'), node('LetDeclarationNode'), shape(slot('LetDeclarationNode', 'mutable')), ctx)).toBe(
+		expect(argumentsText(slotArgs(slot('LetDeclarationNode', 'mutable'), node('LetDeclarationNode'), shape(slot('LetDeclarationNode', 'mutable')), ctx))).toBe(
 			'field = field::MUTABLE, presence = kind::MUTABLE_SPECIFIER'
 		);
 	});
 
 	it('reads an enum kind by its own id, and its own node by the member its tokens spell', () => {
-		expect(enumKindArgs(ownId(node('PrimitiveTypeEnum')), ctx)).toBe('kind = kind::_PRIMITIVE_TYPE, spelled');
+		expect(argumentsText(enumKindArgs(ownId(node('PrimitiveTypeEnum')), ctx))).toBe('kind = kind::_PRIMITIVE_TYPE, spelled');
 	});
 
 	it('refuses two slots of one kind that take the same untagged kind', () => {
@@ -929,7 +936,7 @@ describe('node read facts for an aliased presence keyword', () => {
 		const owner = [...model.nodeMap.nodes.values()].find((n) => rustNodeStructName(n) === struct);
 		if (owner === undefined) throw new Error(`no kind emits ${struct}`);
 		const s = storageNodeOf(owner).slots.find((each) => each.storageName === storageName)!;
-		return slotArgs(s, owner, nodeSlotShapeOf(s, model.nodeMap), ctx);
+		return argumentsText(slotArgs(s, owner, nodeSlotShapeOf(s, model.nodeMap), ctx));
 	};
 
 	it('reads a keyword the site aliases by the display id the alias shows', () => {
@@ -946,7 +953,7 @@ describe('node attributes', () => {
 		const src = await getRustTemplatesRs();
 		expect(src).toContain('use super::{field_ids as field, kind_ids as kind};');
 		expect(src).toMatch(
-			/#\[derive\(Debug, Clone, PartialEq, ::sittir_core::Node\)\]\n#\[node\(kind = kind::FUNCTION_ITEM, displays = \[kind::_METHOD_DECLARATION\], layout = \[kind::FN_KEYWORD, kind::DASH_GT\], words = 11, order = \[visibility_modifier, defaultness, const_, async_, unsafe_, extern_, name, type_parameters, parameters, return_type, where_clause, body\], edges = \(\[slot\(visibility_modifier\), slot\(defaultness\), slot\(const_\), slot\(async_\), slot\(unsafe_\), slot\(extern_\), token\(kind::FN_KEYWORD\)\], \[slot\(body\)\]\), fields = FunctionItemFields, prepare = FunctionItemPrepare, view = FunctionItemNodeRecord, prepare_fn = prepare_function_item\)\]\npub struct FunctionItemNode \{\n    #\[wire\(key = "\$type"\)\]\n    pub kind: KindId,/
+			/#\[derive\(Debug, Clone, PartialEq, ?::sittir_core::Node\)\]\n#\[node\(kind = kind::FUNCTION_ITEM, displays = \[kind::_METHOD_DECLARATION\], layout = \[kind::FN_KEYWORD, kind::DASH_GT\], words = 11, order = \[visibility_modifier, defaultness, const_, async_, unsafe_, extern_, name, type_parameters, parameters, return_type, where_clause, body\], edges = ?\(\[slot\(visibility_modifier\), slot\(defaultness\), slot\(const_\), slot\(async_\), slot\(unsafe_\), slot\(extern_\), token\(kind::FN_KEYWORD\)\], \[slot\(body\)\]\), fields = FunctionItemFields, prepare = FunctionItemPrepare, view = FunctionItemNodeRecord, prepare_fn = prepare_function_item\)\]\npub struct FunctionItemNode \{\n    #\[wire\(key = "\$type"\)\]\n    pub kind: KindId,/
 		);
 		expect(extractStructBody(src, 'FunctionItemNode')).toMatch(/    #\[slot\(field = field::NAME, word = 5\)\]\n    pub name: /);
 		expect(extractStructBody(src, 'ParametersElementsNode')).toMatch(/    #\[flank\(trailing = 0\)\]\n    pub delimiter: Option<::sittir_core::types::Delimiter>,/);
@@ -995,7 +1002,9 @@ describe('a slot whose only scalar source is an enum of immediate tokens', () =>
 	it('keeps its adjacency flag and the renderer writes it', async () => {
 		const scm = await getNodeRsForGrammar('scm');
 		expect(extractStructBody(scm, 'PredicateNode')).toContain('pub type_: ::sittir_core::SlotValue<PredicateTypeEnum, true>,');
-		expect(extractFnBody(scm, 'render_predicate_type')).toContain('w.leaf_kind(');
+		expect(extractFnBody(scm, 'render_predicate')).toContain('type_.render(w)');
+		const writer = scm.slice(scm.indexOf('impl ::sittir_core::render::Render for PredicateTypeEnum {'));
+		expect(writer.slice(0, writer.indexOf('\n}\n'))).toMatch(/w\.text\(match self \{\s*Self::Question => "\?",\s*Self::Bang => "!",/);
 	}, 120_000);
 });
 
@@ -1064,7 +1073,7 @@ describe('the wire codec facts', () => {
 
 	it('derives the codec alone for trivia', async () => {
 		const src = await getRustTemplatesRs();
-		expect(src).toMatch(/#\[derive\(Debug, Clone, PartialEq, ::sittir_core::Node\)\]\n#\[node\(choice, stamp = kind::decided_kind, codec_only\)\]\npub enum TriviaNode \{/);
+		expect(src).toMatch(/#\[derive\(Debug, Clone, PartialEq, ?::sittir_core::Node\)\]\n#\[node\(choice, stamp = kind::decided_kind, codec_only\)\]\npub enum TriviaNode \{/);
 		expect(src).toMatch(/    #\[node\(text\)\]\n    #\[kind\([^\n]*\)\]\n    Text\(::sittir_core::trivia::TriviaText\),/);
 		expect(src).toMatch(/    #\[node\(verbatim\)\]\n    Verbatim\(VerbatimNode\),\n    #\[node\(text\)\]/);
 	});
@@ -1101,50 +1110,6 @@ describe('the render module emitter', () => {
 		const joined = new RenderModuleEmitter({ grammar: 'typescript', nodeMap, generatedIdTables, ...inputs }).finalize(templates);
 		expect(await nodeRsText(joined.emit, 'test typescript joins')).toContain('.with_join_pairs(&[(61, 62)]); // "=>"');
 	}, 120_000);
-});
-
-/** The Rust item a line at the left margin starts, without the names it declares. */
-function rustForm(line: string): string | undefined {
-	const macro = /^(?:::)?(?:\w+::)*(\w+!)/.exec(line);
-	if (macro !== null) return macro[1];
-	const trait = /^impl(?:<[^>]*>)? (?:::)?(?:\w+::)*(\w+)(?:<[^>]*>)? for /.exec(line);
-	if (trait !== null) return `impl ${trait[1]}`;
-	return /^(?:pub )?(\w+) /.exec(line)?.[1] ?? /^#!\[\w+/.exec(line)?.[0];
-}
-
-describe('the node.rs input', () => {
-	it('gives as text only these forms, and no declaration', async () => {
-		await getRustTemplatesRs();
-		const { items } = _nodeInput.get('rust')!;
-		const forms = items.flatMap((item) => (item.kind === 'text' ? item.text.split('\n').flatMap((line) => rustForm(line) ?? []) : []));
-		expect([...new Set(forms)].sort()).toEqual([
-			'#![allow',
-			'fn',
-			'grammar_nodes!',
-			'impl DelimiterToken',
-			'impl Edged',
-			'impl FromTriviaText',
-			'impl KindOf',
-			'impl Prepare',
-			'impl Render',
-			'impl SeatTarget',
-			'impl SetFacet',
-			'impl TriviaSeam',
-			'records_codec!',
-			'static',
-			'type',
-			'use'
-		]);
-	});
-
-	it('gives as text the arguments of only these attributes', async () => {
-		await getRustTemplatesRs();
-		const { items } = _nodeInput.get('rust')!;
-		const attributes = items.flatMap((item) =>
-			item.kind === 'declaration' ? [item.attributes, ...(item.tag === 'struct' ? item.fields : item.variants).map((held) => held.attributes)].flat() : []
-		);
-		expect([...new Set(attributes.flatMap(({ name, args }) => (args === undefined ? [] : [name])))].sort()).toEqual(['derive', 'flank', 'kind', 'node', 'slot', 'space', 'wire']);
-	});
 });
 
 describe('the payload ceiling', () => {

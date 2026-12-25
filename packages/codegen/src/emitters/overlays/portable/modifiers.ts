@@ -1,4 +1,5 @@
-import type { PortableCondition, QueryPlan, QuerySubject, SlotModifierRefusal, SlotModifierTest, SlotSubject } from '@sittir/types';
+import type { PortableCondition } from '@sittir/model/portable-read-table';
+import type { QueryPlan, QuerySubject, SlotModifierRefusal, SlotModifierTest, SlotSubject } from '@sittir/types';
 import { emitShapeFailure } from '../../../compiler/diagnostics/emit-diagnostics.ts';
 import { WILDCARD } from '../../../bindings/facts.ts';
 import { capturedKinds, type SlotRoute } from '../../../bindings/routes.ts';

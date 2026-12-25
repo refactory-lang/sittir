@@ -1,10 +1,15 @@
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { onlyPathOf, slotClaimsOf } from '@sittir/model/portable-unread';
+import type { PortableReadTable } from '@sittir/model/portable-read-table';
+import type { QuerySlots } from '@sittir/types';
+import { readableEntries } from '../../../bindings/read-entries.ts';
 import { REPO_ROOT } from '../../../grammars.ts';
 import type { PortableSlotRoute } from '@sittir/model/portable-table';
 import type { EmitInputs, EmitModule, EmitOutput } from '../../inputs/index.ts';
+import type { PathsEmitInput } from '../../inputs/portable-project.ts';
 
 const RESULT = 'EMITTED ';
 const LIMIT_MS = 120_000;
@@ -65,7 +70,7 @@ export const projectThroughPin = (input: Pick<ProjectionInput, 'root' | 'arms' |
 	emitThroughPin('src/portable/project.ts', {
 		grammar: 'python',
 		kindNames: {},
-		imports: { values: '@sittir/common/portable/utils', natives: '../wrap.js' },
+		imports: { values: '@sittir/common/portable/utils', natives: '../wrap.js', paths: './paths.js' },
 		containers: [],
 		hoisted: {},
 		fixedText: {},
@@ -77,5 +82,37 @@ export const projectThroughPin = (input: Pick<ProjectionInput, 'root' | 'arms' |
 		contentTokens: {},
 		admitsOnlyWhitespace: [],
 		entries: {},
+		idPaths: {},
 		...input
+	});
+
+export async function loadEmitted<M extends EmitModule>(module: M, input: EmitInputs[M]): Promise<Readonly<Record<string, unknown>>> {
+	const { text, diagnostics } = emitThroughPin(module, input);
+	if (text === undefined) throw new Error(`${module} is not emitted: ${JSON.stringify(diagnostics)}`);
+	const cache = join(REPO_ROOT, 'packages/codegen/node_modules/.cache');
+	mkdirSync(cache, { recursive: true });
+	const dir = mkdtempSync(join(cache, 'emitted-'));
+	try {
+		writeFileSync(join(dir, 'module.ts'), text);
+		return (await import(join(dir, 'module.ts'))) as Readonly<Record<string, unknown>>;
+	} finally {
+		rmSync(dir, { recursive: true, force: true });
+	}
+}
+
+export type PathReader = (node: { readonly $type: number }) => string | undefined;
+
+export async function emittedPathReader(input: PathsEmitInput): Promise<PathReader> {
+	const paths = (await loadEmitted('src/portable/paths.ts', input)) as Readonly<Record<string, PathReader>>;
+	return (node) => (paths[`pathOf${node.$type}`] ?? (() => onlyPathOf(input.entries[node.$type] ?? [])))(node);
+}
+
+export const pathReader = ({ entries, fixedText }: Pick<PortableReadTable, 'entries' | 'fixedText'>, querySlots: QuerySlots): Promise<PathReader> =>
+	emittedPathReader({
+		hoisted: {},
+		querySlots,
+		slots: {},
+		imports: { values: '@sittir/common/portable/guards' },
+		fixedText,
+		entries: Object.fromEntries(Object.entries(entries).map(([kind, held]) => [Number(kind), slotClaimsOf(readableEntries(held))]))
 	});

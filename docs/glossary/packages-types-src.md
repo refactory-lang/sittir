@@ -408,7 +408,7 @@ Whether a type carries the `CountedKeyword` brand. It distributes over a union, 
 
 ### `packages/types/src/query-plan.ts::QueryPlan`
 
-The plan language one condition compiles to, which the native walk and `holds` both evaluate. Leaves read the values a slot holds, the slot named by its number in each kind (`SlotSubject`): `eq` and `match` their text, `present` that one exists, and `is` their kind ids: the id the read stores for a value it stores as a unit (an enum kind's member, however its node spells it), and the stamped kind id of any other. An `is` leaf may instead test the node itself (`SelfText`), by its stamped kind: under a `child` step that guards a kind's own plan to the nodes of that kind. The ids are expanded by membership when the plan is compiled, as `ofType` expands them, so the evaluators compare ids and never names. `child` moves the condition to a node the slot holds, narrowed by an anchor, so a flag spelled inside a wrapper (rust `function_item (function_modifiers "async")`) is still one plan. `not`, `and` and `or` combine. A constant is `and` or `or` over no plans, never an op of its own: a plan that always holds (a flag the kind's own form spells) is `{ op: 'and', of: [] }`, and one that never holds is `{ op: 'or', of: [] }`.
+The plan language one condition compiles to, which the native walk and `holds` both evaluate. Leaves read the values a slot holds, the slot named by its number in each kind (`SlotSubject`): `eq` and `match` their text, `present` that one exists, and `is` their kind ids: the id the read stores for a value it stores as a unit (an enum kind's member, however its node spells it), and the stamped kind id of any other. An `is` leaf may instead test the reached value itself (`SelfText`), a node by its stamped kind and a unit by the id the read stores for it: under a `child` step that guards a kind's own plan to the nodes of that kind. The ids are expanded by membership when the plan is compiled, as `ofType` expands them, so the evaluators compare ids and never names. `child` moves the condition to a value the slot holds, a node or a unit, narrowed by an anchor that counts both, so a flag spelled inside a wrapper (rust `function_item (function_modifiers "async")`) is still one plan. `not`, `and` and `or` combine. A constant is `and` or `or` over no plans, never an op of its own: a plan that always holds (a flag the kind's own form spells) is `{ op: 'and', of: [] }`, and one that never holds is `{ op: 'or', of: [] }`.
 
 ### `packages/types/src/node-surface.ts::SlotModifiersHintOf`
 
@@ -536,7 +536,7 @@ Each kind's slot flags by stamped kind id and slot accessor (`slotFlagsOf`): for
 
 ### `packages/types/src/query-plan.ts::StepAnchor`
 
-The one anchor vocabulary shared by a portable read test's `via` step, a plan's `child` step and a build table's step (`PortableSlotStep::anchor`), declared beside the table so the pinned emitter's input imports nothing: `first`, `last`, or `only`, which reaches the node only when the slot holds exactly one.
+The one anchor vocabulary shared by a portable read test's `via` step, a plan's `child` step and a build table's step (`PortableSlotStep::anchor`), declared with the query plan, which the build table's module in `@sittir/model` imports it from: `first`, `last`, `rest`, which reaches every value after the first, or `only`, which reaches the value only when the slot holds exactly one.
 
 ### `packages/types/src/query-plan.ts::SlotSubject`
 
@@ -1271,10 +1271,6 @@ A root that saves itself. `$save(path)` returns the pending write of the root th
 ### `packages/types/src/engine-api.ts::StructureRow::arms`
 
 The arms of a kind's one required choice of arms, emitted from the arm stamps that also type the builder's `ArmRows` (`armRowsOf`). `checkArms` reads it on each built node in `'runtime'` mode, so the refusal and the types agree on which slots go together.
-
-### `packages/types/src/portable.ts::PortableRows::modifiers`
-
-The flag query for a portable row.
 
 ### `packages/types/src/portable.ts::PortableNamespace`
 
@@ -2307,6 +2303,30 @@ A native slot read: called on the node, returns the slot as the tree stores it.
 ### `packages/types/src/query.ts::NativeSlots`
 
 A tree's native slot reads, by kind id and accessor name.
+
+### `packages/types/src/query.ts::QueryModifiers::planOf`
+
+The generated `switch` over kind and modifier that a recorder's `is` asks. `null`, a modifier that depends on the node's context, and `undefined`, one the kind does not declare, are refused with different messages.
+
+### `packages/types/src/query.ts::QueryModifiers::isDeclared`
+
+The check a `where` runs before its view's kinds are known.
+
+### `packages/types/src/query.ts::QuerySlotModifiers::testOf`
+
+The generated `switch` a slot's `is` asks. The answer gives the kinds that always carry the modifier and those whose own plan tells, or a refusal that names the kind whose context decides it.
+
+### `packages/types/src/query.ts::QuerySlotModifiers::isDeclared`
+
+The check a `where` runs on a slot before its view's kinds are known.
+
+### `packages/types/src/query.ts::QueryPath`
+
+What `ofType` needs of one portable kind or namespace: the kinds it admits, and the guard's own test where they do not decide it.
+
+### `packages/types/src/query.ts::QueryPaths`
+
+The `queryPaths` hook, a generated `switch` on the path. `undefined` stands for a path the language does not read, and is what a caller's own text gives.
 
 ### `packages/types/src/vocabulary/features/valued-blocks/statement.ts::Statement::Loop`
 

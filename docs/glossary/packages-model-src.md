@@ -476,7 +476,7 @@ How a container reads as its element: the element slot's kinds and terminals, an
 
 ### `packages/model/src/node-model-portable.ts::SlotStep`
 
-One step of a member's build path: a slot of an owning kind, narrowed to its first, last or only node when the step is anchored (`slotAnchor`).
+One step of a member's build path: a slot of an owning kind, narrowed to its first, last or only value, a node or a unit, or to every one after the first (`rest`), when the step is anchored (`slotAnchor`).
 
 ### `packages/model/src/node-model-portable.ts::ModelSlot`
 
@@ -653,6 +653,10 @@ A readable claim of a kind: the path it names, the conditions that must all hold
 ### `packages/model/src/portable-unread.ts::slotClaimsOf`
 
 A kind's claims from its readable entries (`facts.ts::readableEntries`), with each entry's refinements stamped as indices. The generated reader's input and the read types take theirs from here.
+
+### `packages/model/src/portable-unread.ts::onlyPathOf`
+
+The one path a kind reads as, where its only readable entry has no test; `undefined` where a node of the kind has to be tested.
 
 ### `packages/model/src/portable-unread.ts::SeatFacts`
 
@@ -2374,7 +2378,47 @@ Where a grammar package keeps its portable build table, beside the generated bui
 
 ### `packages/model/src/grammars.ts::PORTABLE_PROJECT_FILE`
 
-Where a grammar package keeps its generated portable reader, beside the build module: `portable/project.ts`. It is written after the rows and the table, which its input is read from, and a grammar with no portable table has none.
+Where a grammar package keeps its generated portable reader, beside the build module: `portable/project.ts`. It is written after the read table and the build table, which its input is made from, and a grammar with no portable table has none.
+
+### `packages/model/src/portable-read-table.ts::PortableReadTable`
+
+How a grammar's nodes read as vocabulary paths: the kinds of each path, each kind's read entries in read order, the facts its container spells, the text of each fixed kind, the literal kinds (whose text is a value and not a word of the language), and the modifier plans of each kind and slot. Codegen writes it to `.sittir/portable-read-table.json` beside the build table, emits the path, guard, query and reader modules from it, and tools and tests read it. Nothing a package ships reads it.
+
+### `packages/model/src/portable-read-table.ts::PortablePath`
+
+The kinds read at or under a path; whether the path is a namespace or an alias, which name no kind of their own; and what the aliases the language holds there reach.
+
+### `packages/model/src/portable-read-table.ts::PortableReadEntry`
+
+One claim on a kind: the path it reads as, the kinds that must enclose the node, nearest first (`null` for any), the conditions that must all hold, and the paths it refines.
+
+### `packages/model/src/portable-read-table.ts::PortableCondition`
+
+One condition of a read entry: `up` parents out from the node (0 is the node itself), the `via` steps reached from there, and the plan that must hold over what they reach.
+
+### `packages/model/src/portable-read-table.ts::ModifierPlans`
+
+The plan of each modifier a kind declares, `null` for one that depends on the node's context.
+
+### `packages/model/src/portable-read-table.ts::SlotModifierTests`
+
+How each slot of a kind, by accessor, tests each modifier the kinds it holds declare.
+
+### `packages/model/src/grammars.ts::PORTABLE_IS_FILE`
+
+Where a grammar package keeps its portable guards and kinds: `portable/is.ts`, which its descriptor imports.
+
+### `packages/model/src/grammars.ts::PORTABLE_QUERY_FILE`
+
+Where a grammar package keeps what its queries ask of the vocabulary: `portable/query.ts`, which its `api.ts` imports.
+
+### `packages/model/src/grammars.ts::PORTABLE_READ_TABLE_FILE`
+
+The file in `.sittir` that holds a grammar's read table (`PortableReadTable`).
+
+### `packages/model/src/grammars.ts::PORTABLE_PATHS_FILE`
+
+Where a grammar package keeps the generated functions that name a node's vocabulary path: `portable/paths.ts`, which the generated reader and guards import.
 
 ### `packages/model/src/grammars.ts::GRAMMAR_SHAPE_EMIT_SCRIPT`
 
@@ -3049,7 +3093,7 @@ The kind ids of the tokens whose text is always white space, such as what follow
 
 ### `packages/model/src/portable-table.ts::PortableSlotStep::anchor`
 
-The anchor a binding's `.` pins on a step that holds a list: `first`, `last` or `only`. The walk takes that item of the list (`anchored`, none for `only` unless the list holds exactly one) before the step's `kinds` filter, so python's `doc` reads the string that opens a body: `def f():⏎    "s"⏎    x` reads `doc: "s"`, and `def f():⏎    x⏎    "s"` reads none, because the first statement is not a string and the filter does not look past it. The table stamps it only on a `many` step that another step follows; a step that ends its route reads the whole list. Where an anchored route takes the first item of a list route of the same arm, that list route is `anchored` (`PortableSlotRoute::anchored`).
+The anchor a binding pins on a step that holds a list: `first`, `last` or `only`, or `rest`, every item after the first. The walk takes those items of the list (`anchored`, none for `only` unless the list holds exactly one) before the step's `kinds` filter, so python's `doc` reads the string that opens a body: `def f():⏎    "s"⏎    x` reads `doc: "s"`, and `def f():⏎    x⏎    "s"` reads none, because the first statement is not a string and the filter does not look past it. The table stamps `first`, `last` and `only` on a `many` step that another step follows, and `rest` also on the step that ends its route: python's setter reads its `parameter` from the items after `self`. Any other step that ends its route reads the whole list. Where an anchored route takes the first item of a list route of the same arm, that list route is `anchored` (`PortableSlotRoute::anchored`).
 
 ### `packages/model/src/portable-table.ts::PortableSlotRoute::anchored`
 

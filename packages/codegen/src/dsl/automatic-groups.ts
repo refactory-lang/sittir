@@ -96,14 +96,6 @@ export function visibleGroupSynthName(
 ): string | null {
 	const { groupDedupeMap, rulesBag, clauseGroupRules, ruleOrigins } = ctx;
 	const separatedListNameCounts = ctx.hoist?.separatedListNameCounts;
-	if (process.env.SITTIR_DEBUG_LISTNAME) {
-		const info = separatedListBodyInfo(content, ctx.sourceSymbols);
-		process.stderr.write(
-			`[listname] mint for parent='${parentKind}' list=${JSON.stringify(info)} counts=${
-				info?.elementName ? separatedListNameCounts?.get(pluralizeFieldName(info.elementName)) : '-'
-			}\n`
-		);
-	}
 	const underAmbientPrecs = (body: Rule): Rule => mintedBodyPrecs(body, ambientPrecs).reduceRight<Rule>((inner, wrapper) => withContent(wrapper, inner), body);
 	const registeredBody = underAmbientPrecs(content);
 	if (coveredByAuthoredGroup(registeredBody, ctx)) return null;

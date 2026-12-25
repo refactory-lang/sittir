@@ -75,7 +75,7 @@ describe('a claim that fixes the whole text of a node, on a path the vocabulary 
 
 	it("gives the path's guard the text", () => {
 		expect(outputs.surface).toContain(`\t"${STRING}": "str";`);
-		expect(outputs.surface).toContain(`\ttexts: { "int": ["${NUMBER}"], "str": ["${STRING}"] },`);
+		expect(outputs.surface).toContain(`\t"${NUMBER}": "int";`);
 	});
 
 	it('leaves a path that is no text a structure', async () => {

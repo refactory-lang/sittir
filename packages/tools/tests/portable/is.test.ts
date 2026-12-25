@@ -1,14 +1,12 @@
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { portableRowHasFacts } from '@sittir/common/engine';
-import { classifierOf, portable as shared } from '@sittir/common/portable';
-import type { PortableRows } from '@sittir/types';
+import { portableRowHasFacts } from '@sittir/codegen/bindings';
+import { readPortableReadTable } from '@sittir/codegen/grammars';
 import python from '../../../python/src/index.ts';
-import { rows as pythonRows } from '../../../python/src/portable/index.ts';
 import rust from '../../../rust/src/index.ts';
-import { rows as rustRows } from '../../../rust/src/portable/index.ts';
 import typescript from '../../../typescript/src/index.ts';
-import { rows as typescriptRows } from '../../../typescript/src/portable/index.ts';
+import { idPathOf } from '../../../codegen/src/emitters/overlays/portable/id-paths.ts';
+import { loadPathReader } from '../../src/validate/common.ts';
 import { releaseTrackedEngines } from '../helpers/track-engines.ts';
 
 vi.mock('@sittir/common', async (importOriginal) => (await import('../helpers/track-engines.ts')).trackingEngines(await importOriginal<typeof import('@sittir/common')>()));
@@ -20,15 +18,11 @@ type Guard = ((node: unknown) => boolean) & Record<string, unknown>;
 
 const kindOf = (item: Item): number => (typeof item === 'number' ? item : item.$type);
 
-const languages = {
-	python: [python, pythonRows],
-	rust: [rust, rustRows],
-	typescript: [typescript, typescriptRows]
-} as const satisfies Record<string, readonly [unknown, PortableRows]>;
+const languages = { python, rust, typescript } as const;
 
 async function surfaces(name: keyof typeof languages) {
-	const [descriptor, rows] = languages[name];
-	const language = descriptor as typeof rust;
+	const language = languages[name] as unknown as typeof rust;
+	const table = readPortableReadTable(name)!;
 	const engine = await createEngine(language);
 	const portable = (await createEngine(language, { api: 'portable' })) as unknown as { is: Record<string, unknown> };
 	const kindName = (item: Item) => engine.trivia.kindName(kindOf(item));
@@ -46,14 +40,14 @@ async function surfaces(name: keyof typeof languages) {
 		return out;
 	};
 	const at = (path: string): Guard => path.split('.').reduce<unknown>((g, s) => (g as Record<string, unknown>)[s], portable.is) as Guard;
-	const idsAt = (path: string): readonly number[] => rows.table.paths[path]?.ids ?? [];
-	const paths = (): string[] => Object.keys(rows.table.paths);
+	const idsAt = (path: string): readonly number[] => table.paths[path]?.ids ?? [];
+	const paths = (): string[] => Object.keys(table.paths);
 	const find = (source: string, kind: string, text?: string, nth = 0): Item => {
 		const hit = located(source).filter((n) => kindName(n) === kind && (text === undefined || (typeof n !== 'number' && (n.$text?.() ?? n.$render?.()) === text)))[nth];
 		if (hit === undefined) throw new Error(`no ${kind}${text === undefined ? '' : ` '${text}'`} in ${JSON.stringify(source)}`);
 		return hit;
 	};
-	return { engine, located, at, idsAt, paths, find, kindName, rows };
+	return { engine, located, at, idsAt, paths, find, kindName, table };
 }
 
 describe('portable is: python', async () => {
@@ -800,20 +794,16 @@ describe('portable is: the root of a file', () => {
 
 describe('portable is: a namespace', () => {
 	const SOURCE = 'class A {\n  m() {}\n}\nconst l = [1, 2];\n';
-	const sharedAt = (path: string): Guard => path.split('.').reduce<unknown>((g, s) => (g as Record<string, unknown>)[s], shared.is) as Guard;
-
-	it("reads a node under a namespace as the namespace, through the language's guards and the shared ones", async () => {
+	it("reads a node under a namespace as the namespace", async () => {
 		const { at, find } = await surfaces('typescript');
 		const method = find(SOURCE, 'method_definition_plain');
 		const declared = find(SOURCE, 'class_declaration');
 		const list = find(SOURCE, 'array');
-		for (const is of [at, sharedAt]) {
-			expect(is('declaration.member')(method)).toBe(true);
-			expect(is('declaration.member')(declared)).toBe(false);
-			expect(is('declaration.type')(declared)).toBe(true);
-			expect(is('expression.collection')(list)).toBe(true);
-			expect(is('expression.collection')(method)).toBe(false);
-		}
+		expect(at('declaration.member')(method)).toBe(true);
+		expect(at('declaration.member')(declared)).toBe(false);
+		expect(at('declaration.type')(declared)).toBe(true);
+		expect(at('expression.collection')(list)).toBe(true);
+		expect(at('expression.collection')(method)).toBe(false);
 	});
 });
 
@@ -825,8 +815,9 @@ describe('portable is agrees with one classification', () => {
 	} as const;
 	for (const name of Object.keys(SOURCES) as (keyof typeof SOURCES)[]) {
 		it(`${name}: each guard names facts of one classification and admits the node's kind`, async () => {
-			const { located, at, idsAt, paths, rows } = await surfaces(name);
-			const readOf = classifierOf(rows);
+			const { located, at, idsAt, paths, table } = await surfaces(name);
+			const pathOf = (await loadPathReader(name))!;
+			const readOf = (item: Item): string | undefined => (typeof item === 'number' ? idPathOf(table, item) : pathOf(item));
 			const canonical = new Map<Guard, string>();
 			for (const path of paths()) {
 				const known = canonical.get(at(path));
@@ -836,8 +827,7 @@ describe('portable is agrees with one classification', () => {
 				const held = [...canonical].filter(([guard]) => guard(node)).map(([, path]) => path);
 				const read = readOf(node);
 				for (const path of held) {
-					const row = rows.table.paths[path];
-					expect(read === undefined ? row?.exact : portableRowHasFacts(path, row?.targets, read), `${path} holds for a node that reads as ${read}`).toBe(true);
+					expect(portableRowHasFacts(path, table.paths[path]?.targets, read), `${path} holds for a node that reads as ${read}`).toBe(true);
 					expect(idsAt(path)).toContain(kindOf(node));
 				}
 			}

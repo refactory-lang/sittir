@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { bootstrapDir, isBootstrapped } from '../../../bootstrap/bootstrap.ts';
 import type { RustTypeInput } from '../../inputs/render-module.ts';
+import { rustArg } from '../../rust-arguments.ts';
 import { emitThroughPin } from './support.ts';
 
 const hash = { grammar: 'regex', renderDir: 'rust/crates/sittir-regex/src/render', hash: 'abc123' };
@@ -48,33 +49,22 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the render module hash and rec
 });
 
 describe.skipIf(!isBootstrapped(bootstrapDir()))('node.rs through the pinned builders', () => {
-	it('splices the items still given as Rust text, keeping their comments', () => {
-		const { text, diagnostics } = emitThroughPin('src/render/node.rs', {
-			items: [
-				{ kind: 'text', text: '// the header\n\nuse a::B;\n' },
-				{ kind: 'text', text: '/// Held.\n// Kept.\npub struct C {\n    pub d: u8,\n}\n' }
-			]
-		});
-		expect(diagnostics).toEqual([]);
-		expect(text).toBe('// the header\n\nuse a::B;\n\n/// Held.\n// Kept.\npub struct C {\n    pub d: u8,\n}\n');
-	});
-
 	it('writes a struct and an enum from their declarations, a blank line from what stands before them', () => {
-		const name = (at: string, ...args: RustTypeInput[]): RustTypeInput => ({ name: at, args });
+		const name = (at: string, ...args: RustTypeInput['args']): RustTypeInput => ({ name: at, args });
 		const { text, diagnostics } = emitThroughPin('src/render/node.rs', {
 			items: [
-				{ kind: 'text', text: 'use a::B;' },
+				{ kind: 'alias', name: 'Before', type: name('u8') },
 				{
 					kind: 'declaration',
 					tag: 'struct',
-					attributes: [{ name: 'derive', args: 'Debug, ::sittir_core::Node' }, { name: 'node', args: 'kind = kind::A' }],
+					attributes: [{ name: 'derive', args: [rustArg.path('Debug'), rustArg.absolute('sittir_core', 'Node')] }, { name: 'node', args: [rustArg.named('kind', rustArg.path('kind', 'A'))] }],
 					name: 'ANode',
 					fields: [
 						{
-							attributes: [{ name: 'wire', args: 'key = "_x"' }, { name: 'slot' }],
+							attributes: [{ name: 'wire', args: [rustArg.named('key', rustArg.text('_x'))] }, { name: 'slot' }],
 							public: true,
 							name: 'x',
-							type: name('Option', { path: ['sittir_core'], name: 'SlotValue', args: [name('Box', name('CNode')), name('true')] })
+							type: name('Option', { path: ['sittir_core'], name: 'SlotValue', args: [name('Box', name('CNode')), true] })
 						},
 						{ attributes: [], public: false, name: 'height', type: name('u16') }
 					]
@@ -85,19 +75,19 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('node.rs through the pinned bui
 					attributes: [],
 					name: 'Choice',
 					variants: [
-						{ attributes: [{ name: 'kind', args: 'kind::A' }], name: 'A', payload: name('Box', name('ANode')) },
+						{ attributes: [{ name: 'kind', args: [rustArg.path('kind', 'A')] }], name: 'A', payload: name('Box', name('ANode')) },
 						{ attributes: [], name: 'Blank' }
 					]
 				},
-				{ kind: 'text', text: 'impl A for Choice {}' }
+				{ kind: 'alias', name: 'After', type: name('u16') }
 			]
 		});
 		expect(diagnostics).toEqual([]);
 		expect(text).toBe(
 			[
-				'use a::B;',
+				'pub type Before = u8;',
 				'',
-				'#[derive(Debug, ::sittir_core::Node)]',
+				'#[derive(Debug,::sittir_core::Node)]',
 				'#[node(kind = kind::A)]',
 				'pub struct ANode {',
 				'    #[wire(key = "_x")]',
@@ -112,7 +102,8 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('node.rs through the pinned bui
 				'    Blank,',
 				'}',
 				'',
-				'impl A for Choice {}'
+				'pub type After = u16;',
+				''
 			].join('\n')
 		);
 	});
@@ -131,5 +122,23 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('node.rs through the pinned bui
 		expect(squashed).toContain('const_:()=assert!(::core::mem::size_of::<Over>()>256,"Overiswithinthe256-bytepayloadceiling,');
 		expect(squashed).toContain('const_:()=assert!(::core::mem::size_of::<At>()<=256,"Atisoverthe256-bytepayloadceiling,');
 		expect(squashed.match(/#\[cfg/g)).toHaveLength(1);
+	});
+
+	it('writes every form of an attribute argument', () => {
+		const { path, number, text: string, kindIds, list, tuple, either, call, named } = rustArg;
+		const args = [
+			path('choice'),
+			named('stamp', path('kind', 'decided_kind')),
+			named('words', number(3)),
+			named('interior', string('\\d"\n')),
+			named('layout', list([either([path('kind', 'A'), path('kind', 'B')]), either([path('kind', 'C')])])),
+			named('edges', tuple(list([call('slot', path('body'), kindIds([316, 7]))]), list([]))),
+			call('display', path('kind', 'D'))
+		];
+		const { text, diagnostics } = emitThroughPin('src/render/node.rs', { items: [{ kind: 'declaration', tag: 'enum', attributes: [{ name: 'node', args }], name: 'A', variants: [] }] });
+		expect(diagnostics).toEqual([]);
+		expect(text.split('\n')[0]!.replace(/\s+/g, ' ')).toBe(
+			'#[node(choice, stamp = kind::decided_kind, words = 3, interior = "\\\\d\\"\\n", layout = [kind::A | kind::B, kind::C], edges =([slot(body, &[::sittir_core::types::KindId(7),::sittir_core::types::KindId(316)])], []), display(kind::D))]'
+		);
 	});
 });

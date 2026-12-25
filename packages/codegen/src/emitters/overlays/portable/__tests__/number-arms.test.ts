@@ -52,7 +52,7 @@ describe('a number path one of whose arms needs more than the number: `5f` besid
 		const { text, diagnostics } = emitThroughPin('src/portable/build.ts', outputs.emit);
 		expect(diagnostics).toEqual([]);
 		expect(text).toMatch(
-			new RegExp(`const literal_number_float = .*[^;]*isSafeInteger\\(\\w+\\.\\$value\\).*suffix !== undefined.*return literal_number_float\\$${id('suffixed')}\\(\\w+\\);\\s*return literal_number_float\\$${id('point')}\\(`)
+			new RegExp(`const literal_number_float = .*\\n.*\\n.*isSafeInteger\\(\\w+\\.\\$value\\).*suffix !== undefined.*return literal_number_float\\$${id('suffixed')}\\(\\w+\\);\\s*return literal_number_float\\$${id('point')}\\(`)
 		);
 	}, 150_000);
 });

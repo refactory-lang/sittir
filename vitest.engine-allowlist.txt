@@ -5,10 +5,6 @@ packages/cli/tests/commands/tool/trivia-placement.test.ts
 packages/common/tests/create-engine.test.ts
 packages/common/tests/empty-node.test.ts
 packages/common/tests/engine-nodes.test.ts
-packages/common/tests/portable-build-table.test.ts
-packages/common/tests/portable-flag-guards.test.ts
-packages/common/tests/portable-read-presets.test.ts
-packages/common/tests/portable-read-unread.test.ts
 packages/common/tests/query-portable.test.ts
 packages/common/tests/query-slot-oracle.test.ts
 packages/common/tests/read.test.ts
@@ -84,7 +80,6 @@ packages/python/tests/spliced-envelope.test.ts
 packages/python/tests/strict-surface-seats.test.ts
 packages/python/tests/string-claims.test.ts
 packages/python/tests/token-spelled-text.test.ts
-packages/python/tests/trailing-comma-flag.test.ts
 packages/python/tests/trailing-comma-option.test.ts
 packages/python/tests/trivia-spelled-text.test.ts
 packages/python/tests/trivia-table.test.ts
@@ -136,7 +131,6 @@ packages/rust/tests/empty-list-slot.test.ts
 packages/rust/tests/empty-token-interior.test.ts
 packages/rust/tests/engine-api.test.ts
 packages/rust/tests/engine.test.ts
-packages/rust/tests/envelope-content-coordinate.test.ts
 packages/rust/tests/error-read.test.ts
 packages/rust/tests/examples-verify.test.ts
 packages/rust/tests/failed-read-retry.test.ts
@@ -150,9 +144,7 @@ packages/rust/tests/identity.test.ts
 packages/rust/tests/indent-option.test.ts
 packages/rust/tests/ir-grouped-equivalence.test.ts
 packages/rust/tests/is-guards.test.ts
-packages/rust/tests/keyword-array-slot.test.ts
 packages/rust/tests/keyword-constants.test.ts
-packages/rust/tests/keyword-enum-slot.test.ts
 packages/rust/tests/kind-id-items.test.ts
 packages/rust/tests/kind-tag.test.ts
 packages/rust/tests/layout-crossing.test.ts
@@ -165,12 +157,10 @@ packages/rust/tests/list-storage-ownership.test.ts
 packages/rust/tests/list-view.test.ts
 packages/rust/tests/long-lists.test.ts
 packages/rust/tests/loose-kind-id-items.test.ts
-packages/rust/tests/loose-repeat-input.test.ts
 packages/rust/tests/loose-spread-forwarding.test.ts
 packages/rust/tests/match-arm-guard.test.ts
 packages/rust/tests/match-arms.test.ts
 packages/rust/tests/member-receiver.test.ts
-packages/rust/tests/mutable-specifier-trivia.test.ts
 packages/rust/tests/nested-lists.test.ts
 packages/rust/tests/nested-supertype-arms.test.ts
 packages/rust/tests/newline-option.test.ts
@@ -193,8 +183,6 @@ packages/rust/tests/portable-build.test.ts
 packages/rust/tests/portable-guards.test.ts
 packages/rust/tests/portable-kind-ids.test.ts
 packages/rust/tests/portable-read.test.ts
-packages/rust/tests/portable-rows.test.ts
-packages/rust/tests/query-flags.test.ts
 packages/rust/tests/query-is.test.ts
 packages/rust/tests/query-leaf.test.ts
 packages/rust/tests/query-slot-hits.test.ts
@@ -235,7 +223,6 @@ packages/typescript/tests/acceptance.test.ts
 packages/typescript/tests/alias-envelope-identity.test.ts
 packages/typescript/tests/alias-envelope-rebuilt-alone.test.ts
 packages/typescript/tests/aliased-hidden-storage-envelope.test.ts
-packages/typescript/tests/anchored-holes.test.ts
 packages/typescript/tests/backend-boundary.test.ts
 packages/typescript/tests/bare-text-input.test.ts
 packages/typescript/tests/bigint-literal.test.ts
@@ -285,7 +272,6 @@ packages/typescript/tests/parsed-with.test.ts
 packages/typescript/tests/portable-build.test.ts
 packages/typescript/tests/portable-read.test.ts
 packages/typescript/tests/private-name.test.ts
-packages/typescript/tests/query-flags.test.ts
 packages/typescript/tests/query-leaf.test.ts
 packages/typescript/tests/query-presence.test.ts
 packages/typescript/tests/query-slot-is.test.ts

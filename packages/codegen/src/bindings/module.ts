@@ -1,16 +1,15 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { Lead } from '../dsl/verbs/effects.ts';
-import type { LeadMatch } from '@sittir/model/effects';
-import { stringLiteral as q } from '../util/string-literal.ts';
 import { grammarPackageDir, type GrammarPackage } from '../grammars.ts';
 import { BINDINGS_MODULE, GRAMMAR_ENTRY, type GrammarName } from '@sittir/model/grammars';
 import { bindingsPathIn } from './facts.ts';
 import { assertBindingsFresh } from './hash.ts';
 import { REGENERATE_BINDINGS_COMMAND } from '@sittir/model/hash';
 import type { AbsentField, Split, SplitStep } from '../dsl/bind.ts';
-import type { GrammarBindings, GrammarBindingsEdit, GrammarBindingsMerge, GrammarBindingsPatch } from './grammar-bindings.ts';
+import type { GrammarBindings, GrammarBindingsEdit, GrammarBindingsPatch } from './grammar-bindings.ts';
 import { runPinned } from './read.ts';
+import { emitGenerated, formattedSource } from '../emit-generated.ts';
+import type { BindingsEditInput, BindingsEditSetInput, BindingsRuleEditsInput, BindingsRuleInput, GrammarBindingsEmitInput } from '../emitters/inputs/grammar-bindings.ts';
 
 export const bindingsModulePath = (grammar: GrammarName): string => join(grammarPackageDir(grammar), BINDINGS_MODULE);
 
@@ -24,26 +23,24 @@ export async function assertPackageBindingsFresh(pkg: GrammarPackage): Promise<v
 	assertBindingsFresh(pkg.name, await loadBindingsHash(pkg.dir), bindingsPathIn(pkg.dir));
 }
 
+const fieldOf = ({ field: name }: GrammarBindingsEdit): BindingsEditInput => ({ form: 'field', name });
 
-const editCall = (edit: GrammarBindingsEdit): string => `field(${q(edit.field)})`;
+const textOf = (value: string): BindingsRuleInput => ({ form: 'text', text: value });
 
-const patchSet = (patches: readonly GrammarBindingsPatch[]): string => `{ ${patches.map((p) => `${q(p.path)}: ${editCall(p.edit)}`).join(', ')} }`;
+const aliasOf = (content: BindingsRuleInput, name: string): BindingsRuleInput => ({ form: 'alias', content, name });
 
-function matchCall(m: LeadMatch): string {
-	const admits = (within: NonNullable<LeadMatch['within']>): string => `[${within.admits.map(matchCall).join(', ')}]`;
-	const within = m.within === undefined ? [] : [m.within.field === null ? admits(m.within) : `{ ${q(m.within.field)}: ${admits(m.within)} }`];
-	const as = m.as === undefined ? [] : [...(within.length === 0 ? ['undefined'] : []), q(m.as)];
-	return `match(${[q(m.kind), ...within, ...as].join(', ')})`;
-}
+const patchSet = (patches: readonly GrammarBindingsPatch[]): BindingsEditSetInput => patches.map(({ path, edit }) => [path, fieldOf(edit)]);
 
 const stepsPath = (steps: readonly SplitStep[]): string => steps.map((step) => `${step.field === null ? '' : `${step.field}:/`}(${step.kind}${step.as === null ? '' : ` as ${step.as}`})`).join('/');
 
 const splitPath = (split: Split): string => stepsPath(split.path);
 
-const unchanged = '($, member) => member';
+const MEMBER: BindingsRuleInput = { form: 'member' };
 
-function narrowedCopy(source: string, edits: readonly (readonly [string, string])[], absent: readonly AbsentField[]): string {
-	const blanked = absent.filter((a) => a.through.length === 0).map((a) => [`${a.field}:`, 'blank()'] as const);
+const replacing = (body: BindingsRuleInput): BindingsEditInput => ({ form: 'function', member: true, body });
+
+function narrowedCopy(source: string, edits: BindingsRuleEditsInput, absent: readonly AbsentField[]): BindingsRuleInput {
+	const blanked = absent.filter((a) => a.through.length === 0).map((a) => [`${a.field}:`, { form: 'blank' }] as const);
 	const hidden = [...new Set(absent.flatMap((a) => a.through.slice(0, 1)))].map(
 		(kind) =>
 			[
@@ -55,106 +52,73 @@ function narrowedCopy(source: string, edits: readonly (readonly [string, string]
 				)
 			] as const
 	);
-	return `edit(copy(${q(source)}), { ${[...edits, ...blanked, ...hidden].map(([path, rule]) => `${q(path)}: ${rule}`).join(', ')} })`;
+	return { form: 'copy', kind: source, edits: [...edits, ...blanked, ...hidden] };
 }
 
-function literalArm(split: Split & { readonly literal: NonNullable<Split['literal']> }): string {
+function literalArm(split: Split & { readonly literal: NonNullable<Split['literal']> }): BindingsRuleInput {
 	const { field, leaf, texts, absent, relax } = split.literal;
-	const text = texts.length === 1 ? q(texts[0]!) : `choice(${texts.map(q).join(', ')})`;
+	const words: BindingsRuleInput = texts.length === 1 ? textOf(texts[0]!) : { form: 'choice', members: texts.map(textOf) };
 	const source = split.path[split.path.length - 1]!.kind;
-	const arm = `alias(${narrowedCopy(source, [[`${field}:`, `alias(${text}, $.${leaf})`]], absent)}, $.${split.as})`;
-	return relax.length === 0 ? arm : `prec.dynamic(1, ${arm})`;
+	const arm = aliasOf(narrowedCopy(source, [[`${field}:`, aliasOf(words, leaf)]], absent), split.as);
+	return relax.length === 0 ? arm : { form: 'dynamic', precedence: 1, content: arm };
 }
 
-function siteEdit(splits: readonly Split[]): string {
+function siteEdit(splits: readonly Split[]): BindingsEditInput {
 	const shown = splits.find((s) => s.literal === undefined);
 	const arms = splits.filter((s): s is Split & { readonly literal: NonNullable<Split['literal']> } => s.literal !== undefined).map(literalArm);
-	const copied = shown?.copies === undefined ? undefined : `alias(copy(${q(shown.copies)}), $.${shown.as})`;
-	if (arms.length === 0) return copied === undefined ? `alias(${q(shown!.as)})` : `($) => ${copied}`;
-	return `($, member) => choice(${copied ?? (shown === undefined ? 'member' : `alias(member, $.${shown.as})`)}, ${arms.join(', ')})`;
+	const copied = shown?.copies === undefined ? undefined : aliasOf({ form: 'copy', kind: shown.copies }, shown.as);
+	if (arms.length === 0) return copied === undefined ? { form: 'alias', name: shown!.as } : { form: 'function', member: false, body: copied };
+	return replacing({ form: 'choice', members: [copied ?? (shown === undefined ? MEMBER : aliasOf(MEMBER, shown.as)), ...arms] });
 }
 
-function splitSet(splits: readonly Split[]): string {
+function splitSet(splits: readonly Split[]): BindingsEditSetInput {
 	const sites = new Map<string, Split[]>();
 	for (const split of [...splits.filter((s) => s.literal === undefined), ...splits.filter((s) => s.literal !== undefined)]) sites.set(splitPath(split), [...(sites.get(splitPath(split)) ?? []), split]);
-	const printed = new Map<string, string>();
+	const written = new Map<string, BindingsEditInput>();
 	const edited = new Set<string>();
 	for (const [path, at] of sites) {
 		const edit = siteEdit(at);
 		const steps = at[0]!.path;
-		const inCopies = steps.flatMap((step, i) => (step.as === null ? [] : [{ i, key: `${stepsPath([{ ...step, field: null }, ...steps.slice(i + 1)])}: ${edit}` }]));
+		const inCopies = steps.flatMap((step, i) => (step.as === null ? [] : [{ i, key: JSON.stringify([stepsPath([{ ...step, field: null }, ...steps.slice(i + 1)]), edit]) }]));
 		const reached = inCopies.find(({ key }) => edited.has(key));
 		if (reached === undefined) {
-			printed.set(path, edit);
+			written.set(path, edit);
 			for (const { key } of inCopies) edited.add(key);
 			continue;
 		}
 		const through = stepsPath(steps.slice(0, reached.i + 1));
-		if (!printed.has(through)) printed.set(through, unchanged);
+		if (!written.has(through)) written.set(through, replacing(MEMBER));
 	}
-	return `{ ${[...printed].map(([path, edit]) => `${q(path)}: ${edit}`).join(', ')} }`;
+	return [...written];
 }
 
-function relaxSets(splits: readonly Split[]): Map<string, string> {
-	const arms = new Map<string, Map<string, string[]>>();
+function relaxSets(splits: readonly Split[]): Map<string, BindingsEditSetInput> {
+	const added = new Map<string, Map<string, BindingsRuleInput[]>>();
 	for (const split of splits) {
 		for (const site of split.literal?.relax ?? []) {
-			const paths = arms.get(site.kind) ?? new Map<string, string[]>();
-			paths.set(site.path, [...(paths.get(site.path) ?? []), ...split.literal!.texts.map((text) => `alias(${q(text)}, $.${site.display})`)]);
-			arms.set(site.kind, paths);
+			const paths = added.get(site.kind) ?? new Map<string, BindingsRuleInput[]>();
+			paths.set(site.path, [...(paths.get(site.path) ?? []), ...split.literal!.texts.map((word) => aliasOf(textOf(word), site.display))]);
+			added.set(site.kind, paths);
 		}
 	}
-	return new Map([...arms].map(([kind, paths]) => [kind, `{ ${[...paths].map(([path, added]) => `${q(path)}: ($, member) => ({ ...member, members: [...member.members, ${added.join(', ')}] })`).join(', ')} }`]));
+	return new Map([...added].map(([kind, paths]) => [kind, [...paths].map(([path, by]) => [path, replacing({ form: 'widened', by })] as const)]));
 }
 
-const mergeSet = (m: GrammarBindingsMerge): string => `{ ".": merge(${q(m.name)}, [${m.kinds.map(q).join(', ')}]) }`;
-
-const leadSet = (l: Lead): string => `{ ".": lead(${[q(l.item), q(l.field), ...l.admits.map(matchCall)].join(', ')}) }`;
-
-function editEntries(bindings: GrammarBindings): string {
-	const sets = new Map([...bindings.patches].map(([kind, patches]) => [kind, patches.map(patchSet)]));
-	for (const m of bindings.merges) sets.set(m.kinds[0]!, [...(sets.get(m.kinds[0]!) ?? []), mergeSet(m)]);
-	for (const l of bindings.leads) sets.set(l.list, [...(sets.get(l.list) ?? []), leadSet(l)]);
-	for (const owner of new Set(bindings.splits.map((s) => s.owner)))
-		sets.set(owner, [...(sets.get(owner) ?? []), splitSet(bindings.splits.filter((s) => s.owner === owner))]);
+function editSets(bindings: GrammarBindings): GrammarBindingsEmitInput['edits'] {
+	const sets = new Map<string, readonly BindingsEditSetInput[]>([...bindings.patches].map(([kind, patches]) => [kind, patches.map(patchSet)]));
+	const append = (kind: string, set: BindingsEditSetInput) => sets.set(kind, [...(sets.get(kind) ?? []), set]);
+	for (const { name, kinds } of bindings.merges) append(kinds[0]!, [['.', { form: 'merge', name, kinds }]]);
+	for (const { list, item, field, admits } of bindings.leads) append(list, [['.', { form: 'lead', item, field, admits }]]);
+	for (const owner of new Set(bindings.splits.map((s) => s.owner))) append(owner, splitSet(bindings.splits.filter((s) => s.owner === owner)));
 	for (const [kind, set] of relaxSets(bindings.splits)) sets.set(kind, [set, ...(sets.get(kind) ?? [])]);
-	if (sets.size === 0) return '{}';
-	const lines = [...sets].map(([kind, entries]) => `\t\t\t${kind}: ${entries.length === 1 ? entries[0]! : `[${entries.join(', ')}]`}`);
-	return `{\n${lines.join(',\n')}\n\t\t}`;
+	return [...sets];
 }
 
-function renamesData(renames: Readonly<Record<string, string>>): string {
-	const lines = Object.entries(renames).map(([from, to]) => `\t${from}: ${q(to)}`);
-	return lines.length === 0 ? '{}' : `{\n${lines.join(',\n')}\n}`;
+export function grammarBindingsEmitInput(bindings: GrammarBindings, hash: string): GrammarBindingsEmitInput {
+	return { command: REGENERATE_BINDINGS_COMMAND, base: `./${GRAMMAR_ENTRY}`, hash, renames: bindings.renames, edits: editSets(bindings) };
 }
 
-export function printBindingsModule(bindings: GrammarBindings, hash: string): string {
-	const edits = [...bindings.patches.values()].flat(2).map((p) => p.edit);
-	const helpers = [
-		...(bindings.splits.length > 0 ? ['alias'] : []),
-		...(bindings.splits.some((s) => s.literal !== undefined) ? ['copy', 'edit'] : bindings.splits.some((s) => s.copies !== undefined) ? ['copy'] : []),
-		'enrich',
-		...(edits.length > 0 ? ['field'] : []),
-		...(bindings.merges.length > 0 ? ['merge'] : []),
-		...(bindings.leads.length > 0 ? ['lead'] : []),
-		...(bindings.leads.some((l) => l.admits.length > 0) ? ['match'] : []),
-		'wire'
-	];
-	return `// Generated from bindings.scm and the vocabulary by \`${REGENERATE_BINDINGS_COMMAND}\`. Do not edit.
-/// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
-import sittir from './${GRAMMAR_ENTRY}';
-import { ${helpers.join(', ')} } from '../codegen/src/dsl/dsl-authoring.ts';
-
-export const hash = ${q(hash)};
-
-export const renames = ${renamesData(bindings.renames)};
-
-export default grammar(
-	enrich(sittir),
-	wire({
-		generated: true,
-		edits: ${editEntries(bindings)}
-	})
-);
-`;
+export async function printBindingsModule(grammar: string, bindings: GrammarBindings, hash: string): Promise<string> {
+	const { text } = await emitGenerated(grammar, { module: BINDINGS_MODULE, input: grammarBindingsEmitInput(bindings, hash) });
+	return formattedSource(BINDINGS_MODULE, text);
 }

@@ -162,7 +162,7 @@ const BY_REFERENCE = new Set(['Box', 'Vec', 'NonEmptyVec', 'String']);
 function heldByValue(type: RustTypeInput, declarations: Declarations): string[] {
 	if (BY_REFERENCE.has(type.name)) return [];
 	if (declarations.has(type.name)) return [type.name];
-	return type.args.flatMap((arg) => heldByValue(arg, declarations));
+	return type.args.flatMap((arg) => (arg === true ? [] : heldByValue(arg, declarations)));
 }
 
 interface HeldEdge {
@@ -239,15 +239,20 @@ export function nodeSizesOf(declarations: readonly RustDeclarationInput[]): Read
 	return new Map([...declared.keys()].sort().map((name) => [name, named(name).size]));
 }
 
+function heldType({ name, args: [held] }: RustTypeInput): RustTypeInput {
+	if (held === undefined || held === true) throw new Error(`${name} is sized by the type it holds, and holds none`);
+	return held;
+}
+
 function layoutsOf(declarations: Declarations, boxed: (name: string) => boolean): (name: string) => Layout {
 	const sized = new Map<string, Layout>();
 	const open: string[] = [];
 	const typeLayout = (type: RustTypeInput): Layout => {
 		switch (type.name) {
 			case 'Option':
-				return enumLayout([[], [typeLayout(type.args[0]!)]]);
+				return enumLayout([[], [typeLayout(heldType(type))]]);
 			case 'SlotValue':
-				return enumLayout([[LEAVES.get('NodeCoordinate')!], [typeLayout(type.args[0]!)]]);
+				return enumLayout([[LEAVES.get('NodeCoordinate')!], [typeLayout(heldType(type))]]);
 			default:
 				return LEAVES.get(type.name) ?? named(type.name);
 		}

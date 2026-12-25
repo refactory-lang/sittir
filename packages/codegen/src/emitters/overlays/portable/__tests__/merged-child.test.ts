@@ -67,7 +67,7 @@ describe('a slot that fills a part of the child another slot gives whole', () =>
 		const type = `type: input.typeArgument === undefined ? undefined : expression_call$${id('call')}_typeArgument(input.typeArgument)`;
 		const start = text!.indexOf(`const expression_call$${id('call')} = `);
 		const build = text!.slice(start, text!.indexOf('\n};', start));
-		expect(build).toMatch(/if \(typeof callee\$given === 'object' && !isNode\(callee\$given\) && \(callee\$given\.\$path === 'expression\.member'\)\) \{[^}]*unroutedIn\(callee\$given, \['object', 'property'\]\)/);
+		expect(build).toMatch(/if \(typeof callee\$given === 'object' && !isNode\(callee\$given\) && \(callee\$given\.\$path === 'expression\.member'\)\) \{[^}]*refuseUnheld\('expression\.member', callee\$given, \['object', 'property'\]\)/);
 		expect(build.match(/b\.member\(\{.*\}\)/g)).toEqual([expect.stringContaining(type)]);
 		expect(build).toContain("if (!(input.typeArgument === undefined)) throw noFormBuildsError('g', 'expression.call', input, []);");
 		expect(build).toContain(`function: input.callee === undefined ? missing('expression.call.callee') : expression_call$${id('call')}_callee(input.callee)`);
