@@ -13,7 +13,7 @@ const HEAD_COMMENT = [
 ];
 
 const ALLOWED: readonly { readonly lints: readonly string[]; readonly clippy?: true; readonly reason: string }[] = [
-	{ lints: ['non_camel_case_types'], reason: "A type or variant is named for its tree-sitter kind, and one with no name for its text's code points" },
+	{ lints: ['non_camel_case_types', 'non_snake_case'], reason: "A type, variant or function is named for its tree-sitter kind, and one with no name for its text's code points" },
 	{ lints: ['unused_variables'], reason: 'A render function takes its node whatever it writes, and a kind can be all fixed text' },
 	{ clippy: true, lints: ['large_enum_variant'], reason: 'Choice payload sizes are checked by the generated pinned ceiling assertions' },
 	{ clippy: true, lints: ['used_underscore_items'], reason: "A hidden kind's const is named for its grammar rule, whose leading underscore marks it hidden, not unused" },
