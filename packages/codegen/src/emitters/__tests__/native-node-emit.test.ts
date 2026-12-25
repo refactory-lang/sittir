@@ -691,7 +691,6 @@ describe('native node emission', () => {
 		expect(nodeRs).toContain('StringLiteral(StringLiteralNode),');
 		expect(nodeRs).toContain('Identifier(IdentifierNode),');
 		expect(nodeRs).not.toContain('Literal(Box<LiteralNode>)');
-		expect(nodeRs).not.toContain('literal_node_to_any');
 	});
 
 	it('emits keyword-safe Rust node identifiers decoded by kind id', async () => {
