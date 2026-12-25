@@ -442,13 +442,13 @@ The spec's ruling: rust's struct base (`P { x: 1, ..base }`), its struct pattern
 
 A slot's type listing paths its own route never reads was a second cause, fixed with Task 6's second PR.
 
-**End state.** A slot's read type gives each path as the arms the slot's seats hold: `V.Read<PythonMap, 'identifier.qualified', 'dotted_name'>`. The arms come from the walk that already derives each slot's exact set (`exactSetsOf` in `overlays/portable/exact.ts`), which now keeps the kinds each path was reached through. The build's own narrowing (`heldOf`) runs in the emitter that takes the map's exact sets as input, so the map can't use it; the two agree on all 9,100 or so pairs of a slot and a path over the five bound grammars.
+**End state.** A slot's read type gives each path as the arms the slot's seats hold: `V.Read<PythonMap, 'identifier.qualified', 'dotted_name'>`. The arms come from the walk that already derives each slot's exact set (`exactSetsOf` in `overlays/portable/exact.ts`), which now keeps the kinds each path was reached through. The build's own narrowing (`heldOf`) runs in the emitter that takes the map's exact sets as input, so the map can't use it. Instead the build's item types name the arms the map states, so a read and an input of one place have one source.
 
 The same check, a read printed as a literal and judged by the compiler, found three more places where the types refused what runs, and they are fixed here: a list hole is `null` in the read and the input, python's imaginary integer reads as a number, and a feature can no longer require a member of a kind another feature adds.
 
 **Files:**
 - Modify: `packages/codegen/src/emitters/overlays/portable/{exact,grammar-map}.ts`, and the emitter whose derivation they share
-- Test: `packages/{python,rust,typescript}/tests/*.portable.test-d.ts`, `packages/tools/tests/portable/reads-fit-types.test.ts`
+- Test: `packages/{python,rust,typescript,java,go}/tests/*.portable.test-d.ts`, `packages/tools/tests/portable/reads-fit-types.test.ts`
 
 - [x] **Step 1: The failing tests.** `engine.build.file(engine.parse(source))` type-checks in python and typescript; and one type test per example above, at the narrow place and at the wide one.
 - [x] **Step 2: Implement** on the shared derivation, and regenerate.

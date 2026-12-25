@@ -65,12 +65,12 @@ const armNameOf = (nodeMap: NodeMap, kind: string): string => {
 	return node === undefined ? kind : foldMemberNameOf(node, (named) => named.kind);
 };
 
-export interface HeldArms {
+interface HeldArms {
 	readonly path: string;
 	readonly kinds: readonly string[];
 }
 
-export type ArmNames = Readonly<Record<string, readonly string[]>>;
+type ArmNames = Readonly<Record<string, readonly string[]>>;
 
 export interface MapArms {
 	readonly armsOf: (set: ExactSet) => readonly string[];
@@ -158,7 +158,7 @@ export function mapArmsOf(mapInput: PortableMapInput, reads: ExactReads, map: st
 	return { armsOf, namesOf, held };
 }
 
-export function namedArmsOf(texts: Iterable<string>, held: MapArms['held'], stated: MapForms['arms']): MapForms['arms'] {
+function namedArmsOf(texts: Iterable<string>, held: MapArms['held'], stated: MapForms['arms']): MapForms['arms'] {
 	const named = new Map<string, Map<string, readonly string[]>>();
 	const unread = new Map(held);
 	const visit = (text: string): void => {

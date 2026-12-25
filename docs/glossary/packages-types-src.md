@@ -1688,7 +1688,7 @@ Higher-rank polymorphism: an interface extending `BoundedQuantification` with `'
 
 ### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/index.ts::BoundedQuantification`
 
-Bounded quantification: an interface extending `ParametricPolymorphism` with `'bounded-quantification': true`. It joins the declaration, element and type arms, and the bounds a type parameter must satisfy appear in its constraint and in where clauses.
+Bounded quantification: an interface extending `ParametricPolymorphism` with `'bounded-quantification': true`. It joins the declaration and element arms, and the bounds a type parameter must satisfy appear in its constraint and in where clauses.
 
 ### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/where-clauses/element.ts::Element::Predicate`
 
@@ -2072,11 +2072,11 @@ The block unsafe-code adds beneath `statement.block`.
 
 ### `packages/types/src/vocabulary/input.ts::BuildInput`
 
-The input type of the build for path `P` in grammar `G`: the input shape of that path's type, looked up through `Paths<G>`.
+The input type of the build for path `P` in grammar `G`: the input of what reads as that path (`FormsRead`), with its text where it takes one. `A` names the arms of the path a place holds, as `Read`'s third argument does; without it the input is the whole path's. Each member's input adds to the member's read what a build also takes, so a read fits the input of its own path and arms.
 
 ### `packages/types/src/vocabulary/input.ts::PathInput`
 
-A path function's input: the path's build input, or its form without `$path`, with its named flags. A path's own `$path` is optional because the function already names the path. A path whose structure has no members other than `$path` takes the weak type `{ readonly $path?: P }` alone, so a number or a text is refused: an intersection with the empty member set would not be weak, and TypeScript would admit every non-nullish value. A path its override reads as text also takes that text, and no other (`TextRead`), so its root function builds from what the read gives: typescript's `expression.meta` takes `'import.meta'` or `'new.target'`. `S` adds the tails the input may spell `$path` with (`TailInput`): an arm function takes the tails every slot that seats it admits, and a root function takes none.
+A path function's input: the path's build input, or its form without `$path`, with its named flags. A path's own `$path` is optional because the function already names the path. A path whose structure has no members other than `$path` takes the weak type `{ readonly $path?: P }` alone, so a number or a text is refused: an intersection with the empty member set would not be weak, and TypeScript would admit every non-nullish value. A path its override reads as text also takes that text, and no other (`TextRead`), so its root function builds from what the read gives: typescript's `expression.meta` takes `'import.meta'` or `'new.target'`. `S` adds the tails the input may spell `$path` with (`TailInput`): an arm function takes the tails every slot that seats it admits, and a root function takes none. `A` names the arms of the path a place holds, as in `BuildInput`.
 
 ### `packages/types/src/vocabulary/input.ts::TailInput`
 
@@ -2139,6 +2139,18 @@ The vocabulary's side stands in the conditional's branch, so the compiler expand
 ### `packages/types/src/vocabulary/map.ts::ArmsAt`
 
 The forms the grammar's map states at a path under `$arms`, for the named arms.
+
+### `packages/types/src/vocabulary/map.ts::FormsRead`
+
+What reads as the path `P`, by its forms: the whole path's where `A` is `never`, else those of the arms `A` names. `Read` and the input types take it, so a place's read and its input follow the same arms.
+
+### `packages/types/src/vocabulary/map.ts::FormMisfit`
+
+A path's forms that name a member the path lacks, or narrow one to a type outside it: one misfit per member, and one for something that is no `Form`, reported at the member `N` (`$forms`, or `$arms.<name>` for an arm).
+
+### `packages/types/src/vocabulary/map.ts::ArmMisfit`
+
+The misfits of a path's `$arms`: each arm's forms as `FormMisfit` judges them, and each arm whose read isn't part of the path's own read.
 
 ### `packages/types/src/vocabulary/map.ts::Valued`
 

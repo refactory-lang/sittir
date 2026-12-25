@@ -13,7 +13,7 @@ import { holds, portablePathHasFacts, readableEntries } from '@sittir/common/eng
 import type { ChildTest, GrammarRoutes, SlotRoute, ReadEntry } from '../../../bindings/routes.ts';
 import type { SlotStep } from '@sittir/model/node-model-portable';
 import { capturedKinds, concreteKinds, entryRoutes, exceptOf, guaranteedBy, modelNode, mountHoldersOf, partsOf, guardedOf, portableClaims, seatedKindsOf, shownSlots, spelledMemberText, VALUE, valueTokensOf, type Guaranteed, type MountHolder } from '../../../bindings/routes.ts';
-import { claimFormsOf, type ClaimForm } from './claim-forms.ts';
+import { testedFormsOf, type TestedForm } from './tested-forms.ts';
 import { slotSubjectOf, tableReadEntries, type PortableFactRecord } from './read-tests.ts';
 import { portableSpelledFactOf } from './spelled-facts.ts';
 import { renderBodyOf } from '../../templates.ts';
@@ -376,7 +376,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		return forms.filter((form) => able.includes(form) || [...namesIn(form)].some((name) => !buildable.has(name)));
 	};
 	const storageName = (kind: string): string => modelNode(model, kind)?.kind ?? kind;
-	const { sameStep, stepsTo, formOf, formBeyond, holdsKind, entersOtherKind } = claimFormsOf(model, nodeMap);
+	const { sameStep, stepsTo, formOf, formBeyond, holdsKind, entersOtherKind } = testedFormsOf(model, nodeMap);
 	const held = (owner: string, subject: ChildTest['subject']): readonly SlotStep[] | undefined => stepsTo(owner, subject)?.map(({ owner: holder, slot }) => ({ owner: holder, slot }));
 	const flagSites = new Map<string, Set<string> | 'any'>();
 	for (const slots of routes.slots.values())
@@ -1064,14 +1064,14 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 	const partialIntegerReads = new Set<number>();
 	const unfilledBy = new Map<string, Set<string>>();
 
-	interface RefinedForm extends ClaimForm {
+	interface RefinedForm extends TestedForm {
 		readonly own: boolean;
 	}
 	const refinedFormsOf = (kind: string, entry: ReadEntry): readonly RefinedForm[] => {
 		const entries = routes.readEntries.get(kind) ?? [];
 		const own = entries.filter((other) => other.vocab === entry.vocab).map((other) => formOf(kind, other));
 		const refining = entries.flatMap((other) => (other.refines.includes(entry.vocab) ? (formBeyond(kind, entry, other) ?? []) : []));
-		const isForm = (form: ClaimForm | undefined): form is ClaimForm => form !== undefined;
+		const isForm = (form: TestedForm | undefined): form is TestedForm => form !== undefined;
 		return [...(own.every(isForm) ? own.map((form) => ({ ...form, own: true })) : []), ...refining.map((form) => ({ ...form, own: false }))];
 	};
 	const reaches = (path: readonly SlotStep[], pin: RefinedForm): boolean => path.length >= pin.path.length && pin.path.every((step, i) => sameStep(step, path[i]!));

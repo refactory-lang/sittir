@@ -10,7 +10,7 @@ import { stringLiteral as q } from '../../../util/string-literal.ts';
 import { fixedTextKinds } from '../../kind-discriminant.ts';
 import { findKindEntry } from '../../../compiler/model/kind-discriminant.ts';
 import { foldNarrowingNameOf, foldNarrowingsOf } from '../../types.ts';
-import { claimFormsOf, type ClaimForm } from './claim-forms.ts';
+import { testedFormsOf, type TestedForm } from './tested-forms.ts';
 import { readableOf } from './covered.ts';
 import type { PortableMapInput } from './portable-map.ts';
 
@@ -254,11 +254,11 @@ export function exactSetsOf(input: PortableMapInput, reads: ExactReads = exactRe
 				}
 	const parts = partsOf(routes);
 	const takesHoles = holeTakerOf(seatsWithHoles);
-	const { formBeyond, holdsKind, entersOtherKind } = claimFormsOf(model, nodeMap);
-	const refiningForms = (kind: string, list: readonly ReadEntry[], entry: ReadEntry): readonly ClaimForm[] =>
+	const { formBeyond, holdsKind, entersOtherKind } = testedFormsOf(model, nodeMap);
+	const refiningForms = (kind: string, list: readonly ReadEntry[], entry: ReadEntry): readonly TestedForm[] =>
 		entry.claim.within.length > 0 ? [] : list.flatMap((other) => (other.refines.includes(entry.vocab) && other.absent.length === 0 && other.present.length === 0 ? (formBeyond(kind, entry, other) ?? []) : []));
-	const takenAt = (forms: readonly ClaimForm[], path: readonly SlotStep[]): readonly string[] => forms.flatMap((form) => (pathKey(form.path) === pathKey(path) ? form.kinds : []));
-	const entersTaken = (forms: readonly ClaimForm[], path: readonly SlotStep[]): boolean => path.slice(1).some((step, i) => holdsKind(takenAt(forms, path.slice(0, i + 1)), step.owner));
+	const takenAt = (forms: readonly TestedForm[], path: readonly SlotStep[]): readonly string[] => forms.flatMap((form) => (pathKey(form.path) === pathKey(path) ? form.kinds : []));
+	const entersTaken = (forms: readonly TestedForm[], path: readonly SlotStep[]): boolean => path.slice(1).some((step, i) => holdsKind(takenAt(forms, path.slice(0, i + 1)), step.owner));
 	const seatedIn = (seated: SeatedKinds, holder: string, kind: string, texts: Set<string>): readonly (readonly [holder: string, kind: string])[] => {
 		const named = new Set(concreteKinds(model, 'only' in seated ? seated.only : seated.apart));
 		const visit = (at: string, held: string, seen: ReadonlySet<string>): readonly (readonly [string, string])[] =>

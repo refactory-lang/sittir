@@ -313,7 +313,7 @@ A grammar's map (`GrammarMapOutput`) with the exact sets its slots are typed fro
 
 ### `packages/codegen/src/emitters/overlays/portable/portable-map.ts::emitPortableMap`
 
-The one derivation of a grammar's exact sets and of the map written from them: `exactReadsOf`, `exactSlotsOf` over those reads, then `emitGrammarMap`.
+The one derivation of a grammar's exact sets and of the map written from them: `exactReadsOf`, `exactSetsOf` over those reads, then `emitGrammarMap`.
 
 ### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::GrammarMapOutput::fits`
 
@@ -359,15 +359,31 @@ What `mapFactsOf` returns: per path, each fact the path's arms spell and the tex
 
 Each path's forms, one `V.Form` per build arm, from the arm's pick tests: the members it requires present or absent, the members a kinds test narrows, a member a `spelled` test states, typed as its text, and the list members it requires to hold at least one item or at least two, by the least `minimum` of the member's routes in the arm (none where a route has none) where the arm has no `owners`. A path with an arm that has no form is left unformed, so its read and input stay as the vocabulary declares them. It also returns the slots a kinds test names that have no exact set.
 
-`arms` holds the same forms for each arm of a path in `ExactArms`, by kind, with every slot narrowed to what that arm holds. A build arm belongs to the kind its node reads by (`ExactReads::readerOf`). An arm whose forms can't be stated is left out, and a slot holding it reads as the whole path.
+`arms` holds the same forms for each arm of a path in `ExactArms`, by kind, with every slot narrowed to what that arm holds. A build arm belongs to the kind of the node it builds; a kind no build arm of the path builds states what its slots hold alone. An arm whose forms are the whole path's is left out, and a slot holding it reads as the whole path. A kinds test narrows a slot to the paths one of the slot's readers of those kinds reads as: a plain rust struct's tuple arm tests for tuple fields, which its reads never give, so that form's `fields` holds nothing.
 
 ### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::MapForms::arms`
 
-The forms of each arm of a path, by the kind it is read from. The map writes them at the path as `$arms`. A folded copy has no name of its own, so its arm is named after the kind it is folded into and its kind id (`pair$468`), as its type is (`emitters/types.ts::foldNarrowingNameOf`).
+The forms of each arm of a path, by the kind it is read from. The map writes at the path, as `$arms`, those that some read type in it names (`namedArmsOf`). A folded copy has no name of its own, so its arm is named after the kind it is folded into and its kind id (`pair$468`), as its type is (`emitters/types.ts::foldMemberNameOf`).
 
 ### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::mapArmsOf`
 
-The type of each thing a slot's exact set holds: a path as `V.Read`, `V.Text` or both, a text, a scalar, `null` for a hole, an unmapped kind, and the low-level nodes a raw arm keeps. A path is read with a third argument, the kinds of the arms the slot holds, where the slot holds some of the path's arms and not all, and the map states a form for each of them.
+The type of each thing a slot's exact set holds: a path as `V.Read`, `V.Text` or both, a text, a scalar, `null` for a hole, an unmapped kind, and the low-level nodes a raw arm keeps. A path is read with a third argument, the kinds of the arms the slot holds, where the slot holds some of the path's arms and not all, and the map states a form for each of them. `held` collects those reads by their text, and `namesOf` gives the same names per path a slot takes, which the build's item types use.
+
+### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::MapArms::held`
+
+Each read type written with arm names, by its text, with the path and the kinds it names.
+
+### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::MapArms::namesOf`
+
+For each path a slot takes only some arms of, the names of those arms.
+
+### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::namedArmsOf`
+
+The arms the map has to state: those the read types in it name, and those the forms of these arms name in turn. A read type that names an arm with no stated form stops generation. Stating every arm would write forms no type reads.
+
+### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::GrammarMapOutput::slotArms`
+
+Per path and slot, the arm names of each path the slot holds only some arms of (`MapArms::namesOf`). The build emitter writes them into its item types (`PortableEmitSlot`), so a builder's items and the read at the same place name the same arms.
 
 ### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::tailsOf`
 
@@ -575,6 +591,10 @@ The nodes a route passes on its way to what it reads are checked too (`portable-
 
 A kind that reads as a family path that builds none of the kind, with that path covered: every case its slots allow reads as one of the path's refinements, so no read of the kind returns the family path itself. It names the kind's test-less read entry of the path, the refinement paths among the kind's readable entries, how many cases were read, and each case that two entries neither of which refines the other both take.
 
+### `packages/codegen/src/emitters/overlays/portable/covered.ts::readableOf`
+
+The entries of a kind the classifier may read a node as, each with its path and its test (`portable/facts.ts::readableEntries`). `familyCoverageOf` reads its cases by them, and the exact sets count a slot's kinds from them, so a slot lists no kind that only an unread entry gives.
+
 ### `packages/codegen/src/emitters/overlays/portable/covered.ts::familyCoverageOf`
 
 Each kind whose readable entries hold a test-less one whose path builds none of the kind: no arm of the path in the build table builds the kind's id (`kind-discriminant.ts::findKindEntry`), either because the path has no arms or because its arms build other kinds. It builds every case the node map allows over the slots the kind's entries' tests read (numbered as plans number them, `render-module.ts::numberedSlotsOf`): each value of a slot, a fixed-text terminal or each concrete kind a node value names, built the same way; no item when the slot is optional; and lists of up to two items, longer when a `count` test needs it. It reads each case as the classifier reads a node (`facts.ts::entriesHolding`), and a case is covered when the first entry it reads as is not the family path. A test that reads a text, a kind or a delimiter the grammar does not fix, a kind that holds itself through a tested slot, or more than 4096 cases leaves a case undecided, and an undecided case counts as uncovered. On a path with no arms a kind with an uncovered case is refused (`portable-family-uncovered`), naming each case, so a path no build takes is never in a read type a parse can return. On a path with arms the kind is covered only when its entries hold a refinement of the path and every case is covered; otherwise its entry stays, since a read of the kind can return the path. `emitPortable` runs it once with the grammar's kind entries; the typed emitter's read paths leave out the covered entries (`typed.ts::PortableTypedInput`, `covered`), so a read and an input share one slot type and neither offers a path no read of that kind returns, and the node model stamps each kind's coverage (`node-model.ts::emitPortableNodeModel`).
@@ -583,9 +603,19 @@ Each kind whose readable entries hold a test-less one whose path builds none of 
 
 One spelling of a fact a container spells, from the read entry whose tests on the container name it: the item those tests reach (its own text, or the slots they test, each a text or a nested item), and a hole for each slot a capture fills. Every spelling also carries its text, rendered in the same codegen run from the render body each of the item's kinds renders by (`templates.ts::renderBodyOf`, so a kind under a fold spells by the fold's body): each body's text parts and placed slots in order, its seams written as nothing, and split where a hole's slot sits (`['', '.setter']` for `@x.setter`; one part for a spelling with no holes). That text is the spelling the reader records at the fact, so a build can tell `@override` from `@typing.override`, and the grammar map types `$at` from it. Word characters are checked for meeting only between parts no hole separates. A slot the item states that its kind's body never places, a body part that spells no one text (a gate, a space, a token seam), or two parts whose word characters would meet once its seams are written as nothing refuses the spelling, naming the kind.
 
-### `packages/codegen/src/emitters/overlays/portable/exact.ts::refinedBy`
+### `packages/codegen/src/emitters/overlays/portable/tested-forms.ts::TestedForm`
 
-The kinds a read entry's refinements take at a path: the entries of the same kind, unplaced, that refine it (`ReadEntry.refines`), whose one test is a child test, with no pins, no absent or present slot and no predicate. The reader tries such a refinement first and it holds on every node whose slot holds what its test names, so the entry never reads those kinds there. An entry placed `within` another has none. The exact sets leave them out of a base path's slot (`exactSetsOf`), so the slot's type holds only what a read of it gives. typescript's `declaration.variable.pattern` takes `array_pattern` and `object_pattern` at a declarator's `name`; python's `expression.call.member` takes `attribute` at a call's `function`.
+Where a read entry's child tests lead: the steps to the deepest slot they reach, and the kinds the test there takes.
+
+### `packages/codegen/src/emitters/overlays/portable/tested-forms.ts::testedFormsOf`
+
+What read entries' child tests say of a node's shape, over one model. The build table and the exact sets both read it, so an arm that is built and a slot that is typed follow the same tests.
+
+- `formOf` gives an entry's form where its child tests alone decide it, with no pins, predicates, tokens, field literals or container, and where every test lies on the way to the deepest one. Any other entry has none.
+- `formBeyond` gives the form of an entry that refines another, from the tests the two don't share.
+- `holdsKind` says whether named kinds take in a kind: by a subtype, a fold or a membership.
+- `entersOtherKind` says whether a route passes a slot that the entry's tests fill with a kind other than the one the route enters. The entry never reads through such a route.
+- `sameStep` and `stepsTo` compare two steps by the kinds that store them, and give the steps a test's subject takes from its owner.
 
 ### `packages/codegen/src/emitters/overlays/portable/exact.ts::ExactSets`
 
@@ -597,21 +627,17 @@ The exact sets of a path's arms, by path, by the kind an arm is read from, and b
 
 ### `packages/codegen/src/emitters/overlays/portable/exact.ts::ExactSet::readers`
 
-For each path the slot holds, the kinds its place holds that read as it. A place may hold fewer kinds than the path has: python's dotted name takes only a dotted name as its `qualifier`, where a member type takes a member type.
+For each path the slot holds, the kinds its place holds that read as it. A place may hold fewer kinds than the path has: python's dotted name takes only a dotted name as its `qualifier`, where a member type takes a member type. A folded copy counts as a reader of its own.
 
 ### `packages/codegen/src/emitters/overlays/portable/exact.ts::ExactSet::holes`
 
-Whether the slot's list may leave a position empty, which reads as `null`: the grammar's list has optional elements (`hasOptionalElements`) and the slot's declared type admits `null` (`VocabularySlot::admitsNull`). Neither is enough alone. TypeScript's grammar also takes `f(a, , b)`, which JavaScript refuses, and the vocabulary admits `null` for every language with elisions.
-
-### `packages/codegen/src/emitters/overlays/portable/exact.ts::ExactReads::readerOf`
-
-The kind whose read entries a kind reads by: the kind itself, or the one it is a copy of. A slot's `readers` name these, so a copy counts as the arm it reads as.
+Whether the slot's list may leave a position empty, which reads as `null`: one of the slot's build routes seats a list that takes holes (`holeTakerOf` over the build's `holes`) and the slot's declared type admits `null` (`VocabularySlot::admitsNull`). Neither is enough alone. TypeScript's grammar also takes `f(a, , b)`, which JavaScript refuses, and the vocabulary admits `null` for every language with elisions.
 
 ### `packages/codegen/src/emitters/overlays/portable/exact.ts::exactSetsOf`
 
-The exact set of each declared, non-flag slot of every vocabulary path the grammar reads or claims: the paths, texts, scalars and unmapped kinds the slot holds, and the raw arms with the reasons their kinds don't build back. A claim placed inside a container (`within`) counts where the slot reaches the kind through that container, and nowhere else: a python class's `members` hold `declaration.member.accessor.getter`, which a method reads as only inside its decorated definition, and a function's `statements` do not. A slot's kinds are those its read entries' routes reach at that path, narrowed by each entry's own tests (`guaranteedBy`). A base path's slot leaves out the kinds its entry's refinements take there (`refinedBy`), since the base never reads them. So typescript's `declaration.variable.name` holds only `identifier`, and `pattern.expression.collection.list` and `pattern.expression.collection.object` are `declaration.variable.pattern`'s. The grammar map types each slot from these sets. A raw arm's reasons follow what the portable reader keeps raw (`emitPortableProjection`). A kind the build table lists under `tokens` reads `opaque`. A kind gets `scalar` when one of its arms reads a number that can fail, and when its path reads a number (`PortableBuildPath::scalar`) but none of its own arms there has a number shape (`portable-value-unshaped`): java's `0` keeps its `decimal_integer_literal_arm1` raw. A slot only a flag's route steps into counts as unread, since the reader tests it only when that flag is set: java's `public class A {}` keeps its `class_declaration` raw, as `unread` at `modifiers`, where only `abstract` is claimed. So does content a node the arm's routes pass can hold (`seatReadsOf`): rust's `if` lists its raw arm because its block may have a label, which `statement.if` has no slot for. Where a slot's arms narrow a fold differently, the set's `narrowings` lists the combinations every arm admits; two narrowings of a list slot never combine. A narrower copy of a container narrows only the paths the container itself reads as, if it has any: its items go in without it, so java's type arguments that need a type leave the types they hold as they are. An empty list means no node of the fold fits every arm, so the fold goes in there as a structure only, whose kind its holder's arm picks. Generation stops only where such a slot has nothing left to take: no text, scalar or unmapped kind, and no path whose arms build a structure.
+The exact set of each declared, non-flag slot of every vocabulary path the grammar reads or claims: the paths, texts, scalars and unmapped kinds the slot holds, and the raw arms with the reasons their kinds don't build back. A claim placed inside a container (`within`) counts where the slot reaches the kind through that container, and nowhere else: a python class's `members` hold `declaration.member.accessor.getter`, which a method reads as only inside its decorated definition, and a function's `statements` do not. A slot's kinds are those its read entries' routes reach at that path, narrowed by each entry's own tests (`guaranteedBy`). A route that enters a kind the entry's own tests rule out on the way counts for nothing (`testedFormsOf`): rust's `expression.call.member` holds only `expression.member` as its `callee`. A base path's slot leaves out what its entry's refinements take there, however many steps down, since the base never reads it, and an entry no node reads as (`covered.ts::readableOf`) counts for nothing where another entry reads as its path: rust's `declaration.type.struct` holds named fields only, since a struct with tuple fields reads as `.struct.tuple`. So typescript's `declaration.variable.name` holds only `identifier`, and `pattern.expression.collection.list` and `pattern.expression.collection.object` are `declaration.variable.pattern`'s. The grammar map types each slot from these sets. A raw arm's reasons follow what the portable reader keeps raw (`emitPortableProjection`). A kind the build table lists under `tokens` reads `opaque`. A kind gets `scalar` when one of its arms reads a number that can fail, and when its path reads a number (`PortableBuildPath::scalar`) but none of its own arms there has a number shape (`portable-value-unshaped`): java's `0` keeps its `decimal_integer_literal_arm1` raw. A slot only a flag's route steps into counts as unread, since the reader tests it only when that flag is set: java's `public class A {}` keeps its `class_declaration` raw, as `unread` at `modifiers`, where only `abstract` is claimed. So does content a node the arm's routes pass can hold (`seatReadsOf`): rust's `if` lists its raw arm because its block may have a label, which `statement.if` has no slot for. Where a slot's arms narrow a fold differently, the set's `narrowings` lists the combinations every arm admits; two narrowings of a list slot never combine. A narrower copy of a container narrows only the paths the container itself reads as, if it has any: its items go in without it, so java's type arguments that need a type leave the types they hold as they are. An empty list means no node of the fold fits every arm, so the fold goes in there as a structure only, whose kind its holder's arm picks. A claimed kind no arm of the build table builds is `unmapped`, as the reader keeps its node whole, except where a seat of the slot reads the kind by its content (`PortableSeat::contents`).
 
-For a path that slots read from two or more kinds, `arms` holds the sets once more per kind, from that kind's own read entries and the containers that hold it. They agree with the kinds the generated builds take at a place (`heldOf` in `emitters/pinned/portable-build.ts`), which is what lets a read go back into a build.
+For a path that slots read from two or more kinds, `arms` holds the sets once more per kind, from that kind's own read entries and the containers that hold it. The map names them in its read types, and the build's item types take the same names (`GrammarMapOutput::slotArms`), which is what lets a read go back into a build.
 
 ### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionArm`
 
