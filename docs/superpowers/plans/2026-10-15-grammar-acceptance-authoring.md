@@ -23,6 +23,7 @@
 - Early errors are out of scope, and so are tsc checker rules on syntax newer than the TypeScript 1.8 spec, CPython symtable and compiler errors, and rustc's AST validation and later checks.
 - No context cloning: no rule is duplicated per enclosing context (`[Await]`, `[Yield]`, `[Return]`, loop, trait body).
 - One deliberate exception, ruled by the user: TypeScript tuple element order (TS1257, TS1265, TS1266) is authored, although it is a checker rule on syntax newer than the 1.8 spec. Its witnesses cite the tsc diagnostics. Task 2.6 carries it.
+- The stages don't get a PR each. Their rows go, with other grammar and bindings changes and across languages, into the one bundle `sittir-design` keeps open; a row is a commit with its witness test, and the full gate runs once per bundle (the user, 2026-12-25; `.claude/peers.md`, rule 16).
 - No fork pins. A fault of an upstream scanner is repaired in the grammar's own copy of that scanner, never in upstream's package (the user, 2026-12-25). Stage 6 has the known ones.
 - Each authored rule declares its cause. Over-acceptance rules use `accepts-invalid-syntax`, and ported upstream fixes use `rejects-valid-syntax`, each with its witnesses.
 - Generated outputs are never hand-edited. Regenerate with `pnpm run validate:native`.
