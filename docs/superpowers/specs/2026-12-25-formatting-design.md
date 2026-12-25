@@ -16,7 +16,7 @@ The aim: code from a builder looks as the language's own formatter would write i
 | [6. Spaces the language needs](#6-spaces-the-language-needs) | built |
 | [7. What an option may not do](#7-what-an-option-may-not-do) | built for gaps that take no whitespace and for what a token's own text refuses. Not built for line breaks that mean something |
 | [8. Blank lines between groups](#8-blank-lines-between-groups) | built. Only rust declares the addresses |
-| [9. Line width](#9-line-width) | built in rust and typescript. A copied item of a broken list keeps its other lines at the old depth |
+| [9. Line width](#9-line-width) | built in rust and typescript, with two faults: a copied item of a broken list keeps its other lines at the old depth, and an inner list can break in place of the outer one |
 | [10. A trailing separator only when broken](#10-a-trailing-separator-only-when-broken) | built, and rust's default |
 | [11. Reformat](#11-reformat) | not built, no plan |
 | [12. A style taken from files](#12-a-style-taken-from-files) | `adoptStyle` takes the indentation and the file's two ends. The rest isn't built, no plan |
@@ -217,7 +217,7 @@ render: {
 
 **How a list is judged** (the rule is called `group`):
 
-- The outermost list is judged first. It stays on its line if its text, and what follows it up to the next possible line end, fits.
+- The outermost list is judged first. It stays on its line if its text, and what follows it up to the next possible line end, fits. *Where only what follows is too long and the last item ends in a list of its own, that inner list breaks instead ([issue 1682](https://github.com/refactory-lang/sittir/issues/1682)).*
 - It is judged by its first line, so the block of a callback doesn't tear the call's arguments apart.
 - If it doesn't fit, every gap of it that may break does. Its items stand one level deeper, and each inner list is judged on its new line.
 - A list that already has a line break in one of its gaps, from a comment for example, breaks its other gaps too.
@@ -229,7 +229,7 @@ A list that no bracket encloses follows the same rule. *So a long `let x = …;`
 
 **What stays long:** a chain of calls, operators between expressions, the contents of a macro, a long string. The width counts characters: a wide or a combining one is one column.
 
-**Which nodes:** everything the writer writes, a node rendered on its own from column 0 included (the user, 2026-12-13). A copied list stays as it is. [Reformat](#11-reformat) breaks it. A copied item of a list that breaks moves one level deeper with it. *Today only its first line does.*
+**Which nodes:** everything the writer writes, a node rendered on its own from column 0 included (the user, 2026-12-13). A copied list stays as it is. [Reformat](#11-reformat) breaks it. A copied item of a list that breaks moves one level deeper with it. *Today only its first line does ([issue 1680](https://github.com/refactory-lang/sittir/issues/1680)).*
 
 A grammar takes part by declaring `layout: { newline: 'lists' }`. Python can't yet, because outside brackets its line break needs a `\` ([section 7](#7-what-an-option-may-not-do)). When it does, only its lists inside brackets break: a width never writes a `\` (the user, 2026-10-09).
 
