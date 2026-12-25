@@ -654,6 +654,10 @@ A readable claim of a kind: the path it names, the conditions that must all hold
 
 A kind's claims from its readable entries (`facts.ts::readableEntries`), with each entry's refinements stamped as indices. The generated reader's input and the read types take theirs from here.
 
+### `packages/model/src/portable-unread.ts::onlyPathOf`
+
+The one path a kind reads as, where its only readable entry has no test; `undefined` where a node of the kind has to be tested.
+
 ### `packages/model/src/portable-unread.ts::SeatFacts`
 
 What the analysis of unread content asks of a grammar: its folds, its build arms, each kind's slots with what they can hold, each kind's claims, whether a node of a kind tells any text (a kind with one fixed text is stored as an id, and a delimiter without meaning is spelled from its content), and whether a container is read whole by its own reader.
@@ -2379,6 +2383,10 @@ Where a grammar package keeps its portable build table, beside the generated bui
 ### `packages/model/src/grammars.ts::PORTABLE_PROJECT_FILE`
 
 Where a grammar package keeps its generated portable reader, beside the build module: `portable/project.ts`. It is written after the rows and the table, which its input is read from, and a grammar with no portable table has none.
+
+### `packages/model/src/grammars.ts::PORTABLE_PATHS_FILE`
+
+Where a grammar package keeps the generated functions that name a node's vocabulary path: `portable/paths.ts`, which the generated reader and guards import.
 
 ### `packages/model/src/grammars.ts::GRAMMAR_SHAPE_EMIT_SCRIPT`
 

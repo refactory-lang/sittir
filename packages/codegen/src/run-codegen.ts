@@ -8,7 +8,7 @@ import { validateRenderableFromNodeMap, formatRenderableReport } from './validat
 
 import { compileForGeneration, generate } from './generate.ts';
 import { emitGenerated } from './emit-generated.ts';
-import { projectionInputOf } from './emitters/projection-input.ts';
+import { readerInputsOf } from './emitters/projection-input.ts';
 import { surfaceCompilation, surfaceDiagnosis } from './emitters/surface/diagnostics.ts';
 import { JOIN_SEAMS_FILE } from './compiler/model/join-seams/file.ts';
 import type { Compilation } from './compiler/compile.ts';
@@ -25,7 +25,7 @@ import { assertGrammarRuntime } from './transpile/tree-sitter-cli.ts';
 import { renderModuleSrcDir } from './emitters/render-module-paths.ts';
 import { manifestPath, recordNativeBuild, recordedGeneration, sourceFingerprint, writeManifestForGrammar, type SourceFingerprint } from './scripts/generated-manifest.ts';
 import { REPO_ROOT, PORTABLE_FITS_TEST, PORTABLE_SURFACE_FILE, grammarPackage, moduleSpecifier, isGrammar, nativeCrateDir, parserNameOf, sittirDirOf, type GrammarPackage } from './grammars.ts';
-import { GRAMMAR_ENTRY, NODE_MODEL_FILE, PORTABLE_BUILD_FILE, PORTABLE_MAP_FILE, PORTABLE_PROJECT_FILE, PORTABLE_TABLE_FILE, PORTABLE_NODE_MODEL_FILE, REFUSED_WORDS_FILE, nativeCrateRelDir } from '@sittir/model/grammars';
+import { GRAMMAR_ENTRY, NODE_MODEL_FILE, PORTABLE_BUILD_FILE, PORTABLE_MAP_FILE, PORTABLE_PATHS_FILE, PORTABLE_PROJECT_FILE, PORTABLE_TABLE_FILE, PORTABLE_NODE_MODEL_FILE, REFUSED_WORDS_FILE, nativeCrateRelDir } from '@sittir/model/grammars';
 import { conflictResolutionsPath } from './transpile/conflict-resolutions-file.ts';
 import { nativeCrateFiles } from './emitters/native-crate.ts';
 import type { NodeMap } from './compiler/types.ts';
@@ -383,8 +383,7 @@ async function runCodegenInternal(opts: CodegenOptions, read: SourceFingerprint 
 		);
 	}
 
-	const projectFile = join(outDir, PORTABLE_PROJECT_FILE);
-	rmSync(projectFile, { force: true });
+	for (const file of [PORTABLE_PATHS_FILE, PORTABLE_PROJECT_FILE]) rmSync(join(outDir, file), { force: true });
 	await writeFile(join(sittirDir, NODE_MODEL_FILE), result.nodeModel);
 	if (result.enrichedShape === undefined) rmSync(join(sittirDir, ENRICHED_SHAPE_FILE), { force: true });
 	else await writeFile(join(sittirDir, ENRICHED_SHAPE_FILE), result.enrichedShape);
@@ -399,12 +398,15 @@ async function runCodegenInternal(opts: CodegenOptions, read: SourceFingerprint 
 	if (result.refusedWords === undefined) rmSync(join(outDir, REFUSED_WORDS_FILE), { force: true });
 	else await writeFile(join(outDir, REFUSED_WORDS_FILE), result.refusedWords);
 	if (result.portableTable !== undefined && result.portable !== undefined) {
-		const projection = await emitGenerated(grammar, {
-			module: 'src/portable/project.ts',
-			input: await projectionInputOf(grammar, outDir, sittirDir, moduleSpecifier(PORTABLE_PROJECT_FILE, 'wrap.ts'), result.portableTable)
+		const inputs = await readerInputsOf(grammar, outDir, sittirDir, result.portableTable, {
+			natives: moduleSpecifier(PORTABLE_PROJECT_FILE, 'wrap.ts'),
+			paths: moduleSpecifier(PORTABLE_PROJECT_FILE, PORTABLE_PATHS_FILE)
 		});
-		if (projection.diagnostics.length > 0) throw new Error(`${grammar}: the portable projection is not generated: ${projection.diagnostics.map((diagnostic) => `${diagnostic.code}: ${diagnostic.message}`).join('; ')}`);
-		await writeFile(projectFile, projection.text);
+		const written = { [PORTABLE_PATHS_FILE]: await emitGenerated(grammar, { module: 'src/portable/paths.ts', input: inputs.paths }), [PORTABLE_PROJECT_FILE]: await emitGenerated(grammar, { module: 'src/portable/project.ts', input: inputs.project }) };
+		for (const [file, { text, diagnostics }] of Object.entries(written)) {
+			if (diagnostics.length > 0) throw new Error(`${grammar}: ${file} is not generated: ${diagnostics.map((diagnostic) => `${diagnostic.code}: ${diagnostic.message}`).join('; ')}`);
+			await writeFile(join(outDir, file), text);
+		}
 	}
 	await writePortableMap(sittirDir, result.portableMap);
 	if (result.portableBuild === undefined) rmSync(join(sittirDir, PORTABLE_BUILD_TSCONFIG), { force: true });

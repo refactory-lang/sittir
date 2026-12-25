@@ -1,16 +1,16 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { REPO_ROOT, readPortableTable } from '@sittir/codegen/grammars';
+import { REPO_ROOT } from '@sittir/codegen/grammars';
 import type { PortableBuildArm, PortableBuildTable, PortableSlotRoute } from '@sittir/model/portable-table';
 import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import rust from '@sittir/rust';
 import { bootstrapDir, isBootstrapped } from '../../codegen/src/bootstrap/bootstrap.ts';
 import type { ProjectionEmitInput } from '../../codegen/src/emitters/inputs/portable-project.ts';
 import { emitThroughPin } from '../../codegen/src/emitters/pinned/__tests__/support.ts';
-import { projectionInputOf } from '../../codegen/src/emitters/projection-input.ts';
 import { languageByName } from '../src/languages.ts';
+import { emittedReader, projectionInputFor } from './helpers/emitted-reader.ts';
 
 type Node = { readonly $type: number };
 type Project = (value: unknown, carried?: (node: Node, carry: unknown) => void) => unknown;
@@ -25,19 +25,12 @@ mkdirSync(join(REPO_ROOT, 'packages/tools/node_modules/.cache'), { recursive: tr
 const dir = mkdtempSync(join(REPO_ROOT, 'packages/tools/node_modules/.cache/portable-projection-gaps-'));
 afterAll(() => rmSync(dir, { recursive: true, force: true }));
 
-const inputFor = (grammar: Grammar, change: Change): Promise<ProjectionEmitInput> =>
-	projectionInputOf(grammar, join(REPO_ROOT, 'packages', grammar, 'src'), join(REPO_ROOT, 'packages', grammar, '.sittir'), join(REPO_ROOT, 'packages', grammar, 'src/wrap.ts'), change(readPortableTable(grammar)!));
-
 const projects = new Map<string, Promise<Project>>();
 const generated = (grammar: Grammar, name: string, change: Change, edit: (input: ProjectionEmitInput) => ProjectionEmitInput = (input) => input): Promise<Project> => {
 	const known = projects.get(name);
 	if (known !== undefined) return known;
 	const emitting = (async () => {
-		const { text, diagnostics } = emitThroughPin('src/portable/project.ts', edit(await inputFor(grammar, change)));
-		expect(diagnostics).toEqual([]);
-		const file = join(dir, `${name}.ts`);
-		writeFileSync(file, text!);
-		return ((await import(file)) as { project: Project }).project;
+		return ((await import(emittedReader(dir, name, edit(await projectionInputFor(grammar, change))))) as { project: Project }).project;
 	})();
 	projects.set(name, emitting);
 	return emitting;
@@ -118,7 +111,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir())).each(['object', 'arena'] as con
 	const rustTwice = () =>
 		generated('rust', 'rust-other', through(textOnInline, holdingItsContainer, floatArmWithoutNumber), (input) => ({
 			...input,
-			entries: { ...input.entries, [rust.kinds.StringLiteral]: [{ path: 'literal.string', test: [], refinedBy: [], kindId: false }] }
+			entries: { ...input.entries, [rust.kinds.StringLiteral]: [{ path: 'literal.string', test: [], refinedBy: [] }] }
 		}));
 	const committed = (grammar: Grammar = 'rust') => generated(grammar, `${grammar}-committed`, unchanged);
 	const readOf = async (grammar: Grammar, source: string, kind: string) => {
@@ -145,7 +138,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir())).each(['object', 'arena'] as con
 	});
 
 	it('throws for a verbatim node of a kind that lists no scanned slot', async () => {
-		const input = await inputFor('python', unchanged);
+		const input = await projectionInputFor('python', unchanged);
 		const { kind } = input.arms.find((arm) => input.tokens[arm.kind] === undefined)!;
 		const project = await pythonOnce();
 		expect(() => project({ $type: kind, $verbatim: 'text' })).toThrow(`portable read: python's ${input.kindNames[kind]} token "text" reads verbatim`);
@@ -208,7 +201,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir())).each(['object', 'arena'] as con
 	});
 
 	it('projects the parts of a joined name only when more than one contributes or a split is counted', async () => {
-		const { text } = emitThroughPin('src/portable/project.ts', await inputFor('rust', unchanged));
+		const { text } = emitThroughPin('src/portable/project.ts', await projectionInputFor('rust', unchanged));
 		const reads = text!.match(/const bounds_i\d+ = .*/g) ?? [];
 		expect(reads.length).toBeGreaterThan(1);
 		expect(reads.filter((line) => !line.includes('= bounds_flat && '))).toEqual([]);
@@ -271,7 +264,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir())).each(['object', 'arena'] as con
 
 describe.skipIf(!isBootstrapped(bootstrapDir()))('a generated reader whose decorator facts set one modifier', () => {
 	it('writes the modifier list as the one conditional list, not a spread of it', async () => {
-		const input = await inputFor('python', unchanged);
+		const input = await projectionInputFor('python', unchanged);
 		const single = { ...input, arms: input.arms.map((arm) => ({ ...arm, facts: arm.facts.filter((fact) => fact.modifier !== 'static') })) };
 		const { text, diagnostics } = emitThroughPin('src/portable/project.ts', single);
 		expect(diagnostics).toEqual([]);

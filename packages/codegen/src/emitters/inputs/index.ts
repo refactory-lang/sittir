@@ -11,12 +11,13 @@ import type { ConstsEmitInput, OptionsEmitInput } from './consts-options.ts';
 import type { IsEmitInput } from './guards.ts';
 import type { ApiEmitInput, BackendEmitInput, RenderEngineEmitInput } from './engine-modules.ts';
 import type { PortableEmitCode, PortableEmitInput } from './portable-build.ts';
-import type { ProjectionEmitInput } from './portable-project.ts';
+import type { PathsEmitInput, ProjectionEmitInput } from './portable-project.ts';
 import type { RefusedWordsEmitInput } from './refused-words.ts';
 import type { ConfigEmitInput, DescriptorEmitInput, IndexEmitInput, ReparseHostsEmitInput } from './small-modules.ts';
 
 export interface EmitInputs {
 	'src/portable/build.ts': PortableEmitInput<PortableBuildTable>;
+	'src/portable/paths.ts': PathsEmitInput;
 	'src/portable/project.ts': ProjectionEmitInput;
 	'src/refused-words.ts': RefusedWordsEmitInput;
 	'vitest.config.ts': ConfigEmitInput;

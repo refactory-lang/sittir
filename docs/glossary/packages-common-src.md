@@ -1829,9 +1829,9 @@ A slot's values read from its storage key the way a stored-slot read hydrates th
 
 A value's text: a keyword's text, a string, a kind's fixed text, or a node's source text, else its rendered text when the node was built and its engine is live.
 
-### `packages/common/src/portable/project-values.ts::valueKinds`
+### `packages/common/src/portable/project-values.ts::valueKind`
 
-The kinds a value is: a keyword's kind, a kind id, a node's `$type`, or the `$type` of the element a container sets modifiers on (`Carrying`).
+The kind a value is: a keyword's kind, a kind id, a node's `$type`, or the `$type` of the element a container sets modifiers on (`Carrying`); -1 for a value of no kind, such as a text, so a comparison with a kind id fails.
 
 ### `packages/common/src/portable/project-values.ts::delimitersOf`
 
@@ -2311,27 +2311,23 @@ Records a node handed to a reader, by kind id and span, and returns it: the read
 
 ### `packages/common/src/portable/project-values.ts::settled`
 
-The result of reading a node, or the node itself, kept with reason `error`, when its parse has errors and it used one up: walking its stored slots, stopping at the nodes `handed` recorded, finds an erred node. This is the one place the reader looks for an error in what a node consumed without keeping: a list node replaced by its items, a wrapper, a modifier list, a decorator's holder, the trivia on any of them. `readThrough` names, for each kind, the slots an arm reads inside (a preset's or a flag's child step); a slot of it holding one value is checked even when that value was also handed on, since its contents went into `$flags` or the path, and keeping the value alone would build them twice. A parse with no errors is not walked.
+The result of reading a node, or the node itself, kept with reason `error`, when its parse has errors and it used one up: walking its stored slots, stopping at the nodes `handed` recorded, finds an erred node. This is the one place the reader looks for an error in what a node consumed without keeping: a list node replaced by its items, a wrapper, a modifier list, a decorator's holder, the trivia on any of them. `readThrough` is the generated reader's test for the slots an arm reads inside (a preset's or a modifier's child step), by kind and accessor, and is left out where a grammar has none; such a slot holding one value is checked even when that value was also handed on, since its contents went into `$modifiers` or the path, and keeping the value alone would build them twice. A parse with no errors is not walked.
 
 ### `packages/common/src/portable/project-values.ts::withHeld`
 
 A structure with the slots a container holds for its element added: each value in the shape it was held in, a list read item by item with the positions a placed fact took left out, a single value read as itself.
 
-### `packages/common/src/portable/project-values.ts::ReadOnlyToken`
-
-One facet of a delimiter token a build cannot write: the facet, the canonical spellings it cannot, and the spellings table that canonicalises its text.
-
 ### `packages/common/src/portable/project-values.ts::blockedBy`
 
-Why a node cannot be read at all: it, or a token it holds, carries verbatim text that was never parsed (`opaque`), or a held token spells a facet the build cannot write (`readOnly`).
+Why a node cannot be read at all: it, or a token it holds, carries verbatim text that was never parsed (`opaque`), or a held token spells a facet the build cannot write (`readOnly`). The generated reader passes the test for the second, a `switch` over the token kinds that have such a facet, and leaves it out where a grammar has none.
 
 ### `packages/common/src/portable/project-values.ts::closerTexts`
 
-The texts of the content tokens among a node's items, in order, as spelled by each token kind's content facet; empty text is left out and a token with no readable facet gives `undefined`.
+The texts of the content tokens among a node's items, in order: `closer` is the generated function that gives a token's content text by its kind. A token of another kind, and an empty text, are left out.
 
 ### `packages/common/src/portable/project-values.ts::lostIn`
 
-Whether the items of a slot an arm did not read hold meaning the read would drop: a node whose meaningful text (the text of its kind's meaning facets, else its own text) is not empty, or a kind id where the path's other claims test the slot.
+Whether the items of a slot an arm did not read hold meaning the read would drop: a node whose meaningful text is not empty, or a kind id where the path's other claims test the slot. `meaning` is the generated function that gives the text of a kind's meaning facets; a kind it answers `undefined` for, and every kind where it is left out, counts by the node's own text.
 
 ### `packages/common/src/portable/project-values.ts::Carrying`
 
@@ -2343,7 +2339,11 @@ The nodes among `found` wrapped as `Carrying` with the modifiers `setsOf` gives 
 
 ### `packages/common/src/portable/project-values.ts::contentText`
 
-A node of a lexed kind that only a modifier builds, read as the text of its content slot; any other value is left as it is.
+A node of a lexed kind that only a modifier builds, read as the text its content slot holds (`content`, which the caller read); the node itself when that slot holds no text.
+
+### `packages/common/src/portable/project-values.ts::facetText`
+
+The text of the first value a token's facet slot holds, or an empty text when it holds none.
 
 ### `packages/common/src/portable/project-values.ts::ReadNode`
 

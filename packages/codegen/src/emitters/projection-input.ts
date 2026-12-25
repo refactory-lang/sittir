@@ -2,14 +2,15 @@ import { type PortableBuildArm, type PortableBuildTable, type PortableSeat, cont
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { decidesKindId, readableEntries } from '@sittir/common/engine';
+import { readableEntries } from '@sittir/common/engine';
 import { NODE_MODEL_FILE } from '@sittir/model/grammars';
 import type { NodeModelRecord } from '@sittir/model/node-model';
 import { slotClaimsOf } from '@sittir/model/portable-unread';
 import type { PortableRows } from '@sittir/types';
 import { resolvedModelNodes } from '../bindings/input.ts';
 import { PORTABLE_SURFACE_FILE } from '../grammars.ts';
-import type { ProjectionEmitInput } from './inputs/portable-project.ts';
+import type { PathsEmitInput, PortableReadInput, ProjectionEmitInput } from './inputs/portable-project.ts';
+import { idPathOf } from './overlays/portable/id-paths.ts';
 
 const distinct = <T>(items: readonly T[]): T[] => [...new Map(items.map((item) => [JSON.stringify(item), item] as const)).values()];
 
@@ -109,33 +110,35 @@ const slotFactsOf = async (grammar: string, outDir: string, sittirDir: string): 
 
 const importFresh = (file: string): Promise<unknown> => import(`${pathToFileURL(file).href}?t=${Date.now()}`);
 
-export const projectionInputOf = async (grammar: string, outDir: string, sittirDir: string, natives: string, table: PortableBuildTable): Promise<ProjectionEmitInput> => {
+const VALUES_MODULE = '@sittir/common/portable/utils';
+
+export interface ReaderInputs {
+	readonly paths: PathsEmitInput;
+	readonly project: ProjectionEmitInput;
+}
+
+export const readerInputsOf = async (grammar: string, outDir: string, sittirDir: string, table: PortableBuildTable, imports: Pick<ProjectionEmitInput['imports'], 'natives' | 'paths'>): Promise<ReaderInputs> => {
 	const rows = ((await importFresh(join(outDir, PORTABLE_SURFACE_FILE))) as { rows: PortableRows }).rows;
-	return inputFrom(grammar, rows, table, await slotFactsOf(grammar, outDir, sittirDir), natives);
+	const { hoisted, ...facts } = await slotFactsOf(grammar, outDir, sittirDir);
+	const read: PortableReadInput = { hoisted, querySlots: rows.querySlots, slots: table.slots ?? {} };
+	const { fixedText } = rows.table;
+	const entries = Object.fromEntries(Object.entries(rows.table.entries).map(([kind, all]) => [Number(kind), slotClaimsOf(readableEntries(all))]));
+	const idPaths = Object.fromEntries(Object.keys(rows.table.entries).flatMap((kind) => {
+		const path = idPathOf(rows.table, Number(kind));
+		return path === undefined ? [] : [[Number(kind), path] as const];
+	}));
+	return {
+		paths: { ...read, imports: { values: VALUES_MODULE }, fixedText, entries },
+		project: { ...facts, ...read, imports: { values: VALUES_MODULE, ...imports }, fixedText, entries, idPaths, ...tableInput(rows, table), grammar }
+	};
 };
 
-const inputFrom = (grammar: string, rows: PortableRows, table: PortableBuildTable, facts: Pick<ProjectionEmitInput, 'hoisted' | 'root' | 'kindNames'>, natives: string): ProjectionEmitInput => ({
-	...facts,
+const tableInput = (rows: PortableRows, table: PortableBuildTable): Pick<ProjectionEmitInput, 'arms' | 'containers' | 'folds' | 'meaning' | 'tokens' | 'readOnly' | 'contentTokens'> => ({
 	arms: armsOf(rows, table),
 	containers: containersOf(rows, table),
-	grammar,
-	imports: { values: '@sittir/common/portable/utils', natives },
-	querySlots: rows.querySlots,
-	fixedText: rows.table.fixedText,
 	folds: table.folds ?? {},
-	slots: table.slots ?? {},
 	meaning: Object.fromEntries(Object.entries(table.delimiters ?? {}).flatMap(([kind, held]) => (held.meaning === undefined ? [] : [[Number(kind), held.meaning]]))),
 	tokens: table.tokens ?? {},
 	readOnly: Object.fromEntries(Object.entries(table.delimiters ?? {}).flatMap(([kind, held]) => (held.readOnly === undefined ? [] : [[Number(kind), Object.entries(held.readOnly).map(([facet, slots]) => ({ facet, slots, ...(held.spellings?.[facet] === undefined ? {} : { spellings: held.spellings[facet] }) }))]]))),
-	contentTokens: Object.fromEntries(Object.entries(table.delimiters ?? {}).flatMap(([kind, held]) => (held.content === undefined ? [] : [[Number(kind), held.content]]))),
-	entries: Object.fromEntries(
-		Object.entries(rows.table.entries).map(([kind, all]) => {
-			const readable = readableEntries(all);
-			return [
-				kind,
-				slotClaimsOf(readable).map((claim, i) => ({ ...claim, kindId: decidesKindId(readable[i]!) }))
-			];
-		})
-	)
+	contentTokens: Object.fromEntries(Object.entries(table.delimiters ?? {}).flatMap(([kind, held]) => (held.content === undefined ? [] : [[Number(kind), held.content]])))
 });
-

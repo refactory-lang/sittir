@@ -9,7 +9,6 @@ import { storedSlotRead } from '../stored-slot.ts';
 import { treeOf } from '../tree-token.ts';
 import { hasKind } from './classify.ts';
 import { engineSlotsOf, treeOfNode } from '../record-view.ts';
-import { spelledMember } from '../spelled.ts';
 
 export interface ReadNode {
 	readonly $type: number;
@@ -57,8 +56,10 @@ export const valueText = (item: unknown, fixedText: (kind: number) => string | u
 	return hasKind(item) ? (sourceTextOf(item) ?? renderedText(item)) : undefined;
 };
 
-export const valueKinds = (item: unknown): readonly number[] =>
-	item instanceof PresentKeyword ? (item.kind === undefined ? [] : [item.kind]) : item instanceof Carrying ? [item.element.$type] : typeof item === 'number' ? [item] : hasKind(item) ? [item.$type] : [];
+const NO_KIND = -1;
+
+export const valueKind = (item: unknown): number =>
+	item instanceof PresentKeyword ? (item.kind ?? NO_KIND) : item instanceof Carrying ? item.element.$type : typeof item === 'number' ? item : hasKind(item) ? item.$type : NO_KIND;
 
 export const delimitersOf = (item: unknown): readonly number[] => {
 	const stamped = hasKind(item) ? (item as { readonly delimiter?: unknown }).delimiter : undefined;
@@ -79,6 +80,10 @@ export const storedRead = (node: object, native: (this: object) => unknown, acce
 	treeOfNode(node) === undefined ? storedSlotRead(node, accessor, storage) : native.call(node);
 
 export const presentItems = (value: unknown): readonly unknown[] => asList(value).filter((item) => item !== null);
+
+const firstText = (value: unknown): string | undefined => valueText(presentItems(value)[0], () => undefined);
+
+export const facetText = (value: unknown): string => firstText(value) ?? '';
 
 export const keywordItems = (value: unknown, keyword: string, kind: number | undefined): readonly PresentKeyword[] =>
 	asList(value).flatMap((item) => (item === true ? [new PresentKeyword(keyword, kind)] : []));
@@ -105,7 +110,10 @@ export const unreadIn = (items: unknown, unreadOf: (item: ReadNode) => string | 
 	return undefined;
 };
 
-export const severalIn = (items: unknown, admits: (kind: number) => boolean = () => true): boolean => asList(items).filter((item) => valueKinds(item).some(admits)).length > 1;
+export const severalIn = (items: unknown, admits: (kind: number) => boolean = () => true): boolean => asList(items).filter((item) => {
+		const kind = valueKind(item);
+		return kind !== NO_KIND && admits(kind);
+	}).length > 1;
 
 export const templated = (structure: Readonly<Record<string, unknown>>, slot: string, pattern: RegExp, holes: readonly string[], label: string): Readonly<Record<string, unknown>> => {
 	const text = structure[slot];
@@ -115,10 +123,7 @@ export const templated = (structure: Readonly<Record<string, unknown>>, slot: st
 	return { ...structure, ...Object.fromEntries(holes.map((hole) => [hole, groups[hole]])) };
 };
 
-export const contentText = (item: unknown, contents: Readonly<Record<number, string>>): unknown => {
-	const accessor = hasKind(item) ? contents[item.$type] : undefined;
-	return accessor === undefined || !hasKind(item) ? item : (valueText(accessedValues(item, accessor)[0], () => undefined) ?? item);
-};
+export const contentText = (item: unknown, content: unknown): unknown => firstText(content) ?? item;
 
 export const leafText = (item: unknown, kinds: readonly number[]): unknown => (hasKind(item) && kinds.includes(item.$type) ? (nodeText(item) ?? item) : item);
 
@@ -205,16 +210,16 @@ const wasHanded = (node: { readonly $type: number }): boolean => {
 	return span !== undefined && handedOn.has(holderKey(node.$type, span));
 };
 
-type ReadThrough = Readonly<Record<number, readonly string[]>>;
+type ReadThrough = (kind: number, accessor: string) => boolean;
 
-const usedUpErred = (node: { readonly $type: number }, readThrough: ReadThrough): boolean =>
+const usedUpErred = (node: { readonly $type: number }, readThrough: ReadThrough | undefined): boolean =>
 	engineSlotsOf(node)(node.$type).some(([accessor, , keyword, storage, , blank, spellings]) => {
 		const items = keyword !== undefined || blank !== undefined || spellings !== undefined ? accessedValues(node, accessor) : storedValues(node, accessor, storage);
-		const through = items.length === 1 && readThrough[node.$type]?.includes(accessor) === true;
+		const through = items.length === 1 && readThrough?.(node.$type, accessor) === true;
 		return items.some((item) => hasKind(item) && (through || !wasHanded(item)) && (erred(item) || usedUpErred(item, readThrough)));
 	});
 
-export const settled = (node: { readonly $type: number }, result: unknown, carried: PortableCarried | undefined, readThrough: ReadThrough): unknown =>
+export const settled = (node: { readonly $type: number }, result: unknown, carried: PortableCarried | undefined, readThrough?: ReadThrough): unknown =>
 	result === node || parseErrorsOf(node)?.length === 0 || !usedUpErred(node, readThrough) ? result : kept(node, { reason: 'error' }, carried);
 
 export const withHeld = (
@@ -279,40 +284,14 @@ export const mapped = (found: unknown, spell: (item: unknown) => unknown): unkno
 	return Array.isArray(found) ? found.map(each) : found === undefined ? undefined : each(found);
 };
 
-export interface ReadOnlyToken {
-	readonly facet: string;
-	readonly slots: readonly string[];
-	readonly spellings?: Readonly<Record<string, string>>;
-}
-
-export const blockedBy = (node: object, held: readonly unknown[], readOnly: Readonly<Record<number, readonly ReadOnlyToken[]>>): 'opaque' | 'readOnly' | undefined => {
+export const blockedBy = (node: object, held: readonly unknown[], readOnly?: (item: ReadNode) => boolean): 'opaque' | 'readOnly' | undefined => {
 	const opaque = (item: unknown): boolean => hasKind(item) && typeof (item as { readonly $verbatim?: unknown }).$verbatim === 'string';
 	if (opaque(node) || held.some(opaque)) return 'opaque';
-	return held.some(
-		(item) =>
-			hasKind(item) &&
-			readOnly[item.$type]?.some(({ facet, slots, spellings }) => {
-				const text = valueText(accessedValues(item, facet)[0], () => undefined);
-				return text !== undefined && slots.includes(spelledMember(text, spellings));
-			})
-	)
-		? 'readOnly'
-		: undefined;
+	return readOnly !== undefined && held.some((item) => isNode(item) && readOnly(item)) ? 'readOnly' : undefined;
 };
 
-const meaningfulText = (item: object & { readonly $type: number }, meaning: Readonly<Record<number, readonly string[]>>): string => {
-	const facets = meaning[item.$type];
-	if (facets === undefined) return valueText(item, () => undefined) ?? '';
-	return facets
-		.map((facet) => {
-			const held = accessedValues(item, facet)[0];
-			return typeof held === 'string' ? held : (valueText(held, () => undefined) ?? '');
-		})
-		.join('');
-};
-
-export const lostIn = (items: unknown, numbered: boolean, meaning: Readonly<Record<number, readonly string[]>>): boolean =>
-	asList(items).some((item) => (hasKind(item) ? meaningfulText(item, meaning) !== '' : typeof item === 'number' && numbered));
+export const lostIn = (items: unknown, numbered: boolean, meaning?: (item: ReadNode) => string | undefined): boolean =>
+	asList(items).some((item) => (isNode(item) ? (meaning?.(item) ?? valueText(item, () => undefined) ?? '') !== '' : typeof item === 'number' && numbered));
 
 export class Carrying {
 	constructor(
@@ -330,12 +309,5 @@ export const carry = (found: unknown, item: unknown, setsOf: (item: unknown, ele
 	return Array.isArray(found) ? found.map(one) : found === undefined ? undefined : one(found);
 };
 
-export const closerTexts = (items: readonly unknown[], closers: Readonly<Record<number, string>>): readonly string[] =>
-	items.flatMap((item) => {
-		if (!hasKind(item)) return [];
-		const facet = closers[item.$type];
-		if (facet === undefined) return [];
-		const held = accessedValues(item, facet)[0];
-		const text = typeof held === 'string' ? held : valueText(held, () => undefined);
-		return text === undefined || text === '' ? [] : [text];
-	});
+export const closerTexts = (items: readonly unknown[], closer: (item: ReadNode) => string | undefined): readonly string[] =>
+	items.flatMap((item) => (isNode(item) ? closer(item) || [] : []));

@@ -17,6 +17,8 @@ export const PORTABLE_BUILD_FILE = 'portable/build.ts';
 
 export const REFUSED_WORDS_FILE = 'refused-words.ts';
 
+export const PORTABLE_PATHS_FILE = 'portable/paths.ts';
+
 export const PORTABLE_PROJECT_FILE = 'portable/project.ts';
 
 export const PORTABLE_MAP_FILE = 'portable/map.ts';

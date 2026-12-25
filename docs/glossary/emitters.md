@@ -14579,9 +14579,13 @@ Each module's pinned emitter.
 
 Emits one module in the current process: it loads the pinned build, opens an engine of the module's language, runs the module's emitter and renders what it built. A pinned gap gives no text: one the emitter throws becomes an `emit-pinned-gap` diagnostic, and one it reports for a part it left out is returned with the others. Any other error propagates. The engine is disposed when the call returns. The pinned child calls it for its `emit` mode, through `EMITTERS_ENTRY`.
 
-### `packages/codegen/src/emitters/projection-input.ts::projectionInputOf`
+### `packages/codegen/src/emitters/projection-input.ts::readerInputsOf`
 
-The input of the portable projection module, read from what a generation has already written: the rows and the build table of the grammar's portable modules, the native slot readers of its wrap module and its node model. The kinds each arm reads, the slots its tests cover, the containers that wrap an element and the folds are derived from the table once, here, so a test and `gen` emit the same module.
+The inputs of a grammar's path module and reader module, read from what a generation has already written: the read entries of the grammar's portable module, its build table, the native slot readers of its wrap module and its node model. The kinds each arm reads, the slots its tests cover, the containers that wrap an element and the folds are derived from the table once, here, so a test and `gen` emit the same modules.
+
+### `packages/codegen/src/emitters/projection-input.ts::ReaderInputs`
+
+The emit inputs of a grammar's path module and reader module, from one reading of its tables.
 
 ### `packages/codegen/src/emitters/inputs/small-modules.ts::ConfigEmitInput`
 

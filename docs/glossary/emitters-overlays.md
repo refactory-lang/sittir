@@ -571,21 +571,47 @@ The types the emitters write: a type identifier given as its name, any of the pi
 
 A type a union or an intersection takes as one member. The pinned `or_type_expression` holds no union of its own, so `codeKit`'s `union` spreads the members of a union it is handed before it builds, and `intersection` does the same with an intersection.
 
-### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionEntry`
+### `packages/codegen/src/emitters/inputs/portable-project.ts::PortableReadInput`
 
-One readable entry of a kind, as the generated reader tests it: the claim (`SlotClaim`), and whether its test decides by the node's own kind alone. An entry is named only when it holds and no held entry refines it, which is the order the table's classifier decides by.
+What the shared read kit needs of a grammar: its query slots per kind, the slots only a native reader reaches (`hoisted`), and the build table's record of which slots hold one value.
+
+### `packages/codegen/src/emitters/inputs/portable-project.ts::PathsEmitInput`
+
+What a grammar's path module (`portable/paths.ts`) is emitted from: the read kit's input, the fixed text per kind, and each kind's readable entries.
 
 ### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionEmitInput`
 
-What the generated reader is emitted from, all of it computed from a grammar's portable rows: the grammar, the module the emitted code imports its value helpers from, the query slots per kind, the fixed text per kind, and the readable entries per kind. `retain` names declarations the emitter keeps although nothing in the module reads them; the generated reader's own test asks for `pathOf`, which the module itself no longer reads.
+What the generated reader is emitted from, all of it computed from a grammar's read entries and its build table: the grammar, the modules the emitted code imports its value helpers, native slot readers and path functions from, the query slots and the fixed text per kind, the readable entries per kind, and the path each bare kind id reads as (`idPaths`).
 
 ### `packages/codegen/src/emitters/pinned/portable-project.ts::emitPortableProjection`
 
-Writes a grammar's reader module through the pinned builders: one `pathOf<Kind>` function per kind with readable entries, each test compiled from its query plan into plain expressions over the value helpers, kind sets of more than three kinds as shared `switch` functions, fixed text as a `switch` function, and a `pathOf` that switches on the node's `$type`, kept only when the input retains it. The module holds no table: everything the classifier reads at run time is decided here. Every builder call records the names its arguments read, so the module is built by reference: a block keeps a `const` only when a statement that is kept reads its name, the module keeps a declaration only when a kept statement reads it (or the input retains it), a parameter nothing in its body reads is written with a `_` prefix, and the value imports are the names the kept statements read. A name another statement reads keeps the declarations it reads in turn, so dropping one declaration can drop the declarations only it read.
+Writes a grammar's reader module through the pinned builders, on the shared read kit (`portable-read-kit.ts::readKitOf`). It reads the path of a node through the functions of the grammar's path module (`portable/paths.ts`), and a kind with one path is written with that path where it is used. A bare kind id's structure is decided here, since its path is known. The module holds no table: what a read needs by kind, such as the facets of a token that carry meaning, is a `switch` on the kind id.
 
 An arm's reader returns the structure only when the slots it does not read hold nothing that matters (`lostIn`); otherwise it keeps the node whole and reports the slot as unread. A slot that every holder of the node takes out of it is left out of that check: java's member access inside a call holds the call's type arguments, which the call reads as its own. Nothing takes such a slot when the node is read on its own, so the check runs at the root of a read instead. A kind some holders take the slot from and others don't is refused at generation, since the arm's reader can't tell which one holds the node.
 
 The nodes a route passes on its way to what it reads are checked too (`portable-unread.ts::seatReadsOf`): go's `g(1, y)` reads its callee through a node that also holds the arguments, which `expression.call` has no slot for, so the call is kept raw as `unread` at `arguments`. A check is written only where the grammar lets a slot hold content no route takes, so an arm that can lose nothing carries none. A container opens only where one of its seats is reached through it: a `Bar[T]` among type arguments stays the instantiation it is, and is not opened to `Bar`. A container that carries nothing beside its element is read on its own only at the root of a read; one that also holds slots, or items that state facts, is kept whole with them wherever it stands.
+
+### `packages/codegen/src/emitters/pinned/portable-read-kit.ts::readKitOf`
+
+What the emitters of a grammar's portable read modules share: `codeKit` with constant folding, the import bookkeeping, kind sets of more than three kinds as shared `switch` functions, the slot reads, and query plans compiled into plain expressions over the value helpers. Every builder call records the names its arguments read, so the module is built by reference: a block keeps a `const` only when a statement that is kept reads its name, the module keeps a declaration only when a kept statement reads it (or the input retains it), a parameter nothing in its body reads is written with a `_` prefix, and the value imports are the names the kept statements read. A name another statement reads keeps the declarations it reads in turn, so dropping one declaration can drop the declarations only it read.
+
+A slot only a native reader reaches is read through `nativeSlots` where the module names the source of it (`imports.natives`), and through `storedSlotRead` where it does not, so a module that a descriptor loads does not load the wrap module.
+
+### `packages/codegen/src/emitters/pinned/portable-read-kit.ts::ReadImports`
+
+The modules an emitted read module imports from: the value helpers, and, where it uses them, the native slot readers and the path module.
+
+### `packages/codegen/src/emitters/pinned/portable-read-kit.ts::Reached`
+
+What a compiled test reads from: a node by its name in the emitted code, with its kind when that is known, or a list expression.
+
+### `packages/codegen/src/emitters/pinned/portable-paths.ts::emitPortablePaths`
+
+Writes a grammar's path module: `fixedText`, and one `pathOf<Kind>` per kind whose nodes have to be tested. A function names the path of the first entry that holds and that no held entry refines, and binds a hold only where a pick needs it, so an early pick skips the later tests. The tests of one entry on one slot are one test over the slot's items; where several entries or kinds make the same one, it is one shared `holds<N>` function (rust's visibility tests, which some twenty item kinds make). The generated reader and the portable guards both classify through these functions.
+
+### `packages/codegen/src/emitters/overlays/portable/id-paths.ts::idPathOf`
+
+The path a bare kind id reads as: the first of its entries that hold on the id's own kind and fixed text and that no held entry refines. An id shows no slot, so an entry whose test reads one is passed over (`classify.ts::decidesKindId`). It is decided at generation, since nothing about a bare id is left to test at run time.
 
 ### `packages/codegen/src/emitters/overlays/portable/covered.ts::FamilyCoverage`
 
@@ -719,11 +745,11 @@ By delimiter token kind id, the facets whose spellings a build cannot write.
 
 By delimiter token kind id, the facet that spells the token's content and the kind that content reads as. The closers of a content arm are the tokens of these kinds a node holds.
 
-### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionEmitInput::hoisted`
+### `packages/codegen/src/emitters/inputs/portable-project.ts::PortableReadInput::hoisted`
 
 By kind id, the accessors whose slot is hoisted, so that its stored read is the generated one and not the accessor.
 
-### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionEmitInput::slots`
+### `packages/codegen/src/emitters/inputs/portable-project.ts::PortableReadInput::slots`
 
 The build table's `slots` (`PortableBuildTable::slots`).
 

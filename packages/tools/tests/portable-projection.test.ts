@@ -1,6 +1,5 @@
-import type { PortableBuildTable } from '@sittir/model/portable-table';
 import { spawnSync } from 'node:child_process';
-import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { inspect, isDeepStrictEqual } from 'node:util';
@@ -9,14 +8,14 @@ import { createEngine } from '@sittir/common';
 import { classifierOf, hasKind } from '@sittir/common/portable';
 import { portableOn } from '@sittir/common/testing';
 import { accessedValues, storedValues } from '@sittir/common/portable/utils';
-import { REPO_ROOT, readPortableTable } from '@sittir/codegen/grammars';
+import { REPO_ROOT } from '@sittir/codegen/grammars';
 import { loadCorpusEntries } from '@sittir/codegen/corpus';
+import { onlyPathOf } from '@sittir/model/portable-unread';
 import type { PortableRows } from '@sittir/types';
 import { bootstrapDir, isBootstrapped } from '../../codegen/src/bootstrap/bootstrap.ts';
-import type { ProjectionEmitInput } from '../../codegen/src/emitters/inputs/portable-project.ts';
 import { emitThroughPin } from '../../codegen/src/emitters/pinned/__tests__/support.ts';
-import { projectionInputOf } from '../../codegen/src/emitters/projection-input.ts';
 import { languageByName } from '../src/languages.ts';
+import { emittedPaths, emittedReader, projectionInputFor } from './helpers/emitted-reader.ts';
 
 const GRAMMARS = ['python', 'typescript'] as const;
 const READ_GRAMMARS = (process.env.READ_GRAMMARS ?? 'python,typescript,rust,java,go').split(',');
@@ -26,17 +25,6 @@ const dir = mkdtempSync(join(REPO_ROOT, 'packages/tools/node_modules/.cache/port
 afterAll(() => rmSync(dir, { recursive: true, force: true }));
 
 const rowsOf = async (grammar: string): Promise<PortableRows> => ((await import(join(REPO_ROOT, 'packages', grammar, 'src/portable/index.ts'))) as { rows: PortableRows }).rows;
-
-const inputFor = (grammar: string, change: (table: PortableBuildTable) => PortableBuildTable = (table) => table) =>
-	projectionInputOf(grammar, join(REPO_ROOT, 'packages', grammar, 'src'), join(REPO_ROOT, 'packages', grammar, '.sittir'), join(REPO_ROOT, 'packages', grammar, 'src/wrap.ts'), change(readPortableTable(grammar)!));
-
-const emitted = (grammar: string, input: ProjectionEmitInput, extra = ''): string => {
-	const moduleFile = join(dir, `${grammar}-project.ts`);
-	const { text, diagnostics } = emitThroughPin('src/portable/project.ts', input);
-	expect(diagnostics).toEqual([]);
-	writeFileSync(moduleFile, text! + extra);
-	return moduleFile;
-};
 
 const sameRead = (a: unknown, b: unknown): boolean => {
 	if (hasKind(a) || hasKind(b)) return a === b;
@@ -182,7 +170,8 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 	for (const grammar of GRAMMARS)
 		it(`names the path the table's classifier names for every record of the ${grammar} corpus, walked through each slot's stored values`, async () => {
 			const rows = await rowsOf(grammar);
-			const { pathOf } = (await import(emitted(grammar, { ...(await inputFor(grammar)), retain: ['pathOf'] }, '\nexport { pathOf };\n'))) as { pathOf: (node: unknown) => string | undefined };
+			const input = await projectionInputFor(grammar);
+			const paths = (await import(emittedPaths(dir, `${grammar}-classifier`, input))) as Readonly<Record<string, (node: unknown) => string | undefined>>;
 			const classify = classifierOf(rows);
 			for (const nodeStorage of ['object', 'arena'] as const) {
 				using engine = await createEngine(await languageByName(grammar), { api: 'strict', nodeStorage });
@@ -192,7 +181,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 					if (!hasKind(node) || seen.has(node)) return;
 					seen.add(node);
 					const want = classify(node);
-					const got = pathOf(node);
+					const got = paths[`pathOf${node.$type}`]?.(node) ?? onlyPathOf(input.entries[node.$type] ?? []);
 					if (want !== got) differ.push(`${nodeStorage} kind ${node.$type}: ${want} / ${got}`);
 					for (const [accessor, , keyword, storage, , blank, spellings] of rows.querySlots[node.$type] ?? [])
 						for (const item of keyword !== undefined || blank !== undefined || spellings !== undefined ? accessedValues(node, accessor) : storedValues(node, accessor, storage)) visit(item);
@@ -206,8 +195,9 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 	it('emits a reader with no binding, parameter or import that nothing reads', async () => {
 		const linted = mkdtempSync(join(tmpdir(), 'portable-projection-lint-'));
 		const file = join(linted, 'project.ts');
-		copyFileSync(emitted('python', await inputFor('python')), file);
-		const { stdout, stderr, status } = spawnSync(join(REPO_ROOT, 'node_modules', '.bin', 'oxlint'), ['-c', join(REPO_ROOT, 'oxlint.config.ts'), '--deny-warnings', 'project.ts'], { cwd: linted, encoding: 'utf8' });
+		copyFileSync(emittedReader(dir, 'python-linted', await projectionInputFor('python')), file);
+		copyFileSync(join(dir, 'python-linted-paths.ts'), join(linted, 'paths.ts'));
+		const { stdout, stderr, status } = spawnSync(join(REPO_ROOT, 'node_modules', '.bin', 'oxlint'), ['-c', join(REPO_ROOT, 'oxlint.config.ts'), '--deny-warnings', 'project.ts', 'paths.ts'], { cwd: linted, encoding: 'utf8' });
 		expect(stdout.split('\n').filter((line) => line.includes('no-unused-vars')).slice(0, 5)).toEqual([]);
 		rmSync(linted, { recursive: true, force: true });
 		expect(status, stdout + stderr).toBe(0);
@@ -215,13 +205,13 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 
 	it('reads a node through the arm its text pick chooses, and every other node through the rest', async () => {
 		const path = 'declaration.member.method';
-		const input = await inputFor('python', (table) => {
+		const input = await projectionInputFor('python', (table) => {
 			const [method] = table.paths[path]!.arms;
 			const picked = { ...method!, when: [{ slot: 'name', texts: ['pick'] }, ...method!.when] };
 			const rest = { ...method!, slots: method!.slots.filter((slot) => slot.name !== 'returnType') };
 			return { ...table, paths: { ...table.paths, [path]: { ...table.paths[path]!, arms: [picked, rest] } } };
 		});
-		const { project } = (await import(emitted('python-text-pick', input))) as { project: (node: unknown) => unknown };
+		const { project } = (await import(emittedReader(dir, 'python-text-pick', input))) as { project: (node: unknown) => unknown };
 		using engine = await createEngine(await languageByName('python'), { api: 'strict' });
 		const file = project(engine.parse('class C:\n    def pick(self) -> int:\n        pass\n    def other(self) -> int:\n        pass\n')) as { statements: { members: unknown[] }[] };
 		const [first, second] = file.statements[0]!.members;
@@ -231,11 +221,11 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 
 	it('carries the container of a carried node where the container holds something beside it', async () => {
 		const path = 'declaration.member.method';
-		const input = await inputFor('typescript', (table) => ({
+		const input = await projectionInputFor('typescript', (table) => ({
 			...table,
 			paths: { ...table.paths, [path]: { ...table.paths[path]!, arms: table.paths[path]!.arms.map((arm) => ({ ...arm, slots: arm.slots.filter((slot) => slot.name !== 'returnType') })) } }
 		}));
-		const { project } = (await import(emitted('typescript-carried', input))) as { project: (node: unknown, carried: (node: unknown, carry: unknown) => void) => unknown };
+		const { project } = (await import(emittedReader(dir, 'typescript-carried', input))) as { project: (node: unknown, carried: (node: unknown, carry: unknown) => void) => unknown };
 		using engine = await createEngine(await languageByName('typescript'), { api: 'strict' });
 		const carriedFrom = (source: string) => {
 			const carries: { text: string; carry: unknown }[] = [];
@@ -248,7 +238,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 	}, 120_000);
 
 	it('refuses a grammar whose root kind has no file arm', async () => {
-		const input = await inputFor('python');
+		const input = await projectionInputFor('python');
 		expect(emitThroughPin('src/portable/project.ts', input).diagnostics).toEqual([]);
 		const { diagnostics } = emitThroughPin('src/portable/project.ts', { ...input, root: input.root + 1 });
 		expect(diagnostics.map((found) => found.code)).toEqual(['portable-emit-no-root-arm']);
@@ -258,10 +248,8 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 
 	it.each(READ_GRAMMARS)('reads every %s node a file read reaches, projected alone, as the file read did, in both storages', async (grammar) => {
 		const rows = await rowsOf(grammar);
-		const { text } = emitThroughPin('src/portable/project.ts', await inputFor(grammar));
-		const tapped = `${text!.replace('const readNode = (', 'const readNodeUntapped = (')}\nconst readNode = (...args: any[]): any => {\n  const result = (readNodeUntapped as any)(...args);\n  const tap = (globalThis as any).projectionTap;\n  if (tap !== undefined && !tap.has(args[0])) tap.set(args[0], { result, given: args[1] !== undefined || (args[2] !== undefined && args[2].length > 0) || args[4] === 2 || args[5] !== undefined || args[6] !== undefined });\n  return result;\n};\n`;
-		writeFileSync(join(dir, `${grammar}-subtree.ts`), tapped);
-		const { project } = (await import(join(dir, `${grammar}-subtree.ts`))) as { project: (value: unknown, carried?: (node: { $type: number }, carry: unknown) => void) => unknown };
+		const tapped = (text: string) => `${text.replace('const readNode = (', 'const readNodeUntapped = (')}\nconst readNode = (...args: any[]): any => {\n  const result = (readNodeUntapped as any)(...args);\n  const tap = (globalThis as any).projectionTap;\n  if (tap !== undefined && !tap.has(args[0])) tap.set(args[0], { result, given: args[1] !== undefined || (args[2] !== undefined && args[2].length > 0) || args[4] === 2 || args[5] !== undefined || args[6] !== undefined });\n  return result;\n};\n`;
+		const { project } = (await import(emittedReader(dir, `${grammar}-subtree`, await projectionInputFor(grammar), tapped))) as { project: (value: unknown, carried?: (node: { $type: number }, carry: unknown) => void) => unknown };
 		const unreached = new Map<string, number>();
 		const differing = new Map<string, number>();
 		const given = new Map<string, number>();
@@ -309,9 +297,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 	}, 900_000);
 
 	it('answers for a recovered node projected on its own, and for its own read when a callback projects again', async () => {
-		const { text } = emitThroughPin('src/portable/project.ts', await inputFor('rust'));
-		writeFileSync(join(dir, 'rust-root-reader.ts'), text!);
-		const { project } = (await import(join(dir, 'rust-root-reader.ts'))) as { project: (value: unknown, carried?: (node: { $type: number }, carry: unknown) => void) => unknown };
+		const { project } = (await import(emittedReader(dir, 'rust-root-reader', await projectionInputFor('rust')))) as { project: (value: unknown, carried?: (node: { $type: number }, carry: unknown) => void) => unknown };
 		for (const nodeStorage of ['object', 'arena'] as const) {
 			using engine = await createEngine(await languageByName('rust'), { api: 'strict', nodeStorage });
 			const carries = (value: unknown, also?: () => void): string[] => {
@@ -331,9 +317,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 	});
 
 	it.each(READ_GRAMMARS)('reads broken %s sources as today does, or keeps text today drops, in both storages', async (grammar) => {
-		const { text } = emitThroughPin('src/portable/project.ts', await inputFor(grammar));
-		writeFileSync(join(dir, `${grammar}-broken-reader.ts`), text!);
-		const { project } = (await import(join(dir, `${grammar}-broken-reader.ts`))) as { project: (value: unknown, carried?: (node: { $type: number }, carry: unknown) => void) => unknown };
+		const { project } = (await import(emittedReader(dir, `${grammar}-broken-reader`, await projectionInputFor(grammar)))) as { project: (value: unknown, carried?: (node: { $type: number }, carry: unknown) => void) => unknown };
 		const sources = brokenSources(grammar, 600);
 		const worse: string[] = [];
 		let broken = 0;
@@ -365,13 +349,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 	}, 600_000);
 
 	it.each(READ_GRAMMARS)('reads every %s corpus file as today does, in both storages', async (grammar) => {
-		const input = await inputFor(grammar);
-		const { text, diagnostics } = emitThroughPin('src/portable/project.ts', input);
-		if (text === undefined) throw new Error(JSON.stringify(diagnostics.slice(0, 3)));
-		expect(diagnostics).toEqual([]);
-		writeFileSync(join(dir, `${grammar}-reader.ts`), text);
-		if (process.env.KEEP_EMITTED !== undefined) writeFileSync(join(process.env.KEEP_EMITTED, `${grammar}-project.ts`), text);
-		const { project } = (await import(join(dir, `${grammar}-reader.ts`))) as { project: (value: unknown, carried?: (node: { $type: number }, carry: unknown) => void) => unknown };
+		const { project } = (await import(emittedReader(dir, `${grammar}-reader`, await projectionInputFor(grammar)))) as { project: (value: unknown, carried?: (node: { $type: number }, carry: unknown) => void) => unknown };
 		const erring = ERROR_SOURCES[grammar] ?? [];
 		const sources = [...(grammar === 'python' ? GETTER_CASES : []), ...(grammar === 'typescript' ? LABELLED_LOOPS : []), ...erring, ...loadCorpusEntries(grammar).map((entry) => entry.source)];
 		const report = { files: 0, same: 0, kinds: new Map<string, number>() };
