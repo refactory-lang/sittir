@@ -30,18 +30,20 @@ and that order wins over any other list.
 
 ## Epics
 
-**An epic is a plan and everything that belongs to it**, or a spec that has work left and no plan yet
-(the user, 2026-12-25). It is an issue with the label `epic`; its pieces are its sub-issues, so
-GitHub shows how many are done.
+An epic is one theme of the work, such as how built code is formatted, and it has one spec that says
+what sittir should do there (the user, 2026-12-25). It is an issue with the label `epic`; its pieces
+are its sub-issues, so GitHub shows how many are done.
 
-- **Its text** is one sentence on the goal and the links to its plan and specs. Steps, rulings and
-  designs stay in those documents.
-- **Its column** says where the plan stands. An epic without a plan stands in "No plan" until one is
-  written; then it takes the plan's link in `--spec` and moves on.
-- **It opens** when a spec is approved or a plan is written, whichever comes first, and **closes**
-  when its plan goes to the archive.
-- **One entry, one job.** A plan with a single piece is that piece: the entry itself is the epic.
-- **What is left of a finished plan** needs no epic. It stands alone like any other entry.
+- **Every spec and every plan with work left belongs to exactly one epic.** Plans are steps of an
+  epic, and it can have several. Where a theme still has several specs, they are merged into one.
+- **Its text** is one or two sentences on the goal and the links to its spec and plans. Steps, rulings
+  and designs stay in those documents.
+- **Its column** says where the work stands. An epic whose spec has work left and no plan for it
+  stands in "No plan". When a plan is written, it takes the plan's link and moves on.
+- **New work** goes into the epic it fits. A new epic is for a theme that none of them has, and the
+  user decides on it.
+- **It closes** when its spec has nothing left to build. The spec stays: it says how sittir works.
+- **Small work that fits no theme** needs no epic and stands alone.
 - **A pull request** can't be a sub-issue. It belongs to the epic whose spec or plan its `--spec`
   names, and it closes a piece with `Closes #N`.
 
