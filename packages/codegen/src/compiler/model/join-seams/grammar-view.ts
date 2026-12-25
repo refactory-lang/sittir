@@ -411,6 +411,10 @@ export class GrammarView {
 		return out;
 	}
 
+	nullable(rule: GrammarRule): boolean {
+		return this.firstInto(rule, new Set());
+	}
+
 	private solveFirst(): void {
 		for (let changed = true; changed; ) {
 			changed = false;

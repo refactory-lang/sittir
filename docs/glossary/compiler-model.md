@@ -5641,6 +5641,10 @@ Builds the witness from the head's and the tail's on the first call and returns 
 
 A lead whose witness joins two witnesses: a head's (a witness, or a lead's) and, when there is one, a tail lead's. `join` puts them together: `prepend` puts the tail's witness after the head's, `insertBeforeLast` puts it before the head's last item. With no tail the head's witness is the whole witness. It says nothing about any one seam; "join" here is two witnesses becoming one. The cost is given, not computed, because the caller has already summed the parts' costs to choose among leads. A sighting, a step's seed built from a head and a tail, and a context lead are each one.
 
+### `packages/codegen/src/compiler/model/join-seams/closure.ts::SeamClosure::firstsBefore`
+
+The first members that can hold the token before a seam, `symbol` read in `state`: the ones of the scopes where that token opens the scope, directly or as the only token of the rule it was read in, and that are entered in that state. A first member is no seam, since the gap before it belongs to the rule that enters the scope, so its states are its scope's (`entryLex`).
+
 ### `packages/codegen/src/compiler/model/join-seams/closure.ts::StepLead`
 
 A lead read from a solved step table: the table and the slot of its step, nothing else. Its cost is the step's; its witness is the table's `witness(slot)`, which follows each step's via (the slot of the step it continues) down to a seed and prepends the steps' bases. Leads are made only from a table already solved, so reading the cost when asked gives what reading it at creation would. A lead keeps no witness: each `witness()` call builds one, and the `JoinedLead` that holds the lead keeps the result.
@@ -5709,9 +5713,21 @@ The names of the symbols a rule references through seqs and choices, skipping se
 
 The `slotChoiceTextFailure` of every slot-claimed choice, by owner kind. Assemble stamps the result on the node map and does not record it as a compile diagnostic, so a grammar with such a choice still compiles and its model can be read. `emitStages` halts on the stamp, unless the run's `allowDiagnostics` names `slot-choice-text-lost`. No `expectDiagnostics` entry can floor it.
 
+### `packages/codegen/src/compiler/model/join-seams/walk.ts::SeamWalk::firsts`
+
+The members of each scope that no token of the scope comes before, by seam key: the ones `seams` leaves out.
+
+### `packages/codegen/src/compiler/model/join-seams/walk.ts::SeamWalk::wholeTokens`
+
+The symbols that can be a rule's whole text: what the walk shifted for a token, whatever the grammar wraps or renames it with, and for a compound the ones a member can be alone while the others are empty. Rust's `..` is a whole expression, so an expression slot has it.
+
 ### `packages/codegen/src/compiler/model/join-seams/index.ts::joinsOutsideLists`
 
 The join facts a render reads: `joinsNext` and `joinsPrevious` without the rule ids of the lists that admit no extras. A space inside such a list is content, so the join guard must not write one there even when two items' characters would lex as one token. Python's `f"a {{{b}"` holds `{{` then `{b}`, and a separating space would change the string's value. The pairs, kinds and seam ids are unchanged, and the facts come back as given when no lists are stamped. The unreached-seam check keeps reading the full facts, since a seam inside such a list is still held by its rule.
+
+### `packages/codegen/src/compiler/model/join-seams/index.ts::slotJoinArm`
+
+The marks of a slot's write: those of its position and of every alternative the position can hold. A slot is written once, whichever of them it holds. The alternatives keep places of their own where normalizing folds several sequences into one: `seq('-', x) | seq('!', x)` becomes one sequence whose first member is a choice of `-` and `!`, and the mark on `-` is still the mark of the first sequence's member.
 
 ### `packages/codegen/src/compiler/model/join-seams/index.ts::JoinInputs`
 
@@ -5762,6 +5778,10 @@ The sha256 of the `JoinInputs` in canonical form (`canonical`), so the order in 
 
 Where a seam witness came from: `built`, an instance the builder made from the grammar, or `corpus`, a corpus source the parser read. Tight and disagreeing records carry it, so a reader can tell a fact proven on built text from one that rests on the corpus alone.
 
+### `packages/codegen/src/compiler/model/join-seams/file.ts::JoinSeamRecord`
+
+One marked member, by its seam key. `previous` says that its first token can join the token before it into a third one. `next` says that the first token written for it can join the token after that one. The mark is on the member and not on the token, since it is the place that decides: a member is marked where a token it can start with is read in a state in which a check joined it with what follows. Rust's `&` can start both the value after `return` and the value of a `let`, but `&&` is a token only after `return`, so only that value has the mark. A rule's own first token has no place of its own to go by, since its rule can stand anywhere. It has `next` only where every state the rule is entered in needs the space, as for the minus of a unary operator before another minus, so that a node written alone keeps the space too. A mark is `proven` where a check's tight and spaced texts parsed differently, and `unproven` where no check of it could be built.
+
 ### `packages/codegen/src/compiler/model/join-seams/file.ts::TightSeamRecord`
 
 A seam that admits no space: a space inserted there lexes into a token beside it, or is a parse error (`reason`), shown on the witness's `previous` and `next` texts. Without `after` the record holds for the whole seam, and the render drops the seam's site. With `after` it holds only when the token before the seam comes from that member of the same owner (`owner:members.i`): the render makes the boundary between the two members tight (`JoinFacts.tightAfter`), and keeps the site where another member comes before. A seam with no spaced witness at all gets one record without `after`.
@@ -5785,6 +5805,10 @@ What a token's pattern says about a space at a seam (`GrammarView.readsSpace`): 
 ### `packages/codegen/src/compiler/model/join-seams/grammar-view.ts::GrammarView::nodeTypesOf`
 
 The names a parse tree can give a token of grammar rule `name`: the rule name, then the parser's node type for each token id the generated kind entries stamp for that rule (`tokenRules`). tree-sitter renames a token that is aliased the same way at every use, so the tree shows the alias where the rule is named: C#'s `interpolation_start_quote` is `"`, typescript's `_template_chars` is `string_fragment`. The corpus witnesses index seams by these names; matching on the rule name alone never reaches such a token's seams.
+
+### `packages/codegen/src/compiler/model/join-seams/grammar-view.ts::GrammarView::nullable`
+
+Whether a rule can match the empty text, by the same walk that finds its first tokens.
 
 ### `packages/codegen/src/compiler/model/join-seams/grammar-view.ts::GrammarView::auxTokensOf`
 
