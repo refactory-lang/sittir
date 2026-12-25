@@ -33,7 +33,7 @@ Before implementation, present these rows against the existing engine types. Kee
 | Surface | Proposed result |
 | --- | --- |
 | `await project.add(path)` | Ordered admitted root occurrences with source diagnostics. A directory returns one per selected input. Keep the in-memory `add(rootOrRoots, options?)` overload synchronous. |
-| `node.$update(fn)` and the four [occurrence edits](../specs/2026-10-02-node-query-traversal-modification-api-design.md#edits-at-an-occurrence) | Stage on private owners, validate and publish through the owning project. Reacquire changed sites after success. |
+| `node.$update(fn)` and the four [occurrence edits](../specs/2026-12-25-queries-design.md#7-edits-at-a-hit) | Stage on private owners, validate and publish through the owning project. Reacquire changed sites after success. |
 | `query.forEach(fn)`, `project.transaction(fn)` | Synchronous, return `void`. Group one selection or several operations. Ordinary reads see the entry state. Nested scopes join. |
 | `project.print()`, `diff()`, `staged()`, `files()`, `save()` | Reuse the Phase 2 calls, defaulting unchanged placements to known origins. An anonymous contribution without a destination still needs an output path. |
 

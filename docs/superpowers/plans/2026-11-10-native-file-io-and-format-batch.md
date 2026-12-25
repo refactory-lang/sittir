@@ -287,7 +287,7 @@ Check for a regular file before opening it in `file_io::read_source`. Cover a FI
 
 ### Task 6 · Query transport moved to the native query plan
 
-**Transfer approved 2026-12-22.** This replaces the parked per-batch walk proposal. The [query design](../specs/2026-10-08-one-query-evaluator.md) defines one typed `QueryPlan`. The [native query plan](2026-12-22-native-queries.md) alone owns the evaluator, numeric transport, bounded per-engine cache, disposal and boundary tests. Do not build a separate plan table here.
+**Transfer approved 2026-12-22.** This replaces the parked per-batch walk proposal. The [queries spec](../specs/2026-12-25-queries-design.md#9-how-a-query-runs) defines one typed `QueryPlan`. The [native query plan](2026-12-22-native-queries.md) alone owns the evaluator, numeric transport, bounded per-engine cache, disposal and boundary tests. Do not build a separate plan table here.
 
 The file guard records whichever query crossings exist when it lands. For any remaining JSON transport, list only the surviving `descendants` and `planHolds` functions with a temporary `legacy query JSON` reason. Remove those entries and the temporary reason as their replacements land. If native queries land first, use the new entries and their payload tests from the start. Neither workstream waits for the other.
 
