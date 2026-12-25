@@ -285,10 +285,16 @@ const { positionals, values: options } = parseArgs({
 		'as-epic': { type: 'boolean' },
 		before: { type: 'string' },
 		oldest: { type: 'boolean' },
-		format: { type: 'string', default: 'text' }
+		format: { type: 'string', default: 'text' },
+		help: { type: 'boolean', short: 'h' }
 	}
 });
 const [command, name] = positionals;
+const COMMANDS = 'Commands: list [column], mine <owner>, show <entry>, query …, overview, add …, set <entry> …, move <entry> …. The head of this file says what each takes.';
+if (options.help === true) {
+	console.log(COMMANDS);
+	process.exit(0);
+}
 if (options.epic !== undefined && options['as-epic'] === true) fail('--epic puts an entry into an epic, --as-epic makes it one. Give one of them.');
 const fieldValues = { status: options.status, owner: options.owner, waits: options.waits, spec: options.spec };
 
@@ -380,5 +386,5 @@ switch (command) {
 		break;
 	}
 	default:
-		fail('Commands: list [column], mine <owner>, show <entry>, query …, overview, add …, set <entry> …, move <entry> …. The head of this file says what each takes.');
+		fail(COMMANDS);
 }

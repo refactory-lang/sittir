@@ -2,7 +2,7 @@
 
 How a grammar's layer changes the rules it gets from upstream, and how grammars share those changes.
 
-**Status:** approved by the user in its parts.
+**Status:** approved by the user (2026-12-25).
 
 | section | state |
 | --- | --- |
@@ -20,7 +20,7 @@ Each grammar of sittir is a layer (`grammar.sittir.ts`) on an upstream tree-sitt
 - **The language's compiler is the judge.** Where our parser and the compiler read code differently, the grammar is patched, in either direction, and no upstream issue is filed (the user, 2026-11-27: "A variance between tree-sitter and a language's standard compiler is always a grammar patch"). The render never works around such a difference, and it is never made an option.
 - **Every rule written anew declares its cause,** with witnesses where the cause takes them: the forms it accepts and refuses, each with the production that decides it, and the valid neighbours that must still parse.
 - **A helper names the rule it serves** (the user, 2026-11-27): `vocabulary({ serves: 'block' }, body)`. The gate checks that the served rule's causes are witnessed and that the helper is reached from it. A checked helper doesn't count toward the ceiling of hand-written rules.
-- **Scanners.** A grammar may have a scanner of its own, preferably one that several grammars share (the user, 2026-11-23). Upstream's package is never edited, and no upstream grammar is forked. Where upstream's scanner reads code wrong, the grammar keeps a changed copy of it: the copy's header names the version it was made from and lists each change with its cause and a witness, and the generator refuses a copy made from another version (the user, 2026-11-17 and 2026-12-15). Rust's `scanner.c` and typescript's `common/scanner.h` are such copies.
+- **Scanners.** A grammar may have a scanner of its own, preferably one that several grammars share (the user, 2026-11-23). Upstream's package is never edited, and no upstream grammar is forked. Where upstream's scanner reads code wrong, the fault doesn't wait for a release: the grammar keeps a changed copy of the scanner and repairs it there (the user, 2026-12-25). The copy's header names the version it was made from and lists each change with its cause and a witness, and the generator refuses a copy made from another version. Rust's `scanner.c` and typescript's `common/scanner.h` are such copies.
 - **Positions that hold nothing but tokens are a count.** C#'s `new[,,]` and `typeof(D<,>)` hold the number of their commas (the user, 2026-11-24, over a list of empty positions).
 
 **Unstable grammars.** C#, Go and Java are on `master` marked unstable: their `package.json` doesn't set `"sittir": { "stable": true }`, so the default gates leave them out (the user, 2026-11-23). C waits for a design of preprocessor directives, since a conditional can wrap any run of tokens.

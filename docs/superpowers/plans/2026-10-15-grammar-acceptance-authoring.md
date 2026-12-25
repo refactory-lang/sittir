@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** sittir's parsers reject what each language's grammar productions exclude, take the upstream fixes already released, port rust's open upstream fixes, accept the valid syntax the trackers report as rejected, and give the builder contexts the kinds their rules need.
+**Goal:** sittir's parsers reject what each language's grammar productions exclude, take the upstream fixes already released, port rust's open upstream fixes, and accept the valid syntax the trackers report as rejected.
 
 **Architecture:**
 - A new rule cause, `reauthored('accepts-invalid-syntax', witnesses, body)`, is the mirror of `rejects-valid-syntax`. Each witness names the production that excludes its text, and the gate proves that upstream derives the form while the authored body does not.
@@ -10,12 +10,12 @@
 - The pins come first, so authoring is written against the grammars it will ship on.
 - Then one authoring stage per grammar, each a set of `grammar.sittir.ts` rules.
 - A fifth stage takes the valid syntax the trackers report as rejected. Each row there is dropped when upstream releases its fix.
-- A last stage gives each distinction the builder contexts need a kind of its own: an async function, a generator method, an unlabeled `break`, a trait impl. Each is a set of arms that enrich mints as variant forms.
-- Early errors (context, labels, strict mode, duplicate names) are not parser work. They are the stated bound of "valid by construction", and the contexts spec takes the context rules into the builder.
+- A last stage repairs the known faults of upstream's scanners, in the grammars' own copies of them.
+- Early errors (context, labels, strict mode, duplicate names) are not parser work. They are the stated bound of "valid by construction", and the builders take the context rules ([builders](../specs/2026-12-25-builders-design.md#8-where-a-node-may-stand-contexts)).
 
 **Tech Stack:** the grammar DSL (`packages/codegen/src/dsl`), the rule-cause gate (`packages/codegen/src/compiler/diagnostics/rule-causes.ts`), web-tree-sitter, vitest, pnpm overrides.
 
-**Spec:** the census, [docs/superpowers/probes/2026-10-15-grammar-over-acceptance/README.md](../probes/2026-10-15-grammar-over-acceptance/README.md). Every row this plan authors is a `production` row in its `witnesses.json` or `upstream-rows.json`, with the citation carried there. Stage 6 implements the gaps listed in [the builder contexts spec](../specs/2026-10-15-builder-contexts-design.md), §11.
+**Spec:** the census, [docs/superpowers/probes/2026-10-15-grammar-over-acceptance/README.md](../probes/2026-10-15-grammar-over-acceptance/README.md). Every row this plan authors is a `production` row in its `witnesses.json` or `upstream-rows.json`, with the citation carried there.
 
 ## Global Constraints
 
@@ -23,7 +23,7 @@
 - Early errors are out of scope, and so are tsc checker rules on syntax newer than the TypeScript 1.8 spec, CPython symtable and compiler errors, and rustc's AST validation and later checks.
 - No context cloning: no rule is duplicated per enclosing context (`[Await]`, `[Yield]`, `[Return]`, loop, trait body).
 - One deliberate exception, ruled by the user: TypeScript tuple element order (TS1257, TS1265, TS1266) is authored, although it is a checker rule on syntax newer than the 1.8 spec. Its witnesses cite the tsc diagnostics. Task 2.6 carries it.
-- No scanner patches and no fork pins. A fix that needs an upstream external scanner waits for a release and is listed under "Known gaps".
+- No fork pins. A fault of an upstream scanner is repaired in the grammar's own copy of that scanner, never in upstream's package (the user, 2026-12-25). Stage 6 has the known ones.
 - Each authored rule declares its cause. Over-acceptance rules use `accepts-invalid-syntax`, and ported upstream fixes use `rejects-valid-syntax`, each with its witnesses.
 - Generated outputs are never hand-edited. Regenerate with `pnpm run validate:native`.
 - PR branches never commit `validation-history.jsonl` or `test-history.jsonl` (`SITTIR_HISTORY_NO_COMMIT=1`). The rows go in the PR body.
@@ -327,7 +327,7 @@ kwds: '**' param_no_default
 **Production:** the PEG grammar's NEWLINE ends a simple statement.
 
 - tree-sitter-python already emits `_newline` from its external scanner. Find where the binary-expression continuation lets a newline through: inspect `x = 1 +\n2` with `tool probe-kind`.
-- If the fix is in the scanner, report it, as in the rust#316 question below; no scanner change is authored here.
+- If the fix is in the scanner, it goes into Stage 6, as a change in the grammar's own copy.
 
 ## Stage 4: Rust authoring and ports
 
@@ -382,89 +382,12 @@ These are ports or authored structure, each with a witness array: `rejects-valid
 
 For each port, fetch the PR's diff with `gh pr diff <n> -R tree-sitter/tree-sitter-typescript` and author it against the pinned rule. Use its corpus case as the witness, and add that case to `local.txt`.
 
-## Stage 6: kinds the builder contexts need
+## Stage 6: faults of upstream's scanners
 
-The builder contexts key every rule by kind, and a distinction with no kind is a gap that the contexts table over-approximates (builder contexts spec, §3 and §11). Each task below gives one distinction a kind of its own.
+A fault of an upstream scanner is repaired in the grammar's own copy of it (the user, 2026-12-25: a changed copy is allowed, and these three don't wait for a release). Rust's copy is `packages/rust/scanner.c`, typescript's `packages/typescript/common/scanner.h`. Each change is listed at the head of the copy with its cause and a witness ([shared grammar rules](../specs/2026-12-25-grammar-rules-design.md#1-what-a-grammars-layer-is-for)). Row 5.11, the NUL character in a template string, is in typescript's copy as well.
 
-- The rule is reauthored as arms. Enrich mints each arm as a variant form that holds the arm's slots, as it mints `impl_item_body` and `impl_item_semi` under `impl_item` today.
-- Each rule is declared `reauthored('semantic-gap', witnesses, body)`. The upstream kind accepts the text and stays the parent. Each witness's `meaning` states what differs: what the arm's body admits.
-- Each task changes the generated surface: the parent's builder gains its variants' routes, as `impl_item`'s has. So each task reports the surface diff with its gate numbers.
-
-**Gate, for every task:**
-- **Valid input parses to the same trees apart from the new kinds:** every corpus tree, compared node by node after each new variant node is replaced by its children.
-- **Validation rows** are unchanged, or each moved row is named.
-- **The census row closes as the task lands.** The contexts table moves onto the new kind: in the probe's `tables.mts`, and in the `contexts` block once it exists. It then refuses the row's witness, and still refuses no valid corpus entry.
-
-### Task 6.1: TypeScript async function forms
-
-**Rules:** `function_declaration`, `function_expression`, `generator_function_declaration`, `generator_function`, `arrow_function`, and `method_definition`'s plain arm from Task 2.1.
-**Depends on:** Task 0.1 (witness arrays) and Task 2.1.
-
-```ts
-function_declaration: reauthored('semantic-gap', [{
-	text: 'async function f() { await p; }',
-	form: ['async', 'function', { symbol: 'identifier' }, { symbol: 'formal_parameters' }, { symbol: 'statement_block' }],
-	kind: 'function_declaration',
-	meaning: "an async function's body admits await"
-}], ($) => choice(
-	variant('async', seq('async', 'function', field('name', $.identifier), $._call_signature, field('body', $.statement_block), …)),
-	variant('plain', seq('function', field('name', $.identifier), $._call_signature, field('body', $.statement_block), …))
-)),
-```
-
-- **Contexts:** `Await` is provided at the async forms' bodies, and bounded at the plain forms' bodies.
-- **Closes:** `await outside an async function`.
-- **Valid neighbours:** `async () => await p`, `async function* g() { await p; yield 1; }`, `class A { async m() { await p; } }`, and a plain function holding an async arrow that awaits.
-
-### Task 6.2: TypeScript generator methods
-
-**Rule:** `method_definition`. Task 2.1's plain arm splits `*` into an arm of its own.
-- **Contexts:** `Yield` is provided at the generator method form's body, and bounded at the plain method form's body.
-- **Closes:** no census row. It refuses `yield` in a method that is not a generator.
-
-### Task 6.3: TypeScript `for await`
-
-**Rule:** `for_in_statement`, with arms for `for await` and plain `for … of`.
-- **Contexts:** the `await` form requires `Await`.
-
-### Task 6.4: TypeScript abstract fields
-
-**Rule:** `public_field_definition`, with an arm for `abstract` fields.
-- **Contexts:** the abstract form requires `Abstract`, beside `abstract_method_signature`.
-
-### Task 6.5: Python `async def`, `async for` and `async with`
-
-**Rules:** `function_definition`, `for_statement` and `with_statement`, each with an async arm and a plain arm.
-- **Contexts:** `Await` is provided at the async `def` form's body, and bounded at the plain form's. The async `for` and `with` forms require `Await`.
-- **Valid neighbours:** `async def f(): [await x for x in y]`, and `async def f(): async with a: pass`.
-
-### Task 6.6: Rust unlabeled `break`
-
-**Rule:** `break_expression`, with labeled and unlabeled arms.
-- **Contexts:**
-  - `Break` is required by the unlabeled form.
-  - It is provided at loop bodies, and bounded at function, closure and async-block bodies and at constant values.
-  - The labeled form requires nothing, since label scope is outside the bound.
-- **Closes:** rust's `break outside a loop`.
-- **Valid neighbours:** `'a: { break 'a; }` and `loop { break 1; }`.
-
-### Task 6.7: Rust trait-impl bodies
-
-**Rule:** `impl_item_body`, with arms with and without `trait_clause`.
-- **Contexts:** `Visibility` is bounded at the trait-impl form's body.
-- **Closes:** `visibility on a trait impl item`.
-- **Valid neighbours:** `impl S { pub fn f() {} }`, and `impl T for S { fn f() {} }`.
-
-### Task 6.8: Rust async functions and closures
-
-**Rules:** `function_item`, `closure_expression_block` and `closure_expression_expr`.
-**Depends on:** Task 4.2, which orders the qualifiers, so `async` sits at one position in `_item_modifiers`.
-- **Contexts:** `Await` is provided at the async forms' bodies and at `async_block`'s, and bounded at the others'.
-
-## Known gaps
-
-Each of these needs a change to an upstream external scanner, so it waits for an upstream release:
-
-- **rust#316: a block comment with multibyte characters fails to parse.** The fix is in `src/scanner.c` (open PR rust#316). https://github.com/tree-sitter/tree-sitter-rust/issues/315 and https://github.com/tree-sitter/tree-sitter-rust/pull/316
-- **ts#373: no ASI before a member named `in…`.** The automatic-semicolon scanner treats `in` as an operator. https://github.com/tree-sitter/tree-sitter-typescript/issues/373
-- **A line break before `=>` is accepted.** ECMAScript 15.3 ArrowFunction `[no LineTerminator here]`. The parser sees no line terminators outside the scanner. There is no tracker issue; the census witness is `line break before an arrow`.
+| # | grammar | upstream | the change | witnesses, checked against rustc and tsc on 2026-12-25 |
+| --- | --- | --- | --- | --- |
+| 6.1 | rust | [rust#315](https://github.com/tree-sitter/tree-sitter-rust/issues/315), open PR [rust#316](https://github.com/tree-sitter/tree-sitter-rust/pull/316) | a character in a block comment is compared by its whole code point. Today it is cut to its low byte, so `是` counts as `/` and `个` as `*` | `/*是个*/`, `/*是*/` and `/** 个是 */` parse clean |
+| 6.2 | typescript | [ts#373](https://github.com/tree-sitter/tree-sitter-typescript/issues/373) | the automatic semicolon is placed before a name that only starts with `in` or `instanceof`, and before a member named `in` where no expression can go on. Today both are taken for the operator | `interface I { a: string⏎ in_x: number }`, also with `in1`, `instanceof_x`, `in: number` and `in(): void`; `class C { a = 1⏎ in_x = 2 }`; `a⏎in_x = 2`. Valid neighbours: `a⏎ in b` and `a⏎ instanceof b` stay one expression. Still refused, as by tsc: `class C { a = 1⏎ in = 2 }` |
+| 6.3 | typescript | none found | a line break before `=>` is refused: ECMAScript 15.3, `[no LineTerminator here]`, and tsc's TS1200. A parser sees no line break outside its scanner | refused: `const f = (a)⏎=> a;`, `const f = a⏎=> a;`. Valid neighbour: `(a) =>⏎ a` |

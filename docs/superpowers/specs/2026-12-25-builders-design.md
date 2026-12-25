@@ -2,7 +2,7 @@
 
 What a builder takes, what a node gives back, and what neither lets you write.
 
-**Status:** approved in its parts by the user. What isn't built is marked here and in its section.
+**Status:** approved by the user (2026-12-25). What isn't built is marked here and in its section.
 
 | section | state |
 | --- | --- |
@@ -332,7 +332,7 @@ A builder that a needing kind can stand below is generic over its children. Its 
 ```ts
 declare const ContextSet: unique symbol;
 export type Needs<N extends BuilderContext> = { readonly [ContextSet]?: N };
-export type NeedsOf<X> = X extends { readonly [ContextSet]?: infer N extends BuilderContext } ? N : never;
+export type NeedsOf<X> = X extends { readonly [ContextSet]?: infer N } ? Extract<N, BuilderContext> : never;
 type Bounded<B, Provided extends BuilderContext> =
 	[Exclude<NeedsOf<B>, Provided>] extends [never] ? unknown : Needs<Provided>;
 
@@ -341,16 +341,16 @@ type When<C, Flag extends PropertyKey, Term> =
 
 declare function buildWhileStatement<const C extends T.WhileStatement.Config>(
 	config: C
-): T.WhileStatement.Bound<NeedsOf<C['condition']> | Exclude<NeedsOf<C['body']>, 'Break' | 'Continue'>>;
+): T.WhileStatement.Bound & Needs<NeedsOf<C['condition']> | Exclude<NeedsOf<C['body']>, 'Break' | 'Continue'>>;
 
 declare function buildFunctionDeclaration<const C extends T.FunctionDeclaration.Config>(
 	config: C & { readonly body: Bounded<C['body'], 'Return' | 'NewTarget' | When<C, 'async', 'Await'>> }
-): T.FunctionDeclaration.Bound<never>;
+): T.FunctionDeclaration.Bound;
 ```
 
 - **Only a type.** The node has no such member, and nothing is computed when it is built.
-- **What the types can't show, they let through.** A parsed node's type names no contexts, so every place admits it. The same holds for a variable of a wider type (`const s: T.Statement`), for what a loose builder makes from plain objects, and for a flag that is only known to be a `boolean`.
-- **`X.Bound` without an argument needs every context** (the user, October 2026). It is the type of any built node of the kind, and placing it where a term is bounded is refused, because the type no longer shows what the node needs.
+- **What the types can't show, they let through,** also beneath a built node. A parsed node's type shows no need, so every place admits it. The same holds for the plain type a person writes (`const s: T.BreakStatement.Bound = ir.breakStatement()`, or a helper's parameter; the user, 2026-12-25), for a variable of a wider type (`const s: T.Statement`), for what a loose builder makes from plain objects, and for a flag that is only known to be a `boolean`. A need that shows beside such a node is still refused.
+- **A helper that wants to refuse says so** with the same marker: a parameter of the type `T.ExpressionStatement.Bound & Needs<never>` takes nothing that is known to need a context.
 - **A bound's refusal ends in the missing term:** `Type '"Break"' is not assignable to type '"Return"'`.
 - **A setter is a builder** of the same slot and refuses the same. The draft of a callback knows the slots of its node and refuses there too.
 - **A generic builder still refuses a key the kind doesn't have,** with the check the setters use today (`RefuseUndeclared`), since TypeScript's own check doesn't look at a generic argument.
