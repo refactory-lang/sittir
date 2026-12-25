@@ -60,7 +60,7 @@ export interface ExactReads {
 	readonly textPaths: readonly string[];
 	readonly viewClassOf: (kind: string) => ViewClass;
 	readonly readsIn: (kinds: Iterable<string>, holder?: string) => RouteReads;
-	readonly readsHeld: (held: Iterable<readonly [holder: string, kinds: Iterable<string>]>) => RouteReads;
+	readonly readsHeld: (held: Iterable<readonly [holder: string, kinds: Iterable<string>]>, byContent?: ReadonlySet<number>) => RouteReads;
 }
 
 export interface RouteReads {
@@ -75,7 +75,7 @@ export interface RouteReads {
 
 export type ViewClass = 'text' | 'claimed' | 'refined' | 'never' | 'token' | 'varies' | 'container' | 'unmapped';
 
-export function exactReadsOf({ routes, input, nodeMap, kindEntries, readTest, covered }: PortableMapInput): ExactReads {
+export function exactReadsOf({ routes, input, nodeMap, kindEntries, readTest, covered, table }: PortableMapInput): ExactReads {
 	const typed = (kind: string): boolean => findKindEntry(kindEntries, kind) !== undefined;
 	const { model } = input;
 	const own = derive([input]);
@@ -115,10 +115,12 @@ export function exactReadsOf({ routes, input, nodeMap, kindEntries, readTest, co
 		return node !== undefined && node.modelType !== 'enum' && (node.pattern !== null || input.textTokens.has(kind)) && !fixedText.has(kind);
 	};
 	const unclaimed = new Set(input.bindings.unclaimed.map((u) => u.kind));
+	const armed = new Set(Object.values(table.paths).flatMap(({ arms }) => arms.map((arm) => arm.kind)));
+	const armless = (kind: string): boolean => !armed.has(findKindEntry(kindEntries, kind)?.id ?? -1);
 	const viewClassOf = (kind: string): ViewClass => {
 		if (textual(kind)) return 'text';
 		const unwrap = routes.containers.get(kind);
-		if (entriesFor(kind) !== undefined) return unwrap?.refined === true ? 'refined' : 'claimed';
+		if (entriesFor(kind) !== undefined && !armless(kind)) return unwrap?.refined === true ? 'refined' : 'claimed';
 		if (unclaimed.has(kind)) return 'never';
 		if (literalTextsOf(kind) !== undefined) return 'token';
 		if (varies(kind)) return 'varies';
@@ -136,7 +138,7 @@ export function exactReadsOf({ routes, input, nodeMap, kindEntries, readTest, co
 		const element = readsIn(concreteKinds(model, kinds).filter((kind) => !taken.has(kind)), container);
 		return terminals.some((text) => !claimed.some((slot) => slot.terminals.includes(text))) || element.texts.length > 0 || element.varies || element.paths.some((path) => slots.some(({ name }) => !input.vocabulary.slots(path).has(name)));
 	};
-	const readsHeld = (held: Iterable<readonly [holder: string, kinds: Iterable<string>]>): RouteReads => {
+	const readsHeld = (held: Iterable<readonly [holder: string, kinds: Iterable<string>]>, byContent: ReadonlySet<number> = new Set()): RouteReads => {
 		const readers = new Map<string, Set<string>>();
 		const readAs = (path: string, kind: string): void => void (readers.get(path) ?? readers.set(path, new Set()).get(path)!).add(kind);
 		const texts = new Set<string>();
@@ -152,8 +154,8 @@ export function exactReadsOf({ routes, input, nodeMap, kindEntries, readTest, co
 				if (node === undefined || !typed(kind) || seen.has(at)) continue;
 				seen.add(at);
 				if (node.modelType === 'enum') visit(node.enumMembers.map((m) => m.kind), holder);
-				const view = viewClassOf(kind);
-				if (entriesFor(kind) !== undefined) claimed.add(kind);
+				const view = byContent.has(findKindEntry(kindEntries, kind)!.id) ? 'claimed' : viewClassOf(kind);
+				if (entriesFor(kind) !== undefined && view !== 'unmapped') claimed.add(kind);
 				if (view === 'claimed' || view === 'refined') for (const path of [...readPathsOf(entriesFor(kind)!), ...placedPathsOf(entriesFor(kind)!, holder)]) readAs(path, kind);
 				if (view === 'text' || view === 'token') for (const text of literalTextsOf(kind) ?? []) texts.add(text);
 				if (view === 'text') for (const path of readPathsOf(entriesFor(kind) ?? [])) readAs(path, kind);
@@ -324,7 +326,6 @@ export function exactSetsOf(input: PortableMapInput, reads: ExactReads = exactRe
 		return { kinds: [...kinds].sort(), texts: [...texts].sort(), interior, parts: [...heldParts].sort(), owned };
 	};
 	const narrowing = foldNarrowingsOf(nodeMap, kindEntries);
-	const emptied: string[] = [];
 	const narrowedNameOf = (kind: string): string | null | undefined => {
 		const node = nodeMap.nodes.get(kind);
 		if (node?.foldedInto === undefined) return undefined;
@@ -386,10 +387,6 @@ export function exactSetsOf(input: PortableMapInput, reads: ExactReads = exactRe
 			})
 		);
 	};
-	const takesNothing = ({ kinds, texts, scalars, unmapped, narrowings }: ExactSet): boolean =>
-		Object.values(narrowings).some((admitted) => admitted.length === 0) &&
-		texts.length + scalars.length + unmapped.length === 0 &&
-		kinds.every((child) => narrowings[child]?.length === 0 && (table.paths[child]?.arms ?? []).length === 0);
 	const rawAt = (claimed: readonly string[]): readonly RawArm[] =>
 		claimed.flatMap((kind) => {
 			const reasons = reasonsOf(kind);
@@ -401,10 +398,11 @@ export function exactSetsOf(input: PortableMapInput, reads: ExactReads = exactRe
 		const { kinds: routed, texts: terminals, interior, parts: held, owned } = routeKinds(path, slot, reader);
 		if ((level === undefined || reader !== undefined) && routed.length === 0 && terminals.length === 0 && !interior && held.length === 0) return undefined;
 		const arms = level === undefined ? [] : [...levelSlots(own, level).get(slot)!.kinds];
-		const read = readsHeld(owned);
-		const admitsNull = vocabulary.kinds.has(path) && vocabulary.slots(path).get(slot)?.admitsNull === true;
 		const readBy = reader === undefined ? undefined : idOf(reader);
-		const holes = admitsNull && (table.paths[path]?.arms ?? []).some((arm) => (reader === undefined || arm.kind === readBy) && arm.slots.some((route) => route.name === slot && takesHoles(route)));
+		const built = (table.paths[path]?.arms ?? []).flatMap((arm) => (reader === undefined || arm.kind === readBy ? arm.slots.filter((route) => route.name === slot) : []));
+		const read = readsHeld(owned, new Set(built.flatMap((route) => route.seats.flatMap((seat) => Object.keys(seat.contents ?? {}).map(Number)))));
+		const admitsNull = vocabulary.kinds.has(path) && vocabulary.slots(path).get(slot)?.admitsNull === true;
+		const holes = admitsNull && built.some(takesHoles);
 		const unmapped = read.unmapped.map((kind) => `${grammarInput.grammar}:${kind}`);
 		const scalars: readonly Scalar[] = interior || read.varies ? ['string'] : [];
 		return { arms, kinds: [...new Set([...read.paths, ...held])].sort(), unmapped: [...new Set(unmapped)].sort(), texts: [...new Set([...read.texts, ...terminals])].sort(), scalars, raw: [...rawAt(read.claimed), ...read.kept.map((kind): RawArm => ({ kind, reasons: ['unread'] }))], narrowings: narrowingsAt(owned), readers: read.readers, holes };
@@ -415,10 +413,8 @@ export function exactSetsOf(input: PortableMapInput, reads: ExactReads = exactRe
 			if (declared.modifier) continue;
 			const set = setAt(path, slot);
 			if (set === undefined) continue;
-			if (takesNothing(set)) emptied.push(`${path}.${slot} holds ${set.kinds.join(', ')}`);
 			(slots.get(path) ?? slots.set(path, new Map()).get(path)!).set(slot, set);
 		}
-	if (emptied.length > 0) throw new Error(`portable: a slot has nothing to take, since no node of a fold it holds fits every one of its kinds and no arm builds a structure of it: ${emptied.join('; ')}`);
 	const readers = new Map<string, Set<string>>();
 	for (const sets of slots.values())
 		for (const set of sets.values()) for (const [path, kinds] of Object.entries(set.readers)) for (const kind of kinds) (readers.get(path) ?? readers.set(path, new Set()).get(path)!).add(kind);

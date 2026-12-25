@@ -45,10 +45,15 @@ function misfits(grammar: string, map: string, reads: readonly Source[]): readon
 	});
 }
 
+const NOT_IN_CORPUS: Readonly<Record<string, readonly string[]>> = {
+	rust: ['pub static X: i32 = 1;\n', 'pub(crate) static mut Y: u8 = 0;\n'],
+	typescript: ['#p in o;\n', 'enum E { #a = 1 }\n']
+};
+
 const readsOf = (grammar: string, project: (source: string, carried: (node: Node, reason: string) => void) => unknown): { readonly reads: readonly Source[]; readonly unread: readonly string[] } => {
 	const reads: Source[] = [];
 	const unread: string[] = [];
-	for (const { name, source } of loadCorpusEntries(grammar)) {
+	for (const { name, source } of [...loadCorpusEntries(grammar), ...(NOT_IN_CORPUS[grammar] ?? []).map((source) => ({ name: source.trim(), source }))]) {
 		const broken = new Set<unknown>();
 		const read = project(source, (node, reason) => void (reason === 'error' && broken.add(node)));
 		if (typeof read === 'object' && read !== null && isNode(read)) unread.push(name);

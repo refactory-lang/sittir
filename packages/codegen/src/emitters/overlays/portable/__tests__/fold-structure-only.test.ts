@@ -128,14 +128,12 @@ describe('a fold whose kinds each holder narrows apart, so no node of it fits ev
 		expect(map.slots.get(TREE)!.get('nest')!.narrowings).toEqual({ [NEST]: [], [CURLY]: [] });
 	});
 
-	it('stops generation only where the slot has nothing left to take: no node fits, no arm builds a structure, and it holds no other kind', async () => {
-		const unbuilt = async (shape: Shape) => {
-			await portableOf(shape);
-			const input = mapInput!;
-			const paths = Object.fromEntries(Object.entries(input.table.paths).map(([path, row]) => [path, path === NEST || path === CURLY ? { ...row, arms: [] } : row]));
-			return () => exactSetsOf({ ...input, table: { ...input.table, paths } });
-		};
-		expect(await unbuilt({ curly: true, word: false })).toThrow(`no node of a fold it holds fits every one of its kinds and no arm builds a structure of it: ${TREE}.nest holds ${CURLY}, ${NEST}`);
-		expect(await unbuilt({ curly: true })).not.toThrow();
+	it('is taken as a low-level node where no arm builds a structure of it, as the reader keeps it', async () => {
+		await portableOf({ curly: true, word: false });
+		const input = mapInput!;
+		const paths = Object.fromEntries(Object.entries(input.table.paths).map(([path, row]) => [path, path === NEST || path === CURLY ? { ...row, arms: [] } : row]));
+		const nest = exactSetsOf({ ...input, table: { ...input.table, paths } }).slots.get(TREE)!.get('nest')!;
+		expect([NEST, CURLY].filter((path) => nest.kinds.includes(path))).toEqual([]);
+		expect(nest.unmapped).toEqual(['curly', 'nest'].flatMap((fold) => ['matcher', 'transcriber'].map((holder) => `${input.input.grammar}:${holder}_${fold}`)).sort());
 	});
 });

@@ -192,6 +192,13 @@ describe('exactSetsOf, typescript', () => {
 		expect(set.raw.map((arm) => arm.kind)).not.toContain('extends_clause_single');
 	});
 
+	it("leaves a private name unmapped where no seat reads it by its content: beside in, where a member's name is one", () => {
+		const PRIVATE = 'typescript:private_property_identifier';
+		expect(setIn(typescript, 'expression.binary.membership.in', 'left').unmapped).toContain(PRIVATE);
+		expect(setIn(typescript, 'expression.member', 'property').unmapped).toEqual([]);
+		expect(setIn(typescript, 'expression.member', 'property').kinds).toContain('identifier');
+	});
+
 	it('reads an alias that only relaxes the identifier it holds as that identifier, while a kind with a slot no claim reads stays raw', () => {
 		expect(setIn(typescript, 'identifier.qualified', 'name').raw).toEqual([]);
 		expect(setIn(typescript, 'statement.labeled', 'label').raw).toEqual([]);

@@ -40426,11 +40426,11 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'declaration.type_parameter.lifetime': never;
 		readonly 'declaration.type_parameter.value': never;
 		readonly 'declaration.variable': 'byReference' | 'mutable' | 'static';
-		readonly 'declaration.variable.private': 'byReference' | 'mutable';
-		readonly 'declaration.variable.public': 'byReference' | 'mutable';
-		readonly 'declaration.variable.public.internal': 'byReference' | 'mutable';
-		readonly 'declaration.variable.public.parent': 'byReference' | 'mutable';
-		readonly 'declaration.variable.public.restricted': 'byReference' | 'mutable';
+		readonly 'declaration.variable.private': 'byReference' | 'mutable' | 'static';
+		readonly 'declaration.variable.public': 'byReference' | 'mutable' | 'static';
+		readonly 'declaration.variable.public.internal': 'byReference' | 'mutable' | 'static';
+		readonly 'declaration.variable.public.parent': 'byReference' | 'mutable' | 'static';
+		readonly 'declaration.variable.public.restricted': 'byReference' | 'mutable' | 'static';
 		readonly 'element.attributed': never;
 		readonly 'element.predicate': never;
 		readonly 'element.predicate.lifetime': never;

@@ -6640,6 +6640,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
+				| V.Unmapped<'typescript:private_property_identifier'>
 				| T.ArrowFunction.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
@@ -21249,6 +21250,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
+				| V.Unmapped<'typescript:private_property_identifier'>
 				| T.ArrowFunction.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
@@ -21472,6 +21474,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 								| 'new.target'
 								| 'super'
 								| 'this'
+								| V.Unmapped<'typescript:private_property_identifier'>
 								| T.ArrowFunction.Parsed
 								| T.NumberFloatLeadingPoint.Parsed
 								| T.NumberFloatPoint.Parsed
@@ -21593,6 +21596,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 							| 'new.target'
 							| 'super'
 							| 'this'
+							| V.Unmapped<'typescript:private_property_identifier'>
 							| T.ArrowFunction.Parsed
 							| T.NumberFloatLeadingPoint.Parsed
 							| T.NumberFloatPoint.Parsed
@@ -24092,6 +24096,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
+				| V.Unmapped<'typescript:private_property_identifier'>
 				| T.ArrowFunction.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
@@ -28522,6 +28527,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
+				| V.Unmapped<'typescript:private_property_identifier'>
 				| T.ArrowFunction.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
@@ -34286,7 +34292,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly $forms: V.Form<'$value'>;
 		};
 		readonly 'identifier.qualified': {
-			readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
+			readonly name:
+				| V.Read<TypeScriptMap, 'identifier'>
+				| V.Text<TypeScriptMap, 'identifier'>
+				| V.Unmapped<'typescript:private_property_identifier'>;
 			readonly qualifier:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -34297,9 +34306,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly $forms: V.Form<'name' | 'qualifier'>;
 			readonly $arms: {
 				readonly qualified_identifier$468: V.Form<
-					'name',
+					never,
 					never,
 					{
+						readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 						readonly qualifier:
 							| V.Read<TypeScriptMap, 'identifier'>
 							| V.Text<TypeScriptMap, 'identifier'>
@@ -34307,9 +34317,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 					}
 				>;
 				readonly qualified_identifier$467: V.Form<
-					'name',
+					never,
 					never,
 					{
+						readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 						readonly qualifier:
 							| V.Read<TypeScriptMap, 'identifier'>
 							| V.Text<TypeScriptMap, 'identifier'>
@@ -34317,9 +34328,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 					}
 				>;
 				readonly nested_identifier: V.Form<
-					'name',
+					never,
 					never,
 					{
+						readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 						readonly qualifier:
 							| V.Read<TypeScriptMap, 'identifier'>
 							| V.Text<TypeScriptMap, 'identifier'>
@@ -34327,9 +34339,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 					}
 				>;
 				readonly nested_type_identifier: V.Form<
-					'name',
+					never,
 					never,
 					{
+						readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 						readonly qualifier:
 							| V.Read<TypeScriptMap, 'identifier'>
 							| V.Text<TypeScriptMap, 'identifier'>
@@ -34550,6 +34563,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
+				| V.Unmapped<'typescript:private_property_identifier'>
 				| T.ArrowFunction.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
@@ -75693,6 +75707,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 declare module '@sittir/types/vocabulary' {
 	interface UnmappedKinds {
 		readonly 'typescript:extends_clause_single': T.ExtendsClauseSingle.Parsed;
+		readonly 'typescript:private_property_identifier': T.PrivatePropertyIdentifier.Parsed;
 		readonly 'typescript:type_query_subscript_expression': T.TypeQuerySubscriptExpression.Parsed;
 	}
 }

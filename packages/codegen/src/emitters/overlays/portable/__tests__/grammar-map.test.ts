@@ -198,6 +198,7 @@ describe('emitGrammarMap, typescript', () => {
 			'declare module "@sittir/types/vocabulary" {',
 			'\tinterface UnmappedKinds {',
 			'\t\treadonly "typescript:extends_clause_single": T.ExtendsClauseSingle.Parsed;',
+			'\t\treadonly "typescript:private_property_identifier": T.PrivatePropertyIdentifier.Parsed;',
 			'\t\treadonly "typescript:type_query_subscript_expression": T.TypeQuerySubscriptExpression.Parsed;',
 			'\t}',
 			'}'

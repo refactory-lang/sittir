@@ -282,6 +282,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Unmapped<'java:annotation_type_declaration'>
 				| V.Unmapped<'java:package_declaration'>
 				| V.Unmapped<'java:synchronized_statement'>
+				| V.Unmapped<'java:try_statement_catches'>
 				| T.BinaryIntegerLiteral.Parsed
 				| T.ClassDeclaration.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
@@ -6603,6 +6604,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Unmapped<'java:annotation_type_declaration'>
 				| V.Unmapped<'java:package_declaration'>
 				| V.Unmapped<'java:synchronized_statement'>
+				| V.Unmapped<'java:try_statement_catches'>
 				| T.BinaryIntegerLiteral.Parsed
 				| T.ClassDeclaration.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
@@ -6722,6 +6724,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Unmapped<'java:annotation_type_declaration'>
 				| V.Unmapped<'java:package_declaration'>
 				| V.Unmapped<'java:synchronized_statement'>
+				| V.Unmapped<'java:try_statement_catches'>
 				| T.BinaryIntegerLiteral.Parsed
 				| T.ClassDeclaration.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
@@ -12607,6 +12610,7 @@ declare module '@sittir/types/vocabulary' {
 		readonly 'java:package_declaration': T.PackageDeclaration.Parsed;
 		readonly 'java:resource_arm': T.ResourceArm.Parsed;
 		readonly 'java:synchronized_statement': T.SynchronizedStatement.Parsed;
+		readonly 'java:try_statement_catches': T.TryStatementCatches.Parsed;
 		readonly 'java:variable_declarator': T.VariableDeclarator.Parsed;
 		readonly 'java:wildcard': T.Wildcard.Parsed;
 	}

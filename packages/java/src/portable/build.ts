@@ -2129,7 +2129,8 @@ type _I21 =
 	| JavaMap['nodes']['statement.try']
 	| Unmapped<'java:annotation_type_declaration'>
 	| Unmapped<'java:package_declaration'>
-	| Unmapped<'java:synchronized_statement'>;
+	| Unmapped<'java:synchronized_statement'>
+	| Unmapped<'java:try_statement_catches'>;
 type _I22 =
 	| Text<JavaMap, 'identifier'>
 	| BuildInput<JavaMap, 'clause.import.wildcard'>

@@ -1,4 +1,4 @@
-import { type HoledSeat, type PortableBranch, type PortableBuildArm, type PortableBuildPath, type PortableBuildTable, type PortableCallShape, type PortableContainer, type PortableDelimiterToken, type PortableHeldSlot, type PortableKeyedMount, type PortableModifierStep, type PortableMount, type PortableMountCall, type PortablePickTest, type PortablePreset, type PortableReadTexts, type PortableSeat, type PortableSlotRoute, type PortableSlotStep, type PortableSlotText, type PortableSpelledFact, type PortableTemplate, type PortableValueBuild, builtSlots, builtSteps, containerSlots, takesTextValue, textBuilt } from '@sittir/model/portable-table';
+import { type HoledSeat, type PortableBranch, type PortableBuildArm, type PortableBuildPath, type PortableBuildTable, type PortableCallShape, type PortableContainer, type PortableDelimiterToken, type PortableHeldSlot, type PortableKeyedMount, type PortableModifierStep, type PortableMount, type PortableMountCall, type PortablePickTest, type PortablePreset, type PortableReadTexts, type PortableSeat, type PortableSlotRoute, type PortableSlotStep, type PortableSlotText, type PortableSpelledFact, type PortableTemplate, type PortableValueBuild, builtModifiers, builtSlots, builtSteps, containerSlots, takesTextValue, textBuilt } from '@sittir/model/portable-table';
 import { asciiJson } from '../../../util/generated-source.ts';
 import { compareOrdinal } from '../../../util/ordinal.ts';
 import { kindsWithWrappers, wrapperSeats } from '@sittir/model/portable-seats';
@@ -337,6 +337,8 @@ export function landsTwice(routes: readonly PortableSlotRoute[]): { readonly rou
 		}
 	return undefined;
 }
+
+const alwaysHolds = (plan: QueryPlan | null): boolean => plan !== null && plan.op === 'and' && plan.of.length === 0;
 
 const sortedIds = (ids: Iterable<number>): readonly number[] => [...new Set(ids)].sort((a, b) => a - b);
 
@@ -1725,7 +1727,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		(group) => {
 			const implied = (arm: Arm, flag: string): boolean | undefined => {
 				const plan = flagPlans.get(arm.kind)?.get(flag) ?? flagPlans.get(storageOf(arm))?.get(flag);
-				return plan === undefined ? false : plan !== null && plan.op === 'and' && plan.of.length === 0 ? true : undefined;
+				return plan === undefined ? false : alwaysHolds(plan) ? true : undefined;
 			};
 			const flags = [...new Set(group.flatMap((arm) => [...(flagPlans.get(arm.kind) ?? flagPlans.get(storageOf(arm)) ?? new Map()).keys()]))].sort();
 			const flag = flags.find((f) => group.every((arm) => implied(arm, f) !== undefined) && new Set(group.map((arm) => implied(arm, f))).size > 1);
@@ -1960,6 +1962,10 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 			return form === undefined ? undefined : { name: routes[0]!.name, form, ...(part === undefined ? {} : { part }) };
 		};
 		const textForms = ordered.map((arm) => textFormOf(arm));
+		const alwaysSet = (arm: Arm): PortableBuildArm['modifiers'] =>
+			arm.text !== undefined || arm.value !== undefined
+				? {}
+				: Object.fromEntries([...(flagPlans.get(arm.kind) ?? [])].flatMap(([flag, plan]) => (alwaysHolds(plan) && !builtModifiers({ ...arm.arm, when: tests.get(arm)! }).includes(flag) ? [[flag, { presets: [] }] as const] : [])));
 		paths[path] = {
 			root: ordered.some((arm) => !holders.has(arm)) && [...unpicked].every((arm) => holders.has(arm)),
 			arms: ordered.map(
@@ -1967,6 +1973,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 					...arm.arm,
 					...(collidesWithEarlier(textForms, i) ? { carriesNode: true as const } : {}),
 					...(arm.scalar === undefined ? {} : { scalar: arm.scalar }),
+					modifiers: { ...arm.arm.modifiers, ...alwaysSet(arm) },
 					when: tests.get(arm)!,
 					...(holders.has(arm) ? { holders: holders.get(arm)! } : {}),
 					...optionsOf(arm.kind)
