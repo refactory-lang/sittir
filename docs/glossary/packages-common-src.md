@@ -138,7 +138,7 @@ The tree handle of the parse a node was read from, through the token the node ho
 
 ### `packages/common/src/query.ts::queryFacet`
 
-Makes a parsed node's query facet, for a node with structure and for a leaf alike (a leaf's kind has no slots, and nothing lies below it): a Proxy over the node, its address, its kind and its tree, with one handler shared by every facet (`FACET`). It refuses a node that holds no tree or has no address, pointing at `$commit()`. The facet answers `$children`, `$descendants` and the accessor names in the kind's `querySlots` row, each with a new lazy view, and refuses any other string key except `then`. `then` and a symbol key read as `undefined`: an async function that returns a facet resolves its value by reading `then`, so refusing it would make that return reject. A slot named `then` would still read as its view. The facet cannot be written.
+Makes a parsed node's query facet, for a node with structure and for a leaf alike (a leaf's kind has no slots, and nothing lies below it): a Proxy over the node, its address, its kind and its tree, with one handler shared by every facet (`FACET`). It refuses a node that holds no tree or has no address, and says how to get a tree: render the node, parse the text, and query the root that parse returns. The facet answers `$children`, `$descendants` and the accessor names in the kind's `querySlots` row, each with a new lazy view, and refuses any other string key except `then`. `then` and a symbol key read as `undefined`: an async function that returns a facet resolves its value by reading `then`, so refusing it would make that return reject. A slot named `then` would still read as its view. The facet cannot be written.
 
 ### `packages/common/src/query.ts::TreeQuery`
 
@@ -300,11 +300,11 @@ The member of a slot that holds a keyword's presence. `eq(true)` records a prese
 
 ### `packages/common/src/query-holds.ts::holds`
 
-The JavaScript evaluation of a plan over what its `PlanSubjects` read: the texts, the node types for an `is` leaf, and the child subjects for a `child` step. A presence leaf (`present`) holds when its subject reads any text: a child sits in the slot. A `child` step keeps the nodes its slot holds, narrows them by its anchor (`anchored`), and holds when its condition holds on one of them, evaluated with that child as the node. It is the oracle the native evaluator is tested against, and the only evaluator of a portable read test's plans, whose subject may be the node itself.
+The JavaScript evaluation of a plan over what its `PlanSubjects` read: the texts, the node types for an `is` leaf, and the child subjects for a `child` step. A presence leaf (`present`) holds when its subject reads any text: a child sits in the slot. A `child` step takes the nodes and units its slot holds, narrows them by its anchor (`anchored`), and holds when its condition holds on one of them, evaluated with that child as the node. It is the oracle the native evaluator is tested against. The classifier runs a portable read test's plans, whose subject may be the node itself, through it; the reader codegen generates for a grammar evaluates the same plans in its own code.
 
 ### `packages/common/src/query-holds.ts::PlanSubjects`
 
-What a caller of `holds` reads for a node: the texts a subject holds, the node types (`$type`) it holds, and the subjects of the nodes a slot holds. A caller that reads no types or no children leaves them out, and an `is` leaf or a `child` step is refused there (`NO_TYPES`, `NO_CHILDREN`).
+What a caller of `holds` reads for a node: the texts a subject holds, the node types (`$type`) it holds, and the subjects of the values a slot holds, nodes and units. A caller that reads no types or no children leaves them out, and an `is` leaf or a `child` step is refused there (`NO_TYPES`, `NO_CHILDREN`).
 
 ### `packages/common/src/query-holds.ts::NO_TYPES`
 
@@ -314,9 +314,13 @@ The node-type reader of a caller that reads none: an `is` plan is refused there 
 
 The child reader of a caller that reads none: a `child` step is refused there rather than read as holding nowhere.
 
+### `packages/common/src/query-holds.ts::keywordsRead`
+
+How often a keyword slot holds its keyword, from the value its accessor returns: once for a flag that is set, never for one that is not, and a count itself, so python's `..` in `from ..a import b` is two dots. Both JavaScript readers of a plan's values expand a keyword slot by it, as the native walk meets each token.
+
 ### `packages/common/src/query-holds.ts::anchored`
 
-A slot's nodes as an anchored step reads them: the first, the last, the one node when it holds exactly one (none otherwise), or all of them. The portable read tests' `via` steps and `holds`'s `child` step both narrow by it, as the native child step does.
+A slot's values as an anchored step reads them: the first, the last, every one after the first (`rest`), the one value when it holds exactly one (`only`, none otherwise), or all of them. A unit takes a place as a node does: the bare `/` of `def m(self, /)` is a second parameter, so `self` is not the only one. The portable read tests' `via` steps and `holds`'s `child` step both narrow by it, as the native child step does.
 
 ### `packages/common/src/query-holds.ts::refuse`
 
@@ -336,7 +340,7 @@ The delimiter subjects a query plan reads through.
 
 ### `packages/common/src/query-holds.ts::PlanItems`
 
-How a caller of `planSubjects` reads the items a plan reaches: which items are nodes, a node's items in the slot a subject numbers for its kind, an item's text, its node types, and its delimiter flags. The portable classifier reads live nodes through it. Codegen's family coverage check (`covered.ts::familyCoverageOf`) reads the cases a kind's slots allow through it, and its readers throw for a text, a type or a delimiter the grammar does not fix, so such a case is never taken as decided.
+How a caller of `planSubjects` reads the items a plan reaches: which items are nodes, which a `child` step reaches (`isChild`: a node or a unit, and not the part of a token), a node's items in the slot a subject numbers for its kind, an item's text, its node types, and its delimiter flags. The portable classifier reads live nodes through it. Codegen's family coverage check (`covered.ts::familyCoverageOf`) reads the cases a kind's slots allow through it, and its readers throw for a text, a type or a delimiter the grammar does not fix, so such a case is never taken as decided. Every item a case's slot holds is a child there.
 
 ### `packages/common/src/query-holds.ts::reachedBy`
 
@@ -344,7 +348,7 @@ The items a condition's `via` steps reach from the given items: each step keeps 
 
 ### `packages/common/src/query-holds.ts::planSubjects`
 
-The `PlanSubjects` of reached items, read through `PlanItems`: a subject reads the items themselves (`self`) or the items of the slot it numbers on each reached node, and from those their texts, their node types, the subjects of each node a `child` step holds, and how many there are; the delimiter flags are the reached items' own.
+The `PlanSubjects` of reached items, read through `PlanItems`: a subject reads the items themselves (`self`) or the items of the slot it numbers on each reached node, and from those their texts, their node types, the subjects of each node or unit a `child` step reaches, and how many there are. A `child` step does not reach the part of a token (`PlanItems.isChild`), which `eq`, `match` and `present` read on the token itself; the delimiter flags are the reached items' own.
 
 ### `packages/common/src/query-holds.ts::conditionHolds`
 
@@ -833,7 +837,7 @@ The read entries that hold for a value, every condition of each (`conditionHolds
 
 ### `packages/common/src/portable/classify.ts::classifierOf`
 
-The classifier of a bound grammar's `PortableRows`, built once per rows object (`classifiers`), so every guard reading nodes of a language shares one. It reads a node as the path of its kind's first read entry, in table order, whose conditions all hold. It reads a bare kind id the same way, the id selecting the entries and a text condition on the id itself reading its `fixedText`, but only through entries whose every condition reads the value itself (`decidesKindId`: no `via` step, and only `self` subjects, `readsItself`). An id shows no slot, so an entry that reads one is skipped for it, as a placed entry is; otherwise an empty slot would make a negated slot test hold (python's `comparison_operator` id would read as a comparison chain). Such an id reads by the first entry it can decide, `expression.binary` for that one: less specific, never wrong. Both filters run once, when the classifier is built (`entriesWhere`): per kind, it keeps the unplaced entries a node reads through (`nodeEntries`) and those a kind id can also decide (`kindIdEntries`), so a call scans only those. An entry that depends on where the node sits, a `within` placement or a condition on an enclosing node (`up > 0`), is skipped (`unplaced`): a node alone carries no context, so it reads as its next entry: the placed reading answers false and the next one true. Only python's decorated methods still read this way: a `@staticmethod` or `@classmethod` as a function, a property's getter or setter as a method. A condition runs `holds`, the one evaluator of a `QueryPlan`, once over every node its `via` steps reach from the node, an anchored step reading only the first, the last or the only node of its slot (`anchored`); a negated plan therefore holds only when no reached node matches. Texts come from a slot's items through `query-holds.ts::slotItems`, the slot found by the number its subject gives the node's kind in the slot table; a kind the subject does not number holds no item. A slot the table stamps with a keyword holds a boolean: `true` reads as that keyword and `false` as no item. A value's text is a kind-id item's `fixedText` entry, a leaf's `$text`, and otherwise, for a parsed structured node, the slice of its tree's source its span covers (`span.ts::spanSlicer`, one slicer per tree); a value's type is its `$type`, or a kind-id item's own number.
+The classifier of a bound grammar's `PortableRows`, built once per rows object (`classifiers`), so every guard reading nodes of a language shares one. It reads a node as the path of its kind's first read entry, in table order, whose conditions all hold. It reads a bare kind id the same way, the id selecting the entries and a text condition on the id itself reading its `fixedText`, but only through entries whose every condition reads the value itself (`decidesKindId`: no `via` step, and only `self` subjects, `readsItself`). An id shows no slot, so an entry that reads one is skipped for it, as a placed entry is; otherwise an empty slot would make a negated slot test hold (python's `comparison_operator` id would read as a comparison chain). Such an id reads by the first entry it can decide, `expression.binary` for that one: less specific, never wrong. Both filters run once, when the classifier is built (`entriesWhere`): per kind, it keeps the unplaced entries a node reads through (`nodeEntries`) and those a kind id can also decide (`kindIdEntries`), so a call scans only those. An entry that depends on where the node sits, a `within` placement or a condition on an enclosing node (`up > 0`), is skipped (`unplaced`): a node alone carries no context, so it reads as its next entry: the placed reading answers false and the next one true. Only python's decorated methods still read this way: a `@staticmethod` or `@classmethod` as a function, a property's getter or setter as a method. A condition runs `holds` once over every node its `via` steps reach from the node, an anchored step reading only the values of its slot that its anchor keeps (`anchored`); a negated plan therefore holds only when no reached node matches. Texts come from a slot's items through `query-holds.ts::slotItems`, the slot found by the number its subject gives the node's kind in the slot table; a kind the subject does not number holds no item. A slot the table stamps with a keyword holds a boolean, or a count where the keyword repeats, and reads as that many of the keyword (`keywordsRead`). A value's text is a kind-id item's `fixedText` entry, a leaf's `$text`, and otherwise, for a parsed structured node, the slice of its tree's source its span covers (`span.ts::spanSlicer`, one slicer per tree); a value's type is its `$type`, or a kind-id item's own number.
 
 ### `packages/common/src/portable/classify.ts::hasKind`
 
@@ -1811,7 +1815,7 @@ The read entries a kind can read as, in entry order: the unplaced ones, less any
 
 ### `packages/common/src/portable/project-values.ts::PresentKeyword`
 
-A keyword slot's value as the generated reader sees it: the keyword's text and kind, standing for a slot that reads `true`.
+A keyword slot's value as the generated reader sees it: the keyword's text and kind. It stands for one time the slot holds the keyword, so a slot that reads a count has as many (`keywordItems`).
 
 ### `packages/common/src/portable/project-values.ts::PresentKeyword::constructor`
 
@@ -1839,7 +1843,7 @@ The delimiter a list item is stamped with, as a one-item list, else none.
 
 ### `packages/common/src/portable/project-values.ts::anchoredValues`
 
-The values a step's anchor admits: the first, the last, the only one (none when there are several), or all of them.
+The values a step's anchor admits: the first, the last, every one after the first (`rest`), the only one (none when there are several), or all of them.
 
 ### `packages/common/src/blank-arm.ts::blankArmStored`
 
@@ -2203,7 +2207,7 @@ A slot value as its items, without nulls.
 
 ### `packages/common/src/portable/project-values.ts::keywordItems`
 
-A keyword slot's values: one `PresentKeyword` for each item that reads `true`.
+A keyword slot's values: a `PresentKeyword` for each time the slot holds its keyword (`keywordsRead`).
 
 ### `packages/common/src/portable/project-values.ts::unfit`
 

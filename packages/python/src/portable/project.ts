@@ -4843,18 +4843,18 @@ const placed373_331 = (node: any, container: any): any => {
 		.filter(isNode)
 		.some(
 			(child0: any) =>
-				(child0.$type === 171 ? presentItems(node_parameters_elements) : [])
-					.filter(isNode)
-					.some((child1: any) =>
-						anchoredValues(
-							(child1.$type === 197 ? presentItems(node_parameters_elements_items) : []).filter(isNode),
-							'only'
-						).some(
-							(child2: any) =>
-								[child2].some((item3: any) => valueText(item3, fixedText) === 'self') &&
-								[child2].some((item3: any) => valueKinds(item3).some((kind3: any) => kind3 === 1))
-						)
-					) &&
+				(child0.$type === 171 ? presentItems(node_parameters_elements) : []).filter(isNode).some((child1: any) =>
+					anchoredValues(
+						(child1.$type === 197 ? presentItems(node_parameters_elements_items) : []).filter(
+							(item: any) => valueKinds(item).length > 0
+						),
+						'only'
+					).some(
+						(child2: any) =>
+							[child2].some((item3: any) => valueText(item3, fixedText) === 'self') &&
+							[child2].some((item3: any) => valueKinds(item3).some((kind3: any) => kind3 === 1))
+					)
+				) &&
 				(child0.$type === 171 ? presentItems(node_parameters_elements) : []).some((item1: any) =>
 					valueKinds(item1).some((kind1: any) => kind1 === 197)
 				)
@@ -4871,34 +4871,32 @@ const placed373_331 = (node: any, container: any): any => {
 		.filter(isNode)
 		.some(
 			(child0: any) =>
-				(child0.$type === 171 ? presentItems(node_parameters_elements) : [])
-					.filter(isNode)
-					.some(
-						(child1: any) =>
-							(child1.$type === 197 ? presentItems(node_parameters_elements_items) : []).length >= 2 &&
-							!((child1.$type === 197 ? presentItems(node_parameters_elements_items) : []).length >= 3) &&
-							anchoredValues(
-								(child1.$type === 197 ? presentItems(node_parameters_elements_items) : []).filter(isNode),
-								'first'
-							).some((child2: any) => [child2].some((item3: any) => valueText(item3, fixedText) === 'self'))
-					) &&
+				(child0.$type === 171 ? presentItems(node_parameters_elements) : []).filter(isNode).some(
+					(child1: any) =>
+						(child1.$type === 197 ? presentItems(node_parameters_elements_items) : []).length >= 2 &&
+						!((child1.$type === 197 ? presentItems(node_parameters_elements_items) : []).length >= 3) &&
+						anchoredValues(
+							(child1.$type === 197 ? presentItems(node_parameters_elements_items) : []).filter(
+								(item: any) => valueKinds(item).length > 0
+							),
+							'first'
+						).some((child2: any) => [child2].some((item3: any) => valueText(item3, fixedText) === 'self'))
+				) &&
 				(child0.$type === 171 ? presentItems(node_parameters_elements) : []).some((item1: any) =>
 					valueKinds(item1).some((kind1: any) => kind1 === 197)
 				) &&
-				(child0.$type === 171 ? presentItems(node_parameters_elements) : [])
-					.filter(isNode)
-					.some(
-						(child1: any) =>
-							!(child1.$type === 197 ? presentItems(node_parameters_elements_items) : []).some((item2: any) =>
-								valueKinds(item2).some((kind2: any) => kind2 === 262 || kind2 === 263)
-							) &&
-							anchoredValues(
-								(child1.$type === 197 ? presentItems(node_parameters_elements_items) : []).filter(isNode),
-								'first'
-							).some((child2: any) =>
-								[child2].some((item3: any) => valueKinds(item3).some((kind3: any) => kind3 === 1))
-							)
-					)
+				(child0.$type === 171 ? presentItems(node_parameters_elements) : []).filter(isNode).some(
+					(child1: any) =>
+						!(child1.$type === 197 ? presentItems(node_parameters_elements_items) : []).some((item2: any) =>
+							valueKinds(item2).some((kind2: any) => kind2 === 262 || kind2 === 263)
+						) &&
+						anchoredValues(
+							(child1.$type === 197 ? presentItems(node_parameters_elements_items) : []).filter(
+								(item: any) => valueKinds(item).length > 0
+							),
+							'first'
+						).some((child2: any) => [child2].some((item3: any) => valueKinds(item3).some((kind3: any) => kind3 === 1)))
+				)
 		)
 		? decorators_items.findIndex(
 				(decoration: any, position: number) =>
@@ -4933,18 +4931,18 @@ const placed373_331 = (node: any, container: any): any => {
 		.filter(isNode)
 		.some(
 			(child0: any) =>
-				(child0.$type === 171 ? presentItems(node_parameters_elements) : [])
-					.filter(isNode)
-					.some((child1: any) =>
-						anchoredValues(
-							(child1.$type === 197 ? presentItems(node_parameters_elements_items) : []).filter(isNode),
-							'first'
-						).some(
-							(child2: any) =>
-								[child2].some((item3: any) => valueText(item3, fixedText) === 'cls') &&
-								[child2].some((item3: any) => valueKinds(item3).some((kind3: any) => kind3 === 1))
-						)
-					) &&
+				(child0.$type === 171 ? presentItems(node_parameters_elements) : []).filter(isNode).some((child1: any) =>
+					anchoredValues(
+						(child1.$type === 197 ? presentItems(node_parameters_elements_items) : []).filter(
+							(item: any) => valueKinds(item).length > 0
+						),
+						'first'
+					).some(
+						(child2: any) =>
+							[child2].some((item3: any) => valueText(item3, fixedText) === 'cls') &&
+							[child2].some((item3: any) => valueKinds(item3).some((kind3: any) => kind3 === 1))
+					)
+				) &&
 				(child0.$type === 171 ? presentItems(node_parameters_elements) : []).some((item1: any) =>
 					valueKinds(item1).some((kind1: any) => kind1 === 197)
 				)
@@ -5032,18 +5030,18 @@ const placed373_331_stated1 = (node: any, container: any): any => {
 		.filter(isNode)
 		.some(
 			(child0: any) =>
-				(child0.$type === 171 ? presentItems(node_parameters_elements) : [])
-					.filter(isNode)
-					.some((child1: any) =>
-						anchoredValues(
-							(child1.$type === 197 ? presentItems(node_parameters_elements_items) : []).filter(isNode),
-							'only'
-						).some(
-							(child2: any) =>
-								[child2].some((item3: any) => valueText(item3, fixedText) === 'self') &&
-								[child2].some((item3: any) => valueKinds(item3).some((kind3: any) => kind3 === 1))
-						)
-					) &&
+				(child0.$type === 171 ? presentItems(node_parameters_elements) : []).filter(isNode).some((child1: any) =>
+					anchoredValues(
+						(child1.$type === 197 ? presentItems(node_parameters_elements_items) : []).filter(
+							(item: any) => valueKinds(item).length > 0
+						),
+						'only'
+					).some(
+						(child2: any) =>
+							[child2].some((item3: any) => valueText(item3, fixedText) === 'self') &&
+							[child2].some((item3: any) => valueKinds(item3).some((kind3: any) => kind3 === 1))
+					)
+				) &&
 				(child0.$type === 171 ? presentItems(node_parameters_elements) : []).some((item1: any) =>
 					valueKinds(item1).some((kind1: any) => kind1 === 197)
 				)
@@ -5060,34 +5058,32 @@ const placed373_331_stated1 = (node: any, container: any): any => {
 		.filter(isNode)
 		.some(
 			(child0: any) =>
-				(child0.$type === 171 ? presentItems(node_parameters_elements) : [])
-					.filter(isNode)
-					.some(
-						(child1: any) =>
-							(child1.$type === 197 ? presentItems(node_parameters_elements_items) : []).length >= 2 &&
-							!((child1.$type === 197 ? presentItems(node_parameters_elements_items) : []).length >= 3) &&
-							anchoredValues(
-								(child1.$type === 197 ? presentItems(node_parameters_elements_items) : []).filter(isNode),
-								'first'
-							).some((child2: any) => [child2].some((item3: any) => valueText(item3, fixedText) === 'self'))
-					) &&
+				(child0.$type === 171 ? presentItems(node_parameters_elements) : []).filter(isNode).some(
+					(child1: any) =>
+						(child1.$type === 197 ? presentItems(node_parameters_elements_items) : []).length >= 2 &&
+						!((child1.$type === 197 ? presentItems(node_parameters_elements_items) : []).length >= 3) &&
+						anchoredValues(
+							(child1.$type === 197 ? presentItems(node_parameters_elements_items) : []).filter(
+								(item: any) => valueKinds(item).length > 0
+							),
+							'first'
+						).some((child2: any) => [child2].some((item3: any) => valueText(item3, fixedText) === 'self'))
+				) &&
 				(child0.$type === 171 ? presentItems(node_parameters_elements) : []).some((item1: any) =>
 					valueKinds(item1).some((kind1: any) => kind1 === 197)
 				) &&
-				(child0.$type === 171 ? presentItems(node_parameters_elements) : [])
-					.filter(isNode)
-					.some(
-						(child1: any) =>
-							!(child1.$type === 197 ? presentItems(node_parameters_elements_items) : []).some((item2: any) =>
-								valueKinds(item2).some((kind2: any) => kind2 === 262 || kind2 === 263)
-							) &&
-							anchoredValues(
-								(child1.$type === 197 ? presentItems(node_parameters_elements_items) : []).filter(isNode),
-								'first'
-							).some((child2: any) =>
-								[child2].some((item3: any) => valueKinds(item3).some((kind3: any) => kind3 === 1))
-							)
-					)
+				(child0.$type === 171 ? presentItems(node_parameters_elements) : []).filter(isNode).some(
+					(child1: any) =>
+						!(child1.$type === 197 ? presentItems(node_parameters_elements_items) : []).some((item2: any) =>
+							valueKinds(item2).some((kind2: any) => kind2 === 262 || kind2 === 263)
+						) &&
+						anchoredValues(
+							(child1.$type === 197 ? presentItems(node_parameters_elements_items) : []).filter(
+								(item: any) => valueKinds(item).length > 0
+							),
+							'first'
+						).some((child2: any) => [child2].some((item3: any) => valueKinds(item3).some((kind3: any) => kind3 === 1)))
+				)
 		)
 		? decorators_items.findIndex(
 				(decoration: any, position: number) =>
@@ -5122,18 +5118,18 @@ const placed373_331_stated1 = (node: any, container: any): any => {
 		.filter(isNode)
 		.some(
 			(child0: any) =>
-				(child0.$type === 171 ? presentItems(node_parameters_elements) : [])
-					.filter(isNode)
-					.some((child1: any) =>
-						anchoredValues(
-							(child1.$type === 197 ? presentItems(node_parameters_elements_items) : []).filter(isNode),
-							'first'
-						).some(
-							(child2: any) =>
-								[child2].some((item3: any) => valueText(item3, fixedText) === 'cls') &&
-								[child2].some((item3: any) => valueKinds(item3).some((kind3: any) => kind3 === 1))
-						)
-					) &&
+				(child0.$type === 171 ? presentItems(node_parameters_elements) : []).filter(isNode).some((child1: any) =>
+					anchoredValues(
+						(child1.$type === 197 ? presentItems(node_parameters_elements_items) : []).filter(
+							(item: any) => valueKinds(item).length > 0
+						),
+						'first'
+					).some(
+						(child2: any) =>
+							[child2].some((item3: any) => valueText(item3, fixedText) === 'cls') &&
+							[child2].some((item3: any) => valueKinds(item3).some((kind3: any) => kind3 === 1))
+					)
+				) &&
 				(child0.$type === 171 ? presentItems(node_parameters_elements) : []).some((item1: any) =>
 					valueKinds(item1).some((kind1: any) => kind1 === 197)
 				)
