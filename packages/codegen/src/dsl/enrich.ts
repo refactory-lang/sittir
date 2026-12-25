@@ -461,14 +461,12 @@ function rulesHeldByFields(rules: Readonly<Record<string, Rule>>, symbols: Symbo
 			if (body === undefined || reached.has(name) || !(symbols.isHidden(name) || symbols.isInlined(name))) return reached;
 			return nodelessUnder(body, reached.set(name, body));
 		}
-		if (typeEq(node.type, ALIAS)) return reached;
-		return syntacticWalker.childrenOf(node).reduce((into, child) => nodelessUnder(child, into), reached);
+		return unaliasedWalker.childrenOf(node).reduce((into, child) => nodelessUnder(child, into), reached);
 	};
-	const hasAuthoredField = (node: Rule): boolean =>
-		(isFieldType(node.type) && !isEnrichedField(node)) || (!typeEq(node.type, ALIAS) && syntacticWalker.childrenOf(node).some(hasAuthoredField));
+	const hasAuthoredField = (node: Rule): boolean => syntacticWalker.find(node, (each) => isFieldType(each.type) && !isEnrichedField(each)) !== undefined;
 	const holders = new Map<string, Set<string>>();
 	for (const rule of Object.values(rules)) {
-		syntacticWalker.fold(rule, holders, (held, node) => {
+		unaliasedWalker.fold(rule, holders, (held, node) => {
 			if (!isFieldType(node.type)) return held;
 			const under = nodelessUnder(node, new Map());
 			if (isEnrichedField(node) && [node, ...under.values()].some(hasAuthoredField)) return held;
@@ -795,6 +793,14 @@ function applyChoiceArmFieldWrap(ruleName: string, rule: Rule, ctx: EnrichCtx): 
 }
 
 const syntacticWalker = new SyntacticRuleWalker<Rule>();
+
+class UnaliasedRuleWalker extends SyntacticRuleWalker<Rule> {
+	protected override descends(rule: Rule): boolean {
+		return !typeEq(rule.type, ALIAS) && super.descends(rule);
+	}
+}
+
+const unaliasedWalker = new UnaliasedRuleWalker();
 
 function collectAllFieldNamesDeep(rule: Rule, into: Set<string>): void {
 	syntacticWalker.fold(rule, into, (names, r) => {

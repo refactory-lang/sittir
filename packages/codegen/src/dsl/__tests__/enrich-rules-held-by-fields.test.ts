@@ -74,6 +74,15 @@ describe('enrich labels nothing inside what a field holds', () => {
 		expect(fieldsIn(enriched({ loop: seq(str('('), sym('_updates'), str(')')), ...rules })._updates)).not.toEqual([]);
 	});
 
+	it('labels the list of a hidden rule that a field holds only inside an alias, which makes a node of the rule there', () => {
+		const rules = enriched({
+			loop: seq(str('('), alias(field('update', sym('_u')), 'updates'), str(')'), sym('plain')),
+			plain: seq(str('{'), sym('_u'), str('}')),
+			_u: seq(str('<'), items(), str('>'))
+		});
+		expect(fieldsIn(rules._u)).toEqual(['item', 'item']);
+	});
+
 	it('keeps the label of a list that no field holds beside the same list under a field', () => {
 		const loop = seq(str('('), field('update', optional(items())), str(')'));
 		const plain = seq(str('['), optional(items()), str(']'));
@@ -153,10 +162,11 @@ describe('enrich labels nothing inside what a field holds', () => {
 
 		it.each<[string, Rule, string[]]>([
 			['leaves the nodes of a hidden element to that field', seq(str('['), items(), str(']')), []],
-			['leaves them to it beside a field of a node of its own', seq(str('['), items(), alias(seq(str('<'), field('name', sym('other')), str('>')), 'named'), str(']')), ['name']],
+			['leaves them to it beside a field of a node of its own', seq(str('['), items(), alias(sym('_named'), 'named'), str(']')), []],
+			["labels them beside a field of the grammar inside an alias, whose node that field can't hold", seq(str('['), items(), alias(field('name', sym('other')), 'named'), str(']')), ['item', 'item', 'name']],
 			["labels them beside a field of the grammar, whose nodes that field can't hold", seq(str('['), items(), field('name', sym('other')), str(']')), ['item', 'item', 'name']]
 		])('%s', (_, hidden, labels) => {
-			const rules = enriched({ loop: list, _b: hidden, other: str('y') });
+			const rules = enriched({ loop: list, _b: hidden, _named: seq(str('<'), field('name', sym('other')), str('>')), other: str('y') });
 			expect(fieldsIn(rules.loop)).toEqual(['element', 'element']);
 			expect(fieldsIn(rules._b)).toEqual(labels);
 		});
