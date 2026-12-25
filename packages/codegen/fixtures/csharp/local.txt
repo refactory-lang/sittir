@@ -1,0 +1,33 @@
+================================================================================
+a for statement with several updates
+================================================================================
+
+for (i = 0, j = 9; i < j; i++, j--) { }
+for (;; a, b, c) { }
+
+--------------------------------------------------------------------------------
+
+(compilation_unit
+  top_level_items: (global_statement
+    (for_statement
+      initializer: (for_statement_conditions_initializer
+        expression: (assignment_expression
+          left: (identifier)
+          right: (integer_literal_arm1))
+        expression: (assignment_expression
+          left: (identifier)
+          right: (integer_literal_arm1)))
+      condition: (binary_expression
+        left: (identifier)
+        right: (identifier))
+      update: (postfix_unary_expression
+        expression: (identifier))
+      update: (postfix_unary_expression
+        expression: (identifier))
+      body: (block)))
+  top_level_items: (global_statement
+    (for_statement
+      update: (identifier)
+      update: (identifier)
+      update: (identifier)
+      body: (block))))

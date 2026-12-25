@@ -612,20 +612,21 @@ pub const _ARGUMENT_LIST_OPTIONAL1_REPEAT1: KindId = KindId(601);
 pub const ARGUMENTS_REPEAT1: KindId = KindId(602);
 pub const _CALLING_CONVENTION_OPTIONAL1_REPEAT1: KindId = KindId(603);
 pub const FOR_STATEMENT_CONDITIONS_INITIALIZER_REPEAT1: KindId = KindId(604);
-pub const LIST_PATTERN_ELEMENTS_REPEAT1: KindId = KindId(605);
-pub const SUBPATTERNS_REPEAT1: KindId = KindId(606);
-pub const _PARENTHESIZED_VARIABLE_DESIGNATION_OPTIONAL1_REPEAT1: KindId = KindId(607);
-pub const SWITCH_EXPRESSION_ARMS_REPEAT1: KindId = KindId(608);
-pub const ANONYMOUS_OBJECT_MEMBER_DECLARATORS_REPEAT1: KindId = KindId(609);
-pub const COLLECTION_ELEMENTS_REPEAT1: KindId = KindId(610);
-pub const EXPRESSIONS_REPEAT1: KindId = KindId(611);
-pub const WITH_INITIALIZERS_REPEAT1: KindId = KindId(612);
-pub const _PREPROC_PRAGMA_OPTIONAL1_REPEAT1: KindId = KindId(613);
-pub const TYPE_ARGUMENT_LIST_BOUND_REPEAT1: KindId = KindId(614);
-pub const _ELEMENT_BINDING_EXPRESSION: KindId = KindId(615);
-pub const _INTERPOLATION_QUOTE: KindId = KindId(616);
+pub const __FOR_STATEMENT_CONDITIONS_OPTIONAL1_REPEAT1: KindId = KindId(605);
+pub const LIST_PATTERN_ELEMENTS_REPEAT1: KindId = KindId(606);
+pub const SUBPATTERNS_REPEAT1: KindId = KindId(607);
+pub const _PARENTHESIZED_VARIABLE_DESIGNATION_OPTIONAL1_REPEAT1: KindId = KindId(608);
+pub const SWITCH_EXPRESSION_ARMS_REPEAT1: KindId = KindId(609);
+pub const ANONYMOUS_OBJECT_MEMBER_DECLARATORS_REPEAT1: KindId = KindId(610);
+pub const COLLECTION_ELEMENTS_REPEAT1: KindId = KindId(611);
+pub const EXPRESSIONS_REPEAT1: KindId = KindId(612);
+pub const WITH_INITIALIZERS_REPEAT1: KindId = KindId(613);
+pub const _PREPROC_PRAGMA_OPTIONAL1_REPEAT1: KindId = KindId(614);
+pub const TYPE_ARGUMENT_LIST_BOUND_REPEAT1: KindId = KindId(615);
+pub const _ELEMENT_BINDING_EXPRESSION: KindId = KindId(616);
+pub const _INTERPOLATION_QUOTE: KindId = KindId(617);
 pub const ERROR: KindId = KindId(65535);
-pub const VARIABLE_DESIGNATION: KindId = KindId(617);
+pub const VARIABLE_DESIGNATION: KindId = KindId(618);
 
 const _: () = assert!(ERROR.get() == KindId::ERROR.get());
 
@@ -639,7 +640,7 @@ pub const ROOT_KINDS: &[KindId] = &[KindId(253)];
 #[must_use]
 pub fn decided_kind(grammar: KindId, display: KindId) -> KindId {
     match (grammar.0, display.0) {
-        (_, 315 | 615) => display,
+        (_, 315 | 616) => display,
         (3 | 33 | 54 | 66 | 72 | 102 | 107 | 137..=142 | 144..=147 | 150 | 196 | 217 | 230..=232, 1) => display,
         (165, 164) => display,
         (237 | 238, 167) => display,
@@ -1049,7 +1050,7 @@ pub fn kind_name_from_id(id: KindId) -> &'static str {
         395 => "or_pattern", // "or_pattern"
         396 => "declaration_pattern", // "declaration_pattern"
         397 => "_variable_designation", // "_variable_designation"
-        617 => "variable_designation", // "_variable_designation"
+        618 => "variable_designation", // "_variable_designation"
         398 => "parenthesized_variable_designation", // "parenthesized_variable_designation"
         399 => "expression", // "expression"
         400 => "non_lvalue_expression", // "non_lvalue_expression"
@@ -1257,18 +1258,19 @@ pub fn kind_name_from_id(id: KindId) -> &'static str {
         602 => "arguments_repeat1", // "arguments_repeat1"
         603 => "_calling_convention_optional1_repeat1", // "_calling_convention_optional1_repeat1"
         604 => "for_statement_conditions_initializer_repeat1", // "for_statement_conditions_initializer_repeat1"
-        605 => "list_pattern_elements_repeat1", // "list_pattern_elements_repeat1"
-        606 => "subpatterns_repeat1", // "subpatterns_repeat1"
-        607 => "_parenthesized_variable_designation_optional1_repeat1", // "_parenthesized_variable_designation_optional1_repeat1"
-        608 => "switch_expression_arms_repeat1", // "switch_expression_arms_repeat1"
-        609 => "anonymous_object_member_declarators_repeat1", // "anonymous_object_member_declarators_repeat1"
-        610 => "collection_elements_repeat1", // "collection_elements_repeat1"
-        611 => "expressions_repeat1", // "expressions_repeat1"
-        612 => "with_initializers_repeat1", // "with_initializers_repeat1"
-        613 => "_preproc_pragma_optional1_repeat1", // "_preproc_pragma_optional1_repeat1"
-        614 => "type_argument_list_bound_repeat1", // "type_argument_list_bound_repeat1"
-        615 => "element_binding_expression", // "_element_binding_expression"
-        616 => "interpolation_quote", // "_interpolation_quote"
+        605 => "__for_statement_conditions_optional1_repeat1", // "__for_statement_conditions_optional1_repeat1"
+        606 => "list_pattern_elements_repeat1", // "list_pattern_elements_repeat1"
+        607 => "subpatterns_repeat1", // "subpatterns_repeat1"
+        608 => "_parenthesized_variable_designation_optional1_repeat1", // "_parenthesized_variable_designation_optional1_repeat1"
+        609 => "switch_expression_arms_repeat1", // "switch_expression_arms_repeat1"
+        610 => "anonymous_object_member_declarators_repeat1", // "anonymous_object_member_declarators_repeat1"
+        611 => "collection_elements_repeat1", // "collection_elements_repeat1"
+        612 => "expressions_repeat1", // "expressions_repeat1"
+        613 => "with_initializers_repeat1", // "with_initializers_repeat1"
+        614 => "_preproc_pragma_optional1_repeat1", // "_preproc_pragma_optional1_repeat1"
+        615 => "type_argument_list_bound_repeat1", // "type_argument_list_bound_repeat1"
+        616 => "element_binding_expression", // "_element_binding_expression"
+        617 => "interpolation_quote", // "_interpolation_quote"
         65535 => "ERROR", // "ERROR"
         _ => "<unknown>",
     }
