@@ -9,7 +9,7 @@ export interface VerbatimValues {
 }
 
 export function valueNodeOf(t: B, kinds: PinnedKinds, value: ValueExpression, verbatim: VerbatimValues): Expression {
-	const { id, dot, call, str, num, key, objectOf } = codeKit(t, kinds);
+	const { id, dot, call, str, num, key, objectOf, paren } = codeKit(t, kinds);
 	const again = (inner: ValueExpression): Expression => valueNodeOf(t, kinds, inner, verbatim);
 	const grouped = (inner: ValueExpression, needs: (value: ValueExpression) => boolean) => (needs(inner) ? t.parenthesizedExpression.sequence(again(inner)) : again(inner));
 	const receiver = (inner: ValueExpression) => grouped(inner, needsReceiverParentheses);
@@ -37,9 +37,13 @@ export function valueNodeOf(t: B, kinds: PinnedKinds, value: ValueExpression, ve
 		case 'arrayValue':
 			return t.array(...(value.elements.map(again) as never[]));
 		case 'arrowValue': {
-			const [first, ...others] = value.parameters.map((parameter) => t.requiredParameter({ name: parameter.name, type: t.typeAnnotation(predefinedTypeOf(t, kinds, parameter.type)) }));
+			const [first, ...others] = value.parameters.map((parameter) => t.requiredParameter({ name: parameter.name, ...(parameter.type === undefined ? {} : { type: t.typeAnnotation(predefinedTypeOf(t, kinds, parameter.type)) }) }));
 			const parameters = first === undefined ? t.formalParameters() : t.formalParameters(t.formalParametersElements(first, ...others));
 			return t.arrowFunction.callSignature({ parameters, body: again(value.body) });
+		}
+		case 'sequenceValue': {
+			const [first, second, ...rest] = value.expressions.map(again);
+			return second === undefined ? paren(first!) : t.parenthesizedExpression.sequence(t.sequenceExpression(first!, second, ...rest));
 		}
 		case 'subscriptValue':
 			return t.subscriptExpression({ object: receiver(value.object) as never, index: again(value.index) as never });
