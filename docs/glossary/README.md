@@ -1,8 +1,8 @@
 # Function glossaries — where the explanations live
 
 Hand-written source in the trees this glossary covers (`packages/codegen/src/`,
-`packages/common/src/`, `packages/tools/src/`, `packages/types/src/`; see the
-layout table below) carries no explanatory comments. The explanation for each
+`packages/common/src/`, `packages/model/src/`, `packages/tools/src/`,
+`packages/types/src/`; see the layout table below) carries no explanatory comments. The explanation for each
 declaration lives in the per-directory glossary here, filed under the
 declaration it belongs to. Source keeps only
 directive comments (`@ts-*`, `eslint*`, `prettier-ignore`, `biome-ignore`,

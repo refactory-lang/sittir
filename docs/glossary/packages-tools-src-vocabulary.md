@@ -160,7 +160,7 @@ The file in the vocabulary folder that lists the restated members known not to f
 
 ### `packages/tools/src/vocabulary/write.ts::RESTATED_TEST`
 
-The name of each grammar's restated-member test in its package's `tests` folder. It ends in `.test-d.ts` without `.portable`, so the package's own type-check covers it rather than the portable conformance run.
+The name of each grammar's restated-member test in its package's `tests` folder. It ends in `.test-d.ts`, so the package's own type-check covers it.
 
 ### `packages/tools/src/vocabulary/index.ts::generate`
 

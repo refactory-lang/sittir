@@ -141,6 +141,10 @@ The kind view a validator crosses data through (`KindView`), built from the engi
 // undefined — tolerated.
 ```
 
+### `packages/tools/src/validate/common.ts::createPortableNativeEngine`
+
+A validator's portable engine, on the node storage and render options the run is given, with every built node's structure checked.
+
 ### `packages/tools/src/validate/common.ts::loadNativeRender`
 
 The render function of a grammar's cached native engine, `(node) => string`: what the validators and exercise tools render node data with, and, because it is the engine that read the tree, the one that can resolve its coordinates.
@@ -404,7 +408,7 @@ The grammar package's generated `kindIdFromName`, from the required types module
 // Hash-verify the grammar's generated content before any consumer touches
 // it. This is the universal choke point — every validator, every probe,
 // every dev tool that loads a grammar funnels through here. See A5 in
-// docs/superpowers/conventions/2026-05-15-024-cleanup-rules.md.
+// docs/archive/superpowers/conventions/2026-05-15-024-cleanup-rules.md.
 ```
 
 ### `packages/tools/src/validate/common.ts::NodeToConfigOpts`
@@ -1464,7 +1468,7 @@ The kind a `surfaceLabel` names, or the entry itself when it carries no surface.
 
 ### `packages/tools/src/validate/glossary-keys.ts::GLOSSARY_TREES`
 
-The four source trees the glossary covers, as paths from the repo root. The tool reads only these trees, and a key naming a file outside them is `out-of-scope-file`.
+The five source trees the glossary covers, as paths from the repo root. The tool reads only these trees, and a key naming a file outside them is `out-of-scope-file`.
 
 ### `packages/tools/src/validate/glossary-keys.ts::GLOSSARY_DIR`
 
@@ -1942,129 +1946,13 @@ The entries that have no build arm for a path.
 
 The count of entries whose round trip matched only after spelling normalization.
 
-### `packages/tools/src/portable/conformance.ts::ConformanceCause`
-
-One cause of conformance errors: its name, what it means, how many errors it accounts for, and one example error when there is one.
-
-### `packages/tools/src/portable/conformance.ts::ConformanceCause::name`
-
-The cause's short name, as the report prints it.
-
-### `packages/tools/src/portable/conformance.ts::ConformanceCause::why`
-
-What the cause means, in one line.
-
-### `packages/tools/src/portable/conformance.ts::ConformanceCause::count`
-
-How many errors the cause accounts for.
-
-### `packages/tools/src/portable/conformance.ts::ConformanceCause::example`
-
-One error's text that falls under the cause, when there is one.
-
-### `packages/tools/src/portable/conformance.ts::ConformanceReport`
-
-The conformance result for one grammar: its causes, the reads the emitter skipped, and the total error count.
-
-### `packages/tools/src/portable/conformance.ts::ConformanceReport::grammar`
-
-The grammar the report covers.
-
-### `packages/tools/src/portable/conformance.ts::ConformanceReport::causes`
-
-Every cause, including those with no errors.
-
-### `packages/tools/src/portable/conformance.ts::ConformanceReport::unemitted`
-
-The reads the emitter skipped, each with its reason.
-
-### `packages/tools/src/portable/conformance.ts::ConformanceReport::total`
-
-The number of errors across all causes.
-
-### `packages/tools/src/portable/conformance.ts::CAUSES`
-
-The causes of type errors in the typed module, each a test over one diagnostic. A diagnostic that no test claims is unclassified. The order of the list is the order of the report.
-
-### `packages/tools/src/portable/conformance.ts::UNEMITTED_CAUSE`
-
-The cause that counts reads the emitter skipped. It has no test of its own: its count comes from the typed module's unemitted list.
-
-### `packages/tools/src/portable/conformance.ts::UNEMITTED_CAUSE::name`
-
-The unemitted cause's name.
-
-### `packages/tools/src/portable/conformance.ts::UNEMITTED_CAUSE::why`
-
-What the unemitted cause means.
-
-### `packages/tools/src/portable/conformance.ts::UNCLASSIFIED_CAUSE`
-
-The cause for an error in the typed module that no cause claims.
-
-### `packages/tools/src/portable/conformance.ts::UNCLASSIFIED_CAUSE::name`
-
-The unclassified cause's name.
-
-### `packages/tools/src/portable/conformance.ts::UNCLASSIFIED_CAUSE::why`
-
-What the unclassified cause means.
-
-### `packages/tools/src/portable/conformance.ts::OUTSIDE_CAUSE`
-
-The cause for an error reported outside the typed module, such as in another file the checker loaded.
-
-### `packages/tools/src/portable/conformance.ts::OUTSIDE_CAUSE::name`
-
-The outside cause's name.
-
-### `packages/tools/src/portable/conformance.ts::OUTSIDE_CAUSE::why`
-
-What the outside cause means.
-
-### `packages/tools/src/portable/conformance.ts::portableTypedPath`
-
-The path of a grammar's typed module, under its typed directory.
-
-### `packages/tools/src/portable/conformance.ts::classify`
-
-Sorts the type checker's diagnostics for one module into causes and counts them, and adds the unemitted reads as their own cause. Errors outside the module count as outside errors.
-
-### `packages/tools/src/portable/conformance.ts::writeTypedModule`
-
-Generates a grammar's typed module, writes it into the typed directory, and returns the emitter's output. Returns undefined when the grammar has no typed module.
-
-### `packages/tools/src/portable/conformance.ts::portableConformance`
-
-Computes one grammar's conformance report. It writes the typed module, type-checks it with the typed tsconfig, and classifies the errors. Returns undefined when the grammar has no typed module.
-
-### `packages/tools/src/portable/conformance.ts::formatConformance`
-
-Formats a report as plain text: a header with the error total, then each non-empty cause with its count, why and example. The skipped reads print under the unemitted cause.
-
-### `packages/tools/src/portable/conformance.ts::PortableConformanceOptions`
-
-Options for the conformance run. The grammars to check default to every grammar that has bindings.
-
-### `packages/tools/src/portable/conformance.ts::PortableConformanceOptions::grammars`
-
-The grammars to check. When absent, every grammar that has bindings is checked.
-
-### `packages/tools/src/portable/conformance.ts::run`
-
-Runs the conformance check for each grammar and prints each report. A grammar with no typed module prints a line saying so. Returns 0.
-
-### `packages/tools/src/portable/conformance.ts::portableBuildTypeErrors`
-
-Type-checks a grammar's generated build module, and everything it imports, with tsrs, and returns the diagnostics; an empty list means it type-checks. The program is a probe that re-exports the module, under the package's own tsconfig (`probeDiagnostics`).
-
-### `packages/tools/src/portable/conformance.ts::portableTypeTests`
-
-A grammar's portable type tests: the files in its tests directory that match the portable type-test glob, sorted.
-
 ### `packages/tools/src/portable/admission.ts::portableAdmission`
 
 Runs the admission check over the given grammars, all binding grammars by default. It types each grammar's portable module, reads every view's yields, and compares the kinds each read site admits with the kinds its reads give. It returns the resulting `AdmissionReport`.
+
+### `packages/tools/src/portable/admission.ts::generatedMap`
+
+A grammar's portable map and exact sets as the generator writes them now, without writing them. The admission count and the test of raw reads compare the types with these, so neither passes on a map left over from an earlier generation.
 
 ### `packages/tools/src/portable/admission.ts::AdmissionReport`
 
@@ -2093,10 +1981,6 @@ The admission command: prints the formatted report and returns 0.
 ### `packages/tools/src/portable/admission.ts::AdmissionRaw`
 
 One grammar's raw-node arms, by group. `kind` and `value` count the claimed kinds that a raw arm in the per-kind group or the per-value group admits, each kind once however many slots admit it. The admission ratchet gates these counts. `perSlot` counts the arms themselves, one per slot that admits a kind. A slot that reads a list through a container counts its items' arms, so lifting one list onto several holders raises `perSlot` but not the gated counts. The report keeps `perSlot`, and nothing gates it.
-
-### `packages/tools/src/portable/admission.ts::VOCABULARY_DIR`
-
-The vocabulary's source directory. A probe written outside the workspace packages imports the vocabulary from it by path, since a package specifier resolves only from inside one.
 
 ### `packages/tools/src/portable/feature-guard.ts::guardRows`
 
@@ -2180,4 +2064,4 @@ The places where a grammar map does not fit the vocabulary: each `fitsNoDefault`
 
 ### `packages/tools/src/portable/misfits.ts::portableMisfits`
 
-A grammar's misfits (`misfitsOf`) under its package tsconfig, read from its committed portable map without regenerating. The misfit ratchet (`packages/tools/tests/portable-misfit-ratchet.test.ts`) holds each count exactly at its ceiling in `portable-misfits.ceiling.json` beside it, as the conformance ratchet does: a rise fails, and a fall asks for the ceiling to be lowered. Every grammar with a portable map has a ceiling.
+A grammar's misfits (`misfitsOf`) under its package tsconfig, read from its committed portable map without regenerating. The misfit ratchet (`packages/tools/tests/portable-misfit-ratchet.test.ts`) holds each count exactly at its ceiling in `portable-misfits.ceiling.json` beside it: a rise fails, and a fall asks for the ceiling to be lowered. Every grammar with a portable map has a ceiling.

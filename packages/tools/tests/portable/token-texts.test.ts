@@ -1,6 +1,6 @@
 import { createEngine } from '@sittir/common';
-import { portableRuntime } from '@sittir/common/engine';
-import type { PortableStructure } from '@sittir/types';
+import { portableOn } from '@sittir/common/testing';
+import type { PortableStructure } from '@sittir/model/portable-table';
 import { describe, expect, it } from 'vitest';
 import { languageByName } from '../../src/languages.ts';
 
@@ -24,7 +24,7 @@ describe('a slot typed by its token texts reads its token and builds it back, va
 		['typescript', 'x = 0B101;\n', { $path: 'literal.number.integer.binary', $value: 5 }]
 	] as const)('%s %j', async (grammar, source, token) => {
 		using engine = await createEngine(await languageByName(grammar), { api: 'strict' });
-		const runtime = await portableRuntime(engine);
+		const runtime = await portableOn(engine);
 		const read = runtime.read(engine.parse(source));
 		expect([...structuresIn(read)]).toContainEqual(expect.objectContaining(token));
 		const rebuilt = engine.render(runtime.build(read as never) as never).toString();

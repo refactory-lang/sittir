@@ -298,7 +298,7 @@ describe('render pipeline optimization — views built as locals in the kind ren
 	});
 
 	it('keeps token-only singular children on direct node views so jjjj does not widen', () => {
-		// Kind-named slots (docs/superpowers/specs/2026-05-17-kind-named-slots-design.md)
+		// Kind-named slots (docs/archive/superpowers/specs/2026-05-17-kind-named-slots-design.md)
 		// give the token-only singular child its own kind-derived storage
 		// key (`kw_j`) on the node struct — there is no generic
 		// `children` field for the emitted binding to match against, so the

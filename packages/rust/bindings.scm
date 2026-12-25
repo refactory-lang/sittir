@@ -210,6 +210,8 @@
 (attributed_parameter (attribute_item)* @attributes (parameter) @element)
 (attributed_parameter (attribute_item)* @attributes (variadic_parameter) @element)
 (attributed_parameter (attribute_item)* @attributes (self_parameter) @element)
+((attributed_parameter (attribute_item) _ @type) @declaration.parameter (#not-kind-eq? @type "parameter" "variadic_parameter" "self_parameter"))
+(attributed_parameter (attribute_item)* @attributes)
 (type_parameter default_type: (_)? @default) @declaration.type_parameter
 (type_parameter bounds: (trait_bounds bounds: (_) @bounds))
 (const_parameter value: (_)? @default) @declaration.type_parameter.value

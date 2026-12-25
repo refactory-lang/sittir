@@ -2,11 +2,10 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { grammarPackageDir, isGrammar } from '@sittir/codegen/grammars';
-import { PORTABLE_TABLE_FILE } from '@sittir/model/grammars';
 import type { ReparseHosts } from '@sittir/common';
 import type { BackendStatusLike } from '@sittir/common/engine';
 import type { TokenInterior, TreeHandle } from '@sittir/common/utils';
-import type { PortableBuildTable, QuerySlots, TriviaFacts } from '@sittir/types';
+import type { QuerySlots, TriviaFacts } from '@sittir/types';
 import { runsBuilt } from './built.ts';
 
 export type FactoryEntry = ((...args: any[]) => unknown) | number | object;
@@ -31,7 +30,6 @@ export interface GrammarModules {
 	'reparse-hosts.ts': { readonly REPARSE_HOSTS: ReparseHosts };
 	'utils.ts': { readonly triviaFacts: TriviaFacts; readonly querySlots: QuerySlots };
 	'backend.ts': { getActiveBackend(): BackendStatusLike };
-	[PORTABLE_TABLE_FILE]: { readonly build: PortableBuildTable };
 }
 
 const DECLARED_EXPORTS = {
@@ -44,8 +42,7 @@ const DECLARED_EXPORTS = {
 	'consts.ts': ['TOKEN_INTERIORS'],
 	'reparse-hosts.ts': ['REPARSE_HOSTS'],
 	'utils.ts': ['triviaFacts', 'querySlots'],
-	'backend.ts': ['getActiveBackend'],
-	[PORTABLE_TABLE_FILE]: ['build']
+	'backend.ts': ['getActiveBackend']
 } as const satisfies { readonly [K in keyof GrammarModules]: readonly (keyof GrammarModules[K] & string)[] };
 
 export type GrammarFile = keyof GrammarModules | 'factories/objects.ts';

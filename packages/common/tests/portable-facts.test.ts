@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { buildsOnlyItem } from '@sittir/model/portable-seats';
-import { entriesHolding, portablePathHasFacts, readableEntries, tokenKind } from '../src/portable/facts.ts';
-import type { PortableSeat, PortableSlotRoute } from '@sittir/types';
+import { entriesHolding, portablePathHasFacts, readableEntries } from '../src/portable/facts.ts';
+import type { PortableSlotRoute } from '@sittir/model/portable-table';
 
 describe('portablePathHasFacts', () => {
 	it('holds when the read path names every fact of the guard path, in order, other facts between', () => {
@@ -136,19 +136,5 @@ describe('buildsOnlyItem', () => {
 	it('builds no only item through a route holding the list, nor through a slot that takes one value', () => {
 		expect(buildsOnlyItem(route(true, true, 3))).toBe(false);
 		expect(buildsOnlyItem(route(false, false, 2))).toBe(false);
-	});
-});
-
-describe('tokenKind', () => {
-	const seats = [{ kinds: [], tokens: { '+': 7, in: 9 } }] as unknown as readonly PortableSeat[];
-
-	it("reads a token's kind by its text", () => {
-		expect(tokenKind('+', seats)).toBe(7);
-		expect(tokenKind('in', seats)).toBe(9);
-		expect(tokenKind('-', seats)).toBeUndefined();
-	});
-
-	it("reads only the seat's own tokens, never an inherited property", () => {
-		for (const text of ['toString', 'constructor', '__proto__', 'hasOwnProperty']) expect(tokenKind(text, seats)).toBeUndefined();
 	});
 });

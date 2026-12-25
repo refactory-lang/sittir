@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { mkdtempSync, mkdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 
 // The preflight and generate() used to each run their own independent
 // evaluate→link→normalize→assemble pass — evaluate() (which injects DSL
@@ -55,5 +56,5 @@ describe('runCodegen calls evaluate() exactly once per generation', () => {
 			process.chdir(previousCwd);
 			rmSync(outDir, { recursive: true, force: true });
 		}
-	}, 120_000);
+	}, FULL_PIPELINE_TIMEOUT);
 });

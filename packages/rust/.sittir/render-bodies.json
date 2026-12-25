@@ -786,7 +786,11 @@
 		},
 		{
 			"kind": "slot",
-			"name": "operator"
+			"name": "operator",
+			"join": {
+				"previous": true,
+				"next": true
+			}
 		},
 		{
 			"kind": "seam",

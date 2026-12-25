@@ -1,5 +1,7 @@
 # Builder contexts: context rules enforced by the builders, not the parser
 
+**Status:** ruled by the user in October 2026; not built. `wire()` accepts the `contexts` key, and nothing reads it yet.
+
 ## The rule
 
 A language's context rules are enforced by declarative, builder-only data, never by the parser. Examples:
@@ -55,7 +57,7 @@ A term's position is its bit in every mask, in every grammar. A test holds the t
 
 ## 2. Declaration
 
-`contexts` is a top-level key of `sittirGrammar`, beside `rules` and `options`. It is a function of `$`, and returns one entry per term the grammar enforces. The TypeScript entries for five of its terms:
+`contexts` is a key of `wire()`'s config, beside `rules` and `options`. It is a function of `$`, and returns one entry per term the grammar enforces. The TypeScript entries for five of its terms:
 
 ```ts
 contexts: ($) => {
@@ -202,8 +204,7 @@ needs(node) = contextRequires(kind)
 - **In `'runtime'` the verifier recomputes the masks** from the children rather than trusting the stamps, and checks every bound. That catches a JavaScript caller that bypasses the types.
 - The `Unproven` bit is set by:
   - the reader, on every parsed node;
-  - the loose and coerce builders (`.from()`, plain-structure input), whose input types do not carry needs;
-  - `engine.attach` of a node from another engine.
+  - the loose and coerce builders (`.from()`, plain-structure input), whose input types do not carry needs.
 - The refusal names the term, the bounding kind and slot, and the requiring kind's path:
   `FunctionDeclaration.body: 'Break' is not provided here (needed by BreakStatement at body.statements[0].consequence)`.
 
@@ -227,7 +228,7 @@ needs(node) = contextRequires(kind)
 
 - **The reader** stamps bottom-up in the same pass that writes the arena row, from the same table, emitted into the Rust crate's generated tables. Each parsed node's mask carries the `Unproven` bit. Reading never refuses: the parser accepted the source, and the mask records what it needs.
 - **`$with` and list edits** rebuild through the builder (`rebuilt`), so the new node is stamped and checked like a fresh build. Ancestors are immutable and keep their masks until the caller rebuilds them, which stamps them again.
-- **Edits on a parsed tree** (`$edit`, still open in the node query API) splice data keyed by tree and index. A splice recomputes the masks along the path from the splice point to the root, and checks at every bound it crosses. It always checks, because the spliced tree is parsed and its nodes are `Unproven`.
+- **Edits on a parsed tree** (`$update`) change a live tree through a callback. They recompute the masks along the path from the edit to the root, and check at every bound they cross. They always check, because the tree is parsed and its nodes are `Unproven`.
 - **Native.** When the arena writer moves to native, the builders' stamping and the bound check move with the write, as the runtime-checks ruling places every writer check. The table is already native for the reader.
 
 ## 10. The portable surface
@@ -235,7 +236,7 @@ needs(node) = contextRequires(kind)
 - **At run time** the portable builders build through the grammar's builders, so the masks and checks are the same.
 - **For types**, the terms are vocabulary terms with one bit order, so portable types carry `Needs` over the same names the grammar's builders use. Each language's portable builders are generated from the same table as its grammar builders, so code written against one language's portable surface gets the same proof.
 - **Code generic over `G`** gets it wherever the builder's type is concrete at the call. Where the type stays deferred, a bound cannot be shown, which is the limit any other `G`-generic builder argument has.
-- **One bit order** also means a mask keeps its meaning when a node crosses engines. `attach` rebuilds a built node, and re-wraps a parsed one with its row's mask.
+- **One bit order** also means a mask keeps its meaning in every engine of the language.
 
 ## 11. Census: coverage, and the kinds the rest waits on
 

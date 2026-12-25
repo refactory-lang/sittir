@@ -1,10 +1,10 @@
 # Groups seat on their parent
 
-> **Status:** Landed — the four seatings (arm, splice, elements, tuple) are
-> emitted by the overlay, `ir-render-parse` is clean on all three grammars,
-> and the seat of every hoisted slot value is serialized in
-> `node-model.json5`. Follows the strict-rebuild design, whose generated
-> rebuilds measured the gap this closed.
+> **Status:** Built, except "A node's type knows its arm", which
+> `../plans/2026-12-02-arm-shapes.md` plans. The overlay emits five seatings:
+> arm, flatten (called `splice` below), elements, tuple and forwarded. The seat
+> is decided in `compiler/model/sub-factories.ts` and serialized for every
+> hoisted slot value in `node-model.json5`.
 
 ## Problem
 
@@ -342,9 +342,9 @@ and the arm name are what the overlay derives from it.
 ### The node model and the example emitter follow
 
 The tools do not re-derive that. The serialized node model
-(`packages/<g>/src/node-model.json5`) carries, per slot value that is a
-hoisted kind, what the overlay decided: the seating shape (`arm`, `splice`
-or `elements`) and, for an arm, the mount name. Its readers consume the
+(`packages/<g>/.sittir/node-model.json5`) carries, per slot value that is a
+hoisted kind, what the overlay decided: the seating shape (`arm`, `flatten`,
+`elements`, `tuple` or `forwarded`) and, for an arm, the mount name. Its readers consume the
 stamp:
 
 - `factory-render-parse` stays seat-blind: it builds through the raw

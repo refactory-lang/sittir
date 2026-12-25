@@ -64,10 +64,6 @@ vi.mock('../src/validate/portable-round-trip.ts', () => ({
 	runPortableRoundTrip: vi.fn().mockResolvedValue(undefined)
 }));
 
-vi.mock('../src/portable/conformance.ts', () => ({
-	portableConformance: vi.fn().mockResolvedValue(undefined)
-}));
-
 // Mock cachedNativeEngineProfile so the profile-skip tests can control it
 // independently of the (also mocked) run.ts collectors. Partial mock — other
 // common.ts exports (e.g. adaptNode) are used transitively by index.ts.
@@ -244,6 +240,11 @@ describe('@sittir/validator cli surface — runCountsCli behavior', () => {
 		logSpy.mockRestore();
 	});
 
+	it.each([['golang'], ['go', 'golang']])('refuses a name that is no grammar, before it validates anything: %s %s', async (...names) => {
+		await expect(runCountsCli(names)).rejects.toThrow(/unknown grammar 'golang' — known: .*\bgo\b/);
+		expect(vi.mocked(runFrom)).not.toHaveBeenCalled();
+	});
+
 	it('appends history rows for successful counts runs', async () => {
 		const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
 		await runCountsCli(['rust']);
@@ -305,5 +306,20 @@ describe('@sittir/validator cli surface — runProbeFactoryCli behavior', () => 
 		const allOutput = logSpy.mock.calls.map((c) => String(c[0])).join('\n');
 		expect(allOutput).toMatch(/=== rust\/native\/raw ===/);
 		logSpy.mockRestore();
+	});
+
+	it('fails the run when a grammar could not be read', async () => {
+		const exitCode = process.exitCode;
+		const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
+		vi.mocked(runFactory).mockRejectedValueOnce(new Error('the native build is stale'));
+		try {
+			process.exitCode = undefined;
+			await runProbeFactoryCli(['go']);
+			expect(process.exitCode).toBe(1);
+			expect(logSpy.mock.calls.flat().join('\n')).toContain('go/native: ERROR the native build is stale');
+		} finally {
+			process.exitCode = exitCode;
+			logSpy.mockRestore();
+		}
 	});
 });

@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Status:** 2026-12-07. Tasks 1–7 and 9 are done on `feat/paired-runner`: Tasks 1–6 in 3eb756f41, Task 7 in its A/A job, Task 9 in fd8c3a46e through 5b0774fcb. Task 7's first A/A run (47395794451) stopped at the gate: the restore stamped each file with its own extraction time, so `cli` and `codegen` looked older than `common`. ad776bfdf restores every file with one time, and the rerun (47404111786) passed in 29 minutes; its findings are under Task 7 Step 2. Master, with the view PR, is merged in (8782abc5b). Task 10 is done: the runner's half (7f4eba6e7 through 6804f026f, the spec amended in 58424d55e) and the CI half (84ceb28f6, 7637dfe50), whose validating run 47858563493 passed, its measuring job 55 minutes on `ubuntu-24.04-arm`. The head's validating run, 47920524307 at 87674614a, passed; Task 11's ledger holds its decisions. Task 11 is done for this pull request; its ledger says what goes to the next one. Task 12 is dropped (the user, 2026-12-11: "Drop the row"), and Task 13, the settled-memory row, is merged (c14b3aec9), with its A/A floor from run 48840714434. Its Step 5, the absolute ceilings (the user, 2026-12-11), waits for the long-run rule on `master`.
+**Status:** merged: Tasks 1–11 as #1354 (`afacf15ca`), 2026-12-08, and Task 13 as #1386 (`c14b3aec9`), 2026-12-11, with its ceilings (Step 5) as #1424 (`34fe8da61`), 2026-12-18. Task 12 is dropped. Open: Task 11's next pull request, just before reading a node's fields in native code. § History has the status as it was kept while the runner was built.
 
 **Goal:** Build `sittir tool paired-refs`, one TypeScript runner that measures already-built trees in interleaved A/B process pairs under a fixed sampling policy, locally and in CI, and retire the Python harness.
 
@@ -15,7 +15,7 @@
 
 Its worker imports the corpus and built batches from `scripts/ci/paired-refs/` by URL, so the old CI harness and the new runner time the same code until Task 10 moves it.
 
-**Tech Stack:** TypeScript (ESM, `.ts` imports), Node 24+, plain `node` on `dist`, vitest from the repo root, `tsrs` for builds.
+**Tech Stack:** TypeScript (ESM, `.ts` imports), Node 26+, plain `node` on `dist`, vitest from the repo root, `tsrs` for builds.
 
 **Spec:** `docs/superpowers/specs/2026-12-04-paired-benchmark-runner-design.md` (approved by the user 2026-12-04).
 
@@ -471,3 +471,6 @@ The same pull request carries one change outside this plan, at brainstorm's requ
 
 - [x] **Step 1:** Red first: `scripts/ci/paired-refs/artifacts.test.mjs` for both workflow rules, `local-manifest.test.ts` for the message. A live rerun of a measuring job (run 49438606128, attempt 2) restores from attempt 1's artifacts.
 
+## History
+
+Kept until 2026-12-11. Tasks 1–7 and 9 are done on `feat/paired-runner`: Tasks 1–6 in 3eb756f41, Task 7 in its A/A job, Task 9 in fd8c3a46e through 5b0774fcb. Task 7's first A/A run (47395794451) stopped at the gate: the restore stamped each file with its own extraction time, so `cli` and `codegen` looked older than `common`. ad776bfdf restores every file with one time, and the rerun (47404111786) passed in 29 minutes; its findings are under Task 7 Step 2. Master, with the view PR, is merged in (8782abc5b). Task 10 is done: the runner's half (7f4eba6e7 through 6804f026f, the spec amended in 58424d55e) and the CI half (84ceb28f6, 7637dfe50), whose validating run 47858563493 passed, its measuring job 55 minutes on `ubuntu-24.04-arm`. The head's validating run, 47920524307 at 87674614a, passed; Task 11's ledger holds its decisions. Task 11 is done for this pull request; its ledger says what goes to the next one. Task 12 is dropped (the user, 2026-12-11: "Drop the row"), and Task 13, the settled-memory row, is merged (c14b3aec9), with its A/A floor from run 48840714434. Its Step 5, the absolute ceilings (the user, 2026-12-11), waits for the long-run rule on `master`.

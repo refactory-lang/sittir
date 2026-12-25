@@ -1,6 +1,6 @@
 # Layout table for width-aware rendering: design note
 
-Status: design note; rulings are marked where made. Its probes, outputs and prototype patches are in `docs/superpowers/probes/2026-10-02-layout-table/`, and the paths `probes/`, `outputs/` and `prototype-*.patch` below are relative to that folder. Updated 2026-10-08: see [Layout inference, kind runs and gap sets](#layout-inference-kind-runs-and-gap-sets-2026-10-08), which holds where it conflicts with earlier sections, and questions 16 to 21; the 2026-10-09 rulings (questions 1 to 14, typescript's context source, write-time runs and the break writer) are marked where they apply, and [The break writer and write-time runs](#the-break-writer-and-write-time-runs-2026-10-09) holds where it conflicts with anything before it. Request of record: the width-setting issue, section "Direction under discussion".
+Status: partly built; rulings are marked where made. As written here: the sets of whitespace a gap takes, the gaps that are tight only, and the run addresses. The line width is built as `2026-12-13-built-layout-options-design.md` says. Not built: [Detection](#detection); a parse's `adoptStyle` covers only the indentation and the file's two ends. The whole-file table of the first half was dropped on 2026-10-09 for the break writer and stands here for its measurements. Its probes, outputs and prototype patches are in `docs/superpowers/probes/2026-10-02-layout-table/`, and the paths `probes/`, `outputs/` and `prototype-*.patch` below are relative to that folder. Updated 2026-10-08: see [Layout inference, kind runs and gap sets](#layout-inference-kind-runs-and-gap-sets-2026-10-08), which holds where it conflicts with earlier sections, and questions 16 to 21; the 2026-10-09 rulings (questions 1 to 14, typescript's context source, write-time runs and the break writer) are marked where they apply, and [The break writer and write-time runs](#the-break-writer-and-write-time-runs-2026-10-09) holds where it conflicts with anything before it. Request of record: the width-setting issue, section "Direction under discussion".
 Measured at master `fd189d4c9`, where the output-trait rebuild in [Staging](#staging) was also made. The validators and the python list form were rerun at `0f9556b17`, and everything in [Which arms a site admits](#which-arms-a-site-admits) was measured there. Master has since moved twice, to `9c01b8cbc` (slot renames; typescript has 1,360 sites against 1,356) and to `4052dd013` (python's terminated tuple form; python has 972 sites against 942); only the site counts were re-read there. Every number below comes from a throwaway prototype (see [The prototype](#the-prototype)).
 
 ## What is already ruled, and what this note settles
@@ -354,11 +354,10 @@ A third candidate, hugging, is in question 3.
 *Ruled 2026-10-09 (questions 7 and 8; the tab count revised the same day):* every whole-render layout setting sits in one `layout` group under `render`:
 
 ```ts
-render: { layout: { width: 100, breaking: 'group', indent: '\t', newline: '\n' } }
+render: { layout: { width: 100, indent: '\t', newline: '\n' } }
 ```
 
 - `width`: columns. Unset, and not detected, means no table.
-- `breaking`: `'group'` (default) or `'fill'`.
 - No tab-width option (ruled 2026-10-09). Tabs are always written as `\t`, and a tab counts as 2 columns when a line is measured against `width`, fixed in the writer. A public option would read as if it changed the output. A detected width is measured with the same count, so the constant only matters against a `width` the caller sets.
 - `indent` and `newline` move into the group: `indent` from `render.indent`, and `newline` as the line-endings plan adds it there.
 
@@ -544,7 +543,7 @@ This section folds in what was ruled on 2026-10-08, the writer change ruled the 
 - **Detection stays internal.** There is no public `inferOptions`. The public way in is `engine.styleFrom` (see [Detection](#detection)). The tree-inferred options work's inference walk and "indentation as one fact" are absorbed into this design. Its per-site table resolved at `prepare` is dropped, and so is its tree layer in the native resolution: a detected option reaches the engine as an ordinary option (see [Detection](#detection)).
 - **Where each detected option applies.**
   - The line ending and the indent unit apply to every render, a fragment included, and need no table.
-    - The line ending is applied by a `LineEndings` write adapter at the end of the render (`docs/superpowers/plans/2026-10-08-line-endings.md`, approved, executed after the typed reader's 1c-i).
+    - The line ending is applied by a `LineEndings` write adapter at the end of the render (`docs/archive/superpowers/plans/2026-10-08-line-endings.md`, approved, executed after the typed reader's 1c-i).
     - The indent unit is the writer's `indent`.
   - Run patterns apply when a list is prepared, at write time, with no table (ruled 2026-10-09). Width applies through the break writer, which buffers only undecided lists (see [The break writer](#the-break-writer-and-write-time-runs-2026-10-09)). With no width, the writer writes straight to its output and the bytes are unchanged.
 - **"Run" means a run of kinds.** A run is a maximal sequence of consecutive items of one kind in a list, such as a block of imports. Repeated whitespace is not a run. `blankline` is `seq(newline, newline)`, `double_blankline` is three references, and there is no general whitespace-count primitive.
@@ -749,7 +748,7 @@ Two pieces run outside this note: the line-ending plan, after 1c-i, and the `sea
 
 Revised again 2026-10-09: run patterns need no table, and the table became the break writer.
 
-1. **Run patterns and detection** (`docs/superpowers/plans/2026-10-09-run-patterns.md`, held until the maintainer releases it): run addresses declared in the `options` blocks, resolved when a list is prepared; statement lists drop their source stamps; `styleFrom` detection of statement gaps and the indent unit, applied once; the tree's format record goes. This stage delivers statement-gap patterns: the before-and-after check above is its gate.
+1. **Run patterns and detection** (`docs/archive/superpowers/plans/2026-10-09-run-patterns.md`, held until the maintainer releases it): run addresses declared in the `options` blocks, resolved when a list is prepared; statement lists drop their source stamps; `styleFrom` detection of statement gaps and the indent unit, applied once; the tree's format record goes. This stage delivers statement-gap patterns: the before-and-after check above is its gate.
 2. **Context sets:** the "matches whitespace" rule over the lex state at each seam (from the parse table); python's `layout: { newline }` declared in `grammar.sittir.ts`; typescript's automatic-semicolon pattern, from which the `_inline_layout` positions are derived; both compiled into `seam(kinds)`; the writer's context stack. Gate 6. This step does not wait for the generator to read `bindings.scm`.
 3. **The `prepare` change:** the list view resolves a separator's arm by its site, so the writer knows whether the caller set it.
 4. **The break writer:** `width` under `render.layout`, the list calls, rows carrying the legal set and the caller-set bit, and the `group` rule.
@@ -766,7 +765,7 @@ This section holds where it conflicts with anything above it: the whole-file tab
 
 ### Runs are resolved at write time
 
-A run option is an ordinary site option, resolved when the list is prepared, as a seat is. For each pair of adjacent present items whose kinds differ (K, then J), the preceding item's `after` edge takes `(K)/run/after`, else `(_)/run/after`, before the seats fill; an unset run leaves the seat to apply. The item's kind is the parser kind, with a wrapper that is not itself seated answering for the node it holds (the descent seats already use). The detail is in `docs/superpowers/plans/2026-10-09-run-patterns.md`.
+A run option is an ordinary site option, resolved when the list is prepared, as a seat is. For each pair of adjacent present items whose kinds differ (K, then J), the preceding item's `after` edge takes `(K)/run/after`, else `(_)/run/after`, before the seats fill; an unset run leaves the seat to apply. The item's kind is the parser kind, with a wrapper that is not itself seated answering for the node it holds (the descent seats already use). The detail is in `docs/archive/superpowers/plans/2026-10-09-run-patterns.md`.
 
 ### The break writer
 
@@ -833,13 +832,12 @@ A row carries no site and no arm (question 9) and no "read from source" bit (que
 
 7. **Tab width.** Ruled (maintainer, 2026-10-09): no option. Tabs are always written as `\t`, and a tab counts as 2 columns when measuring, fixed in the writer; a public option would read as if it changed the output. The issue's table counted a tab as one; oxfmt here counts two.
 
-8. **Option names.** Ruled (maintainer, 2026-10-09): `render: { layout: { width, breaking, indent, newline } }`, with `indent` and `newline` in the group (see [Options and how they travel](#options-and-how-they-travel)).
+8. **Option names.** Ruled (maintainer, 2026-10-09): `render: { layout: { width, indent, newline } }`, with `indent` and `newline` in the group; `breaking` waits for a second rule (see [Options and how they travel](#options-and-how-they-travel)).
 
 9. **Should a seam row record its site and arm now?** Ruled (maintainer, 2026-10-09): no. The pass applies nothing node-specific; every site and option decision is made when the writer fills the row.
    Recommend no: nothing reads them, and they would add a third to every row. Add them with a kept table.
 
-10. **A width set while a fragment is rendered.** Ruled (maintainer, 2026-10-09): it renders flat, and the option's documentation says so.
-    Recommend that it renders flat, silently, as ruled, with the option's doc saying so. Refusing it would break `$render()` on any node under an engine that has a width.
+10. **A width set while a fragment is rendered.** A node rendered on its own is laid out by the width, from column 0 (`2026-12-13-built-layout-options-design.md`). Refusing it would break `$render()` on any node under an engine that has a width.
 
 Added with the reframing:
 

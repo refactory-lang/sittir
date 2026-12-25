@@ -21,9 +21,9 @@ signature is not evidence — see [Reading a failure](#reading-a-failure).
 
 ## Strict surface
 
-### S1 — A list envelope given a config object fails in the native node, not at the factory
+### S1 — A list envelope given a config object is refused at the factory — RESOLVED
 
-**Accepted, same class as X1; the runtime message is the only defect.** An
+An
 envelope whose one slot is a separated list takes the list's own calling
 convention, `(...elements)` / `(options, ...elements)`, or the built list
 itself. Spelling the slot as a config key is the wrong shape, and the typed
@@ -36,23 +36,12 @@ strict.enumBody({ enumBodyElements: strict.enumBodyElements(a, b) })
 // error TS2769: No overload matches this call.
 ```
 
-Only a call that bypasses the types (`ir.enumBody as any`, a probe script)
-reaches the runtime, and there the wrong shape is not refused where it is
-made: the factory's `...args` dispatch sees one object argument without a
-`$type`, treats it as the first element, and stores the config object in the
-list's `_content`. Nothing checks the element shape until the render
-node reads `$type` from it, so the failure surfaces as
+A call that bypasses the types (`ir.enumBody as any`, a probe script) is
+refused by the strict factory, which names the argument:
 
 ```
-$type property missing in EnumBodyElementsContentNodeSlot
-  on EnumBodyElementsNode._content on EnumBodyNode._enum_body_elements
+EnumBodyElements.items: a strict factory takes a built node, not a object at index 0
 ```
-
-rather than as a factory-side rejection naming the argument. If that message
-is ever worth improving, the place is the list factory's dispatch, which
-already probes the first argument for the options-bag shape and could refuse
-an object that is neither an options bag nor a node by name, before storage.
-Reference: `packages/typescript/src/factories/raw.ts::buildEnumBody`.
 
 ---
 
@@ -351,7 +340,7 @@ parameter and a spread, and it is optional because the grammar's `options:`
 block declares every default a list needs. A trailing options object is not
 a spelling. What the optionality buys is on the loose surface: a list slot
 takes its elements bare, `T | T[]` —
-`docs/superpowers/specs/2026-09-17-factory-ergonomics-minor.md`, item 2.
+`docs/archive/superpowers/specs/2026-09-17-factory-ergonomics-minor.md`, item 2.
 
 A public strict list wrapper pins the options object to the first parameter;
 the elements-only overload takes no options object at all. Passing options in
@@ -443,7 +432,7 @@ design decision.
 wrapper is spliced onto `match_arm` (and `last_match_arm`) so its keys are
 the parent's, and the value at `pattern` resolves against `_pattern` by
 rule 3. Wrapping a bare value in a single-slot wrapper stays limited to `forwarded` wrappers.
-Design: `docs/superpowers/specs/2026-09-17-factory-ergonomics-minor.md`, item 1.
+Design: `docs/archive/superpowers/specs/2026-09-17-factory-ergonomics-minor.md`, item 1.
 
 ### L5 — Whole-alternative arms need their form named — intended, outside the contract
 
@@ -651,7 +640,7 @@ Every issue above was filed only after reading the kind's generated factory
 signature. Several plausible-looking defects turned out to be calling mistakes:
 
 ```bash
-awk '/export function build<Kind>\(/{c=8} c&&c--' packages/<lang>/src/factories/raw.ts
+awk '/export function build<Kind>\(/{c=8} c&&c--' packages/<lang>/src/factories/objects.ts
 ```
 
 That line states whether the factory is positional, variadic or config-shaped,
@@ -689,8 +678,5 @@ fixtures, with `sittir tool emit-factory-source`; their type errors are counted
 under `examples/generated-typecheck-ceiling.json` (a ceiling that only shrinks
 for a given emitter; when the emitter reaches more of a target, as the slot-key
 fix did, the count is re-baselined and the commit says so), and the package
-verify tests hold each to its target's tree. Inner comments are not
-printed yet: a comment rides the following node's `$triviaData`, which the
-dispatcher does not hand to a factory. `probe-sweep.py` is not the python
-target because the override parser rejects its `name=True` keyword defaults
-(lines 129 and 133); the 4-space format fixture is.
+verify tests hold each to its target's tree. The python target is the 4-space
+format fixture.

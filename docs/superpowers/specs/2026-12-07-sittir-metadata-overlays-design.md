@@ -1,6 +1,6 @@
 # Sittir metadata and overlays — design
 
-**Status:** Drafted 2026-12-07 by sittir-design from the user's rulings of that day: Option A, all four phases, a separate TS project, "Spec now, build now", and "the rules bag already exists". Amended the same day with four further rulings: provenance is the line, the bindings compiler leaves the compiler, one bag per object, and naming stays on the model. Plan: `docs/superpowers/plans/2026-12-07-sittir-metadata-overlays.md`.
+**Status:** built, all seven phases, by 2026-12-13. Written 2026-12-07 from the user's rulings of that day: Option A, all four phases, a separate TS project, "Spec now, build now", and "the rules bag already exists". Amended the same day with four further rulings: provenance is the line, the bindings compiler leaves the compiler, one bag per object, and naming stays on the model. Plan: `docs/archive/superpowers/plans/2026-12-07-sittir-metadata-overlays.md`.
 
 ## 1. The rule: provenance
 
@@ -30,7 +30,7 @@ The user: "annotations can be the opaque bag as long as there is one bag". A bag
 | object | its one bag | brand | writers | readers | enforced by |
 |---|---|---|---|---|---|
 | rule | `RuleBase.annotations` | `RuleAnnotations` | the DSL layer | the DSL layer, compiler diagnostics, assembly and the model, the bindings compiler (§8) | the layering gate |
-| slot | `AssembledNonterminal.metadata` | `OpaqueFacts` | the compiler; tools' synthetic slots | tools' validators | the compiler's TS project (§5) |
+| slot | none: its facts are typed fields (§4) | | | | |
 | node | none: its facts are typed fields (§4) | | | | |
 | node map | none: its facts are typed fields (§4) | | | | |
 
@@ -41,7 +41,7 @@ The user: "annotations can be the opaque bag as long as there is one bag". A bag
 
 The changes:
 - `RuleAnnotations` becomes the brand, and the `RuleMetadata` brand's module becomes its module.
-- The real shape (`RuleAnnotationsShape`) and its make, read and `with*` functions live in `dsl/annotations.ts`, which takes in `dsl/rule-metadata.ts`.
+- The real shape and the function that reads it live in `packages/model/src/annotations.ts`; the functions that make and change it in `dsl/annotations.ts`, which takes in `dsl/rule-metadata.ts`.
 - `RuleBase.metadata` goes. `fieldSource`, `symbolSource`, `aliasSource` and `placement` join `annotations`.
 - The derived keys leave `annotations` for ordinary fields (§3).
 
@@ -51,7 +51,6 @@ The changes:
 
 **Readers.**
 - No third brand is minted.
-- `OpaqueFacts` and its reader `readFacts` stay only while the slot's bag does (§4). `opaqueFacts`, the writer, stays with the brand.
 - The rule bag keeps its gate (`rule-metadata-layering.test.ts`, renamed for `annotations`). Its sanctioned readers (enrich, wire, the transforms, diagnostics, assembly and the model) sit inside the compiler's TS project, so a project boundary can't separate them from link. The gate covers every export of the bag's module except the writers. Today it scans only `readRuleMetadata` and `RuleMetadataShape`, which lets `reservedWordsetsOf`, `isGroupLiftReference`, `groupLiftNames`, `isVisibleGroupAlias` and `placementOf` through.
 
 ## 3. Rule facts by provenance
@@ -102,7 +101,7 @@ The model works out every fact computed from DSL-provided metadata and holds it 
 - `deriveSurface` works out, over the whole map, the `ir` surface (arm and form routes, sub-factories, the `ir` plan, flattened variant parents, alias wires), builder paths, exportedness, spliced envelopes and wrapper chains;
 - the same pass computes the record's facts an emitter computes today (the table below).
 
-**Hydration.** A node's constructor takes its kind's trees, stamps every fact read from them, and keeps none. The node-model census (`docs/superpowers/notes/2026-12-08-node-model-census.md`, §7) gives each read's fact. A fact that reads other nodes is stamped in one pass after every node exists. A fact that reads an option registration or a delimiter facet is stamped after both, at compile (§9): `configSlots`, and through it `soleSlot`, read `registeredOption`, `delimiterOf` and `delimiterRole`. A pass that reaches another kind's tree reads it from a kind table, never through a node:
+**Hydration.** A node's constructor takes its kind's trees, stamps every fact read from them, and keeps none. The node-model census (`docs/archive/superpowers/notes/2026-12-08-node-model-census.md`, §7) gives each read's fact. A fact that reads other nodes is stamped in one pass after every node exists. A fact that reads an option registration or a delimiter facet is stamped after both, at compile (§9): `configSlots`, and through it `soleSlot`, read `registeredOption`, `delimiterOf` and `delimiterRole`. A pass that reaches another kind's tree reads it from a kind table, never through a node:
 - render rules from the node map's `normalizedRules`;
 - simplified rules from the compilation's `normalized.rules`, which assembly already passes as `simplifiedRules`.
 

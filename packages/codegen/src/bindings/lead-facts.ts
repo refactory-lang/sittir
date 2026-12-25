@@ -1,8 +1,8 @@
 import type { LeadEffect } from '../dsl/verbs/effects.ts';
 import type { LeadMatch } from '@sittir/model/effects';
-import { bindFacts, type BindingFacts, type CaptureSite, type ChildFact, type ClaimFact, type SlotFact, type SlotModel } from './facts.ts';
+import { bindFacts, KIND_PREDICATE_OPERATORS, type BindingFacts, type CaptureSite, type ChildFact, type ClaimFact, type SlotFact, type SlotModel } from './facts.ts';
 import { type SlotSelector } from '@sittir/model/node-model-portable';
-import { concreteKinds, formsOf, heldInto, heldSteps, holdsCapture, holdsContainer, reachedBy, shownSlots } from './routes.ts';
+import { concreteKinds, formsOf, heldInto, heldSteps, holdsCapture, holdsClaim, holdsContainer, reachedBy, shownSlots } from './routes.ts';
 import type { BoundNaming } from './vocabulary.ts';
 
 const selector = (kind: string, field: string | null = null): SlotSelector => ({
@@ -130,7 +130,10 @@ function headClaim(claim: ClaimFact, effect: LeadEffect): ClaimFact {
 			.flatMap((child) => headChild(child, claim, effect)),
 		predicates: claim.predicates.map((predicate) => ({
 			...predicate,
-			subject: predicate.subject === null ? null : headSite(predicate.subject, claim, effect)
+			subject: predicate.subject === null ? null : headSite(predicate.subject, claim, effect),
+			arguments: KIND_PREDICATE_OPERATORS.has(predicate.operator)
+				? predicate.arguments.flatMap((argument) => ('text' in argument && argument.text in effect.variants ? [argument, { text: effect.variants[argument.text]! }] : [argument]))
+				: predicate.arguments
 		}))
 	};
 }
@@ -258,18 +261,19 @@ function projectLead(facts: BindingFacts, effect: LeadEffect, model: SlotModel, 
 		facts.slots.filter((slot) => isHeadSlot(slot, effect)).flatMap((slot) => slot.claims ?? [])
 	);
 	for (const [index, claim] of facts.claims.entries()) {
-		const projected = receiverClaims.has(index)
-			? [headClaim(claim, effect)]
-			: claim.kind !== null && claim.kind in effect.variants
-				? [claim, headClaim(claim, effect)]
-				: [claim];
-		indices.set(
-			index,
-			receiverClaims.has(index) ? { plain: [], head: [claims.length] }
-				: projected.length === 2 ? { plain: [claims.length], head: [claims.length + 1] }
-					: { plain: [claims.length], head: [claims.length] }
-		);
-		claims.push(...projected);
+		const at = claims.length;
+		const onVariant = claim.kind !== null && claim.kind in effect.variants;
+		const head = receiverClaims.has(index) || onVariant ? headClaim(claim, effect) : undefined;
+		if (head !== undefined && receiverClaims.has(index)) {
+			indices.set(index, { plain: [], head: [at] });
+			claims.push(head);
+		} else if (head !== undefined && holdsClaim(model, head.kind!, head)) {
+			indices.set(index, { plain: [at], head: [at + 1] });
+			claims.push(claim, head);
+		} else {
+			indices.set(index, { plain: [at], head: onVariant ? [] : [at] });
+			claims.push(claim);
+		}
 	}
 	return {
 		...facts,

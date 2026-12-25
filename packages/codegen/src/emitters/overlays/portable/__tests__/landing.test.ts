@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { PortableSlotRoute } from '@sittir/types';
+import type { PortableSlotRoute } from '@sittir/model/portable-table';
 import { directBuilderUnfilled, landsTwice } from '../build.ts';
 
 const body = (reads?: readonly number[]): PortableSlotRoute => ({

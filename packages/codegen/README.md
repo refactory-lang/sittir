@@ -10,6 +10,6 @@ Run generation through the workspace CLI:
 pnpm exec tsx packages/cli/src/cli.ts gen --grammar rust --all --output packages/rust/src
 ```
 
-For implementation work, read the [architecture](../../docs/architecture.md), [compiler glossary](../../docs/compiler-phase-glossary.md), [codegen conventions](../../.claude/codegen-conventions.md), and [grammar workflow](../../.claude/grammar-workflow.md). [Development](../../DEVELOPMENT.md#regeneration) owns setup and verification commands.
+For implementation work, read the [architecture](../../.claude/architecture.md), [compiler glossary](../../docs/compiler-phase-glossary.md), [codegen conventions](../../.claude/codegen-conventions.md), and [grammar workflow](../../.claude/grammar-workflow.md). [Development](../../DEVELOPMENT.md#regenerating-grammar-packages) owns setup and verification commands.
 
 Generated output is never patched by hand. A missing model fact belongs at its owning phase; a second emitter-specific derivation is a correctness defect.

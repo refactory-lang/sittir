@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { portableRuntime } from '@sittir/common/engine';
+import { portableOn } from '@sittir/common/testing';
 import python from '../src/index.ts';
 
-const runtime = await portableRuntime(await createEngine(python, { api: 'strict' }));
+const runtime = await portableOn(await createEngine(python, { api: 'strict' }));
 const readOf = (source: string): string => JSON.stringify(runtime.read(runtime.engine.parse(source, { errors: 'throw' })));
 
 describe('a python type parameter is a name with an optional bound, as CPython requires', () => {
@@ -58,7 +58,7 @@ describe('a python type parameter is a name with an optional bound, as CPython r
 
 	it('reads a class\'s parameters', () => {
 		expect(readOf('class C[T]: pass\n')).toBe(
-			'{"$path":"file","statements":[{"$path":"declaration.type.class","name":"C","typeParameters":[{"$path":"declaration.type_parameter","name":"T","bounds":[]}],"members":["pass"],"bases":[]}]}'
+			'{"$path":"file","statements":[{"$path":"declaration.type.class","name":"C","typeParameters":[{"$path":"declaration.type_parameter","name":"T","bounds":[]}],"bases":[],"members":["pass"]}]}'
 		);
 	});
 
@@ -67,7 +67,7 @@ describe('a python type parameter is a name with an optional bound, as CPython r
 			'type X[T] = list[T]\n',
 			'{"$path":"file","statements":[{"$path":"declaration.type.type_alias","name":"X","typeParameters":[{"$path":"declaration.type_parameter","name":"T","bounds":[]}],"value":{"$path":"type.expression.instantiation","type":"list","typeArguments":["T"]}}]}'
 		],
-		['type X = int\n', '{"$path":"file","statements":[{"$path":"declaration.type.type_alias","name":"X","value":"int","typeParameters":[]}]}'],
+		['type X = int\n', '{"$path":"file","statements":[{"$path":"declaration.type.type_alias","name":"X","typeParameters":[],"value":"int"}]}'],
 		[
 			'type X[T: int] = list[T]\n',
 			'{"$path":"file","statements":[{"$path":"declaration.type.type_alias","name":"X","typeParameters":[{"$path":"declaration.type_parameter","name":"T","bounds":["int"]}],"value":{"$path":"type.expression.instantiation","type":"list","typeArguments":["T"]}}]}'

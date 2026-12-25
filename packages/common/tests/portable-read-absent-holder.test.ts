@@ -1,10 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import typescript from '@sittir/typescript';
 import { createEngine } from '@sittir/common';
-import { portableRuntime } from '@sittir/common/engine';
-import { sharedEngine } from '@sittir/common/testing';
+import { portableOn, sharedEngine } from '@sittir/common/testing';
 
-const runtime = await portableRuntime(await sharedEngine(() => createEngine(typescript, { api: 'strict' })));
+const runtime = await portableOn(await sharedEngine(() => createEngine(typescript, { api: 'strict' })));
 type Read = { readonly $path: string; readonly [member: string]: unknown };
 const firstOf = (source: string): Read => ((runtime.read(runtime.engine.parse(source)) as Read).statements as readonly Read[])[0]!;
 

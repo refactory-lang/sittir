@@ -1,10 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { portableRuntime } from '@sittir/common/engine';
-import { sharedEngine } from '@sittir/common/testing';
+import { portableOn, sharedEngine } from '@sittir/common/testing';
 import rust from '../src/index.ts';
 
-const runtime = await portableRuntime(await sharedEngine(() => createEngine(rust, { api: 'strict' })));
+const runtime = await portableOn(await sharedEngine(() => createEngine(rust, { api: 'strict' })));
 const render = (node: unknown): string => String(runtime.engine.render(node as never));
 
 describe('expression.range keeps the arms whose slots tell the forms apart', () => {
@@ -17,7 +16,7 @@ describe('expression.range keeps the arms whose slots tell the forms apart', () 
 	});
 
 	it('refuses a start and an end together, the form its refinement builds', () => {
-		expect(() => runtime.build({ $path: 'expression.range', start: 'a', end: 'b' } as never)).toThrow(/no rust form of expression.range builds this structure/);
+		expect(() => runtime.build({ $path: 'expression.range', start: 'a', end: 'b' } as never)).toThrow('expression.range has no slot');
 	});
 
 	it('still reads and rebuilds a parse of each form', () => {

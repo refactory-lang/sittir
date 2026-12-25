@@ -107,6 +107,21 @@ describe('emitRule — join arms', () => {
 		expect(emitRule(seq, makeCtx({ joins }))[0]).toEqual({ kind: 'text', text: '(', join: { previous: true, next: false } });
 		expect(emitRule({ type: STRING, value: '-', id: 'rule:k:other' } as RenderRule, makeCtx({ joins }))).toEqual([{ kind: 'text', text: '-' }]);
 	});
+
+	it('passes a slot the arms of every alternative it can hold, so a choice folded out of several sequences keeps them', () => {
+		const slot = makeSlot({ name: 'operator', propertyName: 'operator', storageName: 'operator' });
+		const nodeMap = { slotByRuleId: new Map([['test', new Map([['rule:k:other', slot]])]]), nodeByRuleId: new Map(), nodes: new Map() } as unknown as EmitCtx['nodeMap'];
+		const folded = {
+			type: CHOICE,
+			id: 'rule:k:other',
+			members: [
+				{ type: SYMBOL, name: 'plus', id: 'rule:k:members.1' },
+				{ type: SYMBOL, name: 'bang', id: 'rule:k:members.2' },
+				{ type: SYMBOL, name: 'dash', id: 'rule:k:members.3', absorbedIds: ['rule:k:gone'] }
+			]
+		} as RenderRule;
+		expect(emitRule(folded, makeCtx({ joins, nodeMap }))).toEqual([{ kind: 'slot', name: 'operator', join: { previous: true, next: true } }]);
+	});
 });
 
 describe('emitRule — pattern', () => {

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { portableRuntime } from '@sittir/common/engine';
+import { portableOn } from '@sittir/common/testing';
 import typescript from '../src/index.ts';
 
-const runtime = await portableRuntime(await createEngine(typescript, { api: 'strict' }));
+const runtime = await portableOn(await createEngine(typescript, { api: 'strict' }));
 const render = (node: unknown): string => String(runtime.engine.render(node as never));
 
 describe('the portable build through the strict table', () => {
@@ -24,7 +24,7 @@ describe('the portable build through the strict table', () => {
 	});
 	it.each(['arena', 'object'] as const)("reads a setter's one parameter as its parameter, its trailing comma or none alike, and builds the preference's form, in %s storage", async (nodeStorage) => {
 		using engine = await createEngine(typescript, { api: 'strict', nodeStorage });
-		const portable = await portableRuntime(engine);
+		const portable = await portableOn(engine);
 		const readOf = (source: string): Readonly<Record<string, unknown>> => (portable.read(engine.parse(source)) as { readonly statements: readonly Readonly<Record<string, unknown>>[] }).statements[0]!;
 		const read = readOf('class C {\n  set p(v,) {}\n}');
 		const [setter] = read.members as readonly Readonly<Record<string, unknown>>[];
@@ -63,8 +63,8 @@ describe('the portable build through the strict table', () => {
 	it('builds the bare construct refinement without parentheses, and the construct call with parentheses from its arguments, which it needs as a call does', () => {
 		expect(render(runtime.build({ $path: 'expression.call.construct.bare', callee: 'X' }))).toBe('new X');
 		expect(render(runtime.build({ $path: 'expression.call.construct', callee: 'X', arguments: [] }))).toBe('new X()');
-		expect(() => runtime.build({ $path: 'expression.call.construct', callee: 'X' })).toThrow('it needs arguments');
-		expect(() => runtime.build({ $path: 'expression.call', callee: 'f' })).toThrow('it needs arguments');
+		expect(() => runtime.build({ $path: 'expression.call.construct', callee: 'X' })).toThrow('no typescript form of expression.call.construct builds this structure (slots callee); it needs arguments');
+		expect(() => runtime.build({ $path: 'expression.call', callee: 'f' })).toThrow('expression.call.arguments is required');
 	});
 
 	it("routes an in expression's operands through the form its operator preset mounts, not the holder's own operand slots", () => {
@@ -84,7 +84,7 @@ describe('the portable build through the strict table', () => {
 			expect(render(built)).toBe('export { a } from "m";');
 			expect(runtime.read(built as never)).toEqual({ $path: 'statement.export', exportClause, module });
 		}
-		expect(() => runtime.build({ $path: 'statement.export', module })).toThrow('statement.export builds this structure (slots module); it needs exportClause');
+		expect(() => runtime.build({ $path: 'statement.export', module })).toThrow('no typescript form of statement.export builds this structure (slots module)');
 	});
 
 	it('builds an exported declaration in the plain form at statement.export and through the default keyword at statement.export.default, each reading back as its path', () => {
