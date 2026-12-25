@@ -7,6 +7,10 @@ on:
   pull_request:
     branches-ignore: ["sub**"]
 
+# No job here changes the repository.
+permissions:
+  contents: read
+
 # Crate-download resilience for every cargo-running job. The napi builds fetch
 # from a cold registry and intermittently die on `download of <crate> failed` /
 # `[16] Error in the HTTP2 framing layer` (libcurl's HTTP/2 connection collapsing

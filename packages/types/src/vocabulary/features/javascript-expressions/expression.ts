@@ -53,10 +53,6 @@ export namespace Expression {
 		// claimed by t
 		readonly $path: K;
 	}
-	export interface Parenthesized<G extends GrammarMap, K extends Under<'expression.parenthesized'> = 'expression.parenthesized'> {
-		readonly type?: Slot<G, K, 'type', V.Identifier.Any<G> | V.Type.Any<G>>;
-		// t only
-	}
 	export interface Sequence<G extends GrammarMap, K extends Under<'expression.sequence'> = 'expression.sequence'> extends SubKindOf<V.Expression<G, K>> {
 		// claimed by t
 		readonly $path: K;

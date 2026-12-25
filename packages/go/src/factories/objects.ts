@@ -7537,7 +7537,9 @@ function buildKeyedElement$with(node: Held, setter: string, args: readonly unkno
 						rebuilt(node, handle, () => buildKeyedElement({ ...config, key: value }))
 					),
 				undefined,
-				TSKindId.LiteralElement
+				TSKindId.LiteralElement,
+				undefined,
+				true
 			);
 		case 'value':
 			return hoistedWith(
@@ -7622,7 +7624,9 @@ function buildKeyedElement$with(node: Held, setter: string, args: readonly unkno
 						rebuilt(node, handle, () => buildKeyedElement({ ...config, value: value }))
 					),
 				undefined,
-				TSKindId.LiteralElement
+				TSKindId.LiteralElement,
+				undefined,
+				true
 			);
 	}
 	throw new Error(`keyed_element has no $with.${setter}`);

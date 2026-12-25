@@ -4315,16 +4315,6 @@ declare module './expression.ts' {
 			G extends GrammarMap,
 			K extends gate.Under<'expression.meta'> = 'expression.meta'
 		> extends javascriptExpressions.Expression.Meta<G, K> {}
-		interface Parenthesized<
-			G extends GrammarMap,
-			K extends gate.Under<'expression.parenthesized'> = 'expression.parenthesized'
-		> {
-			readonly type?: gate.In<
-				G,
-				features.JavaScriptExpressions,
-				javascriptExpressions.Expression.Parenthesized<G, K>['type']
-			>;
-		}
 		interface Propagate<
 			G extends GrammarMap,
 			K extends gate.Under<'expression.propagate'> = 'expression.propagate'

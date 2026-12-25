@@ -2049,40 +2049,6 @@
 			"field": "decorator_call_expression_after"
 		}
 	],
-	"decorator_parenthesized_expression": [
-		{
-			"kind": "seam",
-			"field": "decorator_parenthesized_expression_before"
-		},
-		{
-			"kind": "text",
-			"text": "("
-		},
-		{
-			"kind": "seam",
-			"field": "lparen_after"
-		},
-		{
-			"kind": "slot",
-			"name": "expression",
-			"join": {
-				"previous": false,
-				"next": true
-			}
-		},
-		{
-			"kind": "seam",
-			"field": "rparen_before"
-		},
-		{
-			"kind": "text",
-			"text": ")"
-		},
-		{
-			"kind": "seam",
-			"field": "decorator_parenthesized_expression_after"
-		}
-	],
 	"default_type": [
 		{
 			"kind": "seam",
@@ -4523,10 +4489,10 @@
 			"field": "import_statement_after"
 		}
 	],
-	"import_statement_clause_from": [
+	"import_statement_clause": [
 		{
 			"kind": "seam",
-			"field": "import_statement_clause_from_before"
+			"field": "import_statement_clause_before"
 		},
 		{
 			"kind": "slot",
@@ -4550,7 +4516,7 @@
 		},
 		{
 			"kind": "seam",
-			"field": "import_statement_clause_from_after"
+			"field": "import_statement_clause_after"
 		}
 	],
 	"import_type": [
@@ -7383,44 +7349,10 @@
 			"field": "pair_pattern_after"
 		}
 	],
-	"parenthesized_expression_sequence": [
+	"parenthesized_expression": [
 		{
 			"kind": "seam",
-			"field": "parenthesized_expression_sequence_before"
-		},
-		{
-			"kind": "text",
-			"text": "("
-		},
-		{
-			"kind": "seam",
-			"field": "lparen_after"
-		},
-		{
-			"kind": "slot",
-			"name": "sequence_expression",
-			"join": {
-				"previous": false,
-				"next": true
-			}
-		},
-		{
-			"kind": "seam",
-			"field": "rparen_before"
-		},
-		{
-			"kind": "text",
-			"text": ")"
-		},
-		{
-			"kind": "seam",
-			"field": "parenthesized_expression_sequence_after"
-		}
-	],
-	"parenthesized_expression_typed": [
-		{
-			"kind": "seam",
-			"field": "parenthesized_expression_typed_before"
+			"field": "parenthesized_expression_before"
 		},
 		{
 			"kind": "text",
@@ -7439,20 +7371,6 @@
 			}
 		},
 		{
-			"kind": "if",
-			"arms": [
-				{
-					"test": "type",
-					"body": [
-						{
-							"kind": "slot",
-							"name": "type"
-						}
-					]
-				}
-			]
-		},
-		{
 			"kind": "seam",
 			"field": "rparen_before"
 		},
@@ -7462,7 +7380,7 @@
 		},
 		{
 			"kind": "seam",
-			"field": "parenthesized_expression_typed_after"
+			"field": "parenthesized_expression_after"
 		}
 	],
 	"parenthesized_type": [

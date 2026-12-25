@@ -44,6 +44,7 @@ export const buildSwitchCase = dispatched(() => backend().buildSwitchCase);
 export const buildSwitchDefault = dispatched(() => backend().buildSwitchDefault);
 export const buildCatchClause = dispatched(() => backend().buildCatchClause);
 export const buildFinallyClause = dispatched(() => backend().buildFinallyClause);
+export const buildParenthesizedExpression = dispatched(() => backend().buildParenthesizedExpression);
 export const buildYieldExpression = dispatched(() => backend().buildYieldExpression);
 export const buildObject = dispatched(() => backend().buildObject);
 export const buildObjectPattern = dispatched(() => backend().buildObjectPattern);
@@ -99,7 +100,6 @@ export const buildPairPattern = dispatched(() => backend().buildPairPattern);
 export const buildComputedPropertyName = dispatched(() => backend().buildComputedPropertyName);
 export const buildNonNullExpression = dispatched(() => backend().buildNonNullExpression);
 export const buildFunctionSignature = dispatched(() => backend().buildFunctionSignature);
-export const buildDecoratorParenthesizedExpression = dispatched(() => backend().buildDecoratorParenthesizedExpression);
 export const buildTypeAssertion = dispatched(() => backend().buildTypeAssertion);
 export const buildAsExpression = dispatched(() => backend().buildAsExpression);
 export const buildSatisfiesExpression = dispatched(() => backend().buildSatisfiesExpression);
@@ -200,13 +200,11 @@ export const buildClassBodyMemberMethod = dispatched(() => backend().buildClassB
 export const buildClassBodyMemberMethodSig = dispatched(() => backend().buildClassBodyMemberMethodSig);
 export const buildClassBodyMemberDeclaration = dispatched(() => backend().buildClassBodyMemberDeclaration);
 export const buildAmbientDeclarationGlobal = dispatched(() => backend().buildAmbientDeclarationGlobal);
-export const buildImportStatementClauseFrom = dispatched(() => backend().buildImportStatementClauseFrom);
+export const buildImportStatementClause = dispatched(() => backend().buildImportStatementClause);
 export const buildYieldExpressionDelegate = dispatched(() => backend().buildYieldExpressionDelegate);
 export const buildOptionalChainMarker = O.buildOptionalChainMarker;
 export const buildImportSpecifierName = dispatched(() => backend().buildImportSpecifierName);
 export const buildImportSpecifierRenamed = dispatched(() => backend().buildImportSpecifierRenamed);
-export const buildParenthesizedExpressionTyped = dispatched(() => backend().buildParenthesizedExpressionTyped);
-export const buildParenthesizedExpressionSequence = dispatched(() => backend().buildParenthesizedExpressionSequence);
 export const buildExportStatementAssignment = dispatched(() => backend().buildExportStatementAssignment);
 export const buildExportStatementNamespaceExport = dispatched(() => backend().buildExportStatementNamespaceExport);
 export const buildCallExpressionCall = dispatched(() => backend().buildCallExpressionCall);
@@ -331,6 +329,7 @@ export const _factoryMap = {
 	switch_default: buildSwitchDefault,
 	catch_clause: buildCatchClause,
 	finally_clause: buildFinallyClause,
+	parenthesized_expression: buildParenthesizedExpression,
 	yield_expression: buildYieldExpression,
 	object: buildObject,
 	object_pattern: buildObjectPattern,
@@ -386,7 +385,6 @@ export const _factoryMap = {
 	computed_property_name: buildComputedPropertyName,
 	non_null_expression: buildNonNullExpression,
 	function_signature: buildFunctionSignature,
-	decorator_parenthesized_expression: buildDecoratorParenthesizedExpression,
 	type_assertion: buildTypeAssertion,
 	as_expression: buildAsExpression,
 	satisfies_expression: buildSatisfiesExpression,
@@ -487,13 +485,11 @@ export const _factoryMap = {
 	class_body_member_method_sig: buildClassBodyMemberMethodSig,
 	class_body_member_declaration: buildClassBodyMemberDeclaration,
 	ambient_declaration_global: buildAmbientDeclarationGlobal,
-	import_statement_clause_from: buildImportStatementClauseFrom,
+	import_statement_clause: buildImportStatementClause,
 	yield_expression_delegate: buildYieldExpressionDelegate,
 	optional_chain_marker: buildOptionalChainMarker,
 	import_specifier_name: buildImportSpecifierName,
 	import_specifier_renamed: buildImportSpecifierRenamed,
-	parenthesized_expression_typed: buildParenthesizedExpressionTyped,
-	parenthesized_expression_sequence: buildParenthesizedExpressionSequence,
 	export_statement_assignment: buildExportStatementAssignment,
 	export_statement_namespace_export: buildExportStatementNamespaceExport,
 	call_expression_call: buildCallExpressionCall,

@@ -40,6 +40,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly switchDefault: Builders['buildSwitchDefault'];
 	readonly catchClause: Overlay.Routes<Builders>['catchClause'];
 	readonly finallyClause: Builders['buildFinallyClause'];
+	readonly parenthesizedExpression: Builders['buildParenthesizedExpression'];
 	readonly yieldExpression: Overlay.Routes<Builders>['yieldExpression'];
 	readonly object: Builders['buildObject'];
 	readonly objectPattern: Builders['buildObjectPattern'];
@@ -81,7 +82,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly computedPropertyName: Builders['buildComputedPropertyName'];
 	readonly nonNullExpression: Builders['buildNonNullExpression'];
 	readonly functionSignature: Builders['buildFunctionSignature'];
-	readonly decoratorParenthesizedExpression: Builders['buildDecoratorParenthesizedExpression'];
 	readonly typeAssertion: Builders['buildTypeAssertion'];
 	readonly asExpression: Builders['buildAsExpression'];
 	readonly satisfiesExpression: Builders['buildSatisfiesExpression'];
@@ -168,8 +168,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly classBodyMemberDeclaration: Builders['buildClassBodyMemberDeclaration'];
 	readonly importSpecifierName: Builders['buildImportSpecifierName'];
 	readonly importSpecifierRenamed: Overlay.Routes<Builders>['importSpecifierRenamed'];
-	readonly parenthesizedExpressionTyped: Builders['buildParenthesizedExpressionTyped'];
-	readonly parenthesizedExpressionSequence: Overlay.Routes<Builders>['parenthesizedExpressionSequence'];
 	readonly exportStatementAssignment: Builders['buildExportStatementAssignment'];
 	readonly exportStatementNamespaceExport: Builders['buildExportStatementNamespaceExport'];
 	readonly callExpressionCall: Builders['buildCallExpressionCall'];
@@ -216,7 +214,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly andTypeExpression: Builders['buildAndTypeExpression'];
 	readonly importSpecifier: Overlay.Routes<Builders>['importSpecifier'];
 	readonly variableDeclarator: Overlay.Routes<Builders>['variableDeclarator'];
-	readonly parenthesizedExpression: Overlay.Routes<Builders>['parenthesizedExpression'];
 	readonly callExpression: Overlay.Routes<Builders>['callExpression'];
 	readonly binaryExpression: Overlay.Routes<Builders>['binaryExpression'];
 	readonly updateExpression: Overlay.Routes<Builders>['updateExpression'];
@@ -293,10 +290,12 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const namespaceExport: Overlay.Routes<Builders>['namespaceExport'] = Object.freeze(
 		Object.assign(delegate($at('buildNamespaceExport')), { default: namespaceExport$default } as const)
 	);
-	const importStatement$clauseFrom: Overlay.Routes<Builders>['importStatement$clauseFrom'] =
-		K.importStatement$clauseFrom($at('buildImportStatement'), $at('buildImportStatementClauseFrom'));
+	const importStatement$clause: Overlay.Routes<Builders>['importStatement$clause'] = K.importStatement$clause(
+		$at('buildImportStatement'),
+		$at('buildImportStatementClause')
+	);
 	const importStatement: Overlay.Routes<Builders>['importStatement'] = Object.freeze(
-		Object.assign(delegate($at('buildImportStatement')), { clauseFrom: importStatement$clauseFrom } as const)
+		Object.assign(delegate($at('buildImportStatement')), { clause: importStatement$clause } as const)
 	);
 	const importClauseGroup$namespaceImport: Overlay.Routes<Builders>['importClauseGroup$namespaceImport'] =
 		K.importClauseGroup$namespaceImport(F.buildImportClauseGroup, $at('buildNamespaceImport'));
@@ -566,16 +565,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const importSpecifierRenamed: Overlay.Routes<Builders>['importSpecifierRenamed'] = Object.freeze(
 		Object.assign(delegate($at('buildImportSpecifierRenamed')), { default: importSpecifierRenamed$default } as const)
 	);
-	const parenthesizedExpressionSequence$sequenceExpression: Overlay.Routes<Builders>['parenthesizedExpressionSequence$sequenceExpression'] =
-		K.parenthesizedExpressionSequence$sequenceExpression(
-			F.buildParenthesizedExpressionSequence,
-			$at('buildSequenceExpression')
-		);
-	const parenthesizedExpressionSequence: Overlay.Routes<Builders>['parenthesizedExpressionSequence'] = Object.freeze(
-		Object.assign(delegate($at('buildParenthesizedExpressionSequence')), {
-			sequenceExpression: parenthesizedExpressionSequence$sequenceExpression
-		} as const)
-	);
 	const exportStatementDefaultFrom$all: Overlay.Routes<Builders>['exportStatementDefaultFrom$all'] =
 		K.exportStatementDefaultFrom$all($at('buildExportStatementDefaultFrom'), $at('buildExportStatementDefaultFromAll'));
 	const exportStatementDefaultFrom$namespace: Overlay.Routes<Builders>['exportStatementDefaultFrom$namespace'] =
@@ -716,10 +705,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const variableDeclarator: Overlay.Routes<Builders>['variableDeclarator'] = Object.freeze({
 		plain: $at('buildVariableDeclaratorPlain'),
 		definite: $at('buildVariableDeclaratorDefinite')
-	} as const);
-	const parenthesizedExpression: Overlay.Routes<Builders>['parenthesizedExpression'] = Object.freeze({
-		typed: $at('buildParenthesizedExpressionTyped'),
-		sequence: parenthesizedExpressionSequence
 	} as const);
 	const callExpression: Overlay.Routes<Builders>['callExpression'] = Object.freeze({
 		call: $at('buildCallExpressionCall'),
@@ -1468,6 +1453,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		switchDefault: $at('buildSwitchDefault'),
 		catchClause: catchClause,
 		finallyClause: $at('buildFinallyClause'),
+		parenthesizedExpression: $at('buildParenthesizedExpression'),
 		yieldExpression: yieldExpression,
 		object: $at('buildObject'),
 		objectPattern: $at('buildObjectPattern'),
@@ -1509,7 +1495,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		computedPropertyName: $at('buildComputedPropertyName'),
 		nonNullExpression: $at('buildNonNullExpression'),
 		functionSignature: $at('buildFunctionSignature'),
-		decoratorParenthesizedExpression: $at('buildDecoratorParenthesizedExpression'),
 		typeAssertion: $at('buildTypeAssertion'),
 		asExpression: $at('buildAsExpression'),
 		satisfiesExpression: $at('buildSatisfiesExpression'),
@@ -1596,8 +1581,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		classBodyMemberDeclaration: $at('buildClassBodyMemberDeclaration'),
 		importSpecifierName: $at('buildImportSpecifierName'),
 		importSpecifierRenamed: importSpecifierRenamed,
-		parenthesizedExpressionTyped: $at('buildParenthesizedExpressionTyped'),
-		parenthesizedExpressionSequence: parenthesizedExpressionSequence,
 		exportStatementAssignment: $at('buildExportStatementAssignment'),
 		exportStatementNamespaceExport: $at('buildExportStatementNamespaceExport'),
 		callExpressionCall: $at('buildCallExpressionCall'),
@@ -1644,7 +1627,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		andTypeExpression: $at('buildAndTypeExpression'),
 		importSpecifier: importSpecifier,
 		variableDeclarator: variableDeclarator,
-		parenthesizedExpression: parenthesizedExpression,
 		callExpression: callExpression,
 		binaryExpression: binaryExpression,
 		updateExpression: updateExpression,
@@ -1722,7 +1704,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		primaryExpression: Object.freeze({
 			subscript: $at('buildSubscriptExpression'),
 			member: memberExpression,
-			parenthesized: parenthesizedExpression,
+			parenthesized: $at('buildParenthesizedExpression'),
 			undefined: F.buildUndefined,
 			identifier: F.buildIdentifier,
 			this: F.buildThis,
