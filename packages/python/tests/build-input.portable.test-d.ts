@@ -52,7 +52,7 @@ export const pathOnlyText: V.BuildInput<PythonMap, 'literal.string.text'> = { $p
 export const breakStatement: V.BuildInput<PythonMap, 'statement.break'> = { $path: 'statement.break' };
 
 type Function = V.BuildInput<PythonMap, 'declaration.function'>;
-declare const qualifiedRead: V.Read<PythonMap, 'identifier.qualified'>;
+declare const instantiationRead: V.Read<PythonMap, 'type.expression.instantiation'>;
 declare const dottedRead: V.Read<PythonMap, 'identifier.qualified', 'dotted_name'>;
 
 export const functionName: Function['name'] = 'f';
@@ -63,7 +63,7 @@ declare const aliasRead: V.Read<PythonMap, 'declaration.import.specifier'>;
 declare const namespaceRead: V.Read<PythonMap, 'declaration.import.namespace'>;
 export const importNames: V.BuildInput<PythonMap, 'statement.import'>['names'] = [namespaceRead, dottedRead];
 // @ts-expect-error an import names a module by a dotted name, never by a type inside another
-export const importedType: V.BuildInput<PythonMap, 'statement.import'>['names'] = [qualifiedRead];
+export const importedType: V.BuildInput<PythonMap, 'statement.import'>['names'] = [{ $path: 'identifier.qualified', name: 'x', qualifier: instantiationRead }];
 // @ts-expect-error an imported module is read as a dotted name, which is not built from text
 export const importNameText: V.BuildInput<PythonMap, 'statement.import'>['names'] = ['a'];
 export const fromImportNames: V.BuildInput<PythonMap, 'statement.import.from'>['names'] = [aliasRead, '*'];
