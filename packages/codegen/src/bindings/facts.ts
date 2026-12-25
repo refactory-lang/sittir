@@ -16,6 +16,7 @@ import type { EnumMember } from '@sittir/model/node-model-members';
 import type { SlotSelector, ModelSlot } from '@sittir/model/node-model-portable';
 
 export const WILDCARD = '_';
+export const SUB_GRAMMARS: ReadonlySet<string> = new Set(['macro', 'pattern', 'type']);
 
 export type Anchor = StepAnchor;
 
@@ -43,6 +44,7 @@ export type ChildFact =
 	| { readonly subject: CaptureSite; readonly text: string }
 	| { readonly subject: CaptureSite; readonly token: string }
 	| { readonly subject: CaptureSite; readonly present: true }
+	| { readonly subject: CaptureSite; readonly absent: true }
 	| { readonly subject: CaptureSite; readonly siblings: readonly Sibling[] };
 export type MatchRead = { readonly match: LeadMatch } | { readonly refused: string };
 
@@ -59,6 +61,7 @@ export interface ClaimFact {
 	readonly absent: readonly string[];
 	readonly tokens: readonly string[];
 	readonly children: readonly ChildFact[];
+	readonly line: number;
 	readonly modifier?: string;
 	readonly template?: TemplateFact;
 	readonly match?: LeadMatch;
@@ -448,7 +451,7 @@ function sitedPlacement(claim: ClaimFact, nameAt: NameAt, naming: BoundNaming): 
 
 const ownName = (claim: ClaimFact, naming: BoundNaming): string => boundKindName(claim.vocab, isParserHiddenName(claim.kind!), naming);
 
-const readsAbove = (claim: ClaimFact): boolean =>
+export const readsAbove = (claim: ClaimFact): boolean =>
 	claim.predicates.some((p) => p.subject !== null && p.subject.up > 0) || claim.children.some((child) => child.subject.up > 0);
 
 const namesItsAlias = (claim: ClaimFact, placed: SitedPlacement, naming: BoundNaming): boolean => placed.aliased && !readsAbove(claim) && placed.kind === ownName(claim, naming);

@@ -67,6 +67,7 @@ export interface PickDiagnostic {
 	readonly arms?: number;
 	readonly slots?: readonly string[];
 	readonly text?: string;
+	readonly line?: number;
 }
 
 export interface PortableBuildInput {

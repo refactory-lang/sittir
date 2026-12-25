@@ -31,7 +31,7 @@
 ((method_declaration (modifiers "protected" "static")) @declaration.member.method.static.protected)
 ((method_declaration (modifiers "static" "protected")) @declaration.member.method.static.protected)
 ((method_declaration (modifiers "abstract") !body) @declaration.member.method.signature.abstract)
-(interface_body (method_declaration !body) @declaration.member.method.signature)
+((method_declaration !body) @declaration.member.method.signature)
 (constructor_declaration) @declaration.member.constructor
 (constructor_declaration type_parameters: (_) @typeParameters)
 (compact_constructor_declaration) @declaration.member.constructor

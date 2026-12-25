@@ -534,7 +534,21 @@ export const pathOf304 = (node: any): any => {
 	const held9 = holds2(node_modifiers_items);
 	const held10 = holds3(node_modifiers_items);
 	const held11 = holds4(node_modifiers_items);
-	if (!held1 && !held2 && !held3 && !held4 && !held5 && !held6 && !held7 && !held8 && !held9 && !held10 && !held11)
+	const held12 = presentItems(node_body).length === 0;
+	if (
+		!held1 &&
+		!held2 &&
+		!held3 &&
+		!held4 &&
+		!held5 &&
+		!held6 &&
+		!held7 &&
+		!held8 &&
+		!held9 &&
+		!held10 &&
+		!held11 &&
+		!held12
+	)
 		return 'declaration.member.method';
 	if (held1) return 'declaration.member.method.static.public';
 	if (held2) return 'declaration.member.method.static.public';
@@ -546,7 +560,8 @@ export const pathOf304 = (node: any): any => {
 	if (held8) return 'declaration.member.method.signature.abstract';
 	if (held9) return 'declaration.member.method.public';
 	if (held10) return 'declaration.member.method.private';
-	return 'declaration.member.method.protected';
+	if (held11) return 'declaration.member.method.protected';
+	return 'declaration.member.method.signature';
 };
 
 export const pathOf333 = (node: any): any => {

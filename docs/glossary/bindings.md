@@ -750,7 +750,15 @@ A pattern node's node children in order, through its groupings: no token, no alt
 
 ### `packages/codegen/src/bindings/pinned-reader.ts::childFacts`
 
-The `ChildFact`s a claim's pattern states below the claimed node, walked in pattern order. Each node walked, the claimed one included, first states its `siblingsOf` in order when it has more than one or one is anchored. A node that may be absent, leads to a presence capture or places another claim states nothing. An alternation's options give one fact listing their kinds, and each option must be a named node with nothing below it. An option with tests below it is refused everywhere: a read test is a conjunction over slots, so no route could say one arm's test without saying it of every arm. A token under a field gives a text fact; a token with no field gives a token fact at the node holding it, whose slot the routes resolve (a token directly under the claimed node is a claim token instead). A named child gives a kinds fact and is walked into; a wildcard gives a presence fact unless it captures a member, whose own route then stands for it.
+The `ChildFact`s a claim's pattern states below the claimed node, walked in pattern order. Each node walked, the claimed one included, first states its `siblingsOf` in order when it has more than one or one is anchored. A node that may be absent, leads to a presence capture or places another claim states nothing. An alternation's options give one fact listing their kinds, and each option must be a named node with nothing below it. An option with tests below it is refused everywhere: a read test is a conjunction over slots, so no route could say one arm's test without saying it of every arm. A token under a field gives a text fact; a token with no field gives a token fact at the node holding it, whose slot the routes resolve (a token directly under the claimed node is a claim token instead). A named child gives a kinds fact and is walked into; a wildcard gives a presence fact unless it captures a member, whose own route then stands for it. A node below the claimed one that negates a field gives an absence fact at that field's site (`absentAt`); the claimed node's own negated fields stay on the claim (`absent`).
+
+### `packages/codegen/src/bindings/pinned-reader.ts::negatedFields`
+
+The names of the fields a pattern node negates, none on a grouping.
+
+### `packages/codegen/src/bindings/pinned-reader.ts::absentAt`
+
+An absence fact for each field a pattern node negates, at the site of that field below the node's own site.
 
 ### `packages/codegen/src/bindings/pinned-reader.ts::roundTripBindingsInProcess`
 
@@ -878,7 +886,7 @@ Whether a capture sits where it would claim a kind: a path anywhere, or a non-`_
 
 ### `packages/codegen/src/bindings/pinned-reader.ts::isTokenClass`
 
-Whether a capture is in a token-class namespace.
+Whether a capture classes a token and claims nothing: its first segment is a token class (`TOKEN_CLASSES`), or its first is a sub-grammar (`SUB_GRAMMARS`) and its second is one (`@type.keyword.operator`).
 
 ### `packages/codegen/src/bindings/pinned-reader.ts::isClaim`
 
@@ -938,7 +946,7 @@ A `#match?` predicate as a template, when its regex is anchored at both ends and
 
 ### `packages/codegen/src/bindings/pinned-reader.ts::claimFact`
 
-The `ClaimFact` for a claim capture on a visit: its kind (a grouping's first child's), field, the pattern's predicates placed for this claim (`captureSite`), whether it is at the top, the kinds enclosing it (nearest first) and what its node tests (`testsOf`). A claimed node with tests below it carries its `match` when `matchOf` reads one that restricts it.
+The `ClaimFact` for a claim capture on a visit: its kind (a grouping's first child's), field, the pattern's predicates placed for this claim (`captureSite`), whether it is at the top, the kinds enclosing it (nearest first) and what its node tests (`testsOf`). The nodes on the way to a capture a pattern predicate tests (`carried`) that stand outside the claimed node give their negated fields as absence facts too (`absentAt`), each at its site above the claim. A claimed node with tests below it carries its `match` when `matchOf` reads one that restricts it.
 
 ### `packages/codegen/src/bindings/pinned-reader.ts::slotFact`
 
@@ -950,7 +958,7 @@ The node a member capture belongs to: walking up from the capture's parent, the 
 
 ### `packages/codegen/src/bindings/pinned-reader.ts::refuseConstrainedPlacement`
 
-Refuses a claim whose own node or an enclosing node is anchored, at an edge or to a sibling, and a placed claim (one below its pattern's top) whose enclosing node tests anything besides the path to it, naming that test (`placementTest`). A claim's placement is read upward, as the kinds enclosing it, and no fact states an enclosing node's position or tests: the lowering keeps only the path, as a placement split at the enclosing kind. An anchor therefore constrains only a step below the claimed node. A test on an enclosing node would be dropped and the claim would hold wherever its path does: `(instanceof_expression final: (_) (instanceof_expression_arm) @declaration.variable.constant)` would read every arm as constant. The path to a capture a pattern predicate tests (`carried`, every node from such a capture up) stays, since the predicate's site keeps it and the claim is read through that predicate. The site keeps only that path, so a test on a carried node off the claim's own chain is refused the same way: `(holder (decorator !value (identifier) @_d) (item) @…)` names `!value at decorator` (`refusePlacementTest` names each).
+Refuses a claim whose own node or an enclosing node is anchored, at an edge or to a sibling, and a placed claim (one below its pattern's top) whose enclosing node tests anything besides the path to it, naming that test (`placementTest`). A claim's placement is read upward, as the kinds enclosing it, and no fact states an enclosing node's position or tests: the lowering keeps only the path, as a placement split at the enclosing kind. An anchor therefore constrains only a step below the claimed node. A test on an enclosing node would be dropped and the claim would hold wherever its path does: `(instanceof_expression final: (_) (instanceof_expression_arm) @declaration.variable.constant)` would read every arm as constant. The path to a capture a pattern predicate tests (`carried`, every node from such a capture up) stays, since the predicate's site keeps it and the claim is read through that predicate. The site keeps that path and the fields its nodes negate, so any other test on a carried node off the claim's own chain is refused the same way. `(holder (decorator !value (identifier) @_d) (item) @…)` keeps `!value`, which the read tests on the same decorator; `(holder !value (decorator (identifier) @_d) (item) @…)` names `!value at holder`, since the holder is on the claim's own chain (`refusePlacementTest` names each).
 
 ### `packages/codegen/src/bindings/pinned-reader.ts::containerFact`
 
@@ -1186,7 +1194,7 @@ The tests a read entry's claim states: its field literals, held tokens, child fa
 
 ### `packages/codegen/src/bindings/routes.ts::guaranteedBy`
 
-What a read entry's own tests guarantee about the slots they reach, as `slotsOf` asks it: an entry routes what its own tests guarantee. A member whose build path steps through a slot's only value, a node or a unit, is routed only by an entry whose positive tests (kinds or text) reach that same step, so they hold only where the slot holds exactly one value. A slot that such a member leads through is routed as a member only by an entry whose excludes test over the slot's only value guarantees it does not hold exactly one that the test names. A step to a first or last value is no count and filters nothing. A test for an exact count of two or more tells that the slot's step past its first value (`rest`) reaches one, of any kind the slot holds (`present`): python's setter counts two parameters, so its value is never absent. A `#eq?` on a `_` capture pins its text at the path it reaches, at any depth (python's getter pins `self` as the only item of its parameters). A path is told when its tests fix the whole node there: one kind, and either its text pinned on a kind with no slots, or each of its slots told in turn.
+What a read entry's own tests guarantee about the slots they reach, as `slotsOf` asks it: an entry routes what its own tests guarantee. A member whose build path steps through a slot's only value, a node or a unit, is routed only by an entry whose positive tests (kinds or text) reach that same step, so they hold only where the slot holds exactly one value. A slot that such a member leads through is routed as a member only by an entry whose excludes test over the slot's only value guarantees it does not hold exactly one that the test names. A step to a first or last value is no count and filters nothing. A test for an exact count of two or more tells that the slot's step past its first value (`rest`) reaches one, of any kind the slot holds (`present`): python's setter counts two parameters, so its value is never absent. A `#eq?` on a `_` capture pins its text at the path it reaches, at any depth (python's getter pins `self` as the only item of its parameters). A slot a test says is absent, on the entry's own node or below it, is absent at its path (`absent`), so no member is routed from it. A path is told when its tests fix the whole node there: one kind, and either its text pinned on a kind with no slots, or each of its slots told in turn.
 
 ### `packages/codegen/src/bindings/routes.ts::Guaranteed`
 
@@ -1250,6 +1258,18 @@ The forms a node of the kind takes in the tree, which a claim on the kind reache
 
 Every form left with no read entry for a claim of its supertype, as a line naming the form, the supertype and the claim's path. It looks only at the forms a claim reaches (those `readsByKind` reads it on). `resolveRoutes` enters every supertype claim on each of them, so in the routes it gives the list is empty; the inventory derivation reports any line (`Derivation.unenteredForms`) and fails the run, since such a form reads by no path when no claim of its own holds, and every other check passes it.
 
+### `packages/codegen/src/bindings/routes.ts::unreadClaims`
+
+The claims no read reaches, each as the first read entry it gives. Where a claim's holder names the node at one site, the grammar bindings give the node a kind of its own there and the claim stands on that kind with no holder left, so it reads. A claim that still has a holder is read only by its container, through a test on another item in it (`facts.ts::readsAbove`): python's `@staticmethod` is told by the decorator beside the method. One left with neither, since its own tests or its site kept the grammar from splitting it, would pass every other check and read as the path it refines. Both the generation (`portable-claim-unread`) and the bindings check refuse it, naming its line (`unreadClaimText`).
+
+### `packages/codegen/src/bindings/routes.ts::unreadClaimText`
+
+Why a claim of `unreadClaims` is refused, with its line and the two ways out.
+
+### `packages/codegen/src/bindings/facts.ts::readsAbove`
+
+Whether a claim tests a node above or beside the claimed one: a predicate or a child fact whose site climbs at least one step.
+
 ### `packages/codegen/src/bindings/routes.ts::readKinds`
 
 The kinds the typed reader produces for a node of `kind`: the kind, or its members when it is an enum, and every kind the parser shows by `kind`'s name (`shownKinds`), since a claim names what the parser shows. A kind with no enum members is read as itself. An enum kind is stored as one member's kind id, so a node of it reads as that member's kind (`ModelNode.enumMembers`): every member whose fixed text the claim's tests of the node's own text admit (`ownTextAdmits`), decided here once, so no read tests that text again. A member kept by such a test is stamped `spelled` (`ReadEntry.spelled`); a claim with no test of its own text keeps every member unstamped. The claim itself is entered unchanged, so its specificity is that of the claim as written.
@@ -1310,7 +1330,7 @@ One kind's concrete kinds, skipping kinds already in `seen`, so a supertype cycl
 
 ### `packages/codegen/src/bindings/routes.ts::ChildTest`
 
-A test a read entry runs on a node below the read node, at its `CaptureSite`: the node is one of `kinds`; or it is absent or none of `excludes`; or its text is `text`.
+A test a read entry runs on a node below the read node, at its `CaptureSite`: the node is one of `kinds`; or it is absent or none of `excludes`; or its text is `text`; or the slot at the site holds nothing (`absent`).
 
 ### `packages/codegen/src/bindings/routes.ts::Reached`
 
@@ -1374,9 +1394,13 @@ The `ChildTest`s a holder kind's node children, in order, need beyond each child
 
 `siblingTestsAt` on every kind the site's node can be; codegen stops with a diagnostic when they differ, and a claim none of them can match keeps its reason.
 
+### `packages/codegen/src/bindings/routes.ts::holdsNoSlotFor`
+
+Whether every node at a site's parent lacks a slot for the site's last step: a field negated there is always absent. False for a site above the read node, whose holders the entry's kind does not give; the test then stays, and `readTestOf` refuses it when the slot is missing.
+
 ### `packages/codegen/src/bindings/routes.ts::childTestsOf`
 
-A `ChildFact` narrowed to the `ChildTest`s a read entry runs, none when the model guarantees it on every slot it reaches. A step to a slot's only node (`countsOne`) is a count the model never guarantees, so its test stays unless another of the claim's conditions steps through that node (`reachesThrough`, or a token held there), which already needs the node to be the slot's only one. A siblings fact gives its `siblingTests`. A token fact first becomes a text condition at its `tokenSite`. A text condition tests the text, and a presence condition tests the slot's named kinds (`namedKinds`). A presence condition no slot can meet, such as a second `(_)` after the last slot's first, gives a reason as a string, as `siblingTestsAt` does. A kinds condition tests the kinds, except on an optional slot whose node the pattern captures as a member: matching that pattern does not need the node, so the test only excludes the slot's kinds the condition's kinds do not match, and is dropped when there are none. A kinds test names the kinds as the pattern does.
+A `ChildFact` narrowed to the `ChildTest`s a read entry runs, none when the model guarantees it on every slot it reaches. A step to a slot's only node (`countsOne`) is a count the model never guarantees, so its test stays unless another of the claim's conditions steps through that node (`reachesThrough`, or a token held there), which already needs the node to be the slot's only one. A siblings fact gives its `siblingTests`. An absence fact stays as it is, except where no node at its site has a slot for the field (`holdsNoSlotFor`), which the model guarantees. A token fact first becomes a text condition at its `tokenSite`. A text condition tests the text, and a presence condition tests the slot's named kinds (`namedKinds`). A presence condition no slot can meet, such as a second `(_)` after the last slot's first, gives a reason as a string, as `siblingTestsAt` does. A kinds condition tests the kinds, except on an optional slot whose node the pattern captures as a member: matching that pattern does not need the node, so the test only excludes the slot's kinds the condition's kinds do not match, and is dropped when there are none. A kinds test names the kinds as the pattern does.
 
 ### `packages/codegen/src/bindings/routes.ts::LayoutSlot`
 
@@ -1444,11 +1468,11 @@ Every wildcard claim that lands on a list kind or a declared container, one line
 
 ### `packages/codegen/src/bindings/facts.ts::ClaimFact`
 
-A vocabulary capture on a node: its path, its grammar kind (`_` for a wildcard), the field it sits under in its enclosing node (`null` for none), its predicates, whether it is top-level, the kinds enclosing it nearest first (`within`), the field literals and tokens it pins, the conditions its pattern states on the nodes below the claimed node (`children`, `ChildFact`), the flag of its path it sets when its last segment is one (`modifier`, `vocabulary.ts::modifierSegment`), and, when its pattern restricts the claimed node in a way `match` can say, that restriction as a match tree (`match`, `pinned-reader.ts::matchOf`): the fact the lead derivation joins a narrowed kind to, to name its variant. A wildcard claim's kinds are read from its enclosing kind and field (`routes.ts::admittedKinds`).
+A vocabulary capture on a node: its path, its grammar kind (`_` for a wildcard), the field it sits under in its enclosing node (`null` for none), its predicates, whether it is top-level, the kinds enclosing it nearest first (`within`), the field literals and tokens it pins, the conditions its pattern states on the nodes below the claimed node (`children`, `ChildFact`), the line its pattern starts on in `bindings.scm` (`line`), the flag of its path it sets when its last segment is one (`modifier`, `vocabulary.ts::modifierSegment`), and, when its pattern restricts the claimed node in a way `match` can say, that restriction as a match tree (`match`, `pinned-reader.ts::matchOf`): the fact the lead derivation joins a narrowed kind to, to name its variant. A wildcard claim's kinds are read from its enclosing kind and field (`routes.ts::admittedKinds`).
 
 ### `packages/codegen/src/bindings/facts.ts::ChildFact`
 
-One condition a claim's pattern states on a node below the claimed node, at its `CaptureSite`: the node is one of `kinds` (a named child, or an alternation of named children), and `captured` says whether the pattern also captures it as a member; or the node's text is `text` (a token under a field); or the node holding a token with no field is at the site, and the token is its `token` (`routes.ts::tokenSite` finds the token's slot); or the node is present (a wildcard under a field); or the node at the site holds these node children in this order, with their anchors (`siblings`), which tree-sitter matches to distinct nodes in sibling order. The routes narrow each against the model into `ChildTest`s.
+One condition a claim's pattern states on a node below the claimed node, at its `CaptureSite`: the node is one of `kinds` (a named child, or an alternation of named children), and `captured` says whether the pattern also captures it as a member; or the node's text is `text` (a token under a field); or the node holding a token with no field is at the site, and the token is its `token` (`routes.ts::tokenSite` finds the token's slot); or the node is present (a wildcard under a field); or the field at the site is `absent` (a negated field of a node the pattern reaches other than the claimed one); or the node at the site holds these node children in this order, with their anchors (`siblings`), which tree-sitter matches to distinct nodes in sibling order. The routes narrow each against the model into `ChildTest`s.
 
 ### `packages/codegen/src/bindings/facts.ts::WILDCARD`
 
@@ -1564,7 +1588,7 @@ The tests part of a `ClaimFact` (`fieldLiterals`, `absent`, `tokens`, `children`
 
 ### `packages/codegen/src/bindings/pinned-reader.ts::placementTest`
 
-The first test a placed claim's enclosing node makes besides the path to the claim, as pattern text, or nothing. It checks a field literal first, then a token, then a negated field, then a child fact, preferring any child fact over a sibling order. A grouping's members count as child facts. The child that leads to the claim places it, so `childFacts` already leaves it out. A child fact whose subject is `carried`, on the way from the enclosing node to a capture that a pattern predicate tests, does not count: the predicate's site keeps it.
+The first test a placed claim's enclosing node makes besides the path to the claim, as pattern text, or nothing. It checks a field literal first, then a token, then a negated field, then a child fact, preferring any child fact over a sibling order. A grouping's members count as child facts. The child that leads to the claim places it, so `childFacts` already leaves it out. A child fact whose subject is `carried`, on the way from the enclosing node to a capture that a pattern predicate tests, does not count: the predicate's site keeps it. Neither does a field such a node negates, unless the node is on the claim's own chain (`chain`).
 
 ### `packages/codegen/src/bindings/pinned-reader.ts::selectorText`
 
@@ -1572,7 +1596,7 @@ A slot selector as pattern text: its field, then what it selects, which is its k
 
 ### `packages/codegen/src/bindings/pinned-reader.ts::childTestText`
 
-A `ChildFact` as the pattern text of its test, written at its subject's last step: a kind, or an alternation of kinds, a field's text, a token in the node holding it, a wildcard's presence, or the order of a node's children.
+A `ChildFact` as the pattern text of its test, written at its subject's last step: a kind, or an alternation of kinds, a field's text, a token in the node holding it, a wildcard's presence, a negated field, or the order of a node's children.
 
 ### `packages/codegen/src/bindings/pinned-reader.ts::heldKinds`
 
@@ -1793,6 +1817,10 @@ The source text an item spells.
 ### `packages/codegen/src/bindings/derive.ts::Derivation::stoppedReads`
 
 The reads the derivation stopped at, which a later pass does not extend.
+
+### `packages/codegen/src/bindings/derive.ts::Derivation::unreadClaims`
+
+The claims no read reaches (`routes.ts::unreadClaims`), one line each naming the grammar, the path and the claim's line. Any line fails the inventory's run.
 
 ### `packages/codegen/src/bindings/derive.ts::vocabularyDisagreements`
 
@@ -2432,7 +2460,7 @@ What a bound name reads from the vocabulary (`boundKindName`): the namespaces it
 
 The sub-namespaces among a set of kind paths: each two-segment prefix whose root is a sub-grammar (`SUB_GRAMMARS`) and whose second segment is a top-level namespace of the set, when a kind lies beneath it. So `type.expression` is one, since the vocabulary has an `expression` namespace and kinds beneath `type.expression`; `type.literal` is none, since it holds no kind, and `type.mapped` is none, since no top-level namespace is named `mapped`. The test reads the kinds and nothing else, with no list of levels. `readVocabulary` stamps the set once over every kind (`Vocabulary::subNamespaces`), so a bound name never depends on a language's composition; `boundKindName` puts the sub-grammar before a sub-namespace the name keeps.
 
-### `packages/codegen/src/bindings/vocabulary.ts::SUB_GRAMMARS`
+### `packages/codegen/src/bindings/facts.ts::SUB_GRAMMARS`
 
 The vocabulary's sub-grammars, `type`, `pattern` and `macro`: the top-level namespaces whose kinds form a language of their own inside the host's, with namespaces that mirror the host's. A bound name beneath one puts it before the sub-namespace the name keeps (`vocabularySubNamespaces`, `boundKindName`). The vocabulary check reads a path's level from its root, and lets an alias end in another word than its target when both sit beneath one sub-grammar (`plan.ts::levelOf`, `plan.ts::aliasIssues`).
 

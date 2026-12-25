@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, posix, sep } from 'node:path';
-import { type BindingFacts, type ClaimFact, isNamedSlot, type SlotFact, type NamedSlotFact, type SlotModel, VOCABULARY_DIR } from './facts.ts';
+import { type BindingFacts, type ClaimFact, isNamedSlot, type SlotFact, type NamedSlotFact, type SlotModel, SUB_GRAMMARS, VOCABULARY_DIR } from './facts.ts';
 import { capturePaths, envelopeTargets, kindVocabs, slotTargets, readsByKind, refinedContainers } from './routes.ts';
 import { boundKindName, camel, snake } from './names.ts';
 import { grammarDisplayName } from '../grammars.ts';
@@ -374,8 +374,6 @@ export function vocabularyShortened(paths: Iterable<string>, membersOf: (path: s
 }
 
 export const HOST_NAMESPACES: ReadonlySet<string> = new Set(['declaration', 'expression', 'statement']);
-
-export const SUB_GRAMMARS: ReadonlySet<string> = new Set(['macro', 'pattern', 'type']);
 
 export function vocabularySubNamespaces(kinds: Iterable<string>): ReadonlySet<string> {
 	const paths = [...kinds].map((path) => path.split('.'));

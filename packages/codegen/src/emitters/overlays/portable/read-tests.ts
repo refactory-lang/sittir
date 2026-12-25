@@ -128,6 +128,16 @@ function conditionOf(entry: ReadEntry, predicate: PredicateFact, model: SlotMode
 
 type CountedChild = Extract<ChildTest, { readonly exactly: number }>;
 
+type AbsentChild = Extract<ChildTest, { readonly absent: true }>;
+
+function absenceConditionOf(entry: ReadEntry, child: AbsentChild, model: SlotModel, subjectOf: SlotSubjectOf): PortableCondition | string {
+	const reached = stepsOf(entry, child.subject, model, subjectOf);
+	if (typeof reached === 'string') return reached;
+	const via = [...reached.steps];
+	const last = via.pop();
+	return last === undefined ? 'a negated field reaches no slot' : { up: child.subject.up, via, plan: { op: 'absent', slots: last.slots } };
+}
+
 function countConditionOf(entry: ReadEntry, child: CountedChild, model: SlotModel, subjectOf: SlotSubjectOf): PortableCondition | string {
 	const reached = stepsOf(entry, child.subject, model, subjectOf);
 	if (typeof reached === 'string') return reached;
@@ -138,7 +148,7 @@ function countConditionOf(entry: ReadEntry, child: CountedChild, model: SlotMode
 	return { up: child.subject.up, via, plan: { op: 'and', of: [{ op: 'count', min: child.exactly, ...counted }, { op: 'not', of: { op: 'count', min: child.exactly + 1, ...counted } }] } };
 }
 
-function childPredicate(child: Exclude<ChildTest, CountedChild>): PredicateFact | string {
+function childPredicate(child: Exclude<ChildTest, CountedChild | AbsentChild>): PredicateFact | string {
 	if ('text' in child) return { operator: 'eq', capture: null, arguments: [{ text: child.text }], subject: child.subject };
 	if ('excludes' in child) return { operator: 'not-kind-eq', capture: null, arguments: child.excludes.map((text) => ({ text })), subject: child.subject };
 	if (child.kinds.length === 0) return 'a child test reaches a slot that holds no node kind';
@@ -192,11 +202,12 @@ export function distinctReadEntries(entries: readonly ReadEntry[]): ReadEntry[] 
 export function readTestOf(entry: ReadEntry, model: SlotModel, subjectOf: SlotSubjectOf, presenceOf: PresenceKeywordOf, typeOf: TypeOf): PortableCondition[] {
 	const facts = testedFactsOf(entry);
 	const pins = facts.pins.map((pin) => slotConditionOf(entry, model, subjectOf, pin.slot, (holder, slot) => keywordTestOf(holder, slot, pin.text, subjectOf, presenceOf)));
-	const absent = facts.absent.map((field) => slotConditionOf(entry, model, subjectOf, field, (holder, slot) => absenceTestOf(holder, slot, subjectOf)));
+	const negated = facts.absent.map((field) => slotConditionOf(entry, model, subjectOf, field, (holder, slot) => absenceTestOf(holder, slot, subjectOf)));
 	const counts = facts.children.flatMap((child) => ('exactly' in child ? [countConditionOf(entry, child, model, subjectOf)] : []));
-	const predicates = [...facts.predicates, ...facts.children.flatMap((child) => ('exactly' in child ? [] : [childPredicate(child)]))];
+	const absences = facts.children.flatMap((child) => ('absent' in child ? [absenceConditionOf(entry, child, model, subjectOf)] : []));
+	const predicates = [...facts.predicates, ...facts.children.flatMap((child) => ('exactly' in child || 'absent' in child ? [] : [childPredicate(child)]))];
 	const separated = facts.separated ? [separatedTestOf(entry, model, subjectOf)] : [];
-	const conditions = [...pins, ...absent, ...separated, ...counts, ...predicates.map((p) => (typeof p === 'string' ? p : conditionOf(entry, p, model, subjectOf, typeOf)))];
+	const conditions = [...pins, ...negated, ...separated, ...counts, ...absences, ...predicates.map((p) => (typeof p === 'string' ? p : conditionOf(entry, p, model, subjectOf, typeOf)))];
 	const refused = conditions.filter((c) => typeof c === 'string');
 	if (refused.length > 0) throw emitShapeFailure({ code: 'portable-read-untestable', ownerKind: entry.kind, message: `cannot test ${entry.kind} as ${entry.vocab}: ${refused.join('; ')}`, details: { vocab: entry.vocab } });
 	const unique = new Map((conditions as PortableCondition[]).map((condition) => [JSON.stringify(condition), condition]));
@@ -261,7 +272,7 @@ export function portableFactOf(
 	const slot = held === undefined ? undefined : slotAt(container, held[0]!.slot.name);
 	if (slot === undefined) return refuse(`no slot of ${container} holds the items it tests`);
 	const plans = placed.map((condition) => loweredPlan(condition.via.slice(1), condition.plan));
-	const entered = placed.map(enteredSlot);
+	const entered = placed.filter((condition) => condition.via.length > 1 || condition.plan.op !== 'absent').map(enteredSlot);
 	const { compared } = testedFactsOf(entry);
 	if (compared.length > 1) return refuse('it compares more than one pair of captures');
 	const same = compared.map((predicate) => {
