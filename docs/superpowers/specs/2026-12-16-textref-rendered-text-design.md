@@ -28,6 +28,17 @@ Read the [implementation plan](../plans/2026-12-18-textref-rendered-text.md) for
 
 **Row for built leaves** (waits for the user). `$update` on a leaf built on its own, such as `build.identifier('x')`, is refused, and the message says to update the node that holds it. [First placement](#first-placement) says why.
 
+**Rows for the members, scopes and what an edit leaves as it was** (the user, 2026-12-25).
+
+- **Members.** `$with` can be called with a callback and keeps its setters as properties. A leaf has `$update` and the readers, and no `$with`. `$trivia.with(sides)` returns a copy with those sides changed. The type a node is known by is `NodeMarker` and its type-only symbol `NodeBrand`, in the place of `HoldsSource`.
+- **After an edit, a part it left as it was is refused by `$query()` and has no positions,** like a part of a built tree. Nothing parsed the tree that now surrounds it. The message says to parse the text and to query the root which that returns.
+- **A node is empty when nothing that can hold a comment stands where its own inner comment would go.** The rule is the same for a parsed node and a built one. So go's `switch f := y(); f { }` and C#'s `return true;` are empty, and with an inner comment the second prints `return /* c */true;`. The value is checked before the node, so `$trivia.inner(5)` on `{ a; }` is refused because `5` is not an extra.
+- **Exports that leave.** `writeTrivia`, `carryParsed`, `carryPlace`, `placeOf` and the functions that write one side go from `@sittir/common/utils`. `isEmpty`, `arenaIsEmpty` and `framedSpan` go from the addons. Each goes with its last caller.
+- **Scopes.** `scope.keep()` goes. The 17 cases that change stand in the pull request.
+- **A list that is put in whole decides its own last separator.** A builder's list has none unless it is given one, also when its last item was parsed: `(a: u8, b: i8)`.
+- **A blank line at either end of a file stays while what stood at that end still stands there.** An item that `$update` changed, or whose own comment was replaced, still stands there. The rule is the same in a file that holds only comments. A snapshot edited as data keeps its blank ends also when the item there is replaced, because the data says what the ends are.
+- **The items of a parsed list are not those of a changed copy of it.** Given to the copy, they come without the comment or blank line beside their wrapper. That was so in 50 of 61,128 cases in rust and 77 of 56,456 in typescript, and is accepted for now.
+
 ## Model slot API review
 
 The user's 2026-12-21 choice of option (c) covers `RecordShape.slots: &'static [BodySlot]` and `slot_into`. The user also decided, “Keep ordinary scalar fields on both paths.” The user approved the following changes on 2026-12-21, with the [TextRef plan](../plans/2026-12-18-textref-rendered-text.md#2-resolve-grammar-choices-at-hydration). They preserve the JavaScript node API, `SlotNode` and the query plan format.
@@ -66,7 +77,7 @@ Keep `$query`, `$snapshot`, original coordinates and diagnostics on the live rea
 | `node.$with.slot(value)` | Independent receiver with that slot replaced | None |
 | `node.$with((draft, build) => { … })` | Independent receiver after writes, identical receiver without writes | None |
 | `node.$update((draft, build) => { … })` | `void` | Commit the batch to the current owner once on success |
-| `node.$trivia.with(sides)` | Independent receiver with changed sides | None |
+| `node.$trivia.with(sides)` | Independent receiver with changed sides, identical receiver when no side is given | None |
 
 Keep `$with.xxx` as the direct immutable shorthand. No `$update.xxx` family. List changes use the list on either draft. Remove the public `$edit` namespace. A caller that discards the result of `$with` has made no change to its input.
 
