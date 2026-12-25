@@ -30,7 +30,7 @@ A part of a parsed file that nobody edited is **copied**: its source text stands
 Everything else is **written**: built nodes, and what an edit changed. There the options decide every gap.
 
 - **No builder takes layout, and a built node stores none.** What a caller puts beside a node with `$trivia`, a comment or a blank line, is content and is written.
-- **From the source, a written part keeps** its comments with their line breaks, the blank lines after an item of a list, and the source's choice where the grammar offers equal forms: a list's separator, its trailing comma, a statement's `;`. It remembers no other gap.
+- **From the source, a written part keeps** its comments with their line breaks, the blank lines after an item of a list, and the source's choice where the grammar offers equal forms: a list's separator, its trailing comma ([section 10](#10-a-trailing-separator-only-when-broken) says when that one goes), a statement's `;`. It remembers no other gap.
 - **Some whitespace is content,** and no option reaches it: the inside of a string, a template, a regular expression or a comment, and the gaps between the tokens of a macro (the user, 2026-12-13: "Content, like string text").
 
 ## 2. Options
@@ -239,7 +239,7 @@ A grammar takes part by declaring `layout: { newline: 'lists' }`. Python can't y
 
 - **Rust's lists take it by default.** The fields of a struct and the variants of an enum always end in a comma. The patterns of a tuple take none by default, because a comma has a meaning there: `(a,)` is a tuple and `(a)` isn't. Nor do struct literals and struct patterns, because rustc refuses a comma after `..base` and `..`.
 - **Without a width** a list counts as broken when a line break stands after its opening or after one of its separators. A break before the closing bracket alone comes too late for the comma (the user, 2026-12-14).
-- **A parsed list that stood on several lines and ends in a comma** is read as having this delimiter, where its grammar offers it: a writer that puts it on one line leaves the comma out. *Not built. Today `g(⏎a,⏎b,⏎)` with another first item is written `g(x, b,)`.*
+- **A parsed list that stood on several lines and ends in a comma** is read as having this delimiter, where its grammar offers it: a writer that puts it on one line leaves the comma out (the user, 2026-12-25). *Not built. Today `g(⏎a,⏎b,⏎)` with another first item is written `g(x, b,)`.*
 
 ## 11. Reformat
 

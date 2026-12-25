@@ -640,7 +640,7 @@ A project's nodes have the five [node operations](2026-10-02-node-query-traversa
 
 - Before the first write, the whole batch is checked: every output, every promise, and the files on disk. A file that has changed since it was read, or a new path that is already taken, refuses the save. New files are created so that they never overwrite one. The project never deletes an old file because another arrangement has no use for it.
 - Each file interceptor runs once per file. One that refuses or skips a file ends the save.
-- If a write fails, the files written before it are restored in reverse order, without the interceptors. A file this save created is removed only if it is provably still that file, and otherwise left and reported. Whatever couldn't be put back is named with its path.
+- If a write fails, the files written before it are restored in reverse order, without the interceptors. A file this save created is removed only if it is provably still that file, and otherwise left and reported (the user, 2026-12-25). Whatever couldn't be put back is named with its path.
 - That covers ordinary errors. There is no journal for a crash, and no protection from another program that writes at the same moment.
 
 A save makes the saved state the new baseline. `discard()` goes back to the last baseline, names included.
