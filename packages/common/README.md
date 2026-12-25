@@ -38,4 +38,4 @@ The engine takes the options every engine takes. An `intercept` hook sees the la
 
 The shared guards in `@sittir/common/portable` read nodes of every bound language and answer false for a bare kind id, which names no language. A kind whose reading depends on where it sits reads by its next reading there: a method inside an impl or class body reads as a function, and a closure parameter as no parameter.
 
-See the [usage guide](../../docs/use-cases-and-examples.md), [architecture](../../docs/architecture.md), and [development guide](../../DEVELOPMENT.md).
+See the [usage guide](../../docs/use-cases-and-examples.md), [architecture](../../.claude/architecture.md), and [development guide](../../DEVELOPMENT.md).

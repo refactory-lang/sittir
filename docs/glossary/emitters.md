@@ -1503,6 +1503,7 @@ Fails generation when a kind's builder may omit a required slot that has no empt
 
 Emits a branch's `from()` resolver. A kind whose children take the container calling convention (`fromEmitsChildrenCoercer`) gets `emitChildrenFrom`. Otherwise the function emits one exported resolver per config slot (`fieldResolverName`), typed `T.<X>.LooseConfig[key]` (with `| undefined` when the input is optional and the field required), and then the coercer. Its signature is generic over the input and refuses undeclared keys (`I & RefuseUndeclared`). A spelled delimiter gives the `<const I, const O>` form, and sibling leads add their refusal. A kind with no spelled delimiter, no sibling refusal, no numeric refusal and no options parameter is declared by its seat (`seatFunction` over `refusingParam`); any other kind is its own overload set. Either way `emptyOverloads` puts the empty form in front. A kind with a list spread target adds an `(...args)` prelude that hands several arguments to the target's coercer. The body is either a direct factory call on the sole slot (when `fromBareInput` answers `value`), where a node of the kind passes through unchanged unless the kind holds its own kind, and a spelled delimiter is parsed by `spelledForm` or `spelledInterior`, or an object literal with each config slot resolved through its field resolver.
 
+```text
 /**
  * Emit a branch from() resolver — dispatches to the container calling
  * convention (positional element args) when `classifyChildFactorySurface`
@@ -1579,6 +1580,7 @@ The `SiblingLeadRefusal` a polymorph coercer's input is intersected with: the fu
 
 Emits a rest-parameter `from()` resolver for a container kind: `fn(...input: T.<X>.LooseArgs)`, declared by its row seat (`seatFunction` over `refusingParam`). The body runs the kind's admit statement and, when the kind has leading options (`leadingOptions`), splits them off the rest input (`leadingOptionsSplit`). A sole argument that is a config of the list itself, told by `isWrapperConfig` as a wrapper's own config is, is called again as the options and items it holds (`configArguments`). A config with another kind's tag is an item, though it may hold the same key. The rest input is then read through `restItems`: one array in place of the items is the item list. A kind with a numeric discriminant that does not hold its own kind also checks for a single node of the kind and returns that node as it is, never rebuilt from its storage, so it keeps its identity and everything it holds; with leading options it comes back through `withOptions`. Every other input calls `buildCallExpr` on the fresh input. The two callers, `emitRepeatedChildrenFrom` and `emitSeparatedListFrom`, supply `buildCallExpr`.
 
+```text
 /**
  * Shared body for a rest-param (`...input`) from() resolver: a sole node of
  * the resolver's own kind comes back as itself, and anything else is resolved
@@ -1671,6 +1673,7 @@ A builder with leading options is called through an untyped view with the option
 
 Emits the singular-child variant of a container `from()`. A kind with no numeric discriminant gets `optionalConfigCoercer` over `<element> | T.<X>`, passing the input to the factory cast to its first parameter. Otherwise the input type is the element type (loose-widened when the slot resolves a loose input, with `inputWiden` added) plus `T.<X>`. Unless the kind holds its own kind, a node of the kind is unwrapped: the stored child (`data[storageKey]`) goes to the factory. Other input goes through the slot's field resolver (`resolveFieldCall`) when the slot resolves a loose input, and is otherwise cast to the factory's first parameter.
 
+```text
 /**
  * Emits the singular-child variant of a container from() function.
  *
@@ -2615,7 +2618,9 @@ so the parser is generated before the render module is emitted.
 `node.rs` imports `sittir_core::VerbatimNode`, so every verbatim
 variant the module names holds the core's type. Its node support is
 printed twice: once boxing no payload, which `boxedPayloadsOf` sizes
-to answer the payloads every choice boxes, and again boxing those.
+to answer the payloads every choice boxes, and again boxing those. Kinds
+are taken in ordinal order of their names, so the output is the same from
+run to run.
 
 ### `packages/codegen/src/emitters/render-module.ts::helperSlotReadsOf`
 
@@ -2623,28 +2628,6 @@ The slots a struct's template names (as a slot or as a gate's test) that
 are backed by a hidden helper's field (`backingNodeField`), one
 `HelperSlotRead` each. A backed field the template never names renders
 nothing either way, so it is not reported.
-
-#### body
-
-```text
-// Same order the hash function sorts under — deterministic output.
-```
-
-#### body
-
-```text
-// Only user-facing nodes get templates emitted (see templates.ts
-// emitJinjaTemplates); if the jinja file exists, the node exists
-// and is userFacing.
-```
-
-#### body
-
-```text
-// --- node.rs ---
-// AnyNode enum + per-kind node structs + typed dispatch +
-// node bridge helpers.
-```
 
 ### `packages/codegen/src/emitters/render-module.ts::grammarNodesStatement`
 
@@ -3770,8 +3753,9 @@ The expression a builder binds a registered slot to: the option, else the regist
 ```text
 // A choice-mode slot (terminator, quotes/style — arms with kind ids) is a
 // native render option site: when the built node leaves it unset, the
-// node's prepare fills it from the option chain (per-tree > per-call >
-// engine > grammar default; render-module.ts's optionDefaultFills). Baking
+// node's prepare fills it from the option chain (the render call, the
+// engine's options, an adopted style, the grammar's default;
+// render-module.ts's optionDefaultFills). Baking
 // the declared default into the built node would pre-empt that chain, so the
 // factory only SETS the slot when the caller passes it. Only a
 // spelling-mode slot (no kind ids, no render-time resolution) gets the
@@ -4210,11 +4194,11 @@ its seams are decided from are the catalog's.
 ```text
 /**
  * Statically render a rule to its fixed literal text — only meaningful for
- * a rule classified `terminal` by Table 1 (`isNonterminalRuleType`,
- * rule-catalog.ts): every reachable descendant is compile-time-known text,
+ * a rule `isNonterminalRuleType` (dsl/rule-patterns.ts) classifies as
+ * terminal: every reachable descendant is compile-time-known text,
  * so there's nothing to capture at read-time. Callers gate on that
  * classification (e.g. `separatorToString` below); this function mirrors
- * Table 1's own recursive structure for the shapes actually reachable in a
+ * that predicate's recursion for the shapes actually reachable in a
  * `RenderRule` (GROUP survives wrapper-deletion; TOKEN is preserved
  * by the mechanism but excluded from `RenderRule`'s type — see
  * `RenderRule`'s doc comment — so it falls to `default` like any other
@@ -4245,7 +4229,7 @@ its seams are decided from are the catalog's.
  * Project a rule's separator metadata onto a primitive `string`. The shared
  * `RuleBase.separator` is the nested `{value, trailing?, leading?}` fact;
  * the rendering layer only needs the primitive textual separator. Gates on
- * Table 1 (`isNonterminalRuleType`) rather than a bare `StringRule` check —
+ * `isNonterminalRuleType` rather than a bare `StringRule` check —
  * ANY terminal-classified shape (a plain literal, a sequence of literals, a
  * group/variant wrapping one) has fixed, compile-time-known text and can be
  * embedded directly via `stringifyRule`. A genuinely nonterminal shape
@@ -4264,19 +4248,7 @@ its seams are decided from are the catalog's.
 
 ### `packages/codegen/src/emitters/templates.ts::isNonterminalSeparatorRule`
 
-```text
-/**
- * True when `rule` carries a genuinely nonterminal separator (Table 1,
- * `isNonterminalRuleType`) — i.e. `separatorToString` returned `undefined`
- * NOT because there's no separator at all, but because the separator's
- * text isn't compile-time-known (a `choice(',', ';')`-shaped separator has
- * no single fixed literal). Distinguishes the two `undefined` cases so
- * `emitListSlot` can reference the node struct's own runtime-resolved
- * `.separator` field (populated by render-module.ts's
- * `buildSeparatorKindMatchLines` from the wire-captured `_separator_kind`)
- * instead of silently falling through to `DEFAULT_JOIN_SEPARATOR`.
- */
-```
+Whether the rule's separator is itself a rule with more than one text (`isNonterminalRuleType`), such as typescript's `choice(',', ';')`. `separatorToString` answers `undefined` both for a rule without a separator and for one whose text is not fixed; this tells the two apart, so `emitListSlot` records no seam verdict for a list whose separator it can't know. The list view writes such a separator from the node's own.
 
 ### `packages/codegen/src/emitters/templates.ts::emitScalarSlot`
 
@@ -4359,10 +4331,11 @@ order regardless of how the printer orders its expression evaluation.
 
 ```text
 /**
- * Pick a Jinja conditional predicate name for a clause whose body emits a
- * slot. In RenderRule (wrapper-free) input, field wrappers no longer exist —
- * field metadata lives as `fieldName` on the leaf. Check leaf attributes
- * first, then transparent wrappers, then symbol/seq fallbacks.
+ * Pick the slot whose presence gates a clause whose body writes slots.
+ * RenderRule input holds no field wrappers: field metadata is the leaf's
+ * `fieldName`. The rule's own field name comes first, then a sequence's
+ * members (one that is always there before an optional one), then a choice's
+ * arms, then the symbol's name.
  */
 ```
 
@@ -4467,8 +4440,8 @@ build error naming the kind and the slots.
  * Verify each declared slot for `node` appears at least once in `body`.
  * Throws on missing slots — the gate that ensures the emitter's structural
  * rewrite didn't drop a slot reference. This is a structural check, not a
- * byte-equivalence one: the emitter is free to choose its own Jinja
- * formatting as long as every slot is referenced somewhere in the output.
+ * byte-equivalence one: the emitter is free to lay the body out as it
+ * likes, as long as every slot is referenced somewhere in it.
  *
  * A slot counts as referenced when `mentions` finds its `storageName`
  * (snake_case, what the emitter writes into the body) as a slot reference,
@@ -5444,13 +5417,7 @@ The grammar's unit kinds as sorted kind ids: every node whose model type is a ke
 
 ### `packages/codegen/src/emitters/wrap.ts::separatedList`
 
-```text
-/**
-	 * Emit a separatedList wrap function — per-instance separator capture
-	 * (`_content`/`_separator_kind`/`_leading_sep`/`_trailing_sep`). See
-	 * `emitSeparatedListWrap`'s doc comment for the wire-shape rationale.
-	 */
-```
+Emits a separated list's wrap function through `emitSeparatedListWrap`, whose entry says how the elements, the separator and the delimiters reach it.
 
 ### `packages/codegen/src/emitters/wrap.ts::emitSeparatedListWrap`
 
@@ -7419,32 +7386,9 @@ A kind with a repeated slot takes an array of what that slot holds. A kind with 
 
 ### `packages/codegen/src/emitters/templates.ts::module`
 
-```text
-/**
- * Emits per-rule `.jinja` files for the render pipeline.
- *
- * This file owns the functions that drive that emission:
- *
- *   - `runTemplateEmitter(config)` — runs the authoritative TemplateEmitter
- *     class. Walks the NodeMap, dispatches each node by
- *     its modelType, and returns a Map keyed by rule kind (values include
- *     the `@generated` header).
- *   - `writeJinjaTemplates(emitted, outputDir)` — writes the Map to
- *     disk and removes any stale `.jinja` files whose rule kinds are
- *     no longer present.
- *
- * All template generation happens inside the `AssembledNode` class
- * hierarchy in `compiler/node-map.ts`. Each `renderTemplate()` method
- * returns Jinja-shaped output directly — clause / variant inlining,
- * `$VAR` → `{{ var }}` translation, and separator-filter selection are
- * all collapsed into that one chokepoint.
- *
- * These emitted files are templates under `packages/{lang}/templates/`
- * for the retired jinja render pipeline. The live Rust render engine
- * under `rust/crates/sittir-{lang}/src/render/` is generated separately,
- * by `render-module.ts` from the render-body IR — not from these files.
- */
-```
+Turns each kind's render rule into its render body (`Body`, `@sittir/model/render-body`): slot references, presence gates, literal text and seams. `runTemplateEmitter` walks the node map, dispatches each node by its `modelType` to `TemplateEmitter`, and returns the bodies by kind with the seam census and the dropped tokens. `stampStaticSpacing` is the same walk run once before, for the seam stamps the other emitters read.
+
+`render-module.ts` prints the bodies as the grammar's Rust render functions, and `runCodegen` writes them to `.sittir/render-bodies.json`, which the validators read.
 
 ### `packages/codegen/src/emitters/templates.ts::SeamBoundaryRecord`
 
@@ -7759,15 +7703,14 @@ For a lexed kind the top rule is recorded on the context (`lexedTop`) so `emitRu
 #### body
 
 ```text
-// Seq members concatenate
-// with NO compile-time boundary spaces — the render-time
-// SpacingWriter inserts a space exactly where a word-class char
-// would collide with a word-class char across write seams. This
-// replaces the former four-case conditional-boundary matrix (with
-// its absorb-into-conditional helpers and the emitted[i-2]
-// outer-absent lookback): a boundary space's presence depends on
-// whether optional neighbours render — runtime information the
-// matrix could only simulate, and the writer simply observes.
+// Seq members are joined pairwise: a boundary whose outcome is known here
+// is baked into the body, and one that depends on what renders beside it is
+// left to the render-time SpacingWriter, which puts a space exactly where
+// two word characters, or two characters that would lex as one token, meet.
+```
+
+#### body
+
 ```text
 // Two DIFFERENT grammar-tree positions — possibly straddling a SEQ/
 // CHOICE boundary — can carry the SAME fieldName and merge into ONE
@@ -7780,38 +7723,25 @@ For a lexed kind the top rule is recorded on the context (`lexedTop`) so `emitRu
 #### body
 
 ```text
-// Static seams: askama compiles adjacent template literals into ONE
-// write, so the render-time writer never sees a seam between two
+// Static seams: `concat` merges adjacent texts into one, which is printed
+// as one write, so the render-time writer never sees a seam between two
 // static tokens — neither two words ('abstract' + 'class' glued to
 // 'abstractclass') nor a punctuation merge-hazard pair ('..' +
 // '=>' glued to '..=>', which re-lexes as '..=' plus a dangling
-// '>'). Apply the writer's exact invariant — BOTH halves, word
-// seam and hazard-pair seam — to the statically-known seam chars.
-// A '}' left edge or '{' right edge is always TEMPLATE SYNTAX
-// ('}}'/'%}' and '{{'/'{%'), never a real brace: separateBraceFromTag splits
-// real braces with spaces ('{ '/' }'), which makes them seam-inert.
-// A tag boundary is baked too when both edge classes are known
-// (the writer would decide identically); otherwise it is left
-// glued for the writer, which sees the real rendered characters.
+// '>'). The emitter decides such a seam itself: two known characters get a
+// space unless a declared seam arm says otherwise, and an arm that would
+// glue two word characters is refused (`seam-word-hazard`). A marker edge
+// (`MARKER_EDGE`) is always glued.
 ```
 
 #### body
 
 ```text
-// Tag-boundary subdivision: when both sides' edge CLASSES are
+// A boundary beside a slot: when both sides' edge CLASSES are
 // statically known the writer's outcome is a constant — derivable,
 // and baked. word×word always spaces; a no-word-seam combo is
 // glued only if no literal-merge pair exists for the class combo
 // (concrete characters alone decide a possible pair — varying).
-```
-
-#### body
-
-```text
-// Tag boundary: decide from edge CLASSES. A derivable
-// outcome is baked exactly like a fixed×fixed seam —
-// same predicate, so the runtime writer (which sees a
-// baked space as a not-word left char) agrees with it.
 ```
 
 #### body
@@ -8118,30 +8048,14 @@ A choice whose arms share no slot lowers to one block per arm, each gated on its
 #### body
 
 ```text
-// No slot, no fieldName. Two sub-cases:
+// No slot, no fieldName. In order:
 //
-// A) Synthetic exclusive-arms choice (from `buildBranchRenderRuleFromForms`):
-//    Identified by the sentinel id `__synthetic_exclusive_choice__`. Arms
-//    are mutually exclusive at runtime (grammar guarantee) but we must emit
-//    ALL of them as conditionals so every arm can fire. Each arm emits as
-//    `{% if disc | isPresent %}...{% endif %}`. Concatenating them is correct
-//    because only one fires at runtime.
-//
-//    JINJA_COND_FULL_RE's greedy match treats the concatenated result as a
-//    single conditional block, so the seq boundary checker sees the whole
-//    choice as one conditional unit (correct inner-present boundary; no
-//    outer-absent space inserted between prefix and a non-firing arm).
-//
-// B) Pure-literal choice (punctuation alternates, no data slot): emit
-//    only the first non-empty arm (original behaviour). This also covers
-//    real grammar choices with no registered slot (e.g. group-internal
-//    unregistered choices) — these use first-arm semantics.
-```
-
-#### body
-
-```text
-// Emit ALL arms — concatenated conditionals, only one fires at runtime.
+// - a choice whose arms share slots has a partition (`emitPartitioned`);
+// - where every arm that writes a slot can be gated on one of the owner's
+//   slots, each arm is a block gated on its own, and one fires at runtime;
+//   a single literal arm beside them is their fallback;
+// - otherwise the first arm that writes anything is written: a choice of
+//   literals alone (punctuation alternates), or one with no registered slot.
 ```
 
 #### body
@@ -11846,8 +11760,9 @@ It reads a coordinate (`READ_COORDINATE`).
 The `prepare` lines that fill a node's prepare-filled slots
 (`defaultedSlots`) when the node arrived without them: `UnitSlot::fill_unit`
 with `ctx.options.site_arm(<site>).arm`, the arm the option chain resolved for
-the slot's choice site (per-tree, engine, then the grammar's declared
-default), which builds the unit that arm names (`FromKindId`). A value the
+the slot's choice site (the render call, the engine's options, an adopted
+style, then the grammar's declared default), which builds the unit that arm
+names (`FromKindId`). A value the
 caller set is never replaced.
 
 ### `packages/codegen/src/emitters/render-module.ts::slotGapFills`

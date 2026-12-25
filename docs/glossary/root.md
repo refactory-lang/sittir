@@ -226,9 +226,7 @@ prompt. The injected list is written nowhere, so a test that gates an arbitrary 
 #### body
 
 ```text
-// Write per-rule `.jinja` files to packages/<grammar>/templates/
-// (feature 011). writeJinjaTemplates also deletes stale `.jinja` files
-// whose rule kind is no longer in the grammar.
+// The render bodies by kind, in ordinal order: the validators' catalog.
 ```
 
 #### body
@@ -246,37 +244,24 @@ prompt. The injected list is written nowhere, so a test that gates an arbitrary 
 #### body
 
 ```text
-// --- grammar-owned Rust render-module emission --- When `--all` is set for
-// a supported grammar, also emit hash.rs / hash.ts so the native backend
-// and the TS backend can detect template-bundle drift at runtime.
-// The hash is computed over the same `.jinja` bodies that were just written
-// above — this keeps the TS-side and Rust-side derivations in lockstep.
+// With `--all`, the grammar's Rust render module is written too. The hash in
+// hash.rs and hash.ts covers node.rs and options.rs, so an engine refuses an
+// addon built from other generated code.
 ```
 
 #### body
 
 ```text
-// Copy the per-kind `.jinja` files into the grammar crate's templates/
-// directory so askama's build-time `#[template(path =...)]` can
-// resolve them. Stale files (no longer in the generated copy plan) are
-// removed so regenerations don't accumulate dead templates.
+// kind_ids.rs exports one pub const per kind, matching the TS-side TSKindId
+// enum.
 ```
 
 #### body
 
 ```text
-// Write per-grammar kind_ids.rs (Phase B: KindID runtime migration).
-// This file exports one pub const per kind matching the TS-side TSKindId enum.
-```
-
-#### body
-
-```text
-// Rebuild the corresponding N-API binding so the native render path
-// picks up the new templates. Askama compiles templates at the
-// crate's build time via proc macro; without a rebuild, native
-// baseline collection silently falls back to TS render with the
-// previous templates baked in. Opt out with --no-build-native.
+// Rebuild the grammar's native addon, so that it holds the code just
+// written: an engine refuses an addon whose hash is another one. Opt out
+// with --no-build-native.
 ```
 
 #### body
@@ -917,7 +902,7 @@ The build table's pick diagnostics pass the same gate. `portable-presence-unflag
 // Phase 2: Link — pass the include filter so derivation passes know
 // whether to mutate the rule tree or only log to the sidecar. Also
 // thread the pipeline's live `diagnostics` sink — without this,
-// Link-phase diagnostics (e.g. `non-literal-separator`) land in a
+// Link-phase diagnostics (e.g. `inline-cycle-search-limit`) land in a
 // throwaway sink `link()` discards internally and never reach the
 // surfacing code below.
 ```
@@ -994,7 +979,7 @@ The build table's pick diagnostics pass the same gate. `portable-presence-unflag
 
 ```text
 // Surface accumulated compiler-phase warnings — e.g. the link-phase
-// `non-literal-separator` warning — to the author. `fail` diagnostics
+// `inline-cycle-search-limit` warning — to the author. `fail` diagnostics
 // already halted the pipeline via assertCompilation above.
 //
 // Deliberately scoped to `severity === 'warning'` AND `scope ===

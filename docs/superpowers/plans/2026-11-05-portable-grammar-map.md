@@ -65,7 +65,7 @@
 **Status:** done as f9421082e (2026-11-05, docs to master).
 
 **Files:**
-- Create: `docs/superpowers/notes/2026-11-05-portable-features-proposal.md`
+- Create: `docs/archive/superpowers/notes/2026-11-05-portable-features-proposal.md`
 
 **Interfaces:**
 - Produces: the approved feature tree, package list and Python mapping that Tasks 5 and 7 implement. No other task starts its content moves before approval.

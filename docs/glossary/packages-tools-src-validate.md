@@ -408,7 +408,7 @@ The grammar package's generated `kindIdFromName`, from the required types module
 // Hash-verify the grammar's generated content before any consumer touches
 // it. This is the universal choke point — every validator, every probe,
 // every dev tool that loads a grammar funnels through here. See A5 in
-// docs/superpowers/conventions/2026-05-15-024-cleanup-rules.md.
+// docs/archive/superpowers/conventions/2026-05-15-024-cleanup-rules.md.
 ```
 
 ### `packages/tools/src/validate/common.ts::NodeToConfigOpts`
@@ -1468,7 +1468,7 @@ The kind a `surfaceLabel` names, or the entry itself when it carries no surface.
 
 ### `packages/tools/src/validate/glossary-keys.ts::GLOSSARY_TREES`
 
-The four source trees the glossary covers, as paths from the repo root. The tool reads only these trees, and a key naming a file outside them is `out-of-scope-file`.
+The five source trees the glossary covers, as paths from the repo root. The tool reads only these trees, and a key naming a file outside them is `out-of-scope-file`.
 
 ### `packages/tools/src/validate/glossary-keys.ts::GLOSSARY_DIR`
 

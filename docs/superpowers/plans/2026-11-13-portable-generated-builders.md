@@ -300,7 +300,7 @@ Until Task 6 lands, `portable/table.ts` is still shipped and still walked at run
 
 - [x] **Step 1: Retire the conformance mirror** (`tool portable-conformance` and its ceilings). The generated modules' type-check replaces it.
   - The mirror is today the only check of `packages/<lang>/tests/*.portable.test-d.ts`, which each package's `tsconfig.json` excludes. Each package's own type-check, which CI runs, now includes them, and `packages/tools/tests/portable/type-tests-checked.test.ts` fails if a package excludes one. Java and Go exclude their `map-fits` test, whose maps don't fit yet; their conformance plan owns it.
-- [x] **Step 2: Add the emit-diagnostic ratchet,** per grammar, at Task 4's counts. `packages/tools/diagnostic-ceilings.json` is that ratchet: it counts the emit diagnostics of python, rust and typescript with every other code, and Java and Go carry no ceilings (the user, 2026-12-22). An MVP path with any diagnostic fails generation once the user names the sets.
+- [x] **Step 2: Add the emit-diagnostic ratchet,** per grammar, at Task 4's counts. `packages/tools/diagnostic-ceilings.json` is that ratchet: it counts the emit diagnostics of python, rust and typescript with every other code, and Java and Go carry no ceilings (the user, 2026-12-22). There is no list of paths that must never be missing: the falling count is enough (the user, 2026-12-25).
 - [ ] **Step 3: Run every gate:** the ratchets, validate history against base, the suite, the workspace type-check, and the times against the baseline.
 - [ ] **Step 4: Open the PR** with `Owner: sittir-design` on the first line, the API rows (every public export added, changed or removed, before → after), the counts and the times. Brainstorm reviews, and the merge needs the user's word.
 

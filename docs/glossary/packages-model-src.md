@@ -135,42 +135,13 @@ A list's delimiter: `mandatory`, `optional`, or `none`.
 
 ### `packages/model/src/node-model-members.ts::PolymorphVariantDescriptor`
 
-```text
-/**
- * (source-homonym resolution, decision 6 outcome revision — renamed, not
- * removed.) This field is the descriptor's OWN discriminated-union tag
- * (structurally identical in role to `rule.type`), not the authorship/
- * provenance homonym decision 6 targets: its two values name which of the
- * two shapes below is present. It drives live variant dispatch —
- * `packages/tools/src/validate/common.ts`'s `inferOverrideHelperVariant` /
- * `inferPolymorphVariant` (`switch (desc.definedBy)`) and
- * `read-render-parse.ts`'s `if (desc.definedBy !== 'override') continue` —
- * and the JSON serialized into node-model.json5 is this union's wire
- * format, so there is no compile-time narrowing once round-tripped.
- * Renamed from `source` → `definedBy` (decision 7 small cleanup b) so the
- * stem no longer collides with the provenance vocabulary.
- */
-```
-
-`'enrich'` when every arm of the descriptor's kind came from enrich's
+`definedBy` is `'enrich'` when every arm of the descriptor's kind came from enrich's
 automatic variant stamping, with no `variant()` override touching any of
 them; `'override'` otherwise. `factory-map.ts`'s `collectVariantAdoptedBranches`
 computes it by ANDing every one of the kind's `VariantChild.definedBy`
 values.
 
-```text
-/**
- * Descriptor telling validators how to stamp `$variant` on a derived
- * polymorph config when the caller didn't supply it (read-derived
- * shapes, `.from()` Loose wrappers). Serialized into node-model.json5's
- * `polymorphVariants` section; consumed by `nodeToConfig` via
- * `validate/common.ts`.
- *
- * Lives in codegen — not `@sittir/types` — because the descriptor is
- * codegen/validator-internal. Consumers of `@sittir/types` should never
- * see it.
- */
-```
+`childKind` maps each child kind to the variant it stands for. The node map holds one descriptor per kind with variants (`polymorphVariants`).
 
 ### `packages/model/src/node-model-members.ts::DisplayUnionMember`
 
@@ -775,11 +746,9 @@ A replacing entry's function form, `($, member) => rule`: it receives the layer'
 ```text
 /** SYMBOL leaf — structurally mirrors tree-sitter's ambient `SymbolRule<Name>`
  *  (`{ type: 'SYMBOL'; name: Name }`). Defined as sittir's OWN interface,
- *  not an alias of the ambient type: this module renames its authoring
- *  shapes to the `<X>Rule` form (decision 5), so a local `SymbolRule` alias
- *  would shadow — and self-reference — the ambient `SymbolRule` it used to
- *  point to. Kept byte-identical in shape; only the definition strategy
- *  changed. */
+ *  not an alias of the ambient type: this module names its shapes
+ *  `<X>Rule`, so a local alias called `SymbolRule` would shadow the ambient
+ *  one and refer to itself. */
 ```
 
 ### `packages/model/src/grammar-json.ts::GrammarRule`
@@ -1099,8 +1068,8 @@ every phase from link on; both are set by the token-interior pass, not by the DS
 
 ```text
 /**
-	 * Declared structural fact (doctrine decision 3's corollary): the
-	 * variant-adoption CHOICE arms `classifyHiddenChoiceRule`
+	 * Declared structural fact: the variant-adoption CHOICE arms
+	 * `classifyHiddenChoiceRule`
 	 * (compiler/link.ts) ERASES when it flattens a hidden CHOICE into this
 	 * `SupertypeRule`'s `subtypes: string[]`. Before the flatten, each
 	 * qualifying arm is a bare ALIAS/SYMBOL ref that is alias-minted (no
@@ -1272,24 +1241,8 @@ Beside its flanks and `terminated`, it carries the kinds a list's positions add:
 /**
  * EnumRule — a normalized choice-of-strings.
  *
- * EnumRule is now a type alias for ChoiceRule. The ENUM discriminant is retired;
- * enum-ness is detected structurally via isEnumChoiceRule(). Shape-compatible with
- * ChoiceRule (both expose `members`); every member is a StringRule. The provenance
- * moves to `metadata.author`/`metadata.classifiedBy` (debt: source-homonym
- * resolution, decision 6).
- */
-```
-
-```text
-/**
- * (debt: source-homonym resolution, decision 6) `RuleSource` ('grammar' |
- * 'promoted' | 'override') is DELETED. It wore two different facts under
- * one name: WHO authored a rule's text (grammar / override — now
- * `RuleMetadataShape.author`, which also covers 'enrich' and 'evaluate'),
- * and WHETHER a classification was declared or inferred by link's
- * structural classifier (the former 'promoted' value — now
- * `RuleMetadataShape.classifiedBy: 'grammar' | 'link'`, a separate axis,
- * not an authorship fact). See `dsl/rule-metadata.ts`.
+ * A type alias for ChoiceRule: a rule is an enum by its shape
+ * (`isEnumChoiceRule()`), and every member is a StringRule.
  */
 ```
 

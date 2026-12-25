@@ -1,8 +1,8 @@
 # Generated portable builders and projections
 
-**Status:** proposed, 2026-11-13. The shape, the surface, the pin and the emitter-gap rule are the user's approved answers to the example set; the user approved decisions 1, 2, 3 and 6 and the public export rows on 2026-11-14. Decisions 4 and 5 change no surface and are accepted as emitter-internal. The user approved decision 7 and "a parse returns the projection" (under the surface) on 2026-11-14.
+**Status:** approved and mostly built: the generated builders and projections of five languages are on master. Written 2026-11-13. The shape, the surface, the pin and the emitter-gap rule are the user's approved answers to the example set; the user approved decisions 1, 2, 3 and 6 and the public export rows on 2026-11-14. Decisions 4 and 5 change no surface and are accepted as emitter-internal. The user approved decision 7 and "a parse returns the projection" (under the surface) on 2026-11-14.
 
-**Prototype:** branch `probe/portable-generated` (no PR). The emitter is `packages/tools/src/portable/prototype/emit.ts`, and its output is `packages/{python,typescript}/src/portable/prototype.ts`.
+**Emitters:** `packages/codegen/src/emitters/pinned/portable-build.ts` and `portable-project.ts`. Their output is `packages/<lang>/src/portable/`.
 
 ## The end state
 
@@ -484,7 +484,7 @@ Python's tail is `add` in 171 slots and `arithmetic.add` in 2, its statement lis
   - **A fold's id is the parser's public symbol for its name** (design's finding, 2026-12-01). The parser already shows every kind under a fold by that one symbol (rust 263 for the three `qualified_identifier` kinds). A read stamps it, and a built node carries it.
   - **A fold's placement is checked at run time only in the `'runtime'` admit mode** (the maintainer, 2026-11-30). A folded node placed at a slot has its children checked against the grammar kind that position holds, through the handle's `admit`, which is off in the default `'compileTimeOnly'` mode and costs nothing there. A typed caller is proved by the slot's type. An alias over one grammar kind is not a fold and is unchanged: python's `method_declaration` over `function_definition` keeps the display's id, and `build.methodDeclaration` takes `function_definition`'s parameters.
 
-## Diagnostics and the MVP sets
+## Diagnostics
 
 Generation reports, by name:
 
@@ -496,12 +496,10 @@ Generation reports, by name:
 | `portable-emit-type` | the generated module fails its type-check |
 | `portable-emit-tail-is-path` | a slot's tail is the full name of another path in the grammar (decision 9) |
 
-The conformance ruling ("an MVP set per language") maps onto them like this:
-- On a path in the language's MVP set, any of them fails generation.
-- Outside the set, it's a warning, the path isn't generated, and the ratchet counts it per grammar at today's ceilings. Ratchets only tighten.
-- `portable-emit-tail-is-path` fails generation on every path, in the set or not.
-
-The MVP sets themselves are the user's choice. Until they're named, every path generated today counts as outside, and the ratchet holds the line.
+A path with any of them isn't generated, and a test counts them per grammar. The
+count may only fall. There is no list of paths that must never be missing (the
+user, 2026-12-25: the count is enough). `portable-emit-tail-is-path` fails
+generation on every path.
 
 ## Public exports
 
@@ -539,5 +537,5 @@ Approved by the user, 2026-11-14.
 - Its Tasks 1–5 stand. Their grammar map, `InputOf`, `ReadOf`, overrides and token texts are what the generated signatures use.
 - Its Task 6 (typing `PortableRuntime.read` and `build`) is superseded: the generated functions carry the types, and `PortableRuntime` goes. Its honest-read items (typescript `identifier.qualified`) move to this work's projection task.
 - Its Task 7: `PortableEngine<C>` is the generated engine's type over a composition.
-- Its Task 8 is unchanged. A language feature's builders generate into its grammar package.
+- Its Task 8 stands for the builders of a language's area features, which are features of the shared vocabulary (bindings spec § 4.1).
 - Its Task 9's gates swap the conformance mirror and its ratchet for the generated modules' own type-check, with the emit diagnostics above counted at today's ceilings.

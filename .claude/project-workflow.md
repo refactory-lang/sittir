@@ -29,7 +29,7 @@ Developer diagnostics live behind the unified `sittir` CLI (`@sittir/cli`). Pref
 - `grammar-rule` — prints one rule of a grammar's `.sittir/src/grammar.json` compactly (`-g <grammar> <kind>`); the raw rule, where `probe-stages` shows the rule at each compiler phase
 - `type-errors` — counts a type-check log's errors per package (`--log <path>`, `--json`); refuses a log with an error record it does not parse
 - `cargo-test-tally` — passed, failed and ignored per binary and in total from a `cargo test` log (`--log <path>`, `--storage <label>`, `--json`); refuses a log whose result lines disagree with its per-test lines
-- `check-baseline` / `check-perf` / `check-jinja` — regression gates and invariant checks
+- `check-baseline` / `check-perf` — regression gates
 - `propose-14` — signature-conformance ratchet: per-module classification table (`--table`), committed-baseline regression gate (`--update` to lower the baseline in a sweep PR)
 - `list-kinds`, `classify`, `phantom-kinds`, `field-provenance`, `grammar-diagnostics`, `assemble-shape-census` (per-modelType histogram of the rule shape each `Assembled*` constructor receives) — discovery tools
 - `inspect-type`, `inspect-refs`, `compare-overrides` — inspection tools

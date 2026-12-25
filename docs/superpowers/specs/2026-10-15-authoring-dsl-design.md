@@ -12,7 +12,7 @@ It replaces three things: the `bindings({ hash, patches, renames, leads, splits 
 
 The rewrite is staged in `docs/superpowers/plans/2026-10-15-authoring-dsl-rewrite.md`. Its first stage reshapes every layer and must be byte-identical to the 2b head, except that three provenance keys leave `grammar.json`.
 
-Status: ruled. The maintainer answered the open questions on 2026-10-15. §12 lists the mechanisms this design chose within those rulings.
+Status: built, except three parts: renames that reach the parser (§ 2.4, § 3.3), the proof of a regrouping (§ 3.4), and a blank stored as a blank. The maintainer answered the open questions on 2026-10-15. §12 lists the mechanisms this design chose within those rulings. Where the text says "today", it means the code before the rewrite.
 
 ## Rulings
 
@@ -370,7 +370,7 @@ export default grammar(
 - **The staleness hash** is the named export `hash`. `assertBindingsFresh` reads it from there, never from the grammar config.
   - `compile` checks freshness before it evaluates the top layer. A stale layer then reports the regenerate command, not a missing site.
   - The hash covers bindings.scm and the vocabulary, not grammar.sittir.ts. A layer-1 change that moves a site is caught when the layer evaluates (`edit-site-missing`, and the alias check in §3.2) and by the regeneration drift check.
-- **The derived kind renames are `rename` entries** (§3.3): each kind the bindings claim takes its bound name in the parser, as field names do ("Kind renames reach the parser", 2026-11-20). The layer exports no `renames` map.
+- **The derived kind renames are `rename` entries** (§3.3): each kind the bindings claim takes its bound name in the parser, as field names do ("Kind renames reach the parser", 2026-11-20). The layer exports no `renames` map. Not built: the generated layers still export `renames`, and rust's parser still says `function_item`; the rule-library plan changes it.
   - A rename the derivation refuses is reported by the inventory with its reason: a merge (onto an existing kind, or one another rename already gives), the start rule, a `factoryInline` kind, or a change of hiddenness.
   - A variant the bindings claim takes its claim's name. A kind they don't claim keeps its base name, except a variant of a renamed kind, which follows its parent (§3.3).
 - **Paths are derived against layer 1's result.** The inventory derives every path there, and the existence and alias checks run when the layer evaluates, as today.
@@ -393,6 +393,7 @@ The "parser" column says whether tree-sitter sees the edit, or only the model do
 | replace | a rule, or `($, member) => rule` | `replace(rule, path, rule)` | yes | stays as today's literal entry; gains the function form and the inline form |
 | `copy` | used inside a replacement | `copy(source, path? \| { path?, name? })` | yes | new; the copy primitive (§4) |
 | `narrow` | `narrow(...admits)`, `narrow.except(...admits)` | through `edit()` | yes | new (§5.1) |
+| `merge` | `merge(...)` (`dsl/verbs/merge.ts`), used by the generated layers | — | yes | a declared merge of kinds onto one display (§3.2) |
 | `lead` | `lead(item, field, ...admits)` at a list's `.` | — | yes | moves from the bindings record; a helper over `copy`, `narrow`, `replace` and `alias` (§5.2) |
 | `match` | the admit builder of `narrow` and `lead` | — | — | stays (§5.3) |
 | `rename` | `rename(to)` at `.` | — | yes | moves from the bindings record; a real verb with no user yet (§3.3) |
@@ -478,7 +479,7 @@ The generated grammar bindings use it: each derived kind rename (§2.4) is a `re
     - the helper's body references that rule, or another helper that serves it (otherwise `vocabulary-serves-unrelated`). The link runs from the helper to the served rule only. It passes through minted rules and copies by their own bodies' references: a copy does not stand for its source, since its body may no longer reach what its source reaches.
 
     Rust's `block` is reauthored with `accepts-invalid-syntax` to drop the label rustc rejects on a body. `label_block_expression` serves it: the labelled block the reauthoring moves out of `block`. `_block_or_label_block_expression` serves it too, admitting both where an expression ends with a block.
-  - An `alias-shape` reauthoring may be proved a regrouping: its language is upstream's, regrouped into helpers. The proof both justifies the cause and verifies the rule.
+  - **Not built:** an `alias-shape` reauthoring may be proved a regrouping: its language is upstream's, regrouped into helpers. The proof both justifies the cause and verifies the rule.
     - **Justified.** A rule no `PROVOKING_CODES` code provokes is justified by a passing proof. A failing proof leaves `rule-reauthored-without-cause`, and its message says the proof failed. A provoked rule is justified by its codes as before. It raises nothing either way.
     - **Verified.** A passing proof verifies the rule. A failing one leaves it counted by the hand-written rule ratchet.
     - **What is compared.** The rule's final body, its `edits:` applied, against the enriched upstream body of the same rule. The enriched upstream is one snapshot, taken with no edits and before the first layer's token redefinitions apply, so a redefined token is compared with upstream's own. `copy.base` reads the same snapshot.
