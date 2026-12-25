@@ -8,7 +8,7 @@
 
 The first draft followed the user's earlier pick "B: record derived", which derived the record's type from the classes in codegen. (a) replaces that for the node model. The record is now derived from the node model's declared shapes, in the package.
 
-The plan is `docs/superpowers/plans/2026-12-11-model-package.md`. The user approved it with its executor, and it follows this amended spec.
+The plan is `docs/archive/superpowers/plans/2026-12-11-model-package.md`. The user approved it with its executor, and it follows this amended spec.
 
 ## Why
 

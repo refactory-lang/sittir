@@ -206,6 +206,7 @@ formal_parameters: reauthored('accepts-invalid-syntax', [/* six witnesses */], (
 - `array_pattern`: elements, then optionally `, rest` with no trailing comma (ECMAScript 14.3.3 ArrayBindingPattern).
 - `object_pattern`: properties, then optionally `, rest` with no trailing comma.
 - Destructuring assignment shares these rules, which is correct: ECMAScript's AssignmentPattern has the same rest-last form.
+- **`this` as a parameter** stays in functions, methods and function types. An arrow function (TS2730) and a constructor (TS2681) refuse it, so their parameter lists don't take it. The portable reader keeps such a list as a raw node until then: typescript's ceiling in `portable-admission-ratchet.test.ts` went from 1 to 4 for it and returns to 1 with this row (the user, 2026-12-24: "Raise now, patches after").
 - Prefer `alias` to an existing kind over minting new visible kinds. A minted kind is a generated-surface change (Review Focus 2).
 
 - [ ] **Steps 1–5:** As in Task 2.1.
@@ -354,8 +355,11 @@ The work is in `packages/rust/grammar.sittir.ts`, with the test in `packages/rus
 | row | rule | authored constraint | production |
 | --- | --- | --- | --- |
 | `self` parameter not first | `parameters` | `self_parameter` only as the first item | Rust Reference, Functions: FunctionParameters |
+| a label on a block that is no expression of its own | `block` | the block of a function, `if`, `else`, `while`, `for`, `loop`, `unsafe`, `async`, `const`, `gen` or `try` takes no label. A block used as an expression keeps it, a closure's body included: rustc takes `|| 'a: {}` | Rust Reference, Loops and other breakable expressions: LabelBlockExpression |
+| `self` in a function type | `function_type` | its parameters take no `self_parameter`: rustc refuses `fn(self: X)` | Rust Reference, Function pointer types: MaybeNamedFunctionParameters |
 | `unsafe unsafe`, `async` before `const` | `_item_modifiers` (from rust#256) | `seq(optional('default'), optional('const'), optional('async'), optional(choice('unsafe', 'safe')))` with at least one present | Rust Reference, Functions: FunctionQualifiers |
 
+- The rows on labels and on `self` in a function type also bring a ceiling back. The portable reader keeps such a node raw, so rust's ceiling in `portable-admission-ratchet.test.ts` went from 7 to 23 for them (the user, 2026-12-24: "Raise now, patches after"). It returns to 8, or to 7 if a closure with a labelled block gets a portable form.
 - `default` is the specialization modifier and precedes the qualifiers in rustc's parser. Check that `default unsafe fn` and `const unsafe fn` stay valid, and that `const async fn` still parses: the Reference admits it, and rustc rejects it later.
 
 ## Stage 5: valid syntax the trackers report as rejected

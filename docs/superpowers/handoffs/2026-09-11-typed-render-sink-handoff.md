@@ -1,6 +1,6 @@
 # Typed render sink — handoff
 
-Plan: `docs/superpowers/plans/2026-09-11-typed-render-sink-plan.md`. Branch
+Plan: `docs/archive/superpowers/plans/2026-09-11-typed-render-sink-plan.md`. Branch
 `feat/strict-rebuild-from-source`. Spec rewritten to its end state:
 `docs/superpowers/specs/2026-07-24-spacing-writer-design.md`.
 
@@ -31,7 +31,7 @@ Plan: `docs/superpowers/plans/2026-09-11-typed-render-sink-plan.md`. Branch
   `write_fmt`, `Formatter`, and jinja/askama; ran the before/after
   benchmark; swept two stale Askama mentions in
   `docs/glossary/emitters.md`; added a "carried in" note to
-  `docs/superpowers/plans/2026-09-11-source-coordinates-plan.md`'s header.
+  `docs/archive/superpowers/plans/2026-09-11-source-coordinates-plan.md`'s header.
 
 ## Byte-identity result
 
@@ -145,7 +145,7 @@ parse deep-read only walks a chosen kind set, so it never sees the drop
 either. Witness: `packages/python/tests/for-in-clause-separator-witness.test.ts`
 (`it.fails`). Sibling: typescript `for_statement.condition` silently drops
 its `;` terminator, same class, singular form. Owned by
-`docs/superpowers/plans/2026-09-11-source-coordinates-plan.md`, which now
+`docs/archive/superpowers/plans/2026-09-11-source-coordinates-plan.md`, which now
 carries a "Carried in" note in its header naming both the defect and the
 validator blind spot — its coordinate/gap-classification work is the first
 place a fix has the right shape to land.
@@ -175,7 +175,7 @@ entries were retired along with it.
   `JINJA_COND_FULL_RE`; those names are already gone from source, so the
   remaining mentions describe retired behavior under a current name and
   need per-entry review rather than a mechanical rename.
-- `docs/superpowers/plans/2026-09-11-source-coordinates-plan.md`: header
+- `docs/archive/superpowers/plans/2026-09-11-source-coordinates-plan.md`: header
   gained a "Carried in" paragraph (see "Open defect carried forward"
   above).
 
@@ -189,7 +189,7 @@ byte-identical.
    python module statements, rust items, typescript statements — even
    where a `(_)/after: blankline` declaration exists. This is trivia the
    source-coordinates plan's gap classification is meant to carry;
-   `docs/superpowers/plans/2026-09-11-source-coordinates-plan.md`'s header
+   `docs/archive/superpowers/plans/2026-09-11-source-coordinates-plan.md`'s header
    note now lists it alongside the separator-drop defect.
 2. **rust `struct_pattern`** has `lbrace`/`rbrace` option sites but no
    declared spacing default, so patterns render tight
@@ -265,12 +265,12 @@ The generated `FromNapiValue` for the `_indent`/`_dedent` token nodes defaults `
   `napi_get_named_property` at a time), against the sink's 0.71%. Render
   by tree handle against a resident native tree instead of
   re-materialising the JS object graph per call — the direction
-  `docs/superpowers/plans/2026-09-11-source-coordinates-plan.md` already
+  `docs/archive/superpowers/plans/2026-09-11-source-coordinates-plan.md` already
   points at — is the real lever; do not micro-optimise the sink itself
   (`#[inline]` measured ~0.2% of runtime, and a generic `Render::render<W>`
   is blocked by the `&dyn Render` uses in `sittir-core/src/render.rs` and
   every generated `render_node_dispatch`).
-- `docs/superpowers/plans/2026-09-11-source-coordinates-plan.md` lands on
+- `docs/archive/superpowers/plans/2026-09-11-source-coordinates-plan.md` lands on
   this sink next: its `NodeCoordinate` needs no attached source, and
   `RenderSink::slice` reads the tree through the context — the render
   context (options table plus the engine's live trees) becomes an argument

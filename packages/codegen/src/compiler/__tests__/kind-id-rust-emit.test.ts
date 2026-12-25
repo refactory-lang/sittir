@@ -7,7 +7,7 @@ import { buildRuleCatalog } from '../rule-catalog.ts';
 import { assemble, AssembleCtx } from '../assemble.ts';
 import { linkPredicted } from '../../__tests__/helpers/linked.ts';
 import { normalizeGrammar } from '../normalize.ts';
-import { emitKindIdRust } from '../../emitters/kind-id-rust.ts';
+import { kindIdsEmitInput } from '../../emitters/kind-id-rust.ts';
 import type { RawGrammar } from '../types.ts';
 import type { GeneratedIdTables } from '../../dsl/symbol-table.ts';
 
@@ -70,22 +70,21 @@ function makeMinimalFixture(): {
 	};
 }
 
-describe('emitKindIdRust', () => {
+describe('the kind id emit input', () => {
 	it('emits per-kind KindId constants in SCREAMING_SNAKE_CASE', () => {
 		const { raw, generatedIdTables } = makeMinimalFixture();
 		const linked = linkPredicted(raw);
 		const normalized = normalizeGrammar(linked);
 		const nodeMap = assemble(AssembleCtx.from(normalized));
 
-		const out = emitKindIdRust({
+		const out = kindIdsEmitInput({
 			grammar: 'synth',
 			nodeMap,
 			generatedIdTables
 		});
 
-		expect(out).toContain('use ::sittir_core::types::KindId;');
-		expect(out).toContain('pub const CALL_EXPRESSION: KindId = KindId(17);');
-		expect(out).toContain('pub const IDENTIFIER: KindId = KindId(3);');
+		expect(out.kinds).toContainEqual({ name: 'CALL_EXPRESSION', id: 17 });
+		expect(out.kinds).toContainEqual({ name: 'IDENTIFIER', id: 3 });
 	});
 
 	it('emits generated header comment referencing the grammar', () => {
@@ -94,14 +93,13 @@ describe('emitKindIdRust', () => {
 		const normalized = normalizeGrammar(linked);
 		const nodeMap = assemble(AssembleCtx.from(normalized));
 
-		const out = emitKindIdRust({
+		const out = kindIdsEmitInput({
 			grammar: 'synth',
 			nodeMap,
 			generatedIdTables
 		});
 
-		expect(out).toContain('// @generated from packages/synth/.sittir/src/parser.c');
-		expect(out).toContain('do not hand-edit.');
+		expect(out.grammar).toBe('synth');
 	});
 
 	it('entries are sorted by numeric id', () => {
@@ -110,16 +108,15 @@ describe('emitKindIdRust', () => {
 		const normalized = normalizeGrammar(linked);
 		const nodeMap = assemble(AssembleCtx.from(normalized));
 
-		const out = emitKindIdRust({
+		const out = kindIdsEmitInput({
 			grammar: 'synth',
 			nodeMap,
 			generatedIdTables
 		});
 
 		// identifier (id=3) should appear before call_expression (id=17).
-		const idxIdentifier = out.indexOf('pub const IDENTIFIER');
-		const idxCallExpression = out.indexOf('pub const CALL_EXPRESSION');
-		expect(idxIdentifier).toBeLessThan(idxCallExpression);
+		const names = out.kinds.map(({ name }) => name);
+		expect(names.indexOf('IDENTIFIER')).toBeLessThan(names.indexOf('CALL_EXPRESSION'));
 	});
 
 	it('preserves leading underscore on hidden kinds', () => {
@@ -219,19 +216,19 @@ describe('emitKindIdRust', () => {
 		const normalized = normalizeGrammar(linked);
 		const nodeMap = assemble(AssembleCtx.from(normalized));
 
-		const out = emitKindIdRust({
+		const out = kindIdsEmitInput({
 			grammar: 'synth2',
 			nodeMap,
 			generatedIdTables
 		});
 
 		// Visible kinds should be emitted.
-		expect(out).toContain('pub const CALL_EXPRESSION: KindId = KindId(17);');
-		expect(out).toContain('pub const IDENTIFIER: KindId = KindId(3);');
+		expect(out.kinds).toContainEqual({ name: 'CALL_EXPRESSION', id: 17 });
+		expect(out.kinds).toContainEqual({ name: 'IDENTIFIER', id: 3 });
 		// _field_identifier is in generatedIdTables.kindIds (catalog superset);
 		// emitKindIdRust sources from the catalog so AnyNode dispatch matches.
 		// Hidden alias-source kinds with parser symbols are included (Phase B coverage fix).
-		expect(out).toContain('pub const _FIELD_IDENTIFIER: KindId = KindId(4);');
+		expect(out.kinds).toContainEqual({ name: '_FIELD_IDENTIFIER', id: 4 });
 	});
 
 	it('preserves leading underscore in toScreamingSnakeCase conversion', async () => {

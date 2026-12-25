@@ -46,7 +46,8 @@ describe('every grammar crate holds the generated crate files', () => {
 
 describe('a grammar addon links the shared engine', () => {
 	const files = nativeCrateFiles('python');
-	const buildScript = files.find((file) => file.path === 'build.rs')!.contents;
+	const crateText = (path: string): string => readFileSync(join(nativeCrateDir('python'), path), 'utf8');
+	const buildScript = crateText('build.rs');
 	const manifest = files.find((file) => file.path === 'Cargo.toml')!.contents;
 
 	it('finds the engine and std in its own folder: an @loader_path rpath on macOS, a RUNPATH of $ORIGIN on Linux', () => {
@@ -71,7 +72,7 @@ describe('a grammar addon links the shared engine', () => {
 
 	it('declares no tree-sitter of its own, and reaches the one the engine holds', () => {
 		expect(manifest).not.toMatch(/^tree-sitter = /m);
-		expect(files.find((file) => file.path === 'src/lib.rs')!.contents).toContain('use sittir_core::tree_sitter;');
+		expect(crateText('src/lib.rs')).toContain('use sittir_core::tree_sitter;');
 	});
 });
 

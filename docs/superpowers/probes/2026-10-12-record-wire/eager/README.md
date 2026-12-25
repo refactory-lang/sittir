@@ -15,7 +15,7 @@
 > roots held, against 730–1,010 B for object nodes.
 
 This is the eager-builder measurement step in the [arena tables implementation
-plan](../../../plans/2026-10-10-arena-tables.md), following the [shared arena
+plan](../../../../archive/superpowers/plans/2026-10-10-arena-tables.md), following the [shared arena
 design](../../../specs/2026-10-01-shared-arena-design.md). It reuses the older
 construction and UTF-8 allocator probes' approach with the current grammar,
 layout, admission sets and renderer.

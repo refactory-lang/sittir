@@ -3,7 +3,7 @@
 **Date:** 2026-06-03
 **Branch:** `pr-m-phi2-enrich-clause-convergence` (PR-M auto-group consolidation)
 **Status:** design (spec) — precedes implementation plan
-**Supersedes the relevant part of:** `docs/superpowers/plans/2026-06-03-auto-group-consolidation-handoff.md` step 2
+**Supersedes the relevant part of:** `docs/archive/superpowers/plans/2026-06-03-auto-group-consolidation-handoff.md` step 2
 
 ---
 

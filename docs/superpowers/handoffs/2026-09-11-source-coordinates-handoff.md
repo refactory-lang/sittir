@@ -1,6 +1,6 @@
 # Source coordinates — handoff
 
-Plan: `docs/superpowers/plans/2026-09-11-source-coordinates-plan.md`. Branch
+Plan: `docs/archive/superpowers/plans/2026-09-11-source-coordinates-plan.md`. Branch
 `feat/source-coordinates`, stacked on `chore/napi-bump-cargo-lock` (PR #275).
 Spec, now at its end state: `docs/superpowers/specs/2026-08-26-text-content-vs-source-provenance.md`
 (Status: Realized). Ledger with every ruling:

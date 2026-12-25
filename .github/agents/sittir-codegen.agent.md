@@ -49,6 +49,6 @@ You implement codegen changes in the `sittir` repo. The dispatcher gives you a s
 
 ## Reference
 
-- Active design + plan: `docs/superpowers/specs/2026-05-21-nonterminal-driven-slot-derivation-design.md` and `docs/superpowers/plans/2026-05-21-nonterminal-driven-slot-derivation.md`.
+- Active design + plan: `docs/superpowers/specs/2026-05-21-nonterminal-driven-slot-derivation-design.md` and `docs/archive/superpowers/plans/2026-05-21-nonterminal-driven-slot-derivation.md`.
 - Project rules: `CLAUDE.md` (Universal rules) and `.claude/*.md` (architecture / codegen-conventions / grammar-workflow / project-workflow).
 - Compiler reference: `docs/compiler-phase-glossary.md` (read first for any compiler-phase question).

@@ -2272,58 +2272,6 @@ The arm sets of `decided_kind` and the function they encode: `claimed` display i
 
 The kind a node with `grammar` and `display` ids stamps.
 
-### `packages/codegen/src/emitters/kind-id-rust.ts::emitKindIdRust`
-
-```text
-/**
- * Emit the Rust source for `kind_ids.rs` — one `pub const` per kind that
- * has a parser symbol (TSInternals presence), sorted by numeric id, plus a
- * `kind_name_from_id(KindId) -> &'static str` diagnostic helper. The ERROR
- * row's const is followed by a const assert that it equals
- * `sittir_core::types::KindId::ERROR`, so the id the TS side emits from
- * `ERROR_KIND_ID` and the one the Rust core names cannot drift apart. It
- * also emits `SURFACE_KINDS`, the grammar's list kinds (`listKindIds`), unit
- * kinds (`unitKindIds`) and layout-member extras (`layoutMemberKindIds`),
- * which the native engine's trivia table reads
- * (`EngineGrammar::surface_kinds`), and `ROOT_KINDS` (`rootKindIds`), which
- * a render tests its root against to know it renders a document.
- *
- * @returns The complete Rust source as a single string, ready to write to
- *   `rust/crates/sittir-{grammar}/src/render/kind_ids.rs` (or equivalent).
- */
-```
-
-#### body
-
-```text
-// Source from the catalog superset so `kind_ids.rs` constants match
-// the AnyNode::FromNapiValue dispatch (which sources from the
-// same superset). Coverage gap fix (Phase B).
-```
-
-#### body
-
-```text
-// Emit kind_name_from_id diagnostic helper — maps a KindId back to its
-// grammar kind string. Sourced from the same `entries` list as the constants
-// above (DRY: one source, one derivation). Used for error messages in
-// render_dispatch where UntypedNode.type_: KindId shows a numeric id.
-```
-
-#### body
-
-```text
-// For anonymous tokens use symbolName when available (shows literal text),
-// otherwise fall back to the canonical kind string.
-```
-
-`SURFACE_KINDS` also carries the depth pair's kind ids (`indent`, `dedent`, 0 for none, from `depthMembersOf`) so the trivia table reads every surface fact from the one constant.
-
-`SURFACE_KINDS.inner` lists the kinds a row holds that have an inner side: those whose template renders one (`innerRegions`), and each kind shown as one of them whose row keeps its own id (`decidedKindOf`). A parsed row names its decided kind, so a reader that tests that id and the row's stamp finds nothing for a union member unless the member is listed itself.
-
-Also emits `RELAXED_KEYWORDS`, the token ids of the keywords the grammar relaxes into its word rule (`relaxedKeywordIds`, from the node map's `relaxedLiterals`), and `relaxes(grammar, display)`, true for a node displayed as the word rule whose grammar id is one of them. The generated engine grammar returns it from `EngineGrammar::relaxes`, and `ReadCtx::stamped_kind` stamps such a node as the word rule.
-
-It refuses a grammar whose largest kind id, `ERROR` aside, needs more bits than the 14 a unit cell holds its kind in (`UNIT_KIND_BITS`). A record header and a `TextRef` head hold a whole `KindId`, so no per-grammar kind width is emitted.
 
 ### `packages/codegen/src/emitters/kind-id-rust.ts::KindConstant`
 
@@ -5692,11 +5640,6 @@ The module's interner, passed through every resolver emitter call: called with a
 /** `rust/crates/sittir-{lang}/src/render/node.rs` — AnyNode + FromNapiValue + typed dispatch + node bridge */
 ```
 
-### `packages/codegen/src/emitters/render-module.ts::RustRenderModuleEmit::libRs`
-
-```text
-/** `rust/crates/sittir-{lang}/src/render/mod.rs` — exposes node render entrypoints */
-```
 
 ### `packages/codegen/src/emitters/render-module.ts::EffectiveSupertypeNodeShape::parseNames`
 
@@ -10346,13 +10289,6 @@ What a record view's `$cache` starts as when no builder hands it one: none, type
 // render fn can try it first (before the helper path).
 ```
 
-### `packages/codegen/src/emitters/render-module.ts::libRsContents`
-
-```text
-// ----------------------------------------------------------------------
-// lib.rs — expose node render entrypoints
-// ----------------------------------------------------------------------
-```
 
 ### `packages/codegen/src/emitters/render-module.ts::renderNodeSupport`
 
@@ -12368,7 +12304,7 @@ The rest parameter of a spreading kind is typed from the slot's own cardinality,
 
 ### `packages/codegen/src/emitters/native-crate.ts::nativeCrateFiles`
 
-The scaffold of a grammar's native crate (`rust/crates/sittir-<name>`): `Cargo.toml` (its `arena` feature turns on the core's record codec beside the object codec; `scripts/build-native.mts` enables it in every napi build, so one binary serves both node storages), `build.rs` (compiles the generated `.sittir/src/parser.c` and a C `scanner.c` as C11; a C++ `scanner.cc`, which transpile also copies, compiles in its own C++ build so `parser.c` never goes through the C++ compiler), the napi `package.json` (private: the crate is never published; its `build` scripts run `scripts/build-native.mts`, which writes the loader, typings and binary into the grammar package's `native/` directory), and `src/lib.rs` (the `LanguageFn`, the `EngineGrammar` impl over the generated render module, built with or without napi bindings so a Rust test parses through the shared engine, whose `shows` is the generated `AnyNode`'s set of display ids it claims a node by, so every coordinate stamps the display id at an alias envelope and the grammar id elsewhere, whose `Trivia` is the generated `TriviaNode`, whose `whitespace` is the render options' whitespace table and layout kinds, whose `surface_kinds` is `kind_ids.rs`'s `SURFACE_KINDS`, whose `option_tables` is the render options' site tables (the addresses a parse's inferred options are written at), whose `read_units` reads a node one level down as the generated `AnyNode` and takes the sides of its unit children from its layout, whose `slot_routes` and `router` are `AnyNode`'s routing (each child's route, and how a node's kind finds its slots for a query), whose `unit_id` is `AnyNode`'s (the id the read stores for a node it stores as a unit, which a query walk selects the node by and yields in place of its coordinate); the `RecordGrammar` impl, inside `records_codec!` so it exists only when `sittir-core` is built with the arena, whose `render_record` is the render module's generated one, so a parsed tree renders a record from its address (`ParsedTree::render_record`); and `sittir_core::napi_engine!`). `runCodegenInternal` writes these files on every `gen --all`, like the render module beside them, so a crate exists only alongside generated code it can compile and never lags its generator. No grammar edits its crate. A scanner that shares a header outside the generated sources (typescript's `scanner.c` includes `common/scanner.h`) needs no special case: `build.rs` follows each scanner source's quoted `#include`s at build time and has cargo rebuild when any of them changes. A new crate (no `Cargo.toml` yet) also triggers `pnpm install`. Pinned by a test: every grammar's crate files match the emitter.
+The scaffold of a grammar's native crate (`rust/crates/sittir-<name>`). It returns the manifests and the napi config; `build.rs` and `src/lib.rs` come from their own emitters. The crate as a whole: `Cargo.toml` (its `arena` feature turns on the core's record codec beside the object codec; `scripts/build-native.mts` enables it in every napi build, so one binary serves both node storages), `build.rs` (compiles the generated `.sittir/src/parser.c` and a C `scanner.c` as C11; a C++ `scanner.cc`, which transpile also copies, compiles in its own C++ build so `parser.c` never goes through the C++ compiler), the napi `package.json` (private: the crate is never published; its `build` scripts run `scripts/build-native.mts`, which writes the loader, typings and binary into the grammar package's `native/` directory), and `src/lib.rs` (the `LanguageFn`, the `EngineGrammar` impl over the generated render module, built with or without napi bindings so a Rust test parses through the shared engine, whose `shows` is the generated `AnyNode`'s set of display ids it claims a node by, so every coordinate stamps the display id at an alias envelope and the grammar id elsewhere, whose `Trivia` is the generated `TriviaNode`, whose `whitespace` is the render options' whitespace table and layout kinds, whose `surface_kinds` is `kind_ids.rs`'s `SURFACE_KINDS`, whose `option_tables` is the render options' site tables (the addresses a parse's inferred options are written at), whose `read_units` reads a node one level down as the generated `AnyNode` and takes the sides of its unit children from its layout, whose `slot_routes` and `router` are `AnyNode`'s routing (each child's route, and how a node's kind finds its slots for a query), whose `unit_id` is `AnyNode`'s (the id the read stores for a node it stores as a unit, which a query walk selects the node by and yields in place of its coordinate); the `RecordGrammar` impl, inside `records_codec!` so it exists only when `sittir-core` is built with the arena, whose `render_record` is the render module's generated one, so a parsed tree renders a record from its address (`ParsedTree::render_record`); and `sittir_core::napi_engine!`). `runCodegenInternal` writes these files on every `gen --all`, like the render module beside them, so a crate exists only alongside generated code it can compile and never lags its generator. No grammar edits its crate. A scanner that shares a header outside the generated sources (typescript's `scanner.c` includes `common/scanner.h`) needs no special case: `build.rs` follows each scanner source's quoted `#include`s at build time and has cargo rebuild when any of them changes. A new crate (no `Cargo.toml` yet) also triggers `pnpm install`. Pinned by a test: every grammar's crate files match the emitter.
 
 ### `packages/codegen/src/emitters/native-crate.ts::NativeCrateFile`
 
@@ -12569,9 +12505,6 @@ The Rust constant a kind has in `kind_ids.rs`: the screaming-snake name of its m
 
 The Rust constant a parser field has in `field_ids.rs`: the field name in upper case. Fields stay under their module (`field_ids::NAME`) because a field and a kind can share a name.
 
-### `packages/codegen/src/emitters/field-id-rust.ts::emitFieldIdRust`
-
-The source of `render/field_ids.rs`: one `FieldId` constant per entry of the parser's field table, in id order. The ids are `parser.c`'s own, so a generated attribute names a field by constant and the native reader compares ids without looking a name up.
 
 ### `packages/codegen/src/emitters/shared.ts::slotDropKindIds`
 
@@ -15031,3 +14964,78 @@ Whether a value needs parentheses where it is called, constructed, read from or 
 ### `packages/codegen/src/emitters/value-expression.ts::needsAssertedParentheses`
 
 Whether a value needs parentheses before `as`: a nullish or an arrow would otherwise assert only its last operand.
+
+### `packages/codegen/src/emitters/inputs/id-tables.ts::IdConstantInput`
+
+One constant of a generated id table: the Rust name it is declared by and the parser's id it holds.
+
+### `packages/codegen/src/emitters/inputs/id-tables.ts::FieldIdsEmitInput`
+
+What `src/render/field_ids.rs` is written from: the grammar, which the header names, and one constant per parser field in id order.
+
+### `packages/codegen/src/emitters/pinned/id-tables.ts::emitFieldIds`
+
+Writes `field_ids.rs` through the pinned Rust builders: the parser-tables header, the import of `FieldId`, and one `pub const` per field. The blank lines are `'\n\n'` trivia, since Rust output is written as rendered and no formatter follows.
+
+### `packages/codegen/src/emitters/field-id-rust.ts::fieldIdsEmitInput`
+
+The emit input of `field_ids.rs`: the parser's fields in id order, each under its constant name.
+
+### `packages/codegen/src/util/generated-source.ts::parserTablesNotice`
+
+The sentence a file derived from `parser.c` opens with, without its comment marker, so a string writer and a comment builder share it.
+
+### `packages/codegen/src/emitters/inputs/id-tables.ts::FoldedDisplayInput`
+
+A display id that folds some grammar ids: a node with one of them under it stamps the display id.
+
+### `packages/codegen/src/emitters/inputs/id-tables.ts::KindNameInput`
+
+One arm of `kind_name_from_id`: the id, the string the tree shows for it, and the grammar kind the arm's comment names.
+
+### `packages/codegen/src/emitters/inputs/id-tables.ts::SurfaceKindsInput`
+
+The kind ids of each list `SURFACE_KINDS` holds, and whether the grammar has trivia that isn't whitespace. `inner` lists the kinds a row holds that have an inner side: those whose template renders one, and each kind shown as one of them whose row keeps its own id. A parsed row names its decided kind, so a reader that tests that id and the row's stamp finds nothing for a union member unless the member is listed itself.
+
+### `packages/codegen/src/emitters/inputs/id-tables.ts::KindIdsEmitInput`
+
+What `src/render/kind_ids.rs` is written from: every constant, the constant that must equal the error id, the surface and root kinds, the arms of `decided_kind` and the arms of `kind_name_from_id`.
+
+### `packages/codegen/src/emitters/kind-id-rust.ts::kindIdsEmitInput`
+
+Decides every fact of `kind_ids.rs` from the node map and the parser's tables, and refuses a kind id that doesn't fit a unit cell. Only a unit cell limits the width of a kind id (`UNIT_KIND_BITS`): a record header and a `TextRef` head hold a whole `KindId`, so no per-grammar kind width is emitted.
+
+The `ERROR` constant is followed by an assert that it equals `sittir_core::types::KindId::ERROR`, so the id TypeScript emits from `ERROR_KIND_ID` and the one the Rust core names can't differ.
+
+### `packages/codegen/src/emitters/pinned/id-tables.ts::emitKindIds`
+
+Writes `kind_ids.rs` through the pinned Rust builders, from its emit input alone. A run of three or more claimed ids is written as a range. A block's final arm is its own kind, `LastMatchArm`. A struct literal takes the renderer's layout, on one line, with its trailing comma kept.
+
+
+### `packages/codegen/src/emitters/inputs/native-modules.ts::RenderModEmitInput`
+
+What `src/render/mod.rs` is written from. The grammar, which the header names, is all that differs between grammars: every one declares and re-exports the same modules.
+
+### `packages/codegen/src/emitters/pinned/native-modules.ts::emitRenderMod`
+
+Writes `src/render/mod.rs` through the pinned Rust builders: the generated notice, the render module declarations and the re-exports of the dispatch, the hash and the kind ids.
+
+### `packages/codegen/src/emitters/native-crate.ts::nativeCrateInput`
+
+What a crate's `build.rs` and `src/lib.rs` are written from, for one grammar.
+
+### `packages/codegen/src/emitters/inputs/native-modules.ts::NativeCrateEmitInput`
+
+The facts that differ between grammar crates: the grammar's package name, the parser's name (the `tree_sitter_<name>` entry point, which upstream may spell differently), the display name, the render-node ABI and the trivia node type.
+
+### `packages/codegen/src/emitters/pinned/native-crate.ts::emitBuildRs`
+
+Writes a grammar crate's `build.rs` through the pinned Rust builders: it compiles the generated `parser.c` and its scanners as described under `nativeCrateFiles`.
+
+### `packages/codegen/src/emitters/pinned/native-crate.ts::emitLibRs`
+
+Writes a grammar crate's `src/lib.rs` through the pinned Rust builders: the parser entry point, the `EngineGrammar` and record grammar impls, and the engine class from `sittir_core::napi_engine`.
+
+### `packages/codegen/src/util/generated-source.ts::generatedNotice`
+
+The two sentences a generated Rust file opens with, without comment markers, so a string writer and a comment builder share them.
