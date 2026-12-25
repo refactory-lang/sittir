@@ -180,21 +180,30 @@ export function leafEdgesOf(node: AssembledLeaf, nodeMap: NodeMap): LeafEdges | 
 
 const LAYOUT_KINDS_PATH = '::sittir_core::layout_kinds::LayoutKinds';
 
-export const TIGHT_KINDS = `${LAYOUT_KINDS_PATH}::TIGHT`;
-export const NEWLINE_KINDS = `${LAYOUT_KINDS_PATH}::NEWLINE`;
-export const SEPARATING_KINDS = `${LAYOUT_KINDS_PATH}::SEPARATING`;
-export const NO_KINDS = `${LAYOUT_KINDS_PATH}::NONE`;
+export type LayoutKindsMember = 'TIGHT' | 'NEWLINE' | 'SEPARATING' | 'NONE' | 'SPACE' | 'TAB' | 'BLANKLINE' | 'DOUBLE_BLANKLINE';
 
-export function layoutKindsOfText(text: string): string {
+export type LayoutKindsRef = { readonly member: LayoutKindsMember } | { readonly bits: number };
+
+export const rustLayoutKinds = (ref: LayoutKindsRef): string => `${LAYOUT_KINDS_PATH}::${'member' in ref ? ref.member : `from_bits(${ref.bits})`}`;
+
+export const TIGHT_KINDS = rustLayoutKinds({ member: 'TIGHT' });
+export const SEPARATING_KINDS = rustLayoutKinds({ member: 'SEPARATING' });
+export const NO_KINDS = rustLayoutKinds({ member: 'NONE' });
+
+export function layoutKindsRefOfText(text: string): LayoutKindsRef {
 	const breaks = [...text].filter((c) => c === '\n').length;
-	if (breaks === 0) return `${LAYOUT_KINDS_PATH}::${text === '' ? 'TIGHT' : text.includes('\t') ? 'TAB' : 'SPACE'}`;
-	return `${LAYOUT_KINDS_PATH}::${breaks === 1 ? 'NEWLINE' : breaks === 2 ? 'BLANKLINE' : 'DOUBLE_BLANKLINE'}`;
+	if (breaks === 0) return { member: text === '' ? 'TIGHT' : text.includes('\t') ? 'TAB' : 'SPACE' };
+	return { member: breaks === 1 ? 'NEWLINE' : breaks === 2 ? 'BLANKLINE' : 'DOUBLE_BLANKLINE' };
 }
 
-export function breakingKindsOfText(text: string): string {
+export const layoutKindsOfText = (text: string): string => rustLayoutKinds(layoutKindsRefOfText(text));
+
+export function breakingKindsRefOfText(text: string): LayoutKindsRef {
 	const breaks = Math.min(3, Math.max(1, [...text].filter((c) => c === '\n').length));
-	return `${LAYOUT_KINDS_PATH}::from_bits(${0x78 & ~((8 << (breaks - 1)) - 1)})`;
+	return { bits: 0x78 & ~((8 << (breaks - 1)) - 1) };
 }
+
+export const breakingKindsOfText = (text: string): string => rustLayoutKinds(breakingKindsRefOfText(text));
 
 const terminatorOnlyKindsByNodeMap = new WeakMap<Pick<NodeMap, 'nodes'>, ReadonlySet<string>>();
 

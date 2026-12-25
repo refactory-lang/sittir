@@ -30,7 +30,7 @@ import { apiEmitInput, renderEngineEmitInput, spelledTriviaBuilders } from './em
 import { rootKindIds } from './emitters/wrap.ts';
 import { backendEmitInput } from './emitters/grammar-runtime.ts';
 import { emitAll } from './emitters/emit.ts';
-import type { RenderModuleBundle } from './emitters/render-module.ts';
+import { completeRenderModule, type RenderModuleBundle } from './emitters/render-module.ts';
 import { loadPackageIdTables } from './compiler/generated-metadata.ts';
 import { assertGrammarJsonInlineIntegrity } from './compiler/inline-sets.ts';
 import { DiagnosticSink, PICK_DIAGNOSTIC_CODES, type CompilerDiagnostic } from './types/diagnostics.ts';
@@ -297,6 +297,11 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			(Object.entries(emitted.overlayModules) as [OverlayModulePath, TypesEmitInput][]).map(async ([path, input]) => [path, await moduleText(`src/${path}`, path, input)] as const)
 		);
 
+		const draft = emitted.renderModule;
+		const renderModule =
+			draft === undefined
+				? undefined
+				: { emit: completeRenderModule(draft.grammar, draft.emit, await moduleText('src/render/options.rs', join(renderModuleSrcDir(cfg.grammar), 'options.rs'), draft.emit.optionsInput)) };
 		const nativeCrate = nativeCrateInput(cfg.grammar, parserNameOf(grammarPackage(cfg.grammar)));
 		const result: GeneratedFiles = {
 			renderEngine,
@@ -337,7 +342,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			renderMod: await moduleText('src/render/mod.rs', join(renderModuleSrcDir(cfg.grammar), 'mod.rs'), { grammar: cfg.grammar }),
 			nodeMap,
 			generatedIdTables,
-			renderModule: emitted.renderModule,
+			renderModule,
 			slotGroupingDiagnostics: compilation.slotGroupingDiagnostics,
 			droppedTokens: emitted.templates.droppedTokens,
 			derivedJoinSeams: settled.derived ? printJoinSeams(settled.file) : undefined
