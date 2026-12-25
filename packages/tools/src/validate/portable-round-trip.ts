@@ -1,6 +1,5 @@
-import { classifierOf } from '@sittir/common/portable';
 import type { AnyUntypedNode, PortableCarry } from '@sittir/types';
-import { createPortableNativeEngine, createStrictNativeEngine, loadCorpusEntries, loadDelimiterSpellings, loadFlagTokens, loadLanguageForGrammar, loadNodeModel, treeParser, type CorpusEntry } from './common.ts';
+import { createPortableNativeEngine, createStrictNativeEngine, loadCorpusEntries, loadDelimiterSpellings, loadFlagTokens, loadLanguageForGrammar, loadNodeModel, loadPathReader, treeParser, type CorpusEntry } from './common.ts';
 import { loadRenderReparseContext, renderReparse } from './read-render-parse.ts';
 
 export type PortableRoundTripStage = 'read' | 'build' | 'render' | 'reparse' | 'ast';
@@ -43,11 +42,11 @@ const messageOf = (error: unknown): string => (error instanceof Error ? error.me
 const isStructure = (value: unknown): value is { readonly $path: string } => typeof value === 'object' && value !== null && typeof (value as { readonly $path?: unknown }).$path === 'string';
 
 export async function runPortableRoundTrip(grammar: string, entries: readonly CorpusEntry[] = loadCorpusEntries(grammar)): Promise<PortableRoundTripResult | undefined> {
+	const pathOf = await loadPathReader(grammar);
+	if (pathOf === undefined) return undefined;
 	using engine = await createStrictNativeEngine(grammar);
-	if (engine.portable === undefined) return undefined;
 	using portable = await createPortableNativeEngine(grammar);
 	const buildFile = (portable.build as { readonly file?: (structure: object) => AnyUntypedNode }).file;
-	const classify = classifierOf(engine.portable);
 	using parser = treeParser(await loadLanguageForGrammar(grammar));
 	const ctx = await loadRenderReparseContext(grammar, parser, (node) => portable.render(node).toString());
 	const { listSeparators, root } = await loadNodeModel(grammar);
@@ -70,7 +69,7 @@ export async function runPortableRoundTrip(grammar: string, entries: readonly Co
 			const kind = engine.trivia.kindName(node.$type);
 			if (kind === undefined) throw new Error(`portable round trip: ${name} carries a node of kind ${node.$type}, which has no name`);
 			(carry.reason === 'error' ? faults : carries).push({ kind, ...carry });
-			const path = carry.reason === 'unclaimed' ? classify(node) : undefined;
+			const path = carry.reason === 'unclaimed' ? pathOf(node) : undefined;
 			if (path !== undefined) armless.push({ entry: name, kind, path });
 		});
 		if (carries.length > 0) carried.push({ entry: name, carries });

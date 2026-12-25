@@ -49,7 +49,6 @@ import { TSKindId } from './kinds.js';
 export { TSKindId } from './kinds.js';
 import type * as T from './types-internal.js';
 import type { KindMembers } from './is.js';
-import type { PortableQueryIds } from '@sittir/common/portable';
 export type LeafScalarMap = {
 	[TSKindId.True]: true;
 	[TSKindId.False]: false;
@@ -17853,13 +17852,7 @@ export namespace Program {
 		extends ParsedOf<T.Program, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree, SavesFile {
 		readonly $type: T.Program['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.Program['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.Program>;
@@ -17908,13 +17901,7 @@ export namespace OctalIntegerLiteral {
 		extends ParsedOf<T.OctalIntegerLiteral, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.OctalIntegerLiteral['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.OctalIntegerLiteral['$type']>;
 	}
 	export type Loose =
@@ -17953,13 +17940,7 @@ export namespace BinaryIntegerLiteral {
 		extends ParsedOf<T.BinaryIntegerLiteral, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.BinaryIntegerLiteral['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.BinaryIntegerLiteral['$type']>;
 	}
 	export type Loose =
@@ -17992,13 +17973,7 @@ export namespace CharacterLiteral {
 	export interface Parsed extends ParsedOf<T.CharacterLiteral, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.CharacterLiteral['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.CharacterLiteral['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.CharacterLiteral>;
@@ -18018,13 +17993,7 @@ export namespace StringInterpolation {
 		extends ParsedOf<T.StringInterpolation, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.StringInterpolation['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.StringInterpolation['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.StringInterpolation>;
@@ -18044,13 +18013,7 @@ export namespace MultilineStringLiteralArm1 {
 		extends ParsedOf<T.MultilineStringLiteralArm1, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.MultilineStringLiteralArm1['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.MultilineStringLiteralArm1['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.MultilineStringLiteralArm1>;
@@ -18070,13 +18033,7 @@ export namespace EscapeSequenceText {
 		extends ParsedOf<T.EscapeSequenceText, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.EscapeSequenceText['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.EscapeSequenceText['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.EscapeSequenceText>;
@@ -18095,13 +18052,7 @@ export namespace CastExpression {
 	export interface Parsed extends ParsedOf<T.CastExpression, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.CastExpression['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.CastExpression['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.CastExpression>;
@@ -18124,13 +18075,7 @@ export namespace AssignmentExpression {
 		extends ParsedOf<T.AssignmentExpression, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.AssignmentExpression['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.AssignmentExpression['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.AssignmentExpression>;
@@ -18149,13 +18094,7 @@ export namespace BinaryExpression {
 	export interface Parsed extends ParsedOf<T.BinaryExpression, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.BinaryExpression['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.BinaryExpression['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.BinaryExpression>;
@@ -18175,13 +18114,7 @@ export namespace InstanceofExpression {
 		extends ParsedOf<T.InstanceofExpression, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.InstanceofExpression['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.InstanceofExpression['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.InstanceofExpression>;
@@ -18200,13 +18133,7 @@ export namespace LambdaExpression {
 	export interface Parsed extends ParsedOf<T.LambdaExpression, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.LambdaExpression['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.LambdaExpression['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.LambdaExpression>;
@@ -18226,13 +18153,7 @@ export namespace InferredParameters {
 		extends ParsedOf<T.InferredParameters, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.InferredParameters['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.InferredParameters['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.InferredParameters>;
@@ -18276,13 +18197,7 @@ export namespace TernaryExpression {
 	export interface Parsed extends ParsedOf<T.TernaryExpression, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.TernaryExpression['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.TernaryExpression['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.TernaryExpression>;
@@ -18301,13 +18216,7 @@ export namespace UnaryExpression {
 	export interface Parsed extends ParsedOf<T.UnaryExpression, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.UnaryExpression['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.UnaryExpression['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.UnaryExpression>;
@@ -18327,13 +18236,7 @@ export namespace ArrayCreationExpression {
 		extends ParsedOf<T.ArrayCreationExpression, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.ArrayCreationExpression['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ArrayCreationExpression['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.ArrayCreationExpression>;
@@ -18352,13 +18255,7 @@ export namespace DimensionsExpr {
 	export interface Parsed extends ParsedOf<T.DimensionsExpr, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.DimensionsExpr['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.DimensionsExpr['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.DimensionsExpr>;
@@ -18378,13 +18275,7 @@ export namespace ParenthesizedExpression {
 		extends ParsedOf<T.ParenthesizedExpression, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.ParenthesizedExpression['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ParenthesizedExpression['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.ParenthesizedExpression>;
@@ -18403,13 +18294,7 @@ export namespace ClassLiteral {
 	export interface Parsed extends ParsedOf<T.ClassLiteral, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.ClassLiteral['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ClassLiteral['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.ClassLiteral>;
@@ -18429,13 +18314,7 @@ export namespace ObjectCreationExpression {
 		extends ParsedOf<T.ObjectCreationExpression, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.ObjectCreationExpression['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ObjectCreationExpression['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.ObjectCreationExpression>;
@@ -18456,13 +18335,7 @@ export namespace UnqualifiedObjectCreationExpression {
 		extends ParsedOf<T.UnqualifiedObjectCreationExpression, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.UnqualifiedObjectCreationExpression['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.UnqualifiedObjectCreationExpression['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.UnqualifiedObjectCreationExpression>;
@@ -18481,13 +18354,7 @@ export namespace FieldAccess {
 	export interface Parsed extends ParsedOf<T.FieldAccess, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.FieldAccess['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.FieldAccess['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.FieldAccess>;
@@ -18507,13 +18374,7 @@ export namespace TemplateExpression {
 		extends ParsedOf<T.TemplateExpression, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.TemplateExpression['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.TemplateExpression['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.TemplateExpression>;
@@ -18532,13 +18393,7 @@ export namespace ArrayAccess {
 	export interface Parsed extends ParsedOf<T.ArrayAccess, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.ArrayAccess['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ArrayAccess['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.ArrayAccess>;
@@ -18557,13 +18412,7 @@ export namespace MethodInvocation {
 	export interface Parsed extends ParsedOf<T.MethodInvocation, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.MethodInvocation['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.MethodInvocation['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.MethodInvocation>;
@@ -18582,13 +18431,7 @@ export namespace ArgumentList {
 	export interface Parsed extends ParsedOf<T.ArgumentList, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.ArgumentList['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ArgumentList['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.ArgumentList>;
@@ -18629,13 +18472,7 @@ export namespace MethodReference {
 	export interface Parsed extends ParsedOf<T.MethodReference, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.MethodReference['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.MethodReference['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.MethodReference>;
@@ -18654,13 +18491,7 @@ export namespace TypeArguments {
 	export interface Parsed extends ParsedOf<T.TypeArguments, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.TypeArguments['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.TypeArguments['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.TypeArguments>;
@@ -18703,13 +18534,7 @@ export namespace Wildcard {
 	export interface Parsed extends ParsedOf<T.Wildcard, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.Wildcard['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.Wildcard['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.Wildcard>;
@@ -18728,13 +18553,7 @@ export namespace WildcardBounds {
 	export interface Parsed extends ParsedOf<T.WildcardBounds, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.WildcardBounds['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.WildcardBounds['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.WildcardBounds>;
@@ -18753,13 +18572,7 @@ export namespace Dimensions {
 	export interface Parsed extends ParsedOf<T.Dimensions, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.Dimensions['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.Dimensions['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.Dimensions>;
@@ -18802,13 +18615,7 @@ export namespace SwitchExpression {
 	export interface Parsed extends ParsedOf<T.SwitchExpression, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.SwitchExpression['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.SwitchExpression['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.SwitchExpression>;
@@ -18827,13 +18634,7 @@ export namespace SwitchBlock {
 	export interface Parsed extends ParsedOf<T.SwitchBlock, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.SwitchBlock['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.SwitchBlock['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.SwitchBlock>;
@@ -18877,13 +18678,7 @@ export namespace SwitchBlockStatementGroup {
 		extends ParsedOf<T.SwitchBlockStatementGroup, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.SwitchBlockStatementGroup['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.SwitchBlockStatementGroup['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.SwitchBlockStatementGroup>;
@@ -18909,13 +18704,7 @@ export namespace SwitchRule {
 	export interface Parsed extends ParsedOf<T.SwitchRule, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.SwitchRule['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.SwitchRule['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.SwitchRule>;
@@ -18934,13 +18723,7 @@ export namespace SwitchLabel {
 	export interface Parsed extends ParsedOf<T.SwitchLabel, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.SwitchLabel['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.SwitchLabel['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.SwitchLabel>;
@@ -18959,13 +18742,7 @@ export namespace Pattern {
 	export interface Parsed extends ParsedOf<T.Pattern, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.Pattern['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.Pattern['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.Pattern>;
@@ -18984,13 +18761,7 @@ export namespace TypePattern {
 	export interface Parsed extends ParsedOf<T.TypePattern, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.TypePattern['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.TypePattern['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.TypePattern>;
@@ -19009,13 +18780,7 @@ export namespace RecordPattern {
 	export interface Parsed extends ParsedOf<T.RecordPattern, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.RecordPattern['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.RecordPattern['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.RecordPattern>;
@@ -19034,13 +18799,7 @@ export namespace RecordPatternBody {
 	export interface Parsed extends ParsedOf<T.RecordPatternBody, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.RecordPatternBody['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.RecordPatternBody['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.RecordPatternBody>;
@@ -19084,13 +18843,7 @@ export namespace RecordPatternComponent {
 		extends ParsedOf<T.RecordPatternComponent, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.RecordPatternComponent['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.RecordPatternComponent['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.RecordPatternComponent>;
@@ -19109,13 +18862,7 @@ export namespace Guard {
 	export interface Parsed extends ParsedOf<T.Guard, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.Guard['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.Guard['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.Guard>;
@@ -19134,13 +18881,7 @@ export namespace Block {
 	export interface Parsed extends ParsedOf<T.Block, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.Block['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.Block['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.Block>;
@@ -19182,13 +18923,7 @@ export namespace ExpressionStatement {
 		extends ParsedOf<T.ExpressionStatement, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.ExpressionStatement['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ExpressionStatement['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.ExpressionStatement>;
@@ -19207,13 +18942,7 @@ export namespace LabeledStatement {
 	export interface Parsed extends ParsedOf<T.LabeledStatement, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.LabeledStatement['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.LabeledStatement['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.LabeledStatement>;
@@ -19232,13 +18961,7 @@ export namespace AssertStatement {
 	export interface Parsed extends ParsedOf<T.AssertStatement, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.AssertStatement['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.AssertStatement['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.AssertStatement>;
@@ -19257,13 +18980,7 @@ export namespace DoStatement {
 	export interface Parsed extends ParsedOf<T.DoStatement, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.DoStatement['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.DoStatement['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.DoStatement>;
@@ -19282,13 +18999,7 @@ export namespace BreakStatement {
 	export interface Parsed extends ParsedOf<T.BreakStatement, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.BreakStatement['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.BreakStatement['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.BreakStatement>;
@@ -19307,13 +19018,7 @@ export namespace ContinueStatement {
 	export interface Parsed extends ParsedOf<T.ContinueStatement, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.ContinueStatement['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ContinueStatement['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.ContinueStatement>;
@@ -19332,13 +19037,7 @@ export namespace ReturnStatement {
 	export interface Parsed extends ParsedOf<T.ReturnStatement, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.ReturnStatement['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ReturnStatement['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.ReturnStatement>;
@@ -19357,13 +19056,7 @@ export namespace YieldStatement {
 	export interface Parsed extends ParsedOf<T.YieldStatement, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.YieldStatement['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.YieldStatement['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.YieldStatement>;
@@ -19383,13 +19076,7 @@ export namespace SynchronizedStatement {
 		extends ParsedOf<T.SynchronizedStatement, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.SynchronizedStatement['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.SynchronizedStatement['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.SynchronizedStatement>;
@@ -19408,13 +19095,7 @@ export namespace ThrowStatement {
 	export interface Parsed extends ParsedOf<T.ThrowStatement, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.ThrowStatement['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ThrowStatement['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.ThrowStatement>;
@@ -19433,13 +19114,7 @@ export namespace CatchClause {
 	export interface Parsed extends ParsedOf<T.CatchClause, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.CatchClause['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.CatchClause['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.CatchClause>;
@@ -19459,13 +19134,7 @@ export namespace CatchFormalParameter {
 		extends ParsedOf<T.CatchFormalParameter, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.CatchFormalParameter['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.CatchFormalParameter['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.CatchFormalParameter>;
@@ -19484,13 +19153,7 @@ export namespace CatchType {
 	export interface Parsed extends ParsedOf<T.CatchType, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.CatchType['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.CatchType['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.CatchType>;
@@ -19544,13 +19207,7 @@ export namespace FinallyClause {
 	export interface Parsed extends ParsedOf<T.FinallyClause, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.FinallyClause['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.FinallyClause['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.FinallyClause>;
@@ -19570,13 +19227,7 @@ export namespace TryWithResourcesStatement {
 		extends ParsedOf<T.TryWithResourcesStatement, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.TryWithResourcesStatement['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.TryWithResourcesStatement['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.TryWithResourcesStatement>;
@@ -19596,13 +19247,7 @@ export namespace ResourceSpecification {
 		extends ParsedOf<T.ResourceSpecification, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.ResourceSpecification['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ResourceSpecification['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.ResourceSpecification>;
@@ -19621,13 +19266,7 @@ export namespace Resource {
 	export interface Parsed extends ParsedOf<T.Resource, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.Resource['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.Resource['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.Resource>;
@@ -19646,13 +19285,7 @@ export namespace IfStatement {
 	export interface Parsed extends ParsedOf<T.IfStatement, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.IfStatement['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.IfStatement['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.IfStatement>;
@@ -19671,13 +19304,7 @@ export namespace WhileStatement {
 	export interface Parsed extends ParsedOf<T.WhileStatement, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.WhileStatement['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.WhileStatement['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.WhileStatement>;
@@ -19696,13 +19323,7 @@ export namespace ForStatement {
 	export interface Parsed extends ParsedOf<T.ForStatement, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.ForStatement['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ForStatement['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.ForStatement>;
@@ -19722,13 +19343,7 @@ export namespace EnhancedForStatement {
 		extends ParsedOf<T.EnhancedForStatement, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.EnhancedForStatement['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.EnhancedForStatement['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.EnhancedForStatement>;
@@ -19747,13 +19362,7 @@ export namespace MarkerAnnotation {
 	export interface Parsed extends ParsedOf<T.MarkerAnnotation, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.MarkerAnnotation['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.MarkerAnnotation['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.MarkerAnnotation>;
@@ -19772,13 +19381,7 @@ export namespace Annotation {
 	export interface Parsed extends ParsedOf<T.Annotation, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.Annotation['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.Annotation['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.Annotation>;
@@ -19798,13 +19401,7 @@ export namespace AnnotationArgumentList {
 		extends ParsedOf<T.AnnotationArgumentList, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.AnnotationArgumentList['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.AnnotationArgumentList['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.AnnotationArgumentList>;
@@ -19859,13 +19456,7 @@ export namespace ElementValuePair {
 	export interface Parsed extends ParsedOf<T.ElementValuePair, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.ElementValuePair['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ElementValuePair['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.ElementValuePair>;
@@ -19885,13 +19476,7 @@ export namespace ElementValueArrayInitializer {
 		extends ParsedOf<T.ElementValueArrayInitializer, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.ElementValueArrayInitializer['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ElementValueArrayInitializer['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.ElementValueArrayInitializer>;
@@ -19910,13 +19495,7 @@ export namespace ModuleDeclaration {
 	export interface Parsed extends ParsedOf<T.ModuleDeclaration, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.ModuleDeclaration['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ModuleDeclaration['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.ModuleDeclaration>;
@@ -19935,13 +19514,7 @@ export namespace ModuleBody {
 	export interface Parsed extends ParsedOf<T.ModuleBody, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.ModuleBody['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ModuleBody['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.ModuleBody>;
@@ -19983,13 +19556,7 @@ export namespace RequiresModuleDirective {
 		extends ParsedOf<T.RequiresModuleDirective, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.RequiresModuleDirective['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.RequiresModuleDirective['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.RequiresModuleDirective>;
@@ -20009,13 +19576,7 @@ export namespace ExportsModuleDirective {
 		extends ParsedOf<T.ExportsModuleDirective, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.ExportsModuleDirective['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ExportsModuleDirective['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.ExportsModuleDirective>;
@@ -20035,13 +19596,7 @@ export namespace OpensModuleDirective {
 		extends ParsedOf<T.OpensModuleDirective, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.OpensModuleDirective['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.OpensModuleDirective['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.OpensModuleDirective>;
@@ -20061,13 +19616,7 @@ export namespace UsesModuleDirective {
 		extends ParsedOf<T.UsesModuleDirective, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.UsesModuleDirective['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.UsesModuleDirective['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.UsesModuleDirective>;
@@ -20087,13 +19636,7 @@ export namespace ProvidesModuleDirective {
 		extends ParsedOf<T.ProvidesModuleDirective, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.ProvidesModuleDirective['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ProvidesModuleDirective['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.ProvidesModuleDirective>;
@@ -20120,13 +19663,7 @@ export namespace PackageDeclaration {
 		extends ParsedOf<T.PackageDeclaration, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.PackageDeclaration['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.PackageDeclaration['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.PackageDeclaration>;
@@ -20145,13 +19682,7 @@ export namespace ImportDeclaration {
 	export interface Parsed extends ParsedOf<T.ImportDeclaration, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.ImportDeclaration['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ImportDeclaration['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.ImportDeclaration>;
@@ -20170,13 +19701,7 @@ export namespace Asterisk {
 	export interface Parsed extends ParsedOf<T.Asterisk, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.Asterisk['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.Asterisk['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.Asterisk>;
@@ -20195,13 +19720,7 @@ export namespace EnumDeclaration {
 	export interface Parsed extends ParsedOf<T.EnumDeclaration, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.EnumDeclaration['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.EnumDeclaration['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.EnumDeclaration>;
@@ -20220,13 +19739,7 @@ export namespace EnumBody {
 	export interface Parsed extends ParsedOf<T.EnumBody, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.EnumBody['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.EnumBody['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.EnumBody>;
@@ -20258,13 +19771,7 @@ export namespace EnumBodyDeclarations {
 		extends ParsedOf<T.EnumBodyDeclarations, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.EnumBodyDeclarations['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.EnumBodyDeclarations['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.EnumBodyDeclarations>;
@@ -20365,13 +19872,7 @@ export namespace EnumConstant {
 	export interface Parsed extends ParsedOf<T.EnumConstant, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.EnumConstant['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.EnumConstant['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.EnumConstant>;
@@ -20390,13 +19891,7 @@ export namespace ClassDeclaration {
 	export interface Parsed extends ParsedOf<T.ClassDeclaration, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.ClassDeclaration['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ClassDeclaration['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.ClassDeclaration>;
@@ -20415,13 +19910,7 @@ export namespace Modifiers {
 	export interface Parsed extends ParsedOf<T.Modifiers, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.Modifiers['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.Modifiers['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.Modifiers>;
@@ -20549,13 +20038,7 @@ export namespace TypeParameters {
 	export interface Parsed extends ParsedOf<T.TypeParameters, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.TypeParameters['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.TypeParameters['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.TypeParameters>;
@@ -20591,13 +20074,7 @@ export namespace TypeParameter {
 	export interface Parsed extends ParsedOf<T.TypeParameter, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.TypeParameter['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.TypeParameter['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.TypeParameter>;
@@ -20616,13 +20093,7 @@ export namespace TypeBound {
 	export interface Parsed extends ParsedOf<T.TypeBound, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.TypeBound['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.TypeBound['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.TypeBound>;
@@ -20660,13 +20131,7 @@ export namespace Superclass {
 	export interface Parsed extends ParsedOf<T.Superclass, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.Superclass['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.Superclass['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.Superclass>;
@@ -20685,13 +20150,7 @@ export namespace SuperInterfaces {
 	export interface Parsed extends ParsedOf<T.SuperInterfaces, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.SuperInterfaces['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.SuperInterfaces['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.SuperInterfaces>;
@@ -20710,13 +20169,7 @@ export namespace TypeList {
 	export interface Parsed extends ParsedOf<T.TypeList, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.TypeList['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.TypeList['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.TypeList>;
@@ -20754,13 +20207,7 @@ export namespace Permits {
 	export interface Parsed extends ParsedOf<T.Permits, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.Permits['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.Permits['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.Permits>;
@@ -20779,13 +20226,7 @@ export namespace ClassBody {
 	export interface Parsed extends ParsedOf<T.ClassBody, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.ClassBody['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ClassBody['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.ClassBody>;
@@ -20886,13 +20327,7 @@ export namespace StaticInitializer {
 	export interface Parsed extends ParsedOf<T.StaticInitializer, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.StaticInitializer['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.StaticInitializer['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.StaticInitializer>;
@@ -20912,13 +20347,7 @@ export namespace ConstructorDeclaration {
 		extends ParsedOf<T.ConstructorDeclaration, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.ConstructorDeclaration['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ConstructorDeclaration['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.ConstructorDeclaration>;
@@ -20937,13 +20366,7 @@ export namespace ConstructorBody {
 	export interface Parsed extends ParsedOf<T.ConstructorBody, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.ConstructorBody['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ConstructorBody['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.ConstructorBody>;
@@ -20963,13 +20386,7 @@ export namespace ExplicitConstructorInvocation {
 		extends ParsedOf<T.ExplicitConstructorInvocation, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.ExplicitConstructorInvocation['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ExplicitConstructorInvocation['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.ExplicitConstructorInvocation>;
@@ -20988,13 +20405,7 @@ export namespace ScopedIdentifier {
 	export interface Parsed extends ParsedOf<T.ScopedIdentifier, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.ScopedIdentifier['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ScopedIdentifier['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.ScopedIdentifier>;
@@ -21013,13 +20424,7 @@ export namespace FieldDeclaration {
 	export interface Parsed extends ParsedOf<T.FieldDeclaration, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.FieldDeclaration['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.FieldDeclaration['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.FieldDeclaration>;
@@ -21045,13 +20450,7 @@ export namespace RecordDeclaration {
 	export interface Parsed extends ParsedOf<T.RecordDeclaration, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.RecordDeclaration['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.RecordDeclaration['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.RecordDeclaration>;
@@ -21071,13 +20470,7 @@ export namespace AnnotationTypeDeclaration {
 		extends ParsedOf<T.AnnotationTypeDeclaration, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.AnnotationTypeDeclaration['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.AnnotationTypeDeclaration['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.AnnotationTypeDeclaration>;
@@ -21097,13 +20490,7 @@ export namespace AnnotationTypeBody {
 		extends ParsedOf<T.AnnotationTypeBody, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.AnnotationTypeBody['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.AnnotationTypeBody['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.AnnotationTypeBody>;
@@ -21186,13 +20573,7 @@ export namespace AnnotationTypeElementDeclaration {
 		extends ParsedOf<T.AnnotationTypeElementDeclaration, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.AnnotationTypeElementDeclaration['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.AnnotationTypeElementDeclaration['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.AnnotationTypeElementDeclaration>;
@@ -21212,13 +20593,7 @@ export namespace InterfaceDeclaration {
 		extends ParsedOf<T.InterfaceDeclaration, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.InterfaceDeclaration['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.InterfaceDeclaration['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.InterfaceDeclaration>;
@@ -21237,13 +20612,7 @@ export namespace ExtendsInterfaces {
 	export interface Parsed extends ParsedOf<T.ExtendsInterfaces, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.ExtendsInterfaces['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ExtendsInterfaces['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.ExtendsInterfaces>;
@@ -21262,13 +20631,7 @@ export namespace InterfaceBody {
 	export interface Parsed extends ParsedOf<T.InterfaceBody, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.InterfaceBody['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.InterfaceBody['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.InterfaceBody>;
@@ -21354,13 +20717,7 @@ export namespace ConstantDeclaration {
 		extends ParsedOf<T.ConstantDeclaration, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.ConstantDeclaration['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ConstantDeclaration['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.ConstantDeclaration>;
@@ -21387,13 +20744,7 @@ export namespace VariableDeclarator {
 		extends ParsedOf<T.VariableDeclarator, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.VariableDeclarator['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.VariableDeclarator['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.VariableDeclarator>;
@@ -21412,13 +20763,7 @@ export namespace ArrayInitializer {
 	export interface Parsed extends ParsedOf<T.ArrayInitializer, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.ArrayInitializer['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ArrayInitializer['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.ArrayInitializer>;
@@ -21437,13 +20782,7 @@ export namespace AnnotatedType {
 	export interface Parsed extends ParsedOf<T.AnnotatedType, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.AnnotatedType['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.AnnotatedType['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.AnnotatedType>;
@@ -21470,13 +20809,7 @@ export namespace ScopedTypeIdentifier {
 		extends ParsedOf<T.ScopedTypeIdentifier, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.ScopedTypeIdentifier['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ScopedTypeIdentifier['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.ScopedTypeIdentifier>;
@@ -21495,13 +20828,7 @@ export namespace GenericType {
 	export interface Parsed extends ParsedOf<T.GenericType, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.GenericType['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.GenericType['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.GenericType>;
@@ -21520,13 +20847,7 @@ export namespace ArrayType {
 	export interface Parsed extends ParsedOf<T.ArrayType, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.ArrayType['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ArrayType['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.ArrayType>;
@@ -21545,13 +20866,7 @@ export namespace FormalParameter {
 	export interface Parsed extends ParsedOf<T.FormalParameter, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.FormalParameter['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.FormalParameter['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.FormalParameter>;
@@ -21570,13 +20885,7 @@ export namespace ReceiverParameter {
 	export interface Parsed extends ParsedOf<T.ReceiverParameter, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.ReceiverParameter['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ReceiverParameter['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.ReceiverParameter>;
@@ -21595,13 +20904,7 @@ export namespace SpreadParameter {
 	export interface Parsed extends ParsedOf<T.SpreadParameter, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.SpreadParameter['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.SpreadParameter['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.SpreadParameter>;
@@ -21620,13 +20923,7 @@ export namespace Throws {
 	export interface Parsed extends ParsedOf<T.Throws, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.Throws['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.Throws['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.Throws>;
@@ -21665,13 +20962,7 @@ export namespace LocalVariableDeclaration {
 		extends ParsedOf<T.LocalVariableDeclaration, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.LocalVariableDeclaration['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.LocalVariableDeclaration['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.LocalVariableDeclaration>;
@@ -21697,13 +20988,7 @@ export namespace MethodDeclaration {
 	export interface Parsed extends ParsedOf<T.MethodDeclaration, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.MethodDeclaration['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.MethodDeclaration['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.MethodDeclaration>;
@@ -21723,13 +21008,7 @@ export namespace CompactConstructorDeclaration {
 		extends ParsedOf<T.CompactConstructorDeclaration, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.CompactConstructorDeclaration['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.CompactConstructorDeclaration['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.CompactConstructorDeclaration>;
@@ -21748,13 +21027,7 @@ export namespace LineComment {
 	export interface Parsed extends ParsedOf<T.LineComment, ParsedByKindId>, NodeMethods, HoldsSource, HoldsTree {
 		readonly $type: T.LineComment['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.LineComment['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.LineComment>;
@@ -21773,13 +21046,7 @@ export namespace BlockComment {
 	export interface Parsed extends ParsedOf<T.BlockComment, ParsedByKindId>, NodeMethods, HoldsSource, HoldsTree {
 		readonly $type: T.BlockComment['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.BlockComment['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.BlockComment>;
@@ -21804,13 +21071,7 @@ export namespace DecimalFloatingPointLiteralArm1 {
 		extends ParsedOf<T.DecimalFloatingPointLiteralArm1, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.DecimalFloatingPointLiteralArm1['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.DecimalFloatingPointLiteralArm1['$type']>;
 	}
 	export type Loose =
@@ -21851,13 +21112,7 @@ export namespace DecimalFloatingPointLiteralArm2 {
 		extends ParsedOf<T.DecimalFloatingPointLiteralArm2, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.DecimalFloatingPointLiteralArm2['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.DecimalFloatingPointLiteralArm2['$type']>;
 	}
 	export type Loose =
@@ -21897,13 +21152,7 @@ export namespace DecimalFloatingPointLiteralArm3Arm1 {
 		extends ParsedOf<T.DecimalFloatingPointLiteralArm3Arm1, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.DecimalFloatingPointLiteralArm3Arm1['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.DecimalFloatingPointLiteralArm3Arm1['$type']>;
 	}
 	export type Loose =
@@ -21944,13 +21193,7 @@ export namespace DecimalFloatingPointLiteralArm3Arm2 {
 		extends ParsedOf<T.DecimalFloatingPointLiteralArm3Arm2, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.DecimalFloatingPointLiteralArm3Arm2['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.DecimalFloatingPointLiteralArm3Arm2['$type']>;
 	}
 	export type Loose =
@@ -21986,13 +21229,7 @@ export namespace HexFloatingPointLiteralArm2 {
 		extends ParsedOf<T.HexFloatingPointLiteralArm2, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.HexFloatingPointLiteralArm2['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.HexFloatingPointLiteralArm2['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.HexFloatingPointLiteralArm2> | string;
@@ -22012,13 +21249,7 @@ export namespace EscapeSequenceArm1 {
 		extends ParsedOf<T.EscapeSequenceArm1, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.EscapeSequenceArm1['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.EscapeSequenceArm1['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.EscapeSequenceArm1>;
@@ -22043,13 +21274,7 @@ export namespace EscapeSequenceArm2 {
 		extends ParsedOf<T.EscapeSequenceArm2, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.EscapeSequenceArm2['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.EscapeSequenceArm2['$type']>;
 	}
 	export type Loose =
@@ -22083,13 +21308,7 @@ export namespace EscapeSequenceArm3 {
 		extends ParsedOf<T.EscapeSequenceArm3, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.EscapeSequenceArm3['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.EscapeSequenceArm3['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.EscapeSequenceArm3>;
@@ -22109,13 +21328,7 @@ export namespace EscapeSequenceArm4 {
 		extends ParsedOf<T.EscapeSequenceArm4, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.EscapeSequenceArm4['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.EscapeSequenceArm4['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.EscapeSequenceArm4>;
@@ -22135,13 +21348,7 @@ export namespace EscapeSequenceArm5 {
 		extends ParsedOf<T.EscapeSequenceArm5, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.EscapeSequenceArm5['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.EscapeSequenceArm5['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.EscapeSequenceArm5>;
@@ -22161,13 +21368,7 @@ export namespace ArrayCreationExpressionArm1 {
 		extends ParsedOf<T.ArrayCreationExpressionArm1, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.ArrayCreationExpressionArm1['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ArrayCreationExpressionArm1['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.ArrayCreationExpressionArm1>;
@@ -22222,13 +21423,7 @@ export namespace ArrayCreationExpressionArm2 {
 		extends ParsedOf<T.ArrayCreationExpressionArm2, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.ArrayCreationExpressionArm2['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ArrayCreationExpressionArm2['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.ArrayCreationExpressionArm2>;
@@ -22247,13 +21442,7 @@ export namespace Resources {
 	export interface Parsed extends ParsedOf<T.Resources, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.Resources['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.Resources['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.Resources>;
@@ -22316,13 +21505,7 @@ export namespace ElementValues {
 	export interface Parsed extends ParsedOf<T.ElementValues, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.ElementValues['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ElementValues['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.ElementValues>;
@@ -22425,13 +21608,7 @@ export namespace EnumConstants {
 	export interface Parsed extends ParsedOf<T.EnumConstants, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.EnumConstants['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.EnumConstants['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.EnumConstants>;
@@ -22500,13 +21677,7 @@ export namespace ExplicitConstructorInvocationArm1 {
 		extends ParsedOf<T.ExplicitConstructorInvocationArm1, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.ExplicitConstructorInvocationArm1['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ExplicitConstructorInvocationArm1['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.ExplicitConstructorInvocationArm1>;
@@ -22527,13 +21698,7 @@ export namespace ExplicitConstructorInvocationArm2 {
 		extends ParsedOf<T.ExplicitConstructorInvocationArm2, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.ExplicitConstructorInvocationArm2['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ExplicitConstructorInvocationArm2['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.ExplicitConstructorInvocationArm2>;
@@ -22553,13 +21718,7 @@ export namespace VariableInitializers {
 		extends ParsedOf<T.VariableInitializers, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.VariableInitializers['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.VariableInitializers['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.VariableInitializers>;
@@ -22647,13 +21806,7 @@ export namespace ObjectCreationExpressionArm {
 		extends ParsedOf<T.ObjectCreationExpressionArm, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.ObjectCreationExpressionArm['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ObjectCreationExpressionArm['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.ObjectCreationExpressionArm>;
@@ -22673,13 +21826,7 @@ export namespace MethodInvocationArm {
 		extends ParsedOf<T.MethodInvocationArm, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.MethodInvocationArm['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.MethodInvocationArm['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.MethodInvocationArm>;
@@ -22698,13 +21845,7 @@ export namespace WildcardBoundsArm {
 	export interface Parsed extends ParsedOf<T.WildcardBoundsArm, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.WildcardBoundsArm['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.WildcardBoundsArm['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.WildcardBoundsArm>;
@@ -22723,13 +21864,7 @@ export namespace SwitchLabelArm {
 	export interface Parsed extends ParsedOf<T.SwitchLabelArm, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.SwitchLabelArm['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.SwitchLabelArm['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.SwitchLabelArm>;
@@ -22756,13 +21891,7 @@ export namespace RecordPatternComponentArm {
 		extends ParsedOf<T.RecordPatternComponentArm, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.RecordPatternComponentArm['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.RecordPatternComponentArm['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.RecordPatternComponentArm>;
@@ -22782,13 +21911,7 @@ export namespace AssertStatementArm {
 		extends ParsedOf<T.AssertStatementArm, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.AssertStatementArm['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.AssertStatementArm['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.AssertStatementArm>;
@@ -22807,13 +21930,7 @@ export namespace ResourceArm {
 	export interface Parsed extends ParsedOf<T.ResourceArm, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.ResourceArm['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ResourceArm['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.ResourceArm>;
@@ -22832,13 +21949,7 @@ export namespace ForStatementArm {
 	export interface Parsed extends ParsedOf<T.ForStatementArm, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.ForStatementArm['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ForStatementArm['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.ForStatementArm>;
@@ -22879,13 +21990,7 @@ export namespace QualifiedSuper {
 	export interface Parsed extends ParsedOf<T.QualifiedSuper, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.QualifiedSuper['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.QualifiedSuper['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.QualifiedSuper>;
@@ -22904,13 +22009,7 @@ export namespace QualifiedThis {
 	export interface Parsed extends ParsedOf<T.QualifiedThis, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.QualifiedThis['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.QualifiedThis['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.QualifiedThis>;
@@ -22930,13 +22029,7 @@ export namespace FormalParametersReceiver {
 		extends ParsedOf<T.FormalParametersReceiver, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.FormalParametersReceiver['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.FormalParametersReceiver['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.FormalParametersReceiver>;
@@ -22956,13 +22049,7 @@ export namespace FormalParametersList {
 		extends ParsedOf<T.FormalParametersList, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.FormalParametersList['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.FormalParametersList['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.FormalParametersList>;
@@ -22981,13 +22068,7 @@ export namespace StringLiteralLine {
 	export interface Parsed extends ParsedOf<T.StringLiteralLine, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.StringLiteralLine['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.StringLiteralLine['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.StringLiteralLine>;
@@ -23031,13 +22112,7 @@ export namespace StringLiteralTextBlock {
 		extends ParsedOf<T.StringLiteralTextBlock, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.StringLiteralTextBlock['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.StringLiteralTextBlock['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.StringLiteralTextBlock>;
@@ -23057,13 +22132,7 @@ export namespace TryStatementCatches {
 		extends ParsedOf<T.TryStatementCatches, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.TryStatementCatches['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.TryStatementCatches['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.TryStatementCatches>;
@@ -23090,13 +22159,7 @@ export namespace TryStatementFinally {
 		extends ParsedOf<T.TryStatementFinally, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.TryStatementFinally['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.TryStatementFinally['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.TryStatementFinally>;
@@ -23116,13 +22179,7 @@ export namespace UpdateExpressionPostfix {
 		extends ParsedOf<T.UpdateExpressionPostfix, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.UpdateExpressionPostfix['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.UpdateExpressionPostfix['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.UpdateExpressionPostfix>;
@@ -23142,13 +22199,7 @@ export namespace UpdateExpressionPrefix {
 		extends ParsedOf<T.UpdateExpressionPrefix, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
 		readonly $type: T.UpdateExpressionPrefix['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.UpdateExpressionPrefix['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.UpdateExpressionPrefix>;

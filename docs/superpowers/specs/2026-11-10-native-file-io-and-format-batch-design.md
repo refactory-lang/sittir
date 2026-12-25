@@ -1,8 +1,10 @@
-# Native file input and output, and a threaded format batch
+# Native file input and output
 
 Status: approved by the maintainer (2026-11-10). Plan: `docs/superpowers/plans/2026-11-10-native-file-io-and-format-batch.md`.
 
 **Query amendment approved 2026-12-22.** The [query design](2026-10-08-one-query-evaluator.md) governs evaluation. The [native query plan](../plans/2026-12-22-native-queries.md) owns the query changes below, including guard updates. File I/O can ship independently.
+
+**Formatting files on several threads,** `engine.applyStyle` and `engine.checkStyle`, is in the [formatting spec](2026-12-25-formatting-design.md#13-formatting-files).
 
 ## Why
 
@@ -11,23 +13,12 @@ Status: approved by the maintainer (2026-11-10). Plan: `docs/superpowers/plans/2
   - `parse` returns its result as a JSON string, which JavaScript then parses.
   - `$query()` sends its plan and its addresses to native as JSON strings on every batch (`descendants`, `planHolds`).
 - **The file verbs are declared but not built.** `engine.read(path)`, `engine.write(path, root)` and `engine.create(path, fn)` throw "file verb … is not implemented".
-- **sittir has no whole-repository path, so it can't be compared with a formatter on a formatter's job.** A threading probe on matter.js (2,410 files, 17.6 MB, arena storage) measured two shapes, both byte-identical to one thread:
-  - a native batch on a Rust thread pool: 1.74 s → 0.33 s at 8 threads;
-  - `worker_threads`, each running the serial pipeline: 2.58 s → 0.44 s.
-  Nothing shipped.
 
 ## Decided by the maintainer
 
-- **Spec the threading now. Build it after an arena parse keeps no tree-sitter tree** (the tree drop of the arena trees-from-records work).
-- **The workload is formatting a repository,** so it compares apples to apples with oxfmt. It is not a codemod: no author code runs per file.
-- **Threading goes ahead on today's render.** It switches to the per-call `reformat` render when that lands, without waiting for it.
 - **A thorough cleanup,** so that nothing crosses the native boundary where it doesn't have to.
 - **`root.$save(path)` is a wrapper over `engine.write`.**
 - **`Pending` carries the path only, and `diff()` is the one way to the text.**
-- **The batch mirrors the format inference, `engine.styleFrom(...paths)`:**
-  - `engine.applyStyle(...paths)` formats files in place, and `engine.checkStyle(...paths)` reports which would change.
-  - Format options are just the render options, so the batch renders with the engine's own and takes no options of its own.
-  - The thread count is a `createEngine` option, `threads`.
 - **`write` and `create` admit what `render` admits** (2026-11-12): `write(path, root: Renderable<root kind>)` and `create(path, fn: (build) => Renderable<root kind>)`, the same admission `render`, builder slots and `$with` setters use, so an edited root is accepted. This replaces the earlier `API['root'] | API['rootBound']` pick, which refused an edited root, and `LanguageAPI.rootBound` is removed.
 - **"Remove the build hook only"** (2026-11-12). The build interceptor hook goes. The `parse`, `render` and `file` hooks stay.
 - **A `parse` interceptor calls `source()` for the text** (2026-12-22), as a `file` interceptor calls `diff()`. The method replaces the `source` property for `parse` and `read` alike, so nothing is loaded for an interceptor that doesn't ask, and no getter is needed.
@@ -43,22 +34,16 @@ Earlier rulings this design keeps:
 
 - A file goes in as a path and comes out as a file, with no source or rendered text in JavaScript on the way.
 - One native writer for every way of writing a file.
-- A threaded batch that formats a list of files, measured beside oxfmt at the same thread counts.
 - A guard that keeps unrequested crossings from coming back.
 
 ## Non-goals
 
-- Running author code (a codemod's transform) on the batch's threads.
-- `worker_threads` as a shipped feature. Callers who want throughput from JavaScript can run their own workers, which the probe showed works.
-- Splitting one file's render across threads. The probe measured about a 5% gain and set it aside.
-- The `Project` surface (staged multi-file changes). It is unbuilt and gets its own design.
-- Object storage. The batch refuses it.
+- The `Project` surface (staged multi-file changes), which has a [spec of its own](2026-12-25-projects-design.md).
 
 ## Anti-goals
 
 - A second writer: any write path that doesn't go through the one native writer.
-- A batch whose output differs from writing each file one at a time with `engine.write`, or from a one-thread run.
-- Shared mutable state between the batch's threads, or a new lock on a read or render path.
+- A new lock on a read or render path.
 - Text filled into a result "in case" a caller reads it.
 - An existing file left truncated or half-written by an error.
 
@@ -85,12 +70,12 @@ Earlier rulings this design keeps:
 
 ### The native writer
 
-- One writer serves `write`, `create`, `$save`, `Rendered.save` and the batch.
+- One writer serves `write`, `create`, `$save`, `Rendered.save` and the formatting of files.
 - **It writes the file in place,** as oxfmt, prettier and rustfmt do (the maintainer, 2026-11-10). The file is never replaced, so everything stored on it survives: its owner, mode, ACL, extended attributes, flags and hard links. A symlink writes its target.
 - **It renders in full before it opens the file.** If the write then fails partway, for example on a full disk, it rewrites the original bytes, which it already holds, and the error names the path. A process killed mid-write can still leave a partial file; that is accepted, as it is by every formatter.
 - **It doesn't sync to disk.**
 - **A file whose rendered bytes equal its current bytes isn't rewritten.**
-- **`create` opens with `create_new`,** so it never clobbers an existing file, and writes in place like any other write. A create whose write fails partway leaves the new file partly written, and the error says so, as oxfmt's `fs::write` does (the maintainer, 2026-11-11). The writer never removes a file by path, since another program may have put its own file there meanwhile.
+- **`create` opens with `create_new`,** so it never clobbers an existing file, and writes in place like any other write. A create whose write fails partway leaves the new file partly written, and the error says so, as oxfmt's `fs::write` does (the maintainer, 2026-11-11). The writer never removes a file by path, since another program may have put its own file there meanwhile. Only a project's save, which undoes a whole batch, removes a file it created, and only if it is provably still that file ([projects spec](2026-12-25-projects-design.md#11-edits-staged-changes-and-saving); the user, 2026-12-25).
 - **It refuses a path that isn't a regular file,** such as a directory, a pipe or a socket, and a missing directory. It never creates one.
 
 ### Crossings removed
@@ -146,61 +131,21 @@ This contract also applies when the storage behind a TextRef changes. A reader a
 - Query inputs and requested results as described above.
 - Whatever an interceptor asks for.
 
-### The format batch
-
-`engine.applyStyle(...paths)` formats each file in place. `engine.checkStyle(...paths)` reports which files would change and writes nothing, as `oxfmt --write` and `--check` do. Both return `Promise<readonly StyleResult[]>`, in argument order.
-
-They mirror `engine.styleFrom(...paths)`:
-- **Paths are typed `SourcePath<G>`,** which is `` `${string}.${FileType}` `` over the language's file types, and `never` for a language with none. The type is the whole gate: there's no run-time extension check. `engine.isSourcePath(p)` narrows a string.
-- **Format options are just the render options.** The batch renders with the engine's own render options, and an engine created with other options formats with those. Line endings come from those options too: under the default `'\n'`, a CRLF file is rewritten with LF and reported changed.
-
-For each file, all natively:
-1. read it;
-2. parse it, with tree-sitter's tree freed inside the parse;
-3. render with the engine's render options, as any render does;
-4. compare with the source;
-5. in `applyStyle`, write it through the native writer when it changed;
-6. release the parse.
-
-What it guarantees:
-- **Results.** A `StyleResult` is either `{ path, changed, errors }`, where `errors` is the file's error regions, or `{ path, refused }`. A refusal names its reason: the file can't be read, isn't valid UTF-8, or (in `applyStyle`) can't be written. One file's refusal never stops the others.
-- **Parse errors.** A file with parse errors still renders, as `render` does for any parsed root.
-- **Threads.** `createEngine`'s `threads` option sets the count, and the machine's available parallelism is the default. Each thread builds its own engine from the caller's engine options. Threads share only the process's read-only tables.
-- **Scheduling.** Files are handed out largest first, in chunks of at most 8 files or 128 KiB. That removed the probe's stall on matter.js's four largest files, which hold 35% of its bytes.
-- **Off the JavaScript thread.** The batch runs as an asynchronous native task, so the JavaScript thread stays free while it runs. The batch never touches the calling engine's state, since its threads use engines of their own, so the caller can keep using that engine meanwhile.
-- **Memory.** At most one parse is live per thread at any moment.
-- **Refusals by name:** in object storage, and when the engine has a `render`, `parse` or `file` interceptor. Native threads can't call JavaScript. `createEngine` refuses a `threads` option on an object-storage engine.
-- **Byte identity.** The output equals a one-thread run, and equals `engine.write` of each file on its own.
-
-### Measured
-
-- The oxc speed reference gains `applyStyle` and `checkStyle` at 1, 2, 4 and 8 threads, against `oxfmt --write` and `oxfmt --check` at the same thread counts on the same files, with both sides set to the same line ending.
-- It also gains the batch at one thread against today's per-file path, which is the crossing cleanup's own gain.
-- As now, results are compared by the ratio to oxfmt on the same CPU model, with peak memory for each.
-
 ## Constraints
 
-- Arena storage only, for the batch.
-- The batch builds after an arena parse keeps no tree-sitter tree.
-- The lock-free census doesn't rise: per-thread engines, no new lock or atomic.
+- The lock-free census doesn't rise: no new lock or atomic.
 - Every crossing that remains is listed in the guard with its reason.
-- Output is byte-identical across thread counts, and with the single-file path.
 
 ## Left to the builder
 
-- The asynchronous napi mechanism and the thread pool's implementation.
-- Tuning the chunk sizes, within the probe's finding.
 - The wording of refusals, as long as each names its cause.
 
 ## Calls I made, for the maintainer to check
 
 1. Writes go in place, restoring the original bytes on a failed write, with no sync to disk, and an unchanged file isn't rewritten.
-2. The batch refuses object storage and engines with interceptors.
-3. A refused file is a result, not a failure of the whole batch.
-4. `Interceptor.file` receives `{ path, verb, diff() }`.
-5. `read(path)` loads the source into JavaScript only when a `parse` interceptor calls `source()`.
-6. `$save` exists only on nodes of the grammar's root kind.
-7. `parse` returns an object, query plans go by handle, and a guard lists every remaining crossing.
-8. `Project` is out of scope.
-9. `SourcePath<G>` and `isSourcePath` are built here, with the batch, as the `styleFrom` design has them. `styleFrom` itself isn't part of this design.
-10. With the build hook gone, master's refusals while a build runs stay: the two at entry (`engine.scope()`, and `render(fn)` or `create`), and their exit twin (a scope's close). Each has a test whose input is a getter. There's no replay guard, and a rollback step stays only where a plain call reaches it. The JSDoc says an input accessor that changes engine state during a build is unsupported.
+2. `Interceptor.file` receives `{ path, verb, diff() }`.
+3. `read(path)` loads the source into JavaScript only when a `parse` interceptor calls `source()`.
+4. `$save` exists only on nodes of the grammar's root kind.
+5. `parse` returns an object, query plans go by handle, and a guard lists every remaining crossing.
+6. `Project` is out of scope.
+7. With the build hook gone, master's refusals while a build runs stay: the two at entry (`engine.scope()`, and `render(fn)` or `create`), and their exit twin (a scope's close). Each has a test whose input is a getter. There's no replay guard, and a rollback step stays only where a plain call reaches it. The JSDoc says an input accessor that changes engine state during a build is unsupported.

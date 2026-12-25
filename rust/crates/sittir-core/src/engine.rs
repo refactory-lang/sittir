@@ -782,7 +782,7 @@ pub trait Backing<G: EngineGrammar>: Sized {
             .map(|&address| {
                 let index = index(&mut nodes, address)?;
                 let at = nodes.kid(index);
-                Ok(plan.holds(&mut nodes, &at, &query))
+                Ok(plan.holds(&mut nodes, &at, stamp(&at), &query))
             })
             .collect()
     }
@@ -862,7 +862,8 @@ pub trait Backing<G: EngineGrammar>: Sized {
                     continue;
                 }
             }
-            if (kinds.is_empty() || kinds.contains(&unit.unwrap_or_else(|| ctx.stamped_kind(kid.grammar, kid.display)))) && plan.is_none_or(|plan| plan.holds(nodes, &kid, &query)) {
+            let kind = || unit.unwrap_or_else(|| stamp(&kid));
+            if (kinds.is_empty() || kinds.contains(&kind())) && plan.is_none_or(|plan| plan.holds(nodes, &kid, kind(), &query)) {
                 items.push(unit.map_or(Descendant::Node(kid), Descendant::Unit));
                 if crate::types::narrow(items.len()) >= limit {
                     return Ok((items, Some(path(&levels))));
@@ -4057,6 +4058,9 @@ mod tests {
         assert_eq!(walk(&tree, root, &[member], None, u32::MAX), [QueryItem::Unit(member)], "a unit is found as the id its read stores, as a slot read stores it");
         assert!(walk(&tree, root, &[], None, u32::MAX).contains(&QueryItem::Unit(member)), "an unfiltered walk yields the unit as its id too");
         assert!(walk(&tree, root, &[kind_id("primitive_type")], None, u32::MAX).is_empty(), "the read stores the member, not its enum kind");
+        let own = |kind: KindId| plan(&format!(r#"{{"op":"is","self":true,"types":[{kind}]}}"#));
+        assert_eq!(walk(&tree, root, &[member], Some(&own(member)), u32::MAX), [QueryItem::Unit(member)], "a plan tests a unit as that id as well");
+        assert_eq!(walk(&tree, root, &[member], Some(&own(kind_id("primitive_type"))), u32::MAX), [], "and not as its enum kind");
     }
 
     #[test]

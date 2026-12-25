@@ -30,6 +30,7 @@ export interface GrammarModules {
 	'reparse-hosts.ts': { readonly REPARSE_HOSTS: ReparseHosts };
 	'utils.ts': { readonly triviaFacts: TriviaFacts; readonly querySlots: QuerySlots };
 	'backend.ts': { getActiveBackend(): BackendStatusLike };
+	'portable/paths.ts': Readonly<Record<string, (node: unknown) => string | undefined>>;
 }
 
 const DECLARED_EXPORTS = {
@@ -42,7 +43,8 @@ const DECLARED_EXPORTS = {
 	'consts.ts': ['TOKEN_INTERIORS'],
 	'reparse-hosts.ts': ['REPARSE_HOSTS'],
 	'utils.ts': ['triviaFacts', 'querySlots'],
-	'backend.ts': ['getActiveBackend']
+	'backend.ts': ['getActiveBackend'],
+	'portable/paths.ts': ['fixedText']
 } as const satisfies { readonly [K in keyof GrammarModules]: readonly (keyof GrammarModules[K] & string)[] };
 
 export type GrammarFile = keyof GrammarModules | 'factories/objects.ts';

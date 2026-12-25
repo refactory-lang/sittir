@@ -1,5 +1,5 @@
 import { PORTABLE_SURFACE_FILE, grammarNodeTypeName, moduleSpecifier } from '../grammars.ts';
-import { PORTABLE_BUILD_FILE, PORTABLE_MAP_FILE, PORTABLE_PROJECT_FILE, grammarTypePrefix, languageApiName } from '@sittir/model/grammars';
+import { PORTABLE_BUILD_FILE, PORTABLE_MAP_FILE, PORTABLE_PROJECT_FILE, PORTABLE_QUERY_FILE, grammarTypePrefix, languageApiName } from '@sittir/model/grammars';
 import type { NodeMap } from '../compiler/types.ts';
 import { ownTextLeaf } from '../compiler/model/shared.ts';
 import { BUILDER_MODES, irModuleOf } from './overlays/module.ts';
@@ -45,6 +45,7 @@ const portableModulesOf = (grammar: string): PortableModulesInput => {
 	const specifier = (file: string): string => moduleSpecifier('api.ts', file);
 	return {
 		surface: specifier(PORTABLE_SURFACE_FILE),
+		query: specifier(PORTABLE_QUERY_FILE),
 		build: specifier(PORTABLE_BUILD_FILE),
 		project: specifier(PORTABLE_PROJECT_FILE),
 		map: { module: specifier(PORTABLE_MAP_FILE), name: grammarMapName(grammar) }

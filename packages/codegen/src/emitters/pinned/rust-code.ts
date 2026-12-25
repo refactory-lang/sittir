@@ -1,3 +1,4 @@
+import type { LayoutKindsRef } from '../../compiler/model/layout-kinds.ts';
 import { rustStringLiteral } from '../../util/string-literal.ts';
 import type { PinnedRustBuilders } from './engine.ts';
 
@@ -23,5 +24,17 @@ export const rustKit = (t: PinnedRustBuilders) => {
 						: t.stringContent(run!)
 			)
 		});
-	return { path, path3, path4, num, str };
+	const core = t.qualifiedIdentifier({ name: 'sittir_core' });
+	const inCore = (module: string, name: string) =>
+		t.qualifiedIdentifier({ qualifier: t.qualifiedIdentifier({ qualifier: core, name: module }), name });
+	const coreMember = (module: string, type: string, name: string) =>
+		t.qualifiedIdentifier({ qualifier: inCore(module, type), name });
+	const layoutKinds = (ref: LayoutKindsRef) =>
+		'member' in ref
+			? coreMember('layout_kinds', 'LayoutKinds', ref.member)
+			: t.callExpression({
+					function: coreMember('layout_kinds', 'LayoutKinds', 'from_bits'),
+					arguments: t.arguments(num(ref.bits))
+				});
+	return { path, path3, path4, num, str, core, inCore, coreMember, layoutKinds };
 };

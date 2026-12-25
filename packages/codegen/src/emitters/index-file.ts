@@ -1,6 +1,6 @@
 import type { NodeMap } from '../compiler/types.ts';
 import { PORTABLE_SURFACE_FILE, moduleSpecifier } from '../grammars.ts';
-import { languageApiName } from '@sittir/model/grammars';
+import { PORTABLE_IS_FILE, languageApiName } from '@sittir/model/grammars';
 import type { DescriptorEmitInput, IndexEmitInput } from './inputs/small-modules.ts';
 
 export interface EmitIndexConfig {
@@ -14,7 +14,7 @@ export function descriptorEmitInput(config: EmitIndexConfig): DescriptorEmitInpu
 		grammar: config.grammar,
 		api: languageApiName(config.grammar),
 		fileTypes: config.nodeMap.fileTypes,
-		...(config.portable === true ? { portableSurface: moduleSpecifier('descriptor.ts', PORTABLE_SURFACE_FILE) } : {})
+		...(config.portable === true ? { portable: { surface: moduleSpecifier('descriptor.ts', PORTABLE_SURFACE_FILE), is: moduleSpecifier('descriptor.ts', PORTABLE_IS_FILE) } } : {})
 	};
 }
 

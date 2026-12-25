@@ -1,6 +1,6 @@
 import type { HoledSeat, PortableBuildTable } from '@sittir/model/portable-table';
 import type { SlotClaim } from '@sittir/model/portable-unread';
-import type { PortableCondition } from '@sittir/types';
+import type { PortableCondition } from '@sittir/model/portable-read-table';
 import type { GrammarInput, GrammarRoutes, ReadEntry } from '../../../bindings/routes.ts';
 import type { KindEnumEntry } from '../../../compiler/model/kind-discriminant.ts';
 import type { NodeMap } from '../../../compiler/types.ts';

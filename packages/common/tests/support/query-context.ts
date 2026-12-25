@@ -1,14 +1,28 @@
-import type { QuerySlots } from '@sittir/types';
+import type { QueryPlan, QuerySlots, SlotModifierRefusal, SlotModifierTest } from '@sittir/types';
 import { queryFacet, type DescendantWalk, type QueryHooks } from '../../src/query.ts';
 import { holdTreeOn, mintTreeToken, registerTree } from '../../src/tree-token.ts';
 import { holdsKinds } from '../../src/language.ts';
 
 export const IDENTITY: QueryHooks['membership'] = { isMember: (kind, type) => kind === type, membersOf: (kind) => [kind] };
 
-type ModifierTables = Pick<QueryHooks, 'queryModifiers' | 'querySlotModifiers'>;
+export interface DeclaredModifiers {
+	readonly kinds?: Readonly<Record<number, Readonly<Record<string, QueryPlan | null>>>>;
+	readonly slots?: Readonly<Record<number, Readonly<Record<string, Readonly<Record<string, SlotModifierTest | SlotModifierRefusal>>>>>>;
+}
+
+const modifierHooks = ({ kinds = {}, slots = {} }: DeclaredModifiers): Pick<QueryHooks, 'queryModifiers' | 'querySlotModifiers'> => ({
+	queryModifiers: {
+		planOf: (kind, modifier) => kinds[kind]?.[modifier],
+		isDeclared: (modifier) => Object.values(kinds).some((declared) => modifier in declared)
+	},
+	querySlotModifiers: {
+		testOf: (kind, slot, modifier) => slots[kind]?.[slot]?.[modifier],
+		isDeclared: (slot, modifier) => Object.values(slots).some((held) => modifier in (held[slot] ?? {}))
+	}
+});
 
 /** The descendants view of a node on an empty synthetic tree that records each walk, with kinds named `kind_<id>`. */
-export function queryContext<View>(querySlots: QuerySlots, membership = IDENTITY, flags: ModifierTables = { queryModifiers: {}, querySlotModifiers: {} }) {
+export function queryContext<View>(querySlots: QuerySlots, membership = IDENTITY, modifiers: DeclaredModifiers = {}) {
 	const walks: DescendantWalk[] = [];
 	const node = { $type: 0, $_layout: { at: { $treeHandle: 1, $span: { start: 0, end: 0 }, $type: 0 } } } as const;
 	const token = mintTreeToken(1);
@@ -24,10 +38,10 @@ export function queryContext<View>(querySlots: QuerySlots, membership = IDENTITY
 	holdTreeOn(node, token);
 	const hooks: QueryHooks = {
 		querySlots,
-		...flags,
+		...modifierHooks(modifiers),
 		membership,
 		kindTest: holdsKinds,
-		portable: undefined,
+		queryPaths: undefined,
 		kindName: (kind) => `kind_${kind}`,
 		wrap: (data) => data
 	};
