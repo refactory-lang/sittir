@@ -2,7 +2,6 @@
 
 import type * as T from '../types-internal.js';
 import { TSKindId } from '../kinds.js';
-import * as P from './place.js';
 import type {
 	Admit,
 	LeafLiteral,
@@ -55,6 +54,18 @@ import {
 } from '@sittir/common/utils';
 import type { BuiltText, BuiltViews, ChunkWords, LeafSite, RecordHandle, TreeHandle } from '@sittir/common/utils';
 import * as O from './objects.js';
+import {
+	placeEach,
+	placeDefinition,
+	place1,
+	placeListElement,
+	place2,
+	place3,
+	place4,
+	place6,
+	place7,
+	place8
+} from './objects.js';
 
 import {
 	_leafRe_buildIdentifier,
@@ -105,7 +116,7 @@ function withProgram(node: object, setter: string, args: readonly unknown[]): un
 	switch (setter) {
 		case 'definitions':
 			return applySetter(args, (...vs: Admit<T.Definition>[]) =>
-				rebuilt(node, handle, () => buildProgram$patch(node, ...P.each(restItems(vs), P.placeDefinition)))
+				rebuilt(node, handle, () => buildProgram$patch(node, ...placeEach(restItems(vs), placeDefinition)))
 			);
 	}
 	throw new Error(`program has no $with.${setter}`);
@@ -630,7 +641,7 @@ function withParameters(node: object, setter: string, args: readonly unknown[]):
 	switch (setter) {
 		case 'elements':
 			return applySetter(args, (...vs: NonEmptyArgs<Admit<T.Capture | T.String | T.Identifier>>) =>
-				rebuilt(node, handle, () => buildParameters$patch(node, ...P.each(restItems(vs), P.place1)))
+				rebuilt(node, handle, () => buildParameters$patch(node, ...placeEach(restItems(vs), place1)))
 			);
 	}
 	throw new Error(`parameters has no $with.${setter}`);
@@ -760,13 +771,13 @@ function withList(node: object, setter: string, args: readonly unknown[]): unkno
 		case 'definitions':
 			return applySetter(args, (...values: Admit<NonEmptyArray<T.Definition>>) =>
 				rebuilt(node, handle, () =>
-					buildList$set(node, 'definitions', { definitions: P.each(restItems(values), P.placeDefinition) })
+					buildList$set(node, 'definitions', { definitions: placeEach(restItems(values), placeDefinition) })
 				)
 			);
 		case 'elements':
 			return applySetter(args, (...values: Admit<T.ListElement[]>) =>
 				rebuilt(node, handle, () =>
-					buildList$set(node, 'elements', { elements: P.each(restItems(values), P.placeListElement) })
+					buildList$set(node, 'elements', { elements: placeEach(restItems(values), placeListElement) })
 				)
 			);
 	}
@@ -862,14 +873,14 @@ function withGrouping(node: object, setter: string, args: readonly unknown[]): u
 						args,
 						{ slot: 'groupingGroups', keys: ['groupExpression', 'anchor'], make: buildGroupingGroup },
 						(...values: Admit<NonEmptyArray<T.GroupingGroup>>) =>
-							buildGrouping$set(node, 'groupingGroups', { groupingGroups: P.each(restItems(values), P.place2) })
+							buildGrouping$set(node, 'groupingGroups', { groupingGroups: placeEach(restItems(values), place2) })
 					)
 				)
 			);
 		case 'elements':
 			return applySetter(args, (...values: Admit<T.ListElement[]>) =>
 				rebuilt(node, handle, () =>
-					buildGrouping$set(node, 'elements', { elements: P.each(restItems(values), P.placeListElement) })
+					buildGrouping$set(node, 'elements', { elements: placeEach(restItems(values), placeListElement) })
 				)
 			);
 	}
@@ -974,14 +985,14 @@ function withMissingNode(node: object, setter: string, args: readonly unknown[])
 							inner: TSKindId.StringContent,
 							alone: [TSKindId.StringContent]
 						},
-						(value?: Admit<T.Identifier | T.String>) => buildMissingNode$set(node, 'name', { name: P.place3(value) })
+						(value?: Admit<T.Identifier | T.String>) => buildMissingNode$set(node, 'name', { name: place3(value) })
 					)
 				)
 			);
 		case 'elements':
 			return applySetter(args, (...values: Admit<T.ListElement[]>) =>
 				rebuilt(node, handle, () =>
-					buildMissingNode$set(node, 'elements', { elements: P.each(restItems(values), P.placeListElement) })
+					buildMissingNode$set(node, 'elements', { elements: placeEach(restItems(values), placeListElement) })
 				)
 			);
 	}
@@ -1084,14 +1095,14 @@ function withAnonymousNode(node: object, setter: string, args: readonly unknown[
 							alone: [TSKindId.StringContent]
 						},
 						(value: Admit<NonNullable<T.AnonymousNode.Config>['name']>) =>
-							buildAnonymousNode$set(node, 'name', { name: P.place4(value) })
+							buildAnonymousNode$set(node, 'name', { name: place4(value) })
 					)
 				)
 			);
 		case 'elements':
 			return applySetter(args, (...values: Admit<T.ListElement[]>) =>
 				rebuilt(node, handle, () =>
-					buildAnonymousNode$set(node, 'elements', { elements: P.each(restItems(values), P.placeListElement) })
+					buildAnonymousNode$set(node, 'elements', { elements: placeEach(restItems(values), placeListElement) })
 				)
 			);
 	}
@@ -1186,7 +1197,7 @@ function withFieldDefinition(node: object, setter: string, args: readonly unknow
 		case 'definition':
 			return applySetter(args, (value: Admit<T.Definition>) =>
 				rebuilt(node, handle, () =>
-					buildFieldDefinition$set(node, 'definition', { definition: P.placeDefinition(value) })
+					buildFieldDefinition$set(node, 'definition', { definition: placeDefinition(value) })
 				)
 			);
 	}
@@ -1401,7 +1412,7 @@ function withPredicate(node: object, setter: string, args: readonly unknown[]): 
 									items: 'elements',
 									optional: true,
 									make: (...items: never[]) =>
-										(buildParameters as unknown as (...items: never[]) => never)(...P.each(items, P.place1))
+										(buildParameters as unknown as (...items: never[]) => never)(...placeEach(items, place1))
 								},
 								(value?: Admit<NonNullable<T.Predicate.Config>['parameters']>) =>
 									buildPredicate$set(node, 'parameters', { parameters: value })
@@ -1413,7 +1424,9 @@ function withPredicate(node: object, setter: string, args: readonly unknown[]): 
 					((v: readonly never[]) =>
 						v.length === 0
 							? undefined
-							: (buildParameters as unknown as (...items: never[]) => never)(...(P.each(v, P.place1) as never[])))(args)
+							: (buildParameters as unknown as (...items: never[]) => never)(...(placeEach(v, place1) as never[])))(
+						args
+					)
 				],
 				[TSKindId.Parameters],
 				[TSKindId.Parameters]
@@ -1554,11 +1567,11 @@ function withGroupExpressionArm(node: object, setter: string, args: readonly unk
 	switch (setter) {
 		case 'left':
 			return applySetter(args, (value: Admit<T.Definition | T.GroupExpressionArm>) =>
-				rebuilt(node, handle, () => buildGroupExpressionArm$set(node, 'left', { left: P.place6(value) }))
+				rebuilt(node, handle, () => buildGroupExpressionArm$set(node, 'left', { left: place6(value) }))
 			);
 		case 'right':
 			return applySetter(args, (value: Admit<T.Definition | T.GroupExpressionArm>) =>
-				rebuilt(node, handle, () => buildGroupExpressionArm$set(node, 'right', { right: P.place6(value) }))
+				rebuilt(node, handle, () => buildGroupExpressionArm$set(node, 'right', { right: place6(value) }))
 			);
 	}
 	throw new Error(`group_expression_arm has no $with.${setter}`);
@@ -1655,11 +1668,11 @@ function withNamedNodeExpressionArm(node: object, setter: string, args: readonly
 	switch (setter) {
 		case 'left':
 			return applySetter(args, (value: Admit<T.Definition | T.NegatedField | T.NamedNodeExpressionArm>) =>
-				rebuilt(node, handle, () => buildNamedNodeExpressionArm$set(node, 'left', { left: P.place7(value) }))
+				rebuilt(node, handle, () => buildNamedNodeExpressionArm$set(node, 'left', { left: place7(value) }))
 			);
 		case 'right':
 			return applySetter(args, (value: Admit<T.Definition | T.NegatedField | T.NamedNodeExpressionArm>) =>
-				rebuilt(node, handle, () => buildNamedNodeExpressionArm$set(node, 'right', { right: P.place7(value) }))
+				rebuilt(node, handle, () => buildNamedNodeExpressionArm$set(node, 'right', { right: place7(value) }))
 			);
 	}
 	throw new Error(`named_node_expression_arm has no $with.${setter}`);
@@ -1747,9 +1760,7 @@ function withGroupingGroup(node: object, setter: string, args: readonly unknown[
 	switch (setter) {
 		case 'groupExpression':
 			return applySetter(args, (value: Admit<T.Definition | T.GroupExpressionArm>) =>
-				rebuilt(node, handle, () =>
-					buildGroupingGroup$set(node, 'groupExpression', { groupExpression: P.place6(value) })
-				)
+				rebuilt(node, handle, () => buildGroupingGroup$set(node, 'groupExpression', { groupExpression: place6(value) }))
 			);
 		case 'anchor':
 			return applySetter(args, (value?: Admit<NonNullable<T.GroupingGroup.Config>['anchor']>) =>
@@ -1879,7 +1890,7 @@ function withNamedNodePlain(node: object, setter: string, args: readonly unknown
 		case 'elements':
 			return applySetter(args, (...values: Admit<T.ListElement[]>) =>
 				rebuilt(node, handle, () =>
-					buildNamedNodePlain$set(node, 'elements', { elements: P.each(restItems(values), P.placeListElement) })
+					buildNamedNodePlain$set(node, 'elements', { elements: placeEach(restItems(values), placeListElement) })
 				)
 			);
 	}
@@ -2046,7 +2057,7 @@ function withNamedNodeSupertyped(node: object, setter: string, args: readonly un
 							alone: [TSKindId.StringContent]
 						},
 						(value: Admit<T.ImmediateIdentifier | T.ImmediateString>) =>
-							buildNamedNodeSupertyped$set(node, 'name', { name: P.place8(value) })
+							buildNamedNodeSupertyped$set(node, 'name', { name: place8(value) })
 					)
 				)
 			);
@@ -2057,7 +2068,7 @@ function withNamedNodeSupertyped(node: object, setter: string, args: readonly un
 		case 'elements':
 			return applySetter(args, (...values: Admit<T.ListElement[]>) =>
 				rebuilt(node, handle, () =>
-					buildNamedNodeSupertyped$set(node, 'elements', { elements: P.each(restItems(values), P.placeListElement) })
+					buildNamedNodeSupertyped$set(node, 'elements', { elements: placeEach(restItems(values), placeListElement) })
 				)
 			);
 	}
@@ -2179,7 +2190,7 @@ function withNamedNodeGroupChildren(node: object, setter: string, args: readonly
 						{ slot: 'namedNodeExpressions', keys: ['left', 'right'], make: buildNamedNodeExpressionArm },
 						(...values: Admit<NonEmptyArray<T.Definition | T.NegatedField | T.NamedNodeExpressionArm>>) =>
 							buildNamedNodeGroupChildren$set(node, 'namedNodeExpressions', {
-								namedNodeExpressions: P.each(restItems(values), P.place7)
+								namedNodeExpressions: placeEach(restItems(values), place7)
 							})
 					)
 				)
@@ -2329,14 +2340,14 @@ function withNamedNodeGroupAnchoredLast(node: object, setter: string, args: read
 						{ slot: 'namedNodeExpressions', keys: ['left', 'right'], make: buildNamedNodeExpressionArm },
 						(...values: Admit<(T.Definition | T.NegatedField | T.NamedNodeExpressionArm)[]>) =>
 							buildNamedNodeGroupAnchoredLast$set(node, 'namedNodeExpressions', {
-								namedNodeExpressions: P.each(restItems(values), P.place7)
+								namedNodeExpressions: placeEach(restItems(values), place7)
 							})
 					)
 				)
 			);
 		case 'last':
 			return applySetter(args, (value: Admit<T.Definition | T.NegatedField | T.NamedNodeExpressionArm>) =>
-				rebuilt(node, handle, () => buildNamedNodeGroupAnchoredLast$set(node, 'last', { last: P.place7(value) }))
+				rebuilt(node, handle, () => buildNamedNodeGroupAnchoredLast$set(node, 'last', { last: place7(value) }))
 			);
 	}
 	throw new Error(`named_node_group_anchored_last has no $with.${setter}`);

@@ -11,7 +11,6 @@ import {
 	surfaceNodeOf,
 	foldedKindOf,
 	isFoldedCopy,
-	concreteKindsOf,
 	isBuilderlessPunctuationLeaf,
 	spelledReadOf,
 	storageKindIdByNameOf

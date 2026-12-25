@@ -2,7 +2,6 @@
 
 import type * as T from '../types-internal.js';
 import { TSKindId } from '../kinds.js';
-import * as P from './place.js';
 import type {
 	Admit,
 	LeafLiteral,
@@ -57,6 +56,7 @@ import {
 } from '@sittir/common/utils';
 import type { BuiltText, BuiltViews, ChunkWords, LeafSite, RecordHandle, TreeHandle } from '@sittir/common/utils';
 import * as O from './objects.js';
+import { placeEach, place0, place1, place3, place4, place5, place6, place7, place8 } from './objects.js';
 
 import {
 	_leafRe_buildPatternCharacter,
@@ -157,7 +157,7 @@ function withAlternation(node: object, setter: string, args: readonly unknown[])
 	switch (setter) {
 		case 'terms':
 			return applySetter(args, (...vs: TwoOrMoreArgs<Admit<T.Term>>) =>
-				rebuilt(node, handle, () => buildAlternation$patch(node, ...P.each(restItems(vs), P.place0)))
+				rebuilt(node, handle, () => buildAlternation$patch(node, ...placeEach(restItems(vs), place0)))
 			);
 	}
 	throw new Error(`alternation has no $with.${setter}`);
@@ -210,7 +210,7 @@ function withTerm(node: object, setter: string, args: readonly unknown[]): unkno
 						node,
 						args,
 						{ slot: 'termGroups', keys: ['content', 'quantifier'], make: buildTermGroup },
-						(...vs: NonEmptyArgs<Admit<T.TermGroup>>) => buildTerm$patch(node, ...P.each(restItems(vs), P.place1))
+						(...vs: NonEmptyArgs<Admit<T.TermGroup>>) => buildTerm$patch(node, ...placeEach(restItems(vs), place1))
 					)
 				)
 			);
@@ -690,7 +690,7 @@ function withCharacterClass(node: object, setter: string, args: readonly unknown
 					>
 				) =>
 					rebuilt(node, handle, () =>
-						buildCharacterClass$set(node, 'classAtoms', { classAtoms: P.each(restItems(values), P.place3) })
+						buildCharacterClass$set(node, 'classAtoms', { classAtoms: placeEach(restItems(values), place3) })
 					)
 			);
 		case 'trailing':
@@ -861,11 +861,11 @@ function withClassRange(node: object, setter: string, args: readonly unknown[]):
 	switch (setter) {
 		case 'start':
 			return applySetter(args, (value: Admit<NonNullable<T.ClassRange.Config>['start']>) =>
-				rebuilt(node, handle, () => buildClassRange$set(node, 'start', { start: P.place4(value) }))
+				rebuilt(node, handle, () => buildClassRange$set(node, 'start', { start: place4(value) }))
 			);
 		case 'end':
 			return applySetter(args, (value: Admit<NonNullable<T.ClassRange.Config>['end']>) =>
-				rebuilt(node, handle, () => buildClassRange$set(node, 'end', { end: P.place4(value) }))
+				rebuilt(node, handle, () => buildClassRange$set(node, 'end', { end: place4(value) }))
 			);
 	}
 	throw new Error(`class_range has no $with.${setter}`);
@@ -1951,7 +1951,7 @@ function withUnicodePropertyValueExpression(node: object, setter: string, args: 
 			return applySetter(args, (value?: Admit<T.UnicodePropertyValueExpressionGroup>) =>
 				rebuilt(node, handle, () =>
 					buildUnicodePropertyValueExpression$set(node, 'unicodePropertyValueExpressionGroup', {
-						unicodePropertyValueExpressionGroup: P.place5(value)
+						unicodePropertyValueExpressionGroup: place5(value)
 					})
 				)
 			);
@@ -2307,7 +2307,7 @@ function withTermGroup(node: object, setter: string, args: readonly unknown[]): 
 	switch (setter) {
 		case 'content':
 			return applySetter(args, (value: Admit<NonNullable<T.TermGroup.Config>['content']>) =>
-				rebuilt(node, handle, () => buildTermGroup$set(node, 'content', { content: P.place6(value) }))
+				rebuilt(node, handle, () => buildTermGroup$set(node, 'content', { content: place6(value) }))
 			);
 		case 'quantifier':
 			return applySetter(args, (value?: Admit<T.ZeroOrMore | T.OneOrMore | T.Optional | T.CountQuantifier>) =>
@@ -2462,7 +2462,7 @@ function withCountQuantifierArm(node: object, setter: string, args: readonly unk
 		case 'countQuantifierGroup':
 			return applySetter(args, (value?: Admit<T.CountQuantifierGroup>) =>
 				rebuilt(node, handle, () =>
-					buildCountQuantifierArm$set(node, 'countQuantifierGroup', { countQuantifierGroup: P.place7(value) })
+					buildCountQuantifierArm$set(node, 'countQuantifierGroup', { countQuantifierGroup: place7(value) })
 				)
 			);
 	}
@@ -2595,7 +2595,7 @@ function withCharacterClassEscapeArm(node: object, setter: string, args: readonl
 			return applySetter(args, (value: Admit<T.UnicodePropertyValueExpression>) =>
 				rebuilt(node, handle, () =>
 					buildCharacterClassEscapeArm$set(node, 'unicodePropertyValueExpression', {
-						unicodePropertyValueExpression: P.place8(value)
+						unicodePropertyValueExpression: place8(value)
 					})
 				)
 			);

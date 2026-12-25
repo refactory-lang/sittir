@@ -62,7 +62,7 @@ import type { TypeParameter } from './inputs/types.ts';
 import { soleSlotFacts, type SoleSlotFacts } from '../compiler/model/shared.ts';
 import { transparentWrapperContentSlot, transparentContentKindNames } from '../compiler/model/shared.ts';
 import { forwardsTargetArguments, registeredSlots } from '../compiler/model/shared.ts';
-import { isHiddenStructuralFactoryKind, slotLiteralValues, classifyFactoryShape, isSlotBearingCompound, classifyFactoryEmission, factoryTakesSpreadChildren, forwardedTargetKind, ownTextLeaf, type OwnTextLeaf, isListStorage } from '../compiler/model/shared.ts';
+import { isHiddenStructuralFactoryKind, slotLiteralValues, classifyFactoryShape, isSlotBearingCompound, classifyFactoryEmission, forwardedTargetKind, ownTextLeaf, type OwnTextLeaf, isListStorage } from '../compiler/model/shared.ts';
 import { defaultFormOf, formDefinedProperties, pinnedPropertiesOf, type BuilderForm } from '../compiler/model/refine-forms.ts';
 import { omittableWithDefault } from './refine-emit.ts';
 import { BuiltViewTable, leafLiteralLines, patchTwinLines, RECORD_CONSTRUCTION_IMPORTS, RECORD_VIEW_TYPES, recordParts, recordRefusalLines } from './record-construction.ts';
@@ -74,8 +74,8 @@ import { splicedDisplayOf, splicedEnvelopeOf } from '../compiler/model/spliced-e
 import type { CodegenEmitter } from './emitter.ts';
 import { slotKindNames, expandAndDedupeContentTypes } from '../compiler/model/slot-kinds.ts';
 import { countLeastOf, valueStorageOf, resolveFieldStorageInfo, isTextEnum } from '../compiler/model/field-storage.ts';
-import { arrayKindAt, defaultArrayKind, nodePlacementsAt, placedSlotOf } from '../compiler/model/from.ts';
-import { PLACE_NAMESPACE, placedAt, placedIn, placedItems, placerAt } from './place.ts';
+import { arrayKindAt, bareContentSlot, defaultArrayKind, nodePlacementsAt, placedSlotOf } from '../compiler/model/from.ts';
+import { placedAt, placedIn, placedItems, placerAt, placerTexts } from './place.ts';
 import { coOptionalBranchOf, coOptionalBranchOfNode, constructorHolderOf, exclusiveArmsOf, factoryArgumentsOf, forwardedChildTarget, forwardedConstructorTarget, forwardedDirectKind, listSpreadTarget, restForwardTarget, type ExclusiveArms, type FieldCarryingNode } from '../compiler/model/factories.ts';
 
 export type Backend = 'objects' | 'records';
@@ -3094,14 +3094,14 @@ function listElementFacts(list: AssembledList | AssembledAlias<AssembledList>, n
 	if (seat !== undefined && seat.factory !== wrapper.factory) {
 		throw new Error(`emitFactories: '${list.kind}' builds its element seat with ${seat.factory} but wraps its items with ${wrapper.factory}`);
 	}
-	return { items, keys: seat?.keys, factory: wrapper.factory, wrapper: { kindId: wrapper.kindId, content: wrapper.contentKey, placer: placerAt(placedSlotOf(wrapper.node.kind, nodeMap)!, nodeMap) } };
+	return { items, keys: seat?.keys, factory: wrapper.factory, wrapper: { kindId: wrapper.kindId, content: wrapper.contentKey, placer: placerAt(bareContentSlot(wrapper.node, nodeMap)!, nodeMap) } };
 }
 
 function listElementFields(facts: ListElementFacts, factoryScope: string, configs: boolean): string {
 	return [
 		...(configs && facts.keys !== undefined ? [`keys: ${asciiJson(facts.keys)}`] : []),
 		`make: ${factoryScope}${facts.factory}`,
-		...(facts.wrapper === undefined ? [] : [`wrapper: { kind: ${facts.wrapper.kindId}, content: ${asciiJson(facts.wrapper.content)}${configs && facts.wrapper.placer !== undefined ? `, place: ${PLACE_NAMESPACE}.${facts.wrapper.placer}` : ''} }`])
+		...(facts.wrapper === undefined ? [] : [`wrapper: { kind: ${facts.wrapper.kindId}, content: ${asciiJson(facts.wrapper.content)}${configs && facts.wrapper.placer !== undefined ? `, place: ${factoryScope}${facts.wrapper.placer}` : ''} }`])
 	].join(', ');
 }
 
@@ -3320,9 +3320,9 @@ function formsSpecOf({ holder, forms = [] }: Pick<HeldList, 'holder' | 'forms'>,
 	return `${held.length === 0 ? '' : `, forms: [${exprs(held)}]`}${units.length === 0 ? '' : `, units: [${units.join(', ')}]`}`;
 }
 
-function loneSpecOf({ holder, forms = [] }: Pick<HeldList, 'holder' | 'forms'>, nodeMap: NodeMap): string {
+function loneSpecOf({ holder, forms = [] }: Pick<HeldList, 'holder' | 'forms'>, nodeMap: NodeMap, factoryScope: string): string {
 	const placer = forms.length === 0 ? undefined : placerAt(holder, nodeMap);
-	return placer === undefined ? '' : `, place: ${PLACE_NAMESPACE}.${placer}`;
+	return placer === undefined ? '' : `, place: ${factoryScope}${placer}`;
 }
 
 function aloneSpecOf(slot: AssembledNonterminal, kind: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string {
@@ -3352,7 +3352,7 @@ function listMakeText(holder: AssembledNonterminal, kind: AssembledNode, nodeMap
 	const storage = storageNodeOf(target);
 	const slot = storage instanceof AssembledList ? canonicalSeparatedListField(storage) : soleSlotFacts(target, nodeMap)?.slot;
 	const chain = slot === undefined ? undefined : wrapperChainFor(nodeMap, target.kind, slot.name);
-	const items = slot === undefined || !isMultiple(slot) ? 'items' : chain === undefined ? placedItems(slot, 'items', nodeMap) : `(${hoistedArgsWrap(chain, nodeMap, kindEntries, factoryScope, slot)})(items) as never[]`;
+	const items = slot === undefined || !isMultiple(slot) ? 'items' : chain === undefined ? placedItems(slot, 'items', nodeMap, factoryScope) : `(${hoistedArgsWrap(chain, nodeMap, kindEntries, factoryScope, slot)})(items) as never[]`;
 	return items === 'items' ? make : `(...items: never[]) => (${make} as unknown as (...items: never[]) => never)(...${items})`;
 }
 
@@ -3381,8 +3381,8 @@ function listSlotSpecs(
 	const { nodeMap } = ctx;
 	return listSlotTargets(node, ctx, kindEntries).map((target) => ({ ...target, empty: emptyListText(target, nodeMap, factoryScope) })).map(({ slot, kind, holder, wrappers, forms, arrays, empty }) => ({
 		slot: slot.propertyName,
-		spec: `kind: ${factoryTypeDiscriminant(kind.kind, nodeMap, kindEntries)}, items: ${asciiJson(itemsNameOf(kind, nodeMap))},${listNests(kind.kind, forms?.map((form) => form.kind) ?? [], nodeMap) ? ' nests: true,' : ''} optional: ${!isRequired(slot)}${empty}, make: ${arrays === undefined ? listMakeText(holder, kind, nodeMap, kindEntries, factoryScope) : arrayMakeText(arrays, nodeMap, kindEntries, factoryScope)}${elementSpecOf(constructorHolderOf(arrays?.holder ?? holder, arrays?.kind ?? kind, nodeMap).kind, nodeMap, kindEntries, factoryScope)}${arrays !== undefined ? ', arrays: true' : `${formsSpecOf({ holder, forms: [...(forms ?? []), ...[splicedDisplayOf(slot, nodeMap)].filter((kind) => kind !== undefined)] }, nodeMap, kindEntries)}${loneSpecOf({ holder, forms }, nodeMap)}`}${innerListSpecOf(arrays?.kind ?? kind, nodeMap, kindEntries)}${aloneSpecOf(slot, kind, nodeMap, kindEntries)}`,
-		...(wrappers.length === 0 ? {} : { wrap: wrappers.reduceRight((inner, wrapper) => `${factoryScope}${wrapper.rawFactoryName}(${inner})`, placedIn(holder, 'list', nodeMap)) })
+		spec: `kind: ${factoryTypeDiscriminant(kind.kind, nodeMap, kindEntries)}, items: ${asciiJson(itemsNameOf(kind, nodeMap))},${listNests(kind.kind, forms?.map((form) => form.kind) ?? [], nodeMap) ? ' nests: true,' : ''} optional: ${!isRequired(slot)}${empty}, make: ${arrays === undefined ? listMakeText(holder, kind, nodeMap, kindEntries, factoryScope) : arrayMakeText(arrays, nodeMap, kindEntries, factoryScope)}${elementSpecOf(constructorHolderOf(arrays?.holder ?? holder, arrays?.kind ?? kind, nodeMap).kind, nodeMap, kindEntries, factoryScope)}${arrays !== undefined ? ', arrays: true' : `${formsSpecOf({ holder, forms: [...(forms ?? []), ...[splicedDisplayOf(slot, nodeMap)].filter((kind) => kind !== undefined)] }, nodeMap, kindEntries)}${loneSpecOf({ holder, forms }, nodeMap, factoryScope)}`}${innerListSpecOf(arrays?.kind ?? kind, nodeMap, kindEntries)}${aloneSpecOf(slot, kind, nodeMap, kindEntries)}`,
+		...(wrappers.length === 0 ? {} : { wrap: wrappers.reduceRight((inner, wrapper) => `${factoryScope}${wrapper.rawFactoryName}(${inner})`, placedIn(holder, 'list', nodeMap, factoryScope)) })
 	}));
 }
 
@@ -3415,10 +3415,12 @@ function absentGroupValue(hint: GroupSeatHint, key: GroupSeatKey, ctx: InnerSide
 	const groupStorage = storageNodeOf(group);
 	if (!hint.optional || !isSlotBearingCompound(groupStorage)) return undefined;
 	const slot = groupStorage.slots.find((candidate) => candidate.propertyName === key.field)!;
-	const own: SetterEntry = { name: key.field, params: key.rest ? '...value: never[]' : 'value: never', body: placedAt(group, slot, 'value', nodeMap) };
+	const own: SetterEntry = { name: key.field, params: key.rest ? '...value: never[]' : 'value: never', body: placedAt(group, slot, 'value', nodeMap, factoryScope) };
 	const [entry] = seatedSetters(withHoists([own], { kind: group.kind, slots: groupStorage.slots }, nodeMap, kindEntries, factoryScope), seatPlanOf(group, ctx, kindEntries, factoryScope));
 	if (entry!.hoist === undefined && entry!.body === 'value') return undefined;
-	return `(args: readonly unknown[]) => { const node = { $type: ${kindDiscriminantExpr(hint.kind, nodeMap, kindEntries)} }; return ${appliedSetter(entry!, (body) => body)}; }`;
+	const set = appliedSetter(entry!, (body) => body);
+	const node = /\bnode\b/.test(set) ? `const node = { $type: ${kindDiscriminantExpr(hint.kind, nodeMap, kindEntries)} }; ` : '';
+	return `(args: readonly unknown[]) => { ${node}return ${set}; }`;
 }
 
 function storedHopOf(node: AssembledNode, slot: AssembledNonterminal): string {
@@ -3953,14 +3955,13 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 		lines.push(`import type * as T from '../types-internal.js';`);
 		lines.push(DELIMITER_IMPORT);
 		lines.push(`import { TSKindId } from '../kinds.js';`);
-		lines.push(`import * as ${PLACE_NAMESPACE} from './place.js';`);
 		if (collectUsesKindIdFromName(nodeMap, kindEntries)) lines.push(`import { kindIdFromName } from '../types.js';`);
 		const usesElementWrap = wrappedItemLists(nodeMap, kindEntries).length > 0;
 		const storageCoercionImports = collectStorageCoercionImports(nodeMap, kindEntries);
 		lines.push(`import type { ${SITTIR_TYPES_IMPORT_CANDIDATES.join(', ')} } from '@sittir/types';`);
 		if (hasDelimited(nodeMap)) lines.push(`import type { DelimitedSpec } from '@sittir/common/utils';`);
 		lines.push(`import type { ${OBJECT_MEMBER_TYPES.join(', ')} } from '@sittir/common/utils';`);
-		const utilsImports = ['currentHandle', 'admitChildren', ...(hasDelimited(nodeMap) ? ['checkDelimited'] : []), ...(anyShapes(nodeMap, kindEntries) ? ['hasSlot'] : []), ...(anyOptionsOnlyRoutes(nodeMap, kindEntries) ? ['isNodeValue'] : []),...seatedSetterImports(config, kindEntries), 'rebuilt', 'refuseJSON', 'nodeEquals', 'releaseNothing', 'RECEIVER', 'SOURCE', 'Source', ...OBJECT_MEMBER_VALUES, ...triviaInnerImports(config), 'describeValue', 'restItems', 'withOptions', ...blankArmImports(nodeMap), ...spelledReadImports(nodeMap), ...(usesElementWrap ? ['toElement'] : []), ...storageCoercionImports];
+		const utilsImports = ['currentHandle', 'recordBuilders', 'admitChildren', ...(hasDelimited(nodeMap) ? ['checkDelimited'] : []), ...(anyShapes(nodeMap, kindEntries) ? ['hasSlot'] : []), ...(anyOptionsOnlyRoutes(nodeMap, kindEntries) ? ['isNodeValue'] : []),...seatedSetterImports(config, kindEntries), 'rebuilt', 'refuseJSON', 'nodeEquals', 'releaseNothing', 'RECEIVER', 'SOURCE', 'Source', ...OBJECT_MEMBER_VALUES, ...triviaInnerImports(config), 'describeValue', 'restItems', 'withOptions', ...blankArmImports(nodeMap), ...spelledReadImports(nodeMap), ...(usesElementWrap ? ['toElement'] : []), ...storageCoercionImports];
 		const utilsImportAt = lines.length;
 		lines.push(utilsImportLine(utilsImports));
 		lines.push('');
@@ -4104,10 +4105,13 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 
 	#module(backend: Backend, output: readonly string[]): string {
 		const lines = [...this.#preambleLines];
+		const placers = placerTexts(this.#ctx.nodeMap, this.#kindEntries);
 		if (backend === 'records') {
 			lines[this.#utilsImportAt] = utilsImportLine([...this.#utilsImports, ...RECORD_CONSTRUCTION_IMPORTS]);
 			lines.splice(this.#shared.from, this.#shared.to - this.#shared.from, ...(this.#shared.import === undefined ? [] : [this.#shared.import]));
-			lines.splice(this.#utilsImportAt + 1, 0, `import type { ${RECORD_VIEW_TYPES.join(', ')} } from '@sittir/common/utils';`, "import * as O from './objects.js';");
+			lines.splice(this.#utilsImportAt + 1, 0, `import type { ${RECORD_VIEW_TYPES.join(', ')} } from '@sittir/common/utils';`, "import * as O from './objects.js';", ...(placers.size === 0 ? [] : [`import { ${[...placers.keys()].join(', ')} } from './objects.js';`]));
+		} else {
+			for (const placer of placers.values()) lines.push(placer, '');
 		}
 		for (const source of output) {
 			lines.push(source);
@@ -4122,7 +4126,7 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 		if (backend === 'records') lines.push(...this.#views.tableLines(), '');
 
 		const tailImports = backend === 'records' ? ['DelimitedSpec', ...this.#utilsImports, ...RECORD_CONSTRUCTION_IMPORTS, ...RECORD_VIEW_TYPES] : [];
-		return pruneUnusedImports(lines, [PLACE_NAMESPACE, 'Delimiter', 'describeValue', 'withOptions', 'hoistedWith', 'hoistRead', 'listElementsHop', 'wrapHoisted', 'wrapHoistedEach', 'isNodeOfKind', 'wholeOr', ...SITTIR_TYPES_IMPORT_CANDIDATES, ...OBJECT_MEMBER_VALUES, 'objectInner', ...OBJECT_MEMBER_TYPES, ...tailImports]).join('\n');
+		return pruneUnusedImports(lines, [...placers.keys(), 'recordBuilders', 'Delimiter', 'describeValue', 'withOptions', 'hoistedWith', 'hoistRead', 'listElementsHop', 'wrapHoisted', 'wrapHoistedEach', 'isNodeOfKind', 'wholeOr', ...SITTIR_TYPES_IMPORT_CANDIDATES, ...OBJECT_MEMBER_VALUES, 'objectInner', ...OBJECT_MEMBER_TYPES, ...tailImports]).join('\n');
 	}
 
 }

@@ -1115,7 +1115,7 @@ type WidenValue<
 			| WidenBranches<BranchMembers<T>, Scalars, Strings, Depth, NsMap, Visited, Nodes>
 			| WidenBareArrays<T, Scalars, Strings, Depth, NsMap, Visited, Nodes>
 			| OtherMembers<T>
-			| Ids;
+			| ([Exclude<T, readonly unknown[]>] extends [never] ? never : Ids);
 
 /** @internal — the keyword-presence brand members (boolean keyword, counted
  *  keyword, bitflag, kind enum), each projected to its Config surface with the branded value

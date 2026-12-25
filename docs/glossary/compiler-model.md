@@ -8023,7 +8023,7 @@ The words a slot holds as fixed text, by the name of the kind each parses as.
 
 ### `packages/codegen/src/compiler/model/from.ts::wordsTakenBy`
 
-The words a kind's builder takes alone by their kind id: those its content slot holds (`wordsHeldAt`), and where that slot holds only one other kind, the words that kind takes. A kind that folds a fixed word takes none: it is taken only as itself, as `kindsTakenBare` says of its nodes.
+The words a kind takes alone by their kind id: those held (`wordsHeldAt`) by the slot a node would go to (`placedSlotOf`), and where that slot holds only one other kind, the words that kind takes. A kind that folds a fixed word takes none: it is taken only as itself, as `kindsTakenBare` says of its nodes.
 
 ### `packages/codegen/src/compiler/model/from.ts::NodePlacement`
 
@@ -8031,7 +8031,7 @@ One kind of node a slot takes though it doesn't hold it (`kind`), and the slot's
 
 ### `packages/codegen/src/compiler/model/from.ts::placedSlotOf`
 
-The slot of a kind that a node put into the kind goes to: its content slot (`bareContentSlot`), else the one slot its items repeat in. `undefined` for a kind that takes no lone node.
+The slot of a kind that a node or a word put into the kind goes to: the slot its builder fills from a bare value (`bareSlotOf`), the content slot of a kind that adds no text of its own (`heldContentSlot`), else the one slot its items repeat in. `undefined` for a kind that takes neither alone. That includes a kind with one required slot whose builder takes no bare value and which writes more than that slot: typescript's `import_attribute` would turn the word `with` into `with {}`.
 
 ### `packages/codegen/src/compiler/model/from.ts::itemSlotAt`
 

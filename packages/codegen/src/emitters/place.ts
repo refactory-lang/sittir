@@ -8,11 +8,8 @@ import type { KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import { quoteKey } from '../util/identifier-shape.ts';
 import { storedIdsOf } from './shared.ts';
 import { kindDiscriminantExprForId } from './kind-discriminant.ts';
-import { arrayType, functionType, predefinedType, readonlyType, typeIdentifier } from './type-expression.ts';
-import type { FunctionItem, TypesEmitInput } from './inputs/types.ts';
 
-export const PLACE_NAMESPACE = 'P';
-const EACH = 'each';
+const EACH = 'placeEach';
 
 interface Placer {
 	readonly name: string;
@@ -37,7 +34,7 @@ function placersOf(nodeMap: NodeMap): ReadonlyMap<string, Placer> {
 	const held = placersByNodeMap.get(nodeMap);
 	if (held !== undefined) return held;
 	const placers = new Map<string, Placer>();
-	const names = new Set<string>();
+	const names = new Set<string>([EACH]);
 	let numbered = 0;
 	for (const node of nodeMap.nodes.values()) {
 		for (const slot of storageNodeOf(node).slots) {
@@ -57,19 +54,19 @@ export function placerAt(slot: AssembledNonterminal, nodeMap: NodeMap): string |
 	return placersOf(nodeMap).get(keyOf(slot, nodeMap))?.name;
 }
 
-export function placedAt(owner: { readonly kind: string }, slot: AssembledNonterminal, value: string, nodeMap: NodeMap): string {
+export function placedAt(owner: { readonly kind: string }, slot: AssembledNonterminal, value: string, nodeMap: NodeMap, factoryScope = ''): string {
 	if (wrapperChainFor(nodeMap, owner.kind, slot.name) !== undefined) return value;
-	return isMultiple(slot) ? placedItems(slot, value, nodeMap) : placedIn(slot, value, nodeMap);
+	return isMultiple(slot) ? placedItems(slot, value, nodeMap, factoryScope) : placedIn(slot, value, nodeMap, factoryScope);
 }
 
-export function placedIn(slot: AssembledNonterminal, value: string, nodeMap: NodeMap): string {
+export function placedIn(slot: AssembledNonterminal, value: string, nodeMap: NodeMap, factoryScope = ''): string {
 	const placer = placerAt(slot, nodeMap);
-	return placer === undefined ? value : `${PLACE_NAMESPACE}.${placer}(${value})`;
+	return placer === undefined ? value : `${factoryScope}${placer}(${value})`;
 }
 
-export function placedItems(slot: AssembledNonterminal, items: string, nodeMap: NodeMap): string {
+export function placedItems(slot: AssembledNonterminal, items: string, nodeMap: NodeMap, factoryScope = ''): string {
 	const placer = placerAt(slot, nodeMap);
-	return placer === undefined ? items : `${PLACE_NAMESPACE}.${EACH}(${items}, ${PLACE_NAMESPACE}.${placer})`;
+	return placer === undefined ? items : `${factoryScope}${EACH}(${items}, ${factoryScope}${placer})`;
 }
 
 function kindsTakenAt(slot: AssembledNonterminal, nodeMap: NodeMap): ReadonlySet<string> {
@@ -112,10 +109,12 @@ function placedInText({ slot, arms }: Placer, taker: string, kinds: readonly str
 	const held = new Set([...leafKinds, ...branchKinds, ...wordsHeldAt(content)]);
 	const nested = kinds.every((kind) => held.has(kind)) ? undefined : placerAt(content, nodeMap);
 	const value = nested === undefined ? 'value' : `${nested}(value)`;
-	return classifyFactoryShape(node, nodeMap) === 'config' ? `F.${node.rawFactoryName}({ ${quoteKey(content.propertyName)}: ${value} } as never)` : `F.${node.rawFactoryName}(${value} as never)`;
+	const build = node.rawFactoryName;
+	const given = classifyFactoryShape(node, nodeMap) === 'config' ? `{ ${quoteKey(content.propertyName)}: ${value} }` : value;
+	return `(recordBuilders<{ readonly ${build}: typeof ${build} }>()?.${build} ?? ${build})(${given} as never)`;
 }
 
-function placerItem(placer: Placer, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): FunctionItem {
+function placerText(placer: Placer, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string {
 	const byTaker = Map.groupBy(nodePlacementsAt(placer.slot, nodeMap), ({ taker }) => taker);
 	const own = storedIdsOf([...placer.arms.leafKinds, ...placer.arms.branchKinds], nodeMap, kindEntries);
 	const placed = new Set(own);
@@ -127,47 +126,30 @@ function placerItem(placer: Placer, nodeMap: NodeMap, kindEntries: readonly Kind
 		return ids.length === 0 ? [] : [...labels(ids), `      return ${placedInText(placer, taker, kinds, nodeMap)} as T;`];
 	});
 	const ownFirst = own.length < placed.size - own.length ? [...labels(own), '      return value;'] : [];
-	return {
-		kind: 'function',
-		name: placer.name,
-		writer: 'node placer',
-		overloads: [],
-		implementation: { typeParameters: [{ name: 'T' }], parameters: [{ name: 'value', type: typeIdentifier('T') }], returnType: typeIdentifier('T') },
-		body: ['  switch (typeof value === "number" ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {', ...ownFirst, ...cases, '    default:', '      return value;', '  }']
-	};
+	return [
+		`export function ${placer.name}<T>(value: T): T {`,
+		'  switch (typeof value === "number" ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {',
+		...ownFirst,
+		...cases,
+		'    default:',
+		'      return value;',
+		'  }',
+		'}'
+	].join('\n');
 }
 
-const ITEMS = typeIdentifier('A');
-const eachItem: FunctionItem = {
-	kind: 'function',
-	name: EACH,
-	writer: 'item placer',
-	overloads: [],
-	implementation: {
-		typeParameters: [{ name: 'A', constraint: readonlyType(arrayType(predefinedType('unknown'))) }],
-		parameters: [
-			{ name: 'items', type: ITEMS },
-			{ name: 'place', type: functionType(predefinedType('unknown'), [{ name: 'item', type: predefinedType('unknown') }]) }
-		],
-		returnType: ITEMS
-	},
-	body: [
-		'  let placed: unknown[] | undefined;',
-		'  for (let i = 0; i < items.length; i++) {',
-		'    const item = place(items[i]);',
-		'    if (item !== items[i]) (placed ??= [...items])[i] = item;',
-		'  }',
-		'  return (placed ?? items) as A;'
-	]
-};
+const EACH_TEXT = [
+	`export function ${EACH}<A extends readonly unknown[]>(items: A, place: (item: unknown) => unknown): A {`,
+	'  let placed: unknown[] | undefined;',
+	'  for (let i = 0; i < items.length; i++) {',
+	'    const item = place(items[i]);',
+	'    if (item !== items[i]) (placed ??= [...items])[i] = item;',
+	'  }',
+	'  return (placed ?? items) as A;',
+	'}'
+].join('\n');
 
-export function placeEmitInput(nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): TypesEmitInput {
-	const items = [...placersOf(nodeMap).values()].map((placer) => placerItem(placer, nodeMap, kindEntries));
-	return {
-		items: [
-			{ kind: 'namespaceImport', source: './raw.js', name: 'F', typeOnly: false },
-			{ kind: 'import', source: '../kinds.js', typeOnly: false, specifiers: [{ name: 'TSKindId' }] },
-			...(items.length === 0 ? [] : [eachItem, ...items])
-		]
-	};
+export function placerTexts(nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): ReadonlyMap<string, string> {
+	const texts = [...placersOf(nodeMap).values()].map((placer) => [placer.name, placerText(placer, nodeMap, kindEntries)] as const);
+	return new Map(texts.length === 0 ? [] : [[EACH, EACH_TEXT], ...texts]);
 }

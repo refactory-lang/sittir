@@ -3,7 +3,6 @@
 import type * as T from '../types-internal.js';
 import { Delimiter } from '@sittir/common/utils';
 import { TSKindId } from '../kinds.js';
-import * as P from './place.js';
 import type {
 	Admit,
 	LeafLiteral,
@@ -23,6 +22,7 @@ import type { DelimitedSpec } from '@sittir/common/utils';
 import type { Held, HoistHop, WithMembers } from '@sittir/common/utils';
 import {
 	currentHandle,
+	recordBuilders,
 	admitChildren,
 	checkDelimited,
 	hoistedWith,
@@ -205,6 +205,1900 @@ export const _delimited_buildStringLiteralTextBlock: DelimitedSpec = {
 	nodeKinds: [TSKindId.EscapeSequence as const, TSKindId.StringInterpolation as const]
 };
 
+export function placeEach<A extends readonly unknown[]>(items: A, place: (item: unknown) => unknown): A {
+	let placed: unknown[] | undefined;
+	for (let i = 0; i < items.length; i++) {
+		const item = place(items[i]);
+		if (item !== items[i]) (placed ??= [...items])[i] = item;
+	}
+	return (placed ?? items) as A;
+}
+
+export function place0<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.SwitchExpression:
+		case TSKindId.Block:
+		case TSKindId.ExpressionStatement:
+		case TSKindId.LabeledStatement:
+		case TSKindId.AssertStatement:
+		case TSKindId.DoStatement:
+		case TSKindId.BreakStatement:
+		case TSKindId.ContinueStatement:
+		case TSKindId.ReturnStatement:
+		case TSKindId.YieldStatement:
+		case TSKindId.SynchronizedStatement:
+		case TSKindId.ThrowStatement:
+		case TSKindId.TryWithResourcesStatement:
+		case TSKindId.IfStatement:
+		case TSKindId.WhileStatement:
+		case TSKindId.ForStatement:
+		case TSKindId.EnhancedForStatement:
+		case TSKindId.ModuleDeclaration:
+		case TSKindId.PackageDeclaration:
+		case TSKindId.ImportDeclaration:
+		case TSKindId.EnumDeclaration:
+		case TSKindId.ClassDeclaration:
+		case TSKindId.RecordDeclaration:
+		case TSKindId.AnnotationTypeDeclaration:
+		case TSKindId.InterfaceDeclaration:
+		case TSKindId.LocalVariableDeclaration:
+		case TSKindId.MethodDeclaration:
+		case TSKindId.TryStatementCatches:
+		case TSKindId.TryStatementFinally:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.HexIntegerLiteral:
+		case TSKindId.OctalIntegerLiteral:
+		case TSKindId.BinaryIntegerLiteral:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.CharacterLiteral:
+		case TSKindId.NullLiteral:
+		case TSKindId.This:
+		case TSKindId.DecimalIntegerLiteralArm1:
+		case TSKindId.DecimalIntegerLiteralArm2:
+		case TSKindId.DecimalFloatingPointLiteralArm1:
+		case TSKindId.DecimalFloatingPointLiteralArm2:
+		case TSKindId.DecimalFloatingPointLiteralArm3Arm1:
+		case TSKindId.DecimalFloatingPointLiteralArm3Arm2:
+		case TSKindId.DecimalFloatingPointLiteralArm4Arm1:
+		case TSKindId.DecimalFloatingPointLiteralArm4Arm2:
+		case TSKindId.HexFloatingPointLiteralArm1:
+		case TSKindId.HexFloatingPointLiteralArm2:
+		case TSKindId.CastExpression:
+		case TSKindId.AssignmentExpression:
+		case TSKindId.BinaryExpression:
+		case TSKindId.InstanceofExpression:
+		case TSKindId.LambdaExpression:
+		case TSKindId.TernaryExpression:
+		case TSKindId.UnaryExpression:
+		case TSKindId.ArrayCreationExpression:
+		case TSKindId.ParenthesizedExpression:
+		case TSKindId.ClassLiteral:
+		case TSKindId.ObjectCreationExpression:
+		case TSKindId.UnqualifiedObjectCreationExpression:
+		case TSKindId.FieldAccess:
+		case TSKindId.TemplateExpression:
+		case TSKindId.ArrayAccess:
+		case TSKindId.MethodInvocation:
+		case TSKindId.MethodReference:
+		case TSKindId.ObjectCreationExpressionArm:
+		case TSKindId.QualifiedThis:
+		case TSKindId.StringLiteralLine:
+		case TSKindId.StringLiteralTextBlock:
+		case TSKindId.UpdateExpressionPostfix:
+		case TSKindId.UpdateExpressionPrefix:
+			return (
+				recordBuilders<{ readonly buildExpressionStatement: typeof buildExpressionStatement }>()
+					?.buildExpressionStatement ?? buildExpressionStatement
+			)(placeExpression(value) as never) as T;
+		case TSKindId.AssertStatementArm:
+			return (
+				recordBuilders<{ readonly buildAssertStatement: typeof buildAssertStatement }>()?.buildAssertStatement ??
+				buildAssertStatement
+			)(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function placeExpression<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.UnqualifiedObjectCreationExpression:
+		case TSKindId.ObjectCreationExpressionArm:
+			return (
+				recordBuilders<{ readonly buildObjectCreationExpression: typeof buildObjectCreationExpression }>()
+					?.buildObjectCreationExpression ?? buildObjectCreationExpression
+			)(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place1<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.AssignmentExpression:
+		case TSKindId.BinaryExpression:
+		case TSKindId.InstanceofExpression:
+		case TSKindId.TernaryExpression:
+			return (
+				recordBuilders<{ readonly buildParenthesizedExpression: typeof buildParenthesizedExpression }>()
+					?.buildParenthesizedExpression ?? buildParenthesizedExpression
+			)(value as never) as T;
+		case TSKindId.UnqualifiedObjectCreationExpression:
+		case TSKindId.ObjectCreationExpressionArm:
+			return (
+				recordBuilders<{ readonly buildObjectCreationExpression: typeof buildObjectCreationExpression }>()
+					?.buildObjectCreationExpression ?? buildObjectCreationExpression
+			)(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place2<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ReceiverParameter:
+			return (
+				recordBuilders<{ readonly buildFormalParametersReceiver: typeof buildFormalParametersReceiver }>()
+					?.buildFormalParametersReceiver ?? buildFormalParametersReceiver
+			)(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place3<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.UnqualifiedObjectCreationExpression:
+		case TSKindId.ObjectCreationExpressionArm:
+			return (
+				recordBuilders<{ readonly buildObjectCreationExpression: typeof buildObjectCreationExpression }>()
+					?.buildObjectCreationExpression ?? buildObjectCreationExpression
+			)(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place4<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Identifier:
+		case TSKindId.ScopedIdentifier:
+			return (
+				recordBuilders<{ readonly buildMarkerAnnotation: typeof buildMarkerAnnotation }>()?.buildMarkerAnnotation ??
+				buildMarkerAnnotation
+			)(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place5<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ArgumentList:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.HexIntegerLiteral:
+		case TSKindId.OctalIntegerLiteral:
+		case TSKindId.BinaryIntegerLiteral:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.CharacterLiteral:
+		case TSKindId.NullLiteral:
+		case TSKindId.This:
+		case TSKindId.DecimalIntegerLiteralArm1:
+		case TSKindId.DecimalIntegerLiteralArm2:
+		case TSKindId.DecimalFloatingPointLiteralArm1:
+		case TSKindId.DecimalFloatingPointLiteralArm2:
+		case TSKindId.DecimalFloatingPointLiteralArm3Arm1:
+		case TSKindId.DecimalFloatingPointLiteralArm3Arm2:
+		case TSKindId.DecimalFloatingPointLiteralArm4Arm1:
+		case TSKindId.DecimalFloatingPointLiteralArm4Arm2:
+		case TSKindId.HexFloatingPointLiteralArm1:
+		case TSKindId.HexFloatingPointLiteralArm2:
+		case TSKindId.CastExpression:
+		case TSKindId.AssignmentExpression:
+		case TSKindId.BinaryExpression:
+		case TSKindId.InstanceofExpression:
+		case TSKindId.LambdaExpression:
+		case TSKindId.TernaryExpression:
+		case TSKindId.UnaryExpression:
+		case TSKindId.ArrayCreationExpression:
+		case TSKindId.ParenthesizedExpression:
+		case TSKindId.ClassLiteral:
+		case TSKindId.ObjectCreationExpression:
+		case TSKindId.UnqualifiedObjectCreationExpression:
+		case TSKindId.FieldAccess:
+		case TSKindId.TemplateExpression:
+		case TSKindId.ArrayAccess:
+		case TSKindId.MethodInvocation:
+		case TSKindId.MethodReference:
+		case TSKindId.SwitchExpression:
+		case TSKindId.ObjectCreationExpressionArm:
+		case TSKindId.QualifiedThis:
+		case TSKindId.StringLiteralLine:
+		case TSKindId.StringLiteralTextBlock:
+		case TSKindId.UpdateExpressionPostfix:
+		case TSKindId.UpdateExpressionPrefix:
+			return (
+				recordBuilders<{ readonly buildArgumentList: typeof buildArgumentList }>()?.buildArgumentList ??
+				buildArgumentList
+			)(placeExpression(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place6<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ClassBody:
+			return value;
+		case TSKindId.Semi:
+		case TSKindId.Block:
+		case TSKindId.EnumDeclaration:
+		case TSKindId.ClassDeclaration:
+		case TSKindId.StaticInitializer:
+		case TSKindId.ConstructorDeclaration:
+		case TSKindId.FieldDeclaration:
+		case TSKindId.RecordDeclaration:
+		case TSKindId.AnnotationTypeDeclaration:
+		case TSKindId.InterfaceDeclaration:
+		case TSKindId.MethodDeclaration:
+		case TSKindId.CompactConstructorDeclaration:
+			return (recordBuilders<{ readonly buildClassBody: typeof buildClassBody }>()?.buildClassBody ?? buildClassBody)(
+				value as never
+			) as T;
+		default:
+			return value;
+	}
+}
+
+export function place7<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.CastExpression:
+		case TSKindId.AssignmentExpression:
+		case TSKindId.BinaryExpression:
+		case TSKindId.InstanceofExpression:
+		case TSKindId.LambdaExpression:
+		case TSKindId.TernaryExpression:
+		case TSKindId.UnaryExpression:
+		case TSKindId.SwitchExpression:
+		case TSKindId.UpdateExpressionPostfix:
+		case TSKindId.UpdateExpressionPrefix:
+			return (
+				recordBuilders<{ readonly buildParenthesizedExpression: typeof buildParenthesizedExpression }>()
+					?.buildParenthesizedExpression ?? buildParenthesizedExpression
+			)(value as never) as T;
+		case TSKindId.UnqualifiedObjectCreationExpression:
+		case TSKindId.ObjectCreationExpressionArm:
+			return (
+				recordBuilders<{ readonly buildObjectCreationExpression: typeof buildObjectCreationExpression }>()
+					?.buildObjectCreationExpression ?? buildObjectCreationExpression
+			)(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function placePrimaryExpression<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.CastExpression:
+		case TSKindId.AssignmentExpression:
+		case TSKindId.BinaryExpression:
+		case TSKindId.InstanceofExpression:
+		case TSKindId.LambdaExpression:
+		case TSKindId.TernaryExpression:
+		case TSKindId.UnaryExpression:
+		case TSKindId.SwitchExpression:
+		case TSKindId.UpdateExpressionPostfix:
+		case TSKindId.UpdateExpressionPrefix:
+			return (
+				recordBuilders<{ readonly buildParenthesizedExpression: typeof buildParenthesizedExpression }>()
+					?.buildParenthesizedExpression ?? buildParenthesizedExpression
+			)(value as never) as T;
+		case TSKindId.UnqualifiedObjectCreationExpression:
+		case TSKindId.ObjectCreationExpressionArm:
+			return (
+				recordBuilders<{ readonly buildObjectCreationExpression: typeof buildObjectCreationExpression }>()
+					?.buildObjectCreationExpression ?? buildObjectCreationExpression
+			)(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function placeStringLiteral<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.StringLiteralLine:
+		case TSKindId.StringLiteralTextBlock:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.HexIntegerLiteral:
+		case TSKindId.OctalIntegerLiteral:
+		case TSKindId.BinaryIntegerLiteral:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.CharacterLiteral:
+		case TSKindId.StringFragment:
+		case TSKindId.NullLiteral:
+		case TSKindId.This:
+		case TSKindId.DecimalIntegerLiteralArm1:
+		case TSKindId.DecimalIntegerLiteralArm2:
+		case TSKindId.DecimalFloatingPointLiteralArm1:
+		case TSKindId.DecimalFloatingPointLiteralArm2:
+		case TSKindId.DecimalFloatingPointLiteralArm3Arm1:
+		case TSKindId.DecimalFloatingPointLiteralArm3Arm2:
+		case TSKindId.DecimalFloatingPointLiteralArm4Arm1:
+		case TSKindId.DecimalFloatingPointLiteralArm4Arm2:
+		case TSKindId.HexFloatingPointLiteralArm1:
+		case TSKindId.HexFloatingPointLiteralArm2:
+		case TSKindId.EscapeSequenceArm1:
+		case TSKindId.EscapeSequenceArm2:
+		case TSKindId.EscapeSequenceArm3:
+		case TSKindId.EscapeSequenceArm4:
+		case TSKindId.EscapeSequenceArm5:
+		case TSKindId.StringInterpolation:
+		case TSKindId.CastExpression:
+		case TSKindId.AssignmentExpression:
+		case TSKindId.BinaryExpression:
+		case TSKindId.InstanceofExpression:
+		case TSKindId.LambdaExpression:
+		case TSKindId.TernaryExpression:
+		case TSKindId.UnaryExpression:
+		case TSKindId.ArrayCreationExpression:
+		case TSKindId.ParenthesizedExpression:
+		case TSKindId.ClassLiteral:
+		case TSKindId.ObjectCreationExpression:
+		case TSKindId.UnqualifiedObjectCreationExpression:
+		case TSKindId.FieldAccess:
+		case TSKindId.TemplateExpression:
+		case TSKindId.ArrayAccess:
+		case TSKindId.MethodInvocation:
+		case TSKindId.MethodReference:
+		case TSKindId.SwitchExpression:
+		case TSKindId.ObjectCreationExpressionArm:
+		case TSKindId.QualifiedThis:
+		case TSKindId.UpdateExpressionPostfix:
+		case TSKindId.UpdateExpressionPrefix:
+			return (
+				recordBuilders<{ readonly buildStringLiteralLine: typeof buildStringLiteralLine }>()?.buildStringLiteralLine ??
+				buildStringLiteralLine
+			)(place52(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place8<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.CastExpression:
+		case TSKindId.AssignmentExpression:
+		case TSKindId.BinaryExpression:
+		case TSKindId.InstanceofExpression:
+		case TSKindId.LambdaExpression:
+		case TSKindId.TernaryExpression:
+		case TSKindId.UnaryExpression:
+		case TSKindId.SwitchExpression:
+		case TSKindId.UpdateExpressionPostfix:
+		case TSKindId.UpdateExpressionPrefix:
+			return (
+				recordBuilders<{ readonly buildParenthesizedExpression: typeof buildParenthesizedExpression }>()
+					?.buildParenthesizedExpression ?? buildParenthesizedExpression
+			)(value as never) as T;
+		case TSKindId.UnqualifiedObjectCreationExpression:
+		case TSKindId.ObjectCreationExpressionArm:
+			return (
+				recordBuilders<{ readonly buildObjectCreationExpression: typeof buildObjectCreationExpression }>()
+					?.buildObjectCreationExpression ?? buildObjectCreationExpression
+			)(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place9<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.WildcardBounds:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.ByteKeyword:
+		case TSKindId.ShortKeyword:
+		case TSKindId.IntKeyword:
+		case TSKindId.LongKeyword:
+		case TSKindId.CharKeyword:
+		case TSKindId.FloatKeyword:
+		case TSKindId.DoubleKeyword:
+		case TSKindId.BooleanType:
+		case TSKindId.AnnotatedType:
+		case TSKindId.ScopedTypeIdentifier:
+		case TSKindId.GenericType:
+		case TSKindId.ArrayType:
+		case TSKindId.WildcardBoundsArm:
+			return (
+				recordBuilders<{ readonly buildWildcardBounds: typeof buildWildcardBounds }>()?.buildWildcardBounds ??
+				buildWildcardBounds
+			)(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place10<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ParenthesizedExpression:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.HexIntegerLiteral:
+		case TSKindId.OctalIntegerLiteral:
+		case TSKindId.BinaryIntegerLiteral:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.CharacterLiteral:
+		case TSKindId.NullLiteral:
+		case TSKindId.This:
+		case TSKindId.DecimalIntegerLiteralArm1:
+		case TSKindId.DecimalIntegerLiteralArm2:
+		case TSKindId.DecimalFloatingPointLiteralArm1:
+		case TSKindId.DecimalFloatingPointLiteralArm2:
+		case TSKindId.DecimalFloatingPointLiteralArm3Arm1:
+		case TSKindId.DecimalFloatingPointLiteralArm3Arm2:
+		case TSKindId.DecimalFloatingPointLiteralArm4Arm1:
+		case TSKindId.DecimalFloatingPointLiteralArm4Arm2:
+		case TSKindId.HexFloatingPointLiteralArm1:
+		case TSKindId.HexFloatingPointLiteralArm2:
+		case TSKindId.CastExpression:
+		case TSKindId.AssignmentExpression:
+		case TSKindId.BinaryExpression:
+		case TSKindId.InstanceofExpression:
+		case TSKindId.LambdaExpression:
+		case TSKindId.TernaryExpression:
+		case TSKindId.UnaryExpression:
+		case TSKindId.ArrayCreationExpression:
+		case TSKindId.ClassLiteral:
+		case TSKindId.ObjectCreationExpression:
+		case TSKindId.UnqualifiedObjectCreationExpression:
+		case TSKindId.FieldAccess:
+		case TSKindId.TemplateExpression:
+		case TSKindId.ArrayAccess:
+		case TSKindId.MethodInvocation:
+		case TSKindId.MethodReference:
+		case TSKindId.SwitchExpression:
+		case TSKindId.ObjectCreationExpressionArm:
+		case TSKindId.QualifiedThis:
+		case TSKindId.StringLiteralLine:
+		case TSKindId.StringLiteralTextBlock:
+		case TSKindId.UpdateExpressionPostfix:
+		case TSKindId.UpdateExpressionPrefix:
+			return (
+				recordBuilders<{ readonly buildParenthesizedExpression: typeof buildParenthesizedExpression }>()
+					?.buildParenthesizedExpression ?? buildParenthesizedExpression
+			)(placeExpression(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place11<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.SwitchBlock:
+			return value;
+		case TSKindId.SwitchBlockStatementGroup:
+		case TSKindId.SwitchRule:
+			return (
+				recordBuilders<{ readonly buildSwitchBlock: typeof buildSwitchBlock }>()?.buildSwitchBlock ?? buildSwitchBlock
+			)(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place12<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.SwitchLabel:
+			return value;
+		case TSKindId.DefaultKeyword:
+		case TSKindId.SwitchLabelArm:
+			return (
+				recordBuilders<{ readonly buildSwitchLabel: typeof buildSwitchLabel }>()?.buildSwitchLabel ?? buildSwitchLabel
+			)(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function placeStatement<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.SwitchExpression:
+		case TSKindId.Block:
+		case TSKindId.ExpressionStatement:
+		case TSKindId.LabeledStatement:
+		case TSKindId.AssertStatement:
+		case TSKindId.DoStatement:
+		case TSKindId.BreakStatement:
+		case TSKindId.ContinueStatement:
+		case TSKindId.ReturnStatement:
+		case TSKindId.YieldStatement:
+		case TSKindId.SynchronizedStatement:
+		case TSKindId.ThrowStatement:
+		case TSKindId.TryWithResourcesStatement:
+		case TSKindId.IfStatement:
+		case TSKindId.WhileStatement:
+		case TSKindId.ForStatement:
+		case TSKindId.EnhancedForStatement:
+		case TSKindId.ModuleDeclaration:
+		case TSKindId.PackageDeclaration:
+		case TSKindId.ImportDeclaration:
+		case TSKindId.EnumDeclaration:
+		case TSKindId.ClassDeclaration:
+		case TSKindId.RecordDeclaration:
+		case TSKindId.AnnotationTypeDeclaration:
+		case TSKindId.InterfaceDeclaration:
+		case TSKindId.LocalVariableDeclaration:
+		case TSKindId.TryStatementCatches:
+		case TSKindId.TryStatementFinally:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.HexIntegerLiteral:
+		case TSKindId.OctalIntegerLiteral:
+		case TSKindId.BinaryIntegerLiteral:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.CharacterLiteral:
+		case TSKindId.NullLiteral:
+		case TSKindId.This:
+		case TSKindId.DecimalIntegerLiteralArm1:
+		case TSKindId.DecimalIntegerLiteralArm2:
+		case TSKindId.DecimalFloatingPointLiteralArm1:
+		case TSKindId.DecimalFloatingPointLiteralArm2:
+		case TSKindId.DecimalFloatingPointLiteralArm3Arm1:
+		case TSKindId.DecimalFloatingPointLiteralArm3Arm2:
+		case TSKindId.DecimalFloatingPointLiteralArm4Arm1:
+		case TSKindId.DecimalFloatingPointLiteralArm4Arm2:
+		case TSKindId.HexFloatingPointLiteralArm1:
+		case TSKindId.HexFloatingPointLiteralArm2:
+		case TSKindId.CastExpression:
+		case TSKindId.AssignmentExpression:
+		case TSKindId.BinaryExpression:
+		case TSKindId.InstanceofExpression:
+		case TSKindId.LambdaExpression:
+		case TSKindId.TernaryExpression:
+		case TSKindId.UnaryExpression:
+		case TSKindId.ArrayCreationExpression:
+		case TSKindId.ParenthesizedExpression:
+		case TSKindId.ClassLiteral:
+		case TSKindId.ObjectCreationExpression:
+		case TSKindId.UnqualifiedObjectCreationExpression:
+		case TSKindId.FieldAccess:
+		case TSKindId.TemplateExpression:
+		case TSKindId.ArrayAccess:
+		case TSKindId.MethodInvocation:
+		case TSKindId.MethodReference:
+		case TSKindId.ObjectCreationExpressionArm:
+		case TSKindId.QualifiedThis:
+		case TSKindId.StringLiteralLine:
+		case TSKindId.StringLiteralTextBlock:
+		case TSKindId.UpdateExpressionPostfix:
+		case TSKindId.UpdateExpressionPrefix:
+			return (
+				recordBuilders<{ readonly buildExpressionStatement: typeof buildExpressionStatement }>()
+					?.buildExpressionStatement ?? buildExpressionStatement
+			)(placeExpression(value) as never) as T;
+		case TSKindId.AssertStatementArm:
+			return (
+				recordBuilders<{ readonly buildAssertStatement: typeof buildAssertStatement }>()?.buildAssertStatement ??
+				buildAssertStatement
+			)(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place13<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Block:
+		case TSKindId.ExpressionStatement:
+		case TSKindId.ThrowStatement:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.HexIntegerLiteral:
+		case TSKindId.OctalIntegerLiteral:
+		case TSKindId.BinaryIntegerLiteral:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.CharacterLiteral:
+		case TSKindId.NullLiteral:
+		case TSKindId.This:
+		case TSKindId.DecimalIntegerLiteralArm1:
+		case TSKindId.DecimalIntegerLiteralArm2:
+		case TSKindId.DecimalFloatingPointLiteralArm1:
+		case TSKindId.DecimalFloatingPointLiteralArm2:
+		case TSKindId.DecimalFloatingPointLiteralArm3Arm1:
+		case TSKindId.DecimalFloatingPointLiteralArm3Arm2:
+		case TSKindId.DecimalFloatingPointLiteralArm4Arm1:
+		case TSKindId.DecimalFloatingPointLiteralArm4Arm2:
+		case TSKindId.HexFloatingPointLiteralArm1:
+		case TSKindId.HexFloatingPointLiteralArm2:
+		case TSKindId.CastExpression:
+		case TSKindId.AssignmentExpression:
+		case TSKindId.BinaryExpression:
+		case TSKindId.InstanceofExpression:
+		case TSKindId.LambdaExpression:
+		case TSKindId.TernaryExpression:
+		case TSKindId.UnaryExpression:
+		case TSKindId.ArrayCreationExpression:
+		case TSKindId.ParenthesizedExpression:
+		case TSKindId.ClassLiteral:
+		case TSKindId.ObjectCreationExpression:
+		case TSKindId.UnqualifiedObjectCreationExpression:
+		case TSKindId.FieldAccess:
+		case TSKindId.TemplateExpression:
+		case TSKindId.ArrayAccess:
+		case TSKindId.MethodInvocation:
+		case TSKindId.MethodReference:
+		case TSKindId.SwitchExpression:
+		case TSKindId.ObjectCreationExpressionArm:
+		case TSKindId.QualifiedThis:
+		case TSKindId.StringLiteralLine:
+		case TSKindId.StringLiteralTextBlock:
+		case TSKindId.UpdateExpressionPostfix:
+		case TSKindId.UpdateExpressionPrefix:
+			return (
+				recordBuilders<{ readonly buildExpressionStatement: typeof buildExpressionStatement }>()
+					?.buildExpressionStatement ?? buildExpressionStatement
+			)(placeExpression(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place14<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.RecordPatternBody:
+			return value;
+		case TSKindId.UnderscorePattern:
+		case TSKindId.RecordPattern:
+		case TSKindId.RecordPatternComponent:
+		case TSKindId.RecordPatternComponentArm:
+			return (
+				recordBuilders<{ readonly buildRecordPatternBody: typeof buildRecordPatternBody }>()?.buildRecordPatternBody ??
+				buildRecordPatternBody
+			)(place15(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place15<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.UnderscorePattern:
+		case TSKindId.RecordPatternComponentArm:
+			return (
+				recordBuilders<{ readonly buildRecordPatternComponent: typeof buildRecordPatternComponent }>()
+					?.buildRecordPatternComponent ?? buildRecordPatternComponent
+			)(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place16<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.UnqualifiedObjectCreationExpression:
+		case TSKindId.ObjectCreationExpressionArm:
+			return (
+				recordBuilders<{ readonly buildObjectCreationExpression: typeof buildObjectCreationExpression }>()
+					?.buildObjectCreationExpression ?? buildObjectCreationExpression
+			)(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place17<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Block:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.HexIntegerLiteral:
+		case TSKindId.OctalIntegerLiteral:
+		case TSKindId.BinaryIntegerLiteral:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.CharacterLiteral:
+		case TSKindId.NullLiteral:
+		case TSKindId.Semi:
+		case TSKindId.This:
+		case TSKindId.DecimalIntegerLiteralArm1:
+		case TSKindId.DecimalIntegerLiteralArm2:
+		case TSKindId.DecimalFloatingPointLiteralArm1:
+		case TSKindId.DecimalFloatingPointLiteralArm2:
+		case TSKindId.DecimalFloatingPointLiteralArm3Arm1:
+		case TSKindId.DecimalFloatingPointLiteralArm3Arm2:
+		case TSKindId.DecimalFloatingPointLiteralArm4Arm1:
+		case TSKindId.DecimalFloatingPointLiteralArm4Arm2:
+		case TSKindId.HexFloatingPointLiteralArm1:
+		case TSKindId.HexFloatingPointLiteralArm2:
+		case TSKindId.CastExpression:
+		case TSKindId.AssignmentExpression:
+		case TSKindId.BinaryExpression:
+		case TSKindId.InstanceofExpression:
+		case TSKindId.LambdaExpression:
+		case TSKindId.TernaryExpression:
+		case TSKindId.UnaryExpression:
+		case TSKindId.ArrayCreationExpression:
+		case TSKindId.ParenthesizedExpression:
+		case TSKindId.ClassLiteral:
+		case TSKindId.ObjectCreationExpression:
+		case TSKindId.UnqualifiedObjectCreationExpression:
+		case TSKindId.FieldAccess:
+		case TSKindId.TemplateExpression:
+		case TSKindId.ArrayAccess:
+		case TSKindId.MethodInvocation:
+		case TSKindId.MethodReference:
+		case TSKindId.SwitchExpression:
+		case TSKindId.ExpressionStatement:
+		case TSKindId.LabeledStatement:
+		case TSKindId.AssertStatement:
+		case TSKindId.DoStatement:
+		case TSKindId.BreakStatement:
+		case TSKindId.ContinueStatement:
+		case TSKindId.ReturnStatement:
+		case TSKindId.YieldStatement:
+		case TSKindId.SynchronizedStatement:
+		case TSKindId.ThrowStatement:
+		case TSKindId.TryWithResourcesStatement:
+		case TSKindId.IfStatement:
+		case TSKindId.WhileStatement:
+		case TSKindId.ForStatement:
+		case TSKindId.EnhancedForStatement:
+		case TSKindId.ModuleDeclaration:
+		case TSKindId.PackageDeclaration:
+		case TSKindId.ImportDeclaration:
+		case TSKindId.EnumDeclaration:
+		case TSKindId.ClassDeclaration:
+		case TSKindId.RecordDeclaration:
+		case TSKindId.AnnotationTypeDeclaration:
+		case TSKindId.InterfaceDeclaration:
+		case TSKindId.LocalVariableDeclaration:
+		case TSKindId.ObjectCreationExpressionArm:
+		case TSKindId.AssertStatementArm:
+		case TSKindId.QualifiedThis:
+		case TSKindId.StringLiteralLine:
+		case TSKindId.StringLiteralTextBlock:
+		case TSKindId.TryStatementCatches:
+		case TSKindId.TryStatementFinally:
+		case TSKindId.UpdateExpressionPostfix:
+		case TSKindId.UpdateExpressionPrefix:
+			return (recordBuilders<{ readonly buildBlock: typeof buildBlock }>()?.buildBlock ?? buildBlock)(
+				placeStatement(value) as never
+			) as T;
+		default:
+			return value;
+	}
+}
+
+export function place18<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Modifiers:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.DefaultKeyword:
+		case TSKindId.SynchronizedKeyword:
+		case TSKindId.StaticKeyword:
+		case TSKindId.SealedKeyword:
+		case TSKindId.FinalKeyword:
+		case TSKindId.PublicKeyword:
+		case TSKindId.ProtectedKeyword:
+		case TSKindId.PrivateKeyword:
+		case TSKindId.AbstractKeyword:
+		case TSKindId.StrictfpKeyword:
+		case TSKindId.NativeKeyword:
+		case TSKindId.TransientKeyword:
+		case TSKindId.VolatileKeyword:
+		case TSKindId.NonDashsealed:
+		case TSKindId.MarkerAnnotation:
+		case TSKindId.Annotation:
+		case TSKindId.ScopedIdentifier:
+			return (recordBuilders<{ readonly buildModifiers: typeof buildModifiers }>()?.buildModifiers ?? buildModifiers)(
+				place4(value) as never
+			) as T;
+		default:
+			return value;
+	}
+}
+
+export function place19<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.CatchType:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.ByteKeyword:
+		case TSKindId.ShortKeyword:
+		case TSKindId.IntKeyword:
+		case TSKindId.LongKeyword:
+		case TSKindId.CharKeyword:
+		case TSKindId.FloatKeyword:
+		case TSKindId.DoubleKeyword:
+		case TSKindId.BooleanType:
+		case TSKindId.ScopedTypeIdentifier:
+		case TSKindId.GenericType:
+		case TSKindId.ArrayType:
+			return (recordBuilders<{ readonly buildCatchType: typeof buildCatchType }>()?.buildCatchType ?? buildCatchType)(
+				value as never
+			) as T;
+		default:
+			return value;
+	}
+}
+
+export function place20<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Dimensions:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.MarkerAnnotation:
+		case TSKindId.Annotation:
+		case TSKindId.ScopedIdentifier:
+			return (
+				recordBuilders<{ readonly buildDimensions: typeof buildDimensions }>()?.buildDimensions ?? buildDimensions
+			)(place4(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place21<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ResourceSpecification:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.FieldAccess:
+		case TSKindId.Resource:
+		case TSKindId.Resources:
+		case TSKindId.ResourceArm:
+			return (
+				recordBuilders<{ readonly buildResourceSpecification: typeof buildResourceSpecification }>()
+					?.buildResourceSpecification ?? buildResourceSpecification
+			)(place23(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place22<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.FinallyClause:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.HexIntegerLiteral:
+		case TSKindId.OctalIntegerLiteral:
+		case TSKindId.BinaryIntegerLiteral:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.CharacterLiteral:
+		case TSKindId.NullLiteral:
+		case TSKindId.Semi:
+		case TSKindId.This:
+		case TSKindId.DecimalIntegerLiteralArm1:
+		case TSKindId.DecimalIntegerLiteralArm2:
+		case TSKindId.DecimalFloatingPointLiteralArm1:
+		case TSKindId.DecimalFloatingPointLiteralArm2:
+		case TSKindId.DecimalFloatingPointLiteralArm3Arm1:
+		case TSKindId.DecimalFloatingPointLiteralArm3Arm2:
+		case TSKindId.DecimalFloatingPointLiteralArm4Arm1:
+		case TSKindId.DecimalFloatingPointLiteralArm4Arm2:
+		case TSKindId.HexFloatingPointLiteralArm1:
+		case TSKindId.HexFloatingPointLiteralArm2:
+		case TSKindId.CastExpression:
+		case TSKindId.AssignmentExpression:
+		case TSKindId.BinaryExpression:
+		case TSKindId.InstanceofExpression:
+		case TSKindId.LambdaExpression:
+		case TSKindId.TernaryExpression:
+		case TSKindId.UnaryExpression:
+		case TSKindId.ArrayCreationExpression:
+		case TSKindId.ParenthesizedExpression:
+		case TSKindId.ClassLiteral:
+		case TSKindId.ObjectCreationExpression:
+		case TSKindId.UnqualifiedObjectCreationExpression:
+		case TSKindId.FieldAccess:
+		case TSKindId.TemplateExpression:
+		case TSKindId.ArrayAccess:
+		case TSKindId.MethodInvocation:
+		case TSKindId.MethodReference:
+		case TSKindId.SwitchExpression:
+		case TSKindId.Block:
+		case TSKindId.ExpressionStatement:
+		case TSKindId.LabeledStatement:
+		case TSKindId.AssertStatement:
+		case TSKindId.DoStatement:
+		case TSKindId.BreakStatement:
+		case TSKindId.ContinueStatement:
+		case TSKindId.ReturnStatement:
+		case TSKindId.YieldStatement:
+		case TSKindId.SynchronizedStatement:
+		case TSKindId.ThrowStatement:
+		case TSKindId.TryWithResourcesStatement:
+		case TSKindId.IfStatement:
+		case TSKindId.WhileStatement:
+		case TSKindId.ForStatement:
+		case TSKindId.EnhancedForStatement:
+		case TSKindId.ModuleDeclaration:
+		case TSKindId.PackageDeclaration:
+		case TSKindId.ImportDeclaration:
+		case TSKindId.EnumDeclaration:
+		case TSKindId.ClassDeclaration:
+		case TSKindId.RecordDeclaration:
+		case TSKindId.AnnotationTypeDeclaration:
+		case TSKindId.InterfaceDeclaration:
+		case TSKindId.LocalVariableDeclaration:
+		case TSKindId.ObjectCreationExpressionArm:
+		case TSKindId.AssertStatementArm:
+		case TSKindId.QualifiedThis:
+		case TSKindId.StringLiteralLine:
+		case TSKindId.StringLiteralTextBlock:
+		case TSKindId.TryStatementCatches:
+		case TSKindId.TryStatementFinally:
+		case TSKindId.UpdateExpressionPostfix:
+		case TSKindId.UpdateExpressionPrefix:
+			return (
+				recordBuilders<{ readonly buildFinallyClause: typeof buildFinallyClause }>()?.buildFinallyClause ??
+				buildFinallyClause
+			)(place17(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place23<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Resources:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.FieldAccess:
+		case TSKindId.Resource:
+		case TSKindId.ResourceArm:
+			return (recordBuilders<{ readonly buildResources: typeof buildResources }>()?.buildResources ?? buildResources)(
+				place48(value) as never
+			) as T;
+		default:
+			return value;
+	}
+}
+
+export function place24<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.AnnotationArgumentList:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.HexIntegerLiteral:
+		case TSKindId.OctalIntegerLiteral:
+		case TSKindId.BinaryIntegerLiteral:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.CharacterLiteral:
+		case TSKindId.NullLiteral:
+		case TSKindId.This:
+		case TSKindId.DecimalIntegerLiteralArm1:
+		case TSKindId.DecimalIntegerLiteralArm2:
+		case TSKindId.DecimalFloatingPointLiteralArm1:
+		case TSKindId.DecimalFloatingPointLiteralArm2:
+		case TSKindId.DecimalFloatingPointLiteralArm3Arm1:
+		case TSKindId.DecimalFloatingPointLiteralArm3Arm2:
+		case TSKindId.DecimalFloatingPointLiteralArm4Arm1:
+		case TSKindId.DecimalFloatingPointLiteralArm4Arm2:
+		case TSKindId.HexFloatingPointLiteralArm1:
+		case TSKindId.HexFloatingPointLiteralArm2:
+		case TSKindId.CastExpression:
+		case TSKindId.AssignmentExpression:
+		case TSKindId.BinaryExpression:
+		case TSKindId.InstanceofExpression:
+		case TSKindId.LambdaExpression:
+		case TSKindId.TernaryExpression:
+		case TSKindId.UnaryExpression:
+		case TSKindId.ArrayCreationExpression:
+		case TSKindId.ParenthesizedExpression:
+		case TSKindId.ClassLiteral:
+		case TSKindId.ObjectCreationExpression:
+		case TSKindId.UnqualifiedObjectCreationExpression:
+		case TSKindId.FieldAccess:
+		case TSKindId.TemplateExpression:
+		case TSKindId.ArrayAccess:
+		case TSKindId.MethodInvocation:
+		case TSKindId.MethodReference:
+		case TSKindId.SwitchExpression:
+		case TSKindId.MarkerAnnotation:
+		case TSKindId.Annotation:
+		case TSKindId.ElementValuePair:
+		case TSKindId.ElementValueArrayInitializer:
+		case TSKindId.ElementValues:
+		case TSKindId.ObjectCreationExpressionArm:
+		case TSKindId.QualifiedThis:
+		case TSKindId.StringLiteralLine:
+		case TSKindId.StringLiteralTextBlock:
+		case TSKindId.UpdateExpressionPostfix:
+		case TSKindId.UpdateExpressionPrefix:
+			return (
+				recordBuilders<{ readonly buildAnnotationArgumentList: typeof buildAnnotationArgumentList }>()
+					?.buildAnnotationArgumentList ?? buildAnnotationArgumentList
+			)(place25(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place25<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.UnqualifiedObjectCreationExpression:
+		case TSKindId.ObjectCreationExpressionArm:
+			return (
+				recordBuilders<{ readonly buildObjectCreationExpression: typeof buildObjectCreationExpression }>()
+					?.buildObjectCreationExpression ?? buildObjectCreationExpression
+			)(value as never) as T;
+		case TSKindId.ElementValues:
+			return (
+				recordBuilders<{ readonly buildElementValueArrayInitializer: typeof buildElementValueArrayInitializer }>()
+					?.buildElementValueArrayInitializer ?? buildElementValueArrayInitializer
+			)(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place26<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.UnqualifiedObjectCreationExpression:
+		case TSKindId.ObjectCreationExpressionArm:
+			return (
+				recordBuilders<{ readonly buildObjectCreationExpression: typeof buildObjectCreationExpression }>()
+					?.buildObjectCreationExpression ?? buildObjectCreationExpression
+			)(value as never) as T;
+		case TSKindId.ElementValues:
+			return (
+				recordBuilders<{ readonly buildElementValueArrayInitializer: typeof buildElementValueArrayInitializer }>()
+					?.buildElementValueArrayInitializer ?? buildElementValueArrayInitializer
+			)(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place27<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ElementValues:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.HexIntegerLiteral:
+		case TSKindId.OctalIntegerLiteral:
+		case TSKindId.BinaryIntegerLiteral:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.CharacterLiteral:
+		case TSKindId.NullLiteral:
+		case TSKindId.This:
+		case TSKindId.DecimalIntegerLiteralArm1:
+		case TSKindId.DecimalIntegerLiteralArm2:
+		case TSKindId.DecimalFloatingPointLiteralArm1:
+		case TSKindId.DecimalFloatingPointLiteralArm2:
+		case TSKindId.DecimalFloatingPointLiteralArm3Arm1:
+		case TSKindId.DecimalFloatingPointLiteralArm3Arm2:
+		case TSKindId.DecimalFloatingPointLiteralArm4Arm1:
+		case TSKindId.DecimalFloatingPointLiteralArm4Arm2:
+		case TSKindId.HexFloatingPointLiteralArm1:
+		case TSKindId.HexFloatingPointLiteralArm2:
+		case TSKindId.CastExpression:
+		case TSKindId.AssignmentExpression:
+		case TSKindId.BinaryExpression:
+		case TSKindId.InstanceofExpression:
+		case TSKindId.LambdaExpression:
+		case TSKindId.TernaryExpression:
+		case TSKindId.UnaryExpression:
+		case TSKindId.ArrayCreationExpression:
+		case TSKindId.ParenthesizedExpression:
+		case TSKindId.ClassLiteral:
+		case TSKindId.ObjectCreationExpression:
+		case TSKindId.UnqualifiedObjectCreationExpression:
+		case TSKindId.FieldAccess:
+		case TSKindId.TemplateExpression:
+		case TSKindId.ArrayAccess:
+		case TSKindId.MethodInvocation:
+		case TSKindId.MethodReference:
+		case TSKindId.SwitchExpression:
+		case TSKindId.MarkerAnnotation:
+		case TSKindId.Annotation:
+		case TSKindId.ElementValueArrayInitializer:
+		case TSKindId.ObjectCreationExpressionArm:
+		case TSKindId.QualifiedThis:
+		case TSKindId.StringLiteralLine:
+		case TSKindId.StringLiteralTextBlock:
+		case TSKindId.UpdateExpressionPostfix:
+		case TSKindId.UpdateExpressionPrefix:
+			return (
+				recordBuilders<{ readonly buildElementValues: typeof buildElementValues }>()?.buildElementValues ??
+				buildElementValues
+			)(place26(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place28<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ModuleBody:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.RequiresModuleDirective:
+		case TSKindId.ExportsModuleDirective:
+		case TSKindId.OpensModuleDirective:
+		case TSKindId.UsesModuleDirective:
+		case TSKindId.ProvidesModuleDirective:
+		case TSKindId.ScopedIdentifier:
+			return (
+				recordBuilders<{ readonly buildModuleBody: typeof buildModuleBody }>()?.buildModuleBody ?? buildModuleBody
+			)(placeModuleDirective(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function placeModuleDirective<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Identifier:
+		case TSKindId.ScopedIdentifier:
+			return (
+				recordBuilders<{ readonly buildUsesModuleDirective: typeof buildUsesModuleDirective }>()
+					?.buildUsesModuleDirective ?? buildUsesModuleDirective
+			)(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place29<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.SuperInterfaces:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.ByteKeyword:
+		case TSKindId.ShortKeyword:
+		case TSKindId.IntKeyword:
+		case TSKindId.LongKeyword:
+		case TSKindId.CharKeyword:
+		case TSKindId.FloatKeyword:
+		case TSKindId.DoubleKeyword:
+		case TSKindId.BooleanType:
+		case TSKindId.TypeList:
+		case TSKindId.AnnotatedType:
+		case TSKindId.ScopedTypeIdentifier:
+		case TSKindId.GenericType:
+		case TSKindId.ArrayType:
+			return (
+				recordBuilders<{ readonly buildSuperInterfaces: typeof buildSuperInterfaces }>()?.buildSuperInterfaces ??
+				buildSuperInterfaces
+			)(place37(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place30<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.EnumConstants:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.EnumConstant:
+			return (
+				recordBuilders<{ readonly buildEnumConstants: typeof buildEnumConstants }>()?.buildEnumConstants ??
+				buildEnumConstants
+			)(place49(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place31<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.EnumBodyDeclarations:
+			return value;
+		case TSKindId.Semi:
+		case TSKindId.Block:
+		case TSKindId.EnumDeclaration:
+		case TSKindId.ClassDeclaration:
+		case TSKindId.StaticInitializer:
+		case TSKindId.ConstructorDeclaration:
+		case TSKindId.FieldDeclaration:
+		case TSKindId.RecordDeclaration:
+		case TSKindId.AnnotationTypeDeclaration:
+		case TSKindId.InterfaceDeclaration:
+		case TSKindId.MethodDeclaration:
+		case TSKindId.CompactConstructorDeclaration:
+			return (
+				recordBuilders<{ readonly buildEnumBodyDeclarations: typeof buildEnumBodyDeclarations }>()
+					?.buildEnumBodyDeclarations ?? buildEnumBodyDeclarations
+			)(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place32<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.TypeParameters:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.TypeParameter:
+			return (
+				recordBuilders<{ readonly buildTypeParameters: typeof buildTypeParameters }>()?.buildTypeParameters ??
+				buildTypeParameters
+			)(place35(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place33<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Superclass:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.ByteKeyword:
+		case TSKindId.ShortKeyword:
+		case TSKindId.IntKeyword:
+		case TSKindId.LongKeyword:
+		case TSKindId.CharKeyword:
+		case TSKindId.FloatKeyword:
+		case TSKindId.DoubleKeyword:
+		case TSKindId.BooleanType:
+		case TSKindId.AnnotatedType:
+		case TSKindId.ScopedTypeIdentifier:
+		case TSKindId.GenericType:
+		case TSKindId.ArrayType:
+			return (
+				recordBuilders<{ readonly buildSuperclass: typeof buildSuperclass }>()?.buildSuperclass ?? buildSuperclass
+			)(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place34<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Permits:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.ByteKeyword:
+		case TSKindId.ShortKeyword:
+		case TSKindId.IntKeyword:
+		case TSKindId.LongKeyword:
+		case TSKindId.CharKeyword:
+		case TSKindId.FloatKeyword:
+		case TSKindId.DoubleKeyword:
+		case TSKindId.BooleanType:
+		case TSKindId.TypeList:
+		case TSKindId.AnnotatedType:
+		case TSKindId.ScopedTypeIdentifier:
+		case TSKindId.GenericType:
+		case TSKindId.ArrayType:
+			return (recordBuilders<{ readonly buildPermits: typeof buildPermits }>()?.buildPermits ?? buildPermits)(
+				place37(value) as never
+			) as T;
+		default:
+			return value;
+	}
+}
+
+export function place35<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Identifier:
+			return (
+				recordBuilders<{ readonly buildTypeParameter: typeof buildTypeParameter }>()?.buildTypeParameter ??
+				buildTypeParameter
+			)({ identifier: value } as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place36<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.TypeBound:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.ByteKeyword:
+		case TSKindId.ShortKeyword:
+		case TSKindId.IntKeyword:
+		case TSKindId.LongKeyword:
+		case TSKindId.CharKeyword:
+		case TSKindId.FloatKeyword:
+		case TSKindId.DoubleKeyword:
+		case TSKindId.BooleanType:
+		case TSKindId.AnnotatedType:
+		case TSKindId.ScopedTypeIdentifier:
+		case TSKindId.GenericType:
+		case TSKindId.ArrayType:
+			return (recordBuilders<{ readonly buildTypeBound: typeof buildTypeBound }>()?.buildTypeBound ?? buildTypeBound)(
+				value as never
+			) as T;
+		default:
+			return value;
+	}
+}
+
+export function place37<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.TypeList:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.ByteKeyword:
+		case TSKindId.ShortKeyword:
+		case TSKindId.IntKeyword:
+		case TSKindId.LongKeyword:
+		case TSKindId.CharKeyword:
+		case TSKindId.FloatKeyword:
+		case TSKindId.DoubleKeyword:
+		case TSKindId.BooleanType:
+		case TSKindId.AnnotatedType:
+		case TSKindId.ScopedTypeIdentifier:
+		case TSKindId.GenericType:
+		case TSKindId.ArrayType:
+			return (recordBuilders<{ readonly buildTypeList: typeof buildTypeList }>()?.buildTypeList ?? buildTypeList)(
+				value as never
+			) as T;
+		default:
+			return value;
+	}
+}
+
+export function placeFormalParameters<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ReceiverParameter:
+			return (
+				recordBuilders<{ readonly buildFormalParametersReceiver: typeof buildFormalParametersReceiver }>()
+					?.buildFormalParametersReceiver ?? buildFormalParametersReceiver
+			)(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place38<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Throws:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.ByteKeyword:
+		case TSKindId.ShortKeyword:
+		case TSKindId.IntKeyword:
+		case TSKindId.LongKeyword:
+		case TSKindId.CharKeyword:
+		case TSKindId.FloatKeyword:
+		case TSKindId.DoubleKeyword:
+		case TSKindId.BooleanType:
+		case TSKindId.AnnotatedType:
+		case TSKindId.ScopedTypeIdentifier:
+		case TSKindId.GenericType:
+		case TSKindId.ArrayType:
+			return (recordBuilders<{ readonly buildThrows: typeof buildThrows }>()?.buildThrows ?? buildThrows)(
+				value as never
+			) as T;
+		default:
+			return value;
+	}
+}
+
+export function place39<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.This:
+		case TSKindId.Super:
+			return (
+				recordBuilders<{
+					readonly buildExplicitConstructorInvocationArm1: typeof buildExplicitConstructorInvocationArm1;
+				}>()?.buildExplicitConstructorInvocationArm1 ?? buildExplicitConstructorInvocationArm1
+			)({ constructor_: value } as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place40<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.VariableDeclarator:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.UnderscorePattern:
+			return (
+				recordBuilders<{ readonly buildVariableDeclarator: typeof buildVariableDeclarator }>()
+					?.buildVariableDeclarator ?? buildVariableDeclarator
+			)({ name: value } as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place41<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.AnnotationTypeBody:
+			return value;
+		case TSKindId.Semi:
+		case TSKindId.EnumDeclaration:
+		case TSKindId.ClassDeclaration:
+		case TSKindId.AnnotationTypeDeclaration:
+		case TSKindId.AnnotationTypeElementDeclaration:
+		case TSKindId.InterfaceDeclaration:
+		case TSKindId.ConstantDeclaration:
+			return (
+				recordBuilders<{ readonly buildAnnotationTypeBody: typeof buildAnnotationTypeBody }>()
+					?.buildAnnotationTypeBody ?? buildAnnotationTypeBody
+			)(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place42<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ExtendsInterfaces:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.ByteKeyword:
+		case TSKindId.ShortKeyword:
+		case TSKindId.IntKeyword:
+		case TSKindId.LongKeyword:
+		case TSKindId.CharKeyword:
+		case TSKindId.FloatKeyword:
+		case TSKindId.DoubleKeyword:
+		case TSKindId.BooleanType:
+		case TSKindId.TypeList:
+		case TSKindId.AnnotatedType:
+		case TSKindId.ScopedTypeIdentifier:
+		case TSKindId.GenericType:
+		case TSKindId.ArrayType:
+			return (
+				recordBuilders<{ readonly buildExtendsInterfaces: typeof buildExtendsInterfaces }>()?.buildExtendsInterfaces ??
+				buildExtendsInterfaces
+			)(place37(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place43<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.InterfaceBody:
+			return value;
+		case TSKindId.Semi:
+		case TSKindId.EnumDeclaration:
+		case TSKindId.ClassDeclaration:
+		case TSKindId.RecordDeclaration:
+		case TSKindId.AnnotationTypeDeclaration:
+		case TSKindId.InterfaceDeclaration:
+		case TSKindId.ConstantDeclaration:
+		case TSKindId.MethodDeclaration:
+			return (
+				recordBuilders<{ readonly buildInterfaceBody: typeof buildInterfaceBody }>()?.buildInterfaceBody ??
+				buildInterfaceBody
+			)(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place44<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.UnqualifiedObjectCreationExpression:
+		case TSKindId.ObjectCreationExpressionArm:
+			return (
+				recordBuilders<{ readonly buildObjectCreationExpression: typeof buildObjectCreationExpression }>()
+					?.buildObjectCreationExpression ?? buildObjectCreationExpression
+			)(value as never) as T;
+		case TSKindId.VariableInitializers:
+			return (
+				recordBuilders<{ readonly buildArrayInitializer: typeof buildArrayInitializer }>()?.buildArrayInitializer ??
+				buildArrayInitializer
+			)(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place45<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.VariableInitializers:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.HexIntegerLiteral:
+		case TSKindId.OctalIntegerLiteral:
+		case TSKindId.BinaryIntegerLiteral:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.CharacterLiteral:
+		case TSKindId.NullLiteral:
+		case TSKindId.This:
+		case TSKindId.DecimalIntegerLiteralArm1:
+		case TSKindId.DecimalIntegerLiteralArm2:
+		case TSKindId.DecimalFloatingPointLiteralArm1:
+		case TSKindId.DecimalFloatingPointLiteralArm2:
+		case TSKindId.DecimalFloatingPointLiteralArm3Arm1:
+		case TSKindId.DecimalFloatingPointLiteralArm3Arm2:
+		case TSKindId.DecimalFloatingPointLiteralArm4Arm1:
+		case TSKindId.DecimalFloatingPointLiteralArm4Arm2:
+		case TSKindId.HexFloatingPointLiteralArm1:
+		case TSKindId.HexFloatingPointLiteralArm2:
+		case TSKindId.CastExpression:
+		case TSKindId.AssignmentExpression:
+		case TSKindId.BinaryExpression:
+		case TSKindId.InstanceofExpression:
+		case TSKindId.LambdaExpression:
+		case TSKindId.TernaryExpression:
+		case TSKindId.UnaryExpression:
+		case TSKindId.ArrayCreationExpression:
+		case TSKindId.ParenthesizedExpression:
+		case TSKindId.ClassLiteral:
+		case TSKindId.ObjectCreationExpression:
+		case TSKindId.UnqualifiedObjectCreationExpression:
+		case TSKindId.FieldAccess:
+		case TSKindId.TemplateExpression:
+		case TSKindId.ArrayAccess:
+		case TSKindId.MethodInvocation:
+		case TSKindId.MethodReference:
+		case TSKindId.SwitchExpression:
+		case TSKindId.ArrayInitializer:
+		case TSKindId.ObjectCreationExpressionArm:
+		case TSKindId.QualifiedThis:
+		case TSKindId.StringLiteralLine:
+		case TSKindId.StringLiteralTextBlock:
+		case TSKindId.UpdateExpressionPostfix:
+		case TSKindId.UpdateExpressionPrefix:
+			return (
+				recordBuilders<{ readonly buildVariableInitializers: typeof buildVariableInitializers }>()
+					?.buildVariableInitializers ?? buildVariableInitializers
+			)(place44(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place46<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.TypeArguments:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.ByteKeyword:
+		case TSKindId.ShortKeyword:
+		case TSKindId.IntKeyword:
+		case TSKindId.LongKeyword:
+		case TSKindId.CharKeyword:
+		case TSKindId.FloatKeyword:
+		case TSKindId.DoubleKeyword:
+		case TSKindId.BooleanType:
+		case TSKindId.Wildcard:
+		case TSKindId.AnnotatedType:
+		case TSKindId.ScopedTypeIdentifier:
+		case TSKindId.GenericType:
+		case TSKindId.ArrayType:
+			return (
+				recordBuilders<{ readonly buildTypeArguments: typeof buildTypeArguments }>()?.buildTypeArguments ??
+				buildTypeArguments
+			)(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place47<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ArrayInitializer:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.HexIntegerLiteral:
+		case TSKindId.OctalIntegerLiteral:
+		case TSKindId.BinaryIntegerLiteral:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.CharacterLiteral:
+		case TSKindId.NullLiteral:
+		case TSKindId.This:
+		case TSKindId.DecimalIntegerLiteralArm1:
+		case TSKindId.DecimalIntegerLiteralArm2:
+		case TSKindId.DecimalFloatingPointLiteralArm1:
+		case TSKindId.DecimalFloatingPointLiteralArm2:
+		case TSKindId.DecimalFloatingPointLiteralArm3Arm1:
+		case TSKindId.DecimalFloatingPointLiteralArm3Arm2:
+		case TSKindId.DecimalFloatingPointLiteralArm4Arm1:
+		case TSKindId.DecimalFloatingPointLiteralArm4Arm2:
+		case TSKindId.HexFloatingPointLiteralArm1:
+		case TSKindId.HexFloatingPointLiteralArm2:
+		case TSKindId.CastExpression:
+		case TSKindId.AssignmentExpression:
+		case TSKindId.BinaryExpression:
+		case TSKindId.InstanceofExpression:
+		case TSKindId.LambdaExpression:
+		case TSKindId.TernaryExpression:
+		case TSKindId.UnaryExpression:
+		case TSKindId.ArrayCreationExpression:
+		case TSKindId.ParenthesizedExpression:
+		case TSKindId.ClassLiteral:
+		case TSKindId.ObjectCreationExpression:
+		case TSKindId.UnqualifiedObjectCreationExpression:
+		case TSKindId.FieldAccess:
+		case TSKindId.TemplateExpression:
+		case TSKindId.ArrayAccess:
+		case TSKindId.MethodInvocation:
+		case TSKindId.MethodReference:
+		case TSKindId.SwitchExpression:
+		case TSKindId.VariableInitializers:
+		case TSKindId.ObjectCreationExpressionArm:
+		case TSKindId.QualifiedThis:
+		case TSKindId.StringLiteralLine:
+		case TSKindId.StringLiteralTextBlock:
+		case TSKindId.UpdateExpressionPostfix:
+		case TSKindId.UpdateExpressionPrefix:
+			return (
+				recordBuilders<{ readonly buildArrayInitializer: typeof buildArrayInitializer }>()?.buildArrayInitializer ??
+				buildArrayInitializer
+			)(place45(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place48<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Resource:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.FieldAccess:
+		case TSKindId.ResourceArm:
+			return (recordBuilders<{ readonly buildResource: typeof buildResource }>()?.buildResource ?? buildResource)(
+				value as never
+			) as T;
+		default:
+			return value;
+	}
+}
+
+export function place49<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Identifier:
+			return (
+				recordBuilders<{ readonly buildEnumConstant: typeof buildEnumConstant }>()?.buildEnumConstant ??
+				buildEnumConstant
+			)({ name: value } as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place50<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.TypePattern:
+		case TSKindId.RecordPattern:
+			return (recordBuilders<{ readonly buildPattern: typeof buildPattern }>()?.buildPattern ?? buildPattern)(
+				value as never
+			) as T;
+		case TSKindId.UnqualifiedObjectCreationExpression:
+		case TSKindId.ObjectCreationExpressionArm:
+			return (
+				recordBuilders<{ readonly buildObjectCreationExpression: typeof buildObjectCreationExpression }>()
+					?.buildObjectCreationExpression ?? buildObjectCreationExpression
+			)(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place51<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Guard:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.HexIntegerLiteral:
+		case TSKindId.OctalIntegerLiteral:
+		case TSKindId.BinaryIntegerLiteral:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.CharacterLiteral:
+		case TSKindId.NullLiteral:
+		case TSKindId.This:
+		case TSKindId.DecimalIntegerLiteralArm1:
+		case TSKindId.DecimalIntegerLiteralArm2:
+		case TSKindId.DecimalFloatingPointLiteralArm1:
+		case TSKindId.DecimalFloatingPointLiteralArm2:
+		case TSKindId.DecimalFloatingPointLiteralArm3Arm1:
+		case TSKindId.DecimalFloatingPointLiteralArm3Arm2:
+		case TSKindId.DecimalFloatingPointLiteralArm4Arm1:
+		case TSKindId.DecimalFloatingPointLiteralArm4Arm2:
+		case TSKindId.HexFloatingPointLiteralArm1:
+		case TSKindId.HexFloatingPointLiteralArm2:
+		case TSKindId.CastExpression:
+		case TSKindId.AssignmentExpression:
+		case TSKindId.BinaryExpression:
+		case TSKindId.InstanceofExpression:
+		case TSKindId.LambdaExpression:
+		case TSKindId.TernaryExpression:
+		case TSKindId.UnaryExpression:
+		case TSKindId.ArrayCreationExpression:
+		case TSKindId.ParenthesizedExpression:
+		case TSKindId.ClassLiteral:
+		case TSKindId.ObjectCreationExpression:
+		case TSKindId.UnqualifiedObjectCreationExpression:
+		case TSKindId.FieldAccess:
+		case TSKindId.TemplateExpression:
+		case TSKindId.ArrayAccess:
+		case TSKindId.MethodInvocation:
+		case TSKindId.MethodReference:
+		case TSKindId.SwitchExpression:
+		case TSKindId.ObjectCreationExpressionArm:
+		case TSKindId.QualifiedThis:
+		case TSKindId.StringLiteralLine:
+		case TSKindId.StringLiteralTextBlock:
+		case TSKindId.UpdateExpressionPostfix:
+		case TSKindId.UpdateExpressionPrefix:
+			return (recordBuilders<{ readonly buildGuard: typeof buildGuard }>()?.buildGuard ?? buildGuard)(
+				placeExpression(value) as never
+			) as T;
+		default:
+			return value;
+	}
+}
+
+export function place52<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.StringFragment:
+		case TSKindId.EscapeSequenceArm1:
+		case TSKindId.EscapeSequenceArm2:
+		case TSKindId.EscapeSequenceArm3:
+		case TSKindId.EscapeSequenceArm4:
+		case TSKindId.EscapeSequenceArm5:
+		case TSKindId.StringInterpolation:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.HexIntegerLiteral:
+		case TSKindId.OctalIntegerLiteral:
+		case TSKindId.BinaryIntegerLiteral:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.CharacterLiteral:
+		case TSKindId.NullLiteral:
+		case TSKindId.This:
+		case TSKindId.DecimalIntegerLiteralArm1:
+		case TSKindId.DecimalIntegerLiteralArm2:
+		case TSKindId.DecimalFloatingPointLiteralArm1:
+		case TSKindId.DecimalFloatingPointLiteralArm2:
+		case TSKindId.DecimalFloatingPointLiteralArm3Arm1:
+		case TSKindId.DecimalFloatingPointLiteralArm3Arm2:
+		case TSKindId.DecimalFloatingPointLiteralArm4Arm1:
+		case TSKindId.DecimalFloatingPointLiteralArm4Arm2:
+		case TSKindId.HexFloatingPointLiteralArm1:
+		case TSKindId.HexFloatingPointLiteralArm2:
+		case TSKindId.CastExpression:
+		case TSKindId.AssignmentExpression:
+		case TSKindId.BinaryExpression:
+		case TSKindId.InstanceofExpression:
+		case TSKindId.LambdaExpression:
+		case TSKindId.TernaryExpression:
+		case TSKindId.UnaryExpression:
+		case TSKindId.ArrayCreationExpression:
+		case TSKindId.ParenthesizedExpression:
+		case TSKindId.ClassLiteral:
+		case TSKindId.ObjectCreationExpression:
+		case TSKindId.UnqualifiedObjectCreationExpression:
+		case TSKindId.FieldAccess:
+		case TSKindId.TemplateExpression:
+		case TSKindId.ArrayAccess:
+		case TSKindId.MethodInvocation:
+		case TSKindId.MethodReference:
+		case TSKindId.SwitchExpression:
+		case TSKindId.ObjectCreationExpressionArm:
+		case TSKindId.QualifiedThis:
+		case TSKindId.StringLiteralLine:
+		case TSKindId.StringLiteralTextBlock:
+		case TSKindId.UpdateExpressionPostfix:
+		case TSKindId.UpdateExpressionPrefix:
+			return (
+				recordBuilders<{ readonly buildStringInterpolation: typeof buildStringInterpolation }>()
+					?.buildStringInterpolation ?? buildStringInterpolation
+			)(placeExpression(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place53<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.MultilineStringFragment:
+		case TSKindId.StringInterpolation:
+		case TSKindId.MultilineStringLiteralArm1:
+			return value;
+		case TSKindId.EscapeSequenceText:
+		case TSKindId.EscapeSequenceArm1:
+		case TSKindId.EscapeSequenceArm2:
+		case TSKindId.EscapeSequenceArm3:
+		case TSKindId.EscapeSequenceArm4:
+		case TSKindId.EscapeSequenceArm5:
+			return (
+				recordBuilders<{ readonly buildMultilineStringLiteralArm1: typeof buildMultilineStringLiteralArm1 }>()
+					?.buildMultilineStringLiteralArm1 ?? buildMultilineStringLiteralArm1
+			)(value as never) as T;
+		case TSKindId.Identifier:
+		case TSKindId.HexIntegerLiteral:
+		case TSKindId.OctalIntegerLiteral:
+		case TSKindId.BinaryIntegerLiteral:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.CharacterLiteral:
+		case TSKindId.NullLiteral:
+		case TSKindId.This:
+		case TSKindId.DecimalIntegerLiteralArm1:
+		case TSKindId.DecimalIntegerLiteralArm2:
+		case TSKindId.DecimalFloatingPointLiteralArm1:
+		case TSKindId.DecimalFloatingPointLiteralArm2:
+		case TSKindId.DecimalFloatingPointLiteralArm3Arm1:
+		case TSKindId.DecimalFloatingPointLiteralArm3Arm2:
+		case TSKindId.DecimalFloatingPointLiteralArm4Arm1:
+		case TSKindId.DecimalFloatingPointLiteralArm4Arm2:
+		case TSKindId.HexFloatingPointLiteralArm1:
+		case TSKindId.HexFloatingPointLiteralArm2:
+		case TSKindId.CastExpression:
+		case TSKindId.AssignmentExpression:
+		case TSKindId.BinaryExpression:
+		case TSKindId.InstanceofExpression:
+		case TSKindId.LambdaExpression:
+		case TSKindId.TernaryExpression:
+		case TSKindId.UnaryExpression:
+		case TSKindId.ArrayCreationExpression:
+		case TSKindId.ParenthesizedExpression:
+		case TSKindId.ClassLiteral:
+		case TSKindId.ObjectCreationExpression:
+		case TSKindId.UnqualifiedObjectCreationExpression:
+		case TSKindId.FieldAccess:
+		case TSKindId.TemplateExpression:
+		case TSKindId.ArrayAccess:
+		case TSKindId.MethodInvocation:
+		case TSKindId.MethodReference:
+		case TSKindId.SwitchExpression:
+		case TSKindId.ObjectCreationExpressionArm:
+		case TSKindId.QualifiedThis:
+		case TSKindId.StringLiteralLine:
+		case TSKindId.StringLiteralTextBlock:
+		case TSKindId.UpdateExpressionPostfix:
+		case TSKindId.UpdateExpressionPrefix:
+			return (
+				recordBuilders<{ readonly buildStringInterpolation: typeof buildStringInterpolation }>()
+					?.buildStringInterpolation ?? buildStringInterpolation
+			)(placeExpression(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place54<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.CastExpression:
+		case TSKindId.AssignmentExpression:
+		case TSKindId.BinaryExpression:
+		case TSKindId.InstanceofExpression:
+		case TSKindId.LambdaExpression:
+		case TSKindId.TernaryExpression:
+		case TSKindId.UnaryExpression:
+		case TSKindId.SwitchExpression:
+		case TSKindId.UpdateExpressionPrefix:
+			return (
+				recordBuilders<{ readonly buildParenthesizedExpression: typeof buildParenthesizedExpression }>()
+					?.buildParenthesizedExpression ?? buildParenthesizedExpression
+			)(value as never) as T;
+		case TSKindId.UnqualifiedObjectCreationExpression:
+		case TSKindId.ObjectCreationExpressionArm:
+			return (
+				recordBuilders<{ readonly buildObjectCreationExpression: typeof buildObjectCreationExpression }>()
+					?.buildObjectCreationExpression ?? buildObjectCreationExpression
+			)(value as never) as T;
+		default:
+			return value;
+	}
+}
+
 export function buildProgram(): T.EmptyProgram;
 export function buildProgram<A extends Admit<(T.Statement | T.MethodDeclaration)[]>>(
 	...children: A & RefuseUndeclared<A>
@@ -250,7 +2144,7 @@ function buildProgram$with(node: Held, setter: string, args: readonly unknown[])
 	switch (setter) {
 		case 'toplevelStatements':
 			return applySetter(args, (...vs: Admit<T.Statement | T.MethodDeclaration>[]) =>
-				rebuilt(node, handle, () => buildProgram(...P.each(restItems(vs), P.place0)))
+				rebuilt(node, handle, () => buildProgram(...placeEach(restItems(vs), place0)))
 			);
 	}
 	throw new Error(`program has no $with.${setter}`);
@@ -670,7 +2564,7 @@ function buildStringInterpolation$with(node: Held, setter: string, args: readonl
 	switch (setter) {
 		case 'expression':
 			return applySetter(args, (value: Admit<NonNullable<T.Expression>>) =>
-				rebuilt(node, handle, () => buildStringInterpolation(P.placeExpression(value)))
+				rebuilt(node, handle, () => buildStringInterpolation(placeExpression(value)))
 			);
 	}
 	throw new Error(`string_interpolation has no $with.${setter}`);
@@ -839,7 +2733,7 @@ function buildCastExpression$with(node: Held, setter: string, args: readonly unk
 			);
 		case 'value':
 			return applySetter(args, (value: Admit<NonNullable<T.CastExpression.Config>['value']>) =>
-				rebuilt(node, handle, () => buildCastExpression({ ...config, value: P.place1(value) }))
+				rebuilt(node, handle, () => buildCastExpression({ ...config, value: place1(value) }))
 			);
 	}
 	throw new Error(`cast_expression has no $with.${setter}`);
@@ -917,7 +2811,7 @@ function buildAssignmentExpression$with(node: Held, setter: string, args: readon
 			);
 		case 'right':
 			return applySetter(args, (value: Admit<NonNullable<T.AssignmentExpression.Config>['right']>) =>
-				rebuilt(node, handle, () => buildAssignmentExpression({ ...config, right: P.placeExpression(value) }))
+				rebuilt(node, handle, () => buildAssignmentExpression({ ...config, right: placeExpression(value) }))
 			);
 	}
 	throw new Error(`assignment_expression has no $with.${setter}`);
@@ -993,7 +2887,7 @@ function buildBinaryExpression$with(node: Held, setter: string, args: readonly u
 	switch (setter) {
 		case 'left':
 			return applySetter(args, (value: Admit<NonNullable<T.BinaryExpression.Config>['left']>) =>
-				rebuilt(node, handle, () => buildBinaryExpression({ ...config, left: P.placeExpression(value) }))
+				rebuilt(node, handle, () => buildBinaryExpression({ ...config, left: placeExpression(value) }))
 			);
 		case 'operator':
 			return applySetter(args, (value: Admit<NonNullable<T.BinaryExpression.Config>['operator']>) =>
@@ -1001,7 +2895,7 @@ function buildBinaryExpression$with(node: Held, setter: string, args: readonly u
 			);
 		case 'right':
 			return applySetter(args, (value: Admit<NonNullable<T.BinaryExpression.Config>['right']>) =>
-				rebuilt(node, handle, () => buildBinaryExpression({ ...config, right: P.placeExpression(value) }))
+				rebuilt(node, handle, () => buildBinaryExpression({ ...config, right: placeExpression(value) }))
 			);
 	}
 	throw new Error(`binary_expression has no $with.${setter}`);
@@ -1072,7 +2966,7 @@ function buildInstanceofExpression$with(node: Held, setter: string, args: readon
 	switch (setter) {
 		case 'left':
 			return applySetter(args, (value: Admit<NonNullable<T.InstanceofExpression.Config>['left']>) =>
-				rebuilt(node, handle, () => buildInstanceofExpression({ ...config, left: P.placeExpression(value) }))
+				rebuilt(node, handle, () => buildInstanceofExpression({ ...config, left: placeExpression(value) }))
 			);
 		case 'right':
 			return applySetter(args, (value: Admit<NonNullable<T.InstanceofExpression.Config>['right']>) =>
@@ -1141,11 +3035,11 @@ function buildLambdaExpression$with(node: Held, setter: string, args: readonly u
 	switch (setter) {
 		case 'parameters':
 			return applySetter(args, (value: Admit<T.Identifier | T.FormalParameters | T.InferredParameters>) =>
-				rebuilt(node, handle, () => buildLambdaExpression({ ...config, parameters: P.place2(value) }))
+				rebuilt(node, handle, () => buildLambdaExpression({ ...config, parameters: place2(value) }))
 			);
 		case 'body':
 			return applySetter(args, (value: Admit<NonNullable<T.LambdaExpression.Config>['body']>) =>
-				rebuilt(node, handle, () => buildLambdaExpression({ ...config, body: P.place3(value) }))
+				rebuilt(node, handle, () => buildLambdaExpression({ ...config, body: place3(value) }))
 			);
 	}
 	throw new Error(`lambda_expression has no $with.${setter}`);
@@ -1275,15 +3169,15 @@ function buildTernaryExpression$with(node: Held, setter: string, args: readonly 
 	switch (setter) {
 		case 'condition':
 			return applySetter(args, (value: Admit<NonNullable<T.TernaryExpression.Config>['condition']>) =>
-				rebuilt(node, handle, () => buildTernaryExpression({ ...config, condition: P.placeExpression(value) }))
+				rebuilt(node, handle, () => buildTernaryExpression({ ...config, condition: placeExpression(value) }))
 			);
 		case 'consequence':
 			return applySetter(args, (value: Admit<NonNullable<T.TernaryExpression.Config>['consequence']>) =>
-				rebuilt(node, handle, () => buildTernaryExpression({ ...config, consequence: P.placeExpression(value) }))
+				rebuilt(node, handle, () => buildTernaryExpression({ ...config, consequence: placeExpression(value) }))
 			);
 		case 'alternative':
 			return applySetter(args, (value: Admit<NonNullable<T.TernaryExpression.Config>['alternative']>) =>
-				rebuilt(node, handle, () => buildTernaryExpression({ ...config, alternative: P.placeExpression(value) }))
+				rebuilt(node, handle, () => buildTernaryExpression({ ...config, alternative: placeExpression(value) }))
 			);
 	}
 	throw new Error(`ternary_expression has no $with.${setter}`);
@@ -1355,7 +3249,7 @@ function buildUnaryExpression$with(node: Held, setter: string, args: readonly un
 			);
 		case 'operand':
 			return applySetter(args, (value: Admit<NonNullable<T.UnaryExpression.Config>['operand']>) =>
-				rebuilt(node, handle, () => buildUnaryExpression({ ...config, operand: P.placeExpression(value) }))
+				rebuilt(node, handle, () => buildUnaryExpression({ ...config, operand: placeExpression(value) }))
 			);
 	}
 	throw new Error(`unary_expression has no $with.${setter}`);
@@ -1433,7 +3327,7 @@ function buildArrayCreationExpression$with(node: Held, setter: string, args: rea
 		case 'annotations':
 			return applySetter(args, (...values: Admit<(T.MarkerAnnotation | T.Annotation)[]>) =>
 				rebuilt(node, handle, () =>
-					buildArrayCreationExpression({ ...config, annotations: P.each(restItems(values), P.place4) })
+					buildArrayCreationExpression({ ...config, annotations: placeEach(restItems(values), place4) })
 				)
 			);
 		case 'type':
@@ -1519,12 +3413,12 @@ function buildDimensionsExpr$with(node: Held, setter: string, args: readonly unk
 		case 'annotations':
 			return applySetter(args, (...values: Admit<(T.MarkerAnnotation | T.Annotation)[]>) =>
 				rebuilt(node, handle, () =>
-					buildDimensionsExpr({ ...config, annotations: P.each(restItems(values), P.place4) })
+					buildDimensionsExpr({ ...config, annotations: placeEach(restItems(values), place4) })
 				)
 			);
 		case 'expression':
 			return applySetter(args, (value: Admit<NonNullable<T.DimensionsExpr.Config>['expression']>) =>
-				rebuilt(node, handle, () => buildDimensionsExpr({ ...config, expression: P.placeExpression(value) }))
+				rebuilt(node, handle, () => buildDimensionsExpr({ ...config, expression: placeExpression(value) }))
 			);
 	}
 	throw new Error(`dimensions_expr has no $with.${setter}`);
@@ -1576,7 +3470,7 @@ function buildParenthesizedExpression$with(node: Held, setter: string, args: rea
 	switch (setter) {
 		case 'expression':
 			return applySetter(args, (value: Admit<NonNullable<T.Expression>>) =>
-				rebuilt(node, handle, () => buildParenthesizedExpression(P.placeExpression(value)))
+				rebuilt(node, handle, () => buildParenthesizedExpression(placeExpression(value)))
 			);
 	}
 	throw new Error(`parenthesized_expression has no $with.${setter}`);
@@ -1789,7 +3683,7 @@ function buildUnqualifiedObjectCreationExpression$with(node: Held, setter: strin
 		case 'annotations':
 			return applySetter(args, (...values: Admit<(T.MarkerAnnotation | T.Annotation)[]>) =>
 				rebuilt(node, handle, () =>
-					buildUnqualifiedObjectCreationExpression({ ...config, annotations: P.each(restItems(values), P.place4) })
+					buildUnqualifiedObjectCreationExpression({ ...config, annotations: placeEach(restItems(values), place4) })
 				)
 			);
 		case 'type':
@@ -1808,11 +3702,11 @@ function buildUnqualifiedObjectCreationExpression$with(node: Held, setter: strin
 							items: 'expressions',
 							optional: false,
 							make: (...items: never[]) =>
-								(buildArgumentList as unknown as (...items: never[]) => never)(...P.each(items, P.placeExpression)),
+								(buildArgumentList as unknown as (...items: never[]) => never)(...placeEach(items, placeExpression)),
 							alone: [TSKindId.ArgumentList]
 						},
 						(value: Admit<T.ArgumentList>) =>
-							buildUnqualifiedObjectCreationExpression({ ...config, arguments: P.place5(value) })
+							buildUnqualifiedObjectCreationExpression({ ...config, arguments: place5(value) })
 					)
 				)
 			);
@@ -1832,7 +3726,7 @@ function buildUnqualifiedObjectCreationExpression$with(node: Held, setter: strin
 							alone: [TSKindId.ClassBody]
 						},
 						(value?: Admit<T.ClassBody>) =>
-							buildUnqualifiedObjectCreationExpression({ ...config, classBody: P.place6(value) })
+							buildUnqualifiedObjectCreationExpression({ ...config, classBody: place6(value) })
 					)
 				)
 			);
@@ -1935,7 +3829,7 @@ function buildFieldAccess$with(node: Held, setter: string, args: readonly unknow
 	switch (setter) {
 		case 'object':
 			return applySetter(args, (value: Admit<NonNullable<T.FieldAccess.Config>['object']>) =>
-				rebuilt(node, handle, () => buildFieldAccess({ ...config, object: P.place7(value) }))
+				rebuilt(node, handle, () => buildFieldAccess({ ...config, object: place7(value) }))
 			);
 		case 'property':
 			return applySetter(args, (value: Admit<T.Identifier>) =>
@@ -2015,7 +3909,7 @@ function buildTemplateExpression$with(node: Held, setter: string, args: readonly
 		case 'templateProcessor':
 			return applySetter(args, (value: Admit<NonNullable<T.TemplateExpression.Config>['templateProcessor']>) =>
 				rebuilt(node, handle, () =>
-					buildTemplateExpression({ ...config, templateProcessor: P.placePrimaryExpression(value) })
+					buildTemplateExpression({ ...config, templateProcessor: placePrimaryExpression(value) })
 				)
 			);
 		case 'templateArgument':
@@ -2030,12 +3924,12 @@ function buildTemplateExpression$with(node: Held, setter: string, args: readonly
 							items: 'elements',
 							optional: false,
 							make: (...items: never[]) =>
-								(buildStringLiteralLine as unknown as (...items: never[]) => never)(...P.each(items, P.place52)),
+								(buildStringLiteralLine as unknown as (...items: never[]) => never)(...placeEach(items, place52)),
 							arrays: true,
 							alone: [TSKindId.StringLiteralLine]
 						},
 						(value: Admit<T.StringLiteral>) =>
-							buildTemplateExpression({ ...config, templateArgument: P.placeStringLiteral(value) })
+							buildTemplateExpression({ ...config, templateArgument: placeStringLiteral(value) })
 					)
 				)
 			);
@@ -2098,11 +3992,11 @@ function buildArrayAccess$with(node: Held, setter: string, args: readonly unknow
 	switch (setter) {
 		case 'array':
 			return applySetter(args, (value: Admit<NonNullable<T.ArrayAccess.Config>['array']>) =>
-				rebuilt(node, handle, () => buildArrayAccess({ ...config, array: P.placePrimaryExpression(value) }))
+				rebuilt(node, handle, () => buildArrayAccess({ ...config, array: placePrimaryExpression(value) }))
 			);
 		case 'index':
 			return applySetter(args, (value: Admit<NonNullable<T.ArrayAccess.Config>['index']>) =>
-				rebuilt(node, handle, () => buildArrayAccess({ ...config, index: P.placeExpression(value) }))
+				rebuilt(node, handle, () => buildArrayAccess({ ...config, index: placeExpression(value) }))
 			);
 	}
 	throw new Error(`array_access has no $with.${setter}`);
@@ -2206,7 +4100,7 @@ function buildMethodInvocation$with(node: Held, setter: string, args: readonly u
 									items: 'expressions',
 									optional: false,
 									make: (...items: never[]) =>
-										(buildArgumentList as unknown as (...items: never[]) => never)(...P.each(items, P.placeExpression))
+										(buildArgumentList as unknown as (...items: never[]) => never)(...placeEach(items, placeExpression))
 								},
 								(value: Admit<NonNullable<T.MethodInvocation.Config>['arguments']>) =>
 									buildMethodInvocation({ ...config, arguments: value })
@@ -2219,7 +4113,7 @@ function buildMethodInvocation$with(node: Held, setter: string, args: readonly u
 						v.length === 0
 							? buildArgumentList()
 							: (buildArgumentList as unknown as (...items: never[]) => never)(
-									...(P.each(v, P.placeExpression) as never[])
+									...(placeEach(v, placeExpression) as never[])
 								))(args)
 				],
 				[TSKindId.ArgumentList],
@@ -2282,7 +4176,7 @@ function buildArgumentList$with(node: Held, setter: string, args: readonly unkno
 	switch (setter) {
 		case 'expressions':
 			return applySetter(args, (...vs: Admit<T.Expression>[]) =>
-				rebuilt(node, handle, () => buildArgumentList(...P.each(restItems(vs), P.placeExpression)))
+				rebuilt(node, handle, () => buildArgumentList(...placeEach(restItems(vs), placeExpression)))
 			);
 	}
 	throw new Error(`argument_list has no $with.${setter}`);
@@ -2351,7 +4245,7 @@ function buildMethodReference$with(node: Held, setter: string, args: readonly un
 	switch (setter) {
 		case 'content':
 			return applySetter(args, (value: Admit<NonNullable<T.MethodReference.Config>['content']>) =>
-				rebuilt(node, handle, () => buildMethodReference({ ...config, content: P.place8(value) }))
+				rebuilt(node, handle, () => buildMethodReference({ ...config, content: place8(value) }))
 			);
 		case 'typeArguments':
 			return applySetter(args, (...args: unknown[]) =>
@@ -2509,7 +4403,7 @@ function buildWildcard$with(node: Held, setter: string, args: readonly unknown[]
 	switch (setter) {
 		case 'annotations':
 			return applySetter(args, (...values: Admit<(T.MarkerAnnotation | T.Annotation)[]>) =>
-				rebuilt(node, handle, () => buildWildcard({ ...config, annotations: P.each(restItems(values), P.place4) }))
+				rebuilt(node, handle, () => buildWildcard({ ...config, annotations: placeEach(restItems(values), place4) }))
 			);
 		case 'wildcardBounds':
 			return hoistedWith(
@@ -2634,7 +4528,7 @@ function buildDimensions$with(node: Held, setter: string, args: readonly unknown
 	switch (setter) {
 		case 'annotations':
 			return applySetter(args, (...vs: Admit<T.MarkerAnnotation | T.Annotation>[]) =>
-				rebuilt(node, handle, () => buildDimensions(...P.each(restItems(vs), P.place4)))
+				rebuilt(node, handle, () => buildDimensions(...placeEach(restItems(vs), place4)))
 			);
 	}
 	throw new Error(`dimensions has no $with.${setter}`);
@@ -2725,7 +4619,7 @@ function buildSwitchExpression$with(node: Held, setter: string, args: readonly u
 					args.map((v) =>
 						wrapHoisted(
 							v,
-							(v: never) => buildParenthesizedExpression(P.placeExpression(v)),
+							(v: never) => buildParenthesizedExpression(placeExpression(v)),
 							TSKindId.ParenthesizedExpression
 						)
 					),
@@ -2899,7 +4793,7 @@ function buildSwitchBlockStatementGroup$with(node: Held, setter: string, args: r
 		case 'switchLabels':
 			return applySetter(args, (...values: Admit<NonEmptyArray<T.SwitchLabel>>) =>
 				rebuilt(node, handle, () =>
-					buildSwitchBlockStatementGroup({ ...config, switchLabels: P.each(restItems(values), P.place12) })
+					buildSwitchBlockStatementGroup({ ...config, switchLabels: placeEach(restItems(values), place12) })
 				)
 			);
 		case 'statements':
@@ -2914,7 +4808,7 @@ function buildSwitchBlockStatementGroup$with(node: Held, setter: string, args: r
 					>
 				) =>
 					rebuilt(node, handle, () =>
-						buildSwitchBlockStatementGroup({ ...config, statements: P.each(restItems(values), P.placeStatement) })
+						buildSwitchBlockStatementGroup({ ...config, statements: placeEach(restItems(values), placeStatement) })
 					)
 			);
 	}
@@ -2980,11 +4874,11 @@ function buildSwitchRule$with(node: Held, setter: string, args: readonly unknown
 	switch (setter) {
 		case 'switchLabel':
 			return applySetter(args, (value: Admit<T.SwitchLabel>) =>
-				rebuilt(node, handle, () => buildSwitchRule({ ...config, switchLabel: P.place12(value) }))
+				rebuilt(node, handle, () => buildSwitchRule({ ...config, switchLabel: place12(value) }))
 			);
 		case 'content':
 			return applySetter(args, (value: Admit<T.ExpressionStatement | T.ThrowStatement | T.Block>) =>
-				rebuilt(node, handle, () => buildSwitchRule({ ...config, content: P.place13(value) }))
+				rebuilt(node, handle, () => buildSwitchRule({ ...config, content: place13(value) }))
 			);
 	}
 	throw new Error(`switch_rule has no $with.${setter}`);
@@ -3262,7 +5156,7 @@ function buildRecordPattern$with(node: Held, setter: string, args: readonly unkn
 									items: 'elements',
 									optional: false,
 									make: (...items: never[]) =>
-										(buildRecordPatternBody as unknown as (...items: never[]) => never)(...P.each(items, P.place15))
+										(buildRecordPatternBody as unknown as (...items: never[]) => never)(...placeEach(items, place15))
 								},
 								(value: Admit<NonNullable<T.RecordPattern.Config>['recordPatternBody']>) =>
 									buildRecordPattern({ ...config, recordPatternBody: value })
@@ -3275,7 +5169,7 @@ function buildRecordPattern$with(node: Held, setter: string, args: readonly unkn
 						v.length === 0
 							? buildRecordPatternBody()
 							: (buildRecordPatternBody as unknown as (...items: never[]) => never)(
-									...(P.each(v, P.place15) as never[])
+									...(placeEach(v, place15) as never[])
 								))(args)
 				],
 				[TSKindId.RecordPatternBody],
@@ -3342,7 +5236,7 @@ function buildRecordPatternBody$with(node: Held, setter: string, args: readonly 
 	switch (setter) {
 		case 'elements':
 			return applySetter(args, (...vs: Admit<T.RecordPatternComponent | T.RecordPattern>[]) =>
-				rebuilt(node, handle, () => buildRecordPatternBody(...P.each(restItems(vs), P.place15)))
+				rebuilt(node, handle, () => buildRecordPatternBody(...placeEach(restItems(vs), place15)))
 			);
 	}
 	throw new Error(`record_pattern_body has no $with.${setter}`);
@@ -3438,7 +5332,7 @@ function buildGuard$with(node: Held, setter: string, args: readonly unknown[]): 
 	switch (setter) {
 		case 'expression':
 			return applySetter(args, (value: Admit<NonNullable<T.Expression>>) =>
-				rebuilt(node, handle, () => buildGuard(P.placeExpression(value)))
+				rebuilt(node, handle, () => buildGuard(placeExpression(value)))
 			);
 	}
 	throw new Error(`guard has no $with.${setter}`);
@@ -3486,7 +5380,7 @@ function buildBlock$with(node: Held, setter: string, args: readonly unknown[]): 
 	switch (setter) {
 		case 'statements':
 			return applySetter(args, (...vs: Admit<T.Statement>[]) =>
-				rebuilt(node, handle, () => buildBlock(...P.each(restItems(vs), P.placeStatement)))
+				rebuilt(node, handle, () => buildBlock(...placeEach(restItems(vs), placeStatement)))
 			);
 	}
 	throw new Error(`block has no $with.${setter}`);
@@ -3532,7 +5426,7 @@ function buildExpressionStatement$with(node: Held, setter: string, args: readonl
 	switch (setter) {
 		case 'expression':
 			return applySetter(args, (value: Admit<NonNullable<T.Expression>>) =>
-				rebuilt(node, handle, () => buildExpressionStatement(P.placeExpression(value)))
+				rebuilt(node, handle, () => buildExpressionStatement(placeExpression(value)))
 			);
 	}
 	throw new Error(`expression_statement has no $with.${setter}`);
@@ -3600,7 +5494,7 @@ function buildLabeledStatement$with(node: Held, setter: string, args: readonly u
 			);
 		case 'statement':
 			return applySetter(args, (value: Admit<NonNullable<T.LabeledStatement.Config>['statement']>) =>
-				rebuilt(node, handle, () => buildLabeledStatement({ ...config, statement: P.placeStatement(value) }))
+				rebuilt(node, handle, () => buildLabeledStatement({ ...config, statement: placeStatement(value) }))
 			);
 	}
 	throw new Error(`labeled_statement has no $with.${setter}`);
@@ -3652,7 +5546,7 @@ function buildAssertStatement$with(node: Held, setter: string, args: readonly un
 	switch (setter) {
 		case 'content':
 			return applySetter(args, (value: Admit<NonNullable<T.AssertStatementArm | T.Expression>>) =>
-				rebuilt(node, handle, () => buildAssertStatement(P.place16(value)))
+				rebuilt(node, handle, () => buildAssertStatement(place16(value)))
 			);
 	}
 	throw new Error(`assert_statement has no $with.${setter}`);
@@ -3709,7 +5603,7 @@ function buildDoStatement$with(node: Held, setter: string, args: readonly unknow
 	switch (setter) {
 		case 'body':
 			return applySetter(args, (value: Admit<NonNullable<T.DoStatement.Config>['body']>) =>
-				rebuilt(node, handle, () => buildDoStatement({ ...config, body: P.placeStatement(value) }))
+				rebuilt(node, handle, () => buildDoStatement({ ...config, body: placeStatement(value) }))
 			);
 		case 'condition':
 			return hoistedWith(
@@ -3731,7 +5625,7 @@ function buildDoStatement$with(node: Held, setter: string, args: readonly unknow
 					args.map((v) =>
 						wrapHoisted(
 							v,
-							(v: never) => buildParenthesizedExpression(P.placeExpression(v)),
+							(v: never) => buildParenthesizedExpression(placeExpression(v)),
 							TSKindId.ParenthesizedExpression
 						)
 					),
@@ -3886,7 +5780,7 @@ function buildReturnStatement$with(node: Held, setter: string, args: readonly un
 	switch (setter) {
 		case 'expression':
 			return applySetter(args, (value?: Admit<NonNullable<T.Expression>>) =>
-				rebuilt(node, handle, () => buildReturnStatement(P.placeExpression(value)))
+				rebuilt(node, handle, () => buildReturnStatement(placeExpression(value)))
 			);
 	}
 	throw new Error(`return_statement has no $with.${setter}`);
@@ -3932,7 +5826,7 @@ function buildYieldStatement$with(node: Held, setter: string, args: readonly unk
 	switch (setter) {
 		case 'expression':
 			return applySetter(args, (value: Admit<NonNullable<T.Expression>>) =>
-				rebuilt(node, handle, () => buildYieldStatement(P.placeExpression(value)))
+				rebuilt(node, handle, () => buildYieldStatement(placeExpression(value)))
 			);
 	}
 	throw new Error(`yield_statement has no $with.${setter}`);
@@ -4028,7 +5922,7 @@ function buildSynchronizedStatement$with(node: Held, setter: string, args: reado
 					args.map((v) =>
 						wrapHoisted(
 							v,
-							(v: never) => buildParenthesizedExpression(P.placeExpression(v)),
+							(v: never) => buildParenthesizedExpression(placeExpression(v)),
 							TSKindId.ParenthesizedExpression
 						)
 					),
@@ -4061,7 +5955,7 @@ function buildSynchronizedStatement$with(node: Held, setter: string, args: reado
 									nests: true,
 									optional: false,
 									make: (...items: never[]) =>
-										(buildBlock as unknown as (...items: never[]) => never)(...P.each(items, P.placeStatement))
+										(buildBlock as unknown as (...items: never[]) => never)(...placeEach(items, placeStatement))
 								},
 								(value: Admit<NonNullable<T.SynchronizedStatement.Config>['body']>) =>
 									buildSynchronizedStatement({ ...config, body: value })
@@ -4073,7 +5967,7 @@ function buildSynchronizedStatement$with(node: Held, setter: string, args: reado
 					((v: readonly never[]) =>
 						v.length === 0
 							? buildBlock()
-							: (buildBlock as unknown as (...items: never[]) => never)(...(P.each(v, P.placeStatement) as never[])))(
+							: (buildBlock as unknown as (...items: never[]) => never)(...(placeEach(v, placeStatement) as never[])))(
 						args
 					)
 				],
@@ -4145,7 +6039,7 @@ function buildThrowStatement$with(node: Held, setter: string, args: readonly unk
 	switch (setter) {
 		case 'expression':
 			return applySetter(args, (value: Admit<NonNullable<T.Expression>>) =>
-				rebuilt(node, handle, () => buildThrowStatement(P.placeExpression(value)))
+				rebuilt(node, handle, () => buildThrowStatement(placeExpression(value)))
 			);
 	}
 	throw new Error(`throw_statement has no $with.${setter}`);
@@ -4239,7 +6133,7 @@ function buildCatchClause$with(node: Held, setter: string, args: readonly unknow
 									nests: true,
 									optional: false,
 									make: (...items: never[]) =>
-										(buildBlock as unknown as (...items: never[]) => never)(...P.each(items, P.placeStatement))
+										(buildBlock as unknown as (...items: never[]) => never)(...placeEach(items, placeStatement))
 								},
 								(value: Admit<NonNullable<T.CatchClause.Config>['body']>) =>
 									buildCatchClause({ ...config, body: value })
@@ -4251,7 +6145,7 @@ function buildCatchClause$with(node: Held, setter: string, args: readonly unknow
 					((v: readonly never[]) =>
 						v.length === 0
 							? buildBlock()
-							: (buildBlock as unknown as (...items: never[]) => never)(...(P.each(v, P.placeStatement) as never[])))(
+							: (buildBlock as unknown as (...items: never[]) => never)(...(placeEach(v, placeStatement) as never[])))(
 						args
 					)
 				],
@@ -4358,10 +6252,10 @@ function buildCatchFormalParameter$with(node: Held, setter: string, args: readon
 							items: 'elements',
 							optional: true,
 							make: (...items: never[]) =>
-								(buildModifiers as unknown as (...items: never[]) => never)(...P.each(items, P.place4)),
+								(buildModifiers as unknown as (...items: never[]) => never)(...placeEach(items, place4)),
 							alone: [TSKindId.Modifiers]
 						},
-						(value?: Admit<T.Modifiers>) => buildCatchFormalParameter({ ...config, modifiers: P.place18(value) })
+						(value?: Admit<T.Modifiers>) => buildCatchFormalParameter({ ...config, modifiers: place18(value) })
 					)
 				)
 			);
@@ -4419,10 +6313,10 @@ function buildCatchFormalParameter$with(node: Held, setter: string, args: readon
 							items: 'annotations',
 							optional: true,
 							make: (...items: never[]) =>
-								(buildDimensions as unknown as (...items: never[]) => never)(...P.each(items, P.place4)),
+								(buildDimensions as unknown as (...items: never[]) => never)(...placeEach(items, place4)),
 							alone: [TSKindId.Dimensions]
 						},
-						(value?: Admit<T.Dimensions>) => buildCatchFormalParameter({ ...config, dimensions: P.place20(value) })
+						(value?: Admit<T.Dimensions>) => buildCatchFormalParameter({ ...config, dimensions: place20(value) })
 					)
 				)
 			);
@@ -4601,7 +6495,7 @@ function buildFinallyClause$with(node: Held, setter: string, args: readonly unkn
 									nests: true,
 									optional: false,
 									make: (...items: never[]) =>
-										(buildBlock as unknown as (...items: never[]) => never)(...P.each(items, P.placeStatement))
+										(buildBlock as unknown as (...items: never[]) => never)(...placeEach(items, placeStatement))
 								},
 								(value: Admit<NonNullable<T.Block>>) => _buildFinallyClause(value)
 							)
@@ -4612,7 +6506,7 @@ function buildFinallyClause$with(node: Held, setter: string, args: readonly unkn
 					((v: readonly never[]) =>
 						v.length === 0
 							? buildBlock()
-							: (buildBlock as unknown as (...items: never[]) => never)(...(P.each(v, P.placeStatement) as never[])))(
+							: (buildBlock as unknown as (...items: never[]) => never)(...(placeEach(v, placeStatement) as never[])))(
 						args
 					)
 				],
@@ -4794,7 +6688,7 @@ function buildTryWithResourcesStatement$with(node: Held, setter: string, args: r
 									nests: true,
 									optional: false,
 									make: (...items: never[]) =>
-										(buildBlock as unknown as (...items: never[]) => never)(...P.each(items, P.placeStatement))
+										(buildBlock as unknown as (...items: never[]) => never)(...placeEach(items, placeStatement))
 								},
 								(value: Admit<NonNullable<T.TryWithResourcesStatement.Config>['body']>) =>
 									buildTryWithResourcesStatement({ ...config, body: value })
@@ -4806,7 +6700,7 @@ function buildTryWithResourcesStatement$with(node: Held, setter: string, args: r
 					((v: readonly never[]) =>
 						v.length === 0
 							? buildBlock()
-							: (buildBlock as unknown as (...items: never[]) => never)(...(P.each(v, P.placeStatement) as never[])))(
+							: (buildBlock as unknown as (...items: never[]) => never)(...(placeEach(v, placeStatement) as never[])))(
 						args
 					)
 				],
@@ -4838,7 +6732,7 @@ function buildTryWithResourcesStatement$with(node: Held, setter: string, args: r
 											(
 												((...items: never[]) =>
 													(buildBlock as unknown as (...items: never[]) => never)(
-														...P.each(items, P.placeStatement)
+														...placeEach(items, placeStatement)
 													)) as unknown as (...items: never[]) => never
 											)(...items)
 										),
@@ -4846,7 +6740,7 @@ function buildTryWithResourcesStatement$with(node: Held, setter: string, args: r
 							inner: TSKindId.Block
 						},
 						(value?: Admit<T.FinallyClause>) =>
-							buildTryWithResourcesStatement({ ...config, finallyClause: P.place22(value) })
+							buildTryWithResourcesStatement({ ...config, finallyClause: place22(value) })
 					)
 				)
 			);
@@ -5180,7 +7074,7 @@ function buildIfStatement$with(node: Held, setter: string, args: readonly unknow
 					args.map((v) =>
 						wrapHoisted(
 							v,
-							(v: never) => buildParenthesizedExpression(P.placeExpression(v)),
+							(v: never) => buildParenthesizedExpression(placeExpression(v)),
 							TSKindId.ParenthesizedExpression
 						)
 					),
@@ -5191,11 +7085,11 @@ function buildIfStatement$with(node: Held, setter: string, args: readonly unknow
 			);
 		case 'consequence':
 			return applySetter(args, (value: Admit<NonNullable<T.IfStatement.Config>['consequence']>) =>
-				rebuilt(node, handle, () => buildIfStatement({ ...config, consequence: P.placeStatement(value) }))
+				rebuilt(node, handle, () => buildIfStatement({ ...config, consequence: placeStatement(value) }))
 			);
 		case 'alternative':
 			return applySetter(args, (value?: Admit<NonNullable<T.IfStatement.Config>['alternative']>) =>
-				rebuilt(node, handle, () => buildIfStatement({ ...config, alternative: P.placeStatement(value) }))
+				rebuilt(node, handle, () => buildIfStatement({ ...config, alternative: placeStatement(value) }))
 			);
 	}
 	throw new Error(`if_statement has no $with.${setter}`);
@@ -5289,7 +7183,7 @@ function buildWhileStatement$with(node: Held, setter: string, args: readonly unk
 					args.map((v) =>
 						wrapHoisted(
 							v,
-							(v: never) => buildParenthesizedExpression(P.placeExpression(v)),
+							(v: never) => buildParenthesizedExpression(placeExpression(v)),
 							TSKindId.ParenthesizedExpression
 						)
 					),
@@ -5300,7 +7194,7 @@ function buildWhileStatement$with(node: Held, setter: string, args: readonly unk
 			);
 		case 'body':
 			return applySetter(args, (value: Admit<NonNullable<T.WhileStatement.Config>['body']>) =>
-				rebuilt(node, handle, () => buildWhileStatement({ ...config, body: P.placeStatement(value) }))
+				rebuilt(node, handle, () => buildWhileStatement({ ...config, body: placeStatement(value) }))
 			);
 	}
 	throw new Error(`while_statement has no $with.${setter}`);
@@ -5385,7 +7279,7 @@ function buildForStatement$with(node: Held, setter: string, args: readonly unkno
 			);
 		case 'condition':
 			return applySetter(args, (value?: Admit<NonNullable<T.ForStatement.Config>['condition']>) =>
-				rebuilt(node, handle, () => buildForStatement({ ...config, condition: P.placeExpression(value) }))
+				rebuilt(node, handle, () => buildForStatement({ ...config, condition: placeExpression(value) }))
 			);
 		case 'updates':
 			return applySetter(
@@ -5396,12 +7290,12 @@ function buildForStatement$with(node: Held, setter: string, args: readonly unkno
 					>
 				) =>
 					rebuilt(node, handle, () =>
-						buildForStatement({ ...config, updates: P.each(restItems(values), P.placeExpression) })
+						buildForStatement({ ...config, updates: placeEach(restItems(values), placeExpression) })
 					)
 			);
 		case 'body':
 			return applySetter(args, (value: Admit<NonNullable<T.ForStatement.Config>['body']>) =>
-				rebuilt(node, handle, () => buildForStatement({ ...config, body: P.placeStatement(value) }))
+				rebuilt(node, handle, () => buildForStatement({ ...config, body: placeStatement(value) }))
 			);
 	}
 	throw new Error(`for_statement has no $with.${setter}`);
@@ -5527,10 +7421,10 @@ function buildEnhancedForStatement$with(node: Held, setter: string, args: readon
 							items: 'elements',
 							optional: true,
 							make: (...items: never[]) =>
-								(buildModifiers as unknown as (...items: never[]) => never)(...P.each(items, P.place4)),
+								(buildModifiers as unknown as (...items: never[]) => never)(...placeEach(items, place4)),
 							alone: [TSKindId.Modifiers]
 						},
-						(value?: Admit<T.Modifiers>) => buildEnhancedForStatement({ ...config, modifiers: P.place18(value) })
+						(value?: Admit<T.Modifiers>) => buildEnhancedForStatement({ ...config, modifiers: place18(value) })
 					)
 				)
 			);
@@ -5554,20 +7448,20 @@ function buildEnhancedForStatement$with(node: Held, setter: string, args: readon
 							items: 'annotations',
 							optional: true,
 							make: (...items: never[]) =>
-								(buildDimensions as unknown as (...items: never[]) => never)(...P.each(items, P.place4)),
+								(buildDimensions as unknown as (...items: never[]) => never)(...placeEach(items, place4)),
 							alone: [TSKindId.Dimensions]
 						},
-						(value?: Admit<T.Dimensions>) => buildEnhancedForStatement({ ...config, dimensions: P.place20(value) })
+						(value?: Admit<T.Dimensions>) => buildEnhancedForStatement({ ...config, dimensions: place20(value) })
 					)
 				)
 			);
 		case 'value':
 			return applySetter(args, (value: Admit<NonNullable<T.EnhancedForStatement.Config>['value']>) =>
-				rebuilt(node, handle, () => buildEnhancedForStatement({ ...config, value: P.placeExpression(value) }))
+				rebuilt(node, handle, () => buildEnhancedForStatement({ ...config, value: placeExpression(value) }))
 			);
 		case 'body':
 			return applySetter(args, (value: Admit<NonNullable<T.EnhancedForStatement.Config>['body']>) =>
-				rebuilt(node, handle, () => buildEnhancedForStatement({ ...config, body: P.placeStatement(value) }))
+				rebuilt(node, handle, () => buildEnhancedForStatement({ ...config, body: placeStatement(value) }))
 			);
 	}
 	throw new Error(`enhanced_for_statement has no $with.${setter}`);
@@ -5734,7 +7628,7 @@ function buildAnnotation$with(node: Held, setter: string, args: readonly unknown
 									optional: false,
 									make: (...items: never[]) =>
 										(buildAnnotationArgumentList as unknown as (...items: never[]) => never)(
-											...P.each(items, P.place25)
+											...placeEach(items, place25)
 										)
 								},
 								(value: Admit<NonNullable<T.Annotation.Config>['arguments']>) =>
@@ -5748,7 +7642,7 @@ function buildAnnotation$with(node: Held, setter: string, args: readonly unknown
 						v.length === 0
 							? buildAnnotationArgumentList()
 							: (buildAnnotationArgumentList as unknown as (...items: never[]) => never)(
-									...(P.each(v, P.place25) as never[])
+									...(placeEach(v, place25) as never[])
 								))(args)
 				],
 				[TSKindId.AnnotationArgumentList],
@@ -5829,7 +7723,7 @@ function buildAnnotationArgumentList$with(node: Held, setter: string, args: read
 					...vs: Admit<
 						T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation | T.ElementValuePair
 					>[]
-				) => rebuilt(node, handle, () => buildAnnotationArgumentList(...P.each(restItems(vs), P.place25)))
+				) => rebuilt(node, handle, () => buildAnnotationArgumentList(...placeEach(restItems(vs), place25)))
 			);
 	}
 	throw new Error(`annotation_argument_list has no $with.${setter}`);
@@ -5904,14 +7798,14 @@ function buildElementValuePair$with(node: Held, setter: string, args: readonly u
 							optional: false,
 							make: (...items: never[]) =>
 								(buildElementValueArrayInitializer as unknown as (...items: never[]) => never)(
-									...P.each(items, P.place26)
+									...placeEach(items, place26)
 								),
 							arrays: true,
 							inner: TSKindId.ElementValues,
 							alone: [TSKindId.ElementValues]
 						},
 						(value: Admit<NonNullable<T.ElementValuePair.Config>['value']>) =>
-							buildElementValuePair({ ...config, value: P.place26(value) })
+							buildElementValuePair({ ...config, value: place26(value) })
 					)
 				)
 			);
@@ -6079,7 +7973,7 @@ function buildElementValueArrayInitializer$with(node: Held, setter: string, args
 									items: 'items',
 									optional: true,
 									make: (...items: never[]) =>
-										(buildElementValues as unknown as (...items: never[]) => never)(...P.each(items, P.place26))
+										(buildElementValues as unknown as (...items: never[]) => never)(...placeEach(items, place26))
 								},
 								(value?: Admit<NonNullable<T.ElementValues>>) => _buildElementValueArrayInitializer(value)
 							)
@@ -6090,7 +7984,7 @@ function buildElementValueArrayInitializer$with(node: Held, setter: string, args
 					((v: readonly never[]) =>
 						v.length === 0
 							? undefined
-							: (buildElementValues as unknown as (...items: never[]) => never)(...(P.each(v, P.place26) as never[])))(
+							: (buildElementValues as unknown as (...items: never[]) => never)(...(placeEach(v, place26) as never[])))(
 						args
 					)
 				],
@@ -6189,7 +8083,7 @@ function buildModuleDeclaration$with(node: Held, setter: string, args: readonly 
 		case 'annotations':
 			return applySetter(args, (...values: Admit<(T.MarkerAnnotation | T.Annotation)[]>) =>
 				rebuilt(node, handle, () =>
-					buildModuleDeclaration({ ...config, annotations: P.each(restItems(values), P.place4) })
+					buildModuleDeclaration({ ...config, annotations: placeEach(restItems(values), place4) })
 				)
 			);
 		case 'reflective':
@@ -6224,7 +8118,7 @@ function buildModuleDeclaration$with(node: Held, setter: string, args: readonly 
 									optional: false,
 									make: (...items: never[]) =>
 										(buildModuleBody as unknown as (...items: never[]) => never)(
-											...P.each(items, P.placeModuleDirective)
+											...placeEach(items, placeModuleDirective)
 										)
 								},
 								(value: Admit<NonNullable<T.ModuleDeclaration.Config>['body']>) =>
@@ -6238,7 +8132,7 @@ function buildModuleDeclaration$with(node: Held, setter: string, args: readonly 
 						v.length === 0
 							? buildModuleBody()
 							: (buildModuleBody as unknown as (...items: never[]) => never)(
-									...(P.each(v, P.placeModuleDirective) as never[])
+									...(placeEach(v, placeModuleDirective) as never[])
 								))(args)
 				],
 				[TSKindId.ModuleBody],
@@ -6315,7 +8209,7 @@ function buildModuleBody$with(node: Held, setter: string, args: readonly unknown
 	switch (setter) {
 		case 'moduleDirectives':
 			return applySetter(args, (...vs: Admit<T.ModuleDirective>[]) =>
-				rebuilt(node, handle, () => buildModuleBody(...P.each(restItems(vs), P.placeModuleDirective)))
+				rebuilt(node, handle, () => buildModuleBody(...placeEach(restItems(vs), placeModuleDirective)))
 			);
 	}
 	throw new Error(`module_body has no $with.${setter}`);
@@ -6727,7 +8621,7 @@ function buildPackageDeclaration$with(node: Held, setter: string, args: readonly
 		case 'annotations':
 			return applySetter(args, (...values: Admit<(T.MarkerAnnotation | T.Annotation)[]>) =>
 				rebuilt(node, handle, () =>
-					buildPackageDeclaration({ ...config, annotations: P.each(restItems(values), P.place4) })
+					buildPackageDeclaration({ ...config, annotations: placeEach(restItems(values), place4) })
 				)
 			);
 		case 'name':
@@ -6950,10 +8844,10 @@ function buildEnumDeclaration$with(node: Held, setter: string, args: readonly un
 							items: 'elements',
 							optional: true,
 							make: (...items: never[]) =>
-								(buildModifiers as unknown as (...items: never[]) => never)(...P.each(items, P.place4)),
+								(buildModifiers as unknown as (...items: never[]) => never)(...placeEach(items, place4)),
 							alone: [TSKindId.Modifiers]
 						},
-						(value?: Admit<T.Modifiers>) => buildEnumDeclaration({ ...config, modifiers: P.place18(value) })
+						(value?: Admit<T.Modifiers>) => buildEnumDeclaration({ ...config, modifiers: place18(value) })
 					)
 				)
 			);
@@ -6981,7 +8875,7 @@ function buildEnumDeclaration$with(node: Held, setter: string, args: readonly un
 								rebuilt(node, handle, () =>
 									((value?: Admit<NonNullable<T.EnumDeclaration.Config>['interfaces']>) =>
 										buildEnumDeclaration({ ...config, interfaces: value }))(
-										(list === undefined ? undefined : buildSuperInterfaces(P.place37(list))) as never
+										(list === undefined ? undefined : buildSuperInterfaces(place37(list))) as never
 									)
 								)
 							),
@@ -7110,7 +9004,7 @@ function buildEnumBody$with(node: Held, setter: string, args: readonly unknown[]
 									items: 'items',
 									optional: true,
 									make: (...items: never[]) =>
-										(buildEnumConstants as unknown as (...items: never[]) => never)(...P.each(items, P.place49)),
+										(buildEnumConstants as unknown as (...items: never[]) => never)(...placeEach(items, place49)),
 									element: { make: buildEnumConstant, wrapper: { kind: TSKindId.EnumConstant, content: 'name' } }
 								},
 								(value?: Admit<NonNullable<T.EnumBody.Config>['enumConstants']>) =>
@@ -7123,7 +9017,7 @@ function buildEnumBody$with(node: Held, setter: string, args: readonly unknown[]
 					((v: readonly never[]) =>
 						v.length === 0
 							? undefined
-							: (buildEnumConstants as unknown as (...items: never[]) => never)(...(P.each(v, P.place49) as never[])))(
+							: (buildEnumConstants as unknown as (...items: never[]) => never)(...(placeEach(v, place49) as never[])))(
 						args
 					)
 				],
@@ -7145,7 +9039,7 @@ function buildEnumBody$with(node: Held, setter: string, args: readonly unknown[]
 							alone: [TSKindId.EnumBodyDeclarations]
 						},
 						(value?: Admit<T.EnumBodyDeclarations>) =>
-							buildEnumBody({ ...config, enumBodyDeclarations: P.place31(value) })
+							buildEnumBody({ ...config, enumBodyDeclarations: place31(value) })
 					)
 				)
 			);
@@ -7359,10 +9253,10 @@ function buildEnumConstant$with(node: Held, setter: string, args: readonly unkno
 							items: 'elements',
 							optional: true,
 							make: (...items: never[]) =>
-								(buildModifiers as unknown as (...items: never[]) => never)(...P.each(items, P.place4)),
+								(buildModifiers as unknown as (...items: never[]) => never)(...placeEach(items, place4)),
 							alone: [TSKindId.Modifiers]
 						},
-						(value?: Admit<T.Modifiers>) => buildEnumConstant({ ...config, modifiers: P.place18(value) })
+						(value?: Admit<T.Modifiers>) => buildEnumConstant({ ...config, modifiers: place18(value) })
 					)
 				)
 			);
@@ -7383,10 +9277,10 @@ function buildEnumConstant$with(node: Held, setter: string, args: readonly unkno
 							optional: true,
 							empty: () => buildArgumentList(),
 							make: (...items: never[]) =>
-								(buildArgumentList as unknown as (...items: never[]) => never)(...P.each(items, P.placeExpression)),
+								(buildArgumentList as unknown as (...items: never[]) => never)(...placeEach(items, placeExpression)),
 							alone: [TSKindId.ArgumentList]
 						},
-						(value?: Admit<T.ArgumentList>) => buildEnumConstant({ ...config, arguments: P.place5(value) })
+						(value?: Admit<T.ArgumentList>) => buildEnumConstant({ ...config, arguments: place5(value) })
 					)
 				)
 			);
@@ -7405,7 +9299,7 @@ function buildEnumConstant$with(node: Held, setter: string, args: readonly unkno
 							make: buildClassBody,
 							alone: [TSKindId.ClassBody]
 						},
-						(value?: Admit<T.ClassBody>) => buildEnumConstant({ ...config, body: P.place6(value) })
+						(value?: Admit<T.ClassBody>) => buildEnumConstant({ ...config, body: place6(value) })
 					)
 				)
 			);
@@ -7567,10 +9461,10 @@ function buildClassDeclaration$with(node: Held, setter: string, args: readonly u
 							items: 'elements',
 							optional: true,
 							make: (...items: never[]) =>
-								(buildModifiers as unknown as (...items: never[]) => never)(...P.each(items, P.place4)),
+								(buildModifiers as unknown as (...items: never[]) => never)(...placeEach(items, place4)),
 							alone: [TSKindId.Modifiers]
 						},
-						(value?: Admit<T.Modifiers>) => buildClassDeclaration({ ...config, modifiers: P.place18(value) })
+						(value?: Admit<T.Modifiers>) => buildClassDeclaration({ ...config, modifiers: place18(value) })
 					)
 				)
 			);
@@ -7601,7 +9495,7 @@ function buildClassDeclaration$with(node: Held, setter: string, args: readonly u
 									items: 'typeParameters',
 									optional: true,
 									make: (...items: never[]) =>
-										(buildTypeParameters as unknown as (...items: never[]) => never)(...P.each(items, P.place35))
+										(buildTypeParameters as unknown as (...items: never[]) => never)(...placeEach(items, place35))
 								},
 								(value?: Admit<NonNullable<T.ClassDeclaration.Config>['typeParameters']>) =>
 									buildClassDeclaration({ ...config, typeParameters: value })
@@ -7613,9 +9507,9 @@ function buildClassDeclaration$with(node: Held, setter: string, args: readonly u
 					((v: readonly never[]) =>
 						v.length === 0
 							? undefined
-							: (buildTypeParameters as unknown as (...items: never[]) => never)(...(P.each(v, P.place35) as never[])))(
-						args
-					)
+							: (buildTypeParameters as unknown as (...items: never[]) => never)(
+									...(placeEach(v, place35) as never[])
+								))(args)
 				],
 				[TSKindId.TypeParameters],
 				[TSKindId.TypeParameters]
@@ -7661,7 +9555,7 @@ function buildClassDeclaration$with(node: Held, setter: string, args: readonly u
 								rebuilt(node, handle, () =>
 									((value?: Admit<NonNullable<T.ClassDeclaration.Config>['implements']>) =>
 										buildClassDeclaration({ ...config, implements: value }))(
-										(list === undefined ? undefined : buildSuperInterfaces(P.place37(list))) as never
+										(list === undefined ? undefined : buildSuperInterfaces(place37(list))) as never
 									)
 								)
 							),
@@ -7693,7 +9587,7 @@ function buildClassDeclaration$with(node: Held, setter: string, args: readonly u
 								rebuilt(node, handle, () =>
 									((value?: Admit<NonNullable<T.ClassDeclaration.Config>['permits']>) =>
 										buildClassDeclaration({ ...config, permits: value }))(
-										(list === undefined ? undefined : buildPermits(P.place37(list))) as never
+										(list === undefined ? undefined : buildPermits(place37(list))) as never
 									)
 								)
 							),
@@ -7719,7 +9613,7 @@ function buildClassDeclaration$with(node: Held, setter: string, args: readonly u
 							make: buildClassBody,
 							alone: [TSKindId.ClassBody]
 						},
-						(value: Admit<T.ClassBody>) => buildClassDeclaration({ ...config, body: P.place6(value) })
+						(value: Admit<T.ClassBody>) => buildClassDeclaration({ ...config, body: place6(value) })
 					)
 				)
 			);
@@ -7901,7 +9795,7 @@ function buildModifiers$with(node: Held, setter: string, args: readonly unknown[
 							| TSKindId.NonDashsealed
 						>
 					>
-				) => rebuilt(node, handle, () => buildModifiers(...P.each(restItems(vs), P.place4)))
+				) => rebuilt(node, handle, () => buildModifiers(...placeEach(restItems(vs), place4)))
 			);
 	}
 	throw new Error(`modifiers has no $with.${setter}`);
@@ -7952,7 +9846,7 @@ function buildTypeParameters$with(node: Held, setter: string, args: readonly unk
 	switch (setter) {
 		case 'typeParameters':
 			return applySetter(args, (...vs: NonEmptyArgs<Admit<T.TypeParameter>>) =>
-				rebuilt(node, handle, () => buildTypeParameters(...P.each(restItems(vs), P.place35)))
+				rebuilt(node, handle, () => buildTypeParameters(...placeEach(restItems(vs), place35)))
 			);
 	}
 	throw new Error(`type_parameters has no $with.${setter}`);
@@ -8026,7 +9920,9 @@ function buildTypeParameter$with(node: Held, setter: string, args: readonly unkn
 	switch (setter) {
 		case 'annotations':
 			return applySetter(args, (...values: Admit<(T.MarkerAnnotation | T.Annotation)[]>) =>
-				rebuilt(node, handle, () => buildTypeParameter({ ...config, annotations: P.each(restItems(values), P.place4) }))
+				rebuilt(node, handle, () =>
+					buildTypeParameter({ ...config, annotations: placeEach(restItems(values), place4) })
+				)
 			);
 		case 'identifier':
 			return applySetter(args, (value: Admit<T.Identifier>) =>
@@ -8672,7 +10568,7 @@ function buildStaticInitializer$with(node: Held, setter: string, args: readonly 
 									nests: true,
 									optional: false,
 									make: (...items: never[]) =>
-										(buildBlock as unknown as (...items: never[]) => never)(...P.each(items, P.placeStatement))
+										(buildBlock as unknown as (...items: never[]) => never)(...placeEach(items, placeStatement))
 								},
 								(value: Admit<NonNullable<T.Block>>) => _buildStaticInitializer(value)
 							)
@@ -8683,7 +10579,7 @@ function buildStaticInitializer$with(node: Held, setter: string, args: readonly 
 					((v: readonly never[]) =>
 						v.length === 0
 							? buildBlock()
-							: (buildBlock as unknown as (...items: never[]) => never)(...(P.each(v, P.placeStatement) as never[])))(
+							: (buildBlock as unknown as (...items: never[]) => never)(...(placeEach(v, placeStatement) as never[])))(
 						args
 					)
 				],
@@ -8809,10 +10705,10 @@ function buildConstructorDeclaration$with(node: Held, setter: string, args: read
 							items: 'elements',
 							optional: true,
 							make: (...items: never[]) =>
-								(buildModifiers as unknown as (...items: never[]) => never)(...P.each(items, P.place4)),
+								(buildModifiers as unknown as (...items: never[]) => never)(...placeEach(items, place4)),
 							alone: [TSKindId.Modifiers]
 						},
-						(value?: Admit<T.Modifiers>) => buildConstructorDeclaration({ ...config, modifiers: P.place18(value) })
+						(value?: Admit<T.Modifiers>) => buildConstructorDeclaration({ ...config, modifiers: place18(value) })
 					)
 				)
 			);
@@ -8839,7 +10735,7 @@ function buildConstructorDeclaration$with(node: Held, setter: string, args: read
 									items: 'typeParameters',
 									optional: true,
 									make: (...items: never[]) =>
-										(buildTypeParameters as unknown as (...items: never[]) => never)(...P.each(items, P.place35))
+										(buildTypeParameters as unknown as (...items: never[]) => never)(...placeEach(items, place35))
 								},
 								(value?: Admit<NonNullable<T.ConstructorDeclaration.Config>['typeParameters']>) =>
 									buildConstructorDeclaration({ ...config, typeParameters: value })
@@ -8851,9 +10747,9 @@ function buildConstructorDeclaration$with(node: Held, setter: string, args: read
 					((v: readonly never[]) =>
 						v.length === 0
 							? undefined
-							: (buildTypeParameters as unknown as (...items: never[]) => never)(...(P.each(v, P.place35) as never[])))(
-						args
-					)
+							: (buildTypeParameters as unknown as (...items: never[]) => never)(
+									...(placeEach(v, place35) as never[])
+								))(args)
 				],
 				[TSKindId.TypeParameters],
 				[TSKindId.TypeParameters]
@@ -8865,7 +10761,7 @@ function buildConstructorDeclaration$with(node: Held, setter: string, args: read
 		case 'parameters':
 			return applySetter(args, (value: Admit<T.FormalParameters>) =>
 				rebuilt(node, handle, () =>
-					buildConstructorDeclaration({ ...config, parameters: P.placeFormalParameters(value) })
+					buildConstructorDeclaration({ ...config, parameters: placeFormalParameters(value) })
 				)
 			);
 		case 'throws':
@@ -9018,7 +10914,7 @@ function buildConstructorBody$with(node: Held, setter: string, args: readonly un
 					>
 				) =>
 					rebuilt(node, handle, () =>
-						buildConstructorBody({ ...config, statements: P.each(restItems(values), P.placeStatement) })
+						buildConstructorBody({ ...config, statements: placeEach(restItems(values), placeStatement) })
 					)
 			);
 	}
@@ -9104,7 +11000,7 @@ function buildExplicitConstructorInvocation$with(node: Held, setter: string, arg
 			return applySetter(
 				args,
 				(value: Admit<T.ExplicitConstructorInvocationArm1 | T.ExplicitConstructorInvocationArm2>) =>
-					rebuilt(node, handle, () => buildExplicitConstructorInvocation({ ...config, content: P.place39(value) }))
+					rebuilt(node, handle, () => buildExplicitConstructorInvocation({ ...config, content: place39(value) }))
 			);
 		case 'arguments':
 			return hoistedWith(
@@ -9129,7 +11025,7 @@ function buildExplicitConstructorInvocation$with(node: Held, setter: string, arg
 									items: 'expressions',
 									optional: false,
 									make: (...items: never[]) =>
-										(buildArgumentList as unknown as (...items: never[]) => never)(...P.each(items, P.placeExpression))
+										(buildArgumentList as unknown as (...items: never[]) => never)(...placeEach(items, placeExpression))
 								},
 								(value: Admit<NonNullable<T.ExplicitConstructorInvocation.Config>['arguments']>) =>
 									buildExplicitConstructorInvocation({ ...config, arguments: value })
@@ -9142,7 +11038,7 @@ function buildExplicitConstructorInvocation$with(node: Held, setter: string, arg
 						v.length === 0
 							? buildArgumentList()
 							: (buildArgumentList as unknown as (...items: never[]) => never)(
-									...(P.each(v, P.placeExpression) as never[])
+									...(placeEach(v, placeExpression) as never[])
 								))(args)
 				],
 				[TSKindId.ArgumentList],
@@ -9299,10 +11195,10 @@ function buildFieldDeclaration$with(node: Held, setter: string, args: readonly u
 							items: 'elements',
 							optional: true,
 							make: (...items: never[]) =>
-								(buildModifiers as unknown as (...items: never[]) => never)(...P.each(items, P.place4)),
+								(buildModifiers as unknown as (...items: never[]) => never)(...placeEach(items, place4)),
 							alone: [TSKindId.Modifiers]
 						},
-						(value?: Admit<T.Modifiers>) => buildFieldDeclaration({ ...config, modifiers: P.place18(value) })
+						(value?: Admit<T.Modifiers>) => buildFieldDeclaration({ ...config, modifiers: place18(value) })
 					)
 				)
 			);
@@ -9313,7 +11209,7 @@ function buildFieldDeclaration$with(node: Held, setter: string, args: readonly u
 		case 'declarators':
 			return applySetter(args, (...values: Admit<NonEmptyArray<T.VariableDeclarator>>) =>
 				rebuilt(node, handle, () =>
-					buildFieldDeclaration({ ...config, declarators: P.each(restItems(values), P.place40) })
+					buildFieldDeclaration({ ...config, declarators: placeEach(restItems(values), place40) })
 				)
 			);
 	}
@@ -9450,10 +11346,10 @@ function buildRecordDeclaration$with(node: Held, setter: string, args: readonly 
 							items: 'elements',
 							optional: true,
 							make: (...items: never[]) =>
-								(buildModifiers as unknown as (...items: never[]) => never)(...P.each(items, P.place4)),
+								(buildModifiers as unknown as (...items: never[]) => never)(...placeEach(items, place4)),
 							alone: [TSKindId.Modifiers]
 						},
-						(value?: Admit<T.Modifiers>) => buildRecordDeclaration({ ...config, modifiers: P.place18(value) })
+						(value?: Admit<T.Modifiers>) => buildRecordDeclaration({ ...config, modifiers: place18(value) })
 					)
 				)
 			);
@@ -9484,7 +11380,7 @@ function buildRecordDeclaration$with(node: Held, setter: string, args: readonly 
 									items: 'typeParameters',
 									optional: true,
 									make: (...items: never[]) =>
-										(buildTypeParameters as unknown as (...items: never[]) => never)(...P.each(items, P.place35))
+										(buildTypeParameters as unknown as (...items: never[]) => never)(...placeEach(items, place35))
 								},
 								(value?: Admit<NonNullable<T.RecordDeclaration.Config>['typeParameters']>) =>
 									buildRecordDeclaration({ ...config, typeParameters: value })
@@ -9496,16 +11392,16 @@ function buildRecordDeclaration$with(node: Held, setter: string, args: readonly 
 					((v: readonly never[]) =>
 						v.length === 0
 							? undefined
-							: (buildTypeParameters as unknown as (...items: never[]) => never)(...(P.each(v, P.place35) as never[])))(
-						args
-					)
+							: (buildTypeParameters as unknown as (...items: never[]) => never)(
+									...(placeEach(v, place35) as never[])
+								))(args)
 				],
 				[TSKindId.TypeParameters],
 				[TSKindId.TypeParameters]
 			);
 		case 'parameters':
 			return applySetter(args, (value: Admit<T.FormalParameters>) =>
-				rebuilt(node, handle, () => buildRecordDeclaration({ ...config, parameters: P.placeFormalParameters(value) }))
+				rebuilt(node, handle, () => buildRecordDeclaration({ ...config, parameters: placeFormalParameters(value) }))
 			);
 		case 'implements':
 			return hoistedWith(
@@ -9527,7 +11423,7 @@ function buildRecordDeclaration$with(node: Held, setter: string, args: readonly 
 								rebuilt(node, handle, () =>
 									((value?: Admit<NonNullable<T.RecordDeclaration.Config>['implements']>) =>
 										buildRecordDeclaration({ ...config, implements: value }))(
-										(list === undefined ? undefined : buildSuperInterfaces(P.place37(list))) as never
+										(list === undefined ? undefined : buildSuperInterfaces(place37(list))) as never
 									)
 								)
 							),
@@ -9553,7 +11449,7 @@ function buildRecordDeclaration$with(node: Held, setter: string, args: readonly 
 							make: buildClassBody,
 							alone: [TSKindId.ClassBody]
 						},
-						(value: Admit<T.ClassBody>) => buildRecordDeclaration({ ...config, body: P.place6(value) })
+						(value: Admit<T.ClassBody>) => buildRecordDeclaration({ ...config, body: place6(value) })
 					)
 				)
 			);
@@ -9673,10 +11569,10 @@ function buildAnnotationTypeDeclaration$with(node: Held, setter: string, args: r
 							items: 'elements',
 							optional: true,
 							make: (...items: never[]) =>
-								(buildModifiers as unknown as (...items: never[]) => never)(...P.each(items, P.place4)),
+								(buildModifiers as unknown as (...items: never[]) => never)(...placeEach(items, place4)),
 							alone: [TSKindId.Modifiers]
 						},
-						(value?: Admit<T.Modifiers>) => buildAnnotationTypeDeclaration({ ...config, modifiers: P.place18(value) })
+						(value?: Admit<T.Modifiers>) => buildAnnotationTypeDeclaration({ ...config, modifiers: place18(value) })
 					)
 				)
 			);
@@ -9698,8 +11594,7 @@ function buildAnnotationTypeDeclaration$with(node: Held, setter: string, args: r
 							make: buildAnnotationTypeBody,
 							alone: [TSKindId.AnnotationTypeBody]
 						},
-						(value: Admit<T.AnnotationTypeBody>) =>
-							buildAnnotationTypeDeclaration({ ...config, body: P.place41(value) })
+						(value: Admit<T.AnnotationTypeBody>) => buildAnnotationTypeDeclaration({ ...config, body: place41(value) })
 					)
 				)
 			);
@@ -9909,11 +11804,11 @@ function buildAnnotationTypeElementDeclaration$with(node: Held, setter: string, 
 							items: 'elements',
 							optional: true,
 							make: (...items: never[]) =>
-								(buildModifiers as unknown as (...items: never[]) => never)(...P.each(items, P.place4)),
+								(buildModifiers as unknown as (...items: never[]) => never)(...placeEach(items, place4)),
 							alone: [TSKindId.Modifiers]
 						},
 						(value?: Admit<T.Modifiers>) =>
-							buildAnnotationTypeElementDeclaration({ ...config, modifiers: P.place18(value) })
+							buildAnnotationTypeElementDeclaration({ ...config, modifiers: place18(value) })
 					)
 				)
 			);
@@ -9937,11 +11832,11 @@ function buildAnnotationTypeElementDeclaration$with(node: Held, setter: string, 
 							items: 'annotations',
 							optional: true,
 							make: (...items: never[]) =>
-								(buildDimensions as unknown as (...items: never[]) => never)(...P.each(items, P.place4)),
+								(buildDimensions as unknown as (...items: never[]) => never)(...placeEach(items, place4)),
 							alone: [TSKindId.Dimensions]
 						},
 						(value?: Admit<T.Dimensions>) =>
-							buildAnnotationTypeElementDeclaration({ ...config, dimensions: P.place20(value) })
+							buildAnnotationTypeElementDeclaration({ ...config, dimensions: place20(value) })
 					)
 				)
 			);
@@ -9960,14 +11855,14 @@ function buildAnnotationTypeElementDeclaration$with(node: Held, setter: string, 
 							empty: () => buildElementValueArrayInitializer(),
 							make: (...items: never[]) =>
 								(buildElementValueArrayInitializer as unknown as (...items: never[]) => never)(
-									...P.each(items, P.place26)
+									...placeEach(items, place26)
 								),
 							arrays: true,
 							inner: TSKindId.ElementValues,
 							alone: [TSKindId.ElementValues]
 						},
 						(value?: Admit<NonNullable<T.AnnotationTypeElementDeclaration.Config>['value']>) =>
-							buildAnnotationTypeElementDeclaration({ ...config, value: P.place26(value) })
+							buildAnnotationTypeElementDeclaration({ ...config, value: place26(value) })
 					)
 				)
 			);
@@ -10132,10 +12027,10 @@ function buildInterfaceDeclaration$with(node: Held, setter: string, args: readon
 							items: 'elements',
 							optional: true,
 							make: (...items: never[]) =>
-								(buildModifiers as unknown as (...items: never[]) => never)(...P.each(items, P.place4)),
+								(buildModifiers as unknown as (...items: never[]) => never)(...placeEach(items, place4)),
 							alone: [TSKindId.Modifiers]
 						},
-						(value?: Admit<T.Modifiers>) => buildInterfaceDeclaration({ ...config, modifiers: P.place18(value) })
+						(value?: Admit<T.Modifiers>) => buildInterfaceDeclaration({ ...config, modifiers: place18(value) })
 					)
 				)
 			);
@@ -10166,7 +12061,7 @@ function buildInterfaceDeclaration$with(node: Held, setter: string, args: readon
 									items: 'typeParameters',
 									optional: true,
 									make: (...items: never[]) =>
-										(buildTypeParameters as unknown as (...items: never[]) => never)(...P.each(items, P.place35))
+										(buildTypeParameters as unknown as (...items: never[]) => never)(...placeEach(items, place35))
 								},
 								(value?: Admit<NonNullable<T.InterfaceDeclaration.Config>['typeParameters']>) =>
 									buildInterfaceDeclaration({ ...config, typeParameters: value })
@@ -10178,9 +12073,9 @@ function buildInterfaceDeclaration$with(node: Held, setter: string, args: readon
 					((v: readonly never[]) =>
 						v.length === 0
 							? undefined
-							: (buildTypeParameters as unknown as (...items: never[]) => never)(...(P.each(v, P.place35) as never[])))(
-						args
-					)
+							: (buildTypeParameters as unknown as (...items: never[]) => never)(
+									...(placeEach(v, place35) as never[])
+								))(args)
 				],
 				[TSKindId.TypeParameters],
 				[TSKindId.TypeParameters]
@@ -10205,7 +12100,7 @@ function buildInterfaceDeclaration$with(node: Held, setter: string, args: readon
 								rebuilt(node, handle, () =>
 									((value?: Admit<NonNullable<T.InterfaceDeclaration.Config>['extendsInterfaces']>) =>
 										buildInterfaceDeclaration({ ...config, extendsInterfaces: value }))(
-										(list === undefined ? undefined : buildExtendsInterfaces(P.place37(list))) as never
+										(list === undefined ? undefined : buildExtendsInterfaces(place37(list))) as never
 									)
 								)
 							),
@@ -10237,7 +12132,7 @@ function buildInterfaceDeclaration$with(node: Held, setter: string, args: readon
 								rebuilt(node, handle, () =>
 									((value?: Admit<NonNullable<T.InterfaceDeclaration.Config>['permits']>) =>
 										buildInterfaceDeclaration({ ...config, permits: value }))(
-										(list === undefined ? undefined : buildPermits(P.place37(list))) as never
+										(list === undefined ? undefined : buildPermits(place37(list))) as never
 									)
 								)
 							),
@@ -10263,7 +12158,7 @@ function buildInterfaceDeclaration$with(node: Held, setter: string, args: readon
 							make: buildInterfaceBody,
 							alone: [TSKindId.InterfaceBody]
 						},
-						(value: Admit<T.InterfaceBody>) => buildInterfaceDeclaration({ ...config, body: P.place43(value) })
+						(value: Admit<T.InterfaceBody>) => buildInterfaceDeclaration({ ...config, body: place43(value) })
 					)
 				)
 			);
@@ -10598,10 +12493,10 @@ function buildConstantDeclaration$with(node: Held, setter: string, args: readonl
 							items: 'elements',
 							optional: true,
 							make: (...items: never[]) =>
-								(buildModifiers as unknown as (...items: never[]) => never)(...P.each(items, P.place4)),
+								(buildModifiers as unknown as (...items: never[]) => never)(...placeEach(items, place4)),
 							alone: [TSKindId.Modifiers]
 						},
-						(value?: Admit<T.Modifiers>) => buildConstantDeclaration({ ...config, modifiers: P.place18(value) })
+						(value?: Admit<T.Modifiers>) => buildConstantDeclaration({ ...config, modifiers: place18(value) })
 					)
 				)
 			);
@@ -10612,7 +12507,7 @@ function buildConstantDeclaration$with(node: Held, setter: string, args: readonl
 		case 'declarators':
 			return applySetter(args, (...values: Admit<NonEmptyArray<T.VariableDeclarator>>) =>
 				rebuilt(node, handle, () =>
-					buildConstantDeclaration({ ...config, declarators: P.each(restItems(values), P.place40) })
+					buildConstantDeclaration({ ...config, declarators: placeEach(restItems(values), place40) })
 				)
 			);
 	}
@@ -10708,10 +12603,10 @@ function buildVariableDeclarator$with(node: Held, setter: string, args: readonly
 							items: 'annotations',
 							optional: true,
 							make: (...items: never[]) =>
-								(buildDimensions as unknown as (...items: never[]) => never)(...P.each(items, P.place4)),
+								(buildDimensions as unknown as (...items: never[]) => never)(...placeEach(items, place4)),
 							alone: [TSKindId.Dimensions]
 						},
-						(value?: Admit<T.Dimensions>) => buildVariableDeclarator({ ...config, dimensions: P.place20(value) })
+						(value?: Admit<T.Dimensions>) => buildVariableDeclarator({ ...config, dimensions: place20(value) })
 					)
 				)
 			);
@@ -10729,13 +12624,13 @@ function buildVariableDeclarator$with(node: Held, setter: string, args: readonly
 							optional: true,
 							empty: () => buildArrayInitializer(),
 							make: (...items: never[]) =>
-								(buildArrayInitializer as unknown as (...items: never[]) => never)(...P.each(items, P.place44)),
+								(buildArrayInitializer as unknown as (...items: never[]) => never)(...placeEach(items, place44)),
 							arrays: true,
 							inner: TSKindId.VariableInitializers,
 							alone: [TSKindId.VariableInitializers]
 						},
 						(value?: Admit<NonNullable<T.VariableDeclarator.Config>['value']>) =>
-							buildVariableDeclarator({ ...config, value: P.place44(value) })
+							buildVariableDeclarator({ ...config, value: place44(value) })
 					)
 				)
 			);
@@ -10895,7 +12790,7 @@ function buildArrayInitializer$with(node: Held, setter: string, args: readonly u
 									items: 'items',
 									optional: true,
 									make: (...items: never[]) =>
-										(buildVariableInitializers as unknown as (...items: never[]) => never)(...P.each(items, P.place44))
+										(buildVariableInitializers as unknown as (...items: never[]) => never)(...placeEach(items, place44))
 								},
 								(value?: Admit<NonNullable<T.VariableInitializers>>) => _buildArrayInitializer(value)
 							)
@@ -10907,7 +12802,7 @@ function buildArrayInitializer$with(node: Held, setter: string, args: readonly u
 						v.length === 0
 							? undefined
 							: (buildVariableInitializers as unknown as (...items: never[]) => never)(
-									...(P.each(v, P.place44) as never[])
+									...(placeEach(v, place44) as never[])
 								))(args)
 				],
 				[TSKindId.VariableInitializers],
@@ -10976,7 +12871,9 @@ function buildAnnotatedType$with(node: Held, setter: string, args: readonly unkn
 	switch (setter) {
 		case 'annotations':
 			return applySetter(args, (...values: Admit<NonEmptyArray<T.MarkerAnnotation | T.Annotation>>) =>
-				rebuilt(node, handle, () => buildAnnotatedType({ ...config, annotations: P.each(restItems(values), P.place4) }))
+				rebuilt(node, handle, () =>
+					buildAnnotatedType({ ...config, annotations: placeEach(restItems(values), place4) })
+				)
 			);
 		case 'unannotatedType':
 			return applySetter(args, (value: Admit<NonNullable<T.AnnotatedType.Config>['unannotatedType']>) =>
@@ -11060,7 +12957,7 @@ function buildScopedTypeIdentifier$with(node: Held, setter: string, args: readon
 		case 'annotations':
 			return applySetter(args, (...values: Admit<(T.MarkerAnnotation | T.Annotation)[]>) =>
 				rebuilt(node, handle, () =>
-					buildScopedTypeIdentifier({ ...config, annotations: P.each(restItems(values), P.place4) })
+					buildScopedTypeIdentifier({ ...config, annotations: placeEach(restItems(values), place4) })
 				)
 			);
 		case 'name':
@@ -11266,10 +13163,10 @@ function buildArrayType$with(node: Held, setter: string, args: readonly unknown[
 							items: 'annotations',
 							optional: false,
 							make: (...items: never[]) =>
-								(buildDimensions as unknown as (...items: never[]) => never)(...P.each(items, P.place4)),
+								(buildDimensions as unknown as (...items: never[]) => never)(...placeEach(items, place4)),
 							alone: [TSKindId.Dimensions]
 						},
-						(value: Admit<T.Dimensions>) => buildArrayType({ ...config, dimensions: P.place20(value) })
+						(value: Admit<T.Dimensions>) => buildArrayType({ ...config, dimensions: place20(value) })
 					)
 				)
 			);
@@ -11370,10 +13267,10 @@ function buildFormalParameter$with(node: Held, setter: string, args: readonly un
 							items: 'elements',
 							optional: true,
 							make: (...items: never[]) =>
-								(buildModifiers as unknown as (...items: never[]) => never)(...P.each(items, P.place4)),
+								(buildModifiers as unknown as (...items: never[]) => never)(...placeEach(items, place4)),
 							alone: [TSKindId.Modifiers]
 						},
-						(value?: Admit<T.Modifiers>) => buildFormalParameter({ ...config, modifiers: P.place18(value) })
+						(value?: Admit<T.Modifiers>) => buildFormalParameter({ ...config, modifiers: place18(value) })
 					)
 				)
 			);
@@ -11397,10 +13294,10 @@ function buildFormalParameter$with(node: Held, setter: string, args: readonly un
 							items: 'annotations',
 							optional: true,
 							make: (...items: never[]) =>
-								(buildDimensions as unknown as (...items: never[]) => never)(...P.each(items, P.place4)),
+								(buildDimensions as unknown as (...items: never[]) => never)(...placeEach(items, place4)),
 							alone: [TSKindId.Dimensions]
 						},
-						(value?: Admit<T.Dimensions>) => buildFormalParameter({ ...config, dimensions: P.place20(value) })
+						(value?: Admit<T.Dimensions>) => buildFormalParameter({ ...config, dimensions: place20(value) })
 					)
 				)
 			);
@@ -11496,7 +13393,7 @@ function buildReceiverParameter$with(node: Held, setter: string, args: readonly 
 		case 'annotations':
 			return applySetter(args, (...values: Admit<(T.MarkerAnnotation | T.Annotation)[]>) =>
 				rebuilt(node, handle, () =>
-					buildReceiverParameter({ ...config, annotations: P.each(restItems(values), P.place4) })
+					buildReceiverParameter({ ...config, annotations: placeEach(restItems(values), place4) })
 				)
 			);
 		case 'unannotatedType':
@@ -11611,10 +13508,10 @@ function buildSpreadParameter$with(node: Held, setter: string, args: readonly un
 							items: 'elements',
 							optional: true,
 							make: (...items: never[]) =>
-								(buildModifiers as unknown as (...items: never[]) => never)(...P.each(items, P.place4)),
+								(buildModifiers as unknown as (...items: never[]) => never)(...placeEach(items, place4)),
 							alone: [TSKindId.Modifiers]
 						},
-						(value?: Admit<T.Modifiers>) => buildSpreadParameter({ ...config, modifiers: P.place18(value) })
+						(value?: Admit<T.Modifiers>) => buildSpreadParameter({ ...config, modifiers: place18(value) })
 					)
 				)
 			);
@@ -11625,12 +13522,12 @@ function buildSpreadParameter$with(node: Held, setter: string, args: readonly un
 		case 'annotations':
 			return applySetter(args, (...values: Admit<(T.MarkerAnnotation | T.Annotation)[]>) =>
 				rebuilt(node, handle, () =>
-					buildSpreadParameter({ ...config, annotations: P.each(restItems(values), P.place4) })
+					buildSpreadParameter({ ...config, annotations: placeEach(restItems(values), place4) })
 				)
 			);
 		case 'variableDeclarator':
 			return applySetter(args, (value: Admit<T.VariableDeclarator>) =>
-				rebuilt(node, handle, () => buildSpreadParameter({ ...config, variableDeclarator: P.place40(value) }))
+				rebuilt(node, handle, () => buildSpreadParameter({ ...config, variableDeclarator: place40(value) }))
 			);
 	}
 	throw new Error(`spread_parameter has no $with.${setter}`);
@@ -11784,10 +13681,10 @@ function buildLocalVariableDeclaration$with(node: Held, setter: string, args: re
 							items: 'elements',
 							optional: true,
 							make: (...items: never[]) =>
-								(buildModifiers as unknown as (...items: never[]) => never)(...P.each(items, P.place4)),
+								(buildModifiers as unknown as (...items: never[]) => never)(...placeEach(items, place4)),
 							alone: [TSKindId.Modifiers]
 						},
-						(value?: Admit<T.Modifiers>) => buildLocalVariableDeclaration({ ...config, modifiers: P.place18(value) })
+						(value?: Admit<T.Modifiers>) => buildLocalVariableDeclaration({ ...config, modifiers: place18(value) })
 					)
 				)
 			);
@@ -11798,7 +13695,7 @@ function buildLocalVariableDeclaration$with(node: Held, setter: string, args: re
 		case 'declarators':
 			return applySetter(args, (...values: Admit<NonEmptyArray<T.VariableDeclarator>>) =>
 				rebuilt(node, handle, () =>
-					buildLocalVariableDeclaration({ ...config, declarators: P.each(restItems(values), P.place40) })
+					buildLocalVariableDeclaration({ ...config, declarators: placeEach(restItems(values), place40) })
 				)
 			);
 	}
@@ -11950,10 +13847,10 @@ function buildMethodDeclaration$with(node: Held, setter: string, args: readonly 
 							items: 'elements',
 							optional: true,
 							make: (...items: never[]) =>
-								(buildModifiers as unknown as (...items: never[]) => never)(...P.each(items, P.place4)),
+								(buildModifiers as unknown as (...items: never[]) => never)(...placeEach(items, place4)),
 							alone: [TSKindId.Modifiers]
 						},
-						(value?: Admit<T.Modifiers>) => buildMethodDeclaration({ ...config, modifiers: P.place18(value) })
+						(value?: Admit<T.Modifiers>) => buildMethodDeclaration({ ...config, modifiers: place18(value) })
 					)
 				)
 			);
@@ -11980,7 +13877,7 @@ function buildMethodDeclaration$with(node: Held, setter: string, args: readonly 
 									items: 'typeParameters',
 									optional: true,
 									make: (...items: never[]) =>
-										(buildTypeParameters as unknown as (...items: never[]) => never)(...P.each(items, P.place35))
+										(buildTypeParameters as unknown as (...items: never[]) => never)(...placeEach(items, place35))
 								},
 								(value?: Admit<NonNullable<T.MethodDeclaration.Config>['typeParameters']>) =>
 									buildMethodDeclaration({ ...config, typeParameters: value })
@@ -11992,9 +13889,9 @@ function buildMethodDeclaration$with(node: Held, setter: string, args: readonly 
 					((v: readonly never[]) =>
 						v.length === 0
 							? undefined
-							: (buildTypeParameters as unknown as (...items: never[]) => never)(...(P.each(v, P.place35) as never[])))(
-						args
-					)
+							: (buildTypeParameters as unknown as (...items: never[]) => never)(
+									...(placeEach(v, place35) as never[])
+								))(args)
 				],
 				[TSKindId.TypeParameters],
 				[TSKindId.TypeParameters]
@@ -12002,7 +13899,7 @@ function buildMethodDeclaration$with(node: Held, setter: string, args: readonly 
 		case 'annotations':
 			return applySetter(args, (...values: Admit<(T.MarkerAnnotation | T.Annotation)[]>) =>
 				rebuilt(node, handle, () =>
-					buildMethodDeclaration({ ...config, annotations: P.each(restItems(values), P.place4) })
+					buildMethodDeclaration({ ...config, annotations: placeEach(restItems(values), place4) })
 				)
 			);
 		case 'returnType':
@@ -12015,7 +13912,7 @@ function buildMethodDeclaration$with(node: Held, setter: string, args: readonly 
 			);
 		case 'parameters':
 			return applySetter(args, (value: Admit<T.FormalParameters>) =>
-				rebuilt(node, handle, () => buildMethodDeclaration({ ...config, parameters: P.placeFormalParameters(value) }))
+				rebuilt(node, handle, () => buildMethodDeclaration({ ...config, parameters: placeFormalParameters(value) }))
 			);
 		case 'dimensions':
 			return applySetter(args, (...args: unknown[]) =>
@@ -12029,10 +13926,10 @@ function buildMethodDeclaration$with(node: Held, setter: string, args: readonly 
 							items: 'annotations',
 							optional: true,
 							make: (...items: never[]) =>
-								(buildDimensions as unknown as (...items: never[]) => never)(...P.each(items, P.place4)),
+								(buildDimensions as unknown as (...items: never[]) => never)(...placeEach(items, place4)),
 							alone: [TSKindId.Dimensions]
 						},
-						(value?: Admit<T.Dimensions>) => buildMethodDeclaration({ ...config, dimensions: P.place20(value) })
+						(value?: Admit<T.Dimensions>) => buildMethodDeclaration({ ...config, dimensions: place20(value) })
 					)
 				)
 			);
@@ -12083,9 +13980,9 @@ function buildMethodDeclaration$with(node: Held, setter: string, args: readonly 
 							optional: true,
 							empty: () => buildBlock(),
 							make: (...items: never[]) =>
-								(buildBlock as unknown as (...items: never[]) => never)(...P.each(items, P.placeStatement))
+								(buildBlock as unknown as (...items: never[]) => never)(...placeEach(items, placeStatement))
 						},
-						(value?: Admit<T.Block>) => buildMethodDeclaration({ ...config, body: P.place17(value) })
+						(value?: Admit<T.Block>) => buildMethodDeclaration({ ...config, body: place17(value) })
 					)
 				)
 			);
@@ -12228,11 +14125,10 @@ function buildCompactConstructorDeclaration$with(node: Held, setter: string, arg
 							items: 'elements',
 							optional: true,
 							make: (...items: never[]) =>
-								(buildModifiers as unknown as (...items: never[]) => never)(...P.each(items, P.place4)),
+								(buildModifiers as unknown as (...items: never[]) => never)(...placeEach(items, place4)),
 							alone: [TSKindId.Modifiers]
 						},
-						(value?: Admit<T.Modifiers>) =>
-							buildCompactConstructorDeclaration({ ...config, modifiers: P.place18(value) })
+						(value?: Admit<T.Modifiers>) => buildCompactConstructorDeclaration({ ...config, modifiers: place18(value) })
 					)
 				)
 			);
@@ -12264,7 +14160,7 @@ function buildCompactConstructorDeclaration$with(node: Held, setter: string, arg
 									nests: true,
 									optional: false,
 									make: (...items: never[]) =>
-										(buildBlock as unknown as (...items: never[]) => never)(...P.each(items, P.placeStatement))
+										(buildBlock as unknown as (...items: never[]) => never)(...placeEach(items, placeStatement))
 								},
 								(value: Admit<NonNullable<T.CompactConstructorDeclaration.Config>['body']>) =>
 									buildCompactConstructorDeclaration({ ...config, body: value })
@@ -12276,7 +14172,7 @@ function buildCompactConstructorDeclaration$with(node: Held, setter: string, arg
 					((v: readonly never[]) =>
 						v.length === 0
 							? buildBlock()
-							: (buildBlock as unknown as (...items: never[]) => never)(...(P.each(v, P.placeStatement) as never[])))(
+							: (buildBlock as unknown as (...items: never[]) => never)(...(placeEach(v, placeStatement) as never[])))(
 						args
 					)
 				],
@@ -13593,11 +15489,10 @@ function buildArrayCreationExpressionArm2$with(node: Held, setter: string, args:
 							items: 'annotations',
 							optional: false,
 							make: (...items: never[]) =>
-								(buildDimensions as unknown as (...items: never[]) => never)(...P.each(items, P.place4)),
+								(buildDimensions as unknown as (...items: never[]) => never)(...placeEach(items, place4)),
 							alone: [TSKindId.Dimensions]
 						},
-						(value: Admit<T.Dimensions>) =>
-							buildArrayCreationExpressionArm2({ ...config, dimensions: P.place20(value) })
+						(value: Admit<T.Dimensions>) => buildArrayCreationExpressionArm2({ ...config, dimensions: place20(value) })
 					)
 				)
 			);
@@ -13625,7 +15520,7 @@ function buildArrayCreationExpressionArm2$with(node: Held, setter: string, args:
 									nests: true,
 									optional: false,
 									make: (...items: never[]) =>
-										(buildArrayInitializer as unknown as (...items: never[]) => never)(...P.each(items, P.place44)),
+										(buildArrayInitializer as unknown as (...items: never[]) => never)(...placeEach(items, place44)),
 									inner: TSKindId.VariableInitializers
 								},
 								(value: Admit<NonNullable<T.ArrayCreationExpressionArm2.Config>['value']>) =>
@@ -13642,7 +15537,7 @@ function buildArrayCreationExpressionArm2$with(node: Held, setter: string, args:
 									isNodeOfKind(v, TSKindId.VariableInitializers)
 										? (v as never)
 										: (buildVariableInitializers as unknown as (...items: never[]) => never)(
-												...(P.each(v, P.place44) as never[])
+												...(placeEach(v, place44) as never[])
 											)
 								))(wholeOr(args, [TSKindId.VariableInitializers]))
 				],
@@ -13956,10 +15851,10 @@ function buildElementValues$with(node: Held, setter: string, args: readonly unkn
 						!('$type' in (vs[0] as object)) &&
 						Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
 							? withOptions(
-									buildElementValues(options, ...P.each(restItems(vs.slice(1)) as unknown as typeof vs, P.place26)),
+									buildElementValues(options, ...placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place26)),
 									vs[0] as object
 								)
-							: buildElementValues(options, ...P.each(restItems(vs), P.place26))
+							: buildElementValues(options, ...placeEach(restItems(vs), place26))
 					)
 			);
 		case 'delimiter':
@@ -14114,10 +16009,10 @@ function buildEnumConstants$with(node: Held, setter: string, args: readonly unkn
 							!('$type' in (vs[0] as object)) &&
 							Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
 								? withOptions(
-										buildEnumConstants(options, ...P.each(restItems(vs.slice(1)) as unknown as typeof vs, P.place49)),
+										buildEnumConstants(options, ...placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place49)),
 										vs[0] as object
 									)
-								: buildEnumConstants(options, ...P.each(restItems(vs), P.place49))
+								: buildEnumConstants(options, ...placeEach(restItems(vs), place49))
 					)
 				)
 			);
@@ -14300,7 +16195,7 @@ function buildExplicitConstructorInvocationArm2$with(node: Held, setter: string,
 		case 'object':
 			return applySetter(args, (value: Admit<NonNullable<T.ExplicitConstructorInvocationArm2.Config>['object']>) =>
 				rebuilt(node, handle, () =>
-					buildExplicitConstructorInvocationArm2({ ...config, object: P.placePrimaryExpression(value) })
+					buildExplicitConstructorInvocationArm2({ ...config, object: placePrimaryExpression(value) })
 				)
 			);
 		case 'typeArguments':
@@ -14465,11 +16360,11 @@ function buildVariableInitializers$with(node: Held, setter: string, args: readon
 						? withOptions(
 								buildVariableInitializers(
 									options,
-									...P.each(restItems(vs.slice(1)) as unknown as typeof vs, P.place44)
+									...placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place44)
 								),
 								vs[0] as object
 							)
-						: buildVariableInitializers(options, ...P.each(restItems(vs), P.place44))
+						: buildVariableInitializers(options, ...placeEach(restItems(vs), place44))
 				)
 			);
 		case 'delimiter':
@@ -14592,7 +16487,7 @@ function buildObjectCreationExpressionArm$with(node: Held, setter: string, args:
 		case 'primaryExpression':
 			return applySetter(args, (value: Admit<NonNullable<T.ObjectCreationExpressionArm.Config>['primaryExpression']>) =>
 				rebuilt(node, handle, () =>
-					buildObjectCreationExpressionArm({ ...config, primaryExpression: P.placePrimaryExpression(value) })
+					buildObjectCreationExpressionArm({ ...config, primaryExpression: placePrimaryExpression(value) })
 				)
 			);
 		case 'typeArguments':
@@ -14621,7 +16516,7 @@ function buildObjectCreationExpressionArm$with(node: Held, setter: string, args:
 		case 'annotations':
 			return applySetter(args, (...values: Admit<(T.MarkerAnnotation | T.Annotation)[]>) =>
 				rebuilt(node, handle, () =>
-					buildObjectCreationExpressionArm({ ...config, annotations: P.each(restItems(values), P.place4) })
+					buildObjectCreationExpressionArm({ ...config, annotations: placeEach(restItems(values), place4) })
 				)
 			);
 		case 'type':
@@ -14651,7 +16546,7 @@ function buildObjectCreationExpressionArm$with(node: Held, setter: string, args:
 									items: 'expressions',
 									optional: false,
 									make: (...items: never[]) =>
-										(buildArgumentList as unknown as (...items: never[]) => never)(...P.each(items, P.placeExpression))
+										(buildArgumentList as unknown as (...items: never[]) => never)(...placeEach(items, placeExpression))
 								},
 								(value: Admit<NonNullable<T.ObjectCreationExpressionArm.Config>['arguments']>) =>
 									buildObjectCreationExpressionArm({ ...config, arguments: value })
@@ -14664,7 +16559,7 @@ function buildObjectCreationExpressionArm$with(node: Held, setter: string, args:
 						v.length === 0
 							? buildArgumentList()
 							: (buildArgumentList as unknown as (...items: never[]) => never)(
-									...(P.each(v, P.placeExpression) as never[])
+									...(placeEach(v, placeExpression) as never[])
 								))(args)
 				],
 				[TSKindId.ArgumentList],
@@ -14685,7 +16580,7 @@ function buildObjectCreationExpressionArm$with(node: Held, setter: string, args:
 							make: buildClassBody,
 							alone: [TSKindId.ClassBody]
 						},
-						(value?: Admit<T.ClassBody>) => buildObjectCreationExpressionArm({ ...config, classBody: P.place6(value) })
+						(value?: Admit<T.ClassBody>) => buildObjectCreationExpressionArm({ ...config, classBody: place6(value) })
 					)
 				)
 			);
@@ -14800,7 +16695,7 @@ function buildMethodInvocationArm$with(node: Held, setter: string, args: readonl
 	switch (setter) {
 		case 'object':
 			return applySetter(args, (value: Admit<NonNullable<T.MethodInvocationArm.Config>['object']>) =>
-				rebuilt(node, handle, () => buildMethodInvocationArm({ ...config, object: P.place7(value) }))
+				rebuilt(node, handle, () => buildMethodInvocationArm({ ...config, object: place7(value) }))
 			);
 		case 'typeArguments':
 			return applySetter(args, (...args: unknown[]) =>
@@ -14953,7 +16848,7 @@ function buildSwitchLabelArm$with(node: Held, setter: string, args: readonly unk
 					>
 				) =>
 					rebuilt(node, handle, () =>
-						buildSwitchLabelArm({ ...config, contents: P.each(restItems(values), P.place50) })
+						buildSwitchLabelArm({ ...config, contents: placeEach(restItems(values), place50) })
 					)
 			);
 		case 'guard':
@@ -14973,7 +16868,7 @@ function buildSwitchLabelArm$with(node: Held, setter: string, args: readonly unk
 					),
 				undefined,
 				(args: readonly never[]) =>
-					args.map((v) => wrapHoisted(v, (v: never) => buildGuard(P.placeExpression(v)), TSKindId.Guard)),
+					args.map((v) => wrapHoisted(v, (v: never) => buildGuard(placeExpression(v)), TSKindId.Guard)),
 				[TSKindId.Guard],
 				[]
 			);
@@ -15128,11 +17023,11 @@ function buildAssertStatementArm$with(node: Held, setter: string, args: readonly
 	switch (setter) {
 		case 'condition':
 			return applySetter(args, (value: Admit<NonNullable<T.AssertStatementArm.Config>['condition']>) =>
-				rebuilt(node, handle, () => buildAssertStatementArm({ ...config, condition: P.placeExpression(value) }))
+				rebuilt(node, handle, () => buildAssertStatementArm({ ...config, condition: placeExpression(value) }))
 			);
 		case 'message':
 			return applySetter(args, (value: Admit<NonNullable<T.AssertStatementArm.Config>['message']>) =>
-				rebuilt(node, handle, () => buildAssertStatementArm({ ...config, message: P.placeExpression(value) }))
+				rebuilt(node, handle, () => buildAssertStatementArm({ ...config, message: placeExpression(value) }))
 			);
 	}
 	throw new Error(`assert_statement_arm has no $with.${setter}`);
@@ -15233,10 +17128,10 @@ function buildResourceArm$with(node: Held, setter: string, args: readonly unknow
 							items: 'elements',
 							optional: true,
 							make: (...items: never[]) =>
-								(buildModifiers as unknown as (...items: never[]) => never)(...P.each(items, P.place4)),
+								(buildModifiers as unknown as (...items: never[]) => never)(...placeEach(items, place4)),
 							alone: [TSKindId.Modifiers]
 						},
-						(value?: Admit<T.Modifiers>) => buildResourceArm({ ...config, modifiers: P.place18(value) })
+						(value?: Admit<T.Modifiers>) => buildResourceArm({ ...config, modifiers: place18(value) })
 					)
 				)
 			);
@@ -15260,16 +17155,16 @@ function buildResourceArm$with(node: Held, setter: string, args: readonly unknow
 							items: 'annotations',
 							optional: true,
 							make: (...items: never[]) =>
-								(buildDimensions as unknown as (...items: never[]) => never)(...P.each(items, P.place4)),
+								(buildDimensions as unknown as (...items: never[]) => never)(...placeEach(items, place4)),
 							alone: [TSKindId.Dimensions]
 						},
-						(value?: Admit<T.Dimensions>) => buildResourceArm({ ...config, dimensions: P.place20(value) })
+						(value?: Admit<T.Dimensions>) => buildResourceArm({ ...config, dimensions: place20(value) })
 					)
 				)
 			);
 		case 'value':
 			return applySetter(args, (value: Admit<NonNullable<T.ResourceArm.Config>['value']>) =>
-				rebuilt(node, handle, () => buildResourceArm({ ...config, value: P.placeExpression(value) }))
+				rebuilt(node, handle, () => buildResourceArm({ ...config, value: placeExpression(value) }))
 			);
 	}
 	throw new Error(`resource_arm has no $with.${setter}`);
@@ -15344,7 +17239,7 @@ function buildForStatementArm$with(node: Held, setter: string, args: readonly un
 	switch (setter) {
 		case 'inits':
 			return applySetter(args, (...vs: Admit<T.Expression>[]) =>
-				rebuilt(node, handle, () => buildForStatementArm(...P.each(restItems(vs), P.placeExpression)))
+				rebuilt(node, handle, () => buildForStatementArm(...placeEach(restItems(vs), placeExpression)))
 			);
 	}
 	throw new Error(`for_statement_arm has no $with.${setter}`);
@@ -15686,7 +17581,7 @@ function buildStringLiteralLine$with(node: Held, setter: string, args: readonly 
 	switch (setter) {
 		case 'elements':
 			return applySetter(args, (...vs: Admit<T.StringFragment | T.EscapeSequence | T.StringInterpolation>[]) =>
-				rebuilt(node, handle, () => buildStringLiteralLine(...P.each(restItems(vs), P.place52)))
+				rebuilt(node, handle, () => buildStringLiteralLine(...placeEach(restItems(vs), place52)))
 			);
 	}
 	throw new Error(`string_literal_line has no $with.${setter}`);
@@ -15759,7 +17654,7 @@ function buildStringLiteralTextBlock$with(node: Held, setter: string, args: read
 				args,
 				(...values: Admit<(T.MultilineStringFragment | T.MultilineStringLiteralArm1 | T.StringInterpolation)[]>) =>
 					rebuilt(node, handle, () =>
-						buildStringLiteralTextBlock({ ...config, elements: P.each(restItems(values), P.place53) })
+						buildStringLiteralTextBlock({ ...config, elements: placeEach(restItems(values), place53) })
 					)
 			);
 	}
@@ -15856,7 +17751,7 @@ function buildTryStatementCatches$with(node: Held, setter: string, args: readonl
 									nests: true,
 									optional: false,
 									make: (...items: never[]) =>
-										(buildBlock as unknown as (...items: never[]) => never)(...P.each(items, P.placeStatement))
+										(buildBlock as unknown as (...items: never[]) => never)(...placeEach(items, placeStatement))
 								},
 								(value: Admit<NonNullable<T.TryStatementCatches.Config>['body']>) =>
 									buildTryStatementCatches({ ...config, body: value })
@@ -15868,7 +17763,7 @@ function buildTryStatementCatches$with(node: Held, setter: string, args: readonl
 					((v: readonly never[]) =>
 						v.length === 0
 							? buildBlock()
-							: (buildBlock as unknown as (...items: never[]) => never)(...(P.each(v, P.placeStatement) as never[])))(
+							: (buildBlock as unknown as (...items: never[]) => never)(...(placeEach(v, placeStatement) as never[])))(
 						args
 					)
 				],
@@ -16004,7 +17899,7 @@ function buildTryStatementFinally$with(node: Held, setter: string, args: readonl
 									nests: true,
 									optional: false,
 									make: (...items: never[]) =>
-										(buildBlock as unknown as (...items: never[]) => never)(...P.each(items, P.placeStatement))
+										(buildBlock as unknown as (...items: never[]) => never)(...placeEach(items, placeStatement))
 								},
 								(value: Admit<NonNullable<T.TryStatementFinally.Config>['body']>) =>
 									buildTryStatementFinally({ ...config, body: value })
@@ -16016,7 +17911,7 @@ function buildTryStatementFinally$with(node: Held, setter: string, args: readonl
 					((v: readonly never[]) =>
 						v.length === 0
 							? buildBlock()
-							: (buildBlock as unknown as (...items: never[]) => never)(...(P.each(v, P.placeStatement) as never[])))(
+							: (buildBlock as unknown as (...items: never[]) => never)(...(placeEach(v, placeStatement) as never[])))(
 						args
 					)
 				],
@@ -16043,7 +17938,7 @@ function buildTryStatementFinally$with(node: Held, setter: string, args: readonl
 					nests: true,
 					optional: false,
 					make: (...items: never[]) =>
-						(buildBlock as unknown as (...items: never[]) => never)(...P.each(items, P.placeStatement))
+						(buildBlock as unknown as (...items: never[]) => never)(...placeEach(items, placeStatement))
 				},
 				handle,
 				args,
@@ -16056,7 +17951,7 @@ function buildTryStatementFinally$with(node: Held, setter: string, args: readonl
 								rebuilt(node, handle, () =>
 									((value: Admit<NonNullable<T.TryStatementFinally.Config>['finallyClause']>) =>
 										buildTryStatementFinally({ ...config, finallyClause: value }))(
-										(list === undefined ? undefined : buildFinallyClause(P.place17(list))) as never
+										(list === undefined ? undefined : buildFinallyClause(place17(list))) as never
 									)
 								)
 							),
@@ -16142,7 +18037,7 @@ function buildUpdateExpressionPostfix$with(node: Held, setter: string, args: rea
 	switch (setter) {
 		case 'expression':
 			return applySetter(args, (value: Admit<NonNullable<T.UpdateExpressionPostfix.Config>['expression']>) =>
-				rebuilt(node, handle, () => buildUpdateExpressionPostfix({ ...config, expression: P.place54(value) }))
+				rebuilt(node, handle, () => buildUpdateExpressionPostfix({ ...config, expression: place54(value) }))
 			);
 		case 'operator':
 			return applySetter(args, (value: Admit<NonNullable<T.UpdateExpressionPostfix.Config>['operator']>) =>
@@ -16213,7 +18108,7 @@ function buildUpdateExpressionPrefix$with(node: Held, setter: string, args: read
 			);
 		case 'expression':
 			return applySetter(args, (value: Admit<NonNullable<T.UpdateExpressionPrefix.Config>['expression']>) =>
-				rebuilt(node, handle, () => buildUpdateExpressionPrefix({ ...config, expression: P.placeExpression(value) }))
+				rebuilt(node, handle, () => buildUpdateExpressionPrefix({ ...config, expression: placeExpression(value) }))
 			);
 	}
 	throw new Error(`update_expression_prefix has no $with.${setter}`);

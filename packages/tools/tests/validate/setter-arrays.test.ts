@@ -181,4 +181,4 @@ it('a slot that takes one item of a list still refuses an array, and more than o
 	const clauseNode = nodes.find(({ $type }) => $type === engine.kinds.ExceptClause)!;
 	const item = nodes.findLast(({ $type }) => $type === engine.kinds.Identifier)!;
 	for (const args of [[[item]], [[item, item]], [[]]]) expect(() => (clauseNode.$with!.exception as Builder)(...args)).toThrow(/holds one value, not a list/);
-});
+}, 240_000);

@@ -57,7 +57,6 @@ import type { AnyUntypedNode as _UntypedNode, NativeSlots, NonEmptyArray, TwoOrM
 import { TSKindId } from './kinds.js';
 import type * as T from './types-internal.js';
 import * as RAW from './factories/raw.js';
-import * as P from './factories/place.js';
 import * as O from './factories/objects.js';
 
 export type ParsedOfData<D> = D extends { readonly $type: infer Id }
@@ -162,7 +161,7 @@ function wrapAlternation$with(node: Held, setter: string, args: readonly unknown
 					wrapAlternation(
 						{
 							...$edited(data),
-							_terms: admitSlot(handle, TSKindId.Alternation, 'terms', P.each(restItems(v), P.place0))
+							_terms: admitSlot(handle, TSKindId.Alternation, 'terms', RAW.placeEach(restItems(v), RAW.place0))
 						},
 						tree
 					)
@@ -215,7 +214,7 @@ function wrapTerm$with(node: Held, setter: string, args: readonly unknown[]): un
 							wrapTerm(
 								{
 									...$edited(data),
-									_term_group: admitSlot(handle, TSKindId.Term, 'termGroups', P.each(restItems(v), P.place1))
+									_term_group: admitSlot(handle, TSKindId.Term, 'termGroups', RAW.placeEach(restItems(v), RAW.place1))
 								},
 								tree
 							)
@@ -498,7 +497,12 @@ function wrapCharacterClass$with(node: Held, setter: string, args: readonly unkn
 					wrapCharacterClass(
 						{
 							...$edited(data),
-							_class_atoms: admitSlot(handle, TSKindId.CharacterClass, 'classAtoms', P.each(restItems(v), P.place3))
+							_class_atoms: admitSlot(
+								handle,
+								TSKindId.CharacterClass,
+								'classAtoms',
+								RAW.placeEach(restItems(v), RAW.place3)
+							)
 						},
 						tree
 					)
@@ -602,7 +606,7 @@ function wrapClassRange$with(node: Held, setter: string, args: readonly unknown[
 			return applySetter(args, (v: NonNullable<T.ClassRange['_start']>) =>
 				rebuilt(node, handle, () =>
 					wrapClassRange(
-						{ ...$edited(data), _start: admitSlot(handle, TSKindId.ClassRange, 'start', P.place4(v)) },
+						{ ...$edited(data), _start: admitSlot(handle, TSKindId.ClassRange, 'start', RAW.place4(v)) },
 						tree
 					)
 				)
@@ -610,7 +614,7 @@ function wrapClassRange$with(node: Held, setter: string, args: readonly unknown[
 		case 'end':
 			return applySetter(args, (v: NonNullable<T.ClassRange['_end']>) =>
 				rebuilt(node, handle, () =>
-					wrapClassRange({ ...$edited(data), _end: admitSlot(handle, TSKindId.ClassRange, 'end', P.place4(v)) }, tree)
+					wrapClassRange({ ...$edited(data), _end: admitSlot(handle, TSKindId.ClassRange, 'end', RAW.place4(v)) }, tree)
 				)
 			);
 	}
@@ -1222,7 +1226,7 @@ function wrapUnicodePropertyValueExpression$with(node: Held, setter: string, arg
 									handle,
 									TSKindId.UnicodePropertyValueExpression,
 									'unicodePropertyValueExpressionGroup',
-									P.place5(v)
+									RAW.place5(v)
 								)
 							},
 							tree
@@ -1336,7 +1340,7 @@ function wrapTermGroup$with(node: Held, setter: string, args: readonly unknown[]
 			return applySetter(args, (v: NonNullable<T.TermGroup['_content']>) =>
 				rebuilt(node, handle, () =>
 					wrapTermGroup(
-						{ ...$edited(data), _content: admitSlot(handle, TSKindId.TermGroup, 'content', P.place6(v)) },
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.TermGroup, 'content', RAW.place6(v)) },
 						tree
 					)
 				)
@@ -1455,7 +1459,7 @@ function wrapCountQuantifierArm$with(node: Held, setter: string, args: readonly 
 								handle,
 								TSKindId.CountQuantifierArm,
 								'countQuantifierGroup',
-								P.place7(v)
+								RAW.place7(v)
 							)
 						},
 						tree
@@ -1533,7 +1537,7 @@ function wrapCharacterClassEscapeArm$with(node: Held, setter: string, args: read
 								handle,
 								TSKindId.CharacterClassEscapeArm,
 								'unicodePropertyValueExpression',
-								P.place8(v)
+								RAW.place8(v)
 							)
 						},
 						tree

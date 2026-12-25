@@ -142,7 +142,7 @@ type SlotInput<Self, K extends keyof SlotHintsOf<Self>> =
 type SlotOptional<Self, K extends keyof SlotHintsOf<Self>> =
 	SlotHintsOf<Self>[K] extends SlotHint<unknown, infer O, boolean, unknown> ? O : false;
 type SetterInput<Self, K extends keyof SlotHintsOf<Self>> = ArraysAsItems<Admit<SlotInput<Self, K>>> | PlacedAt<Self, K>;
-type ArraysAsItems<V> = V extends { readonly $type: unknown } ? V : V extends readonly unknown[] ? ListItems<V> : V;
+type ArraysAsItems<V> = V extends { readonly $type: unknown } ? V : V extends readonly unknown[] ? ListItems<V extends readonly [] ? readonly never[] : V> : V;
 type SlotRest<Self, K extends keyof SlotHintsOf<Self>> =
 	SlotHintsOf<Self>[K] extends SlotHint<unknown, boolean, infer R, unknown> ? R : false;
 type SlotConfig<Self, K extends keyof SlotHintsOf<Self>> =

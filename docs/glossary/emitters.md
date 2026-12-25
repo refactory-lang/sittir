@@ -6629,15 +6629,13 @@ A union of kind ids as a type, `never` for none.
 
 The ids a node of one of these kinds can carry: each kind's own id, the ids of the kinds a supertype stands for, and the member ids of an enum. The placement functions switch on them.
 
-### `packages/codegen/src/emitters/place.ts::placeEmitInput`
+### `packages/codegen/src/emitters/place.ts::placerTexts`
 
-The module `src/factories/place.ts` of a grammar package: one function per distinct slot, and `each`, which runs one over the items of an array. Such a function takes a value and gives back the value the slot stores: a `switch` on the value's kind id has a case for each kind the slot doesn't hold but one of its kinds takes, and builds that kind around it. The slot's own kinds are given back as they are, and so is every value the `switch` doesn't name: the function refuses nothing, and an engine that verifies structure at run time throws for such a value where the node is built. The own kinds are the first case where they are fewer than the kinds it places, so that a value that needs nothing leaves the function first; where they are more, `default` answers for them, which keeps the `switch` short. Two slots that hold the same kinds, with the same default and the same forms, share one function.
+The placement functions of a grammar package by name, each as its source text: one function per distinct slot, and `placeEach`, which runs one over the items of an array. Such a function takes a value and gives back the value the slot stores: a `switch` on the value's kind id has a case for each kind the slot doesn't hold but one of its kinds takes, and builds that kind around it. The slot's own kinds are given back as they are, and so is every value the `switch` doesn't name: the function refuses nothing, and an engine that verifies structure at run time throws for such a value where the node is built. The own kinds are the first case where they are fewer than the kinds it places, so that a value that needs nothing leaves the function first; where they are more, `default` answers for them, which keeps the `switch` short. Two slots that hold the same kinds, with the same default and the same forms, share one function.
+
+The functions stand in `factories/objects.ts`, beside the builders they call: a builder places what its setters are given and a placement builds, so in a module of their own the two would import each other, and whichever loaded first would read the other half-built. `factories/records.ts` imports them by name; a parsed node's setters and the coercers reach them through `factories/raw.ts`, as they reach the builders. A placement builds with the record builders of the engine in scope where it has them (`recordBuilders`), with the module's own builders otherwise.
 
 The raw builders' setters, a parsed node's setters and the coercers all call these functions, so a node is put into the same kind wherever it is given. A slot that takes nothing besides its own kinds has no function and its setters call none.
-
-### `packages/codegen/src/emitters/place.ts::PLACE_NAMESPACE`
-
-The name the generated modules import `place.ts` under.
 
 ### `packages/codegen/src/emitters/place.ts::placerAt`
 
@@ -6645,7 +6643,7 @@ The name of the slot's placement function, or `undefined` for a slot that takes 
 
 ### `packages/codegen/src/emitters/place.ts::placedAt`
 
-The expression that places a setter's value at the owner's slot: `placedItems` for a repeated slot, `placedIn` for another. A hoisted slot's value is left as it is, because the setter of the wrapper it goes into places it.
+The expression that places a setter's value at the owner's slot: `placedItems` for a repeated slot, `placedIn` for another. `factoryScope` is the prefix the module reaches the builders by, and the placement functions with them. A hoisted slot's value is left as it is, because the setter of the wrapper it goes into places it.
 
 ### `packages/codegen/src/emitters/place.ts::placedIn`
 

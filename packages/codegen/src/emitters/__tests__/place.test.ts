@@ -5,14 +5,15 @@ import { itemSlotAt, nodePlacementsAt, placedSlotOf, wordsHeldAt } from '../../c
 import { aloneInArray } from '../../compiler/model/held-lists.ts';
 import { collectKindEntries } from '../../compiler/model/kind-discriminant.ts';
 import { storageNodeOf } from '../../compiler/model/node-map.ts';
-import { placeEmitInput, placedItems, placerAt } from '../place.ts';
+import { placedIn, placedItems, placerAt, placerTexts } from '../place.ts';
 
 const UPSTREAM = {
 	extras: '/\\s/',
 	supertypes: '$._statement, $._expression',
 	rules: [
 		'source: ($) => repeat($.loop)',
-		"loop: ($) => seq('loop', field('body', $._statement), field('name', $.word), optional(field('pace', $.pace)))",
+		"loop: ($) => seq('loop', field('body', $._statement), field('name', $.word), optional(field('pace', $.pace)), optional(field('gate', $.gate)))",
+		"gate: ($) => seq(field('state', choice('open', 'shut')), '{', optional(field('note', $.word)), '}')",
 		"pace: ($) => seq('[', choice('fast', $.word), ']')",
 		'_statement: ($) => choice($.expression_statement, $.block, $.jump)',
 		"jump: ($) => seq('jump', field('target', $.word), field('count', $.digits))",
@@ -31,9 +32,7 @@ async function demo() {
 	const raw = await evaluateTempGrammar(UPSTREAM, '');
 	const { nodeMap, generatedIdTables } = assemblePredicted(raw, withFixtureLexicalRanks(rawIdTablesOf(raw)));
 	const slotAt = (kind: string, name: string) => storageNodeOf(nodeMap.nodes.get(kind)!).slots.find((slot) => slot.name === name)!;
-	const items = placeEmitInput(nodeMap, collectKindEntries(nodeMap, generatedIdTables)).items;
-	const functions = new Map(items.flatMap((item) => (item.kind === 'function' ? [[item.name, item.body.join('\n')] as const] : [])));
-	return { nodeMap, slotAt, functions };
+	return { nodeMap, slotAt, functions: placerTexts(nodeMap, collectKindEntries(nodeMap, generatedIdTables)) };
 }
 
 it('puts a node into the one kind of the slot that takes it, by its kind id, and gives back any other value', async () => {
@@ -45,13 +44,15 @@ it('puts a node into the one kind of the slot that takes it, by its kind id, and
 	]);
 	expect(functions.get(placerAt(body, nodeMap)!)).toBe(
 		[
+			`export function ${placerAt(body, nodeMap)}<T>(value: T): T {`,
 			'  switch (typeof value === "number" ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {',
 			'    case TSKindId.Word:',
 			'    case TSKindId.Call:',
-			'      return F.buildExpressionStatement(value as never) as T;',
+			'      return (recordBuilders<{ readonly buildExpressionStatement: typeof buildExpressionStatement }>()?.buildExpressionStatement ?? buildExpressionStatement)(value as never) as T;',
 			'    default:',
 			'      return value;',
-			'  }'
+			'  }',
+			'}'
 		].join('\n')
 	);
 });
@@ -68,14 +69,25 @@ it('puts a word that a slot\'s only kind holds as fixed text into that kind, by 
 	expect(functions.get(placerAt(pace, nodeMap)!)).toMatch(/case TSKindId\.Fast\w*:/);
 });
 
+it('puts neither a word nor a node into a kind that would add text of its own to it', async () => {
+	const { nodeMap, slotAt } = await demo();
+	const gate = slotAt('loop', 'gate');
+	expect(wordsHeldAt(slotAt('gate', 'state'))).toHaveLength(2);
+	expect(placedSlotOf('gate', nodeMap)).toBeUndefined();
+	expect(nodePlacementsAt(gate, nodeMap)).toEqual([]);
+	expect(placerAt(gate, nodeMap)).toBeUndefined();
+});
+
 it('writes one function for slots that take the same nodes, and none for a slot that takes its own kinds alone', async () => {
 	const { nodeMap, slotAt, functions } = await demo();
 	const [body, statements, name] = [slotAt('loop', 'body'), storageNodeOf(nodeMap.nodes.get('block')!).slots[0]!, slotAt('loop', 'name')];
 	expect(placerAt(statements, nodeMap)).toBe(placerAt(body, nodeMap));
-	expect(placedItems(statements, 'items', nodeMap)).toBe(`P.each(items, P.${placerAt(body, nodeMap)})`);
+	expect(placedItems(statements, 'items', nodeMap)).toBe(`placeEach(items, ${placerAt(body, nodeMap)})`);
+	expect(placedItems(statements, 'items', nodeMap, 'RAW.')).toBe(`RAW.placeEach(items, RAW.${placerAt(body, nodeMap)})`);
+	expect(placedIn(body, 'value', nodeMap, 'RAW.')).toBe(`RAW.${placerAt(body, nodeMap)}(value)`);
 	expect(placerAt(name, nodeMap)).toBeUndefined();
 	expect(placedItems(name, 'items', nodeMap)).toBe('items');
-	expect([...functions.keys()].filter((name) => name !== 'each').length).toBe(new Set([...nodeMap.nodes.values()].flatMap((node) => storageNodeOf(node).slots.flatMap((slot) => placerAt(slot, nodeMap) ?? []))).size);
+	expect([...functions.keys()].filter((name) => name !== 'placeEach').length).toBe(new Set([...nodeMap.nodes.values()].flatMap((node) => storageNodeOf(node).slots.flatMap((slot) => placerAt(slot, nodeMap) ?? []))).size);
 });
 
 it('reads a list node that is an array\'s only item as that list, unless the list holds its own kind', async () => {

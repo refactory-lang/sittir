@@ -59,7 +59,6 @@ export const EMITTERS: { readonly [M in EmitModule]: PinnedEmitter<M> } = {
 	'src/factories/overlays/groups.ts': emitTypes,
 	'src/factories/overlays/ir.ts': emitTypes,
 	'src/factories/coerce.ts': emitTypes,
-	'src/factories/place.ts': emitTypes,
 	'src/factories/loose.ts': emitTypes,
 	'src/factories/strict.ts': emitTypes,
 	'src/ir.ts': emitTypes,

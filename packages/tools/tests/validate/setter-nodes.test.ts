@@ -90,8 +90,11 @@ interface Given {
 	readonly isList: boolean;
 }
 
+/** Calls whose types take a token's own kind id where the slot stores the word's kind: the setter stores the token's id, the builder refuses it. */
+const TOKEN_IDS_TAKEN: { readonly [Grammar in (typeof GRAMMARS)[number]]?: readonly string[] } = { python: ['ImportFromStatement.content given #Star alone'] };
+
 /** Whether a side took a kind id as a number: a number and a kind id look the same at run time. */
-const readsAsNumber = (value: Node | number, texts: readonly string[]): boolean => typeof value === 'number' && texts.some((text) => text === 'throws' || text.includes(String(value)));
+const readsAsNumber = (value: Node | number, texts: readonly string[]): boolean => typeof value === 'number' && texts.some((text) => text.includes(String(value)));
 
 /** Every slot given every input, alone and in an array. Left out is an array around the slot's own list where both sides build that list: at some slots only the builder's types take it. */
 function* givenIn({ slots, inputs, names }: Corpus): Generator<Given> {
@@ -152,9 +155,10 @@ describe.each(GRAMMARS)('a node or a kind id given to a slot (%s)', (grammar) =>
 		expect(
 			typed.flatMap(({ given: { slot, built, set }, builder: { what }, setter }) => {
 				if (refused.has(setter)) return built === set && built !== 'throws' && settable.has(slot) ? [`${what}: only the builder's types take it`] : [];
-				return built === set ? [] : [`${what}: the setter writes ${JSON.stringify(set)}, not ${JSON.stringify(built)}`];
+				return built === set || TOKEN_IDS_TAKEN[grammar]?.includes(what) === true ? [] : [`${what}: the setter writes ${JSON.stringify(set)}, not ${JSON.stringify(built)}`];
 			})
 		).toEqual([]);
+		expect(typed.flatMap(({ given: { built, set }, builder: { what } }) => (built !== set && TOKEN_IDS_TAKEN[grammar]?.includes(what) === true ? [what] : []))).toEqual(TOKEN_IDS_TAKEN[grammar] ?? []);
 		expect(asked.filter(({ given: { slot }, builder, setter }) => refused.has(builder) && !refused.has(setter) && buildable.has(slot)).map(({ builder: { what } }) => `${what}: only the setter's types take it`)).toEqual([]);
 	}, 480_000);
 });

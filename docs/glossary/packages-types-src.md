@@ -338,7 +338,7 @@ What a setter of one value takes: the slot's own input and the nodes and kind id
 
 ### `packages/types/src/node-surface.ts::ArraysAsItems`
 
-A type with each array in it as a `ListItems`, so that no list node passes for one.
+A type with each array in it as a `ListItems`, so that no list node passes for one. An empty array is written `readonly never[]`, which only `[]` fits: beside `readonly []`, whose length is a literal, TypeScript tells the arrays of the union apart by `length` and then compares the rest member by member, where a tuple's last item is not one, so rust's match arms would pass without the last one.
 
 ### `packages/types/src/node-surface.ts::KeyInput`
 

@@ -202,7 +202,7 @@ export function bareNodeKindsOf(slot: AssembledNonterminal, nodeMap: NodeMap): r
 
 export function placedSlotOf(kind: string, nodeMap: NodeMap): AssembledNonterminal | undefined {
 	const node = nodeMap.nodes.get(kind);
-	return node === undefined ? undefined : (bareContentSlot(node, nodeMap) ?? listSlotOf(node, nodeMap));
+	return node === undefined ? undefined : (bareSlotOf(node, nodeMap) ?? heldContentSlot(node, nodeMap) ?? listSlotOf(node, nodeMap));
 }
 
 export function itemSlotAt(slot: AssembledNonterminal, nodeMap: NodeMap, within: ReadonlySet<string> = new Set()): AssembledNonterminal | undefined {

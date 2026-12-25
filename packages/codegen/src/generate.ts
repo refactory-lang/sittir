@@ -69,7 +69,6 @@ export interface GeneratedFiles {
 	utils: string;
 	reparseHosts?: string;
 	from: string;
-	place: string;
 	consts: string;
 	options: string;
 	index: string;
@@ -321,7 +320,6 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			utils,
 			reparseHosts,
 			from: await moduleText('src/factories/coerce.ts', 'factories/coerce.ts', emitted.from),
-			place: await moduleText('src/factories/place.ts', 'factories/place.ts', emitted.place),
 			consts,
 			options,
 			index,

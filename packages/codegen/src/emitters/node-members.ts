@@ -92,7 +92,7 @@ export interface NodeMemberSpec {
 
 export function hoistedArgsWrap(chain: WrapperChain, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], factoryScope: string, slot: AssembledNonterminal, from = 0): string {
 	const last = chain.slots.at(-1)!;
-	const arrow = chainWrapExpr(chain, nodeMap, factoryScope, !isRequired(slot), from, (value, items) => (items ? placedItems : placedIn)(last, value, nodeMap));
+	const arrow = chainWrapExpr(chain, nodeMap, factoryScope, !isRequired(slot), from, (value, items) => (items ? placedItems : placedIn)(last, value, nodeMap, factoryScope));
 	const rest = arrow.startsWith('(v: readonly never[])');
 	const whole = wholeHops(chain, nodeMap, from).map((hop) => kindDiscriminantExpr(chain.storage[hop]!, nodeMap, kindEntries));
 	return rest ? `(args: readonly never[]) => [(${arrow})(${whole.length === 0 ? 'args' : `wholeOr(args, [${whole.join(', ')}])`})]` : `(args: readonly never[]) => args.map((v) => wrapHoisted(v, ${arrow}, ${kindDiscriminantExpr(chain.storage[from]!, nodeMap, kindEntries)}))`;

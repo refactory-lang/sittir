@@ -61,7 +61,7 @@ import { keywordPresenceKind, resolveFieldStorageInfo } from '../compiler/model/
 import { siblingLeads } from '../compiler/model/spelled-trivia.ts';
 import type { TriviaSibling } from '../compiler/model/spelled-trivia.ts';
 import { arrayKindAt, defaultArmKindOf, heldContentSlot, kindsTakenAlone, kindsTakenAsItem, kindsTakenBare, kindsTakenByContent, kindsTakenByDefault, slotResolverKinds } from '../compiler/model/from.ts';
-import { PLACE_NAMESPACE, placerAt } from './place.ts';
+import { placerAt } from './place.ts';
 import type { TextKindCheck } from '@sittir/model/from';
 
 export interface EmitFromConfig extends InnerSideCtx {
@@ -172,7 +172,6 @@ function importsOf(source: string, typeOnly: boolean, names: readonly [string, .
 
 const IMPORT_CANDIDATES: readonly ModuleImport[] = [
 	{ kind: 'namespaceImport', source: './raw.js', name: 'RawBuilders', typeOnly: false },
-	{ kind: 'namespaceImport', source: './place.js', name: PLACE_NAMESPACE, typeOnly: false },
 	importsOf('../consts.js', false, ['TOKEN_INTERIORS']),
 	importsOf('@sittir/common/utils', false, ['lexedConfig', 'interiorPattern', 'numberText', 'spelledForm', 'spelledInterior', 'refuseSiblingLead']),
 	{ kind: 'namespaceImport', source: '../types-internal.js', name: 'T', typeOnly: true },
@@ -1250,7 +1249,7 @@ function buildInternedArrayResolverCall(
 	const branchArr = intern(branchKinds);
 	const helper = fieldMultiple ? '_resolveMany' : '_resolveOne';
 	const tArg = elementType ? `<${elementType}>` : '';
-	const given = [defaultArmKind === undefined ? undefined : asciiJson(defaultArmKind), site?.[0], site?.[1], site?.[2], placer === undefined ? undefined : `${PLACE_NAMESPACE}.${placer}`];
+	const given = [defaultArmKind === undefined ? undefined : asciiJson(defaultArmKind), site?.[0], site?.[1], site?.[2], placer === undefined ? undefined : `RawBuilders.${placer}`];
 	const args = given.slice(0, given.findLastIndex((arg) => arg !== undefined) + 1).map((arg) => arg ?? 'undefined');
 	return `${helper}${tArg}(${[prop, leafArr, branchArr, ...args].join(', ')})`;
 }
