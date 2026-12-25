@@ -46,6 +46,21 @@ function variantsOf(bodies: ReadonlyMap<string, unknown>, owner: string, seen: S
 	return found;
 }
 
+export const holdsLift = (body: unknown, lift: string): boolean => liftSite(body, lift, null) !== undefined;
+
+export function liftHoldersOf(bodies: Readonly<Record<string, unknown>>): ReadonlyMap<string, readonly string[]> {
+	const holders = new Map<string, Set<string>>();
+	const collect = (rule: unknown, holder: string): void => {
+		if (Array.isArray(rule)) for (const member of rule) collect(member, holder);
+		else if (isRecord(rule)) {
+			if (rule.type === 'SYMBOL' && typeof rule.name === 'string' && isEnrichGroupLiftSymbol(rule)) (holders.get(rule.name) ?? holders.set(rule.name, new Set()).get(rule.name)!).add(holder);
+			for (const value of Object.values(rule)) collect(value, holder);
+		}
+	};
+	for (const [holder, body] of Object.entries(bodies)) collect(body, holder);
+	return new Map([...holders].map(([lift, by]) => [lift, [...by].filter((holder) => holder !== lift)]));
+}
+
 function liftSite(rule: unknown, lift: string, field: string | null): string | null | undefined {
 	if (Array.isArray(rule)) {
 		for (const member of rule) {
