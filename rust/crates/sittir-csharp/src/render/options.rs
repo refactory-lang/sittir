@@ -2255,7 +2255,6 @@ impl ::sittir_core::options::OptionSites for Sites {
 pub type Options = ::sittir_core::options::Options<Sites>;
 
 #[cfg(test)]
-
 mod resolve_tests {
     use super::*;
 

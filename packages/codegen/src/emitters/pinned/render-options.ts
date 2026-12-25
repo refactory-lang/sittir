@@ -228,7 +228,7 @@ export function emitRenderOptions(
 
 	const lastArm = t.lastMatchArm({ pattern: kinds.WildcardPattern, body: str('') });
 	const textArms = input.whitespace.map((w) =>
-		t.matchArmWithComma({
+		t.matchArm.withComma({
 			pattern: t.tupleStructPattern({ type: 'KindId', arguments: [num(w.id)] }),
 			body: str(w.text)
 		})
@@ -251,7 +251,7 @@ export function emitRenderOptions(
 				arguments: t.arguments()
 			})
 		});
-	const lookup = (name: string, parameter: string, returnType: Type, from: string, column: string) => [
+	const lookup = (name: string, parameter: string, returnType: Type, from: string, column: number) => [
 		mustUse(),
 		t.functionItem({
 			visibilityModifier: 'pub',
@@ -259,7 +259,7 @@ export function emitRenderOptions(
 			parameters: t.parameters(t.parametersElements(t.parameter({ name: 'site', type: parameter }))),
 			returnType,
 			body: t.block({
-				trailingExpression: t.fieldExpression({ object: siteTable(from), property: num(Number(column)) })
+				trailingExpression: t.fieldExpression({ object: siteTable(from), property: num(column) })
 			})
 		})
 	];
@@ -271,7 +271,7 @@ export function emitRenderOptions(
 			'SiteId',
 			t.referenceType({ lifetime: t.lifetime('static'), type: t.sliceType('KindId') }),
 			'SPACING_SITES',
-			'3'
+			3
 		),
 		documented(
 			pubConst('LAYOUT_KINDS', sliceRef('KindId'), slice(input.whitespace.map((w) => kindId(w.id)))),
@@ -403,7 +403,7 @@ export function emitRenderOptions(
 				})
 			})
 		}),
-		...lookup('delimiter_allowed', 'FlankId', 'Delimiter', 'DELIMITER_SITES', '2')
+		...lookup('delimiter_allowed', 'FlankId', 'Delimiter', 'DELIMITER_SITES', 2)
 	];
 
 	const addressNode = (node: AddressNodeInput): ReturnType<typeof struct> => {
@@ -460,7 +460,7 @@ export function emitRenderOptions(
 				})
 			)
 		),
-		t.structItemUnit({ visibilityModifier: 'pub', name: 'Sites' }),
+		t.structItem.unit({ visibilityModifier: 'pub', name: 'Sites' }),
 		gap(
 			t.implItem.positiveClause({
 				trait: inOptions('OptionSites'),
@@ -512,7 +512,7 @@ export function emitRenderOptions(
 			[word(base), kinds.Dot, word('spacing'), t.delimTokenTree.bracket(word('i')), kinds.Dot, word('arm')] as const;
 		return t.forExpression({
 			target: 'i',
-			iterable: t.rangeExpressionBounded({
+			iterable: t.rangeExpression.bounded({
 				start: num(0),
 				operator: kinds.DotDot,
 				end: method(t.fieldExpression({ object: 'table', property: 'spacing' }), 'len')
@@ -589,62 +589,52 @@ export function emitRenderOptions(
 		})
 	});
 	const { branch, differing, refused, unbalanced } = input.tests;
-	const tests = gap(
-		t.modItem.inline({
-			name: 'resolve_tests',
-			body: [
-				t.useDeclaration({ argument: t.useWildcard({ path: kinds.Super }) }),
-				gap(resolve),
-				...testFn(
-					'no_options_leaves_the_defaults',
-					assertEq(word('resolve'), tree(str('{}')), kinds.Comma, word('Ok'), tree(word('defaults'), tree()))
-				),
-				...testFn(
-					'an_unknown_key_is_refused',
-					assertEq(
-						word('resolve'),
-						tree(t.rawStringLiteral({ prefix: 'r', stringContent: '{"no_such_address":1}' })),
-						kinds.Comma,
-						word('Err'),
-						tree(str('options: unknown key no_such_address'), kinds.Dot, word('to_string'), tree())
-					)
-				),
-				...(branch === undefined ? [] : refusal('an_unknown_key_beneath_a_branch_names_the_branch', branch)),
-				...(differing === undefined
-					? []
-					: testFn(
-							'a_differing_admitted_value_changes_only_its_own_sites',
-							letOf(
-								'table',
-								method(t.callExpression({ function: 'resolve', arguments: t.arguments(str(differing.json)) }), 'unwrap')
-							),
-							letOf('expected', call('defaults')),
-							letOf('named', array(differing.consts)),
-							perSite(differing.value),
-							assertEq(
-								word('table'),
-								kinds.Dot,
-								word('delimiter'),
-								kinds.Comma,
-								word('expected'),
-								kinds.Dot,
-								word('delimiter')
-							),
-							assertEq(
-								word('table'),
-								kinds.Dot,
-								word('indent'),
-								kinds.Comma,
-								word('expected'),
-								kinds.Dot,
-								word('indent')
-							)
-						)),
-				...(refused === undefined ? [] : refusal('a_value_the_site_does_not_admit_is_refused_with_its_path', refused)),
-				...(unbalanced === undefined ? [] : refusal('an_unbalanced_indent_is_refused', unbalanced))
-			]
-		})
-	);
+	const tests = t.modItem.inline({
+		name: 'resolve_tests',
+		body: [
+			t.useDeclaration({ argument: t.useWildcard({ path: kinds.Super }) }),
+			gap(resolve),
+			...testFn(
+				'no_options_leaves_the_defaults',
+				assertEq(word('resolve'), tree(str('{}')), kinds.Comma, word('Ok'), tree(word('defaults'), tree()))
+			),
+			...testFn(
+				'an_unknown_key_is_refused',
+				assertEq(
+					word('resolve'),
+					tree(t.rawStringLiteral({ prefix: 'r', stringContent: '{"no_such_address":1}' })),
+					kinds.Comma,
+					word('Err'),
+					tree(str('options: unknown key no_such_address'), kinds.Dot, word('to_string'), tree())
+				)
+			),
+			...(branch === undefined ? [] : refusal('an_unknown_key_beneath_a_branch_names_the_branch', branch)),
+			...(differing === undefined
+				? []
+				: testFn(
+						'a_differing_admitted_value_changes_only_its_own_sites',
+						letOf(
+							'table',
+							method(t.callExpression({ function: 'resolve', arguments: t.arguments(str(differing.json)) }), 'unwrap')
+						),
+						letOf('expected', call('defaults')),
+						letOf('named', array(differing.consts)),
+						perSite(differing.value),
+						assertEq(
+							word('table'),
+							kinds.Dot,
+							word('delimiter'),
+							kinds.Comma,
+							word('expected'),
+							kinds.Dot,
+							word('delimiter')
+						),
+						assertEq(word('table'), kinds.Dot, word('indent'), kinds.Comma, word('expected'), kinds.Dot, word('indent'))
+					)),
+			...(refused === undefined ? [] : refusal('a_value_the_site_does_not_admit_is_refused_with_its_path', refused)),
+			...(unbalanced === undefined ? [] : refusal('an_unbalanced_indent_is_refused', unbalanced))
+		]
+	});
 	const cfgTest = gap(t.attributeItem(t.attribute.input({ path: 'cfg', arguments: tree(word('test')) })));
 
 	const root = t.sourceFile({

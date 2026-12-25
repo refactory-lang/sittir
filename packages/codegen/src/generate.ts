@@ -10,7 +10,7 @@ import { renderModuleSrcDir } from './emitters/render-module-paths.ts';
 import { kindIdsEmitInput } from './emitters/kind-id-rust.ts';
 import { fieldIdsEmitInput } from './emitters/field-id-rust.ts';
 import { configEmitInput } from './emitters/config.ts';
-import { grammarPackage, isGrammar, isStableGrammar, nativeCrateDir, parserNameOf, REPO_ROOT, type GrammarPackage } from './grammars.ts';
+import { grammarPackage, isStableGrammar, nativeCrateDir, parserNameOf, REPO_ROOT, type GrammarPackage } from './grammars.ts';
 import { emitEnrichedShapeSource } from './grammar-shapes/emit-grammar-shape.ts';
 import { descriptorEmitInput, indexEmitInput } from './emitters/index-file.ts';
 import { buildNodeModel, printNodeModel } from './emitters/node-model.ts';
@@ -293,11 +293,11 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			(Object.entries(emitted.overlayModules) as [OverlayModulePath, TypesEmitInput][]).map(async ([path, input]) => [path, await moduleText(`src/${path}`, path, input)] as const)
 		);
 
-		const parts = emitted.renderModule?.emit;
+		const draft = emitted.renderModule;
 		const renderModule =
-			parts === undefined || !isGrammar(cfg.grammar)
+			draft === undefined
 				? undefined
-				: { emit: completeRenderModule(cfg.grammar, parts, await moduleText('src/render/options.rs', join(renderModuleSrcDir(cfg.grammar), 'options.rs'), parts.optionsInput)) };
+				: { emit: completeRenderModule(draft.grammar, draft.emit, await moduleText('src/render/options.rs', join(renderModuleSrcDir(cfg.grammar), 'options.rs'), draft.emit.optionsInput)) };
 		const nativeCrate = nativeCrateInput(cfg.grammar, parserNameOf(grammarPackage(cfg.grammar)));
 		const result: GeneratedFiles = {
 			renderEngine,

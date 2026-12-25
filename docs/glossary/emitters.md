@@ -15030,7 +15030,7 @@ What one `emitRenderModule` pass gives: `node.rs`, `records.ts`, the helper slot
 
 ### `packages/codegen/src/emitters/render-module.ts::RenderModuleDraft`
 
-The render module before `options.rs` and the hash files are written.
+The render module before `options.rs` and the hash files are written, with the grammar it was emitted for.
 
 ### `packages/codegen/src/emitters/render-module.ts::completeRenderModule`
 

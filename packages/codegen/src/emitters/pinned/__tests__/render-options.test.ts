@@ -47,6 +47,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the render options through the
 			expect(text).toContain(line);
 		}
 		expect(text).not.toContain('indent: "');
+		expect(text).toContain('#[cfg(test)]\nmod resolve_tests {');
 		expect(text).not.toContain('fn an_unbalanced_indent_is_refused');
 	});
 });

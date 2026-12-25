@@ -158,6 +158,7 @@ export interface RenderModuleBundle {
 }
 
 export interface RenderModuleDraft {
+	grammar: GrammarName;
 	emit: RustRenderModuleParts;
 }
 
@@ -202,7 +203,7 @@ interface SynthesizeRenderModuleBundleConfig extends RenderOptionsInputs {
 
 function synthesizeRenderModuleBundle(config: SynthesizeRenderModuleBundleConfig): RenderModuleDraft {
 	const { grammar, nodeMap, generatedIdTables, templates, ...inputs } = config;
-	return { emit: emitRenderModule(grammar, templates, nodeMap, generatedIdTables, inputs) };
+	return { grammar, emit: emitRenderModule(grammar, templates, nodeMap, generatedIdTables, inputs) };
 }
 
 export class RenderModuleEmitter implements CodegenEmitter<RenderModuleDraft, EmittedTemplates> {
