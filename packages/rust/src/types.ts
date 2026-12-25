@@ -23,6 +23,7 @@ import type {
 	GrammarTypeMap,
 	NodeMethods,
 	HoldsTrivia,
+	WithEdits,
 	HoldsTree,
 	HoldsSource,
 	SavesFile,
@@ -67,6 +68,7 @@ import type {
 } from './types-internal.js';
 import type * as T from './types-internal.js';
 import type { KindMembers } from './is.js';
+import type { ir } from './ir.js';
 export type LeafScalarMap = {
 	[TSKindId.TrueKeyword]: true;
 	[TSKindId.FalseKeyword]: false;
@@ -28422,11 +28424,22 @@ export namespace RawStringLiteral {
 
 export namespace LineComment {
 	export type Config = ConfigFor<TSKindId.LineComment>;
-	export interface Bound extends BoundOf<T.LineComment, BoundByKindId>, NodeMethods, HoldsSource {
+	export interface Bound
+		extends
+			BoundOf<T.LineComment, BoundByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource {
 		readonly $type: T.LineComment['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.LineComment, ParsedByKindId>, NodeMethods, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends
+			ParsedOf<T.LineComment, ParsedByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource,
+			HoldsTree {
 		readonly $type: T.LineComment['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -28443,11 +28456,22 @@ export namespace LineComment {
 
 export namespace BlockComment {
 	export type Config = ConfigFor<TSKindId.BlockComment>;
-	export interface Bound extends BoundOf<T.BlockComment, BoundByKindId>, NodeMethods, HoldsSource {
+	export interface Bound
+		extends
+			BoundOf<T.BlockComment, BoundByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource {
 		readonly $type: T.BlockComment['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.BlockComment, ParsedByKindId>, NodeMethods, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends
+			ParsedOf<T.BlockComment, ParsedByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource,
+			HoldsTree {
 		readonly $type: T.BlockComment['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -31509,11 +31533,22 @@ export namespace MatchArmBlock {
 
 export namespace LineCommentDocOuter {
 	export type Config = ConfigFor<TSKindId.LineCommentDocOuter>;
-	export interface Bound extends BoundOf<T.LineCommentDocOuter, BoundByKindId>, NodeMethods, HoldsSource {
+	export interface Bound
+		extends
+			BoundOf<T.LineCommentDocOuter, BoundByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource {
 		readonly $type: T.LineCommentDocOuter['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.LineCommentDocOuter, ParsedByKindId>, NodeMethods, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends
+			ParsedOf<T.LineCommentDocOuter, ParsedByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource,
+			HoldsTree {
 		readonly $type: T.LineCommentDocOuter['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -31528,11 +31563,22 @@ export namespace LineCommentDocOuter {
 
 export namespace LineCommentDocInner {
 	export type Config = ConfigFor<TSKindId.LineCommentDocInner>;
-	export interface Bound extends BoundOf<T.LineCommentDocInner, BoundByKindId>, NodeMethods, HoldsSource {
+	export interface Bound
+		extends
+			BoundOf<T.LineCommentDocInner, BoundByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource {
 		readonly $type: T.LineCommentDocInner['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.LineCommentDocInner, ParsedByKindId>, NodeMethods, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends
+			ParsedOf<T.LineCommentDocInner, ParsedByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource,
+			HoldsTree {
 		readonly $type: T.LineCommentDocInner['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -31547,12 +31593,22 @@ export namespace LineCommentDocInner {
 
 export namespace BlockCommentDocOuter {
 	export type Config = ConfigFor<TSKindId.BlockCommentDocOuter>;
-	export interface Bound extends BoundOf<T.BlockCommentDocOuter, BoundByKindId>, NodeMethods, HoldsSource {
+	export interface Bound
+		extends
+			BoundOf<T.BlockCommentDocOuter, BoundByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource {
 		readonly $type: T.BlockCommentDocOuter['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.BlockCommentDocOuter, ParsedByKindId>, NodeMethods, HoldsSource, HoldsTree {
+		extends
+			ParsedOf<T.BlockCommentDocOuter, ParsedByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource,
+			HoldsTree {
 		readonly $type: T.BlockCommentDocOuter['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -31567,12 +31623,22 @@ export namespace BlockCommentDocOuter {
 
 export namespace BlockCommentDocInner {
 	export type Config = ConfigFor<TSKindId.BlockCommentDocInner>;
-	export interface Bound extends BoundOf<T.BlockCommentDocInner, BoundByKindId>, NodeMethods, HoldsSource {
+	export interface Bound
+		extends
+			BoundOf<T.BlockCommentDocInner, BoundByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource {
 		readonly $type: T.BlockCommentDocInner['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.BlockCommentDocInner, ParsedByKindId>, NodeMethods, HoldsSource, HoldsTree {
+		extends
+			ParsedOf<T.BlockCommentDocInner, ParsedByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource,
+			HoldsTree {
 		readonly $type: T.BlockCommentDocInner['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -33364,11 +33430,12 @@ export namespace CrateVisibilityModifier {
 
 export namespace TokenRepetitionPatternText {
 	export type Config = TokenRepetitionPatternTextNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<RustTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.TokenRepetitionPatternText;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<RustTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.TokenRepetitionPatternText;
 		$text(): string;
 	}
@@ -33381,11 +33448,12 @@ export namespace TokenRepetitionPatternText {
 
 export namespace StringOpen {
 	export type Config = StringOpenNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<RustTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.StringOpen;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<RustTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.StringOpen;
 		$text(): string;
 	}
@@ -33398,11 +33466,12 @@ export namespace StringOpen {
 
 export namespace Identifier {
 	export type Config = IdentifierNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<RustTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.Identifier;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<RustTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.Identifier;
 		$text(): string;
 	}
@@ -33415,11 +33484,12 @@ export namespace Identifier {
 
 export namespace CharLiteralEmpty {
 	export type Config = CharLiteralEmptyNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<RustTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.CharLiteralEmpty;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<RustTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.CharLiteralEmpty;
 		$text(): string;
 	}
@@ -33432,11 +33502,11 @@ export namespace CharLiteralEmpty {
 
 export namespace LineCommentExtraSlashes {
 	export type Config = LineCommentExtraSlashesNs['Config'];
-	export interface Bound extends NodeMethods, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsSource {
 		readonly $type: TSKindId.LineCommentExtraSlashes;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethods, HoldsSource, HoldsTree {
+	export interface Parsed extends NodeMethods<typeof ir>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.LineCommentExtraSlashes;
 		$text(): string;
 	}
@@ -33449,11 +33519,11 @@ export namespace LineCommentExtraSlashes {
 
 export namespace LineCommentRegular {
 	export type Config = LineCommentRegularNs['Config'];
-	export interface Bound extends NodeMethods, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsSource {
 		readonly $type: TSKindId.LineCommentRegular;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethods, HoldsSource, HoldsTree {
+	export interface Parsed extends NodeMethods<typeof ir>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.LineCommentRegular;
 		$text(): string;
 	}
@@ -33466,11 +33536,11 @@ export namespace LineCommentRegular {
 
 export namespace BlockCommentRegular {
 	export type Config = BlockCommentRegularNs['Config'];
-	export interface Bound extends NodeMethods, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsSource {
 		readonly $type: TSKindId.BlockCommentRegular;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethods, HoldsSource, HoldsTree {
+	export interface Parsed extends NodeMethods<typeof ir>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.BlockCommentRegular;
 		$text(): string;
 	}
@@ -33483,11 +33553,12 @@ export namespace BlockCommentRegular {
 
 export namespace FloatLiteral {
 	export type Config = FloatLiteralNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<RustTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.FloatLiteral;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<RustTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.FloatLiteral;
 		$text(): string;
 	}
@@ -33500,11 +33571,12 @@ export namespace FloatLiteral {
 
 export namespace StringContent {
 	export type Config = StringContentNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<RustTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.StringContent;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<RustTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.StringContent;
 		$text(): string;
 	}
@@ -33517,11 +33589,12 @@ export namespace StringContent {
 
 export namespace RawStringLiteralContent {
 	export type Config = RawStringLiteralContentNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<RustTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.RawStringLiteralContent;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<RustTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.RawStringLiteralContent;
 		$text(): string;
 	}
@@ -33534,11 +33607,11 @@ export namespace RawStringLiteralContent {
 
 export namespace DocComment {
 	export type Config = DocCommentNs['Config'];
-	export interface Bound extends NodeMethods, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsSource {
 		readonly $type: TSKindId.DocComment;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethods, HoldsSource, HoldsTree {
+	export interface Parsed extends NodeMethods<typeof ir>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.DocComment;
 		$text(): string;
 	}
@@ -33551,11 +33624,11 @@ export namespace DocComment {
 
 export namespace BlockCommentContent {
 	export type Config = BlockCommentContentNs['Config'];
-	export interface Bound extends NodeMethods, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsSource {
 		readonly $type: TSKindId.BlockCommentContent;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethods, HoldsSource, HoldsTree {
+	export interface Parsed extends NodeMethods<typeof ir>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.BlockCommentContent;
 		$text(): string;
 	}
@@ -33568,11 +33641,12 @@ export namespace BlockCommentContent {
 
 export namespace ErrorSentinel {
 	export type Config = ErrorSentinelNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<RustTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.ErrorSentinel;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<RustTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.ErrorSentinel;
 		$text(): string;
 	}
@@ -33877,7 +33951,9 @@ export interface RustTypeMap extends GrammarTypeMap {
 	readonly trivia: Comment | Layout;
 }
 
-export type NodeMethodsOf = NodeMethods & HoldsTrivia<RustTypeMap['trivia']>;
+export type NodeMethodsOf = NodeMethods<typeof ir> &
+	HoldsTrivia<RustTypeMap['trivia']> &
+	WithEdits<typeof ir, BoundByKindId>;
 
 export type TriviaSetterOf<Self> = TriviaSetter<Self, RustTypeMap['trivia']>;
 

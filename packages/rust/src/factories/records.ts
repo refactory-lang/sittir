@@ -29,6 +29,7 @@ import {
 	nodeEquals,
 	RECEIVER,
 	SELF,
+	handleUpdate,
 	handleToString,
 	leafLiteral,
 	restItems,
@@ -218,6 +219,7 @@ function leafTokenRepetitionPatternText(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
+		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
@@ -4407,6 +4409,7 @@ function leafStringOpen(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
+		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
@@ -4530,6 +4533,7 @@ function leafIdentifier(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
+		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
@@ -5978,6 +5982,7 @@ function leafCharLiteralEmpty(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
+		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
@@ -6878,6 +6883,7 @@ function leafLineCommentExtraSlashes(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$engine: handleEngine,
+		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
 	(node as { [SELF]?: object })[SELF] = node;
@@ -6948,6 +6954,7 @@ function leafLineCommentRegular(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$engine: handleEngine,
+		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
 	(node as { [SELF]?: object })[SELF] = node;
@@ -7018,6 +7025,7 @@ function leafBlockCommentRegular(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$engine: handleEngine,
+		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
 	(node as { [SELF]?: object })[SELF] = node;
@@ -7953,6 +7961,7 @@ function leafFloatLiteral(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
+		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
@@ -7989,6 +7998,7 @@ function leafStringContent(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
+		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
@@ -8026,6 +8036,7 @@ function leafRawStringLiteralContent(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
+		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
@@ -8105,6 +8116,7 @@ function leafDocComment(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$engine: handleEngine,
+		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
 	(node as { [SELF]?: object })[SELF] = node;
@@ -8141,6 +8153,7 @@ function leafBlockCommentContent(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$engine: handleEngine,
+		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
 	(node as { [SELF]?: object })[SELF] = node;
@@ -8421,6 +8434,7 @@ function leafErrorSentinel(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
+		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };

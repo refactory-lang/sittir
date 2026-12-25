@@ -1,6 +1,7 @@
 import type { AnyUntypedNode, ErrorNode, ErrorRegion, GrammarTriviaEntry, TriviaItem, TriviaSetter } from './core-types.ts';
 import type { IndentOption } from './options.ts';
 import type { Admit, HoldsSource, HoldsTree, Snapshot } from './node-surface.ts';
+import type { DraftBuilders, DraftCallback } from './draft-surface.ts';
 import type { IsExactly } from './type-utils.ts';
 import type { KindMembership, QueryFacet, QueryModifiers, NativeSlots, QueryPaths, QuerySlotModifiers, QuerySlots } from './query.ts';
 import type { PortableCarried, PortableModules, PortableSurface } from './portable.ts';
@@ -109,7 +110,7 @@ export interface GrammarTypeMap {
 	readonly trivia: unknown;
 }
 
-export interface NodeMethods {
+export interface NodeMethods<Build = unknown> {
 	$render(): string;
 	/**
 	 * The node's rendered text, the same as `$render()`, so a node interpolated into a template string or
@@ -136,6 +137,19 @@ export interface NodeMethods {
 	 * @returns `true` when `other` names the same node of the same engine, of the same kind.
 	 */
 	$equals(other: unknown): boolean;
+	/**
+	 * Edits the tree this node is in, where the node stands: `callback` gets a draft of the node and the builders of its
+	 * language, and what it changes is written into the tree once it returns. A callback that changes nothing leaves the
+	 * tree and its views as they were. After a change every node read from the tree before it is out of date, this one
+	 * too unless it is the root: read them again from the root, which a caller who edits through a child keeps, above all
+	 * across an `await`.
+	 *
+	 * @param callback - A synchronous function that changes the draft; what it returns is ignored.
+	 * @throws When the node's engine is disposed, when the node was released or read before another change of its tree,
+	 *   when the callback is asynchronous or returns a promise, when a callback is editing the same tree, and when the
+	 *   draft breaks the grammar.
+	 */
+	$update<Self>(this: Self, callback: DraftCallback<Self, DraftBuilders<Build>>): void;
 }
 
 /** What a node of the grammar's root kind carries, parsed, built or edited: a way to save itself to a file. */
@@ -151,15 +165,29 @@ export interface SavesFile {
 
 /**
  * The trivia a node holds: its leading and trailing sides, read and written through `$trivia`. Every node
- * holds them but a node of an extra's kind and the nodes it is made of: an extra gets no extras.
+ * holds them but a node of an extra's kind and the nodes it is made of: an extra gets no extras. A leaf has no
+ * `$trivia.with`: its sides change through `$update`.
  */
-export interface HoldsTrivia<Trivia = any> {
-	$trivia: TriviaSetter<this, Trivia>;
+export interface HoldsTrivia<Trivia = any, Leaf extends boolean = false> {
+	$trivia: Leaf extends true ? Omit<TriviaSetter<this, Trivia>, 'with'> : TriviaSetter<this, Trivia>;
 }
 
 export interface GrammarInnerTrivia<N, Trivia> {
 	inner(): readonly TriviaItem<Trivia>[];
 	inner(...items: GrammarTriviaEntry<Trivia>[]): N;
+	/**
+	 * Returns a copy of the node with the sides named replaced, the inner side included, and leaves the node as it was.
+	 * An empty array clears a side; a side that is absent or `undefined` keeps what the node holds.
+	 *
+	 * @param sides - The entries of each side to replace: comment nodes or the text of a comment.
+	 * @returns The changed copy, or the node itself when no side is given.
+	 * @throws As `$trivia.with` does.
+	 */
+	with(sides: {
+		readonly leading?: readonly GrammarTriviaEntry<Trivia>[] | undefined;
+		readonly trailing?: readonly GrammarTriviaEntry<Trivia>[] | undefined;
+		readonly inner?: readonly GrammarTriviaEntry<Trivia>[] | undefined;
+	}): N;
 }
 
 /**

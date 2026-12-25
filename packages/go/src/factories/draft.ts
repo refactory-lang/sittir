@@ -2546,3 +2546,12 @@ export const draftKinds: DraftKinds = {
 		many: ['types']
 	}
 };
+
+export function triviaInterior(kind: number): boolean {
+	switch (kind) {
+		case 102 /* CommentArm1 */:
+		case 103 /* CommentArm2 */:
+			return true;
+	}
+	return false;
+}

@@ -21,6 +21,7 @@ import type {
 	GrammarTypeMap,
 	NodeMethods,
 	HoldsTrivia,
+	WithEdits,
 	HoldsTree,
 	HoldsSource,
 	SavesFile,
@@ -53,6 +54,7 @@ import { TSKindId } from './kinds.js';
 export { TSKindId } from './kinds.js';
 import type * as T from './types-internal.js';
 import type { KindMembers } from './is.js';
+import type { ir } from './ir.js';
 export type LeafScalarMap = {
 	[TSKindId.True]: true;
 	[TSKindId.False]: false;
@@ -14699,11 +14701,22 @@ export namespace ImaginaryLiteralArm9Arm3 {
 
 export namespace CommentArm1 {
 	export type Config = ConfigFor<TSKindId.CommentArm1>;
-	export interface Bound extends BoundOf<T.CommentArm1, BoundByKindId>, NodeMethods, HoldsSource {
+	export interface Bound
+		extends
+			BoundOf<T.CommentArm1, BoundByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource {
 		readonly $type: T.CommentArm1['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.CommentArm1, ParsedByKindId>, NodeMethods, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends
+			ParsedOf<T.CommentArm1, ParsedByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource,
+			HoldsTree {
 		readonly $type: T.CommentArm1['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -14718,11 +14731,22 @@ export namespace CommentArm1 {
 
 export namespace CommentArm2 {
 	export type Config = ConfigFor<TSKindId.CommentArm2>;
-	export interface Bound extends BoundOf<T.CommentArm2, BoundByKindId>, NodeMethods, HoldsSource {
+	export interface Bound
+		extends
+			BoundOf<T.CommentArm2, BoundByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource {
 		readonly $type: T.CommentArm2['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.CommentArm2, ParsedByKindId>, NodeMethods, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends
+			ParsedOf<T.CommentArm2, ParsedByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource,
+			HoldsTree {
 		readonly $type: T.CommentArm2['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -16369,11 +16393,12 @@ export namespace Dedent {
 
 export namespace SourceFileText {
 	export type Config = SourceFileTextNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<GoTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.SourceFileText;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<GoTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.SourceFileText;
 		$text(): string;
 	}
@@ -16386,11 +16411,12 @@ export namespace SourceFileText {
 
 export namespace Identifier {
 	export type Config = IdentifierNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<GoTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.Identifier;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<GoTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.Identifier;
 		$text(): string;
 	}
@@ -16403,11 +16429,12 @@ export namespace Identifier {
 
 export namespace RawStringLiteralContent {
 	export type Config = RawStringLiteralContentNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<GoTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.RawStringLiteralContent;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<GoTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.RawStringLiteralContent;
 		$text(): string;
 	}
@@ -16420,11 +16447,12 @@ export namespace RawStringLiteralContent {
 
 export namespace InterpretedStringLiteralContent {
 	export type Config = InterpretedStringLiteralContentNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<GoTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.InterpretedStringLiteralContent;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<GoTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.InterpretedStringLiteralContent;
 		$text(): string;
 	}
@@ -16437,11 +16465,12 @@ export namespace InterpretedStringLiteralContent {
 
 export namespace IntLiteralArm1 {
 	export type Config = IntLiteralArm1Ns['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<GoTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.IntLiteralArm1;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<GoTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.IntLiteralArm1;
 		$text(): string;
 	}
@@ -16454,11 +16483,12 @@ export namespace IntLiteralArm1 {
 
 export namespace IntLiteralArm3 {
 	export type Config = IntLiteralArm3Ns['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<GoTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.IntLiteralArm3;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<GoTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.IntLiteralArm3;
 		$text(): string;
 	}
@@ -16471,11 +16501,12 @@ export namespace IntLiteralArm3 {
 
 export namespace IntLiteralArm4 {
 	export type Config = IntLiteralArm4Ns['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<GoTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.IntLiteralArm4;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<GoTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.IntLiteralArm4;
 		$text(): string;
 	}
@@ -16488,11 +16519,12 @@ export namespace IntLiteralArm4 {
 
 export namespace IntLiteralArm5 {
 	export type Config = IntLiteralArm5Ns['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<GoTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.IntLiteralArm5;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<GoTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.IntLiteralArm5;
 		$text(): string;
 	}
@@ -16505,11 +16537,12 @@ export namespace IntLiteralArm5 {
 
 export namespace FloatLiteralArm2 {
 	export type Config = FloatLiteralArm2Ns['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<GoTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.FloatLiteralArm2;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<GoTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.FloatLiteralArm2;
 		$text(): string;
 	}
@@ -16522,11 +16555,12 @@ export namespace FloatLiteralArm2 {
 
 export namespace ImportSpecListArm {
 	export type Config = ImportSpecListArmNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<GoTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.ImportSpecListArm;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<GoTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.ImportSpecListArm;
 		$text(): string;
 	}
@@ -16723,7 +16757,9 @@ export interface GoTypeMap extends GrammarTypeMap {
 	readonly trivia: Comment | Layout;
 }
 
-export type NodeMethodsOf = NodeMethods & HoldsTrivia<GoTypeMap['trivia']>;
+export type NodeMethodsOf = NodeMethods<typeof ir> &
+	HoldsTrivia<GoTypeMap['trivia']> &
+	WithEdits<typeof ir, BoundByKindId>;
 
 export type TriviaSetterOf<Self> = TriviaSetter<Self, GoTypeMap['trivia']>;
 

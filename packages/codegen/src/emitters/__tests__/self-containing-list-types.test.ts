@@ -15,6 +15,7 @@ import { emitThroughPin } from '../pinned/__tests__/support.ts';
 import { emitTypesModules, printTypesInput } from '../types.ts';
 import { isEmitInput } from '../is.ts';
 import { resolveIrKeys } from '../../compiler/assemble.ts';
+import { IR_STAND_IN } from '../../__tests__/helpers/ir-stand-in.ts';
 
 function selfContainingList(kindEntries: readonly GeneratedKindEntry[]) {
 	const members = [
@@ -58,6 +59,7 @@ it.skipIf(!isBootstrapped(bootstrapDir()))(
 			writeFileSync(join(dir, 'types.ts'), printTypesInput(modules.types));
 			writeFileSync(join(dir, 'types-internal.ts'), printTypesInput(modules.internal));
 			writeFileSync(join(dir, 'is.ts'), emitThroughPin('src/is.ts', isEmitInput({ grammar: 'synth', nodeMap, generatedIdTables })).text!);
+			writeFileSync(join(dir, 'ir.ts'), IR_STAND_IN);
 			writeFileSync(
 				join(dir, 'check.ts'),
 				`import type { Tuple, Identifier, NamespaceMap, TSKindId } from './types.ts';

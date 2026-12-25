@@ -85,9 +85,12 @@ export class DraftNode {
 }
 Object.setPrototypeOf(DraftNode.prototype, members);
 
+const interiorOfNone = (): boolean => false;
+
 export class DraftSession {
 	readonly #querySlots: QuerySlots;
 	readonly #kinds: DraftKinds;
+	readonly #triviaInterior: (kind: number) => boolean;
 	readonly #handle: DraftHandle;
 	readonly #refuseTexts: TextCheck | undefined;
 	#engine: EngineHandle | undefined;
@@ -100,6 +103,7 @@ export class DraftSession {
 		this.#refuseTexts = refuseTexts;
 		this.#querySlots = engine.querySlots;
 		this.#kinds = (builders as { readonly draftKinds?: DraftKinds }).draftKinds ?? {};
+		this.#triviaInterior = (builders as { readonly triviaInterior?: (kind: number) => boolean }).triviaInterior ?? interiorOfNone;
 		const live = (): EngineHandle => this.#live();
 		this.#handle = {
 			session: this,
@@ -165,6 +169,10 @@ export class DraftSession {
 
 	kindOf(kind: number): DraftKind | undefined {
 		return this.#kinds[kind];
+	}
+
+	triviaInterior(kind: number): boolean {
+		return this.#triviaInterior(kind);
 	}
 
 	withOptions(value: unknown, options: object): unknown {

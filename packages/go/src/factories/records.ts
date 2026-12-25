@@ -25,6 +25,7 @@ import {
 	refuseJSON,
 	nodeEquals,
 	RECEIVER,
+	handleUpdate,
 	handleToString,
 	leafLiteral,
 	restItems,
@@ -102,6 +103,7 @@ function leafSourceFileText(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
+		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
@@ -2402,6 +2404,7 @@ function leafIdentifier(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
+		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
@@ -2493,6 +2496,7 @@ function leafRawStringLiteralContent(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
+		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
@@ -2532,6 +2536,7 @@ function leafInterpretedStringLiteralContent(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
+		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
@@ -2657,6 +2662,7 @@ function leafIntLiteralArm1(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
+		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
@@ -2698,6 +2704,7 @@ function leafIntLiteralArm3(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
+		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
@@ -2737,6 +2744,7 @@ function leafIntLiteralArm4(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
+		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
@@ -2776,6 +2784,7 @@ function leafIntLiteralArm5(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
+		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
@@ -2846,6 +2855,7 @@ function leafFloatLiteralArm2(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
+		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
@@ -3863,6 +3873,7 @@ function leafImportSpecListArm(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
+		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };

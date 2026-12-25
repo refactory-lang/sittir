@@ -28,6 +28,7 @@ import {
 	nodeEquals,
 	RECEIVER,
 	SELF,
+	handleUpdate,
 	handleToString,
 	leafLiteral,
 	restItems,
@@ -2060,6 +2061,7 @@ function leafUnescapedDoubleStringFragment(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
+		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
@@ -2099,6 +2101,7 @@ function leafUnescapedSingleStringFragment(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
+		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
@@ -2214,6 +2217,7 @@ function leafRegexPattern(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
+		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
@@ -2250,6 +2254,7 @@ function leafRegexFlags(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
+		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
@@ -2287,6 +2292,7 @@ function leafIdentifier(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
+		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
@@ -5537,6 +5543,7 @@ function leafNumberDecimal(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
+		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
@@ -7727,6 +7734,7 @@ function leafHtmlComment(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$engine: handleEngine,
+		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
 	(node as { [SELF]?: object })[SELF] = node;
@@ -7763,6 +7771,7 @@ function leafJsxText(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
+		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
@@ -7799,6 +7808,7 @@ function leafTemplateChars(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
+		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
@@ -8048,6 +8058,7 @@ function leafTernaryQmark(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
+		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
@@ -8084,6 +8095,7 @@ function leafErrorRecovery(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
+		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };

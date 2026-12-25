@@ -347,3 +347,11 @@ export const draftKinds: DraftKinds = {
 		many: ['namedNodeExpressions']
 	}
 };
+
+export function triviaInterior(kind: number): boolean {
+	switch (kind) {
+		case 12 /* Comment */:
+			return true;
+	}
+	return false;
+}

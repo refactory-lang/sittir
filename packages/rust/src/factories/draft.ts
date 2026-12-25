@@ -5216,3 +5216,21 @@ export const draftKinds: DraftKinds = {
 			wordAt(text, R.buildIdentifier as (text: string) => unknown, refusedWords0, 'SignatureMethodDeclaration.name')
 	}
 };
+
+export function triviaInterior(kind: number): boolean {
+	switch (kind) {
+		case 334 /* LineComment */:
+		case 337 /* BlockComment */:
+		case 403 /* LineCommentDocOuter */:
+		case 404 /* LineCommentDocInner */:
+		case 405 /* BlockCommentDocOuter */:
+		case 406 /* BlockCommentDocInner */:
+		case 402 /* LineCommentExtraSlashes */:
+		case 155 /* LineCommentRegular */:
+		case 407 /* BlockCommentRegular */:
+		case 166 /* DocComment */:
+		case 165 /* BlockCommentContent */:
+			return true;
+	}
+	return false;
+}

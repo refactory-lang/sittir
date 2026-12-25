@@ -98,15 +98,15 @@ An ERROR region read as a value. `$text()` returns the region's own bytes, a met
 
 ### `packages/types/src/core-types.ts::TriviaSetter`
 
-`$trivia` over a grammar's trivia union: called with entries (rest arguments are leading, or one `{ leading, trailing }` object) or through `leading`/`trailing`, it rebuilds the node; called with no arguments, `leading`/`trailing` read the stored entries. With its defaults (`Self = AnyUntypedNode`, `Trivia = any`) it is the loose `$trivia` every `AnyUntypedNode` may carry, so a grammar's narrower setter is assignable to it.
+`$trivia` over a grammar's trivia union: called with entries (rest arguments are leading, or one `{ leading, trailing }` object) or through `leading`/`trailing`, it rebuilds the node; called with no arguments, `leading`/`trailing` read the stored entries. With its defaults (`Self = AnyUntypedNode`, `Trivia = any`) it is the loose `$trivia` every `AnyUntypedNode` may carry, so a grammar's narrower setter is assignable to it. `with(sides)` returns a changed copy, or the node itself when no side is given; it returns `Self`, as the in-place setters do.
 
 ### `packages/types/src/engine-api.ts::NodeMethods`
 
-The members every built and wrapped node carries: `$render`, `toString` (its text, so a node renders inside a template string) and `$trivia` over the grammar's trivia union (`Trivia`, defaulting to `any` like `TriviaSetter`'s). The polymorphic `this` makes it self-referential, because a `$trivia` position setter writes the node's own trivia and hands back that same node, typed as the same kind. NodeNs' default `Built` is the node with these methods.
+The members every built and wrapped node carries: `$render`, `toString` (its text, so a node renders inside a template string) and `$trivia` over the grammar's trivia union (`Trivia`, defaulting to `any` like `TriviaSetter`'s). The polymorphic `this` makes it self-referential, because a `$trivia` position setter writes the node's own trivia and hands back that same node, typed as the same kind. NodeNs' default `Built` is the node with these methods. `$update(callback)`, typed by the grammar's default builder namespace `Build`: the callback's `draft` and `build` come from the node it is called on through a generic `this`, so one signature serves every kind and a union of kinds gets a union of drafts. A generated grammar gives every node type `NodeMethods<typeof ir>`; `Build` defaults to `unknown` for a node type written without a grammar.
 
 ### `packages/types/src/engine-api.ts::GrammarInnerTrivia`
 
-The inner trivia of a node that realizes empty: `inner()` reads its inner entries and `inner(...items)` rebuilds the node with them.
+The inner trivia of a node that realizes empty: `inner()` reads its inner entries and `inner(...items)` rebuilds the node with them. `with(sides)` takes `inner` beside the outer sides, for a node of an empty form.
 
 ### `packages/types/src/engine-api.ts::LanguageAPI`
 
@@ -429,6 +429,10 @@ A slot's setter: `ValueSetter`, and for a list slot also `ItemsSetter`. Where an
 ### `packages/types/src/node-surface.ts::WithNode`
 
 `$with` for a node: the slot setters of `WithOf`, whose results read a replaced slot through the `.Bound` map. Each emitted `.Bound` and `.Parsed` interface declares it over `this`.
+
+### `packages/types/src/node-surface.ts::WithEdits`
+
+`$withEdits(callback)` for the node types that have a `$with`. One generic signature for every kind, whose `this` is the node it is called on, so the draft is typed by that node, a union of kinds included, and the result is the kind's bound node (`BoundFormOf`), since a callback's type can't prove it wrote nothing. `Build` is the grammar's default builder namespace, which the draft builders are typed from (`DraftBuilders`); `ByBound` maps a kind id to its bound node. A generated grammar gives it once, in `NodeMethodsOf`, to every node type with slots, and to each comment kind beside `NodeMethods` (a comment has slots but no sides); a leaf does not get it. The result of a setter (`WithSlot`) keeps it, since `WithSlot` keeps every member of the node but `$with`, `$trivia`, `$query` and `$snapshot`.
 
 ### `packages/types/src/index.ts::LayoutNs`
 
@@ -980,7 +984,7 @@ The synonyms the `Type` vocabulary resolves: each canonical kind mapped to the s
 
 ### `packages/types/src/engine-api.ts::HoldsTrivia`
 
-The shape of a value that holds trivia side entries.
+The shape of a value that holds trivia side entries. `Leaf` takes `$trivia.with` away, for a leaf, whose sides change through `$update`.
 
 ### `packages/types/src/index.ts::WidenSlots`
 

@@ -14,7 +14,7 @@
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { isNode, snapshotOf, storedSlotValues, withOptions } from '@sittir/common/utils';
 import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
-import { openDraft } from '../../common/src/create-engine.ts';
+import { editorOf, type DraftEditors } from '../../common/src/engine-scope.ts';
 import { DraftNode, type DraftSession } from '../../common/src/draft.ts';
 import { DraftEdit } from '../../common/src/with-draft.ts';
 import { structureOf } from '../../../examples/helpers.ts';
@@ -76,6 +76,15 @@ const attempt = (run: () => unknown): { readonly made?: unknown; readonly refuse
 	}
 };
 
+const editors = new WeakMap<object, DraftEditors>();
+const editorsOf = (engine: object): DraftEditors => {
+	const known = editors.get(engine);
+	if (known !== undefined) return known;
+	const opened = editorOf((engine as { parse(source: string): object }).parse(''));
+	editors.set(engine, opened);
+	return opened;
+};
+
 function comparing<T>(engine: object, ordinary: T, table: unknown, path: string): T {
 	return new Proxy(ordinary as object, {
 		get: (_, name) => {
@@ -85,7 +94,7 @@ function comparing<T>(engine: object, ordinary: T, table: unknown, path: string)
 			return comparing(engine, member, plain, `${path}.${name}`);
 		},
 		apply: (_, self, args: unknown[]) => {
-			const { session, handle } = openDraft(engine);
+			const { session, handle } = editorsOf(engine).open();
 			const given = passed(args, new Set());
 			const draft = attempt(() => session.build(table as Call, self, args));
 			const escaped: unknown[] = [];

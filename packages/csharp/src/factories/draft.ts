@@ -5128,3 +5128,29 @@ export const draftKinds: DraftKinds = {
 		properties: { arguments: { via: [[TSKindId.Arguments, 'items']] } }
 	}
 };
+
+export function triviaInterior(kind: number): boolean {
+	switch (kind) {
+		case 482 /* StringLiteral */:
+		case 505 /* PreprocRegion */:
+		case 506 /* PreprocEndregion */:
+		case 507 /* PreprocLine */:
+		case 508 /* PreprocPragma */:
+		case 509 /* PreprocNullable */:
+		case 510 /* PreprocError */:
+		case 511 /* PreprocWarning */:
+		case 512 /* PreprocDefine */:
+		case 513 /* PreprocUndef */:
+		case 208 /* CommentArm1 */:
+		case 209 /* CommentArm2 */:
+		case 526 /* PreprocLineArm1 */:
+		case 527 /* PreprocLineArm2 */:
+		case 528 /* PreprocPragmaArm1 */:
+		case 529 /* PreprocPragmaArm2 */:
+		case 168 /* StringLiteralContent */:
+		case 169 /* StringLiteralEncoding */:
+		case 179 /* PreprocArg */:
+			return true;
+	}
+	return false;
+}

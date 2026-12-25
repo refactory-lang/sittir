@@ -4,7 +4,7 @@ import { keepsSource, mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from '.
 import { arenaOf, carryParsed, carryPlace, coordinateOf, couldHold, inOwnWrappers, isSameItem, nameEdit, PLAIN_KINDS, plainCoordinate, refuseReleasedCoordinate, setTriviaOf, setUnitSides, sideOf, sideEntries, sitedLeaf, slotOf, slotSeparatorOf, placeOf, tableAt, textOf, toDetachedNodeData, toNodeData, treeHandleOf, triviaOf, unitSideEntries, writtenSides, type SideEntries } from './node-data.ts';
 import { Source } from './source.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
-import { engineArenaOf as handleArena, currentHandle, engineOf, hydrateOn, hydrateStored, inEngine, isLive, NO_ENGINE, renderText, treeArena, treeEngineHandle, type EngineHandle, type TreeEngineHandle, type ViewNode, admitEngines } from './engine-scope.ts';
+import { engineArenaOf as handleArena, currentHandle, editorOf, engineOf, handleOf, hydrateOn, hydrateStored, inEngine, isLive, NO_ENGINE, renderText, treeArena, type EngineHandle, type TreeEngineHandle, type ViewNode, admitEngines } from './engine-scope.ts';
 import { Delimiter } from './delimiter.ts';
 import { isCoordinate, readNode, type ReadIdentity, type TreeHandle, type TriviaSideName } from './read.ts';
 import { undoIfFillFails } from './list-fills.ts';
@@ -21,7 +21,7 @@ import { nodeEquals } from './equals.ts';
 import { cacheOf, chosenSeparatorOf, recordSlot, recordSlots, rowTrivia, storedSlotValues } from './record-view.ts';
 import { draftInScope } from './draft.ts';
 import type { ListChange } from './draft-list.ts';
-import { dataOf, HANDLE, INPUT, isObjectNode, isRecordPosition, optionSetter, RECEIVER, receiverOf, refuseExpired, SELF, setterOf, type Held, type LeafHandle, type ObjectLink, type Received, type RecordHandle, type RecordPosition, type WithMembers } from './handle.ts';
+import { calledOn, dataOf, HANDLE, INPUT, isObjectNode, isRecordPosition, optionSetter, RECEIVER, receiverOf, refuseExpired, SELF, setterOf, type Held, type LeafHandle, type ObjectLink, type Received, type RecordHandle, type RecordPosition, type WithMembers } from './handle.ts';
 import { builtLeafOf, arenaRefOf, refuseReleasedLeaf, siteOf } from './built-ref.ts';
 import { builtRecordOf, holdSideEntries, isArenaNode, isFlagPlace, isVerbatimPlace, patchCell, patchFlag, patchList, refuseArenaEntries, sideEntryOf, storeListOptions, type Arena, type BuiltDraft, type BuiltPlaceRow, patchCount } from './built-arena.ts';
 
@@ -59,9 +59,7 @@ function queryOf(handle: EngineHandle, node: object): object {
 
 type Positioned = { readonly $tree: TreeHandle };
 
-export function handleOf(node: Positioned | Held): EngineHandle | undefined {
-	return isObjectNode(node) ? node[HANDLE] : treeEngineHandle((node as Positioned).$tree);
-}
+export { handleOf };
 
 export function handleQuery(this: Positioned): object {
 	const handle = handleOf(this);
@@ -95,6 +93,21 @@ export function handleEngine(this: Positioned): EngineHandle['current'] | undefi
 export function callSetter(members: WithMembers, setter: string, args: readonly unknown[]): unknown {
 	const node = receiverOf(members, `$with.${setter}`);
 	return setterOf(handleOf(node))(node, setter, args);
+}
+
+export function handleUpdate(this: object | undefined, callback: unknown): void {
+	const node = calledOn(this, '$update');
+	editorOf(node).updateDraft(node, callback);
+}
+
+export function handleWithEdits(this: object | undefined, callback: unknown): object {
+	const node = calledOn(this, '$withEdits');
+	return editorOf(node).withDraft(node, callback);
+}
+
+export function triviaWith(this: Received<object> | undefined, sides: unknown): object {
+	const node = receiverOf(this, '$trivia.with');
+	return editorOf(node).withDraft(node, (draft: { readonly $trivia: { with(sides: unknown): void } }) => draft.$trivia.with(sides));
 }
 
 export function leafLeading(this: Received<LeafHandle>, ...items: unknown[]): AnyUntypedNode | readonly TriviaEntry[] {
@@ -169,6 +182,7 @@ export function leafView(data: NodeData, handle: EngineHandle | undefined, route
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handle && objectEngine,
+		$update: handleUpdate,
 		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,

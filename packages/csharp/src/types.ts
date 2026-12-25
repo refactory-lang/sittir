@@ -24,6 +24,7 @@ import type {
 	GrammarTypeMap,
 	NodeMethods,
 	HoldsTrivia,
+	WithEdits,
 	HoldsTree,
 	HoldsSource,
 	SavesFile,
@@ -55,6 +56,7 @@ import { TSKindId } from './kinds.js';
 export { TSKindId } from './kinds.js';
 import type * as T from './types-internal.js';
 import type { KindMembers } from './is.js';
+import type { ir } from './ir.js';
 export type LeafScalarMap = {
 	[TSKindId.TrueKeyword]: true;
 	[TSKindId.FalseKeyword]: false;
@@ -35001,11 +35003,22 @@ export namespace CharacterLiteral {
 
 export namespace StringLiteral {
 	export type Config = ConfigFor<TSKindId.StringLiteral>;
-	export interface Bound extends BoundOf<T.StringLiteral, BoundByKindId>, NodeMethods, HoldsSource {
+	export interface Bound
+		extends
+			BoundOf<T.StringLiteral, BoundByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource {
 		readonly $type: T.StringLiteral['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.StringLiteral, ParsedByKindId>, NodeMethods, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends
+			ParsedOf<T.StringLiteral, ParsedByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource,
+			HoldsTree {
 		readonly $type: T.StringLiteral['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -35528,11 +35541,22 @@ export namespace PreprocBinaryExpression {
 
 export namespace PreprocRegion {
 	export type Config = ConfigFor<TSKindId.PreprocRegion>;
-	export interface Bound extends BoundOf<T.PreprocRegion, BoundByKindId>, NodeMethods, HoldsSource {
+	export interface Bound
+		extends
+			BoundOf<T.PreprocRegion, BoundByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource {
 		readonly $type: T.PreprocRegion['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.PreprocRegion, ParsedByKindId>, NodeMethods, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends
+			ParsedOf<T.PreprocRegion, ParsedByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource,
+			HoldsTree {
 		readonly $type: T.PreprocRegion['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -35547,11 +35571,22 @@ export namespace PreprocRegion {
 
 export namespace PreprocEndregion {
 	export type Config = ConfigFor<TSKindId.PreprocEndregion>;
-	export interface Bound extends BoundOf<T.PreprocEndregion, BoundByKindId>, NodeMethods, HoldsSource {
+	export interface Bound
+		extends
+			BoundOf<T.PreprocEndregion, BoundByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource {
 		readonly $type: T.PreprocEndregion['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.PreprocEndregion, ParsedByKindId>, NodeMethods, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends
+			ParsedOf<T.PreprocEndregion, ParsedByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource,
+			HoldsTree {
 		readonly $type: T.PreprocEndregion['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -35566,11 +35601,22 @@ export namespace PreprocEndregion {
 
 export namespace PreprocLine {
 	export type Config = ConfigFor<TSKindId.PreprocLine>;
-	export interface Bound extends BoundOf<T.PreprocLine, BoundByKindId>, NodeMethods, HoldsSource {
+	export interface Bound
+		extends
+			BoundOf<T.PreprocLine, BoundByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource {
 		readonly $type: T.PreprocLine['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.PreprocLine, ParsedByKindId>, NodeMethods, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends
+			ParsedOf<T.PreprocLine, ParsedByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource,
+			HoldsTree {
 		readonly $type: T.PreprocLine['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -35585,11 +35631,22 @@ export namespace PreprocLine {
 
 export namespace PreprocPragma {
 	export type Config = ConfigFor<TSKindId.PreprocPragma>;
-	export interface Bound extends BoundOf<T.PreprocPragma, BoundByKindId>, NodeMethods, HoldsSource {
+	export interface Bound
+		extends
+			BoundOf<T.PreprocPragma, BoundByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource {
 		readonly $type: T.PreprocPragma['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.PreprocPragma, ParsedByKindId>, NodeMethods, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends
+			ParsedOf<T.PreprocPragma, ParsedByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource,
+			HoldsTree {
 		readonly $type: T.PreprocPragma['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -35604,11 +35661,22 @@ export namespace PreprocPragma {
 
 export namespace PreprocNullable {
 	export type Config = ConfigFor<TSKindId.PreprocNullable>;
-	export interface Bound extends BoundOf<T.PreprocNullable, BoundByKindId>, NodeMethods, HoldsSource {
+	export interface Bound
+		extends
+			BoundOf<T.PreprocNullable, BoundByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource {
 		readonly $type: T.PreprocNullable['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.PreprocNullable, ParsedByKindId>, NodeMethods, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends
+			ParsedOf<T.PreprocNullable, ParsedByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource,
+			HoldsTree {
 		readonly $type: T.PreprocNullable['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -35623,11 +35691,22 @@ export namespace PreprocNullable {
 
 export namespace PreprocError {
 	export type Config = ConfigFor<TSKindId.PreprocError>;
-	export interface Bound extends BoundOf<T.PreprocError, BoundByKindId>, NodeMethods, HoldsSource {
+	export interface Bound
+		extends
+			BoundOf<T.PreprocError, BoundByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource {
 		readonly $type: T.PreprocError['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.PreprocError, ParsedByKindId>, NodeMethods, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends
+			ParsedOf<T.PreprocError, ParsedByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource,
+			HoldsTree {
 		readonly $type: T.PreprocError['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -35642,11 +35721,22 @@ export namespace PreprocError {
 
 export namespace PreprocWarning {
 	export type Config = ConfigFor<TSKindId.PreprocWarning>;
-	export interface Bound extends BoundOf<T.PreprocWarning, BoundByKindId>, NodeMethods, HoldsSource {
+	export interface Bound
+		extends
+			BoundOf<T.PreprocWarning, BoundByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource {
 		readonly $type: T.PreprocWarning['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.PreprocWarning, ParsedByKindId>, NodeMethods, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends
+			ParsedOf<T.PreprocWarning, ParsedByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource,
+			HoldsTree {
 		readonly $type: T.PreprocWarning['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -35661,11 +35751,22 @@ export namespace PreprocWarning {
 
 export namespace PreprocDefine {
 	export type Config = ConfigFor<TSKindId.PreprocDefine>;
-	export interface Bound extends BoundOf<T.PreprocDefine, BoundByKindId>, NodeMethods, HoldsSource {
+	export interface Bound
+		extends
+			BoundOf<T.PreprocDefine, BoundByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource {
 		readonly $type: T.PreprocDefine['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.PreprocDefine, ParsedByKindId>, NodeMethods, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends
+			ParsedOf<T.PreprocDefine, ParsedByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource,
+			HoldsTree {
 		readonly $type: T.PreprocDefine['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -35680,11 +35781,22 @@ export namespace PreprocDefine {
 
 export namespace PreprocUndef {
 	export type Config = ConfigFor<TSKindId.PreprocUndef>;
-	export interface Bound extends BoundOf<T.PreprocUndef, BoundByKindId>, NodeMethods, HoldsSource {
+	export interface Bound
+		extends
+			BoundOf<T.PreprocUndef, BoundByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource {
 		readonly $type: T.PreprocUndef['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.PreprocUndef, ParsedByKindId>, NodeMethods, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends
+			ParsedOf<T.PreprocUndef, ParsedByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource,
+			HoldsTree {
 		readonly $type: T.PreprocUndef['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -35912,11 +36024,22 @@ export namespace RealLiteralArm4 {
 
 export namespace CommentArm1 {
 	export type Config = ConfigFor<TSKindId.CommentArm1>;
-	export interface Bound extends BoundOf<T.CommentArm1, BoundByKindId>, NodeMethods, HoldsSource {
+	export interface Bound
+		extends
+			BoundOf<T.CommentArm1, BoundByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource {
 		readonly $type: T.CommentArm1['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.CommentArm1, ParsedByKindId>, NodeMethods, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends
+			ParsedOf<T.CommentArm1, ParsedByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource,
+			HoldsTree {
 		readonly $type: T.CommentArm1['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -35931,11 +36054,22 @@ export namespace CommentArm1 {
 
 export namespace CommentArm2 {
 	export type Config = ConfigFor<TSKindId.CommentArm2>;
-	export interface Bound extends BoundOf<T.CommentArm2, BoundByKindId>, NodeMethods, HoldsSource {
+	export interface Bound
+		extends
+			BoundOf<T.CommentArm2, BoundByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource {
 		readonly $type: T.CommentArm2['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.CommentArm2, ParsedByKindId>, NodeMethods, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends
+			ParsedOf<T.CommentArm2, ParsedByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource,
+			HoldsTree {
 		readonly $type: T.CommentArm2['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -36849,11 +36983,22 @@ export namespace WithInitializers {
 
 export namespace PreprocLineArm1 {
 	export type Config = ConfigFor<TSKindId.PreprocLineArm1>;
-	export interface Bound extends BoundOf<T.PreprocLineArm1, BoundByKindId>, NodeMethods, HoldsSource {
+	export interface Bound
+		extends
+			BoundOf<T.PreprocLineArm1, BoundByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource {
 		readonly $type: T.PreprocLineArm1['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.PreprocLineArm1, ParsedByKindId>, NodeMethods, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends
+			ParsedOf<T.PreprocLineArm1, ParsedByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource,
+			HoldsTree {
 		readonly $type: T.PreprocLineArm1['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -36868,11 +37013,22 @@ export namespace PreprocLineArm1 {
 
 export namespace PreprocLineArm2 {
 	export type Config = ConfigFor<TSKindId.PreprocLineArm2>;
-	export interface Bound extends BoundOf<T.PreprocLineArm2, BoundByKindId>, NodeMethods, HoldsSource {
+	export interface Bound
+		extends
+			BoundOf<T.PreprocLineArm2, BoundByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource {
 		readonly $type: T.PreprocLineArm2['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.PreprocLineArm2, ParsedByKindId>, NodeMethods, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends
+			ParsedOf<T.PreprocLineArm2, ParsedByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource,
+			HoldsTree {
 		readonly $type: T.PreprocLineArm2['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -36887,11 +37043,22 @@ export namespace PreprocLineArm2 {
 
 export namespace PreprocPragmaArm1 {
 	export type Config = ConfigFor<TSKindId.PreprocPragmaArm1>;
-	export interface Bound extends BoundOf<T.PreprocPragmaArm1, BoundByKindId>, NodeMethods, HoldsSource {
+	export interface Bound
+		extends
+			BoundOf<T.PreprocPragmaArm1, BoundByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource {
 		readonly $type: T.PreprocPragmaArm1['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.PreprocPragmaArm1, ParsedByKindId>, NodeMethods, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends
+			ParsedOf<T.PreprocPragmaArm1, ParsedByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource,
+			HoldsTree {
 		readonly $type: T.PreprocPragmaArm1['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -36906,11 +37073,22 @@ export namespace PreprocPragmaArm1 {
 
 export namespace PreprocPragmaArm2 {
 	export type Config = ConfigFor<TSKindId.PreprocPragmaArm2>;
-	export interface Bound extends BoundOf<T.PreprocPragmaArm2, BoundByKindId>, NodeMethods, HoldsSource {
+	export interface Bound
+		extends
+			BoundOf<T.PreprocPragmaArm2, BoundByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource {
 		readonly $type: T.PreprocPragmaArm2['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.PreprocPragmaArm2, ParsedByKindId>, NodeMethods, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends
+			ParsedOf<T.PreprocPragmaArm2, ParsedByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource,
+			HoldsTree {
 		readonly $type: T.PreprocPragmaArm2['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -37778,11 +37956,12 @@ export namespace BaseKeyword {
 
 export namespace AttributeTargetSpecifier {
 	export type Config = AttributeTargetSpecifierNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.AttributeTargetSpecifier;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.AttributeTargetSpecifier;
 		$text(): string;
 	}
@@ -37795,11 +37974,12 @@ export namespace AttributeTargetSpecifier {
 
 export namespace InterpolationFormatClause {
 	export type Config = InterpolationFormatClauseNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.InterpolationFormatClause;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.InterpolationFormatClause;
 		$text(): string;
 	}
@@ -37812,11 +37992,12 @@ export namespace InterpolationFormatClause {
 
 export namespace CharacterLiteralContent {
 	export type Config = CharacterLiteralContentNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.CharacterLiteralContent;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.CharacterLiteralContent;
 		$text(): string;
 	}
@@ -37829,11 +38010,11 @@ export namespace CharacterLiteralContent {
 
 export namespace StringLiteralContent {
 	export type Config = StringLiteralContentNs['Config'];
-	export interface Bound extends NodeMethods, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsSource {
 		readonly $type: TSKindId.StringLiteralContent;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethods, HoldsSource, HoldsTree {
+	export interface Parsed extends NodeMethods<typeof ir>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.StringLiteralContent;
 		$text(): string;
 	}
@@ -37846,11 +38027,11 @@ export namespace StringLiteralContent {
 
 export namespace StringLiteralEncoding {
 	export type Config = StringLiteralEncodingNs['Config'];
-	export interface Bound extends NodeMethods, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsSource {
 		readonly $type: TSKindId.StringLiteralEncoding;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethods, HoldsSource, HoldsTree {
+	export interface Parsed extends NodeMethods<typeof ir>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.StringLiteralEncoding;
 		$text(): string;
 	}
@@ -37863,11 +38044,12 @@ export namespace StringLiteralEncoding {
 
 export namespace RawStringLiteralText {
 	export type Config = RawStringLiteralTextNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.RawStringLiteralText;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.RawStringLiteralText;
 		$text(): string;
 	}
@@ -37880,11 +38062,12 @@ export namespace RawStringLiteralText {
 
 export namespace Identifier {
 	export type Config = IdentifierNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.Identifier;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.Identifier;
 		$text(): string;
 	}
@@ -37897,11 +38080,12 @@ export namespace Identifier {
 
 export namespace PreprocIfText2 {
 	export type Config = PreprocIfText2Ns['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.PreprocIfText2;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.PreprocIfText2;
 		$text(): string;
 	}
@@ -37914,11 +38098,11 @@ export namespace PreprocIfText2 {
 
 export namespace PreprocArg {
 	export type Config = PreprocArgNs['Config'];
-	export interface Bound extends NodeMethods, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsSource {
 		readonly $type: TSKindId.PreprocArg;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethods, HoldsSource, HoldsTree {
+	export interface Parsed extends NodeMethods<typeof ir>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.PreprocArg;
 		$text(): string;
 	}
@@ -37931,11 +38115,12 @@ export namespace PreprocArg {
 
 export namespace IntegerLiteralArm1 {
 	export type Config = IntegerLiteralArm1Ns['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.IntegerLiteralArm1;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.IntegerLiteralArm1;
 		$text(): string;
 	}
@@ -37948,11 +38133,12 @@ export namespace IntegerLiteralArm1 {
 
 export namespace IntegerLiteralArm2 {
 	export type Config = IntegerLiteralArm2Ns['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.IntegerLiteralArm2;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.IntegerLiteralArm2;
 		$text(): string;
 	}
@@ -37965,11 +38151,12 @@ export namespace IntegerLiteralArm2 {
 
 export namespace IntegerLiteralArm3 {
 	export type Config = IntegerLiteralArm3Ns['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.IntegerLiteralArm3;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.IntegerLiteralArm3;
 		$text(): string;
 	}
@@ -37982,11 +38169,12 @@ export namespace IntegerLiteralArm3 {
 
 export namespace EscapeSequenceArm1 {
 	export type Config = EscapeSequenceArm1Ns['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.EscapeSequenceArm1;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.EscapeSequenceArm1;
 		$text(): string;
 	}
@@ -37999,11 +38187,12 @@ export namespace EscapeSequenceArm1 {
 
 export namespace EscapeSequenceArm2 {
 	export type Config = EscapeSequenceArm2Ns['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.EscapeSequenceArm2;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.EscapeSequenceArm2;
 		$text(): string;
 	}
@@ -38016,11 +38205,12 @@ export namespace EscapeSequenceArm2 {
 
 export namespace EscapeSequenceArm3 {
 	export type Config = EscapeSequenceArm3Ns['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.EscapeSequenceArm3;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.EscapeSequenceArm3;
 		$text(): string;
 	}
@@ -38033,11 +38223,12 @@ export namespace EscapeSequenceArm3 {
 
 export namespace EscapeSequenceArm4 {
 	export type Config = EscapeSequenceArm4Ns['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.EscapeSequenceArm4;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.EscapeSequenceArm4;
 		$text(): string;
 	}
@@ -38050,11 +38241,12 @@ export namespace EscapeSequenceArm4 {
 
 export namespace TypeParameterConstraintClass {
 	export type Config = TypeParameterConstraintClassNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.TypeParameterConstraintClass;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.TypeParameterConstraintClass;
 		$text(): string;
 	}
@@ -38067,11 +38259,12 @@ export namespace TypeParameterConstraintClass {
 
 export namespace InterpolationRegularStart {
 	export type Config = InterpolationRegularStartNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.InterpolationRegularStart;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.InterpolationRegularStart;
 		$text(): string;
 	}
@@ -38084,11 +38277,12 @@ export namespace InterpolationRegularStart {
 
 export namespace InterpolationVerbatimStart {
 	export type Config = InterpolationVerbatimStartNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.InterpolationVerbatimStart;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.InterpolationVerbatimStart;
 		$text(): string;
 	}
@@ -38101,11 +38295,12 @@ export namespace InterpolationVerbatimStart {
 
 export namespace InterpolationRawStart {
 	export type Config = InterpolationRawStartNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.InterpolationRawStart;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.InterpolationRawStart;
 		$text(): string;
 	}
@@ -38118,11 +38313,12 @@ export namespace InterpolationRawStart {
 
 export namespace InterpolationStartQuote {
 	export type Config = InterpolationStartQuoteNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.InterpolationStartQuote;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.InterpolationStartQuote;
 		$text(): string;
 	}
@@ -38135,11 +38331,12 @@ export namespace InterpolationStartQuote {
 
 export namespace InterpolationEndQuote {
 	export type Config = InterpolationEndQuoteNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.InterpolationEndQuote;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.InterpolationEndQuote;
 		$text(): string;
 	}
@@ -38152,11 +38349,12 @@ export namespace InterpolationEndQuote {
 
 export namespace InterpolationOpenBrace {
 	export type Config = InterpolationOpenBraceNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.InterpolationOpenBrace;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.InterpolationOpenBrace;
 		$text(): string;
 	}
@@ -38169,11 +38367,12 @@ export namespace InterpolationOpenBrace {
 
 export namespace InterpolationCloseBrace {
 	export type Config = InterpolationCloseBraceNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.InterpolationCloseBrace;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.InterpolationCloseBrace;
 		$text(): string;
 	}
@@ -38186,11 +38385,12 @@ export namespace InterpolationCloseBrace {
 
 export namespace StringContent {
 	export type Config = StringContentNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.StringContent;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.StringContent;
 		$text(): string;
 	}
@@ -38203,11 +38403,12 @@ export namespace StringContent {
 
 export namespace RawStringStart {
 	export type Config = RawStringStartNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.RawStringStart;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.RawStringStart;
 		$text(): string;
 	}
@@ -38220,11 +38421,12 @@ export namespace RawStringStart {
 
 export namespace RawStringEnd {
 	export type Config = RawStringEndNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.RawStringEnd;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.RawStringEnd;
 		$text(): string;
 	}
@@ -38237,11 +38439,12 @@ export namespace RawStringEnd {
 
 export namespace RawStringContent {
 	export type Config = RawStringContentNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.RawStringContent;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<CsharpTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.RawStringContent;
 		$text(): string;
 	}
@@ -38545,7 +38748,9 @@ export interface CsharpTypeMap extends GrammarTypeMap {
 		| PreprocWarning;
 }
 
-export type NodeMethodsOf = NodeMethods & HoldsTrivia<CsharpTypeMap['trivia']>;
+export type NodeMethodsOf = NodeMethods<typeof ir> &
+	HoldsTrivia<CsharpTypeMap['trivia']> &
+	WithEdits<typeof ir, BoundByKindId>;
 
 export type TriviaSetterOf<Self> = TriviaSetter<Self, CsharpTypeMap['trivia']>;
 

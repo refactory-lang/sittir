@@ -2,13 +2,12 @@ import type { AnyUntypedNode, QuerySlotEntry, StructureRow, UnitSidesWire } from
 import { checkArms } from './arm-check.ts';
 import { BLANK_KIND_ID } from './blank-arm.ts';
 import { arenaRefOf } from './built-ref.ts';
-import { openDraft, type OpenDraft } from './create-engine.ts';
 import { Delimiter } from './delimiter.ts';
 import { DraftNode, GIVEN_ELSEWHERE, type DraftData, type DraftOptionsData, type DraftSession } from './draft.ts';
 import type { DraftKind, DraftProperty, DraftStep, DraftSteps } from './draft-kinds.ts';
 import { draftArray, DraftList, isKeptRun, ListChange, UNREAD, type DraftPlace, type ListPiece } from './draft-list.ts';
-import { admitEngines, engineOf, hydrateStored, inEngine, Part, type EngineHandle, type PartEdit, type TreeEngineHandle } from './engine-scope.ts';
-import { changeCount, isBeingEdited, isChangedSince, isExpiredView, isLeafLiteral, NOT_EDITABLE, refuseExpired, resolveRoot, takeMembers, whileEditing, type RouteStep } from './handle.ts';
+import { admitEngines, editorOf, hydrateStored, inEngine, Part, type EngineHandle, type OpenDraft, type PartEdit, type TreeEngineHandle } from './engine-scope.ts';
+import { changeCount, isBeingEdited, isChangedSince, isExpiredView, isLeafLiteral, refuseExpired, resolveRoot, takeMembers, whileEditing, type RouteStep } from './handle.ts';
 import { holdsDecoration, type ListViewWrapper } from './list-fills.ts';
 import { CopyTokens, couldHold, inOwnWrappers, isSameItem, joinedUnits, nodeIdentity, nodeText, realignedUnits, unitSidesOf, type KnownOrigins } from './node-data.ts';
 import { objectsOf } from './object-storage.ts';
@@ -230,6 +229,10 @@ export class DraftEdit implements PartEdit {
 		return this.#writes;
 	}
 
+	get expired(): boolean {
+		return this.#isExpired;
+	}
+
 	owns(value: object): boolean {
 		return value instanceof DraftView || value instanceof DraftNode || Array.isArray(value);
 	}
@@ -275,16 +278,21 @@ export class DraftEdit implements PartEdit {
 
 	setSides(view: object, sides: TriviaSides<unknown>): void {
 		const item = this.itemOf(view);
+		if (typeof sides !== 'object' || sides === null) throw new TypeError(`${this.#kindName(item.kind)}: $trivia.with takes the sides it changes, { leading, trailing, inner }`);
 		const staged: Partial<Record<TriviaSideName, readonly unknown[]>> = { ...item.sides };
+		let given = false;
 		for (const [side, items] of Object.entries(sides)) {
 			if (!isSide(side)) throw new TypeError(`${this.#kindName(item.kind)} has no side ${side}`);
-			if (items !== undefined && !Array.isArray(items)) throw new TypeError(`${this.#kindName(item.kind)}: a side takes an array of its entries`);
-			if (items !== undefined && side === 'inner') refuseInnerSide(this.#handle.current.trivia, this.#kindName(item.kind));
 			if (items === undefined) continue;
+			if (!Array.isArray(items)) throw new TypeError(`${this.#kindName(item.kind)}: a side takes an array of its entries`);
+			if (this.#session.triviaInterior(item.kind)) throw new TypeError(`trivia: ${this.#kindName(item.kind)} holds no comments: a comment and the nodes it is made of hold none`);
+			if (side === 'inner') refuseInnerSide(this.#handle.current.trivia, this.#kindName(item.kind));
 			const entries = Object.freeze([...(items as readonly unknown[])]);
 			this.#givenSides.set(entries, changeCount());
 			staged[side] = entries;
+			given = true;
 		}
+		if (!given) return;
 		item.sides = staged;
 		this.#writes++;
 	}
@@ -1245,25 +1253,22 @@ function refuseReleased(node: object): void {
 	arenaRefOf(node);
 }
 
-function run(edit: DraftEdit, build: object, callback: DraftCallback): void {
+function run(edit: DraftEdit, build: object, callback: unknown): void {
 	if (typeof callback !== 'function' || ASYNC.test(Object.prototype.toString.call(callback))) throw new TypeError('a draft callback is a synchronous function');
-	const result = callback(edit.draft, build);
+	const result = (callback as DraftCallback)(edit.draft, build);
 	if ((typeof result !== 'object' && typeof result !== 'function') || result === null || edit.owns(result) || isNode(result)) return;
 	if (typeof (result as { readonly then?: unknown }).then === 'function') throw new TypeError('a draft callback is synchronous; it returned a promise');
 }
 
-function draftOf(node: AnyUntypedNode): OpenDraft {
+export function withDraft<N extends AnyUntypedNode>(node: N, callback: DraftCallback): N {
 	resolveRoot(node);
-	const engine = engineOf(node);
-	if (engine === undefined) throw new Error(NOT_EDITABLE);
-	return openDraft(engine);
+	return editorOf(node).withDraft(node, callback);
 }
 
-export function withDraft<N extends AnyUntypedNode>(node: N, callback: DraftCallback): N {
+export function draftCopy<N extends object>({ session, build, handle }: OpenDraft, node: N, callback: unknown): N {
 	refuseReleased(node);
-	const { session, build, handle } = draftOf(node);
 	const storage = storageOf(handle);
-	const edit = new DraftEdit(handle, session, node, [], true);
+	const edit = new DraftEdit(handle, session, node as unknown as AnyUntypedNode, [], true);
 	try {
 		return whileEditing(
 			storage.rootOfView(node) ?? node,
@@ -1271,6 +1276,7 @@ export function withDraft<N extends AnyUntypedNode>(node: N, callback: DraftCall
 			() => run(edit, build, callback),
 			() => {
 				refuseReleased(node);
+				if (!edit.expired) refuseExpired(node);
 				return edit.writes === 0 ? node : storage.editing(node, () => edit.published() as N);
 			}
 		);
@@ -1316,10 +1322,14 @@ const BEING_EDITED = '$update: a callback is editing this tree: make the change 
 
 export function updateDraft(node: AnyUntypedNode, callback: DraftCallback): void {
 	if (isLeafLiteral(node)) throw new Error(LONE_LEAF);
-	const { session, build, handle } = draftOf(node);
+	resolveRoot(node);
+	editorOf(node).updateDraft(node, callback);
+}
+
+export function draftUpdate({ session, build, handle }: OpenDraft, node: object, callback: unknown): void {
 	const storage = storageOf(handle);
 	storage.refuseUpdateInBuild();
-	const tree = heldTree(storage, node);
+	const tree = heldTree(storage, node as AnyUntypedNode);
 	if (isBeingEdited(tree.key)) throw new Error(BEING_EDITED);
 	const edit = new DraftEdit(handle, session, tree.root, tree.steps);
 	if (tree.steps.length > 0 && edit.holdsItems()) throw new Error(LONE_LIST);

@@ -4,7 +4,7 @@ import type { Engine } from '@sittir/types';
 import { recordOf } from '@sittir/common/utils';
 import rust, { type RustAPI } from '../../rust/src/index.ts';
 import typescript from '../../typescript/src/index.ts';
-import { updateDraft, withDraft } from '../src/with-draft.ts';
+import { updateDraft } from '../src/with-draft.ts';
 import { promiseLike } from './support/promise-like.ts';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -14,8 +14,8 @@ const EXPIRED = 'this node was read before an edit changed its tree: read it aga
 const BEING_EDITED = '$update: a callback is editing this tree';
 const FILE = '// top\nfn f(a: A, b: B) { g(x); g(x); }\n\n// two\nfn h() {}\n';
 
-const update = (node: unknown, callback: Callback): void => updateDraft(node as never, callback);
-const edited = (node: unknown, callback: Callback): any => withDraft(node as never, callback);
+const update = (node: any, callback: Callback): void => node.$update(callback);
+const edited = (node: any, callback: Callback): any => node.$withEdits(callback);
 const renamed =
 	(name: string): Callback =>
 	(draft) =>
@@ -45,7 +45,7 @@ describe.each(['object', 'arena'] as const)('$update in %s storage', (nodeStorag
 
 	it('changes the tree its root holds, and returns nothing', () => {
 		const root = parse('fn foo(a: i32, b: i32) {}');
-		const returned = updateDraft(root.statements()[0], (draft: any) => draft.parameters.reverse());
+		const returned = root.statements()[0].$update((draft: any) => draft.parameters.reverse());
 		expect([returned, text(root)]).toEqual([undefined, 'fn foo(b: i32, a: i32) {}\n']);
 	});
 
@@ -87,7 +87,7 @@ describe.each(['object', 'arena'] as const)('$update in %s storage', (nodeStorag
 	])('refuses a leaf built %s before its callback runs, and names the way to change it', (_, make) => {
 		const leaf = make();
 		const callback = vi.fn();
-		expect(() => update(leaf, callback)).toThrow('$update: a leaf built on its own has no way to the places it was put in: update the node that holds it, node.$update((draft) => …)');
+		expect(() => updateDraft(leaf, callback)).toThrow('$update: a leaf built on its own has no way to the places it was put in: update the node that holds it, node.$update((draft) => …)');
 		expect(callback).not.toHaveBeenCalled();
 		expect(leaf.$text()).toBe('x');
 	});

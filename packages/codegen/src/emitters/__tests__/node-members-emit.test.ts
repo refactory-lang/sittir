@@ -32,9 +32,9 @@ describe('the object builders of a grammar', () => {
 	it("show the data by one literal: its kind's readers and the setters by name, the engine handle and the data, the receivers last", () => {
 		const view = functionBody(source, 'objectCallExpression$view');
 		expect(view).toContain('(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {');
-		for (const member of ['$link: route,', '$with: undefined as unknown as object,', 'callee: objectCallExpression$callee,', '$render: objectRender,', '$trivia: undefined as unknown as object,', '$engine: handle && objectEngine,', '[HANDLE]: handle,', '[INPUT]: data,']) expect(view).toContain(member);
+		for (const member of ['$link: route,', '$with: undefined as unknown as object,', 'callee: objectCallExpression$callee,', '$render: objectRender,', '$trivia: undefined as unknown as object,', '$engine: handle && objectEngine,', '$update: handleUpdate,', '$withEdits: handleWithEdits,', '[HANDLE]: handle,', '[INPUT]: data,']) expect(view).toContain(member);
 		expect(view).toContain('node.$with = { callee: $with$callee, keyword: $with$keyword, operator: $with$operator, [RECEIVER]: node };');
-		expect(view).toContain('node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };');
+		expect(view).toContain('node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };');
 		expect(view).not.toMatch(/_callee|=>|withMethods|withAccessors|defineProperty/);
 	});
 
@@ -59,8 +59,12 @@ describe('the object builders of a grammar', () => {
 describe('a record handle', () => {
 	const source = emitWrap(synth());
 
-	it('names the setter members the object views name', () => {
-		expect(functionBody(source, 'viewCallExpression')).toContain('node.$with = { callee: O.$with$callee, keyword: O.$with$keyword, operator: O.$with$operator, [RECEIVER]: node };');
+	it('names the setter members the object views name, and has $update and $withEdits', () => {
+		const view = functionBody(source, 'viewCallExpression');
+		expect(view).toContain('node.$with = { callee: O.$with$callee, keyword: O.$with$keyword, operator: O.$with$operator, [RECEIVER]: node };');
+		expect(view).toContain('$update: handleUpdate,');
+		expect(view).toContain('$withEdits: handleWithEdits,');
+		expect(view).toContain('with: triviaWith, [RECEIVER]: node };');
 	});
 
 	it('is picked by a switch over the kind id, and data an object engine stores goes to its view', () => {
@@ -75,7 +79,7 @@ describe('objectViewLines', () => {
 
 	it('adds the inner side only where the kind has one, and never a named gap', () => {
 		expect(textOf({ trivia: { inner: false } })).not.toContain('inner:');
-		expect(textOf({ trivia: { inner: true } })).toContain('inner: objectInner, [RECEIVER]: node');
+		expect(textOf({ trivia: { inner: true } })).toContain('inner: objectInner, with: triviaWith, [RECEIVER]: node');
 		expect(textOf({ trivia: { inner: true } })).not.toContain('innerAt');
 	});
 

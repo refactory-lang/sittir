@@ -7,11 +7,11 @@ import rust, { type RustAPI } from '../../rust/src/index.ts';
 import typescript, { type TypescriptAPI } from '../../typescript/src/index.ts';
 import { ObjectNode, RecordNode } from '../src/stored-node.ts';
 import { Arena } from '../src/built-arena.ts';
-import { openDraft } from '../src/create-engine.ts';
 import { Delimiter } from '../src/delimiter.ts';
+import { editorOf } from '../src/engine-scope.ts';
 import { DraftSession } from '../src/draft.ts';
 import { slotHolds } from '../src/language.ts';
-import { DraftEdit, updateDraft, withDraft } from '../src/with-draft.ts';
+import { DraftEdit } from '../src/with-draft.ts';
 import { promiseLike } from './support/promise-like.ts';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -27,9 +27,9 @@ function placed(place: () => any): any {
 }
 
 const editors = {
-	$with: (node: any, callback: Callback): any => withDraft(node, callback),
+	$with: (node: any, callback: Callback): any => node.$withEdits(callback),
 	$update: (node: any, callback: Callback): any => {
-		expect(updateDraft(node, callback)).toBeUndefined();
+		expect(node.$update(callback)).toBeUndefined();
 		const place = places.get(node);
 		return place === undefined ? node : placed(place);
 	}
@@ -468,7 +468,7 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 				const views = vi.spyOn(Stored.prototype, 'node', 'get');
 				let seen: { items: readonly number[] | string; views: number };
 				try {
-					updateDraft(node, (draft, build) => {
+					node.$update((draft: any, build: any) => {
 						const list = holder(draft);
 						for (const spy of [...positions, views]) spy.mockClear();
 						operation(list, build);
@@ -528,14 +528,14 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 				['an item past its end', (xs: any, build: any) => void (xs[COUNT + 5] = x(build)), `parameters_elements.items has no item at ${COUNT}`]
 			] as const)('of 6,400 parameters refuses %s put among the unread items, and leaves the function as it was', (_, operation, message) => {
 				const list = params(original);
-				expect(() => updateDraft(list.node, (draft: any) => operation(draft.parameters, (engine as any).build))).toThrow(message);
+				expect(() => list.node.$update((draft: any) => operation(draft.parameters, (engine as any).build))).toThrow(message);
 				expect(names(list.after())).toEqual(original);
 			});
 
 			it('of 6,400 parameters refuses a node of a kind its list does not take, in an engine that verifies what it stores', async () => {
 				using checking = await rust.createEngine({ nodeStorage, verifyStructure: 'runtime' });
 				const root = checking.parse(source) as any;
-				expect(() => updateDraft(root.statements()[0], (draft: any, build: any) => void (draft.parameters[3200] = build.block()))).toThrow(
+				expect(() => root.statements()[0].$update((draft: any, build: any) => void (draft.parameters[3200] = build.block()))).toThrow(
 					'AttributedParameter.content: a strict factory takes a built Parameter / VariadicParameter / Type, not a node of kind 310 (block); the slot admits variadic_parameter / parameter / _type'
 				);
 				expect(root.statements()[0].parameters().map((item: any) => item.name().$text())).toEqual(original);
@@ -737,12 +737,8 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 		const [before, during] = [gone(), gone()];
 		before[Symbol.dispose]();
 		const release: Callback = () => void during[Symbol.dispose]();
-		if (nodeStorage === 'object' && editor === '$with') {
-			expect(edit(before, () => undefined)).toBe(before);
-			expect(edit(during, release)).toBe(during);
-			return;
-		}
-		expect(() => edit(before, () => undefined)).toThrow(released);
+		if (nodeStorage === 'object' && editor === '$with') expect(edit(before, () => undefined)).toBe(before);
+		else expect(() => edit(before, () => undefined)).toThrow(released);
 		expect(() => edit(during, release)).toThrow(released);
 	});
 
@@ -1160,9 +1156,9 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 				change(draft.elements[0], build);
 			});
 			const again = (): any => places.get(edited)?.() ?? edited;
-			updateDraft(again().elements()[0], (draft: any, build: any) => void (draft.object = build.identifier('q')));
+			again().elements()[0].$update((draft: any, build: any) => void (draft.object = build.identifier('q')));
 			expect(shown(again())).toBe(`[/*a*/q.z,b,[/*a*/${object}.z]]`);
-			updateDraft(again().elements()[2].elements()[0], (draft: any, build: any) => void (draft.object = build.identifier('r')));
+			again().elements()[2].elements()[0].$update((draft: any, build: any) => void (draft.object = build.identifier('r')));
 			expect(shown(again())).toBe('[/*a*/q.z,b,[/*a*/r.z]]');
 		});
 
@@ -1297,7 +1293,7 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 
 	it('refuses the option its builder was given when the node cannot take it, by the option and the builder call', () => {
 		const node = (py.build as any).string({});
-		const { handle, session } = openDraft(py);
+		const { handle, session } = editorOf(node).open();
 		const staged = session.build(() => session.withOptions((py.build as any).string({}).stringStart(), { quote: 'zz' }), undefined, [], 'build.string');
 		const made = new DraftEdit(handle, session, node);
 		(made.draft as any).stringStart = staged;

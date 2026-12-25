@@ -2,12 +2,11 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import python from '../../python/src/index.ts';
 import rust from '../../rust/src/index.ts';
 import { Delimiter } from '../src/delimiter.ts';
-import { updateDraft, withDraft } from '../src/with-draft.ts';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Callback = (draft: any, build: any) => unknown;
-const update = updateDraft as (node: any, callback: Callback) => void;
-const edited = withDraft as (node: any, callback: Callback) => any;
+const update = (node: any, callback: Callback): void => node.$update(callback);
+const edited = (node: any, callback: Callback): any => node.$withEdits(callback);
 
 const EXPIRED = 'this node was read before an edit changed its tree';
 const CHANGED = /given a node that was then updated or placed elsewhere/;

@@ -3017,3 +3017,12 @@ export const draftKinds: DraftKinds = {
 		units: ['expression']
 	}
 };
+
+export function triviaInterior(kind: number): boolean {
+	switch (kind) {
+		case 117 /* LineComment */:
+		case 118 /* BlockComment */:
+			return true;
+	}
+	return false;
+}

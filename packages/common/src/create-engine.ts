@@ -29,8 +29,9 @@ import type {
 } from '@sittir/types';
 import { engineClosed, engineOpened } from './engine-census.ts';
 import { ParseErrors } from './parse-errors.ts';
-import { bindTree, engineOf, foreignEngine, hydrateStored, inEngine, nodeStorageOf, stampEngineStorage, type EngineHandle, type TreeEngineHandle, type ViewNode } from './engine-scope.ts';
+import { bindTree, engineOf, foreignEngine, hydrateStored, inEngine, nodeStorageOf, stampEngineStorage, type EngineHandle, type OpenDraft, type TreeEngineHandle, type ViewNode } from './engine-scope.ts';
 import { DraftSession, type TextCheck } from './draft.ts';
+import { draftCopy, draftUpdate } from './with-draft.ts';
 import { keepLayout, layoutShell } from './exemplars.ts';
 import { guardsOf, inLanguage as inLanguageOf, kindTestOf } from './language.ts';
 import { dataBytes, metricsEnabled, recordFfi } from './metrics.ts';
@@ -204,20 +205,6 @@ export function scopeBuilders<T extends object>(engine: object, table: T): T {
 	const scope = builderScopes.get(engine);
 	if (scope === undefined) throw new Error('scopeBuilders: the engine was not made by createEngine');
 	return scope(table);
-}
-
-export interface OpenDraft {
-	readonly build: object;
-	readonly session: DraftSession;
-	readonly handle: TreeEngineHandle;
-}
-
-const draftOpeners = new WeakMap<object, () => OpenDraft>();
-
-export function openDraft(engine: object): OpenDraft {
-	const open = draftOpeners.get(engine);
-	if (open === undefined) throw new Error('openDraft: the engine was not made by createEngine');
-	return open();
 }
 
 function storedVerifierOf(mode: EngineOptions<LanguageAPI>['verifyStructure'], table: StructureTable, membership: NamedMembership): EngineHandle['verifyStored'] {
@@ -545,9 +532,14 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 	const frozen = Object.freeze(engine);
 	stampEngineStorage(frozen, storage);
 	builderScopes.set(frozen, (table) => scopedBuild(table, call));
-	draftOpeners.set(frozen, () => {
+	const openDraft = (): OpenDraft => {
 		const session = new DraftSession(handle, draftBuilders, refuseTexts);
 		return { session, handle, build: scopedBuild(table, draftCall(session)) };
+	};
+	handle.editors = Object.freeze({
+		open: openDraft,
+		withDraft: <N extends object>(node: N, callback: unknown): N => draftCopy(openDraft(), node, callback),
+		updateDraft: (node: object, callback: unknown): void => draftUpdate(openDraft(), node, callback)
 	});
 	if (records !== undefined) {
 		const built = nativeArenaRecords(native);

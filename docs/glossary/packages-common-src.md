@@ -34,13 +34,25 @@ A strict engine's portable half for a test: the projection as `read`, the genera
 
 What `portableOn` returns for a language.
 
-### `packages/common/src/create-engine.ts::OpenDraft`
+### `packages/common/src/engine-scope.ts::OpenDraft`
 
 A callback's builders while it runs: the namespace bound to its session, the session itself, and the handle of the engine whose node is edited.
 
-### `packages/common/src/create-engine.ts::openDraft`
+### `packages/common/src/engine-scope.ts::DraftEditors`
 
-Opens the builders of one callback on an engine: a new `DraftSession` and the engine's own builder namespace, with every call made in that session. The namespace is the engine's selected one, strict or loose, so the callback's builders have its paths and take its arguments. The caller ends the session. It throws for an object `createEngine` did not make.
+What an engine edits a node with, held on its handle (`EngineHandle.editors`): `open`, which opens the builders of one callback (a new `DraftSession` and the engine's selected namespace, strict or loose, with every call made in that session; the caller ends the session), and the two editors, `withDraft` and `updateDraft`, each of which opens one and runs a callback on a node through it (`draftCopy`, `draftUpdate`). `createEngine` puts them there, because the members that call them are written in `utils.ts`, which `with-draft.ts` imports: through the handle the members reach the editor without a module cycle, and a node finds them through the handle it already reaches (`handleOf`) with no table keyed by engine.
+
+### `packages/common/src/engine-scope.ts::editorOf`
+
+The editors of the engine `node` belongs to (`DraftEditors`), asked once per edit, before anything else: a node of no engine is refused (`NOT_EDITABLE`), and a node of a disposed engine with `ENGINE_DISPOSED`, the text a render, a builder and a setter of that engine give, so `$update`, `$withEdits` and `$trivia.with` say what every other call says after `engine.dispose()` rather than what a freed record or a missing session would.
+
+### `packages/common/src/engine-scope.ts::ENGINE_DISPOSED`
+
+The refusal of a call on a node of a disposed engine, one text for `renderText` and `editorOf`.
+
+### `packages/common/src/engine-scope.ts::handleOf`
+
+The handle of the engine a node belongs to: the one an object view holds, or the one its tree is bound to for a record or leaf handle (`bindTree`). `undefined` for anything else, a leaf built on its own and a part of a draft included.
 
 ### `packages/common/src/create-engine.ts::settlerOf`
 
@@ -100,7 +112,7 @@ An engine's identity plus its `render` and `query`: what a node's `$render` and 
 
 The one object an engine shares with every node it stamps. `current` is the live engine, or its identity once the engine is disposed, so swapping it detaches every node of that engine at once with no registry of nodes and no walk over them. A node holds the handle strongly, so `$render` never depends on when the collector runs. `lineGapsOf` is the engine's line-gap query while it lives, the one `readTrivia` derives a read node's whitespace from; dispose removes it, so a detached node reads only the trivia it stores. `settle` is what a build or rebuild hands its result through before returning it (`settlerOf`). `structure` is the language's structure table, present in every verify mode; `refuseLostArm` reads it when a setter may have left a node in no arm. `admit(kindId, args, declared?, keysOnly?)`, present only when the engine verifies structure at run time, is what a call's input is handed to before the build is trusted (`admitterOf`); `keysOnly` checks the config keys and not the membership of unresolved values; `declared` is the key list a refine form passes, since the parent kind's row would refuse its valid keys: each generated raw builder and loose coercer of a kind whose row has `config` or `lists` calls it first, through `currentHandle()`, with its own kind id and the arguments it was given (`admitStatement`).
 
-`records` and `arena`, when present, are the record builder module the engine's builders dispatch to and the arena those builders write into (`useRecordConstruction`); `objects` is there instead for an engine that keeps its nodes as objects (`ObjectStorage`). `withNode` is the language's setters, which every `$with` runs through in either storage (`setterOf`); `verifyStored` is the writer check a record builder runs on the values it stores (`storedVerifierOf`).
+`records` and `arena`, when present, are the record builder module the engine's builders dispatch to and the arena those builders write into (`useRecordConstruction`); `objects` is there instead for an engine that keeps its nodes as objects (`ObjectStorage`). `withNode` is the language's setters, which every `$with` runs through in either storage (`setterOf`); `verifyStored` is the writer check a record builder runs on the values it stores (`storedVerifierOf`). `editors` is what the engine edits a node with (`DraftEditors`): the members `$update`, `$withEdits` and `$trivia.with` reach the editor through it (`editorOf`).
 
 ### `packages/common/src/engine-scope.ts::inEngine`
 
@@ -829,7 +841,7 @@ Whether a key names one of a node's slots (`_<name>`). Slots are a subset of sto
 
 ### `packages/common/src/node-data.ts::isDataKey`
 
-Whether a key carries node data across the native boundary: a storage key (`_<slot>`, `$other`) or a `$` metadata key that is not a member (`$with`, `$trivia`, `$engine`, `$render`). A reader, a list index, `length` and a list option are members and so are not data. The boundary projection and every walker that visits a node's keys select by this, and read only the keys it selects, so a member that throws when read is never read.
+Whether a key carries node data across the native boundary: a storage key (`_<slot>`, `$other`) or a `$` metadata key that is not a member (`$with`, `$withEdits`, `$update`, `$trivia`, `$engine`, `$render`). A reader, a list index, `length` and a list option are members and so are not data. The boundary projection and every walker that visits a node's keys select by this, and read only the keys it selects, so a member that throws when read is never read.
 
 ### `packages/common/src/runtime.ts::listStorage`
 
@@ -2555,6 +2567,14 @@ A `$with` object as a shared setter function receives it: the node it belongs to
 
 The language's setters, as an engine's handle carries them (`withNode` of `factories/setters.ts`). A node with no engine has none and is refused (`NOT_EDITABLE`). Reaching them through the handle keeps the modules that hold the nodes from importing the setters, which import those modules.
 
+### `packages/common/src/handle.ts::calledOn`
+
+The node a member was called on, or a refusal that names the member when it was called without one: `const update = node.$update; update(…)` is refused as `$update was called without its node; call it on its node: node.$update(…)`. Every member that needs its node says it in these words: `receiverOf` for the members of `$with` and `$trivia`, which find the node under `RECEIVER`, and `$update` and `$withEdits`, whose node is `this`. The node is brought up to the root it now stands in first (`resolveRoot`).
+
+### `packages/common/src/handle.ts::receiverOf`
+
+The node a member of `$with` or `$trivia` belongs to: the one held under `RECEIVER`, refused as `calledOn` refuses when the member was called without it.
+
 ### `packages/common/src/handle.ts::NOT_EDITABLE`
 
 The refusal of a `$with` on a node that has no engine, such as one a raw builder made outside any.
@@ -2562,6 +2582,18 @@ The refusal of a `$with` on a node that has no engine, such as one a raw builder
 ### `packages/common/src/utils.ts::callSetter`
 
 Runs one setter of a `$with` object: its receiving node (`receiverOf`, which refuses a setter called off its object), the setter's name and its arguments, passed to the language's setters, which the node's engine carries (`setterOf`). Every node of either storage names the same setter functions, so what an edit does is written once.
+
+### `packages/common/src/utils.ts::handleUpdate`
+
+`node.$update(callback)` on every node of both storages, a placed or parsed leaf included: the node it was called on (`calledOn`), handed to its engine's `updateDraft` (`editorOf`). It returns nothing. A leaf built on its own has no such member: its type and its class declare none.
+
+### `packages/common/src/utils.ts::handleWithEdits`
+
+`node.$withEdits(callback)` on every view and record handle that has a `$with`: the node it was called on (`calledOn`), handed to its engine's `withDraft` (`editorOf`), which returns a changed copy of its own, or the node itself when the callback wrote nothing. One function shared by every view, as `$update` is, so `$with` stays the plain object of setters it was and two views of one node stay deep-equal. A leaf has no such member, nor a `$with`: it has `$update` only.
+
+### `packages/common/src/utils.ts::triviaWith`
+
+`node.$trivia.with(sides)` on every node with slots: a `withDraft` whose callback hands `sides` to the draft's `$trivia.with`, so a side that is absent or `undefined` writes nothing, `$trivia.with({})` returns the node itself, and an empty array clears a side as an edit. A leaf has no such member: a copy of a leaf holds no comment, so its sides change through `$update`. It copies its receiver, so code that builds a tree and then comments it uses `$update`, or comments the small node before it is placed.
 
 ### `packages/common/src/handle.ts::LeafMaker`
 
@@ -3044,6 +3076,10 @@ The leaf literal of a staged leaf, for the handle of the engine it is made for.
 
 The draft facts of a kind, or `undefined` for one no draft builder makes.
 
+### `packages/common/src/draft.ts::DraftSession::triviaInterior`
+
+Whether a kind holds no comments: a comment, or a node it is made of. The grammar's draft module answers it with a generated `switch` on the kind id (`triviaInteriorLines`), from the same model fact that leaves those kinds' views without `$trivia`.
+
 ### `packages/common/src/draft.ts::DraftSession::withOptions`
 
 `value` with options set. A value this session made is built again with them, through its kind's `build`. For an ordinary node or a part of the draft the node and the options are kept together (`DraftOptionsData`): a node's own setter would make a node, and a part's would change the part where it stands. An option the value has no setter for is refused at once, and the option's own value when the node is made.
@@ -3160,13 +3196,19 @@ A language's draft facts by kind, generated in `factories/draft.ts`.
 
 ### `packages/common/src/with-draft.ts::withDraft`
 
-Edits a copy of `node` in a callback and returns the copy, or `node` itself when the callback wrote nothing. The callback gets a draft of the node and the builders of its language, whose constructions stay in the callback. It must be synchronous, and what it returns is ignored. When it throws, or when the result is refused, nothing is made. In arena storage a node released before the callback or in it is refused, even when nothing was written. While the callback runs, `$update` refuses the node's tree.
+The editor's copy entry for code inside common and for tests: the engine's `withDraft` (`editorOf`), which `node.$withEdits(callback)` reaches the same way. It edits a copy of `node` in a callback and returns the copy, or `node` itself when the callback wrote nothing. The callback gets a draft of the node and the builders of its language, whose constructions stay in the callback. It must be synchronous, and what it returns is ignored. When it throws, or when the result is refused, nothing is made. A node released in the callback is refused in both storages, even when nothing was written. In arena storage a node released before it is refused too, while object storage reads on from a released root as its reads and setters do. While the callback runs, `$update` refuses the node's tree.
 
 The copy is made at the end, in one pass: only slots the callback changed go through the kind's own builder, so they are stored as the direct setter stores them, and everything else is carried from the node as a direct setter carries it.
 
+### `packages/common/src/with-draft.ts::draftCopy`
+
+The copying editor itself, on a draft opened by the engine (`DraftEditors.open`): the callback runs on a draft of the node, and the copy is made once it returns, or the node comes back when it wrote nothing. After the callback the receiver is checked again: refused when released, in arena storage by its record and in object storage by its route, unless it was already out of date when the callback began, which object storage lets a copy read from.
+
 ### `packages/common/src/with-draft.ts::updateDraft`
 
-Edits the tree `node` belongs to, at the place `node` stands in it, and returns nothing. The draft opens on the whole tree and goes down the view's route to the item the callback gets, so publishing rebuilds each holder above it as an edit of the root would. The result replaces what the tree's owner holds (`replaceRoot`, of `Arena` or `ObjectStorage`). Every view of the tree is then out of date: the next edit refuses it, and in arena storage the next read does. A caller reads again from the root, whose handle catches up by itself.
+The editor's update entry for code inside common and for tests: a leaf built on its own is refused with the text of `LONE_LEAF` before anything else, and every other node goes to the engine's `updateDraft` (`editorOf`), which `node.$update(callback)` reaches the same way.
+
+It edits the tree `node` belongs to, at the place `node` stands in it, and returns nothing. The draft opens on the whole tree and goes down the view's route to the item the callback gets, so publishing rebuilds each holder above it as an edit of the root would. The result replaces what the tree's owner holds (`replaceRoot`, of `Arena` or `ObjectStorage`). Every view of the tree is then out of date: the next edit refuses it, and in arena storage the next read does. A caller reads again from the root, whose handle catches up by itself.
 
 A caller who edits through a child keeps the root as well, above all across an `await`. In object storage a child does not keep the tree it was read from: a run that reads the child from its root can edit through it until the run ends, and after that only while something else keeps the root. In arena storage the tree stays until it is released.
 
@@ -3179,6 +3221,10 @@ Refused before the callback runs:
 - an item of a list that stands alone. The list holds its items as plain properties, so after the commit `list[0]` would still be the old item, and a link from the items to the list would keep everything read of it alive. Updating the list itself does the same job.
 
 A callback that throws, writes nothing or leaves something that cannot be made changes nothing: the tree, its views and its read stay as they were.
+
+### `packages/common/src/with-draft.ts::draftUpdate`
+
+The updating editor itself, on a draft opened by the engine: what the entry of `updateDraft` describes from the route on.
 
 ### `packages/common/src/with-draft.ts::DraftEdit`
 
@@ -3205,6 +3251,10 @@ The view of the node being edited, which the callback gets.
 ### `packages/common/src/with-draft.ts::DraftEdit::writes`
 
 How many writes were made. An edit with none publishes nothing.
+
+### `packages/common/src/with-draft.ts::DraftEdit::expired`
+
+Whether the receiver of a copying edit was already out of date when the edit began (`isExpiredView`): such a receiver may be copied in object storage, and is not checked again after the callback.
 
 ### `packages/common/src/with-draft.ts::DraftEdit::holdsItems`
 
@@ -3252,7 +3302,7 @@ The entries of one side of a view: the ones set in the callback, else the stored
 
 ### `packages/common/src/with-draft.ts::DraftEdit::setSides`
 
-Sets the sides it is given and leaves the others; an empty array clears one. The entries become comments when the node is made. In arena storage the new node carries a copy of each comment of the old one. An old comment given back on an inner side stands for that copy (`#carriedInner`), so a document of comments alone keeps the blank beside it; given twice, it is a new comment the second time. On the other sides nothing depends on which comment it was, and it is copied as any comment put there is. An inner side is refused at once for a kind that has none, with the error a node's own `$trivia` gives.
+Sets the sides it is given and leaves the others; an empty array clears one. A side that is absent or `undefined` is not given, and a call that gives none writes nothing, so `$trivia.with({})` leaves an edit without writes one without writes. A part of a kind that holds no comments, a comment and the nodes it is made of (`DraftSession.triviaInterior`), refuses every side it is given: put on the text of a doc comment, a comment would become part of that text. The entries become comments when the node is made. In arena storage the new node carries a copy of each comment of the old one. An old comment given back on an inner side stands for that copy (`#carriedInner`), so a document of comments alone keeps the blank beside it; given twice, it is a new comment the second time. On the other sides nothing depends on which comment it was, and it is copied as any comment put there is. An inner side is refused at once for a kind that has none, with the error a node's own `$trivia` gives.
 
 ### `packages/common/src/with-draft.ts::DraftEdit::published`
 

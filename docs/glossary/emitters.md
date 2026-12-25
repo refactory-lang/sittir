@@ -1300,7 +1300,7 @@ The empty forms the types module declares, each with the node it is the empty fo
 
 ### `packages/codegen/src/emitters/types.ts::emitGrammarTypeMap`
 
-The grammar's `GrammarTypeMap`: `namespaces` is its `NamespaceMap`, `empty` pairs each kind that realizes empty (`emptyForms`) with its `Empty<TypeName>` form (`never` when none does), once per form of the node: the main interface and `.Bound` with `Empty<TypeName>`, and `.Parsed` with `Empty<TypeName>.Parsed`. `engine.isEmptyNode` looks its argument up by exact form, so the node an accessor returns narrows without the checker comparing a parsed surface to a built one; `Empty<TypeName>.Parsed` adds only the inner-trivia `$trivia` to `.Parsed`, because the built empty form extends `.Bound` and intersecting the two surfaces in full exceeds the checker's depth. and `trivia` is the union of its trivia kind types (`buildTriviaNodeType`). The three per-grammar aliases the node types use read the map's `trivia` member, so it is their one source: `NodeMethodsOf`, `TriviaSetterOf<Self>`, and `InnerTrivia<N>`.
+The grammar's `GrammarTypeMap`: `namespaces` is its `NamespaceMap`, `empty` pairs each kind that realizes empty (`emptyForms`) with its `Empty<TypeName>` form (`never` when none does), once per form of the node: the main interface and `.Bound` with `Empty<TypeName>`, and `.Parsed` with `Empty<TypeName>.Parsed`. `engine.isEmptyNode` looks its argument up by exact form, so the node an accessor returns narrows without the checker comparing a parsed surface to a built one; `Empty<TypeName>.Parsed` adds only the inner-trivia `$trivia` to `.Parsed`, because the built empty form extends `.Bound` and intersecting the two surfaces in full exceeds the checker's depth. and `trivia` is the union of its trivia kind types (`buildTriviaNodeType`). The three per-grammar aliases the node types use read the map's `trivia` member, so it is their one source: `NodeMethodsOf`, `TriviaSetterOf<Self>`, and `InnerTrivia<N>`. `NodeMethodsOf` is `NodeMethods<typeof ir> & HoldsTrivia<…> & WithEdits<typeof ir, BoundByKindId>`: the methods of every node type with slots and sides. `types.ts` imports `ir` from `./ir.js`, type-only, for the builders a callback gets.
 
 ### `packages/codegen/src/emitters/from.ts::buildSupertypeByKey`
 
@@ -11596,7 +11596,7 @@ The version of the wire between the JS packages and a native build: the render n
 
 ### `packages/codegen/src/emitters/types.ts::nodeSurfaceInterfaces`
 
-The declarations of a kind's `Bound` and `Parsed` interfaces. Every `Parsed` extends `HoldsTree`, because every object a read returns holds its tree's token. A terminal kind (no main type) gets the same members twice: `Bound` over the node methods, and `Parsed` over the node methods and `HoldsTree`, because a parsed leaf renders itself like any node (`leafView`). Otherwise each declares `$type` first, then `$with` over `this`, then (on `Parsed` only) `$query`, the node's `QueryFacet` over `PortableQueryIds<PortableReads>` (every vocabulary path, mapped to the kind ids the grammar reads there), `KindMembers` (each supertype and enum kind id, mapped to the kind ids it holds for, from the guards' module) and `FixedTextKindId` (the kind ids a walk yields as bare numbers: a unit read stores a dataless leaf, whose text is fixed), and `$snapshot`, the kind's `Snapshot`, then its own members. A draft drops `$query` and `$snapshot` with `$with` and `$trivia` (`WithSlot`), so only a node read from a parse has them. A kind that seats a flattened group gets its `Bound` and `Parsed` as type aliases instead, `BoundSurface & FlatShapesOf<…>` and `ParsedSurface & FlatShapesOf<…>`, because an interface cannot extend the present-or-absent union; each unexported surface interface carries the members, and its `$with` returns the alias while reading its hints from the interface itself, so a rebuilt node keeps the union without the alias referring to itself. The kind's empty form is then an alias too, whose `$trivia` names the alias where an interface would use `this`. The order matters: the checker compares a target's properties in declaration order, and a mismatched kind must fail on the `$type` discriminant before it reaches the deep `$with` and accessor members; without it every non-matching arm of a wide union is compared structurally to the checker's depth limit.
+The declarations of a kind's `Bound` and `Parsed` interfaces. Every `Parsed` extends `HoldsTree`, because every object a read returns holds its tree's token. A terminal kind (no main type) gets the same members twice: `Bound` over `NodeMethods<typeof ir>` and, when it holds sides, `HoldsTrivia<…, true>` (no `$trivia.with`), and `Parsed` over the same and `HoldsTree`, because a parsed leaf renders itself like any node (`leafView`). A kind with a main type extends `NodeMethodsOf` when it holds sides, and `NodeMethods<typeof ir>` with `WithEdits<typeof ir, BoundByKindId>` when it holds none (a comment kind), so every node type with a `$with` has `$withEdits` and no leaf has it. Each declares `$type` first, then `$with` over `this`, then (on `Parsed` only) `$query`, the node's `QueryFacet` over `PortableQueryIds<PortableReads>` (every vocabulary path, mapped to the kind ids the grammar reads there), `KindMembers` (each supertype and enum kind id, mapped to the kind ids it holds for, from the guards' module) and `FixedTextKindId` (the kind ids a walk yields as bare numbers: a unit read stores a dataless leaf, whose text is fixed), and `$snapshot`, the kind's `Snapshot`, then its own members. A draft drops `$query` and `$snapshot` with `$with` and `$trivia` (`WithSlot`), so only a node read from a parse has them. A kind that seats a flattened group gets its `Bound` and `Parsed` as type aliases instead, `BoundSurface & FlatShapesOf<…>` and `ParsedSurface & FlatShapesOf<…>`, because an interface cannot extend the present-or-absent union; each unexported surface interface carries the members, and its `$with` returns the alias while reading its hints from the interface itself, so a rebuilt node keeps the union without the alias referring to itself. The kind's empty form is then an alias too, whose `$trivia` names the alias where an interface would use `this`. The order matters: the checker compares a target's properties in declaration order, and a mismatched kind must fail on the `$type` discriminant before it reaches the deep `$with` and accessor members; without it every non-matching arm of a wide union is compared structurally to the checker's depth limit.
 
 ### `packages/codegen/src/emitters/shared.ts::listOptionsParam`
 
@@ -12295,6 +12295,10 @@ The name of the constant holding a set of refused words, made on first use and s
 ### `packages/codegen/src/emitters/draft-kinds.ts::DraftKindTable::lines`
 
 The source of the table `draftKinds`, after the word sets it names.
+
+### `packages/codegen/src/emitters/draft-kinds.ts::triviaInteriorLines`
+
+The grammar's `triviaInterior(kind)`: a `switch` on the kind ids whose views have no `$trivia` (`triviaPositionsOf`), the comment kinds and what they are made of, compound or leaf. The draft refuses sides on a part of those kinds (`DraftSession::triviaInterior`). A row of `draftKinds` can't carry the fact, since a leaf kind has no row.
 
 ### `packages/codegen/src/emitters/factories.ts::assertFacetDrafted`
 
@@ -13988,7 +13992,15 @@ The name of the function every `$with.<name>` of a grammar is. All kinds with a 
 
 ### `packages/codegen/src/emitters/node-members.ts::triviaMembers`
 
-The line of a view's maker that gives the view its `$trivia`: one member per side the kind takes, named by `member`, and the view itself as their receiver. A kind that takes no trivia gets the line that stores the view under `SELF` instead, since `nodeEquals` needs one of the two. The arena's, the built leaves' and the object views are all written with it.
+The line of a view's maker that gives the view its `$trivia`: one member per side the kind takes, named by `member`, and the view itself as their receiver. A kind that takes no trivia gets the line that stores the view under `SELF` instead, since `nodeEquals` needs one of the two. The arena's, the built leaves' and the object views are all written with it. A node with slots also gets `with` (`triviaWith`); a leaf maker passes `copies` false, since a copy of a leaf holds no comment.
+
+### `packages/codegen/src/emitters/node-members.ts::UPDATE_MEMBER_LINE`
+
+The `$update` member of every view's literal (`handleUpdate`): object views, record handles and leaf makers.
+
+### `packages/codegen/src/emitters/node-members.ts::WITH_EDITS_MEMBER_LINE`
+
+The `$withEdits` member of the literal of every view that has a `$with` (`handleWithEdits`): object views and record handles; a leaf maker writes none.
 
 ### `packages/codegen/src/emitters/node-members.ts::ObjectView`
 

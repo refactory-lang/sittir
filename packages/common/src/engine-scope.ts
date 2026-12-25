@@ -1,4 +1,5 @@
 import type { Arena } from './built-arena.ts';
+import type { DraftSession } from './draft.ts';
 import type {
 	AnyUntypedNode,
 	EngineIdentity,
@@ -14,7 +15,7 @@ import type {
 	Rendered,
 	StructureTable
 } from '@sittir/types';
-import { isLeafLiteral, type ObjectLink } from './handle.ts';
+import { HANDLE, isLeafLiteral, isObjectNode, NOT_EDITABLE, type ObjectLink } from './handle.ts';
 import type { NodeData, ObjectStorage } from './object-storage.ts';
 import { assertHoldsTree, treeOf } from './tree-token.ts';
 import { decodeTree, isCoordinate, type TreeHandle } from './read.ts';
@@ -31,6 +32,7 @@ export interface EngineHandle {
 	arena?: Arena;
 	objects?: ObjectStorage;
 	withNode?: (node: object, setter: string, args: readonly unknown[]) => unknown;
+	editors?: DraftEditors;
 	/** The record builder module the engine's builders dispatch to; without one they build objects. */
 	records?: object;
 	readonly settle: <T>(node: T) => T;
@@ -40,6 +42,18 @@ export interface EngineHandle {
 	readonly verifyStored?: (kind: number, stored: Readonly<Record<string, unknown>>) => void;
 	/** Checks the values a `$with` setter of hoisted slot `property` takes against the row of `kind`, for an engine verifying structure at run time. */
 	readonly admitHoisted?: (kind: number, property: string, values: readonly unknown[]) => void;
+}
+
+export interface OpenDraft {
+	readonly build: object;
+	readonly session: DraftSession;
+	readonly handle: TreeEngineHandle;
+}
+
+export interface DraftEditors {
+	readonly open: () => OpenDraft;
+	readonly withDraft: <N extends object>(node: N, callback: unknown) => N;
+	readonly updateDraft: (node: object, callback: unknown) => void;
 }
 
 export type ViewNode = (data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null, given?: unknown, contents?: unknown) => object;
@@ -149,9 +163,11 @@ export function currentHandle(): EngineHandle | undefined {
 
 export const NO_ENGINE = 'node has no engine; render it with engine.render(node)';
 
+export const ENGINE_DISPOSED = 'engine disposed; render it with engine.render(node)';
+
 export function renderText(handle: EngineHandle | undefined, node: object): string {
 	if (handle === undefined) throw new Error(NO_ENGINE);
-	if (!isLive(handle.current)) throw new Error('engine disposed; render it with engine.render(node)');
+	if (!isLive(handle.current)) throw new Error(ENGINE_DISPOSED);
 	return handle.current.render(node as AnyUntypedNode).toString();
 }
 
@@ -194,6 +210,18 @@ export function bindTree(tree: object, handle: TreeEngineHandle): void {
 
 export function treeEngineHandle(tree: object): TreeEngineHandle | undefined {
 	return treeHandles.get(tree);
+}
+
+export function handleOf(node: object): EngineHandle | undefined {
+	return isObjectNode(node) ? node[HANDLE] : treeEngineHandle((node as { readonly $tree: object }).$tree);
+}
+
+export function editorOf(node: object): DraftEditors {
+	const handle = handleOf(node);
+	if (handle === undefined) throw new Error(NOT_EDITABLE);
+	if (!isLive(handle.current)) throw new Error(ENGINE_DISPOSED);
+	if (handle.editors === undefined) throw new Error(NOT_EDITABLE);
+	return handle.editors;
 }
 
 export function liveTreeOf(coordinate: NodeCoordinate): TreeHandle {

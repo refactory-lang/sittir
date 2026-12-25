@@ -106,8 +106,9 @@ export interface AnyUntypedNode {
 	 * `any[]` in the base type so per-grammar narrowed signatures
 	 * (`(LineComment | BlockComment | ...)[]`) remain assignable —
 	 * function parameters are contravariant, and `unknown` would
-	 * reject narrower argument types. */
-	$trivia?: TriviaSetter;
+	 * reject narrower argument types. A leaf has no `with`, so the base type
+	 * promises none. */
+	$trivia?: Omit<TriviaSetter, 'with'>;
 }
 
 /**
@@ -179,6 +180,15 @@ export interface TriviaSetter<Self = AnyUntypedNode, Trivia = any> {
 	leading(...items: GrammarTriviaEntry<Trivia>[]): Self;
 	trailing(): readonly TriviaItem<Trivia>[];
 	trailing(...items: GrammarTriviaEntry<Trivia>[]): Self;
+	/**
+	 * Returns a copy of the node with the sides named replaced, and leaves the node as it was. An empty array clears a
+	 * side; a side that is absent or `undefined` keeps what the node holds. Given no side, it returns the node itself.
+	 *
+	 * @param sides - The entries of each side to replace: comment nodes or the text of a comment.
+	 * @returns The changed copy, or the node itself when no side is given.
+	 * @throws When the node's engine is disposed, when the node was released, and when an entry is no comment of the grammar.
+	 */
+	with(sides: { readonly leading?: readonly GrammarTriviaEntry<Trivia>[] | undefined; readonly trailing?: readonly GrammarTriviaEntry<Trivia>[] | undefined }): Self;
 }
 
 // ---------------------------------------------------------------------------

@@ -28,6 +28,7 @@ import type {
 	GrammarTypeMap,
 	NodeMethods,
 	HoldsTrivia,
+	WithEdits,
 	HoldsTree,
 	HoldsSource,
 	SavesFile,
@@ -69,6 +70,7 @@ import type {
 } from './types-internal.js';
 import type * as T from './types-internal.js';
 import type { KindMembers } from './is.js';
+import type { ir } from './ir.js';
 export type LeafScalarMap = {
 	[TSKindId.True]: true;
 	[TSKindId.False]: false;
@@ -20132,11 +20134,22 @@ export namespace Await {
 
 export namespace Comment {
 	export type Config = ConfigFor<TSKindId.Comment>;
-	export interface Bound extends BoundOf<T.Comment, BoundByKindId>, NodeMethods, HoldsSource {
+	export interface Bound
+		extends
+			BoundOf<T.Comment, BoundByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource {
 		readonly $type: T.Comment['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.Comment, ParsedByKindId>, NodeMethods, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends
+			ParsedOf<T.Comment, ParsedByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource,
+			HoldsTree {
 		readonly $type: T.Comment['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -23717,11 +23730,12 @@ export namespace DoubleBlankline {
 
 export namespace FormatSpecifierText {
 	export type Config = FormatSpecifierTextNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<PythonTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.FormatSpecifierText;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<PythonTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.FormatSpecifierText;
 		$text(): string;
 	}
@@ -23734,11 +23748,12 @@ export namespace FormatSpecifierText {
 
 export namespace TypeConversion {
 	export type Config = TypeConversionNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<PythonTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.TypeConversion;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<PythonTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.TypeConversion;
 		$text(): string;
 	}
@@ -23751,11 +23766,12 @@ export namespace TypeConversion {
 
 export namespace Identifier {
 	export type Config = IdentifierNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<PythonTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.Identifier;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<PythonTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.Identifier;
 		$text(): string;
 	}
@@ -23768,11 +23784,12 @@ export namespace Identifier {
 
 export namespace IntegerDecimalPlain {
 	export type Config = IntegerDecimalPlainNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<PythonTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.IntegerDecimalPlain;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<PythonTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.IntegerDecimalPlain;
 		$text(): string;
 	}
@@ -23785,11 +23802,11 @@ export namespace IntegerDecimalPlain {
 
 export namespace LineContinuationNewline {
 	export type Config = LineContinuationNewlineNs['Config'];
-	export interface Bound extends NodeMethods, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsSource {
 		readonly $type: TSKindId.LineContinuationNewline;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethods, HoldsSource, HoldsTree {
+	export interface Parsed extends NodeMethods<typeof ir>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.LineContinuationNewline;
 		$text(): string;
 	}
@@ -23802,11 +23819,12 @@ export namespace LineContinuationNewline {
 
 export namespace StringFragment {
 	export type Config = StringFragmentNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<PythonTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.StringFragment;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<PythonTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.StringFragment;
 		$text(): string;
 	}
@@ -23819,11 +23837,12 @@ export namespace StringFragment {
 
 export namespace EscapeInterpolation {
 	export type Config = EscapeInterpolationNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<PythonTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.EscapeInterpolation;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<PythonTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.EscapeInterpolation;
 		$text(): string;
 	}
@@ -23984,7 +24003,9 @@ export interface PythonTypeMap extends GrammarTypeMap {
 	readonly trivia: Comment | Dedent | Indent | Layout | LineContinuation;
 }
 
-export type NodeMethodsOf = NodeMethods & HoldsTrivia<PythonTypeMap['trivia']>;
+export type NodeMethodsOf = NodeMethods<typeof ir> &
+	HoldsTrivia<PythonTypeMap['trivia']> &
+	WithEdits<typeof ir, BoundByKindId>;
 
 export type TriviaSetterOf<Self> = TriviaSetter<Self, PythonTypeMap['trivia']>;
 

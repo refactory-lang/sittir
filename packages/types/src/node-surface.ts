@@ -1,5 +1,5 @@
 import type { TriviaSetter } from './core-types.ts';
-import type { DraftNode } from './draft-surface.ts';
+import type { DraftBuilders, DraftCallback, DraftNode } from './draft-surface.ts';
 import type { NonEmptyArray, NonEmptyArgs, RefuseNumeric, TwoOrMoreArray, TwoOrMoreArgs } from './index.ts';
 import type { KeysOfUnion } from 'type-fest';
 import type { IsExactly, ItemOfRead, NarrowedKeys, ReadAt } from './type-utils.ts';
@@ -857,6 +857,20 @@ export type WithSlot<Self, K extends PropertyKey, V, ByBound> = Remap<Self, K | 
 	readonly $trivia: EditedTrivia<Self, ByBound>;
 	readonly $with: WithOf<WithSlot<Self, K, V, ByBound>, ByBound>;
 };
+
+export interface WithEdits<Build = unknown, ByBound = unknown> {
+	/**
+	 * Edits a copy of the node in `callback`, which gets a draft of the node and the builders of its language, and
+	 * leaves the node as it was. The copy is made once the callback returns; a callback that changes nothing gets the
+	 * node itself back.
+	 *
+	 * @param callback - A synchronous function that changes the draft; what it returns is ignored.
+	 * @returns The changed copy, a node of its own, or the node itself when the callback wrote nothing.
+	 * @throws When the node's engine is disposed, when the node was released, when the callback is asynchronous or
+	 *   returns a promise, and when the draft breaks the grammar.
+	 */
+	$withEdits<Self>(this: Self, callback: DraftCallback<Self, DraftBuilders<Build>>): BoundFormOf<Self, ByBound>;
+}
 
 type ListPart<N, ByKindId> = [ListViewOf<N>] extends [never]
 	? {}

@@ -485,3 +485,7 @@ export const draftKinds: DraftKinds = {
 		properties: { pattern: { via: [[TSKindId.Pattern, 'content']] } }
 	}
 };
+
+export function triviaInterior(_kind: number): boolean {
+	return false;
+}

@@ -120,14 +120,18 @@ export function receivedMembers(member: '$with' | '$trivia', entries: readonly s
 	return `  node.${member} = { ${[...entries, '[RECEIVER]: node'].join(', ')} };`;
 }
 
-export function triviaMembers(trivia: TriviaPositions | undefined, member: (side: TriviaSide) => string): string {
+export function triviaMembers(trivia: TriviaPositions | undefined, member: (side: TriviaSide) => string, copies = true): string {
 	if (trivia === undefined) return '  (node as { [SELF]?: object })[SELF] = node;';
-	return receivedMembers('$trivia', triviaSides(trivia).map((side) => `${side}: ${member(side)}`));
+	return receivedMembers('$trivia', [...triviaSides(trivia).map((side) => `${side}: ${member(side)}`), ...(copies ? ['with: triviaWith'] : [])]);
 }
 
 export function setterMember(name: string): string {
 	return `$with$${name}`;
 }
+
+export const UPDATE_MEMBER_LINE = '    $update: handleUpdate,';
+
+export const WITH_EDITS_MEMBER_LINE = '    $withEdits: handleWithEdits,';
 
 function appliedSetter(entry: SetterEntry): string {
 	const applied = (list: string) => `applySetter(${list}, (${entry.params}) => rebuilt(node, handle, () => ${entry.body}))`;
@@ -198,6 +202,8 @@ export function objectViewLines({ members, type, accessors, setters, plan, list,
 		'    $equals: nodeEquals,',
 		...(trivia === undefined ? [] : ['    $trivia: undefined as unknown as object,']),
 		'    $engine: handle && objectEngine,',
+		UPDATE_MEMBER_LINE,
+		WITH_EDITS_MEMBER_LINE,
 		...(root ? [ROOT_SAVE_LINE, ROOT_ERRORS_LINE] : []),
 		...(list === undefined ? [] : LIST_SYMBOL_LINES),
 		'    [SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,',

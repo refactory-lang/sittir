@@ -3758,3 +3758,13 @@ export const draftKinds: DraftKinds = {
 			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'MethodDeclaration.name')
 	}
 };
+
+export function triviaInterior(kind: number): boolean {
+	switch (kind) {
+		case 72 /* Comment */:
+		case 111 /* LineContinuationNewline */:
+		case 112 /* LineContinuationNul */:
+			return true;
+	}
+	return false;
+}

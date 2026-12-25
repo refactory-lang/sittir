@@ -16,6 +16,7 @@ import type {
 	GrammarTypeMap,
 	NodeMethods,
 	HoldsTrivia,
+	WithEdits,
 	HoldsTree,
 	HoldsSource,
 	SavesFile,
@@ -43,6 +44,7 @@ import { TSKindId } from './kinds.js';
 export { TSKindId } from './kinds.js';
 import type * as T from './types-internal.js';
 import type { KindMembers } from './is.js';
+import type { ir } from './ir.js';
 export type LeafScalarMap = {
 	[TSKindId.DecimalDigits]: number | bigint;
 };
@@ -3069,11 +3071,12 @@ export namespace DoubleBlankline {
 
 export namespace PatternCharacter {
 	export type Config = PatternCharacterNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.PatternCharacter;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.PatternCharacter;
 		$text(): string;
 	}
@@ -3086,11 +3089,12 @@ export namespace PatternCharacter {
 
 export namespace PosixClassName {
 	export type Config = PosixClassNameNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.PosixClassName;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.PosixClassName;
 		$text(): string;
 	}
@@ -3103,11 +3107,12 @@ export namespace PosixClassName {
 
 export namespace ClassCharacter {
 	export type Config = ClassCharacterNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.ClassCharacter;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.ClassCharacter;
 		$text(): string;
 	}
@@ -3120,11 +3125,12 @@ export namespace ClassCharacter {
 
 export namespace Flags {
 	export type Config = FlagsNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.Flags;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.Flags;
 		$text(): string;
 	}
@@ -3137,11 +3143,12 @@ export namespace Flags {
 
 export namespace DecimalEscape {
 	export type Config = DecimalEscapeNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.DecimalEscape;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.DecimalEscape;
 		$text(): string;
 	}
@@ -3154,11 +3161,12 @@ export namespace DecimalEscape {
 
 export namespace CharacterClassEscapeText1 {
 	export type Config = CharacterClassEscapeText1Ns['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.CharacterClassEscapeText1;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.CharacterClassEscapeText1;
 		$text(): string;
 	}
@@ -3171,11 +3179,12 @@ export namespace CharacterClassEscapeText1 {
 
 export namespace CharacterClassEscapeText2 {
 	export type Config = CharacterClassEscapeText2Ns['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.CharacterClassEscapeText2;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.CharacterClassEscapeText2;
 		$text(): string;
 	}
@@ -3188,11 +3197,12 @@ export namespace CharacterClassEscapeText2 {
 
 export namespace UnicodeCharacterEscape {
 	export type Config = UnicodeCharacterEscapeNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.UnicodeCharacterEscape;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.UnicodeCharacterEscape;
 		$text(): string;
 	}
@@ -3205,11 +3215,12 @@ export namespace UnicodeCharacterEscape {
 
 export namespace UnicodePropertyValue {
 	export type Config = UnicodePropertyValueNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.UnicodePropertyValue;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.UnicodePropertyValue;
 		$text(): string;
 	}
@@ -3222,11 +3233,12 @@ export namespace UnicodePropertyValue {
 
 export namespace ControlEscape {
 	export type Config = ControlEscapeNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.ControlEscape;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.ControlEscape;
 		$text(): string;
 	}
@@ -3239,11 +3251,12 @@ export namespace ControlEscape {
 
 export namespace ControlLetterEscape {
 	export type Config = ControlLetterEscapeNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.ControlLetterEscape;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.ControlLetterEscape;
 		$text(): string;
 	}
@@ -3256,11 +3269,12 @@ export namespace ControlLetterEscape {
 
 export namespace GroupName {
 	export type Config = GroupNameNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.GroupName;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.GroupName;
 		$text(): string;
 	}
@@ -3273,11 +3287,12 @@ export namespace GroupName {
 
 export namespace DecimalDigits {
 	export type Config = DecimalDigitsNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.DecimalDigits;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.DecimalDigits;
 		$text(): string;
 	}
@@ -3290,11 +3305,12 @@ export namespace DecimalDigits {
 
 export namespace UnicodePropertyName {
 	export type Config = UnicodePropertyNameNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.UnicodePropertyName;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.UnicodePropertyName;
 		$text(): string;
 	}
@@ -3311,7 +3327,9 @@ export interface RegexTypeMap extends GrammarTypeMap {
 	readonly trivia: Layout;
 }
 
-export type NodeMethodsOf = NodeMethods & HoldsTrivia<RegexTypeMap['trivia']>;
+export type NodeMethodsOf = NodeMethods<typeof ir> &
+	HoldsTrivia<RegexTypeMap['trivia']> &
+	WithEdits<typeof ir, BoundByKindId>;
 
 export type TriviaSetterOf<Self> = TriviaSetter<Self, RegexTypeMap['trivia']>;
 

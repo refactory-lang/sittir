@@ -259,7 +259,10 @@ export interface Received<T> {
 }
 
 export function receiverOf<T extends object>(members: Received<T> | undefined, member: string): T {
-	const node = members?.[RECEIVER];
+	return calledOn(members?.[RECEIVER], member);
+}
+
+export function calledOn<T extends object>(node: T | undefined, member: string): T {
 	if (node === undefined) throw new TypeError(`${member} was called without its node; call it on its node: node.${member}(…)`);
 	resolveRoot(node);
 	return node;

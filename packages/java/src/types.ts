@@ -19,6 +19,7 @@ import type {
 	GrammarTypeMap,
 	NodeMethods,
 	HoldsTrivia,
+	WithEdits,
 	HoldsTree,
 	HoldsSource,
 	SavesFile,
@@ -49,6 +50,7 @@ import { TSKindId } from './kinds.js';
 export { TSKindId } from './kinds.js';
 import type * as T from './types-internal.js';
 import type { KindMembers } from './is.js';
+import type { ir } from './ir.js';
 export type LeafScalarMap = {
 	[TSKindId.True]: true;
 	[TSKindId.False]: false;
@@ -19947,11 +19949,22 @@ export namespace CompactConstructorDeclaration {
 
 export namespace LineComment {
 	export type Config = ConfigFor<TSKindId.LineComment>;
-	export interface Bound extends BoundOf<T.LineComment, BoundByKindId>, NodeMethods, HoldsSource {
+	export interface Bound
+		extends
+			BoundOf<T.LineComment, BoundByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource {
 		readonly $type: T.LineComment['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.LineComment, ParsedByKindId>, NodeMethods, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends
+			ParsedOf<T.LineComment, ParsedByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource,
+			HoldsTree {
 		readonly $type: T.LineComment['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -19966,11 +19979,22 @@ export namespace LineComment {
 
 export namespace BlockComment {
 	export type Config = ConfigFor<TSKindId.BlockComment>;
-	export interface Bound extends BoundOf<T.BlockComment, BoundByKindId>, NodeMethods, HoldsSource {
+	export interface Bound
+		extends
+			BoundOf<T.BlockComment, BoundByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource {
 		readonly $type: T.BlockComment['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.BlockComment, ParsedByKindId>, NodeMethods, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends
+			ParsedOf<T.BlockComment, ParsedByKindId>,
+			NodeMethods<typeof ir>,
+			WithEdits<typeof ir, BoundByKindId>,
+			HoldsSource,
+			HoldsTree {
 		readonly $type: T.BlockComment['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -21314,11 +21338,12 @@ export namespace Dedent {
 
 export namespace HexIntegerLiteral {
 	export type Config = HexIntegerLiteralNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.HexIntegerLiteral;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.HexIntegerLiteral;
 		$text(): string;
 	}
@@ -21331,11 +21356,12 @@ export namespace HexIntegerLiteral {
 
 export namespace StringFragment {
 	export type Config = StringFragmentNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.StringFragment;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.StringFragment;
 		$text(): string;
 	}
@@ -21348,11 +21374,12 @@ export namespace StringFragment {
 
 export namespace MultilineStringFragment {
 	export type Config = MultilineStringFragmentNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.MultilineStringFragment;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.MultilineStringFragment;
 		$text(): string;
 	}
@@ -21365,11 +21392,12 @@ export namespace MultilineStringFragment {
 
 export namespace Identifier {
 	export type Config = IdentifierNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.Identifier;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.Identifier;
 		$text(): string;
 	}
@@ -21382,11 +21410,12 @@ export namespace Identifier {
 
 export namespace DecimalIntegerLiteralArm1 {
 	export type Config = DecimalIntegerLiteralArm1Ns['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.DecimalIntegerLiteralArm1;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.DecimalIntegerLiteralArm1;
 		$text(): string;
 	}
@@ -21399,11 +21428,12 @@ export namespace DecimalIntegerLiteralArm1 {
 
 export namespace DecimalIntegerLiteralArm2 {
 	export type Config = DecimalIntegerLiteralArm2Ns['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.DecimalIntegerLiteralArm2;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.DecimalIntegerLiteralArm2;
 		$text(): string;
 	}
@@ -21416,11 +21446,12 @@ export namespace DecimalIntegerLiteralArm2 {
 
 export namespace DecimalFloatingPointLiteralArm4Arm1 {
 	export type Config = DecimalFloatingPointLiteralArm4Arm1Ns['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.DecimalFloatingPointLiteralArm4Arm1;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.DecimalFloatingPointLiteralArm4Arm1;
 		$text(): string;
 	}
@@ -21433,11 +21464,12 @@ export namespace DecimalFloatingPointLiteralArm4Arm1 {
 
 export namespace DecimalFloatingPointLiteralArm4Arm2 {
 	export type Config = DecimalFloatingPointLiteralArm4Arm2Ns['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.DecimalFloatingPointLiteralArm4Arm2;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.DecimalFloatingPointLiteralArm4Arm2;
 		$text(): string;
 	}
@@ -21450,11 +21482,12 @@ export namespace DecimalFloatingPointLiteralArm4Arm2 {
 
 export namespace HexFloatingPointLiteralArm1 {
 	export type Config = HexFloatingPointLiteralArm1Ns['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.HexFloatingPointLiteralArm1;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.HexFloatingPointLiteralArm1;
 		$text(): string;
 	}
@@ -21467,11 +21500,12 @@ export namespace HexFloatingPointLiteralArm1 {
 
 export namespace TextBlockWhiteSpace {
 	export type Config = TextBlockWhiteSpaceNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, HoldsSource {
 		readonly $type: TSKindId.TextBlockWhiteSpace;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<JavaTypeMap['trivia'], true>, HoldsSource, HoldsTree {
 		readonly $type: TSKindId.TextBlockWhiteSpace;
 		$text(): string;
 	}
@@ -21692,7 +21726,9 @@ export interface JavaTypeMap extends GrammarTypeMap {
 	readonly trivia: BlockComment | Layout | LineComment;
 }
 
-export type NodeMethodsOf = NodeMethods & HoldsTrivia<JavaTypeMap['trivia']>;
+export type NodeMethodsOf = NodeMethods<typeof ir> &
+	HoldsTrivia<JavaTypeMap['trivia']> &
+	WithEdits<typeof ir, BoundByKindId>;
 
 export type TriviaSetterOf<Self> = TriviaSetter<Self, JavaTypeMap['trivia']>;
 

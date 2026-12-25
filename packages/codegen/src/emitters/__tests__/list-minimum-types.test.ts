@@ -9,6 +9,7 @@ import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { emitTypesModules, printTypesInput } from '../types.ts';
 import { isEmitInput } from '../is.ts';
 import { emitThroughPin } from '../pinned/__tests__/support.ts';
+import { IR_STAND_IN } from '../../__tests__/helpers/ir-stand-in.ts';
 
 const UPSTREAM = {
 	extras: '/\\s/',
@@ -88,6 +89,7 @@ async function typeCheck(upstream: typeof UPSTREAM, check: string): Promise<void
 		writeFileSync(join(dir, 'types.ts'), printTypesInput(modules.types));
 		writeFileSync(join(dir, 'types-internal.ts'), printTypesInput(modules.internal));
 		writeFileSync(join(dir, 'is.ts'), is.text!);
+		writeFileSync(join(dir, 'ir.ts'), IR_STAND_IN);
 		writeFileSync(join(dir, 'check.ts'), check);
 		writeFileSync(
 			join(dir, 'tsconfig.json'),

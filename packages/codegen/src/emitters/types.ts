@@ -22,7 +22,7 @@ import { TypesLines, printItem, type DeclaredItem } from './type-items.ts';
 import { referencesOf, usedImports } from './type-references.ts';
 import type { PropertyName, PropertySignature, TypeExpression } from './inputs/type-expression.ts';
 import type { EnumMemberItem, ImportSpecifierInput, InterfaceItem, KindNameCaseItem, NamespaceItem, NamespaceMember, TypeAliasItem } from './inputs/types.ts';
-import { arrayType, computedPropertyName, functionType, genericType, keyofType, lookupType, readonlyType, tupleType, intersectionType, literalType, objectType, predefinedType, printTypeExpression, propertyName, qualifiedIdentifier, stringPropertyName, stringUnionType, typeIdentifier, unionType, uniqueTypes, verbatimType } from './type-expression.ts';
+import { arrayType, computedPropertyName, functionType, genericType, keyofType, lookupType, readonlyType, tupleType, intersectionType, literalType, objectType, predefinedType, printTypeExpression, propertyName, qualifiedIdentifier, stringPropertyName, stringUnionType, typeIdentifier, typeofType, unionType, uniqueTypes, verbatimType } from './type-expression.ts';
 import { buildTriviaNodeType, resolveTriviaTypeNames } from './client-utils.ts';
 export { collectCatalogKinds, kindDiscriminantExpr } from './kind-discriminant.ts';
 export { collectKindEntries, kindIdMemberName, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
@@ -354,6 +354,7 @@ export function emitTypesModules(config: EmitTypesConfig): TypesModules {
 			{ kind: 'namespaceImport', source: './types-internal.js', name: 'T', typeOnly: true },
 			{ kind: 'import', source: '@sittir/common/error-kind', typeOnly: true, specifiers: [{ name: 'ERROR_KIND_ID' }] },
 			{ kind: 'import', source: './is.js', typeOnly: true, specifiers: [{ name: 'KindMembers' }] },
+			{ kind: 'import', source: './ir.js', typeOnly: true, specifiers: [{ name: 'ir' }] },
 			{ kind: 'namespaceImport', source: './factories/raw.js', name: 'F$', typeOnly: true },
 			...(referencedBitflagConsts.size > 0 ? [{ kind: 'import' as const, source: './consts.js', typeOnly: false, specifiers: [...referencedBitflagConsts].sort().map((name) => ({ name })) as [ImportSpecifierInput, ...ImportSpecifierInput[]] }] : [])
 		],
@@ -415,6 +416,7 @@ const VOCABULARY_IMPORTS: readonly (string | ImportSpecifierInput)[] = [
 	'GrammarTypeMap',
 	'NodeMethods',
 	'HoldsTrivia',
+	'WithEdits',
 	'HoldsTree',
 	'HoldsSource',
 	'SavesFile',
@@ -450,11 +452,16 @@ function surfacedEmptyForms(config: EmitTypesConfig): readonly (readonly [node: 
 	});
 }
 
+const GRAMMAR_BUILD = typeofType('ir');
+const UPDATES = genericType('NodeMethods', GRAMMAR_BUILD);
+const WITH_EDITS = genericType('WithEdits', GRAMMAR_BUILD, typeIdentifier('BoundByKindId'));
+const grammarTrivia = ({ grammar }: { readonly grammar: string }): TypeExpression => lookupType(typeIdentifier(grammarTypeMapName(grammar)), literalType('trivia'));
+
 function emitGrammarTypeMap(lines: TypesLines, config: EmitTypesConfig): void {
 	const { grammar, nodeMap } = config;
 	const triviaKinds = config.triviaKinds ?? [];
 	const map = grammarTypeMapName(grammar);
-	const trivia = lookupType(typeIdentifier(map), literalType('trivia'));
+	const trivia = grammarTrivia(config);
 	const empties = surfacedEmptyForms(config).flatMap(([{ typeName }, empty]) =>
 		[
 			[typeIdentifier(typeName), typeIdentifier(empty.typeName)],
@@ -480,7 +487,7 @@ function emitGrammarTypeMap(lines: TypesLines, config: EmitTypesConfig): void {
 	});
 	const self = typeIdentifier('Self');
 	const node = typeIdentifier('N');
-	lines.item({ kind: 'typeAlias', name: 'NodeMethodsOf', exported: true, type: intersectionType(typeIdentifier('NodeMethods'), genericType('HoldsTrivia', trivia)) });
+	lines.item({ kind: 'typeAlias', name: 'NodeMethodsOf', exported: true, type: intersectionType(UPDATES, genericType('HoldsTrivia', trivia), WITH_EDITS) });
 	lines.item({ kind: 'typeAlias', name: 'TriviaSetterOf', exported: true, typeParameters: [{ name: 'Self' }], type: genericType('TriviaSetter', self, trivia) });
 	lines.item({ kind: 'typeAlias', name: 'InnerTrivia', exported: true, typeParameters: [{ name: 'N' }], type: genericType('GrammarInnerTrivia', node, trivia) });
 }
@@ -906,10 +913,11 @@ function emitNamespaceInterfaceLine(
 	);
 }
 
-function nodeSurfaceInterfaces(node: AssembledNode, ctx: InnerSideCtx, surface: Pick<BuiltTypeSurface, 'mainType' | 'members'>, shapesOf?: 'FlatShapesOf' | 'BranchShapesOf'): NamespaceMember[] {
-	const methods = typeIdentifier(triviaPositionsOf(node.kind, ctx) === undefined ? 'NodeMethods' : 'NodeMethodsOf');
-	const saves = node.grammarRoot ? [typeIdentifier('SavesFile')] : [];
+function nodeSurfaceInterfaces(node: AssembledNode, ctx: InnerSideCtx & { readonly grammar: string }, surface: Pick<BuiltTypeSurface, 'mainType' | 'members'>, shapesOf?: 'FlatShapesOf' | 'BranchShapesOf'): NamespaceMember[] {
 	const main = surface.mainType === undefined ? undefined : verbatimType(surface.mainType);
+	const holdsTrivia = triviaPositionsOf(node.kind, ctx) !== undefined;
+	const methods = main === undefined ? [UPDATES, ...(holdsTrivia ? [genericType('HoldsTrivia', grammarTrivia(ctx), literalType(true))] : [])] : holdsTrivia ? [typeIdentifier('NodeMethodsOf')] : [UPDATES, WITH_EDITS];
+	const saves = node.grammarRoot ? [typeIdentifier('SavesFile')] : [];
 	const byKindId = (name: 'Bound' | 'Parsed') => typeIdentifier(`${name}ByKindId`);
 	const emit = (name: string, base: 'Bound' | 'Parsed', heritage: readonly TypeExpression[], withNode: boolean, self: TypeExpression, exported = true): InterfaceItem => {
 		const members: PropertySignature[] = [];
@@ -930,9 +938,9 @@ function nodeSurfaceInterfaces(node: AssembledNode, ctx: InnerSideCtx, surface: 
 		return { kind: 'interface', name, exported, extends: heritage, members, verbatimMembers: surface.members };
 	};
 	const held = (base: 'Bound' | 'Parsed') => (base === 'Bound' ? [typeIdentifier('HoldsSource')] : [typeIdentifier('HoldsSource'), typeIdentifier('HoldsTree')]);
-	if (main === undefined) return [emit('Bound', 'Bound', [methods, ...held('Bound'), ...saves], false, typeIdentifier('this')), emit('Parsed', 'Parsed', [methods, ...held('Parsed'), ...saves], false, typeIdentifier('this'))];
+	if (main === undefined) return [emit('Bound', 'Bound', [...methods, ...held('Bound'), ...saves], false, typeIdentifier('this')), emit('Parsed', 'Parsed', [...methods, ...held('Parsed'), ...saves], false, typeIdentifier('this'))];
 	return (['Bound', 'Parsed'] as const).flatMap((base): NamespaceMember[] => {
-		const heritage = [genericType(base === 'Bound' ? 'BoundOf' : 'ParsedOf', main, byKindId(base)), methods, ...held(base), ...saves];
+		const heritage = [genericType(base === 'Bound' ? 'BoundOf' : 'ParsedOf', main, byKindId(base)), ...methods, ...held(base), ...saves];
 		if (shapesOf === undefined) return [emit(base, base, heritage, true, typeIdentifier('this'))];
 		const surfaceName = `${base}Surface`;
 		return [
@@ -1617,7 +1625,7 @@ function namespaceSugarOf(
 	kind: string,
 	node: AssembledNode,
 	nsKey: TypeExpression,
-	ctx: InnerSideCtx,
+	ctx: InnerSideCtx & { readonly grammar: string },
 	kindEntries: readonly KindEnumEntry[],
 	wires: PolymorphWires
 ): NamespaceItem {

@@ -5038,3 +5038,13 @@ export const draftKinds: DraftKinds = {
 		list: { items: 'types' }
 	}
 };
+
+export function triviaInterior(kind: number): boolean {
+	switch (kind) {
+		case 129 /* CommentLine */:
+		case 130 /* CommentBlock */:
+		case 174 /* HtmlComment */:
+			return true;
+	}
+	return false;
+}

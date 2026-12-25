@@ -7,7 +7,7 @@ import { AbstractAssembledCompound, AssembledList, AssembledNonterminal, isNodeR
 import { envelopeListOf, envelopesOverList } from './node-projection.ts';
 import type { AssembledNode } from '../compiler/model/node-map.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
-import { interiorReadExpr, LIST_SURFACE_LINES, LIST_SYMBOL_LINES, ROOT_ERRORS_LINE, ROOT_SAVE_LINE, triviaPositionsOf, listReadLines, listReadPostlude, receivedMembers, setterMember, triviaMembers } from './node-members.ts';
+import { interiorReadExpr, LIST_SURFACE_LINES, LIST_SYMBOL_LINES, ROOT_ERRORS_LINE, ROOT_SAVE_LINE, triviaPositionsOf, listReadLines, listReadPostlude, receivedMembers, setterMember, triviaMembers, UPDATE_MEMBER_LINE, WITH_EDITS_MEMBER_LINE } from './node-members.ts';
 import { viewedKinds, type ViewedNode } from './viewed-kinds.ts';
 import { DELIMITER_IMPORT, isMultiple, isRequired, classifyWrapEmission, canonicalSeparatedListField, reportSkippedParserSymbol, aliasEnvelopesOf, aliasEnvelopeIds, pruneUnusedImports, blankArmImports, blankForRead, spelledReadImports } from './shared.ts';
 import { chainReadsAsList, wrapperChainFor } from '../compiler/model/wrapper-chain.ts';
@@ -420,6 +420,8 @@ function emitRecordHandle(node: AuthoredCompound | AssembledList | AssembledAlia
 		'    $query: data.$_layout === undefined ? undefined : handleQuery,',
 		'    $snapshot: data.$_layout === undefined ? undefined : handleSnapshot,',
 		'    $engine: handleEngine,',
+		UPDATE_MEMBER_LINE,
+		WITH_EDITS_MEMBER_LINE,
 		...list.tail,
 		'    [Symbol.dispose]: handleDispose',
 		'  };',
@@ -642,6 +644,8 @@ const WRAP_UTILS = [
 	'handleSnapshot',
 	'handleToString',
 	'handleTrivia',
+	'handleUpdate',
+	'handleWithEdits',
 	'hoistRead',
 	'holdReadItems',
 	'hydrateWith',
@@ -664,5 +668,6 @@ const WRAP_UTILS = [
 	'recordLength',
 	'recordPresent',
 	'refuseJSON',
-	'rowData'
+	'rowData',
+	'triviaWith'
 ];

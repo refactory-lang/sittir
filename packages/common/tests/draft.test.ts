@@ -2,9 +2,8 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Engine } from '@sittir/types';
 import python, { type PythonAPI } from '../../python/src/index.ts';
 import rust, { type RustAPI } from '../../rust/src/index.ts';
-import { openDraft } from '../src/create-engine.ts';
 import { DraftNode, type DraftSession, type DraftData } from '../src/draft.ts';
-import { currentHandle } from '../src/engine-scope.ts';
+import { currentHandle, editorOf } from '../src/engine-scope.ts';
 import { Delimiter } from '../src/delimiter.ts';
 
 const kinds = rust.kinds;
@@ -21,8 +20,8 @@ interface Draft {
 	readonly slotsOf: (value: unknown) => Readonly<Record<string, unknown>>;
 }
 
-function draftOf(engine: object): Draft {
-	const { build, session } = openDraft(engine);
+function draftOf(engine: { parse(source: string): object }): Draft {
+	const { build, session } = editorOf(engine.parse('')).open();
 	const dataOf = (value: unknown): DraftData => session.dataOf(value as DraftNode);
 	const slotsOf = (value: unknown): Readonly<Record<string, unknown>> => {
 		const data = dataOf(value);

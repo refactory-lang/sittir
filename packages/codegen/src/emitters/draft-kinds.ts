@@ -1,3 +1,7 @@
+import type { InnerSideCtx } from '../compiler/model/trivia.ts';
+import { triviaPositionsOf } from './node-members.ts';
+import type { ViewedKinds } from './viewed-kinds.ts';
+
 export interface DraftKindSource {
 	readonly kind: string;
 	readonly build: string;
@@ -31,4 +35,18 @@ export class DraftKindTable {
 			'};'
 		];
 	}
+}
+
+export function triviaInteriorLines({ nodes, leaves }: ViewedKinds, ctx: InnerSideCtx): string[] {
+	const interior = [...nodes.filter(({ node }) => triviaPositionsOf(node.kind, ctx) === undefined), ...leaves.filter((leaf) => leaf.interior)].map(({ entry }) => entry);
+	if (interior.length === 0) return ['export function triviaInterior(_kind: number): boolean {', '  return false;', '}'];
+	return [
+		'export function triviaInterior(kind: number): boolean {',
+		'  switch (kind) {',
+		...interior.map(({ id, member }) => `    case ${id} /* ${member} */:`),
+		'      return true;',
+		'  }',
+		'  return false;',
+		'}'
+	];
 }
