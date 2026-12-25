@@ -3,7 +3,8 @@
 **Status:** Design spec, written 2026-10-06 against master `0ca8e9e28`. It replaces
 `2026-09-29-relative-spans-design.md`, re-based on the typed reader's tree-and-index coordinates
 as the shared-arena spec's ruling 6.2 asks. Every choice below was ruled by the maintainer in the
-2026-10-06 design discussion.
+2026-10-06 design discussion. Two parts of its snapshot step are not built: `$cst()`, and parity fixtures made
+with `$snapshot()`. Both wait for the TextRef switch, which changes the same nodes.
 
 ## Problem
 
