@@ -661,8 +661,8 @@ function renderTypedKindFn(
 		case 'pattern':
 		case 'keyword':
 		case 'punctuation':
+			return [renderTypedLeafFn(node as Extract<StorageNode, { readonly modelType: 'pattern' | 'keyword' | 'punctuation' }>, nodeMap, kindIdByKind.get(node.kind))];
 		case 'enum':
-			return [renderTypedLeafFn(node as Extract<StorageNode, { readonly modelType: 'pattern' | 'keyword' | 'punctuation' | 'enum' }>, nodeMap, kindIdByKind.get(node.kind))];
 		case 'supertype':
 			return [];
 		case 'alias':
@@ -694,8 +694,7 @@ function leafFunctionKindId(node: AssembledNode, nodeMap: NodeMap, kindId: numbe
 
 function renderTypedLeafFn(node: AssembledNode, nodeMap: NodeMap, kindId: number | undefined): NodeRsItem {
 	const written = leafFunctionKindId(node, nodeMap, kindId);
-	const at = { kind: 'renderLeaf', name: rustTypedRenderFnName(node.typeName), ...(written === undefined ? {} : { kindId: written }) } as const;
-	return storageNodeOf(node) instanceof AssembledEnum ? { ...at, writes: 'choice', type: rustNodeStructName(node) } : { ...at, writes: 'text', fields: rustNodeFieldsTraitName(node) };
+	return { kind: 'renderLeaf', ...renderFunctionOf(node), ...(written === undefined ? {} : { kindId: written }) };
 }
 
 function renderTypedBranchFn(

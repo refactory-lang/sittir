@@ -13,10 +13,8 @@ const HEAD_COMMENT = [
 ];
 
 const ALLOWED: readonly { readonly lints: readonly string[]; readonly clippy?: true; readonly reason: string }[] = [
-	{
-		lints: ['dead_code', 'unused_imports', 'non_snake_case', 'non_camel_case_types', 'unused_mut', 'unused_variables'],
-		reason: 'One template serves every grammar: a grammar need not use every emitted item, import or binding, and type names follow tree-sitter kind spellings'
-	},
+	{ lints: ['non_camel_case_types'], reason: "A type or variant is named for its tree-sitter kind, and one with no name for its text's code points" },
+	{ lints: ['unused_variables'], reason: 'A render function takes its node whatever it writes, and a kind can be all fixed text' },
 	{ clippy: true, lints: ['large_enum_variant'], reason: 'Choice payload sizes are checked by the generated pinned ceiling assertions' },
 	{ clippy: true, lints: ['used_underscore_items'], reason: "A hidden kind's const is named for its grammar rule, whose leading underscore marks it hidden, not unused" },
 	{
@@ -27,7 +25,7 @@ const ALLOWED: readonly { readonly lints: readonly string[]; readonly clippy?: t
 ];
 
 export const renderEntriesOf = (t: PinnedRustBuilders, kinds: PinnedRustKinds) => {
-	const { path, str, num, inCore, inRoot, coreMember, ofTrait, call, at, on, ref, mutRef, array, option, some, ok, done, tried, bind, block, shared, generic, held, types, parameter } = rustCodeOf(t, kinds);
+	const { path, str, num, inCore, inRoot, coreMember, ofTrait, call, at, on, ref, mutRef, array, option, ok, done, bind, block, shared, generic, held, types, parameter } = rustCodeOf(t, kinds);
 
 	const documented = <N extends { readonly $trivia: { leading(...trivia: (string | Rust.LineComment.Bound)[]): N } }>(node: N, ...lines: readonly string[]): N =>
 		node.$trivia.leading(...lines.map((line) => t.lineComment.docOuter(` ${line}\n`)));
@@ -77,11 +75,10 @@ export const renderEntriesOf = (t: PinnedRustBuilders, kinds: PinnedRustKinds) =
 		return [
 			allowed!.$trivia.leading(first!, ...notes.flatMap((line) => ['\n', line]), '\n\n'),
 			...others,
-			t.useDeclaration({ argument: t.scopedUseList({ path: inRoot('view'), list: t.useList('KindOf', 'KindTest', 'View', 'ListView', 'SeparatorSpacing', 'NO_ITEMS') }) }).$trivia.leading('\n\n'),
+			t.useDeclaration({ argument: t.scopedUseList({ path: inRoot('view'), list: t.useList('KindTest', 'View', 'ListView', 'SeparatorSpacing') }) }).$trivia.leading('\n\n'),
 			t.useDeclaration({ argument: inCore('render', 'Render') }),
-			t.useDeclaration({ argument: t.scopedUseList({ path: inRoot('types'), list: t.useList('KindId', 'Source', 'Span') }) }),
+			t.useDeclaration({ argument: inCore('types', 'KindId') }),
 			t.useDeclaration({ argument: t.useAsClause({ path: inCore('layout', 'Layout'), name: '_' }) }).$trivia.leading('\n\n'),
-			t.useDeclaration({ argument: t.useAsClause({ path: inCore('options', 'Edged'), name: '_' }) }),
 			t.useDeclaration({ argument: t.qualifiedIdentifier({ qualifier: kinds.Super, name: 'options' }) }),
 			t.useDeclaration({ argument: t.scopedUseList({ path: kinds.Super, list: t.useList(t.useAsClause({ path: 'field_ids', name: 'field' }), t.useAsClause({ path: 'kind_ids', name: 'kind' })) }) }),
 			t.useDeclaration({ argument: inRoot('VerbatimNode') })

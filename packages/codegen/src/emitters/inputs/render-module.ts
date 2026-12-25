@@ -117,10 +117,11 @@ export interface RenderFunctionInput {
 	readonly body: readonly RenderStatementInput[];
 }
 
-export type LeafFunctionInput = { readonly name: string; readonly kindId?: number } & (
-	| { readonly writes: 'text'; readonly fields: string }
-	| { readonly writes: 'choice'; readonly type: string }
-);
+export interface LeafFunctionInput {
+	readonly name: string;
+	readonly fields: string;
+	readonly kindId?: number;
+}
 
 export interface FixedLiteralFunctionInput {
 	readonly name: string;

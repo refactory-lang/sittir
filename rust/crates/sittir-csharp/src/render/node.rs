@@ -5,17 +5,17 @@
 // node structs + typed dispatch (render_node_dispatch) + node
 // bridge helpers.
 
-#![allow(dead_code, unused_imports, non_snake_case, non_camel_case_types, unused_mut, unused_variables, reason = "One template serves every grammar: a grammar need not use every emitted item, import or binding, and type names follow tree-sitter kind spellings")]
+#![allow(non_camel_case_types, reason = "A type or variant is named for its tree-sitter kind, and one with no name for its text's code points")]
+#![allow(unused_variables, reason = "A render function takes its node whatever it writes, and a kind can be all fixed text")]
 #![allow(clippy::large_enum_variant, reason = "Choice payload sizes are checked by the generated pinned ceiling assertions")]
 #![allow(clippy::used_underscore_items, reason = "A hidden kind's const is named for its grammar rule, whose leading underscore marks it hidden, not unused")]
 #![allow(clippy::unnecessary_wraps, clippy::trivially_copy_pass_by_ref, clippy::needless_pass_by_value, reason = "each generated function role has one signature: a render function takes its node by reference and returns RenderResult, and a conversion into AnyNode takes its node by value, whatever one body needs")]
 
-use ::sittir_core::view::{KindOf, KindTest, View, ListView, SeparatorSpacing, NO_ITEMS};
+use ::sittir_core::view::{KindTest, View, ListView, SeparatorSpacing};
 use ::sittir_core::render::Render;
-use ::sittir_core::types::{KindId, Source, Span};
+use ::sittir_core::types::KindId;
 
 use ::sittir_core::layout::Layout as _;
-use ::sittir_core::options::Edged as _;
 use super::options;
 use super::{field_ids as field, kind_ids as kind};
 use ::sittir_core::VerbatimNode;
@@ -55412,10 +55412,6 @@ fn render_primary_constructor_base_type<N: PrimaryConstructorBaseTypeFields + ?S
     Ok(())
 }
 
-fn render_modifier(t: &ModifierEnum, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    t.render(w)
-}
-
 fn render_type_parameter_list<N: TypeParameterListFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let type_parameter = ListView {
         items: node.type_parameter(),
@@ -56745,10 +56741,6 @@ fn render_function_pointer_parameter<N: FunctionPointerParameterFields + ?Sized>
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_type", ::sittir_core::types::ItemIndex(0), w, |w| type_.render(w))?;
     w.edge(::sittir_core::types::KindId(340), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
-}
-
-fn render_predefined_type(t: &PredefinedTypeEnum, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    t.render(w)
 }
 
 fn render_ref_type<N: RefTypeFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
@@ -58924,10 +58916,6 @@ fn render_raw_string_literal<N: RawStringLiteralFields + ?Sized>(node: &N, w: &m
 
 fn render_raw_string_literal_text<N: RawStringLiteralTextFields + ?Sized>(t: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     w.text(t.text())
-}
-
-fn render_boolean_literal(t: &BooleanLiteralEnum, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    t.render(w)
 }
 
 fn render_identifier<N: IdentifierFields + ?Sized>(t: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {

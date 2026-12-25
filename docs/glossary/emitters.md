@@ -2334,11 +2334,12 @@ crate's `EngineGrammar::Trivia` all name.
 
 ### `packages/codegen/src/emitters/render-module.ts::renderTypedKindFn`
 
-The render function of one kind (`NodeRsItem`), or none for a supertype. A
-branch, envelope, list, lexed pattern or polymorph with a body gives its views
-and statements (`renderTypedBranchFn`); one without a body writes its slots in
-order (`renderTypedBranchFallbackFn`). A pattern, token or enum gives a leaf
-function (`renderTypedLeafFn`).
+The render function of one kind (`NodeRsItem`), or none for a supertype and a leaf
+enum, whose types write what they hold themselves. A branch, envelope, list, lexed
+pattern or polymorph with a body gives its views and statements
+(`renderTypedBranchFn`); one without a body writes its slots in order
+(`renderTypedBranchFallbackFn`). A pattern or token gives a leaf function
+(`renderTypedLeafFn`).
 
 ### `packages/codegen/src/emitters/render-module.ts::renderTypedBranchFallbackFn`
 
@@ -2360,9 +2361,8 @@ does with its payload (`renderStatements`).
 
 ### `packages/codegen/src/emitters/render-module.ts::renderTypedLeafFn`
 
-The render function of a pattern, token or enum kind (`LeafFunctionInput`). An
-enum writes its choice through its own `Render`; every other leaf reads its
-text through its fields trait. The leaf's own `Render` calls the function, so
+The render function of a pattern or token kind (`LeafFunctionInput`), which reads
+the leaf's text through its fields trait. The leaf's own `Render` calls the function, so
 the native node and a record's view of it render through one body.
 
 ### `packages/codegen/src/emitters/render-module.ts::isImmediateLeaf`
@@ -14614,7 +14614,7 @@ A kind's render function: its name, the fields trait it reads its node through, 
 
 ### `packages/codegen/src/emitters/inputs/render-module.ts::LeafFunctionInput`
 
-A leaf's render function. `writes` says what it writes: its `text`, read through its fields trait, or the `choice` an enum type holds. `kindId` is named to the writer first, for a leaf whose edges it reads by kind.
+A leaf's render function, which writes its text, read through its fields trait. `kindId` is named to the writer first, for a leaf whose edges it reads by kind. A leaf enum has none: it writes its own text.
 
 ### `packages/codegen/src/emitters/inputs/render-module.ts::FixedLiteralFunctionInput`
 
@@ -14833,7 +14833,9 @@ path without a copy.
 before a single byte is written, so a coordinate the sources cannot resolve fails
 before the writer exists.
 
-The module allows `clippy::large_enum_variant` because the generated size
+The module allows a name that is no camel case, since a token with no name is named
+for its text's code points, and an unused variable, since a render function takes its
+node whatever it writes. It allows `clippy::large_enum_variant` because the generated size
 assertions (`SizeAssertionInput`) enforce the payload ceiling in both directions.
 See [Clippy policy](../clippy-policy.md) for the CI command and the separate
 legacy-deserializer exception.

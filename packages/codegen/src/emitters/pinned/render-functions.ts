@@ -110,7 +110,7 @@ export const renderFunctionsOf = (t: PinnedRustBuilders, kinds: PinnedRustKinds)
 		t.structExpression({ type: 'SeparatorSpacing', body: t.fieldInitializerList(field('stamped', stamped === undefined ? 'None' : read(stamped)), field('site', maybeOption(site))) });
 	const listView = (name: string, list: RenderListInput) => {
 		const { items, candidates } = list;
-		const held = () => (items === undefined ? 'NO_ITEMS' : read(items.read));
+		const held = () => (items === undefined ? inCore('view', 'NO_ITEMS') : read(items.read));
 		const single = () => t.binaryExpression({ left: call(ofItems('count'), ref(held())), operator: kinds.EqEq, right: num(1) });
 		const leading = (member: string) => coreMember('view', 'Leading', member);
 		const trailing = (member: string) => coreMember('view', 'Trailing', member);
@@ -188,11 +188,11 @@ export const renderFunctionsOf = (t: PinnedRustBuilders, kinds: PinnedRustKinds)
 		}
 	};
 
-	const written = (name: string, from: { readonly parameter: ReturnType<typeof parameter>; readonly fields?: string } | undefined, statements: readonly Statement[], trailingExpression: Item) => {
+	const written = (name: string, from: { readonly parameter: ReturnType<typeof parameter>; readonly fields: string } | undefined, statements: readonly Statement[], trailingExpression: Item) => {
 		const sinkParameter = parameter('w', types.sink);
 		return t.functionItem({
 			name,
-			...(from?.fields === undefined ? {} : { typeParameters: t.typeParameters(t.typeParameter({ name: 'N', bounds: t.traitBounds(from.fields, t.removedTraitBound('Sized')) })) }),
+			...(from === undefined ? {} : { typeParameters: t.typeParameters(t.typeParameter({ name: 'N', bounds: t.traitBounds(from.fields, t.removedTraitBound('Sized')) })) }),
 			parameters: t.parameters(from === undefined ? t.parametersElements(sinkParameter) : t.parametersElements(from.parameter, sinkParameter)),
 			returnType: types.renderResult,
 			body: block(statements, trailingExpression)
@@ -201,13 +201,8 @@ export const renderFunctionsOf = (t: PinnedRustBuilders, kinds: PinnedRustKinds)
 
 	const render = ({ name, fields, views, body }: RenderFunctionInput) => written(name, { parameter: parameter('node', shared('N')), fields }, [...views.flatMap(viewOf), ...statementsOf(body)], ok());
 
-	const leaf = (input: LeafFunctionInput) =>
-		written(
-			input.name,
-			input.writes === 'text' ? { parameter: parameter('t', shared('N')), fields: input.fields } : { parameter: parameter('t', shared(input.type)) },
-			input.kindId === undefined ? [] : [done(sink('leaf_kind', kindId(input.kindId)))],
-			input.writes === 'text' ? sink('text', on('t', 'text')) : on('t', 'render', 'w')
-		);
+	const leaf = ({ name, fields, kindId: own }: LeafFunctionInput) =>
+		written(name, { parameter: parameter('t', shared('N')), fields }, own === undefined ? [] : [done(sink('leaf_kind', kindId(own)))], sink('text', on('t', 'text')));
 
 	const literal = (body: readonly RenderStatementInput[]) => {
 		const last = body.at(-1);
