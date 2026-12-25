@@ -294,7 +294,7 @@ the strict factory builds the same node without it.
 
 A seated element that stayed a plain config after `hoistSeatElement`: the seat's rules (`wrapTextLeaves`, and through it `loosenAt`) decide the spelling of its slots, the way a seated config inside a parent's config is already treated. The seat is the one the read marked on the config (`seatKindOf`); a config with no mark is left as it is.
 
-On the loose surface the config also carries the seat's kind id as its `$type` tag (`$type: kinds.<Seat>`, built by `rebuildValue`; the tag is the one `$`-key `printValue` keeps, `isTagEntry`) when the seat has a slot to hoist (`seatHoistedSlot`). Such a list's element slot takes the hoisted value bare beside the seat, so it has several candidate kinds, and a config there is dispatched by its tag. A seat with nothing to hoist is the element slot's only candidate, and its config stays untagged.
+On the loose surface the config also carries the seat's kind id as its `$type` tag (`$type: kinds.<Seat>`, built by `rebuildValue`; the tag is the one `$`-key `rebuildValue` keeps, `isTagEntry`) when the seat has a slot to hoist (`seatHoistedSlot`). Such a list's element slot takes the hoisted value bare beside the seat, so it has several candidate kinds, and a config there is dispatched by its tag. A seat with nothing to hoist is the element slot's only candidate, and its config stays untagged.
 
 ### `packages/tools/src/emit/factory-source.ts::isTagEntry`
 
