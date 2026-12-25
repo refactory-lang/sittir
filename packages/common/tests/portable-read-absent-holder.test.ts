@@ -32,3 +32,16 @@ describe('a list slot that keeps an empty container apart from a missing one', (
 		expect(firstOf('{}')).toMatchObject({ $path: 'statement.block', statements: [] });
 	});
 });
+
+describe('a slot that holds a node whose text nobody can render any more', () => {
+	it('is not read as holding nothing', async () => {
+		const engine = await createEngine(typescript, { api: 'strict', nodeStorage: 'object' });
+		const { build, is } = engine;
+		const [bare, called] = [build.newExpression({ callee: build.identifier('A') }), build.newExpression({ callee: build.identifier('A'), arguments: build.arguments(build.identifier('b')) })];
+		const { construct } = is.portable.expression.call;
+		const answers = () => [bare, called].map((node) => [construct(node), construct.bare(node)]);
+		expect(answers()).toEqual([[true, true], [true, false]]);
+		engine.dispose();
+		expect(answers()).toEqual([[true, true], [true, false]]);
+	});
+});

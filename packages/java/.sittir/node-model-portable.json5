@@ -4131,12 +4131,9 @@
               "up": 0,
               "via": [],
               "plan": {
-                "op": "not",
-                "of": {
-                  "op": "present",
-                  "slots": {
-                    "304": 8
-                  }
+                "op": "absent",
+                "slots": {
+                  "304": 8
                 }
               }
             },
@@ -4296,12 +4293,9 @@
               "up": 0,
               "via": [],
               "plan": {
-                "op": "not",
-                "of": {
-                  "op": "present",
-                  "slots": {
-                    "304": 8
-                  }
+                "op": "absent",
+                "slots": {
+                  "304": 8
                 }
               }
             }

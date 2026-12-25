@@ -129,6 +129,7 @@ function kindLabel(context: Context, kind: number): string {
 interface QuerySlot {
 	readonly subject: SlotSubject;
 	readonly keyword: string | undefined;
+	readonly keywordKind: number | undefined;
 }
 
 const slotTables = new WeakMap<QuerySlots, Map<number, ReadonlyMap<string, QuerySlot>>>();
@@ -146,9 +147,9 @@ function slotsOf(table: QuerySlots, kind: number): ReadonlyMap<string, QuerySlot
 				table[kind] === undefined
 					? NO_SLOTS
 					: new Map(
-							table[kind].map(([accessor, slot, keyword]) => [
+							table[kind].map(([accessor, slot, keyword, , keywordKind]) => [
 								accessor,
-								{ subject: Object.freeze({ slots: Object.freeze({ [kind]: slot }) }), keyword }
+								{ subject: Object.freeze({ slots: Object.freeze({ [kind]: slot }) }), keyword, keywordKind }
 							])
 						))
 		);
@@ -335,7 +336,13 @@ function* slotEntries(
 	source: { readonly slot: string; readonly node: object },
 	early: readonly Declarative[]
 ): Iterable<readonly Entry[]> {
-	yield* declarativeSteps([slotItems(source.node, source.slot).map(entryOfItem)], early, context);
+	yield* declarativeSteps([viewedItems(context, source).map(entryOfItem)], early, context);
+}
+
+function viewedItems(context: Context, { slot, node }: { readonly slot: string; readonly node: object }): readonly unknown[] {
+	const items = slotItems(node, slot);
+	const held = slotsOf(context.hooks.querySlots, (node as AnyUntypedNode).$type as number).get(slot);
+	return held?.keyword === undefined ? items : items.flatMap((item) => (typeof item === 'number' ? Array.from({ length: item }, () => held.keywordKind) : [item]));
 }
 
 function* walkEntries(
@@ -701,8 +708,7 @@ function presenceRef(slot: string, subject: SlotSubject, keyword: string): Prese
 	return Object.freeze({
 		eq(present: boolean) {
 			if (typeof present !== 'boolean') refuseText();
-			const leaf: QueryPlan = { op: 'present', slots: subject.slots };
-			return cond(present ? leaf : { op: 'not', of: leaf });
+			return cond({ op: present ? 'present' : 'absent', slots: subject.slots });
 		},
 		match: refuseText
 	});
