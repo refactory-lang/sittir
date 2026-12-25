@@ -556,7 +556,7 @@ travel with it.
 
 - **A parsed tree's table** is on the native `ParsedTree`, keyed by (node, side): the sides one
   token walk assigns from the source and the tree. It lands in step 3, ahead of the record wire,
-  which it does not need; the arena-tables plan (`docs/superpowers/plans/2026-10-10-arena-tables.md`)
+  which it does not need; the arena-tables plan (`docs/archive/superpowers/plans/2026-10-10-arena-tables.md`)
   holds the order.
 - **A parsed unit's assigned sides** are keyed by its row, as any parsed node's are: the row is the
   tree's node at the unit's site, which its holder's cell names, so reading them needs no record.

@@ -4,7 +4,7 @@
 **Branch:** `024-rust-slot-surface-contract`
 **Scope:** Rules for the cleanup pass after the `--noCheck` shortcut was reverted and `tsconfig` paths were established.
 
-These rules govern how to investigate, fix, and verify changes during the closeout of branch `024`. They draw from the May 13 rust slot surface contract design (`docs/superpowers/specs/2026-05-13-rust-slot-surface-contract-design.md`), this session's masking-and-recovery findings, and the architectural rules captured in `plan.md` line 13.
+These rules govern how to investigate, fix, and verify changes during the closeout of branch `024`. They draw from the May 13 rust slot surface contract design (`docs/archive/superpowers/specs/2026-05-13-rust-slot-surface-contract-design.md`), this session's masking-and-recovery findings, and the architectural rules captured in `plan.md` line 13.
 
 Sections marked **Invariant** must hold at every commit. Sections marked **Workflow** are step-by-step procedures. Sections marked **Requirement** are open items that are not yet enforced — they need implementation before the cleanup is complete.
 
@@ -32,7 +32,7 @@ Sections marked **Invariant** must hold at every commit. Sections marked **Workf
 
 **A4. Fix the grammar, not the output.** If a parse-side issue is found, fix the grammar overrides in `packages/<grammar>/overrides.ts` rather than patching the output.
 
-**A4a. Override mechanisms: `polymorphs:`, `transforms:`, `groups:`.** `packages/<grammar>/overrides.ts` exports three position-keyed override blocks. `polymorphs:` aliases a sub-rule to a variant kind; `transforms:` rewrites a sub-rule's body. The new `groups:` block (2026-05-15) lifts a nested sub-rule into a synthesized hidden kind materialized as `AssembledGroup`, affecting factories, from, wrap, and render symmetrically. Path semantics match `polymorphs:` (slash-separated indices rooted at the parent kind). Synthesized names follow the pattern `_<parent>_<discriminator>` with `__` collapse when the parent already starts with `_`. Synthesis runs BEFORE polymorph composition in `link.ts`. Closed bug #3 (rust `visibility_modifier` rendering `pub()` when it should render `pub`). Details: `docs/superpowers/specs/2026-05-15-024-assembled-group-synthesis-design.md`.
+**A4a. Override mechanisms: `polymorphs:`, `transforms:`, `groups:`.** `packages/<grammar>/overrides.ts` exports three position-keyed override blocks. `polymorphs:` aliases a sub-rule to a variant kind; `transforms:` rewrites a sub-rule's body. The new `groups:` block (2026-05-15) lifts a nested sub-rule into a synthesized hidden kind materialized as `AssembledGroup`, affecting factories, from, wrap, and render symmetrically. Path semantics match `polymorphs:` (slash-separated indices rooted at the parent kind). Synthesized names follow the pattern `_<parent>_<discriminator>` with `__` collapse when the parent already starts with `_`. Synthesis runs BEFORE polymorph composition in `link.ts`. Closed bug #3 (rust `visibility_modifier` rendering `pub()` when it should render `pub`). Details: `docs/archive/superpowers/specs/2026-05-15-024-assembled-group-synthesis-design.md`.
 
 **A5. Generated content is verified against its source at every grammar load.** Nothing about the check is committed. Each grammar has a local manifest at `node_modules/.cache/sittir/generated-manifest/<grammar>.json` in the checkout, ignored by git and separate per worktree, containing:
 

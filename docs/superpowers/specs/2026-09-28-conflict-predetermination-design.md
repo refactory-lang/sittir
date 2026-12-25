@@ -1,6 +1,6 @@
 # Conflict predetermination
 
-**Status:** Implemented (plan: `docs/superpowers/plans/2026-09-28-conflict-predetermination.md`).
+**Status:** Implemented (plan: `docs/archive/superpowers/plans/2026-09-28-conflict-predetermination.md`).
 
 ## Problem
 

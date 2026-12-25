@@ -366,7 +366,7 @@ The cascade over a parsed record walks its parsed cells (child cells and list ru
 1. **Probe.** Count the leaves that need the line-start bit, the parsed `object_type_content` lists with a gap, and the gaps that differ from their list's majority, on every census corpus. Check the two public rows marked "to verify": that the parse's error list is computed over the tree at parse, and whether `$snapshot` lists a fixed token (if it does, that comes back as its own row).
 2. **Parity first.** The parity tests above, with the stored facts written beside today's rows and the readers answering both ways. No output change.
 3. **Rows go** (stage one). The walk stops writing fixed-token and unit rows; unit cells take the built form, a unit is listed from its cell, and unit sides are keyed by site; the readers read the stored facts, and the tests that pin rows are retaken.
-4. **The one-word parsed cell** (stage two): view plan Task 5 (`docs/superpowers/plans/2026-12-01-one-view-per-kind.md`).
+4. **The one-word parsed cell** (stage two): view plan Task 5 (`docs/archive/superpowers/plans/2026-12-01-one-view-per-kind.md`).
 
 ## Open questions for the maintainer
 

@@ -106,10 +106,14 @@ export function codeKit(t: B, kinds: PinnedKinds) {
 	const queried = (segments: readonly string[]): SlotOf<B['typeQueryMemberExpression'], 'object'> =>
 		segments.length === 1 ? segments[0]! : t.typeQueryMemberExpression({ object: queried(segments.slice(0, -1)), operator: '.', property: segments.at(-1)! });
 	const builtType = (builder: string) => typeRef('ReturnType', t.typeQuery({ expression: queried(['b', ...builder.split('.')]) }));
-	const armsOf = (type: TypeNode): readonly TypeNode[] => (typeof type === 'object' && type.$type === kinds.OrTypeExpression ? type.types() : [type]);
+	const armsOf = (kind: PinnedKinds['OrTypeExpression'] | PinnedKinds['AndTypeExpression'], type: TypeNode): readonly TypeNode[] => (typeof type === 'object' && type.$type === kind ? type.types() : [type]);
 	const union = (types: readonly TypeNode[]): TypeNode => {
-		const [first, second, ...rest] = types.flatMap(armsOf) as UnionArm[];
+		const [first, second, ...rest] = types.flatMap((type) => armsOf(kinds.OrTypeExpression, type)) as UnionArm[];
 		return second === undefined ? first! : t.orTypeExpression(first!, second, ...rest);
+	};
+	const intersection = (types: readonly TypeNode[]): TypeNode => {
+		const [first, second, ...rest] = types.flatMap((type) => armsOf(kinds.AndTypeExpression, type)) as UnionArm[];
+		return second === undefined ? first! : t.andTypeExpression(first!, second, ...rest);
 	};
 	const arrow = (name: string, type: TypeNode, body: Built<B['statementBlock']>, returns?: TypeNode, more: readonly (readonly [string, TypeNode])[] = []) =>
 		t.arrowFunction.callSignature({
@@ -148,5 +152,5 @@ export function codeKit(t: B, kinds: PinnedKinds) {
 		return t.arrowFunction.callSignature({ parameters: first === undefined ? t.formalParameters() : t.formalParameters(t.formalParametersElements(first, ...rest)), body });
 	};
 	const freeze = (value: Expression) => call(dot(id('Object'), 'freeze'), value);
-	return { header, doc, specifier, typeSpecifier, renamed, imported, typeImported, values, types, literal, member, lambda, freeze, id, dot, call, builderRef, str, num, key, obj, objectOf, binary, and, paren, typeIs, ternary, ret, block, when, constant, typeRef, queried, builtType, union, arrow, listOf, flagged, shaped, raise, kindOf };
+	return { header, doc, specifier, typeSpecifier, renamed, imported, typeImported, values, types, literal, member, lambda, freeze, id, dot, call, builderRef, str, num, key, obj, objectOf, binary, and, paren, typeIs, ternary, ret, block, when, constant, typeRef, queried, builtType, union, intersection, arrow, listOf, flagged, shaped, raise, kindOf };
 }

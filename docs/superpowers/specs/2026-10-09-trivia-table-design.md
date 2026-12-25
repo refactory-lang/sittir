@@ -58,7 +58,7 @@ A node's trivia is keyed by the node, so it travels with the node. A parsed node
 
 ## 6. Order
 
-The table lands in the shared arena's step 3, ahead of the record wire, in its own plan (`docs/superpowers/plans/2026-10-10-arena-tables.md`). The typed reader's steps 1 and 2 land first, with the refusal of writes through a query in place until the table.
+The table lands in the shared arena's step 3, ahead of the record wire, in its own plan (`docs/archive/superpowers/plans/2026-10-10-arena-tables.md`). The typed reader's steps 1 and 2 land first, with the refusal of writes through a query in place until the table.
 
 ## 7. Rulings on the open questions
 

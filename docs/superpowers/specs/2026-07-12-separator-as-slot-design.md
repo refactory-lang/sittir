@@ -1,6 +1,6 @@
 # Separator-as-slot: a unified terminal/nonterminal model for list separators
 
-> **Status:** Design (brainstormed 2026-07-12). Supersedes the separator-modeling approach built in PR-T Tasks 1-3 (`docs/superpowers/plans/2026-07-12-pr-t-non-slot-separator-rules-plan.md`, worktree `/private/tmp/sittir-worktrees/pr-t`, branch `non-slot-separator-rules`). This spec replaces PR-T's Model/Read/Construct/Render sections; PR-T's Problem section, Fixed-literal-separators section, and Derivation section remain accurate background and are not repeated here.
+> **Status:** Design (brainstormed 2026-07-12). Supersedes the separator-modeling approach built in PR-T Tasks 1-3 (`docs/archive/superpowers/plans/2026-07-12-pr-t-non-slot-separator-rules-plan.md`, worktree `/private/tmp/sittir-worktrees/pr-t`, branch `non-slot-separator-rules`). This spec replaces PR-T's Model/Read/Construct/Render sections; PR-T's Problem section, Fixed-literal-separators section, and Derivation section remain accurate background and are not repeated here.
 
 ## Problem (recap)
 

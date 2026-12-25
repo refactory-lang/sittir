@@ -55,7 +55,7 @@ S4 and S5 resolved. Open, in order of leverage:
 
 - **S9** — in progress, see "S9 in flight" below. Spec
   `docs/superpowers/specs/2026-09-08-group-seating-design.md`, plan
-  `docs/superpowers/plans/2026-09-08-group-seating.md` (9 tasks). Groups never
+  `docs/archive/superpowers/plans/2026-09-08-group-seating.md` (9 tasks). Groups never
   reach the flat `ir`; shape 1 (choice arms) = sub-factories as the parent's
   overload projected down (the existing `structItem$brace` seating, gate
   widened to any single slot); shape 2 (single group) = keys spliced onto the

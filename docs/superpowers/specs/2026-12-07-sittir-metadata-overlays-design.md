@@ -1,6 +1,6 @@
 # Sittir metadata and overlays — design
 
-**Status:** Drafted 2026-12-07 by sittir-design from the user's rulings of that day: Option A, all four phases, a separate TS project, "Spec now, build now", and "the rules bag already exists". Amended the same day with four further rulings: provenance is the line, the bindings compiler leaves the compiler, one bag per object, and naming stays on the model. Plan: `docs/superpowers/plans/2026-12-07-sittir-metadata-overlays.md`.
+**Status:** Drafted 2026-12-07 by sittir-design from the user's rulings of that day: Option A, all four phases, a separate TS project, "Spec now, build now", and "the rules bag already exists". Amended the same day with four further rulings: provenance is the line, the bindings compiler leaves the compiler, one bag per object, and naming stays on the model. Plan: `docs/archive/superpowers/plans/2026-12-07-sittir-metadata-overlays.md`.
 
 ## 1. The rule: provenance
 
