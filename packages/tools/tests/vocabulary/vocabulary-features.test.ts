@@ -188,11 +188,31 @@ describe('plan', () => {
 `
 			});
 		const alone = 'export interface Strict {\n\treadonly strict: true;\n}';
-		const required = 'declaration.method.body: required by Strict, and Methods adds the kind without extending it';
-		expect(await issues({ ...CLEAN, ...strict(alone) })).toEqual([required]);
-		expect(await issues({ ...CLEAN, ...strict('export interface Strict extends Methods {\n\treadonly strict: true;\n}') })).toEqual([required]);
+		const required = [
+			'declaration.method.body: required by Strict, and Methods adds the kind without extending it',
+			'declaration.method.getter.body: required by Strict at declaration.method, and Methods adds the kind without extending it'
+		];
+		expect(await issues({ ...CLEAN, ...strict(alone) })).toEqual(required);
+		expect(await issues({ ...CLEAN, ...strict('export interface Strict extends Methods {\n\treadonly strict: true;\n}') })).toEqual(required);
 		const extended = Object.fromEntries(Object.entries({ ...CLEAN, ...strict(alone) }).map(([file, text]) => [file, text.replace('export interface Methods {', 'export interface Methods extends Strict {')]));
 		expect(await issues(extended)).toEqual([]);
+		const source = await readVocabularySource(vocabulary(extended));
+		expect(augmentation(source, plan(source))).toContain("readonly body: gate.In<G, features.Strict, strict.Declaration.Method<G, K>['body']>;");
+		const beneath = (marker: string): Record<string, string> =>
+			feature('beneath', marker, {
+				'declaration.ts': `export namespace Declaration {
+	export namespace Method {
+		export interface Setter<G extends GrammarMap, K extends Under<'declaration.method.setter'> = 'declaration.method.setter'> extends SubKindOf<V.Declaration.Method<G>> {
+			readonly $path: K;
+		}
+	}
+}
+`
+			});
+		expect(await issues({ ...extended, ...beneath('export interface Beneath {\n\treadonly beneath: true;\n}') })).toEqual([
+			'declaration.method.setter.body: required by Strict at declaration.method, and Beneath adds the kind without extending it'
+		]);
+		expect(await issues({ ...extended, ...beneath('export interface Beneath extends Strict {\n\treadonly beneath: true;\n}') })).toEqual([]);
 	});
 
 	it('refuses a feature that requires a slot of a base kind', async () => {
