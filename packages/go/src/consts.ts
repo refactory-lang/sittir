@@ -75,16 +75,35 @@ export const TOKEN_INTERIORS = {
 		slots: [{ name: 'content', propertyName: 'content' }]
 	},
 	imaginary_literal_float_leading_point: {
-		regex: '^(?<content>(?:\\.[0-9](?:_?[0-9])*(?:[eE][+-]?[0-9](?:_?[0-9])*)?))i$',
-		slots: [{ name: 'content', propertyName: 'content' }]
+		regex:
+			'^\\.(?<fraction>(?:[0-9](?:_?[0-9])*))(?:(?<marker>e|E)?(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9](?:_?[0-9])*))?)?i$',
+		slots: [
+			{ name: 'fraction', propertyName: 'fraction' },
+			{ name: 'marker', propertyName: 'marker' },
+			{ name: 'exponent_sign', propertyName: 'exponentSign' },
+			{ name: 'exponent', propertyName: 'exponent' }
+		]
 	},
 	imaginary_literal_float_point: {
-		regex: '^(?<content>(?:[0-9](?:_?[0-9])*\\.(?:[0-9](?:_?[0-9])*)?(?:[eE][+-]?[0-9](?:_?[0-9])*)?))i$',
-		slots: [{ name: 'content', propertyName: 'content' }]
+		regex:
+			'^(?<integer>(?:[0-9](?:_?[0-9])*))\\.(?<fraction>(?:[0-9](?:_?[0-9])*))?(?:(?<marker>e|E)?(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9](?:_?[0-9])*))?)?i$',
+		slots: [
+			{ name: 'integer', propertyName: 'integer' },
+			{ name: 'fraction', propertyName: 'fraction' },
+			{ name: 'marker', propertyName: 'marker' },
+			{ name: 'exponent_sign', propertyName: 'exponentSign' },
+			{ name: 'exponent', propertyName: 'exponent' }
+		]
 	},
 	imaginary_literal_float_scientific: {
-		regex: '^(?<content>(?:[0-9](?:_?[0-9])*[eE][+-]?[0-9](?:_?[0-9])*))i$',
-		slots: [{ name: 'content', propertyName: 'content' }]
+		regex:
+			'^(?<integer>(?:[0-9](?:_?[0-9])*))(?<marker>e|E)(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9](?:_?[0-9])*))i$',
+		slots: [
+			{ name: 'integer', propertyName: 'integer' },
+			{ name: 'marker', propertyName: 'marker' },
+			{ name: 'exponent_sign', propertyName: 'exponentSign' },
+			{ name: 'exponent', propertyName: 'exponent' }
+		]
 	},
 	imaginary_literal_hex: {
 		regex: '^(?<radix_prefix>0x|0X)(?<content>(?:_?[0-9a-fA-F](?:_?[0-9a-fA-F])*))i$',
@@ -165,7 +184,6 @@ export const INNER_SITES: ReadonlySet<string> = new Set<string>([
 	'literal_value',
 	'parameter_list',
 	'select_statement',
-	'source_file',
 	'special_argument_list',
 	'type_spec_list',
 	'var_spec_list'

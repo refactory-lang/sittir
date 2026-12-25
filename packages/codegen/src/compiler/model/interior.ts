@@ -261,7 +261,7 @@ function prefixedDigits(node: AssembledNode): readonly AssembledNonterminal[] {
 }
 
 export function numberSlotsOf(node: AssembledNode, config: boolean): readonly AssembledNonterminal[] {
-	if (kindNumberShape(node.kind, node) === undefined) return [];
+	if (spelledNumberShape(node.kind, node) === undefined) return [];
 	const spelled = (): readonly AssembledNonterminal[] => {
 		const content = lexedContentSlot(node);
 		return (content === undefined ? undefined : numberSpelling(node, content)?.slots) ?? [];
@@ -307,4 +307,14 @@ export function bareInteriorText(kind: string, node: AssembledNode): BareInterio
 export function kindNumberShape(kind: string, node: AssembledNode): NumberShape | undefined {
 	const content = lexedContentSlot(node);
 	return (content === undefined ? undefined : numericSlotShape(content)) ?? numericLeafShape(kind, node) ?? bareInteriorText(kind, node)?.number;
+}
+
+function numberShapeBeforeClose(node: AssembledNode): NumberShape | undefined {
+	const tree = interiorNodesOf(node);
+	const close = tree?.at(-1);
+	return tree === undefined || close === undefined || !('lit' in close) ? undefined : numberShape(new RegExp(`^${interiorBody(tree.slice(0, -1))}$`, 'su'));
+}
+
+export function spelledNumberShape(kind: string, node: AssembledNode): NumberShape | undefined {
+	return kindNumberShape(kind, node) ?? numberShapeBeforeClose(node);
 }

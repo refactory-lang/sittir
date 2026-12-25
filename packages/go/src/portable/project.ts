@@ -37,34 +37,33 @@ import {
 import { nativeSlots } from '../wrap.js';
 import {
 	fixedText,
-	pathOf147,
-	pathOf156,
+	pathOf148,
 	pathOf157,
-	pathOf163,
-	pathOf165,
-	pathOf180,
-	pathOf230,
-	pathOf235,
+	pathOf158,
+	pathOf164,
+	pathOf166,
+	pathOf181,
+	pathOf231,
 	pathOf236,
-	pathOf263,
+	pathOf237,
 	pathOf265,
-	pathOf269,
-	pathOf270,
+	pathOf267,
+	pathOf271,
 	pathOf272,
-	pathOf284,
-	pathOf285
+	pathOf274,
+	pathOf286,
+	pathOf287
 } from './paths.js';
 const kinds0 = (kind: number): any => {
 	switch (kind) {
-		case 151:
-		case 153:
-		case 164:
-		case 185:
-		case 188:
-		case 191:
-		case 193:
+		case 152:
+		case 154:
+		case 165:
+		case 186:
+		case 189:
+		case 192:
 		case 194:
-		case 196:
+		case 195:
 		case 197:
 		case 198:
 		case 199:
@@ -75,15 +74,16 @@ const kinds0 = (kind: number): any => {
 		case 204:
 		case 205:
 		case 206:
-		case 210:
-		case 213:
-		case 216:
-		case 262:
-		case 263:
-		case 274:
-		case 275:
+		case 207:
+		case 211:
+		case 214:
+		case 217:
+		case 264:
+		case 265:
 		case 276:
 		case 277:
+		case 278:
+		case 279:
 			return true;
 		default:
 			return false;
@@ -91,7 +91,17 @@ const kinds0 = (kind: number): any => {
 };
 const kinds1 = (kind: number): any => {
 	switch (kind) {
+		case 271:
+		case 272:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds2 = (kind: number): any => {
+	switch (kind) {
 		case 1:
+		case 15:
 		case 16:
 		case 17:
 		case 18:
@@ -107,29 +117,19 @@ const kinds1 = (kind: number): any => {
 		case 28:
 		case 29:
 		case 30:
-		case 31:
-		case 169:
-		case 171:
+		case 170:
 		case 172:
-		case 174:
+		case 173:
 		case 175:
 		case 176:
-		case 179:
-		case 182:
-		case 184:
-		case 237:
-		case 266:
-		case 267:
+		case 177:
+		case 180:
+		case 183:
+		case 185:
+		case 238:
 		case 268:
-			return true;
-		default:
-			return false;
-	}
-};
-const kinds2 = (kind: number): any => {
-	switch (kind) {
-		case 163:
-		case 165:
+		case 269:
+		case 270:
 			return true;
 		default:
 			return false;
@@ -137,11 +137,28 @@ const kinds2 = (kind: number): any => {
 };
 const kinds3 = (kind: number): any => {
 	switch (kind) {
-		case 109:
+		case 164:
+		case 166:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds4 = (kind: number): any => {
+	switch (kind) {
+		case 286:
+		case 287:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds5 = (kind: number): any => {
+	switch (kind) {
 		case 110:
 		case 111:
 		case 112:
-		case 114:
+		case 113:
 		case 115:
 		case 116:
 		case 117:
@@ -154,78 +171,29 @@ const kinds3 = (kind: number): any => {
 		case 124:
 		case 125:
 		case 126:
-		case 128:
+		case 127:
 		case 129:
 		case 130:
 		case 131:
 		case 132:
 		case 133:
-		case 219:
-		case 224:
+		case 134:
+		case 220:
 		case 225:
-		case 227:
+		case 226:
 		case 228:
 		case 229:
 		case 230:
-		case 234:
+		case 231:
 		case 235:
 		case 236:
-		case 238:
+		case 237:
 		case 239:
-		case 264:
-		case 265:
-		case 282:
-		case 283:
-			return true;
-		default:
-			return false;
-	}
-};
-const kinds4 = (kind: number): any => {
-	switch (kind) {
-		case 146:
-		case 151:
-		case 153:
-		case 156:
-		case 157:
-		case 164:
-		case 185:
-		case 188:
-		case 191:
-		case 193:
-		case 194:
-		case 196:
-		case 197:
-		case 199:
-		case 200:
-		case 201:
-		case 202:
-		case 203:
-		case 204:
-		case 205:
-		case 206:
-		case 210:
-		case 213:
-		case 216:
-		case 262:
-		case 263:
-		case 274:
-		case 275:
-		case 276:
-		case 277:
-			return true;
-		default:
-			return false;
-	}
-};
-const kinds5 = (kind: number): any => {
-	switch (kind) {
-		case 191:
-		case 193:
-		case 194:
-		case 196:
-		case 262:
-		case 263:
+		case 240:
+		case 266:
+		case 267:
+		case 284:
+		case 285:
 			return true;
 		default:
 			return false;
@@ -233,17 +201,19 @@ const kinds5 = (kind: number): any => {
 };
 const kinds6 = (kind: number): any => {
 	switch (kind) {
-		case 151:
-		case 153:
-		case 164:
-		case 185:
-		case 188:
-		case 191:
-		case 193:
+		case 147:
+		case 152:
+		case 154:
+		case 157:
+		case 158:
+		case 165:
+		case 186:
+		case 189:
+		case 192:
 		case 194:
-		case 196:
+		case 195:
 		case 197:
-		case 199:
+		case 198:
 		case 200:
 		case 201:
 		case 202:
@@ -251,15 +221,16 @@ const kinds6 = (kind: number): any => {
 		case 204:
 		case 205:
 		case 206:
-		case 210:
-		case 213:
-		case 216:
-		case 262:
-		case 263:
-		case 274:
-		case 275:
+		case 207:
+		case 211:
+		case 214:
+		case 217:
+		case 264:
+		case 265:
 		case 276:
 		case 277:
+		case 278:
+		case 279:
 			return true;
 		default:
 			return false;
@@ -267,7 +238,55 @@ const kinds6 = (kind: number): any => {
 };
 const kinds7 = (kind: number): any => {
 	switch (kind) {
+		case 192:
+		case 194:
+		case 195:
+		case 197:
+		case 264:
+		case 265:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds8 = (kind: number): any => {
+	switch (kind) {
+		case 152:
+		case 154:
+		case 165:
+		case 186:
+		case 189:
+		case 192:
+		case 194:
+		case 195:
+		case 197:
+		case 198:
+		case 200:
+		case 201:
+		case 202:
+		case 203:
+		case 204:
+		case 205:
+		case 206:
+		case 207:
+		case 211:
+		case 214:
+		case 217:
+		case 264:
+		case 265:
+		case 276:
+		case 277:
+		case 278:
+		case 279:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds9 = (kind: number): any => {
+	switch (kind) {
 		case 1:
+		case 15:
 		case 16:
 		case 17:
 		case 18:
@@ -283,17 +302,16 @@ const kinds7 = (kind: number): any => {
 		case 28:
 		case 29:
 		case 30:
-		case 31:
-		case 169:
-		case 237:
+		case 170:
+		case 238:
 			return true;
 		default:
 			return false;
 	}
 };
-const fold0 = (kind: number) => (kind === 171 ? 294 : undefined);
+const fold0 = (kind: number) => (kind === 172 ? 296 : undefined);
 const route0 = (node: any): any => {
-	const node_statementList = storedRead(node, nativeSlots[292]!.statementList!, 'statementList', '_statement_list');
+	const node_statementList = storedRead(node, nativeSlots[294]!.statementList!, 'statementList', '_statement_list');
 	const statements0_0 = node_statementList;
 	const statements_value = presentValue(statements0_0);
 	const statements_seated =
@@ -309,7 +327,7 @@ const route1 = (node: any): any => {
 	return communication_seated;
 };
 const route2 = (node: any): any => {
-	const node_statementList = storedRead(node, nativeSlots[217]!.statementList!, 'statementList', '_statement_list');
+	const node_statementList = storedRead(node, nativeSlots[218]!.statementList!, 'statementList', '_statement_list');
 	const statements0_0 = node_statementList;
 	const statements_value = presentValue(statements0_0);
 	const statements_seated =
@@ -317,7 +335,7 @@ const route2 = (node: any): any => {
 	return statements_seated;
 };
 const route3 = (node: any): any => {
-	const node_statementList = storedRead(node, nativeSlots[212]!.statementList!, 'statementList', '_statement_list');
+	const node_statementList = storedRead(node, nativeSlots[213]!.statementList!, 'statementList', '_statement_list');
 	const statements0_0 = node_statementList;
 	const statements_value = presentValue(statements0_0);
 	const statements_seated =
@@ -325,14 +343,14 @@ const route3 = (node: any): any => {
 	return statements_seated;
 };
 const route4 = (node: any): any => {
-	const node_value = storedRead(node, nativeSlots[211]!.value!, 'value', '_value');
+	const node_value = storedRead(node, nativeSlots[212]!.value!, 'value', '_value');
 	const labels0_0 = node_value;
 	const labels_value = presentValue(labels0_0);
 	const labels_seated = labels_value === undefined ? undefined : slotValue(labels_value, seat4, true, true, false);
 	return labels_seated;
 };
 const route5 = (node: any): any => {
-	const node_statementList = storedRead(node, nativeSlots[211]!.statementList!, 'statementList', '_statement_list');
+	const node_statementList = storedRead(node, nativeSlots[212]!.statementList!, 'statementList', '_statement_list');
 	const statements0_0 = node_statementList;
 	const statements_value = presentValue(statements0_0);
 	const statements_seated =
@@ -347,7 +365,7 @@ const route6 = (node: any): any => {
 	return labels_seated;
 };
 const route7 = (node: any): any => {
-	const node_statementList = storedRead(node, nativeSlots[215]!.statementList!, 'statementList', '_statement_list');
+	const node_statementList = storedRead(node, nativeSlots[216]!.statementList!, 'statementList', '_statement_list');
 	const statements0_0 = node_statementList;
 	const statements_value = presentValue(statements0_0);
 	const statements_seated =
@@ -364,111 +382,98 @@ const route8 = (node: any): any => {
 const route9 = (node: any): any => {
 	const node_declarators = node.declarators();
 	const declarators0_0_read = node_declarators;
-	const declarators0_0 = valueKind(declarators0_0_read) === 255 ? declarators0_0_read : undefined;
+	const declarators0_0 = valueKind(declarators0_0_read) === 257 ? declarators0_0_read : undefined;
 	const declarators0_1 = isNode(declarators0_0)
-		? storedRead(declarators0_0, nativeSlots[255]!.constSpecs!, 'constSpecs', '_const_specs')
+		? storedRead(declarators0_0, nativeSlots[257]!.constSpecs!, 'constSpecs', '_const_specs')
 		: undefined;
 	const declarators0_2 = read_items(declarators0_1);
 	const declarators1_0 = node_declarators;
-	const declarators2_0 = node_declarators;
 	const declarators_c0 = presentValue(declarators0_2);
-	const declarators_c1 = presentValue(asList(declarators1_0).filter((_at: any) => false));
-	const declarators_c2 = presentValue(asList(declarators2_0).filter((_at: any) => false));
+	const declarators_c1 = presentValue(
+		asList(declarators1_0).filter((at: any) => kinds1(valueKind(at)) || kinds1(valueKind(seat9(at))))
+	);
 	const declarators_f0 =
 		declarators_c0 !== undefined && (Array.isArray(declarators_c0) || open0(declarators_c0) !== unfit);
 	const declarators_f1 =
 		declarators_c1 !== undefined && (Array.isArray(declarators_c1) || open5(declarators_c1) !== unfit);
-	const declarators_f2 =
-		declarators_c2 !== undefined && (Array.isArray(declarators_c2) || open5(declarators_c2) !== unfit);
 	const declarators_at =
 		declarators_c0 !== undefined && declarators_f0
 			? 0
 			: declarators_c1 !== undefined && declarators_f1
 				? 1
-				: declarators_c2 !== undefined && declarators_f2
-					? 2
-					: declarators_c1 !== undefined
-						? 1
-						: declarators_c0 !== undefined
-							? 0
-							: declarators_c2 !== undefined
-								? 2
-								: undefined;
+				: declarators_c1 !== undefined
+					? 1
+					: declarators_c0 !== undefined
+						? 0
+						: undefined;
 	const declarators_seated =
 		declarators_at === 0
 			? declarators_c0 === undefined
 				? undefined
-				: slotValue(declarators_c0, seat11, true, true, true)
+				: slotValue(declarators_c0, seat10, true, true, true)
 			: declarators_at === 1
 				? declarators_c1 === undefined
 					? undefined
 					: slotValue(declarators_c1, seat9, true, true, false)
-				: declarators_at === 2
-					? declarators_c2 === undefined
-						? undefined
-						: slotValue(declarators_c2, seat10, true, true, false)
-					: undefined;
+				: undefined;
 	return declarators_seated;
 };
 const route10 = (node: any): any => {
 	const node_names = node.names();
 	const names0_0 = node_names;
 	const names_value = presentValue(names0_0);
-	const names_seated = names_value === undefined ? undefined : slotValue(names_value, seat12, true, true, true);
+	const names_seated = names_value === undefined ? undefined : slotValue(names_value, seat11, true, true, true);
 	return names_seated;
 };
 const route11 = (node: any): any => {
 	const node_names = node.names();
 	const names0_0 = node_names;
 	const names_value = presentValue(names0_0);
-	const names_seated = names_value === undefined ? undefined : slotValue(names_value, seat13, true, true, true);
+	const names_seated = names_value === undefined ? undefined : slotValue(names_value, seat12, true, true, true);
 	return names_seated;
 };
 const route12 = (node: any): any => {
-	const node_value = storedRead(node, nativeSlots[270]!.value!, 'value', '_value');
+	const node_type = node.type();
+	const type0_0 = node_type;
+	const type_value = presentValue(type0_0);
+	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat13, false, false, false);
+	return type_seated;
+};
+const route13 = (node: any): any => {
+	const node_value = storedRead(node, nativeSlots[272]!.value!, 'value', '_value');
 	const values0_0 = node_value;
 	const values0_1 = read_expressions(values0_0);
 	const values_value = presentValue(values0_1);
 	const values_seated = values_value === undefined ? undefined : slotValue(values_value, seat14, true, true, true);
 	return values_seated;
 };
-const route13 = (node: any): any => {
+const route14 = (node: any): any => {
 	const node_name = node.name();
 	const name0_0 = node_name;
 	const name_value = presentValue(name0_0);
 	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat15, false, false, false);
 	return name_seated;
 };
-const route14 = (node: any): any => {
-	const node_typeParameters = storedRead(node, nativeSlots[156]!.typeParameters!, 'typeParameters', '_type_parameters');
+const route15 = (node: any): any => {
+	const node_typeParameters = storedRead(node, nativeSlots[157]!.typeParameters!, 'typeParameters', '_type_parameters');
 	const typeParameters0_0 = node_typeParameters;
 	const typeParameters_value = presentValue(typeParameters0_0);
 	const typeParameters_seated =
 		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat16, false, true, false);
 	return typeParameters_seated;
 };
-const route15 = (node: any): any => {
-	const node_parameters = storedRead(node, nativeSlots[156]!.parameters!, 'parameters', '_parameters');
-	const parameters0_0 = node_parameters;
-	const parameters0_1 = read_elements(parameters0_0);
-	const parameters0_2 = read_items(parameters0_1);
-	const parameters_value = presentValue(parameters0_2);
-	const parameters_seated =
-		parameters_value === undefined ? undefined : slotValue(parameters_value, seat17, true, true, true);
-	return parameters_seated;
-};
 const route16 = (node: any): any => {
 	const node_results = node.results();
 	const results0_0_read = node_results;
-	const results0_0 = valueKind(results0_0_read) === 160 ? results0_0_read : undefined;
+	const results0_0 = valueKind(results0_0_read) === 161 ? results0_0_read : undefined;
 	const results0_1 = isNode(results0_0)
-		? storedRead(results0_0, nativeSlots[160]!.elements!, 'elements', '_elements')
+		? storedRead(results0_0, nativeSlots[161]!.elements!, 'elements', '_elements')
 		: undefined;
 	const results0_2 = read_items(results0_1);
 	const results1_0 = node_results;
 	const results_c0 = presentValue(results0_2);
 	const results_c1 = presentValue(
-		asList(results1_0).filter((at: any) => valueKind(at) === 161 || valueKind(seat18(at)) === 161)
+		asList(results1_0).filter((at: any) => valueKind(at) === 162 || valueKind(seat17(at)) === 162)
 	);
 	const results_f0 = results_c0 !== undefined && (Array.isArray(results_c0) || open8(results_c0) !== unfit);
 	const results_f1 = results_c1 !== undefined && (Array.isArray(results_c1) || open9(results_c1) !== unfit);
@@ -477,24 +482,34 @@ const route16 = (node: any): any => {
 			? 0
 			: results_c1 !== undefined && results_f1
 				? 1
-				: results_c0 !== undefined
-					? 0
-					: results_c1 !== undefined
-						? 1
+				: results_c1 !== undefined
+					? 1
+					: results_c0 !== undefined
+						? 0
 						: undefined;
 	const results_seated =
 		results_at === 0
 			? results_c0 === undefined
 				? undefined
-				: slotValue(results_c0, seat19, true, true, true)
+				: slotValue(results_c0, seat18, true, true, true)
 			: results_at === 1
 				? results_c1 === undefined
 					? undefined
-					: slotValue(results_c1, seat18, true, true, false)
+					: slotValue(results_c1, seat17, true, true, false)
 				: undefined;
 	return results_seated;
 };
 const route17 = (node: any): any => {
+	const node_parameters = storedRead(node, nativeSlots[157]!.parameters!, 'parameters', '_parameters');
+	const parameters0_0 = node_parameters;
+	const parameters0_1 = read_elements(parameters0_0);
+	const parameters0_2 = read_items(parameters0_1);
+	const parameters_value = presentValue(parameters0_2);
+	const parameters_seated =
+		parameters_value === undefined ? undefined : slotValue(parameters_value, seat19, true, true, true);
+	return parameters_seated;
+};
+const route18 = (node: any): any => {
 	const node_body = node.body();
 	const statements0_0 = node_body;
 	const statements0_1 = read_statementList(statements0_0);
@@ -504,95 +519,75 @@ const route17 = (node: any): any => {
 		statements_value === undefined ? undefined : slotValue(statements_value, seat20, true, true, true);
 	return statements_seated;
 };
-const route18 = (node: any): any => {
-	const node_typeParameters = storedRead(node, nativeSlots[156]!.typeParameters!, 'typeParameters', '_type_parameters');
+const route19 = (node: any): any => {
+	const node_typeParameters = storedRead(node, nativeSlots[157]!.typeParameters!, 'typeParameters', '_type_parameters');
 	const typeParameters0_0 = node_typeParameters;
 	const typeParameters_value = presentValue(typeParameters0_0);
 	const typeParameters_seated =
 		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat16, true, true, false);
 	return typeParameters_seated;
 };
-const route19 = (node: any): any => {
+const route20 = (node: any): any => {
 	const node_name = node.name();
 	const name0_0 = node_name;
 	const name_value = presentValue(name0_0);
 	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat21, false, false, false);
 	return name_seated;
 };
-const route20 = (node: any): any => {
+const route21 = (node: any): any => {
 	const node_names = node.names();
 	const names0_0 = node_names;
 	const names_value = presentValue(names0_0);
 	const names_seated = names_value === undefined ? undefined : slotValue(names_value, seat22, true, true, true);
 	return names_seated;
 };
-const route21 = (node: any): any => {
+const route22 = (node: any): any => {
 	const node_type = node.type();
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat23, false, false, false);
 	return type_seated;
 };
-const route22 = (node: any): any => {
+const route23 = (node: any): any => {
 	const node_tag = node.tag();
 	const tag0_0 = node_tag;
 	const tag_value = presentValue(tag0_0);
 	const tag_seated = tag_value === undefined ? undefined : slotValue(tag_value, seat24, false, false, false);
 	return tag_seated;
 };
-const route23 = (node: any): any => {
+const route24 = (node: any): any => {
 	const node_type = node.type();
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat25, false, false, false);
 	return type_seated;
 };
-const route24 = (node: any): any => {
+const route25 = (node: any): any => {
 	const node_tag = node.tag();
 	const tag0_0 = node_tag;
 	const tag_value = presentValue(tag0_0);
 	const tag_seated = tag_value === undefined ? undefined : slotValue(tag_value, seat26, false, false, false);
 	return tag_seated;
 };
-const route25 = (node: any): any => {
+const route26 = (node: any): any => {
 	const node_name = node.name();
 	const name0_0 = node_name;
 	const name_value = presentValue(name0_0);
 	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat27, false, false, false);
 	return name_seated;
 };
-const route26 = (node: any): any => {
-	const node_receiver = storedRead(node, nativeSlots[157]!.receiver!, 'receiver', '_receiver');
-	const receiver0_0 = node_receiver;
-	const receiver0_1 = read_elements(receiver0_0);
-	const receiver0_2 = read_items(receiver0_1);
-	const receiver_value = presentValue(receiver0_2);
-	const receiver_seated =
-		receiver_value === undefined ? undefined : slotValue(receiver_value, seat19, false, false, true);
-	return receiver_seated;
-};
 const route27 = (node: any): any => {
-	const node_parameters = storedRead(node, nativeSlots[157]!.parameters!, 'parameters', '_parameters');
-	const parameters0_0 = node_parameters;
-	const parameters0_1 = read_elements(parameters0_0);
-	const parameters0_2 = read_items(parameters0_1);
-	const parameters_value = presentValue(parameters0_2);
-	const parameters_seated =
-		parameters_value === undefined ? undefined : slotValue(parameters_value, seat17, true, true, true);
-	return parameters_seated;
-};
-const route28 = (node: any): any => {
 	const node_results = node.results();
 	const results0_0_read = node_results;
-	const results0_0 = valueKind(results0_0_read) === 160 ? results0_0_read : undefined;
+	const results0_0 = valueKind(results0_0_read) === 161 ? results0_0_read : undefined;
 	const results0_1 = isNode(results0_0)
-		? storedRead(results0_0, nativeSlots[160]!.elements!, 'elements', '_elements')
+		? storedRead(results0_0, nativeSlots[161]!.elements!, 'elements', '_elements')
 		: undefined;
 	const results0_2 = read_items(results0_1);
 	const results1_0 = node_results;
 	const results_c0 = presentValue(results0_2);
 	const results_c1 = presentValue(
-		asList(results1_0).filter((at: any) => valueKind(at) === 161 || valueKind(seat28(at)) === 161)
+		asList(results1_0).filter((at: any) => valueKind(at) === 162 || valueKind(seat28(at)) === 162)
 	);
 	const results_f0 = results_c0 !== undefined && (Array.isArray(results_c0) || open8(results_c0) !== unfit);
 	const results_f1 = results_c1 !== undefined && (Array.isArray(results_c1) || open9(results_c1) !== unfit);
@@ -601,16 +596,16 @@ const route28 = (node: any): any => {
 			? 0
 			: results_c1 !== undefined && results_f1
 				? 1
-				: results_c0 !== undefined
-					? 0
-					: results_c1 !== undefined
-						? 1
+				: results_c1 !== undefined
+					? 1
+					: results_c0 !== undefined
+						? 0
 						: undefined;
 	const results_seated =
 		results_at === 0
 			? results_c0 === undefined
 				? undefined
-				: slotValue(results_c0, seat19, true, true, true)
+				: slotValue(results_c0, seat18, true, true, true)
 			: results_at === 1
 				? results_c1 === undefined
 					? undefined
@@ -618,35 +613,45 @@ const route28 = (node: any): any => {
 				: undefined;
 	return results_seated;
 };
+const route28 = (node: any): any => {
+	const node_receiver = storedRead(node, nativeSlots[158]!.receiver!, 'receiver', '_receiver');
+	const receiver0_0 = node_receiver;
+	const receiver0_1 = read_elements(receiver0_0);
+	const receiver0_2 = read_items(receiver0_1);
+	const receiver_value = presentValue(receiver0_2);
+	const receiver_seated =
+		receiver_value === undefined ? undefined : slotValue(receiver_value, seat18, false, false, true);
+	return receiver_seated;
+};
 const route29 = (node: any): any => {
+	const node_parameters = storedRead(node, nativeSlots[158]!.parameters!, 'parameters', '_parameters');
+	const parameters0_0 = node_parameters;
+	const parameters0_1 = read_elements(parameters0_0);
+	const parameters0_2 = read_items(parameters0_1);
+	const parameters_value = presentValue(parameters0_2);
+	const parameters_seated =
+		parameters_value === undefined ? undefined : slotValue(parameters_value, seat19, true, true, true);
+	return parameters_seated;
+};
+const route30 = (node: any): any => {
 	const node_name = node.name();
 	const name0_0 = node_name;
 	const name_value = presentValue(name0_0);
 	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat29, false, false, false);
 	return name_seated;
 };
-const route30 = (node: any): any => {
-	const node_parameters = storedRead(node, nativeSlots[180]!.parameters!, 'parameters', '_parameters');
-	const parameters0_0 = node_parameters;
-	const parameters0_1 = read_elements(parameters0_0);
-	const parameters0_2 = read_items(parameters0_1);
-	const parameters_value = presentValue(parameters0_2);
-	const parameters_seated =
-		parameters_value === undefined ? undefined : slotValue(parameters_value, seat17, true, true, true);
-	return parameters_seated;
-};
 const route31 = (node: any): any => {
 	const node_results = node.results();
 	const results0_0_read = node_results;
-	const results0_0 = valueKind(results0_0_read) === 160 ? results0_0_read : undefined;
+	const results0_0 = valueKind(results0_0_read) === 161 ? results0_0_read : undefined;
 	const results0_1 = isNode(results0_0)
-		? storedRead(results0_0, nativeSlots[160]!.elements!, 'elements', '_elements')
+		? storedRead(results0_0, nativeSlots[161]!.elements!, 'elements', '_elements')
 		: undefined;
 	const results0_2 = read_items(results0_1);
 	const results1_0 = node_results;
 	const results_c0 = presentValue(results0_2);
 	const results_c1 = presentValue(
-		asList(results1_0).filter((at: any) => valueKind(at) === 161 || valueKind(seat30(at)) === 161)
+		asList(results1_0).filter((at: any) => valueKind(at) === 162 || valueKind(seat30(at)) === 162)
 	);
 	const results_f0 = results_c0 !== undefined && (Array.isArray(results_c0) || open8(results_c0) !== unfit);
 	const results_f1 = results_c1 !== undefined && (Array.isArray(results_c1) || open9(results_c1) !== unfit);
@@ -655,16 +660,16 @@ const route31 = (node: any): any => {
 			? 0
 			: results_c1 !== undefined && results_f1
 				? 1
-				: results_c0 !== undefined
-					? 0
-					: results_c1 !== undefined
-						? 1
+				: results_c1 !== undefined
+					? 1
+					: results_c0 !== undefined
+						? 0
 						: undefined;
 	const results_seated =
 		results_at === 0
 			? results_c0 === undefined
 				? undefined
-				: slotValue(results_c0, seat19, true, true, true)
+				: slotValue(results_c0, seat18, true, true, true)
 			: results_at === 1
 				? results_c1 === undefined
 					? undefined
@@ -673,88 +678,98 @@ const route31 = (node: any): any => {
 	return results_seated;
 };
 const route32 = (node: any): any => {
+	const node_parameters = storedRead(node, nativeSlots[181]!.parameters!, 'parameters', '_parameters');
+	const parameters0_0 = node_parameters;
+	const parameters0_1 = read_elements(parameters0_0);
+	const parameters0_2 = read_items(parameters0_1);
+	const parameters_value = presentValue(parameters0_2);
+	const parameters_seated =
+		parameters_value === undefined ? undefined : slotValue(parameters_value, seat19, true, true, true);
+	return parameters_seated;
+};
+const route33 = (node: any): any => {
 	const node_type = node.type();
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat31, false, false, false);
 	return type_seated;
 };
-const route33 = (node: any): any => {
+const route34 = (node: any): any => {
 	const node_name = node.name();
 	const name0_0 = node_name;
 	const name_value = presentValue(name0_0);
 	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat35, false, false, false);
 	return name_seated;
 };
-const route34 = (node: any): any => {
+const route35 = (node: any): any => {
 	const node_type = node.type();
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat36, false, false, false);
 	return type_seated;
 };
-const route35 = (node: any): any => {
+const route36 = (node: any): any => {
 	const node_name = node.name();
 	const name0_0 = node_name;
 	const name_value = presentValue(name0_0);
 	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat37, false, false, false);
 	return name_seated;
 };
-const route36 = (node: any): any => {
-	const node_typeParameters = storedRead(node, nativeSlots[165]!.typeParameters!, 'typeParameters', '_type_parameters');
+const route37 = (node: any): any => {
+	const node_typeParameters = storedRead(node, nativeSlots[166]!.typeParameters!, 'typeParameters', '_type_parameters');
 	const typeParameters0_0 = node_typeParameters;
 	const typeParameters_value = presentValue(typeParameters0_0);
 	const typeParameters_seated =
 		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat38, true, true, false);
 	return typeParameters_seated;
 };
-const route37 = (node: any): any => {
+const route38 = (node: any): any => {
 	const node_type = node.type();
 	const value0_0 = node_type;
 	const value_value = presentValue(value0_0);
 	const value_seated = value_value === undefined ? undefined : slotValue(value_value, seat39, false, false, false);
 	return value_seated;
 };
-const route38 = (node: any): any => {
+const route39 = (node: any): any => {
 	const node_type = node.type();
 	const extends0_0_read = node_type;
-	const extends0_0 = valueKind(extends0_0_read) === 179 ? extends0_0_read : undefined;
+	const extends0_0 = valueKind(extends0_0_read) === 180 ? extends0_0_read : undefined;
 	const extends0_1 = isNode(extends0_0)
-		? storedRead(extends0_0, nativeSlots[179]!.interfaceElems!, 'interfaceElems', '_interface_elems')
+		? storedRead(extends0_0, nativeSlots[180]!.interfaceElems!, 'interfaceElems', '_interface_elems')
 		: undefined;
 	const extends0_2 = read_items(extends0_1);
 	const extends_value = presentValue(
-		asList(extends0_2).filter((at: any) => valueKind(at) === 181 || valueKind(seat40(at)) === 181)
+		asList(extends0_2).filter((at: any) => valueKind(at) === 182 || valueKind(seat40(at)) === 182)
 	);
 	const extends_seated = extends_value === undefined ? undefined : slotValue(extends_value, seat40, true, true, true);
 	return extends_seated;
 };
-const route39 = (node: any): any => {
+const route40 = (node: any): any => {
 	const node_type = node.type();
 	const members0_0_read = node_type;
-	const members0_0 = valueKind(members0_0_read) === 179 ? members0_0_read : undefined;
+	const members0_0 = valueKind(members0_0_read) === 180 ? members0_0_read : undefined;
 	const members0_1 = isNode(members0_0)
-		? storedRead(members0_0, nativeSlots[179]!.interfaceElems!, 'interfaceElems', '_interface_elems')
+		? storedRead(members0_0, nativeSlots[180]!.interfaceElems!, 'interfaceElems', '_interface_elems')
 		: undefined;
 	const members0_2 = read_items(members0_1);
 	const members_value = presentValue(
-		asList(members0_2).filter((at: any) => valueKind(at) === 180 || valueKind(seat41(at)) === 180)
+		asList(members0_2).filter((at: any) => valueKind(at) === 181 || valueKind(seat41(at)) === 181)
 	);
 	const members_seated = members_value === undefined ? undefined : slotValue(members_value, seat41, true, true, true);
 	return members_seated;
 };
-const route40 = (node: any): any => {
+const route41 = (node: any): any => {
 	const node_declarators = node.declarators();
 	const declarators0_0_read = node_declarators;
-	const declarators0_0 = valueKind(declarators0_0_read) === 258 ? declarators0_0_read : undefined;
+	const declarators0_0 = valueKind(declarators0_0_read) === 260 ? declarators0_0_read : undefined;
 	const declarators0_1 = isNode(declarators0_0)
-		? storedRead(declarators0_0, nativeSlots[258]!.typeSpecs!, 'typeSpecs', '_type_specs')
+		? storedRead(declarators0_0, nativeSlots[260]!.typeSpecs!, 'typeSpecs', '_type_specs')
 		: undefined;
 	const declarators0_2 = read_items(declarators0_1);
 	const declarators1_0 = node_declarators;
 	const declarators_c0 = presentValue(declarators0_2);
 	const declarators_c1 = presentValue(
-		asList(declarators1_0).filter((at: any) => kinds2(valueKind(at)) || kinds2(valueKind(seat42(at))))
+		asList(declarators1_0).filter((at: any) => kinds3(valueKind(at)) || kinds3(valueKind(seat42(at))))
 	);
 	const declarators_f0 =
 		declarators_c0 !== undefined && (Array.isArray(declarators_c0) || open0(declarators_c0) !== unfit);
@@ -782,12 +797,12 @@ const route40 = (node: any): any => {
 				: undefined;
 	return declarators_seated;
 };
-const route41 = (node: any): any => {
+const route42 = (node: any): any => {
 	const node_type = node.type();
 	const fields0_0_read = node_type;
-	const fields0_0 = valueKind(fields0_0_read) === 175 ? fields0_0_read : undefined;
+	const fields0_0 = valueKind(fields0_0_read) === 176 ? fields0_0_read : undefined;
 	const fields0_1 = isNode(fields0_0)
-		? storedRead(fields0_0, nativeSlots[175]!.members!, 'members', '_members')
+		? storedRead(fields0_0, nativeSlots[176]!.members!, 'members', '_members')
 		: undefined;
 	const fields0_2 = read_fieldDeclarations(fields0_1);
 	const fields0_3 = read_items(fields0_2);
@@ -795,339 +810,291 @@ const route41 = (node: any): any => {
 	const fields_seated = fields_value === undefined ? undefined : slotValue(fields_value, seat44, true, true, true);
 	return fields_seated;
 };
-const route42 = (node: any): any => {
+const route43 = (node: any): any => {
 	const node_name = node.name();
 	const name0_0 = node_name;
 	const name_value = presentValue(name0_0);
 	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat45, false, false, false);
 	return name_seated;
 };
-const route43 = (node: any): any => {
-	const node_typeParameters = storedRead(node, nativeSlots[163]!.typeParameters!, 'typeParameters', '_type_parameters');
+const route44 = (node: any): any => {
+	const node_typeParameters = storedRead(node, nativeSlots[164]!.typeParameters!, 'typeParameters', '_type_parameters');
 	const typeParameters0_0 = node_typeParameters;
 	const typeParameters_value = presentValue(typeParameters0_0);
 	const typeParameters_seated =
 		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat46, true, true, false);
 	return typeParameters_seated;
 };
-const route44 = (node: any): any => {
+const route45 = (node: any): any => {
 	const node_value = node.value();
 	const value0_0 = node_value;
 	const value_value = presentValue(value0_0);
 	const value_seated = value_value === undefined ? undefined : slotValue(value_value, seat47, false, false, false);
 	return value_seated;
 };
-const route45 = (node: any): any => {
+const route46 = (node: any): any => {
 	const node_names = node.names();
 	const names0_0 = node_names;
 	const names_value = presentValue(names0_0);
 	const names_seated = names_value === undefined ? undefined : slotValue(names_value, seat48, true, true, true);
 	return names_seated;
 };
-const route46 = (node: any): any => {
-	const node_bounds = storedRead(node, nativeSlots[159]!.bounds!, 'bounds', '_bounds');
+const route47 = (node: any): any => {
+	const node_bounds = storedRead(node, nativeSlots[160]!.bounds!, 'bounds', '_bounds');
 	const bounds0_0 = node_bounds;
 	const bounds_value = presentValue(bounds0_0);
 	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat49, true, true, false);
 	return bounds_seated;
 };
-const route47 = (node: any): any => {
+const route48 = (node: any): any => {
 	const node_declarators = node.declarators();
 	const declarators0_0_read = node_declarators;
-	const declarators0_0 = valueKind(declarators0_0_read) === 155 ? declarators0_0_read : undefined;
+	const declarators0_0 = valueKind(declarators0_0_read) === 156 ? declarators0_0_read : undefined;
 	const declarators0_1 = isNode(declarators0_0)
-		? storedRead(declarators0_0, nativeSlots[155]!.varSpecs!, 'varSpecs', '_var_specs')
+		? storedRead(declarators0_0, nativeSlots[156]!.varSpecs!, 'varSpecs', '_var_specs')
 		: undefined;
 	const declarators0_2 = read_items(declarators0_1);
 	const declarators1_0 = node_declarators;
-	const declarators2_0 = node_declarators;
 	const declarators_c0 = presentValue(declarators0_2);
-	const declarators_c1 = presentValue(asList(declarators1_0).filter((_at: any) => false));
-	const declarators_c2 = presentValue(asList(declarators2_0).filter((_at: any) => false));
+	const declarators_c1 = presentValue(
+		asList(declarators1_0).filter((at: any) => kinds4(valueKind(at)) || kinds4(valueKind(seat50(at))))
+	);
 	const declarators_f0 =
 		declarators_c0 !== undefined && (Array.isArray(declarators_c0) || open0(declarators_c0) !== unfit);
 	const declarators_f1 =
 		declarators_c1 !== undefined && (Array.isArray(declarators_c1) || open14(declarators_c1) !== unfit);
-	const declarators_f2 =
-		declarators_c2 !== undefined && (Array.isArray(declarators_c2) || open14(declarators_c2) !== unfit);
 	const declarators_at =
 		declarators_c0 !== undefined && declarators_f0
 			? 0
 			: declarators_c1 !== undefined && declarators_f1
 				? 1
-				: declarators_c2 !== undefined && declarators_f2
-					? 2
-					: declarators_c1 !== undefined
-						? 1
-						: declarators_c0 !== undefined
-							? 0
-							: declarators_c2 !== undefined
-								? 2
-								: undefined;
+				: declarators_c1 !== undefined
+					? 1
+					: declarators_c0 !== undefined
+						? 0
+						: undefined;
 	const declarators_seated =
 		declarators_at === 0
 			? declarators_c0 === undefined
 				? undefined
-				: slotValue(declarators_c0, seat52, true, true, true)
+				: slotValue(declarators_c0, seat51, true, true, true)
 			: declarators_at === 1
 				? declarators_c1 === undefined
 					? undefined
 					: slotValue(declarators_c1, seat50, true, true, false)
-				: declarators_at === 2
-					? declarators_c2 === undefined
-						? undefined
-						: slotValue(declarators_c2, seat51, true, true, false)
-					: undefined;
+				: undefined;
 	return declarators_seated;
 };
-const route48 = (node: any): any => {
+const route49 = (node: any): any => {
 	const node_names = node.names();
 	const names0_0 = node_names;
 	const names_value = presentValue(names0_0);
-	const names_seated = names_value === undefined ? undefined : slotValue(names_value, seat53, true, true, true);
+	const names_seated = names_value === undefined ? undefined : slotValue(names_value, seat52, true, true, true);
 	return names_seated;
 };
-const route49 = (node: any): any => {
-	const node_value = storedRead(node, nativeSlots[285]!.value!, 'value', '_value');
+const route50 = (node: any): any => {
+	const node_value = storedRead(node, nativeSlots[287]!.value!, 'value', '_value');
 	const values0_0 = node_value;
 	const values0_1 = read_expressions(values0_0);
 	const values_value = presentValue(values0_1);
 	const values_seated = values_value === undefined ? undefined : slotValue(values_value, seat14, true, true, true);
-	return values_seated;
-};
-const route50 = (node: any): any => {
-	const node_right = storedRead(node, nativeSlots[196]!.right!, 'right', '_right');
-	const values0_0 = node_right;
-	const values_value = presentValue(values0_0);
-	const values_seated = values_value === undefined ? undefined : slotValue(values_value, seat54, true, true, false);
 	return values_seated;
 };
 const route51 = (node: any): any => {
-	const node_left = storedRead(node, nativeSlots[196]!.left!, 'left', '_left');
+	const node_right = storedRead(node, nativeSlots[197]!.right!, 'right', '_right');
+	const values0_0 = node_right;
+	const values_value = presentValue(values0_0);
+	const values_seated = values_value === undefined ? undefined : slotValue(values_value, seat53, true, true, false);
+	return values_seated;
+};
+const route52 = (node: any): any => {
+	const node_left = storedRead(node, nativeSlots[197]!.left!, 'left', '_left');
 	const names0_0 = node_left;
 	const names0_1 = read_expressions(names0_0);
 	const names_value = presentValue(
-		asList(names0_1).filter((at: any) => valueKind(at) === 1 || valueKind(seat55(at)) === 1)
+		asList(names0_1).filter((at: any) => valueKind(at) === 1 || valueKind(seat54(at)) === 1)
 	);
-	const names_seated = names_value === undefined ? undefined : slotValue(names_value, seat55, true, true, true);
+	const names_seated = names_value === undefined ? undefined : slotValue(names_value, seat54, true, true, true);
 	return names_seated;
 };
-const route52 = (node: any): any => {
+const route53 = (node: any): any => {
 	const node_values = node.values();
 	const values0_0 = node_values;
 	const values_value = presentValue(values0_0);
-	const values_seated = values_value === undefined ? undefined : slotValue(values_value, seat56, true, true, false);
+	const values_seated = values_value === undefined ? undefined : slotValue(values_value, seat55, true, true, false);
 	return values_seated;
 };
-const route53 = (node: any): any => {
-	const node_left = storedRead(node, nativeSlots[291]!.left!, 'left', '_left');
+const route54 = (node: any): any => {
+	const node_left = storedRead(node, nativeSlots[293]!.left!, 'left', '_left');
 	const names0_0 = node_left;
 	const names0_1 = read_expressions(names0_0);
 	const names_value = presentValue(
-		asList(names0_1).filter((at: any) => valueKind(at) === 1 || valueKind(seat55(at)) === 1)
+		asList(names0_1).filter((at: any) => valueKind(at) === 1 || valueKind(seat54(at)) === 1)
 	);
-	const names_seated = names_value === undefined ? undefined : slotValue(names_value, seat55, true, true, true);
-	return names_seated;
-};
-const route54 = (node: any): any => {
-	const node_names = node.names();
-	const names0_0 = node_names;
-	const names_value = presentValue(names0_0);
-	const names_seated = names_value === undefined ? undefined : slotValue(names_value, seat57, true, true, true);
+	const names_seated = names_value === undefined ? undefined : slotValue(names_value, seat54, true, true, true);
 	return names_seated;
 };
 const route55 = (node: any): any => {
+	const node_names = node.names();
+	const names0_0 = node_names;
+	const names_value = presentValue(names0_0);
+	const names_seated = names_value === undefined ? undefined : slotValue(names_value, seat56, true, true, true);
+	return names_seated;
+};
+const route56 = (node: any): any => {
 	const node_type = node.type();
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
-	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat58, false, false, false);
+	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat57, false, false, false);
 	return type_seated;
 };
-const route56 = (node: any): any => {
-	const node_value = storedRead(node, nativeSlots[284]!.value!, 'value', '_value');
+const route57 = (node: any): any => {
+	const node_value = storedRead(node, nativeSlots[286]!.value!, 'value', '_value');
 	const values0_0 = node_value;
 	const values0_1 = read_expressions(values0_0);
 	const values_value = presentValue(values0_1);
 	const values_seated = values_value === undefined ? undefined : slotValue(values_value, seat14, true, true, true);
 	return values_seated;
 };
-const route57 = (node: any): any => {
-	const node_key = storedRead(node, nativeSlots[233]!.key!, 'key', '_key');
+const route58 = (node: any): any => {
+	const node_key = storedRead(node, nativeSlots[234]!.key!, 'key', '_key');
 	const key0_0 = node_key;
 	const key_value = presentValue(key0_0);
-	const key_seated = key_value === undefined ? undefined : slotValue(key_value, seat59, false, false, false);
+	const key_seated = key_value === undefined ? undefined : slotValue(key_value, seat58, false, false, false);
 	return key_seated;
 };
-const route58 = (node: any): any => {
-	const node_value = storedRead(node, nativeSlots[233]!.value!, 'value', '_value');
+const route59 = (node: any): any => {
+	const node_value = storedRead(node, nativeSlots[234]!.value!, 'value', '_value');
 	const value0_0 = node_value;
 	const value_value = presentValue(value0_0);
-	const value_seated = value_value === undefined ? undefined : slotValue(value_value, seat60, false, false, false);
+	const value_seated = value_value === undefined ? undefined : slotValue(value_value, seat59, false, false, false);
 	return value_seated;
 };
-const route59 = (node: any): any => {
+const route60 = (node: any): any => {
 	const node_expression = node.expression();
 	const expression0_0 = node_expression;
 	const expression_value = presentValue(expression0_0);
 	const expression_seated =
-		expression_value === undefined ? undefined : slotValue(expression_value, seat61, false, false, false);
+		expression_value === undefined ? undefined : slotValue(expression_value, seat60, false, false, false);
 	return expression_seated;
 };
-const route60 = (node: any): any => {
-	const node_left = storedRead(node, nativeSlots[290]!.left!, 'left', '_left');
+const route61 = (node: any): any => {
+	const node_left = storedRead(node, nativeSlots[292]!.left!, 'left', '_left');
 	const targets0_0 = node_left;
 	const targets_value = presentValue(targets0_0);
-	const targets_seated = targets_value === undefined ? undefined : slotValue(targets_value, seat62, true, true, false);
+	const targets_seated = targets_value === undefined ? undefined : slotValue(targets_value, seat61, true, true, false);
 	return targets_seated;
 };
-const route61 = (node: any): any => {
+const route62 = (node: any): any => {
 	const node_values = node.values();
 	const values0_0 = node_values;
 	const values_value = presentValue(values0_0);
-	const values_seated = values_value === undefined ? undefined : slotValue(values_value, seat63, true, true, false);
+	const values_seated = values_value === undefined ? undefined : slotValue(values_value, seat62, true, true, false);
 	return values_seated;
-};
-const route62 = (node: any): any => {
-	const node_left = storedRead(node, nativeSlots[262]!.left!, 'left', '_left');
-	const targets0_0 = node_left;
-	const targets_value = presentValue(targets0_0);
-	const targets_seated = targets_value === undefined ? undefined : slotValue(targets_value, seat64, true, true, false);
-	return targets_seated;
 };
 const route63 = (node: any): any => {
-	const node_right = storedRead(node, nativeSlots[262]!.right!, 'right', '_right');
-	const values0_0 = node_right;
-	const values_value = presentValue(values0_0);
-	const values_seated = values_value === undefined ? undefined : slotValue(values_value, seat65, true, true, false);
-	return values_seated;
+	const node_left = storedRead(node, nativeSlots[264]!.left!, 'left', '_left');
+	const targets0_0 = node_left;
+	const targets_value = presentValue(targets0_0);
+	const targets_seated = targets_value === undefined ? undefined : slotValue(targets_value, seat63, true, true, false);
+	return targets_seated;
 };
 const route64 = (node: any): any => {
-	const node_left = node.left();
-	const left0_0 = node_left;
-	const left_value = presentValue(left0_0);
-	const left_seated = left_value === undefined ? undefined : slotValue(left_value, seat66, false, false, false);
-	return left_seated;
+	const node_right = storedRead(node, nativeSlots[264]!.right!, 'right', '_right');
+	const values0_0 = node_right;
+	const values_value = presentValue(values0_0);
+	const values_seated = values_value === undefined ? undefined : slotValue(values_value, seat64, true, true, false);
+	return values_seated;
 };
 const route65 = (node: any): any => {
-	const node_right = node.right();
-	const right0_0 = node_right;
-	const right_value = presentValue(right0_0);
-	const right_seated = right_value === undefined ? undefined : slotValue(right_value, seat67, false, false, false);
-	return right_seated;
-};
-const route66 = (node: any): any => {
 	const node_left = node.left();
 	const left0_0 = node_left;
 	const left_value = presentValue(left0_0);
-	const left_seated = left_value === undefined ? undefined : slotValue(left_value, seat68, false, false, false);
+	const left_seated = left_value === undefined ? undefined : slotValue(left_value, seat65, false, false, false);
 	return left_seated;
 };
-const route67 = (node: any): any => {
+const route66 = (node: any): any => {
 	const node_right = node.right();
 	const right0_0 = node_right;
 	const right_value = presentValue(right0_0);
-	const right_seated = right_value === undefined ? undefined : slotValue(right_value, seat69, false, false, false);
+	const right_seated = right_value === undefined ? undefined : slotValue(right_value, seat66, false, false, false);
 	return right_seated;
 };
+const route67 = (node: any): any => {
+	const node_left = node.left();
+	const left0_0 = node_left;
+	const left_value = presentValue(left0_0);
+	const left_seated = left_value === undefined ? undefined : slotValue(left_value, seat67, false, false, false);
+	return left_seated;
+};
 const route68 = (node: any): any => {
+	const node_right = node.right();
+	const right0_0 = node_right;
+	const right_value = presentValue(right0_0);
+	const right_seated = right_value === undefined ? undefined : slotValue(right_value, seat68, false, false, false);
+	return right_seated;
+};
+const route69 = (node: any): any => {
 	const node_left = node.left();
 	const operand0_0 = node_left;
 	const operand_value = presentValue(operand0_0);
 	const operand_seated =
-		operand_value === undefined ? undefined : slotValue(operand_value, seat68, false, false, false);
+		operand_value === undefined ? undefined : slotValue(operand_value, seat67, false, false, false);
 	return operand_seated;
 };
-const route69 = (node: any): any => {
+const route70 = (node: any): any => {
 	const node_right = node.right();
 	const count0_0 = node_right;
 	const count_value = presentValue(count0_0);
-	const count_seated = count_value === undefined ? undefined : slotValue(count_value, seat69, false, false, false);
+	const count_seated = count_value === undefined ? undefined : slotValue(count_value, seat68, false, false, false);
 	return count_seated;
 };
-const route70 = (node: any): any => {
+const route71 = (node: any): any => {
 	const node_callee = node.callee();
 	const callee0_0 = node_callee;
 	const callee_value = presentValue(callee0_0);
-	const callee_seated = callee_value === undefined ? undefined : slotValue(callee_value, seat70, false, false, false);
+	const callee_seated = callee_value === undefined ? undefined : slotValue(callee_value, seat69, false, false, false);
 	return callee_seated;
 };
-const route71 = (node: any): any => {
-	const node_typeArguments = storedRead(node, nativeSlots[265]!.typeArguments!, 'typeArguments', '_type_arguments');
+const route72 = (node: any): any => {
+	const node_typeArguments = storedRead(node, nativeSlots[267]!.typeArguments!, 'typeArguments', '_type_arguments');
 	const typeArguments0_0 = node_typeArguments;
 	const typeArguments_value = presentValue(typeArguments0_0);
 	const typeArguments_seated =
-		typeArguments_value === undefined ? undefined : slotValue(typeArguments_value, seat71, true, true, false);
+		typeArguments_value === undefined ? undefined : slotValue(typeArguments_value, seat70, true, true, false);
 	return typeArguments_seated;
 };
-const route72 = (node: any): any => {
-	const node_arguments = storedRead(node, nativeSlots[265]!.arguments!, 'arguments', '_arguments');
+const route73 = (node: any): any => {
+	const node_arguments = storedRead(node, nativeSlots[267]!.arguments!, 'arguments', '_arguments');
 	const arguments0_0 = node_arguments;
 	const arguments0_1 = read_elements(arguments0_0);
 	const arguments0_2 = read_items(arguments0_1);
 	const arguments_value = presentValue(arguments0_2);
 	const arguments_seated =
-		arguments_value === undefined ? undefined : slotValue(arguments_value, seat72, false, true, true);
+		arguments_value === undefined ? undefined : slotValue(arguments_value, seat71, true, true, true);
 	return arguments_seated;
-};
-const route73 = (node: any): any => {
-	const node_callee = node.callee();
-	const callee0_0 = node_callee;
-	const callee_value = presentValue(callee0_0);
-	const callee_seated = callee_value === undefined ? undefined : slotValue(callee_value, seat73, false, false, false);
-	return callee_seated;
 };
 const route74 = (node: any): any => {
-	const node_arguments = storedRead(node, nativeSlots[264]!.arguments!, 'arguments', '_arguments');
-	const arguments0_0 = node_arguments;
-	const arguments0_1 = read_specialArgumentListGroup(arguments0_0);
-	const arguments0_2 = read_type(arguments0_1);
-	const arguments1_0 = node_arguments;
-	const arguments1_1 = read_specialArgumentListGroup(arguments1_0);
-	const arguments1_2 = read_sizes(arguments1_1);
-	const arguments_c0 = presentValue(arguments0_2);
-	const arguments_c1 = Array.isArray(arguments1_2) && arguments1_2.length === 0 ? [] : presentValue(arguments1_2);
-	const arguments_f0 = arguments_c0 !== undefined && (Array.isArray(arguments_c0) || open0(arguments_c0) !== unfit);
-	const arguments_f1 = arguments_c1 !== undefined && (Array.isArray(arguments_c1) || open0(arguments_c1) !== unfit);
-	const arguments_at =
-		arguments_c0 !== undefined && arguments_f0
-			? 0
-			: arguments_c1 !== undefined && arguments_f1
-				? 1
-				: arguments_c0 !== undefined
-					? 0
-					: arguments_c1 !== undefined
-						? 1
-						: undefined;
-	const arguments_seated =
-		arguments_at === 0
-			? arguments_c0 === undefined
-				? undefined
-				: Array.isArray(arguments_c0) && arguments_c0.length === 0
-					? arguments_c0
-					: slotValue(arguments_c0, seat75, false, true, false)
-			: arguments_at === 1
-				? arguments_c1 === undefined
-					? undefined
-					: Array.isArray(arguments_c1) && arguments_c1.length === 0
-						? arguments_c1
-						: slotValue(arguments_c1, seat74, true, true, true)
-				: undefined;
-	return arguments_seated;
-};
-const route75 = (node: any): any => {
 	const node_callee = node.callee();
 	const callee0_0 = node_callee;
 	const callee_value = presentValue(callee0_0);
-	const callee_seated = callee_value === undefined ? undefined : slotValue(callee_value, seat76, false, false, false);
+	const callee_seated = callee_value === undefined ? undefined : slotValue(callee_value, seat75, false, false, false);
 	return callee_seated;
 };
-const route76 = (node: any): any => {
+const route75 = (node: any): any => {
 	const node_expression = node.expression();
 	const expression0_0 = node_expression;
 	const expression_value = presentValue(expression0_0);
 	const expression_seated =
-		expression_value === undefined ? undefined : slotValue(expression_value, seat77, false, false, false);
+		expression_value === undefined ? undefined : slotValue(expression_value, seat76, false, false, false);
 	return expression_seated;
+};
+const route76 = (node: any): any => {
+	const node_type = node.type();
+	const type0_0 = node_type;
+	const type_value = presentValue(type0_0);
+	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat77, false, false, false);
+	return type_seated;
 };
 const route77 = (node: any): any => {
 	const node_type = node.type();
@@ -1137,45 +1104,45 @@ const route77 = (node: any): any => {
 	return type_seated;
 };
 const route78 = (node: any): any => {
-	const node_type = node.type();
-	const type0_0 = node_type;
-	const type_value = presentValue(type0_0);
-	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat79, false, false, false);
-	return type_seated;
-};
-const route79 = (node: any): any => {
 	const node_expression = node.expression();
 	const expression0_0 = node_expression;
 	const expression_value = presentValue(expression0_0);
 	const expression_seated =
-		expression_value === undefined ? undefined : slotValue(expression_value, seat80, false, false, false);
+		expression_value === undefined ? undefined : slotValue(expression_value, seat79, false, false, false);
 	return expression_seated;
 };
-const route80 = (node: any): any => {
-	const node_elements = storedRead(node, nativeSlots[289]!.elements!, 'elements', '_elements');
+const route79 = (node: any): any => {
+	const node_elements = storedRead(node, nativeSlots[291]!.elements!, 'elements', '_elements');
 	const elements0_0 = node_elements;
 	const elements0_1 = read_items(elements0_0);
 	const elements_value = presentValue(elements0_1);
 	const elements_seated =
-		elements_value === undefined ? undefined : slotValue(elements_value, seat81, true, true, true);
+		elements_value === undefined ? undefined : slotValue(elements_value, seat80, true, true, true);
 	return elements_seated;
 };
-const route81 = (node: any): any => {
+const route80 = (node: any): any => {
 	const node_type = node.type();
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
-	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat82, false, false, false);
+	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat81, false, false, false);
 	return type_seated;
 };
-const route82 = (node: any): any => {
-	const node_body = storedRead(node, nativeSlots[230]!.body!, 'body', '_body');
+const route81 = (node: any): any => {
+	const node_body = storedRead(node, nativeSlots[231]!.body!, 'body', '_body');
 	const elements0_0 = node_body;
 	const elements0_1 = read_elements(elements0_0);
 	const elements0_2 = read_items(elements0_1);
 	const elements_value = presentValue(elements0_2);
 	const elements_seated =
-		elements_value === undefined ? undefined : slotValue(elements_value, seat81, true, true, true);
+		elements_value === undefined ? undefined : slotValue(elements_value, seat80, true, true, true);
 	return elements_seated;
+};
+const route82 = (node: any): any => {
+	const node_type = node.type();
+	const type0_0 = node_type;
+	const type_value = presentValue(type0_0);
+	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat82, false, false, false);
+	return type_seated;
 };
 const route83 = (node: any): any => {
 	const node_type = node.type();
@@ -1185,43 +1152,26 @@ const route83 = (node: any): any => {
 	return type_seated;
 };
 const route84 = (node: any): any => {
-	const node_type = node.type();
-	const type0_0 = node_type;
-	const type_value = presentValue(type0_0);
-	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat84, false, false, false);
-	return type_seated;
-};
-const route85 = (node: any): any => {
-	const node_body = storedRead(node, nativeSlots[230]!.body!, 'body', '_body');
+	const node_body = storedRead(node, nativeSlots[231]!.body!, 'body', '_body');
 	const fields0_0 = node_body;
 	const fields0_1 = read_elements(fields0_0);
 	const fields0_2 = read_items(fields0_1);
 	const fields_value = presentValue(fields0_2);
-	const fields_seated = fields_value === undefined ? undefined : slotValue(fields_value, seat81, true, true, true);
+	const fields_seated = fields_value === undefined ? undefined : slotValue(fields_value, seat80, true, true, true);
 	return fields_seated;
 };
-const route86 = (node: any): any => {
-	const node_parameters = storedRead(node, nativeSlots[234]!.parameters!, 'parameters', '_parameters');
-	const parameters0_0 = node_parameters;
-	const parameters0_1 = read_elements(parameters0_0);
-	const parameters0_2 = read_items(parameters0_1);
-	const parameters_value = presentValue(parameters0_2);
-	const parameters_seated =
-		parameters_value === undefined ? undefined : slotValue(parameters_value, seat17, true, true, true);
-	return parameters_seated;
-};
-const route87 = (node: any): any => {
+const route85 = (node: any): any => {
 	const node_results = node.results();
 	const results0_0_read = node_results;
-	const results0_0 = valueKind(results0_0_read) === 160 ? results0_0_read : undefined;
+	const results0_0 = valueKind(results0_0_read) === 161 ? results0_0_read : undefined;
 	const results0_1 = isNode(results0_0)
-		? storedRead(results0_0, nativeSlots[160]!.elements!, 'elements', '_elements')
+		? storedRead(results0_0, nativeSlots[161]!.elements!, 'elements', '_elements')
 		: undefined;
 	const results0_2 = read_items(results0_1);
 	const results1_0 = node_results;
 	const results_c0 = presentValue(results0_2);
 	const results_c1 = presentValue(
-		asList(results1_0).filter((at: any) => valueKind(at) === 161 || valueKind(seat85(at)) === 161)
+		asList(results1_0).filter((at: any) => valueKind(at) === 162 || valueKind(seat84(at)) === 162)
 	);
 	const results_f0 = results_c0 !== undefined && (Array.isArray(results_c0) || open8(results_c0) !== unfit);
 	const results_f1 = results_c1 !== undefined && (Array.isArray(results_c1) || open9(results_c1) !== unfit);
@@ -1230,25 +1180,35 @@ const route87 = (node: any): any => {
 			? 0
 			: results_c1 !== undefined && results_f1
 				? 1
-				: results_c0 !== undefined
-					? 0
-					: results_c1 !== undefined
-						? 1
+				: results_c1 !== undefined
+					? 1
+					: results_c0 !== undefined
+						? 0
 						: undefined;
 	const results_seated =
 		results_at === 0
 			? results_c0 === undefined
 				? undefined
-				: slotValue(results_c0, seat19, true, true, true)
+				: slotValue(results_c0, seat18, true, true, true)
 			: results_at === 1
 				? results_c1 === undefined
 					? undefined
-					: slotValue(results_c1, seat85, true, true, false)
+					: slotValue(results_c1, seat84, true, true, false)
 				: undefined;
 	return results_seated;
 };
-const route88 = (node: any): any => {
-	const node_body = storedRead(node, nativeSlots[234]!.body!, 'body', '_body');
+const route86 = (node: any): any => {
+	const node_parameters = storedRead(node, nativeSlots[235]!.parameters!, 'parameters', '_parameters');
+	const parameters0_0 = node_parameters;
+	const parameters0_1 = read_elements(parameters0_0);
+	const parameters0_2 = read_items(parameters0_1);
+	const parameters_value = presentValue(parameters0_2);
+	const parameters_seated =
+		parameters_value === undefined ? undefined : slotValue(parameters_value, seat19, true, true, true);
+	return parameters_seated;
+};
+const route87 = (node: any): any => {
+	const node_body = storedRead(node, nativeSlots[235]!.body!, 'body', '_body');
 	const statements0_0 = node_body;
 	const statements0_1 = read_statementList(statements0_0);
 	const statements0_2 = read_items(statements0_1);
@@ -1257,116 +1217,124 @@ const route88 = (node: any): any => {
 		statements_value === undefined ? undefined : slotValue(statements_value, seat20, true, true, true);
 	return statements_seated;
 };
-const route89 = (node: any): any => {
+const route88 = (node: any): any => {
 	const node_function = node.function();
 	const function0_0 = node_function;
 	const function_value = presentValue(function0_0);
 	const function_seated =
-		function_value === undefined ? undefined : slotValue(function_value, seat86, false, false, false);
+		function_value === undefined ? undefined : slotValue(function_value, seat85, false, false, false);
 	return function_seated;
 };
-const route90 = (node: any): any => {
-	const node_types = storedRead(node, nativeSlots[229]!.types!, 'types', '_types');
+const route89 = (node: any): any => {
+	const node_types = storedRead(node, nativeSlots[230]!.types!, 'types', '_types');
 	const typeArguments0_0 = node_types;
 	const typeArguments_value = presentValue(typeArguments0_0);
 	const typeArguments_seated =
-		typeArguments_value === undefined ? undefined : slotValue(typeArguments_value, seat87, true, true, false);
+		typeArguments_value === undefined ? undefined : slotValue(typeArguments_value, seat86, true, true, false);
 	return typeArguments_seated;
 };
-const route91 = (node: any): any => {
+const route90 = (node: any): any => {
 	const node_object = node.object();
 	const object0_0 = node_object;
 	const object_value = presentValue(object0_0);
-	const object_seated = object_value === undefined ? undefined : slotValue(object_value, seat88, false, false, false);
+	const object_seated = object_value === undefined ? undefined : slotValue(object_value, seat87, false, false, false);
 	return object_seated;
 };
-const route92 = (node: any): any => {
+const route91 = (node: any): any => {
 	const node_property = node.property();
 	const property0_0 = node_property;
 	const property_value = presentValue(property0_0);
 	const property_seated =
-		property_value === undefined ? undefined : slotValue(property_value, seat89, false, false, false);
+		property_value === undefined ? undefined : slotValue(property_value, seat88, false, false, false);
 	return property_seated;
 };
-const route93 = (node: any): any => {
+const route92 = (node: any): any => {
 	const node_expression = node.expression();
 	const expression0_0 = node_expression;
 	const expression_value = presentValue(expression0_0);
 	const expression_seated =
-		expression_value === undefined ? undefined : slotValue(expression_value, seat90, false, false, false);
+		expression_value === undefined ? undefined : slotValue(expression_value, seat89, false, false, false);
 	return expression_seated;
 };
-const route94 = (node: any): any => {
+const route93 = (node: any): any => {
 	const node_argument = node.argument();
 	const argument0_0 = node_argument;
 	const argument_value = presentValue(argument0_0);
 	const argument_seated =
-		argument_value === undefined ? undefined : slotValue(argument_value, seat91, false, false, false);
+		argument_value === undefined ? undefined : slotValue(argument_value, seat90, false, false, false);
 	return argument_seated;
 };
-const route95 = (node: any): any => {
+const route94 = (node: any): any => {
 	const node_object = node.object();
 	const object0_0 = node_object;
 	const object_value = presentValue(object0_0);
-	const object_seated = object_value === undefined ? undefined : slotValue(object_value, seat92, false, false, false);
+	const object_seated = object_value === undefined ? undefined : slotValue(object_value, seat91, false, false, false);
 	return object_seated;
+};
+const route95 = (node: any): any => {
+	const node_start = node.start();
+	const start0_0 = node_start;
+	const start_value = presentValue(start0_0);
+	const start_seated = start_value === undefined ? undefined : slotValue(start_value, seat92, false, false, false);
+	return start_seated;
 };
 const route96 = (node: any): any => {
-	const node_start = node.start();
-	const start0_0 = node_start;
-	const start_value = presentValue(start0_0);
-	const start_seated = start_value === undefined ? undefined : slotValue(start_value, seat93, false, false, false);
-	return start_seated;
-};
-const route97 = (node: any): any => {
 	const node_stop = node.stop();
 	const stop0_0 = node_stop;
 	const stop_value = presentValue(stop0_0);
-	const stop_seated = stop_value === undefined ? undefined : slotValue(stop_value, seat94, false, false, false);
+	const stop_seated = stop_value === undefined ? undefined : slotValue(stop_value, seat93, false, false, false);
 	return stop_seated;
 };
-const route98 = (node: any): any => {
+const route97 = (node: any): any => {
 	const node_object = node.object();
 	const object0_0 = node_object;
 	const object_value = presentValue(object0_0);
-	const object_seated = object_value === undefined ? undefined : slotValue(object_value, seat95, false, false, false);
+	const object_seated = object_value === undefined ? undefined : slotValue(object_value, seat94, false, false, false);
 	return object_seated;
 };
-const route99 = (node: any): any => {
+const route98 = (node: any): any => {
 	const node_start = node.start();
 	const start0_0 = node_start;
 	const start_value = presentValue(start0_0);
-	const start_seated = start_value === undefined ? undefined : slotValue(start_value, seat96, false, false, false);
+	const start_seated = start_value === undefined ? undefined : slotValue(start_value, seat95, false, false, false);
 	return start_seated;
 };
-const route100 = (node: any): any => {
+const route99 = (node: any): any => {
 	const node_stop = node.stop();
 	const stop0_0 = node_stop;
 	const stop_value = presentValue(stop0_0);
-	const stop_seated = stop_value === undefined ? undefined : slotValue(stop_value, seat97, false, false, false);
+	const stop_seated = stop_value === undefined ? undefined : slotValue(stop_value, seat96, false, false, false);
 	return stop_seated;
 };
-const route101 = (node: any): any => {
+const route100 = (node: any): any => {
 	const node_capacity = node.capacity();
 	const capacity0_0 = node_capacity;
 	const capacity_value = presentValue(capacity0_0);
 	const capacity_seated =
-		capacity_value === undefined ? undefined : slotValue(capacity_value, seat98, false, false, false);
+		capacity_value === undefined ? undefined : slotValue(capacity_value, seat97, false, false, false);
 	return capacity_seated;
 };
-const route102 = (node: any): any => {
+const route101 = (node: any): any => {
 	const node_object = node.object();
 	const object0_0 = node_object;
 	const object_value = presentValue(object0_0);
-	const object_seated = object_value === undefined ? undefined : slotValue(object_value, seat99, false, false, false);
+	const object_seated = object_value === undefined ? undefined : slotValue(object_value, seat98, false, false, false);
 	return object_seated;
 };
-const route103 = (node: any): any => {
+const route102 = (node: any): any => {
 	const node_index = node.index();
 	const index0_0 = node_index;
 	const index_value = presentValue(index0_0);
-	const index_seated = index_value === undefined ? undefined : slotValue(index_value, seat100, false, false, false);
+	const index_seated = index_value === undefined ? undefined : slotValue(index_value, seat99, false, false, false);
 	return index_seated;
+};
+const route103 = (node: any): any => {
+	const node_argument = node.argument();
+	const argument0_0 = node_argument;
+	const argument_value = presentValue(argument0_0);
+	const argument_seated =
+		argument_value === undefined ? undefined : slotValue(argument_value, seat100, false, false, false);
+	return argument_seated;
 };
 const route104 = (node: any): any => {
 	const node_argument = node.argument();
@@ -1377,20 +1345,21 @@ const route104 = (node: any): any => {
 	return argument_seated;
 };
 const route105 = (node: any): any => {
-	const node_argument = node.argument();
-	const argument0_0 = node_argument;
-	const argument_value = presentValue(argument0_0);
-	const argument_seated =
-		argument_value === undefined ? undefined : slotValue(argument_value, seat102, false, false, false);
-	return argument_seated;
-};
-const route106 = (node: any): any => {
-	const node_statements = node.statements();
+	const node_statements = storedRead(node, nativeSlots[145]!.statements!, 'statements', '_statements');
 	const statements0_0 = node_statements;
 	const statements_value = presentValue(statements0_0);
 	const statements_seated =
-		statements_value === undefined ? undefined : slotValue(statements_value, seat103, true, true, true);
+		statements_value === undefined ? undefined : slotValue(statements_value, seat102, true, true, false);
 	return statements_seated;
+};
+const route106 = (node: any): any => {
+	const node_package = node.package();
+	const package0_0 = node_package;
+	const package0_1 = read_name(package0_0);
+	const package_value = presentValue(package0_1);
+	const package_seated =
+		package_value === undefined ? undefined : slotValue(package_value, seat103, false, false, false);
+	return package_seated;
 };
 const route107 = (node: any): any => {
 	const node_qualifier = node.qualifier();
@@ -1464,7 +1433,7 @@ const route115 = (node: any): any => {
 	return elements_seated;
 };
 const route116 = (node: any): any => {
-	const node_statementList = storedRead(node, nativeSlots[185]!.statementList!, 'statementList', '_statement_list');
+	const node_statementList = storedRead(node, nativeSlots[186]!.statementList!, 'statementList', '_statement_list');
 	const statements0_0 = node_statementList;
 	const statements_value = presentValue(statements0_0);
 	const statements_seated =
@@ -1525,20 +1494,20 @@ const route123 = (node: any): any => {
 const route124 = (node: any): any => {
 	const node_alternative = node.alternative();
 	const alternative0_0_read = node_alternative;
-	const alternative0_0 = valueKind(alternative0_0_read) === 185 ? alternative0_0_read : undefined;
+	const alternative0_0 = valueKind(alternative0_0_read) === 186 ? alternative0_0_read : undefined;
 	const alternative0_1 = isNode(alternative0_0)
-		? storedRead(alternative0_0, nativeSlots[185]!.statementList!, 'statementList', '_statement_list')
+		? storedRead(alternative0_0, nativeSlots[186]!.statementList!, 'statementList', '_statement_list')
 		: undefined;
 	const alternative0_2 = read_items(alternative0_1);
 	const alternative1_0 = node_alternative;
 	const alternative_c0 = presentValue(alternative0_2);
 	const alternative_c1 = presentValue(
-		asList(alternative1_0).filter((at: any) => valueKind(at) === 206 || valueKind(seat121(at)) === 206)
+		asList(alternative1_0).filter((at: any) => valueKind(at) === 207 || valueKind(seat121(at)) === 207)
 	);
 	const alternative_f0 =
 		alternative_c0 !== undefined && (Array.isArray(alternative_c0) || open1(alternative_c0) !== unfit);
 	const alternative_f1 =
-		alternative_c1 !== undefined && (Array.isArray(alternative_c1) || open22(alternative_c1) !== unfit);
+		alternative_c1 !== undefined && (Array.isArray(alternative_c1) || open23(alternative_c1) !== unfit);
 	const alternative_at =
 		alternative_c0 !== undefined && alternative_f0
 			? 0
@@ -1562,7 +1531,7 @@ const route124 = (node: any): any => {
 	return alternative_seated;
 };
 const route125 = (node: any): any => {
-	const node_consequence = storedRead(node, nativeSlots[206]!.consequence!, 'consequence', '_consequence');
+	const node_consequence = storedRead(node, nativeSlots[207]!.consequence!, 'consequence', '_consequence');
 	const statements0_0 = node_consequence;
 	const statements0_1 = read_statementList(statements0_0);
 	const statements0_2 = read_items(statements0_1);
@@ -1574,18 +1543,18 @@ const route125 = (node: any): any => {
 const route126 = (node: any): any => {
 	const node_names = node.names();
 	const names0_0_read = node_names;
-	const names0_0 = valueKind(names0_0_read) === 149 ? names0_0_read : undefined;
+	const names0_0 = valueKind(names0_0_read) === 150 ? names0_0_read : undefined;
 	const names0_1 = isNode(names0_0)
-		? storedRead(names0_0, nativeSlots[149]!.importSpecs!, 'importSpecs', '_import_specs')
+		? storedRead(names0_0, nativeSlots[150]!.importSpecs!, 'importSpecs', '_import_specs')
 		: undefined;
 	const names0_2 = read_items(names0_1);
 	const names1_0 = node_names;
 	const names_c0 = presentValue(names0_2);
 	const names_c1 = presentValue(
-		asList(names1_0).filter((at: any) => valueKind(at) === 147 || valueKind(seat122(at)) === 147)
+		asList(names1_0).filter((at: any) => valueKind(at) === 148 || valueKind(seat122(at)) === 148)
 	);
 	const names_f0 = names_c0 !== undefined && (Array.isArray(names_c0) || open0(names_c0) !== unfit);
-	const names_f1 = names_c1 !== undefined && (Array.isArray(names_c1) || open23(names_c1) !== unfit);
+	const names_f1 = names_c1 !== undefined && (Array.isArray(names_c1) || open24(names_c1) !== unfit);
 	const names_at =
 		names_c0 !== undefined && names_f0
 			? 0
@@ -1630,7 +1599,7 @@ const route129 = (node: any): any => {
 	return body_seated;
 };
 const route130 = (node: any): any => {
-	const node_body = storedRead(node, nativeSlots[274]!.body!, 'body', '_body');
+	const node_body = storedRead(node, nativeSlots[276]!.body!, 'body', '_body');
 	const statements0_0 = node_body;
 	const statements0_1 = read_statementList(statements0_0);
 	const statements0_2 = read_items(statements0_1);
@@ -1667,7 +1636,7 @@ const route133 = (node: any): any => {
 	return increment_seated;
 };
 const route134 = (node: any): any => {
-	const node_body = storedRead(node, nativeSlots[276]!.body!, 'body', '_body');
+	const node_body = storedRead(node, nativeSlots[278]!.body!, 'body', '_body');
 	const statements0_0 = node_body;
 	const statements0_1 = read_statementList(statements0_0);
 	const statements0_2 = read_items(statements0_1);
@@ -1679,13 +1648,13 @@ const route134 = (node: any): any => {
 const route135 = (node: any): any => {
 	const node_clause = node.clause();
 	const iterable0_0_read = node_clause;
-	const iterable0_0 = valueKind(iterable0_0_read) === 278 ? iterable0_0_read : undefined;
+	const iterable0_0 = valueKind(iterable0_0_read) === 280 ? iterable0_0_read : undefined;
 	const iterable0_1 = isNode(iterable0_0) ? iterable0_0.iterable() : undefined;
 	const iterable1_0_read = node_clause;
-	const iterable1_0 = valueKind(iterable1_0_read) === 279 ? iterable1_0_read : undefined;
+	const iterable1_0 = valueKind(iterable1_0_read) === 281 ? iterable1_0_read : undefined;
 	const iterable1_1 = isNode(iterable1_0) ? iterable1_0.iterable() : undefined;
 	const iterable2_0_read = node_clause;
-	const iterable2_0 = valueKind(iterable2_0_read) === 280 ? iterable2_0_read : undefined;
+	const iterable2_0 = valueKind(iterable2_0_read) === 282 ? iterable2_0_read : undefined;
 	const iterable2_1 = isNode(iterable2_0) ? iterable2_0.iterable() : undefined;
 	const iterable_c0 = presentValue(iterable0_1);
 	const iterable_c1 = presentValue(iterable1_1);
@@ -1726,10 +1695,10 @@ const route135 = (node: any): any => {
 const route136 = (node: any): any => {
 	const node_clause = node.clause();
 	const key0_0_read = node_clause;
-	const key0_0 = valueKind(key0_0_read) === 279 ? key0_0_read : undefined;
+	const key0_0 = valueKind(key0_0_read) === 281 ? key0_0_read : undefined;
 	const key0_1 = isNode(key0_0) ? key0_0.key() : undefined;
 	const key1_0_read = node_clause;
-	const key1_0 = valueKind(key1_0_read) === 280 ? key1_0_read : undefined;
+	const key1_0 = valueKind(key1_0_read) === 282 ? key1_0_read : undefined;
 	const key1_1 = isNode(key1_0) ? key1_0.key() : undefined;
 	const key_c0 = presentValue(key0_1);
 	const key_c1 = presentValue(key1_1);
@@ -1760,10 +1729,10 @@ const route136 = (node: any): any => {
 const route137 = (node: any): any => {
 	const node_clause = node.clause();
 	const value0_0_read = node_clause;
-	const value0_0 = valueKind(value0_0_read) === 279 ? value0_0_read : undefined;
+	const value0_0 = valueKind(value0_0_read) === 281 ? value0_0_read : undefined;
 	const value0_1 = isNode(value0_0) ? value0_0.value() : undefined;
 	const value1_0_read = node_clause;
-	const value1_0 = valueKind(value1_0_read) === 280 ? value1_0_read : undefined;
+	const value1_0 = valueKind(value1_0_read) === 282 ? value1_0_read : undefined;
 	const value1_1 = isNode(value1_0) ? value1_0.value() : undefined;
 	const value_c0 = presentValue(value0_1);
 	const value_c1 = presentValue(value1_1);
@@ -1792,7 +1761,7 @@ const route137 = (node: any): any => {
 	return value_seated;
 };
 const route138 = (node: any): any => {
-	const node_body = storedRead(node, nativeSlots[277]!.body!, 'body', '_body');
+	const node_body = storedRead(node, nativeSlots[279]!.body!, 'body', '_body');
 	const statements0_0 = node_body;
 	const statements0_1 = read_statementList(statements0_0);
 	const statements0_2 = read_items(statements0_1);
@@ -1810,7 +1779,7 @@ const route139 = (node: any): any => {
 	return condition_seated;
 };
 const route140 = (node: any): any => {
-	const node_body = storedRead(node, nativeSlots[275]!.body!, 'body', '_body');
+	const node_body = storedRead(node, nativeSlots[277]!.body!, 'body', '_body');
 	const statements0_0 = node_body;
 	const statements0_1 = read_statementList(statements0_0);
 	const statements0_2 = read_items(statements0_1);
@@ -1820,7 +1789,7 @@ const route140 = (node: any): any => {
 	return statements_seated;
 };
 const route141 = (node: any): any => {
-	const node_expressionList = storedRead(node, nativeSlots[203]!.expressionList!, 'expressionList', '_expression_list');
+	const node_expressionList = storedRead(node, nativeSlots[204]!.expressionList!, 'expressionList', '_expression_list');
 	const values0_0 = node_expressionList;
 	const values_value = presentValue(values0_0);
 	const values_seated = values_value === undefined ? undefined : slotValue(values_value, seat138, true, true, false);
@@ -1893,13 +1862,13 @@ const route150 = (node: any): any => {
 	return cases_seated;
 };
 const route151 = (node: any): any => {
-	const node_alias = storedRead(node, nativeSlots[213]!.alias!, 'alias', '_alias');
+	const node_alias = storedRead(node, nativeSlots[214]!.alias!, 'alias', '_alias');
 	const name0_0 = node_alias;
 	const name0_1 = read_expressions(name0_0);
 	const name_value = presentValue(
-		asList(name0_1).filter((at: any) => valueKind(at) === 1 || valueKind(seat55(at)) === 1)
+		asList(name0_1).filter((at: any) => valueKind(at) === 1 || valueKind(seat54(at)) === 1)
 	);
-	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat55, false, false, true);
+	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat54, false, false, true);
 	return name_seated;
 };
 const route152 = (node: any): any => {
@@ -1927,21 +1896,21 @@ const route154 = (node: any): any => {
 	return element_seated;
 };
 const route155 = (node: any): any => {
-	const node_interfaceElems = storedRead(node, nativeSlots[179]!.interfaceElems!, 'interfaceElems', '_interface_elems');
+	const node_interfaceElems = storedRead(node, nativeSlots[180]!.interfaceElems!, 'interfaceElems', '_interface_elems');
 	const extends0_0 = node_interfaceElems;
 	const extends0_1 = read_items(extends0_0);
 	const extends_value = presentValue(
-		asList(extends0_1).filter((at: any) => valueKind(at) === 181 || valueKind(seat40(at)) === 181)
+		asList(extends0_1).filter((at: any) => valueKind(at) === 182 || valueKind(seat40(at)) === 182)
 	);
 	const extends_seated = extends_value === undefined ? undefined : slotValue(extends_value, seat40, true, true, true);
 	return extends_seated;
 };
 const route156 = (node: any): any => {
-	const node_interfaceElems = storedRead(node, nativeSlots[179]!.interfaceElems!, 'interfaceElems', '_interface_elems');
+	const node_interfaceElems = storedRead(node, nativeSlots[180]!.interfaceElems!, 'interfaceElems', '_interface_elems');
 	const members0_0 = node_interfaceElems;
 	const members0_1 = read_items(members0_0);
 	const members_value = presentValue(
-		asList(members0_1).filter((at: any) => valueKind(at) === 180 || valueKind(seat41(at)) === 180)
+		asList(members0_1).filter((at: any) => valueKind(at) === 181 || valueKind(seat41(at)) === 181)
 	);
 	const members_seated = members_value === undefined ? undefined : slotValue(members_value, seat41, true, true, true);
 	return members_seated;
@@ -1999,7 +1968,7 @@ const route163 = (node: any): any => {
 	return value_seated;
 };
 const route164 = (node: any): any => {
-	const node_members = storedRead(node, nativeSlots[175]!.members!, 'members', '_members');
+	const node_members = storedRead(node, nativeSlots[176]!.members!, 'members', '_members');
 	const members0_0 = node_members;
 	const members0_1 = read_fieldDeclarations(members0_0);
 	const members0_2 = read_items(members0_1);
@@ -2008,27 +1977,17 @@ const route164 = (node: any): any => {
 	return members_seated;
 };
 const route165 = (node: any): any => {
-	const node_parameters = storedRead(node, nativeSlots[184]!.parameters!, 'parameters', '_parameters');
-	const parameters0_0 = node_parameters;
-	const parameters0_1 = read_elements(parameters0_0);
-	const parameters0_2 = read_items(parameters0_1);
-	const parameters_value = presentValue(parameters0_2);
-	const parameters_seated =
-		parameters_value === undefined ? undefined : slotValue(parameters_value, seat17, true, true, true);
-	return parameters_seated;
-};
-const route166 = (node: any): any => {
 	const node_results = node.results();
 	const results0_0_read = node_results;
-	const results0_0 = valueKind(results0_0_read) === 160 ? results0_0_read : undefined;
+	const results0_0 = valueKind(results0_0_read) === 161 ? results0_0_read : undefined;
 	const results0_1 = isNode(results0_0)
-		? storedRead(results0_0, nativeSlots[160]!.elements!, 'elements', '_elements')
+		? storedRead(results0_0, nativeSlots[161]!.elements!, 'elements', '_elements')
 		: undefined;
 	const results0_2 = read_items(results0_1);
 	const results1_0 = node_results;
 	const results_c0 = presentValue(results0_2);
 	const results_c1 = presentValue(
-		asList(results1_0).filter((at: any) => valueKind(at) === 161 || valueKind(seat158(at)) === 161)
+		asList(results1_0).filter((at: any) => valueKind(at) === 162 || valueKind(seat158(at)) === 162)
 	);
 	const results_f0 = results_c0 !== undefined && (Array.isArray(results_c0) || open8(results_c0) !== unfit);
 	const results_f1 = results_c1 !== undefined && (Array.isArray(results_c1) || open9(results_c1) !== unfit);
@@ -2037,22 +1996,32 @@ const route166 = (node: any): any => {
 			? 0
 			: results_c1 !== undefined && results_f1
 				? 1
-				: results_c0 !== undefined
-					? 0
-					: results_c1 !== undefined
-						? 1
+				: results_c1 !== undefined
+					? 1
+					: results_c0 !== undefined
+						? 0
 						: undefined;
 	const results_seated =
 		results_at === 0
 			? results_c0 === undefined
 				? undefined
-				: slotValue(results_c0, seat19, true, true, true)
+				: slotValue(results_c0, seat18, true, true, true)
 			: results_at === 1
 				? results_c1 === undefined
 					? undefined
 					: slotValue(results_c1, seat158, true, true, false)
 				: undefined;
 	return results_seated;
+};
+const route166 = (node: any): any => {
+	const node_parameters = storedRead(node, nativeSlots[185]!.parameters!, 'parameters', '_parameters');
+	const parameters0_0 = node_parameters;
+	const parameters0_1 = read_elements(parameters0_0);
+	const parameters0_2 = read_items(parameters0_1);
+	const parameters_value = presentValue(parameters0_2);
+	const parameters_seated =
+		parameters_value === undefined ? undefined : slotValue(parameters_value, seat19, true, true, true);
+	return parameters_seated;
 };
 const route167 = (node: any): any => {
 	const node_type = node.type();
@@ -2062,7 +2031,7 @@ const route167 = (node: any): any => {
 	return type_seated;
 };
 const route168 = (node: any): any => {
-	const node_typeArguments = storedRead(node, nativeSlots[169]!.typeArguments!, 'typeArguments', '_type_arguments');
+	const node_typeArguments = storedRead(node, nativeSlots[170]!.typeArguments!, 'typeArguments', '_type_arguments');
 	const typeArguments0_0 = node_typeArguments;
 	const typeArguments_value = presentValue(typeArguments0_0);
 	const typeArguments_seated =
@@ -2093,18 +2062,16 @@ const route171 = (node: any): any => {
 const read_items = (node: any): any => {
 	if (!isNode(node)) return undefined;
 	switch (node.$type) {
-		case 186:
-			return node.items();
-		case 245:
+		case 187:
 			return node.items();
 		case 246:
 			return node.items();
 		case 247:
 			return node.items();
 		case 248:
-			return storedRead(node, nativeSlots[248]!.items!, 'items', '_item');
-		case 249:
 			return node.items();
+		case 249:
+			return storedRead(node, nativeSlots[249]!.items!, 'items', '_item');
 		case 250:
 			return node.items();
 		case 251:
@@ -2113,13 +2080,17 @@ const read_items = (node: any): any => {
 			return node.items();
 		case 253:
 			return node.items();
+		case 254:
+			return node.items();
 		case 256:
 			return node.items();
-		case 257:
+		case 258:
 			return node.items();
 		case 259:
 			return node.items();
-		case 287:
+		case 261:
+			return node.items();
+		case 289:
 			return node.items();
 		default:
 			return undefined;
@@ -2128,7 +2099,7 @@ const read_items = (node: any): any => {
 const read_expressions = (node: any): any => {
 	if (!isNode(node)) return undefined;
 	switch (node.$type) {
-		case 166:
+		case 167:
 			return node.expressions();
 		default:
 			return undefined;
@@ -2137,18 +2108,18 @@ const read_expressions = (node: any): any => {
 const read_elements = (node: any): any => {
 	if (!isNode(node)) return undefined;
 	switch (node.$type) {
-		case 160:
-			return storedRead(node, nativeSlots[160]!.elements!, 'elements', '_elements');
-		case 223:
-			return storedRead(node, nativeSlots[223]!.elements!, 'elements', '_elements');
-		case 231:
-			return storedRead(node, nativeSlots[231]!.elements!, 'elements', '_elements');
-		case 239:
+		case 161:
+			return storedRead(node, nativeSlots[161]!.elements!, 'elements', '_elements');
+		case 224:
+			return storedRead(node, nativeSlots[224]!.elements!, 'elements', '_elements');
+		case 232:
+			return storedRead(node, nativeSlots[232]!.elements!, 'elements', '_elements');
+		case 240:
 			return node.elements();
-		case 286:
-			return storedRead(node, nativeSlots[286]!.elements!, 'elements', '_elements');
-		case 289:
-			return storedRead(node, nativeSlots[289]!.elements!, 'elements', '_elements');
+		case 288:
+			return storedRead(node, nativeSlots[288]!.elements!, 'elements', '_elements');
+		case 291:
+			return storedRead(node, nativeSlots[291]!.elements!, 'elements', '_elements');
 		default:
 			return undefined;
 	}
@@ -2156,18 +2127,18 @@ const read_elements = (node: any): any => {
 const read_statementList = (node: any): any => {
 	if (!isNode(node)) return undefined;
 	switch (node.$type) {
-		case 185:
-			return storedRead(node, nativeSlots[185]!.statementList!, 'statementList', '_statement_list');
-		case 211:
-			return storedRead(node, nativeSlots[211]!.statementList!, 'statementList', '_statement_list');
+		case 186:
+			return storedRead(node, nativeSlots[186]!.statementList!, 'statementList', '_statement_list');
 		case 212:
 			return storedRead(node, nativeSlots[212]!.statementList!, 'statementList', '_statement_list');
-		case 215:
-			return storedRead(node, nativeSlots[215]!.statementList!, 'statementList', '_statement_list');
-		case 217:
-			return storedRead(node, nativeSlots[217]!.statementList!, 'statementList', '_statement_list');
-		case 292:
-			return storedRead(node, nativeSlots[292]!.statementList!, 'statementList', '_statement_list');
+		case 213:
+			return storedRead(node, nativeSlots[213]!.statementList!, 'statementList', '_statement_list');
+		case 216:
+			return storedRead(node, nativeSlots[216]!.statementList!, 'statementList', '_statement_list');
+		case 218:
+			return storedRead(node, nativeSlots[218]!.statementList!, 'statementList', '_statement_list');
+		case 294:
+			return storedRead(node, nativeSlots[294]!.statementList!, 'statementList', '_statement_list');
 		default:
 			return undefined;
 	}
@@ -2175,8 +2146,8 @@ const read_statementList = (node: any): any => {
 const read_fieldDeclarations = (node: any): any => {
 	if (!isNode(node)) return undefined;
 	switch (node.$type) {
-		case 177:
-			return storedRead(node, nativeSlots[177]!.fieldDeclarations!, 'fieldDeclarations', '_field_declarations');
+		case 178:
+			return storedRead(node, nativeSlots[178]!.fieldDeclarations!, 'fieldDeclarations', '_field_declarations');
 		default:
 			return undefined;
 	}
@@ -2184,7 +2155,7 @@ const read_fieldDeclarations = (node: any): any => {
 const read_specialArgumentListGroup = (node: any): any => {
 	if (!isNode(node)) return undefined;
 	switch (node.$type) {
-		case 222:
+		case 223:
 			return node.specialArgumentListGroup();
 		default:
 			return undefined;
@@ -2193,39 +2164,39 @@ const read_specialArgumentListGroup = (node: any): any => {
 const read_type = (node: any): any => {
 	if (!isNode(node)) return undefined;
 	switch (node.$type) {
-		case 161:
-			return node.type();
 		case 162:
 			return node.type();
-		case 165:
+		case 163:
 			return node.type();
-		case 167:
+		case 166:
 			return node.type();
-		case 169:
+		case 168:
 			return node.type();
-		case 171:
+		case 170:
 			return node.type();
-		case 176:
+		case 172:
 			return node.type();
-		case 227:
+		case 177:
 			return node.type();
 		case 228:
 			return node.type();
-		case 230:
+		case 229:
 			return node.type();
-		case 254:
+		case 231:
 			return node.type();
-		case 270:
+		case 255:
 			return node.type();
 		case 272:
 			return node.type();
-		case 273:
+		case 274:
 			return node.type();
-		case 284:
+		case 275:
 			return node.type();
-		case 288:
+		case 286:
 			return node.type();
-		case 294:
+		case 290:
+			return node.type();
+		case 296:
 			return node.type();
 		default:
 			return undefined;
@@ -2234,8 +2205,33 @@ const read_type = (node: any): any => {
 const read_sizes = (node: any): any => {
 	if (!isNode(node)) return undefined;
 	switch (node.$type) {
-		case 254:
+		case 255:
 			return node.sizes();
+		default:
+			return undefined;
+	}
+};
+const read_name = (node: any): any => {
+	if (!isNode(node)) return undefined;
+	switch (node.$type) {
+		case 146:
+			return node.name();
+		case 148:
+			return node.name();
+		case 157:
+			return node.name();
+		case 158:
+			return node.name();
+		case 163:
+			return node.name();
+		case 164:
+			return node.name();
+		case 166:
+			return node.name();
+		case 181:
+			return node.name();
+		case 238:
+			return node.name();
 		default:
 			return undefined;
 	}
@@ -2243,13 +2239,13 @@ const read_sizes = (node: any): any => {
 const read_initializer = (node: any): any => {
 	if (!isNode(node)) return undefined;
 	switch (node.$type) {
-		case 206:
+		case 207:
 			return node.initializer();
-		case 208:
+		case 209:
 			return node.initializer();
-		case 210:
+		case 211:
 			return node.initializer();
-		case 213:
+		case 214:
 			return node.initializer();
 		default:
 			return undefined;
@@ -2258,11 +2254,11 @@ const read_initializer = (node: any): any => {
 const read_condition = (node: any): any => {
 	if (!isNode(node)) return undefined;
 	switch (node.$type) {
-		case 206:
+		case 207:
 			return node.condition();
-		case 208:
+		case 209:
 			return node.condition();
-		case 275:
+		case 277:
 			return node.condition();
 		default:
 			return undefined;
@@ -2271,7 +2267,7 @@ const read_condition = (node: any): any => {
 const read_update = (node: any): any => {
 	if (!isNode(node)) return undefined;
 	switch (node.$type) {
-		case 208:
+		case 209:
 			return node.update();
 		default:
 			return undefined;
@@ -2283,7 +2279,7 @@ const open1 = (item: any): any => {
 	if (!isNode(item)) return unfit;
 	if (kinds0(item.$type)) return item;
 	switch (item.$type) {
-		case 190:
+		case 191:
 			return openedIn(item.expression(), open0, false);
 		default:
 			return unfit;
@@ -2293,7 +2289,7 @@ const open2 = (item: any): any => {
 	if (typeof item === 'number') return item;
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
-		case 186:
+		case 187:
 			return openedIn(item.items(), open1, true);
 		default:
 			return unfit;
@@ -2302,9 +2298,9 @@ const open2 = (item: any): any => {
 const open3 = (item: any): any => {
 	if (typeof item === 'number') return item;
 	if (!isNode(item)) return unfit;
-	if (item.$type === 191) return item;
+	if (item.$type === 192) return item;
 	switch (item.$type) {
-		case 192:
+		case 193:
 			return openedIn(item.content(), open0, false);
 		default:
 			return unfit;
@@ -2314,18 +2310,18 @@ const open4 = (item: any): any => {
 	if (typeof item === 'number') return item;
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
-		case 166:
+		case 167:
 			return listed(item.expressions(), true);
 		default:
 			return unfit;
 	}
 };
 const open5 = (item: any) =>
-	typeof item === 'number' || (isNode(item) && (item.$type === 269 || item.$type === 270)) ? item : unfit;
+	typeof item === 'number' || (isNode(item) && (item.$type === 271 || item.$type === 272)) ? item : unfit;
 const open6 = (item: any): any => {
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
-		case 246:
+		case 247:
 			return listed(item.items(), true);
 		default:
 			return unfit;
@@ -2334,11 +2330,11 @@ const open6 = (item: any): any => {
 const open7 = (item: any): any => {
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
-		case 158:
+		case 159:
 			return openedIn(
 				storedRead(
 					item,
-					nativeSlots[158]!.typeParameterDeclarations!,
+					nativeSlots[159]!.typeParameterDeclarations!,
 					'typeParameterDeclarations',
 					'_type_parameter_declarations'
 				),
@@ -2349,39 +2345,39 @@ const open7 = (item: any): any => {
 			return unfit;
 	}
 };
-const open8 = (item: any) => (typeof item === 'number' || (isNode(item) && item.$type === 161) ? item : unfit);
+const open8 = (item: any) => (typeof item === 'number' || (isNode(item) && item.$type === 162) ? item : unfit);
 const open9 = (item: any) =>
-	typeof item === 'number' || (isNode(item) && (item.$type === 161 || item.$type === 288)) ? item : unfit;
-const open10 = (item: any) => (typeof item === 'number' || (isNode(item) && kinds1(item.$type)) ? item : unfit);
+	typeof item === 'number' || (isNode(item) && (item.$type === 162 || item.$type === 290)) ? item : unfit;
+const open10 = (item: any) => (typeof item === 'number' || (isNode(item) && kinds2(item.$type)) ? item : unfit);
 const open11 = (item: any): any => {
 	if (typeof item === 'number') return item;
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
-		case 181:
+		case 182:
 			return openedIn(item.content(), open0, false);
 		default:
 			return unfit;
 	}
 };
 const open12 = (item: any) =>
-	typeof item === 'number' || (isNode(item) && (item.$type === 163 || item.$type === 165)) ? item : unfit;
+	typeof item === 'number' || (isNode(item) && (item.$type === 164 || item.$type === 166)) ? item : unfit;
 const open13 = (item: any): any => {
 	if (typeof item === 'number') return item;
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
-		case 321:
+		case 323:
 			return openedIn(item.content(), open0, false);
 		default:
 			return unfit;
 	}
 };
 const open14 = (item: any) =>
-	typeof item === 'number' || (isNode(item) && (item.$type === 284 || item.$type === 285)) ? item : unfit;
+	typeof item === 'number' || (isNode(item) && (item.$type === 286 || item.$type === 287)) ? item : unfit;
 const open15 = (item: any): any => {
 	if (typeof item === 'number') return item;
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
-		case 232:
+		case 233:
 			return openedIn(item.content(), open0, false);
 		default:
 			return unfit;
@@ -2390,8 +2386,8 @@ const open15 = (item: any): any => {
 const open16 = (item: any): any => {
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
-		case 248:
-			return openedIn(storedRead(item, nativeSlots[248]!.items!, 'items', '_item'), open11, true);
+		case 249:
+			return openedIn(storedRead(item, nativeSlots[249]!.items!, 'items', '_item'), open11, true);
 		default:
 			return unfit;
 	}
@@ -2399,8 +2395,8 @@ const open16 = (item: any): any => {
 const open17 = (item: any): any => {
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
-		case 170:
-			return openedIn(storedRead(item, nativeSlots[170]!.typeElems!, 'typeElems', '_type_elems'), open16, true);
+		case 171:
+			return openedIn(storedRead(item, nativeSlots[171]!.typeElems!, 'typeElems', '_type_elems'), open16, true);
 		default:
 			return unfit;
 	}
@@ -2408,9 +2404,9 @@ const open17 = (item: any): any => {
 const open18 = (item: any): any => {
 	if (typeof item === 'number') return item;
 	if (!isNode(item)) return unfit;
-	if (item.$type === 233) return item;
+	if (item.$type === 234) return item;
 	switch (item.$type) {
-		case 232:
+		case 233:
 			return openedIn(item.content(), open0, false);
 		default:
 			return unfit;
@@ -2420,7 +2416,7 @@ const open19 = (item: any): any => {
 	if (typeof item === 'number') return item;
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
-		case 252:
+		case 253:
 			return listed(item.items(), true);
 		default:
 			return unfit;
@@ -2429,11 +2425,9 @@ const open19 = (item: any): any => {
 const open20 = (item: any): any => {
 	if (typeof item === 'number') return item;
 	if (!isNode(item)) return unfit;
-	if (kinds4(item.$type)) return item;
+	if (kinds6(item.$type)) return item;
 	switch (item.$type) {
-		case 145:
-			return openedIn(item.name(), open0, false);
-		case 190:
+		case 191:
 			return openedIn(item.expression(), open0, false);
 		default:
 			return unfit;
@@ -2442,42 +2436,43 @@ const open20 = (item: any): any => {
 const open21 = (item: any): any => {
 	if (typeof item === 'number') return item;
 	if (!isNode(item)) return unfit;
-	if (kinds5(item.$type)) return item;
 	switch (item.$type) {
-		case 190:
-			return openedIn(item.expression(), open0, false);
+		case 256:
+			return openedIn(item.items(), open20, true);
 		default:
 			return unfit;
 	}
 };
-const open22 = (item: any) => (typeof item === 'number' || (isNode(item) && item.$type === 206) ? item : unfit);
-const open23 = (item: any) => (typeof item === 'number' || (isNode(item) && item.$type === 147) ? item : unfit);
-const open24 = (item: any): any => {
+const open22 = (item: any): any => {
 	if (typeof item === 'number') return item;
 	if (!isNode(item)) return unfit;
-	if (kinds6(item.$type)) return item;
+	if (kinds7(item.$type)) return item;
 	switch (item.$type) {
-		case 190:
+		case 191:
 			return openedIn(item.expression(), open0, false);
 		default:
 			return unfit;
 	}
 };
-const open25 = (item: any) => (typeof item === 'number' || (isNode(item) && kinds7(item.$type)) ? item : unfit);
-const open26 = (item: any): any => {
+const open23 = (item: any) => (typeof item === 'number' || (isNode(item) && item.$type === 207) ? item : unfit);
+const open24 = (item: any) => (typeof item === 'number' || (isNode(item) && item.$type === 148) ? item : unfit);
+const open25 = (item: any): any => {
+	if (typeof item === 'number') return item;
 	if (!isNode(item)) return unfit;
+	if (kinds8(item.$type)) return item;
 	switch (item.$type) {
-		case 190:
+		case 191:
 			return openedIn(item.expression(), open0, false);
 		default:
 			return unfit;
 	}
 };
+const open26 = (item: any) => (typeof item === 'number' || (isNode(item) && kinds9(item.$type)) ? item : unfit);
 const open27 = (item: any): any => {
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
-		case 192:
-			return openedIn(item.content(), open0, false);
+		case 191:
+			return openedIn(item.expression(), open0, false);
 		default:
 			return unfit;
 	}
@@ -2485,7 +2480,7 @@ const open27 = (item: any): any => {
 const open28 = (item: any): any => {
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
-		case 181:
+		case 193:
 			return openedIn(item.content(), open0, false);
 		default:
 			return unfit;
@@ -2494,7 +2489,7 @@ const open28 = (item: any): any => {
 const open29 = (item: any): any => {
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
-		case 321:
+		case 182:
 			return openedIn(item.content(), open0, false);
 		default:
 			return unfit;
@@ -2503,7 +2498,7 @@ const open29 = (item: any): any => {
 const open30 = (item: any): any => {
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
-		case 232:
+		case 323:
 			return openedIn(item.content(), open0, false);
 		default:
 			return unfit;
@@ -2512,31 +2507,31 @@ const open30 = (item: any): any => {
 const open31 = (item: any): any => {
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
-		case 145:
-			return openedIn(item.name(), open0, false);
+		case 233:
+			return openedIn(item.content(), open0, false);
 		default:
 			return unfit;
 	}
 };
 const seat0 = (item: any) =>
 	mapped(openedOr(item, open2), (held: any) =>
-		leafText(spelledToken(spelledToken(spelledToken(held, 188, ';'), 199, 'fallthrough'), 85, 'iota'), [1])
+		leafText(spelledToken(spelledToken(spelledToken(held, 189, ';'), 200, 'fallthrough'), 85, 'iota'), [1])
 	);
 const seat1 = (item: any) =>
 	mapped(openedOr(item, open3), (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
 const seat2 = (item: any) =>
 	mapped(openedOr(item, open2), (held: any) =>
-		leafText(spelledToken(spelledToken(spelledToken(held, 188, ';'), 199, 'fallthrough'), 85, 'iota'), [1])
+		leafText(spelledToken(spelledToken(spelledToken(held, 189, ';'), 200, 'fallthrough'), 85, 'iota'), [1])
 	);
 const seat3 = (item: any) =>
 	mapped(openedOr(item, open2), (held: any) =>
-		leafText(spelledToken(spelledToken(spelledToken(held, 188, ';'), 199, 'fallthrough'), 85, 'iota'), [1])
+		leafText(spelledToken(spelledToken(spelledToken(held, 189, ';'), 200, 'fallthrough'), 85, 'iota'), [1])
 	);
 const seat4 = (item: any) =>
 	mapped(openedOr(item, open4), (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
 const seat5 = (item: any) =>
 	mapped(openedOr(item, open2), (held: any) =>
-		leafText(spelledToken(spelledToken(spelledToken(held, 188, ';'), 199, 'fallthrough'), 85, 'iota'), [1])
+		leafText(spelledToken(spelledToken(spelledToken(held, 189, ';'), 200, 'fallthrough'), 85, 'iota'), [1])
 	);
 const seat6 = (item: any) =>
 	mapped(item, (held: any) =>
@@ -2555,47 +2550,47 @@ const seat6 = (item: any) =>
 														spelledToken(
 															spelledToken(
 																spelledToken(
-																	spelledToken(spelledToken(held, 16, 'bool'), 29, 'float32'),
-																	30,
+																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
+																	29,
 																	'float64'
 																),
-																18,
+																17,
 																'int'
 															),
-															20,
+															19,
 															'int16'
 														),
-														21,
+														20,
 														'int32'
 													),
-													22,
+													21,
 													'int64'
 												),
-												19,
+												18,
 												'int8'
 											),
-											31,
+											30,
 											'rune'
 										),
-										17,
+										16,
 										'string'
 									),
-									23,
+									22,
 									'uint'
 								),
-								25,
+								24,
 								'uint16'
 							),
-							26,
+							25,
 							'uint32'
 						),
-						27,
+						26,
 						'uint64'
 					),
-					24,
+					23,
 					'uint8'
 				),
-				28,
+				27,
 				'uintptr'
 			),
 			[1]
@@ -2603,14 +2598,76 @@ const seat6 = (item: any) =>
 	);
 const seat7 = (item: any) =>
 	mapped(openedOr(item, open2), (held: any) =>
-		leafText(spelledToken(spelledToken(spelledToken(held, 188, ';'), 199, 'fallthrough'), 85, 'iota'), [1])
+		leafText(spelledToken(spelledToken(spelledToken(held, 189, ';'), 200, 'fallthrough'), 85, 'iota'), [1])
 	);
 const seat8 = (item: any) => item;
 const seat9 = (item: any) => item;
 const seat10 = (item: any) => item;
-const seat11 = (item: any) => item;
+const seat11 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
 const seat12 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
-const seat13 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
+const seat13 = (item: any) =>
+	mapped(item, (held: any) =>
+		leafText(
+			spelledToken(
+				spelledToken(
+					spelledToken(
+						spelledToken(
+							spelledToken(
+								spelledToken(
+									spelledToken(
+										spelledToken(
+											spelledToken(
+												spelledToken(
+													spelledToken(
+														spelledToken(
+															spelledToken(
+																spelledToken(
+																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
+																	29,
+																	'float64'
+																),
+																17,
+																'int'
+															),
+															19,
+															'int16'
+														),
+														20,
+														'int32'
+													),
+													21,
+													'int64'
+												),
+												18,
+												'int8'
+											),
+											30,
+											'rune'
+										),
+										16,
+										'string'
+									),
+									22,
+									'uint'
+								),
+								24,
+								'uint16'
+							),
+							25,
+							'uint32'
+						),
+						26,
+						'uint64'
+					),
+					23,
+					'uint8'
+				),
+				27,
+				'uintptr'
+			),
+			[1]
+		)
+	);
 const seat14 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
 const seat15 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
 const seat16 = (item: any) => openedOr(item, open7);
@@ -2619,9 +2676,9 @@ const seat18 = (item: any) => item;
 const seat19 = (item: any) => item;
 const seat20 = (item: any) =>
 	mapped(openedOr(item, open1), (held: any) =>
-		leafText(spelledToken(spelledToken(spelledToken(held, 188, ';'), 199, 'fallthrough'), 85, 'iota'), [1])
+		leafText(spelledToken(spelledToken(spelledToken(held, 189, ';'), 200, 'fallthrough'), 85, 'iota'), [1])
 	);
-const seat21 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 8, '_'), [1]));
+const seat21 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 7, '_'), [1]));
 const seat22 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
 const seat23 = (item: any) =>
 	mapped(item, (held: any) =>
@@ -2640,47 +2697,47 @@ const seat23 = (item: any) =>
 														spelledToken(
 															spelledToken(
 																spelledToken(
-																	spelledToken(spelledToken(held, 16, 'bool'), 29, 'float32'),
-																	30,
+																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
+																	29,
 																	'float64'
 																),
-																18,
+																17,
 																'int'
 															),
-															20,
+															19,
 															'int16'
 														),
-														21,
+														20,
 														'int32'
 													),
-													22,
+													21,
 													'int64'
 												),
-												19,
+												18,
 												'int8'
 											),
-											31,
+											30,
 											'rune'
 										),
-										17,
+										16,
 										'string'
 									),
-									23,
+									22,
 									'uint'
 								),
-								25,
+								24,
 								'uint16'
 							),
-							26,
+							25,
 							'uint32'
 						),
-						27,
+						26,
 						'uint64'
 					),
-					24,
+					23,
 					'uint8'
 				),
-				28,
+				27,
 				'uintptr'
 			),
 			[1]
@@ -2704,47 +2761,47 @@ const seat25 = (item: any) =>
 														spelledToken(
 															spelledToken(
 																spelledToken(
-																	spelledToken(spelledToken(held, 16, 'bool'), 29, 'float32'),
-																	30,
+																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
+																	29,
 																	'float64'
 																),
-																18,
+																17,
 																'int'
 															),
-															20,
+															19,
 															'int16'
 														),
-														21,
+														20,
 														'int32'
 													),
-													22,
+													21,
 													'int64'
 												),
-												19,
+												18,
 												'int8'
 											),
-											31,
+											30,
 											'rune'
 										),
-										17,
+										16,
 										'string'
 									),
-									23,
+									22,
 									'uint'
 								),
-								25,
+								24,
 								'uint16'
 							),
-							26,
+							25,
 							'uint32'
 						),
-						27,
+						26,
 						'uint64'
 					),
-					24,
+					23,
 					'uint8'
 				),
-				28,
+				27,
 				'uintptr'
 			),
 			[1]
@@ -2772,47 +2829,47 @@ const seat31 = (item: any) =>
 														spelledToken(
 															spelledToken(
 																spelledToken(
-																	spelledToken(spelledToken(held, 16, 'bool'), 29, 'float32'),
-																	30,
+																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
+																	29,
 																	'float64'
 																),
-																18,
+																17,
 																'int'
 															),
-															20,
+															19,
 															'int16'
 														),
-														21,
+														20,
 														'int32'
 													),
-													22,
+													21,
 													'int64'
 												),
-												19,
+												18,
 												'int8'
 											),
-											31,
+											30,
 											'rune'
 										),
-										17,
+										16,
 										'string'
 									),
-									23,
+									22,
 									'uint'
 								),
-								25,
+								24,
 								'uint16'
 							),
-							26,
+							25,
 							'uint32'
 						),
-						27,
+						26,
 						'uint64'
 					),
-					24,
+					23,
 					'uint8'
 				),
-				28,
+				27,
 				'uintptr'
 			),
 			[1]
@@ -2836,47 +2893,47 @@ const seat33 = (item: any) =>
 														spelledToken(
 															spelledToken(
 																spelledToken(
-																	spelledToken(spelledToken(held, 16, 'bool'), 29, 'float32'),
-																	30,
+																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
+																	29,
 																	'float64'
 																),
-																18,
+																17,
 																'int'
 															),
-															20,
+															19,
 															'int16'
 														),
-														21,
+														20,
 														'int32'
 													),
-													22,
+													21,
 													'int64'
 												),
-												19,
+												18,
 												'int8'
 											),
-											31,
+											30,
 											'rune'
 										),
-										17,
+										16,
 										'string'
 									),
-									23,
+									22,
 									'uint'
 								),
-								25,
+								24,
 								'uint16'
 							),
-							26,
+							25,
 							'uint32'
 						),
-						27,
+						26,
 						'uint64'
 					),
-					24,
+					23,
 					'uint8'
 				),
-				28,
+				27,
 				'uintptr'
 			),
 			[1]
@@ -2899,47 +2956,47 @@ const seat34 = (item: any) =>
 														spelledToken(
 															spelledToken(
 																spelledToken(
-																	spelledToken(spelledToken(held, 16, 'bool'), 29, 'float32'),
-																	30,
+																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
+																	29,
 																	'float64'
 																),
-																18,
+																17,
 																'int'
 															),
-															20,
+															19,
 															'int16'
 														),
-														21,
+														20,
 														'int32'
 													),
-													22,
+													21,
 													'int64'
 												),
-												19,
+												18,
 												'int8'
 											),
-											31,
+											30,
 											'rune'
 										),
-										17,
+										16,
 										'string'
 									),
-									23,
+									22,
 									'uint'
 								),
-								25,
+								24,
 								'uint16'
 							),
-							26,
+							25,
 							'uint32'
 						),
-						27,
+						26,
 						'uint64'
 					),
-					24,
+					23,
 					'uint8'
 				),
-				28,
+				27,
 				'uintptr'
 			),
 			[1]
@@ -2963,47 +3020,47 @@ const seat36 = (item: any) =>
 														spelledToken(
 															spelledToken(
 																spelledToken(
-																	spelledToken(spelledToken(held, 16, 'bool'), 29, 'float32'),
-																	30,
+																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
+																	29,
 																	'float64'
 																),
-																18,
+																17,
 																'int'
 															),
-															20,
+															19,
 															'int16'
 														),
-														21,
+														20,
 														'int32'
 													),
-													22,
+													21,
 													'int64'
 												),
-												19,
+												18,
 												'int8'
 											),
-											31,
+											30,
 											'rune'
 										),
-										17,
+										16,
 										'string'
 									),
-									23,
+									22,
 									'uint'
 								),
-								25,
+								24,
 								'uint16'
 							),
-							26,
+							25,
 							'uint32'
 						),
-						27,
+						26,
 						'uint64'
 					),
-					24,
+					23,
 					'uint8'
 				),
-				28,
+				27,
 				'uintptr'
 			),
 			[1]
@@ -3028,47 +3085,47 @@ const seat39 = (item: any) =>
 														spelledToken(
 															spelledToken(
 																spelledToken(
-																	spelledToken(spelledToken(held, 16, 'bool'), 29, 'float32'),
-																	30,
+																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
+																	29,
 																	'float64'
 																),
-																18,
+																17,
 																'int'
 															),
-															20,
+															19,
 															'int16'
 														),
-														21,
+														20,
 														'int32'
 													),
-													22,
+													21,
 													'int64'
 												),
-												19,
+												18,
 												'int8'
 											),
-											31,
+											30,
 											'rune'
 										),
-										17,
+										16,
 										'string'
 									),
-									23,
+									22,
 									'uint'
 								),
-								25,
+								24,
 								'uint16'
 							),
-							26,
+							25,
 							'uint32'
 						),
-						27,
+						26,
 						'uint64'
 					),
-					24,
+					23,
 					'uint8'
 				),
-				28,
+				27,
 				'uintptr'
 			),
 			[1]
@@ -3091,47 +3148,47 @@ const seat40 = (item: any) =>
 														spelledToken(
 															spelledToken(
 																spelledToken(
-																	spelledToken(spelledToken(held, 16, 'bool'), 29, 'float32'),
-																	30,
+																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
+																	29,
 																	'float64'
 																),
-																18,
+																17,
 																'int'
 															),
-															20,
+															19,
 															'int16'
 														),
-														21,
+														20,
 														'int32'
 													),
-													22,
+													21,
 													'int64'
 												),
-												19,
+												18,
 												'int8'
 											),
-											31,
+											30,
 											'rune'
 										),
-										17,
+										16,
 										'string'
 									),
-									23,
+									22,
 									'uint'
 								),
-								25,
+								24,
 								'uint16'
 							),
-							26,
+							25,
 							'uint32'
 						),
-						27,
+						26,
 						'uint64'
 					),
-					24,
+					23,
 					'uint8'
 				),
-				28,
+				27,
 				'uintptr'
 			),
 			[1]
@@ -3160,47 +3217,47 @@ const seat47 = (item: any) =>
 														spelledToken(
 															spelledToken(
 																spelledToken(
-																	spelledToken(spelledToken(held, 16, 'bool'), 29, 'float32'),
-																	30,
+																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
+																	29,
 																	'float64'
 																),
-																18,
+																17,
 																'int'
 															),
-															20,
+															19,
 															'int16'
 														),
-														21,
+														20,
 														'int32'
 													),
-													22,
+													21,
 													'int64'
 												),
-												19,
+												18,
 												'int8'
 											),
-											31,
+											30,
 											'rune'
 										),
-										17,
+										16,
 										'string'
 									),
-									23,
+									22,
 									'uint'
 								),
-								25,
+								24,
 								'uint16'
 							),
-							26,
+							25,
 							'uint32'
 						),
-						27,
+						26,
 						'uint64'
 					),
-					24,
+					23,
 					'uint8'
 				),
-				28,
+				27,
 				'uintptr'
 			),
 			[1]
@@ -3224,47 +3281,47 @@ const seat49 = (item: any) =>
 														spelledToken(
 															spelledToken(
 																spelledToken(
-																	spelledToken(spelledToken(held, 16, 'bool'), 29, 'float32'),
-																	30,
+																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
+																	29,
 																	'float64'
 																),
-																18,
+																17,
 																'int'
 															),
-															20,
+															19,
 															'int16'
 														),
-														21,
+														20,
 														'int32'
 													),
-													22,
+													21,
 													'int64'
 												),
-												19,
+												18,
 												'int8'
 											),
-											31,
+											30,
 											'rune'
 										),
-										17,
+										16,
 										'string'
 									),
-									23,
+									22,
 									'uint'
 								),
-								25,
+								24,
 								'uint16'
 							),
-							26,
+							25,
 							'uint32'
 						),
-						27,
+						26,
 						'uint64'
 					),
-					24,
+					23,
 					'uint8'
 				),
-				28,
+				27,
 				'uintptr'
 			),
 			[1]
@@ -3272,14 +3329,13 @@ const seat49 = (item: any) =>
 	);
 const seat50 = (item: any) => item;
 const seat51 = (item: any) => item;
-const seat52 = (item: any) => item;
-const seat53 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
-const seat54 = (item: any) =>
+const seat52 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
+const seat53 = (item: any) =>
 	mapped(openedOr(item, open4), (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
-const seat55 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
-const seat56 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
-const seat57 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
-const seat58 = (item: any) =>
+const seat54 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
+const seat55 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
+const seat56 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
+const seat57 = (item: any) =>
 	mapped(item, (held: any) =>
 		leafText(
 			spelledToken(
@@ -3296,70 +3352,70 @@ const seat58 = (item: any) =>
 														spelledToken(
 															spelledToken(
 																spelledToken(
-																	spelledToken(spelledToken(held, 16, 'bool'), 29, 'float32'),
-																	30,
+																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
+																	29,
 																	'float64'
 																),
-																18,
+																17,
 																'int'
 															),
-															20,
+															19,
 															'int16'
 														),
-														21,
+														20,
 														'int32'
 													),
-													22,
+													21,
 													'int64'
 												),
-												19,
+												18,
 												'int8'
 											),
-											31,
+											30,
 											'rune'
 										),
-										17,
+										16,
 										'string'
 									),
-									23,
+									22,
 									'uint'
 								),
-								25,
+								24,
 								'uint16'
 							),
-							26,
+							25,
 							'uint32'
 						),
-						27,
+						26,
 						'uint64'
 					),
-					24,
+					23,
 					'uint8'
 				),
-				28,
+				27,
 				'uintptr'
 			),
 			[1]
 		)
 	);
+const seat58 = (item: any) =>
+	mapped(openedOr(item, open15), (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
 const seat59 = (item: any) =>
 	mapped(openedOr(item, open15), (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
-const seat60 = (item: any) =>
-	mapped(openedOr(item, open15), (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
-const seat61 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
-const seat62 = (item: any) =>
+const seat60 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
+const seat61 = (item: any) =>
 	mapped(openedOr(item, open4), (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
-const seat63 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
+const seat62 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
+const seat63 = (item: any) =>
+	mapped(openedOr(item, open4), (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
 const seat64 = (item: any) =>
 	mapped(openedOr(item, open4), (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
-const seat65 = (item: any) =>
-	mapped(openedOr(item, open4), (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
+const seat65 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
 const seat66 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
 const seat67 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
 const seat68 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
 const seat69 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
-const seat70 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
-const seat71 = (item: any) =>
+const seat70 = (item: any) =>
 	mapped(openedOr(item, open17), (held: any) =>
 		leafText(
 			spelledToken(
@@ -3376,56 +3432,121 @@ const seat71 = (item: any) =>
 														spelledToken(
 															spelledToken(
 																spelledToken(
-																	spelledToken(spelledToken(held, 16, 'bool'), 29, 'float32'),
-																	30,
+																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
+																	29,
 																	'float64'
 																),
-																18,
+																17,
 																'int'
 															),
-															20,
+															19,
 															'int16'
 														),
-														21,
+														20,
 														'int32'
 													),
-													22,
+													21,
 													'int64'
 												),
-												19,
+												18,
 												'int8'
 											),
-											31,
+											30,
 											'rune'
 										),
-										17,
+										16,
 										'string'
 									),
-									23,
+									22,
 									'uint'
 								),
-								25,
+								24,
 								'uint16'
 							),
-							26,
+							25,
 							'uint32'
 						),
-						27,
+						26,
 						'uint64'
 					),
-					24,
+					23,
 					'uint8'
 				),
-				28,
+				27,
 				'uintptr'
 			),
 			[1]
 		)
 	);
-const seat72 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
-const seat73 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
+const seat71 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
+const seat72 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
+const seat73 = (item: any) =>
+	mapped(item, (held: any) =>
+		leafText(
+			spelledToken(
+				spelledToken(
+					spelledToken(
+						spelledToken(
+							spelledToken(
+								spelledToken(
+									spelledToken(
+										spelledToken(
+											spelledToken(
+												spelledToken(
+													spelledToken(
+														spelledToken(
+															spelledToken(
+																spelledToken(
+																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
+																	29,
+																	'float64'
+																),
+																17,
+																'int'
+															),
+															19,
+															'int16'
+														),
+														20,
+														'int32'
+													),
+													21,
+													'int64'
+												),
+												18,
+												'int8'
+											),
+											30,
+											'rune'
+										),
+										16,
+										'string'
+									),
+									22,
+									'uint'
+								),
+								24,
+								'uint16'
+							),
+							25,
+							'uint32'
+						),
+						26,
+						'uint64'
+					),
+					23,
+					'uint8'
+				),
+				27,
+				'uintptr'
+			),
+			[1]
+		)
+	);
 const seat74 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
-const seat75 = (item: any) =>
+const seat75 = (item: any) => item;
+const seat76 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
+const seat77 = (item: any) =>
 	mapped(item, (held: any) =>
 		leafText(
 			spelledToken(
@@ -3442,126 +3563,61 @@ const seat75 = (item: any) =>
 														spelledToken(
 															spelledToken(
 																spelledToken(
-																	spelledToken(spelledToken(held, 16, 'bool'), 29, 'float32'),
-																	30,
+																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
+																	29,
 																	'float64'
 																),
-																18,
+																17,
 																'int'
 															),
-															20,
+															19,
 															'int16'
 														),
-														21,
+														20,
 														'int32'
 													),
-													22,
+													21,
 													'int64'
 												),
-												19,
+												18,
 												'int8'
 											),
-											31,
+											30,
 											'rune'
 										),
-										17,
+										16,
 										'string'
 									),
-									23,
+									22,
 									'uint'
 								),
-								25,
+								24,
 								'uint16'
 							),
-							26,
+							25,
 							'uint32'
 						),
-						27,
+						26,
 						'uint64'
 					),
-					24,
+					23,
 					'uint8'
 				),
-				28,
+				27,
 				'uintptr'
 			),
 			[1]
 		)
 	);
-const seat76 = (item: any) => item;
-const seat77 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
-const seat78 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(spelledToken(held, 16, 'bool'), 29, 'float32'),
-																	30,
-																	'float64'
-																),
-																18,
-																'int'
-															),
-															20,
-															'int16'
-														),
-														21,
-														'int32'
-													),
-													22,
-													'int64'
-												),
-												19,
-												'int8'
-											),
-											31,
-											'rune'
-										),
-										17,
-										'string'
-									),
-									23,
-									'uint'
-								),
-								25,
-								'uint16'
-							),
-							26,
-							'uint32'
-						),
-						27,
-						'uint64'
-					),
-					24,
-					'uint8'
-				),
-				28,
-				'uintptr'
-			),
-			[1]
-		)
-	);
-const seat79 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
-const seat80 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
-const seat81 = (item: any) =>
+const seat78 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
+const seat79 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
+const seat80 = (item: any) =>
 	mapped(openedOr(item, open18), (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
+const seat81 = (item: any) => item;
 const seat82 = (item: any) => item;
-const seat83 = (item: any) => item;
-const seat84 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
-const seat85 = (item: any) => item;
-const seat86 = (item: any) =>
+const seat83 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
+const seat84 = (item: any) => item;
+const seat85 = (item: any) =>
 	mapped(item, (held: any) =>
 		leafText(
 			spelledToken(
@@ -3578,53 +3634,53 @@ const seat86 = (item: any) =>
 														spelledToken(
 															spelledToken(
 																spelledToken(
-																	spelledToken(spelledToken(held, 16, 'bool'), 29, 'float32'),
-																	30,
+																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
+																	29,
 																	'float64'
 																),
-																18,
+																17,
 																'int'
 															),
-															20,
+															19,
 															'int16'
 														),
-														21,
+														20,
 														'int32'
 													),
-													22,
+													21,
 													'int64'
 												),
-												19,
+												18,
 												'int8'
 											),
-											31,
+											30,
 											'rune'
 										),
-										17,
+										16,
 										'string'
 									),
-									23,
+									22,
 									'uint'
 								),
-								25,
+								24,
 								'uint16'
 							),
-							26,
+							25,
 							'uint32'
 						),
-						27,
+						26,
 						'uint64'
 					),
-					24,
+					23,
 					'uint8'
 				),
-				28,
+				27,
 				'uintptr'
 			),
 			[1]
 		)
 	);
-const seat87 = (item: any) =>
+const seat86 = (item: any) =>
 	mapped(openedOr(item, open19), (held: any) =>
 		leafText(
 			spelledToken(
@@ -3641,54 +3697,55 @@ const seat87 = (item: any) =>
 														spelledToken(
 															spelledToken(
 																spelledToken(
-																	spelledToken(spelledToken(held, 16, 'bool'), 29, 'float32'),
-																	30,
+																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
+																	29,
 																	'float64'
 																),
-																18,
+																17,
 																'int'
 															),
-															20,
+															19,
 															'int16'
 														),
-														21,
+														20,
 														'int32'
 													),
-													22,
+													21,
 													'int64'
 												),
-												19,
+												18,
 												'int8'
 											),
-											31,
+											30,
 											'rune'
 										),
-										17,
+										16,
 										'string'
 									),
-									23,
+									22,
 									'uint'
 								),
-								25,
+								24,
 								'uint16'
 							),
-							26,
+							25,
 							'uint32'
 						),
-						27,
+						26,
 						'uint64'
 					),
-					24,
+					23,
 					'uint8'
 				),
-				28,
+				27,
 				'uintptr'
 			),
 			[1]
 		)
 	);
-const seat88 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
-const seat89 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
+const seat87 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
+const seat88 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
+const seat89 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
 const seat90 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
 const seat91 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
 const seat92 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
@@ -3701,11 +3758,11 @@ const seat98 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(
 const seat99 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
 const seat100 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
 const seat101 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
-const seat102 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
-const seat103 = (item: any) =>
-	mapped(openedOr(item, open20), (held: any) =>
-		leafText(spelledToken(spelledToken(spelledToken(held, 188, ';'), 199, 'fallthrough'), 85, 'iota'), [1])
+const seat102 = (item: any) =>
+	mapped(openedOr(item, open21), (held: any) =>
+		leafText(spelledToken(spelledToken(spelledToken(held, 189, ';'), 200, 'fallthrough'), 85, 'iota'), [1])
 	);
+const seat103 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
 const seat104 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
 const seat105 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
 const seat106 = (item: any) => item;
@@ -3722,7 +3779,7 @@ const seat111 = (item: any) =>
 const seat112 = (item: any) => mapped(item, (held: any) => leafText(held, [87]));
 const seat113 = (item: any) =>
 	mapped(openedOr(item, open2), (held: any) =>
-		leafText(spelledToken(spelledToken(spelledToken(held, 188, ';'), 199, 'fallthrough'), 85, 'iota'), [1])
+		leafText(spelledToken(spelledToken(spelledToken(held, 189, ';'), 200, 'fallthrough'), 85, 'iota'), [1])
 	);
 const seat114 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
 const seat115 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
@@ -3730,7 +3787,7 @@ const seat116 = (item: any) => mapped(item, (held: any) => leafText(spelledToken
 const seat117 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
 const seat118 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
 const seat119 = (item: any) =>
-	mapped(openedOr(item, open21), (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
+	mapped(openedOr(item, open22), (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
 const seat120 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
 const seat121 = (item: any) => item;
 const seat122 = (item: any) => item;
@@ -3738,14 +3795,14 @@ const seat123 = (item: any) => item;
 const seat124 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
 const seat125 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
 const seat126 = (item: any) =>
-	mapped(openedOr(item, open24), (held: any) =>
-		leafText(spelledToken(spelledToken(spelledToken(held, 188, ';'), 199, 'fallthrough'), 85, 'iota'), [1])
+	mapped(openedOr(item, open25), (held: any) =>
+		leafText(spelledToken(spelledToken(spelledToken(held, 189, ';'), 200, 'fallthrough'), 85, 'iota'), [1])
 	);
 const seat127 = (item: any) =>
-	mapped(openedOr(item, open21), (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
+	mapped(openedOr(item, open22), (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
 const seat128 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
 const seat129 = (item: any) =>
-	mapped(openedOr(item, open21), (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
+	mapped(openedOr(item, open22), (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
 const seat130 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
 const seat131 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
 const seat132 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
@@ -3760,11 +3817,11 @@ const seat139 = (item: any) => item;
 const seat140 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
 const seat141 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
 const seat142 = (item: any) =>
-	mapped(openedOr(item, open21), (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
+	mapped(openedOr(item, open22), (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
 const seat143 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
 const seat144 = (item: any) => item;
 const seat145 = (item: any) =>
-	mapped(openedOr(item, open21), (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
+	mapped(openedOr(item, open22), (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
 const seat146 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 85, 'iota'), [1]));
 const seat147 = (item: any) => item;
 const seat148 = (item: any) =>
@@ -3784,47 +3841,47 @@ const seat148 = (item: any) =>
 														spelledToken(
 															spelledToken(
 																spelledToken(
-																	spelledToken(spelledToken(held, 16, 'bool'), 29, 'float32'),
-																	30,
+																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
+																	29,
 																	'float64'
 																),
-																18,
+																17,
 																'int'
 															),
-															20,
+															19,
 															'int16'
 														),
-														21,
+														20,
 														'int32'
 													),
-													22,
+													21,
 													'int64'
 												),
-												19,
+												18,
 												'int8'
 											),
-											31,
+											30,
 											'rune'
 										),
-										17,
+										16,
 										'string'
 									),
-									23,
+									22,
 									'uint'
 								),
-								25,
+								24,
 								'uint16'
 							),
-							26,
+							25,
 							'uint32'
 						),
-						27,
+						26,
 						'uint64'
 					),
-					24,
+					23,
 					'uint8'
 				),
-				28,
+				27,
 				'uintptr'
 			),
 			[1]
@@ -3847,47 +3904,47 @@ const seat149 = (item: any) =>
 														spelledToken(
 															spelledToken(
 																spelledToken(
-																	spelledToken(spelledToken(held, 16, 'bool'), 29, 'float32'),
-																	30,
+																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
+																	29,
 																	'float64'
 																),
-																18,
+																17,
 																'int'
 															),
-															20,
+															19,
 															'int16'
 														),
-														21,
+														20,
 														'int32'
 													),
-													22,
+													21,
 													'int64'
 												),
-												19,
+												18,
 												'int8'
 											),
-											31,
+											30,
 											'rune'
 										),
-										17,
+										16,
 										'string'
 									),
-									23,
+									22,
 									'uint'
 								),
-								25,
+								24,
 								'uint16'
 							),
-							26,
+							25,
 							'uint32'
 						),
-						27,
+						26,
 						'uint64'
 					),
-					24,
+					23,
 					'uint8'
 				),
-				28,
+				27,
 				'uintptr'
 			),
 			[1]
@@ -3910,47 +3967,47 @@ const seat150 = (item: any) =>
 														spelledToken(
 															spelledToken(
 																spelledToken(
-																	spelledToken(spelledToken(held, 16, 'bool'), 29, 'float32'),
-																	30,
+																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
+																	29,
 																	'float64'
 																),
-																18,
+																17,
 																'int'
 															),
-															20,
+															19,
 															'int16'
 														),
-														21,
+														20,
 														'int32'
 													),
-													22,
+													21,
 													'int64'
 												),
-												19,
+												18,
 												'int8'
 											),
-											31,
+											30,
 											'rune'
 										),
-										17,
+										16,
 										'string'
 									),
-									23,
+									22,
 									'uint'
 								),
-								25,
+								24,
 								'uint16'
 							),
-							26,
+							25,
 							'uint32'
 						),
-						27,
+						26,
 						'uint64'
 					),
-					24,
+					23,
 					'uint8'
 				),
-				28,
+				27,
 				'uintptr'
 			),
 			[1]
@@ -3973,47 +4030,47 @@ const seat151 = (item: any) =>
 														spelledToken(
 															spelledToken(
 																spelledToken(
-																	spelledToken(spelledToken(held, 16, 'bool'), 29, 'float32'),
-																	30,
+																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
+																	29,
 																	'float64'
 																),
-																18,
+																17,
 																'int'
 															),
-															20,
+															19,
 															'int16'
 														),
-														21,
+														20,
 														'int32'
 													),
-													22,
+													21,
 													'int64'
 												),
-												19,
+												18,
 												'int8'
 											),
-											31,
+											30,
 											'rune'
 										),
-										17,
+										16,
 										'string'
 									),
-									23,
+									22,
 									'uint'
 								),
-								25,
+								24,
 								'uint16'
 							),
-							26,
+							25,
 							'uint32'
 						),
-						27,
+						26,
 						'uint64'
 					),
-					24,
+					23,
 					'uint8'
 				),
-				28,
+				27,
 				'uintptr'
 			),
 			[1]
@@ -4036,47 +4093,47 @@ const seat152 = (item: any) =>
 														spelledToken(
 															spelledToken(
 																spelledToken(
-																	spelledToken(spelledToken(held, 16, 'bool'), 29, 'float32'),
-																	30,
+																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
+																	29,
 																	'float64'
 																),
-																18,
+																17,
 																'int'
 															),
-															20,
+															19,
 															'int16'
 														),
-														21,
+														20,
 														'int32'
 													),
-													22,
+													21,
 													'int64'
 												),
-												19,
+												18,
 												'int8'
 											),
-											31,
+											30,
 											'rune'
 										),
-										17,
+										16,
 										'string'
 									),
-									23,
+									22,
 									'uint'
 								),
-								25,
+								24,
 								'uint16'
 							),
-							26,
+							25,
 							'uint32'
 						),
-						27,
+						26,
 						'uint64'
 					),
-					24,
+					23,
 					'uint8'
 				),
-				28,
+				27,
 				'uintptr'
 			),
 			[1]
@@ -4099,47 +4156,47 @@ const seat153 = (item: any) =>
 														spelledToken(
 															spelledToken(
 																spelledToken(
-																	spelledToken(spelledToken(held, 16, 'bool'), 29, 'float32'),
-																	30,
+																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
+																	29,
 																	'float64'
 																),
-																18,
+																17,
 																'int'
 															),
-															20,
+															19,
 															'int16'
 														),
-														21,
+														20,
 														'int32'
 													),
-													22,
+													21,
 													'int64'
 												),
-												19,
+												18,
 												'int8'
 											),
-											31,
+											30,
 											'rune'
 										),
-										17,
+										16,
 										'string'
 									),
-									23,
+									22,
 									'uint'
 								),
-								25,
+								24,
 								'uint16'
 							),
-							26,
+							25,
 							'uint32'
 						),
-						27,
+						26,
 						'uint64'
 					),
-					24,
+					23,
 					'uint8'
 				),
-				28,
+				27,
 				'uintptr'
 			),
 			[1]
@@ -4163,47 +4220,47 @@ const seat155 = (item: any) =>
 														spelledToken(
 															spelledToken(
 																spelledToken(
-																	spelledToken(spelledToken(held, 16, 'bool'), 29, 'float32'),
-																	30,
+																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
+																	29,
 																	'float64'
 																),
-																18,
+																17,
 																'int'
 															),
-															20,
+															19,
 															'int16'
 														),
-														21,
+														20,
 														'int32'
 													),
-													22,
+													21,
 													'int64'
 												),
-												19,
+												18,
 												'int8'
 											),
-											31,
+											30,
 											'rune'
 										),
-										17,
+										16,
 										'string'
 									),
-									23,
+									22,
 									'uint'
 								),
-								25,
+								24,
 								'uint16'
 							),
-							26,
+							25,
 							'uint32'
 						),
-						27,
+						26,
 						'uint64'
 					),
-					24,
+					23,
 					'uint8'
 				),
-				28,
+				27,
 				'uintptr'
 			),
 			[1]
@@ -4226,47 +4283,47 @@ const seat156 = (item: any) =>
 														spelledToken(
 															spelledToken(
 																spelledToken(
-																	spelledToken(spelledToken(held, 16, 'bool'), 29, 'float32'),
-																	30,
+																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
+																	29,
 																	'float64'
 																),
-																18,
+																17,
 																'int'
 															),
-															20,
+															19,
 															'int16'
 														),
-														21,
+														20,
 														'int32'
 													),
-													22,
+													21,
 													'int64'
 												),
-												19,
+												18,
 												'int8'
 											),
-											31,
+											30,
 											'rune'
 										),
-										17,
+										16,
 										'string'
 									),
-									23,
+									22,
 									'uint'
 								),
-								25,
+								24,
 								'uint16'
 							),
-							26,
+							25,
 							'uint32'
 						),
-						27,
+						26,
 						'uint64'
 					),
-					24,
+					23,
 					'uint8'
 				),
-				28,
+				27,
 				'uintptr'
 			),
 			[1]
@@ -4289,47 +4346,47 @@ const seat157 = (item: any) =>
 														spelledToken(
 															spelledToken(
 																spelledToken(
-																	spelledToken(spelledToken(held, 16, 'bool'), 29, 'float32'),
-																	30,
+																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
+																	29,
 																	'float64'
 																),
-																18,
+																17,
 																'int'
 															),
-															20,
+															19,
 															'int16'
 														),
-														21,
+														20,
 														'int32'
 													),
-													22,
+													21,
 													'int64'
 												),
-												19,
+												18,
 												'int8'
 											),
-											31,
+											30,
 											'rune'
 										),
-										17,
+										16,
 										'string'
 									),
-									23,
+									22,
 									'uint'
 								),
-								25,
+								24,
 								'uint16'
 							),
-							26,
+							25,
 							'uint32'
 						),
-						27,
+						26,
 						'uint64'
 					),
-					24,
+					23,
 					'uint8'
 				),
-				28,
+				27,
 				'uintptr'
 			),
 			[1]
@@ -4354,47 +4411,47 @@ const seat160 = (item: any) =>
 														spelledToken(
 															spelledToken(
 																spelledToken(
-																	spelledToken(spelledToken(held, 16, 'bool'), 29, 'float32'),
-																	30,
+																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
+																	29,
 																	'float64'
 																),
-																18,
+																17,
 																'int'
 															),
-															20,
+															19,
 															'int16'
 														),
-														21,
+														20,
 														'int32'
 													),
-													22,
+													21,
 													'int64'
 												),
-												19,
+												18,
 												'int8'
 											),
-											31,
+											30,
 											'rune'
 										),
-										17,
+										16,
 										'string'
 									),
-									23,
+									22,
 									'uint'
 								),
-								25,
+								24,
 								'uint16'
 							),
-							26,
+							25,
 							'uint32'
 						),
-						27,
+						26,
 						'uint64'
 					),
-					24,
+					23,
 					'uint8'
 				),
-				28,
+				27,
 				'uintptr'
 			),
 			[1]
@@ -4417,47 +4474,47 @@ const seat161 = (item: any) =>
 														spelledToken(
 															spelledToken(
 																spelledToken(
-																	spelledToken(spelledToken(held, 16, 'bool'), 29, 'float32'),
-																	30,
+																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
+																	29,
 																	'float64'
 																),
-																18,
+																17,
 																'int'
 															),
-															20,
+															19,
 															'int16'
 														),
-														21,
+														20,
 														'int32'
 													),
-													22,
+													21,
 													'int64'
 												),
-												19,
+												18,
 												'int8'
 											),
-											31,
+											30,
 											'rune'
 										),
-										17,
+										16,
 										'string'
 									),
-									23,
+									22,
 									'uint'
 								),
-								25,
+								24,
 								'uint16'
 							),
-							26,
+							25,
 							'uint32'
 						),
-						27,
+						26,
 						'uint64'
 					),
-					24,
+					23,
 					'uint8'
 				),
-				28,
+				27,
 				'uintptr'
 			),
 			[1]
@@ -4480,47 +4537,47 @@ const seat162 = (item: any) =>
 														spelledToken(
 															spelledToken(
 																spelledToken(
-																	spelledToken(spelledToken(held, 16, 'bool'), 29, 'float32'),
-																	30,
+																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
+																	29,
 																	'float64'
 																),
-																18,
+																17,
 																'int'
 															),
-															20,
+															19,
 															'int16'
 														),
-														21,
+														20,
 														'int32'
 													),
-													22,
+													21,
 													'int64'
 												),
-												19,
+												18,
 												'int8'
 											),
-											31,
+											30,
 											'rune'
 										),
-										17,
+										16,
 										'string'
 									),
-									23,
+									22,
 									'uint'
 								),
-								25,
+								24,
 								'uint16'
 							),
-							26,
+							25,
 							'uint32'
 						),
-						27,
+						26,
 						'uint64'
 					),
-					24,
+					23,
 					'uint8'
 				),
-				28,
+				27,
 				'uintptr'
 			),
 			[1]
@@ -4543,47 +4600,47 @@ const seat163 = (item: any) =>
 														spelledToken(
 															spelledToken(
 																spelledToken(
-																	spelledToken(spelledToken(held, 16, 'bool'), 29, 'float32'),
-																	30,
+																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
+																	29,
 																	'float64'
 																),
-																18,
+																17,
 																'int'
 															),
-															20,
+															19,
 															'int16'
 														),
-														21,
+														20,
 														'int32'
 													),
-													22,
+													21,
 													'int64'
 												),
-												19,
+												18,
 												'int8'
 											),
-											31,
+											30,
 											'rune'
 										),
-										17,
+										16,
 										'string'
 									),
-									23,
+									22,
 									'uint'
 								),
-								25,
+								24,
 								'uint16'
 							),
-							26,
+							25,
 							'uint32'
 						),
-						27,
+						26,
 						'uint64'
 					),
-					24,
+					23,
 					'uint8'
 				),
-				28,
+				27,
 				'uintptr'
 			),
 			[1]
@@ -4606,47 +4663,47 @@ const seat164 = (item: any) =>
 														spelledToken(
 															spelledToken(
 																spelledToken(
-																	spelledToken(spelledToken(held, 16, 'bool'), 29, 'float32'),
-																	30,
+																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
+																	29,
 																	'float64'
 																),
-																18,
+																17,
 																'int'
 															),
-															20,
+															19,
 															'int16'
 														),
-														21,
+														20,
 														'int32'
 													),
-													22,
+													21,
 													'int64'
 												),
-												19,
+												18,
 												'int8'
 											),
-											31,
+											30,
 											'rune'
 										),
-										17,
+										16,
 										'string'
 									),
-									23,
+									22,
 									'uint'
 								),
-								25,
+								24,
 								'uint16'
 							),
-							26,
+							25,
 							'uint32'
 						),
-						27,
+						26,
 						'uint64'
 					),
-					24,
+					23,
 					'uint8'
 				),
-				28,
+				27,
 				'uintptr'
 			),
 			[1]
@@ -4669,105 +4726,101 @@ const seat165 = (item: any) =>
 														spelledToken(
 															spelledToken(
 																spelledToken(
-																	spelledToken(spelledToken(held, 16, 'bool'), 29, 'float32'),
-																	30,
+																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
+																	29,
 																	'float64'
 																),
-																18,
+																17,
 																'int'
 															),
-															20,
+															19,
 															'int16'
 														),
-														21,
+														20,
 														'int32'
 													),
-													22,
+													21,
 													'int64'
 												),
-												19,
+												18,
 												'int8'
 											),
-											31,
+											30,
 											'rune'
 										),
-										17,
+										16,
 										'string'
 									),
-									23,
+									22,
 									'uint'
 								),
-								25,
+								24,
 								'uint16'
 							),
-							26,
+							25,
 							'uint32'
 						),
-						27,
+						26,
 						'uint64'
 					),
-					24,
+					23,
 					'uint8'
 				),
-				28,
+				27,
 				'uintptr'
 			),
 			[1]
 		)
 	);
-const unread0 = (item: any) =>
-	(item.$type === 269 || item.$type === 270) && lostIn(item, false) ? 'declarators' : undefined;
-const unread1 = (item: any) => (item.$type === 288 && lostIn(item, false) ? 'results' : undefined);
-const unread3 = (item: any): any => {
-	switch (item.$type) {
-		case 247:
-			return severalIn(item.items()) ? 'items' : undefined;
-		default:
-			return undefined;
-	}
-};
-const unread4 = (item: any): any => {
-	switch (item.$type) {
-		case 247:
-			return severalIn(item.items()) ? 'items' : undefined;
-		case 287:
-			return severalIn(item.items()) ? 'items' : undefined;
-		default:
-			return undefined;
-	}
-};
+const unread0 = (item: any) => (item.$type === 290 && lostIn(item, false) ? 'results' : undefined);
 const unread2 = (item: any): any => {
 	switch (item.$type) {
-		case 160:
-			return unreadIn(storedRead(item, nativeSlots[160]!.elements!, 'elements', '_elements'), unread3);
-		case 286:
-			return unreadIn(storedRead(item, nativeSlots[286]!.elements!, 'elements', '_elements'), unread4);
+		case 248:
+			return severalIn(item.items()) ? 'items' : undefined;
 		default:
 			return undefined;
 	}
 };
-const unread5 = (item: any) =>
-	(item.$type === 284 || item.$type === 285) && lostIn(item, false) ? 'declarators' : undefined;
-const unread7 = (item: any) => (kinds3(item.$type) && lostIn(item, false) ? 'expressions' : undefined);
+const unread3 = (item: any): any => {
+	switch (item.$type) {
+		case 248:
+			return severalIn(item.items()) ? 'items' : undefined;
+		case 289:
+			return severalIn(item.items()) ? 'items' : undefined;
+		default:
+			return undefined;
+	}
+};
+const unread1 = (item: any): any => {
+	switch (item.$type) {
+		case 161:
+			return unreadIn(storedRead(item, nativeSlots[161]!.elements!, 'elements', '_elements'), unread2);
+		case 288:
+			return unreadIn(storedRead(item, nativeSlots[288]!.elements!, 'elements', '_elements'), unread3);
+		default:
+			return undefined;
+	}
+};
+const unread5 = (item: any) => (kinds5(item.$type) && lostIn(item, false) ? 'expressions' : undefined);
+const unread4 = (item: any): any => {
+	switch (item.$type) {
+		case 167:
+			return unreadIn(item.expressions(), unread5);
+		default:
+			return undefined;
+	}
+};
 const unread6 = (item: any): any => {
 	switch (item.$type) {
-		case 166:
-			return unreadIn(item.expressions(), unread7);
-		default:
-			return undefined;
-	}
-};
-const unread8 = (item: any): any => {
-	switch (item.$type) {
-		case 166:
+		case 167:
 			return severalIn(item.expressions(), (kind: number) => kind === 1)
 				? 'expressions'
-				: unreadIn(item.expressions(), unread7);
+				: unreadIn(item.expressions(), unread5);
 		default:
 			return undefined;
 	}
 };
-const clause_case_label_default$271 = (
+const clause_case_label_default$273 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -4780,7 +4833,7 @@ const clause_case_label_default$271 = (
 	const structure0 = { $path: 'clause.case.label.default' };
 	return structure0;
 };
-const clause_case_select$292 = (
+const clause_case_select$294 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -4797,7 +4850,7 @@ const clause_case_select$292 = (
 	};
 	return structure0;
 };
-const clause_case_select$217 = (
+const clause_case_select$218 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -4816,7 +4869,7 @@ const clause_case_select$217 = (
 	};
 	return structure0;
 };
-const clause_case_switch$212 = (
+const clause_case_switch$213 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -4834,7 +4887,7 @@ const clause_case_switch$212 = (
 	};
 	return structure0;
 };
-const clause_case_switch$211 = (
+const clause_case_switch$212 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -4853,7 +4906,7 @@ const clause_case_switch$211 = (
 	};
 	return structure0;
 };
-const clause_case_switch$215 = (
+const clause_case_switch$216 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -4872,7 +4925,7 @@ const clause_case_switch$215 = (
 	};
 	return structure0;
 };
-const clause_import_wildcard$147 = (
+const clause_import_wildcard$148 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -4882,7 +4935,7 @@ const clause_import_wildcard$147 = (
 ): any => {
 	const node_name = node.name();
 	const preset0_0 = node_name;
-	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 148)
+	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 149)
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'clause.import.wildcard', carried);
@@ -4893,7 +4946,7 @@ const clause_import_wildcard$147 = (
 	};
 	return structure0;
 };
-const comment_block$102 = (
+const comment_block$103 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -4908,7 +4961,7 @@ const comment_block$102 = (
 		? { $path: 'comment.block', $value: content_texts.join('') }
 		: kept(node, { reason: 'text' }, carried);
 };
-const comment_line$101 = (
+const comment_line$102 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -4923,7 +4976,7 @@ const comment_line$101 = (
 		? { $path: 'comment.line', $value: content_texts.join('') }
 		: kept(node, { reason: 'text' }, carried);
 };
-const declaration_constant$151 = (
+const declaration_constant$152 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -4938,12 +4991,9 @@ const declaration_constant$151 = (
 		$path: 'declaration.constant',
 		declarators: declarators_seated === undefined ? [] : read(declarators_seated, carried, 1)
 	};
-	const node_declarators = node.declarators();
-	const unread = unreadIn(node_declarators, unread0);
-	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
-const declaration_constant$269 = (
+const declaration_constant$271 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -4960,7 +5010,7 @@ const declaration_constant$269 = (
 	};
 	return structure0;
 };
-const declaration_constant$270 = (
+const declaration_constant$272 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -4971,18 +5021,17 @@ const declaration_constant$270 = (
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.constant', carried);
 	const names_seated = route11(node);
-	const values_seated = route12(node);
+	const type_seated = route12(node);
+	const values_seated = route13(node);
 	const structure0 = {
 		$path: 'declaration.constant',
 		names: names_seated === undefined ? [] : read(names_seated, carried, 1),
+		...(type_seated === undefined ? {} : { type: read(type_seated, carried, 1) }),
 		values: values_seated === undefined ? [] : read(values_seated, carried, 1)
 	};
-	const node_type = node.type();
-	const unread = lostIn(node_type, false) ? 'type' : undefined;
-	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
-const declaration_constant_private$270 = (
+const declaration_constant_private$272 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -4993,18 +5042,17 @@ const declaration_constant_private$270 = (
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.constant.private', carried);
 	const names_seated = route11(node);
-	const values_seated = route12(node);
+	const type_seated = route12(node);
+	const values_seated = route13(node);
 	const structure0 = {
 		$path: 'declaration.constant.private',
 		names: names_seated === undefined ? [] : read(names_seated, carried, 1),
+		...(type_seated === undefined ? {} : { type: read(type_seated, carried, 1) }),
 		values: values_seated === undefined ? [] : read(values_seated, carried, 1)
 	};
-	const node_type = node.type();
-	const unread = lostIn(node_type, false) ? 'type' : undefined;
-	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
-const declaration_constant_private$269 = (
+const declaration_constant_private$271 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -5021,7 +5069,7 @@ const declaration_constant_private$269 = (
 	};
 	return structure0;
 };
-const declaration_constant_public$270 = (
+const declaration_constant_public$272 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -5032,18 +5080,17 @@ const declaration_constant_public$270 = (
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.constant.public', carried);
 	const names_seated = route11(node);
-	const values_seated = route12(node);
+	const type_seated = route12(node);
+	const values_seated = route13(node);
 	const structure0 = {
 		$path: 'declaration.constant.public',
 		names: names_seated === undefined ? [] : read(names_seated, carried, 1),
+		...(type_seated === undefined ? {} : { type: read(type_seated, carried, 1) }),
 		values: values_seated === undefined ? [] : read(values_seated, carried, 1)
 	};
-	const node_type = node.type();
-	const unread = lostIn(node_type, false) ? 'type' : undefined;
-	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
-const declaration_constant_public$269 = (
+const declaration_constant_public$271 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -5060,7 +5107,7 @@ const declaration_constant_public$269 = (
 	};
 	return structure0;
 };
-const declaration_function$156 = (
+const declaration_function$157 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -5070,25 +5117,25 @@ const declaration_function$156 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.function', carried);
-	const name_seated = route13(node);
-	const typeParameters_seated = route14(node);
-	const parameters_seated = route15(node);
+	const name_seated = route14(node);
+	const typeParameters_seated = route15(node);
 	const results_seated = route16(node);
-	const statements_seated = route17(node);
+	const parameters_seated = route17(node);
+	const statements_seated = route18(node);
 	const structure0 = {
 		$path: 'declaration.function',
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
 		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
-		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
 		results: results_seated === undefined ? [] : read(results_seated, carried, 1),
+		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
 		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1)
 	};
 	const node_results = node.results();
-	const unread = unreadIn(node_results, unread1);
+	const unread = unreadIn(node_results, unread0);
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
-const declaration_function_private$156 = (
+const declaration_function_private$157 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -5098,25 +5145,25 @@ const declaration_function_private$156 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.function.private', carried);
-	const name_seated = route13(node);
-	const typeParameters_seated = route14(node);
-	const parameters_seated = route15(node);
+	const name_seated = route14(node);
+	const typeParameters_seated = route15(node);
 	const results_seated = route16(node);
-	const statements_seated = route17(node);
+	const parameters_seated = route17(node);
+	const statements_seated = route18(node);
 	const structure0 = {
 		$path: 'declaration.function.private',
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
 		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
-		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
 		results: results_seated === undefined ? [] : read(results_seated, carried, 1),
+		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
 		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1)
 	};
 	const node_results = node.results();
-	const unread = unreadIn(node_results, unread1);
+	const unread = unreadIn(node_results, unread0);
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
-const declaration_function_public$156 = (
+const declaration_function_public$157 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -5126,25 +5173,25 @@ const declaration_function_public$156 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.function.public', carried);
-	const name_seated = route13(node);
-	const typeParameters_seated = route14(node);
-	const parameters_seated = route15(node);
+	const name_seated = route14(node);
+	const typeParameters_seated = route15(node);
 	const results_seated = route16(node);
-	const statements_seated = route17(node);
+	const parameters_seated = route17(node);
+	const statements_seated = route18(node);
 	const structure0 = {
 		$path: 'declaration.function.public',
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
 		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
-		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
 		results: results_seated === undefined ? [] : read(results_seated, carried, 1),
+		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
 		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1)
 	};
 	const node_results = node.results();
-	const unread = unreadIn(node_results, unread1);
+	const unread = unreadIn(node_results, unread0);
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
-const declaration_function_signature$156 = (
+const declaration_function_signature$157 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -5154,23 +5201,23 @@ const declaration_function_signature$156 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.function.signature', carried);
-	const name_seated = route13(node);
-	const typeParameters_seated = route18(node);
-	const parameters_seated = route15(node);
+	const name_seated = route14(node);
+	const typeParameters_seated = route19(node);
 	const results_seated = route16(node);
+	const parameters_seated = route17(node);
 	const structure0 = {
 		$path: 'declaration.function.signature',
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
 		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
-		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
-		results: results_seated === undefined ? [] : read(results_seated, carried, 1)
+		results: results_seated === undefined ? [] : read(results_seated, carried, 1),
+		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1)
 	};
 	const node_results = node.results();
-	const unread = unreadIn(node_results, unread1);
+	const unread = unreadIn(node_results, unread0);
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
-const declaration_function_signature_private$156 = (
+const declaration_function_signature_private$157 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -5180,23 +5227,23 @@ const declaration_function_signature_private$156 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.function.signature.private', carried);
-	const name_seated = route13(node);
-	const typeParameters_seated = route18(node);
-	const parameters_seated = route15(node);
+	const name_seated = route14(node);
+	const typeParameters_seated = route19(node);
 	const results_seated = route16(node);
+	const parameters_seated = route17(node);
 	const structure0 = {
 		$path: 'declaration.function.signature.private',
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
 		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
-		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
-		results: results_seated === undefined ? [] : read(results_seated, carried, 1)
+		results: results_seated === undefined ? [] : read(results_seated, carried, 1),
+		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1)
 	};
 	const node_results = node.results();
-	const unread = unreadIn(node_results, unread1);
+	const unread = unreadIn(node_results, unread0);
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
-const declaration_function_signature_public$156 = (
+const declaration_function_signature_public$157 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -5206,23 +5253,23 @@ const declaration_function_signature_public$156 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.function.signature.public', carried);
-	const name_seated = route13(node);
-	const typeParameters_seated = route18(node);
-	const parameters_seated = route15(node);
+	const name_seated = route14(node);
+	const typeParameters_seated = route19(node);
 	const results_seated = route16(node);
+	const parameters_seated = route17(node);
 	const structure0 = {
 		$path: 'declaration.function.signature.public',
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
 		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
-		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
-		results: results_seated === undefined ? [] : read(results_seated, carried, 1)
+		results: results_seated === undefined ? [] : read(results_seated, carried, 1),
+		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1)
 	};
 	const node_results = node.results();
-	const unread = unreadIn(node_results, unread1);
+	const unread = unreadIn(node_results, unread0);
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
-const declaration_import_namespace$147 = (
+const declaration_import_namespace$148 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -5232,7 +5279,7 @@ const declaration_import_namespace$147 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.import.namespace', carried);
-	const name_seated = route19(node);
+	const name_seated = route20(node);
 	const module_seated = route8(node);
 	const structure0 = {
 		$path: 'declaration.import.namespace',
@@ -5241,7 +5288,7 @@ const declaration_import_namespace$147 = (
 	};
 	return structure0;
 };
-const declaration_member_field$272 = (
+const declaration_member_field$274 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -5251,9 +5298,9 @@ const declaration_member_field$272 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.member.field', carried);
-	const names_seated = route20(node);
-	const type_seated = route21(node);
-	const tag_seated = route22(node);
+	const names_seated = route21(node);
+	const type_seated = route22(node);
+	const tag_seated = route23(node);
 	const structure0 = {
 		$path: 'declaration.member.field',
 		names: names_seated === undefined ? [] : read(names_seated, carried, 1),
@@ -5262,7 +5309,7 @@ const declaration_member_field$272 = (
 	};
 	return structure0;
 };
-const declaration_member_field$273 = (
+const declaration_member_field$275 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -5272,8 +5319,8 @@ const declaration_member_field$273 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.member.field', carried);
-	const type_seated = route23(node);
-	const tag_seated = route24(node);
+	const type_seated = route24(node);
+	const tag_seated = route25(node);
 	const structure0 = {
 		$path: 'declaration.member.field',
 		...(type_seated === undefined ? {} : { type: read(type_seated, carried, 1, fold0) }),
@@ -5281,7 +5328,7 @@ const declaration_member_field$273 = (
 	};
 	return structure0;
 };
-const declaration_member_field_private$272 = (
+const declaration_member_field_private$274 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -5291,9 +5338,9 @@ const declaration_member_field_private$272 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.member.field.private', carried);
-	const names_seated = route20(node);
-	const type_seated = route21(node);
-	const tag_seated = route22(node);
+	const names_seated = route21(node);
+	const type_seated = route22(node);
+	const tag_seated = route23(node);
 	const structure0 = {
 		$path: 'declaration.member.field.private',
 		names: names_seated === undefined ? [] : read(names_seated, carried, 1),
@@ -5302,7 +5349,7 @@ const declaration_member_field_private$272 = (
 	};
 	return structure0;
 };
-const declaration_member_field_public$272 = (
+const declaration_member_field_public$274 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -5312,9 +5359,9 @@ const declaration_member_field_public$272 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.member.field.public', carried);
-	const names_seated = route20(node);
-	const type_seated = route21(node);
-	const tag_seated = route22(node);
+	const names_seated = route21(node);
+	const type_seated = route22(node);
+	const tag_seated = route23(node);
 	const structure0 = {
 		$path: 'declaration.member.field.public',
 		names: names_seated === undefined ? [] : read(names_seated, carried, 1),
@@ -5323,7 +5370,7 @@ const declaration_member_field_public$272 = (
 	};
 	return structure0;
 };
-const declaration_member_method$157 = (
+const declaration_member_method$158 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -5333,26 +5380,26 @@ const declaration_member_method$157 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.member.method', carried);
-	const name_seated = route25(node);
-	const receiver_seated = route26(node);
-	const parameters_seated = route27(node);
-	const results_seated = route28(node);
-	const statements_seated = route17(node);
+	const name_seated = route26(node);
+	const results_seated = route27(node);
+	const receiver_seated = route28(node);
+	const parameters_seated = route29(node);
+	const statements_seated = route18(node);
 	const structure0 = {
 		$path: 'declaration.member.method',
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
+		results: results_seated === undefined ? [] : read(results_seated, carried, 1),
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) }),
 		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
-		results: results_seated === undefined ? [] : read(results_seated, carried, 1),
 		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1)
 	};
+	const node_receiver = storedRead(node, nativeSlots[158]!.receiver!, 'receiver', '_receiver');
 	const node_results = node.results();
-	const node_receiver = storedRead(node, nativeSlots[157]!.receiver!, 'receiver', '_receiver');
-	const unread = unreadIn(node_receiver, unread2) ?? unreadIn(node_results, unread1);
+	const unread = unreadIn(node_results, unread0) ?? unreadIn(node_receiver, unread1);
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
-const declaration_member_method_private$157 = (
+const declaration_member_method_private$158 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -5362,26 +5409,26 @@ const declaration_member_method_private$157 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.member.method.private', carried);
-	const name_seated = route25(node);
-	const receiver_seated = route26(node);
-	const parameters_seated = route27(node);
-	const results_seated = route28(node);
-	const statements_seated = route17(node);
+	const name_seated = route26(node);
+	const results_seated = route27(node);
+	const receiver_seated = route28(node);
+	const parameters_seated = route29(node);
+	const statements_seated = route18(node);
 	const structure0 = {
 		$path: 'declaration.member.method.private',
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
+		results: results_seated === undefined ? [] : read(results_seated, carried, 1),
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) }),
 		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
-		results: results_seated === undefined ? [] : read(results_seated, carried, 1),
 		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1)
 	};
+	const node_receiver = storedRead(node, nativeSlots[158]!.receiver!, 'receiver', '_receiver');
 	const node_results = node.results();
-	const node_receiver = storedRead(node, nativeSlots[157]!.receiver!, 'receiver', '_receiver');
-	const unread = unreadIn(node_receiver, unread2) ?? unreadIn(node_results, unread1);
+	const unread = unreadIn(node_results, unread0) ?? unreadIn(node_receiver, unread1);
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
-const declaration_member_method_public$157 = (
+const declaration_member_method_public$158 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -5391,26 +5438,26 @@ const declaration_member_method_public$157 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.member.method.public', carried);
-	const name_seated = route25(node);
-	const receiver_seated = route26(node);
-	const parameters_seated = route27(node);
-	const results_seated = route28(node);
-	const statements_seated = route17(node);
+	const name_seated = route26(node);
+	const results_seated = route27(node);
+	const receiver_seated = route28(node);
+	const parameters_seated = route29(node);
+	const statements_seated = route18(node);
 	const structure0 = {
 		$path: 'declaration.member.method.public',
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
+		results: results_seated === undefined ? [] : read(results_seated, carried, 1),
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) }),
 		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
-		results: results_seated === undefined ? [] : read(results_seated, carried, 1),
 		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1)
 	};
+	const node_receiver = storedRead(node, nativeSlots[158]!.receiver!, 'receiver', '_receiver');
 	const node_results = node.results();
-	const node_receiver = storedRead(node, nativeSlots[157]!.receiver!, 'receiver', '_receiver');
-	const unread = unreadIn(node_receiver, unread2) ?? unreadIn(node_results, unread1);
+	const unread = unreadIn(node_results, unread0) ?? unreadIn(node_receiver, unread1);
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
-const declaration_member_method_signature$157 = (
+const declaration_member_method_signature$158 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -5420,24 +5467,24 @@ const declaration_member_method_signature$157 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.member.method.signature', carried);
-	const name_seated = route25(node);
-	const receiver_seated = route26(node);
-	const parameters_seated = route27(node);
-	const results_seated = route28(node);
+	const name_seated = route26(node);
+	const results_seated = route27(node);
+	const receiver_seated = route28(node);
+	const parameters_seated = route29(node);
 	const structure0 = {
 		$path: 'declaration.member.method.signature',
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
+		results: results_seated === undefined ? [] : read(results_seated, carried, 1),
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) }),
-		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
-		results: results_seated === undefined ? [] : read(results_seated, carried, 1)
+		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1)
 	};
+	const node_receiver = storedRead(node, nativeSlots[158]!.receiver!, 'receiver', '_receiver');
 	const node_results = node.results();
-	const node_receiver = storedRead(node, nativeSlots[157]!.receiver!, 'receiver', '_receiver');
-	const unread = unreadIn(node_receiver, unread2) ?? unreadIn(node_results, unread1);
+	const unread = unreadIn(node_results, unread0) ?? unreadIn(node_receiver, unread1);
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
-const declaration_member_method_signature$180 = (
+const declaration_member_method_signature$181 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -5447,21 +5494,21 @@ const declaration_member_method_signature$180 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.member.method.signature', carried);
-	const name_seated = route29(node);
-	const parameters_seated = route30(node);
+	const name_seated = route30(node);
 	const results_seated = route31(node);
+	const parameters_seated = route32(node);
 	const structure0 = {
 		$path: 'declaration.member.method.signature',
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
-		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
-		results: results_seated === undefined ? [] : read(results_seated, carried, 1)
+		results: results_seated === undefined ? [] : read(results_seated, carried, 1),
+		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1)
 	};
 	const node_results = node.results();
-	const unread = unreadIn(node_results, unread1);
+	const unread = unreadIn(node_results, unread0);
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
-const declaration_member_method_signature_private$157 = (
+const declaration_member_method_signature_private$158 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -5472,24 +5519,24 @@ const declaration_member_method_signature_private$157 = (
 	const own = nodeText(node);
 	if (own !== undefined)
 		return spelledText(node, own, mode, false, 'declaration.member.method.signature.private', carried);
-	const name_seated = route25(node);
-	const receiver_seated = route26(node);
-	const parameters_seated = route27(node);
-	const results_seated = route28(node);
+	const name_seated = route26(node);
+	const results_seated = route27(node);
+	const receiver_seated = route28(node);
+	const parameters_seated = route29(node);
 	const structure0 = {
 		$path: 'declaration.member.method.signature.private',
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
+		results: results_seated === undefined ? [] : read(results_seated, carried, 1),
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) }),
-		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
-		results: results_seated === undefined ? [] : read(results_seated, carried, 1)
+		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1)
 	};
+	const node_receiver = storedRead(node, nativeSlots[158]!.receiver!, 'receiver', '_receiver');
 	const node_results = node.results();
-	const node_receiver = storedRead(node, nativeSlots[157]!.receiver!, 'receiver', '_receiver');
-	const unread = unreadIn(node_receiver, unread2) ?? unreadIn(node_results, unread1);
+	const unread = unreadIn(node_results, unread0) ?? unreadIn(node_receiver, unread1);
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
-const declaration_member_method_signature_private$180 = (
+const declaration_member_method_signature_private$181 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -5500,21 +5547,21 @@ const declaration_member_method_signature_private$180 = (
 	const own = nodeText(node);
 	if (own !== undefined)
 		return spelledText(node, own, mode, false, 'declaration.member.method.signature.private', carried);
-	const name_seated = route29(node);
-	const parameters_seated = route30(node);
+	const name_seated = route30(node);
 	const results_seated = route31(node);
+	const parameters_seated = route32(node);
 	const structure0 = {
 		$path: 'declaration.member.method.signature.private',
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
-		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
-		results: results_seated === undefined ? [] : read(results_seated, carried, 1)
+		results: results_seated === undefined ? [] : read(results_seated, carried, 1),
+		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1)
 	};
 	const node_results = node.results();
-	const unread = unreadIn(node_results, unread1);
+	const unread = unreadIn(node_results, unread0);
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
-const declaration_member_method_signature_public$157 = (
+const declaration_member_method_signature_public$158 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -5525,24 +5572,24 @@ const declaration_member_method_signature_public$157 = (
 	const own = nodeText(node);
 	if (own !== undefined)
 		return spelledText(node, own, mode, false, 'declaration.member.method.signature.public', carried);
-	const name_seated = route25(node);
-	const receiver_seated = route26(node);
-	const parameters_seated = route27(node);
-	const results_seated = route28(node);
+	const name_seated = route26(node);
+	const results_seated = route27(node);
+	const receiver_seated = route28(node);
+	const parameters_seated = route29(node);
 	const structure0 = {
 		$path: 'declaration.member.method.signature.public',
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
+		results: results_seated === undefined ? [] : read(results_seated, carried, 1),
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) }),
-		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
-		results: results_seated === undefined ? [] : read(results_seated, carried, 1)
+		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1)
 	};
+	const node_receiver = storedRead(node, nativeSlots[158]!.receiver!, 'receiver', '_receiver');
 	const node_results = node.results();
-	const node_receiver = storedRead(node, nativeSlots[157]!.receiver!, 'receiver', '_receiver');
-	const unread = unreadIn(node_receiver, unread2) ?? unreadIn(node_results, unread1);
+	const unread = unreadIn(node_results, unread0) ?? unreadIn(node_receiver, unread1);
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
-const declaration_member_method_signature_public$180 = (
+const declaration_member_method_signature_public$181 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -5553,21 +5600,21 @@ const declaration_member_method_signature_public$180 = (
 	const own = nodeText(node);
 	if (own !== undefined)
 		return spelledText(node, own, mode, false, 'declaration.member.method.signature.public', carried);
-	const name_seated = route29(node);
-	const parameters_seated = route30(node);
+	const name_seated = route30(node);
 	const results_seated = route31(node);
+	const parameters_seated = route32(node);
 	const structure0 = {
 		$path: 'declaration.member.method.signature.public',
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
-		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
-		results: results_seated === undefined ? [] : read(results_seated, carried, 1)
+		results: results_seated === undefined ? [] : read(results_seated, carried, 1),
+		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1)
 	};
 	const node_results = node.results();
-	const unread = unreadIn(node_results, unread1);
+	const unread = unreadIn(node_results, unread0);
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
-const declaration_parameter$288 = (
+const declaration_parameter$290 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -5577,14 +5624,15 @@ const declaration_parameter$288 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.parameter', carried);
-	const type_seated = route32(node);
+	const type_seated = route33(node);
 	const structure0 = {
 		$path: 'declaration.parameter',
+		names: [],
 		...(type_seated === undefined ? {} : { type: read(type_seated, carried, 1) })
 	};
 	return structure0;
 };
-const declaration_parameter$161 = (
+const declaration_parameter$162 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -5638,7 +5686,7 @@ const declaration_parameter$161 = (
 	};
 	return structure0;
 };
-const declaration_parameter_variadic$162 = (
+const declaration_parameter_variadic$163 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -5648,8 +5696,8 @@ const declaration_parameter_variadic$162 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.parameter.variadic', carried);
-	const name_seated = route33(node);
-	const type_seated = route34(node);
+	const name_seated = route34(node);
+	const type_seated = route35(node);
 	const structure0 = {
 		$path: 'declaration.parameter.variadic',
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
@@ -5657,7 +5705,7 @@ const declaration_parameter_variadic$162 = (
 	};
 	return structure0;
 };
-const declaration_type_definition$165 = (
+const declaration_type_definition$166 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -5667,9 +5715,9 @@ const declaration_type_definition$165 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.type.definition', carried);
-	const name_seated = route35(node);
-	const typeParameters_seated = route36(node);
-	const value_seated = route37(node);
+	const name_seated = route36(node);
+	const typeParameters_seated = route37(node);
+	const value_seated = route38(node);
 	const structure0 = {
 		$path: 'declaration.type.definition',
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
@@ -5678,7 +5726,7 @@ const declaration_type_definition$165 = (
 	};
 	return structure0;
 };
-const declaration_type_interface$165 = (
+const declaration_type_interface$166 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -5688,10 +5736,10 @@ const declaration_type_interface$165 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.type.interface', carried);
-	const name_seated = route35(node);
-	const typeParameters_seated = route36(node);
-	const extends_seated = route38(node);
-	const members_seated = route39(node);
+	const name_seated = route36(node);
+	const typeParameters_seated = route37(node);
+	const extends_seated = route39(node);
+	const members_seated = route40(node);
 	const structure0 = {
 		$path: 'declaration.type.interface',
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
@@ -5701,7 +5749,7 @@ const declaration_type_interface$165 = (
 	};
 	return structure0;
 };
-const declaration_type_list$164 = (
+const declaration_type_list$165 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -5711,14 +5759,14 @@ const declaration_type_list$164 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.type.list', carried);
-	const declarators_seated = route40(node);
+	const declarators_seated = route41(node);
 	const structure0 = {
 		$path: 'declaration.type.list',
 		declarators: declarators_seated === undefined ? [] : read(declarators_seated, carried, 1)
 	};
 	return structure0;
 };
-const declaration_type_struct$165 = (
+const declaration_type_struct$166 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -5728,9 +5776,9 @@ const declaration_type_struct$165 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.type.struct', carried);
-	const name_seated = route35(node);
-	const typeParameters_seated = route36(node);
-	const fields_seated = route41(node);
+	const name_seated = route36(node);
+	const typeParameters_seated = route37(node);
+	const fields_seated = route42(node);
 	const structure0 = {
 		$path: 'declaration.type.struct',
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
@@ -5739,7 +5787,7 @@ const declaration_type_struct$165 = (
 	};
 	return structure0;
 };
-const declaration_type_struct_private$165 = (
+const declaration_type_struct_private$166 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -5749,9 +5797,9 @@ const declaration_type_struct_private$165 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.type.struct.private', carried);
-	const name_seated = route35(node);
-	const typeParameters_seated = route36(node);
-	const fields_seated = route41(node);
+	const name_seated = route36(node);
+	const typeParameters_seated = route37(node);
+	const fields_seated = route42(node);
 	const structure0 = {
 		$path: 'declaration.type.struct.private',
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
@@ -5760,7 +5808,7 @@ const declaration_type_struct_private$165 = (
 	};
 	return structure0;
 };
-const declaration_type_struct_public$165 = (
+const declaration_type_struct_public$166 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -5770,9 +5818,9 @@ const declaration_type_struct_public$165 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.type.struct.public', carried);
-	const name_seated = route35(node);
-	const typeParameters_seated = route36(node);
-	const fields_seated = route41(node);
+	const name_seated = route36(node);
+	const typeParameters_seated = route37(node);
+	const fields_seated = route42(node);
 	const structure0 = {
 		$path: 'declaration.type.struct.public',
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
@@ -5781,7 +5829,7 @@ const declaration_type_struct_public$165 = (
 	};
 	return structure0;
 };
-const declaration_type_type_alias$163 = (
+const declaration_type_type_alias$164 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -5791,9 +5839,9 @@ const declaration_type_type_alias$163 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.type.type_alias', carried);
-	const name_seated = route42(node);
-	const typeParameters_seated = route43(node);
-	const value_seated = route44(node);
+	const name_seated = route43(node);
+	const typeParameters_seated = route44(node);
+	const value_seated = route45(node);
 	const structure0 = {
 		$path: 'declaration.type.type_alias',
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
@@ -5802,7 +5850,7 @@ const declaration_type_type_alias$163 = (
 	};
 	return structure0;
 };
-const declaration_type_type_alias_private$163 = (
+const declaration_type_type_alias_private$164 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -5812,9 +5860,9 @@ const declaration_type_type_alias_private$163 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.type.type_alias.private', carried);
-	const name_seated = route42(node);
-	const typeParameters_seated = route43(node);
-	const value_seated = route44(node);
+	const name_seated = route43(node);
+	const typeParameters_seated = route44(node);
+	const value_seated = route45(node);
 	const structure0 = {
 		$path: 'declaration.type.type_alias.private',
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
@@ -5823,7 +5871,7 @@ const declaration_type_type_alias_private$163 = (
 	};
 	return structure0;
 };
-const declaration_type_type_alias_public$163 = (
+const declaration_type_type_alias_public$164 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -5833,9 +5881,9 @@ const declaration_type_type_alias_public$163 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.type.type_alias.public', carried);
-	const name_seated = route42(node);
-	const typeParameters_seated = route43(node);
-	const value_seated = route44(node);
+	const name_seated = route43(node);
+	const typeParameters_seated = route44(node);
+	const value_seated = route45(node);
 	const structure0 = {
 		$path: 'declaration.type.type_alias.public',
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
@@ -5844,7 +5892,7 @@ const declaration_type_type_alias_public$163 = (
 	};
 	return structure0;
 };
-const declaration_type_parameter$159 = (
+const declaration_type_parameter$160 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -5854,8 +5902,8 @@ const declaration_type_parameter$159 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.type_parameter', carried);
-	const names_seated = route45(node);
-	const bounds_seated = route46(node);
+	const names_seated = route46(node);
+	const bounds_seated = route47(node);
 	const structure0 = {
 		$path: 'declaration.type_parameter',
 		names: names_seated === undefined ? [] : read(names_seated, carried, 1),
@@ -5863,7 +5911,7 @@ const declaration_type_parameter$159 = (
 	};
 	return structure0;
 };
-const declaration_variable$153 = (
+const declaration_variable$154 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -5873,17 +5921,14 @@ const declaration_variable$153 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.variable', carried);
-	const declarators_seated = route47(node);
+	const declarators_seated = route48(node);
 	const structure0 = {
 		$path: 'declaration.variable',
 		declarators: declarators_seated === undefined ? [] : read(declarators_seated, carried, 1)
 	};
-	const node_declarators = node.declarators();
-	const unread = unreadIn(node_declarators, unread5);
-	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
-const declaration_variable$285 = (
+const declaration_variable$287 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -5893,38 +5938,16 @@ const declaration_variable$285 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.variable', carried);
-	const names_seated = route48(node);
-	const values_seated = route49(node);
-	const structure0 = {
-		$path: 'declaration.variable',
-		names: names_seated === undefined ? [] : read(names_seated, carried, 1),
-		values: values_seated === undefined ? [] : read(values_seated, carried, 1)
-	};
-	return structure0;
-};
-const declaration_variable$196 = (
-	node: any,
-	_held: any,
-	_placed: any,
-	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	_extra?: any
-): any => {
-	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.variable', carried);
+	const names_seated = route49(node);
 	const values_seated = route50(node);
-	const names_seated = route51(node);
 	const structure0 = {
 		$path: 'declaration.variable',
-		values: values_seated === undefined ? [] : read(values_seated, carried, 1),
-		names: names_seated === undefined ? [] : read(names_seated, carried, 1)
+		names: names_seated === undefined ? [] : read(names_seated, carried, 1),
+		values: values_seated === undefined ? [] : read(values_seated, carried, 1)
 	};
-	const node_left = storedRead(node, nativeSlots[196]!.left!, 'left', '_left');
-	const unread = unreadIn(node_left, unread6);
-	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
-const declaration_variable$291 = (
+const declaration_variable$197 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -5934,19 +5957,19 @@ const declaration_variable$291 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.variable', carried);
-	const values_seated = route52(node);
-	const names_seated = route53(node);
+	const values_seated = route51(node);
+	const names_seated = route52(node);
 	const structure0 = {
 		$path: 'declaration.variable',
 		values: values_seated === undefined ? [] : read(values_seated, carried, 1),
 		names: names_seated === undefined ? [] : read(names_seated, carried, 1)
 	};
-	const node_left = storedRead(node, nativeSlots[291]!.left!, 'left', '_left');
-	const unread = unreadIn(node_left, unread6);
+	const node_left = storedRead(node, nativeSlots[197]!.left!, 'left', '_left');
+	const unread = unreadIn(node_left, unread4);
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
-const declaration_variable$284 = (
+const declaration_variable$293 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -5956,9 +5979,31 @@ const declaration_variable$284 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.variable', carried);
+	const values_seated = route53(node);
 	const names_seated = route54(node);
-	const type_seated = route55(node);
-	const values_seated = route56(node);
+	const structure0 = {
+		$path: 'declaration.variable',
+		values: values_seated === undefined ? [] : read(values_seated, carried, 1),
+		names: names_seated === undefined ? [] : read(names_seated, carried, 1)
+	};
+	const node_left = storedRead(node, nativeSlots[293]!.left!, 'left', '_left');
+	const unread = unreadIn(node_left, unread4);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
+	return structure0;
+};
+const declaration_variable$286 = (
+	node: any,
+	_held: any,
+	_placed: any,
+	carried: ((node: any, carry: any) => unknown) | undefined,
+	mode: number,
+	_extra?: any
+): any => {
+	const own = nodeText(node);
+	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.variable', carried);
+	const names_seated = route55(node);
+	const type_seated = route56(node);
+	const values_seated = route57(node);
 	const structure0 = {
 		$path: 'declaration.variable',
 		names: names_seated === undefined ? [] : read(names_seated, carried, 1),
@@ -5967,7 +6012,7 @@ const declaration_variable$284 = (
 	};
 	return structure0;
 };
-const declaration_variable_private$284 = (
+const declaration_variable_private$286 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -5977,9 +6022,9 @@ const declaration_variable_private$284 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.variable.private', carried);
-	const names_seated = route54(node);
-	const type_seated = route55(node);
-	const values_seated = route56(node);
+	const names_seated = route55(node);
+	const type_seated = route56(node);
+	const values_seated = route57(node);
 	const structure0 = {
 		$path: 'declaration.variable.private',
 		names: names_seated === undefined ? [] : read(names_seated, carried, 1),
@@ -5988,7 +6033,7 @@ const declaration_variable_private$284 = (
 	};
 	return structure0;
 };
-const declaration_variable_private$285 = (
+const declaration_variable_private$287 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -5998,8 +6043,8 @@ const declaration_variable_private$285 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.variable.private', carried);
-	const names_seated = route48(node);
-	const values_seated = route49(node);
+	const names_seated = route49(node);
+	const values_seated = route50(node);
 	const structure0 = {
 		$path: 'declaration.variable.private',
 		names: names_seated === undefined ? [] : read(names_seated, carried, 1),
@@ -6007,7 +6052,7 @@ const declaration_variable_private$285 = (
 	};
 	return structure0;
 };
-const declaration_variable_public$284 = (
+const declaration_variable_public$286 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -6017,9 +6062,9 @@ const declaration_variable_public$284 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.variable.public', carried);
-	const names_seated = route54(node);
-	const type_seated = route55(node);
-	const values_seated = route56(node);
+	const names_seated = route55(node);
+	const type_seated = route56(node);
+	const values_seated = route57(node);
 	const structure0 = {
 		$path: 'declaration.variable.public',
 		names: names_seated === undefined ? [] : read(names_seated, carried, 1),
@@ -6028,7 +6073,7 @@ const declaration_variable_public$284 = (
 	};
 	return structure0;
 };
-const declaration_variable_public$285 = (
+const declaration_variable_public$287 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -6038,8 +6083,8 @@ const declaration_variable_public$285 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.variable.public', carried);
-	const names_seated = route48(node);
-	const values_seated = route49(node);
+	const names_seated = route49(node);
+	const values_seated = route50(node);
 	const structure0 = {
 		$path: 'declaration.variable.public',
 		names: names_seated === undefined ? [] : read(names_seated, carried, 1),
@@ -6047,7 +6092,7 @@ const declaration_variable_public$285 = (
 	};
 	return structure0;
 };
-const element_pair$233 = (
+const element_pair$234 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -6057,8 +6102,8 @@ const element_pair$233 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'element.pair', carried);
-	const key_seated = route57(node);
-	const value_seated = route58(node);
+	const key_seated = route58(node);
+	const value_seated = route59(node);
 	const structure0 = {
 		$path: 'element.pair',
 		...(key_seated === undefined ? {} : { key: read(key_seated, carried, 1) }),
@@ -6066,7 +6111,7 @@ const element_pair$233 = (
 	};
 	return structure0;
 };
-const element_spread$221 = (
+const element_spread$222 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -6076,14 +6121,14 @@ const element_spread$221 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'element.spread', carried);
-	const expression_seated = route59(node);
+	const expression_seated = route60(node);
 	const structure0 = {
 		$path: 'element.spread',
 		...(expression_seated === undefined ? {} : { expression: read(expression_seated, carried, 1) })
 	};
 	return structure0;
 };
-const expression_assignment$290 = (
+const expression_assignment$292 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -6093,8 +6138,8 @@ const expression_assignment$290 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.assignment', carried);
-	const targets_seated = route60(node);
-	const values_seated = route61(node);
+	const targets_seated = route61(node);
+	const values_seated = route62(node);
 	const structure0 = {
 		$path: 'expression.assignment',
 		targets: targets_seated === undefined ? [] : read(targets_seated, carried, 1),
@@ -6102,7 +6147,7 @@ const expression_assignment$290 = (
 	};
 	return structure0;
 };
-const expression_assignment$262 = (
+const expression_assignment$264 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -6112,8 +6157,8 @@ const expression_assignment$262 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.assignment', carried);
-	const targets_seated = route62(node);
-	const values_seated = route63(node);
+	const targets_seated = route63(node);
+	const values_seated = route64(node);
 	const structure0 = {
 		$path: 'expression.assignment',
 		targets: targets_seated === undefined ? [] : read(targets_seated, carried, 1),
@@ -6121,7 +6166,7 @@ const expression_assignment$262 = (
 	};
 	return structure0;
 };
-const expression_assignment_compound_add$263 = (
+const expression_assignment_compound_add$265 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -6131,12 +6176,12 @@ const expression_assignment_compound_add$263 = (
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
-	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 96)
+	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 97)
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.assignment.compound.add', carried);
-	const left_seated = route64(node);
-	const right_seated = route65(node);
+	const left_seated = route65(node);
+	const right_seated = route66(node);
 	const structure0 = {
 		$path: 'expression.assignment.compound.add',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
@@ -6144,31 +6189,7 @@ const expression_assignment_compound_add$263 = (
 	};
 	return structure0;
 };
-const expression_assignment_compound_bitwise_and$263 = (
-	node: any,
-	_held: any,
-	_placed: any,
-	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	_extra?: any
-): any => {
-	const node_operator = node.operator();
-	const preset0_0 = node_operator;
-	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 94)
-		return kept(node, { reason: 'preset' }, carried);
-	const own = nodeText(node);
-	if (own !== undefined)
-		return spelledText(node, own, mode, false, 'expression.assignment.compound.bitwise_and', carried);
-	const left_seated = route64(node);
-	const right_seated = route65(node);
-	const structure0 = {
-		$path: 'expression.assignment.compound.bitwise_and',
-		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
-		...(right_seated === undefined ? {} : { right: read(right_seated, carried, 1) })
-	};
-	return structure0;
-};
-const expression_assignment_compound_bitwise_and_not$263 = (
+const expression_assignment_compound_bitwise_and$265 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -6182,17 +6203,17 @@ const expression_assignment_compound_bitwise_and_not$263 = (
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined)
-		return spelledText(node, own, mode, false, 'expression.assignment.compound.bitwise_and_not', carried);
-	const left_seated = route64(node);
-	const right_seated = route65(node);
+		return spelledText(node, own, mode, false, 'expression.assignment.compound.bitwise_and', carried);
+	const left_seated = route65(node);
+	const right_seated = route66(node);
 	const structure0 = {
-		$path: 'expression.assignment.compound.bitwise_and_not',
+		$path: 'expression.assignment.compound.bitwise_and',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
 		...(right_seated === undefined ? {} : { right: read(right_seated, carried, 1) })
 	};
 	return structure0;
 };
-const expression_assignment_compound_bitwise_or$263 = (
+const expression_assignment_compound_bitwise_and_not$265 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -6202,21 +6223,21 @@ const expression_assignment_compound_bitwise_or$263 = (
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
-	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 98)
+	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 96)
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined)
-		return spelledText(node, own, mode, false, 'expression.assignment.compound.bitwise_or', carried);
-	const left_seated = route64(node);
-	const right_seated = route65(node);
+		return spelledText(node, own, mode, false, 'expression.assignment.compound.bitwise_and_not', carried);
+	const left_seated = route65(node);
+	const right_seated = route66(node);
 	const structure0 = {
-		$path: 'expression.assignment.compound.bitwise_or',
+		$path: 'expression.assignment.compound.bitwise_and_not',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
 		...(right_seated === undefined ? {} : { right: read(right_seated, carried, 1) })
 	};
 	return structure0;
 };
-const expression_assignment_compound_bitwise_xor$263 = (
+const expression_assignment_compound_bitwise_or$265 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -6230,17 +6251,17 @@ const expression_assignment_compound_bitwise_xor$263 = (
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined)
-		return spelledText(node, own, mode, false, 'expression.assignment.compound.bitwise_xor', carried);
-	const left_seated = route64(node);
-	const right_seated = route65(node);
+		return spelledText(node, own, mode, false, 'expression.assignment.compound.bitwise_or', carried);
+	const left_seated = route65(node);
+	const right_seated = route66(node);
 	const structure0 = {
-		$path: 'expression.assignment.compound.bitwise_xor',
+		$path: 'expression.assignment.compound.bitwise_or',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
 		...(right_seated === undefined ? {} : { right: read(right_seated, carried, 1) })
 	};
 	return structure0;
 };
-const expression_assignment_compound_divide$263 = (
+const expression_assignment_compound_bitwise_xor$265 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -6250,20 +6271,21 @@ const expression_assignment_compound_divide$263 = (
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
-	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 90)
+	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 100)
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.assignment.compound.divide', carried);
-	const left_seated = route64(node);
-	const right_seated = route65(node);
+	if (own !== undefined)
+		return spelledText(node, own, mode, false, 'expression.assignment.compound.bitwise_xor', carried);
+	const left_seated = route65(node);
+	const right_seated = route66(node);
 	const structure0 = {
-		$path: 'expression.assignment.compound.divide',
+		$path: 'expression.assignment.compound.bitwise_xor',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
 		...(right_seated === undefined ? {} : { right: read(right_seated, carried, 1) })
 	};
 	return structure0;
 };
-const expression_assignment_compound_modulo$263 = (
+const expression_assignment_compound_divide$265 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -6276,40 +6298,17 @@ const expression_assignment_compound_modulo$263 = (
 	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 91)
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.assignment.compound.modulo', carried);
-	const left_seated = route64(node);
-	const right_seated = route65(node);
+	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.assignment.compound.divide', carried);
+	const left_seated = route65(node);
+	const right_seated = route66(node);
 	const structure0 = {
-		$path: 'expression.assignment.compound.modulo',
+		$path: 'expression.assignment.compound.divide',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
 		...(right_seated === undefined ? {} : { right: read(right_seated, carried, 1) })
 	};
 	return structure0;
 };
-const expression_assignment_compound_multiply$263 = (
-	node: any,
-	_held: any,
-	_placed: any,
-	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	_extra?: any
-): any => {
-	const node_operator = node.operator();
-	const preset0_0 = node_operator;
-	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 89)
-		return kept(node, { reason: 'preset' }, carried);
-	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.assignment.compound.multiply', carried);
-	const left_seated = route64(node);
-	const right_seated = route65(node);
-	const structure0 = {
-		$path: 'expression.assignment.compound.multiply',
-		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
-		...(right_seated === undefined ? {} : { right: read(right_seated, carried, 1) })
-	};
-	return structure0;
-};
-const expression_assignment_compound_shift_left$263 = (
+const expression_assignment_compound_modulo$265 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -6322,18 +6321,40 @@ const expression_assignment_compound_shift_left$263 = (
 	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 92)
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
-	if (own !== undefined)
-		return spelledText(node, own, mode, false, 'expression.assignment.compound.shift_left', carried);
-	const left_seated = route64(node);
-	const right_seated = route65(node);
+	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.assignment.compound.modulo', carried);
+	const left_seated = route65(node);
+	const right_seated = route66(node);
 	const structure0 = {
-		$path: 'expression.assignment.compound.shift_left',
+		$path: 'expression.assignment.compound.modulo',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
 		...(right_seated === undefined ? {} : { right: read(right_seated, carried, 1) })
 	};
 	return structure0;
 };
-const expression_assignment_compound_shift_right$263 = (
+const expression_assignment_compound_multiply$265 = (
+	node: any,
+	_held: any,
+	_placed: any,
+	carried: ((node: any, carry: any) => unknown) | undefined,
+	mode: number,
+	_extra?: any
+): any => {
+	const node_operator = node.operator();
+	const preset0_0 = node_operator;
+	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 90)
+		return kept(node, { reason: 'preset' }, carried);
+	const own = nodeText(node);
+	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.assignment.compound.multiply', carried);
+	const left_seated = route65(node);
+	const right_seated = route66(node);
+	const structure0 = {
+		$path: 'expression.assignment.compound.multiply',
+		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
+		...(right_seated === undefined ? {} : { right: read(right_seated, carried, 1) })
+	};
+	return structure0;
+};
+const expression_assignment_compound_shift_left$265 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -6347,17 +6368,17 @@ const expression_assignment_compound_shift_right$263 = (
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined)
-		return spelledText(node, own, mode, false, 'expression.assignment.compound.shift_right', carried);
-	const left_seated = route64(node);
-	const right_seated = route65(node);
+		return spelledText(node, own, mode, false, 'expression.assignment.compound.shift_left', carried);
+	const left_seated = route65(node);
+	const right_seated = route66(node);
 	const structure0 = {
-		$path: 'expression.assignment.compound.shift_right',
+		$path: 'expression.assignment.compound.shift_left',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
 		...(right_seated === undefined ? {} : { right: read(right_seated, carried, 1) })
 	};
 	return structure0;
 };
-const expression_assignment_compound_subtract$263 = (
+const expression_assignment_compound_shift_right$265 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -6367,12 +6388,36 @@ const expression_assignment_compound_subtract$263 = (
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
-	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 97)
+	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 94)
+		return kept(node, { reason: 'preset' }, carried);
+	const own = nodeText(node);
+	if (own !== undefined)
+		return spelledText(node, own, mode, false, 'expression.assignment.compound.shift_right', carried);
+	const left_seated = route65(node);
+	const right_seated = route66(node);
+	const structure0 = {
+		$path: 'expression.assignment.compound.shift_right',
+		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
+		...(right_seated === undefined ? {} : { right: read(right_seated, carried, 1) })
+	};
+	return structure0;
+};
+const expression_assignment_compound_subtract$265 = (
+	node: any,
+	_held: any,
+	_placed: any,
+	carried: ((node: any, carry: any) => unknown) | undefined,
+	mode: number,
+	_extra?: any
+): any => {
+	const node_operator = node.operator();
+	const preset0_0 = node_operator;
+	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 98)
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.assignment.compound.subtract', carried);
-	const left_seated = route64(node);
-	const right_seated = route65(node);
+	const left_seated = route65(node);
+	const right_seated = route66(node);
 	const structure0 = {
 		$path: 'expression.assignment.compound.subtract',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
@@ -6380,7 +6425,7 @@ const expression_assignment_compound_subtract$263 = (
 	};
 	return structure0;
 };
-const expression_binary_arithmetic_add$236 = (
+const expression_binary_arithmetic_add$237 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -6394,8 +6439,8 @@ const expression_binary_arithmetic_add$236 = (
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.binary.arithmetic.add', carried);
-	const left_seated = route66(node);
-	const right_seated = route67(node);
+	const left_seated = route67(node);
+	const right_seated = route68(node);
 	const structure0 = {
 		$path: 'expression.binary.arithmetic.add',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
@@ -6403,7 +6448,7 @@ const expression_binary_arithmetic_add$236 = (
 	};
 	return structure0;
 };
-const expression_binary_arithmetic_divide$236 = (
+const expression_binary_arithmetic_divide$237 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -6417,8 +6462,8 @@ const expression_binary_arithmetic_divide$236 = (
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.binary.arithmetic.divide', carried);
-	const left_seated = route66(node);
-	const right_seated = route67(node);
+	const left_seated = route67(node);
+	const right_seated = route68(node);
 	const structure0 = {
 		$path: 'expression.binary.arithmetic.divide',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
@@ -6426,7 +6471,7 @@ const expression_binary_arithmetic_divide$236 = (
 	};
 	return structure0;
 };
-const expression_binary_arithmetic_modulo$236 = (
+const expression_binary_arithmetic_modulo$237 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -6440,8 +6485,8 @@ const expression_binary_arithmetic_modulo$236 = (
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.binary.arithmetic.modulo', carried);
-	const left_seated = route66(node);
-	const right_seated = route67(node);
+	const left_seated = route67(node);
+	const right_seated = route68(node);
 	const structure0 = {
 		$path: 'expression.binary.arithmetic.modulo',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
@@ -6449,7 +6494,7 @@ const expression_binary_arithmetic_modulo$236 = (
 	};
 	return structure0;
 };
-const expression_binary_arithmetic_multiply$236 = (
+const expression_binary_arithmetic_multiply$237 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -6459,12 +6504,12 @@ const expression_binary_arithmetic_multiply$236 = (
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
-	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 36)
+	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 35)
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.binary.arithmetic.multiply', carried);
-	const left_seated = route66(node);
-	const right_seated = route67(node);
+	const left_seated = route67(node);
+	const right_seated = route68(node);
 	const structure0 = {
 		$path: 'expression.binary.arithmetic.multiply',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
@@ -6472,7 +6517,7 @@ const expression_binary_arithmetic_multiply$236 = (
 	};
 	return structure0;
 };
-const expression_binary_arithmetic_subtract$236 = (
+const expression_binary_arithmetic_subtract$237 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -6486,8 +6531,8 @@ const expression_binary_arithmetic_subtract$236 = (
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.binary.arithmetic.subtract', carried);
-	const left_seated = route66(node);
-	const right_seated = route67(node);
+	const left_seated = route67(node);
+	const right_seated = route68(node);
 	const structure0 = {
 		$path: 'expression.binary.arithmetic.subtract',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
@@ -6495,7 +6540,7 @@ const expression_binary_arithmetic_subtract$236 = (
 	};
 	return structure0;
 };
-const expression_binary_bitwise_and$236 = (
+const expression_binary_bitwise_and$237 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -6509,8 +6554,8 @@ const expression_binary_bitwise_and$236 = (
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.binary.bitwise.and', carried);
-	const left_seated = route66(node);
-	const right_seated = route67(node);
+	const left_seated = route67(node);
+	const right_seated = route68(node);
 	const structure0 = {
 		$path: 'expression.binary.bitwise.and',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
@@ -6518,7 +6563,7 @@ const expression_binary_bitwise_and$236 = (
 	};
 	return structure0;
 };
-const expression_binary_bitwise_and_not$236 = (
+const expression_binary_bitwise_and_not$237 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -6532,8 +6577,8 @@ const expression_binary_bitwise_and_not$236 = (
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.binary.bitwise.and_not', carried);
-	const left_seated = route66(node);
-	const right_seated = route67(node);
+	const left_seated = route67(node);
+	const right_seated = route68(node);
 	const structure0 = {
 		$path: 'expression.binary.bitwise.and_not',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
@@ -6541,7 +6586,7 @@ const expression_binary_bitwise_and_not$236 = (
 	};
 	return structure0;
 };
-const expression_binary_bitwise_or$236 = (
+const expression_binary_bitwise_or$237 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -6555,8 +6600,8 @@ const expression_binary_bitwise_or$236 = (
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.binary.bitwise.or', carried);
-	const left_seated = route66(node);
-	const right_seated = route67(node);
+	const left_seated = route67(node);
+	const right_seated = route68(node);
 	const structure0 = {
 		$path: 'expression.binary.bitwise.or',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
@@ -6564,7 +6609,7 @@ const expression_binary_bitwise_or$236 = (
 	};
 	return structure0;
 };
-const expression_binary_bitwise_xor$236 = (
+const expression_binary_bitwise_xor$237 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -6578,8 +6623,8 @@ const expression_binary_bitwise_xor$236 = (
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.binary.bitwise.xor', carried);
-	const left_seated = route66(node);
-	const right_seated = route67(node);
+	const left_seated = route67(node);
+	const right_seated = route68(node);
 	const structure0 = {
 		$path: 'expression.binary.bitwise.xor',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
@@ -6587,7 +6632,7 @@ const expression_binary_bitwise_xor$236 = (
 	};
 	return structure0;
 };
-const expression_binary_comparison_equal$236 = (
+const expression_binary_comparison_equal$237 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -6601,8 +6646,8 @@ const expression_binary_comparison_equal$236 = (
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.binary.comparison.equal', carried);
-	const left_seated = route66(node);
-	const right_seated = route67(node);
+	const left_seated = route67(node);
+	const right_seated = route68(node);
 	const structure0 = {
 		$path: 'expression.binary.comparison.equal',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
@@ -6610,7 +6655,7 @@ const expression_binary_comparison_equal$236 = (
 	};
 	return structure0;
 };
-const expression_binary_comparison_greater$236 = (
+const expression_binary_comparison_greater$237 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -6624,8 +6669,8 @@ const expression_binary_comparison_greater$236 = (
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.binary.comparison.greater', carried);
-	const left_seated = route66(node);
-	const right_seated = route67(node);
+	const left_seated = route67(node);
+	const right_seated = route68(node);
 	const structure0 = {
 		$path: 'expression.binary.comparison.greater',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
@@ -6633,7 +6678,7 @@ const expression_binary_comparison_greater$236 = (
 	};
 	return structure0;
 };
-const expression_binary_comparison_greater_equal$236 = (
+const expression_binary_comparison_greater_equal$237 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -6648,8 +6693,8 @@ const expression_binary_comparison_greater_equal$236 = (
 	const own = nodeText(node);
 	if (own !== undefined)
 		return spelledText(node, own, mode, false, 'expression.binary.comparison.greater_equal', carried);
-	const left_seated = route66(node);
-	const right_seated = route67(node);
+	const left_seated = route67(node);
+	const right_seated = route68(node);
 	const structure0 = {
 		$path: 'expression.binary.comparison.greater_equal',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
@@ -6657,7 +6702,7 @@ const expression_binary_comparison_greater_equal$236 = (
 	};
 	return structure0;
 };
-const expression_binary_comparison_less$236 = (
+const expression_binary_comparison_less$237 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -6671,8 +6716,8 @@ const expression_binary_comparison_less$236 = (
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.binary.comparison.less', carried);
-	const left_seated = route66(node);
-	const right_seated = route67(node);
+	const left_seated = route67(node);
+	const right_seated = route68(node);
 	const structure0 = {
 		$path: 'expression.binary.comparison.less',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
@@ -6680,7 +6725,7 @@ const expression_binary_comparison_less$236 = (
 	};
 	return structure0;
 };
-const expression_binary_comparison_less_equal$236 = (
+const expression_binary_comparison_less_equal$237 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -6694,8 +6739,8 @@ const expression_binary_comparison_less_equal$236 = (
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.binary.comparison.less_equal', carried);
-	const left_seated = route66(node);
-	const right_seated = route67(node);
+	const left_seated = route67(node);
+	const right_seated = route68(node);
 	const structure0 = {
 		$path: 'expression.binary.comparison.less_equal',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
@@ -6703,7 +6748,7 @@ const expression_binary_comparison_less_equal$236 = (
 	};
 	return structure0;
 };
-const expression_binary_comparison_not_equal$236 = (
+const expression_binary_comparison_not_equal$237 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -6717,8 +6762,8 @@ const expression_binary_comparison_not_equal$236 = (
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.binary.comparison.not_equal', carried);
-	const left_seated = route66(node);
-	const right_seated = route67(node);
+	const left_seated = route67(node);
+	const right_seated = route68(node);
 	const structure0 = {
 		$path: 'expression.binary.comparison.not_equal',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
@@ -6726,7 +6771,7 @@ const expression_binary_comparison_not_equal$236 = (
 	};
 	return structure0;
 };
-const expression_binary_logical_and$236 = (
+const expression_binary_logical_and$237 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -6740,8 +6785,8 @@ const expression_binary_logical_and$236 = (
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.binary.logical.and', carried);
-	const left_seated = route66(node);
-	const right_seated = route67(node);
+	const left_seated = route67(node);
+	const right_seated = route68(node);
 	const structure0 = {
 		$path: 'expression.binary.logical.and',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
@@ -6749,7 +6794,7 @@ const expression_binary_logical_and$236 = (
 	};
 	return structure0;
 };
-const expression_binary_logical_or$236 = (
+const expression_binary_logical_or$237 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -6759,12 +6804,12 @@ const expression_binary_logical_or$236 = (
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
-	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 134)
+	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 135)
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.binary.logical.or', carried);
-	const left_seated = route66(node);
-	const right_seated = route67(node);
+	const left_seated = route67(node);
+	const right_seated = route68(node);
 	const structure0 = {
 		$path: 'expression.binary.logical.or',
 		...(left_seated === undefined ? {} : { left: read(left_seated, carried, 1) }),
@@ -6772,7 +6817,7 @@ const expression_binary_logical_or$236 = (
 	};
 	return structure0;
 };
-const expression_binary_shift_left$236 = (
+const expression_binary_shift_left$237 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -6786,8 +6831,8 @@ const expression_binary_shift_left$236 = (
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.binary.shift.left', carried);
-	const operand_seated = route68(node);
-	const count_seated = route69(node);
+	const operand_seated = route69(node);
+	const count_seated = route70(node);
 	const structure0 = {
 		$path: 'expression.binary.shift.left',
 		...(operand_seated === undefined ? {} : { operand: read(operand_seated, carried, 1) }),
@@ -6795,7 +6840,7 @@ const expression_binary_shift_left$236 = (
 	};
 	return structure0;
 };
-const expression_binary_shift_right$236 = (
+const expression_binary_shift_right$237 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -6809,8 +6854,8 @@ const expression_binary_shift_right$236 = (
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.binary.shift.right', carried);
-	const operand_seated = route68(node);
-	const count_seated = route69(node);
+	const operand_seated = route69(node);
+	const count_seated = route70(node);
 	const structure0 = {
 		$path: 'expression.binary.shift.right',
 		...(operand_seated === undefined ? {} : { operand: read(operand_seated, carried, 1) }),
@@ -6818,7 +6863,7 @@ const expression_binary_shift_right$236 = (
 	};
 	return structure0;
 };
-const expression_call$265 = (
+const expression_call$267 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -6828,18 +6873,18 @@ const expression_call$265 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.call', carried);
-	const callee_seated = route70(node);
-	const typeArguments_seated = route71(node);
-	const arguments_seated = route72(node);
+	const callee_seated = route71(node);
+	const typeArguments_seated = route72(node);
+	const arguments_seated = route73(node);
 	const structure0 = {
 		$path: 'expression.call',
 		...(callee_seated === undefined ? {} : { callee: read(callee_seated, carried, 1) }),
 		typeArguments: typeArguments_seated === undefined ? [] : read(typeArguments_seated, carried, 1),
-		...(arguments_seated === undefined ? {} : { arguments: read(arguments_seated, carried, 1) })
+		arguments: arguments_seated === undefined ? [] : read(arguments_seated, carried, 1)
 	};
 	return structure0;
 };
-const expression_call$264 = (
+const expression_call$266 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -6849,16 +6894,83 @@ const expression_call$264 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.call', carried);
-	const callee_seated = route73(node);
-	const arguments_seated = route74(node);
+	const node_callee = node.callee();
+	const callee0_0 = node_callee;
+	const node_arguments = storedRead(node, nativeSlots[266]!.arguments!, 'arguments', '_arguments');
+	const arguments0_0 = node_arguments;
+	const arguments0_1 = read_specialArgumentListGroup(arguments0_0);
+	const arguments0_2 = read_type(arguments0_1);
+	const arguments1_0 = node_arguments;
+	const arguments1_1 = read_specialArgumentListGroup(arguments1_0);
+	const arguments1_2 = read_sizes(arguments1_1);
+	const callee_c0 = presentValue(callee0_0);
+	const arguments_c0 = presentValue(arguments0_2);
+	const arguments_c1 = Array.isArray(arguments1_2) && arguments1_2.length === 0 ? [] : presentValue(arguments1_2);
+	const arguments_f0 = arguments_c0 !== undefined && (Array.isArray(arguments_c0) || open0(arguments_c0) !== unfit);
+	const arguments_f1 = arguments_c1 !== undefined && (Array.isArray(arguments_c1) || open0(arguments_c1) !== unfit);
+	const callee_value = callee_c0 !== undefined ? callee_c0 : undefined;
+	const callee_seated = callee_value === undefined ? undefined : slotValue(callee_value, seat72, false, false, false);
+	const arguments_s0 =
+		arguments_c0 === undefined
+			? undefined
+			: Array.isArray(arguments_c0) && arguments_c0.length === 0
+				? arguments_c0
+				: slotValue(arguments_c0, seat73, true, true, false);
+	const arguments_s1 =
+		arguments_c1 === undefined
+			? undefined
+			: Array.isArray(arguments_c1) && arguments_c1.length === 0
+				? arguments_c1
+				: slotValue(arguments_c1, seat74, true, true, true);
+	const arguments_seated =
+		arguments_c0 !== undefined && arguments_f0
+			? arguments_s0
+			: arguments_c1 !== undefined && arguments_f1
+				? arguments_s1
+				: arguments_c0 !== undefined
+					? arguments_s0
+					: arguments_c1 !== undefined
+						? arguments_s1
+						: undefined;
+	const arguments_at =
+		arguments_c0 !== undefined && arguments_f0
+			? 0
+			: arguments_c1 !== undefined && arguments_f1
+				? 1
+				: arguments_c0 !== undefined
+					? 0
+					: arguments_c1 !== undefined
+						? 1
+						: undefined;
+	const arguments_t0 = arguments_f0 && Array.isArray(arguments_s0);
+	const arguments_t1 = arguments_f1 && Array.isArray(arguments_s1);
+	const arguments_j = arguments_at === 0 ? arguments_t0 : arguments_at === 1 ? arguments_t1 : false;
+	const arguments_p0 = arguments_j ? arguments_t0 : arguments_at === 0;
+	const arguments_p1 = arguments_j ? arguments_t1 : arguments_at === 1;
+	const arguments_flat = arguments_at !== undefined && 0 + (arguments_p0 ? 1 : 0) + (arguments_p1 ? 1 : 0) > 1;
 	const structure0 = {
 		$path: 'expression.call',
 		...(callee_seated === undefined ? {} : { callee: read(callee_seated, carried, 1) }),
-		...(arguments_seated === undefined ? {} : { arguments: read(arguments_seated, carried, 1) })
+		...(() => {
+			const arguments_i0 = arguments_flat && arguments_p0 ? read(arguments_s0, carried, 1) : undefined;
+			const arguments_i1 = arguments_flat && arguments_p1 ? read(arguments_s1, carried, 1) : undefined;
+			const arguments_flatItems = [arguments_i0 ?? [], arguments_i1 ?? []].flat();
+			return arguments_seated === undefined
+				? {}
+				: {
+						arguments: arguments_flat
+							? arguments_flatItems
+							: arguments_at === 0
+								? read(arguments_seated, carried, 1)
+								: arguments_at === 1
+									? read(arguments_seated, carried, 1)
+									: undefined
+					};
+		})()
 	};
 	return structure0;
 };
-const expression_call_member$265 = (
+const expression_call_member$267 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -6868,18 +6980,18 @@ const expression_call_member$265 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.call.member', carried);
-	const callee_seated = route75(node);
-	const typeArguments_seated = route71(node);
-	const arguments_seated = route72(node);
+	const callee_seated = route74(node);
+	const typeArguments_seated = route72(node);
+	const arguments_seated = route73(node);
 	const structure0 = {
 		$path: 'expression.call.member',
 		...(callee_seated === undefined ? {} : { callee: read(callee_seated, carried, 1) }),
 		typeArguments: typeArguments_seated === undefined ? [] : read(typeArguments_seated, carried, 1),
-		...(arguments_seated === undefined ? {} : { arguments: read(arguments_seated, carried, 1) })
+		arguments: arguments_seated === undefined ? [] : read(arguments_seated, carried, 1)
 	};
 	return structure0;
 };
-const expression_cast_assertion$227 = (
+const expression_cast_assertion$228 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -6889,8 +7001,8 @@ const expression_cast_assertion$227 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.cast.assertion', carried);
-	const expression_seated = route76(node);
-	const type_seated = route77(node);
+	const expression_seated = route75(node);
+	const type_seated = route76(node);
 	const structure0 = {
 		$path: 'expression.cast.assertion',
 		...(expression_seated === undefined ? {} : { expression: read(expression_seated, carried, 1) }),
@@ -6898,7 +7010,7 @@ const expression_cast_assertion$227 = (
 	};
 	return structure0;
 };
-const expression_cast_conversion$228 = (
+const expression_cast_conversion$229 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -6908,8 +7020,8 @@ const expression_cast_conversion$228 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.cast.conversion', carried);
-	const type_seated = route78(node);
-	const expression_seated = route79(node);
+	const type_seated = route77(node);
+	const expression_seated = route78(node);
 	const structure0 = {
 		$path: 'expression.cast.conversion',
 		...(type_seated === undefined ? {} : { type: read(type_seated, carried, 1) }),
@@ -6920,7 +7032,7 @@ const expression_cast_conversion$228 = (
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
-const expression_collection_elided$289 = (
+const expression_collection_elided$291 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -6930,14 +7042,14 @@ const expression_collection_elided$289 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.collection.elided', carried);
-	const elements_seated = route80(node);
+	const elements_seated = route79(node);
 	const structure0 = {
 		$path: 'expression.collection.elided',
 		elements: elements_seated === undefined ? [] : read(elements_seated, carried, 1)
 	};
 	return structure0;
 };
-const expression_collection_list$230 = (
+const expression_collection_list$231 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -6947,8 +7059,8 @@ const expression_collection_list$230 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.collection.list', carried);
-	const type_seated = route81(node);
-	const elements_seated = route82(node);
+	const type_seated = route80(node);
+	const elements_seated = route81(node);
 	const structure0 = {
 		$path: 'expression.collection.list',
 		...(type_seated === undefined ? {} : { type: read(type_seated, carried, 1) }),
@@ -6956,7 +7068,7 @@ const expression_collection_list$230 = (
 	};
 	return structure0;
 };
-const expression_collection_map$230 = (
+const expression_collection_map$231 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -6966,8 +7078,8 @@ const expression_collection_map$230 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.collection.map', carried);
-	const type_seated = route83(node);
-	const elements_seated = route82(node);
+	const type_seated = route82(node);
+	const elements_seated = route81(node);
 	const structure0 = {
 		$path: 'expression.collection.map',
 		...(type_seated === undefined ? {} : { type: read(type_seated, carried, 1) }),
@@ -6975,7 +7087,7 @@ const expression_collection_map$230 = (
 	};
 	return structure0;
 };
-const expression_collection_struct$230 = (
+const expression_collection_struct$231 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -6985,8 +7097,8 @@ const expression_collection_struct$230 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.collection.struct', carried);
-	const type_seated = route84(node);
-	const fields_seated = route85(node);
+	const type_seated = route83(node);
+	const fields_seated = route84(node);
 	const structure0 = {
 		$path: 'expression.collection.struct',
 		...(type_seated === undefined ? {} : { type: read(type_seated, carried, 1) }),
@@ -6994,7 +7106,7 @@ const expression_collection_struct$230 = (
 	};
 	return structure0;
 };
-const expression_function$234 = (
+const expression_function$235 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7004,21 +7116,21 @@ const expression_function$234 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.function', carried);
+	const results_seated = route85(node);
 	const parameters_seated = route86(node);
-	const results_seated = route87(node);
-	const statements_seated = route88(node);
+	const statements_seated = route87(node);
 	const structure0 = {
 		$path: 'expression.function',
-		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
 		results: results_seated === undefined ? [] : read(results_seated, carried, 1),
+		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
 		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1)
 	};
 	const node_results = node.results();
-	const unread = unreadIn(node_results, unread1);
+	const unread = unreadIn(node_results, unread0);
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
-const expression_instantiation$229 = (
+const expression_instantiation$230 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7028,8 +7140,8 @@ const expression_instantiation$229 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.instantiation', carried);
-	const function_seated = route89(node);
-	const typeArguments_seated = route90(node);
+	const function_seated = route88(node);
+	const typeArguments_seated = route89(node);
 	const structure0 = {
 		$path: 'expression.instantiation',
 		...(function_seated === undefined ? {} : { function: read(function_seated, carried, 1) }),
@@ -7037,7 +7149,7 @@ const expression_instantiation$229 = (
 	};
 	return structure0;
 };
-const expression_member$224 = (
+const expression_member$225 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7047,8 +7159,8 @@ const expression_member$224 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.member', carried);
-	const object_seated = route91(node);
-	const property_seated = route92(node);
+	const object_seated = route90(node);
+	const property_seated = route91(node);
 	const structure0 = {
 		$path: 'expression.member',
 		...(object_seated === undefined ? {} : { object: read(object_seated, carried, 1) }),
@@ -7056,7 +7168,7 @@ const expression_member$224 = (
 	};
 	return structure0;
 };
-const expression_parenthesized$219 = (
+const expression_parenthesized$220 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7066,14 +7178,14 @@ const expression_parenthesized$219 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.parenthesized', carried);
-	const expression_seated = route93(node);
+	const expression_seated = route92(node);
 	const structure0 = {
 		$path: 'expression.parenthesized',
 		...(expression_seated === undefined ? {} : { expression: read(expression_seated, carried, 1) })
 	};
 	return structure0;
 };
-const expression_reference$235 = (
+const expression_reference$236 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7087,14 +7199,14 @@ const expression_reference$235 = (
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.reference', carried);
-	const argument_seated = route94(node);
+	const argument_seated = route93(node);
 	const structure0 = {
 		$path: 'expression.reference',
 		...(argument_seated === undefined ? {} : { argument: read(argument_seated, carried, 1) })
 	};
 	return structure0;
 };
-const expression_slice$282 = (
+const expression_slice$284 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7104,9 +7216,9 @@ const expression_slice$282 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.slice', carried);
-	const object_seated = route95(node);
-	const start_seated = route96(node);
-	const stop_seated = route97(node);
+	const object_seated = route94(node);
+	const start_seated = route95(node);
+	const stop_seated = route96(node);
 	const structure0 = {
 		$path: 'expression.slice',
 		...(object_seated === undefined ? {} : { object: read(object_seated, carried, 1) }),
@@ -7115,7 +7227,7 @@ const expression_slice$282 = (
 	};
 	return structure0;
 };
-const expression_slice$283 = (
+const expression_slice$285 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7125,10 +7237,10 @@ const expression_slice$283 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.slice', carried);
-	const object_seated = route98(node);
-	const start_seated = route99(node);
-	const stop_seated = route100(node);
-	const capacity_seated = route101(node);
+	const object_seated = route97(node);
+	const start_seated = route98(node);
+	const stop_seated = route99(node);
+	const capacity_seated = route100(node);
 	const structure0 = {
 		$path: 'expression.slice',
 		...(object_seated === undefined ? {} : { object: read(object_seated, carried, 1) }),
@@ -7138,7 +7250,7 @@ const expression_slice$283 = (
 	};
 	return structure0;
 };
-const expression_subscript$225 = (
+const expression_subscript$226 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7148,8 +7260,8 @@ const expression_subscript$225 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.subscript', carried);
-	const object_seated = route102(node);
-	const index_seated = route103(node);
+	const object_seated = route101(node);
+	const index_seated = route102(node);
 	const structure0 = {
 		$path: 'expression.subscript',
 		...(object_seated === undefined ? {} : { object: read(object_seated, carried, 1) }),
@@ -7157,7 +7269,7 @@ const expression_subscript$225 = (
 	};
 	return structure0;
 };
-const expression_unary_bitwise_not$235 = (
+const expression_unary_bitwise_not$236 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7171,14 +7283,14 @@ const expression_unary_bitwise_not$235 = (
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.unary.bitwise_not', carried);
-	const argument_seated = route94(node);
+	const argument_seated = route93(node);
 	const structure0 = {
 		$path: 'expression.unary.bitwise_not',
 		...(argument_seated === undefined ? {} : { argument: read(argument_seated, carried, 1) })
 	};
 	return structure0;
 };
-const expression_unary_deref$235 = (
+const expression_unary_deref$236 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7188,18 +7300,18 @@ const expression_unary_deref$235 = (
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
-	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 36)
+	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 35)
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.unary.deref', carried);
-	const argument_seated = route94(node);
+	const argument_seated = route93(node);
 	const structure0 = {
 		$path: 'expression.unary.deref',
 		...(argument_seated === undefined ? {} : { argument: read(argument_seated, carried, 1) })
 	};
 	return structure0;
 };
-const expression_unary_negation$235 = (
+const expression_unary_negation$236 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7213,14 +7325,14 @@ const expression_unary_negation$235 = (
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.unary.negation', carried);
-	const argument_seated = route94(node);
+	const argument_seated = route93(node);
 	const structure0 = {
 		$path: 'expression.unary.negation',
 		...(argument_seated === undefined ? {} : { argument: read(argument_seated, carried, 1) })
 	};
 	return structure0;
 };
-const expression_unary_not$235 = (
+const expression_unary_not$236 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7234,14 +7346,14 @@ const expression_unary_not$235 = (
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.unary.not', carried);
-	const argument_seated = route94(node);
+	const argument_seated = route93(node);
 	const structure0 = {
 		$path: 'expression.unary.not',
 		...(argument_seated === undefined ? {} : { argument: read(argument_seated, carried, 1) })
 	};
 	return structure0;
 };
-const expression_unary_plus$235 = (
+const expression_unary_plus$236 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7255,14 +7367,14 @@ const expression_unary_plus$235 = (
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.unary.plus', carried);
-	const argument_seated = route94(node);
+	const argument_seated = route93(node);
 	const structure0 = {
 		$path: 'expression.unary.plus',
 		...(argument_seated === undefined ? {} : { argument: read(argument_seated, carried, 1) })
 	};
 	return structure0;
 };
-const expression_unary_receive$235 = (
+const expression_unary_receive$236 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7276,14 +7388,14 @@ const expression_unary_receive$235 = (
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.unary.receive', carried);
-	const argument_seated = route94(node);
+	const argument_seated = route93(node);
 	const structure0 = {
 		$path: 'expression.unary.receive',
 		...(argument_seated === undefined ? {} : { argument: read(argument_seated, carried, 1) })
 	};
 	return structure0;
 };
-const expression_update_decrement$194 = (
+const expression_update_decrement$195 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7293,14 +7405,14 @@ const expression_update_decrement$194 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.update.decrement', carried);
-	const argument_seated = route104(node);
+	const argument_seated = route103(node);
 	const structure0 = {
 		$path: 'expression.update.decrement',
 		...(argument_seated === undefined ? {} : { argument: read(argument_seated, carried, 1) })
 	};
 	return structure0;
 };
-const expression_update_increment$193 = (
+const expression_update_increment$194 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7310,14 +7422,14 @@ const expression_update_increment$193 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.update.increment', carried);
-	const argument_seated = route105(node);
+	const argument_seated = route104(node);
 	const structure0 = {
 		$path: 'expression.update.increment',
 		...(argument_seated === undefined ? {} : { argument: read(argument_seated, carried, 1) })
 	};
 	return structure0;
 };
-const file$144 = (
+const file$145 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7327,10 +7439,12 @@ const file$144 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'file', carried);
-	const statements_seated = route106(node);
+	const statements_seated = route105(node);
+	const package_seated = route106(node);
 	const structure0 = {
 		$path: 'file',
-		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1)
+		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1),
+		...(package_seated === undefined ? {} : { package: read(package_seated, carried, 1) })
 	};
 	return structure0;
 };
@@ -7359,7 +7473,7 @@ const identifier$1 = (
 	if (own !== undefined) return spelledText(node, own, mode, true, 'identifier', carried);
 	return spelledText(node, valueText(node, fixedText), mode, true, 'identifier', carried);
 };
-const identifier_qualified$237 = (
+const identifier_qualified$238 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7386,7 +7500,7 @@ const literal_boolean_false$84 = (
 	_mode: number,
 	_extra?: any
 ): any => {
-	return { $path: 'literal.boolean.false' };
+	return { $path: 'literal.boolean.false', $value: false };
 };
 const literal_boolean_true$83 = (
 	_node: any,
@@ -7396,9 +7510,9 @@ const literal_boolean_true$83 = (
 	_mode: number,
 	_extra?: any
 ): any => {
-	return { $path: 'literal.boolean.true' };
+	return { $path: 'literal.boolean.true', $value: true };
 };
-const literal_character$128 = (
+const literal_character$129 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7415,7 +7529,7 @@ const literal_character$128 = (
 	};
 	return structure0;
 };
-const literal_character$129 = (
+const literal_character$130 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7432,7 +7546,7 @@ const literal_character$129 = (
 	};
 	return structure0;
 };
-const literal_character$130 = (
+const literal_character$131 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7449,7 +7563,7 @@ const literal_character$130 = (
 	};
 	return structure0;
 };
-const literal_character$133 = (
+const literal_character$134 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7466,7 +7580,7 @@ const literal_character$133 = (
 	};
 	return structure0;
 };
-const literal_character$131 = (
+const literal_character$132 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7483,7 +7597,7 @@ const literal_character$131 = (
 	};
 	return structure0;
 };
-const literal_character$132 = (
+const literal_character$133 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7510,7 +7624,7 @@ const literal_null$82 = (
 ): any => {
 	return { $path: 'literal.null' };
 };
-const literal_number_float$118 = (
+const literal_number_float$119 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7518,8 +7632,16 @@ const literal_number_float$118 = (
 	_mode: number,
 	_extra?: any
 ): any => {
-	const node_content = node.content();
-	const scalar = floatFrom(joinedText([valueText(node_content, fixedText)]));
+	const node_integer = node.integer();
+	const node_fraction = node.fraction();
+	const node_exponent = node.exponent();
+	const node_exponentSign = node.exponentSign();
+	const scalar = decimalFrom(
+		valueText(node_integer, fixedText),
+		valueText(node_fraction, fixedText),
+		valueText(node_exponent, fixedText),
+		valueText(node_exponentSign, fixedText)
+	);
 	if (scalar === undefined) return kept(node, { reason: 'scalar' }, carried);
 	const flags = ['imaginary'];
 	const structure0 = {
@@ -7527,9 +7649,12 @@ const literal_number_float$118 = (
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		$value: scalar
 	};
+	const node_marker = node.marker();
+	const unread = lostIn(node_marker, false) ? 'marker' : undefined;
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
-const literal_number_float$109 = (
+const literal_number_float$110 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7550,7 +7675,7 @@ const literal_number_float$109 = (
 	if (scalar === undefined) return kept(node, { reason: 'scalar' }, carried);
 	return { $path: 'literal.number.float', $value: scalar };
 };
-const literal_number_float_hex$121 = (
+const literal_number_float_hex$122 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7569,7 +7694,7 @@ const literal_number_float_hex$121 = (
 	};
 	return structure0;
 };
-const literal_number_float_hex$112 = (
+const literal_number_float_hex$113 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7581,7 +7706,7 @@ const literal_number_float_hex$112 = (
 	if (scalar === undefined) return kept(node, { reason: 'scalar' }, carried);
 	return { $path: 'literal.number.float.hex', $value: scalar };
 };
-const literal_number_float_leading_point$119 = (
+const literal_number_float_leading_point$120 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7589,8 +7714,15 @@ const literal_number_float_leading_point$119 = (
 	_mode: number,
 	_extra?: any
 ): any => {
-	const node_content = node.content();
-	const scalar = floatFrom(joinedText([valueText(node_content, fixedText)]));
+	const node_fraction = node.fraction();
+	const node_exponent = node.exponent();
+	const node_exponentSign = node.exponentSign();
+	const scalar = decimalFrom(
+		undefined,
+		valueText(node_fraction, fixedText),
+		valueText(node_exponent, fixedText),
+		valueText(node_exponentSign, fixedText)
+	);
 	if (scalar === undefined) return kept(node, { reason: 'scalar' }, carried);
 	const flags = ['imaginary'];
 	const structure0 = {
@@ -7598,9 +7730,12 @@ const literal_number_float_leading_point$119 = (
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		$value: scalar
 	};
+	const node_marker = node.marker();
+	const unread = lostIn(node_marker, false) ? 'marker' : undefined;
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
-const literal_number_float_leading_point$110 = (
+const literal_number_float_leading_point$111 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7620,7 +7755,7 @@ const literal_number_float_leading_point$110 = (
 	if (scalar === undefined) return kept(node, { reason: 'scalar' }, carried);
 	return { $path: 'literal.number.float.leading_point', $value: scalar };
 };
-const literal_number_float_scientific$120 = (
+const literal_number_float_scientific$121 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7628,8 +7763,15 @@ const literal_number_float_scientific$120 = (
 	_mode: number,
 	_extra?: any
 ): any => {
-	const node_content = node.content();
-	const scalar = floatFrom(joinedText([valueText(node_content, fixedText)]));
+	const node_integer = node.integer();
+	const node_exponent = node.exponent();
+	const node_exponentSign = node.exponentSign();
+	const scalar = decimalFrom(
+		valueText(node_integer, fixedText),
+		undefined,
+		valueText(node_exponent, fixedText),
+		valueText(node_exponentSign, fixedText)
+	);
 	if (scalar === undefined) return kept(node, { reason: 'scalar' }, carried);
 	const flags = ['imaginary'];
 	const structure0 = {
@@ -7637,9 +7779,12 @@ const literal_number_float_scientific$120 = (
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		$value: scalar
 	};
+	const node_marker = node.marker();
+	const unread = lostIn(node_marker, false) ? 'marker' : undefined;
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
-const literal_number_float_scientific$111 = (
+const literal_number_float_scientific$112 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7659,7 +7804,7 @@ const literal_number_float_scientific$111 = (
 	if (scalar === undefined) return kept(node, { reason: 'scalar' }, carried);
 	return { $path: 'literal.number.float.scientific', $value: scalar };
 };
-const literal_number_integer$122 = (
+const literal_number_integer$123 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7671,7 +7816,7 @@ const literal_number_integer$122 = (
 	if (scalar === undefined) return kept(node, { reason: 'scalar' }, carried);
 	return { $path: 'literal.number.integer', $value: scalar };
 };
-const literal_number_integer_binary$123 = (
+const literal_number_integer_binary$124 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7684,7 +7829,7 @@ const literal_number_integer_binary$123 = (
 	if (scalar === undefined) return kept(node, { reason: 'scalar' }, carried);
 	return { $path: 'literal.number.integer.binary', $value: scalar };
 };
-const literal_number_integer_hex$126 = (
+const literal_number_integer_hex$127 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7697,7 +7842,7 @@ const literal_number_integer_hex$126 = (
 	if (scalar === undefined) return kept(node, { reason: 'scalar' }, carried);
 	return { $path: 'literal.number.integer.hex', $value: scalar };
 };
-const literal_number_integer_imaginary$114 = (
+const literal_number_integer_imaginary$115 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7710,7 +7855,7 @@ const literal_number_integer_imaginary$114 = (
 	if (scalar === undefined) return kept(node, { reason: 'scalar' }, carried);
 	return { $path: 'literal.number.integer.imaginary', $value: scalar };
 };
-const literal_number_integer_imaginary_binary$115 = (
+const literal_number_integer_imaginary_binary$116 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7723,7 +7868,7 @@ const literal_number_integer_imaginary_binary$115 = (
 	if (scalar === undefined) return kept(node, { reason: 'scalar' }, carried);
 	return { $path: 'literal.number.integer.imaginary.binary', $value: scalar };
 };
-const literal_number_integer_imaginary_hex$117 = (
+const literal_number_integer_imaginary_hex$118 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7736,7 +7881,7 @@ const literal_number_integer_imaginary_hex$117 = (
 	if (scalar === undefined) return kept(node, { reason: 'scalar' }, carried);
 	return { $path: 'literal.number.integer.imaginary.hex', $value: scalar };
 };
-const literal_number_integer_imaginary_octal$116 = (
+const literal_number_integer_imaginary_octal$117 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7749,7 +7894,7 @@ const literal_number_integer_imaginary_octal$116 = (
 	if (scalar === undefined) return kept(node, { reason: 'scalar' }, carried);
 	return { $path: 'literal.number.integer.imaginary.octal', $value: scalar };
 };
-const literal_number_integer_octal$124 = (
+const literal_number_integer_octal$125 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7762,7 +7907,7 @@ const literal_number_integer_octal$124 = (
 	if (scalar === undefined) return kept(node, { reason: 'scalar' }, carried);
 	return { $path: 'literal.number.integer.octal', $value: scalar };
 };
-const literal_number_integer_octal_legacy$125 = (
+const literal_number_integer_octal_legacy$126 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7775,7 +7920,7 @@ const literal_number_integer_octal_legacy$125 = (
 	if (scalar === undefined) return kept(node, { reason: 'scalar' }, carried);
 	return { $path: 'literal.number.integer.octal.legacy', $value: scalar };
 };
-const literal_string$239 = (
+const literal_string$240 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7791,36 +7936,6 @@ const literal_string$239 = (
 		elements: elements_seated === undefined ? [] : read(elements_seated, carried, 1)
 	};
 	return structure0;
-};
-const literal_string_escape$104 = (
-	node: any,
-	_held: any,
-	_placed: any,
-	carried: ((node: any, carry: any) => unknown) | undefined,
-	_mode: number,
-	_extra?: any
-): any => {
-	const node_content = node.content();
-	const content_0 = node_content;
-	const content_texts = asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText));
-	return content_texts.every((text: string | undefined) => text !== undefined)
-		? { $path: 'literal.string.escape', $value: content_texts.join('') }
-		: kept(node, { reason: 'text' }, carried);
-};
-const literal_string_escape$106 = (
-	node: any,
-	_held: any,
-	_placed: any,
-	carried: ((node: any, carry: any) => unknown) | undefined,
-	_mode: number,
-	_extra?: any
-): any => {
-	const node_content = node.content();
-	const content_0 = node_content;
-	const content_texts = asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText));
-	return content_texts.every((text: string | undefined) => text !== undefined)
-		? { $path: 'literal.string.escape', $value: content_texts.join('') }
-		: kept(node, { reason: 'text' }, carried);
 };
 const literal_string_escape$105 = (
 	node: any,
@@ -7852,6 +7967,21 @@ const literal_string_escape$107 = (
 		? { $path: 'literal.string.escape', $value: content_texts.join('') }
 		: kept(node, { reason: 'text' }, carried);
 };
+const literal_string_escape$106 = (
+	node: any,
+	_held: any,
+	_placed: any,
+	carried: ((node: any, carry: any) => unknown) | undefined,
+	_mode: number,
+	_extra?: any
+): any => {
+	const node_content = node.content();
+	const content_0 = node_content;
+	const content_texts = asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText));
+	return content_texts.every((text: string | undefined) => text !== undefined)
+		? { $path: 'literal.string.escape', $value: content_texts.join('') }
+		: kept(node, { reason: 'text' }, carried);
+};
 const literal_string_escape$108 = (
 	node: any,
 	_held: any,
@@ -7867,7 +7997,22 @@ const literal_string_escape$108 = (
 		? { $path: 'literal.string.escape', $value: content_texts.join('') }
 		: kept(node, { reason: 'text' }, carried);
 };
-const literal_string_raw$238 = (
+const literal_string_escape$109 = (
+	node: any,
+	_held: any,
+	_placed: any,
+	carried: ((node: any, carry: any) => unknown) | undefined,
+	_mode: number,
+	_extra?: any
+): any => {
+	const node_content = node.content();
+	const content_0 = node_content;
+	const content_texts = asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText));
+	return content_texts.every((text: string | undefined) => text !== undefined)
+		? { $path: 'literal.string.escape', $value: content_texts.join('') }
+		: kept(node, { reason: 'text' }, carried);
+};
+const literal_string_raw$239 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7906,7 +8051,7 @@ const literal_string_text$86 = (
 	if (own !== undefined) return spelledText(node, own, mode, true, 'literal.string.text', carried);
 	return spelledText(node, valueText(node, fixedText), mode, true, 'literal.string.text', carried);
 };
-const pattern_wildcard$8 = (
+const pattern_wildcard$7 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7919,7 +8064,7 @@ const pattern_wildcard$8 = (
 	const structure0 = { $path: 'pattern.wildcard' };
 	return structure0;
 };
-const statement_block$185 = (
+const statement_block$186 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7936,7 +8081,7 @@ const statement_block$185 = (
 	};
 	return structure0;
 };
-const statement_break$200 = (
+const statement_break$201 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7953,7 +8098,7 @@ const statement_break$200 = (
 	};
 	return structure0;
 };
-const statement_continue$201 = (
+const statement_continue$202 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7970,7 +8115,7 @@ const statement_continue$201 = (
 	};
 	return structure0;
 };
-const statement_defer$205 = (
+const statement_defer$206 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7987,7 +8132,7 @@ const statement_defer$205 = (
 	};
 	return structure0;
 };
-const statement_empty$188 = (
+const statement_empty$189 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -8000,7 +8145,7 @@ const statement_empty$188 = (
 	const structure0 = { $path: 'statement.empty' };
 	return structure0;
 };
-const statement_fallthrough$199 = (
+const statement_fallthrough$200 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -8013,7 +8158,7 @@ const statement_fallthrough$199 = (
 	const structure0 = { $path: 'statement.fallthrough' };
 	return structure0;
 };
-const statement_go$204 = (
+const statement_go$205 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -8030,7 +8175,7 @@ const statement_go$204 = (
 	};
 	return structure0;
 };
-const statement_goto$202 = (
+const statement_goto$203 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -8047,7 +8192,7 @@ const statement_goto$202 = (
 	};
 	return structure0;
 };
-const statement_if$206 = (
+const statement_if$207 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -8070,7 +8215,7 @@ const statement_if$206 = (
 	};
 	return structure0;
 };
-const statement_import$146 = (
+const statement_import$147 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -8087,7 +8232,7 @@ const statement_import$146 = (
 	};
 	return structure0;
 };
-const statement_labeled$198 = (
+const statement_labeled$199 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -8104,7 +8249,7 @@ const statement_labeled$198 = (
 	};
 	return structure0;
 };
-const statement_labeled$197 = (
+const statement_labeled$198 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -8123,7 +8268,7 @@ const statement_labeled$197 = (
 	};
 	return structure0;
 };
-const statement_loop$274 = (
+const statement_loop$276 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -8140,7 +8285,7 @@ const statement_loop$274 = (
 	};
 	return structure0;
 };
-const statement_loop_counted$276 = (
+const statement_loop_counted$278 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -8163,7 +8308,7 @@ const statement_loop_counted$276 = (
 	};
 	return structure0;
 };
-const statement_loop_for_each$277 = (
+const statement_loop_for_each$279 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -8178,7 +8323,7 @@ const statement_loop_for_each$277 = (
 	const value_seated = route137(node);
 	const statements_seated = route138(node);
 	const node_clause = node.clause();
-	const flags = presentItems(node_clause).some((item0: any) => valueKind(item0) === 280) ? ['define'] : [];
+	const flags = presentItems(node_clause).some((item0: any) => valueKind(item0) === 282) ? ['define'] : [];
 	const structure0 = {
 		$path: 'statement.loop.for_each',
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
@@ -8189,7 +8334,7 @@ const statement_loop_for_each$277 = (
 	};
 	return structure0;
 };
-const statement_loop_while$275 = (
+const statement_loop_while$277 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -8208,7 +8353,7 @@ const statement_loop_while$275 = (
 	};
 	return structure0;
 };
-const statement_return$203 = (
+const statement_return$204 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -8225,7 +8370,7 @@ const statement_return$203 = (
 	};
 	return structure0;
 };
-const statement_select$216 = (
+const statement_select$217 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -8242,7 +8387,7 @@ const statement_select$216 = (
 	};
 	return structure0;
 };
-const statement_send$191 = (
+const statement_send$192 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -8261,7 +8406,7 @@ const statement_send$191 = (
 	};
 	return structure0;
 };
-const statement_switch$210 = (
+const statement_switch$211 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -8282,7 +8427,7 @@ const statement_switch$210 = (
 	};
 	return structure0;
 };
-const statement_switch_type$213 = (
+const statement_switch_type$214 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -8303,12 +8448,12 @@ const statement_switch_type$213 = (
 		cases: cases_seated === undefined ? [] : read(cases_seated, carried, 1),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) })
 	};
-	const node_alias = storedRead(node, nativeSlots[213]!.alias!, 'alias', '_alias');
-	const unread = unreadIn(node_alias, unread8);
+	const node_alias = storedRead(node, nativeSlots[214]!.alias!, 'alias', '_alias');
+	const unread = unreadIn(node_alias, unread6);
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
-const type_channel$266 = (
+const type_channel$268 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -8325,7 +8470,7 @@ const type_channel$266 = (
 	};
 	return structure0;
 };
-const type_channel_receive_only$268 = (
+const type_channel_receive_only$270 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -8342,7 +8487,7 @@ const type_channel_receive_only$268 = (
 	};
 	return structure0;
 };
-const type_channel_send_only$267 = (
+const type_channel_send_only$269 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -8359,7 +8504,7 @@ const type_channel_send_only$267 = (
 	};
 	return structure0;
 };
-const type_declaration_interface$179 = (
+const type_declaration_interface$180 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -8378,7 +8523,7 @@ const type_declaration_interface$179 = (
 	};
 	return structure0;
 };
-const type_expression_binary_logical_or$293 = (
+const type_expression_binary_logical_or$295 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -8395,7 +8540,7 @@ const type_expression_binary_logical_or$293 = (
 	};
 	return structure0;
 };
-const type_expression_collection_list$174 = (
+const type_expression_collection_list$175 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -8412,7 +8557,7 @@ const type_expression_collection_list$174 = (
 	};
 	return structure0;
 };
-const type_expression_collection_list_sized$173 = (
+const type_expression_collection_list_sized$174 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -8429,7 +8574,7 @@ const type_expression_collection_list_sized$173 = (
 	};
 	return structure0;
 };
-const type_expression_collection_list_sized$172 = (
+const type_expression_collection_list_sized$173 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -8448,7 +8593,7 @@ const type_expression_collection_list_sized$172 = (
 	};
 	return structure0;
 };
-const type_expression_collection_map$182 = (
+const type_expression_collection_map$183 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -8467,7 +8612,7 @@ const type_expression_collection_map$182 = (
 	};
 	return structure0;
 };
-const type_expression_collection_object$175 = (
+const type_expression_collection_object$176 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -8484,7 +8629,7 @@ const type_expression_collection_object$175 = (
 	};
 	return structure0;
 };
-const type_expression_function$184 = (
+const type_expression_function$185 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -8494,19 +8639,19 @@ const type_expression_function$184 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.expression.function', carried);
-	const parameters_seated = route165(node);
-	const results_seated = route166(node);
+	const results_seated = route165(node);
+	const parameters_seated = route166(node);
 	const structure0 = {
 		$path: 'type.expression.function',
-		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
-		results: results_seated === undefined ? [] : read(results_seated, carried, 1)
+		results: results_seated === undefined ? [] : read(results_seated, carried, 1),
+		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1)
 	};
 	const node_results = node.results();
-	const unread = unreadIn(node_results, unread1);
+	const unread = unreadIn(node_results, unread0);
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
-const type_expression_instantiation$169 = (
+const type_expression_instantiation$170 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -8525,7 +8670,7 @@ const type_expression_instantiation$169 = (
 	};
 	return structure0;
 };
-const type_expression_parenthesized$167 = (
+const type_expression_parenthesized$168 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -8542,7 +8687,7 @@ const type_expression_parenthesized$167 = (
 	};
 	return structure0;
 };
-const type_expression_reference$294 = (
+const type_expression_reference$296 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -8559,7 +8704,7 @@ const type_expression_reference$294 = (
 	};
 	return structure0;
 };
-const type_expression_reference$171 = (
+const type_expression_reference$172 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -8585,7 +8730,7 @@ const type_expression_reference$171 = (
 	const type_c1 = fallback === undefined ? undefined : fallback.type_c1;
 	const type_f1 =
 		type_c1 !== undefined &&
-		(Array.isArray(type_c1) ? type_c1.every((at: any) => open25(at) !== unfit) : open25(type_c1) !== unfit);
+		(Array.isArray(type_c1) ? type_c1.every((at: any) => open26(at) !== unfit) : open26(type_c1) !== unfit);
 	const type_s0 = type_c0 === undefined ? undefined : slotValue(type_c0, seat163, false, false, false);
 	const type_s1 = type_c1 === undefined ? undefined : slotValue(type_c1, seat164, false, false, false);
 	const type_seated =
@@ -8604,7 +8749,7 @@ const type_expression_reference$171 = (
 	};
 	return structure0;
 };
-const type_expression_unary_underlying$176 = (
+const type_expression_unary_underlying$177 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -8621,7 +8766,7 @@ const type_expression_unary_underlying$176 = (
 	};
 	return structure0;
 };
-const type_primitive_boolean$16 = (
+const type_primitive_boolean$15 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -8634,7 +8779,7 @@ const type_primitive_boolean$16 = (
 	const structure0 = { $path: 'type.primitive.boolean' };
 	return structure0;
 };
-const type_primitive_character$31 = (
+const type_primitive_character$30 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -8647,7 +8792,7 @@ const type_primitive_character$31 = (
 	const structure0 = { $path: 'type.primitive.character' };
 	return structure0;
 };
-const type_primitive_floating_float32$29 = (
+const type_primitive_floating_float32$28 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -8660,7 +8805,7 @@ const type_primitive_floating_float32$29 = (
 	const structure0 = { $path: 'type.primitive.floating.float32' };
 	return structure0;
 };
-const type_primitive_floating_float64$30 = (
+const type_primitive_floating_float64$29 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -8673,7 +8818,7 @@ const type_primitive_floating_float64$30 = (
 	const structure0 = { $path: 'type.primitive.floating.float64' };
 	return structure0;
 };
-const type_primitive_integral$18 = (
+const type_primitive_integral$17 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -8686,7 +8831,7 @@ const type_primitive_integral$18 = (
 	const structure0 = { $path: 'type.primitive.integral' };
 	return structure0;
 };
-const type_primitive_integral$23 = (
+const type_primitive_integral$22 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -8701,7 +8846,7 @@ const type_primitive_integral$23 = (
 	const structure0 = { $path: 'type.primitive.integral' };
 	return structure0;
 };
-const type_primitive_integral_int16$20 = (
+const type_primitive_integral_int16$19 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -8714,7 +8859,7 @@ const type_primitive_integral_int16$20 = (
 	const structure0 = { $path: 'type.primitive.integral.int16' };
 	return structure0;
 };
-const type_primitive_integral_int16$25 = (
+const type_primitive_integral_int16$24 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -8729,7 +8874,7 @@ const type_primitive_integral_int16$25 = (
 	const structure0 = { $path: 'type.primitive.integral.int16' };
 	return structure0;
 };
-const type_primitive_integral_int32$21 = (
+const type_primitive_integral_int32$20 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -8742,7 +8887,7 @@ const type_primitive_integral_int32$21 = (
 	const structure0 = { $path: 'type.primitive.integral.int32' };
 	return structure0;
 };
-const type_primitive_integral_int32$26 = (
+const type_primitive_integral_int32$25 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -8757,7 +8902,7 @@ const type_primitive_integral_int32$26 = (
 	const structure0 = { $path: 'type.primitive.integral.int32' };
 	return structure0;
 };
-const type_primitive_integral_int64$22 = (
+const type_primitive_integral_int64$21 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -8770,7 +8915,7 @@ const type_primitive_integral_int64$22 = (
 	const structure0 = { $path: 'type.primitive.integral.int64' };
 	return structure0;
 };
-const type_primitive_integral_int64$27 = (
+const type_primitive_integral_int64$26 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -8785,7 +8930,7 @@ const type_primitive_integral_int64$27 = (
 	const structure0 = { $path: 'type.primitive.integral.int64' };
 	return structure0;
 };
-const type_primitive_integral_int8$19 = (
+const type_primitive_integral_int8$18 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -8798,7 +8943,7 @@ const type_primitive_integral_int8$19 = (
 	const structure0 = { $path: 'type.primitive.integral.int8' };
 	return structure0;
 };
-const type_primitive_integral_int8$24 = (
+const type_primitive_integral_int8$23 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -8813,7 +8958,7 @@ const type_primitive_integral_int8$24 = (
 	const structure0 = { $path: 'type.primitive.integral.int8' };
 	return structure0;
 };
-const type_primitive_integral_size$28 = (
+const type_primitive_integral_size$27 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -8828,7 +8973,7 @@ const type_primitive_integral_size$28 = (
 	const structure0 = { $path: 'type.primitive.integral.size' };
 	return structure0;
 };
-const type_primitive_string$17 = (
+const type_primitive_string$16 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -8863,7 +9008,7 @@ const read1 = (
 	const placed = undefined;
 	return identifier$1(node, held, placed, carried, mode, extra);
 };
-const read8 = (
+const read7 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -8883,9 +9028,9 @@ const read8 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return pattern_wildcard$8(node, held, placed, carried, mode, extra);
+	return pattern_wildcard$7(node, held, placed, carried, mode, extra);
 };
-const read16 = (
+const read15 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -8905,9 +9050,9 @@ const read16 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return type_primitive_boolean$16(node, held, placed, carried, mode, extra);
+	return type_primitive_boolean$15(node, held, placed, carried, mode, extra);
 };
-const read17 = (
+const read16 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -8927,9 +9072,9 @@ const read17 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return type_primitive_string$17(node, held, placed, carried, mode, extra);
+	return type_primitive_string$16(node, held, placed, carried, mode, extra);
 };
-const read18 = (
+const read17 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -8949,9 +9094,9 @@ const read18 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return type_primitive_integral$18(node, held, placed, carried, mode, extra);
+	return type_primitive_integral$17(node, held, placed, carried, mode, extra);
 };
-const read19 = (
+const read18 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -8971,9 +9116,9 @@ const read19 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return type_primitive_integral_int8$19(node, held, placed, carried, mode, extra);
+	return type_primitive_integral_int8$18(node, held, placed, carried, mode, extra);
 };
-const read20 = (
+const read19 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -8993,9 +9138,9 @@ const read20 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return type_primitive_integral_int16$20(node, held, placed, carried, mode, extra);
+	return type_primitive_integral_int16$19(node, held, placed, carried, mode, extra);
 };
-const read21 = (
+const read20 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -9015,9 +9160,9 @@ const read21 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return type_primitive_integral_int32$21(node, held, placed, carried, mode, extra);
+	return type_primitive_integral_int32$20(node, held, placed, carried, mode, extra);
 };
-const read22 = (
+const read21 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -9037,9 +9182,9 @@ const read22 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return type_primitive_integral_int64$22(node, held, placed, carried, mode, extra);
+	return type_primitive_integral_int64$21(node, held, placed, carried, mode, extra);
 };
-const read23 = (
+const read22 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -9059,9 +9204,9 @@ const read23 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return type_primitive_integral$23(node, held, placed, carried, mode, extra);
+	return type_primitive_integral$22(node, held, placed, carried, mode, extra);
 };
-const read24 = (
+const read23 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -9081,9 +9226,9 @@ const read24 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return type_primitive_integral_int8$24(node, held, placed, carried, mode, extra);
+	return type_primitive_integral_int8$23(node, held, placed, carried, mode, extra);
 };
-const read25 = (
+const read24 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -9103,9 +9248,9 @@ const read25 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return type_primitive_integral_int16$25(node, held, placed, carried, mode, extra);
+	return type_primitive_integral_int16$24(node, held, placed, carried, mode, extra);
 };
-const read26 = (
+const read25 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -9125,9 +9270,9 @@ const read26 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return type_primitive_integral_int32$26(node, held, placed, carried, mode, extra);
+	return type_primitive_integral_int32$25(node, held, placed, carried, mode, extra);
 };
-const read27 = (
+const read26 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -9147,9 +9292,9 @@ const read27 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return type_primitive_integral_int64$27(node, held, placed, carried, mode, extra);
+	return type_primitive_integral_int64$26(node, held, placed, carried, mode, extra);
 };
-const read28 = (
+const read27 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -9169,9 +9314,9 @@ const read28 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return type_primitive_integral_size$28(node, held, placed, carried, mode, extra);
+	return type_primitive_integral_size$27(node, held, placed, carried, mode, extra);
 };
-const read29 = (
+const read28 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -9191,9 +9336,9 @@ const read29 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return type_primitive_floating_float32$29(node, held, placed, carried, mode, extra);
+	return type_primitive_floating_float32$28(node, held, placed, carried, mode, extra);
 };
-const read30 = (
+const read29 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -9213,9 +9358,9 @@ const read30 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return type_primitive_floating_float64$30(node, held, placed, carried, mode, extra);
+	return type_primitive_floating_float64$29(node, held, placed, carried, mode, extra);
 };
-const read31 = (
+const read30 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -9235,7 +9380,7 @@ const read31 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return type_primitive_character$31(node, held, placed, carried, mode, extra);
+	return type_primitive_character$30(node, held, placed, carried, mode, extra);
 };
 const read82 = (
 	node: any,
@@ -9369,7 +9514,7 @@ const read87 = (
 	const placed = undefined;
 	return literal_string_text$87(node, held, placed, carried, mode, extra);
 };
-const read101 = (
+const read102 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -9389,9 +9534,9 @@ const read101 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return comment_line$101(node, held, placed, carried, mode, extra);
+	return comment_line$102(node, held, placed, carried, mode, extra);
 };
-const read102 = (
+const read103 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -9411,29 +9556,7 @@ const read102 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return comment_block$102(node, held, placed, carried, mode, extra);
-};
-const read104 = (
-	node: any,
-	_container: any,
-	held: any,
-	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	_fold?: ((kind: number) => number | undefined) | undefined,
-	extra?: any
-): any => {
-	const blocked = blockedBy(node, []);
-	if (blocked === 'opaque')
-		throw new Error(
-			"portable read: go's " +
-				'escape_sequence_simple' +
-				' token ' +
-				JSON.stringify(node.$verbatim) +
-				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
-		);
-	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
-	const placed = undefined;
-	return literal_string_escape$104(node, held, placed, carried, mode, extra);
+	return comment_block$103(node, held, placed, carried, mode, extra);
 };
 const read105 = (
 	node: any,
@@ -9448,7 +9571,7 @@ const read105 = (
 	if (blocked === 'opaque')
 		throw new Error(
 			"portable read: go's " +
-				'escape_sequence_octal' +
+				'escape_sequence_simple' +
 				' token ' +
 				JSON.stringify(node.$verbatim) +
 				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
@@ -9470,7 +9593,7 @@ const read106 = (
 	if (blocked === 'opaque')
 		throw new Error(
 			"portable read: go's " +
-				'escape_sequence_hex' +
+				'escape_sequence_octal' +
 				' token ' +
 				JSON.stringify(node.$verbatim) +
 				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
@@ -9492,7 +9615,7 @@ const read107 = (
 	if (blocked === 'opaque')
 		throw new Error(
 			"portable read: go's " +
-				'escape_sequence_unicode_fixed' +
+				'escape_sequence_hex' +
 				' token ' +
 				JSON.stringify(node.$verbatim) +
 				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
@@ -9514,7 +9637,7 @@ const read108 = (
 	if (blocked === 'opaque')
 		throw new Error(
 			"portable read: go's " +
-				'escape_sequence_unicode_wide' +
+				'escape_sequence_unicode_fixed' +
 				' token ' +
 				JSON.stringify(node.$verbatim) +
 				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
@@ -9536,6 +9659,28 @@ const read109 = (
 	if (blocked === 'opaque')
 		throw new Error(
 			"portable read: go's " +
+				'escape_sequence_unicode_wide' +
+				' token ' +
+				JSON.stringify(node.$verbatim) +
+				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
+		);
+	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
+	const placed = undefined;
+	return literal_string_escape$109(node, held, placed, carried, mode, extra);
+};
+const read110 = (
+	node: any,
+	_container: any,
+	held: any,
+	carried: ((node: any, carry: any) => unknown) | undefined,
+	mode: number,
+	_fold?: ((kind: number) => number | undefined) | undefined,
+	extra?: any
+): any => {
+	const blocked = blockedBy(node, []);
+	if (blocked === 'opaque')
+		throw new Error(
+			"portable read: go's " +
 				'float_literal_point' +
 				' token ' +
 				JSON.stringify(node.$verbatim) +
@@ -9543,9 +9688,9 @@ const read109 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return literal_number_float$109(node, held, placed, carried, mode, extra);
+	return literal_number_float$110(node, held, placed, carried, mode, extra);
 };
-const read110 = (
+const read111 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -9565,9 +9710,9 @@ const read110 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return literal_number_float_leading_point$110(node, held, placed, carried, mode, extra);
+	return literal_number_float_leading_point$111(node, held, placed, carried, mode, extra);
 };
-const read111 = (
+const read112 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -9587,9 +9732,9 @@ const read111 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return literal_number_float_scientific$111(node, held, placed, carried, mode, extra);
+	return literal_number_float_scientific$112(node, held, placed, carried, mode, extra);
 };
-const read112 = (
+const read113 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -9609,9 +9754,9 @@ const read112 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return literal_number_float_hex$112(node, held, placed, carried, mode, extra);
+	return literal_number_float_hex$113(node, held, placed, carried, mode, extra);
 };
-const read114 = (
+const read115 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -9631,9 +9776,9 @@ const read114 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return literal_number_integer_imaginary$114(node, held, placed, carried, mode, extra);
+	return literal_number_integer_imaginary$115(node, held, placed, carried, mode, extra);
 };
-const read115 = (
+const read116 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -9653,9 +9798,9 @@ const read115 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return literal_number_integer_imaginary_binary$115(node, held, placed, carried, mode, extra);
+	return literal_number_integer_imaginary_binary$116(node, held, placed, carried, mode, extra);
 };
-const read116 = (
+const read117 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -9675,9 +9820,9 @@ const read116 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return literal_number_integer_imaginary_octal$116(node, held, placed, carried, mode, extra);
+	return literal_number_integer_imaginary_octal$117(node, held, placed, carried, mode, extra);
 };
-const read117 = (
+const read118 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -9697,9 +9842,9 @@ const read117 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return literal_number_integer_imaginary_hex$117(node, held, placed, carried, mode, extra);
+	return literal_number_integer_imaginary_hex$118(node, held, placed, carried, mode, extra);
 };
-const read118 = (
+const read119 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -9719,9 +9864,9 @@ const read118 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return literal_number_float$118(node, held, placed, carried, mode, extra);
+	return literal_number_float$119(node, held, placed, carried, mode, extra);
 };
-const read119 = (
+const read120 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -9741,9 +9886,9 @@ const read119 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return literal_number_float_leading_point$119(node, held, placed, carried, mode, extra);
+	return literal_number_float_leading_point$120(node, held, placed, carried, mode, extra);
 };
-const read120 = (
+const read121 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -9763,9 +9908,9 @@ const read120 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return literal_number_float_scientific$120(node, held, placed, carried, mode, extra);
+	return literal_number_float_scientific$121(node, held, placed, carried, mode, extra);
 };
-const read121 = (
+const read122 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -9785,9 +9930,9 @@ const read121 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return literal_number_float_hex$121(node, held, placed, carried, mode, extra);
+	return literal_number_float_hex$122(node, held, placed, carried, mode, extra);
 };
-const read122 = (
+const read123 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -9807,9 +9952,9 @@ const read122 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return literal_number_integer$122(node, held, placed, carried, mode, extra);
+	return literal_number_integer$123(node, held, placed, carried, mode, extra);
 };
-const read123 = (
+const read124 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -9829,9 +9974,9 @@ const read123 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return literal_number_integer_binary$123(node, held, placed, carried, mode, extra);
+	return literal_number_integer_binary$124(node, held, placed, carried, mode, extra);
 };
-const read124 = (
+const read125 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -9851,9 +9996,9 @@ const read124 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return literal_number_integer_octal$124(node, held, placed, carried, mode, extra);
+	return literal_number_integer_octal$125(node, held, placed, carried, mode, extra);
 };
-const read125 = (
+const read126 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -9873,9 +10018,9 @@ const read125 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return literal_number_integer_octal_legacy$125(node, held, placed, carried, mode, extra);
+	return literal_number_integer_octal_legacy$126(node, held, placed, carried, mode, extra);
 };
-const read126 = (
+const read127 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -9895,29 +10040,7 @@ const read126 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return literal_number_integer_hex$126(node, held, placed, carried, mode, extra);
-};
-const read128 = (
-	node: any,
-	_container: any,
-	held: any,
-	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	_fold?: ((kind: number) => number | undefined) | undefined,
-	extra?: any
-): any => {
-	const blocked = blockedBy(node, []);
-	if (blocked === 'opaque')
-		throw new Error(
-			"portable read: go's " +
-				'rune_literal_plain' +
-				' token ' +
-				JSON.stringify(node.$verbatim) +
-				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
-		);
-	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
-	const placed = undefined;
-	return literal_character$128(node, held, placed, carried, mode, extra);
+	return literal_number_integer_hex$127(node, held, placed, carried, mode, extra);
 };
 const read129 = (
 	node: any,
@@ -9932,7 +10055,7 @@ const read129 = (
 	if (blocked === 'opaque')
 		throw new Error(
 			"portable read: go's " +
-				'rune_literal_escaped_hex' +
+				'rune_literal_plain' +
 				' token ' +
 				JSON.stringify(node.$verbatim) +
 				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
@@ -9954,7 +10077,7 @@ const read130 = (
 	if (blocked === 'opaque')
 		throw new Error(
 			"portable read: go's " +
-				'rune_literal_escaped_octal' +
+				'rune_literal_escaped_hex' +
 				' token ' +
 				JSON.stringify(node.$verbatim) +
 				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
@@ -9976,7 +10099,7 @@ const read131 = (
 	if (blocked === 'opaque')
 		throw new Error(
 			"portable read: go's " +
-				'rune_literal_escaped_unicode_fixed' +
+				'rune_literal_escaped_octal' +
 				' token ' +
 				JSON.stringify(node.$verbatim) +
 				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
@@ -9998,7 +10121,7 @@ const read132 = (
 	if (blocked === 'opaque')
 		throw new Error(
 			"portable read: go's " +
-				'rune_literal_escaped_unicode_wide' +
+				'rune_literal_escaped_unicode_fixed' +
 				' token ' +
 				JSON.stringify(node.$verbatim) +
 				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
@@ -10020,7 +10143,7 @@ const read133 = (
 	if (blocked === 'opaque')
 		throw new Error(
 			"portable read: go's " +
-				'rune_literal_escaped_simple' +
+				'rune_literal_escaped_unicode_wide' +
 				' token ' +
 				JSON.stringify(node.$verbatim) +
 				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
@@ -10029,7 +10152,29 @@ const read133 = (
 	const placed = undefined;
 	return literal_character$133(node, held, placed, carried, mode, extra);
 };
-const read144 = (
+const read134 = (
+	node: any,
+	_container: any,
+	held: any,
+	carried: ((node: any, carry: any) => unknown) | undefined,
+	mode: number,
+	_fold?: ((kind: number) => number | undefined) | undefined,
+	extra?: any
+): any => {
+	const blocked = blockedBy(node, []);
+	if (blocked === 'opaque')
+		throw new Error(
+			"portable read: go's " +
+				'rune_literal_escaped_simple' +
+				' token ' +
+				JSON.stringify(node.$verbatim) +
+				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
+		);
+	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
+	const placed = undefined;
+	return literal_character$134(node, held, placed, carried, mode, extra);
+};
+const read145 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -10049,9 +10194,9 @@ const read144 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return file$144(node, held, placed, carried, mode, extra);
+	return file$145(node, held, placed, carried, mode, extra);
 };
-const read146 = (
+const read147 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -10071,9 +10216,9 @@ const read146 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return statement_import$146(node, held, placed, carried, mode, extra);
+	return statement_import$147(node, held, placed, carried, mode, extra);
 };
-const read147 = (
+const read148 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -10093,16 +10238,16 @@ const read147 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	switch (pathOf147(node)) {
+	switch (pathOf148(node)) {
 		case 'clause.import.wildcard':
-			return clause_import_wildcard$147(node, held, placed, carried, mode, extra);
+			return clause_import_wildcard$148(node, held, placed, carried, mode, extra);
 		case 'declaration.import.namespace':
-			return declaration_import_namespace$147(node, held, placed, carried, mode, extra);
+			return declaration_import_namespace$148(node, held, placed, carried, mode, extra);
 		default:
 			return unclaimed(node, carried, mode === 2);
 	}
 };
-const read151 = (
+const read152 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -10122,9 +10267,9 @@ const read151 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return declaration_constant$151(node, held, placed, carried, mode, extra);
+	return declaration_constant$152(node, held, placed, carried, mode, extra);
 };
-const read153 = (
+const read154 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -10144,9 +10289,9 @@ const read153 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return declaration_variable$153(node, held, placed, carried, mode, extra);
+	return declaration_variable$154(node, held, placed, carried, mode, extra);
 };
-const read156 = (
+const read157 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -10166,24 +10311,24 @@ const read156 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	switch (pathOf156(node)) {
+	switch (pathOf157(node)) {
 		case 'declaration.function':
-			return declaration_function$156(node, held, placed, carried, mode, extra);
+			return declaration_function$157(node, held, placed, carried, mode, extra);
 		case 'declaration.function.private':
-			return declaration_function_private$156(node, held, placed, carried, mode, extra);
+			return declaration_function_private$157(node, held, placed, carried, mode, extra);
 		case 'declaration.function.public':
-			return declaration_function_public$156(node, held, placed, carried, mode, extra);
+			return declaration_function_public$157(node, held, placed, carried, mode, extra);
 		case 'declaration.function.signature':
-			return declaration_function_signature$156(node, held, placed, carried, mode, extra);
+			return declaration_function_signature$157(node, held, placed, carried, mode, extra);
 		case 'declaration.function.signature.private':
-			return declaration_function_signature_private$156(node, held, placed, carried, mode, extra);
+			return declaration_function_signature_private$157(node, held, placed, carried, mode, extra);
 		case 'declaration.function.signature.public':
-			return declaration_function_signature_public$156(node, held, placed, carried, mode, extra);
+			return declaration_function_signature_public$157(node, held, placed, carried, mode, extra);
 		default:
 			return unclaimed(node, carried, mode === 2);
 	}
 };
-const read157 = (
+const read158 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -10203,24 +10348,24 @@ const read157 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	switch (pathOf157(node)) {
+	switch (pathOf158(node)) {
 		case 'declaration.member.method':
-			return declaration_member_method$157(node, held, placed, carried, mode, extra);
+			return declaration_member_method$158(node, held, placed, carried, mode, extra);
 		case 'declaration.member.method.private':
-			return declaration_member_method_private$157(node, held, placed, carried, mode, extra);
+			return declaration_member_method_private$158(node, held, placed, carried, mode, extra);
 		case 'declaration.member.method.public':
-			return declaration_member_method_public$157(node, held, placed, carried, mode, extra);
+			return declaration_member_method_public$158(node, held, placed, carried, mode, extra);
 		case 'declaration.member.method.signature':
-			return declaration_member_method_signature$157(node, held, placed, carried, mode, extra);
+			return declaration_member_method_signature$158(node, held, placed, carried, mode, extra);
 		case 'declaration.member.method.signature.private':
-			return declaration_member_method_signature_private$157(node, held, placed, carried, mode, extra);
+			return declaration_member_method_signature_private$158(node, held, placed, carried, mode, extra);
 		case 'declaration.member.method.signature.public':
-			return declaration_member_method_signature_public$157(node, held, placed, carried, mode, extra);
+			return declaration_member_method_signature_public$158(node, held, placed, carried, mode, extra);
 		default:
 			return unclaimed(node, carried, mode === 2);
 	}
 };
-const read159 = (
+const read160 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -10240,9 +10385,9 @@ const read159 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return declaration_type_parameter$159(node, held, placed, carried, mode, extra);
+	return declaration_type_parameter$160(node, held, placed, carried, mode, extra);
 };
-const read161 = (
+const read162 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -10262,11 +10407,11 @@ const read161 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return fold !== undefined && fold(161) === 288
-		? declaration_parameter$288(node, held, placed, carried, mode, extra)
-		: declaration_parameter$161(node, held, placed, carried, mode, extra);
+	return fold !== undefined && fold(162) === 290
+		? declaration_parameter$290(node, held, placed, carried, mode, extra)
+		: declaration_parameter$162(node, held, placed, carried, mode, extra);
 };
-const read162 = (
+const read163 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -10286,9 +10431,9 @@ const read162 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return declaration_parameter_variadic$162(node, held, placed, carried, mode, extra);
+	return declaration_parameter_variadic$163(node, held, placed, carried, mode, extra);
 };
-const read163 = (
+const read164 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -10308,18 +10453,18 @@ const read163 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	switch (pathOf163(node)) {
+	switch (pathOf164(node)) {
 		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$163(node, held, placed, carried, mode, extra);
+			return declaration_type_type_alias$164(node, held, placed, carried, mode, extra);
 		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$163(node, held, placed, carried, mode, extra);
+			return declaration_type_type_alias_private$164(node, held, placed, carried, mode, extra);
 		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$163(node, held, placed, carried, mode, extra);
+			return declaration_type_type_alias_public$164(node, held, placed, carried, mode, extra);
 		default:
 			return unclaimed(node, carried, mode === 2);
 	}
 };
-const read164 = (
+const read165 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -10339,9 +10484,9 @@ const read164 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return declaration_type_list$164(node, held, placed, carried, mode, extra);
+	return declaration_type_list$165(node, held, placed, carried, mode, extra);
 };
-const read165 = (
+const read166 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -10361,22 +10506,22 @@ const read165 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	switch (pathOf165(node)) {
+	switch (pathOf166(node)) {
 		case 'declaration.type.definition':
-			return declaration_type_definition$165(node, held, placed, carried, mode, extra);
+			return declaration_type_definition$166(node, held, placed, carried, mode, extra);
 		case 'declaration.type.interface':
-			return declaration_type_interface$165(node, held, placed, carried, mode, extra);
+			return declaration_type_interface$166(node, held, placed, carried, mode, extra);
 		case 'declaration.type.struct':
-			return declaration_type_struct$165(node, held, placed, carried, mode, extra);
+			return declaration_type_struct$166(node, held, placed, carried, mode, extra);
 		case 'declaration.type.struct.private':
-			return declaration_type_struct_private$165(node, held, placed, carried, mode, extra);
+			return declaration_type_struct_private$166(node, held, placed, carried, mode, extra);
 		case 'declaration.type.struct.public':
-			return declaration_type_struct_public$165(node, held, placed, carried, mode, extra);
+			return declaration_type_struct_public$166(node, held, placed, carried, mode, extra);
 		default:
 			return unclaimed(node, carried, mode === 2);
 	}
 };
-const read167 = (
+const read168 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -10396,9 +10541,9 @@ const read167 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return type_expression_parenthesized$167(node, held, placed, carried, mode, extra);
+	return type_expression_parenthesized$168(node, held, placed, carried, mode, extra);
 };
-const read169 = (
+const read170 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -10418,9 +10563,9 @@ const read169 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return type_expression_instantiation$169(node, held, placed, carried, mode, extra);
+	return type_expression_instantiation$170(node, held, placed, carried, mode, extra);
 };
-const read171 = (
+const read172 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -10440,31 +10585,9 @@ const read171 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return fold !== undefined && fold(171) === 294
-		? type_expression_reference$294(node, held, placed, carried, mode, extra)
-		: type_expression_reference$171(node, held, placed, carried, mode, extra);
-};
-const read172 = (
-	node: any,
-	_container: any,
-	held: any,
-	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	_fold?: ((kind: number) => number | undefined) | undefined,
-	extra?: any
-): any => {
-	const blocked = blockedBy(node, []);
-	if (blocked === 'opaque')
-		throw new Error(
-			"portable read: go's " +
-				'array_type' +
-				' token ' +
-				JSON.stringify(node.$verbatim) +
-				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
-		);
-	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
-	const placed = undefined;
-	return type_expression_collection_list_sized$172(node, held, placed, carried, mode, extra);
+	return fold !== undefined && fold(172) === 296
+		? type_expression_reference$296(node, held, placed, carried, mode, extra)
+		: type_expression_reference$172(node, held, placed, carried, mode, extra);
 };
 const read173 = (
 	node: any,
@@ -10479,7 +10602,7 @@ const read173 = (
 	if (blocked === 'opaque')
 		throw new Error(
 			"portable read: go's " +
-				'implicit_length_array_type' +
+				'array_type' +
 				' token ' +
 				JSON.stringify(node.$verbatim) +
 				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
@@ -10501,6 +10624,28 @@ const read174 = (
 	if (blocked === 'opaque')
 		throw new Error(
 			"portable read: go's " +
+				'implicit_length_array_type' +
+				' token ' +
+				JSON.stringify(node.$verbatim) +
+				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
+		);
+	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
+	const placed = undefined;
+	return type_expression_collection_list_sized$174(node, held, placed, carried, mode, extra);
+};
+const read175 = (
+	node: any,
+	_container: any,
+	held: any,
+	carried: ((node: any, carry: any) => unknown) | undefined,
+	mode: number,
+	_fold?: ((kind: number) => number | undefined) | undefined,
+	extra?: any
+): any => {
+	const blocked = blockedBy(node, []);
+	if (blocked === 'opaque')
+		throw new Error(
+			"portable read: go's " +
 				'slice_type' +
 				' token ' +
 				JSON.stringify(node.$verbatim) +
@@ -10508,9 +10653,9 @@ const read174 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return type_expression_collection_list$174(node, held, placed, carried, mode, extra);
+	return type_expression_collection_list$175(node, held, placed, carried, mode, extra);
 };
-const read175 = (
+const read176 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -10530,9 +10675,9 @@ const read175 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return type_expression_collection_object$175(node, held, placed, carried, mode, extra);
+	return type_expression_collection_object$176(node, held, placed, carried, mode, extra);
 };
-const read176 = (
+const read177 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -10552,9 +10697,9 @@ const read176 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return type_expression_unary_underlying$176(node, held, placed, carried, mode, extra);
+	return type_expression_unary_underlying$177(node, held, placed, carried, mode, extra);
 };
-const read179 = (
+const read180 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -10574,9 +10719,9 @@ const read179 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return type_declaration_interface$179(node, held, placed, carried, mode, extra);
+	return type_declaration_interface$180(node, held, placed, carried, mode, extra);
 };
-const read180 = (
+const read181 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -10596,18 +10741,18 @@ const read180 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	switch (pathOf180(node)) {
+	switch (pathOf181(node)) {
 		case 'declaration.member.method.signature':
-			return declaration_member_method_signature$180(node, held, placed, carried, mode, extra);
+			return declaration_member_method_signature$181(node, held, placed, carried, mode, extra);
 		case 'declaration.member.method.signature.private':
-			return declaration_member_method_signature_private$180(node, held, placed, carried, mode, extra);
+			return declaration_member_method_signature_private$181(node, held, placed, carried, mode, extra);
 		case 'declaration.member.method.signature.public':
-			return declaration_member_method_signature_public$180(node, held, placed, carried, mode, extra);
+			return declaration_member_method_signature_public$181(node, held, placed, carried, mode, extra);
 		default:
 			return unclaimed(node, carried, mode === 2);
 	}
 };
-const read182 = (
+const read183 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -10627,9 +10772,9 @@ const read182 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return type_expression_collection_map$182(node, held, placed, carried, mode, extra);
+	return type_expression_collection_map$183(node, held, placed, carried, mode, extra);
 };
-const read184 = (
+const read185 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -10649,9 +10794,9 @@ const read184 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return type_expression_function$184(node, held, placed, carried, mode, extra);
+	return type_expression_function$185(node, held, placed, carried, mode, extra);
 };
-const read185 = (
+const read186 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -10671,9 +10816,9 @@ const read185 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return statement_block$185(node, held, placed, carried, mode, extra);
+	return statement_block$186(node, held, placed, carried, mode, extra);
 };
-const read188 = (
+const read189 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -10693,9 +10838,9 @@ const read188 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return statement_empty$188(node, held, placed, carried, mode, extra);
+	return statement_empty$189(node, held, placed, carried, mode, extra);
 };
-const read191 = (
+const read192 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -10715,9 +10860,9 @@ const read191 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return statement_send$191(node, held, placed, carried, mode, extra);
+	return statement_send$192(node, held, placed, carried, mode, extra);
 };
-const read193 = (
+const read194 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -10737,9 +10882,9 @@ const read193 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return expression_update_increment$193(node, held, placed, carried, mode, extra);
+	return expression_update_increment$194(node, held, placed, carried, mode, extra);
 };
-const read194 = (
+const read195 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -10759,9 +10904,9 @@ const read194 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return expression_update_decrement$194(node, held, placed, carried, mode, extra);
+	return expression_update_decrement$195(node, held, placed, carried, mode, extra);
 };
-const read196 = (
+const read197 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -10781,29 +10926,7 @@ const read196 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return declaration_variable$196(node, held, placed, carried, mode, extra);
-};
-const read197 = (
-	node: any,
-	_container: any,
-	held: any,
-	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	_fold?: ((kind: number) => number | undefined) | undefined,
-	extra?: any
-): any => {
-	const blocked = blockedBy(node, []);
-	if (blocked === 'opaque')
-		throw new Error(
-			"portable read: go's " +
-				'labeled_statement' +
-				' token ' +
-				JSON.stringify(node.$verbatim) +
-				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
-		);
-	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
-	const placed = undefined;
-	return statement_labeled$197(node, held, placed, carried, mode, extra);
+	return declaration_variable$197(node, held, placed, carried, mode, extra);
 };
 const read198 = (
 	node: any,
@@ -10818,7 +10941,7 @@ const read198 = (
 	if (blocked === 'opaque')
 		throw new Error(
 			"portable read: go's " +
-				'empty_labeled_statement' +
+				'labeled_statement' +
 				' token ' +
 				JSON.stringify(node.$verbatim) +
 				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
@@ -10840,6 +10963,28 @@ const read199 = (
 	if (blocked === 'opaque')
 		throw new Error(
 			"portable read: go's " +
+				'empty_labeled_statement' +
+				' token ' +
+				JSON.stringify(node.$verbatim) +
+				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
+		);
+	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
+	const placed = undefined;
+	return statement_labeled$199(node, held, placed, carried, mode, extra);
+};
+const read200 = (
+	node: any,
+	_container: any,
+	held: any,
+	carried: ((node: any, carry: any) => unknown) | undefined,
+	mode: number,
+	_fold?: ((kind: number) => number | undefined) | undefined,
+	extra?: any
+): any => {
+	const blocked = blockedBy(node, []);
+	if (blocked === 'opaque')
+		throw new Error(
+			"portable read: go's " +
 				'fallthrough_statement' +
 				' token ' +
 				JSON.stringify(node.$verbatim) +
@@ -10847,9 +10992,9 @@ const read199 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return statement_fallthrough$199(node, held, placed, carried, mode, extra);
+	return statement_fallthrough$200(node, held, placed, carried, mode, extra);
 };
-const read200 = (
+const read201 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -10869,9 +11014,9 @@ const read200 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return statement_break$200(node, held, placed, carried, mode, extra);
+	return statement_break$201(node, held, placed, carried, mode, extra);
 };
-const read201 = (
+const read202 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -10891,9 +11036,9 @@ const read201 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return statement_continue$201(node, held, placed, carried, mode, extra);
+	return statement_continue$202(node, held, placed, carried, mode, extra);
 };
-const read202 = (
+const read203 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -10913,9 +11058,9 @@ const read202 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return statement_goto$202(node, held, placed, carried, mode, extra);
+	return statement_goto$203(node, held, placed, carried, mode, extra);
 };
-const read203 = (
+const read204 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -10935,9 +11080,9 @@ const read203 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return statement_return$203(node, held, placed, carried, mode, extra);
+	return statement_return$204(node, held, placed, carried, mode, extra);
 };
-const read204 = (
+const read205 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -10957,9 +11102,9 @@ const read204 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return statement_go$204(node, held, placed, carried, mode, extra);
+	return statement_go$205(node, held, placed, carried, mode, extra);
 };
-const read205 = (
+const read206 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -10979,9 +11124,9 @@ const read205 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return statement_defer$205(node, held, placed, carried, mode, extra);
+	return statement_defer$206(node, held, placed, carried, mode, extra);
 };
-const read206 = (
+const read207 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -11001,9 +11146,9 @@ const read206 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return statement_if$206(node, held, placed, carried, mode, extra);
+	return statement_if$207(node, held, placed, carried, mode, extra);
 };
-const read210 = (
+const read211 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -11023,29 +11168,7 @@ const read210 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return statement_switch$210(node, held, placed, carried, mode, extra);
-};
-const read211 = (
-	node: any,
-	_container: any,
-	held: any,
-	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	_fold?: ((kind: number) => number | undefined) | undefined,
-	extra?: any
-): any => {
-	const blocked = blockedBy(node, []);
-	if (blocked === 'opaque')
-		throw new Error(
-			"portable read: go's " +
-				'expression_case' +
-				' token ' +
-				JSON.stringify(node.$verbatim) +
-				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
-		);
-	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
-	const placed = undefined;
-	return clause_case_switch$211(node, held, placed, carried, mode, extra);
+	return statement_switch$211(node, held, placed, carried, mode, extra);
 };
 const read212 = (
 	node: any,
@@ -11060,7 +11183,7 @@ const read212 = (
 	if (blocked === 'opaque')
 		throw new Error(
 			"portable read: go's " +
-				'default_case' +
+				'expression_case' +
 				' token ' +
 				JSON.stringify(node.$verbatim) +
 				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
@@ -11082,6 +11205,28 @@ const read213 = (
 	if (blocked === 'opaque')
 		throw new Error(
 			"portable read: go's " +
+				'default_case' +
+				' token ' +
+				JSON.stringify(node.$verbatim) +
+				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
+		);
+	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
+	const placed = undefined;
+	return clause_case_switch$213(node, held, placed, carried, mode, extra);
+};
+const read214 = (
+	node: any,
+	_container: any,
+	held: any,
+	carried: ((node: any, carry: any) => unknown) | undefined,
+	mode: number,
+	_fold?: ((kind: number) => number | undefined) | undefined,
+	extra?: any
+): any => {
+	const blocked = blockedBy(node, []);
+	if (blocked === 'opaque')
+		throw new Error(
+			"portable read: go's " +
 				'type_switch_statement' +
 				' token ' +
 				JSON.stringify(node.$verbatim) +
@@ -11089,9 +11234,9 @@ const read213 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return statement_switch_type$213(node, held, placed, carried, mode, extra);
+	return statement_switch_type$214(node, held, placed, carried, mode, extra);
 };
-const read215 = (
+const read216 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -11111,9 +11256,9 @@ const read215 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return clause_case_switch$215(node, held, placed, carried, mode, extra);
+	return clause_case_switch$216(node, held, placed, carried, mode, extra);
 };
-const read216 = (
+const read217 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -11133,9 +11278,9 @@ const read216 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return statement_select$216(node, held, placed, carried, mode, extra);
+	return statement_select$217(node, held, placed, carried, mode, extra);
 };
-const read217 = (
+const read218 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -11155,9 +11300,9 @@ const read217 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return clause_case_select$217(node, held, placed, carried, mode, extra);
+	return clause_case_select$218(node, held, placed, carried, mode, extra);
 };
-const read219 = (
+const read220 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -11177,9 +11322,9 @@ const read219 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return expression_parenthesized$219(node, held, placed, carried, mode, extra);
+	return expression_parenthesized$220(node, held, placed, carried, mode, extra);
 };
-const read221 = (
+const read222 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -11199,9 +11344,9 @@ const read221 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return element_spread$221(node, held, placed, carried, mode, extra);
+	return element_spread$222(node, held, placed, carried, mode, extra);
 };
-const read224 = (
+const read225 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -11221,9 +11366,9 @@ const read224 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return expression_member$224(node, held, placed, carried, mode, extra);
+	return expression_member$225(node, held, placed, carried, mode, extra);
 };
-const read225 = (
+const read226 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -11243,9 +11388,9 @@ const read225 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return expression_subscript$225(node, held, placed, carried, mode, extra);
+	return expression_subscript$226(node, held, placed, carried, mode, extra);
 };
-const read227 = (
+const read228 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -11265,9 +11410,9 @@ const read227 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return expression_cast_assertion$227(node, held, placed, carried, mode, extra);
+	return expression_cast_assertion$228(node, held, placed, carried, mode, extra);
 };
-const read228 = (
+const read229 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -11287,9 +11432,9 @@ const read228 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return expression_cast_conversion$228(node, held, placed, carried, mode, extra);
+	return expression_cast_conversion$229(node, held, placed, carried, mode, extra);
 };
-const read229 = (
+const read230 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -11309,9 +11454,9 @@ const read229 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return expression_instantiation$229(node, held, placed, carried, mode, extra);
+	return expression_instantiation$230(node, held, placed, carried, mode, extra);
 };
-const read230 = (
+const read231 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -11331,18 +11476,18 @@ const read230 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	switch (pathOf230(node)) {
+	switch (pathOf231(node)) {
 		case 'expression.collection.list':
-			return expression_collection_list$230(node, held, placed, carried, mode, extra);
+			return expression_collection_list$231(node, held, placed, carried, mode, extra);
 		case 'expression.collection.map':
-			return expression_collection_map$230(node, held, placed, carried, mode, extra);
+			return expression_collection_map$231(node, held, placed, carried, mode, extra);
 		case 'expression.collection.struct':
-			return expression_collection_struct$230(node, held, placed, carried, mode, extra);
+			return expression_collection_struct$231(node, held, placed, carried, mode, extra);
 		default:
 			return unclaimed(node, carried, mode === 2);
 	}
 };
-const read233 = (
+const read234 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -11362,9 +11507,9 @@ const read233 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return element_pair$233(node, held, placed, carried, mode, extra);
+	return element_pair$234(node, held, placed, carried, mode, extra);
 };
-const read234 = (
+const read235 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -11384,9 +11529,9 @@ const read234 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return expression_function$234(node, held, placed, carried, mode, extra);
+	return expression_function$235(node, held, placed, carried, mode, extra);
 };
-const read235 = (
+const read236 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -11406,26 +11551,26 @@ const read235 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	switch (pathOf235(node)) {
+	switch (pathOf236(node)) {
 		case 'expression.reference':
-			return expression_reference$235(node, held, placed, carried, mode, extra);
+			return expression_reference$236(node, held, placed, carried, mode, extra);
 		case 'expression.unary.bitwise_not':
-			return expression_unary_bitwise_not$235(node, held, placed, carried, mode, extra);
+			return expression_unary_bitwise_not$236(node, held, placed, carried, mode, extra);
 		case 'expression.unary.deref':
-			return expression_unary_deref$235(node, held, placed, carried, mode, extra);
+			return expression_unary_deref$236(node, held, placed, carried, mode, extra);
 		case 'expression.unary.negation':
-			return expression_unary_negation$235(node, held, placed, carried, mode, extra);
+			return expression_unary_negation$236(node, held, placed, carried, mode, extra);
 		case 'expression.unary.not':
-			return expression_unary_not$235(node, held, placed, carried, mode, extra);
+			return expression_unary_not$236(node, held, placed, carried, mode, extra);
 		case 'expression.unary.plus':
-			return expression_unary_plus$235(node, held, placed, carried, mode, extra);
+			return expression_unary_plus$236(node, held, placed, carried, mode, extra);
 		case 'expression.unary.receive':
-			return expression_unary_receive$235(node, held, placed, carried, mode, extra);
+			return expression_unary_receive$236(node, held, placed, carried, mode, extra);
 		default:
 			return unclaimed(node, carried, mode === 2);
 	}
 };
-const read236 = (
+const read237 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -11445,50 +11590,50 @@ const read236 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	switch (pathOf236(node)) {
+	switch (pathOf237(node)) {
 		case 'expression.binary.arithmetic.add':
-			return expression_binary_arithmetic_add$236(node, held, placed, carried, mode, extra);
+			return expression_binary_arithmetic_add$237(node, held, placed, carried, mode, extra);
 		case 'expression.binary.arithmetic.divide':
-			return expression_binary_arithmetic_divide$236(node, held, placed, carried, mode, extra);
+			return expression_binary_arithmetic_divide$237(node, held, placed, carried, mode, extra);
 		case 'expression.binary.arithmetic.modulo':
-			return expression_binary_arithmetic_modulo$236(node, held, placed, carried, mode, extra);
+			return expression_binary_arithmetic_modulo$237(node, held, placed, carried, mode, extra);
 		case 'expression.binary.arithmetic.multiply':
-			return expression_binary_arithmetic_multiply$236(node, held, placed, carried, mode, extra);
+			return expression_binary_arithmetic_multiply$237(node, held, placed, carried, mode, extra);
 		case 'expression.binary.arithmetic.subtract':
-			return expression_binary_arithmetic_subtract$236(node, held, placed, carried, mode, extra);
+			return expression_binary_arithmetic_subtract$237(node, held, placed, carried, mode, extra);
 		case 'expression.binary.bitwise.and':
-			return expression_binary_bitwise_and$236(node, held, placed, carried, mode, extra);
+			return expression_binary_bitwise_and$237(node, held, placed, carried, mode, extra);
 		case 'expression.binary.bitwise.and_not':
-			return expression_binary_bitwise_and_not$236(node, held, placed, carried, mode, extra);
+			return expression_binary_bitwise_and_not$237(node, held, placed, carried, mode, extra);
 		case 'expression.binary.bitwise.or':
-			return expression_binary_bitwise_or$236(node, held, placed, carried, mode, extra);
+			return expression_binary_bitwise_or$237(node, held, placed, carried, mode, extra);
 		case 'expression.binary.bitwise.xor':
-			return expression_binary_bitwise_xor$236(node, held, placed, carried, mode, extra);
+			return expression_binary_bitwise_xor$237(node, held, placed, carried, mode, extra);
 		case 'expression.binary.comparison.equal':
-			return expression_binary_comparison_equal$236(node, held, placed, carried, mode, extra);
+			return expression_binary_comparison_equal$237(node, held, placed, carried, mode, extra);
 		case 'expression.binary.comparison.greater':
-			return expression_binary_comparison_greater$236(node, held, placed, carried, mode, extra);
+			return expression_binary_comparison_greater$237(node, held, placed, carried, mode, extra);
 		case 'expression.binary.comparison.greater_equal':
-			return expression_binary_comparison_greater_equal$236(node, held, placed, carried, mode, extra);
+			return expression_binary_comparison_greater_equal$237(node, held, placed, carried, mode, extra);
 		case 'expression.binary.comparison.less':
-			return expression_binary_comparison_less$236(node, held, placed, carried, mode, extra);
+			return expression_binary_comparison_less$237(node, held, placed, carried, mode, extra);
 		case 'expression.binary.comparison.less_equal':
-			return expression_binary_comparison_less_equal$236(node, held, placed, carried, mode, extra);
+			return expression_binary_comparison_less_equal$237(node, held, placed, carried, mode, extra);
 		case 'expression.binary.comparison.not_equal':
-			return expression_binary_comparison_not_equal$236(node, held, placed, carried, mode, extra);
+			return expression_binary_comparison_not_equal$237(node, held, placed, carried, mode, extra);
 		case 'expression.binary.logical.and':
-			return expression_binary_logical_and$236(node, held, placed, carried, mode, extra);
+			return expression_binary_logical_and$237(node, held, placed, carried, mode, extra);
 		case 'expression.binary.logical.or':
-			return expression_binary_logical_or$236(node, held, placed, carried, mode, extra);
+			return expression_binary_logical_or$237(node, held, placed, carried, mode, extra);
 		case 'expression.binary.shift.left':
-			return expression_binary_shift_left$236(node, held, placed, carried, mode, extra);
+			return expression_binary_shift_left$237(node, held, placed, carried, mode, extra);
 		case 'expression.binary.shift.right':
-			return expression_binary_shift_right$236(node, held, placed, carried, mode, extra);
+			return expression_binary_shift_right$237(node, held, placed, carried, mode, extra);
 		default:
 			return unclaimed(node, carried, mode === 2);
 	}
 };
-const read237 = (
+const read238 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -11508,9 +11653,9 @@ const read237 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return identifier_qualified$237(node, held, placed, carried, mode, extra);
+	return identifier_qualified$238(node, held, placed, carried, mode, extra);
 };
-const read238 = (
+const read239 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -11530,9 +11675,9 @@ const read238 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return literal_string_raw$238(node, held, placed, carried, mode, extra);
+	return literal_string_raw$239(node, held, placed, carried, mode, extra);
 };
-const read239 = (
+const read240 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -11552,9 +11697,9 @@ const read239 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return literal_string$239(node, held, placed, carried, mode, extra);
+	return literal_string$240(node, held, placed, carried, mode, extra);
 };
-const read262 = (
+const read264 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -11574,9 +11719,9 @@ const read262 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return expression_assignment$262(node, held, placed, carried, mode, extra);
+	return expression_assignment$264(node, held, placed, carried, mode, extra);
 };
-const read263 = (
+const read265 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -11596,34 +11741,34 @@ const read263 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	switch (pathOf263(node)) {
+	switch (pathOf265(node)) {
 		case 'expression.assignment.compound.add':
-			return expression_assignment_compound_add$263(node, held, placed, carried, mode, extra);
+			return expression_assignment_compound_add$265(node, held, placed, carried, mode, extra);
 		case 'expression.assignment.compound.bitwise_and':
-			return expression_assignment_compound_bitwise_and$263(node, held, placed, carried, mode, extra);
+			return expression_assignment_compound_bitwise_and$265(node, held, placed, carried, mode, extra);
 		case 'expression.assignment.compound.bitwise_and_not':
-			return expression_assignment_compound_bitwise_and_not$263(node, held, placed, carried, mode, extra);
+			return expression_assignment_compound_bitwise_and_not$265(node, held, placed, carried, mode, extra);
 		case 'expression.assignment.compound.bitwise_or':
-			return expression_assignment_compound_bitwise_or$263(node, held, placed, carried, mode, extra);
+			return expression_assignment_compound_bitwise_or$265(node, held, placed, carried, mode, extra);
 		case 'expression.assignment.compound.bitwise_xor':
-			return expression_assignment_compound_bitwise_xor$263(node, held, placed, carried, mode, extra);
+			return expression_assignment_compound_bitwise_xor$265(node, held, placed, carried, mode, extra);
 		case 'expression.assignment.compound.divide':
-			return expression_assignment_compound_divide$263(node, held, placed, carried, mode, extra);
+			return expression_assignment_compound_divide$265(node, held, placed, carried, mode, extra);
 		case 'expression.assignment.compound.modulo':
-			return expression_assignment_compound_modulo$263(node, held, placed, carried, mode, extra);
+			return expression_assignment_compound_modulo$265(node, held, placed, carried, mode, extra);
 		case 'expression.assignment.compound.multiply':
-			return expression_assignment_compound_multiply$263(node, held, placed, carried, mode, extra);
+			return expression_assignment_compound_multiply$265(node, held, placed, carried, mode, extra);
 		case 'expression.assignment.compound.shift_left':
-			return expression_assignment_compound_shift_left$263(node, held, placed, carried, mode, extra);
+			return expression_assignment_compound_shift_left$265(node, held, placed, carried, mode, extra);
 		case 'expression.assignment.compound.shift_right':
-			return expression_assignment_compound_shift_right$263(node, held, placed, carried, mode, extra);
+			return expression_assignment_compound_shift_right$265(node, held, placed, carried, mode, extra);
 		case 'expression.assignment.compound.subtract':
-			return expression_assignment_compound_subtract$263(node, held, placed, carried, mode, extra);
+			return expression_assignment_compound_subtract$265(node, held, placed, carried, mode, extra);
 		default:
 			return unclaimed(node, carried, mode === 2);
 	}
 };
-const read264 = (
+const read266 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -11643,9 +11788,9 @@ const read264 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return expression_call$264(node, held, placed, carried, mode, extra);
+	return expression_call$266(node, held, placed, carried, mode, extra);
 };
-const read265 = (
+const read267 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -11665,16 +11810,16 @@ const read265 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	switch (pathOf265(node)) {
+	switch (pathOf267(node)) {
 		case 'expression.call':
-			return expression_call$265(node, held, placed, carried, mode, extra);
+			return expression_call$267(node, held, placed, carried, mode, extra);
 		case 'expression.call.member':
-			return expression_call_member$265(node, held, placed, carried, mode, extra);
+			return expression_call_member$267(node, held, placed, carried, mode, extra);
 		default:
 			return unclaimed(node, carried, mode === 2);
 	}
 };
-const read266 = (
+const read268 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -11694,9 +11839,9 @@ const read266 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return type_channel$266(node, held, placed, carried, mode, extra);
+	return type_channel$268(node, held, placed, carried, mode, extra);
 };
-const read267 = (
+const read269 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -11716,9 +11861,9 @@ const read267 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return type_channel_send_only$267(node, held, placed, carried, mode, extra);
+	return type_channel_send_only$269(node, held, placed, carried, mode, extra);
 };
-const read268 = (
+const read270 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -11738,9 +11883,9 @@ const read268 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return type_channel_receive_only$268(node, held, placed, carried, mode, extra);
+	return type_channel_receive_only$270(node, held, placed, carried, mode, extra);
 };
-const read269 = (
+const read271 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -11760,18 +11905,18 @@ const read269 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	switch (pathOf269(node)) {
+	switch (pathOf271(node)) {
 		case 'declaration.constant':
-			return declaration_constant$269(node, held, placed, carried, mode, extra);
+			return declaration_constant$271(node, held, placed, carried, mode, extra);
 		case 'declaration.constant.private':
-			return declaration_constant_private$269(node, held, placed, carried, mode, extra);
+			return declaration_constant_private$271(node, held, placed, carried, mode, extra);
 		case 'declaration.constant.public':
-			return declaration_constant_public$269(node, held, placed, carried, mode, extra);
+			return declaration_constant_public$271(node, held, placed, carried, mode, extra);
 		default:
 			return unclaimed(node, carried, mode === 2);
 	}
 };
-const read270 = (
+const read272 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -11791,18 +11936,18 @@ const read270 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	switch (pathOf270(node)) {
+	switch (pathOf272(node)) {
 		case 'declaration.constant':
-			return declaration_constant$270(node, held, placed, carried, mode, extra);
+			return declaration_constant$272(node, held, placed, carried, mode, extra);
 		case 'declaration.constant.private':
-			return declaration_constant_private$270(node, held, placed, carried, mode, extra);
+			return declaration_constant_private$272(node, held, placed, carried, mode, extra);
 		case 'declaration.constant.public':
-			return declaration_constant_public$270(node, held, placed, carried, mode, extra);
+			return declaration_constant_public$272(node, held, placed, carried, mode, extra);
 		default:
 			return unclaimed(node, carried, mode === 2);
 	}
 };
-const read271 = (
+const read273 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -11822,9 +11967,9 @@ const read271 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return clause_case_label_default$271(node, held, placed, carried, mode, extra);
+	return clause_case_label_default$273(node, held, placed, carried, mode, extra);
 };
-const read272 = (
+const read274 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -11844,18 +11989,18 @@ const read272 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	switch (pathOf272(node)) {
+	switch (pathOf274(node)) {
 		case 'declaration.member.field':
-			return declaration_member_field$272(node, held, placed, carried, mode, extra);
+			return declaration_member_field$274(node, held, placed, carried, mode, extra);
 		case 'declaration.member.field.private':
-			return declaration_member_field_private$272(node, held, placed, carried, mode, extra);
+			return declaration_member_field_private$274(node, held, placed, carried, mode, extra);
 		case 'declaration.member.field.public':
-			return declaration_member_field_public$272(node, held, placed, carried, mode, extra);
+			return declaration_member_field_public$274(node, held, placed, carried, mode, extra);
 		default:
 			return unclaimed(node, carried, mode === 2);
 	}
 };
-const read273 = (
+const read275 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -11875,9 +12020,9 @@ const read273 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return declaration_member_field$273(node, held, placed, carried, mode, extra);
+	return declaration_member_field$275(node, held, placed, carried, mode, extra);
 };
-const read274 = (
+const read276 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -11897,9 +12042,9 @@ const read274 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return statement_loop$274(node, held, placed, carried, mode, extra);
+	return statement_loop$276(node, held, placed, carried, mode, extra);
 };
-const read275 = (
+const read277 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -11919,9 +12064,9 @@ const read275 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return statement_loop_while$275(node, held, placed, carried, mode, extra);
+	return statement_loop_while$277(node, held, placed, carried, mode, extra);
 };
-const read276 = (
+const read278 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -11941,9 +12086,9 @@ const read276 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return statement_loop_counted$276(node, held, placed, carried, mode, extra);
+	return statement_loop_counted$278(node, held, placed, carried, mode, extra);
 };
-const read277 = (
+const read279 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -11963,9 +12108,9 @@ const read277 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return statement_loop_for_each$277(node, held, placed, carried, mode, extra);
+	return statement_loop_for_each$279(node, held, placed, carried, mode, extra);
 };
-const read282 = (
+const read284 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -11985,9 +12130,9 @@ const read282 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return expression_slice$282(node, held, placed, carried, mode, extra);
+	return expression_slice$284(node, held, placed, carried, mode, extra);
 };
-const read283 = (
+const read285 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -12007,9 +12152,9 @@ const read283 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return expression_slice$283(node, held, placed, carried, mode, extra);
+	return expression_slice$285(node, held, placed, carried, mode, extra);
 };
-const read284 = (
+const read286 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -12029,18 +12174,18 @@ const read284 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	switch (pathOf284(node)) {
+	switch (pathOf286(node)) {
 		case 'declaration.variable':
-			return declaration_variable$284(node, held, placed, carried, mode, extra);
+			return declaration_variable$286(node, held, placed, carried, mode, extra);
 		case 'declaration.variable.private':
-			return declaration_variable_private$284(node, held, placed, carried, mode, extra);
+			return declaration_variable_private$286(node, held, placed, carried, mode, extra);
 		case 'declaration.variable.public':
-			return declaration_variable_public$284(node, held, placed, carried, mode, extra);
+			return declaration_variable_public$286(node, held, placed, carried, mode, extra);
 		default:
 			return unclaimed(node, carried, mode === 2);
 	}
 };
-const read285 = (
+const read287 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -12060,18 +12205,18 @@ const read285 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	switch (pathOf285(node)) {
+	switch (pathOf287(node)) {
 		case 'declaration.variable':
-			return declaration_variable$285(node, held, placed, carried, mode, extra);
+			return declaration_variable$287(node, held, placed, carried, mode, extra);
 		case 'declaration.variable.private':
-			return declaration_variable_private$285(node, held, placed, carried, mode, extra);
+			return declaration_variable_private$287(node, held, placed, carried, mode, extra);
 		case 'declaration.variable.public':
-			return declaration_variable_public$285(node, held, placed, carried, mode, extra);
+			return declaration_variable_public$287(node, held, placed, carried, mode, extra);
 		default:
 			return unclaimed(node, carried, mode === 2);
 	}
 };
-const read288 = (
+const read290 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -12091,9 +12236,9 @@ const read288 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return declaration_parameter$288(node, held, placed, carried, mode, extra);
+	return declaration_parameter$290(node, held, placed, carried, mode, extra);
 };
-const read289 = (
+const read291 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -12113,9 +12258,9 @@ const read289 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return expression_collection_elided$289(node, held, placed, carried, mode, extra);
+	return expression_collection_elided$291(node, held, placed, carried, mode, extra);
 };
-const read290 = (
+const read292 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -12135,9 +12280,9 @@ const read290 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return expression_assignment$290(node, held, placed, carried, mode, extra);
+	return expression_assignment$292(node, held, placed, carried, mode, extra);
 };
-const read291 = (
+const read293 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -12157,9 +12302,9 @@ const read291 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return declaration_variable$291(node, held, placed, carried, mode, extra);
+	return declaration_variable$293(node, held, placed, carried, mode, extra);
 };
-const read292 = (
+const read294 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -12179,9 +12324,9 @@ const read292 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return clause_case_select$292(node, held, placed, carried, mode, extra);
+	return clause_case_select$294(node, held, placed, carried, mode, extra);
 };
-const read293 = (
+const read295 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -12201,9 +12346,9 @@ const read293 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return type_expression_binary_logical_or$293(node, held, placed, carried, mode, extra);
+	return type_expression_binary_logical_or$295(node, held, placed, carried, mode, extra);
 };
-const read294 = (
+const read296 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -12223,9 +12368,9 @@ const read294 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return type_expression_reference$294(node, held, placed, carried, mode, extra);
+	return type_expression_reference$296(node, held, placed, carried, mode, extra);
 };
-const readContainer190 = (node: any, carried: ((node: any, carry: any) => unknown) | undefined, mode: number): any => {
+const readContainer191 = (node: any, carried: ((node: any, carry: any) => unknown) | undefined, mode: number): any => {
 	if (typeof node.$verbatim === 'string')
 		throw new Error(
 			"portable read: go's " +
@@ -12235,14 +12380,14 @@ const readContainer190 = (node: any, carried: ((node: any, carry: any) => unknow
 				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
 		);
 	const element = accessedValues(node, 'expression')[0];
-	const opened = open26(node);
+	const opened = open27(node);
 	const found = opened === unfit || Array.isArray(opened) ? undefined : opened;
 	const unwrapped = found instanceof Carrying ? found.element : found;
 	const seated =
 		found === undefined
 			? undefined
 			: mapped(unwrapped, (held: any) =>
-					leafText(spelledToken(spelledToken(spelledToken(held, 188, ';'), 199, 'fallthrough'), 85, 'iota'), [1])
+					leafText(spelledToken(spelledToken(spelledToken(held, 189, ';'), 200, 'fallthrough'), 85, 'iota'), [1])
 				);
 	const result =
 		found !== undefined
@@ -12256,7 +12401,7 @@ const readContainer190 = (node: any, carried: ((node: any, carry: any) => unknow
 				: unclaimed(node, carried, mode === 2);
 	return result;
 };
-const readContainer192 = (node: any, carried: ((node: any, carry: any) => unknown) | undefined, mode: number): any => {
+const readContainer193 = (node: any, carried: ((node: any, carry: any) => unknown) | undefined, mode: number): any => {
 	if (typeof node.$verbatim === 'string')
 		throw new Error(
 			"portable read: go's " +
@@ -12266,7 +12411,7 @@ const readContainer192 = (node: any, carried: ((node: any, carry: any) => unknow
 				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
 		);
 	const element = accessedValues(node, 'content')[0];
-	const opened = open27(node);
+	const opened = open28(node);
 	const found = opened === unfit || Array.isArray(opened) ? undefined : opened;
 	const unwrapped = found instanceof Carrying ? found.element : found;
 	const seated =
@@ -12283,213 +12428,11 @@ const readContainer192 = (node: any, carried: ((node: any, carry: any) => unknow
 				: unclaimed(node, carried, mode === 2);
 	return result;
 };
-const readContainer181 = (node: any, carried: ((node: any, carry: any) => unknown) | undefined, mode: number): any => {
+const readContainer182 = (node: any, carried: ((node: any, carry: any) => unknown) | undefined, mode: number): any => {
 	if (typeof node.$verbatim === 'string')
 		throw new Error(
 			"portable read: go's " +
 				'type_elem' +
-				' token ' +
-				JSON.stringify(node.$verbatim) +
-				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
-		);
-	const element = accessedValues(node, 'content')[0];
-	const opened = open28(node);
-	const found = opened === unfit || Array.isArray(opened) ? undefined : opened;
-	const unwrapped = found instanceof Carrying ? found.element : found;
-	const seated =
-		found === undefined
-			? undefined
-			: mapped(unwrapped, (held: any) =>
-					leafText(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(
-																				spelledToken(spelledToken(held, 16, 'bool'), 29, 'float32'),
-																				30,
-																				'float64'
-																			),
-																			18,
-																			'int'
-																		),
-																		20,
-																		'int16'
-																	),
-																	21,
-																	'int32'
-																),
-																22,
-																'int64'
-															),
-															19,
-															'int8'
-														),
-														31,
-														'rune'
-													),
-													17,
-													'string'
-												),
-												23,
-												'uint'
-											),
-											25,
-											'uint16'
-										),
-										26,
-										'uint32'
-									),
-									27,
-									'uint64'
-								),
-								24,
-								'uint8'
-							),
-							28,
-							'uintptr'
-						),
-						[1]
-					)
-				);
-	const result =
-		found !== undefined
-			? isNode(unwrapped) && erred(unwrapped)
-				? kept(unwrapped, { reason: 'error' }, carried)
-				: isNode(seated)
-					? readNode(seated, node, [], carried, 1, undefined, found instanceof Carrying ? found.modifiers : undefined)
-					: read(seated, carried, 1)
-			: spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(spelledToken(element, 16, 'bool'), 17, 'string'),
-																			18,
-																			'int'
-																		),
-																		19,
-																		'int8'
-																	),
-																	20,
-																	'int16'
-																),
-																21,
-																'int32'
-															),
-															22,
-															'int64'
-														),
-														23,
-														'uint'
-													),
-													24,
-													'uint8'
-												),
-												25,
-												'uint16'
-											),
-											26,
-											'uint32'
-										),
-										27,
-										'uint64'
-									),
-									28,
-									'uintptr'
-								),
-								29,
-								'float32'
-							),
-							30,
-							'float64'
-						),
-						31,
-						'rune'
-				  ) !== element
-				? spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(spelledToken(element, 16, 'bool'), 17, 'string'),
-																			18,
-																			'int'
-																		),
-																		19,
-																		'int8'
-																	),
-																	20,
-																	'int16'
-																),
-																21,
-																'int32'
-															),
-															22,
-															'int64'
-														),
-														23,
-														'uint'
-													),
-													24,
-													'uint8'
-												),
-												25,
-												'uint16'
-											),
-											26,
-											'uint32'
-										),
-										27,
-										'uint64'
-									),
-									28,
-									'uintptr'
-								),
-								29,
-								'float32'
-							),
-							30,
-							'float64'
-						),
-						31,
-						'rune'
-					)
-				: unclaimed(node, carried, mode === 2);
-	return result;
-};
-const readContainer321 = (node: any, carried: ((node: any, carry: any) => unknown) | undefined, mode: number): any => {
-	if (typeof node.$verbatim === 'string')
-		throw new Error(
-			"portable read: go's " +
-				'kind 321' +
 				' token ' +
 				JSON.stringify(node.$verbatim) +
 				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
@@ -12517,47 +12460,47 @@ const readContainer321 = (node: any, carried: ((node: any, carry: any) => unknow
 																	spelledToken(
 																		spelledToken(
 																			spelledToken(
-																				spelledToken(spelledToken(held, 16, 'bool'), 29, 'float32'),
-																				30,
+																				spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
+																				29,
 																				'float64'
 																			),
-																			18,
+																			17,
 																			'int'
 																		),
-																		20,
+																		19,
 																		'int16'
 																	),
-																	21,
+																	20,
 																	'int32'
 																),
-																22,
+																21,
 																'int64'
 															),
-															19,
+															18,
 															'int8'
 														),
-														31,
+														30,
 														'rune'
 													),
-													17,
+													16,
 													'string'
 												),
-												23,
+												22,
 												'uint'
 											),
-											25,
+											24,
 											'uint16'
 										),
-										26,
+										25,
 										'uint32'
 									),
-									27,
+									26,
 									'uint64'
 								),
-								24,
+								23,
 								'uint8'
 							),
-							28,
+							27,
 							'uintptr'
 						),
 						[1]
@@ -12584,47 +12527,47 @@ const readContainer321 = (node: any, carried: ((node: any, carry: any) => unknow
 																spelledToken(
 																	spelledToken(
 																		spelledToken(
-																			spelledToken(spelledToken(element, 16, 'bool'), 17, 'string'),
-																			18,
+																			spelledToken(spelledToken(element, 15, 'bool'), 16, 'string'),
+																			17,
 																			'int'
 																		),
-																		19,
+																		18,
 																		'int8'
 																	),
-																	20,
+																	19,
 																	'int16'
 																),
-																21,
+																20,
 																'int32'
 															),
-															22,
+															21,
 															'int64'
 														),
-														23,
+														22,
 														'uint'
 													),
-													24,
+													23,
 													'uint8'
 												),
-												25,
+												24,
 												'uint16'
 											),
-											26,
+											25,
 											'uint32'
 										),
-										27,
+										26,
 										'uint64'
 									),
-									28,
+									27,
 									'uintptr'
 								),
-								29,
+								28,
 								'float32'
 							),
-							30,
+							29,
 							'float64'
 						),
-						31,
+						30,
 						'rune'
 				  ) !== element
 				? spelledToken(
@@ -12641,53 +12584,255 @@ const readContainer321 = (node: any, carried: ((node: any, carry: any) => unknow
 																spelledToken(
 																	spelledToken(
 																		spelledToken(
-																			spelledToken(spelledToken(element, 16, 'bool'), 17, 'string'),
-																			18,
+																			spelledToken(spelledToken(element, 15, 'bool'), 16, 'string'),
+																			17,
 																			'int'
 																		),
-																		19,
+																		18,
 																		'int8'
 																	),
-																	20,
+																	19,
 																	'int16'
 																),
-																21,
+																20,
 																'int32'
 															),
-															22,
+															21,
 															'int64'
 														),
-														23,
+														22,
 														'uint'
 													),
-													24,
+													23,
 													'uint8'
 												),
-												25,
+												24,
 												'uint16'
 											),
-											26,
+											25,
 											'uint32'
 										),
-										27,
+										26,
 										'uint64'
 									),
-									28,
+									27,
 									'uintptr'
 								),
-								29,
+								28,
 								'float32'
 							),
-							30,
+							29,
 							'float64'
 						),
-						31,
+						30,
 						'rune'
 					)
 				: unclaimed(node, carried, mode === 2);
 	return result;
 };
-const readContainer232 = (node: any, carried: ((node: any, carry: any) => unknown) | undefined, mode: number): any => {
+const readContainer323 = (node: any, carried: ((node: any, carry: any) => unknown) | undefined, mode: number): any => {
+	if (typeof node.$verbatim === 'string')
+		throw new Error(
+			"portable read: go's " +
+				'kind 323' +
+				' token ' +
+				JSON.stringify(node.$verbatim) +
+				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
+		);
+	const element = accessedValues(node, 'content')[0];
+	const opened = open30(node);
+	const found = opened === unfit || Array.isArray(opened) ? undefined : opened;
+	const unwrapped = found instanceof Carrying ? found.element : found;
+	const seated =
+		found === undefined
+			? undefined
+			: mapped(unwrapped, (held: any) =>
+					leafText(
+						spelledToken(
+							spelledToken(
+								spelledToken(
+									spelledToken(
+										spelledToken(
+											spelledToken(
+												spelledToken(
+													spelledToken(
+														spelledToken(
+															spelledToken(
+																spelledToken(
+																	spelledToken(
+																		spelledToken(
+																			spelledToken(
+																				spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
+																				29,
+																				'float64'
+																			),
+																			17,
+																			'int'
+																		),
+																		19,
+																		'int16'
+																	),
+																	20,
+																	'int32'
+																),
+																21,
+																'int64'
+															),
+															18,
+															'int8'
+														),
+														30,
+														'rune'
+													),
+													16,
+													'string'
+												),
+												22,
+												'uint'
+											),
+											24,
+											'uint16'
+										),
+										25,
+										'uint32'
+									),
+									26,
+									'uint64'
+								),
+								23,
+								'uint8'
+							),
+							27,
+							'uintptr'
+						),
+						[1]
+					)
+				);
+	const result =
+		found !== undefined
+			? isNode(unwrapped) && erred(unwrapped)
+				? kept(unwrapped, { reason: 'error' }, carried)
+				: isNode(seated)
+					? readNode(seated, node, [], carried, 1, undefined, found instanceof Carrying ? found.modifiers : undefined)
+					: read(seated, carried, 1)
+			: spelledToken(
+						spelledToken(
+							spelledToken(
+								spelledToken(
+									spelledToken(
+										spelledToken(
+											spelledToken(
+												spelledToken(
+													spelledToken(
+														spelledToken(
+															spelledToken(
+																spelledToken(
+																	spelledToken(
+																		spelledToken(
+																			spelledToken(spelledToken(element, 15, 'bool'), 16, 'string'),
+																			17,
+																			'int'
+																		),
+																		18,
+																		'int8'
+																	),
+																	19,
+																	'int16'
+																),
+																20,
+																'int32'
+															),
+															21,
+															'int64'
+														),
+														22,
+														'uint'
+													),
+													23,
+													'uint8'
+												),
+												24,
+												'uint16'
+											),
+											25,
+											'uint32'
+										),
+										26,
+										'uint64'
+									),
+									27,
+									'uintptr'
+								),
+								28,
+								'float32'
+							),
+							29,
+							'float64'
+						),
+						30,
+						'rune'
+				  ) !== element
+				? spelledToken(
+						spelledToken(
+							spelledToken(
+								spelledToken(
+									spelledToken(
+										spelledToken(
+											spelledToken(
+												spelledToken(
+													spelledToken(
+														spelledToken(
+															spelledToken(
+																spelledToken(
+																	spelledToken(
+																		spelledToken(
+																			spelledToken(spelledToken(element, 15, 'bool'), 16, 'string'),
+																			17,
+																			'int'
+																		),
+																		18,
+																		'int8'
+																	),
+																	19,
+																	'int16'
+																),
+																20,
+																'int32'
+															),
+															21,
+															'int64'
+														),
+														22,
+														'uint'
+													),
+													23,
+													'uint8'
+												),
+												24,
+												'uint16'
+											),
+											25,
+											'uint32'
+										),
+										26,
+										'uint64'
+									),
+									27,
+									'uintptr'
+								),
+								28,
+								'float32'
+							),
+							29,
+							'float64'
+						),
+						30,
+						'rune'
+					)
+				: unclaimed(node, carried, mode === 2);
+	return result;
+};
+const readContainer233 = (node: any, carried: ((node: any, carry: any) => unknown) | undefined, mode: number): any => {
 	if (typeof node.$verbatim === 'string')
 		throw new Error(
 			"portable read: go's " +
@@ -12697,7 +12842,7 @@ const readContainer232 = (node: any, carried: ((node: any, carry: any) => unknow
 				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
 		);
 	const element = accessedValues(node, 'content')[0];
-	const opened = open30(node);
+	const opened = open31(node);
 	const found = opened === unfit || Array.isArray(opened) ? undefined : opened;
 	const unwrapped = found instanceof Carrying ? found.element : found;
 	const seated =
@@ -12714,34 +12859,6 @@ const readContainer232 = (node: any, carried: ((node: any, carry: any) => unknow
 				: unclaimed(node, carried, mode === 2);
 	return result;
 };
-const readContainer145 = (node: any, carried: ((node: any, carry: any) => unknown) | undefined, mode: number): any => {
-	if (typeof node.$verbatim === 'string')
-		throw new Error(
-			"portable read: go's " +
-				'package_clause' +
-				' token ' +
-				JSON.stringify(node.$verbatim) +
-				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
-		);
-	const opened = open31(node);
-	const found = opened === unfit || Array.isArray(opened) ? undefined : opened;
-	const unwrapped = found instanceof Carrying ? found.element : found;
-	const seated =
-		found === undefined
-			? undefined
-			: mapped(unwrapped, (held: any) =>
-					leafText(spelledToken(spelledToken(spelledToken(held, 188, ';'), 199, 'fallthrough'), 85, 'iota'), [1])
-				);
-	const result =
-		found !== undefined
-			? isNode(unwrapped) && erred(unwrapped)
-				? kept(unwrapped, { reason: 'error' }, carried)
-				: isNode(seated)
-					? readNode(seated, node, [], carried, 1, undefined, found instanceof Carrying ? found.modifiers : undefined)
-					: read(seated, carried, 1)
-			: unclaimed(node, carried, mode === 2);
-	return result;
-};
 const dispatchNode = (
 	node: any,
 	container: any,
@@ -12754,8 +12871,10 @@ const dispatchNode = (
 	switch (node.$type) {
 		case 1:
 			return read1(node, container, held, carried, mode, fold, extra);
-		case 8:
-			return read8(node, container, held, carried, mode, fold, extra);
+		case 7:
+			return read7(node, container, held, carried, mode, fold, extra);
+		case 15:
+			return read15(node, container, held, carried, mode, fold, extra);
 		case 16:
 			return read16(node, container, held, carried, mode, fold, extra);
 		case 17:
@@ -12786,8 +12905,6 @@ const dispatchNode = (
 			return read29(node, container, held, carried, mode, fold, extra);
 		case 30:
 			return read30(node, container, held, carried, mode, fold, extra);
-		case 31:
-			return read31(node, container, held, carried, mode, fold, extra);
 		case 82:
 			return read82(node, container, held, carried, mode, fold, extra);
 		case 83:
@@ -12800,12 +12917,10 @@ const dispatchNode = (
 			return read86(node, container, held, carried, mode, fold, extra);
 		case 87:
 			return read87(node, container, held, carried, mode, fold, extra);
-		case 101:
-			return read101(node, container, held, carried, mode, fold, extra);
 		case 102:
 			return read102(node, container, held, carried, mode, fold, extra);
-		case 104:
-			return read104(node, container, held, carried, mode, fold, extra);
+		case 103:
+			return read103(node, container, held, carried, mode, fold, extra);
 		case 105:
 			return read105(node, container, held, carried, mode, fold, extra);
 		case 106:
@@ -12822,8 +12937,8 @@ const dispatchNode = (
 			return read111(node, container, held, carried, mode, fold, extra);
 		case 112:
 			return read112(node, container, held, carried, mode, fold, extra);
-		case 114:
-			return read114(node, container, held, carried, mode, fold, extra);
+		case 113:
+			return read113(node, container, held, carried, mode, fold, extra);
 		case 115:
 			return read115(node, container, held, carried, mode, fold, extra);
 		case 116:
@@ -12848,8 +12963,8 @@ const dispatchNode = (
 			return read125(node, container, held, carried, mode, fold, extra);
 		case 126:
 			return read126(node, container, held, carried, mode, fold, extra);
-		case 128:
-			return read128(node, container, held, carried, mode, fold, extra);
+		case 127:
+			return read127(node, container, held, carried, mode, fold, extra);
 		case 129:
 			return read129(node, container, held, carried, mode, fold, extra);
 		case 130:
@@ -12860,24 +12975,24 @@ const dispatchNode = (
 			return read132(node, container, held, carried, mode, fold, extra);
 		case 133:
 			return read133(node, container, held, carried, mode, fold, extra);
-		case 144:
-			return read144(node, container, held, carried, mode, fold, extra);
-		case 146:
-			return read146(node, container, held, carried, mode, fold, extra);
+		case 134:
+			return read134(node, container, held, carried, mode, fold, extra);
+		case 145:
+			return read145(node, container, held, carried, mode, fold, extra);
 		case 147:
 			return read147(node, container, held, carried, mode, fold, extra);
-		case 151:
-			return read151(node, container, held, carried, mode, fold, extra);
-		case 153:
-			return read153(node, container, held, carried, mode, fold, extra);
-		case 156:
-			return read156(node, container, held, carried, mode, fold, extra);
+		case 148:
+			return read148(node, container, held, carried, mode, fold, extra);
+		case 152:
+			return read152(node, container, held, carried, mode, fold, extra);
+		case 154:
+			return read154(node, container, held, carried, mode, fold, extra);
 		case 157:
 			return read157(node, container, held, carried, mode, fold, extra);
-		case 159:
-			return read159(node, container, held, carried, mode, fold, extra);
-		case 161:
-			return read161(node, container, held, carried, mode, fold, extra);
+		case 158:
+			return read158(node, container, held, carried, mode, fold, extra);
+		case 160:
+			return read160(node, container, held, carried, mode, fold, extra);
 		case 162:
 			return read162(node, container, held, carried, mode, fold, extra);
 		case 163:
@@ -12886,12 +13001,12 @@ const dispatchNode = (
 			return read164(node, container, held, carried, mode, fold, extra);
 		case 165:
 			return read165(node, container, held, carried, mode, fold, extra);
-		case 167:
-			return read167(node, container, held, carried, mode, fold, extra);
-		case 169:
-			return read169(node, container, held, carried, mode, fold, extra);
-		case 171:
-			return read171(node, container, held, carried, mode, fold, extra);
+		case 166:
+			return read166(node, container, held, carried, mode, fold, extra);
+		case 168:
+			return read168(node, container, held, carried, mode, fold, extra);
+		case 170:
+			return read170(node, container, held, carried, mode, fold, extra);
 		case 172:
 			return read172(node, container, held, carried, mode, fold, extra);
 		case 173:
@@ -12902,26 +13017,26 @@ const dispatchNode = (
 			return read175(node, container, held, carried, mode, fold, extra);
 		case 176:
 			return read176(node, container, held, carried, mode, fold, extra);
-		case 179:
-			return read179(node, container, held, carried, mode, fold, extra);
+		case 177:
+			return read177(node, container, held, carried, mode, fold, extra);
 		case 180:
 			return read180(node, container, held, carried, mode, fold, extra);
-		case 182:
-			return read182(node, container, held, carried, mode, fold, extra);
-		case 184:
-			return read184(node, container, held, carried, mode, fold, extra);
+		case 181:
+			return read181(node, container, held, carried, mode, fold, extra);
+		case 183:
+			return read183(node, container, held, carried, mode, fold, extra);
 		case 185:
 			return read185(node, container, held, carried, mode, fold, extra);
-		case 188:
-			return read188(node, container, held, carried, mode, fold, extra);
-		case 191:
-			return read191(node, container, held, carried, mode, fold, extra);
-		case 193:
-			return read193(node, container, held, carried, mode, fold, extra);
+		case 186:
+			return read186(node, container, held, carried, mode, fold, extra);
+		case 189:
+			return read189(node, container, held, carried, mode, fold, extra);
+		case 192:
+			return read192(node, container, held, carried, mode, fold, extra);
 		case 194:
 			return read194(node, container, held, carried, mode, fold, extra);
-		case 196:
-			return read196(node, container, held, carried, mode, fold, extra);
+		case 195:
+			return read195(node, container, held, carried, mode, fold, extra);
 		case 197:
 			return read197(node, container, held, carried, mode, fold, extra);
 		case 198:
@@ -12942,38 +13057,38 @@ const dispatchNode = (
 			return read205(node, container, held, carried, mode, fold, extra);
 		case 206:
 			return read206(node, container, held, carried, mode, fold, extra);
-		case 210:
-			return read210(node, container, held, carried, mode, fold, extra);
+		case 207:
+			return read207(node, container, held, carried, mode, fold, extra);
 		case 211:
 			return read211(node, container, held, carried, mode, fold, extra);
 		case 212:
 			return read212(node, container, held, carried, mode, fold, extra);
 		case 213:
 			return read213(node, container, held, carried, mode, fold, extra);
-		case 215:
-			return read215(node, container, held, carried, mode, fold, extra);
+		case 214:
+			return read214(node, container, held, carried, mode, fold, extra);
 		case 216:
 			return read216(node, container, held, carried, mode, fold, extra);
 		case 217:
 			return read217(node, container, held, carried, mode, fold, extra);
-		case 219:
-			return read219(node, container, held, carried, mode, fold, extra);
-		case 221:
-			return read221(node, container, held, carried, mode, fold, extra);
-		case 224:
-			return read224(node, container, held, carried, mode, fold, extra);
+		case 218:
+			return read218(node, container, held, carried, mode, fold, extra);
+		case 220:
+			return read220(node, container, held, carried, mode, fold, extra);
+		case 222:
+			return read222(node, container, held, carried, mode, fold, extra);
 		case 225:
 			return read225(node, container, held, carried, mode, fold, extra);
-		case 227:
-			return read227(node, container, held, carried, mode, fold, extra);
+		case 226:
+			return read226(node, container, held, carried, mode, fold, extra);
 		case 228:
 			return read228(node, container, held, carried, mode, fold, extra);
 		case 229:
 			return read229(node, container, held, carried, mode, fold, extra);
 		case 230:
 			return read230(node, container, held, carried, mode, fold, extra);
-		case 233:
-			return read233(node, container, held, carried, mode, fold, extra);
+		case 231:
+			return read231(node, container, held, carried, mode, fold, extra);
 		case 234:
 			return read234(node, container, held, carried, mode, fold, extra);
 		case 235:
@@ -12986,10 +13101,8 @@ const dispatchNode = (
 			return read238(node, container, held, carried, mode, fold, extra);
 		case 239:
 			return read239(node, container, held, carried, mode, fold, extra);
-		case 262:
-			return read262(node, container, held, carried, mode, fold, extra);
-		case 263:
-			return read263(node, container, held, carried, mode, fold, extra);
+		case 240:
+			return read240(node, container, held, carried, mode, fold, extra);
 		case 264:
 			return read264(node, container, held, carried, mode, fold, extra);
 		case 265:
@@ -13018,18 +13131,18 @@ const dispatchNode = (
 			return read276(node, container, held, carried, mode, fold, extra);
 		case 277:
 			return read277(node, container, held, carried, mode, fold, extra);
-		case 282:
-			return read282(node, container, held, carried, mode, fold, extra);
-		case 283:
-			return read283(node, container, held, carried, mode, fold, extra);
+		case 278:
+			return read278(node, container, held, carried, mode, fold, extra);
+		case 279:
+			return read279(node, container, held, carried, mode, fold, extra);
 		case 284:
 			return read284(node, container, held, carried, mode, fold, extra);
 		case 285:
 			return read285(node, container, held, carried, mode, fold, extra);
-		case 288:
-			return read288(node, container, held, carried, mode, fold, extra);
-		case 289:
-			return read289(node, container, held, carried, mode, fold, extra);
+		case 286:
+			return read286(node, container, held, carried, mode, fold, extra);
+		case 287:
+			return read287(node, container, held, carried, mode, fold, extra);
 		case 290:
 			return read290(node, container, held, carried, mode, fold, extra);
 		case 291:
@@ -13040,6 +13153,10 @@ const dispatchNode = (
 			return read293(node, container, held, carried, mode, fold, extra);
 		case 294:
 			return read294(node, container, held, carried, mode, fold, extra);
+		case 295:
+			return read295(node, container, held, carried, mode, fold, extra);
+		case 296:
+			return read296(node, container, held, carried, mode, fold, extra);
 		default:
 			if (typeof node.$verbatim === 'string')
 				throw new Error(
@@ -13067,9 +13184,9 @@ const readId = (node: any): any => {
 		case 82:
 			return { $path: 'literal.null' };
 		case 83:
-			return { $path: 'literal.boolean.true' };
+			return { $path: 'literal.boolean.true', $value: true };
 		case 84:
-			return { $path: 'literal.boolean.false' };
+			return { $path: 'literal.boolean.false', $value: false };
 		default:
 			return node;
 	}
@@ -13095,18 +13212,16 @@ const read = (
 					: node;
 const readAlone = (node: any, carried?: ((node: any, carry: any) => unknown) | undefined): any => {
 	switch (node.$type) {
-		case 145:
-			return readContainer145(node, carried, 1);
-		case 181:
-			return readContainer181(node, carried, 1);
-		case 190:
-			return readContainer190(node, carried, 1);
-		case 192:
-			return readContainer192(node, carried, 1);
-		case 232:
-			return readContainer232(node, carried, 1);
-		case 321:
-			return readContainer321(node, carried, 1);
+		case 182:
+			return readContainer182(node, carried, 1);
+		case 191:
+			return readContainer191(node, carried, 1);
+		case 193:
+			return readContainer193(node, carried, 1);
+		case 233:
+			return readContainer233(node, carried, 1);
+		case 323:
+			return readContainer323(node, carried, 1);
 		default:
 			return read(node, carried, 1);
 	}

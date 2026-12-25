@@ -9,18 +9,28 @@ const engines = {
 };
 
 describe.each(Object.entries(engines))('%s source file', (_, { build, kinds }) => {
-	const statements = () => [build.packageClause({ name: 'main' }), build.breakStatement()] as const;
+	const statements = () => [build.breakStatement(), build.breakStatement()] as const;
 
-	it('lists its package clause, imports, declarations and statements', () => {
-		expect(build.sourceFile({ statements: statements() }).$render()).toBe('package main\nbreak\n');
-		expect(build.sourceFile(...statements()).$render()).toBe('package main\nbreak\n');
+	it('holds its package clause apart from its imports, declarations and statements', () => {
+		expect(build.sourceFile({ package: build.packageClause({ name: 'main' }), statements: statements() }).$render()).toBe('package main\n\nbreak\nbreak\n');
+		expect(build.sourceFile({ statements: statements() }).$render()).toBe('break\nbreak\n');
 	});
 
-	it('takes them through its setter', () => {
-		expect(build.sourceFile().$with.statements(...statements()).$render()).toBe('package main\nbreak\n');
+	it('takes them through its setters', () => {
+		const file = build.sourceFile({ statements: statements() });
+		expect(file.$with.package(build.packageClause({ name: 'main' })).$render()).toBe('package main\n\nbreak\nbreak\n');
 	});
 
-	it('separates them by a semicolon where told to', () => {
-		expect(build.sourceFile({ separator: kinds.Semi }, ...statements()).$render().replace(/\s+/g, '')).toBe('packagemain;break');
+	it('ends its package clause with a semicolon where told to', () => {
+		const clause = build.packageClause({ name: 'main', terminator: kinds.Semi });
+		expect(build.sourceFile({ package: clause, statements: statements() }).$render().replace(/\s+/g, '')).toBe('packagemain;breakbreak');
+	});
+});
+
+describe.each(Object.entries(engines))('%s source text', (_, engine) => {
+	it('takes one package clause, before everything else', () => {
+		const errors = (source: string): number => engine.parse(source).$errors.length;
+		for (const source of ['package p', 'package p\n', 'package p; import "a"', 'package p // c\n\nimport "a"\n', '// c\n\npackage p\n\nvar a = 1\n', 'var a = 1\n']) expect([source, errors(source)]).toEqual([source, 0]);
+		for (const source of ['import "a"\npackage p\n', 'package p\npackage q\n']) expect([source, errors(source) > 0]).toEqual([source, true]);
 	});
 });

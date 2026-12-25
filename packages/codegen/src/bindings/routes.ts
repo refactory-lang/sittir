@@ -98,7 +98,7 @@ export type SlotRoute = (
 			readonly path: readonly SlotStep[] | undefined;
 	  }
 	| { readonly route: 'delimiter'; readonly name: string; readonly delimiter: Delimiter; readonly items?: SlotStep; readonly singleElementNoTrailingKinds?: readonly string[]; readonly path: readonly SlotStep[] | undefined }
-) & { readonly modifier?: true; readonly spelled?: true; readonly list?: boolean; readonly readOnly?: true };
+) & { readonly modifier?: true; readonly spelled?: true; readonly list?: boolean; readonly readsAsList?: true; readonly readOnly?: true };
 
 export const readsList = (route: SlotRoute, slotHoldsList: boolean): boolean => route.list ?? slotHoldsList;
 
@@ -117,9 +117,26 @@ export const VALUE = '$value';
 
 export const entryRoutes = (entry: Pick<ReadEntry, 'slots' | 'value'>): readonly SlotRoute[] => (entry.value === undefined ? entry.slots : [...entry.slots, entry.value]);
 
-const declaredArity = (vocabulary: Vocabulary, path: string, route: SlotRoute): SlotRoute => {
+const declaredArity = ({ model, vocabulary }: Pick<GrammarInput, 'model' | 'vocabulary'>, path: string, route: SlotRoute, beside: readonly SlotRoute[] = []): SlotRoute => {
 	const declared = vocabulary.slots(path).get(route.name);
-	return declared === undefined || declared.arity === 'either' ? route : { ...route, list: declared.arity === 'list' };
+	if (declared === undefined) return route;
+	if (declared.arity !== 'either') return { ...route, list: declared.arity === 'list' };
+	const own = beside.filter((other) => other.name === route.name);
+	const listed = own.some((other) => fillBeside(route, other)) || (own.length > 0 && own.every((other) => holdsList(other) && emptiesWithin(model, other)));
+	return listed ? { ...route, readsAsList: true } : route;
+};
+
+const holdsList = (route: SlotRoute): boolean => (route.route === 'nested' ? route.multiple || holdsMany(route.slot) : route.route === 'slot' && holdsMany(route.slot));
+
+const emptiesWithin = (model: SlotModel, { path = [] }: SlotRoute): boolean => {
+	const [container, ...inner] = path.map(({ owner, slot }) => modelNode(model, owner)?.slots.find((held) => held.name === slot)?.required === true);
+	return container === true && inner.includes(false);
+};
+
+const fillBeside = (a: SlotRoute, b: SlotRoute): boolean => {
+	const [x, y] = [a.path ?? [], b.path ?? []];
+	const at = x.findIndex((step, i) => step.owner !== y[i]?.owner || step.slot !== y[i]?.slot);
+	return at >= 0 && y[at] !== undefined && x[at]!.owner === y[at]!.owner;
 };
 
 export interface StoppedRead {
@@ -1332,7 +1349,8 @@ function slotsOf(
 		const route: SlotRoute = except.length === 0 ? { route: 'slot', name, slot, path, ...flag } : { route: 'slot', name, slot: read, except, path, ...flag };
 		routes.push(route);
 		const landed = concreteKinds(input.model, read.kinds);
-		const kinds = concreteKinds(input.model, share.captures.flatMap((m) => (m.modifier !== true && namesKind(m) ? [m.kind] : []))).filter((k) => landed.includes(k));
+		const shown = share.captures.flatMap((m) => (m.modifier !== true && namesKind(m) ? shownKinds(input.model, m.kind) : []));
+		const kinds = [...new Set(concreteKinds(input.model, shown))].filter((k) => landed.includes(k));
 		if (kinds.length > 0) namedKinds.set(route, kinds);
 	}
 	for (const [fact, slot] of flagSlots) routes.push(flagRouteOf(kind, fact, slot, pathTo(slot)));
@@ -1376,7 +1394,7 @@ function slotsOf(
 		if (deeper !== undefined)
 			throw new Error(`bindings: ${kind}'s slot ${route.name} is routed both through ${pathText(route.path)} and deeper through ${pathText(deeper.path)}; one slot has one route through a grammar slot`);
 	}
-	const built = oneBuildPerSlot(input.model, excludingSiblings(input.model, splittingHolds(joined)), (route) => declaredArity(input.vocabulary, entry.vocab, route).list !== false, (route) => namedKinds.get(route) ?? []);
+	const built = oneBuildPerSlot(input.model, excludingSiblings(input.model, splittingHolds(joined)), (route) => declaredArity(input, entry.vocab, route).list !== false, (route) => namedKinds.get(route) ?? []);
 	refuseUnwrittenFirst(kind, entry.vocab, built, guaranteed);
 	return inStatedOrder(kind, built, deep);
 }
@@ -1446,7 +1464,7 @@ function oneBuildPerSlot(model: SlotModel, routes: readonly SlotRoute[], listed:
 			concreteKinds(model, route.path!.length > shared ? [route.path![shared]!.owner] : route.route === 'nested' && !capturesAny(route) ? capturedKinds(route)! : landedKinds(model, route));
 		const forms = group.map(formOf);
 		if (forms.some((form, i) => forms.some((other, j) => j > i && form.some((k) => other.includes(k))))) continue;
-		const listedMany = (route: SlotRoute): boolean => listed(route) && (route.route === 'nested' ? route.multiple || holdsMany(route.slot) : route.route === 'slot' && holdsMany(route.slot));
+		const listedMany = (route: SlotRoute): boolean => listed(route) && holdsList(route);
 		if (!group.some(listedMany)) continue;
 		for (const route of group) {
 			if (listedMany(route)) continue;
@@ -1461,7 +1479,13 @@ function oneBuildPerSlot(model: SlotModel, routes: readonly SlotRoute[], listed:
 				continue;
 			}
 			const except = route.except ?? [];
-			const others = route.slot.kinds.filter((kind) => !kinds.includes(kind) && !except.includes(kind));
+			const others = route.slot.kinds
+				.filter((kind) => !except.includes(kind))
+				.flatMap((kind) => {
+					const under = concreteKinds(model, [kind]);
+					const left = under.filter((form) => !kinds.includes(form));
+					return left.length === under.length ? [kind] : left;
+				});
 			split.set(route, [
 				{ ...route, slot: { ...route.slot, kinds }, except: [...except, ...others], kinds },
 				...(others.length === 0 ? [] : [{ ...route, slot: { ...route.slot, kinds: others }, except: [...except, ...kinds], readOnly: true as const }])
@@ -2179,7 +2203,7 @@ export function resolveRoutes(given: GrammarInput): GrammarRoutes {
 					slots: routed
 						.filter((route) => route !== value)
 						.filter(routesDeclared(kind, entry))
-						.map((route) => declaredArity(input.vocabulary, entry.vocab, flaggedDelimiter(kind, route))),
+						.map((route) => declaredArity(input, entry.vocab, flaggedDelimiter(kind, route), routed)),
 					...(value === undefined ? {} : { value })
 				};
 			})

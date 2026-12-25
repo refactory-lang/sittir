@@ -82,7 +82,6 @@ import type { Held, Received, RecordHandle, RecordPosition, TreeHandle } from '@
 import type { ParsedRoot } from '@sittir/common/engine';
 import type { AnyUntypedNode as _UntypedNode, NativeSlots, NonEmptyArray, TwoOrMoreArray } from '@sittir/types';
 import { TSKindId } from './kinds.js';
-import type { EmptySourceFile } from './types.js';
 import { Delimiter } from '@sittir/common/utils';
 import type * as T from './types-internal.js';
 import * as RAW from './factories/raw.js';
@@ -111,48 +110,14 @@ function viewSlots<T>(view: RecordHandle, word: number, run: boolean): readonly 
 	return childItems(view, word, run, _wrap) as readonly ParsedOfData<T>[];
 }
 
-function wrapSourceFile$listRead(this: object): readonly unknown[] {
-	return listItems(ownerElements(this, 'statements'), undefined);
-}
 export function wrapSourceFile(data: T.SourceFile, tree: TreeHandle): T.SourceFile.Parsed {
 	const handle = currentHandle();
-	const listedLength = storedElements(data._statements).length;
 	const node = {
 		...data,
 		$type: TSKindId.SourceFile as const,
 		$with: undefined as unknown as object,
+		package: O.objectSourceFile$package,
 		statements: O.objectSourceFile$statements,
-		length: listedLength,
-		at: LIST_METHODS.at,
-		concat: LIST_METHODS.concat,
-		entries: LIST_METHODS.entries,
-		every: LIST_METHODS.every,
-		filter: LIST_METHODS.filter,
-		find: LIST_METHODS.find,
-		findIndex: LIST_METHODS.findIndex,
-		findLast: LIST_METHODS.findLast,
-		findLastIndex: LIST_METHODS.findLastIndex,
-		flat: LIST_METHODS.flat,
-		flatMap: LIST_METHODS.flatMap,
-		forEach: LIST_METHODS.forEach,
-		includes: LIST_METHODS.includes,
-		indexOf: LIST_METHODS.indexOf,
-		join: LIST_METHODS.join,
-		keys: LIST_METHODS.keys,
-		lastIndexOf: LIST_METHODS.lastIndexOf,
-		map: LIST_METHODS.map,
-		reduce: LIST_METHODS.reduce,
-		reduceRight: LIST_METHODS.reduceRight,
-		slice: LIST_METHODS.slice,
-		some: LIST_METHODS.some,
-		toReversed: LIST_METHODS.toReversed,
-		toSorted: LIST_METHODS.toSorted,
-		toLocaleString: LIST_METHODS.toLocaleString,
-		toSpliced: LIST_METHODS.toSpliced,
-		values: LIST_METHODS.values,
-		with: LIST_METHODS.with,
-		separator: O.objectSourceFile$separator,
-		delimiter: (data as { readonly _delimiter?: unknown })._delimiter ?? undefined,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -163,8 +128,6 @@ export function wrapSourceFile(data: T.SourceFile, tree: TreeHandle): T.SourceFi
 		$engine: handle && objectEngine,
 		$save: handleSave,
 		$errors: (data as { readonly $errors?: unknown }).$errors,
-		[Symbol.iterator]: listIterator,
-		[Symbol.isConcatSpreadable]: true,
 		[TREE]: treeTokenOf(data) ?? null,
 		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
@@ -174,13 +137,11 @@ export function wrapSourceFile(data: T.SourceFile, tree: TreeHandle): T.SourceFi
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
+		package: O.objectSourceFile$with$package,
 		statements: O.objectSourceFile$with$statements,
-		separator: O.objectSourceFile$with$separator,
-		delimiter: O.objectSourceFile$with$delimiter,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
-	holdReadItems(node, wrapSourceFile$listRead);
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.SourceFile.Parsed;
 }
 function wrapSourceFile$with(node: Held, setter: string, args: readonly unknown[]): unknown {
@@ -188,61 +149,59 @@ function wrapSourceFile$with(node: Held, setter: string, args: readonly unknown[
 	const data = node[INPUT] as T.SourceFile;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'statements':
-			return applySetter(args, (...v: NonNullable<T.SourceFile['_statements']>[number][]) =>
+		case 'package':
+			return applySetter(args, (v: NonNullable<T.SourceFile['_package']>) =>
 				rebuilt(node, handle, () =>
-					typeof v[0] === 'object' &&
-					v[0] !== null &&
-					!Array.isArray(v[0]) &&
-					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => ['separator', 'delimiter'].includes(k))
-						? withOptions(
-								wrapSourceFile(
-									{
-										...$edited(data),
-										_statements: admitSlot(
-											handle,
-											TSKindId.SourceFile,
-											'statements',
-											restItems(v.slice(1)) as unknown as typeof v
-										)
-									},
-									tree
-								),
-								v[0] as object
-							)
-						: wrapSourceFile(
-								{ ...$edited(data), _statements: admitSlot(handle, TSKindId.SourceFile, 'statements', restItems(v)) },
-								tree
-							)
+					wrapSourceFile({ ...$edited(data), _package: admitSlot(handle, TSKindId.SourceFile, 'package', v) }, tree)
 				)
 			);
-		case 'separator':
-			return applySetter(
-				args,
-				(
-					v: NonNullable<
-						{
-							separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
-							delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
-						}['separator']
-					>
-				) => rebuilt(node, handle, () => wrapSourceFile({ ...$edited(data), _separator: v }, tree))
-			);
-		case 'delimiter':
-			return applySetter(
-				args,
-				(
-					v: NonNullable<
-						{
-							separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
-							delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
-						}['delimiter']
-					>
-				) => rebuilt(node, handle, () => wrapSourceFile({ ...$edited(data), _delimiter: v }, tree))
+		case 'statements':
+			return hoistedWith(
+				node,
+				'statements',
+				'_statements',
+				'items',
+				true,
+				undefined,
+				handle,
+				restItems(args),
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'statements',
+									kind: TSKindId.SourceFileStatements as const,
+									items: 'items',
+									optional: true,
+									make: RAW.buildSourceFileStatements
+								},
+								(v: NonNullable<T.SourceFile['_statements']>) =>
+									wrapSourceFile(
+										{ ...$edited(data), _statements: admitSlot(handle, TSKindId.SourceFile, 'statements', v) },
+										tree
+									)
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: (RAW.buildSourceFileStatements as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
+				TSKindId.SourceFileStatements
 			);
 	}
 	throw new Error(`source_file has no $with.${setter}`);
+}
+
+function wrapSourceFile$statements$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.SourceFileStatements | undefined>(this, '_statements', tree);
 }
 
 export function wrapPackageClause(data: T.PackageClause, tree: TreeHandle): T.PackageClause.Parsed {
@@ -252,6 +211,7 @@ export function wrapPackageClause(data: T.PackageClause, tree: TreeHandle): T.Pa
 		$type: TSKindId.PackageClause as const,
 		$with: undefined as unknown as object,
 		name: O.objectPackageClause$name,
+		terminator: O.objectPackageClause$terminator,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -268,7 +228,11 @@ export function wrapPackageClause(data: T.PackageClause, tree: TreeHandle): T.Pa
 		[WITH]: wrapPackageClause$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { name: O.objectPackageClause$with$name, [RECEIVER]: node };
+	node.$with = {
+		name: O.objectPackageClause$with$name,
+		terminator: O.objectPackageClause$with$terminator,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.PackageClause.Parsed;
 }
@@ -281,6 +245,18 @@ function wrapPackageClause$with(node: Held, setter: string, args: readonly unkno
 			return applySetter(args, (v: NonNullable<T.PackageClause['_name']>) =>
 				rebuilt(node, handle, () =>
 					wrapPackageClause({ ...$edited(data), _name: admitSlot(handle, TSKindId.PackageClause, 'name', v) }, tree)
+				)
+			);
+		case 'terminator':
+			return applySetter(args, (v: NonNullable<T.PackageClause['_terminator']> | null) =>
+				rebuilt(node, handle, () =>
+					wrapPackageClause(
+						{
+							...$edited(data),
+							_terminator: admitSlot(handle, TSKindId.PackageClause, 'terminator', blankArmStored(v))
+						},
+						tree
+					)
 				)
 			);
 	}
@@ -7759,6 +7735,141 @@ function wrapSpecialArgumentListGroup$with(node: Held, setter: string, args: rea
 	throw new Error(`special_argument_list_group has no $with.${setter}`);
 }
 
+function wrapSourceFileStatements$listRead(this: object): readonly unknown[] {
+	return listItems(ownerElements(this, 'items'), undefined);
+}
+export function wrapSourceFileStatements(
+	data: T.SourceFileStatements,
+	tree: TreeHandle
+): T.SourceFileStatements.Parsed {
+	const handle = currentHandle();
+	const listedLength = storedElements(data._item).length;
+	const node = {
+		...data,
+		$type: TSKindId.SourceFileStatements as const,
+		$with: undefined as unknown as object,
+		items: O.objectSourceFileStatements$items,
+		length: listedLength,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		separator: O.objectSourceFileStatements$separator,
+		delimiter: (data as { readonly _delimiter?: unknown })._delimiter ?? undefined,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapSourceFileStatements$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		items: O.objectSourceFileStatements$with$items,
+		separator: O.objectSourceFileStatements$with$separator,
+		delimiter: O.objectSourceFileStatements$with$delimiter,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	holdReadItems(node, wrapSourceFileStatements$listRead);
+	return node as unknown as T.SourceFileStatements.Parsed;
+}
+function wrapSourceFileStatements$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.SourceFileStatements;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'items':
+			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.SourceFileStatements['_item']>[number]>) =>
+				rebuilt(node, handle, () =>
+					typeof v[0] === 'object' &&
+					v[0] !== null &&
+					!Array.isArray(v[0]) &&
+					!('$type' in (v[0] as object)) &&
+					Object.keys(v[0] as object).every((k) => ['separator', 'delimiter'].includes(k))
+						? withOptions(
+								wrapSourceFileStatements(
+									{
+										...$edited(data),
+										_item: admitSlot(
+											handle,
+											TSKindId.SourceFileStatements,
+											'items',
+											restItems(v.slice(1)) as unknown as typeof v
+										)
+									},
+									tree
+								),
+								v[0] as object
+							)
+						: wrapSourceFileStatements(
+								{ ...$edited(data), _item: admitSlot(handle, TSKindId.SourceFileStatements, 'items', restItems(v)) },
+								tree
+							)
+				)
+			);
+		case 'separator':
+			return applySetter(
+				args,
+				(
+					v: NonNullable<
+						{
+							separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+							delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+						}['separator']
+					>
+				) => rebuilt(node, handle, () => wrapSourceFileStatements({ ...$edited(data), _separator: v }, tree))
+			);
+		case 'delimiter':
+			return applySetter(
+				args,
+				(
+					v: NonNullable<
+						{
+							separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+							delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+						}['delimiter']
+					>
+				) => rebuilt(node, handle, () => wrapSourceFileStatements({ ...$edited(data), _delimiter: v }, tree))
+			);
+	}
+	throw new Error(`source_file_statements has no $with.${setter}`);
+}
+
 function wrapConstSpecList$listRead(this: { readonly constSpecs: () => unknown }): readonly unknown[] {
 	return listItems(ownerElements(this.constSpecs(), 'items'), undefined);
 }
@@ -10480,7 +10591,12 @@ export function wrapImaginaryLiteralFloatPoint(
 		...data,
 		$type: TSKindId.ImaginaryLiteralFloatPoint as const,
 		$with: undefined as unknown as object,
-		content: O.objectImaginaryLiteralFloatPoint$content,
+		integer: O.objectImaginaryLiteralFloatPoint$integer,
+		fraction: O.objectImaginaryLiteralFloatPoint$fraction,
+		marker: O.objectImaginaryLiteralFloatPoint$marker,
+		exponentSign: O.objectImaginaryLiteralFloatPoint$exponentSign,
+		exponent: O.objectImaginaryLiteralFloatPoint$exponent,
+		$has: hasSlot,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -10497,7 +10613,14 @@ export function wrapImaginaryLiteralFloatPoint(
 		[WITH]: wrapImaginaryLiteralFloatPoint$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { content: O.objectImaginaryLiteralFloatPoint$with$content, [RECEIVER]: node };
+	node.$with = {
+		integer: O.objectImaginaryLiteralFloatPoint$with$integer,
+		fraction: O.objectImaginaryLiteralFloatPoint$with$fraction,
+		marker: O.objectImaginaryLiteralFloatPoint$with$marker,
+		exponentSign: O.objectImaginaryLiteralFloatPoint$with$exponentSign,
+		exponent: O.objectImaginaryLiteralFloatPoint$with$exponent,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ImaginaryLiteralFloatPoint.Parsed;
 }
@@ -10506,13 +10629,61 @@ function wrapImaginaryLiteralFloatPoint$with(node: Held, setter: string, args: r
 	const data = node[INPUT] as T.ImaginaryLiteralFloatPoint;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.ImaginaryLiteralFloatPoint['_content']>) =>
+		case 'integer':
+			return applySetter(args, (v: NonNullable<T.ImaginaryLiteralFloatPoint['_integer']>) =>
 				rebuilt(node, handle, () =>
 					wrapImaginaryLiteralFloatPoint(
-						{ ...$edited(data), _content: admitSlot(handle, TSKindId.ImaginaryLiteralFloatPoint, 'content', v) },
+						{ ...$edited(data), _integer: admitSlot(handle, TSKindId.ImaginaryLiteralFloatPoint, 'integer', v) },
 						tree
 					)
+				)
+			);
+		case 'fraction':
+			return applySetter(args, (v: NonNullable<T.ImaginaryLiteralFloatPoint['_fraction']>) =>
+				rebuilt(node, handle, () =>
+					wrapImaginaryLiteralFloatPoint(
+						{ ...$edited(data), _fraction: admitSlot(handle, TSKindId.ImaginaryLiteralFloatPoint, 'fraction', v) },
+						tree
+					)
+				)
+			);
+		case 'marker':
+			return applySetter(args, (v: NonNullable<T.ImaginaryLiteralFloatPoint['_marker']>) =>
+				rebuilt(node, handle, () =>
+					wrapImaginaryLiteralFloatPoint(
+						{ ...$edited(data), _marker: admitSlot(handle, TSKindId.ImaginaryLiteralFloatPoint, 'marker', v ?? 'e') },
+						tree
+					)
+				)
+			);
+		case 'exponentSign':
+			return applySetter(args, (v: NonNullable<T.ImaginaryLiteralFloatPoint['_exponent_sign']>) =>
+				rebuilt(node, handle, () =>
+					wrapImaginaryLiteralFloatPoint(
+						{
+							...$edited(data),
+							_exponent_sign: admitSlot(handle, TSKindId.ImaginaryLiteralFloatPoint, 'exponentSign', v)
+						},
+						tree
+					)
+				)
+			);
+		case 'exponent':
+			return applySetter(args, (v: NonNullable<T.ImaginaryLiteralFloatPoint['_exponent']>) =>
+				rebuilt(node, handle, () =>
+					v === undefined
+						? wrapImaginaryLiteralFloatPoint(
+								{ ...$edited(data), _marker: undefined, _exponent_sign: undefined, _exponent: undefined },
+								tree
+							)
+						: wrapImaginaryLiteralFloatPoint(
+								{
+									...$edited(data),
+									_exponent: admitSlot(handle, TSKindId.ImaginaryLiteralFloatPoint, 'exponent', v),
+									_marker: data._marker ?? 'e'
+								},
+								tree
+							)
 				)
 			);
 	}
@@ -10528,7 +10699,11 @@ export function wrapImaginaryLiteralFloatLeadingPoint(
 		...data,
 		$type: TSKindId.ImaginaryLiteralFloatLeadingPoint as const,
 		$with: undefined as unknown as object,
-		content: O.objectImaginaryLiteralFloatLeadingPoint$content,
+		fraction: O.objectImaginaryLiteralFloatLeadingPoint$fraction,
+		marker: O.objectImaginaryLiteralFloatLeadingPoint$marker,
+		exponentSign: O.objectImaginaryLiteralFloatLeadingPoint$exponentSign,
+		exponent: O.objectImaginaryLiteralFloatLeadingPoint$exponent,
+		$has: hasSlot,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -10545,7 +10720,13 @@ export function wrapImaginaryLiteralFloatLeadingPoint(
 		[WITH]: wrapImaginaryLiteralFloatLeadingPoint$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { content: O.objectImaginaryLiteralFloatLeadingPoint$with$content, [RECEIVER]: node };
+	node.$with = {
+		fraction: O.objectImaginaryLiteralFloatLeadingPoint$with$fraction,
+		marker: O.objectImaginaryLiteralFloatLeadingPoint$with$marker,
+		exponentSign: O.objectImaginaryLiteralFloatLeadingPoint$with$exponentSign,
+		exponent: O.objectImaginaryLiteralFloatLeadingPoint$with$exponent,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ImaginaryLiteralFloatLeadingPoint.Parsed;
 }
@@ -10554,13 +10735,58 @@ function wrapImaginaryLiteralFloatLeadingPoint$with(node: Held, setter: string, 
 	const data = node[INPUT] as T.ImaginaryLiteralFloatLeadingPoint;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.ImaginaryLiteralFloatLeadingPoint['_content']>) =>
+		case 'fraction':
+			return applySetter(args, (v: NonNullable<T.ImaginaryLiteralFloatLeadingPoint['_fraction']>) =>
 				rebuilt(node, handle, () =>
 					wrapImaginaryLiteralFloatLeadingPoint(
-						{ ...$edited(data), _content: admitSlot(handle, TSKindId.ImaginaryLiteralFloatLeadingPoint, 'content', v) },
+						{
+							...$edited(data),
+							_fraction: admitSlot(handle, TSKindId.ImaginaryLiteralFloatLeadingPoint, 'fraction', v)
+						},
 						tree
 					)
+				)
+			);
+		case 'marker':
+			return applySetter(args, (v: NonNullable<T.ImaginaryLiteralFloatLeadingPoint['_marker']>) =>
+				rebuilt(node, handle, () =>
+					wrapImaginaryLiteralFloatLeadingPoint(
+						{
+							...$edited(data),
+							_marker: admitSlot(handle, TSKindId.ImaginaryLiteralFloatLeadingPoint, 'marker', v ?? 'e')
+						},
+						tree
+					)
+				)
+			);
+		case 'exponentSign':
+			return applySetter(args, (v: NonNullable<T.ImaginaryLiteralFloatLeadingPoint['_exponent_sign']>) =>
+				rebuilt(node, handle, () =>
+					wrapImaginaryLiteralFloatLeadingPoint(
+						{
+							...$edited(data),
+							_exponent_sign: admitSlot(handle, TSKindId.ImaginaryLiteralFloatLeadingPoint, 'exponentSign', v)
+						},
+						tree
+					)
+				)
+			);
+		case 'exponent':
+			return applySetter(args, (v: NonNullable<T.ImaginaryLiteralFloatLeadingPoint['_exponent']>) =>
+				rebuilt(node, handle, () =>
+					v === undefined
+						? wrapImaginaryLiteralFloatLeadingPoint(
+								{ ...$edited(data), _marker: undefined, _exponent_sign: undefined, _exponent: undefined },
+								tree
+							)
+						: wrapImaginaryLiteralFloatLeadingPoint(
+								{
+									...$edited(data),
+									_exponent: admitSlot(handle, TSKindId.ImaginaryLiteralFloatLeadingPoint, 'exponent', v),
+									_marker: data._marker ?? 'e'
+								},
+								tree
+							)
 				)
 			);
 	}
@@ -10576,7 +10802,10 @@ export function wrapImaginaryLiteralFloatScientific(
 		...data,
 		$type: TSKindId.ImaginaryLiteralFloatScientific as const,
 		$with: undefined as unknown as object,
-		content: O.objectImaginaryLiteralFloatScientific$content,
+		integer: O.objectImaginaryLiteralFloatScientific$integer,
+		marker: O.objectImaginaryLiteralFloatScientific$marker,
+		exponentSign: O.objectImaginaryLiteralFloatScientific$exponentSign,
+		exponent: O.objectImaginaryLiteralFloatScientific$exponent,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -10593,7 +10822,13 @@ export function wrapImaginaryLiteralFloatScientific(
 		[WITH]: wrapImaginaryLiteralFloatScientific$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { content: O.objectImaginaryLiteralFloatScientific$with$content, [RECEIVER]: node };
+	node.$with = {
+		integer: O.objectImaginaryLiteralFloatScientific$with$integer,
+		marker: O.objectImaginaryLiteralFloatScientific$with$marker,
+		exponentSign: O.objectImaginaryLiteralFloatScientific$with$exponentSign,
+		exponent: O.objectImaginaryLiteralFloatScientific$with$exponent,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ImaginaryLiteralFloatScientific.Parsed;
 }
@@ -10602,11 +10837,41 @@ function wrapImaginaryLiteralFloatScientific$with(node: Held, setter: string, ar
 	const data = node[INPUT] as T.ImaginaryLiteralFloatScientific;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.ImaginaryLiteralFloatScientific['_content']>) =>
+		case 'integer':
+			return applySetter(args, (v: NonNullable<T.ImaginaryLiteralFloatScientific['_integer']>) =>
 				rebuilt(node, handle, () =>
 					wrapImaginaryLiteralFloatScientific(
-						{ ...$edited(data), _content: admitSlot(handle, TSKindId.ImaginaryLiteralFloatScientific, 'content', v) },
+						{ ...$edited(data), _integer: admitSlot(handle, TSKindId.ImaginaryLiteralFloatScientific, 'integer', v) },
+						tree
+					)
+				)
+			);
+		case 'marker':
+			return applySetter(args, (v: NonNullable<T.ImaginaryLiteralFloatScientific['_marker']>) =>
+				rebuilt(node, handle, () =>
+					wrapImaginaryLiteralFloatScientific(
+						{ ...$edited(data), _marker: admitSlot(handle, TSKindId.ImaginaryLiteralFloatScientific, 'marker', v) },
+						tree
+					)
+				)
+			);
+		case 'exponentSign':
+			return applySetter(args, (v: NonNullable<T.ImaginaryLiteralFloatScientific['_exponent_sign']>) =>
+				rebuilt(node, handle, () =>
+					wrapImaginaryLiteralFloatScientific(
+						{
+							...$edited(data),
+							_exponent_sign: admitSlot(handle, TSKindId.ImaginaryLiteralFloatScientific, 'exponentSign', v)
+						},
+						tree
+					)
+				)
+			);
+		case 'exponent':
+			return applySetter(args, (v: NonNullable<T.ImaginaryLiteralFloatScientific['_exponent']>) =>
+				rebuilt(node, handle, () =>
+					wrapImaginaryLiteralFloatScientific(
+						{ ...$edited(data), _exponent: admitSlot(handle, TSKindId.ImaginaryLiteralFloatScientific, 'exponent', v) },
 						tree
 					)
 				)
@@ -12243,15 +12508,14 @@ function wrapTypeConstraint$with(node: Held, setter: string, args: readonly unkn
 	throw new Error(`type_constraint has no $with.${setter}`);
 }
 
-function viewSourceFile$statements(this: RecordHandle) {
-	return viewSlots<T.Statement | T.PackageClause | T.FunctionDeclaration | T.MethodDeclaration | T.ImportDeclaration>(
-		this,
-		2,
-		true
-	);
+function viewSourceFile$package(this: RecordHandle) {
+	return viewSlot<T.PackageClause | undefined>(this, 2);
 }
-function viewSourceFile$listRead(this: object): readonly unknown[] {
-	return listItems(ownerElements(this, 'statements'), undefined);
+function viewSourceFile$statements(this: RecordHandle) {
+	return hoistRead(viewSlot<T.SourceFileStatements | undefined>(this, 3), [listElementsHop(undefined, 'items')], true);
+}
+function viewSourceFile$statements$native(this: RecordHandle) {
+	return viewSlot<T.SourceFileStatements | undefined>(this, 3);
 }
 function viewSourceFile(data: RecordPosition, tree: TreeHandle): T.SourceFile.Parsed {
 	const node = {
@@ -12263,38 +12527,8 @@ function viewSourceFile(data: RecordPosition, tree: TreeHandle): T.SourceFile.Pa
 		$_layout: data.$_layout,
 		$errors: (data as { readonly $errors?: unknown }).$errors,
 		$save: handleSave,
+		package: viewSourceFile$package,
 		statements: viewSourceFile$statements,
-		length: 0,
-		at: LIST_METHODS.at,
-		concat: LIST_METHODS.concat,
-		entries: LIST_METHODS.entries,
-		every: LIST_METHODS.every,
-		filter: LIST_METHODS.filter,
-		find: LIST_METHODS.find,
-		findIndex: LIST_METHODS.findIndex,
-		findLast: LIST_METHODS.findLast,
-		findLastIndex: LIST_METHODS.findLastIndex,
-		flat: LIST_METHODS.flat,
-		flatMap: LIST_METHODS.flatMap,
-		forEach: LIST_METHODS.forEach,
-		includes: LIST_METHODS.includes,
-		indexOf: LIST_METHODS.indexOf,
-		join: LIST_METHODS.join,
-		keys: LIST_METHODS.keys,
-		lastIndexOf: LIST_METHODS.lastIndexOf,
-		map: LIST_METHODS.map,
-		reduce: LIST_METHODS.reduce,
-		reduceRight: LIST_METHODS.reduceRight,
-		slice: LIST_METHODS.slice,
-		some: LIST_METHODS.some,
-		toReversed: LIST_METHODS.toReversed,
-		toSorted: LIST_METHODS.toSorted,
-		toLocaleString: LIST_METHODS.toLocaleString,
-		toSpliced: LIST_METHODS.toSpliced,
-		values: LIST_METHODS.values,
-		with: LIST_METHODS.with,
-		delimiter: undefined as unknown,
-		separator: listSeparator,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -12304,25 +12538,18 @@ function viewSourceFile(data: RecordPosition, tree: TreeHandle): T.SourceFile.Pa
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
-		[Symbol.iterator]: listIterator,
-		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = {
-		statements: $with$statements,
-		separator: $with$separator,
-		delimiter: $with$delimiter,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
-	node.length = recordLength(node, 2, true);
-	node.delimiter = recordDelimiter(node) ?? undefined;
-	holdReadItems(node, viewSourceFile$listRead);
+	node.$with = { package: $with$package, statements: $with$statements, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.SourceFile.Parsed;
 }
 
 function viewPackageClause$name(this: RecordHandle) {
 	return viewSlot<T.Identifier>(this, 2);
+}
+function viewPackageClause$terminator(this: RecordHandle) {
+	return blankArmRead(childSlot(this, 3));
 }
 function viewPackageClause(data: RecordPosition, tree: TreeHandle): T.PackageClause.Parsed {
 	const node = {
@@ -12333,6 +12560,7 @@ function viewPackageClause(data: RecordPosition, tree: TreeHandle): T.PackageCla
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		name: viewPackageClause$name,
+		terminator: viewPackageClause$terminator,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -12344,7 +12572,7 @@ function viewPackageClause(data: RecordPosition, tree: TreeHandle): T.PackageCla
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { name: $with$name, [RECEIVER]: node };
+	node.$with = { name: $with$name, terminator: $with$terminator, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.PackageClause.Parsed;
 }
@@ -16184,6 +16412,73 @@ function viewSpecialArgumentListGroup(data: RecordPosition, tree: TreeHandle): T
 	return node as unknown as T.SpecialArgumentListGroup.Parsed;
 }
 
+function viewSourceFileStatements$items(this: RecordHandle) {
+	return viewSlots<T.Statement | T.FunctionDeclaration | T.MethodDeclaration | T.ImportDeclaration>(this, 2, true);
+}
+function viewSourceFileStatements$listRead(this: object): readonly unknown[] {
+	return listItems(ownerElements(this, 'items'), undefined);
+}
+function viewSourceFileStatements(data: RecordPosition, tree: TreeHandle): T.SourceFileStatements.Parsed {
+	const node = {
+		$type: TSKindId.SourceFileStatements as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		items: viewSourceFileStatements$items,
+		length: 0,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		delimiter: undefined as unknown,
+		separator: listSeparator,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { items: $with$items, separator: $with$separator, delimiter: $with$delimiter, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	node.length = recordLength(node, 2, true);
+	node.delimiter = recordDelimiter(node) ?? undefined;
+	holdReadItems(node, viewSourceFileStatements$listRead);
+	return node as unknown as T.SourceFileStatements.Parsed;
+}
+
 function viewConstSpecList$constSpecs(this: RecordHandle) {
 	return hoistRead(viewSlot<T.ConstSpecs | undefined>(this, 2), [listElementsHop(undefined, 'items')], true);
 }
@@ -17622,8 +17917,20 @@ function viewImaginaryLiteralHex(data: RecordPosition, tree: TreeHandle): T.Imag
 	return node as unknown as T.ImaginaryLiteralHex.Parsed;
 }
 
-function viewImaginaryLiteralFloatPoint$content(this: RecordHandle) {
+function viewImaginaryLiteralFloatPoint$integer(this: RecordHandle) {
 	return viewSlot<string>(this, 2);
+}
+function viewImaginaryLiteralFloatPoint$fraction(this: RecordHandle) {
+	return viewSlot<string | undefined>(this, 3);
+}
+function viewImaginaryLiteralFloatPoint$marker(this: RecordHandle) {
+	return viewSlot<'e' | 'E' | undefined>(this, 4);
+}
+function viewImaginaryLiteralFloatPoint$exponentSign(this: RecordHandle) {
+	return viewSlot<'-' | '+' | undefined>(this, 5);
+}
+function viewImaginaryLiteralFloatPoint$exponent(this: RecordHandle) {
+	return viewSlot<string | undefined>(this, 6);
 }
 function viewImaginaryLiteralFloatPoint(data: RecordPosition, tree: TreeHandle): T.ImaginaryLiteralFloatPoint.Parsed {
 	const node = {
@@ -17634,8 +17941,13 @@ function viewImaginaryLiteralFloatPoint(data: RecordPosition, tree: TreeHandle):
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		$verbatim: undefined as string | undefined,
-		content: viewImaginaryLiteralFloatPoint$content,
+		integer: viewImaginaryLiteralFloatPoint$integer,
+		fraction: viewImaginaryLiteralFloatPoint$fraction,
+		marker: viewImaginaryLiteralFloatPoint$marker,
+		exponentSign: viewImaginaryLiteralFloatPoint$exponentSign,
+		exponent: viewImaginaryLiteralFloatPoint$exponent,
 		$with: undefined as unknown as object,
+		$has: hasSlot,
 		$render: handleRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -17646,14 +17958,30 @@ function viewImaginaryLiteralFloatPoint(data: RecordPosition, tree: TreeHandle):
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { content: $with$content, [RECEIVER]: node };
+	node.$with = {
+		integer: $with$integer,
+		fraction: $with$fraction,
+		marker: $with$marker,
+		exponentSign: $with$exponentSign,
+		exponent: $with$exponent,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 3);
+	node.$verbatim = viewSlot<string | undefined>(node, 7);
 	return node as unknown as T.ImaginaryLiteralFloatPoint.Parsed;
 }
 
-function viewImaginaryLiteralFloatLeadingPoint$content(this: RecordHandle) {
+function viewImaginaryLiteralFloatLeadingPoint$fraction(this: RecordHandle) {
 	return viewSlot<string>(this, 2);
+}
+function viewImaginaryLiteralFloatLeadingPoint$marker(this: RecordHandle) {
+	return viewSlot<'e' | 'E' | undefined>(this, 3);
+}
+function viewImaginaryLiteralFloatLeadingPoint$exponentSign(this: RecordHandle) {
+	return viewSlot<'-' | '+' | undefined>(this, 4);
+}
+function viewImaginaryLiteralFloatLeadingPoint$exponent(this: RecordHandle) {
+	return viewSlot<string | undefined>(this, 5);
 }
 function viewImaginaryLiteralFloatLeadingPoint(
 	data: RecordPosition,
@@ -17667,8 +17995,12 @@ function viewImaginaryLiteralFloatLeadingPoint(
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		$verbatim: undefined as string | undefined,
-		content: viewImaginaryLiteralFloatLeadingPoint$content,
+		fraction: viewImaginaryLiteralFloatLeadingPoint$fraction,
+		marker: viewImaginaryLiteralFloatLeadingPoint$marker,
+		exponentSign: viewImaginaryLiteralFloatLeadingPoint$exponentSign,
+		exponent: viewImaginaryLiteralFloatLeadingPoint$exponent,
 		$with: undefined as unknown as object,
+		$has: hasSlot,
 		$render: handleRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -17679,14 +18011,29 @@ function viewImaginaryLiteralFloatLeadingPoint(
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { content: $with$content, [RECEIVER]: node };
+	node.$with = {
+		fraction: $with$fraction,
+		marker: $with$marker,
+		exponentSign: $with$exponentSign,
+		exponent: $with$exponent,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 3);
+	node.$verbatim = viewSlot<string | undefined>(node, 6);
 	return node as unknown as T.ImaginaryLiteralFloatLeadingPoint.Parsed;
 }
 
-function viewImaginaryLiteralFloatScientific$content(this: RecordHandle) {
+function viewImaginaryLiteralFloatScientific$integer(this: RecordHandle) {
 	return viewSlot<string>(this, 2);
+}
+function viewImaginaryLiteralFloatScientific$marker(this: RecordHandle) {
+	return viewSlot<'e' | 'E'>(this, 3);
+}
+function viewImaginaryLiteralFloatScientific$exponentSign(this: RecordHandle) {
+	return viewSlot<'-' | '+' | undefined>(this, 4);
+}
+function viewImaginaryLiteralFloatScientific$exponent(this: RecordHandle) {
+	return viewSlot<string>(this, 5);
 }
 function viewImaginaryLiteralFloatScientific(
 	data: RecordPosition,
@@ -17700,7 +18047,10 @@ function viewImaginaryLiteralFloatScientific(
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		$verbatim: undefined as string | undefined,
-		content: viewImaginaryLiteralFloatScientific$content,
+		integer: viewImaginaryLiteralFloatScientific$integer,
+		marker: viewImaginaryLiteralFloatScientific$marker,
+		exponentSign: viewImaginaryLiteralFloatScientific$exponentSign,
+		exponent: viewImaginaryLiteralFloatScientific$exponent,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -17712,9 +18062,15 @@ function viewImaginaryLiteralFloatScientific(
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { content: $with$content, [RECEIVER]: node };
+	node.$with = {
+		integer: $with$integer,
+		marker: $with$marker,
+		exponentSign: $with$exponentSign,
+		exponent: $with$exponent,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 3);
+	node.$verbatim = viewSlot<string | undefined>(node, 6);
 	return node as unknown as T.ImaginaryLiteralFloatScientific.Parsed;
 }
 
@@ -18777,6 +19133,9 @@ function $with$object(this: Received<RecordPosition>, ...args: unknown[]): unkno
 function $with$operator(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.operator'), _wrap, 'operator', args);
 }
+function $with$package(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.package'), _wrap, 'package', args);
+}
 function $with$parameters(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.parameters'), _wrap, 'parameters', args);
 }
@@ -18824,6 +19183,9 @@ function $with$stop(this: Received<RecordPosition>, ...args: unknown[]): unknown
 }
 function $with$tag(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.tag'), _wrap, 'tag', args);
+}
+function $with$terminator(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.terminator'), _wrap, 'terminator', args);
 }
 function $with$trailingComma(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.trailingComma'), _wrap, 'trailingComma', args);
@@ -18921,9 +19283,9 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.TypeParameterDeclaration]: (d, t) =>
 		wrapTypeParameterDeclaration(d as unknown as T.TypeParameterDeclaration, t),
 	[TSKindId.ParameterList]: (d, t) => wrapParameterList(d as unknown as T.ParameterList, t),
-	[286]: (d, t) => wrapParameterList(d as unknown as T.ParameterList, t),
+	[288]: (d, t) => wrapParameterList(d as unknown as T.ParameterList, t),
 	[TSKindId.ParameterDeclaration]: (d, t) => wrapParameterDeclaration(d as unknown as T.ParameterDeclaration, t),
-	[288]: (d, t) => wrapParameterDeclaration(d as unknown as T.ParameterDeclaration, t),
+	[290]: (d, t) => wrapParameterDeclaration(d as unknown as T.ParameterDeclaration, t),
 	[TSKindId.VariadicParameterDeclaration]: (d, t) =>
 		wrapVariadicParameterDeclaration(d as unknown as T.VariadicParameterDeclaration, t),
 	[TSKindId.TypeAlias]: (d, t) => wrapTypeAlias(d as unknown as T.TypeAlias, t),
@@ -18934,7 +19296,7 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.GenericType]: (d, t) => wrapGenericType(d as unknown as T.GenericType, t),
 	[TSKindId.TypeArguments]: (d, t) => wrapTypeArguments(d as unknown as T.TypeArguments, t),
 	[TSKindId.PointerType]: (d, t) => wrapPointerType(d as unknown as T.PointerType, t),
-	[294]: (d, t) => wrapPointerType(d as unknown as T.PointerType, t),
+	[296]: (d, t) => wrapPointerType(d as unknown as T.PointerType, t),
 	[TSKindId.ArrayType]: (d, t) => wrapArrayType(d as unknown as T.ArrayType, t),
 	[TSKindId.ImplicitLengthArrayType]: (d, t) =>
 		wrapImplicitLengthArrayType(d as unknown as T.ImplicitLengthArrayType, t),
@@ -19001,7 +19363,7 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.TypeParameterDeclarations]: (d, t) =>
 		wrapTypeParameterDeclarations(d as unknown as T.TypeParameterDeclarations, t),
 	[TSKindId.ParameterListElements]: (d, t) => wrapParameterListElements(d as unknown as T.ParameterListElements, t),
-	[287]: (d, t) => wrapParameterListElements(d as unknown as T.ParameterListElements, t),
+	[289]: (d, t) => wrapParameterListElements(d as unknown as T.ParameterListElements, t),
 	[TSKindId.TypeElems]: (d, t) => wrapTypeElems(d as unknown as T.TypeElems, t),
 	[TSKindId.FieldDeclarations]: (d, t) => wrapFieldDeclarations(d as unknown as T.FieldDeclarations, t),
 	[TSKindId.InterfaceElems]: (d, t) => wrapInterfaceElems(d as unknown as T.InterfaceElems, t),
@@ -19010,6 +19372,7 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.LiteralValueElements]: (d, t) => wrapLiteralValueElements(d as unknown as T.LiteralValueElements, t),
 	[TSKindId.SpecialArgumentListGroup]: (d, t) =>
 		wrapSpecialArgumentListGroup(d as unknown as T.SpecialArgumentListGroup, t),
+	[TSKindId.SourceFileStatements]: (d, t) => wrapSourceFileStatements(d as unknown as T.SourceFileStatements, t),
 	[TSKindId.ConstSpecList]: (d, t) => wrapConstSpecList(d as unknown as T.ConstSpecList, t),
 	[TSKindId.ConstSpecs]: (d, t) => wrapConstSpecs(d as unknown as T.ConstSpecs, t),
 	[TSKindId.VarSpecs]: (d, t) => wrapVarSpecs(d as unknown as T.VarSpecs, t),
@@ -19112,9 +19475,9 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.TypeParameterList]: viewTypeParameterList,
 	[TSKindId.TypeParameterDeclaration]: viewTypeParameterDeclaration,
 	[TSKindId.ParameterList]: viewParameterList,
-	[286]: viewParameterList,
+	[288]: viewParameterList,
 	[TSKindId.ParameterDeclaration]: viewParameterDeclaration,
-	[288]: viewParameterDeclaration,
+	[290]: viewParameterDeclaration,
 	[TSKindId.VariadicParameterDeclaration]: viewVariadicParameterDeclaration,
 	[TSKindId.TypeAlias]: viewTypeAlias,
 	[TSKindId.TypeDeclaration]: viewTypeDeclaration,
@@ -19124,7 +19487,7 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.GenericType]: viewGenericType,
 	[TSKindId.TypeArguments]: viewTypeArguments,
 	[TSKindId.PointerType]: viewPointerType,
-	[294]: viewPointerType,
+	[296]: viewPointerType,
 	[TSKindId.ArrayType]: viewArrayType,
 	[TSKindId.ImplicitLengthArrayType]: viewImplicitLengthArrayType,
 	[TSKindId.SliceType]: viewSliceType,
@@ -19183,7 +19546,7 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.ImportSpecs]: viewImportSpecs,
 	[TSKindId.TypeParameterDeclarations]: viewTypeParameterDeclarations,
 	[TSKindId.ParameterListElements]: viewParameterListElements,
-	[287]: viewParameterListElements,
+	[289]: viewParameterListElements,
 	[TSKindId.TypeElems]: viewTypeElems,
 	[TSKindId.FieldDeclarations]: viewFieldDeclarations,
 	[TSKindId.InterfaceElems]: viewInterfaceElems,
@@ -19191,6 +19554,7 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.Types]: viewTypes,
 	[TSKindId.LiteralValueElements]: viewLiteralValueElements,
 	[TSKindId.SpecialArgumentListGroup]: viewSpecialArgumentListGroup,
+	[TSKindId.SourceFileStatements]: viewSourceFileStatements,
 	[TSKindId.ConstSpecList]: viewConstSpecList,
 	[TSKindId.ConstSpecs]: viewConstSpecs,
 	[TSKindId.VarSpecs]: viewVarSpecs,
@@ -19255,6 +19619,13 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 };
 
 export const nativeSlots: NativeSlots = Object.freeze({
+	[TSKindId.SourceFile]: Object.freeze({
+		statements(this: object) {
+			return isRecordPosition(this)
+				? viewSourceFile$statements$native.call(this as unknown as RecordHandle)
+				: wrapSourceFile$statements$native.call(this);
+		}
+	}),
 	[TSKindId.ImportSpecList]: Object.freeze({
 		importSpecs(this: object) {
 			return isRecordPosition(this)
@@ -19314,7 +19685,7 @@ export const nativeSlots: NativeSlots = Object.freeze({
 				: wrapParameterList$elements$native.call(this);
 		}
 	}),
-	[286]: Object.freeze({
+	[288]: Object.freeze({
 		elements(this: object) {
 			return isRecordPosition(this)
 				? viewParameterList$elements$native.call(this as unknown as RecordHandle)
@@ -19641,7 +20012,7 @@ export const nativeSlots: NativeSlots = Object.freeze({
 });
 
 /** The wrapped root of a whole-source parse: what `engine.parse()` returns. */
-export type SourceFileTree = EmptySourceFile.Parsed & ParsedRoot;
+export type SourceFileTree = T.ParsedByKindId[TSKindId.SourceFile] & ParsedRoot;
 
 /** Wrap a node into its kind's node: the node as it crossed, with the kind's members attached. */
 export function wrapNode(

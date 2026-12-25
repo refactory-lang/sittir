@@ -2655,6 +2655,10 @@ Whether the member takes many values.
 
 The call shape of the member's seats.
 
+### `packages/model/src/portable-table.ts::PortableSlotRoute::readsAsList`
+
+The read gives this slot as an array, though the path declares it as one value or a list and `list` is therefore unset. The build still takes either, so only the reader's input turns it into `list` (`projection-input.ts::portableModuleInputsOf`).
+
 ### `packages/model/src/portable-table.ts::PortableSlotRoute::requires`
 
 The member sets the member needs present, as lists of names. A build picks its arm by them. A read asks none of them: the node is already of the form that holds the slot, and a needed slot can be there and empty, as the parameters of typescript's `(): T => 1` are.

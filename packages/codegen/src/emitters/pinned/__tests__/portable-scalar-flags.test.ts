@@ -34,21 +34,23 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the flags of a number, in the 
 	});
 });
 
-const built = (flagged: boolean) => {
-	const number = (kind: number, builder: string, set: boolean) => ({ kind, builder, scalar: 'float' as const, when: flagged ? [{ modifier: 'imaginary', set }] : [], slots: [], presets: [], modifiers: {} });
+const SPELLED = { numeric: { integer: 'integer', fraction: 'fraction', exponent: 'exponent' }, modifiers: { imaginary: { presets: [{ steps: [{ key: 'imaginary', optional: true as const }], text: 'j' }] } } };
+
+const built = (flagged: boolean, written?: typeof SPELLED) => {
+	const number = (kind: number, builder: string, set: boolean) => ({ kind, builder, scalar: 'float' as const, when: flagged ? [{ modifier: 'imaginary', set }] : [], slots: [], presets: [], modifiers: {}, ...written });
 	const { text, diagnostics } = emitThroughPin('src/portable/build.ts', {
 		grammar: 'python',
 		node: 'PythonNode',
 		map: 'PythonMap',
 		imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types', words: '../refused-words.js' },
 		table: {
-			builders: { holder: 'config', point: 'text', imaginary: 'text' },
+			builders: { holder: 'config', point: written === undefined ? 'text' : 'config', imaginary: 'text' },
 			paths: {
 				'statement.return': {
 					root: true,
 					arms: [{ kind: FILE, builder: 'holder', when: [], slots: [{ name: 'expression', steps: [{ key: 'expression' }], multiple: false, seats: [{ at: [FILE, 'expression'], kinds: [POINT, IMAGINARY] }], takers: { float: PATH } }], presets: [], modifiers: {} }]
 				},
-				[PATH]: { root: true, builds: { float: POINT }, arms: [...(flagged ? [number(IMAGINARY, 'imaginary', true)] : []), number(POINT, 'point', false)] }
+				[PATH]: { root: true, builds: { float: POINT }, ...(written === undefined ? {} : { modifiers: ['imaginary'] }), arms: [...(flagged ? [number(IMAGINARY, 'imaginary', true)] : []), number(POINT, 'point', false)] }
 			}
 		},
 		slots: { 'statement.return': { expression: { paths: [], texts: [], unmapped: [], string: false, scalars: ['number'], optional: false, narrowed: [] } } },
@@ -71,5 +73,11 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the flags of a number, in the 
 	it('are told apart from a number given alone where a slot takes numbers', () => {
 		expect(built(true)).toMatch(/readonly \$path: 'literal\.number\.float';\s*readonly \$value: number;\s*readonly \$modifiers\?: undefined;?\s*\}/);
 		expect(built(false)).toMatch(/readonly \$path: 'literal\.number\.float';\s*readonly \$value: number;?\s*\}/);
+	});
+
+	it('are written beside the parts that spell the number', () => {
+		const calls = built(false, SPELLED).match(/b\.point\(\{[\s\S]*?\}\)/g) ?? [];
+		expect(calls).not.toEqual([]);
+		for (const call of calls) expect(call).toMatch(/imaginary: [^,]*'imaginary'[^,]*'j'/);
 	});
 });

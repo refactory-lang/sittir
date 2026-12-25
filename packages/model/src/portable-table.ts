@@ -69,6 +69,7 @@ export interface PortableSlotRoute {
 	readonly minimum?: 1 | 2;
 	readonly emptyContainer?: true;
 	readonly list?: boolean;
+	readonly readsAsList?: true;
 	readonly seats: readonly PortableSeat[];
 	readonly requires?: readonly (readonly string[])[];
 	readonly reads?: readonly number[];

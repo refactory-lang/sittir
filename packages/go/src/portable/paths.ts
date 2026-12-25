@@ -2,83 +2,83 @@
 import { presentItems, valueKind, valueText } from '@sittir/common/portable/guards';
 export const fixedText = (kind: number): any => {
 	switch (kind) {
-		case 2:
+		case 3:
+			return 'package';
+		case 4:
 			return ';';
 		case 5:
-			return 'package';
-		case 6:
 			return 'import';
-		case 7:
+		case 6:
 			return '.';
-		case 8:
+		case 7:
 			return '_';
-		case 9:
+		case 8:
 			return '(';
-		case 10:
+		case 9:
 			return ')';
-		case 11:
+		case 10:
 			return 'const';
-		case 12:
+		case 11:
 			return 'var';
-		case 13:
+		case 12:
 			return 'func';
-		case 14:
+		case 13:
 			return '[';
-		case 15:
+		case 14:
 			return ']';
-		case 16:
+		case 15:
 			return 'bool';
-		case 17:
+		case 16:
 			return 'string';
-		case 18:
+		case 17:
 			return 'int';
-		case 19:
+		case 18:
 			return 'int8';
-		case 20:
+		case 19:
 			return 'int16';
-		case 21:
+		case 20:
 			return 'int32';
-		case 22:
+		case 21:
 			return 'int64';
-		case 23:
+		case 22:
 			return 'uint';
-		case 24:
+		case 23:
 			return 'uint8';
-		case 25:
+		case 24:
 			return 'uint16';
-		case 26:
+		case 25:
 			return 'uint32';
-		case 27:
+		case 26:
 			return 'uint64';
-		case 28:
+		case 27:
 			return 'uintptr';
-		case 29:
+		case 28:
 			return 'float32';
-		case 30:
+		case 29:
 			return 'float64';
-		case 31:
+		case 30:
 			return 'rune';
-		case 32:
+		case 31:
 			return ',';
-		case 33:
+		case 32:
 			return '...';
-		case 34:
+		case 33:
 			return '=';
-		case 35:
+		case 34:
 			return 'type';
-		case 36:
+		case 35:
 			return '*';
-		case 37:
+		case 36:
 			return 'struct';
-		case 38:
+		case 37:
 			return '~';
-		case 39:
+		case 38:
 			return '{';
-		case 40:
+		case 39:
 			return '}';
-		case 41:
+		case 40:
 			return 'interface';
-		case 42:
+		case 41:
 			return 'map';
 		case 43:
 			return '<-';
@@ -163,54 +163,56 @@ export const fixedText = (kind: number): any => {
 		case 88:
 			return 'else';
 		case 89:
-			return '*=';
-		case 90:
-			return '/=';
-		case 91:
-			return '%=';
-		case 92:
-			return '<<=';
-		case 93:
-			return '>>=';
-		case 94:
-			return '&=';
-		case 95:
-			return '&^=';
-		case 96:
-			return '+=';
-		case 97:
-			return '-=';
-		case 98:
-			return '|=';
-		case 99:
-			return '^=';
-		case 100:
-			return 'chan';
-		case 103:
-			return 'default';
-		case 113:
-			return 'for';
-		case 127:
-			return 'range';
-		case 134:
-			return '||';
-		case 136:
-			return ' ';
-		case 137:
-			return '\t';
-		case 138:
 			return '\n';
+		case 90:
+			return '*=';
+		case 91:
+			return '/=';
+		case 92:
+			return '%=';
+		case 93:
+			return '<<=';
+		case 94:
+			return '>>=';
+		case 95:
+			return '&=';
+		case 96:
+			return '&^=';
+		case 97:
+			return '+=';
+		case 98:
+			return '-=';
+		case 99:
+			return '|=';
+		case 100:
+			return '^=';
+		case 101:
+			return 'chan';
+		case 104:
+			return 'default';
+		case 114:
+			return 'for';
+		case 128:
+			return 'range';
+		case 135:
+			return '||';
+		case 137:
+			return ' ';
+		case 138:
+			return '\t';
 		case 139:
-			return '\n\n';
+			return '\n';
 		case 140:
+			return '\n\n';
+		case 141:
 			return '\n\n\n';
-		case 148:
+		case 149:
 			return '.';
-		case 188:
+		case 189:
 			return ';';
-		case 199:
+		case 200:
 			return 'fallthrough';
-		case 271:
+		case 273:
 			return 'default';
 		default:
 			return undefined;
@@ -227,21 +229,21 @@ const holds1 = (items: any) =>
 		const text0 = valueText(item0, fixedText);
 		return text0 !== undefined && /^[a-z_]/u.test(text0);
 	});
-const holds2 = (items: any) => items.some((item0: any) => valueKind(item0) === 175);
+const holds2 = (items: any) => items.some((item0: any) => valueKind(item0) === 176);
 const holds3 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === '-');
 const holds4 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === '+');
 const holds5 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === '^');
 const holds6 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === '*');
 const holds7 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === '&');
-export const pathOf147 = (node: any): any => {
+export const pathOf148 = (node: any): any => {
 	const node_name = node.name();
 	const node_name_items = presentItems(node_name);
-	const held0 = node_name_items.some((item0: any) => valueKind(item0) === 148);
+	const held0 = node_name_items.some((item0: any) => valueKind(item0) === 149);
 	if (held0) return 'clause.import.wildcard';
 	return 'declaration.import.namespace';
 };
 
-export const pathOf156 = (node: any): any => {
+export const pathOf157 = (node: any): any => {
 	const node_name = node.name();
 	const node_name_items = presentItems(node_name);
 	const node_body = node.body();
@@ -260,7 +262,7 @@ export const pathOf156 = (node: any): any => {
 	return 'declaration.function.signature';
 };
 
-export const pathOf157 = (node: any): any => {
+export const pathOf158 = (node: any): any => {
 	const node_name = node.name();
 	const node_name_items = presentItems(node_name);
 	const node_body = node.body();
@@ -279,7 +281,7 @@ export const pathOf157 = (node: any): any => {
 	return 'declaration.member.method.signature';
 };
 
-export const pathOf163 = (node: any): any => {
+export const pathOf164 = (node: any): any => {
 	const node_name = node.name();
 	const node_name_items = presentItems(node_name);
 	const held0 = holds0(node_name_items);
@@ -289,7 +291,7 @@ export const pathOf163 = (node: any): any => {
 	return 'declaration.type.type_alias';
 };
 
-export const pathOf165 = (node: any): any => {
+export const pathOf166 = (node: any): any => {
 	const node_name = node.name();
 	const node_name_items = presentItems(node_name);
 	const node_type = node.type();
@@ -300,12 +302,12 @@ export const pathOf165 = (node: any): any => {
 	if (held1) return 'declaration.type.struct.private';
 	const held2 = holds2(node_type_items);
 	if (held2) return 'declaration.type.struct';
-	const held3 = node_type_items.some((item0: any) => valueKind(item0) === 179);
+	const held3 = node_type_items.some((item0: any) => valueKind(item0) === 180);
 	if (held3) return 'declaration.type.interface';
 	return 'declaration.type.definition';
 };
 
-export const pathOf180 = (node: any): any => {
+export const pathOf181 = (node: any): any => {
 	const node_name = node.name();
 	const node_name_items = presentItems(node_name);
 	const held0 = holds0(node_name_items);
@@ -315,29 +317,29 @@ export const pathOf180 = (node: any): any => {
 	return 'declaration.member.method.signature';
 };
 
-export const pathOf230 = (node: any): any => {
+export const pathOf231 = (node: any): any => {
 	const node_type = node.type();
 	const node_type_items = presentItems(node_type);
-	const held0 = node_type_items.some((item0: any) => valueKind(item0) === 182);
+	const held0 = node_type_items.some((item0: any) => valueKind(item0) === 183);
 	if (held0) return 'expression.collection.map';
-	const held1 = node_type_items.some((item0: any) => valueKind(item0) === 174);
+	const held1 = node_type_items.some((item0: any) => valueKind(item0) === 175);
 	if (held1) return 'expression.collection.list';
-	const held2 = node_type_items.some((item0: any) => valueKind(item0) === 172);
+	const held2 = node_type_items.some((item0: any) => valueKind(item0) === 173);
 	if (held2) return 'expression.collection.list';
-	const held3 = node_type_items.some((item0: any) => valueKind(item0) === 173);
+	const held3 = node_type_items.some((item0: any) => valueKind(item0) === 174);
 	if (held3) return 'expression.collection.list';
 	const held4 = node_type_items.some((item0: any) => valueKind(item0) === 1);
 	if (held4) return 'expression.collection.struct';
-	const held5 = node_type_items.some((item0: any) => valueKind(item0) === 237);
+	const held5 = node_type_items.some((item0: any) => valueKind(item0) === 238);
 	if (held5) return 'expression.collection.struct';
-	const held6 = node_type_items.some((item0: any) => valueKind(item0) === 169);
+	const held6 = node_type_items.some((item0: any) => valueKind(item0) === 170);
 	if (held6) return 'expression.collection.struct';
 	const held7 = holds2(node_type_items);
 	if (held7) return 'expression.collection.struct';
 	return undefined;
 };
 
-export const pathOf235 = (node: any): any => {
+export const pathOf236 = (node: any): any => {
 	const node_operator = node.operator();
 	const node_operator_items = presentItems(node_operator);
 	const held1 = holds3(node_operator_items);
@@ -357,7 +359,7 @@ export const pathOf235 = (node: any): any => {
 	return 'expression.unary.receive';
 };
 
-export const pathOf236 = (node: any): any => {
+export const pathOf237 = (node: any): any => {
 	const node_operator = node.operator();
 	const node_operator_items = presentItems(node_operator);
 	const held1 = node_operator_items.some((item0: any) => valueText(item0, fixedText) === '<<');
@@ -422,7 +424,7 @@ export const pathOf236 = (node: any): any => {
 	return 'expression.binary.logical.or';
 };
 
-export const pathOf263 = (node: any): any => {
+export const pathOf265 = (node: any): any => {
 	const node_operator = node.operator();
 	const node_operator_items = presentItems(node_operator);
 	const held0 = node_operator_items.some((item0: any) => valueText(item0, fixedText) === '+=');
@@ -450,25 +452,15 @@ export const pathOf263 = (node: any): any => {
 	return undefined;
 };
 
-export const pathOf265 = (node: any): any => {
+export const pathOf267 = (node: any): any => {
 	const node_callee = node.callee();
 	const node_callee_items = presentItems(node_callee);
-	const held0 = node_callee_items.some((item0: any) => valueKind(item0) === 224);
+	const held0 = node_callee_items.some((item0: any) => valueKind(item0) === 225);
 	if (held0) return 'expression.call.member';
 	return 'expression.call';
 };
 
-export const pathOf269 = (node: any): any => {
-	const node_names = node.names();
-	const node_names_items = presentItems(node_names);
-	const held0 = holds0(node_names_items);
-	if (held0) return 'declaration.constant.public';
-	const held1 = holds1(node_names_items);
-	if (held1) return 'declaration.constant.private';
-	return 'declaration.constant';
-};
-
-export const pathOf270 = (node: any): any => {
+export const pathOf271 = (node: any): any => {
 	const node_names = node.names();
 	const node_names_items = presentItems(node_names);
 	const held0 = holds0(node_names_items);
@@ -482,13 +474,23 @@ export const pathOf272 = (node: any): any => {
 	const node_names = node.names();
 	const node_names_items = presentItems(node_names);
 	const held0 = holds0(node_names_items);
+	if (held0) return 'declaration.constant.public';
+	const held1 = holds1(node_names_items);
+	if (held1) return 'declaration.constant.private';
+	return 'declaration.constant';
+};
+
+export const pathOf274 = (node: any): any => {
+	const node_names = node.names();
+	const node_names_items = presentItems(node_names);
+	const held0 = holds0(node_names_items);
 	if (held0) return 'declaration.member.field.public';
 	const held1 = holds1(node_names_items);
 	if (held1) return 'declaration.member.field.private';
 	return 'declaration.member.field';
 };
 
-export const pathOf284 = (node: any): any => {
+export const pathOf286 = (node: any): any => {
 	const node_names = node.names();
 	const node_names_items = presentItems(node_names);
 	const held0 = holds0(node_names_items);
@@ -498,7 +500,7 @@ export const pathOf284 = (node: any): any => {
 	return 'declaration.variable';
 };
 
-export const pathOf285 = (node: any): any => {
+export const pathOf287 = (node: any): any => {
 	const node_names = node.names();
 	const node_names_items = presentItems(node_names);
 	const held0 = holds0(node_names_items);

@@ -99,6 +99,32 @@ describe('a path two of whose arms state the same slots, each taken by several s
 	});
 });
 
+describe('a path one of whose arms is a copy that shows the other\'s kind without one of its slots', () => {
+	const held = (content: unknown) => field('item', content);
+	const bare = { type: ALIAS, content: sym('_bare'), named: true, value: 'param' };
+	const rules = {
+		program: repeat(choice(sym('lists'), sym('results'))),
+		lists: seq(str('('), held(sym('param')), str(')')),
+		results: seq(str('to'), held(bare)),
+		param: seq(field('names', repeat(sym('identifier'))), str(':'), field('type', sym('identifier'))),
+		_bare: seq(str(':'), field('type', sym('identifier'))),
+		identifier: { type: PATTERN, value: '[a-z]+' }
+	} as never;
+	const arms = () => armsAt('declaration.parameter', rules, ['lists', 'results'], ['(param) @declaration.parameter', '(param names: (_) @names)', '(param type: (_) @type)']);
+
+	it('builds at the root through the kind itself, and keeps the copy to its holders', async () => {
+		const { root, armOf } = await arms();
+		expect(root).toBe(true);
+		expect(armOf('param').holders).toBeUndefined();
+		expect(armOf('_bare').holders?.length).toBe(1);
+	});
+
+	it('takes the list the copy lacks where it is empty, as the read of the copy states it', async () => {
+		const { armOf } = await arms();
+		expect(armOf('_bare').when).toContainEqual({ empty: ['names'] });
+	});
+});
+
 describe('a path whose arms their slots tell apart, each missing from a seat that takes the other', () => {
 	it("has no root build, though one arm's built slots include the other's", async () => {
 		const held = (content: unknown) => field('item', content);

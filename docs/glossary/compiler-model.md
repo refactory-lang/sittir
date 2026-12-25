@@ -7702,6 +7702,10 @@ The shape of a text slot whose values are one pattern; a slot of any other kind 
 
 The shape of a pattern leaf's own text pattern.
 
+### `packages/codegen/src/compiler/model/interior.ts::spelledNumberShape`
+
+The number shape of what a kind's slots spell: `kindNumberShape`, or, for a lexed kind whose interior ends in fixed text, the shape of the interior before that text. Go's `1.5i` is a float followed by a required `i`. No bare number spells the whole token, so `kindNumberShape` has no answer and a loose builder takes no bare number there. Its integer, fraction and exponent still spell the value that the portable API reads and writes.
+
 ### `packages/codegen/src/compiler/model/interior.ts::bareInteriorText`
 
 Whether a lexed kind with no single content slot takes a bare string as its whole text, and the number shape of that text when it is numeric (`numberShape` over the interior guard, compiled once by `interiorGuard` for the leaf guard and for this probe). A bare string is projected onto the kind's slots through its token interior.
@@ -7905,7 +7909,7 @@ The decimal parts a number kind's slots can spell, in the order a spelling write
 
 ### `packages/codegen/src/compiler/model/interior.ts::numberSlotsOf`
 
-The slots a number kind's value is written from, for a kind with a number shape; none for any other kind. When the kind's builder takes no config, they are the slots of its lexed content's number spelling. When it takes a config, they are the numeric slots that spell their own base, or, with none, its lexed content's spelling or its base prefix and digits (`prefixedDigits`); two or more must each be a decimal part (`DECIMAL_PARTS`) and come back in that order, else the emit fails with `portable-vocabulary-mismatch`. The factory map stamps them, less the kind's options, as the slots' `valueSource`.
+The slots a number kind's value is written from, for a kind whose slots spell a number (`spelledNumberShape`); none for any other kind. When the kind's builder takes no config, they are the slots of its lexed content's number spelling. When it takes a config, they are the numeric slots that spell their own base, or, with none, its lexed content's spelling or its base prefix and digits (`prefixedDigits`); two or more must each be a decimal part (`DECIMAL_PARTS`) and come back in that order, else the emit fails with `portable-vocabulary-mismatch`. The factory map stamps them, less the kind's options, as the slots' `valueSource`.
 
 ### `packages/codegen/src/compiler/model/interior.ts::prefixedDigits`
 

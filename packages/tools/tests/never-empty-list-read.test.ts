@@ -25,7 +25,7 @@ const SLOTS: Readonly<Record<string, readonly (readonly [kind: string, slot: str
 	],
 	go: [
 		['ArgumentList', 'elements'],
-		['CallExpressionArm2', 'typeArguments'],
+		['CallExpressionCall', 'typeArguments'],
 		['FunctionDeclaration', 'typeParameters'],
 		['LiteralValue', 'elements'],
 		['ParameterList', 'elements'],
@@ -33,7 +33,7 @@ const SLOTS: Readonly<Record<string, readonly (readonly [kind: string, slot: str
 		['TypeAlias', 'typeParameters'],
 		['TypeSpec', 'typeParameters'],
 		['TypeSwitchStatement', 'alias'],
-		['VarSpecArm', 'value']
+		['VarSpecTyped', 'value']
 	],
 	java: [
 		['AnnotationTypeElementDeclaration', 'dimensions'],

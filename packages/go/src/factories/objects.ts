@@ -26,6 +26,7 @@ import {
 	admitChildren,
 	checkDelimited,
 	hasSlot,
+	listSlotWith,
 	hoistedWith,
 	hoistRead,
 	listElementsHop,
@@ -34,15 +35,14 @@ import {
 	wholeOr,
 	LIST_METHODS,
 	listIterator,
-	holdBuiltItems,
-	storedElements,
-	listSlotWith,
 	holdListItems,
 	heldItems,
 	ownerView,
 	listOption,
 	refuseParsedStub,
 	hydrateStored,
+	holdBuiltItems,
+	storedElements,
 	seatWith,
 	groupField,
 	elementsWith,
@@ -153,12 +153,20 @@ export const _slotRe_buildImaginaryLiteralOctal_radix_prefix = /^(?:0o|0O)$/u;
 export const _slotRe_buildImaginaryLiteralOctal_content = /^(?:(?:_?[0-7](_?[0-7])*))$/u;
 export const _slotRe_buildImaginaryLiteralHex_radix_prefix = /^(?:0x|0X)$/u;
 export const _slotRe_buildImaginaryLiteralHex_content = /^(?:(?:_?[0-9a-fA-F](_?[0-9a-fA-F])*))$/u;
-export const _slotRe_buildImaginaryLiteralFloatPoint_content =
-	/^(?:(?:[0-9](_?[0-9])*\.([0-9](_?[0-9])*)?([eE][+-]?[0-9](_?[0-9])*)?))$/u;
-export const _slotRe_buildImaginaryLiteralFloatLeadingPoint_content =
-	/^(?:(?:\.[0-9](_?[0-9])*([eE][+-]?[0-9](_?[0-9])*)?))$/u;
-export const _slotRe_buildImaginaryLiteralFloatScientific_content =
-	/^(?:(?:[0-9](_?[0-9])*[eE][+-]?[0-9](_?[0-9])*))$/u;
+export const _slotRe_buildImaginaryLiteralFloatPoint_integer = _slotRe_buildFloatLiteralPoint_integer;
+export const _slotRe_buildImaginaryLiteralFloatPoint_fraction = _slotRe_buildFloatLiteralPoint_integer;
+export const _slotRe_buildImaginaryLiteralFloatPoint_marker = _slotRe_buildFloatLiteralPoint_marker;
+export const _slotRe_buildImaginaryLiteralFloatPoint_exponent_sign = _slotRe_buildFloatLiteralPoint_exponent_sign;
+export const _slotRe_buildImaginaryLiteralFloatPoint_exponent = _slotRe_buildFloatLiteralPoint_integer;
+export const _slotRe_buildImaginaryLiteralFloatLeadingPoint_fraction = _slotRe_buildFloatLiteralPoint_integer;
+export const _slotRe_buildImaginaryLiteralFloatLeadingPoint_marker = _slotRe_buildFloatLiteralPoint_marker;
+export const _slotRe_buildImaginaryLiteralFloatLeadingPoint_exponent_sign =
+	_slotRe_buildFloatLiteralPoint_exponent_sign;
+export const _slotRe_buildImaginaryLiteralFloatLeadingPoint_exponent = _slotRe_buildFloatLiteralPoint_integer;
+export const _slotRe_buildImaginaryLiteralFloatScientific_integer = _slotRe_buildFloatLiteralPoint_integer;
+export const _slotRe_buildImaginaryLiteralFloatScientific_marker = _slotRe_buildFloatLiteralPoint_marker;
+export const _slotRe_buildImaginaryLiteralFloatScientific_exponent_sign = _slotRe_buildFloatLiteralPoint_exponent_sign;
+export const _slotRe_buildImaginaryLiteralFloatScientific_exponent = _slotRe_buildFloatLiteralPoint_integer;
 export const _slotRe_buildImaginaryLiteralFloatHex_content = _leafRe_buildFloatLiteralHex;
 export const _slotRe_buildIntLiteralBinary_radix_prefix = _slotRe_buildImaginaryLiteralBinary_radix_prefix;
 export const _slotRe_buildIntLiteralBinary_content = _slotRe_buildImaginaryLiteralBinary_content;
@@ -184,107 +192,32 @@ export const _delimited_buildCommentBlock: DelimitedSpec = {
 };
 
 export function buildSourceFile<
-	A extends Admit<T.Statement | T.PackageClause | T.FunctionDeclaration | T.MethodDeclaration | T.ImportDeclaration>[]
->(...elements: A & RefuseUndeclared<A>): ReturnType<typeof _buildSourceFile>;
-export function buildSourceFile<
-	V extends ListItems<
-		Admit<T.Statement | T.PackageClause | T.FunctionDeclaration | T.MethodDeclaration | T.ImportDeclaration>[]
-	>
->(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildSourceFile>;
-export function buildSourceFile<
-	A extends Admit<T.Statement | T.PackageClause | T.FunctionDeclaration | T.MethodDeclaration | T.ImportDeclaration>[]
+	PackageSlot extends T.SourceFile.Config['package'],
+	StatementsSlot extends T.SourceFile.Config['statements']
 >(
-	options: ListOptions<{
-		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
-		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
-	}>,
-	...elements: A & RefuseUndeclared<A>
-): ReturnType<typeof _buildSourceFile>;
-export function buildSourceFile<
-	V extends ListItems<
-		Admit<T.Statement | T.PackageClause | T.FunctionDeclaration | T.MethodDeclaration | T.ImportDeclaration>[]
-	>
->(
-	options: ListOptions<{
-		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
-		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
-	}>,
-	elements: V & RefuseUndeclared<V>
-): ReturnType<typeof _buildSourceFile>;
-export function buildSourceFile(...args: unknown[]) {
-	const _optsFirst =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		!Array.isArray(args[0]) &&
-		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['separator', 'delimiter'].includes(k));
-	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
-		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
-		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
-	};
-	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as Admit<
-		T.Statement | T.PackageClause | T.FunctionDeclaration | T.MethodDeclaration | T.ImportDeclaration
-	>[];
-	return _buildSourceFile(elements, options);
-}
-function _buildSourceFile(
-	elements: Admit<T.Statement | T.PackageClause | T.FunctionDeclaration | T.MethodDeclaration | T.ImportDeclaration>[],
-	options: {
-		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
-		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
-	}
-): T.SourceFile.Bound {
-	currentHandle()?.admit?.(TSKindId.SourceFile, elements);
-	const _statements = rejectBareText(
-		elements,
-		'SourceFile.statements',
-		'a built Statement / PackageClause / FunctionDeclaration / MethodDeclaration / ImportDeclaration'
+	config?: RefusingConfig<Partial<T.SourceFile.Config>, { package: PackageSlot; statements: StatementsSlot }>
+): T.SourceFile.Bound;
+export function buildSourceFile(config: Partial<T.SourceFile.Config> = {}): T.SourceFile.Bound {
+	currentHandle()?.admit?.(TSKindId.SourceFile, [config]);
+	const _package = config.package;
+	const _statements = wrapHoisted(
+		config.statements,
+		(v: readonly never[]) =>
+			v.length === 0
+				? undefined
+				: (buildSourceFileStatements as unknown as (...items: never[]) => never)(...(v as never[])),
+		TSKindId.SourceFileStatements
 	);
-	const _separator = options.separator;
-	const _delimiter = options.delimiter;
-	const listedLength = storedElements(_statements).length;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'source_file', { statements: _statements });
+	if (handle !== undefined) admitChildren(handle, 'source_file', { package: _package, statements: _statements });
 	const node = {
 		$type: TSKindId.SourceFile as const,
+		_package,
 		_statements,
-		_separator,
-		_delimiter,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
+		package: objectSourceFile$package,
 		statements: objectSourceFile$statements,
-		length: listedLength,
-		at: LIST_METHODS.at,
-		concat: LIST_METHODS.concat,
-		entries: LIST_METHODS.entries,
-		every: LIST_METHODS.every,
-		filter: LIST_METHODS.filter,
-		find: LIST_METHODS.find,
-		findIndex: LIST_METHODS.findIndex,
-		findLast: LIST_METHODS.findLast,
-		findLastIndex: LIST_METHODS.findLastIndex,
-		flat: LIST_METHODS.flat,
-		flatMap: LIST_METHODS.flatMap,
-		forEach: LIST_METHODS.forEach,
-		includes: LIST_METHODS.includes,
-		indexOf: LIST_METHODS.indexOf,
-		join: LIST_METHODS.join,
-		keys: LIST_METHODS.keys,
-		lastIndexOf: LIST_METHODS.lastIndexOf,
-		map: LIST_METHODS.map,
-		reduce: LIST_METHODS.reduce,
-		reduceRight: LIST_METHODS.reduceRight,
-		slice: LIST_METHODS.slice,
-		some: LIST_METHODS.some,
-		toReversed: LIST_METHODS.toReversed,
-		toSorted: LIST_METHODS.toSorted,
-		toLocaleString: LIST_METHODS.toLocaleString,
-		toSpliced: LIST_METHODS.toSpliced,
-		values: LIST_METHODS.values,
-		with: LIST_METHODS.with,
-		separator: objectSourceFile$separator,
-		delimiter: _delimiter ?? undefined,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -292,82 +225,81 @@ function _buildSourceFile(
 		$trivia: undefined as unknown as object,
 		$engine: handle && objectEngine,
 		$save: handleSave,
-		[Symbol.iterator]: listIterator,
-		[Symbol.isConcatSpreadable]: true,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
-		[INPUT]: elements,
-		[OPTIONS]: options,
+		[INPUT]: config,
 		[WITH]: buildSourceFile$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
+		package: objectSourceFile$with$package,
 		statements: objectSourceFile$with$statements,
-		separator: objectSourceFile$with$separator,
-		delimiter: objectSourceFile$with$delimiter,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
-	holdBuiltItems(node, '_statements');
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.SourceFile.Bound;
 }
 
 function buildSourceFile$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const elements = node[INPUT] as Admit<
-		T.Statement | T.PackageClause | T.FunctionDeclaration | T.MethodDeclaration | T.ImportDeclaration
-	>[];
-	const options = node[OPTIONS] as {
-		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
-		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
-	};
+	const config = node[INPUT] as T.SourceFile.Config;
 	switch (setter) {
+		case 'package':
+			return applySetter(args, (value?: Admit<T.PackageClause>) =>
+				rebuilt(node, handle, () => buildSourceFile({ ...config, package: value }))
+			);
 		case 'statements':
-			return applySetter(
-				args,
-				(
-					...vs: Admit<
-						T.Statement | T.PackageClause | T.FunctionDeclaration | T.MethodDeclaration | T.ImportDeclaration
-					>[]
-				) =>
-					rebuilt(node, handle, () =>
-						typeof vs[0] === 'object' &&
-						vs[0] !== null &&
-						!Array.isArray(vs[0]) &&
-						!('$type' in (vs[0] as object)) &&
-						Object.keys(vs[0] as object).every((k) => ['separator', 'delimiter'].includes(k))
-							? withOptions(
-									buildSourceFile(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
-									vs[0] as object
-								)
-							: buildSourceFile(options, ...restItems(vs))
-					)
-			);
-		case 'separator':
-			return applySetter(args, (v: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null) =>
-				rebuilt(node, handle, () => buildSourceFile({ ...options, separator: v }, ...elements))
-			);
-		case 'delimiter':
-			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
-				rebuilt(node, handle, () => buildSourceFile({ ...options, delimiter: v }, ...elements))
+			return hoistedWith(
+				node,
+				'statements',
+				'_statements',
+				'items',
+				true,
+				undefined,
+				handle,
+				restItems(args),
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'statements',
+									kind: TSKindId.SourceFileStatements as const,
+									items: 'items',
+									optional: true,
+									make: buildSourceFileStatements
+								},
+								(value?: Admit<NonNullable<T.SourceFile.Config>['statements']>) =>
+									buildSourceFile({ ...config, statements: value })
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: (buildSourceFileStatements as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
+				TSKindId.SourceFileStatements
 			);
 	}
 	throw new Error(`source_file has no $with.${setter}`);
 }
-export function objectSourceFile$statements(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlots(this, '_statements');
+export function objectSourceFile$package(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_package');
 }
-export function objectSourceFile$separator(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return this[READ_TREE] === undefined ? (this._separator ?? TSKindId.SourceFileText) : listSeparatorOf(this);
+const objectSourceFile$statements$hops: readonly HoistHop[] = [listElementsHop(undefined, 'items')];
+export function objectSourceFile$statements(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(objectSlot(this, '_statements'), objectSourceFile$statements$hops, true);
+}
+export function objectSourceFile$with$package(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'package', args);
 }
 export function objectSourceFile$with$statements(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'statements', args);
-}
-export function objectSourceFile$with$separator(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'separator', args);
-}
-export function objectSourceFile$with$delimiter(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'delimiter', args);
 }
 
 export function buildSourceFileText(text: string): LeafLiteral<T.SourceFileText.Bound['$type']> {
@@ -403,18 +335,28 @@ export function objectSourceFileText$view(literal: Held, holder: Held): T.Source
 }
 
 export function buildPackageClause<V extends Admit<T.Identifier>>(
-	value: V & RefuseUndeclared<V, RefusedWordsAt<T.PackageClause, 'name'>>
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.PackageClause, 'name'>>,
+	options?: T.PackageClause.Options
 ): T.PackageClause.Bound;
-export function buildPackageClause(value: Admit<T.Identifier>): T.PackageClause.Bound {
+export function buildPackageClause(
+	value: Admit<T.Identifier>,
+	options?: T.PackageClause.Options
+): T.PackageClause.Bound {
 	const _name = value;
+	const _terminator = coerceKindEnumStorage<NonNullable<T.PackageClause['_terminator']>>(
+		blankArmStored(options?.terminator),
+		[['\n', TSKindId.LineBreak] as const, [';', TSKindId.Semi] as const]
+	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'package_clause', { name: _name });
+	if (handle !== undefined) admitChildren(handle, 'package_clause', { name: _name, terminator: _terminator });
 	const node = {
 		$type: TSKindId.PackageClause as const,
 		_name,
+		_terminator,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		name: objectPackageClause$name,
+		terminator: objectPackageClause$terminator,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -423,27 +365,47 @@ export function buildPackageClause(value: Admit<T.Identifier>): T.PackageClause.
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[INPUT]: value,
+		[OPTIONS]: options,
 		[WITH]: buildPackageClause$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { name: objectPackageClause$with$name, [RECEIVER]: node };
+	node.$with = {
+		name: objectPackageClause$with$name,
+		terminator: objectPackageClause$with$terminator,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.PackageClause.Bound;
 }
 
 function buildPackageClause$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
+	const value = node[INPUT] as Admit<T.Identifier>;
+	const options = node[OPTIONS] as T.PackageClause.Options;
 	switch (setter) {
 		case 'name':
-			return applySetter(args, (value: Admit<T.Identifier>) => rebuilt(node, handle, () => buildPackageClause(value)));
+			return applySetter(args, (value: Admit<T.Identifier>) =>
+				rebuilt(node, handle, () => buildPackageClause(value, options))
+			);
+		case 'terminator':
+			return applySetter(args, (spelling: TSKindId.LineBreak | TSKindId.Semi | null) =>
+				rebuilt(node, handle, () => buildPackageClause(value, { ...options, terminator: spelling }))
+			);
 	}
 	throw new Error(`package_clause has no $with.${setter}`);
 }
 export function objectPackageClause$name(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_name');
 }
+export function objectPackageClause$terminator(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return blankArmRead(this._terminator);
+}
 export function objectPackageClause$with$name(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'name', args);
+}
+export function objectPackageClause$with$terminator(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'terminator', args);
 }
 
 export function buildImportDeclaration<V extends Admit<T.ImportSpec | T.ImportSpecList>>(
@@ -9788,6 +9750,192 @@ export function objectSpecialArgumentListGroup$with$trailingComma(this: WithMemb
 	return callSetter(this, 'trailingComma', args);
 }
 
+export function buildSourceFileStatements<
+	A extends NonEmptyArgs<Admit<T.Statement | T.FunctionDeclaration | T.MethodDeclaration | T.ImportDeclaration>>
+>(...elements: A & RefuseUndeclared<A>): ReturnType<typeof _buildSourceFileStatements>;
+export function buildSourceFileStatements<
+	V extends ListItems<
+		NonEmptyArgs<Admit<T.Statement | T.FunctionDeclaration | T.MethodDeclaration | T.ImportDeclaration>>
+	>
+>(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildSourceFileStatements>;
+export function buildSourceFileStatements<
+	A extends NonEmptyArgs<Admit<T.Statement | T.FunctionDeclaration | T.MethodDeclaration | T.ImportDeclaration>>
+>(
+	options: ListOptions<{
+		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	}>,
+	...elements: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildSourceFileStatements>;
+export function buildSourceFileStatements<
+	V extends ListItems<
+		NonEmptyArgs<Admit<T.Statement | T.FunctionDeclaration | T.MethodDeclaration | T.ImportDeclaration>>
+	>
+>(
+	options: ListOptions<{
+		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	}>,
+	elements: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildSourceFileStatements>;
+export function buildSourceFileStatements(...args: unknown[]) {
+	const _optsFirst =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		!Array.isArray(args[0]) &&
+		!('$type' in (args[0] as object)) &&
+		Object.keys(args[0] as object).every((k) => ['separator', 'delimiter'].includes(k));
+	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
+		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	};
+	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
+	const elements = restItems(given) as unknown as NonEmptyArray<
+		Admit<T.Statement | T.FunctionDeclaration | T.MethodDeclaration | T.ImportDeclaration>
+	>;
+	return _buildSourceFileStatements(elements, options);
+}
+function _buildSourceFileStatements(
+	elements: NonEmptyArray<Admit<T.Statement | T.FunctionDeclaration | T.MethodDeclaration | T.ImportDeclaration>>,
+	options: {
+		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	}
+): T.SourceFileStatements.Bound {
+	currentHandle()?.admit?.(TSKindId.SourceFileStatements, elements);
+	const _item = rejectBareText(
+		elements,
+		'SourceFileStatements.items',
+		'a built Statement / FunctionDeclaration / MethodDeclaration / ImportDeclaration'
+	);
+	const _separator = options.separator;
+	const _delimiter = options.delimiter;
+	const listedLength = storedElements(_item).length;
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'source_file_statements', { items: _item });
+	const node = {
+		$type: TSKindId.SourceFileStatements as const,
+		_item,
+		_separator,
+		_delimiter,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		items: objectSourceFileStatements$items,
+		length: listedLength,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		separator: objectSourceFileStatements$separator,
+		delimiter: _delimiter ?? undefined,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: elements,
+		[OPTIONS]: options,
+		[WITH]: buildSourceFileStatements$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		items: objectSourceFileStatements$with$items,
+		separator: objectSourceFileStatements$with$separator,
+		delimiter: objectSourceFileStatements$with$delimiter,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	holdBuiltItems(node, '_item');
+	return node as unknown as T.SourceFileStatements.Bound;
+}
+
+function buildSourceFileStatements$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const elements = node[INPUT] as NonEmptyArray<
+		Admit<T.Statement | T.FunctionDeclaration | T.MethodDeclaration | T.ImportDeclaration>
+	>;
+	const options = node[OPTIONS] as {
+		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	};
+	switch (setter) {
+		case 'items':
+			return applySetter(
+				args,
+				(
+					...vs: NonEmptyArray<Admit<T.Statement | T.FunctionDeclaration | T.MethodDeclaration | T.ImportDeclaration>>
+				) =>
+					rebuilt(node, handle, () =>
+						typeof vs[0] === 'object' &&
+						vs[0] !== null &&
+						!Array.isArray(vs[0]) &&
+						!('$type' in (vs[0] as object)) &&
+						Object.keys(vs[0] as object).every((k) => ['separator', 'delimiter'].includes(k))
+							? withOptions(
+									buildSourceFileStatements(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
+									vs[0] as object
+								)
+							: buildSourceFileStatements(options, ...restItems(vs))
+					)
+			);
+		case 'separator':
+			return applySetter(args, (v: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null) =>
+				rebuilt(node, handle, () => buildSourceFileStatements({ ...options, separator: v }, ...elements))
+			);
+		case 'delimiter':
+			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
+				rebuilt(node, handle, () => buildSourceFileStatements({ ...options, delimiter: v }, ...elements))
+			);
+	}
+	throw new Error(`source_file_statements has no $with.${setter}`);
+}
+export function objectSourceFileStatements$items(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlots(this, '_item');
+}
+export function objectSourceFileStatements$separator(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this[READ_TREE] === undefined ? (this._separator ?? TSKindId.SourceFileText) : listSeparatorOf(this);
+}
+export function objectSourceFileStatements$with$items(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'items', args);
+}
+export function objectSourceFileStatements$with$separator(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'separator', args);
+}
+export function objectSourceFileStatements$with$delimiter(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'delimiter', args);
+}
+
+export const buildLineBreak: TSKindId.LineBreak = TSKindId.LineBreak;
+
 export function buildConstSpecList(): T.EmptyConstSpecList;
 export function buildConstSpecList<V extends Admit<T.ConstSpecs>>(
 	...value: [value?: V] & RefuseUndeclared<V>
@@ -13332,34 +13480,96 @@ export function objectImaginaryLiteralHex$with$content(this: WithMembers, ...arg
 	return callSetter(this, 'content', args);
 }
 
-export function buildImaginaryLiteralFloatPoint<const N extends string | number>(
-	content: N & NumericLiteral<N, false>,
-	affix?: true
+export function buildImaginaryLiteralFloatPoint<
+	const C extends WidenSlots<
+		T.ImaginaryLiteralFloatPoint.Config,
+		{ integer: number | bigint; fraction: number | bigint; exponent: number | bigint }
+	>,
+	IntegerSlot extends T.ImaginaryLiteralFloatPoint.Config['integer'],
+	FractionSlot extends T.ImaginaryLiteralFloatPoint.Config['fraction'],
+	ExponentSignSlot extends T.ImaginaryLiteralFloatPoint.Config['exponentSign'],
+	ExponentSlot extends T.ImaginaryLiteralFloatPoint.Config['exponent']
+>(
+	config: C &
+		NumericConfig<C, { integer: true; fraction: true; exponent: true }> &
+		RefuseUndeclared<
+			C,
+			WidenSlots<
+				T.ImaginaryLiteralFloatPoint.Config,
+				{ integer: number | bigint; fraction: number | bigint; exponent: number | bigint }
+			>
+		> &
+		RefusingConfig<
+			WidenSlots<
+				T.ImaginaryLiteralFloatPoint.Config,
+				{ integer: number | bigint; fraction: number | bigint; exponent: number | bigint }
+			>,
+			{ integer: IntegerSlot; fraction: FractionSlot; exponentSign: ExponentSignSlot; exponent: ExponentSlot }
+		>,
+	options?: T.ImaginaryLiteralFloatPoint.Options
 ): T.ImaginaryLiteralFloatPoint.Bound;
-export function buildImaginaryLiteralFloatPoint(text: `${string}i`, affix: false): T.ImaginaryLiteralFloatPoint.Bound;
 export function buildImaginaryLiteralFloatPoint(
-	input: string | number,
-	affix: boolean = true
+	config: WidenSlots<
+		T.ImaginaryLiteralFloatPoint.Config,
+		{ integer: number | bigint; fraction: number | bigint; exponent: number | bigint }
+	>,
+	options?: T.ImaginaryLiteralFloatPoint.Options
 ): T.ImaginaryLiteralFloatPoint.Bound {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`imaginary_literal_float_point.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '', 'i', 'imaginary_literal_float_point');
-	}
-	const _content = numberText('float', '.0', value);
-	if (typeof _content !== 'string')
-		throw new Error(`imaginary_literal_float_point.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildImaginaryLiteralFloatPoint_content.test(_content))
-		throw new Error(`imaginary_literal_float_point.content: text does not match pattern: ${describeValue(_content)}`);
+	currentHandle()?.admit?.(TSKindId.ImaginaryLiteralFloatPoint, [config]);
+	const _integer = numberText(10, '', config.integer);
+	if (typeof _integer !== 'string')
+		throw new Error(`imaginary_literal_float_point.integer: text must be a string: ${describeValue(_integer)}`);
+	if (!_slotRe_buildImaginaryLiteralFloatPoint_integer.test(_integer))
+		throw new Error(`imaginary_literal_float_point.integer: text does not match pattern: ${describeValue(_integer)}`);
+	const _fraction = numberText(10, '', config.fraction);
+	if (_fraction !== undefined && typeof _fraction !== 'string')
+		throw new Error(`imaginary_literal_float_point.fraction: text must be a string: ${describeValue(_fraction)}`);
+	if (_fraction !== undefined && !_slotRe_buildImaginaryLiteralFloatPoint_fraction.test(_fraction))
+		throw new Error(`imaginary_literal_float_point.fraction: text does not match pattern: ${describeValue(_fraction)}`);
+	const _marker =
+		config.exponentSign !== undefined || config.exponent !== undefined ? (options?.marker ?? 'e') : undefined;
+	if (_marker !== undefined && typeof _marker !== 'string')
+		throw new Error(`imaginary_literal_float_point.marker: text must be a string: ${describeValue(_marker)}`);
+	if (_marker !== undefined && !_slotRe_buildImaginaryLiteralFloatPoint_marker.test(_marker))
+		throw new Error(`imaginary_literal_float_point.marker: text does not match pattern: ${describeValue(_marker)}`);
+	const _exponent_sign = config.exponentSign;
+	if (_exponent_sign !== undefined && typeof _exponent_sign !== 'string')
+		throw new Error(
+			`imaginary_literal_float_point.exponent_sign: text must be a string: ${describeValue(_exponent_sign)}`
+		);
+	if (_exponent_sign !== undefined && !_slotRe_buildImaginaryLiteralFloatPoint_exponent_sign.test(_exponent_sign))
+		throw new Error(
+			`imaginary_literal_float_point.exponent_sign: text does not match pattern: ${describeValue(_exponent_sign)}`
+		);
+	const _exponent = numberText(10, '', config.exponent);
+	if (_exponent !== undefined && typeof _exponent !== 'string')
+		throw new Error(`imaginary_literal_float_point.exponent: text must be a string: ${describeValue(_exponent)}`);
+	if (_exponent !== undefined && !_slotRe_buildImaginaryLiteralFloatPoint_exponent.test(_exponent))
+		throw new Error(`imaginary_literal_float_point.exponent: text does not match pattern: ${describeValue(_exponent)}`);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'imaginary_literal_float_point', { content: _content });
+	if (handle !== undefined)
+		admitChildren(handle, 'imaginary_literal_float_point', {
+			integer: _integer,
+			fraction: _fraction,
+			marker: _marker,
+			exponentSign: _exponent_sign,
+			exponent: _exponent
+		});
 	const node = {
 		$type: TSKindId.ImaginaryLiteralFloatPoint as const,
-		_content,
+		_integer,
+		_fraction,
+		_marker,
+		_exponent_sign,
+		_exponent,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		content: objectImaginaryLiteralFloatPoint$content,
+		integer: objectImaginaryLiteralFloatPoint$integer,
+		fraction: objectImaginaryLiteralFloatPoint$fraction,
+		marker: objectImaginaryLiteralFloatPoint$marker,
+		exponentSign: objectImaginaryLiteralFloatPoint$exponentSign,
+		exponent: objectImaginaryLiteralFloatPoint$exponent,
+		$has: hasSlot,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -13368,64 +13578,177 @@ export function buildImaginaryLiteralFloatPoint(
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[INPUT]: config,
+		[OPTIONS]: options,
 		[WITH]: buildImaginaryLiteralFloatPoint$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { content: objectImaginaryLiteralFloatPoint$with$content, [RECEIVER]: node };
+	node.$with = {
+		integer: objectImaginaryLiteralFloatPoint$with$integer,
+		fraction: objectImaginaryLiteralFloatPoint$with$fraction,
+		marker: objectImaginaryLiteralFloatPoint$with$marker,
+		exponentSign: objectImaginaryLiteralFloatPoint$with$exponentSign,
+		exponent: objectImaginaryLiteralFloatPoint$with$exponent,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ImaginaryLiteralFloatPoint.Bound;
 }
 
 function buildImaginaryLiteralFloatPoint$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
+	const config = node[INPUT] as T.ImaginaryLiteralFloatPoint.Config;
+	const options = node[OPTIONS] as T.ImaginaryLiteralFloatPoint.Options;
 	switch (setter) {
-		case 'content':
-			return applySetter(args, (value: Admit<string | number>) =>
-				rebuilt(node, handle, () => buildImaginaryLiteralFloatPoint(value))
+		case 'integer':
+			return applySetter(args, (value: Admit<string | number | bigint>) =>
+				rebuilt(node, handle, () => buildImaginaryLiteralFloatPoint({ ...config, integer: value }, options))
+			);
+		case 'fraction':
+			return applySetter(args, (value?: Admit<string | number | bigint>) =>
+				rebuilt(node, handle, () => buildImaginaryLiteralFloatPoint({ ...config, fraction: value }, options))
+			);
+		case 'marker':
+			return applySetter(args, (spelling: 'e' | 'E') =>
+				rebuilt(node, handle, () => buildImaginaryLiteralFloatPoint(config, { ...options, marker: spelling }))
+			);
+		case 'exponentSign':
+			return applySetter(args, (value?: Admit<'-' | '+'>) =>
+				rebuilt(node, handle, () => buildImaginaryLiteralFloatPoint({ ...config, exponentSign: value }, options))
+			);
+		case 'exponent':
+			return applySetter(args, (value?: Admit<string | number | bigint>) =>
+				rebuilt(node, handle, () =>
+					value === undefined
+						? buildImaginaryLiteralFloatPoint(
+								{ ...config, exponentSign: undefined, exponent: undefined },
+								{ ...options, marker: undefined }
+							)
+						: buildImaginaryLiteralFloatPoint({ ...config, exponent: value }, options)
+				)
 			);
 	}
 	throw new Error(`imaginary_literal_float_point has no $with.${setter}`);
 }
-export function objectImaginaryLiteralFloatPoint$content(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_content');
+export function objectImaginaryLiteralFloatPoint$integer(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_integer');
 }
-export function objectImaginaryLiteralFloatPoint$with$content(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'content', args);
+export function objectImaginaryLiteralFloatPoint$fraction(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_fraction');
+}
+export function objectImaginaryLiteralFloatPoint$marker(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_marker');
+}
+export function objectImaginaryLiteralFloatPoint$exponentSign(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_exponent_sign');
+}
+export function objectImaginaryLiteralFloatPoint$exponent(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_exponent');
+}
+export function objectImaginaryLiteralFloatPoint$with$integer(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'integer', args);
+}
+export function objectImaginaryLiteralFloatPoint$with$fraction(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'fraction', args);
+}
+export function objectImaginaryLiteralFloatPoint$with$marker(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'marker', args);
+}
+export function objectImaginaryLiteralFloatPoint$with$exponentSign(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'exponentSign', args);
+}
+export function objectImaginaryLiteralFloatPoint$with$exponent(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'exponent', args);
 }
 
-export function buildImaginaryLiteralFloatLeadingPoint<const N extends string | number>(
-	content: N & NumericLiteral<N, false>,
-	affix?: true
+export function buildImaginaryLiteralFloatLeadingPoint<
+	const C extends WidenSlots<
+		T.ImaginaryLiteralFloatLeadingPoint.Config,
+		{ fraction: number | bigint; exponent: number | bigint }
+	>,
+	FractionSlot extends T.ImaginaryLiteralFloatLeadingPoint.Config['fraction'],
+	ExponentSignSlot extends T.ImaginaryLiteralFloatLeadingPoint.Config['exponentSign'],
+	ExponentSlot extends T.ImaginaryLiteralFloatLeadingPoint.Config['exponent']
+>(
+	config: C &
+		NumericConfig<C, { fraction: true; exponent: true }> &
+		RefuseUndeclared<
+			C,
+			WidenSlots<T.ImaginaryLiteralFloatLeadingPoint.Config, { fraction: number | bigint; exponent: number | bigint }>
+		> &
+		RefusingConfig<
+			WidenSlots<T.ImaginaryLiteralFloatLeadingPoint.Config, { fraction: number | bigint; exponent: number | bigint }>,
+			{ fraction: FractionSlot; exponentSign: ExponentSignSlot; exponent: ExponentSlot }
+		>,
+	options?: T.ImaginaryLiteralFloatLeadingPoint.Options
 ): T.ImaginaryLiteralFloatLeadingPoint.Bound;
 export function buildImaginaryLiteralFloatLeadingPoint(
-	text: `${string}i`,
-	affix: false
-): T.ImaginaryLiteralFloatLeadingPoint.Bound;
-export function buildImaginaryLiteralFloatLeadingPoint(
-	input: string | number,
-	affix: boolean = true
+	config: WidenSlots<
+		T.ImaginaryLiteralFloatLeadingPoint.Config,
+		{ fraction: number | bigint; exponent: number | bigint }
+	>,
+	options?: T.ImaginaryLiteralFloatLeadingPoint.Options
 ): T.ImaginaryLiteralFloatLeadingPoint.Bound {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`imaginary_literal_float_leading_point.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '', 'i', 'imaginary_literal_float_leading_point');
-	}
-	const _content = numberText('float', '', value);
-	if (typeof _content !== 'string')
-		throw new Error(`imaginary_literal_float_leading_point.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildImaginaryLiteralFloatLeadingPoint_content.test(_content))
+	currentHandle()?.admit?.(TSKindId.ImaginaryLiteralFloatLeadingPoint, [config]);
+	const _fraction = numberText(10, '', config.fraction);
+	if (typeof _fraction !== 'string')
 		throw new Error(
-			`imaginary_literal_float_leading_point.content: text does not match pattern: ${describeValue(_content)}`
+			`imaginary_literal_float_leading_point.fraction: text must be a string: ${describeValue(_fraction)}`
+		);
+	if (!_slotRe_buildImaginaryLiteralFloatLeadingPoint_fraction.test(_fraction))
+		throw new Error(
+			`imaginary_literal_float_leading_point.fraction: text does not match pattern: ${describeValue(_fraction)}`
+		);
+	const _marker =
+		config.exponentSign !== undefined || config.exponent !== undefined ? (options?.marker ?? 'e') : undefined;
+	if (_marker !== undefined && typeof _marker !== 'string')
+		throw new Error(`imaginary_literal_float_leading_point.marker: text must be a string: ${describeValue(_marker)}`);
+	if (_marker !== undefined && !_slotRe_buildImaginaryLiteralFloatLeadingPoint_marker.test(_marker))
+		throw new Error(
+			`imaginary_literal_float_leading_point.marker: text does not match pattern: ${describeValue(_marker)}`
+		);
+	const _exponent_sign = config.exponentSign;
+	if (_exponent_sign !== undefined && typeof _exponent_sign !== 'string')
+		throw new Error(
+			`imaginary_literal_float_leading_point.exponent_sign: text must be a string: ${describeValue(_exponent_sign)}`
+		);
+	if (
+		_exponent_sign !== undefined &&
+		!_slotRe_buildImaginaryLiteralFloatLeadingPoint_exponent_sign.test(_exponent_sign)
+	)
+		throw new Error(
+			`imaginary_literal_float_leading_point.exponent_sign: text does not match pattern: ${describeValue(_exponent_sign)}`
+		);
+	const _exponent = numberText(10, '', config.exponent);
+	if (_exponent !== undefined && typeof _exponent !== 'string')
+		throw new Error(
+			`imaginary_literal_float_leading_point.exponent: text must be a string: ${describeValue(_exponent)}`
+		);
+	if (_exponent !== undefined && !_slotRe_buildImaginaryLiteralFloatLeadingPoint_exponent.test(_exponent))
+		throw new Error(
+			`imaginary_literal_float_leading_point.exponent: text does not match pattern: ${describeValue(_exponent)}`
 		);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'imaginary_literal_float_leading_point', { content: _content });
+	if (handle !== undefined)
+		admitChildren(handle, 'imaginary_literal_float_leading_point', {
+			fraction: _fraction,
+			marker: _marker,
+			exponentSign: _exponent_sign,
+			exponent: _exponent
+		});
 	const node = {
 		$type: TSKindId.ImaginaryLiteralFloatLeadingPoint as const,
-		_content,
+		_fraction,
+		_marker,
+		_exponent_sign,
+		_exponent,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		content: objectImaginaryLiteralFloatLeadingPoint$content,
+		fraction: objectImaginaryLiteralFloatLeadingPoint$fraction,
+		marker: objectImaginaryLiteralFloatLeadingPoint$marker,
+		exponentSign: objectImaginaryLiteralFloatLeadingPoint$exponentSign,
+		exponent: objectImaginaryLiteralFloatLeadingPoint$exponent,
+		$has: hasSlot,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -13434,66 +13757,165 @@ export function buildImaginaryLiteralFloatLeadingPoint(
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[INPUT]: config,
+		[OPTIONS]: options,
 		[WITH]: buildImaginaryLiteralFloatLeadingPoint$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { content: objectImaginaryLiteralFloatLeadingPoint$with$content, [RECEIVER]: node };
+	node.$with = {
+		fraction: objectImaginaryLiteralFloatLeadingPoint$with$fraction,
+		marker: objectImaginaryLiteralFloatLeadingPoint$with$marker,
+		exponentSign: objectImaginaryLiteralFloatLeadingPoint$with$exponentSign,
+		exponent: objectImaginaryLiteralFloatLeadingPoint$with$exponent,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ImaginaryLiteralFloatLeadingPoint.Bound;
 }
 
 function buildImaginaryLiteralFloatLeadingPoint$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
+	const config = node[INPUT] as T.ImaginaryLiteralFloatLeadingPoint.Config;
+	const options = node[OPTIONS] as T.ImaginaryLiteralFloatLeadingPoint.Options;
 	switch (setter) {
-		case 'content':
-			return applySetter(args, (value: Admit<string | number>) =>
-				rebuilt(node, handle, () => buildImaginaryLiteralFloatLeadingPoint(value))
+		case 'fraction':
+			return applySetter(args, (value: Admit<string | number | bigint>) =>
+				rebuilt(node, handle, () => buildImaginaryLiteralFloatLeadingPoint({ ...config, fraction: value }, options))
+			);
+		case 'marker':
+			return applySetter(args, (spelling: 'e' | 'E') =>
+				rebuilt(node, handle, () => buildImaginaryLiteralFloatLeadingPoint(config, { ...options, marker: spelling }))
+			);
+		case 'exponentSign':
+			return applySetter(args, (value?: Admit<'-' | '+'>) =>
+				rebuilt(node, handle, () => buildImaginaryLiteralFloatLeadingPoint({ ...config, exponentSign: value }, options))
+			);
+		case 'exponent':
+			return applySetter(args, (value?: Admit<string | number | bigint>) =>
+				rebuilt(node, handle, () =>
+					value === undefined
+						? buildImaginaryLiteralFloatLeadingPoint(
+								{ ...config, exponentSign: undefined, exponent: undefined },
+								{ ...options, marker: undefined }
+							)
+						: buildImaginaryLiteralFloatLeadingPoint({ ...config, exponent: value }, options)
+				)
 			);
 	}
 	throw new Error(`imaginary_literal_float_leading_point has no $with.${setter}`);
 }
-export function objectImaginaryLiteralFloatLeadingPoint$content(
+export function objectImaginaryLiteralFloatLeadingPoint$fraction(
 	this: Held & Readonly<Record<string, unknown>>
 ): unknown {
-	return objectSlot(this, '_content');
+	return objectSlot(this, '_fraction');
 }
-export function objectImaginaryLiteralFloatLeadingPoint$with$content(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'content', args);
+export function objectImaginaryLiteralFloatLeadingPoint$marker(
+	this: Held & Readonly<Record<string, unknown>>
+): unknown {
+	return objectSlot(this, '_marker');
+}
+export function objectImaginaryLiteralFloatLeadingPoint$exponentSign(
+	this: Held & Readonly<Record<string, unknown>>
+): unknown {
+	return objectSlot(this, '_exponent_sign');
+}
+export function objectImaginaryLiteralFloatLeadingPoint$exponent(
+	this: Held & Readonly<Record<string, unknown>>
+): unknown {
+	return objectSlot(this, '_exponent');
+}
+export function objectImaginaryLiteralFloatLeadingPoint$with$fraction(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'fraction', args);
+}
+export function objectImaginaryLiteralFloatLeadingPoint$with$marker(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'marker', args);
+}
+export function objectImaginaryLiteralFloatLeadingPoint$with$exponentSign(
+	this: WithMembers,
+	...args: unknown[]
+): unknown {
+	return callSetter(this, 'exponentSign', args);
+}
+export function objectImaginaryLiteralFloatLeadingPoint$with$exponent(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'exponent', args);
 }
 
-export function buildImaginaryLiteralFloatScientific<const N extends string | number>(
-	content: N & NumericLiteral<N, false>,
-	affix?: true
+export function buildImaginaryLiteralFloatScientific<
+	const C extends WidenSlots<
+		T.ImaginaryLiteralFloatScientific.Config,
+		{ integer: number | bigint; exponent: number | bigint }
+	>,
+	IntegerSlot extends T.ImaginaryLiteralFloatScientific.Config['integer'],
+	ExponentSignSlot extends T.ImaginaryLiteralFloatScientific.Config['exponentSign'],
+	ExponentSlot extends T.ImaginaryLiteralFloatScientific.Config['exponent']
+>(
+	config: C &
+		NumericConfig<C, { integer: true; exponent: true }> &
+		RefuseUndeclared<
+			C,
+			WidenSlots<T.ImaginaryLiteralFloatScientific.Config, { integer: number | bigint; exponent: number | bigint }>
+		> &
+		RefusingConfig<
+			WidenSlots<T.ImaginaryLiteralFloatScientific.Config, { integer: number | bigint; exponent: number | bigint }>,
+			{ integer: IntegerSlot; exponentSign: ExponentSignSlot; exponent: ExponentSlot }
+		>,
+	options?: T.ImaginaryLiteralFloatScientific.Options
 ): T.ImaginaryLiteralFloatScientific.Bound;
 export function buildImaginaryLiteralFloatScientific(
-	text: `${string}i`,
-	affix: false
-): T.ImaginaryLiteralFloatScientific.Bound;
-export function buildImaginaryLiteralFloatScientific(
-	input: string | number,
-	affix: boolean = true
+	config: WidenSlots<T.ImaginaryLiteralFloatScientific.Config, { integer: number | bigint; exponent: number | bigint }>,
+	options?: T.ImaginaryLiteralFloatScientific.Options
 ): T.ImaginaryLiteralFloatScientific.Bound {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`imaginary_literal_float_scientific.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '', 'i', 'imaginary_literal_float_scientific');
-	}
-	const _content = numberText('float', 'e0', value);
-	if (typeof _content !== 'string')
-		throw new Error(`imaginary_literal_float_scientific.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildImaginaryLiteralFloatScientific_content.test(_content))
+	currentHandle()?.admit?.(TSKindId.ImaginaryLiteralFloatScientific, [config]);
+	const _integer = numberText(10, '', config.integer);
+	if (typeof _integer !== 'string')
+		throw new Error(`imaginary_literal_float_scientific.integer: text must be a string: ${describeValue(_integer)}`);
+	if (!_slotRe_buildImaginaryLiteralFloatScientific_integer.test(_integer))
 		throw new Error(
-			`imaginary_literal_float_scientific.content: text does not match pattern: ${describeValue(_content)}`
+			`imaginary_literal_float_scientific.integer: text does not match pattern: ${describeValue(_integer)}`
+		);
+	const _marker = options?.marker ?? 'e';
+	if (_marker !== undefined && typeof _marker !== 'string')
+		throw new Error(`imaginary_literal_float_scientific.marker: text must be a string: ${describeValue(_marker)}`);
+	if (_marker !== undefined && !_slotRe_buildImaginaryLiteralFloatScientific_marker.test(_marker))
+		throw new Error(
+			`imaginary_literal_float_scientific.marker: text does not match pattern: ${describeValue(_marker)}`
+		);
+	const _exponent_sign = config.exponentSign;
+	if (_exponent_sign !== undefined && typeof _exponent_sign !== 'string')
+		throw new Error(
+			`imaginary_literal_float_scientific.exponent_sign: text must be a string: ${describeValue(_exponent_sign)}`
+		);
+	if (_exponent_sign !== undefined && !_slotRe_buildImaginaryLiteralFloatScientific_exponent_sign.test(_exponent_sign))
+		throw new Error(
+			`imaginary_literal_float_scientific.exponent_sign: text does not match pattern: ${describeValue(_exponent_sign)}`
+		);
+	const _exponent = numberText(10, '', config.exponent);
+	if (typeof _exponent !== 'string')
+		throw new Error(`imaginary_literal_float_scientific.exponent: text must be a string: ${describeValue(_exponent)}`);
+	if (!_slotRe_buildImaginaryLiteralFloatScientific_exponent.test(_exponent))
+		throw new Error(
+			`imaginary_literal_float_scientific.exponent: text does not match pattern: ${describeValue(_exponent)}`
 		);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'imaginary_literal_float_scientific', { content: _content });
+	if (handle !== undefined)
+		admitChildren(handle, 'imaginary_literal_float_scientific', {
+			integer: _integer,
+			marker: _marker,
+			exponentSign: _exponent_sign,
+			exponent: _exponent
+		});
 	const node = {
 		$type: TSKindId.ImaginaryLiteralFloatScientific as const,
-		_content,
+		_integer,
+		_marker,
+		_exponent_sign,
+		_exponent,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		content: objectImaginaryLiteralFloatScientific$content,
+		integer: objectImaginaryLiteralFloatScientific$integer,
+		marker: objectImaginaryLiteralFloatScientific$marker,
+		exponentSign: objectImaginaryLiteralFloatScientific$exponentSign,
+		exponent: objectImaginaryLiteralFloatScientific$exponent,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -13502,29 +13924,76 @@ export function buildImaginaryLiteralFloatScientific(
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[INPUT]: config,
+		[OPTIONS]: options,
 		[WITH]: buildImaginaryLiteralFloatScientific$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { content: objectImaginaryLiteralFloatScientific$with$content, [RECEIVER]: node };
+	node.$with = {
+		integer: objectImaginaryLiteralFloatScientific$with$integer,
+		marker: objectImaginaryLiteralFloatScientific$with$marker,
+		exponentSign: objectImaginaryLiteralFloatScientific$with$exponentSign,
+		exponent: objectImaginaryLiteralFloatScientific$with$exponent,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ImaginaryLiteralFloatScientific.Bound;
 }
 
 function buildImaginaryLiteralFloatScientific$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
+	const config = node[INPUT] as T.ImaginaryLiteralFloatScientific.Config;
+	const options = node[OPTIONS] as T.ImaginaryLiteralFloatScientific.Options;
 	switch (setter) {
-		case 'content':
-			return applySetter(args, (value: Admit<string | number>) =>
-				rebuilt(node, handle, () => buildImaginaryLiteralFloatScientific(value))
+		case 'integer':
+			return applySetter(args, (value: Admit<string | number | bigint>) =>
+				rebuilt(node, handle, () => buildImaginaryLiteralFloatScientific({ ...config, integer: value }, options))
+			);
+		case 'marker':
+			return applySetter(args, (spelling: 'e' | 'E') =>
+				rebuilt(node, handle, () => buildImaginaryLiteralFloatScientific(config, { ...options, marker: spelling }))
+			);
+		case 'exponentSign':
+			return applySetter(args, (value?: Admit<'-' | '+'>) =>
+				rebuilt(node, handle, () => buildImaginaryLiteralFloatScientific({ ...config, exponentSign: value }, options))
+			);
+		case 'exponent':
+			return applySetter(args, (value: Admit<string | number | bigint>) =>
+				rebuilt(node, handle, () => buildImaginaryLiteralFloatScientific({ ...config, exponent: value }, options))
 			);
 	}
 	throw new Error(`imaginary_literal_float_scientific has no $with.${setter}`);
 }
-export function objectImaginaryLiteralFloatScientific$content(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_content');
+export function objectImaginaryLiteralFloatScientific$integer(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_integer');
 }
-export function objectImaginaryLiteralFloatScientific$with$content(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'content', args);
+export function objectImaginaryLiteralFloatScientific$marker(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_marker');
+}
+export function objectImaginaryLiteralFloatScientific$exponentSign(
+	this: Held & Readonly<Record<string, unknown>>
+): unknown {
+	return objectSlot(this, '_exponent_sign');
+}
+export function objectImaginaryLiteralFloatScientific$exponent(
+	this: Held & Readonly<Record<string, unknown>>
+): unknown {
+	return objectSlot(this, '_exponent');
+}
+export function objectImaginaryLiteralFloatScientific$with$integer(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'integer', args);
+}
+export function objectImaginaryLiteralFloatScientific$with$marker(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'marker', args);
+}
+export function objectImaginaryLiteralFloatScientific$with$exponentSign(
+	this: WithMembers,
+	...args: unknown[]
+): unknown {
+	return callSetter(this, 'exponentSign', args);
+}
+export function objectImaginaryLiteralFloatScientific$with$exponent(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'exponent', args);
 }
 
 export function buildImaginaryLiteralFloatHex<const N extends string | number>(
@@ -15700,6 +16169,8 @@ export type FluentKindMap = {
 	types: T.Types.Bound;
 	literal_value_elements: T.LiteralValueElements.Bound;
 	special_argument_list_group: T.SpecialArgumentListGroup.Bound;
+	source_file_statements: T.SourceFileStatements.Bound;
+	line_break: T.LineBreak;
 	const_spec_list: T.ConstSpecList.Bound;
 	const_specs: T.ConstSpecs.Bound;
 	var_specs: T.VarSpecs.Bound;
@@ -15875,6 +16346,8 @@ export const _factoryMap = {
 	types: buildTypes,
 	literal_value_elements: buildLiteralValueElements,
 	special_argument_list_group: buildSpecialArgumentListGroup,
+	source_file_statements: buildSourceFileStatements,
+	line_break: buildLineBreak,
 	const_spec_list: buildConstSpecList,
 	const_specs: buildConstSpecs,
 	var_specs: buildVarSpecs,

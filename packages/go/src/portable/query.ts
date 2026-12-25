@@ -82,13 +82,13 @@ import {
 	reads78
 } from './is.js';
 const plan0: QueryPlan = { op: 'and', of: [] };
-const plan1: QueryPlan = { op: 'is', types: [280], slots: { '277': 0 } };
-const test2: SlotModifierTest = { types: [], kinds: [277] };
-const test3: SlotModifierTest = { types: [23, 24, 25, 26, 27, 28], kinds: [] };
-const test4: SlotModifierTest = { types: [118, 119, 120, 121], kinds: [] };
+const plan1: QueryPlan = { op: 'is', types: [282], slots: { '279': 0 } };
+const test2: SlotModifierTest = { types: [22, 23, 24, 25, 26, 27], kinds: [] };
+const test3: SlotModifierTest = { types: [119, 120, 121, 122], kinds: [] };
+const test4: SlotModifierTest = { types: [], kinds: [279] };
 const slot0 = (modifier: string) => {
 	switch (modifier) {
-		case 'define':
+		case 'unsigned':
 			return test2;
 		default:
 			return undefined;
@@ -96,7 +96,7 @@ const slot0 = (modifier: string) => {
 };
 const slot1 = (modifier: string) => {
 	switch (modifier) {
-		case 'unsigned':
+		case 'imaginary':
 			return test3;
 		default:
 			return undefined;
@@ -104,7 +104,7 @@ const slot1 = (modifier: string) => {
 };
 const slot2 = (modifier: string) => {
 	switch (modifier) {
-		case 'imaginary':
+		case 'define':
 			return test4;
 		default:
 			return undefined;
@@ -113,280 +113,280 @@ const slot2 = (modifier: string) => {
 export const queryPaths: QueryPaths = (path: string) => {
 	switch (path) {
 		case 'clause':
-			return { kinds: [147, 211, 212, 215, 217, 271, 292], reads: reads0 };
+			return { kinds: [148, 212, 213, 216, 218, 273, 294], reads: reads0 };
 		case 'clause.case':
-			return { kinds: [211, 212, 215, 217, 271, 292] };
+			return { kinds: [212, 213, 216, 218, 273, 294] };
 		case 'clause.case.label':
-			return { kinds: [271] };
+			return { kinds: [273] };
 		case 'clause.case.label.default':
-			return { kinds: [271] };
+			return { kinds: [273] };
 		case 'clause.case.select':
-			return { kinds: [217, 292] };
+			return { kinds: [218, 294] };
 		case 'clause.case.switch':
-			return { kinds: [211, 212, 215] };
+			return { kinds: [212, 213, 216] };
 		case 'clause.import':
-			return { kinds: [147], reads: reads1 };
+			return { kinds: [148], reads: reads1 };
 		case 'clause.import.wildcard':
-			return { kinds: [147], reads: reads1 };
+			return { kinds: [148], reads: reads1 };
 		case 'comment':
-			return { kinds: [101, 102] };
+			return { kinds: [102, 103] };
 		case 'comment.block':
-			return { kinds: [102] };
+			return { kinds: [103] };
 		case 'comment.line':
-			return { kinds: [101] };
+			return { kinds: [102] };
 		case 'declaration':
 			return {
 				kinds: [
-					147, 151, 153, 156, 157, 159, 161, 162, 163, 164, 165, 180, 196, 213, 234, 269, 270, 272, 273, 284, 285, 288,
-					291
+					148, 152, 154, 157, 158, 160, 162, 163, 164, 165, 166, 181, 197, 214, 235, 271, 272, 274, 275, 286, 287, 290,
+					293
 				],
 				reads: reads2
 			};
 		case 'declaration.constant':
-			return { kinds: [151, 269, 270] };
+			return { kinds: [152, 271, 272] };
 		case 'declaration.constant.private':
-			return { kinds: [269, 270], reads: reads3 };
+			return { kinds: [271, 272], reads: reads3 };
 		case 'declaration.constant.public':
-			return { kinds: [269, 270], reads: reads4 };
+			return { kinds: [271, 272], reads: reads4 };
 		case 'declaration.function':
-			return { kinds: [156] };
+			return { kinds: [157] };
 		case 'declaration.function.private':
-			return { kinds: [156], reads: reads5 };
+			return { kinds: [157], reads: reads5 };
 		case 'declaration.function.public':
-			return { kinds: [156], reads: reads6 };
+			return { kinds: [157], reads: reads6 };
 		case 'declaration.function.signature':
-			return { kinds: [156], reads: reads7 };
+			return { kinds: [157], reads: reads7 };
 		case 'declaration.function.signature.private':
-			return { kinds: [156], reads: reads8 };
+			return { kinds: [157], reads: reads8 };
 		case 'declaration.function.signature.public':
-			return { kinds: [156], reads: reads9 };
+			return { kinds: [157], reads: reads9 };
 		case 'declaration.function_expression':
-			return { kinds: [234] };
+			return { kinds: [235] };
 		case 'declaration.import':
-			return { kinds: [147], reads: reads10 };
+			return { kinds: [148], reads: reads10 };
 		case 'declaration.import.namespace':
-			return { kinds: [147], reads: reads10 };
+			return { kinds: [148], reads: reads10 };
 		case 'declaration.member':
-			return { kinds: [151, 157, 180, 269, 270, 272, 273] };
+			return { kinds: [152, 158, 181, 271, 272, 274, 275] };
 		case 'declaration.member.constant':
-			return { kinds: [151, 269, 270] };
+			return { kinds: [152, 271, 272] };
 		case 'declaration.member.field':
-			return { kinds: [272, 273] };
+			return { kinds: [274, 275] };
 		case 'declaration.member.field.private':
-			return { kinds: [272], reads: reads11 };
+			return { kinds: [274], reads: reads11 };
 		case 'declaration.member.field.public':
-			return { kinds: [272], reads: reads12 };
+			return { kinds: [274], reads: reads12 };
 		case 'declaration.member.method':
-			return { kinds: [157, 180] };
+			return { kinds: [158, 181] };
 		case 'declaration.member.method.private':
-			return { kinds: [157, 180], reads: reads13 };
+			return { kinds: [158, 181], reads: reads13 };
 		case 'declaration.member.method.public':
-			return { kinds: [157, 180], reads: reads14 };
+			return { kinds: [158, 181], reads: reads14 };
 		case 'declaration.member.method.signature':
-			return { kinds: [157, 180], reads: reads15 };
+			return { kinds: [158, 181], reads: reads15 };
 		case 'declaration.member.method.signature.private':
-			return { kinds: [157, 180], reads: reads16 };
+			return { kinds: [158, 181], reads: reads16 };
 		case 'declaration.member.method.signature.public':
-			return { kinds: [157, 180], reads: reads17 };
+			return { kinds: [158, 181], reads: reads17 };
 		case 'declaration.parameter':
-			return { kinds: [161, 162, 288] };
+			return { kinds: [162, 163, 290] };
 		case 'declaration.parameter.variadic':
-			return { kinds: [162] };
-		case 'declaration.type':
-			return { kinds: [163, 164, 165] };
-		case 'declaration.type.definition':
-			return { kinds: [165], reads: reads18 };
-		case 'declaration.type.interface':
-			return { kinds: [165], reads: reads19 };
-		case 'declaration.type.list':
-			return { kinds: [164] };
-		case 'declaration.type.struct':
-			return { kinds: [165], reads: reads20 };
-		case 'declaration.type.struct.private':
-			return { kinds: [165], reads: reads21 };
-		case 'declaration.type.struct.public':
-			return { kinds: [165], reads: reads22 };
-		case 'declaration.type.type_alias':
 			return { kinds: [163] };
+		case 'declaration.type':
+			return { kinds: [164, 165, 166] };
+		case 'declaration.type.definition':
+			return { kinds: [166], reads: reads18 };
+		case 'declaration.type.interface':
+			return { kinds: [166], reads: reads19 };
+		case 'declaration.type.list':
+			return { kinds: [165] };
+		case 'declaration.type.struct':
+			return { kinds: [166], reads: reads20 };
+		case 'declaration.type.struct.private':
+			return { kinds: [166], reads: reads21 };
+		case 'declaration.type.struct.public':
+			return { kinds: [166], reads: reads22 };
+		case 'declaration.type.type_alias':
+			return { kinds: [164] };
 		case 'declaration.type.type_alias.private':
-			return { kinds: [163], reads: reads23 };
+			return { kinds: [164], reads: reads23 };
 		case 'declaration.type.type_alias.public':
-			return { kinds: [163], reads: reads24 };
+			return { kinds: [164], reads: reads24 };
 		case 'declaration.type_parameter':
-			return { kinds: [159] };
+			return { kinds: [160] };
 		case 'declaration.type_switch':
-			return { kinds: [213] };
+			return { kinds: [214] };
 		case 'declaration.variable':
-			return { kinds: [153, 196, 284, 285, 291] };
+			return { kinds: [154, 197, 286, 287, 293] };
 		case 'declaration.variable.private':
-			return { kinds: [284, 285], reads: reads25 };
+			return { kinds: [286, 287], reads: reads25 };
 		case 'declaration.variable.public':
-			return { kinds: [284, 285], reads: reads26 };
+			return { kinds: [286, 287], reads: reads26 };
 		case 'element':
-			return { kinds: [221, 233] };
+			return { kinds: [222, 234] };
 		case 'element.pair':
-			return { kinds: [233] };
+			return { kinds: [234] };
 		case 'element.spread':
-			return { kinds: [221] };
+			return { kinds: [222] };
 		case 'expression':
 			return {
 				kinds: [
-					1, 82, 83, 84, 85, 86, 87, 104, 105, 106, 107, 108, 109, 110, 111, 112, 114, 115, 116, 117, 118, 119, 120,
-					121, 122, 123, 124, 125, 126, 128, 129, 130, 131, 132, 133, 193, 194, 219, 224, 225, 227, 228, 229, 230, 234,
-					235, 236, 237, 238, 239, 262, 263, 264, 265, 282, 283, 289, 290
+					1, 82, 83, 84, 85, 86, 87, 105, 106, 107, 108, 109, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121,
+					122, 123, 124, 125, 126, 127, 129, 130, 131, 132, 133, 134, 194, 195, 220, 225, 226, 228, 229, 230, 231, 235,
+					236, 237, 238, 239, 240, 264, 265, 266, 267, 284, 285, 291, 292
 				],
 				reads: reads27
 			};
 		case 'expression.assignment':
-			return { kinds: [262, 263, 290], reads: reads28 };
+			return { kinds: [264, 265, 292], reads: reads28 };
 		case 'expression.assignment.compound':
-			return { kinds: [263], reads: reads29 };
+			return { kinds: [265], reads: reads29 };
 		case 'expression.assignment.compound.add':
-			return { kinds: [263], reads: reads30 };
+			return { kinds: [265], reads: reads30 };
 		case 'expression.assignment.compound.bitwise_and':
-			return { kinds: [263], reads: reads31 };
+			return { kinds: [265], reads: reads31 };
 		case 'expression.assignment.compound.bitwise_and_not':
-			return { kinds: [263], reads: reads32 };
+			return { kinds: [265], reads: reads32 };
 		case 'expression.assignment.compound.bitwise_or':
-			return { kinds: [263], reads: reads33 };
+			return { kinds: [265], reads: reads33 };
 		case 'expression.assignment.compound.bitwise_xor':
-			return { kinds: [263], reads: reads34 };
+			return { kinds: [265], reads: reads34 };
 		case 'expression.assignment.compound.divide':
-			return { kinds: [263], reads: reads35 };
+			return { kinds: [265], reads: reads35 };
 		case 'expression.assignment.compound.modulo':
-			return { kinds: [263], reads: reads36 };
+			return { kinds: [265], reads: reads36 };
 		case 'expression.assignment.compound.multiply':
-			return { kinds: [263], reads: reads37 };
+			return { kinds: [265], reads: reads37 };
 		case 'expression.assignment.compound.shift_left':
-			return { kinds: [263], reads: reads38 };
+			return { kinds: [265], reads: reads38 };
 		case 'expression.assignment.compound.shift_right':
-			return { kinds: [263], reads: reads39 };
+			return { kinds: [265], reads: reads39 };
 		case 'expression.assignment.compound.subtract':
-			return { kinds: [263], reads: reads40 };
+			return { kinds: [265], reads: reads40 };
 		case 'expression.binary':
-			return { kinds: [236] };
+			return { kinds: [237] };
 		case 'expression.binary.arithmetic':
-			return { kinds: [236], reads: reads41 };
+			return { kinds: [237], reads: reads41 };
 		case 'expression.binary.arithmetic.add':
-			return { kinds: [236], reads: reads42 };
+			return { kinds: [237], reads: reads42 };
 		case 'expression.binary.arithmetic.divide':
-			return { kinds: [236], reads: reads43 };
+			return { kinds: [237], reads: reads43 };
 		case 'expression.binary.arithmetic.modulo':
-			return { kinds: [236], reads: reads44 };
+			return { kinds: [237], reads: reads44 };
 		case 'expression.binary.arithmetic.multiply':
-			return { kinds: [236], reads: reads45 };
+			return { kinds: [237], reads: reads45 };
 		case 'expression.binary.arithmetic.subtract':
-			return { kinds: [236], reads: reads46 };
+			return { kinds: [237], reads: reads46 };
 		case 'expression.binary.bitwise':
-			return { kinds: [236], reads: reads47 };
+			return { kinds: [237], reads: reads47 };
 		case 'expression.binary.bitwise.and':
-			return { kinds: [236], reads: reads48 };
+			return { kinds: [237], reads: reads48 };
 		case 'expression.binary.bitwise.and_not':
-			return { kinds: [236], reads: reads49 };
+			return { kinds: [237], reads: reads49 };
 		case 'expression.binary.bitwise.or':
-			return { kinds: [236], reads: reads50 };
+			return { kinds: [237], reads: reads50 };
 		case 'expression.binary.bitwise.xor':
-			return { kinds: [236], reads: reads51 };
+			return { kinds: [237], reads: reads51 };
 		case 'expression.binary.comparison':
-			return { kinds: [236], reads: reads52 };
+			return { kinds: [237], reads: reads52 };
 		case 'expression.binary.comparison.equal':
-			return { kinds: [236], reads: reads53 };
+			return { kinds: [237], reads: reads53 };
 		case 'expression.binary.comparison.greater':
-			return { kinds: [236], reads: reads54 };
+			return { kinds: [237], reads: reads54 };
 		case 'expression.binary.comparison.greater_equal':
-			return { kinds: [236], reads: reads55 };
+			return { kinds: [237], reads: reads55 };
 		case 'expression.binary.comparison.less':
-			return { kinds: [236], reads: reads56 };
+			return { kinds: [237], reads: reads56 };
 		case 'expression.binary.comparison.less_equal':
-			return { kinds: [236], reads: reads57 };
+			return { kinds: [237], reads: reads57 };
 		case 'expression.binary.comparison.not_equal':
-			return { kinds: [236], reads: reads58 };
+			return { kinds: [237], reads: reads58 };
 		case 'expression.binary.logical':
-			return { kinds: [236], reads: reads59 };
+			return { kinds: [237], reads: reads59 };
 		case 'expression.binary.logical.and':
-			return { kinds: [236], reads: reads60 };
+			return { kinds: [237], reads: reads60 };
 		case 'expression.binary.logical.or':
-			return { kinds: [236], reads: reads61 };
+			return { kinds: [237], reads: reads61 };
 		case 'expression.binary.shift':
-			return { kinds: [236], reads: reads62 };
+			return { kinds: [237], reads: reads62 };
 		case 'expression.binary.shift.left':
-			return { kinds: [236], reads: reads63 };
+			return { kinds: [237], reads: reads63 };
 		case 'expression.binary.shift.right':
-			return { kinds: [236], reads: reads64 };
+			return { kinds: [237], reads: reads64 };
 		case 'expression.call':
-			return { kinds: [264, 265] };
+			return { kinds: [266, 267] };
 		case 'expression.call.member':
-			return { kinds: [265], reads: reads65 };
+			return { kinds: [267], reads: reads65 };
 		case 'expression.cast':
-			return { kinds: [227, 228] };
+			return { kinds: [228, 229] };
 		case 'expression.cast.assertion':
-			return { kinds: [227] };
-		case 'expression.cast.conversion':
 			return { kinds: [228] };
-		case 'expression.collection':
-			return { kinds: [230, 289], reads: reads66 };
-		case 'expression.collection.elided':
-			return { kinds: [289] };
-		case 'expression.collection.list':
-			return { kinds: [230], reads: reads67 };
-		case 'expression.collection.map':
-			return { kinds: [230], reads: reads68 };
-		case 'expression.collection.struct':
-			return { kinds: [230], reads: reads69 };
-		case 'expression.function':
-			return { kinds: [234] };
-		case 'expression.identifier':
-			return { kinds: [1, 85, 237] };
-		case 'expression.instantiation':
+		case 'expression.cast.conversion':
 			return { kinds: [229] };
+		case 'expression.collection':
+			return { kinds: [231, 291], reads: reads66 };
+		case 'expression.collection.elided':
+			return { kinds: [291] };
+		case 'expression.collection.list':
+			return { kinds: [231], reads: reads67 };
+		case 'expression.collection.map':
+			return { kinds: [231], reads: reads68 };
+		case 'expression.collection.struct':
+			return { kinds: [231], reads: reads69 };
+		case 'expression.function':
+			return { kinds: [235] };
+		case 'expression.identifier':
+			return { kinds: [1, 85, 238] };
+		case 'expression.instantiation':
+			return { kinds: [230] };
 		case 'expression.literal':
 			return {
 				kinds: [
-					82, 83, 84, 86, 87, 104, 105, 106, 107, 108, 109, 110, 111, 112, 114, 115, 116, 117, 118, 119, 120, 121, 122,
-					123, 124, 125, 126, 128, 129, 130, 131, 132, 133, 238, 239
+					82, 83, 84, 86, 87, 105, 106, 107, 108, 109, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123,
+					124, 125, 126, 127, 129, 130, 131, 132, 133, 134, 239, 240
 				]
 			};
 		case 'expression.member':
-			return { kinds: [224] };
-		case 'expression.parenthesized':
-			return { kinds: [219] };
-		case 'expression.reference':
-			return { kinds: [235], reads: reads70 };
-		case 'expression.slice':
-			return { kinds: [282, 283] };
-		case 'expression.subscript':
 			return { kinds: [225] };
+		case 'expression.parenthesized':
+			return { kinds: [220] };
+		case 'expression.reference':
+			return { kinds: [236], reads: reads70 };
+		case 'expression.slice':
+			return { kinds: [284, 285] };
+		case 'expression.subscript':
+			return { kinds: [226] };
 		case 'expression.unary':
-			return { kinds: [235], reads: reads71 };
+			return { kinds: [236], reads: reads71 };
 		case 'expression.unary.bitwise_not':
-			return { kinds: [235], reads: reads72 };
+			return { kinds: [236], reads: reads72 };
 		case 'expression.unary.deref':
-			return { kinds: [235], reads: reads73 };
+			return { kinds: [236], reads: reads73 };
 		case 'expression.unary.negation':
-			return { kinds: [235], reads: reads74 };
+			return { kinds: [236], reads: reads74 };
 		case 'expression.unary.not':
-			return { kinds: [235], reads: reads75 };
+			return { kinds: [236], reads: reads75 };
 		case 'expression.unary.plus':
-			return { kinds: [235], reads: reads76 };
+			return { kinds: [236], reads: reads76 };
 		case 'expression.unary.receive':
-			return { kinds: [235], reads: reads77 };
+			return { kinds: [236], reads: reads77 };
 		case 'expression.update':
-			return { kinds: [193, 194] };
+			return { kinds: [194, 195] };
 		case 'expression.update.decrement':
-			return { kinds: [194] };
+			return { kinds: [195] };
 		case 'expression.update.increment':
-			return { kinds: [193] };
+			return { kinds: [194] };
 		case 'file':
-			return { kinds: [144] };
+			return { kinds: [145] };
 		case 'identifier':
-			return { kinds: [1, 85, 237] };
+			return { kinds: [1, 85, 238] };
 		case 'identifier.qualified':
-			return { kinds: [237] };
+			return { kinds: [238] };
 		case 'literal':
 			return {
 				kinds: [
-					82, 83, 84, 86, 87, 104, 105, 106, 107, 108, 109, 110, 111, 112, 114, 115, 116, 117, 118, 119, 120, 121, 122,
-					123, 124, 125, 126, 128, 129, 130, 131, 132, 133, 238, 239
+					82, 83, 84, 86, 87, 105, 106, 107, 108, 109, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123,
+					124, 125, 126, 127, 129, 130, 131, 132, 133, 134, 239, 240
 				]
 			};
 		case 'literal.boolean':
@@ -396,216 +396,216 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'literal.boolean.true':
 			return { kinds: [83] };
 		case 'literal.character':
-			return { kinds: [128, 129, 130, 131, 132, 133] };
+			return { kinds: [129, 130, 131, 132, 133, 134] };
 		case 'literal.null':
 			return { kinds: [82] };
 		case 'literal.number':
-			return { kinds: [109, 110, 111, 112, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126] };
+			return { kinds: [110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127] };
 		case 'literal.number.float':
-			return { kinds: [109, 110, 111, 112, 118, 119, 120, 121] };
+			return { kinds: [110, 111, 112, 113, 119, 120, 121, 122] };
 		case 'literal.number.float.hex':
-			return { kinds: [112, 121] };
+			return { kinds: [113, 122] };
 		case 'literal.number.float.leading_point':
-			return { kinds: [110, 119] };
-		case 'literal.number.float.scientific':
 			return { kinds: [111, 120] };
+		case 'literal.number.float.scientific':
+			return { kinds: [112, 121] };
 		case 'literal.number.integer':
-			return { kinds: [114, 115, 116, 117, 122, 123, 124, 125, 126] };
+			return { kinds: [115, 116, 117, 118, 123, 124, 125, 126, 127] };
 		case 'literal.number.integer.binary':
-			return { kinds: [115, 123] };
+			return { kinds: [116, 124] };
 		case 'literal.number.integer.hex':
-			return { kinds: [117, 126] };
+			return { kinds: [118, 127] };
 		case 'literal.number.integer.imaginary':
-			return { kinds: [114, 115, 116, 117] };
+			return { kinds: [115, 116, 117, 118] };
 		case 'literal.number.integer.imaginary.binary':
-			return { kinds: [115] };
-		case 'literal.number.integer.imaginary.hex':
-			return { kinds: [117] };
-		case 'literal.number.integer.imaginary.octal':
 			return { kinds: [116] };
+		case 'literal.number.integer.imaginary.hex':
+			return { kinds: [118] };
+		case 'literal.number.integer.imaginary.octal':
+			return { kinds: [117] };
 		case 'literal.number.integer.octal':
-			return { kinds: [116, 124, 125] };
+			return { kinds: [117, 125, 126] };
 		case 'literal.number.integer.octal.legacy':
-			return { kinds: [125] };
+			return { kinds: [126] };
 		case 'literal.string':
-			return { kinds: [86, 87, 104, 105, 106, 107, 108, 238, 239] };
+			return { kinds: [86, 87, 105, 106, 107, 108, 109, 239, 240] };
 		case 'literal.string.escape':
-			return { kinds: [104, 105, 106, 107, 108] };
+			return { kinds: [105, 106, 107, 108, 109] };
 		case 'literal.string.raw':
-			return { kinds: [238] };
+			return { kinds: [239] };
 		case 'literal.string.text':
 			return { kinds: [86, 87] };
 		case 'pattern':
 			return {
 				kinds: [
-					1, 8, 82, 83, 84, 85, 86, 87, 104, 105, 106, 107, 108, 109, 110, 111, 112, 114, 115, 116, 117, 118, 119, 120,
-					121, 122, 123, 124, 125, 126, 128, 129, 130, 131, 132, 133, 237, 238, 239
+					1, 7, 82, 83, 84, 85, 86, 87, 105, 106, 107, 108, 109, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121,
+					122, 123, 124, 125, 126, 127, 129, 130, 131, 132, 133, 134, 238, 239, 240
 				]
 			};
 		case 'pattern.identifier':
-			return { kinds: [1, 85, 237] };
+			return { kinds: [1, 85, 238] };
 		case 'pattern.literal':
 			return {
 				kinds: [
-					82, 83, 84, 86, 87, 104, 105, 106, 107, 108, 109, 110, 111, 112, 114, 115, 116, 117, 118, 119, 120, 121, 122,
-					123, 124, 125, 126, 128, 129, 130, 131, 132, 133, 238, 239
+					82, 83, 84, 86, 87, 105, 106, 107, 108, 109, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123,
+					124, 125, 126, 127, 129, 130, 131, 132, 133, 134, 239, 240
 				]
 			};
 		case 'pattern.wildcard':
-			return { kinds: [8] };
+			return { kinds: [7] };
 		case 'statement':
 			return {
 				kinds: [
-					1, 82, 83, 84, 85, 86, 87, 104, 105, 106, 107, 108, 109, 110, 111, 112, 114, 115, 116, 117, 118, 119, 120,
-					121, 122, 123, 124, 125, 126, 128, 129, 130, 131, 132, 133, 146, 147, 151, 153, 156, 157, 159, 161, 162, 163,
-					164, 165, 180, 185, 188, 191, 193, 194, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 210, 213, 216,
-					219, 224, 225, 227, 228, 229, 230, 234, 235, 236, 237, 238, 239, 262, 263, 264, 265, 269, 270, 272, 273, 274,
-					275, 276, 277, 282, 283, 284, 285, 288, 289, 290, 291
+					1, 82, 83, 84, 85, 86, 87, 105, 106, 107, 108, 109, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121,
+					122, 123, 124, 125, 126, 127, 129, 130, 131, 132, 133, 134, 147, 148, 152, 154, 157, 158, 160, 162, 163, 164,
+					165, 166, 181, 186, 189, 192, 194, 195, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 211, 214, 217,
+					220, 225, 226, 228, 229, 230, 231, 235, 236, 237, 238, 239, 240, 264, 265, 266, 267, 271, 272, 274, 275, 276,
+					277, 278, 279, 284, 285, 286, 287, 290, 291, 292, 293
 				],
 				reads: reads78
 			};
 		case 'statement.block':
-			return { kinds: [185] };
+			return { kinds: [186] };
 		case 'statement.break':
-			return { kinds: [200] };
-		case 'statement.continue':
 			return { kinds: [201] };
+		case 'statement.continue':
+			return { kinds: [202] };
 		case 'statement.declaration':
 			return {
 				kinds: [
-					147, 151, 153, 156, 157, 159, 161, 162, 163, 164, 165, 180, 196, 213, 234, 269, 270, 272, 273, 284, 285, 288,
-					291
+					148, 152, 154, 157, 158, 160, 162, 163, 164, 165, 166, 181, 197, 214, 235, 271, 272, 274, 275, 286, 287, 290,
+					293
 				],
 				reads: reads2
 			};
 		case 'statement.defer':
-			return { kinds: [205] };
+			return { kinds: [206] };
 		case 'statement.empty':
-			return { kinds: [188] };
+			return { kinds: [189] };
 		case 'statement.expression':
 			return {
 				kinds: [
-					1, 82, 83, 84, 85, 86, 87, 104, 105, 106, 107, 108, 109, 110, 111, 112, 114, 115, 116, 117, 118, 119, 120,
-					121, 122, 123, 124, 125, 126, 128, 129, 130, 131, 132, 133, 193, 194, 219, 224, 225, 227, 228, 229, 230, 234,
-					235, 236, 237, 238, 239, 262, 263, 264, 265, 282, 283, 289, 290
+					1, 82, 83, 84, 85, 86, 87, 105, 106, 107, 108, 109, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121,
+					122, 123, 124, 125, 126, 127, 129, 130, 131, 132, 133, 134, 194, 195, 220, 225, 226, 228, 229, 230, 231, 235,
+					236, 237, 238, 239, 240, 264, 265, 266, 267, 284, 285, 291, 292
 				],
 				reads: reads27
 			};
 		case 'statement.fallthrough':
-			return { kinds: [199] };
+			return { kinds: [200] };
 		case 'statement.go':
-			return { kinds: [204] };
+			return { kinds: [205] };
 		case 'statement.goto':
-			return { kinds: [202] };
-		case 'statement.if':
-			return { kinds: [206] };
-		case 'statement.import':
-			return { kinds: [146] };
-		case 'statement.labeled':
-			return { kinds: [197, 198] };
-		case 'statement.loop':
-			return { kinds: [274, 275, 276, 277] };
-		case 'statement.loop.counted':
-			return { kinds: [276] };
-		case 'statement.loop.for_each':
-			return { kinds: [277] };
-		case 'statement.loop.while':
-			return { kinds: [275] };
-		case 'statement.return':
 			return { kinds: [203] };
+		case 'statement.if':
+			return { kinds: [207] };
+		case 'statement.import':
+			return { kinds: [147] };
+		case 'statement.labeled':
+			return { kinds: [198, 199] };
+		case 'statement.loop':
+			return { kinds: [276, 277, 278, 279] };
+		case 'statement.loop.counted':
+			return { kinds: [278] };
+		case 'statement.loop.for_each':
+			return { kinds: [279] };
+		case 'statement.loop.while':
+			return { kinds: [277] };
+		case 'statement.return':
+			return { kinds: [204] };
 		case 'statement.select':
-			return { kinds: [216] };
+			return { kinds: [217] };
 		case 'statement.send':
-			return { kinds: [191] };
+			return { kinds: [192] };
 		case 'statement.switch':
-			return { kinds: [210, 213] };
+			return { kinds: [211, 214] };
 		case 'statement.switch.type':
-			return { kinds: [213] };
+			return { kinds: [214] };
 		case 'type':
 			return {
 				kinds: [
-					1, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 82, 83, 84, 85, 86, 87, 104, 105, 106, 107,
-					108, 109, 110, 111, 112, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 128, 129, 130, 131,
-					132, 133, 167, 169, 171, 172, 173, 174, 175, 176, 179, 182, 184, 237, 238, 239, 266, 267, 268, 293, 294
+					1, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 82, 83, 84, 85, 86, 87, 105, 106, 107, 108,
+					109, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 129, 130, 131, 132,
+					133, 134, 168, 170, 172, 173, 174, 175, 176, 177, 180, 183, 185, 238, 239, 240, 268, 269, 270, 295, 296
 				]
 			};
 		case 'type.channel':
-			return { kinds: [266, 267, 268] };
+			return { kinds: [268, 269, 270] };
 		case 'type.channel.receive_only':
-			return { kinds: [268] };
+			return { kinds: [270] };
 		case 'type.channel.send_only':
-			return { kinds: [267] };
+			return { kinds: [269] };
 		case 'type.declaration':
-			return { kinds: [179] };
+			return { kinds: [180] };
 		case 'type.declaration.interface':
-			return { kinds: [179] };
+			return { kinds: [180] };
 		case 'type.expression':
-			return { kinds: [167, 169, 171, 172, 173, 174, 175, 176, 182, 184, 293, 294] };
+			return { kinds: [168, 170, 172, 173, 174, 175, 176, 177, 183, 185, 295, 296] };
 		case 'type.expression.binary':
-			return { kinds: [293] };
+			return { kinds: [295] };
 		case 'type.expression.binary.logical':
-			return { kinds: [293] };
+			return { kinds: [295] };
 		case 'type.expression.binary.logical.or':
-			return { kinds: [293] };
+			return { kinds: [295] };
 		case 'type.expression.collection':
-			return { kinds: [172, 173, 174, 175, 182] };
+			return { kinds: [173, 174, 175, 176, 183] };
 		case 'type.expression.collection.list':
-			return { kinds: [172, 173, 174] };
+			return { kinds: [173, 174, 175] };
 		case 'type.expression.collection.list.sized':
-			return { kinds: [172, 173] };
+			return { kinds: [173, 174] };
 		case 'type.expression.collection.map':
-			return { kinds: [182] };
+			return { kinds: [183] };
 		case 'type.expression.collection.object':
-			return { kinds: [175] };
+			return { kinds: [176] };
 		case 'type.expression.function':
-			return { kinds: [184] };
+			return { kinds: [185] };
 		case 'type.expression.instantiation':
-			return { kinds: [169] };
+			return { kinds: [170] };
 		case 'type.expression.parenthesized':
-			return { kinds: [167] };
+			return { kinds: [168] };
 		case 'type.expression.reference':
-			return { kinds: [171, 294] };
+			return { kinds: [172, 296] };
 		case 'type.expression.unary':
-			return { kinds: [176] };
+			return { kinds: [177] };
 		case 'type.expression.unary.underlying':
-			return { kinds: [176] };
+			return { kinds: [177] };
 		case 'type.identifier':
-			return { kinds: [1, 85, 237] };
+			return { kinds: [1, 85, 238] };
 		case 'type.literal':
 			return {
 				kinds: [
-					82, 83, 84, 86, 87, 104, 105, 106, 107, 108, 109, 110, 111, 112, 114, 115, 116, 117, 118, 119, 120, 121, 122,
-					123, 124, 125, 126, 128, 129, 130, 131, 132, 133, 238, 239
+					82, 83, 84, 86, 87, 105, 106, 107, 108, 109, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123,
+					124, 125, 126, 127, 129, 130, 131, 132, 133, 134, 239, 240
 				]
 			};
 		case 'type.primitive':
-			return { kinds: [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31] };
+			return { kinds: [15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30] };
 		case 'type.primitive.boolean':
-			return { kinds: [16] };
+			return { kinds: [15] };
 		case 'type.primitive.character':
-			return { kinds: [31] };
-		case 'type.primitive.floating':
-			return { kinds: [29, 30] };
-		case 'type.primitive.floating.float32':
-			return { kinds: [29] };
-		case 'type.primitive.floating.float64':
 			return { kinds: [30] };
-		case 'type.primitive.integral':
-			return { kinds: [18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28] };
-		case 'type.primitive.integral.int16':
-			return { kinds: [20, 25] };
-		case 'type.primitive.integral.int32':
-			return { kinds: [21, 26] };
-		case 'type.primitive.integral.int64':
-			return { kinds: [22, 27] };
-		case 'type.primitive.integral.int8':
-			return { kinds: [19, 24] };
-		case 'type.primitive.integral.size':
+		case 'type.primitive.floating':
+			return { kinds: [28, 29] };
+		case 'type.primitive.floating.float32':
 			return { kinds: [28] };
+		case 'type.primitive.floating.float64':
+			return { kinds: [29] };
+		case 'type.primitive.integral':
+			return { kinds: [17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27] };
+		case 'type.primitive.integral.int16':
+			return { kinds: [19, 24] };
+		case 'type.primitive.integral.int32':
+			return { kinds: [20, 25] };
+		case 'type.primitive.integral.int64':
+			return { kinds: [21, 26] };
+		case 'type.primitive.integral.int8':
+			return { kinds: [18, 23] };
+		case 'type.primitive.integral.size':
+			return { kinds: [27] };
 		case 'type.primitive.string':
-			return { kinds: [17] };
+			return { kinds: [16] };
 		case 'type.union':
-			return { kinds: [293] };
+			return { kinds: [295] };
 		default:
 			return undefined;
 	}
@@ -614,29 +614,29 @@ export const queryPaths: QueryPaths = (path: string) => {
 export const queryModifiers: QueryModifiers = Object.freeze({
 	planOf: (kind: number, modifier: string) => {
 		switch (kind) {
+			case 22:
 			case 23:
 			case 24:
 			case 25:
 			case 26:
 			case 27:
-			case 28:
 				switch (modifier) {
 					case 'unsigned':
 						return plan0;
 					default:
 						return undefined;
 				}
-			case 118:
 			case 119:
 			case 120:
 			case 121:
+			case 122:
 				switch (modifier) {
 					case 'imaginary':
 						return plan0;
 					default:
 						return undefined;
 				}
-			case 277:
+			case 279:
 				switch (modifier) {
 					case 'define':
 						return plan1;
@@ -662,206 +662,193 @@ export const queryModifiers: QueryModifiers = Object.freeze({
 export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 	testOf: (kind: number, slot: string, modifier: string) => {
 		switch (kind) {
-			case 144:
+			case 162:
+			case 163:
+			case 166:
+			case 168:
+			case 172:
+			case 177:
+			case 272:
+			case 274:
+			case 275:
+			case 286:
+			case 290:
+			case 296:
 				switch (slot) {
-					case 'statements':
+					case 'type':
 						return slot0(modifier);
 					default:
 						return undefined;
 				}
-			case 161:
-			case 162:
-			case 165:
-			case 167:
-			case 171:
-			case 176:
-			case 270:
-			case 272:
-			case 273:
-			case 284:
-			case 288:
-			case 294:
-				switch (slot) {
-					case 'type':
-						return slot1(modifier);
-					default:
-						return undefined;
-				}
-			case 163:
+			case 164:
 				switch (slot) {
 					case 'value':
-						return slot1(modifier);
+						return slot0(modifier);
 					default:
 						return undefined;
 				}
-			case 166:
+			case 167:
 				switch (slot) {
 					case 'expressions':
-						return slot2(modifier);
-					default:
-						return undefined;
-				}
-			case 172:
-				switch (slot) {
-					case 'length':
-						return slot2(modifier);
-					case 'element':
 						return slot1(modifier);
 					default:
 						return undefined;
 				}
 			case 173:
-			case 174:
-			case 266:
-			case 267:
-			case 268:
 				switch (slot) {
+					case 'length':
+						return slot1(modifier);
 					case 'element':
-						return slot1(modifier);
-					default:
-						return undefined;
-				}
-			case 181:
-			case 321:
-				switch (slot) {
-					case 'content':
-						return slot1(modifier);
-					default:
-						return undefined;
-				}
-			case 182:
-				switch (slot) {
-					case 'key':
-					case 'value':
-						return slot1(modifier);
-					default:
-						return undefined;
-				}
-			case 186:
-				switch (slot) {
-					case 'items':
 						return slot0(modifier);
 					default:
 						return undefined;
 				}
-			case 190:
-			case 219:
-			case 221:
-			case 228:
+			case 174:
+			case 175:
+			case 268:
+			case 269:
+			case 270:
 				switch (slot) {
-					case 'expression':
+					case 'element':
+						return slot0(modifier);
+					default:
+						return undefined;
+				}
+			case 182:
+			case 323:
+				switch (slot) {
+					case 'content':
+						return slot0(modifier);
+					default:
+						return undefined;
+				}
+			case 183:
+				switch (slot) {
+					case 'key':
+					case 'value':
+						return slot0(modifier);
+					default:
+						return undefined;
+				}
+			case 187:
+			case 256:
+				switch (slot) {
+					case 'items':
 						return slot2(modifier);
 					default:
 						return undefined;
 				}
 			case 191:
+			case 220:
+			case 222:
+			case 229:
 				switch (slot) {
-					case 'channel':
-					case 'value':
-						return slot2(modifier);
-					default:
-						return undefined;
-				}
-			case 192:
-			case 232:
-				switch (slot) {
-					case 'content':
-						return slot2(modifier);
-					default:
-						return undefined;
-				}
-			case 193:
-			case 194:
-			case 235:
-				switch (slot) {
-					case 'argument':
-						return slot2(modifier);
-					default:
-						return undefined;
-				}
-			case 197:
-				switch (slot) {
-					case 'body':
-						return slot0(modifier);
-					default:
-						return undefined;
-				}
-			case 204:
-			case 205:
-				switch (slot) {
-					case 'call':
-						return slot2(modifier);
-					default:
-						return undefined;
-				}
-			case 206:
-			case 208:
-			case 275:
-				switch (slot) {
-					case 'condition':
-						return slot2(modifier);
-					default:
-						return undefined;
-				}
-			case 210:
-			case 213:
-				switch (slot) {
-					case 'value':
-						return slot2(modifier);
-					default:
-						return undefined;
-				}
-			case 215:
-				switch (slot) {
-					case 'labels':
+					case 'expression':
 						return slot1(modifier);
 					default:
 						return undefined;
 				}
-			case 224:
+			case 192:
 				switch (slot) {
-					case 'object':
+					case 'channel':
+					case 'value':
+						return slot1(modifier);
+					default:
+						return undefined;
+				}
+			case 193:
+			case 233:
+				switch (slot) {
+					case 'content':
+						return slot1(modifier);
+					default:
+						return undefined;
+				}
+			case 194:
+			case 195:
+			case 236:
+				switch (slot) {
+					case 'argument':
+						return slot1(modifier);
+					default:
+						return undefined;
+				}
+			case 198:
+				switch (slot) {
+					case 'body':
 						return slot2(modifier);
+					default:
+						return undefined;
+				}
+			case 205:
+			case 206:
+				switch (slot) {
+					case 'call':
+						return slot1(modifier);
+					default:
+						return undefined;
+				}
+			case 207:
+			case 209:
+			case 277:
+				switch (slot) {
+					case 'condition':
+						return slot1(modifier);
+					default:
+						return undefined;
+				}
+			case 211:
+			case 214:
+				switch (slot) {
+					case 'value':
+						return slot1(modifier);
+					default:
+						return undefined;
+				}
+			case 216:
+				switch (slot) {
+					case 'labels':
+						return slot0(modifier);
 					default:
 						return undefined;
 				}
 			case 225:
 				switch (slot) {
 					case 'object':
-					case 'index':
-						return slot2(modifier);
+						return slot1(modifier);
 					default:
 						return undefined;
 				}
-			case 227:
+			case 226:
+				switch (slot) {
+					case 'object':
+					case 'index':
+						return slot1(modifier);
+					default:
+						return undefined;
+				}
+			case 228:
 				switch (slot) {
 					case 'expression':
-						return slot2(modifier);
-					case 'type':
 						return slot1(modifier);
+					case 'type':
+						return slot0(modifier);
 					default:
 						return undefined;
 				}
-			case 229:
+			case 230:
 				switch (slot) {
 					case 'function':
-						return slot1(modifier);
+						return slot0(modifier);
 					default:
 						return undefined;
 				}
-			case 236:
-			case 263:
+			case 237:
+			case 265:
 				switch (slot) {
 					case 'left':
 					case 'right':
-						return slot2(modifier);
-					default:
-						return undefined;
-				}
-			case 251:
-				switch (slot) {
-					case 'items':
-						return slot2(modifier);
+						return slot1(modifier);
 					default:
 						return undefined;
 				}
@@ -872,70 +859,77 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 					default:
 						return undefined;
 				}
-			case 254:
+			case 253:
+				switch (slot) {
+					case 'items':
+						return slot0(modifier);
+					default:
+						return undefined;
+				}
+			case 255:
 				switch (slot) {
 					case 'type':
-						return slot1(modifier);
+						return slot0(modifier);
 					case 'sizes':
-						return slot2(modifier);
+						return slot1(modifier);
 					default:
 						return undefined;
 				}
-			case 265:
+			case 267:
 				switch (slot) {
 					case 'callee':
-						return slot2(modifier);
+						return slot1(modifier);
 					default:
 						return undefined;
 				}
-			case 278:
+			case 280:
 				switch (slot) {
 					case 'iterable':
-						return slot2(modifier);
+						return slot1(modifier);
 					default:
 						return undefined;
 				}
-			case 279:
-			case 280:
+			case 281:
+			case 282:
 				switch (slot) {
 					case 'key':
 					case 'value':
 					case 'iterable':
-						return slot2(modifier);
+						return slot1(modifier);
 					default:
 						return undefined;
 				}
-			case 282:
+			case 284:
 				switch (slot) {
 					case 'object':
 					case 'start':
 					case 'stop':
-						return slot2(modifier);
+						return slot1(modifier);
 					default:
 						return undefined;
 				}
-			case 283:
+			case 285:
 				switch (slot) {
 					case 'object':
 					case 'start':
 					case 'stop':
 					case 'capacity':
-						return slot2(modifier);
+						return slot1(modifier);
 					default:
 						return undefined;
 				}
-			case 290:
-			case 291:
-				switch (slot) {
-					case 'values':
-						return slot2(modifier);
-					default:
-						return undefined;
-				}
+			case 292:
 			case 293:
 				switch (slot) {
-					case 'types':
+					case 'values':
 						return slot1(modifier);
+					default:
+						return undefined;
+				}
+			case 295:
+				switch (slot) {
+					case 'types':
+						return slot0(modifier);
 					default:
 						return undefined;
 				}
@@ -1106,13 +1100,6 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 'start':
 				switch (modifier) {
 					case 'imaginary':
-						return true;
-					default:
-						return false;
-				}
-			case 'statements':
-				switch (modifier) {
-					case 'define':
 						return true;
 					default:
 						return false;

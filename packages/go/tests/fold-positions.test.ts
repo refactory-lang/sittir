@@ -18,7 +18,7 @@ const givenOf = ({ build: ir, kinds: { PointerType, SliceType } }: Engine) => ({
 });
 
 const placesOf = ({ build: ir }: Engine) => ({
-	embedded: (value: unknown) => ir.fieldDeclaration.embedded(value as never),
+	embedded: (value: unknown) => ir.fieldDeclaration.embedded({ type: value as never }),
 	parameter: (value: unknown) => ir.parameterDeclaration({ type: value as never })
 });
 

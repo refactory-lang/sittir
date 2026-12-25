@@ -173,8 +173,8 @@ describe('the portable read', () => {
 		for (const operator of ['...', '..=']) expect(roundTrip(`match x { 1${operator}2 => {} }`)).toBe(`match x {\n    1${operator}2 => {}\n}\n`);
 	});
 
-	it('carries a node whose modifiers its path cannot build: a byte literal stays a byte', () => {
-		expect(readFirst("let c = b'a';").value).toMatchObject({ $type: rust.kinds.CharLiteralPlain });
+	it('reads a byte literal as a character with the flag that makes it a byte, and builds it back', () => {
+		expect(readFirst("let c = b'a';").value).toEqual({ $path: 'literal.character', $modifiers: ['byte'], content: 'a' });
 		expect(roundTrip("let c = b'a';")).toBe("let c = b'a';\n");
 	});
 

@@ -1201,6 +1201,23 @@ describe("keptKinds over a supertype the slot holds", () => {
 		);
 	});
 
+	it.each<readonly [string, string, readonly ModelSlot[], boolean]>([
+		['a list where the container it sits in is always written and may hold nothing', '(pair_x body: (parens_x inner: (init_list item: (_) @elements)))', [slot('body', ['parens_x'])], true],
+		['open where the container itself may be missing', '(pair_x body: (parens_x inner: (init_list item: (_) @elements)))', [slot('body', ['parens_x'], { required: false })], false],
+		['a list where two slots of the node fill it together', '(pair_x head: (_) @elements)\n(pair_x rest: (_)* @elements)', [slot('head', ['short_init']), slot('rest', ['full_init'], { required: false, multiple: true })], true],
+		['open where the grammar slot holds one node or a list', '(pair_x body: (short_init) @elements)\n(pair_x body: (init_list item: (_) @elements))', [slot('body', ['short_init', 'init_list'])], false]
+	])('reads a slot its path declares as one value or a list as %s', async (_, captures, slots, listed) => {
+		const elements: VocabularySlot = { optional: true, modifier: false, arity: 'either' };
+		const input: GrammarInput = {
+			...(await grammar(`(pair_x) @expression.tuple\n${captures}`)),
+			model: new Map([...MODEL, node('parens_x', [slot('inner', ['init_list'], { required: false })]), node('pair_x', slots)].map((n) => [n.kind, n])),
+			vocabulary: { ...EMPTY_VOCABULARY, slots: () => new Map([['elements', elements]]) }
+		};
+		const routes = resolveRoutes(input).slots.get('pair_x')!.filter((route) => route.name === 'elements');
+		expect(routes.map((route) => route.readsAsList)).toEqual(routes.map(() => (listed ? true : undefined)));
+		expect(routes.every((route) => route.list === undefined)).toBe(true);
+	});
+
 	it("names a grammar slot by a claim's capture only for the paths that inherit the claim or declare the slot", async () => {
 		const declaring: Vocabulary = {
 			...EMPTY_VOCABULARY,
@@ -1404,6 +1421,20 @@ describe("keptKinds over a supertype the slot holds", () => {
 			expect.objectContaining({ route: 'nested', path: [{ owner: 'loop_x', slot: 'body' }, { owner: 'block_x', slot: 'statements' }] })
 		]);
 		expect(statements?.[1]).not.toHaveProperty('readOnly');
+	});
+
+	it.each([
+		['is a supertype', '_param', '_param', ['identifier', 'mut_pattern']],
+		['is held as a copy that shows it', '_dual_copy', 'dual_shown', ['_dual_copy']]
+	])("builds the one node a slot holds beside its list where the kind its capture names %s, and splits off no route with nothing left to read", async (_, held, captured, kinds) => {
+		const model = new Map([...MODEL, node('decl_x', [slot('body', [held, 'init_list'])])].map((n) => [n.kind, n]));
+		const input = { ...(await grammar(`(decl_x) @expression.tuple\n(decl_x body: (${captured}) @elements)\n(decl_x body: (init_list item: (_) @elements))`)), model };
+		const routes = resolveRoutes(input).slots.get('decl_x');
+		expect(routes).toEqual([
+			expect.objectContaining({ route: 'slot', name: 'elements', kinds, except: ['init_list'], path: [{ owner: 'decl_x', slot: 'body' }] }),
+			expect.objectContaining({ route: 'nested', name: 'elements', path: [{ owner: 'decl_x', slot: 'body' }, { owner: 'init_list', slot: 'item' }] })
+		]);
+		expect(routes?.[0]).not.toHaveProperty('readOnly');
 	});
 
 	it('reads the items of the one kind a slot holds, where the slot is captured under the same name to give its grammar slot that name', async () => {

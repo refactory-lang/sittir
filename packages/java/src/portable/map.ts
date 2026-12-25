@@ -16324,6 +16324,8 @@ export interface JavaMap extends V.GrammarMap {
 	};
 	readonly inputs: {
 		readonly identifier: string;
+		readonly 'literal.boolean.false': false;
+		readonly 'literal.boolean.true': true;
 		readonly 'literal.number.float': number;
 		readonly 'literal.number.float.hex': number;
 		readonly 'literal.number.float.leading_point': number;

@@ -23,11 +23,11 @@ import {
 	currentHandle,
 	admitChildren,
 	checkDelimited,
+	listSlotWith,
 	hoistedWith,
 	wrapHoisted,
 	isNodeOfKind,
 	wholeOr,
-	listSlotWith,
 	ownerView,
 	refuseParsedStub,
 	hydrateStored,
@@ -113,9 +113,19 @@ import {
 	_slotRe_buildImaginaryLiteralOctal_content,
 	_slotRe_buildImaginaryLiteralHex_radix_prefix,
 	_slotRe_buildImaginaryLiteralHex_content,
-	_slotRe_buildImaginaryLiteralFloatPoint_content,
-	_slotRe_buildImaginaryLiteralFloatLeadingPoint_content,
-	_slotRe_buildImaginaryLiteralFloatScientific_content,
+	_slotRe_buildImaginaryLiteralFloatPoint_integer,
+	_slotRe_buildImaginaryLiteralFloatPoint_fraction,
+	_slotRe_buildImaginaryLiteralFloatPoint_marker,
+	_slotRe_buildImaginaryLiteralFloatPoint_exponent_sign,
+	_slotRe_buildImaginaryLiteralFloatPoint_exponent,
+	_slotRe_buildImaginaryLiteralFloatLeadingPoint_fraction,
+	_slotRe_buildImaginaryLiteralFloatLeadingPoint_marker,
+	_slotRe_buildImaginaryLiteralFloatLeadingPoint_exponent_sign,
+	_slotRe_buildImaginaryLiteralFloatLeadingPoint_exponent,
+	_slotRe_buildImaginaryLiteralFloatScientific_integer,
+	_slotRe_buildImaginaryLiteralFloatScientific_marker,
+	_slotRe_buildImaginaryLiteralFloatScientific_exponent_sign,
+	_slotRe_buildImaginaryLiteralFloatScientific_exponent,
 	_slotRe_buildImaginaryLiteralFloatHex_content,
 	_slotRe_buildIntLiteralBinary_radix_prefix,
 	_slotRe_buildIntLiteralBinary_content,
@@ -134,228 +144,147 @@ import {
 } from './objects.js';
 
 export function buildSourceFile<
-	A extends Admit<T.Statement | T.PackageClause | T.FunctionDeclaration | T.MethodDeclaration | T.ImportDeclaration>[]
->(...elements: A & RefuseUndeclared<A>): ReturnType<typeof _buildSourceFile>;
-export function buildSourceFile<
-	V extends ListItems<
-		Admit<T.Statement | T.PackageClause | T.FunctionDeclaration | T.MethodDeclaration | T.ImportDeclaration>[]
-	>
->(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildSourceFile>;
-export function buildSourceFile<
-	A extends Admit<T.Statement | T.PackageClause | T.FunctionDeclaration | T.MethodDeclaration | T.ImportDeclaration>[]
+	PackageSlot extends T.SourceFile.Config['package'],
+	StatementsSlot extends T.SourceFile.Config['statements']
 >(
-	options: ListOptions<{
-		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
-		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
-	}>,
-	...elements: A & RefuseUndeclared<A>
-): ReturnType<typeof _buildSourceFile>;
-export function buildSourceFile<
-	V extends ListItems<
-		Admit<T.Statement | T.PackageClause | T.FunctionDeclaration | T.MethodDeclaration | T.ImportDeclaration>[]
-	>
->(
-	options: ListOptions<{
-		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
-		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
-	}>,
-	elements: V & RefuseUndeclared<V>
-): ReturnType<typeof _buildSourceFile>;
-export function buildSourceFile(...args: unknown[]) {
-	const _optsFirst =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		!Array.isArray(args[0]) &&
-		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['separator', 'delimiter'].includes(k));
-	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
-		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
-		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
-	};
-	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as Admit<
-		T.Statement | T.PackageClause | T.FunctionDeclaration | T.MethodDeclaration | T.ImportDeclaration
-	>[];
-	return _buildSourceFile(elements, options);
-}
-function _buildSourceFile(
-	elements: Admit<T.Statement | T.PackageClause | T.FunctionDeclaration | T.MethodDeclaration | T.ImportDeclaration>[],
-	options: {
-		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
-		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
-	}
-): T.SourceFile.Bound {
-	currentHandle()?.admit?.(TSKindId.SourceFile, elements);
-	const _statements = rejectBareText(
-		elements,
-		'SourceFile.statements',
-		'a built Statement / PackageClause / FunctionDeclaration / MethodDeclaration / ImportDeclaration'
+	config?: RefusingConfig<Partial<T.SourceFile.Config>, { package: PackageSlot; statements: StatementsSlot }>
+): T.SourceFile.Bound;
+export function buildSourceFile(config: Partial<T.SourceFile.Config> = {}): T.SourceFile.Bound {
+	currentHandle()?.admit?.(TSKindId.SourceFile, [config]);
+	const _package = config.package;
+	const _statements = wrapHoisted(
+		config.statements,
+		(v: readonly never[]) =>
+			v.length === 0
+				? undefined
+				: (buildSourceFileStatements as unknown as (...items: never[]) => never)(...(v as never[])),
+		TSKindId.SourceFileStatements
 	);
-	const _separator = options.separator;
-	const _delimiter = options.delimiter;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'source_file', { statements: _statements });
+	if (handle !== undefined) admitChildren(handle, 'source_file', { package: _package, statements: _statements });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.SourceFile as const, { _statements });
+	handle?.verifyStored?.(TSKindId.SourceFile as const, { _package, _statements });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.SourceFile as const);
-		storeList(arena, record, 2, _statements);
-		storeListOptions(arena, record, _delimiter, _separator);
+		storeCell(arena, record, 2, _package);
+		storeCell(arena, record, 3, _statements);
 		const node = arena.view(record);
 		return node as unknown as T.SourceFile.Bound;
 	});
 }
 
-function _buildSourceFile$patch(
-	source: object,
-	elements: Admit<T.Statement | T.PackageClause | T.FunctionDeclaration | T.MethodDeclaration | T.ImportDeclaration>[],
-	options: {
-		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
-		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
-	}
-): T.SourceFile.Bound {
-	currentHandle()?.admit?.(TSKindId.SourceFile, elements);
-	const _statements = rejectBareText(
-		elements,
-		'SourceFile.statements',
-		'a built Statement / PackageClause / FunctionDeclaration / MethodDeclaration / ImportDeclaration'
+function buildSourceFile$patch(source: object, config: Partial<T.SourceFile.Config> = {}): T.SourceFile.Bound {
+	currentHandle()?.admit?.(TSKindId.SourceFile, [config]);
+	const _package = config.package;
+	const _statements = wrapHoisted(
+		config.statements,
+		(v: readonly never[]) =>
+			v.length === 0
+				? undefined
+				: (buildSourceFileStatements as unknown as (...items: never[]) => never)(...(v as never[])),
+		TSKindId.SourceFileStatements
 	);
-	const _separator = options.separator;
-	const _delimiter = options.delimiter;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'source_file', { statements: _statements });
+	if (handle !== undefined) admitChildren(handle, 'source_file', { package: _package, statements: _statements });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.SourceFile as const, { _statements });
+	handle?.verifyStored?.(TSKindId.SourceFile as const, { _package, _statements });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.SourceFile as const);
-		patchList(arena, record, 2, _statements);
-		patchListOptions(arena, record, _delimiter, _separator);
+		patchCell(arena, record, 2, carriedSlot(source, 'package', _package));
+		patchCell(arena, record, 3, carriedSlot(source, 'statements', _statements));
 		const node = arena.view(record);
 		return node as unknown as T.SourceFile.Bound;
 	});
 }
-function _buildSourceFile$set(
+function buildSourceFile$set(
 	source: object,
-	...[slot, input]:
-		| [
-				'statements',
-				Admit<T.Statement | T.PackageClause | T.FunctionDeclaration | T.MethodDeclaration | T.ImportDeclaration>[]
-		  ]
-		| [
-				'separator',
-				{
-					separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
-					delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
-				}
-		  ]
-		| [
-				'delimiter',
-				{
-					separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
-					delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
-				}
-		  ]
+	...[slot, input]: ['package', Partial<T.SourceFile.Config>] | ['statements', Partial<T.SourceFile.Config>]
 ): T.SourceFile.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
+			case 'package':
 			case 'statements':
-				return _buildSourceFile$patch(
-					source,
-					input,
-					inputs.options as {
-						separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
-						delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
-					}
-				);
-			case 'separator':
-			case 'delimiter':
-				return _buildSourceFile$patch(
-					source,
-					inputs.elements as Admit<
-						T.Statement | T.PackageClause | T.FunctionDeclaration | T.MethodDeclaration | T.ImportDeclaration
-					>[],
-					{
-						...(inputs.options as {
-							separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
-							delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
-						}),
-						...input
-					}
-				);
+				return buildSourceFile$patch(source, { ...(inputs.config as T.SourceFile.Config), ...input });
 		}
 	}
 	switch (slot) {
-		case 'statements': {
-			const elements = input;
-			const _statements = rejectBareText(
-				elements,
-				'SourceFile.statements',
-				'a built Statement / PackageClause / FunctionDeclaration / MethodDeclaration / ImportDeclaration'
-			);
+		case 'package': {
+			const config = input;
+			const _package = config.package;
 			return setSlot(
 				source,
 				TSKindId.SourceFile as const,
 				'source_file',
 				0,
+				'package',
+				_package
+			) as unknown as T.SourceFile.Bound;
+		}
+		case 'statements': {
+			const config = input;
+			const _statements = wrapHoisted(
+				config.statements,
+				(v: readonly never[]) =>
+					v.length === 0
+						? undefined
+						: (buildSourceFileStatements as unknown as (...items: never[]) => never)(...(v as never[])),
+				TSKindId.SourceFileStatements
+			);
+			return setSlot(
+				source,
+				TSKindId.SourceFile as const,
+				'source_file',
+				1,
 				'statements',
 				_statements
 			) as unknown as T.SourceFile.Bound;
-		}
-		case 'separator':
-		case 'delimiter': {
-			const options = {
-				...(listSettingsOf(source) as {
-					separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
-					delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
-				}),
-				...input
-			};
-			const _separator = options.separator;
-			const _delimiter = options.delimiter;
-			const handle = currentHandle();
-			const arena = engineArenaOf(handle);
-			return arena.scope(() => {
-				const record = arena.copy(source, TSKindId.SourceFile as const, 1);
-				patchListOptions(arena, record, _delimiter, _separator);
-				arena.carry(source, record, 1);
-				const node = arena.view(record);
-				return node as unknown as T.SourceFile.Bound;
-			});
 		}
 	}
 }
 function withSourceFile(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
+		case 'package':
+			return applySetter(args, (value?: Admit<T.PackageClause>) =>
+				rebuilt(node, handle, () => buildSourceFile$set(node, 'package', { package: value }))
+			);
 		case 'statements':
-			return applySetter(
-				args,
-				(
-					...vs: Admit<
-						T.Statement | T.PackageClause | T.FunctionDeclaration | T.MethodDeclaration | T.ImportDeclaration
-					>[]
-				) =>
-					rebuilt(node, handle, () =>
-						typeof vs[0] === 'object' &&
-						vs[0] !== null &&
-						!Array.isArray(vs[0]) &&
-						!('$type' in (vs[0] as object)) &&
-						Object.keys(vs[0] as object).every((k) => ['separator', 'delimiter'].includes(k))
-							? withOptions(
-									_buildSourceFile$set(node, 'statements', restItems(vs.slice(1)) as unknown as typeof vs),
-									vs[0] as object
-								)
-							: _buildSourceFile$set(node, 'statements', restItems(vs))
-					)
-			);
-		case 'separator':
-			return applySetter(args, (v: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null) =>
-				rebuilt(node, handle, () => _buildSourceFile$set(node, 'separator', { separator: v }))
-			);
-		case 'delimiter':
-			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
-				rebuilt(node, handle, () => _buildSourceFile$set(node, 'delimiter', { delimiter: v }))
+			return hoistedWith(
+				node,
+				'statements',
+				'_statements',
+				'items',
+				true,
+				undefined,
+				handle,
+				restItems(args),
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'statements',
+									kind: TSKindId.SourceFileStatements as const,
+									items: 'items',
+									optional: true,
+									make: buildSourceFileStatements
+								},
+								(value?: Admit<NonNullable<T.SourceFile.Config>['statements']>) =>
+									buildSourceFile$set(node, 'statements', { statements: value })
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: (buildSourceFileStatements as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
+				TSKindId.SourceFileStatements
 			);
 	}
 	throw new Error(`source_file has no $with.${setter}`);
@@ -400,41 +329,109 @@ function leafSourceFileText(
 }
 
 export function buildPackageClause<V extends Admit<T.Identifier>>(
-	value: V & RefuseUndeclared<V, RefusedWordsAt<T.PackageClause, 'name'>>
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.PackageClause, 'name'>>,
+	options?: T.PackageClause.Options
 ): T.PackageClause.Bound;
-export function buildPackageClause(value: Admit<T.Identifier>): T.PackageClause.Bound {
+export function buildPackageClause(
+	value: Admit<T.Identifier>,
+	options?: T.PackageClause.Options
+): T.PackageClause.Bound {
 	const _name = value;
+	const _terminator = coerceKindEnumStorage<NonNullable<T.PackageClause['_terminator']>>(
+		blankArmStored(options?.terminator),
+		[['\n', TSKindId.LineBreak] as const, [';', TSKindId.Semi] as const]
+	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'package_clause', { name: _name });
+	if (handle !== undefined) admitChildren(handle, 'package_clause', { name: _name, terminator: _terminator });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.PackageClause as const, { _name });
+	handle?.verifyStored?.(TSKindId.PackageClause as const, { _name, _terminator });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.PackageClause as const);
 		storeCell(arena, record, 2, _name);
+		storeCell(arena, record, 3, _terminator);
 		const node = arena.view(record);
 		return node as unknown as T.PackageClause.Bound;
 	});
 }
 
-function buildPackageClause$patch(source: object, value: Admit<T.Identifier>): T.PackageClause.Bound {
+function buildPackageClause$patch(
+	source: object,
+	value: Admit<T.Identifier>,
+	options?: T.PackageClause.Options
+): T.PackageClause.Bound {
 	const _name = value;
+	const _terminator = coerceKindEnumStorage<NonNullable<T.PackageClause['_terminator']>>(
+		blankArmStored(options?.terminator),
+		[['\n', TSKindId.LineBreak] as const, [';', TSKindId.Semi] as const]
+	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'package_clause', { name: _name });
+	if (handle !== undefined) admitChildren(handle, 'package_clause', { name: _name, terminator: _terminator });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.PackageClause as const, { _name });
+	handle?.verifyStored?.(TSKindId.PackageClause as const, { _name, _terminator });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.PackageClause as const);
 		patchCell(arena, record, 2, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 3, carriedSlot(source, 'terminator', _terminator));
 		const node = arena.view(record);
 		return node as unknown as T.PackageClause.Bound;
 	});
+}
+function buildPackageClause$set(
+	source: object,
+	...[slot, input]: ['name', Admit<T.Identifier>] | ['terminator', T.PackageClause.Options]
+): T.PackageClause.Bound {
+	if (!patchesByCopy(source)) {
+		const inputs = builtInputs(source);
+		switch (slot) {
+			case 'name':
+				return buildPackageClause$patch(source, input, inputs.options as T.PackageClause.Options);
+			case 'terminator':
+				return buildPackageClause$patch(source, inputs.config['name'] as Admit<T.Identifier>, {
+					...(inputs.options as T.PackageClause.Options),
+					...input
+				});
+		}
+	}
+	switch (slot) {
+		case 'name': {
+			const value = input;
+			const _name = value;
+			return setSlot(
+				source,
+				TSKindId.PackageClause as const,
+				'package_clause',
+				0,
+				'name',
+				_name
+			) as unknown as T.PackageClause.Bound;
+		}
+		case 'terminator': {
+			const options = input;
+			const _terminator = coerceKindEnumStorage<NonNullable<T.PackageClause['_terminator']>>(
+				blankArmStored(options?.terminator),
+				[['\n', TSKindId.LineBreak] as const, [';', TSKindId.Semi] as const]
+			);
+			return setSlot(
+				source,
+				TSKindId.PackageClause as const,
+				'package_clause',
+				1,
+				'terminator',
+				_terminator
+			) as unknown as T.PackageClause.Bound;
+		}
+	}
 }
 function withPackageClause(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'name':
 			return applySetter(args, (value: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildPackageClause$patch(node, value))
+				rebuilt(node, handle, () => buildPackageClause$set(node, 'name', value))
+			);
+		case 'terminator':
+			return applySetter(args, (spelling: TSKindId.LineBreak | TSKindId.Semi | null) =>
+				rebuilt(node, handle, () => buildPackageClause$set(node, 'terminator', { terminator: spelling }))
 			);
 	}
 	throw new Error(`package_clause has no $with.${setter}`);
@@ -10996,6 +10993,231 @@ function withSpecialArgumentListGroup(node: object, setter: string, args: readon
 	throw new Error(`special_argument_list_group has no $with.${setter}`);
 }
 
+export function buildSourceFileStatements<
+	A extends NonEmptyArgs<Admit<T.Statement | T.FunctionDeclaration | T.MethodDeclaration | T.ImportDeclaration>>
+>(...elements: A & RefuseUndeclared<A>): ReturnType<typeof _buildSourceFileStatements>;
+export function buildSourceFileStatements<
+	V extends ListItems<
+		NonEmptyArgs<Admit<T.Statement | T.FunctionDeclaration | T.MethodDeclaration | T.ImportDeclaration>>
+	>
+>(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildSourceFileStatements>;
+export function buildSourceFileStatements<
+	A extends NonEmptyArgs<Admit<T.Statement | T.FunctionDeclaration | T.MethodDeclaration | T.ImportDeclaration>>
+>(
+	options: ListOptions<{
+		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	}>,
+	...elements: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildSourceFileStatements>;
+export function buildSourceFileStatements<
+	V extends ListItems<
+		NonEmptyArgs<Admit<T.Statement | T.FunctionDeclaration | T.MethodDeclaration | T.ImportDeclaration>>
+	>
+>(
+	options: ListOptions<{
+		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	}>,
+	elements: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildSourceFileStatements>;
+export function buildSourceFileStatements(...args: unknown[]) {
+	const _optsFirst =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		!Array.isArray(args[0]) &&
+		!('$type' in (args[0] as object)) &&
+		Object.keys(args[0] as object).every((k) => ['separator', 'delimiter'].includes(k));
+	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
+		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	};
+	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
+	const elements = restItems(given) as unknown as NonEmptyArray<
+		Admit<T.Statement | T.FunctionDeclaration | T.MethodDeclaration | T.ImportDeclaration>
+	>;
+	return _buildSourceFileStatements(elements, options);
+}
+function _buildSourceFileStatements(
+	elements: NonEmptyArray<Admit<T.Statement | T.FunctionDeclaration | T.MethodDeclaration | T.ImportDeclaration>>,
+	options: {
+		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	}
+): T.SourceFileStatements.Bound {
+	currentHandle()?.admit?.(TSKindId.SourceFileStatements, elements);
+	const _item = rejectBareText(
+		elements,
+		'SourceFileStatements.items',
+		'a built Statement / FunctionDeclaration / MethodDeclaration / ImportDeclaration'
+	);
+	const _separator = options.separator;
+	const _delimiter = options.delimiter;
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'source_file_statements', { items: _item });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.SourceFileStatements as const, { _item });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.SourceFileStatements as const);
+		storeList(arena, record, 2, _item);
+		storeListOptions(arena, record, _delimiter, _separator);
+		const node = arena.view(record);
+		return node as unknown as T.SourceFileStatements.Bound;
+	});
+}
+
+function _buildSourceFileStatements$patch(
+	source: object,
+	elements: NonEmptyArray<Admit<T.Statement | T.FunctionDeclaration | T.MethodDeclaration | T.ImportDeclaration>>,
+	options: {
+		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	}
+): T.SourceFileStatements.Bound {
+	currentHandle()?.admit?.(TSKindId.SourceFileStatements, elements);
+	const _item = rejectBareText(
+		elements,
+		'SourceFileStatements.items',
+		'a built Statement / FunctionDeclaration / MethodDeclaration / ImportDeclaration'
+	);
+	const _separator = options.separator;
+	const _delimiter = options.delimiter;
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'source_file_statements', { items: _item });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.SourceFileStatements as const, { _item });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.SourceFileStatements as const);
+		patchList(arena, record, 2, _item);
+		patchListOptions(arena, record, _delimiter, _separator);
+		const node = arena.view(record);
+		return node as unknown as T.SourceFileStatements.Bound;
+	});
+}
+function _buildSourceFileStatements$set(
+	source: object,
+	...[slot, input]:
+		| ['items', NonEmptyArray<Admit<T.Statement | T.FunctionDeclaration | T.MethodDeclaration | T.ImportDeclaration>>]
+		| [
+				'separator',
+				{
+					separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+					delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+				}
+		  ]
+		| [
+				'delimiter',
+				{
+					separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+					delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+				}
+		  ]
+): T.SourceFileStatements.Bound {
+	if (!patchesByCopy(source)) {
+		const inputs = builtInputs(source);
+		switch (slot) {
+			case 'items':
+				return _buildSourceFileStatements$patch(
+					source,
+					input,
+					inputs.options as {
+						separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+						delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+					}
+				);
+			case 'separator':
+			case 'delimiter':
+				return _buildSourceFileStatements$patch(
+					source,
+					inputs.elements as NonEmptyArray<
+						Admit<T.Statement | T.FunctionDeclaration | T.MethodDeclaration | T.ImportDeclaration>
+					>,
+					{
+						...(inputs.options as {
+							separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+							delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+						}),
+						...input
+					}
+				);
+		}
+	}
+	switch (slot) {
+		case 'items': {
+			const elements = input;
+			const _item = rejectBareText(
+				elements,
+				'SourceFileStatements.items',
+				'a built Statement / FunctionDeclaration / MethodDeclaration / ImportDeclaration'
+			);
+			return setSlot(
+				source,
+				TSKindId.SourceFileStatements as const,
+				'source_file_statements',
+				0,
+				'items',
+				_item
+			) as unknown as T.SourceFileStatements.Bound;
+		}
+		case 'separator':
+		case 'delimiter': {
+			const options = {
+				...(listSettingsOf(source) as {
+					separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+					delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+				}),
+				...input
+			};
+			const _separator = options.separator;
+			const _delimiter = options.delimiter;
+			const handle = currentHandle();
+			const arena = engineArenaOf(handle);
+			return arena.scope(() => {
+				const record = arena.copy(source, TSKindId.SourceFileStatements as const, 1);
+				patchListOptions(arena, record, _delimiter, _separator);
+				arena.carry(source, record, 1);
+				const node = arena.view(record);
+				return node as unknown as T.SourceFileStatements.Bound;
+			});
+		}
+	}
+}
+function withSourceFileStatements(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'items':
+			return applySetter(
+				args,
+				(
+					...vs: NonEmptyArray<Admit<T.Statement | T.FunctionDeclaration | T.MethodDeclaration | T.ImportDeclaration>>
+				) =>
+					rebuilt(node, handle, () =>
+						typeof vs[0] === 'object' &&
+						vs[0] !== null &&
+						!Array.isArray(vs[0]) &&
+						!('$type' in (vs[0] as object)) &&
+						Object.keys(vs[0] as object).every((k) => ['separator', 'delimiter'].includes(k))
+							? withOptions(
+									_buildSourceFileStatements$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
+									vs[0] as object
+								)
+							: _buildSourceFileStatements$set(node, 'items', restItems(vs))
+					)
+			);
+		case 'separator':
+			return applySetter(args, (v: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null) =>
+				rebuilt(node, handle, () => _buildSourceFileStatements$set(node, 'separator', { separator: v }))
+			);
+		case 'delimiter':
+			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
+				rebuilt(node, handle, () => _buildSourceFileStatements$set(node, 'delimiter', { delimiter: v }))
+			);
+	}
+	throw new Error(`source_file_statements has no $with.${setter}`);
+}
+
+export const buildLineBreak: TSKindId.LineBreak = TSKindId.LineBreak;
+
 export function buildConstSpecList(): T.EmptyConstSpecList;
 export function buildConstSpecList<V extends Admit<T.ConstSpecs>>(
 	...value: [value?: V] & RefuseUndeclared<V>
@@ -15450,33 +15672,96 @@ function withImaginaryLiteralHex(node: object, setter: string, args: readonly un
 	throw new Error(`imaginary_literal_hex has no $with.${setter}`);
 }
 
-export function buildImaginaryLiteralFloatPoint<const N extends string | number>(
-	content: N & NumericLiteral<N, false>,
-	affix?: true
+export function buildImaginaryLiteralFloatPoint<
+	const C extends WidenSlots<
+		T.ImaginaryLiteralFloatPoint.Config,
+		{ integer: number | bigint; fraction: number | bigint; exponent: number | bigint }
+	>,
+	IntegerSlot extends T.ImaginaryLiteralFloatPoint.Config['integer'],
+	FractionSlot extends T.ImaginaryLiteralFloatPoint.Config['fraction'],
+	ExponentSignSlot extends T.ImaginaryLiteralFloatPoint.Config['exponentSign'],
+	ExponentSlot extends T.ImaginaryLiteralFloatPoint.Config['exponent']
+>(
+	config: C &
+		NumericConfig<C, { integer: true; fraction: true; exponent: true }> &
+		RefuseUndeclared<
+			C,
+			WidenSlots<
+				T.ImaginaryLiteralFloatPoint.Config,
+				{ integer: number | bigint; fraction: number | bigint; exponent: number | bigint }
+			>
+		> &
+		RefusingConfig<
+			WidenSlots<
+				T.ImaginaryLiteralFloatPoint.Config,
+				{ integer: number | bigint; fraction: number | bigint; exponent: number | bigint }
+			>,
+			{ integer: IntegerSlot; fraction: FractionSlot; exponentSign: ExponentSignSlot; exponent: ExponentSlot }
+		>,
+	options?: T.ImaginaryLiteralFloatPoint.Options
 ): T.ImaginaryLiteralFloatPoint.Bound;
-export function buildImaginaryLiteralFloatPoint(text: `${string}i`, affix: false): T.ImaginaryLiteralFloatPoint.Bound;
 export function buildImaginaryLiteralFloatPoint(
-	input: string | number,
-	affix: boolean = true
+	config: WidenSlots<
+		T.ImaginaryLiteralFloatPoint.Config,
+		{ integer: number | bigint; fraction: number | bigint; exponent: number | bigint }
+	>,
+	options?: T.ImaginaryLiteralFloatPoint.Options
 ): T.ImaginaryLiteralFloatPoint.Bound {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`imaginary_literal_float_point.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '', 'i', 'imaginary_literal_float_point');
-	}
-	const _content = numberText('float', '.0', value);
-	if (typeof _content !== 'string')
-		throw new Error(`imaginary_literal_float_point.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildImaginaryLiteralFloatPoint_content.test(_content))
-		throw new Error(`imaginary_literal_float_point.content: text does not match pattern: ${describeValue(_content)}`);
+	currentHandle()?.admit?.(TSKindId.ImaginaryLiteralFloatPoint, [config]);
+	const _integer = numberText(10, '', config.integer);
+	if (typeof _integer !== 'string')
+		throw new Error(`imaginary_literal_float_point.integer: text must be a string: ${describeValue(_integer)}`);
+	if (!_slotRe_buildImaginaryLiteralFloatPoint_integer.test(_integer))
+		throw new Error(`imaginary_literal_float_point.integer: text does not match pattern: ${describeValue(_integer)}`);
+	const _fraction = numberText(10, '', config.fraction);
+	if (_fraction !== undefined && typeof _fraction !== 'string')
+		throw new Error(`imaginary_literal_float_point.fraction: text must be a string: ${describeValue(_fraction)}`);
+	if (_fraction !== undefined && !_slotRe_buildImaginaryLiteralFloatPoint_fraction.test(_fraction))
+		throw new Error(`imaginary_literal_float_point.fraction: text does not match pattern: ${describeValue(_fraction)}`);
+	const _marker =
+		config.exponentSign !== undefined || config.exponent !== undefined ? (options?.marker ?? 'e') : undefined;
+	if (_marker !== undefined && typeof _marker !== 'string')
+		throw new Error(`imaginary_literal_float_point.marker: text must be a string: ${describeValue(_marker)}`);
+	if (_marker !== undefined && !_slotRe_buildImaginaryLiteralFloatPoint_marker.test(_marker))
+		throw new Error(`imaginary_literal_float_point.marker: text does not match pattern: ${describeValue(_marker)}`);
+	const _exponent_sign = config.exponentSign;
+	if (_exponent_sign !== undefined && typeof _exponent_sign !== 'string')
+		throw new Error(
+			`imaginary_literal_float_point.exponent_sign: text must be a string: ${describeValue(_exponent_sign)}`
+		);
+	if (_exponent_sign !== undefined && !_slotRe_buildImaginaryLiteralFloatPoint_exponent_sign.test(_exponent_sign))
+		throw new Error(
+			`imaginary_literal_float_point.exponent_sign: text does not match pattern: ${describeValue(_exponent_sign)}`
+		);
+	const _exponent = numberText(10, '', config.exponent);
+	if (_exponent !== undefined && typeof _exponent !== 'string')
+		throw new Error(`imaginary_literal_float_point.exponent: text must be a string: ${describeValue(_exponent)}`);
+	if (_exponent !== undefined && !_slotRe_buildImaginaryLiteralFloatPoint_exponent.test(_exponent))
+		throw new Error(`imaginary_literal_float_point.exponent: text does not match pattern: ${describeValue(_exponent)}`);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'imaginary_literal_float_point', { content: _content });
+	if (handle !== undefined)
+		admitChildren(handle, 'imaginary_literal_float_point', {
+			integer: _integer,
+			fraction: _fraction,
+			marker: _marker,
+			exponentSign: _exponent_sign,
+			exponent: _exponent
+		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ImaginaryLiteralFloatPoint as const, { _content });
+	handle?.verifyStored?.(TSKindId.ImaginaryLiteralFloatPoint as const, {
+		_integer,
+		_fraction,
+		_marker,
+		_exponent_sign,
+		_exponent
+	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ImaginaryLiteralFloatPoint as const);
-		storeCell(arena, record, 2, _content);
+		storeCell(arena, record, 2, _integer);
+		storeCell(arena, record, 3, _fraction);
+		storeCell(arena, record, 4, _marker);
+		storeCell(arena, record, 5, _exponent_sign);
+		storeCell(arena, record, 6, _exponent);
 		const node = arena.view(record);
 		return node as unknown as T.ImaginaryLiteralFloatPoint.Bound;
 	});
@@ -15484,74 +15769,267 @@ export function buildImaginaryLiteralFloatPoint(
 
 function buildImaginaryLiteralFloatPoint$patch(
 	source: object,
-	input: string | number,
-	affix: boolean = true
+	config: WidenSlots<
+		T.ImaginaryLiteralFloatPoint.Config,
+		{ integer: number | bigint; fraction: number | bigint; exponent: number | bigint }
+	>,
+	options?: T.ImaginaryLiteralFloatPoint.Options
 ): T.ImaginaryLiteralFloatPoint.Bound {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`imaginary_literal_float_point.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '', 'i', 'imaginary_literal_float_point');
-	}
-	const _content = numberText('float', '.0', value);
-	if (typeof _content !== 'string')
-		throw new Error(`imaginary_literal_float_point.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildImaginaryLiteralFloatPoint_content.test(_content))
-		throw new Error(`imaginary_literal_float_point.content: text does not match pattern: ${describeValue(_content)}`);
+	currentHandle()?.admit?.(TSKindId.ImaginaryLiteralFloatPoint, [config]);
+	const _integer = numberText(10, '', config.integer);
+	if (typeof _integer !== 'string')
+		throw new Error(`imaginary_literal_float_point.integer: text must be a string: ${describeValue(_integer)}`);
+	if (!_slotRe_buildImaginaryLiteralFloatPoint_integer.test(_integer))
+		throw new Error(`imaginary_literal_float_point.integer: text does not match pattern: ${describeValue(_integer)}`);
+	const _fraction = numberText(10, '', config.fraction);
+	if (_fraction !== undefined && typeof _fraction !== 'string')
+		throw new Error(`imaginary_literal_float_point.fraction: text must be a string: ${describeValue(_fraction)}`);
+	if (_fraction !== undefined && !_slotRe_buildImaginaryLiteralFloatPoint_fraction.test(_fraction))
+		throw new Error(`imaginary_literal_float_point.fraction: text does not match pattern: ${describeValue(_fraction)}`);
+	const _marker =
+		config.exponentSign !== undefined || config.exponent !== undefined ? (options?.marker ?? 'e') : undefined;
+	if (_marker !== undefined && typeof _marker !== 'string')
+		throw new Error(`imaginary_literal_float_point.marker: text must be a string: ${describeValue(_marker)}`);
+	if (_marker !== undefined && !_slotRe_buildImaginaryLiteralFloatPoint_marker.test(_marker))
+		throw new Error(`imaginary_literal_float_point.marker: text does not match pattern: ${describeValue(_marker)}`);
+	const _exponent_sign = config.exponentSign;
+	if (_exponent_sign !== undefined && typeof _exponent_sign !== 'string')
+		throw new Error(
+			`imaginary_literal_float_point.exponent_sign: text must be a string: ${describeValue(_exponent_sign)}`
+		);
+	if (_exponent_sign !== undefined && !_slotRe_buildImaginaryLiteralFloatPoint_exponent_sign.test(_exponent_sign))
+		throw new Error(
+			`imaginary_literal_float_point.exponent_sign: text does not match pattern: ${describeValue(_exponent_sign)}`
+		);
+	const _exponent = numberText(10, '', config.exponent);
+	if (_exponent !== undefined && typeof _exponent !== 'string')
+		throw new Error(`imaginary_literal_float_point.exponent: text must be a string: ${describeValue(_exponent)}`);
+	if (_exponent !== undefined && !_slotRe_buildImaginaryLiteralFloatPoint_exponent.test(_exponent))
+		throw new Error(`imaginary_literal_float_point.exponent: text does not match pattern: ${describeValue(_exponent)}`);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'imaginary_literal_float_point', { content: _content });
+	if (handle !== undefined)
+		admitChildren(handle, 'imaginary_literal_float_point', {
+			integer: _integer,
+			fraction: _fraction,
+			marker: _marker,
+			exponentSign: _exponent_sign,
+			exponent: _exponent
+		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ImaginaryLiteralFloatPoint as const, { _content });
+	handle?.verifyStored?.(TSKindId.ImaginaryLiteralFloatPoint as const, {
+		_integer,
+		_fraction,
+		_marker,
+		_exponent_sign,
+		_exponent
+	});
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ImaginaryLiteralFloatPoint as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'content', _content));
+		patchCell(arena, record, 2, carriedSlot(source, 'integer', _integer));
+		patchCell(arena, record, 3, carriedSlot(source, 'fraction', _fraction));
+		patchCell(arena, record, 4, carriedSlot(source, 'marker', _marker));
+		patchCell(arena, record, 5, carriedSlot(source, 'exponentSign', _exponent_sign));
+		patchCell(arena, record, 6, carriedSlot(source, 'exponent', _exponent));
 		const node = arena.view(record);
 		return node as unknown as T.ImaginaryLiteralFloatPoint.Bound;
 	});
 }
+function buildImaginaryLiteralFloatPoint$set(
+	source: object,
+	...[slot, input]:
+		| ['integer', Partial<T.ImaginaryLiteralFloatPoint.Config>]
+		| ['fraction', Partial<T.ImaginaryLiteralFloatPoint.Config>]
+): T.ImaginaryLiteralFloatPoint.Bound {
+	if (!patchesByCopy(source)) {
+		const inputs = builtInputs(source);
+		switch (slot) {
+			case 'integer':
+			case 'fraction':
+				return buildImaginaryLiteralFloatPoint$patch(
+					source,
+					{ ...(inputs.config as T.ImaginaryLiteralFloatPoint.Config), ...input },
+					inputs.options as T.ImaginaryLiteralFloatPoint.Options
+				);
+		}
+	}
+	switch (slot) {
+		case 'integer': {
+			const config = input;
+			const _integer = numberText(10, '', config.integer);
+			if (typeof _integer !== 'string')
+				throw new Error(`imaginary_literal_float_point.integer: text must be a string: ${describeValue(_integer)}`);
+			if (!_slotRe_buildImaginaryLiteralFloatPoint_integer.test(_integer))
+				throw new Error(
+					`imaginary_literal_float_point.integer: text does not match pattern: ${describeValue(_integer)}`
+				);
+			return setSlot(
+				source,
+				TSKindId.ImaginaryLiteralFloatPoint as const,
+				'imaginary_literal_float_point',
+				0,
+				'integer',
+				_integer
+			) as unknown as T.ImaginaryLiteralFloatPoint.Bound;
+		}
+		case 'fraction': {
+			const config = input;
+			const _fraction = numberText(10, '', config.fraction);
+			if (_fraction !== undefined && typeof _fraction !== 'string')
+				throw new Error(`imaginary_literal_float_point.fraction: text must be a string: ${describeValue(_fraction)}`);
+			if (_fraction !== undefined && !_slotRe_buildImaginaryLiteralFloatPoint_fraction.test(_fraction))
+				throw new Error(
+					`imaginary_literal_float_point.fraction: text does not match pattern: ${describeValue(_fraction)}`
+				);
+			return setSlot(
+				source,
+				TSKindId.ImaginaryLiteralFloatPoint as const,
+				'imaginary_literal_float_point',
+				1,
+				'fraction',
+				_fraction
+			) as unknown as T.ImaginaryLiteralFloatPoint.Bound;
+		}
+	}
+}
 function withImaginaryLiteralFloatPoint(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'content':
-			return applySetter(args, (value: Admit<string | number>) =>
-				rebuilt(node, handle, () => buildImaginaryLiteralFloatPoint$patch(node, value))
+		case 'integer':
+			return applySetter(args, (value: Admit<string | number | bigint>) =>
+				rebuilt(node, handle, () => buildImaginaryLiteralFloatPoint$set(node, 'integer', { integer: value }))
 			);
+		case 'fraction':
+			return applySetter(args, (value?: Admit<string | number | bigint>) =>
+				rebuilt(node, handle, () => buildImaginaryLiteralFloatPoint$set(node, 'fraction', { fraction: value }))
+			);
+		case 'marker': {
+			const inputs = builtInputs(node);
+			const config = inputs.config as T.ImaginaryLiteralFloatPoint.Config;
+			const options = inputs.options as T.ImaginaryLiteralFloatPoint.Options;
+			return applySetter(args, (spelling: 'e' | 'E') =>
+				rebuilt(node, handle, () =>
+					buildImaginaryLiteralFloatPoint$patch(node, config, { ...options, marker: spelling })
+				)
+			);
+		}
+		case 'exponentSign': {
+			const inputs = builtInputs(node);
+			const config = inputs.config as T.ImaginaryLiteralFloatPoint.Config;
+			const options = inputs.options as T.ImaginaryLiteralFloatPoint.Options;
+			return applySetter(args, (value?: Admit<'-' | '+'>) =>
+				rebuilt(node, handle, () =>
+					buildImaginaryLiteralFloatPoint$patch(node, { ...config, exponentSign: value }, options)
+				)
+			);
+		}
+		case 'exponent': {
+			const inputs = builtInputs(node);
+			const config = inputs.config as T.ImaginaryLiteralFloatPoint.Config;
+			const options = inputs.options as T.ImaginaryLiteralFloatPoint.Options;
+			return applySetter(args, (value?: Admit<string | number | bigint>) =>
+				rebuilt(node, handle, () =>
+					value === undefined
+						? buildImaginaryLiteralFloatPoint$patch(
+								node,
+								{ ...config, exponentSign: undefined, exponent: undefined },
+								{ ...options, marker: undefined }
+							)
+						: buildImaginaryLiteralFloatPoint$patch(node, { ...config, exponent: value }, options)
+				)
+			);
+		}
 	}
 	throw new Error(`imaginary_literal_float_point has no $with.${setter}`);
 }
 
-export function buildImaginaryLiteralFloatLeadingPoint<const N extends string | number>(
-	content: N & NumericLiteral<N, false>,
-	affix?: true
+export function buildImaginaryLiteralFloatLeadingPoint<
+	const C extends WidenSlots<
+		T.ImaginaryLiteralFloatLeadingPoint.Config,
+		{ fraction: number | bigint; exponent: number | bigint }
+	>,
+	FractionSlot extends T.ImaginaryLiteralFloatLeadingPoint.Config['fraction'],
+	ExponentSignSlot extends T.ImaginaryLiteralFloatLeadingPoint.Config['exponentSign'],
+	ExponentSlot extends T.ImaginaryLiteralFloatLeadingPoint.Config['exponent']
+>(
+	config: C &
+		NumericConfig<C, { fraction: true; exponent: true }> &
+		RefuseUndeclared<
+			C,
+			WidenSlots<T.ImaginaryLiteralFloatLeadingPoint.Config, { fraction: number | bigint; exponent: number | bigint }>
+		> &
+		RefusingConfig<
+			WidenSlots<T.ImaginaryLiteralFloatLeadingPoint.Config, { fraction: number | bigint; exponent: number | bigint }>,
+			{ fraction: FractionSlot; exponentSign: ExponentSignSlot; exponent: ExponentSlot }
+		>,
+	options?: T.ImaginaryLiteralFloatLeadingPoint.Options
 ): T.ImaginaryLiteralFloatLeadingPoint.Bound;
 export function buildImaginaryLiteralFloatLeadingPoint(
-	text: `${string}i`,
-	affix: false
-): T.ImaginaryLiteralFloatLeadingPoint.Bound;
-export function buildImaginaryLiteralFloatLeadingPoint(
-	input: string | number,
-	affix: boolean = true
+	config: WidenSlots<
+		T.ImaginaryLiteralFloatLeadingPoint.Config,
+		{ fraction: number | bigint; exponent: number | bigint }
+	>,
+	options?: T.ImaginaryLiteralFloatLeadingPoint.Options
 ): T.ImaginaryLiteralFloatLeadingPoint.Bound {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`imaginary_literal_float_leading_point.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '', 'i', 'imaginary_literal_float_leading_point');
-	}
-	const _content = numberText('float', '', value);
-	if (typeof _content !== 'string')
-		throw new Error(`imaginary_literal_float_leading_point.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildImaginaryLiteralFloatLeadingPoint_content.test(_content))
+	currentHandle()?.admit?.(TSKindId.ImaginaryLiteralFloatLeadingPoint, [config]);
+	const _fraction = numberText(10, '', config.fraction);
+	if (typeof _fraction !== 'string')
 		throw new Error(
-			`imaginary_literal_float_leading_point.content: text does not match pattern: ${describeValue(_content)}`
+			`imaginary_literal_float_leading_point.fraction: text must be a string: ${describeValue(_fraction)}`
+		);
+	if (!_slotRe_buildImaginaryLiteralFloatLeadingPoint_fraction.test(_fraction))
+		throw new Error(
+			`imaginary_literal_float_leading_point.fraction: text does not match pattern: ${describeValue(_fraction)}`
+		);
+	const _marker =
+		config.exponentSign !== undefined || config.exponent !== undefined ? (options?.marker ?? 'e') : undefined;
+	if (_marker !== undefined && typeof _marker !== 'string')
+		throw new Error(`imaginary_literal_float_leading_point.marker: text must be a string: ${describeValue(_marker)}`);
+	if (_marker !== undefined && !_slotRe_buildImaginaryLiteralFloatLeadingPoint_marker.test(_marker))
+		throw new Error(
+			`imaginary_literal_float_leading_point.marker: text does not match pattern: ${describeValue(_marker)}`
+		);
+	const _exponent_sign = config.exponentSign;
+	if (_exponent_sign !== undefined && typeof _exponent_sign !== 'string')
+		throw new Error(
+			`imaginary_literal_float_leading_point.exponent_sign: text must be a string: ${describeValue(_exponent_sign)}`
+		);
+	if (
+		_exponent_sign !== undefined &&
+		!_slotRe_buildImaginaryLiteralFloatLeadingPoint_exponent_sign.test(_exponent_sign)
+	)
+		throw new Error(
+			`imaginary_literal_float_leading_point.exponent_sign: text does not match pattern: ${describeValue(_exponent_sign)}`
+		);
+	const _exponent = numberText(10, '', config.exponent);
+	if (_exponent !== undefined && typeof _exponent !== 'string')
+		throw new Error(
+			`imaginary_literal_float_leading_point.exponent: text must be a string: ${describeValue(_exponent)}`
+		);
+	if (_exponent !== undefined && !_slotRe_buildImaginaryLiteralFloatLeadingPoint_exponent.test(_exponent))
+		throw new Error(
+			`imaginary_literal_float_leading_point.exponent: text does not match pattern: ${describeValue(_exponent)}`
 		);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'imaginary_literal_float_leading_point', { content: _content });
+	if (handle !== undefined)
+		admitChildren(handle, 'imaginary_literal_float_leading_point', {
+			fraction: _fraction,
+			marker: _marker,
+			exponentSign: _exponent_sign,
+			exponent: _exponent
+		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ImaginaryLiteralFloatLeadingPoint as const, { _content });
+	handle?.verifyStored?.(TSKindId.ImaginaryLiteralFloatLeadingPoint as const, {
+		_fraction,
+		_marker,
+		_exponent_sign,
+		_exponent
+	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ImaginaryLiteralFloatLeadingPoint as const);
-		storeCell(arena, record, 2, _content);
+		storeCell(arena, record, 2, _fraction);
+		storeCell(arena, record, 3, _marker);
+		storeCell(arena, record, 4, _exponent_sign);
+		storeCell(arena, record, 5, _exponent);
 		const node = arena.view(record);
 		return node as unknown as T.ImaginaryLiteralFloatLeadingPoint.Bound;
 	});
@@ -15559,76 +16037,238 @@ export function buildImaginaryLiteralFloatLeadingPoint(
 
 function buildImaginaryLiteralFloatLeadingPoint$patch(
 	source: object,
-	input: string | number,
-	affix: boolean = true
+	config: WidenSlots<
+		T.ImaginaryLiteralFloatLeadingPoint.Config,
+		{ fraction: number | bigint; exponent: number | bigint }
+	>,
+	options?: T.ImaginaryLiteralFloatLeadingPoint.Options
 ): T.ImaginaryLiteralFloatLeadingPoint.Bound {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`imaginary_literal_float_leading_point.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '', 'i', 'imaginary_literal_float_leading_point');
-	}
-	const _content = numberText('float', '', value);
-	if (typeof _content !== 'string')
-		throw new Error(`imaginary_literal_float_leading_point.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildImaginaryLiteralFloatLeadingPoint_content.test(_content))
+	currentHandle()?.admit?.(TSKindId.ImaginaryLiteralFloatLeadingPoint, [config]);
+	const _fraction = numberText(10, '', config.fraction);
+	if (typeof _fraction !== 'string')
 		throw new Error(
-			`imaginary_literal_float_leading_point.content: text does not match pattern: ${describeValue(_content)}`
+			`imaginary_literal_float_leading_point.fraction: text must be a string: ${describeValue(_fraction)}`
+		);
+	if (!_slotRe_buildImaginaryLiteralFloatLeadingPoint_fraction.test(_fraction))
+		throw new Error(
+			`imaginary_literal_float_leading_point.fraction: text does not match pattern: ${describeValue(_fraction)}`
+		);
+	const _marker =
+		config.exponentSign !== undefined || config.exponent !== undefined ? (options?.marker ?? 'e') : undefined;
+	if (_marker !== undefined && typeof _marker !== 'string')
+		throw new Error(`imaginary_literal_float_leading_point.marker: text must be a string: ${describeValue(_marker)}`);
+	if (_marker !== undefined && !_slotRe_buildImaginaryLiteralFloatLeadingPoint_marker.test(_marker))
+		throw new Error(
+			`imaginary_literal_float_leading_point.marker: text does not match pattern: ${describeValue(_marker)}`
+		);
+	const _exponent_sign = config.exponentSign;
+	if (_exponent_sign !== undefined && typeof _exponent_sign !== 'string')
+		throw new Error(
+			`imaginary_literal_float_leading_point.exponent_sign: text must be a string: ${describeValue(_exponent_sign)}`
+		);
+	if (
+		_exponent_sign !== undefined &&
+		!_slotRe_buildImaginaryLiteralFloatLeadingPoint_exponent_sign.test(_exponent_sign)
+	)
+		throw new Error(
+			`imaginary_literal_float_leading_point.exponent_sign: text does not match pattern: ${describeValue(_exponent_sign)}`
+		);
+	const _exponent = numberText(10, '', config.exponent);
+	if (_exponent !== undefined && typeof _exponent !== 'string')
+		throw new Error(
+			`imaginary_literal_float_leading_point.exponent: text must be a string: ${describeValue(_exponent)}`
+		);
+	if (_exponent !== undefined && !_slotRe_buildImaginaryLiteralFloatLeadingPoint_exponent.test(_exponent))
+		throw new Error(
+			`imaginary_literal_float_leading_point.exponent: text does not match pattern: ${describeValue(_exponent)}`
 		);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'imaginary_literal_float_leading_point', { content: _content });
+	if (handle !== undefined)
+		admitChildren(handle, 'imaginary_literal_float_leading_point', {
+			fraction: _fraction,
+			marker: _marker,
+			exponentSign: _exponent_sign,
+			exponent: _exponent
+		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ImaginaryLiteralFloatLeadingPoint as const, { _content });
+	handle?.verifyStored?.(TSKindId.ImaginaryLiteralFloatLeadingPoint as const, {
+		_fraction,
+		_marker,
+		_exponent_sign,
+		_exponent
+	});
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ImaginaryLiteralFloatLeadingPoint as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'content', _content));
+		patchCell(arena, record, 2, carriedSlot(source, 'fraction', _fraction));
+		patchCell(arena, record, 3, carriedSlot(source, 'marker', _marker));
+		patchCell(arena, record, 4, carriedSlot(source, 'exponentSign', _exponent_sign));
+		patchCell(arena, record, 5, carriedSlot(source, 'exponent', _exponent));
 		const node = arena.view(record);
 		return node as unknown as T.ImaginaryLiteralFloatLeadingPoint.Bound;
 	});
 }
+function buildImaginaryLiteralFloatLeadingPoint$set(
+	source: object,
+	...[slot, input]: ['fraction', Partial<T.ImaginaryLiteralFloatLeadingPoint.Config>]
+): T.ImaginaryLiteralFloatLeadingPoint.Bound {
+	if (!patchesByCopy(source)) {
+		const inputs = builtInputs(source);
+		switch (slot) {
+			case 'fraction':
+				return buildImaginaryLiteralFloatLeadingPoint$patch(
+					source,
+					{ ...(inputs.config as T.ImaginaryLiteralFloatLeadingPoint.Config), ...input },
+					inputs.options as T.ImaginaryLiteralFloatLeadingPoint.Options
+				);
+		}
+	}
+	switch (slot) {
+		case 'fraction': {
+			const config = input;
+			const _fraction = numberText(10, '', config.fraction);
+			if (typeof _fraction !== 'string')
+				throw new Error(
+					`imaginary_literal_float_leading_point.fraction: text must be a string: ${describeValue(_fraction)}`
+				);
+			if (!_slotRe_buildImaginaryLiteralFloatLeadingPoint_fraction.test(_fraction))
+				throw new Error(
+					`imaginary_literal_float_leading_point.fraction: text does not match pattern: ${describeValue(_fraction)}`
+				);
+			return setSlot(
+				source,
+				TSKindId.ImaginaryLiteralFloatLeadingPoint as const,
+				'imaginary_literal_float_leading_point',
+				0,
+				'fraction',
+				_fraction
+			) as unknown as T.ImaginaryLiteralFloatLeadingPoint.Bound;
+		}
+	}
+}
 function withImaginaryLiteralFloatLeadingPoint(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'content':
-			return applySetter(args, (value: Admit<string | number>) =>
-				rebuilt(node, handle, () => buildImaginaryLiteralFloatLeadingPoint$patch(node, value))
+		case 'fraction':
+			return applySetter(args, (value: Admit<string | number | bigint>) =>
+				rebuilt(node, handle, () => buildImaginaryLiteralFloatLeadingPoint$set(node, 'fraction', { fraction: value }))
 			);
+		case 'marker': {
+			const inputs = builtInputs(node);
+			const config = inputs.config as T.ImaginaryLiteralFloatLeadingPoint.Config;
+			const options = inputs.options as T.ImaginaryLiteralFloatLeadingPoint.Options;
+			return applySetter(args, (spelling: 'e' | 'E') =>
+				rebuilt(node, handle, () =>
+					buildImaginaryLiteralFloatLeadingPoint$patch(node, config, { ...options, marker: spelling })
+				)
+			);
+		}
+		case 'exponentSign': {
+			const inputs = builtInputs(node);
+			const config = inputs.config as T.ImaginaryLiteralFloatLeadingPoint.Config;
+			const options = inputs.options as T.ImaginaryLiteralFloatLeadingPoint.Options;
+			return applySetter(args, (value?: Admit<'-' | '+'>) =>
+				rebuilt(node, handle, () =>
+					buildImaginaryLiteralFloatLeadingPoint$patch(node, { ...config, exponentSign: value }, options)
+				)
+			);
+		}
+		case 'exponent': {
+			const inputs = builtInputs(node);
+			const config = inputs.config as T.ImaginaryLiteralFloatLeadingPoint.Config;
+			const options = inputs.options as T.ImaginaryLiteralFloatLeadingPoint.Options;
+			return applySetter(args, (value?: Admit<string | number | bigint>) =>
+				rebuilt(node, handle, () =>
+					value === undefined
+						? buildImaginaryLiteralFloatLeadingPoint$patch(
+								node,
+								{ ...config, exponentSign: undefined, exponent: undefined },
+								{ ...options, marker: undefined }
+							)
+						: buildImaginaryLiteralFloatLeadingPoint$patch(node, { ...config, exponent: value }, options)
+				)
+			);
+		}
 	}
 	throw new Error(`imaginary_literal_float_leading_point has no $with.${setter}`);
 }
 
-export function buildImaginaryLiteralFloatScientific<const N extends string | number>(
-	content: N & NumericLiteral<N, false>,
-	affix?: true
+export function buildImaginaryLiteralFloatScientific<
+	const C extends WidenSlots<
+		T.ImaginaryLiteralFloatScientific.Config,
+		{ integer: number | bigint; exponent: number | bigint }
+	>,
+	IntegerSlot extends T.ImaginaryLiteralFloatScientific.Config['integer'],
+	ExponentSignSlot extends T.ImaginaryLiteralFloatScientific.Config['exponentSign'],
+	ExponentSlot extends T.ImaginaryLiteralFloatScientific.Config['exponent']
+>(
+	config: C &
+		NumericConfig<C, { integer: true; exponent: true }> &
+		RefuseUndeclared<
+			C,
+			WidenSlots<T.ImaginaryLiteralFloatScientific.Config, { integer: number | bigint; exponent: number | bigint }>
+		> &
+		RefusingConfig<
+			WidenSlots<T.ImaginaryLiteralFloatScientific.Config, { integer: number | bigint; exponent: number | bigint }>,
+			{ integer: IntegerSlot; exponentSign: ExponentSignSlot; exponent: ExponentSlot }
+		>,
+	options?: T.ImaginaryLiteralFloatScientific.Options
 ): T.ImaginaryLiteralFloatScientific.Bound;
 export function buildImaginaryLiteralFloatScientific(
-	text: `${string}i`,
-	affix: false
-): T.ImaginaryLiteralFloatScientific.Bound;
-export function buildImaginaryLiteralFloatScientific(
-	input: string | number,
-	affix: boolean = true
+	config: WidenSlots<T.ImaginaryLiteralFloatScientific.Config, { integer: number | bigint; exponent: number | bigint }>,
+	options?: T.ImaginaryLiteralFloatScientific.Options
 ): T.ImaginaryLiteralFloatScientific.Bound {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`imaginary_literal_float_scientific.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '', 'i', 'imaginary_literal_float_scientific');
-	}
-	const _content = numberText('float', 'e0', value);
-	if (typeof _content !== 'string')
-		throw new Error(`imaginary_literal_float_scientific.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildImaginaryLiteralFloatScientific_content.test(_content))
+	currentHandle()?.admit?.(TSKindId.ImaginaryLiteralFloatScientific, [config]);
+	const _integer = numberText(10, '', config.integer);
+	if (typeof _integer !== 'string')
+		throw new Error(`imaginary_literal_float_scientific.integer: text must be a string: ${describeValue(_integer)}`);
+	if (!_slotRe_buildImaginaryLiteralFloatScientific_integer.test(_integer))
 		throw new Error(
-			`imaginary_literal_float_scientific.content: text does not match pattern: ${describeValue(_content)}`
+			`imaginary_literal_float_scientific.integer: text does not match pattern: ${describeValue(_integer)}`
+		);
+	const _marker = options?.marker ?? 'e';
+	if (_marker !== undefined && typeof _marker !== 'string')
+		throw new Error(`imaginary_literal_float_scientific.marker: text must be a string: ${describeValue(_marker)}`);
+	if (_marker !== undefined && !_slotRe_buildImaginaryLiteralFloatScientific_marker.test(_marker))
+		throw new Error(
+			`imaginary_literal_float_scientific.marker: text does not match pattern: ${describeValue(_marker)}`
+		);
+	const _exponent_sign = config.exponentSign;
+	if (_exponent_sign !== undefined && typeof _exponent_sign !== 'string')
+		throw new Error(
+			`imaginary_literal_float_scientific.exponent_sign: text must be a string: ${describeValue(_exponent_sign)}`
+		);
+	if (_exponent_sign !== undefined && !_slotRe_buildImaginaryLiteralFloatScientific_exponent_sign.test(_exponent_sign))
+		throw new Error(
+			`imaginary_literal_float_scientific.exponent_sign: text does not match pattern: ${describeValue(_exponent_sign)}`
+		);
+	const _exponent = numberText(10, '', config.exponent);
+	if (typeof _exponent !== 'string')
+		throw new Error(`imaginary_literal_float_scientific.exponent: text must be a string: ${describeValue(_exponent)}`);
+	if (!_slotRe_buildImaginaryLiteralFloatScientific_exponent.test(_exponent))
+		throw new Error(
+			`imaginary_literal_float_scientific.exponent: text does not match pattern: ${describeValue(_exponent)}`
 		);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'imaginary_literal_float_scientific', { content: _content });
+	if (handle !== undefined)
+		admitChildren(handle, 'imaginary_literal_float_scientific', {
+			integer: _integer,
+			marker: _marker,
+			exponentSign: _exponent_sign,
+			exponent: _exponent
+		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ImaginaryLiteralFloatScientific as const, { _content });
+	handle?.verifyStored?.(TSKindId.ImaginaryLiteralFloatScientific as const, {
+		_integer,
+		_marker,
+		_exponent_sign,
+		_exponent
+	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ImaginaryLiteralFloatScientific as const);
-		storeCell(arena, record, 2, _content);
+		storeCell(arena, record, 2, _integer);
+		storeCell(arena, record, 3, _marker);
+		storeCell(arena, record, 4, _exponent_sign);
+		storeCell(arena, record, 5, _exponent);
 		const node = arena.view(record);
 		return node as unknown as T.ImaginaryLiteralFloatScientific.Bound;
 	});
@@ -15636,39 +16276,196 @@ export function buildImaginaryLiteralFloatScientific(
 
 function buildImaginaryLiteralFloatScientific$patch(
 	source: object,
-	input: string | number,
-	affix: boolean = true
+	config: WidenSlots<T.ImaginaryLiteralFloatScientific.Config, { integer: number | bigint; exponent: number | bigint }>,
+	options?: T.ImaginaryLiteralFloatScientific.Options
 ): T.ImaginaryLiteralFloatScientific.Bound {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`imaginary_literal_float_scientific.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '', 'i', 'imaginary_literal_float_scientific');
-	}
-	const _content = numberText('float', 'e0', value);
-	if (typeof _content !== 'string')
-		throw new Error(`imaginary_literal_float_scientific.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildImaginaryLiteralFloatScientific_content.test(_content))
+	currentHandle()?.admit?.(TSKindId.ImaginaryLiteralFloatScientific, [config]);
+	const _integer = numberText(10, '', config.integer);
+	if (typeof _integer !== 'string')
+		throw new Error(`imaginary_literal_float_scientific.integer: text must be a string: ${describeValue(_integer)}`);
+	if (!_slotRe_buildImaginaryLiteralFloatScientific_integer.test(_integer))
 		throw new Error(
-			`imaginary_literal_float_scientific.content: text does not match pattern: ${describeValue(_content)}`
+			`imaginary_literal_float_scientific.integer: text does not match pattern: ${describeValue(_integer)}`
+		);
+	const _marker = options?.marker ?? 'e';
+	if (_marker !== undefined && typeof _marker !== 'string')
+		throw new Error(`imaginary_literal_float_scientific.marker: text must be a string: ${describeValue(_marker)}`);
+	if (_marker !== undefined && !_slotRe_buildImaginaryLiteralFloatScientific_marker.test(_marker))
+		throw new Error(
+			`imaginary_literal_float_scientific.marker: text does not match pattern: ${describeValue(_marker)}`
+		);
+	const _exponent_sign = config.exponentSign;
+	if (_exponent_sign !== undefined && typeof _exponent_sign !== 'string')
+		throw new Error(
+			`imaginary_literal_float_scientific.exponent_sign: text must be a string: ${describeValue(_exponent_sign)}`
+		);
+	if (_exponent_sign !== undefined && !_slotRe_buildImaginaryLiteralFloatScientific_exponent_sign.test(_exponent_sign))
+		throw new Error(
+			`imaginary_literal_float_scientific.exponent_sign: text does not match pattern: ${describeValue(_exponent_sign)}`
+		);
+	const _exponent = numberText(10, '', config.exponent);
+	if (typeof _exponent !== 'string')
+		throw new Error(`imaginary_literal_float_scientific.exponent: text must be a string: ${describeValue(_exponent)}`);
+	if (!_slotRe_buildImaginaryLiteralFloatScientific_exponent.test(_exponent))
+		throw new Error(
+			`imaginary_literal_float_scientific.exponent: text does not match pattern: ${describeValue(_exponent)}`
 		);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'imaginary_literal_float_scientific', { content: _content });
+	if (handle !== undefined)
+		admitChildren(handle, 'imaginary_literal_float_scientific', {
+			integer: _integer,
+			marker: _marker,
+			exponentSign: _exponent_sign,
+			exponent: _exponent
+		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ImaginaryLiteralFloatScientific as const, { _content });
+	handle?.verifyStored?.(TSKindId.ImaginaryLiteralFloatScientific as const, {
+		_integer,
+		_marker,
+		_exponent_sign,
+		_exponent
+	});
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ImaginaryLiteralFloatScientific as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'content', _content));
+		patchCell(arena, record, 2, carriedSlot(source, 'integer', _integer));
+		patchCell(arena, record, 3, carriedSlot(source, 'marker', _marker));
+		patchCell(arena, record, 4, carriedSlot(source, 'exponentSign', _exponent_sign));
+		patchCell(arena, record, 5, carriedSlot(source, 'exponent', _exponent));
 		const node = arena.view(record);
 		return node as unknown as T.ImaginaryLiteralFloatScientific.Bound;
 	});
 }
+function buildImaginaryLiteralFloatScientific$set(
+	source: object,
+	...[slot, input]:
+		| ['integer', Partial<T.ImaginaryLiteralFloatScientific.Config>]
+		| ['exponentSign', Partial<T.ImaginaryLiteralFloatScientific.Config>]
+		| ['exponent', Partial<T.ImaginaryLiteralFloatScientific.Config>]
+		| ['marker', T.ImaginaryLiteralFloatScientific.Options]
+): T.ImaginaryLiteralFloatScientific.Bound {
+	if (!patchesByCopy(source)) {
+		const inputs = builtInputs(source);
+		switch (slot) {
+			case 'integer':
+			case 'exponentSign':
+			case 'exponent':
+				return buildImaginaryLiteralFloatScientific$patch(
+					source,
+					{ ...(inputs.config as T.ImaginaryLiteralFloatScientific.Config), ...input },
+					inputs.options as T.ImaginaryLiteralFloatScientific.Options
+				);
+			case 'marker':
+				return buildImaginaryLiteralFloatScientific$patch(
+					source,
+					inputs.config as T.ImaginaryLiteralFloatScientific.Config,
+					{ ...(inputs.options as T.ImaginaryLiteralFloatScientific.Options), ...input }
+				);
+		}
+	}
+	switch (slot) {
+		case 'integer': {
+			const config = input;
+			const _integer = numberText(10, '', config.integer);
+			if (typeof _integer !== 'string')
+				throw new Error(
+					`imaginary_literal_float_scientific.integer: text must be a string: ${describeValue(_integer)}`
+				);
+			if (!_slotRe_buildImaginaryLiteralFloatScientific_integer.test(_integer))
+				throw new Error(
+					`imaginary_literal_float_scientific.integer: text does not match pattern: ${describeValue(_integer)}`
+				);
+			return setSlot(
+				source,
+				TSKindId.ImaginaryLiteralFloatScientific as const,
+				'imaginary_literal_float_scientific',
+				0,
+				'integer',
+				_integer
+			) as unknown as T.ImaginaryLiteralFloatScientific.Bound;
+		}
+		case 'exponentSign': {
+			const config = input;
+			const _exponent_sign = config.exponentSign;
+			if (_exponent_sign !== undefined && typeof _exponent_sign !== 'string')
+				throw new Error(
+					`imaginary_literal_float_scientific.exponent_sign: text must be a string: ${describeValue(_exponent_sign)}`
+				);
+			if (
+				_exponent_sign !== undefined &&
+				!_slotRe_buildImaginaryLiteralFloatScientific_exponent_sign.test(_exponent_sign)
+			)
+				throw new Error(
+					`imaginary_literal_float_scientific.exponent_sign: text does not match pattern: ${describeValue(_exponent_sign)}`
+				);
+			return setSlot(
+				source,
+				TSKindId.ImaginaryLiteralFloatScientific as const,
+				'imaginary_literal_float_scientific',
+				2,
+				'exponentSign',
+				_exponent_sign
+			) as unknown as T.ImaginaryLiteralFloatScientific.Bound;
+		}
+		case 'exponent': {
+			const config = input;
+			const _exponent = numberText(10, '', config.exponent);
+			if (typeof _exponent !== 'string')
+				throw new Error(
+					`imaginary_literal_float_scientific.exponent: text must be a string: ${describeValue(_exponent)}`
+				);
+			if (!_slotRe_buildImaginaryLiteralFloatScientific_exponent.test(_exponent))
+				throw new Error(
+					`imaginary_literal_float_scientific.exponent: text does not match pattern: ${describeValue(_exponent)}`
+				);
+			return setSlot(
+				source,
+				TSKindId.ImaginaryLiteralFloatScientific as const,
+				'imaginary_literal_float_scientific',
+				3,
+				'exponent',
+				_exponent
+			) as unknown as T.ImaginaryLiteralFloatScientific.Bound;
+		}
+		case 'marker': {
+			const options = input;
+			const _marker = options?.marker ?? 'e';
+			if (_marker !== undefined && typeof _marker !== 'string')
+				throw new Error(`imaginary_literal_float_scientific.marker: text must be a string: ${describeValue(_marker)}`);
+			if (_marker !== undefined && !_slotRe_buildImaginaryLiteralFloatScientific_marker.test(_marker))
+				throw new Error(
+					`imaginary_literal_float_scientific.marker: text does not match pattern: ${describeValue(_marker)}`
+				);
+			return setSlot(
+				source,
+				TSKindId.ImaginaryLiteralFloatScientific as const,
+				'imaginary_literal_float_scientific',
+				1,
+				'marker',
+				_marker
+			) as unknown as T.ImaginaryLiteralFloatScientific.Bound;
+		}
+	}
+}
 function withImaginaryLiteralFloatScientific(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'content':
-			return applySetter(args, (value: Admit<string | number>) =>
-				rebuilt(node, handle, () => buildImaginaryLiteralFloatScientific$patch(node, value))
+		case 'integer':
+			return applySetter(args, (value: Admit<string | number | bigint>) =>
+				rebuilt(node, handle, () => buildImaginaryLiteralFloatScientific$set(node, 'integer', { integer: value }))
+			);
+		case 'marker':
+			return applySetter(args, (spelling: 'e' | 'E') =>
+				rebuilt(node, handle, () => buildImaginaryLiteralFloatScientific$set(node, 'marker', { marker: spelling }))
+			);
+		case 'exponentSign':
+			return applySetter(args, (value?: Admit<'-' | '+'>) =>
+				rebuilt(node, handle, () =>
+					buildImaginaryLiteralFloatScientific$set(node, 'exponentSign', { exponentSign: value })
+				)
+			);
+		case 'exponent':
+			return applySetter(args, (value: Admit<string | number | bigint>) =>
+				rebuilt(node, handle, () => buildImaginaryLiteralFloatScientific$set(node, 'exponent', { exponent: value }))
 			);
 	}
 	throw new Error(`imaginary_literal_float_scientific has no $with.${setter}`);
@@ -18294,6 +19091,8 @@ export type FluentKindMap = {
 	types: T.Types.Bound;
 	literal_value_elements: T.LiteralValueElements.Bound;
 	special_argument_list_group: T.SpecialArgumentListGroup.Bound;
+	source_file_statements: T.SourceFileStatements.Bound;
+	line_break: T.LineBreak;
 	const_spec_list: T.ConstSpecList.Bound;
 	const_specs: T.ConstSpecs.Bound;
 	var_specs: T.VarSpecs.Bound;
@@ -18469,6 +19268,8 @@ export const _factoryMap = {
 	types: buildTypes,
 	literal_value_elements: buildLiteralValueElements,
 	special_argument_list_group: buildSpecialArgumentListGroup,
+	source_file_statements: buildSourceFileStatements,
+	line_break: buildLineBreak,
 	const_spec_list: buildConstSpecList,
 	const_specs: buildConstSpecs,
 	var_specs: buildVarSpecs,
@@ -18546,264 +19347,264 @@ export type _FactoryMap = typeof _factoryMap;
 
 export const builtViews: BuiltViews = Object.freeze({
 	withs: Object.freeze({
-		101: withCommentLine,
-		102: withCommentBlock,
-		104: withEscapeSequenceSimple,
-		105: withEscapeSequenceOctal,
-		106: withEscapeSequenceHex,
-		107: withEscapeSequenceUnicodeFixed,
-		108: withEscapeSequenceUnicodeWide,
-		109: withFloatLiteralPoint,
-		110: withFloatLiteralLeadingPoint,
-		111: withFloatLiteralScientific,
-		114: withImaginaryLiteralDecimal,
-		115: withImaginaryLiteralBinary,
-		116: withImaginaryLiteralOctal,
-		117: withImaginaryLiteralHex,
-		118: withImaginaryLiteralFloatPoint,
-		119: withImaginaryLiteralFloatLeadingPoint,
-		120: withImaginaryLiteralFloatScientific,
-		121: withImaginaryLiteralFloatHex,
-		123: withIntLiteralBinary,
-		124: withIntLiteralOctal,
-		125: withIntLiteralLegacyOctal,
-		126: withIntLiteralHex,
-		128: withRuneLiteralPlain,
-		129: withRuneLiteralEscapedHex,
-		130: withRuneLiteralEscapedOctal,
-		131: withRuneLiteralEscapedUnicodeFixed,
-		132: withRuneLiteralEscapedUnicodeWide,
-		133: withRuneLiteralEscapedSimple,
-		144: withSourceFile,
-		145: withPackageClause,
-		146: withImportDeclaration,
-		147: withImportSpec,
-		149: withImportSpecList,
-		151: withConstDeclaration,
-		153: withVarDeclaration,
-		155: withVarSpecList,
-		156: withFunctionDeclaration,
-		157: withMethodDeclaration,
-		158: withTypeParameterList,
-		159: withTypeParameterDeclaration,
-		160: withParameterList,
-		161: withParameterDeclaration,
-		162: withVariadicParameterDeclaration,
-		163: withTypeAlias,
-		164: withTypeDeclaration,
-		165: withTypeSpec,
-		166: withExpressionList,
-		167: withParenthesizedType,
-		169: withGenericType,
-		170: withTypeArguments,
-		171: withPointerType,
-		172: withArrayType,
-		173: withImplicitLengthArrayType,
-		174: withSliceType,
-		175: withStructType,
-		176: withNegatedType,
-		177: withFieldDeclarationList,
-		179: withInterfaceType,
-		180: withMethodElem,
-		181: withTypeElem,
-		182: withMapType,
-		184: withFunctionType,
-		185: withBlock,
-		186: withStatementList,
-		190: withExpressionStatement,
-		191: withSendStatement,
-		192: withReceiveStatement,
-		193: withIncStatement,
-		194: withDecStatement,
-		196: withShortVarDeclaration,
-		197: withLabeledStatement,
-		198: withEmptyLabeledStatement,
-		200: withBreakStatement,
-		201: withContinueStatement,
-		202: withGotoStatement,
-		203: withReturnStatement,
-		204: withGoStatement,
-		205: withDeferStatement,
-		206: withIfStatement,
-		208: withForClause,
-		210: withExpressionSwitchStatement,
-		211: withExpressionCase,
-		212: withDefaultCase,
-		213: withTypeSwitchStatement,
-		215: withTypeCase,
-		216: withSelectStatement,
-		217: withCommunicationCase,
-		219: withParenthesizedExpression,
-		221: withVariadicArgument,
-		222: withSpecialArgumentList,
-		223: withArgumentList,
-		224: withSelectorExpression,
-		225: withIndexExpression,
-		227: withTypeAssertionExpression,
-		228: withTypeConversionExpression,
-		229: withTypeInstantiationExpression,
-		230: withCompositeLiteral,
-		231: withLiteralValue,
-		232: withLiteralElement,
-		233: withKeyedElement,
-		234: withFuncLiteral,
-		235: withUnaryExpression,
-		236: withBinaryExpression,
-		237: withQualifiedType,
-		238: withRawStringLiteral,
-		239: withInterpretedStringLiteral,
-		245: withImportSpecs,
-		246: withTypeParameterDeclarations,
-		247: withParameterListElements,
-		248: withTypeElems,
-		249: withFieldDeclarations,
-		250: withInterfaceElems,
-		251: withArgumentListElements,
-		252: withTypes,
-		253: withLiteralValueElements,
-		254: withSpecialArgumentListGroup,
-		255: withConstSpecList,
-		256: withConstSpecs,
-		257: withVarSpecs,
-		258: withTypeSpecList,
-		259: withTypeSpecs,
-		262: withAssignmentStatementPlain,
-		263: withAssignmentStatementCompound,
-		264: withCallExpressionAllocation,
-		265: withCallExpressionCall,
-		266: withChannelTypeBidirectional,
-		267: withChannelTypeSendOnly,
-		268: withChannelTypeReceiveOnly,
-		269: withConstSpecImplicit,
-		270: withConstSpecExplicit,
-		272: withFieldDeclarationNamed,
-		273: withFieldDeclarationEmbedded,
-		274: withForStatementBare,
-		275: withForStatementCondition,
-		276: withForStatementClause,
-		277: withForStatementRange,
-		278: withRangeClauseBare,
-		279: withRangeClauseAssign,
-		280: withRangeClauseDefine,
-		282: withSliceExpressionSimple,
-		283: withSliceExpressionFull,
-		284: withVarSpecTyped,
-		285: withVarSpecInferred,
-		289: withElidedLiteralValue,
-		290: withReceiveStatementAssign,
-		291: withReceiveStatementDefine,
-		292: withDefaultCommunicationCase,
-		293: withTypeElemUnion,
-		321: withTypeConstraint
+		102: withCommentLine,
+		103: withCommentBlock,
+		105: withEscapeSequenceSimple,
+		106: withEscapeSequenceOctal,
+		107: withEscapeSequenceHex,
+		108: withEscapeSequenceUnicodeFixed,
+		109: withEscapeSequenceUnicodeWide,
+		110: withFloatLiteralPoint,
+		111: withFloatLiteralLeadingPoint,
+		112: withFloatLiteralScientific,
+		115: withImaginaryLiteralDecimal,
+		116: withImaginaryLiteralBinary,
+		117: withImaginaryLiteralOctal,
+		118: withImaginaryLiteralHex,
+		119: withImaginaryLiteralFloatPoint,
+		120: withImaginaryLiteralFloatLeadingPoint,
+		121: withImaginaryLiteralFloatScientific,
+		122: withImaginaryLiteralFloatHex,
+		124: withIntLiteralBinary,
+		125: withIntLiteralOctal,
+		126: withIntLiteralLegacyOctal,
+		127: withIntLiteralHex,
+		129: withRuneLiteralPlain,
+		130: withRuneLiteralEscapedHex,
+		131: withRuneLiteralEscapedOctal,
+		132: withRuneLiteralEscapedUnicodeFixed,
+		133: withRuneLiteralEscapedUnicodeWide,
+		134: withRuneLiteralEscapedSimple,
+		145: withSourceFile,
+		146: withPackageClause,
+		147: withImportDeclaration,
+		148: withImportSpec,
+		150: withImportSpecList,
+		152: withConstDeclaration,
+		154: withVarDeclaration,
+		156: withVarSpecList,
+		157: withFunctionDeclaration,
+		158: withMethodDeclaration,
+		159: withTypeParameterList,
+		160: withTypeParameterDeclaration,
+		161: withParameterList,
+		162: withParameterDeclaration,
+		163: withVariadicParameterDeclaration,
+		164: withTypeAlias,
+		165: withTypeDeclaration,
+		166: withTypeSpec,
+		167: withExpressionList,
+		168: withParenthesizedType,
+		170: withGenericType,
+		171: withTypeArguments,
+		172: withPointerType,
+		173: withArrayType,
+		174: withImplicitLengthArrayType,
+		175: withSliceType,
+		176: withStructType,
+		177: withNegatedType,
+		178: withFieldDeclarationList,
+		180: withInterfaceType,
+		181: withMethodElem,
+		182: withTypeElem,
+		183: withMapType,
+		185: withFunctionType,
+		186: withBlock,
+		187: withStatementList,
+		191: withExpressionStatement,
+		192: withSendStatement,
+		193: withReceiveStatement,
+		194: withIncStatement,
+		195: withDecStatement,
+		197: withShortVarDeclaration,
+		198: withLabeledStatement,
+		199: withEmptyLabeledStatement,
+		201: withBreakStatement,
+		202: withContinueStatement,
+		203: withGotoStatement,
+		204: withReturnStatement,
+		205: withGoStatement,
+		206: withDeferStatement,
+		207: withIfStatement,
+		209: withForClause,
+		211: withExpressionSwitchStatement,
+		212: withExpressionCase,
+		213: withDefaultCase,
+		214: withTypeSwitchStatement,
+		216: withTypeCase,
+		217: withSelectStatement,
+		218: withCommunicationCase,
+		220: withParenthesizedExpression,
+		222: withVariadicArgument,
+		223: withSpecialArgumentList,
+		224: withArgumentList,
+		225: withSelectorExpression,
+		226: withIndexExpression,
+		228: withTypeAssertionExpression,
+		229: withTypeConversionExpression,
+		230: withTypeInstantiationExpression,
+		231: withCompositeLiteral,
+		232: withLiteralValue,
+		233: withLiteralElement,
+		234: withKeyedElement,
+		235: withFuncLiteral,
+		236: withUnaryExpression,
+		237: withBinaryExpression,
+		238: withQualifiedType,
+		239: withRawStringLiteral,
+		240: withInterpretedStringLiteral,
+		246: withImportSpecs,
+		247: withTypeParameterDeclarations,
+		248: withParameterListElements,
+		249: withTypeElems,
+		250: withFieldDeclarations,
+		251: withInterfaceElems,
+		252: withArgumentListElements,
+		253: withTypes,
+		254: withLiteralValueElements,
+		255: withSpecialArgumentListGroup,
+		256: withSourceFileStatements,
+		257: withConstSpecList,
+		258: withConstSpecs,
+		259: withVarSpecs,
+		260: withTypeSpecList,
+		261: withTypeSpecs,
+		264: withAssignmentStatementPlain,
+		265: withAssignmentStatementCompound,
+		266: withCallExpressionAllocation,
+		267: withCallExpressionCall,
+		268: withChannelTypeBidirectional,
+		269: withChannelTypeSendOnly,
+		270: withChannelTypeReceiveOnly,
+		271: withConstSpecImplicit,
+		272: withConstSpecExplicit,
+		274: withFieldDeclarationNamed,
+		275: withFieldDeclarationEmbedded,
+		276: withForStatementBare,
+		277: withForStatementCondition,
+		278: withForStatementClause,
+		279: withForStatementRange,
+		280: withRangeClauseBare,
+		281: withRangeClauseAssign,
+		282: withRangeClauseDefine,
+		284: withSliceExpressionSimple,
+		285: withSliceExpressionFull,
+		286: withVarSpecTyped,
+		287: withVarSpecInferred,
+		291: withElidedLiteralValue,
+		292: withReceiveStatementAssign,
+		293: withReceiveStatementDefine,
+		294: withDefaultCommunicationCase,
+		295: withTypeElemUnion,
+		323: withTypeConstraint
 	}),
 	words: Object.freeze({
-		101: 4,
 		102: 4,
-		104: 4,
+		103: 4,
 		105: 4,
 		106: 4,
 		107: 4,
 		108: 4,
-		109: 8,
-		110: 7,
+		109: 4,
+		110: 8,
 		111: 7,
-		114: 4,
-		115: 5,
+		112: 7,
+		115: 4,
 		116: 5,
 		117: 5,
-		118: 4,
-		119: 4,
-		120: 4,
-		121: 4,
-		123: 5,
+		118: 5,
+		119: 8,
+		120: 7,
+		121: 7,
+		122: 4,
 		124: 5,
-		125: 4,
-		126: 5,
-		128: 4,
+		125: 5,
+		126: 4,
+		127: 5,
 		129: 4,
 		130: 4,
 		131: 4,
 		132: 4,
 		133: 4,
-		144: 3,
-		145: 3,
-		146: 3,
-		147: 4,
-		149: 3,
-		151: 3,
-		153: 3,
-		155: 3,
-		156: 7,
+		134: 4,
+		145: 4,
+		146: 4,
+		147: 3,
+		148: 4,
+		150: 3,
+		152: 3,
+		154: 3,
+		156: 3,
 		157: 7,
-		158: 3,
-		159: 4,
-		160: 3,
-		161: 4,
+		158: 7,
+		159: 3,
+		160: 4,
+		161: 3,
 		162: 4,
-		163: 5,
-		164: 3,
-		165: 5,
-		166: 3,
+		163: 4,
+		164: 5,
+		165: 3,
+		166: 5,
 		167: 3,
-		169: 4,
-		170: 3,
+		168: 3,
+		170: 4,
 		171: 3,
-		172: 4,
-		173: 3,
+		172: 3,
+		173: 4,
 		174: 3,
 		175: 3,
 		176: 3,
 		177: 3,
-		179: 3,
-		180: 5,
-		181: 3,
-		182: 4,
-		184: 4,
-		185: 3,
+		178: 3,
+		180: 3,
+		181: 5,
+		182: 3,
+		183: 4,
+		185: 4,
 		186: 3,
-		190: 3,
-		191: 4,
-		192: 3,
+		187: 3,
+		191: 3,
+		192: 4,
 		193: 3,
 		194: 3,
-		196: 4,
+		195: 3,
 		197: 4,
-		198: 3,
-		200: 3,
+		198: 4,
+		199: 3,
 		201: 3,
 		202: 3,
 		203: 3,
 		204: 3,
 		205: 3,
-		206: 6,
-		208: 5,
-		210: 5,
-		211: 4,
-		212: 3,
-		213: 6,
-		215: 4,
-		216: 3,
-		217: 4,
-		219: 3,
-		221: 3,
+		206: 3,
+		207: 6,
+		209: 5,
+		211: 5,
+		212: 4,
+		213: 3,
+		214: 6,
+		216: 4,
+		217: 3,
+		218: 4,
+		220: 3,
 		222: 3,
 		223: 3,
-		224: 4,
+		224: 3,
 		225: 4,
-		227: 4,
-		228: 5,
-		229: 4,
+		226: 4,
+		228: 4,
+		229: 5,
 		230: 4,
-		231: 3,
+		231: 4,
 		232: 3,
-		233: 4,
-		234: 5,
-		235: 4,
-		236: 5,
-		237: 4,
-		238: 3,
+		233: 3,
+		234: 4,
+		235: 5,
+		236: 4,
+		237: 5,
+		238: 4,
 		239: 3,
-		245: 3,
+		240: 3,
 		246: 3,
 		247: 3,
 		248: 3,
@@ -18812,45 +19613,46 @@ export const builtViews: BuiltViews = Object.freeze({
 		251: 3,
 		252: 3,
 		253: 3,
-		254: 5,
-		255: 3,
+		254: 3,
+		255: 5,
 		256: 3,
 		257: 3,
 		258: 3,
 		259: 3,
-		262: 4,
-		263: 5,
+		260: 3,
+		261: 3,
 		264: 4,
 		265: 5,
-		266: 3,
-		267: 3,
+		266: 4,
+		267: 5,
 		268: 3,
 		269: 3,
-		270: 5,
+		270: 3,
+		271: 3,
 		272: 5,
-		273: 4,
-		274: 3,
+		274: 5,
 		275: 4,
-		276: 4,
+		276: 3,
 		277: 4,
-		278: 3,
-		279: 5,
-		280: 5,
+		278: 4,
+		279: 4,
+		280: 3,
+		281: 5,
 		282: 5,
-		283: 6,
 		284: 5,
-		285: 4,
-		289: 3,
-		290: 4,
-		291: 4,
-		292: 3,
-		293: 3,
-		321: 3
+		285: 6,
+		286: 5,
+		287: 4,
+		291: 3,
+		292: 4,
+		293: 4,
+		294: 3,
+		295: 3,
+		323: 3
 	}),
 	cells: Object.freeze({
-		101: 2,
 		102: 2,
-		104: 2,
+		103: 2,
 		105: 2,
 		106: 2,
 		107: 2,
@@ -18858,7 +19660,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		109: 2,
 		110: 2,
 		111: 2,
-		114: 2,
+		112: 2,
 		115: 2,
 		116: 2,
 		117: 2,
@@ -18866,24 +19668,24 @@ export const builtViews: BuiltViews = Object.freeze({
 		119: 2,
 		120: 2,
 		121: 2,
-		123: 2,
+		122: 2,
 		124: 2,
 		125: 2,
 		126: 2,
-		128: 2,
+		127: 2,
 		129: 2,
 		130: 2,
 		131: 2,
 		132: 2,
 		133: 2,
-		144: 2,
+		134: 2,
 		145: 2,
 		146: 2,
 		147: 2,
-		149: 2,
-		151: 2,
-		153: 2,
-		155: 2,
+		148: 2,
+		150: 2,
+		152: 2,
+		154: 2,
 		156: 2,
 		157: 2,
 		158: 2,
@@ -18896,7 +19698,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		165: 2,
 		166: 2,
 		167: 2,
-		169: 2,
+		168: 2,
 		170: 2,
 		171: 2,
 		172: 2,
@@ -18905,43 +19707,43 @@ export const builtViews: BuiltViews = Object.freeze({
 		175: 2,
 		176: 2,
 		177: 2,
-		179: 2,
+		178: 2,
 		180: 2,
 		181: 2,
 		182: 2,
-		184: 2,
+		183: 2,
 		185: 2,
 		186: 2,
-		190: 2,
+		187: 2,
 		191: 2,
 		192: 2,
 		193: 2,
 		194: 2,
-		196: 2,
+		195: 2,
 		197: 2,
 		198: 2,
-		200: 2,
+		199: 2,
 		201: 2,
 		202: 2,
 		203: 2,
 		204: 2,
 		205: 2,
 		206: 2,
-		208: 2,
-		210: 2,
+		207: 2,
+		209: 2,
 		211: 2,
 		212: 2,
 		213: 2,
-		215: 2,
+		214: 2,
 		216: 2,
 		217: 2,
-		219: 2,
-		221: 2,
+		218: 2,
+		220: 2,
 		222: 2,
 		223: 2,
 		224: 2,
 		225: 2,
-		227: 2,
+		226: 2,
 		228: 2,
 		229: 2,
 		230: 2,
@@ -18954,7 +19756,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		237: 2,
 		238: 2,
 		239: 2,
-		245: 2,
+		240: 2,
 		246: 2,
 		247: 2,
 		248: 2,
@@ -18969,8 +19771,8 @@ export const builtViews: BuiltViews = Object.freeze({
 		257: 2,
 		258: 2,
 		259: 2,
-		262: 2,
-		263: 2,
+		260: 2,
+		261: 2,
 		264: 2,
 		265: 2,
 		266: 2,
@@ -18978,8 +19780,8 @@ export const builtViews: BuiltViews = Object.freeze({
 		268: 2,
 		269: 2,
 		270: 2,
+		271: 2,
 		272: 2,
-		273: 2,
 		274: 2,
 		275: 2,
 		276: 2,
@@ -18987,49 +19789,47 @@ export const builtViews: BuiltViews = Object.freeze({
 		278: 2,
 		279: 2,
 		280: 2,
+		281: 2,
 		282: 2,
-		283: 2,
 		284: 2,
 		285: 2,
-		289: 2,
-		290: 2,
+		286: 2,
+		287: 2,
 		291: 2,
 		292: 2,
 		293: 2,
-		321: 2
+		294: 2,
+		295: 2,
+		323: 2
 	}),
 	places: Object.freeze({
-		101: [[2, false, '_content']],
 		102: [[2, false, '_content']],
-		104: [[2, false, '_content']],
+		103: [[2, false, '_content']],
 		105: [[2, false, '_content']],
 		106: [[2, false, '_content']],
 		107: [[2, false, '_content']],
 		108: [[2, false, '_content']],
-		109: [
+		109: [[2, false, '_content']],
+		110: [
 			[2, false, '_integer'],
 			[3, false, '_fraction'],
 			[4, false, '_marker'],
 			[5, false, '_exponent_sign'],
 			[6, false, '_exponent']
 		],
-		110: [
+		111: [
 			[2, false, '_fraction'],
 			[3, false, '_marker'],
 			[4, false, '_exponent_sign'],
 			[5, false, '_exponent']
 		],
-		111: [
+		112: [
 			[2, false, '_integer'],
 			[3, false, '_marker'],
 			[4, false, '_exponent_sign'],
 			[5, false, '_exponent']
 		],
-		114: [[2, false, '_content']],
-		115: [
-			[2, false, '_radix_prefix'],
-			[3, false, '_content']
-		],
+		115: [[2, false, '_content']],
 		116: [
 			[2, false, '_radix_prefix'],
 			[3, false, '_content']
@@ -19038,240 +19838,259 @@ export const builtViews: BuiltViews = Object.freeze({
 			[2, false, '_radix_prefix'],
 			[3, false, '_content']
 		],
-		118: [[2, false, '_content']],
-		119: [[2, false, '_content']],
-		120: [[2, false, '_content']],
-		121: [[2, false, '_content']],
-		123: [
+		118: [
 			[2, false, '_radix_prefix'],
 			[3, false, '_content']
 		],
+		119: [
+			[2, false, '_integer'],
+			[3, false, '_fraction'],
+			[4, false, '_marker'],
+			[5, false, '_exponent_sign'],
+			[6, false, '_exponent']
+		],
+		120: [
+			[2, false, '_fraction'],
+			[3, false, '_marker'],
+			[4, false, '_exponent_sign'],
+			[5, false, '_exponent']
+		],
+		121: [
+			[2, false, '_integer'],
+			[3, false, '_marker'],
+			[4, false, '_exponent_sign'],
+			[5, false, '_exponent']
+		],
+		122: [[2, false, '_content']],
 		124: [
 			[2, false, '_radix_prefix'],
 			[3, false, '_content']
 		],
-		125: [[2, false, '_content']],
-		126: [
+		125: [
 			[2, false, '_radix_prefix'],
 			[3, false, '_content']
 		],
-		128: [[2, false, '_content']],
+		126: [[2, false, '_content']],
+		127: [
+			[2, false, '_radix_prefix'],
+			[3, false, '_content']
+		],
 		129: [[2, false, '_content']],
 		130: [[2, false, '_content']],
 		131: [[2, false, '_content']],
 		132: [[2, false, '_content']],
 		133: [[2, false, '_content']],
-		144: [
-			[2, true, '_statements'],
-			['side', true, true]
+		134: [[2, false, '_content']],
+		145: [
+			[2, false, '_package'],
+			[3, false, '_statements']
 		],
-		145: [[2, false, '_name']],
-		146: [[2, false, '_names']],
-		147: [
+		146: [
+			[2, false, '_name'],
+			[3, false, '_terminator']
+		],
+		147: [[2, false, '_names']],
+		148: [
 			[2, false, '_name'],
 			[3, false, '_module']
 		],
-		149: [[2, false, '_import_specs']],
-		151: [[2, false, '_declarators']],
-		153: [[2, false, '_declarators']],
-		155: [[2, false, '_var_specs']],
-		156: [
+		150: [[2, false, '_import_specs']],
+		152: [[2, false, '_declarators']],
+		154: [[2, false, '_declarators']],
+		156: [[2, false, '_var_specs']],
+		157: [
 			[2, false, '_name'],
 			[3, false, '_type_parameters'],
 			[4, false, '_parameters'],
 			[5, false, '_results'],
 			[6, false, '_body']
 		],
-		157: [
+		158: [
 			[2, false, '_receiver'],
 			[3, false, '_name'],
 			[4, false, '_parameters'],
 			[5, false, '_results'],
 			[6, false, '_body']
 		],
-		158: [[2, false, '_type_parameter_declarations']],
-		159: [
+		159: [[2, false, '_type_parameter_declarations']],
+		160: [
 			[2, true, '_name'],
 			[3, false, '_bounds']
 		],
-		160: [[2, false, '_elements']],
-		161: [
-			[2, true, '_name'],
-			[3, false, '_type']
-		],
+		161: [[2, false, '_elements']],
 		162: [
-			[2, false, '_name'],
+			[2, true, '_name'],
 			[3, false, '_type']
 		],
 		163: [
 			[2, false, '_name'],
+			[3, false, '_type']
+		],
+		164: [
+			[2, false, '_name'],
 			[3, false, '_type_parameters'],
 			[4, false, '_value']
 		],
-		164: [[2, false, '_declarators']],
-		165: [
+		165: [[2, false, '_declarators']],
+		166: [
 			[2, false, '_name'],
 			[3, false, '_type_parameters'],
 			[4, false, '_type']
 		],
-		166: [[2, true, '_expression']],
-		167: [[2, false, '_type']],
-		169: [
+		167: [[2, true, '_expression']],
+		168: [[2, false, '_type']],
+		170: [
 			[2, false, '_type'],
 			[3, false, '_type_arguments']
 		],
-		170: [[2, false, '_type_elems']],
-		171: [[2, false, '_type']],
-		172: [
+		171: [[2, false, '_type_elems']],
+		172: [[2, false, '_type']],
+		173: [
 			[2, false, '_length'],
 			[3, false, '_element']
 		],
-		173: [[2, false, '_element']],
 		174: [[2, false, '_element']],
-		175: [[2, false, '_members']],
-		176: [[2, false, '_type']],
-		177: [[2, false, '_field_declarations']],
-		179: [[2, false, '_interface_elems']],
-		180: [
+		175: [[2, false, '_element']],
+		176: [[2, false, '_members']],
+		177: [[2, false, '_type']],
+		178: [[2, false, '_field_declarations']],
+		180: [[2, false, '_interface_elems']],
+		181: [
 			[2, false, '_name'],
 			[3, false, '_parameters'],
 			[4, false, '_results']
 		],
-		181: [[2, false, '_content']],
-		182: [
+		182: [[2, false, '_content']],
+		183: [
 			[2, false, '_key'],
 			[3, false, '_value']
 		],
-		184: [
+		185: [
 			[2, false, '_parameters'],
 			[3, false, '_results']
 		],
-		185: [[2, false, '_statement_list']],
-		186: [
+		186: [[2, false, '_statement_list']],
+		187: [
 			[2, true, '_item'],
 			['side', true, true]
 		],
-		190: [[2, false, '_expression']],
-		191: [
+		191: [[2, false, '_expression']],
+		192: [
 			[2, false, '_channel'],
 			[3, false, '_value']
 		],
-		192: [[2, false, '_content']],
-		193: [[2, false, '_argument']],
+		193: [[2, false, '_content']],
 		194: [[2, false, '_argument']],
-		196: [
+		195: [[2, false, '_argument']],
+		197: [
 			[2, false, '_left'],
 			[3, false, '_right']
 		],
-		197: [
+		198: [
 			[2, false, '_label'],
 			[3, false, '_body']
 		],
-		198: [[2, false, '_label']],
-		200: [[2, false, '_label']],
+		199: [[2, false, '_label']],
 		201: [[2, false, '_label']],
 		202: [[2, false, '_label']],
-		203: [[2, false, '_expression_list']],
-		204: [[2, false, '_call']],
+		203: [[2, false, '_label']],
+		204: [[2, false, '_expression_list']],
 		205: [[2, false, '_call']],
-		206: [
+		206: [[2, false, '_call']],
+		207: [
 			[2, false, '_initializer'],
 			[3, false, '_condition'],
 			[4, false, '_consequence'],
 			[5, false, '_alternative']
 		],
-		208: [
+		209: [
 			[2, false, '_initializer'],
 			[3, false, '_condition'],
 			[4, false, '_update']
 		],
-		210: [
+		211: [
 			[2, false, '_initializer'],
 			[3, false, '_value'],
 			[4, true, '_cases']
 		],
-		211: [
+		212: [
 			[2, false, '_value'],
 			[3, false, '_statement_list']
 		],
-		212: [[2, false, '_statement_list']],
-		213: [
+		213: [[2, false, '_statement_list']],
+		214: [
 			[2, false, '_initializer'],
 			[3, false, '_alias'],
 			[4, false, '_value'],
 			[5, true, '_cases']
 		],
-		215: [
+		216: [
 			[2, true, '_labels'],
 			[3, false, '_statement_list']
 		],
-		216: [[2, true, '_cases']],
-		217: [
+		217: [[2, true, '_cases']],
+		218: [
 			[2, false, '_communication'],
 			[3, false, '_statement_list']
 		],
-		219: [[2, false, '_expression']],
-		221: [[2, false, '_expression']],
-		222: [[2, false, '_special_argument_list_group']],
-		223: [[2, false, '_elements']],
-		224: [
+		220: [[2, false, '_expression']],
+		222: [[2, false, '_expression']],
+		223: [[2, false, '_special_argument_list_group']],
+		224: [[2, false, '_elements']],
+		225: [
 			[2, false, '_object'],
 			[3, false, '_property']
 		],
-		225: [
+		226: [
 			[2, false, '_object'],
 			[3, false, '_index']
 		],
-		227: [
+		228: [
 			[2, false, '_expression'],
 			[3, false, '_type']
 		],
-		228: [
+		229: [
 			[2, false, '_type'],
 			[3, false, '_expression'],
 			[4, false, '_trailing_comma']
 		],
-		229: [
+		230: [
 			[2, false, '_function'],
 			[3, false, '_types']
 		],
-		230: [
+		231: [
 			[2, false, '_type'],
 			[3, false, '_body']
 		],
-		231: [[2, false, '_elements']],
-		232: [[2, false, '_content']],
-		233: [
+		232: [[2, false, '_elements']],
+		233: [[2, false, '_content']],
+		234: [
 			[2, false, '_key'],
 			[3, false, '_value']
 		],
-		234: [
+		235: [
 			[2, false, '_parameters'],
 			[3, false, '_results'],
 			[4, false, '_body']
 		],
-		235: [
+		236: [
 			[2, false, '_operator'],
 			[3, false, '_argument']
 		],
-		236: [
+		237: [
 			[2, false, '_left'],
 			[3, false, '_operator'],
 			[4, false, '_right']
 		],
-		237: [
+		238: [
 			[2, false, '_qualifier'],
 			[3, false, '_name']
 		],
-		238: [[2, false, '_raw_string_literal_content']],
-		239: [[2, true, '_elements']],
-		245: [
-			[2, true, '_item'],
-			['side', true, true]
-		],
+		239: [[2, false, '_raw_string_literal_content']],
+		240: [[2, true, '_elements']],
 		246: [
 			[2, true, '_item'],
-			['side', true, false]
+			['side', true, true]
 		],
 		247: [
 			[2, true, '_item'],
@@ -19283,7 +20102,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		],
 		249: [
 			[2, true, '_item'],
-			['side', true, true]
+			['side', true, false]
 		],
 		250: [
 			[2, true, '_item'],
@@ -19291,7 +20110,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		],
 		251: [
 			[2, true, '_item'],
-			['side', true, false]
+			['side', true, true]
 		],
 		252: [
 			[2, true, '_item'],
@@ -19302,123 +20121,131 @@ export const builtViews: BuiltViews = Object.freeze({
 			['side', true, false]
 		],
 		254: [
+			[2, true, '_item'],
+			['side', true, false]
+		],
+		255: [
 			[2, false, '_type'],
 			[3, true, '_sizes'],
 			[4, false, '_trailing_comma']
 		],
-		255: [[2, false, '_const_specs']],
 		256: [
 			[2, true, '_item'],
 			['side', true, true]
 		],
-		257: [
+		257: [[2, false, '_const_specs']],
+		258: [
 			[2, true, '_item'],
 			['side', true, true]
 		],
-		258: [[2, false, '_type_specs']],
 		259: [
 			[2, true, '_item'],
 			['side', true, true]
 		],
-		262: [
+		260: [[2, false, '_type_specs']],
+		261: [
+			[2, true, '_item'],
+			['side', true, true]
+		],
+		264: [
 			[2, false, '_left'],
 			[3, false, '_right']
 		],
-		263: [
+		265: [
 			[2, false, '_left'],
 			[3, false, '_operator'],
 			[4, false, '_right']
 		],
-		264: [
+		266: [
 			[2, false, '_callee'],
 			[3, false, '_arguments']
 		],
-		265: [
+		267: [
 			[2, false, '_callee'],
 			[3, false, '_type_arguments'],
 			[4, false, '_arguments']
 		],
-		266: [[2, false, '_element']],
-		267: [[2, false, '_element']],
 		268: [[2, false, '_element']],
-		269: [[2, true, '_name']],
-		270: [
+		269: [[2, false, '_element']],
+		270: [[2, false, '_element']],
+		271: [[2, true, '_name']],
+		272: [
 			[2, true, '_name'],
 			[3, false, '_type'],
 			[4, false, '_value']
 		],
-		272: [
+		274: [
 			[2, true, '_name'],
 			[3, false, '_type'],
 			[4, false, '_tag']
 		],
-		273: [
+		275: [
 			[2, false, '_type'],
 			[3, false, '_tag']
 		],
-		274: [[2, false, '_body']],
-		275: [
+		276: [[2, false, '_body']],
+		277: [
 			[2, false, '_condition'],
 			[3, false, '_body']
 		],
-		276: [
+		278: [
 			[2, false, '_clause'],
 			[3, false, '_body']
 		],
-		277: [
-			[2, false, '_clause'],
-			[3, false, '_body']
-		],
-		278: [[2, false, '_iterable']],
 		279: [
-			[2, false, '_key'],
-			[3, false, '_value'],
-			[4, false, '_iterable']
+			[2, false, '_clause'],
+			[3, false, '_body']
 		],
-		280: [
+		280: [[2, false, '_iterable']],
+		281: [
 			[2, false, '_key'],
 			[3, false, '_value'],
 			[4, false, '_iterable']
 		],
 		282: [
+			[2, false, '_key'],
+			[3, false, '_value'],
+			[4, false, '_iterable']
+		],
+		284: [
 			[2, false, '_object'],
 			[3, false, '_start'],
 			[4, false, '_stop']
 		],
-		283: [
+		285: [
 			[2, false, '_object'],
 			[3, false, '_start'],
 			[4, false, '_stop'],
 			[5, false, '_capacity']
 		],
-		284: [
+		286: [
 			[2, true, '_name'],
 			[3, false, '_type'],
 			[4, false, '_value']
 		],
-		285: [
+		287: [
 			[2, true, '_name'],
 			[3, false, '_value']
 		],
-		289: [[2, false, '_elements']],
-		290: [
+		291: [[2, false, '_elements']],
+		292: [
 			[2, false, '_left'],
 			[3, false, '_values']
 		],
-		291: [
+		293: [
 			[2, false, '_left'],
 			[3, false, '_values']
 		],
-		292: [[2, false, '_statement_list']],
-		293: [[2, true, '_types']],
-		321: [[2, false, '_content']]
+		294: [[2, false, '_statement_list']],
+		295: [[2, true, '_types']],
+		323: [[2, false, '_content']]
 	} as const),
 	leaves: Object.freeze({
 		1: leafIdentifier,
-		4: leafSourceFileText,
+		2: leafSourceFileText,
 		86: leafRawStringLiteralContent,
 		87: leafInterpretedStringLiteralContent,
-		112: leafFloatLiteralHex,
-		122: leafIntLiteralDecimal
+		113: leafFloatLiteralHex,
+		123: leafIntLiteralDecimal
 	})
 });

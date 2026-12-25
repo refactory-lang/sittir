@@ -2443,6 +2443,20 @@
             "named": true
           }
         ]
+      },
+      "terminator": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": ";",
+            "named": false
+          },
+          {
+            "type": "line_break",
+            "named": true
+          }
+        ]
       }
     }
   },
@@ -3005,9 +3019,35 @@
     "named": true,
     "root": true,
     "fields": {
-      "statements": {
-        "multiple": true,
+      "package": {
+        "multiple": false,
         "required": false,
+        "types": [
+          {
+            "type": "package_clause",
+            "named": true
+          }
+        ]
+      },
+      "statements": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "source_file_statements",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "source_file_statements",
+    "named": true,
+    "fields": {
+      "item": {
+        "multiple": true,
+        "required": true,
         "types": [
           {
             "type": "_statement",
@@ -3023,10 +3063,6 @@
           },
           {
             "type": "method_declaration",
-            "named": true
-          },
-          {
-            "type": "package_clause",
             "named": true
           }
         ]
@@ -4326,6 +4362,10 @@
   },
   {
     "type": "iota",
+    "named": true
+  },
+  {
+    "type": "line_break",
     "named": true
   },
   {

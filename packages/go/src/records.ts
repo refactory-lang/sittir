@@ -6,9 +6,9 @@
 export const RECORD_HEADER_WORDS = 2;
 
 export const records = {
-	SourceFileNode: { words: 3, statements: { word: 2, run: true } },
+	SourceFileNode: { words: 4, package: { word: 2 }, statements: { word: 3 } },
 	SourceFileTextNode: { words: 2 },
-	PackageClauseNode: { words: 3, name: { word: 2 } },
+	PackageClauseNode: { words: 4, name: { word: 2 }, terminator: { word: 3 } },
 	ImportDeclarationNode: { words: 3, names: { word: 2 } },
 	ImportSpecNode: { words: 4, name: { word: 2 }, module: { word: 3 } },
 	ImportSpecListNode: { words: 3, import_specs: { word: 2 } },
@@ -134,6 +134,7 @@ export const records = {
 		sizes: { word: 3, run: true },
 		trailing_comma: { word: 4 }
 	},
+	SourceFileStatementsNode: { words: 3, item: { word: 2, run: true } },
 	ConstSpecListNode: { words: 3, const_specs: { word: 2 } },
 	ConstSpecsNode: { words: 3, item: { word: 2, run: true } },
 	VarSpecsNode: { words: 3, item: { word: 2, run: true } },
@@ -191,9 +192,31 @@ export const records = {
 	ImaginaryLiteralBinaryNode: { words: 5, radix_prefix: { word: 2 }, content: { word: 3 }, verbatim: { word: 4 } },
 	ImaginaryLiteralOctalNode: { words: 5, radix_prefix: { word: 2 }, content: { word: 3 }, verbatim: { word: 4 } },
 	ImaginaryLiteralHexNode: { words: 5, radix_prefix: { word: 2 }, content: { word: 3 }, verbatim: { word: 4 } },
-	ImaginaryLiteralFloatPointNode: { words: 4, content: { word: 2 }, verbatim: { word: 3 } },
-	ImaginaryLiteralFloatLeadingPointNode: { words: 4, content: { word: 2 }, verbatim: { word: 3 } },
-	ImaginaryLiteralFloatScientificNode: { words: 4, content: { word: 2 }, verbatim: { word: 3 } },
+	ImaginaryLiteralFloatPointNode: {
+		words: 8,
+		integer: { word: 2 },
+		fraction: { word: 3 },
+		marker: { word: 4 },
+		exponent_sign: { word: 5 },
+		exponent: { word: 6 },
+		verbatim: { word: 7 }
+	},
+	ImaginaryLiteralFloatLeadingPointNode: {
+		words: 7,
+		fraction: { word: 2 },
+		marker: { word: 3 },
+		exponent_sign: { word: 4 },
+		exponent: { word: 5 },
+		verbatim: { word: 6 }
+	},
+	ImaginaryLiteralFloatScientificNode: {
+		words: 7,
+		integer: { word: 2 },
+		marker: { word: 3 },
+		exponent_sign: { word: 4 },
+		exponent: { word: 5 },
+		verbatim: { word: 6 }
+	},
 	ImaginaryLiteralFloatHexNode: { words: 4, content: { word: 2 }, verbatim: { word: 3 } },
 	IntLiteralDecimalNode: { words: 2 },
 	IntLiteralBinaryNode: { words: 5, radix_prefix: { word: 2 }, content: { word: 3 }, verbatim: { word: 4 } },

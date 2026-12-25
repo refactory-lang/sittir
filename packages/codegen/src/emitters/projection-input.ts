@@ -33,6 +33,8 @@ const readTogether = (arms: readonly PortableBuildArm[]): PortableBuildArm => {
 	};
 };
 
+const readForm = (arm: PortableBuildArm): PortableBuildArm => ({ ...arm, slots: arm.slots.map((slot) => (slot.readsAsList === true ? { ...slot, list: true } : slot)) });
+
 const slotNumbersIn = (value: unknown, kind: number): ReadonlySet<number> => {
 	const found = new Set<number>();
 	const visit = (held: unknown): void => {
@@ -61,7 +63,7 @@ const testedSlots = ({ entries: claims, modifiers }: PortableReadTable, querySlo
 
 const armsOf = (read: PortableReadTable, querySlots: QuerySlots, table: PortableBuildTable): ProjectionEmitInput['arms'] => {
 	return Object.entries(table.paths).flatMap(([path, { arms: found, heldSlots = [] }]) => {
-		const arms = [...Map.groupBy(found, (arm) => JSON.stringify([arm.kind, textPickOf(arm) ?? null])).values()].map(readTogether);
+		const arms = [...Map.groupBy(found, (arm) => JSON.stringify([arm.kind, textPickOf(arm) ?? null])).values()].map(readTogether).map(readForm);
 		return arms.map((arm) => ({
 			path,
 			kind: arm.kind,

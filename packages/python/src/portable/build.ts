@@ -90687,13 +90687,15 @@ const literal_number_float$101 = (
 			integer: parts.integer,
 			fraction: parts.fraction,
 			exponentSign: undefined,
-			exponent: undefined
+			exponent: undefined,
+			imaginary: (input.$modifiers ?? []).includes('imaginary') ? 'j' : undefined
 		});
 	return b.floatPoint({
 		integer: parts.integer,
 		fraction: parts.fraction,
 		exponentSign: parts.exponentSign,
-		exponent: parts.exponent
+		exponent: parts.exponent,
+		imaginary: (input.$modifiers ?? []).includes('imaginary') ? 'j' : undefined
 	});
 };
 const literal_number_float_leading_point$102 = (
@@ -90712,13 +90714,15 @@ const literal_number_float_leading_point$102 = (
 			integer: parts.integer,
 			fraction: parts.fraction,
 			exponentSign: undefined,
-			exponent: undefined
+			exponent: undefined,
+			imaginary: (input.$modifiers ?? []).includes('imaginary') ? 'j' : undefined
 		});
 	return b.floatLeadingPoint({
 		integer: parts.integer,
 		fraction: parts.fraction,
 		exponentSign: parts.exponentSign,
-		exponent: parts.exponent
+		exponent: parts.exponent,
+		imaginary: (input.$modifiers ?? []).includes('imaginary') ? 'j' : undefined
 	});
 };
 const literal_number_float_scientific$103 = (
@@ -90732,7 +90736,12 @@ const literal_number_float_scientific$103 = (
 		true
 	);
 	if (parts === undefined) return unspelled('literal.number.float.scientific', input.$value);
-	return b.floatScientific({ integer: parts.integer, exponentSign: parts.exponentSign, exponent: parts.exponent });
+	return b.floatScientific({
+		integer: parts.integer,
+		exponentSign: parts.exponentSign,
+		exponent: parts.exponent,
+		imaginary: (input.$modifiers ?? []).includes('imaginary') ? 'j' : undefined
+	});
 };
 const literal_number_integer$100 = (
 	input: PathInput<PythonMap, 'literal.number.integer', 'integer'>

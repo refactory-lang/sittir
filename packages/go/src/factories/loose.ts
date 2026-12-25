@@ -105,6 +105,8 @@ export {
 	coerceToTypes as buildTypes,
 	coerceToLiteralValueElements as buildLiteralValueElements,
 	coerceToSpecialArgumentListGroup as buildSpecialArgumentListGroup,
+	coerceToSourceFileStatements as buildSourceFileStatements,
+	coerceToLineBreak as buildLineBreak,
 	coerceToConstSpecList as buildConstSpecList,
 	coerceToConstSpecs as buildConstSpecs,
 	coerceToVarSpecs as buildVarSpecs,
@@ -218,3 +220,21 @@ export const floatLiteralLeadingPoint$seated: Seat<
 	{ fraction: true; exponent: true },
 	'exponent'
 > = K.floatLiteralLeadingPoint$branch(C.coerceToFloatLiteralLeadingPoint);
+
+export const imaginaryLiteralFloatPoint$seated: Seat<
+	T.ImaginaryLiteralFloatPoint.LooseArgs,
+	ReturnType<typeof C.coerceToImaginaryLiteralFloatPoint>,
+	false,
+	undefined,
+	{ integer: true; fraction: true; exponent: true },
+	'exponent'
+> = K.imaginaryLiteralFloatPoint$branch(C.coerceToImaginaryLiteralFloatPoint);
+
+export const imaginaryLiteralFloatLeadingPoint$seated: Seat<
+	T.ImaginaryLiteralFloatLeadingPoint.LooseArgs,
+	ReturnType<typeof C.coerceToImaginaryLiteralFloatLeadingPoint>,
+	false,
+	undefined,
+	{ fraction: true; exponent: true },
+	'exponent'
+> = K.imaginaryLiteralFloatLeadingPoint$branch(C.coerceToImaginaryLiteralFloatLeadingPoint);

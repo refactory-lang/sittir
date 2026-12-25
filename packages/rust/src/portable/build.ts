@@ -176770,6 +176770,10 @@ const literal_string_raw = (input: PathInput<RustMap, 'literal.string.raw'>): Re
 	refuseOtherPath('literal.string.raw', input);
 	return literal_string_raw$330(input);
 };
+const literal_string_text = (input: PathInput<RustMap, 'literal.string.text'>): ReturnType<typeof b.stringContent> => {
+	refuseOtherPath('literal.string.text', input);
+	return literal_string_text$157(input);
+};
 const macro_clause_case_match = (
 	input: ArmInput<PathInput<RustMap, 'macro.clause.case.match'>, macro_clause_case_match$Slots>
 ): ReturnType<typeof b.macroRule> => {
@@ -177836,7 +177840,8 @@ export const portableBuild = {
 			bytes: Object.assign(literal_string_bytes, { raw: literal_string_bytes_raw }),
 			c: Object.assign(literal_string_c, { raw: literal_string_c_raw }),
 			escape: literal_string_escape,
-			raw: literal_string_raw
+			raw: literal_string_raw,
+			text: literal_string_text
 		})
 	},
 	macro: {

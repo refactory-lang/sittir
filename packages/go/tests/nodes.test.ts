@@ -21,13 +21,13 @@ function expectBuiltNode(node: object): void {
 describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => {
 	describe('source_file', () => {
 		it('factory produces correct type', () => {
-			const node = ir.sourceFile(...[TSKindId.FallthroughStatement as never]);
+			const node = ir.sourceFile({});
 			expect(node.$type).toBe(TSKindId.SourceFile);
 			expectBuiltNode(node);
 		});
-		it('render produces non-empty string', () => {
-			const node = ir.sourceFile(...[TSKindId.FallthroughStatement as never]);
-			expect(node.$render!().length).toBeGreaterThan(0);
+		it('render does not throw on minimal config', () => {
+			const node = ir.sourceFile({});
+			expect(() => node.$render!()).not.toThrow();
 		});
 	});
 
@@ -1797,6 +1797,24 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
+	describe('source_file_statements', () => {
+		it('factory produces correct type', () => {
+			const node = ir.sourceFileStatements(...[TSKindId.FallthroughStatement as never]);
+			expect(node.$type).toBe(TSKindId.SourceFileStatements);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.sourceFileStatements(...[TSKindId.FallthroughStatement as never]);
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('line_break', () => {
+		it('is the kind id', () => {
+			expect(ir.lineBreak).toBe(TSKindId.LineBreak);
+		});
+	});
+
 	describe('const_spec_list', () => {
 		it('factory produces correct type', () => {
 			const node = ir.constSpecList();
@@ -2371,12 +2389,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('imaginary_literal_float_point', () => {
 		it('factory produces correct type', () => {
-			const node = ir.imaginaryLiteralFloatPoint('1.0');
+			const node = ir.imaginaryLiteralFloatPoint({ integer: '1' });
 			expect(node.$type).toBe(TSKindId.ImaginaryLiteralFloatPoint);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.imaginaryLiteralFloatPoint('1.0');
+			const node = ir.imaginaryLiteralFloatPoint({ integer: '1' });
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});
@@ -2384,12 +2402,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('imaginary_literal_float_leading_point', () => {
 		it('factory produces correct type', () => {
-			const node = ir.imaginaryLiteralFloatLeadingPoint('.00');
+			const node = ir.imaginaryLiteralFloatLeadingPoint({ fraction: '1' });
 			expect(node.$type).toBe(TSKindId.ImaginaryLiteralFloatLeadingPoint);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.imaginaryLiteralFloatLeadingPoint('.00');
+			const node = ir.imaginaryLiteralFloatLeadingPoint({ fraction: '1' });
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});
@@ -2397,12 +2415,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('imaginary_literal_float_scientific', () => {
 		it('factory produces correct type', () => {
-			const node = ir.imaginaryLiteralFloatScientific('1e0');
+			const node = ir.imaginaryLiteralFloatScientific({ integer: '1', exponent: '1' }, { marker: 'e' });
 			expect(node.$type).toBe(TSKindId.ImaginaryLiteralFloatScientific);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.imaginaryLiteralFloatScientific('1e0');
+			const node = ir.imaginaryLiteralFloatScientific({ integer: '1', exponent: '1' }, { marker: 'e' });
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});

@@ -456,8 +456,8 @@
 (multiline_string_fragment) @literal.string.text
 (escape_sequence) @literal.string.escape
 (string_interpolation) @expression.interpolation
-(true) @literal.boolean.true
-(false) @literal.boolean.false
+((true) @literal.boolean.true (#set! value true))
+((false) @literal.boolean.false (#set! value false))
 (null_literal) @literal.null
 (class_literal) @literal.class
 (class_literal type: (_) @type)

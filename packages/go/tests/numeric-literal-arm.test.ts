@@ -14,7 +14,7 @@ const arms: readonly (readonly [string, number | bigint, string])[] = [
 
 describe('a Go numeric literal arm', () => {
 	it.each(arms)('%s with $value %s builds %s', (path, value, kind) => {
-		expect(runtime.build({ $path: path, $value: value })).toBe(kinds[kind]);
+		expect(runtime.build({ $path: path, $value: value })).toHaveProperty('$type', kinds[kind]);
 	});
 });
 

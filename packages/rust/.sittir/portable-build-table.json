@@ -89824,7 +89824,7 @@
 			]
 		},
 		"literal.string.text": {
-			"root": false,
+			"root": true,
 			"arms": [
 				{
 					"kind": 157,
@@ -89839,12 +89839,6 @@
 								"$value"
 							]
 						}
-					],
-					"holders": [
-						[
-							329,
-							"elements"
-						]
 					]
 				},
 				{

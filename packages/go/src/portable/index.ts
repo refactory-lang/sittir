@@ -30,7 +30,7 @@ export interface PortableIds {
 	'comment.block': TSKindId.CommentBlock;
 	'comment.line': TSKindId.CommentLine;
 	declaration:
-		| 288
+		| 290
 		| TSKindId.ConstDeclaration
 		| TSKindId.ConstSpecExplicit
 		| TSKindId.ConstSpecImplicit
@@ -83,7 +83,7 @@ export interface PortableIds {
 	'declaration.member.method.signature': TSKindId.MethodDeclaration | TSKindId.MethodElem;
 	'declaration.member.method.signature.private': TSKindId.MethodDeclaration | TSKindId.MethodElem;
 	'declaration.member.method.signature.public': TSKindId.MethodDeclaration | TSKindId.MethodElem;
-	'declaration.parameter': 288 | TSKindId.ParameterDeclaration | TSKindId.VariadicParameterDeclaration;
+	'declaration.parameter': 290 | TSKindId.ParameterDeclaration | TSKindId.VariadicParameterDeclaration;
 	'declaration.parameter.variadic': TSKindId.VariadicParameterDeclaration;
 	'declaration.type': TSKindId.TypeAlias | TSKindId.TypeDeclaration | TSKindId.TypeSpec;
 	'declaration.type.definition': TSKindId.TypeSpec;
@@ -474,7 +474,7 @@ export interface PortableIds {
 		| TSKindId.True;
 	'pattern.wildcard': TSKindId.BlankIdentifier;
 	statement:
-		| 288
+		| 290
 		| TSKindId.AssignmentStatementCompound
 		| TSKindId.AssignmentStatementPlain
 		| TSKindId.BinaryExpression
@@ -578,7 +578,7 @@ export interface PortableIds {
 	'statement.break': TSKindId.BreakStatement;
 	'statement.continue': TSKindId.ContinueStatement;
 	'statement.declaration':
-		| 288
+		| 290
 		| TSKindId.ConstDeclaration
 		| TSKindId.ConstSpecExplicit
 		| TSKindId.ConstSpecImplicit
@@ -682,7 +682,7 @@ export interface PortableIds {
 	'statement.switch': TSKindId.ExpressionSwitchStatement | TSKindId.TypeSwitchStatement;
 	'statement.switch.type': TSKindId.TypeSwitchStatement;
 	type:
-		| 294
+		| 296
 		| TSKindId.ArrayType
 		| TSKindId.BoolKeyword
 		| TSKindId.ChannelTypeBidirectional
@@ -758,7 +758,7 @@ export interface PortableIds {
 	'type.declaration': TSKindId.InterfaceType;
 	'type.declaration.interface': TSKindId.InterfaceType;
 	'type.expression':
-		| 294
+		| 296
 		| TSKindId.ArrayType
 		| TSKindId.FunctionType
 		| TSKindId.GenericType
@@ -786,7 +786,7 @@ export interface PortableIds {
 	'type.expression.function': TSKindId.FunctionType;
 	'type.expression.instantiation': TSKindId.GenericType;
 	'type.expression.parenthesized': TSKindId.ParenthesizedType;
-	'type.expression.reference': 294 | TSKindId.PointerType;
+	'type.expression.reference': 296 | TSKindId.PointerType;
 	'type.expression.unary': TSKindId.NegatedType;
 	'type.expression.unary.underlying': TSKindId.NegatedType;
 	'type.identifier': TSKindId.Identifier | TSKindId.Iota | TSKindId.QualifiedType;
@@ -3095,9 +3095,6 @@ declare module '../types.js' {
 	interface ImaginaryLiteralFloatScientific {
 		readonly __modifiers__?: 'imaginary';
 	}
-	interface SourceFile {
-		readonly __slotModifiers__?: { readonly statements: 'define' };
-	}
 	interface ParameterDeclaration {
 		readonly __slotModifiers__?: { readonly type: 'unsigned' };
 	}
@@ -3217,6 +3214,9 @@ declare module '../types.js' {
 	}
 	interface SpecialArgumentListGroup {
 		readonly __slotModifiers__?: { readonly type: 'unsigned'; readonly sizes: 'imaginary' };
+	}
+	interface SourceFileStatements {
+		readonly __slotModifiers__?: { readonly items: 'define' };
 	}
 	interface AssignmentStatementCompound {
 		readonly __slotModifiers__?: { readonly left: 'imaginary'; readonly right: 'imaginary' };

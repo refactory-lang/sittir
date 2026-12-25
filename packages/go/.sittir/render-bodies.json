@@ -2033,8 +2033,76 @@
 	],
 	"imaginary_literal_float_leading_point": [
 		{
+			"kind": "text",
+			"text": "."
+		},
+		{
+			"kind": "adjacent"
+		},
+		{
 			"kind": "slot",
-			"name": "content"
+			"name": "fraction"
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "marker",
+					"body": [
+						{
+							"kind": "if",
+							"arms": [
+								{
+									"test": "marker",
+									"body": [
+										{
+											"kind": "adjacent"
+										},
+										{
+											"kind": "slot",
+											"name": "marker"
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "if",
+							"arms": [
+								{
+									"test": "exponent_sign",
+									"body": [
+										{
+											"kind": "adjacent"
+										},
+										{
+											"kind": "slot",
+											"name": "exponent_sign"
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "if",
+							"arms": [
+								{
+									"test": "exponent",
+									"body": [
+										{
+											"kind": "adjacent"
+										},
+										{
+											"kind": "slot",
+											"name": "exponent"
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
 		},
 		{
 			"kind": "adjacent"
@@ -2047,7 +2115,92 @@
 	"imaginary_literal_float_point": [
 		{
 			"kind": "slot",
-			"name": "content"
+			"name": "integer"
+		},
+		{
+			"kind": "adjacent"
+		},
+		{
+			"kind": "text",
+			"text": "."
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "fraction",
+					"body": [
+						{
+							"kind": "adjacent"
+						},
+						{
+							"kind": "slot",
+							"name": "fraction"
+						}
+					]
+				}
+			]
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "marker",
+					"body": [
+						{
+							"kind": "if",
+							"arms": [
+								{
+									"test": "marker",
+									"body": [
+										{
+											"kind": "adjacent"
+										},
+										{
+											"kind": "slot",
+											"name": "marker"
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "if",
+							"arms": [
+								{
+									"test": "exponent_sign",
+									"body": [
+										{
+											"kind": "adjacent"
+										},
+										{
+											"kind": "slot",
+											"name": "exponent_sign"
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "if",
+							"arms": [
+								{
+									"test": "exponent",
+									"body": [
+										{
+											"kind": "adjacent"
+										},
+										{
+											"kind": "slot",
+											"name": "exponent"
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
 		},
 		{
 			"kind": "adjacent"
@@ -2060,7 +2213,38 @@
 	"imaginary_literal_float_scientific": [
 		{
 			"kind": "slot",
-			"name": "content"
+			"name": "integer"
+		},
+		{
+			"kind": "adjacent"
+		},
+		{
+			"kind": "slot",
+			"name": "marker"
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "exponent_sign",
+					"body": [
+						{
+							"kind": "adjacent"
+						},
+						{
+							"kind": "slot",
+							"name": "exponent_sign"
+						}
+					]
+				}
+			]
+		},
+		{
+			"kind": "adjacent"
+		},
+		{
+			"kind": "slot",
+			"name": "exponent"
 		},
 		{
 			"kind": "adjacent"
@@ -2781,6 +2965,20 @@
 		{
 			"kind": "slot",
 			"name": "name"
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "terminator",
+					"body": [
+						{
+							"kind": "slot",
+							"name": "terminator"
+						}
+					]
+				}
+			]
 		},
 		{
 			"kind": "seam",
@@ -3818,8 +4016,50 @@
 			"field": "source_file_before"
 		},
 		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "package",
+					"body": [
+						{
+							"kind": "slot",
+							"name": "package"
+						}
+					]
+				}
+			]
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "statements",
+					"body": [
+						{
+							"kind": "slot",
+							"name": "statements",
+							"join": {
+								"previous": false,
+								"next": true
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"kind": "seam",
+			"field": "source_file_after"
+		}
+	],
+	"source_file_statements": [
+		{
+			"kind": "seam",
+			"field": "source_file_statements_before"
+		},
+		{
 			"kind": "slot",
-			"name": "statements",
+			"name": "item",
 			"join": {
 				"previous": false,
 				"next": true
@@ -3827,7 +4067,7 @@
 		},
 		{
 			"kind": "seam",
-			"field": "source_file_after"
+			"field": "source_file_statements_after"
 		}
 	],
 	"special_argument_list": [

@@ -5522,8 +5522,115 @@ export const goEnrichedShape = {
 				type: 'SEQ',
 				members: [
 					{
-						type: 'PATTERN',
-						value: '[0-9](_?[0-9])*\\.([0-9](_?[0-9])*)?([eE][+-]?[0-9](_?[0-9])*)?'
+						type: 'SEQ',
+						members: [
+							{
+								type: 'FIELD',
+								name: 'integer',
+								content: {
+									type: 'PATTERN',
+									value: '[0-9](_?[0-9])*'
+								},
+								annotations: {
+									fieldSource: 'override'
+								}
+							},
+							{
+								type: 'STRING',
+								value: '.'
+							},
+							{
+								type: 'FIELD',
+								name: 'fraction',
+								content: {
+									type: 'CHOICE',
+									members: [
+										{
+											type: 'PATTERN',
+											value: '[0-9](_?[0-9])*'
+										},
+										{
+											type: 'BLANK'
+										}
+									]
+								},
+								annotations: {
+									fieldSource: 'override'
+								}
+							},
+							{
+								type: 'CHOICE',
+								members: [
+									{
+										type: 'SEQ',
+										members: [
+											{
+												type: 'FIELD',
+												name: 'marker',
+												content: {
+													type: 'CHOICE',
+													members: [
+														{
+															type: 'STRING',
+															value: 'e'
+														},
+														{
+															type: 'STRING',
+															value: 'E'
+														}
+													]
+												},
+												annotations: {
+													fieldSource: 'override'
+												}
+											},
+											{
+												type: 'FIELD',
+												name: 'exponent_sign',
+												content: {
+													type: 'CHOICE',
+													members: [
+														{
+															type: 'CHOICE',
+															members: [
+																{
+																	type: 'STRING',
+																	value: '-'
+																},
+																{
+																	type: 'STRING',
+																	value: '+'
+																}
+															]
+														},
+														{
+															type: 'BLANK'
+														}
+													]
+												},
+												annotations: {
+													fieldSource: 'override'
+												}
+											},
+											{
+												type: 'FIELD',
+												name: 'exponent',
+												content: {
+													type: 'PATTERN',
+													value: '[0-9](_?[0-9])*'
+												},
+												annotations: {
+													fieldSource: 'override'
+												}
+											}
+										]
+									},
+									{
+										type: 'BLANK'
+									}
+								]
+							}
+						]
 					},
 					{
 						type: 'STRING',
@@ -5542,8 +5649,96 @@ export const goEnrichedShape = {
 				type: 'SEQ',
 				members: [
 					{
-						type: 'PATTERN',
-						value: '\\.[0-9](_?[0-9])*([eE][+-]?[0-9](_?[0-9])*)?'
+						type: 'SEQ',
+						members: [
+							{
+								type: 'STRING',
+								value: '.'
+							},
+							{
+								type: 'FIELD',
+								name: 'fraction',
+								content: {
+									type: 'PATTERN',
+									value: '[0-9](_?[0-9])*'
+								},
+								annotations: {
+									fieldSource: 'override'
+								}
+							},
+							{
+								type: 'CHOICE',
+								members: [
+									{
+										type: 'SEQ',
+										members: [
+											{
+												type: 'FIELD',
+												name: 'marker',
+												content: {
+													type: 'CHOICE',
+													members: [
+														{
+															type: 'STRING',
+															value: 'e'
+														},
+														{
+															type: 'STRING',
+															value: 'E'
+														}
+													]
+												},
+												annotations: {
+													fieldSource: 'override'
+												}
+											},
+											{
+												type: 'FIELD',
+												name: 'exponent_sign',
+												content: {
+													type: 'CHOICE',
+													members: [
+														{
+															type: 'CHOICE',
+															members: [
+																{
+																	type: 'STRING',
+																	value: '-'
+																},
+																{
+																	type: 'STRING',
+																	value: '+'
+																}
+															]
+														},
+														{
+															type: 'BLANK'
+														}
+													]
+												},
+												annotations: {
+													fieldSource: 'override'
+												}
+											},
+											{
+												type: 'FIELD',
+												name: 'exponent',
+												content: {
+													type: 'PATTERN',
+													value: '[0-9](_?[0-9])*'
+												},
+												annotations: {
+													fieldSource: 'override'
+												}
+											}
+										]
+									},
+									{
+										type: 'BLANK'
+									}
+								]
+							}
+						]
 					},
 					{
 						type: 'STRING',
@@ -5562,8 +5757,84 @@ export const goEnrichedShape = {
 				type: 'SEQ',
 				members: [
 					{
-						type: 'PATTERN',
-						value: '[0-9](_?[0-9])*[eE][+-]?[0-9](_?[0-9])*'
+						type: 'SEQ',
+						members: [
+							{
+								type: 'FIELD',
+								name: 'integer',
+								content: {
+									type: 'PATTERN',
+									value: '[0-9](_?[0-9])*'
+								},
+								annotations: {
+									fieldSource: 'override'
+								}
+							},
+							{
+								type: 'SEQ',
+								members: [
+									{
+										type: 'FIELD',
+										name: 'marker',
+										content: {
+											type: 'CHOICE',
+											members: [
+												{
+													type: 'STRING',
+													value: 'e'
+												},
+												{
+													type: 'STRING',
+													value: 'E'
+												}
+											]
+										},
+										annotations: {
+											fieldSource: 'override'
+										}
+									},
+									{
+										type: 'FIELD',
+										name: 'exponent_sign',
+										content: {
+											type: 'CHOICE',
+											members: [
+												{
+													type: 'CHOICE',
+													members: [
+														{
+															type: 'STRING',
+															value: '-'
+														},
+														{
+															type: 'STRING',
+															value: '+'
+														}
+													]
+												},
+												{
+													type: 'BLANK'
+												}
+											]
+										},
+										annotations: {
+											fieldSource: 'override'
+										}
+									},
+									{
+										type: 'FIELD',
+										name: 'exponent',
+										content: {
+											type: 'PATTERN',
+											value: '[0-9](_?[0-9])*'
+										},
+										annotations: {
+											fieldSource: 'override'
+										}
+									}
+								]
+							}
+						]
 					},
 					{
 						type: 'STRING',

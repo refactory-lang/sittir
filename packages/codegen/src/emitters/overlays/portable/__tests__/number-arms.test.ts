@@ -59,15 +59,21 @@ describe('a number path one of whose arms needs more than the number: `5f` besid
 });
 
 describe('a number path one of whose arms always sets a modifier: `5.0i` beside `5.0`', () => {
-	it('builds a number alone through the arm that sets none, and one that states the modifier through the other', async () => {
+	const DIGITS = '/[0-9]+/';
+	const PARTS = `field('integer', ${DIGITS}), '.', field('fraction', ${DIGITS})`;
+	const forms = {
+		'one text': ['point: () => token(/[0-9]+\\.[0-9]+/)', "imaginary: () => token(seq(/[0-9]+\\.[0-9]+/, 'i'))"],
+		'its parts': [`point: () => token(seq(${PARTS}))`, `imaginary: () => token(seq(${PARTS}, 'i'))`]
+	};
+
+	it.each(Object.entries(forms))('builds a number alone through the arm that sets none, and one that states the modifier through the other, where each is %s', async (_, tokens) => {
 		const raw = await evaluateTempGrammar(
 			{
 				extras: '/\\s/',
 				rules: [
 					'source: ($) => repeat($.item)',
 					"item: ($) => seq('=', field('value', choice($.point, $.imaginary)), ';')",
-					'point: () => token(/[0-9]+\\.[0-9]+/)',
-					"imaginary: () => token(seq(/[0-9]+\\.[0-9]+/, 'i'))"
+					...tokens
 				].join(', ')
 			},
 			''
@@ -86,6 +92,7 @@ describe('a number path one of whose arms always sets a modifier: `5.0i` beside 
 			[id('imaginary'), { modifier: 'imaginary', set: true }],
 			[id('point'), { modifier: 'imaginary', set: false }]
 		]);
+		expect(arms.map(({ scalar }) => scalar)).toEqual(['float', 'float']);
 		expect(pickDiagnostics).toEqual([]);
 		expect(builds).toEqual({ float: id('point') });
 		if (!isBootstrapped(bootstrapDir())) return;

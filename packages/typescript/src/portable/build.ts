@@ -6507,8 +6507,8 @@ type _I44 =
 			declaration_member_method_static_public$Slots
 	  >
 	| TypeScriptMap['nodes']['declaration.member.method.static.public']
-	| ArmInput<BuildInput<TypeScriptMap, 'element.pair', 'pair'>, element_pair$291$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'element.pair', 'pair', 'pair'>, element_pair$291$Slots>
+	| ArmInput<BuildInput<TypeScriptMap, 'element.pair', 'pair'>, element_pair$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'element.pair', 'pair', 'pair'>, element_pair$Slots>
 	| TypeScriptMap['nodes']['element.pair']
 	| ArmInput<BuildInput<TypeScriptMap, 'element.spread'>, element_spread$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'element.spread', 'spread'>, element_spread$Slots>
@@ -11037,7 +11037,7 @@ type declaration_variable_reassignable_function_scoped$440$Slots = {
 type declaration_variable_reassignable_function_scoped$444$Slots = {
 	readonly declarators: declaration_variable_reassignable_function_scoped$444_declarators$Item;
 };
-type element_pair$291$Slots = {
+type element_pair$Slots = {
 	readonly key: element_pair$291_key$Item;
 	readonly value: element_pair$291_value$Item;
 };
@@ -98824,7 +98824,7 @@ const declaration_variable_reassignable_function_scoped$444_declarators = (
 	}
 };
 type element_pair$291_key$Item = _I22;
-const element_pair$291_key = (value: element_pair$291$Slots['key']) => {
+const element_pair$291_key = (value: element_pair$Slots['key']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'import.meta':
@@ -99211,7 +99211,7 @@ const element_pair$291_key$computedPropertyName = (value: string) => {
 	}
 };
 type element_pair$291_value$Item = _I20;
-const element_pair$291_value = (value: element_pair$291$Slots['value']) => {
+const element_pair$291_value = (value: element_pair$Slots['value']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'import.meta':
@@ -174229,7 +174229,7 @@ const declaration_variable_reassignable_function_scoped$444 = (
 	);
 };
 const element_pair$291 = (
-	input: ArmInput<PathInput<TypeScriptMap, 'element.pair', 'pair'>, element_pair$291$Slots>
+	input: ArmInput<PathInput<TypeScriptMap, 'element.pair', 'pair'>, element_pair$Slots>
 ): Built$Pair.Bound => {
 	refuseUnheld('element.pair', input, ['key', 'value'], ['computed']);
 	return b.pair({
@@ -178104,6 +178104,12 @@ const declaration_variable_reassignable_function_scoped = (
 		'declaration.variable.reassignable.function_scoped: no seat of the root sets the modifiers it states'
 	);
 };
+const element_pair = (
+	input: ArmInput<PathInput<TypeScriptMap, 'element.pair'>, element_pair$Slots>
+): Built$Pair.Bound => {
+	refuseOtherPath('element.pair', input);
+	return element_pair$291(input);
+};
 const element_spread = (
 	input: ArmInput<PathInput<TypeScriptMap, 'element.spread'>, element_spread$Slots>
 ): ReturnType<typeof b.spreadElement> => {
@@ -179471,6 +179477,7 @@ export const portableBuild = {
 		}
 	},
 	element: {
+		pair: element_pair,
 		spread: element_spread,
 		template: { substitution: element_template_substitution },
 		tuple: { member: Object.assign(element_tuple_member, { optional: element_tuple_member_optional }) }

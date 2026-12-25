@@ -727,7 +727,8 @@ export interface ProbeAllFeatures
 export interface CFeatures extends ProbeAllFeatures {}
 export interface CsharpFeatures extends ProbeAllFeatures {}
 export interface GoFeatures
-	extends BlockComments,
+	extends AnnotatedConstants,
+		BlockComments,
 		BoundedQuantification,
 		CFamilyUnaryOperators,
 		Characters,

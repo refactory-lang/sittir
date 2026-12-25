@@ -707,7 +707,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	const leftOptional = (path: string, arm: PortableBuildArm, test: Presence): boolean =>
 		neededOf(path, test).some((name) => builtSlotsOf(arm).some((route) => route.name === name && (route.steps[0]?.optional === true || (isListed(route) && input.slots[path]?.[name]?.optional === true))));
 	const lastPickOf = (path: string, arm: PortableBuildArm, value: Primary, structure: boolean): Operand | undefined =>
-		arm.when.some((test) => 'literal' in test || 'text' in test || ('absent' in test && leftOptional(path, arm, test))) ? pickOf(path, arm, value, structure) : undefined;
+		arm.when.some((test) => 'literal' in test || 'text' in test || 'empty' in test || 'spelled' in test || ('absent' in test && leftOptional(path, arm, test))) ? pickOf(path, arm, value, structure) : undefined;
 	const refusesForm = (path: string, value: Primary, presences: Parameters<typeof t.array> = []): Consequence =>
 		t.throwStatement(call(id(uses('noFormBuildsError')), str(input.grammar), str(path), value, t.array(...presences)));
 	const noFormBuilds = (path: string, arms: readonly PortableBuildArm[], value: Primary): Consequence => {
@@ -1540,10 +1540,13 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		if (numeric !== undefined && slots.length === 0) return fail(`${path}'s number arm ${arm.kind} has no slots that spell its value`);
 		const spelled = (slot: PortableSlotRoute): boolean => numeric === undefined || (slot.steps.length === 1 && slots.includes(slot.steps[0]!.key));
 		const others = arm.slots.filter((slot) => !spelled(slot));
+		const flags = Object.entries(arm.modifiers);
+		const unwritten = flags.find(([, step]) => step.delimiter !== undefined || step.template !== undefined);
+		if (unwritten !== undefined) return fail(`${path}'s number arm writes its flag ${unwritten[0]} in no slot`);
 		const scalar = dot(input(), '$value');
 		const bigint = arm.scalar === 'float' ? [when(typeIs(scalar, 'bigint'), ret(call(id(uses('unnumbered')), str(path), str('bigint'))))] : [];
 		if (numeric === undefined || shapeOf(arm.builder!) !== 'config') {
-			if (others.length > 0) return fail(`${path}'s number arm takes slots beside its value`);
+			if (others.length > 0 || flags.length > 0 || arm.presets.length > 0) return fail(`${path}'s number arm takes slots, flags or presets beside its value`);
 			if (arm.scalar !== 'integer') return [...bigint, ret(call(callee, scalar))];
 			return [constant('value', scalar), ret(ternary(typeIs(id('value'), 'bigint'), call(callee, id('value')), call(callee, id('value'))))];
 		}
@@ -1551,6 +1554,8 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			const frame = treeOf(arm.builder);
 			placeSlots(frame, path, arm, others, input);
 			for (const [key, value] of written) place(frame, key, { value });
+			for (const preset of arm.presets) applyPreset(frame, preset);
+			for (const [flag, step] of flags) applyFlag(frame, step, flagged(input(), flag));
 			return ret(writeFrame(frameCode, frame));
 		};
 		if (parts === undefined) return [...bigint, spelling([...slots.slice(0, -1).map((slot): [string, Expression] => [slot, str(arm.digits!.affix)]), [slots.at(-1)!, scalar]])];
@@ -1909,6 +1914,11 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		place(at, last.key, { ...given(presetValue(preset)), from: 'modifier', presence: { stated } });
 	};
 
+	const applyFlag = (frame: Tree, { presets, unset = [] }: PortableBuildArm['modifiers'][string], stated: Operand, writes: (preset: PortablePreset) => boolean = () => true): void => {
+		for (const preset of presets.filter(writes)) applyPreset(frame, preset, stated, unset.find((other) => sameSteps(other.steps, preset.steps)));
+		for (const preset of unset) if (!presets.some((other) => sameSteps(other.steps, preset.steps))) applyPreset(frame, preset, not(stated));
+	};
+
 	const holderRoute = (arm: PortableBuildArm, builder: string, routes: readonly PortableSlotRoute[]): PortableSlotRoute | undefined => {
 		const [route, ...others] = routes;
 		const [step, ...deeper] = route?.steps ?? [];
@@ -1970,17 +1980,15 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		}
 		for (const [flag, step] of Object.entries(arm.modifiers)) {
 			const stated = flagged(input(), flag);
-			const unset = step.unset ?? [];
 			if (step.delimiter !== undefined) {
 				const list = step.list === undefined ? frame : ([...holders].find(([route]) => sameSteps(originOf(route).steps, step.list!))?.[1] ?? fail(`modifier ${flag} delimits a list the form does not fill`));
 				list.delimiters.push({ stated, bits: step.delimiter });
 			}
-			for (const preset of step.presets) {
-				if (preset.steps.at(-1)!.mounted !== undefined && !entering.has(preset.steps.at(-1)!.builder!)) continue;
-				if (arm.owners !== undefined && preset.builder !== undefined && filled.some((route) => buildsFormOf(route, flag, preset))) continue;
-				applyPreset(frame, preset, stated, unset.find((other) => sameSteps(other.steps, preset.steps)));
-			}
-			for (const preset of unset) if (!step.presets.some((other) => sameSteps(other.steps, preset.steps))) applyPreset(frame, preset, not(stated));
+			applyFlag(frame, step, stated, (preset) => {
+				const last = preset.steps.at(-1)!;
+				if (last.mounted !== undefined && !entering.has(last.builder!)) return false;
+				return arm.owners === undefined || preset.builder === undefined || !filled.some((route) => buildsFormOf(route, flag, preset));
+			});
 		}
 		if (arm.sole !== undefined) frame.delimiters.push({ stated: binary(dot(listOf(dot(input(), arm.sole.slot)), 'length'), '===', num(1)), bits: arm.sole.delimiter });
 		if (branch === undefined) return builder === undefined && arm.seated === 'config' ? writeFlat(frameCode, frame) : writeFrame(frameCode, frame);

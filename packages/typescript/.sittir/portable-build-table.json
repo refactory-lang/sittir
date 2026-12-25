@@ -56056,7 +56056,7 @@
 			]
 		},
 		"element.pair": {
-			"root": false,
+			"root": true,
 			"arms": [
 				{
 					"kind": 465,
@@ -56572,12 +56572,6 @@
 								"value"
 							]
 						}
-					],
-					"holders": [
-						[
-							483,
-							"items"
-						]
 					],
 					"valueless": true
 				}

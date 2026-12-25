@@ -37,6 +37,15 @@ const SOURCE_FILE_GAP = [
 	}
 ] as const;
 
+const PACKAGE_WITNESSES = [
+	{
+		text: 'import "a"\npackage p\n',
+		form: [{ symbol: 'package_clause' }],
+		kind: '_top_level_declaration',
+		production: 'Go spec, Source file organization: a file has one package clause, before everything else, where upstream reads one as a declaration anywhere in it'
+	}
+] as const;
+
 const LIST_PRODUCTION = 'Go spec, Semicolons: to allow complex statements to occupy a single line, a semicolon may be omitted before a closing `)` or `}`';
 
 const CONST_LIST_WITNESSES = [{ text: 'const (a = 1; b = 2)\n', form: ['const', '(', { symbol: 'const_spec' }, ';', { symbol: 'const_spec' }, ')'], kind: 'const_declaration' }] as const;
@@ -131,9 +140,6 @@ const DECIMAL_DIGITS = /[0-9](_?[0-9])*/;
 const BINARY_DIGITS = /_?[01](_?[01])*/;
 const OCTAL_DIGITS = /_?[0-7](_?[0-7])*/;
 const HEX_DIGITS = /_?[0-9a-fA-F](_?[0-9a-fA-F])*/;
-const POINT_FLOAT = /[0-9](_?[0-9])*\.([0-9](_?[0-9])*)?([eE][+-]?[0-9](_?[0-9])*)?/;
-const LEADING_POINT_FLOAT = /\.[0-9](_?[0-9])*([eE][+-]?[0-9](_?[0-9])*)?/;
-const SCIENTIFIC_FLOAT = /[0-9](_?[0-9])*[eE][+-]?[0-9](_?[0-9])*/;
 const HEX_FLOAT = /0[xX](_?[0-9a-fA-F](_?[0-9a-fA-F])*(\.([0-9a-fA-F](_?[0-9a-fA-F])*)?)?|\.[0-9a-fA-F](_?[0-9a-fA-F])*)[pP][+-]?[0-9](_?[0-9])*/;
 
 const exponentPart = () => seq(field('marker', choice('e', 'E')), field('exponent_sign', optional(choice('-', '+'))), field('exponent', DECIMAL_DIGITS));
@@ -177,6 +183,7 @@ export default grammar(enrich(base), wire({
 		unary_expression: { 'operator:/after': preference('tight') },
 		import_spec: { '"."/after': preference('space') },
 		field_declarations: { after: preference('tight') },
+		package_clause: { 'terminator:': preference('line_break'), after: preference('blankline') },
 		special_argument_list_group: { 'trailing_comma:': preference('blank'), 'sizes:/start': preference('tight') },
 		statement_list: { before: preference('indent'), after: preference('dedent') },
 		type_conversion_expression: { 'trailing_comma:': preference('blank') },
@@ -189,6 +196,9 @@ export default grammar(enrich(base), wire({
 		float_literal_point: { 'marker:': preference('e') },
 		float_literal_leading_point: { 'marker:': preference('e') },
 		float_literal_scientific: { 'marker:': preference('e') },
+		imaginary_literal_float_point: { 'marker:': preference('e') },
+		imaginary_literal_float_leading_point: { 'marker:': preference('e') },
+		imaginary_literal_float_scientific: { 'marker:': preference('e') },
 		index_expression: { '"["/before': preference('tight') },
 		slice_expression: { '"["/before': preference('tight'), '":"/after': preference('tight') },
 		map_type: { '"["/before': preference('tight'), '"]"/after': preference('tight') },
@@ -221,8 +231,8 @@ export default grammar(enrich(base), wire({
 		labeled_statement: { '":"/after': preference('newline') },
 		parameter_list: { after: preference('space') },
 		_labels: {
-			'source_file/statements:/separator/kind': 'terminator/kind',
-			'source_file/statements:/separator/before': 'terminator/before',
+			'source_file_statements/item:/separator/kind': 'terminator/kind',
+			'source_file_statements/item:/separator/before': 'terminator/before',
 			'import_specs/item:/separator/kind': 'terminator/kind',
 			'import_specs/item:/separator/before': 'terminator/before',
 			'const_specs/item:/separator/kind': 'terminator/kind',
@@ -255,10 +265,12 @@ export default grammar(enrich(base), wire({
 		}
 	},
 	rules: {
-		source_file: reauthored('semantic-gap', SOURCE_FILE_GAP, ($) => {
-			const item = () => field('statements', choice($._statement, $._top_level_declaration));
-			return seq(repeat(seq(item(), terminator($))), optional(item()));
-		}),
+		source_file: reauthored('semantic-gap', SOURCE_FILE_GAP, ($) =>
+			seq(optional(field('package', $.package_clause)), optional(field('statements', $.source_file_statements)))
+		),
+		source_file_statements: vocabulary(($) => terminatedSpecs($, choice($._statement, $._top_level_declaration))),
+		line_break: vocabulary(() => '\n'),
+		_top_level_declaration: reauthored('accepts-invalid-syntax', PACKAGE_WITNESSES, ($, original) => edit(original, { '.': narrow.except(match('package_clause')) })),
 		const_declaration: reauthored('rejects-valid-syntax', CONST_LIST_WITNESSES, ($) => seq('const', field('declarators', choice($.const_spec, $.const_spec_list)))),
 		const_spec_list: vocabulary(($) => seq('(', optional(field('const_specs', $.const_specs)), ')')),
 		const_specs: vocabulary(($) => terminatedSpecs($, $.const_spec)),
@@ -376,9 +388,9 @@ export default grammar(enrich(base), wire({
 					seq(field('radix_prefix', choice('0b', '0B')), BINARY_DIGITS, 'i'),
 					seq(field('radix_prefix', choice('0o', '0O')), OCTAL_DIGITS, 'i'),
 					seq(field('radix_prefix', choice('0x', '0X')), HEX_DIGITS, 'i'),
-					seq(POINT_FLOAT, 'i'),
-					seq(LEADING_POINT_FLOAT, 'i'),
-					seq(SCIENTIFIC_FLOAT, 'i'),
+					seq(pointFloat(), 'i'),
+					seq(leadingPointFloat(), 'i'),
+					seq(scientificFloat(), 'i'),
 					seq(HEX_FLOAT, 'i')
 				)
 			)
@@ -464,7 +476,7 @@ export default grammar(enrich(base), wire({
 			{ '(literal_value)': ($) => alias(copy('literal_value'), $.elided_literal_value) },
 			{ '(literal_value)': arm.default }
 		],
-		package_clause: { 1: field('name') },
+		package_clause: { '.': ($) => seq('package', field('name', $._package_identifier), field('terminator', optional(choice($.line_break, ';')))) },
 		range_clause: { 0: variant('bare', { default: true }), 1: variant('assign'), 2: variant('define') },
 		receive_statement: {
 			'.': ($) =>

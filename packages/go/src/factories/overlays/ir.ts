@@ -92,6 +92,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly argumentListElements: Builders['buildArgumentListElements'];
 	readonly types: Builders['buildTypes'];
 	readonly literalValueElements: Builders['buildLiteralValueElements'];
+	readonly sourceFileStatements: Builders['buildSourceFileStatements'];
 	readonly constSpecList: Builders['buildConstSpecList'];
 	readonly constSpecs: Builders['buildConstSpecs'];
 	readonly varSpecs: Builders['buildVarSpecs'];
@@ -118,6 +119,9 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly imaginaryLiteralBinary: Builders['buildImaginaryLiteralBinary'];
 	readonly imaginaryLiteralOctal: Builders['buildImaginaryLiteralOctal'];
 	readonly imaginaryLiteralHex: Builders['buildImaginaryLiteralHex'];
+	readonly imaginaryLiteralFloatPoint: Overlay.Routes<Builders>['imaginaryLiteralFloatPoint'];
+	readonly imaginaryLiteralFloatLeadingPoint: Overlay.Routes<Builders>['imaginaryLiteralFloatLeadingPoint'];
+	readonly imaginaryLiteralFloatScientific: Builders['buildImaginaryLiteralFloatScientific'];
 	readonly intLiteralBinary: Builders['buildIntLiteralBinary'];
 	readonly intLiteralOctal: Builders['buildIntLiteralOctal'];
 	readonly intLiteralHex: Builders['buildIntLiteralHex'];
@@ -157,6 +161,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly true: typeof F.buildTrue;
 	readonly false: typeof F.buildFalse;
 	readonly iota: typeof F.buildIota;
+	readonly lineBreak: typeof F.buildLineBreak;
 	readonly defaultCaseLabel: typeof F.buildDefaultCaseLabel;
 	readonly commentLine: typeof F.buildCommentLine;
 	readonly commentBlock: typeof F.buildCommentBlock;
@@ -166,9 +171,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly escapeSequenceUnicodeFixed: typeof F.buildEscapeSequenceUnicodeFixed;
 	readonly escapeSequenceUnicodeWide: typeof F.buildEscapeSequenceUnicodeWide;
 	readonly imaginaryLiteralDecimal: typeof F.buildImaginaryLiteralDecimal;
-	readonly imaginaryLiteralFloatPoint: typeof F.buildImaginaryLiteralFloatPoint;
-	readonly imaginaryLiteralFloatLeadingPoint: typeof F.buildImaginaryLiteralFloatLeadingPoint;
-	readonly imaginaryLiteralFloatScientific: typeof F.buildImaginaryLiteralFloatScientific;
 	readonly imaginaryLiteralFloatHex: typeof F.buildImaginaryLiteralFloatHex;
 	readonly intLiteralLegacyOctal: typeof F.buildIntLiteralLegacyOctal;
 	readonly runeLiteralPlain: typeof F.buildRuneLiteralPlain;
@@ -249,6 +251,12 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const floatLiteralPoint: Overlay.Routes<Builders>['floatLiteralPoint'] = $at('floatLiteralPoint$seated');
 	const floatLiteralLeadingPoint: Overlay.Routes<Builders>['floatLiteralLeadingPoint'] = $at(
 		'floatLiteralLeadingPoint$seated'
+	);
+	const imaginaryLiteralFloatPoint: Overlay.Routes<Builders>['imaginaryLiteralFloatPoint'] = $at(
+		'imaginaryLiteralFloatPoint$seated'
+	);
+	const imaginaryLiteralFloatLeadingPoint: Overlay.Routes<Builders>['imaginaryLiteralFloatLeadingPoint'] = $at(
+		'imaginaryLiteralFloatLeadingPoint$seated'
 	);
 	const typeConstraint$union: Overlay.Routes<Builders>['typeConstraint$union'] = K.typeConstraint$union(
 		F.buildTypeConstraint,
@@ -353,9 +361,9 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			binary: $at('buildImaginaryLiteralBinary'),
 			octal: $at('buildImaginaryLiteralOctal'),
 			hex: $at('buildImaginaryLiteralHex'),
-			floatPoint: F.buildImaginaryLiteralFloatPoint,
-			floatLeadingPoint: F.buildImaginaryLiteralFloatLeadingPoint,
-			floatScientific: F.buildImaginaryLiteralFloatScientific,
+			floatPoint: imaginaryLiteralFloatPoint,
+			floatLeadingPoint: imaginaryLiteralFloatLeadingPoint,
+			floatScientific: $at('buildImaginaryLiteralFloatScientific'),
 			floatHex: F.buildImaginaryLiteralFloatHex
 		} as const)
 	);
@@ -473,6 +481,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		argumentListElements: $at('buildArgumentListElements'),
 		types: $at('buildTypes'),
 		literalValueElements: $at('buildLiteralValueElements'),
+		sourceFileStatements: $at('buildSourceFileStatements'),
 		constSpecList: $at('buildConstSpecList'),
 		constSpecs: $at('buildConstSpecs'),
 		varSpecs: $at('buildVarSpecs'),
@@ -499,6 +508,9 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		imaginaryLiteralBinary: $at('buildImaginaryLiteralBinary'),
 		imaginaryLiteralOctal: $at('buildImaginaryLiteralOctal'),
 		imaginaryLiteralHex: $at('buildImaginaryLiteralHex'),
+		imaginaryLiteralFloatPoint: imaginaryLiteralFloatPoint,
+		imaginaryLiteralFloatLeadingPoint: imaginaryLiteralFloatLeadingPoint,
+		imaginaryLiteralFloatScientific: $at('buildImaginaryLiteralFloatScientific'),
 		intLiteralBinary: $at('buildIntLiteralBinary'),
 		intLiteralOctal: $at('buildIntLiteralOctal'),
 		intLiteralHex: $at('buildIntLiteralHex'),
@@ -538,6 +550,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		true: F.buildTrue,
 		false: F.buildFalse,
 		iota: F.buildIota,
+		lineBreak: F.buildLineBreak,
 		defaultCaseLabel: F.buildDefaultCaseLabel,
 		commentLine: F.buildCommentLine,
 		commentBlock: F.buildCommentBlock,
@@ -547,9 +560,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		escapeSequenceUnicodeFixed: F.buildEscapeSequenceUnicodeFixed,
 		escapeSequenceUnicodeWide: F.buildEscapeSequenceUnicodeWide,
 		imaginaryLiteralDecimal: F.buildImaginaryLiteralDecimal,
-		imaginaryLiteralFloatPoint: F.buildImaginaryLiteralFloatPoint,
-		imaginaryLiteralFloatLeadingPoint: F.buildImaginaryLiteralFloatLeadingPoint,
-		imaginaryLiteralFloatScientific: F.buildImaginaryLiteralFloatScientific,
 		imaginaryLiteralFloatHex: F.buildImaginaryLiteralFloatHex,
 		intLiteralLegacyOctal: F.buildIntLiteralLegacyOctal,
 		runeLiteralPlain: F.buildRuneLiteralPlain,

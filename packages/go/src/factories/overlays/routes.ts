@@ -80,6 +80,8 @@ export interface Routes<Builders extends AnyBuilders> {
 	};
 	readonly floatLiteralPoint: Builders['floatLiteralPoint$seated'];
 	readonly floatLiteralLeadingPoint: Builders['floatLiteralLeadingPoint$seated'];
+	readonly imaginaryLiteralFloatPoint: Builders['imaginaryLiteralFloatPoint$seated'];
+	readonly imaginaryLiteralFloatLeadingPoint: Builders['imaginaryLiteralFloatLeadingPoint$seated'];
 	readonly typeConstraint$union: Seat<
 		ArgsOf<Builders['buildTypeElemUnion']>,
 		ReturnType<typeof F.buildTypeConstraint>,
@@ -168,9 +170,9 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly binary: Builders['buildImaginaryLiteralBinary'];
 		readonly octal: Builders['buildImaginaryLiteralOctal'];
 		readonly hex: Builders['buildImaginaryLiteralHex'];
-		readonly floatPoint: typeof F.buildImaginaryLiteralFloatPoint;
-		readonly floatLeadingPoint: typeof F.buildImaginaryLiteralFloatLeadingPoint;
-		readonly floatScientific: typeof F.buildImaginaryLiteralFloatScientific;
+		readonly floatPoint: Overlay.Routes<Builders>['imaginaryLiteralFloatPoint'];
+		readonly floatLeadingPoint: Overlay.Routes<Builders>['imaginaryLiteralFloatLeadingPoint'];
+		readonly floatScientific: Builders['buildImaginaryLiteralFloatScientific'];
 		readonly floatHex: typeof F.buildImaginaryLiteralFloatHex;
 	};
 	readonly comment: typeof F.buildCommentLine & {
@@ -285,6 +287,16 @@ export const floatLiteralPoint$branch =
 		_s<R>(parent)(...args);
 
 export const floatLiteralLeadingPoint$branch =
+	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(parent: PF) =>
+	(...args: readonly unknown[]): R =>
+		_s<R>(parent)(...args);
+
+export const imaginaryLiteralFloatPoint$branch =
+	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(parent: PF) =>
+	(...args: readonly unknown[]): R =>
+		_s<R>(parent)(...args);
+
+export const imaginaryLiteralFloatLeadingPoint$branch =
 	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(parent: PF) =>
 	(...args: readonly unknown[]): R =>
 		_s<R>(parent)(...args);

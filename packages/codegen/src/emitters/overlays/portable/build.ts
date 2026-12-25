@@ -34,7 +34,7 @@ import { includesNonEmpty, patternDfa } from '../../../compiler/model/pattern-au
 import type { PatternDfa } from '@sittir/model/pattern-automaton';
 import { addsNoText, slotResolverKinds } from '../../../compiler/model/from.ts';
 import { interiorSlotGuards, collidesWithEarlier, interiorTextForm, type RoutedTextForm, numberSlotsSpellValue, readsEveryInteger, wholeTextPattern } from '../../interior.ts';
-import { DECIMAL_PARTS, kindNumberShape, numberSpelling, numericSlotShape, slotPattern, wholeTextShape, type NumberShape } from '../../../compiler/model/interior.ts';
+import { DECIMAL_PARTS, kindNumberShape, numberSpelling, numericSlotShape, slotPattern, spelledNumberShape, wholeTextShape, type NumberShape } from '../../../compiler/model/interior.ts';
 import { leafReDeclaration, takenKeywordEntries, wordSiteOf } from '../../factories.ts';
 import { wordLeafKinds } from '../../../compiler/model/reserved-wordsets.ts';
 import { fixedTextKinds, kindDiscriminantExprForId } from '../../kind-discriminant.ts';
@@ -951,6 +951,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 				multiple,
 				...emptiness,
 				...listed,
+				...(route.readsAsList === true ? { readsAsList: true as const } : {}),
 				seats: records,
 				...(reads === undefined ? {} : { reads })
 			},
@@ -1409,7 +1410,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		const builds = storageName(kind);
 		const builtId = id;
 		const seated = builder === undefined && !fixedText.has(node.kind) ? node.factoryShape : undefined;
-		const shape = kindNumberShape(node.kind, node);
+		const shape = spelledNumberShape(node.kind, node);
 		const combos = product(bareFormSlotsOf(kind, claimed, routed).map(({ slot, forms, bare }) => [...bare, null].map((choice) => ({ slot, forms, bare, choice }))));
 		if (combos.length > FORM_PRODUCT_LIMIT) formDiagnostics.push({ code: 'portable-form-product', path: entry.vocab, kinds: [kind], arms: combos.length });
 		const spelledHere = [...(routes.readEntries.get(kind) ?? [])]
@@ -1989,8 +1990,18 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		const stated = new Set(arms.flatMap(slotNames));
 		const listed = new Set(arms.flatMap(listSlotsOf));
 		const missingOf = (arm: Arm): string[] => [...stated].filter((name) => !slotNames(arm).includes(name)).sort();
-		const emptyOf = (arm: Arm): string[] => (arm.text === undefined && arm.entry.empty === true ? missingOf(arm).filter((name) => listed.has(name)) : []);
+		const shows = (copy: Arm, arm: Arm): boolean => copy !== arm && modelNode(model, copy.kind)?.shownAs.includes(arm.kind) === true;
+		const emptyOf = (arm: Arm): string[] => (arm.text === undefined && (arm.entry.empty === true || arms.some((other) => shows(arm, other))) ? missingOf(arm).filter((name) => listed.has(name)) : []);
 		const decidedOrder = decide(arms);
+		for (const arm of decidedOrder) {
+			const chosen = tests.get(arm)!.find((test) => 'variant' in test && test.default === true);
+			if (chosen === undefined || !('variant' in chosen)) continue;
+			const beside = decidedOrder.filter((other) => other !== arm && meet([arm, other]) && tests.get(other)!.some((test) => 'variant' in test && test.variant === chosen.variant));
+			for (const [slot, routes] of Map.groupBy(arm.arm.slots, ({ name }) => name)) {
+				const kinds = new Set(routes.flatMap(({ seats }) => seats.flatMap((seat) => seat.kinds)));
+				if (beside.some((other) => [...(other.slotKinds.get(slot) ?? [])].some((id) => !kinds.has(id)))) testWith(arm, { slot, kinds: sortedIds(kinds) });
+			}
+		}
 		const live = arms.filter((arm) => !dropped.has(arm));
 		const ownKinds = new Set(live.map((arm) => arm.arm.kind));
 		const standsAlone = (arm: Arm): boolean => admittedAt(arm).some(([holder]) => !ownKinds.has(holder));
@@ -1998,8 +2009,10 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		const covers = shared.filter((arm) => shared.every((other) => slotNames(other).every((name) => slotNames(arm).includes(name))));
 		const covering = covers.length === 1 ? covers : covers.filter((arm) => !covers.some((other) => modelNode(model, arm.kind)?.aliasStorage === other.kind));
 		const onlyWordsBeside = live.every((arm) => arm === covering[0] || arm.text !== undefined);
-		if (covering.length === 1 && (unpicked.size > 0 || onlyWordsBeside) && live.every((arm) => holders.has(arm))) {
-			holders.delete(covering[0]!);
+		const shown = live.find((arm) => live.some((other) => shows(other, arm)) && live.every((other) => other === arm || other.text !== undefined || shows(other, arm)));
+		const rooted = covering.length === 1 && (unpicked.size > 0 || onlyWordsBeside) ? covering[0] : shown;
+		if (rooted !== undefined && live.every((arm) => holders.has(arm))) {
+			holders.delete(rooted);
 			unpicked.clear();
 		}
 		const flagTestsOf = (arm: Arm): ReadonlyMap<string, boolean> => new Map(tests.get(arm)!.flatMap((test) => ('modifier' in test ? [[test.modifier, test.set] as const] : [])));

@@ -107,7 +107,9 @@ type _I1 =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| false
 	| number
+	| true
 	| ArmInput<BuildInput<JavaMap, 'attribute'>, attribute$Slots>
 	| JavaMap['nodes']['attribute']
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment'>, expression_assignment$Slots>
@@ -484,7 +486,9 @@ type _I3 =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| false
 	| number
+	| true
 	| ArmInput<BuildInput<JavaMap, 'argument.named'>, argument_named$Slots>
 	| ArmInput<TailInput<JavaMap, 'argument.named', 'named'>, argument_named$Slots>
 	| JavaMap['nodes']['argument.named']
@@ -854,7 +858,9 @@ type _I4 =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| false
 	| number
+	| true
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
 	| JavaMap['nodes']['expression.assignment']
@@ -1204,7 +1210,9 @@ type _I5 =
 	| Text<JavaMap, 'clause.case.label.default'>
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| false
 	| number
+	| true
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
 	| JavaMap['nodes']['expression.assignment']
@@ -3438,7 +3446,9 @@ type _I25 =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| false
 	| number
+	| true
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
 	| JavaMap['nodes']['expression.assignment']
@@ -3803,7 +3813,9 @@ type _I26 =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| false
 	| number
+	| true
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
 	| JavaMap['nodes']['expression.assignment']
@@ -4283,7 +4295,9 @@ type _I33 =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| false
 	| number
+	| true
 	| ArmInput<BuildInput<JavaMap, 'expression.call', 'method_invocation'>, expression_call$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call', 'call', 'method_invocation'>, expression_call$Slots>
 	| JavaMap['nodes']['expression.call']
@@ -4414,7 +4428,9 @@ type _I36 =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| false
 	| number
+	| true
 	| ArmInput<BuildInput<JavaMap, 'expression.call', 'method_invocation'>, expression_call$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call', 'call', 'method_invocation'>, expression_call$Slots>
 	| JavaMap['nodes']['expression.call']
@@ -4590,7 +4606,9 @@ type _I38 =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| false
 	| number
+	| true
 	| ArmInput<BuildInput<JavaMap, 'attribute'>, attribute$Slots>
 	| JavaMap['nodes']['attribute']
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment'>, expression_assignment$Slots>
@@ -4912,7 +4930,9 @@ type _I39 =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| false
 	| number
+	| true
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
 	| JavaMap['nodes']['expression.assignment']
@@ -5232,7 +5252,9 @@ type _I40 =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| false
 	| number
+	| true
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
 	| JavaMap['nodes']['expression.assignment']
@@ -5613,7 +5635,9 @@ type _I42 =
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'identifier.super'>
+	| false
 	| number
+	| true
 	| ArmInput<BuildInput<JavaMap, 'expression.call', 'method_invocation'>, expression_call$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call', 'call', 'method_invocation'>, expression_call$Slots>
 	| JavaMap['nodes']['expression.call']
@@ -5739,7 +5763,9 @@ type _I43 =
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'identifier.super'>
+	| false
 	| number
+	| true
 	| ArmInput<BuildInput<JavaMap, 'expression.call', 'method_invocation'>, expression_call$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call', 'call', 'method_invocation'>, expression_call$Slots>
 	| JavaMap['nodes']['expression.call']
@@ -5861,7 +5887,9 @@ type _I44 =
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'identifier.super'>
+	| false
 	| number
+	| true
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
 	| ArmInput<BuildInput<JavaMap, 'identifier.qualified', 'scoped_identifier'>, identifier_qualified$261$Slots>
@@ -5870,6 +5898,22 @@ type _I44 =
 			identifier_qualified$261$Slots
 	  >
 	| JavaMap['nodes']['identifier.qualified']
+	| {
+			readonly $path: 'literal.boolean.false';
+			readonly $value: false;
+	  }
+	| {
+			readonly $path: 'false';
+			readonly $value: false;
+	  }
+	| {
+			readonly $path: 'literal.boolean.true';
+			readonly $value: true;
+	  }
+	| {
+			readonly $path: 'true';
+			readonly $value: true;
+	  }
 	| {
 			readonly $path: 'literal.number.float';
 			readonly $value: number;
@@ -5911,7 +5955,9 @@ type _I46 =
 	| Text<JavaMap, 'type.primitive.integral.int32'>
 	| Text<JavaMap, 'type.primitive.integral.int64'>
 	| Text<JavaMap, 'type.primitive.integral.int8'>
+	| false
 	| number
+	| true
 	| ArmInput<BuildInput<JavaMap, 'expression.call', 'method_invocation'>, expression_call$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call', 'call', 'method_invocation'>, expression_call$Slots>
 	| JavaMap['nodes']['expression.call']
@@ -6040,7 +6086,9 @@ type _I48 =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| false
 	| number
+	| true
 	| ArmInput<BuildInput<JavaMap, 'expression.call', 'method_invocation'>, expression_call$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call', 'call', 'method_invocation'>, expression_call$Slots>
 	| JavaMap['nodes']['expression.call']
@@ -7861,7 +7909,10 @@ type literal_class$Slots = {
 	readonly type: literal_class$177_type$Item;
 };
 type literal_string$Slots = {
-	readonly elements: literal_string$326_elements$Item | literal_string$327_elements$Item;
+	readonly elements:
+		| literal_string$326_elements$Item
+		| literal_string$326_elements$kind$Item
+		| literal_string$327_elements$Item;
 };
 type literal_string_multiline$Slots = {
 	readonly elements: literal_string_multiline$327_elements$Item;
@@ -8017,6 +8068,10 @@ const argument_named$226_value = (value: argument_named$Slots['value']) => {
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -8258,7 +8313,12 @@ const argument_named$226_value = (value: argument_named$Slots['value']) => {
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -8311,6 +8371,10 @@ const attribute$224_arguments$item = (value: attribute$Slots['arguments']) => {
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -8555,7 +8619,12 @@ const attribute$224_arguments$item = (value: attribute$Slots['arguments']) => {
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -8608,6 +8677,10 @@ const clause_case_switch$190_guard = (value: clause_case_switch$Slots['guard']) 
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -8838,7 +8911,12 @@ const clause_case_switch$190_guard = (value: clause_case_switch$Slots['guard']) 
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -8865,6 +8943,10 @@ const clause_case_switch$190_labels$1 = (value: clause_case_switch$Slots['labels
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -9095,7 +9177,12 @@ const clause_case_switch$190_labels$1 = (value: clause_case_switch$Slots['labels
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -9381,6 +9468,10 @@ const clause_case_switch_rule$302_body = (value: clause_case_switch_rule$302$Slo
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -9610,7 +9701,12 @@ const clause_case_switch_rule$302_body = (value: clause_case_switch_rule$302$Slo
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -9637,6 +9733,10 @@ const clause_case_switch_rule$302_guard = (value: clause_case_switch_rule$302$Sl
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -9867,7 +9967,12 @@ const clause_case_switch_rule$302_guard = (value: clause_case_switch_rule$302$Sl
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -9894,6 +9999,10 @@ const clause_case_switch_rule$302_labels$1 = (value: clause_case_switch_rule$302
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -10124,7 +10233,12 @@ const clause_case_switch_rule$302_labels$1 = (value: clause_case_switch_rule$302
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -10431,6 +10545,10 @@ const clause_case_switch_rule$303_guard = (value: clause_case_switch_rule$303$Sl
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -10660,7 +10778,12 @@ const clause_case_switch_rule$303_guard = (value: clause_case_switch_rule$303$Sl
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -10687,6 +10810,10 @@ const clause_case_switch_rule$303_labels$1 = (value: clause_case_switch_rule$303
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -10917,7 +11044,12 @@ const clause_case_switch_rule$303_labels$1 = (value: clause_case_switch_rule$303
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -15112,6 +15244,10 @@ const declaration_member_enum_member$245_arguments = (value: declaration_member_
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -15341,7 +15477,12 @@ const declaration_member_enum_member$245_arguments = (value: declaration_member_
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -18264,6 +18405,10 @@ const declaration_member_method_signature$266_defaultValue = (
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -18504,7 +18649,12 @@ const declaration_member_method_signature$266_defaultValue = (
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -18989,6 +19139,10 @@ const declaration_member_method_signature_abstract$266_defaultValue = (
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -19230,7 +19384,12 @@ const declaration_member_method_signature_abstract$266_defaultValue = (
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -20102,6 +20261,10 @@ const declaration_member_method_signature_abstract_public$266_defaultValue = (
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -20343,7 +20506,12 @@ const declaration_member_method_signature_abstract_public$266_defaultValue = (
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -21574,6 +21742,10 @@ const declaration_member_method_signature_public$266_defaultValue = (
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -21815,7 +21987,12 @@ const declaration_member_method_signature_public$266_defaultValue = (
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -34025,6 +34202,10 @@ const declaration_variable$273_value = (value: declaration_variable$273$Slots['v
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -34261,7 +34442,12 @@ const declaration_variable$273_value = (value: declaration_variable$273$Slots['v
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -34599,6 +34785,10 @@ const declaration_variable$325$217_value = (value: declaration_variable$325$217$
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -34828,7 +35018,12 @@ const declaration_variable$325$217_value = (value: declaration_variable$325$217$
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -35172,6 +35367,10 @@ const declaration_variable_constant$325$217_value = (value: declaration_variable
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -35401,7 +35600,12 @@ const declaration_variable_constant$325$217_value = (value: declaration_variable
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -35464,6 +35668,10 @@ const expression_assignment$165_right = (value: expression_assignment$Slots['rig
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -35694,7 +35902,12 @@ const expression_assignment$165_right = (value: expression_assignment$Slots['rig
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -35757,6 +35970,10 @@ const expression_assignment_compound_add$165_right = (value: expression_assignme
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -35987,7 +36204,12 @@ const expression_assignment_compound_add$165_right = (value: expression_assignme
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -36057,6 +36279,10 @@ const expression_assignment_compound_bitwise_and$165_right = (
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -36287,7 +36513,12 @@ const expression_assignment_compound_bitwise_and$165_right = (
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -36357,6 +36588,10 @@ const expression_assignment_compound_bitwise_or$165_right = (
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -36587,7 +36822,12 @@ const expression_assignment_compound_bitwise_or$165_right = (
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -36657,6 +36897,10 @@ const expression_assignment_compound_bitwise_xor$165_right = (
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -36887,7 +37131,12 @@ const expression_assignment_compound_bitwise_xor$165_right = (
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -36952,6 +37201,10 @@ const expression_assignment_compound_divide$165_right = (
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -37182,7 +37435,12 @@ const expression_assignment_compound_divide$165_right = (
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -37247,6 +37505,10 @@ const expression_assignment_compound_modulo$165_right = (
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -37477,7 +37739,12 @@ const expression_assignment_compound_modulo$165_right = (
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -37547,6 +37814,10 @@ const expression_assignment_compound_multiply$165_right = (
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -37777,7 +38048,12 @@ const expression_assignment_compound_multiply$165_right = (
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -37847,6 +38123,10 @@ const expression_assignment_compound_shift_left$165_right = (
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -38077,7 +38357,12 @@ const expression_assignment_compound_shift_left$165_right = (
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -38147,6 +38432,10 @@ const expression_assignment_compound_shift_right$165_right = (
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -38377,7 +38666,12 @@ const expression_assignment_compound_shift_right$165_right = (
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -38448,6 +38742,10 @@ const expression_assignment_compound_shift_right_unsigned$165_right = (
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -38679,7 +38977,12 @@ const expression_assignment_compound_shift_right_unsigned$165_right = (
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -38749,6 +39052,10 @@ const expression_assignment_compound_subtract$165_right = (
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -38979,7 +39286,12 @@ const expression_assignment_compound_subtract$165_right = (
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -39006,6 +39318,10 @@ const expression_binary_arithmetic_add$166_left = (value: expression_binary_arit
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -39236,7 +39552,12 @@ const expression_binary_arithmetic_add$166_left = (value: expression_binary_arit
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -39263,6 +39584,10 @@ const expression_binary_arithmetic_add$166_right = (value: expression_binary_ari
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -39493,7 +39818,12 @@ const expression_binary_arithmetic_add$166_right = (value: expression_binary_ari
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -39520,6 +39850,10 @@ const expression_binary_arithmetic_divide$166_left = (value: expression_binary_a
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -39750,7 +40084,12 @@ const expression_binary_arithmetic_divide$166_left = (value: expression_binary_a
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -39777,6 +40116,10 @@ const expression_binary_arithmetic_divide$166_right = (value: expression_binary_
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -40007,7 +40350,12 @@ const expression_binary_arithmetic_divide$166_right = (value: expression_binary_
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -40034,6 +40382,10 @@ const expression_binary_arithmetic_modulo$166_left = (value: expression_binary_a
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -40264,7 +40616,12 @@ const expression_binary_arithmetic_modulo$166_left = (value: expression_binary_a
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -40291,6 +40648,10 @@ const expression_binary_arithmetic_modulo$166_right = (value: expression_binary_
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -40521,7 +40882,12 @@ const expression_binary_arithmetic_modulo$166_right = (value: expression_binary_
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -40548,6 +40914,10 @@ const expression_binary_arithmetic_multiply$166_left = (value: expression_binary
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -40778,7 +41148,12 @@ const expression_binary_arithmetic_multiply$166_left = (value: expression_binary
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -40807,6 +41182,10 @@ const expression_binary_arithmetic_multiply$166_right = (
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -41037,7 +41416,12 @@ const expression_binary_arithmetic_multiply$166_right = (
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -41064,6 +41448,10 @@ const expression_binary_arithmetic_subtract$166_left = (value: expression_binary
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -41294,7 +41682,12 @@ const expression_binary_arithmetic_subtract$166_left = (value: expression_binary
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -41323,6 +41716,10 @@ const expression_binary_arithmetic_subtract$166_right = (
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -41553,7 +41950,12 @@ const expression_binary_arithmetic_subtract$166_right = (
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -41580,6 +41982,10 @@ const expression_binary_bitwise_and$166_left = (value: expression_binary_bitwise
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -41810,7 +42216,12 @@ const expression_binary_bitwise_and$166_left = (value: expression_binary_bitwise
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -41837,6 +42248,10 @@ const expression_binary_bitwise_and$166_right = (value: expression_binary_bitwis
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -42067,7 +42482,12 @@ const expression_binary_bitwise_and$166_right = (value: expression_binary_bitwis
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -42094,6 +42514,10 @@ const expression_binary_bitwise_or$166_left = (value: expression_binary_bitwise_
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -42324,7 +42748,12 @@ const expression_binary_bitwise_or$166_left = (value: expression_binary_bitwise_
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -42351,6 +42780,10 @@ const expression_binary_bitwise_or$166_right = (value: expression_binary_bitwise
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -42581,7 +43014,12 @@ const expression_binary_bitwise_or$166_right = (value: expression_binary_bitwise
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -42608,6 +43046,10 @@ const expression_binary_bitwise_xor$166_left = (value: expression_binary_bitwise
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -42838,7 +43280,12 @@ const expression_binary_bitwise_xor$166_left = (value: expression_binary_bitwise
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -42865,6 +43312,10 @@ const expression_binary_bitwise_xor$166_right = (value: expression_binary_bitwis
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -43095,7 +43546,12 @@ const expression_binary_bitwise_xor$166_right = (value: expression_binary_bitwis
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -43122,6 +43578,10 @@ const expression_binary_comparison_equal$166_left = (value: expression_binary_co
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -43352,7 +43812,12 @@ const expression_binary_comparison_equal$166_left = (value: expression_binary_co
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -43379,6 +43844,10 @@ const expression_binary_comparison_equal$166_right = (value: expression_binary_c
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -43609,7 +44078,12 @@ const expression_binary_comparison_equal$166_right = (value: expression_binary_c
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -43636,6 +44110,10 @@ const expression_binary_comparison_greater$166_left = (value: expression_binary_
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -43866,7 +44344,12 @@ const expression_binary_comparison_greater$166_left = (value: expression_binary_
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -43893,6 +44376,10 @@ const expression_binary_comparison_greater$166_right = (value: expression_binary
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -44123,7 +44610,12 @@ const expression_binary_comparison_greater$166_right = (value: expression_binary
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -44152,6 +44644,10 @@ const expression_binary_comparison_greater_equal$166_left = (
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -44382,7 +44878,12 @@ const expression_binary_comparison_greater_equal$166_left = (
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -44411,6 +44912,10 @@ const expression_binary_comparison_greater_equal$166_right = (
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -44641,7 +45146,12 @@ const expression_binary_comparison_greater_equal$166_right = (
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -44668,6 +45178,10 @@ const expression_binary_comparison_less$166_left = (value: expression_binary_com
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -44898,7 +45412,12 @@ const expression_binary_comparison_less$166_left = (value: expression_binary_com
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -44925,6 +45444,10 @@ const expression_binary_comparison_less$166_right = (value: expression_binary_co
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -45155,7 +45678,12 @@ const expression_binary_comparison_less$166_right = (value: expression_binary_co
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -45184,6 +45712,10 @@ const expression_binary_comparison_less_equal$166_left = (
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -45414,7 +45946,12 @@ const expression_binary_comparison_less_equal$166_left = (
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -45443,6 +45980,10 @@ const expression_binary_comparison_less_equal$166_right = (
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -45673,7 +46214,12 @@ const expression_binary_comparison_less_equal$166_right = (
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -45702,6 +46248,10 @@ const expression_binary_comparison_not_equal$166_left = (
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -45932,7 +46482,12 @@ const expression_binary_comparison_not_equal$166_left = (
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -45961,6 +46516,10 @@ const expression_binary_comparison_not_equal$166_right = (
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -46191,7 +46750,12 @@ const expression_binary_comparison_not_equal$166_right = (
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -46218,6 +46782,10 @@ const expression_binary_logical_and$166_left = (value: expression_binary_logical
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -46448,7 +47016,12 @@ const expression_binary_logical_and$166_left = (value: expression_binary_logical
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -46475,6 +47048,10 @@ const expression_binary_logical_and$166_right = (value: expression_binary_logica
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -46705,7 +47282,12 @@ const expression_binary_logical_and$166_right = (value: expression_binary_logica
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -46732,6 +47314,10 @@ const expression_binary_logical_or$166_left = (value: expression_binary_logical_
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -46962,7 +47548,12 @@ const expression_binary_logical_or$166_left = (value: expression_binary_logical_
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -46989,6 +47580,10 @@ const expression_binary_logical_or$166_right = (value: expression_binary_logical
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -47219,7 +47814,12 @@ const expression_binary_logical_or$166_right = (value: expression_binary_logical
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -47248,6 +47848,10 @@ const expression_binary_membership_instanceof$167_left = (
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -47478,7 +48082,12 @@ const expression_binary_membership_instanceof$167_left = (
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -47573,6 +48182,10 @@ const expression_binary_shift_left$166_count = (value: expression_binary_shift_l
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -47803,7 +48416,12 @@ const expression_binary_shift_left$166_count = (value: expression_binary_shift_l
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -47830,6 +48448,10 @@ const expression_binary_shift_left$166_operand = (value: expression_binary_shift
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -48060,7 +48682,12 @@ const expression_binary_shift_left$166_operand = (value: expression_binary_shift
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -48087,6 +48714,10 @@ const expression_binary_shift_right$166_count = (value: expression_binary_shift_
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -48317,7 +48948,12 @@ const expression_binary_shift_right$166_count = (value: expression_binary_shift_
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -48344,6 +48980,10 @@ const expression_binary_shift_right$166_operand = (value: expression_binary_shif
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -48574,7 +49214,12 @@ const expression_binary_shift_right$166_operand = (value: expression_binary_shif
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -48603,6 +49248,10 @@ const expression_binary_shift_right_unsigned$166_count = (
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -48833,7 +49482,12 @@ const expression_binary_shift_right_unsigned$166_count = (
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -48862,6 +49516,10 @@ const expression_binary_shift_right_unsigned$166_operand = (
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -49092,7 +49750,12 @@ const expression_binary_shift_right_unsigned$166_operand = (
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -49119,6 +49782,11 @@ const expression_call$183_arguments = (value: expression_call$183_321$Slots['arg
 			return b.argumentList(literal_number_integer$2({ $path: 'literal.number.integer', $value: value }));
 		}
 		return b.argumentList(literal_number_float$135({ $path: 'literal.number.float', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return b.argumentList(literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.argumentList(literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (
@@ -49350,7 +50018,12 @@ const expression_call$183_arguments = (value: expression_call$183_321$Slots['arg
 			return b.argumentList(literal_number_integer_octal$4(value));
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return b.argumentList(literal_string$326(value));
 			return b.argumentList(literal_string$327(value));
 		case 'multiline':
@@ -49377,6 +50050,10 @@ const expression_call$183_arguments$item = (value: expression_call$183_321$Slots
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -49607,7 +50284,12 @@ const expression_call$183_arguments$item = (value: expression_call$183_321$Slots
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -49657,6 +50339,11 @@ const expression_call$321_arguments = (value: expression_call$183_321$Slots['arg
 		}
 		return b.argumentList(literal_number_float$135({ $path: 'literal.number.float', $value: value }));
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return b.argumentList(literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.argumentList(literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value }));
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -49887,7 +50574,12 @@ const expression_call$321_arguments = (value: expression_call$183_321$Slots['arg
 			return b.argumentList(literal_number_integer_octal$4(value));
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return b.argumentList(literal_string$326(value));
 			return b.argumentList(literal_string$327(value));
 		case 'multiline':
@@ -49914,6 +50606,10 @@ const expression_call$321_arguments$item = (value: expression_call$183_321$Slots
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -50144,7 +50840,12 @@ const expression_call$321_arguments$item = (value: expression_call$183_321$Slots
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -50250,6 +50951,10 @@ const expression_call_construct$179_arguments = (value: expression_call_construc
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -50480,7 +51185,12 @@ const expression_call_construct$179_arguments = (value: expression_call_construc
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -50811,6 +51521,10 @@ const expression_call_construct$324$178_arguments$item = (value: expression_call
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -51040,7 +51754,12 @@ const expression_call_construct$324$178_arguments$item = (value: expression_call
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -51314,6 +52033,10 @@ const expression_call_construct$324$178_object = (value: expression_call_constru
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -51412,7 +52135,12 @@ const expression_call_construct$324$178_object = (value: expression_call_constru
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -51498,6 +52226,11 @@ const expression_call_member$183_arguments = (value: expression_call_member$Slot
 			return b.argumentList(literal_number_integer$2({ $path: 'literal.number.integer', $value: value }));
 		}
 		return b.argumentList(literal_number_float$135({ $path: 'literal.number.float', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return b.argumentList(literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.argumentList(literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (
@@ -51729,7 +52462,12 @@ const expression_call_member$183_arguments = (value: expression_call_member$Slot
 			return b.argumentList(literal_number_integer_octal$4(value));
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return b.argumentList(literal_string$326(value));
 			return b.argumentList(literal_string$327(value));
 		case 'multiline':
@@ -51756,6 +52494,10 @@ const expression_call_member$183_arguments$item = (value: expression_call_member
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -51986,7 +52728,12 @@ const expression_call_member$183_arguments$item = (value: expression_call_member
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -52105,6 +52852,11 @@ const expression_call_member$322_arguments = (value: expression_call_member$Slot
 		}
 		return b.argumentList(literal_number_float$135({ $path: 'literal.number.float', $value: value }));
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return b.argumentList(literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.argumentList(literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value }));
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -52335,7 +53087,12 @@ const expression_call_member$322_arguments = (value: expression_call_member$Slot
 			return b.argumentList(literal_number_integer_octal$4(value));
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return b.argumentList(literal_string$326(value));
 			return b.argumentList(literal_string$327(value));
 		case 'multiline':
@@ -52362,6 +53119,10 @@ const expression_call_member$322_arguments$item = (value: expression_call_member
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -52592,7 +53353,12 @@ const expression_call_member$322_arguments$item = (value: expression_call_member
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -52694,7 +53460,12 @@ const expression_call_template$181_arguments = (value: expression_call_template$
 	switch (value.$path) {
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -52721,6 +53492,10 @@ const expression_call_template$181_callee = (value: expression_call_template$Slo
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -52820,7 +53595,12 @@ const expression_call_template$181_callee = (value: expression_call_template$Slo
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -52847,6 +53627,10 @@ const expression_cast$164_expression = (value: expression_cast$Slots['expression
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -52978,7 +53762,12 @@ const expression_cast$164_expression = (value: expression_cast$Slots['expression
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -53064,6 +53853,10 @@ const expression_collection_list$228_elements = (
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -53305,7 +54098,12 @@ const expression_collection_list$228_elements = (
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -53334,6 +54132,10 @@ const expression_collection_list$275_elements = (
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -53571,7 +54373,12 @@ const expression_collection_list$275_elements = (
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -53636,6 +54443,12 @@ const expression_collection_list$318_lengths = (value: expression_collection_lis
 			return b.dimensionsExpr({ length: literal_number_integer$2({ $path: 'literal.number.integer', $value: value }) });
 		}
 		return b.dimensionsExpr({ length: literal_number_float$135({ $path: 'literal.number.float', $value: value }) });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.dimensionsExpr({ length: literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value }) });
+		if (value === false)
+			return b.dimensionsExpr({ length: literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value }) });
 	}
 	if (isNode(value)) {
 		if (seated(value, [175])) return value;
@@ -53870,7 +54683,12 @@ const expression_collection_list$318_lengths = (value: expression_collection_lis
 			return b.dimensionsExpr({ length: literal_number_integer_octal$4(value) });
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return b.dimensionsExpr({ length: literal_string$326(value) });
 			return b.dimensionsExpr({ length: literal_string$327(value) });
 		case 'multiline':
@@ -53985,6 +54803,10 @@ const expression_collection_list$319_elements = (
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -54222,7 +55044,12 @@ const expression_collection_list$319_elements = (
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -54296,6 +55123,10 @@ const expression_conditional$170_alternative = (value: expression_conditional$Sl
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -54526,7 +55357,12 @@ const expression_conditional$170_alternative = (value: expression_conditional$Sl
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -54553,6 +55389,10 @@ const expression_conditional$170_condition = (value: expression_conditional$Slot
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -54783,7 +55623,12 @@ const expression_conditional$170_condition = (value: expression_conditional$Slot
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -54810,6 +55655,10 @@ const expression_conditional$170_consequence = (value: expression_conditional$Sl
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -55040,7 +55889,12 @@ const expression_conditional$170_consequence = (value: expression_conditional$Sl
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -55067,6 +55921,10 @@ const expression_interpolation$161_expression = (value: expression_interpolation
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -55297,7 +56155,12 @@ const expression_interpolation$161_expression = (value: expression_interpolation
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -55324,6 +56187,10 @@ const expression_lambda$168_body = (value: expression_lambda$Slots['body']) => {
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -55554,7 +56421,12 @@ const expression_lambda$168_body = (value: expression_lambda$Slots['body']) => {
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -55924,6 +56796,10 @@ const expression_member$180_object = (value: expression_member$315_316_180$Slots
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -56022,7 +56898,12 @@ const expression_member$180_object = (value: expression_member$315_316_180$Slots
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -56071,6 +56952,10 @@ const expression_member$308_object = (value: expression_member$308_320$183$Slots
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -56170,7 +57055,12 @@ const expression_member$308_object = (value: expression_member$308_320$183$Slots
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -56189,6 +57079,9 @@ const expression_member$315_object = (value: expression_member$315_316_180$Slots
 	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.member.object', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (typeof value === 'boolean') {
+		throw new Error('portable build: expression.member.object builds no boolean');
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 261])) return value;
@@ -56214,6 +57107,9 @@ const expression_member$316_object = (value: expression_member$315_316_180$Slots
 	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.member.object', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (typeof value === 'boolean') {
+		throw new Error('portable build: expression.member.object builds no boolean');
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 261])) return value;
@@ -56252,6 +57148,10 @@ const expression_member$320$183_object = (value: expression_member$308_320$183$S
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -56351,7 +57251,12 @@ const expression_member$320$183_object = (value: expression_member$308_320$183$S
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -56454,6 +57359,10 @@ const expression_member_reference$185_object = (value: expression_member_referen
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -56554,7 +57463,12 @@ const expression_member_reference$185_object = (value: expression_member_referen
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -56648,6 +57562,10 @@ const expression_parenthesized$176_expression = (value: expression_parenthesized
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -56878,7 +57796,12 @@ const expression_parenthesized$176_expression = (value: expression_parenthesized
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -56905,6 +57828,10 @@ const expression_subscript$182_index = (value: expression_subscript$Slots['index
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -57135,7 +58062,12 @@ const expression_subscript$182_index = (value: expression_subscript$Slots['index
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -57162,6 +58094,10 @@ const expression_subscript$182_object = (value: expression_subscript$Slots['obje
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -57261,7 +58197,12 @@ const expression_subscript$182_object = (value: expression_subscript$Slots['obje
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -57312,6 +58253,10 @@ const expression_switch$189_value = (value: expression_switch$Slots['value']) =>
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -57542,7 +58487,12 @@ const expression_switch$189_value = (value: expression_switch$Slots['value']) =>
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -57569,6 +58519,10 @@ const expression_unary_bitwise_not$171_argument = (value: expression_unary_bitwi
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -57799,7 +58753,12 @@ const expression_unary_bitwise_not$171_argument = (value: expression_unary_bitwi
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -57826,6 +58785,10 @@ const expression_unary_negation$171_argument = (value: expression_unary_negation
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -58056,7 +59019,12 @@ const expression_unary_negation$171_argument = (value: expression_unary_negation
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -58083,6 +59051,10 @@ const expression_unary_not$171_argument = (value: expression_unary_not$Slots['ar
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -58313,7 +59285,12 @@ const expression_unary_not$171_argument = (value: expression_unary_not$Slots['ar
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -58340,6 +59317,10 @@ const expression_unary_plus$171_argument = (value: expression_unary_plus$Slots['
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -58570,7 +59551,12 @@ const expression_unary_plus$171_argument = (value: expression_unary_plus$Slots['
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -58598,6 +59584,10 @@ const expression_update_decrement$330_argument = (value: expression_update_decre
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -58702,7 +59692,12 @@ const expression_update_decrement$330_argument = (value: expression_update_decre
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -58730,6 +59725,10 @@ const expression_update_decrement$331_argument = (value: expression_update_decre
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -58959,7 +59958,12 @@ const expression_update_decrement$331_argument = (value: expression_update_decre
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -58986,6 +59990,10 @@ const expression_update_increment$330_argument = (value: expression_update_incre
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -59091,7 +60099,12 @@ const expression_update_increment$330_argument = (value: expression_update_incre
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -59118,6 +60131,10 @@ const expression_update_increment$331_argument = (value: expression_update_incre
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -59348,7 +60365,12 @@ const expression_update_increment$331_argument = (value: expression_update_incre
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -60034,6 +61056,42 @@ const literal_string$326_elements = (value: literal_string$Slots['elements']) =>
 			return unbuilt('literal.string.elements', value);
 	}
 };
+type literal_string$326_elements$kind$Item = _I55;
+const literal_string$326_elements$kind = (value: literal_string$Slots['elements']): number | undefined => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:[^"\\]+))$/u.test(value)) return b.stringFragment(value).$type;
+		return b.stringFragment(value).$type;
+	}
+	if (typeof value === 'number') {
+		return undefined;
+	}
+	if (isNode(value)) return value.$type;
+	if (value === null || value === undefined) return undefined;
+	switch (value.$path) {
+		case undefined:
+		case 'interpolation':
+		case 'expression.interpolation':
+			return 161;
+		case 'escape':
+		case 'literal.string.escape':
+			if (
+				(typeof value.$value !== 'string' || /^(?:(?:[bstnfr"'\\]))$/u.test(value.$value)) &&
+				value.$value !== undefined
+			)
+				return 139;
+			if (
+				(typeof value.$value !== 'string' || /^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u.test(value.$value)) &&
+				value.$value !== undefined
+			)
+				return 140;
+			return 141;
+		case 'text':
+		case 'literal.string.text':
+			return 12;
+		default:
+			return undefined;
+	}
+};
 type literal_string$327_elements$Item = _I55;
 const literal_string$327_elements = (value: literal_string$Slots['elements']) => {
 	if (typeof value === 'string') {
@@ -60347,6 +61405,10 @@ const statement_assert$202_condition = (value: statement_assert$Slots['condition
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -60576,7 +61638,12 @@ const statement_assert$202_condition = (value: statement_assert$Slots['condition
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -60603,6 +61670,10 @@ const statement_assert$202_message = (value: statement_assert$Slots['message']) 
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -60833,7 +61904,12 @@ const statement_assert$202_message = (value: statement_assert$Slots['message']) 
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -61120,6 +62196,10 @@ const statement_break$207_expression = (value: statement_break$Slots['expression
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -61349,7 +62429,12 @@ const statement_break$207_expression = (value: statement_break$Slots['expression
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -62412,6 +63497,10 @@ const statement_lock$208_value = (value: statement_lock$Slots['value']) => {
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -62641,7 +63730,12 @@ const statement_lock$208_value = (value: statement_lock$Slots['value']) => {
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -62668,6 +63762,10 @@ const statement_loop_counted$220$1_condition = (value: statement_loop_counted$Sl
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -62898,7 +63996,12 @@ const statement_loop_counted$220$1_condition = (value: statement_loop_counted$Sl
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -63315,6 +64418,10 @@ const statement_loop_counted$220_condition = (value: statement_loop_counted$Slot
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -63544,7 +64651,12 @@ const statement_loop_counted$220_condition = (value: statement_loop_counted$Slot
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -64221,6 +65333,10 @@ const statement_loop_for_each$221_iterable = (value: statement_loop_for_each$Slo
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -64450,7 +65566,12 @@ const statement_loop_for_each$221_iterable = (value: statement_loop_for_each$Slo
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -65519,6 +66640,10 @@ const statement_return$206_expression = (value: statement_return$Slots['expressi
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -65748,7 +66873,12 @@ const statement_return$206_expression = (value: statement_return$Slots['expressi
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -65799,6 +66929,10 @@ const statement_switch$334_value = (value: statement_switch$Slots['value']) => {
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -66029,7 +67163,12 @@ const statement_switch$334_value = (value: statement_switch$Slots['value']) => {
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -66056,6 +67195,10 @@ const statement_throw$209_expression = (value: statement_throw$Slots['expression
 			return literal_number_integer$2({ $path: 'literal.number.integer', $value: value });
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -66286,7 +67429,12 @@ const statement_throw$209_expression = (value: statement_throw$Slots['expression
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -67178,6 +68326,10 @@ const type_element_dimension$175_length = (value: type_element_dimension$175$Slo
 		}
 		return literal_number_float$135({ $path: 'literal.number.float', $value: value });
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$7({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$8({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -67407,7 +68559,12 @@ const type_element_dimension$175_length = (value: type_element_dimension$175$Slo
 			return literal_number_integer_octal$4(value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+			if (
+				(value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+				(value.elements ?? []).every((item) =>
+					[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+				)
+			)
 				return literal_string$326(value);
 			return literal_string$327(value);
 		case 'multiline':
@@ -77289,7 +78446,12 @@ const literal_string = (
 	input: ArmInput<PathInput<JavaMap, 'literal.string'>, literal_string$Slots>
 ): ReturnType<typeof b.stringLiteralLine> | ReturnType<typeof b.stringLiteralTextBlock> => {
 	refuseOtherPath('literal.string', input);
-	if ((input.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+	if (
+		(input.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
+		(input.elements ?? []).every((item) =>
+			[12, 139, 140, 141, 161].includes(literal_string$326_elements$kind(item) ?? -1)
+		)
+	)
 		return literal_string$326(input);
 	return literal_string$327(input);
 };
@@ -77548,6 +78710,13 @@ const type_wildcard = (
 	refuseOtherPath('type.wildcard', input);
 	return type_wildcard$187(input);
 };
+const literal_boolean = (input: PathInput<JavaMap, 'literal.boolean'>) => {
+	refuseOtherPath('literal.boolean', input);
+	refuseUnheld('literal.boolean', input, ['$value']);
+	if (input.$value === true) return literal_boolean_true({ $path: 'literal.boolean.true', $value: input.$value });
+	if (input.$value === false) return literal_boolean_false({ $path: 'literal.boolean.false', $value: input.$value });
+	throw noFormBuildsError('java', 'literal.boolean', input, []);
+};
 const literal_number = (input: PathInput<JavaMap, 'literal.number'>) => {
 	refuseOtherPath('literal.number', input);
 	refuseUnheld('literal.number', input, ['$value']);
@@ -77719,7 +78888,7 @@ export const portableBuild = {
 	file: file,
 	identifier: Object.assign(identifier, { receiver: identifier_receiver, super: identifier_super }),
 	literal: {
-		boolean: { false: literal_boolean_false, true: literal_boolean_true },
+		boolean: Object.assign(literal_boolean, { false: literal_boolean_false, true: literal_boolean_true }),
 		character: literal_character,
 		class: literal_class,
 		null: literal_null,

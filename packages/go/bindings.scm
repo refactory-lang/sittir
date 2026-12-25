@@ -6,8 +6,8 @@
 
 ; ── file ───────────────────────────────────────────────────────────────────────
 (source_file) @file
-(source_file . (package_clause name: (_) @package))
-(source_file statements: (_) @statements)
+(source_file package: (package_clause name: (_) @package))
+(source_file statements: (source_file_statements item: (_) @statements))
 
 ; ── declaration: functions and methods ─────────────────────────────────────────
 ; A function without a body gives the signature of one that is implemented outside Go.
@@ -69,6 +69,7 @@
 (const_spec) @declaration.constant
 ((const_spec name: (identifier) @_n) @declaration.constant.public (#match? @_n "^[A-Z]"))
 ((const_spec name: (identifier) @_n) @declaration.constant.private (#match? @_n "^[a-z_]"))
+(const_spec type: (_) @type)
 (const_spec value: (_) @values)
 (const_spec value: (expression_list expression: (_) @values))
 (type_declaration) @declaration.type.list
@@ -355,8 +356,8 @@
 (escape_sequence) @literal.string.escape
 (interpreted_string_literal_content) @literal.string.text
 (raw_string_literal_content) @literal.string.text
-(true) @literal.boolean.true
-(false) @literal.boolean.false
+((true) @literal.boolean.true (#set! value true))
+((false) @literal.boolean.false (#set! value false))
 (nil) @literal.null
 
 ; ── identifier ─────────────────────────────────────────────────────────────────

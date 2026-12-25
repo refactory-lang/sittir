@@ -108,6 +108,8 @@ export const buildArgumentListElements = dispatched(() => backend().buildArgumen
 export const buildTypes = dispatched(() => backend().buildTypes);
 export const buildLiteralValueElements = dispatched(() => backend().buildLiteralValueElements);
 export const buildSpecialArgumentListGroup = dispatched(() => backend().buildSpecialArgumentListGroup);
+export const buildSourceFileStatements = dispatched(() => backend().buildSourceFileStatements);
+export const buildLineBreak = O.buildLineBreak;
 export const buildConstSpecList = dispatched(() => backend().buildConstSpecList);
 export const buildConstSpecs = dispatched(() => backend().buildConstSpecs);
 export const buildVarSpecs = dispatched(() => backend().buildVarSpecs);
@@ -284,6 +286,8 @@ export const _factoryMap = {
 	types: buildTypes,
 	literal_value_elements: buildLiteralValueElements,
 	special_argument_list_group: buildSpecialArgumentListGroup,
+	source_file_statements: buildSourceFileStatements,
+	line_break: buildLineBreak,
 	const_spec_list: buildConstSpecList,
 	const_specs: buildConstSpecs,
 	var_specs: buildVarSpecs,

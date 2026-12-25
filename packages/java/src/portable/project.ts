@@ -13944,7 +13944,7 @@ const literal_boolean_false$8 = (
 	_mode: number,
 	_extra?: any
 ): any => {
-	return { $path: 'literal.boolean.false' };
+	return { $path: 'literal.boolean.false', $value: false };
 };
 const literal_boolean_true$7 = (
 	_node: any,
@@ -13954,7 +13954,7 @@ const literal_boolean_true$7 = (
 	_mode: number,
 	_extra?: any
 ): any => {
-	return { $path: 'literal.boolean.true' };
+	return { $path: 'literal.boolean.true', $value: true };
 };
 const literal_character$9 = (
 	node: any,
@@ -19125,9 +19125,9 @@ const readNode = (
 const readId = (node: any): any => {
 	switch (node) {
 		case 7:
-			return { $path: 'literal.boolean.true' };
+			return { $path: 'literal.boolean.true', $value: true };
 		case 8:
-			return { $path: 'literal.boolean.false' };
+			return { $path: 'literal.boolean.false', $value: false };
 		case 17:
 			return { $path: 'literal.null' };
 		default:

@@ -5936,10 +5936,7 @@ declare module './statement.ts' {
 				| V.Statement.Export.All<G>
 				| V.Statement.Export.Default<G>;
 		}
-		interface Fallthrough<
-			G extends GrammarMap,
-			K extends gate.Under<'statement.fallthrough'> = 'statement.fallthrough'
-		> extends explicitFallthrough.Statement.Fallthrough<G, K> {}
+		type Fallthrough<G extends GrammarMap> = explicitFallthrough.Statement.Fallthrough<G>;
 		interface Global<
 			G extends GrammarMap,
 			K extends gate.Under<'statement.global'> = 'statement.global'

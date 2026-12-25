@@ -34,7 +34,7 @@ describe.each(engines)('a setter on a go field, which is named or embedded ($nod
 
 		it('refuses to leave a named field with no name, and gives an embedded one none to set', () => {
 			const { named, embedded } = fields();
-			expect(() => anySetters(named).names!()).toThrow(/names/);
+			expect(() => String(anySetters(named).names!())).toThrow(/name.*(?:at least one element|holds no item)|holds no item.*name/);
 			expect(anySetters(embedded).names).toBeUndefined();
 		});
 	});
