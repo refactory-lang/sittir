@@ -1,4 +1,4 @@
-import type { PortableBuildTable } from '@sittir/model/portable-table';
+import type { HoledSeat, PortableBuildTable } from '@sittir/model/portable-table';
 import type { SlotClaim } from '@sittir/model/portable-unread';
 import type { PortableCondition } from '@sittir/types';
 import type { GrammarInput, GrammarRoutes, ReadEntry } from '../../../bindings/routes.ts';
@@ -15,6 +15,7 @@ export interface PortableMapInput {
 	readonly readTest: (entry: ReadEntry) => readonly PortableCondition[];
 	readonly table: PortableBuildTable;
 	readonly claims: ReadonlyMap<number, readonly SlotClaim[]>;
+	readonly holes: readonly HoledSeat[];
 	readonly presetCarried: ReadonlySet<ReadEntry>;
 	readonly covered: ReadonlySet<ReadEntry>;
 	readonly totalIntegerReads: ReadonlySet<number>;

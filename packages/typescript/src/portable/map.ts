@@ -548,125 +548,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
-			readonly $forms:
-				| V.Form<never, never, { readonly labels: readonly ['default'] }>
-				| V.Form<never, never, {}, 'labels'>;
-			readonly $arms: {
-				readonly switch_case: V.Form<
-					never,
-					never,
-					{
-						readonly labels: readonly (
-							| V.Read<TypeScriptMap, 'expression.assignment'>
-							| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
-							| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
-							| V.Read<TypeScriptMap, 'expression.assignment.compound.bitwise_and'>
-							| V.Read<TypeScriptMap, 'expression.assignment.compound.bitwise_or'>
-							| V.Read<TypeScriptMap, 'expression.assignment.compound.bitwise_xor'>
-							| V.Read<TypeScriptMap, 'expression.assignment.compound.coalesce'>
-							| V.Read<TypeScriptMap, 'expression.assignment.compound.divide'>
-							| V.Read<TypeScriptMap, 'expression.assignment.compound.exponent'>
-							| V.Read<TypeScriptMap, 'expression.assignment.compound.modulo'>
-							| V.Read<TypeScriptMap, 'expression.assignment.compound.multiply'>
-							| V.Read<TypeScriptMap, 'expression.assignment.compound.or'>
-							| V.Read<TypeScriptMap, 'expression.assignment.compound.shift_left'>
-							| V.Read<TypeScriptMap, 'expression.assignment.compound.shift_right'>
-							| V.Read<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned'>
-							| V.Read<TypeScriptMap, 'expression.assignment.compound.subtract'>
-							| V.Read<TypeScriptMap, 'expression.await'>
-							| V.Read<TypeScriptMap, 'expression.binary.arithmetic.add'>
-							| V.Read<TypeScriptMap, 'expression.binary.arithmetic.divide'>
-							| V.Read<TypeScriptMap, 'expression.binary.arithmetic.exponent'>
-							| V.Read<TypeScriptMap, 'expression.binary.arithmetic.modulo'>
-							| V.Read<TypeScriptMap, 'expression.binary.arithmetic.multiply'>
-							| V.Read<TypeScriptMap, 'expression.binary.arithmetic.subtract'>
-							| V.Read<TypeScriptMap, 'expression.binary.bitwise.and'>
-							| V.Read<TypeScriptMap, 'expression.binary.bitwise.or'>
-							| V.Read<TypeScriptMap, 'expression.binary.bitwise.xor'>
-							| V.Read<TypeScriptMap, 'expression.binary.coalesce'>
-							| V.Read<TypeScriptMap, 'expression.binary.comparison.equal'>
-							| V.Read<TypeScriptMap, 'expression.binary.comparison.greater'>
-							| V.Read<TypeScriptMap, 'expression.binary.comparison.greater_equal'>
-							| V.Read<TypeScriptMap, 'expression.binary.comparison.less'>
-							| V.Read<TypeScriptMap, 'expression.binary.comparison.less_equal'>
-							| V.Read<TypeScriptMap, 'expression.binary.comparison.loose_equal'>
-							| V.Read<TypeScriptMap, 'expression.binary.comparison.loose_not_equal'>
-							| V.Read<TypeScriptMap, 'expression.binary.comparison.not_equal'>
-							| V.Read<TypeScriptMap, 'expression.binary.logical.and'>
-							| V.Read<TypeScriptMap, 'expression.binary.logical.or'>
-							| V.Read<TypeScriptMap, 'expression.binary.membership.in'>
-							| V.Read<TypeScriptMap, 'expression.binary.membership.instanceof'>
-							| V.Read<TypeScriptMap, 'expression.binary.shift.left'>
-							| V.Read<TypeScriptMap, 'expression.binary.shift.right'>
-							| V.Read<TypeScriptMap, 'expression.binary.shift.right_unsigned'>
-							| V.Read<TypeScriptMap, 'expression.call'>
-							| V.Read<TypeScriptMap, 'expression.call.construct'>
-							| V.Read<TypeScriptMap, 'expression.call.construct.bare'>
-							| V.Read<TypeScriptMap, 'expression.call.member'>
-							| V.Read<TypeScriptMap, 'expression.call.template'>
-							| V.Read<TypeScriptMap, 'expression.cast.assertion'>
-							| V.Read<TypeScriptMap, 'expression.cast.assertion.angle_bracket'>
-							| V.Read<TypeScriptMap, 'expression.cast.non_null'>
-							| V.Read<TypeScriptMap, 'expression.cast.satisfies'>
-							| V.Read<TypeScriptMap, 'expression.class'>
-							| V.Read<TypeScriptMap, 'expression.collection.list'>
-							| V.Read<TypeScriptMap, 'expression.collection.object'>
-							| V.Read<TypeScriptMap, 'expression.conditional'>
-							| V.Read<TypeScriptMap, 'expression.function'>
-							| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
-							| V.Read<TypeScriptMap, 'expression.lambda'>
-							| V.Read<TypeScriptMap, 'expression.member'>
-							| V.Text<TypeScriptMap, 'expression.meta'>
-							| V.Read<TypeScriptMap, 'expression.parenthesized'>
-							| V.Read<TypeScriptMap, 'expression.sequence'>
-							| V.Read<TypeScriptMap, 'expression.subscript'>
-							| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
-							| V.Read<TypeScriptMap, 'expression.unary.delete'>
-							| V.Read<TypeScriptMap, 'expression.unary.negation'>
-							| V.Read<TypeScriptMap, 'expression.unary.not'>
-							| V.Read<TypeScriptMap, 'expression.unary.plus'>
-							| V.Read<TypeScriptMap, 'expression.unary.typeof'>
-							| V.Read<TypeScriptMap, 'expression.unary.void'>
-							| V.Read<TypeScriptMap, 'expression.update.decrement'>
-							| V.Read<TypeScriptMap, 'expression.update.increment'>
-							| V.Read<TypeScriptMap, 'expression.yield'>
-							| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-							| V.Read<TypeScriptMap, 'identifier'>
-							| V.Text<TypeScriptMap, 'identifier'>
-							| V.Text<TypeScriptMap, 'identifier.receiver'>
-							| V.Text<TypeScriptMap, 'identifier.super'>
-							| V.Read<TypeScriptMap, 'literal.boolean.false'>
-							| V.Read<TypeScriptMap, 'literal.boolean.true'>
-							| V.Read<TypeScriptMap, 'literal.null'>
-							| V.Read<TypeScriptMap, 'literal.null.undefined'>
-							| V.Read<TypeScriptMap, 'literal.number.float'>
-							| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
-							| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
-							| V.Read<TypeScriptMap, 'literal.number.integer'>
-							| V.Read<TypeScriptMap, 'literal.number.integer.big'>
-							| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
-							| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
-							| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
-							| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
-							| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
-							| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
-							| V.Read<TypeScriptMap, 'literal.regex'>
-							| V.Read<TypeScriptMap, 'literal.string'>
-							| V.Read<TypeScriptMap, 'literal.string.interpolated'>
-							| 'import.meta'
-							| 'new.target'
-							| 'super'
-							| 'this'
-							| T.ArrowFunction.Parsed
-							| T.NumberFloatLeadingPoint.Parsed
-							| T.NumberFloatPoint.Parsed
-							| T.NumberFloatScientific.Parsed
-						)[];
-					},
-					'labels'
-				>;
-				readonly switch_default: V.Form<never, never, { readonly labels: readonly ['default'] }>;
-			};
+			readonly $forms: V.Form<never, never, { readonly labels: ['default'] }> | V.Form<never, never, {}, 'labels'>;
 		};
 		readonly 'clause.catch': {
 			readonly name:
@@ -1345,10 +1227,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified', 'qualified_identifier$468'>;
 			readonly $forms: V.Form<'name' | 'path', 'module'> | V.Form<'module' | 'name', 'path'>;
-			readonly $arms: {
-				readonly import_alias_entity_name: V.Form<'name' | 'path', 'module'>;
-				readonly import_alias_external_module_reference: V.Form<'module' | 'name', 'path'>;
-			};
 		};
 		readonly 'declaration.import.clause': {
 			readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
@@ -1368,10 +1246,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'default';
 			readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 			readonly $forms: V.Form<'name', 'export'> | V.Form<'export' | 'name'>;
-			readonly $arms: {
-				readonly import_specifier_name: V.Form<'name', 'export'>;
-				readonly import_specifier_renamed: V.Form<'export' | 'name'>;
-			};
 		};
 		readonly 'declaration.member.accessor.getter': {
 			readonly attributes: V.Read<TypeScriptMap, 'attribute'>;
@@ -6875,10 +6749,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'name', 'value'> | V.Form<'name' | 'value'>;
-			readonly $arms: {
-				readonly enum_assignment: V.Form<'name' | 'value'>;
-				readonly enum_body_element_name: V.Form<'name', 'value'>;
-			};
 		};
 		readonly 'declaration.member.field': {
 			readonly attributes: V.Read<TypeScriptMap, 'attribute'>;
@@ -20772,7 +20642,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 						never,
 						'name' | 'type' | 'value',
 						{
-							readonly declarators: readonly (
+							readonly declarators: (
 								| V.Read<TypeScriptMap, 'declaration.variable', 'for_binding'>
 								| V.Read<TypeScriptMap, 'declaration.variable.pattern', 'for_binding'>
 							)[];
@@ -20783,7 +20653,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 						never,
 						'name' | 'type' | 'value',
 						{
-							readonly declarators: readonly (
+							readonly declarators: (
 								| V.Read<
 										TypeScriptMap,
 										'declaration.variable',
@@ -20802,7 +20672,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 					never,
 					'name' | 'type' | 'value',
 					{
-						readonly declarators: readonly (
+						readonly declarators: (
 							| V.Read<TypeScriptMap, 'declaration.variable', 'for_binding'>
 							| V.Read<TypeScriptMap, 'declaration.variable.pattern', 'for_binding'>
 						)[];
@@ -20813,7 +20683,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 					never,
 					'name' | 'type' | 'value',
 					{
-						readonly declarators: readonly (
+						readonly declarators: (
 							| V.Read<
 									TypeScriptMap,
 									'declaration.variable',
@@ -20828,7 +20698,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 					never,
 					'name' | 'type' | 'value',
 					{
-						readonly declarators: readonly (
+						readonly declarators: (
 							| V.Read<
 									TypeScriptMap,
 									'declaration.variable',
@@ -20859,7 +20729,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 						never,
 						never,
 						{
-							readonly declarators: readonly (
+							readonly declarators: (
 								| V.Read<TypeScriptMap, 'declaration.variable', 'for_binding'>
 								| V.Read<TypeScriptMap, 'declaration.variable.pattern', 'for_binding'>
 							)[];
@@ -20870,7 +20740,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 						never,
 						never,
 						{
-							readonly declarators: readonly (
+							readonly declarators: (
 								| V.Read<
 										TypeScriptMap,
 										'declaration.variable',
@@ -20886,7 +20756,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 					never,
 					'name' | 'type' | 'value',
 					{
-						readonly declarators: readonly (
+						readonly declarators: (
 							| V.Read<TypeScriptMap, 'declaration.variable', 'for_binding'>
 							| V.Read<TypeScriptMap, 'declaration.variable.pattern', 'for_binding'>
 						)[];
@@ -20897,7 +20767,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 					never,
 					'name' | 'type' | 'value',
 					{
-						readonly declarators: readonly (
+						readonly declarators: (
 							| V.Read<
 									TypeScriptMap,
 									'declaration.variable',
@@ -20912,7 +20782,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 					never,
 					'name' | 'type' | 'value',
 					{
-						readonly declarators: readonly (
+						readonly declarators: (
 							| V.Read<
 									TypeScriptMap,
 									'declaration.variable',
@@ -21130,7 +21000,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 						never,
 						never,
 						{
-							readonly declarators: readonly (
+							readonly declarators: (
 								| V.Read<TypeScriptMap, 'declaration.variable', 'for_binding'>
 								| V.Read<TypeScriptMap, 'declaration.variable.pattern', 'for_binding'>
 							)[];
@@ -21141,7 +21011,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 						never,
 						never,
 						{
-							readonly declarators: readonly (
+							readonly declarators: (
 								| V.Read<
 										TypeScriptMap,
 										'declaration.variable',
@@ -21157,7 +21027,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 					never,
 					'name' | 'type' | 'value',
 					{
-						readonly declarators: readonly (
+						readonly declarators: (
 							| V.Read<TypeScriptMap, 'declaration.variable', 'for_binding'>
 							| V.Read<TypeScriptMap, 'declaration.variable.pattern', 'for_binding'>
 						)[];
@@ -21168,7 +21038,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 					never,
 					'name' | 'type' | 'value',
 					{
-						readonly declarators: readonly (
+						readonly declarators: (
 							| V.Read<
 									TypeScriptMap,
 									'declaration.variable',
@@ -21183,7 +21053,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 					never,
 					'name' | 'type' | 'value',
 					{
-						readonly declarators: readonly (
+						readonly declarators: (
 							| V.Read<
 									TypeScriptMap,
 									'declaration.variable',
@@ -21212,7 +21082,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 						never,
 						never,
 						{
-							readonly declarators: readonly (
+							readonly declarators: (
 								| V.Read<TypeScriptMap, 'declaration.variable', 'for_binding'>
 								| V.Read<TypeScriptMap, 'declaration.variable.pattern', 'for_binding'>
 							)[];
@@ -21223,7 +21093,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 						never,
 						never,
 						{
-							readonly declarators: readonly (
+							readonly declarators: (
 								| V.Read<
 										TypeScriptMap,
 										'declaration.variable',
@@ -21239,7 +21109,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 					never,
 					'name' | 'type' | 'value',
 					{
-						readonly declarators: readonly (
+						readonly declarators: (
 							| V.Read<TypeScriptMap, 'declaration.variable', 'for_binding'>
 							| V.Read<TypeScriptMap, 'declaration.variable.pattern', 'for_binding'>
 						)[];
@@ -21250,7 +21120,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 					never,
 					'name' | 'type' | 'value',
 					{
-						readonly declarators: readonly (
+						readonly declarators: (
 							| V.Read<
 									TypeScriptMap,
 									'declaration.variable',
@@ -21265,7 +21135,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 					never,
 					'name' | 'type' | 'value',
 					{
-						readonly declarators: readonly (
+						readonly declarators: (
 							| V.Read<
 									TypeScriptMap,
 									'declaration.variable',
@@ -29833,107 +29703,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'arguments' | 'callee'>;
-			readonly $arms: {
-				readonly call_expression_call: V.Form<
-					'arguments',
-					never,
-					{
-						readonly callee:
-							| V.Read<TypeScriptMap, 'expression.call'>
-							| V.Read<TypeScriptMap, 'expression.call.construct'>
-							| V.Read<TypeScriptMap, 'expression.call.construct.bare'>
-							| V.Text<TypeScriptMap, 'expression.call.import'>
-							| V.Read<TypeScriptMap, 'expression.call.member'>
-							| V.Read<TypeScriptMap, 'expression.call.template'>
-							| V.Read<TypeScriptMap, 'expression.cast.non_null'>
-							| V.Read<TypeScriptMap, 'expression.class'>
-							| V.Read<TypeScriptMap, 'expression.collection.list'>
-							| V.Read<TypeScriptMap, 'expression.collection.object'>
-							| V.Read<TypeScriptMap, 'expression.function'>
-							| V.Text<TypeScriptMap, 'expression.meta'>
-							| V.Read<TypeScriptMap, 'expression.parenthesized'>
-							| V.Read<TypeScriptMap, 'expression.subscript'>
-							| V.Read<TypeScriptMap, 'identifier'>
-							| V.Text<TypeScriptMap, 'identifier'>
-							| V.Text<TypeScriptMap, 'identifier.receiver'>
-							| V.Text<TypeScriptMap, 'identifier.super'>
-							| V.Read<TypeScriptMap, 'literal.boolean.false'>
-							| V.Read<TypeScriptMap, 'literal.boolean.true'>
-							| V.Read<TypeScriptMap, 'literal.null'>
-							| V.Read<TypeScriptMap, 'literal.null.undefined'>
-							| V.Read<TypeScriptMap, 'literal.number.float'>
-							| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
-							| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
-							| V.Read<TypeScriptMap, 'literal.number.integer'>
-							| V.Read<TypeScriptMap, 'literal.number.integer.big'>
-							| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
-							| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
-							| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
-							| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
-							| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
-							| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
-							| V.Read<TypeScriptMap, 'literal.regex'>
-							| V.Read<TypeScriptMap, 'literal.string'>
-							| V.Read<TypeScriptMap, 'literal.string.interpolated'>
-							| 'import'
-							| 'import.meta'
-							| 'new.target'
-							| 'super'
-							| 'this'
-							| T.NumberFloatLeadingPoint.Parsed
-							| T.NumberFloatPoint.Parsed
-							| T.NumberFloatScientific.Parsed;
-					}
-				>;
-				readonly call_expression_member: V.Form<
-					'arguments',
-					never,
-					{
-						readonly callee:
-							| V.Read<TypeScriptMap, 'expression.call'>
-							| V.Read<TypeScriptMap, 'expression.call.member'>
-							| V.Read<TypeScriptMap, 'expression.call.template'>
-							| V.Read<TypeScriptMap, 'expression.cast.non_null'>
-							| V.Read<TypeScriptMap, 'expression.class'>
-							| V.Read<TypeScriptMap, 'expression.collection.list'>
-							| V.Read<TypeScriptMap, 'expression.collection.object'>
-							| V.Read<TypeScriptMap, 'expression.function'>
-							| V.Read<TypeScriptMap, 'expression.member'>
-							| V.Text<TypeScriptMap, 'expression.meta'>
-							| V.Read<TypeScriptMap, 'expression.parenthesized'>
-							| V.Read<TypeScriptMap, 'expression.subscript'>
-							| V.Read<TypeScriptMap, 'identifier'>
-							| V.Text<TypeScriptMap, 'identifier'>
-							| V.Text<TypeScriptMap, 'identifier.receiver'>
-							| V.Text<TypeScriptMap, 'identifier.super'>
-							| V.Read<TypeScriptMap, 'literal.boolean.false'>
-							| V.Read<TypeScriptMap, 'literal.boolean.true'>
-							| V.Read<TypeScriptMap, 'literal.null'>
-							| V.Read<TypeScriptMap, 'literal.null.undefined'>
-							| V.Read<TypeScriptMap, 'literal.number.float'>
-							| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
-							| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
-							| V.Read<TypeScriptMap, 'literal.number.integer'>
-							| V.Read<TypeScriptMap, 'literal.number.integer.big'>
-							| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
-							| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
-							| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
-							| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
-							| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
-							| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
-							| V.Read<TypeScriptMap, 'literal.regex'>
-							| V.Read<TypeScriptMap, 'literal.string'>
-							| V.Read<TypeScriptMap, 'literal.string.interpolated'>
-							| 'import.meta'
-							| 'new.target'
-							| 'super'
-							| 'this'
-							| T.NumberFloatLeadingPoint.Parsed
-							| T.NumberFloatPoint.Parsed
-							| T.NumberFloatScientific.Parsed;
-					}
-				>;
-			};
 		};
 		readonly 'expression.call.construct': {
 			readonly arguments:
@@ -34648,28 +34417,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 						'literal.string.text',
 						'unescaped_double_string_fragment' | 'unescaped_single_string_fragment'
 				  >;
-			readonly $arms: {
-				readonly string_double: V.Form<
-					never,
-					never,
-					{
-						readonly elements?: readonly (
-							| V.Read<TypeScriptMap, 'literal.string.escape'>
-							| V.Read<TypeScriptMap, 'literal.string.text', 'unescaped_double_string_fragment'>
-						)[];
-					}
-				>;
-				readonly string_single: V.Form<
-					never,
-					never,
-					{
-						readonly elements?: readonly (
-							| V.Read<TypeScriptMap, 'literal.string.escape'>
-							| V.Read<TypeScriptMap, 'literal.string.text', 'unescaped_single_string_fragment'>
-						)[];
-					}
-				>;
-			};
 		};
 		readonly 'literal.string.escape': {
 			readonly elements: never;
@@ -35308,26 +35055,11 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Form<'name', 'attributes' | 'declaration' | 'exportClause' | 'module' | 'value'>
 				| V.Form<'declaration', 'exportClause' | 'module' | 'name' | 'value'>
 				| V.Form<'exportClause', 'attributes' | 'declaration' | 'name' | 'value'>;
-			readonly $arms: {
-				readonly export_statement_assignment: V.Form<
-					'value',
-					'attributes' | 'declaration' | 'exportClause' | 'module' | 'name'
-				>;
-				readonly export_statement_default_declaration: V.Form<
-					'declaration',
-					'exportClause' | 'module' | 'name' | 'value'
-				>;
-				readonly export_statement_default_from: V.Form<'exportClause', 'attributes' | 'declaration' | 'name' | 'value'>;
-				readonly export_statement_namespace_export: V.Form<
-					'name',
-					'attributes' | 'declaration' | 'exportClause' | 'module' | 'value'
-				>;
-			};
 		};
 		readonly 'statement.export.all': {
 			readonly attributes: never;
 			readonly declaration: never;
-			readonly exportClause: V.Read<TypeScriptMap, 'clause.export'> | V.Read<TypeScriptMap, 'clause.export.namespace'>;
+			readonly exportClause: never;
 			readonly module: V.Read<TypeScriptMap, 'literal.string'>;
 			readonly name: never;
 			readonly value: never;
@@ -40763,7 +40495,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'parameter'> | V.Form<'parameter' | 'type'>;
-			readonly $arms: { readonly asserts: V.Form<'parameter'>; readonly type_predicate: V.Form<'parameter' | 'type'> };
 		};
 		readonly 'type.primitive': {
 			readonly $text: PortableTexts['type.primitive'];
@@ -71480,9 +71211,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.interpolated': 'interpolated';
 			};
-		};
-		readonly 'statement.export.all': {
-			readonly exportClause: { readonly 'clause.export': 'export'; readonly 'clause.export.namespace': 'namespace' };
 		};
 		readonly 'statement.export.default': {
 			readonly declaration: {

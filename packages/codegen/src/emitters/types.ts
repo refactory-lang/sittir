@@ -1032,9 +1032,10 @@ export type FoldNarrowing = Pick<ReadonlySet<AssembledNode>, 'has'>;
 const foldNarrowings = new WeakMap<NodeMap, ReadonlyMap<AssembledNode, readonly (readonly [accessor: string, read: TypeExpression])[]>>();
 const settlingFoldNarrowings = new WeakSet<NodeMap>();
 
-export function foldNarrowingNameOf(member: AssembledNode): string {
-	return isFoldedCopy(member) ? `${member.foldedInto!.typeName}$${member.kindId}` : member.typeName;
-}
+export const foldMemberNameOf = (member: AssembledNode, nameOf: (node: AssembledNode) => string): string =>
+	isFoldedCopy(member) ? `${nameOf(member.foldedInto!)}$${member.kindId}` : nameOf(member);
+
+export const foldNarrowingNameOf = (member: AssembledNode): string => foldMemberNameOf(member, (node) => node.typeName);
 
 export function foldNarrowingsOf(nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): ReadonlyMap<AssembledNode, readonly (readonly [accessor: string, read: TypeExpression])[]> {
 	const cached = foldNarrowings.get(nodeMap);

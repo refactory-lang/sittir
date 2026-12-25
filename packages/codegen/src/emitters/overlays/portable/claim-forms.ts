@@ -1,0 +1,66 @@
+import type { SlotStep } from '@sittir/model/node-model-portable';
+import type { SlotModel } from '../../../bindings/facts.ts';
+import { concreteKinds, heldPath, heldSteps, modelNode, reachedBy, slotAnchor, type ChildTest, type Guaranteed, type ReadEntry } from '../../../bindings/routes.ts';
+import type { NodeMap } from '../../../compiler/types.ts';
+import { membershipKindsOf } from '../../membership.ts';
+
+export interface ClaimForm {
+	readonly path: readonly SlotStep[];
+	readonly kinds: readonly string[];
+}
+
+export interface ClaimForms {
+	readonly sameStep: (a: SlotStep, b: SlotStep) => boolean;
+	readonly stepsTo: (owner: string, subject: ChildTest['subject']) => readonly SlotStep[] | undefined;
+	readonly formOf: (kind: string, entry: ReadEntry) => ClaimForm | undefined;
+	readonly formBeyond: (kind: string, entry: ReadEntry, refining: ReadEntry) => ClaimForm | undefined;
+	readonly holdsKind: (kinds: readonly string[], held: string) => boolean;
+	readonly entersOtherKind: (path: readonly SlotStep[], guaranteed: Guaranteed) => boolean;
+}
+
+export function claimFormsOf(model: SlotModel, nodeMap: NodeMap): ClaimForms {
+	const storageName = (kind: string): string => modelNode(model, kind)?.kind ?? kind;
+	const sameStep = (a: SlotStep, b: SlotStep): boolean => storageName(a.owner) === storageName(b.owner) && a.slot === b.slot;
+	const stepsTo = (owner: string, { up, down }: ChildTest['subject']): readonly SlotStep[] | undefined => {
+		if (up !== 0) return undefined;
+		let holder: string | undefined = owner;
+		const out: SlotStep[] = [];
+		for (const selector of down) {
+			if (holder === undefined) return undefined;
+			const steps = heldSteps(model, holder, selector);
+			const last = steps?.at(-1);
+			if (steps === undefined || last === undefined) return undefined;
+			out.push(...heldPath(steps, slotAnchor(model, last.holder, selector)));
+			holder = selector.kind ?? undefined;
+		}
+		return out;
+	};
+	const formOf = (kind: string, { pins, claim, children }: ReadEntry): ClaimForm | undefined => {
+		const childTestsOnly = pins.length === 0 && claim.predicates.length === 0 && claim.tokens.length === 0 && claim.within.length === 0 && Object.keys(claim.fieldLiterals).length === 0;
+		if (!childTestsOnly) return undefined;
+		const tests = children.flatMap((child) => {
+			if (!('kinds' in child)) return [];
+			const path = stepsTo(kind, child.subject);
+			return path === undefined || path.length === 0 ? [] : [{ path, kinds: child.kinds }];
+		});
+		if (tests.length === 0 || tests.length < children.length) return undefined;
+		const deepest = tests.reduce((a, b) => (b.path.length > a.path.length ? b : a));
+		const implied = (test: ClaimForm): boolean =>
+			test === deepest ||
+			(test.path.length < deepest.path.length &&
+				test.path.every((step, i) => sameStep(step, deepest.path[i]!)) &&
+				test.kinds.length === 1 &&
+				storageName(test.kinds[0]!) === storageName(deepest.path[test.path.length]!.owner));
+		return tests.every(implied) ? deepest : undefined;
+	};
+	const formBeyond = (kind: string, entry: ReadEntry, refining: ReadEntry): ClaimForm | undefined =>
+		formOf(kind, { ...refining, children: refining.children.filter((child) => !entry.children.some((own) => JSON.stringify(own) === JSON.stringify(child))) });
+	const holdsKind = (kinds: readonly string[], held: string): boolean =>
+		kinds.some((named) => reachedBy(model, held, named).length > 0 || concreteKinds(model, [named]).flatMap((kind) => [kind, ...membershipKindsOf([kind], nodeMap)]).includes(held));
+	const entersOtherKind = (path: readonly SlotStep[], guaranteed: Guaranteed): boolean =>
+		path.slice(1).some((step, i) => {
+			const kinds = guaranteed.present(path.slice(0, i + 1));
+			return kinds !== undefined && kinds.length > 0 && !holdsKind(kinds, step.owner);
+		});
+	return { sameStep, stepsTo, formOf, formBeyond, holdsKind, entersOtherKind };
+}

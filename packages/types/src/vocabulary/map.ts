@@ -154,7 +154,7 @@ interface Misfit<P, M> {
 	readonly fitsNoDefault: `${P & string}.${M & string}`;
 }
 
-type FormMisfit<G extends GrammarMap, P extends keyof Defaults<G>, F> =
+type FormMisfit<G extends GrammarMap, P extends keyof Defaults<G>, F, N extends string = '$forms'> =
 	F extends Form<PropertyKey, PropertyKey, infer Members, PropertyKey, PropertyKey>
 		? {
 				readonly [M in keyof Members]-?: M extends keyof Defaults<G>[P]
@@ -166,7 +166,13 @@ type FormMisfit<G extends GrammarMap, P extends keyof Defaults<G>, F> =
 						: Misfit<P, M>
 					: Misfit<P, M>;
 			}[keyof Members]
-		: Misfit<P, '$forms'>;
+		: Misfit<P, N>;
+
+type ArmMisfit<G extends GrammarMap, P extends keyof Defaults<G>, Arms> = {
+	readonly [A in keyof Arms & string]-?:
+		| FormMisfit<G, P, Arms[A], `$arms.${A}`>
+		| (P extends keyof Paths<G> ? ([Applied<Paths<G>[P], Arms[A]>] extends [Formed<G, Paths<G>[P]>] ? never : Misfit<P, `$arms.${A}`>) : never);
+}[keyof Arms & string];
 
 type MemberMisfit<
 	G extends GrammarMap,
@@ -176,7 +182,7 @@ type MemberMisfit<
 	? M extends '$forms'
 		? FormMisfit<G, P, G['overrides'][P][M]>
 		: M extends '$arms'
-		? FormMisfit<G, P, G['overrides'][P][M][keyof G['overrides'][P][M]]>
+		? ArmMisfit<G, P, G['overrides'][P][M]>
 		: M extends '$text'
 			? [G['overrides'][P][M]] extends [string]
 				? P extends keyof TextPaths['texts']

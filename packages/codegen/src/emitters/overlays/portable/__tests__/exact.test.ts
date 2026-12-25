@@ -98,6 +98,25 @@ describe('exactSetsOf', () => {
 		expect(setIn(python, 'declaration.variable', 'name').kinds).toContain('pattern.expression.collection.tuple');
 	});
 
+	it("takes no route its claim's own tests rule out on the way: a member call's callee is a member, a qualified call's a qualified name", () => {
+		expect(setAt('expression.call.member', 'callee').kinds).toEqual(['expression.member']);
+		expect(setAt('expression.call.qualified', 'callee').kinds).toEqual(['identifier.qualified']);
+	});
+
+	it("leaves out of a base path's slot what a refinement takes several steps down: a plain call's callee is neither, with type arguments or without", () => {
+		const callees = setAt('expression.call', 'callee').kinds;
+		expect(callees).toContain('identifier');
+		expect(callees).not.toContain('expression.member');
+		expect(callees).not.toContain('identifier.qualified');
+	});
+
+	it("gives an enum member the fields of its own form, and none to the plain one", () => {
+		const fieldsOf = (path: string): readonly string[] => setAt(path, 'fields').kinds;
+		expect(fieldsOf('declaration.member.enum_member.struct')).toEqual(fieldsOf('declaration.type.struct'));
+		expect(fieldsOf('declaration.member.enum_member.tuple')).toEqual(fieldsOf('declaration.type.struct.tuple'));
+		expect(fieldsOf('declaration.member.enum_member')).toEqual([]);
+	});
+
 	it("leaves out of a base path's slot what its refinement's selector on that slot takes: a pattern-named declarator reads as declaration.variable.pattern", async () => {
 		const typescript = await exactOf('typescript');
 		expect(setIn(typescript, 'declaration.variable', 'name').kinds).toEqual(['identifier']);

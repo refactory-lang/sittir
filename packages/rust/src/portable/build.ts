@@ -6138,10 +6138,10 @@ type _I45 =
 	| ArmInput<TailInput<RustMap, 'expression.call.macro', 'macro'>, expression_call_macro$Slots>
 	| RustMap['nodes']['expression.call.macro']
 	| ArmInput<BuildInput<RustMap, 'expression.call.member'>, expression_call_member$Slots>
-	| ArmInput<TailInput<RustMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
+	| ArmInput<TailInput<RustMap, 'expression.call.member', 'member'>, expression_call_member$Slots>
 	| RustMap['nodes']['expression.call.member']
 	| ArmInput<BuildInput<RustMap, 'expression.call.qualified'>, expression_call_qualified$Slots>
-	| ArmInput<TailInput<RustMap, 'expression.call.qualified', 'call.qualified'>, expression_call_qualified$Slots>
+	| ArmInput<TailInput<RustMap, 'expression.call.qualified', 'qualified'>, expression_call_qualified$Slots>
 	| RustMap['nodes']['expression.call.qualified']
 	| ArmInput<BuildInput<RustMap, 'expression.cast.conversion'>, expression_cast_conversion$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.cast.conversion', 'conversion'>, expression_cast_conversion$Slots>
@@ -6278,15 +6278,9 @@ type _I46 =
 	| ArmInput<PathInput<RustMap, 'identifier.qualified'>, identifier_qualified$260$Slots>
 	| ArmInput<TailInput<RustMap, 'identifier.qualified', 'qualified'>, identifier_qualified$260$Slots>;
 type _I47 =
-	| Text<RustMap, 'identifier'>
-	| ArmInput<BuildInput<RustMap, 'expression.member'>, expression_member$Slots>
-	| ArmInput<TailInput<RustMap, 'expression.member', 'member'>, expression_member$Slots>
+	| ArmInput<PathInput<RustMap, 'expression.member'>, expression_member$Slots>
 	| RustMap['nodes']['expression.member'];
 type _I48 =
-	| Text<RustMap, 'identifier'>
-	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$260$Slots>
-	| ArmInput<TailInput<RustMap, 'identifier.qualified', 'qualified'>, identifier_qualified$260$Slots>;
-type _I49 =
 	| '()'
 	| 'false'
 	| 'self'
@@ -6637,14 +6631,14 @@ type _I49 =
 	| ArmInput<BuildInput<RustMap, 'statement.return'>, statement_return$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.return', 'return'>, statement_return$Slots>
 	| RustMap['nodes']['statement.return'];
-type _I50 =
+type _I49 =
 	| ArmInput<BuildInput<RustMap, 'element.struct.base'>, element_struct_base$Slots>
 	| ArmInput<TailInput<RustMap, 'element.struct.base', 'base'>, element_struct_base$Slots>
 	| RustMap['nodes']['element.struct.base']
 	| ArmInput<BuildInput<RustMap, 'element.struct.field'>, element_struct_field$Slots>
 	| ArmInput<TailInput<RustMap, 'element.struct.field', 'field'>, element_struct_field$Slots>
 	| RustMap['nodes']['element.struct.field'];
-type _I51 =
+type _I50 =
 	| Text<RustMap, 'identifier'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
@@ -6659,7 +6653,7 @@ type _I51 =
 			type_expression_instantiation_turbofish$Slots
 	  >
 	| RustMap['nodes']['type.expression.instantiation.turbofish'];
-type _I52 =
+type _I51 =
 	| Text<RustMap, 'identifier'>
 	| ArmInput<BuildInput<RustMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.member', 'member'>, expression_member$Slots>
@@ -6668,12 +6662,12 @@ type _I52 =
 	| RustMap['nodes']['identifier']
 	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$260$Slots>
 	| ArmInput<TailInput<RustMap, 'identifier.qualified', 'qualified'>, identifier_qualified$260$Slots>;
-type _I53 =
+type _I52 =
 	| string
 	| ArmInput<PathInput<RustMap, 'declaration.parameter'>, declaration_parameter$232$Slots>
 	| ArmInput<PathInput<RustMap, 'declaration.parameter'>, declaration_parameter$486$Slots>
 	| RustMap['nodes']['declaration.parameter'];
-type _I54 =
+type _I53 =
 	| '()'
 	| '_'
 	| 'false'
@@ -7019,8 +7013,8 @@ type _I54 =
 	| ArmInput<BuildInput<RustMap, 'statement.return'>, statement_return$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.return', 'return'>, statement_return$Slots>
 	| RustMap['nodes']['statement.return'];
-type _I55 = 'super' | Text<RustMap, 'identifier'> | BuildInput<RustMap, 'identifier'> | RustMap['nodes']['identifier'];
-type _I56 =
+type _I54 = 'super' | Text<RustMap, 'identifier'> | BuildInput<RustMap, 'identifier'> | RustMap['nodes']['identifier'];
+type _I55 =
 	| 'crate'
 	| 'self'
 	| 'super'
@@ -7039,7 +7033,7 @@ type _I56 =
 	| RustMap['nodes']['type.expression.instantiation.turbofish']
 	| ArmInput<BuildInput<RustMap, 'type.qualified'>, type_qualified$Slots>
 	| RustMap['nodes']['type.qualified'];
-type _I57 =
+type _I56 =
 	| 'crate'
 	| 'self'
 	| 'super'
@@ -7061,14 +7055,14 @@ type _I57 =
 	| RustMap['nodes']['type.expression.instantiation.turbofish']
 	| ArmInput<BuildInput<RustMap, 'type.qualified'>, type_qualified$Slots>
 	| RustMap['nodes']['type.qualified'];
-type _I58 =
+type _I57 =
 	| string
 	| {
 			readonly $path: 'literal.string.escape';
 			readonly $value: string;
 	  }
 	| RustMap['nodes']['literal.string.escape'];
-type _I59 =
+type _I58 =
 	| 'f32'
 	| 'f64'
 	| 'i128'
@@ -7083,7 +7077,7 @@ type _I59 =
 	| 'u64'
 	| 'u8'
 	| 'usize';
-type _I60 =
+type _I59 =
 	| Text<RustMap, 'literal.number.float'>
 	| number
 	| BuildInput<RustMap, 'literal.number.float'>
@@ -7101,7 +7095,7 @@ type _I60 =
 	| BuildInput<RustMap, 'literal.number.integer.octal'>
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
 	| RustMap['nodes']['literal.number.integer.octal'];
-type _I61 =
+type _I60 =
 	| Text<RustMap, 'literal.string.text'>
 	| BuildInput<RustMap, 'literal.string.escape'>
 	| TailInput<RustMap, 'literal.string.escape', 'escape'>
@@ -7109,21 +7103,21 @@ type _I61 =
 	| BuildInput<RustMap, 'literal.string.text'>
 	| TailInput<RustMap, 'literal.string.text', 'text'>
 	| RustMap['nodes']['literal.string.text'];
-type _I62 =
+type _I61 =
 	| BuildInput<RustMap, 'macro.token_tree.brace'>
 	| TailInput<RustMap, 'macro.token_tree.brace', 'brace'>
 	| BuildInput<RustMap, 'macro.token_tree.bracket'>
 	| TailInput<RustMap, 'macro.token_tree.bracket', 'bracket'>
 	| BuildInput<RustMap, 'macro.token_tree.paren'>
 	| TailInput<RustMap, 'macro.token_tree.paren', 'paren'>;
-type _I63 =
+type _I62 =
 	| ArmInput<BuildInput<RustMap, 'macro.token_tree.brace'>, macro_token_tree_brace$413$Slots>
 	| ArmInput<TailInput<RustMap, 'macro.token_tree.brace', 'brace'>, macro_token_tree_brace$413$Slots>
 	| ArmInput<BuildInput<RustMap, 'macro.token_tree.bracket'>, macro_token_tree_bracket$412$Slots>
 	| ArmInput<TailInput<RustMap, 'macro.token_tree.bracket', 'bracket'>, macro_token_tree_bracket$412$Slots>
 	| ArmInput<BuildInput<RustMap, 'macro.token_tree.paren'>, macro_token_tree_paren$411$Slots>
 	| ArmInput<TailInput<RustMap, 'macro.token_tree.paren', 'paren'>, macro_token_tree_paren$411$Slots>;
-type _I64 =
+type _I63 =
 	| '!'
 	| '!='
 	| '#'
@@ -7264,8 +7258,8 @@ type _I64 =
 	| BuildInput<RustMap, 'macro.group.paren'>
 	| TailInput<RustMap, 'macro.group.paren', 'paren'>
 	| RustMap['nodes']['macro.group.paren'];
-type _I65 = BuildInput<RustMap, 'macro.identifier.metavariable'> | RustMap['nodes']['macro.identifier.metavariable'];
-type _I66 =
+type _I64 = BuildInput<RustMap, 'macro.identifier.metavariable'> | RustMap['nodes']['macro.identifier.metavariable'];
+type _I65 =
 	| '!'
 	| '!='
 	| '#'
@@ -7459,7 +7453,7 @@ type _I66 =
 	| TailInput<RustMap, 'macro.token_tree.bracket', 'bracket'>
 	| BuildInput<RustMap, 'macro.token_tree.paren'>
 	| TailInput<RustMap, 'macro.token_tree.paren', 'paren'>;
-type _I67 =
+type _I66 =
 	| '!'
 	| '!='
 	| '#'
@@ -7611,7 +7605,7 @@ type _I67 =
 	| ArmInput<TailInput<RustMap, 'macro.token_tree.bracket', 'bracket'>, macro_token_tree_bracket$412$Slots>
 	| ArmInput<BuildInput<RustMap, 'macro.token_tree.paren'>, macro_token_tree_paren$411$Slots>
 	| ArmInput<TailInput<RustMap, 'macro.token_tree.paren', 'paren'>, macro_token_tree_paren$411$Slots>;
-type _I68 =
+type _I67 =
 	| BuildInput<RustMap, 'literal.string'>
 	| TailInput<RustMap, 'literal.string', 'string'>
 	| RustMap['nodes']['literal.string']
@@ -7621,7 +7615,7 @@ type _I68 =
 	| BuildInput<RustMap, 'literal.string.c'>
 	| TailInput<RustMap, 'literal.string.c', 'c'>
 	| RustMap['nodes']['literal.string.c'];
-type _I69 =
+type _I68 =
 	| Text<RustMap, 'identifier'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
@@ -7638,13 +7632,13 @@ type _I69 =
 			type_expression_instantiation_turbofish$Slots
 	  >
 	| RustMap['nodes']['type.expression.instantiation.turbofish'];
-type _I70 =
+type _I69 =
 	| '..'
 	| Text<RustMap, 'pattern.element.struct.base'>
 	| ArmInput<BuildInput<RustMap, 'pattern.element.struct.field'>, pattern_element_struct_field$Slots>
 	| ArmInput<TailInput<RustMap, 'pattern.element.struct.field', 'field'>, pattern_element_struct_field$Slots>
 	| RustMap['nodes']['pattern.element.struct.field'];
-type _I71 =
+type _I70 =
 	| 'crate'
 	| 'false'
 	| 'self'
@@ -7705,7 +7699,7 @@ type _I71 =
 	| BuildInput<RustMap, 'literal.string.raw'>
 	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
 	| RustMap['nodes']['literal.string.raw'];
-type _I72 =
+type _I71 =
 	| '..'
 	| '_'
 	| 'false'
@@ -7806,20 +7800,20 @@ type _I72 =
 	| ArmInput<BuildInput<RustMap, 'pattern.statement.block.const'>, pattern_statement_block_const$Slots>
 	| ArmInput<TailInput<RustMap, 'pattern.statement.block.const', 'const'>, pattern_statement_block_const$Slots>
 	| RustMap['nodes']['pattern.statement.block.const'];
-type _I73 = PathInput<RustMap, 'identifier.label'> | RustMap['nodes']['identifier.label'];
-type _I74 =
+type _I72 = PathInput<RustMap, 'identifier.label'> | RustMap['nodes']['identifier.label'];
+type _I73 =
 	| ArmInput<BuildInput<RustMap, 'statement.block'>, statement_block$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block', 'block'>, statement_block$Slots>
 	| RustMap['nodes']['statement.block']
 	| ArmInput<BuildInput<RustMap, 'statement.if'>, statement_if$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.if', 'if'>, statement_if$Slots>
 	| RustMap['nodes']['statement.if'];
-type _I75 =
+type _I74 =
 	| ArmInput<PathInput<RustMap, 'clause.case.match'>, clause_case_match$Slots>
 	| ArmInput<PathInput<RustMap, 'clause.case.match'>, clause_case_match$292$Slots>
 	| ArmInput<PathInput<RustMap, 'clause.case.match'>, clause_case_match$400$Slots>
 	| RustMap['nodes']['clause.case.match'];
-type _I76 =
+type _I75 =
 	| Text<RustMap, 'identifier'>
 	| ArmInput<BuildInput<RustMap, 'clause.bounds.higher_ranked'>, clause_bounds_higher_ranked$Slots>
 	| ArmInput<TailInput<RustMap, 'clause.bounds.higher_ranked', 'higher_ranked'>, clause_bounds_higher_ranked$Slots>
@@ -7849,13 +7843,13 @@ type _I76 =
 			type_expression_parenthesized$435$Slots
 	  >
 	| RustMap['nodes']['type.expression.parenthesized'];
-type _I77 =
+type _I76 =
 	| Text<RustMap, 'identifier'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| ArmInput<PathInput<RustMap, 'identifier.qualified'>, identifier_qualified$262$Slots>
 	| ArmInput<TailInput<RustMap, 'identifier.qualified', 'qualified'>, identifier_qualified$262$Slots>;
-type _I78 =
+type _I77 =
 	| '!'
 	| '()'
 	| 'bool'
@@ -116276,10 +116270,10 @@ const expression_call$273_callee = (value: expression_call$Slots['callee']) => {
 		case 'macro':
 		case 'expression.call.macro':
 			return expression_call_macro$256(value);
-		case 'call.member':
+		case 'member':
 		case 'expression.call.member':
 			return expression_call_member$273(value);
-		case 'call.qualified':
+		case 'qualified':
 		case 'expression.call.qualified':
 			return expression_call_qualified$273(value);
 		case 'conversion':
@@ -116600,10 +116594,10 @@ const expression_call$273_callee$1 = (value: expression_call$Slots['callee']) =>
 		case 'macro':
 		case 'expression.call.macro':
 			return unbuilt('expression.call.callee', value);
-		case 'call.member':
+		case 'member':
 		case 'expression.call.member':
 			return unbuilt('expression.call.callee', value);
-		case 'call.qualified':
+		case 'qualified':
 		case 'expression.call.qualified':
 			return unbuilt('expression.call.callee', value);
 		case 'conversion':
@@ -117570,13 +117564,7 @@ const expression_call_member$273_callee = (value: expression_call_member$Slots['
 		if (seated(value, [305])) return value;
 		return unseated('expression.call.member.callee', value);
 	}
-	switch (value.$path) {
-		case 'member':
-		case 'expression.member':
-			return expression_member$305(value);
-		default:
-			return unbuilt('expression.call.member.callee', value);
-	}
+	return expression_member$305(value);
 };
 type expression_call_member$273_callee$1$Item = _I47;
 const expression_call_member$273_callee$1 = (value: expression_call_member$Slots['callee']) => {
@@ -117590,13 +117578,7 @@ const expression_call_member$273_callee$1 = (value: expression_call_member$Slots
 		if (seated(value, [305])) return value;
 		return unseated('expression.call.member.callee', value);
 	}
-	switch (value.$path) {
-		case 'member':
-		case 'expression.member':
-			return expression_member$305(value);
-		default:
-			return unbuilt('expression.call.member.callee', value);
-	}
+	return expression_member$305(value);
 };
 type expression_call_member$273_typeArguments$item$Item = _I43;
 const expression_call_member$273_typeArguments$item = (value: expression_call_member$Slots['typeArguments']) => {
@@ -117981,7 +117963,7 @@ const expression_call_qualified$273_arguments$item = (value: expression_call_qua
 	}
 };
 type expression_call_qualified$273_callee$Item =
-	| _I48
+	| ArmInput<PathInput<RustMap, 'identifier.qualified'>, identifier_qualified$260$Slots>
 	| RustMap['narrowings']['expression.call.qualified']['callee']['identifier.qualified'];
 const expression_call_qualified$273_callee = (value: expression_call_qualified$Slots['callee']) => {
 	if (typeof value === 'string') {
@@ -117994,16 +117976,10 @@ const expression_call_qualified$273_callee = (value: expression_call_qualified$S
 		if (seated(value, [260])) return value;
 		return unseated('expression.call.qualified.callee', value);
 	}
-	switch (value.$path) {
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$260(value);
-		default:
-			return unbuilt('expression.call.qualified.callee', value);
-	}
+	return identifier_qualified$260(value);
 };
 type expression_call_qualified$273_callee$1$Item =
-	| _I48
+	| ArmInput<PathInput<RustMap, 'identifier.qualified'>, identifier_qualified$260$Slots>
 	| RustMap['narrowings']['expression.call.qualified']['callee']['identifier.qualified'];
 const expression_call_qualified$273_callee$1 = (value: expression_call_qualified$Slots['callee']) => {
 	if (typeof value === 'string') {
@@ -118016,13 +117992,7 @@ const expression_call_qualified$273_callee$1 = (value: expression_call_qualified
 		if (seated(value, [260])) return value;
 		return unseated('expression.call.qualified.callee', value);
 	}
-	switch (value.$path) {
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$260(value);
-		default:
-			return unbuilt('expression.call.qualified.callee', value);
-	}
+	return identifier_qualified$260(value);
 };
 type expression_call_qualified$273_typeArguments$item$Item = _I43;
 const expression_call_qualified$273_typeArguments$item = (value: expression_call_qualified$Slots['typeArguments']) => {
@@ -118520,7 +118490,7 @@ const expression_cast_conversion$270_type = (value: expression_cast_conversion$S
 	}
 };
 type expression_collection_list$445_elements$item$Item =
-	| _I49
+	| _I48
 	| RustMap['narrowings']['expression.collection.list']['elements']['identifier.qualified'];
 const expression_collection_list$445_elements$item = (value: expression_collection_list$Slots['elements']) => {
 	if (typeof value === 'string') {
@@ -119617,7 +119587,7 @@ const expression_collection_list_repeat$444_length = (value: expression_collecti
 			return unbuilt('expression.collection.list.repeat.length', value);
 	}
 };
-type expression_collection_struct$279_fields$item$Item = _I50;
+type expression_collection_struct$279_fields$item$Item = _I49;
 const expression_collection_struct$279_fields$item = (value: expression_collection_struct$Slots['fields']) => {
 	if (typeof value === 'string') {
 		return untexted('expression.collection.struct.fields', value);
@@ -119642,7 +119612,7 @@ const expression_collection_struct$279_fields$item = (value: expression_collecti
 	}
 };
 type expression_collection_struct$279_type$Item =
-	| _I51
+	| _I50
 	| RustMap['narrowings']['expression.collection.struct']['type']['identifier.qualified'];
 const expression_collection_struct$279_type = (value: expression_collection_struct$Slots['type']) => {
 	if (typeof value === 'string') {
@@ -119671,7 +119641,7 @@ const expression_collection_struct$279_type = (value: expression_collection_stru
 	}
 };
 type expression_collection_tuple$277_elements$item$Item =
-	| _I49
+	| _I48
 	| RustMap['narrowings']['expression.collection.tuple']['elements']['identifier.qualified'];
 const expression_collection_tuple$277_elements$item = (value: expression_collection_tuple$Slots['elements']) => {
 	if (typeof value === 'string') {
@@ -120039,7 +120009,7 @@ const expression_collection_tuple$277_elements$item = (value: expression_collect
 	}
 };
 type expression_instantiation$242_function$Item =
-	| _I52
+	| _I51
 	| RustMap['narrowings']['expression.instantiation']['function']['identifier.qualified'];
 const expression_instantiation$242_function = (value: expression_instantiation$Slots['function']) => {
 	if (typeof value === 'string') {
@@ -120081,7 +120051,7 @@ const expression_instantiation$242_typeArguments$item = (value: expression_insta
 	}
 	return element_type_argument$433(value);
 };
-type expression_lambda$375_parameters$Item = _I53;
+type expression_lambda$375_parameters$Item = _I52;
 const expression_lambda$375_parameters = (value: expression_lambda$Slots['parameters']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -120104,7 +120074,7 @@ const expression_lambda$375_parameters = (value: expression_lambda$Slots['parame
 		return b.closureParameters(declaration_parameter$232(value));
 	}
 };
-type expression_lambda$375_parameters$item$Item = _I53;
+type expression_lambda$375_parameters$item$Item = _I52;
 const expression_lambda$375_parameters$item = (value: expression_lambda$Slots['parameters']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -121324,7 +121294,7 @@ const expression_lambda$375_trailingExpression = (value: expression_lambda$Slots
 	}
 };
 type expression_lambda$376_body$Item =
-	| _I54
+	| _I53
 	| RustMap['narrowings']['expression.lambda']['body']['identifier.qualified'];
 const expression_lambda$376_body = (value: expression_lambda$Slots['body']) => {
 	if (typeof value === 'string') {
@@ -121691,7 +121661,7 @@ const expression_lambda$376_body = (value: expression_lambda$Slots['body']) => {
 			return unbuilt('expression.lambda.body', value);
 	}
 };
-type expression_lambda$376_parameters$Item = _I53;
+type expression_lambda$376_parameters$Item = _I52;
 const expression_lambda$376_parameters = (value: expression_lambda$Slots['parameters']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -121714,7 +121684,7 @@ const expression_lambda$376_parameters = (value: expression_lambda$Slots['parame
 		return b.closureParameters(declaration_parameter$232(value));
 	}
 };
-type expression_lambda$376_parameters$item$Item = _I53;
+type expression_lambda$376_parameters$item$Item = _I52;
 const expression_lambda$376_parameters$item = (value: expression_lambda$Slots['parameters']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -132013,7 +131983,7 @@ const identifier_lifetime$237_name = (value: identifier_lifetime$237_name$Item) 
 			return unbuilt('identifier.lifetime.name', value);
 	}
 };
-type identifier_qualified$260_name$Item = _I55;
+type identifier_qualified$260_name$Item = _I54;
 const identifier_qualified$260_name = (value: identifier_qualified$260_name$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -132046,7 +132016,7 @@ const identifier_qualified$260_name = (value: identifier_qualified$260_name$Item
 	}
 };
 type identifier_qualified$260_qualifier$Item =
-	| _I56
+	| _I55
 	| RustMap['narrowings']['identifier.qualified']['qualifier']['identifier.qualified'];
 const identifier_qualified$260_qualifier = (value: identifier_qualified$260_261$Slots['qualifier']) => {
 	if (typeof value === 'string') {
@@ -132100,7 +132070,7 @@ const identifier_qualified$260_qualifier = (value: identifier_qualified$260_261$
 			return unbuilt('identifier.qualified.qualifier', value);
 	}
 };
-type identifier_qualified$261_name$Item = _I55;
+type identifier_qualified$261_name$Item = _I54;
 const identifier_qualified$261_name = (value: identifier_qualified$261_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -132122,7 +132092,7 @@ const identifier_qualified$261_name = (value: identifier_qualified$261_name$Item
 	}
 };
 type identifier_qualified$261_qualifier$Item =
-	| _I56
+	| _I55
 	| RustMap['narrowings']['identifier.qualified']['qualifier']['identifier.qualified'];
 const identifier_qualified$261_qualifier = (value: identifier_qualified$260_261$Slots['qualifier']) => {
 	if (typeof value === 'string') {
@@ -132178,7 +132148,7 @@ const identifier_qualified$261_qualifier = (value: identifier_qualified$260_261$
 			return unbuilt('identifier.qualified.qualifier', value);
 	}
 };
-type identifier_qualified$262_name$Item = _I55;
+type identifier_qualified$262_name$Item = _I54;
 const identifier_qualified$262_name = (value: identifier_qualified$262_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -132200,7 +132170,7 @@ const identifier_qualified$262_name = (value: identifier_qualified$262_name$Item
 	}
 };
 type identifier_qualified$262_qualifier$Item =
-	| _I57
+	| _I56
 	| RustMap['narrowings']['identifier.qualified']['qualifier']['identifier.qualified'];
 const identifier_qualified$262_qualifier = (value: identifier_qualified$262$Slots['qualifier']) => {
 	if (typeof value === 'string') {
@@ -132257,7 +132227,7 @@ const identifier_qualified$262_qualifier = (value: identifier_qualified$262$Slot
 			return unbuilt('identifier.qualified.qualifier', value);
 	}
 };
-type literal_character$145_content$Item = _I58;
+type literal_character$145_content$Item = _I57;
 const literal_character$145_content = (value: literal_character$145_content$Item) => {
 	if (typeof value === 'string') {
 		return value;
@@ -132271,7 +132241,7 @@ const literal_character$145_content = (value: literal_character$145_content$Item
 	}
 	throw new Error('literal.character.content takes no structure');
 };
-type literal_character$147_content$Item = _I58;
+type literal_character$147_content$Item = _I57;
 const literal_character$147_content = (value: literal_character$147_content$Item) => {
 	if (typeof value === 'string') return untexted('literal.character.content', value);
 	if (partIs(value, 'literal.string.escape')) {
@@ -132285,7 +132255,7 @@ const literal_character$147_content = (value: literal_character$147_content$Item
 	}
 	throw new Error('literal.character.content takes no structure');
 };
-type literal_character$148_content$Item = _I58;
+type literal_character$148_content$Item = _I57;
 const literal_character$148_content = (value: literal_character$148_content$Item) => {
 	if (typeof value === 'string') return untexted('literal.character.content', value);
 	if (partIs(value, 'literal.string.escape')) {
@@ -132299,7 +132269,7 @@ const literal_character$148_content = (value: literal_character$148_content$Item
 	}
 	throw new Error('literal.character.content takes no structure');
 };
-type literal_character$149_content$Item = _I58;
+type literal_character$149_content$Item = _I57;
 const literal_character$149_content = (value: literal_character$149_content$Item) => {
 	if (typeof value === 'string') return untexted('literal.character.content', value);
 	if (partIs(value, 'literal.string.escape')) {
@@ -132313,7 +132283,7 @@ const literal_character$149_content = (value: literal_character$149_content$Item
 	}
 	throw new Error('literal.character.content takes no structure');
 };
-type literal_character$150_content$Item = _I58;
+type literal_character$150_content$Item = _I57;
 const literal_character$150_content = (value: literal_character$150_content$Item) => {
 	if (typeof value === 'string') return untexted('literal.character.content', value);
 	if (partIs(value, 'literal.string.escape')) {
@@ -132327,7 +132297,7 @@ const literal_character$150_content = (value: literal_character$150_content$Item
 	}
 	throw new Error('literal.character.content takes no structure');
 };
-type literal_number_integer$141_suffix$Item = _I59;
+type literal_number_integer$141_suffix$Item = _I58;
 const literal_number_integer$141_suffix = (value: literal_number_integer$141_suffix$Item) => {
 	if (typeof value === 'string') {
 		return value;
@@ -132340,7 +132310,7 @@ const literal_number_integer$141_suffix = (value: literal_number_integer$141_suf
 	}
 	throw new Error('literal.number.integer.suffix takes no structure');
 };
-type literal_number_integer_binary$143_suffix$Item = _I59;
+type literal_number_integer_binary$143_suffix$Item = _I58;
 const literal_number_integer_binary$143_suffix = (value: literal_number_integer_binary$143_suffix$Item) => {
 	if (typeof value === 'string') {
 		return value;
@@ -132353,7 +132323,7 @@ const literal_number_integer_binary$143_suffix = (value: literal_number_integer_
 	}
 	throw new Error('literal.number.integer.binary.suffix takes no structure');
 };
-type literal_number_integer_hex$142_suffix$Item = _I59;
+type literal_number_integer_hex$142_suffix$Item = _I58;
 const literal_number_integer_hex$142_suffix = (value: literal_number_integer_hex$142_suffix$Item) => {
 	if (typeof value === 'string') {
 		return value;
@@ -132366,7 +132336,7 @@ const literal_number_integer_hex$142_suffix = (value: literal_number_integer_hex
 	}
 	throw new Error('literal.number.integer.hex.suffix takes no structure');
 };
-type literal_number_integer_octal$144_suffix$Item = _I59;
+type literal_number_integer_octal$144_suffix$Item = _I58;
 const literal_number_integer_octal$144_suffix = (value: literal_number_integer_octal$144_suffix$Item) => {
 	if (typeof value === 'string') {
 		return value;
@@ -132379,7 +132349,7 @@ const literal_number_integer_octal$144_suffix = (value: literal_number_integer_o
 	}
 	throw new Error('literal.number.integer.octal.suffix takes no structure');
 };
-type literal_number_negative$327_value$Item = _I60;
+type literal_number_negative$327_value$Item = _I59;
 const literal_number_negative$327_value = (value: literal_number_negative$327_value$Item) => {
 	if (typeof value === 'string') {
 		return untexted('literal.number.negative.value', value);
@@ -132414,7 +132384,7 @@ const literal_number_negative$327_value = (value: literal_number_negative$327_va
 			return unbuilt('literal.number.negative.value', value);
 	}
 };
-type literal_string$329_elements$Item = _I61;
+type literal_string$329_elements$Item = _I60;
 const literal_string$329_elements = (value: literal_string$329_elements$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[^"\\]+))$/u.test(value)) return b.stringContent(value);
@@ -132450,7 +132420,7 @@ const literal_string$329_elements = (value: literal_string$329_elements$Item) =>
 			return unbuilt('literal.string.elements', value);
 	}
 };
-type literal_string_bytes$329_elements$Item = _I61;
+type literal_string_bytes$329_elements$Item = _I60;
 const literal_string_bytes$329_elements = (value: literal_string_bytes$329_elements$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[^"\\]+))$/u.test(value)) return b.stringContent(value);
@@ -132486,7 +132456,7 @@ const literal_string_bytes$329_elements = (value: literal_string_bytes$329_eleme
 			return unbuilt('literal.string.bytes.elements', value);
 	}
 };
-type literal_string_c$329_elements$Item = _I61;
+type literal_string_c$329_elements$Item = _I60;
 const literal_string_c$329_elements = (value: literal_string_c$329_elements$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[^"\\]+))$/u.test(value)) return b.stringContent(value);
@@ -132523,7 +132493,7 @@ const literal_string_c$329_elements = (value: literal_string_c$329_elements$Item
 	}
 };
 type macro_clause_case_match$181_matcher$Item =
-	| _I62
+	| _I61
 	| RustMap['narrowings']['macro.clause.case.match']['matcher']['macro.token_tree.brace']
 	| RustMap['narrowings']['macro.clause.case.match']['matcher']['macro.token_tree.bracket']
 	| RustMap['narrowings']['macro.clause.case.match']['matcher']['macro.token_tree.paren'];
@@ -132553,7 +132523,7 @@ const macro_clause_case_match$181_matcher = (value: macro_clause_case_match$181_
 	}
 };
 type macro_clause_case_match$181_transcriber$Item =
-	| _I63
+	| _I62
 	| RustMap['narrowings']['macro.clause.case.match']['transcriber']['macro.token_tree.brace']
 	| RustMap['narrowings']['macro.clause.case.match']['transcriber']['macro.token_tree.bracket']
 	| RustMap['narrowings']['macro.clause.case.match']['transcriber']['macro.token_tree.paren'];
@@ -132582,7 +132552,7 @@ const macro_clause_case_match$181_transcriber = (value: macro_clause_case_match$
 			return unbuilt('macro.clause.case.match.transcriber', value);
 	}
 };
-type macro_group$414_tokens$Item = _I64;
+type macro_group$414_tokens$Item = _I63;
 const macro_group$414_tokens = (value: macro_group$414_tokens$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -133002,7 +132972,7 @@ const macro_group$414_tokens = (value: macro_group$414_tokens$Item) => {
 			return unbuilt('macro.group.tokens', value);
 	}
 };
-type macro_group$415_tokens$Item = _I64;
+type macro_group$415_tokens$Item = _I63;
 const macro_group$415_tokens = (value: macro_group$415_tokens$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -133422,7 +133392,7 @@ const macro_group$415_tokens = (value: macro_group$415_tokens$Item) => {
 			return unbuilt('macro.group.tokens', value);
 	}
 };
-type macro_group$416_tokens$Item = _I64;
+type macro_group$416_tokens$Item = _I63;
 const macro_group$416_tokens = (value: macro_group$416_tokens$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -133842,7 +133812,7 @@ const macro_group$416_tokens = (value: macro_group$416_tokens$Item) => {
 			return unbuilt('macro.group.tokens', value);
 	}
 };
-type macro_group_brace$416_tokens$Item = _I64;
+type macro_group_brace$416_tokens$Item = _I63;
 const macro_group_brace$416_tokens = (value: macro_group_brace$416_tokens$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -134262,7 +134232,7 @@ const macro_group_brace$416_tokens = (value: macro_group_brace$416_tokens$Item) 
 			return unbuilt('macro.group.brace.tokens', value);
 	}
 };
-type macro_group_bracket$415_tokens$Item = _I64;
+type macro_group_bracket$415_tokens$Item = _I63;
 const macro_group_bracket$415_tokens = (value: macro_group_bracket$415_tokens$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -134682,7 +134652,7 @@ const macro_group_bracket$415_tokens = (value: macro_group_bracket$415_tokens$It
 			return unbuilt('macro.group.bracket.tokens', value);
 	}
 };
-type macro_group_paren$414_tokens$Item = _I64;
+type macro_group_paren$414_tokens$Item = _I63;
 const macro_group_paren$414_tokens = (value: macro_group_paren$414_tokens$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -135102,7 +135072,7 @@ const macro_group_paren$414_tokens = (value: macro_group_paren$414_tokens$Item) 
 			return unbuilt('macro.group.paren.tokens', value);
 	}
 };
-type macro_identifier_metavariable_block$184_name$Item = _I65;
+type macro_identifier_metavariable_block$184_name$Item = _I64;
 const macro_identifier_metavariable_block$184_name = (value: macro_identifier_metavariable_block$184_name$Item) => {
 	if (typeof value === 'string') {
 		return untexted('macro.identifier.metavariable.block.name', value);
@@ -135121,7 +135091,7 @@ const macro_identifier_metavariable_block$184_name = (value: macro_identifier_me
 			return unbuilt('macro.identifier.metavariable.block.name', value);
 	}
 };
-type macro_identifier_metavariable_expression$184_name$Item = _I65;
+type macro_identifier_metavariable_expression$184_name$Item = _I64;
 const macro_identifier_metavariable_expression$184_name = (
 	value: macro_identifier_metavariable_expression$184_name$Item
 ) => {
@@ -135145,7 +135115,7 @@ const macro_identifier_metavariable_expression$184_name = (
 			return unbuilt('macro.identifier.metavariable.expression.name', value);
 	}
 };
-type macro_identifier_metavariable_expression_edition_2021$184_name$Item = _I65;
+type macro_identifier_metavariable_expression_edition_2021$184_name$Item = _I64;
 const macro_identifier_metavariable_expression_edition_2021$184_name = (
 	value: macro_identifier_metavariable_expression_edition_2021$184_name$Item
 ) => {
@@ -135169,7 +135139,7 @@ const macro_identifier_metavariable_expression_edition_2021$184_name = (
 			return unbuilt('macro.identifier.metavariable.expression.edition_2021.name', value);
 	}
 };
-type macro_identifier_metavariable_identifier$184_name$Item = _I65;
+type macro_identifier_metavariable_identifier$184_name$Item = _I64;
 const macro_identifier_metavariable_identifier$184_name = (
 	value: macro_identifier_metavariable_identifier$184_name$Item
 ) => {
@@ -135193,7 +135163,7 @@ const macro_identifier_metavariable_identifier$184_name = (
 			return unbuilt('macro.identifier.metavariable.identifier.name', value);
 	}
 };
-type macro_identifier_metavariable_item$184_name$Item = _I65;
+type macro_identifier_metavariable_item$184_name$Item = _I64;
 const macro_identifier_metavariable_item$184_name = (value: macro_identifier_metavariable_item$184_name$Item) => {
 	if (typeof value === 'string') {
 		return untexted('macro.identifier.metavariable.item.name', value);
@@ -135212,7 +135182,7 @@ const macro_identifier_metavariable_item$184_name = (value: macro_identifier_met
 			return unbuilt('macro.identifier.metavariable.item.name', value);
 	}
 };
-type macro_identifier_metavariable_lifetime$184_name$Item = _I65;
+type macro_identifier_metavariable_lifetime$184_name$Item = _I64;
 const macro_identifier_metavariable_lifetime$184_name = (
 	value: macro_identifier_metavariable_lifetime$184_name$Item
 ) => {
@@ -135233,7 +135203,7 @@ const macro_identifier_metavariable_lifetime$184_name = (
 			return unbuilt('macro.identifier.metavariable.lifetime.name', value);
 	}
 };
-type macro_identifier_metavariable_literal$184_name$Item = _I65;
+type macro_identifier_metavariable_literal$184_name$Item = _I64;
 const macro_identifier_metavariable_literal$184_name = (value: macro_identifier_metavariable_literal$184_name$Item) => {
 	if (typeof value === 'string') {
 		return untexted('macro.identifier.metavariable.literal.name', value);
@@ -135252,7 +135222,7 @@ const macro_identifier_metavariable_literal$184_name = (value: macro_identifier_
 			return unbuilt('macro.identifier.metavariable.literal.name', value);
 	}
 };
-type macro_identifier_metavariable_meta$184_name$Item = _I65;
+type macro_identifier_metavariable_meta$184_name$Item = _I64;
 const macro_identifier_metavariable_meta$184_name = (value: macro_identifier_metavariable_meta$184_name$Item) => {
 	if (typeof value === 'string') {
 		return untexted('macro.identifier.metavariable.meta.name', value);
@@ -135271,7 +135241,7 @@ const macro_identifier_metavariable_meta$184_name = (value: macro_identifier_met
 			return unbuilt('macro.identifier.metavariable.meta.name', value);
 	}
 };
-type macro_identifier_metavariable_path$184_name$Item = _I65;
+type macro_identifier_metavariable_path$184_name$Item = _I64;
 const macro_identifier_metavariable_path$184_name = (value: macro_identifier_metavariable_path$184_name$Item) => {
 	if (typeof value === 'string') {
 		return untexted('macro.identifier.metavariable.path.name', value);
@@ -135290,7 +135260,7 @@ const macro_identifier_metavariable_path$184_name = (value: macro_identifier_met
 			return unbuilt('macro.identifier.metavariable.path.name', value);
 	}
 };
-type macro_identifier_metavariable_pattern$184_name$Item = _I65;
+type macro_identifier_metavariable_pattern$184_name$Item = _I64;
 const macro_identifier_metavariable_pattern$184_name = (value: macro_identifier_metavariable_pattern$184_name$Item) => {
 	if (typeof value === 'string') {
 		return untexted('macro.identifier.metavariable.pattern.name', value);
@@ -135309,7 +135279,7 @@ const macro_identifier_metavariable_pattern$184_name = (value: macro_identifier_
 			return unbuilt('macro.identifier.metavariable.pattern.name', value);
 	}
 };
-type macro_identifier_metavariable_pattern_parameter$184_name$Item = _I65;
+type macro_identifier_metavariable_pattern_parameter$184_name$Item = _I64;
 const macro_identifier_metavariable_pattern_parameter$184_name = (
 	value: macro_identifier_metavariable_pattern_parameter$184_name$Item
 ) => {
@@ -135333,7 +135303,7 @@ const macro_identifier_metavariable_pattern_parameter$184_name = (
 			return unbuilt('macro.identifier.metavariable.pattern.parameter.name', value);
 	}
 };
-type macro_identifier_metavariable_statement$184_name$Item = _I65;
+type macro_identifier_metavariable_statement$184_name$Item = _I64;
 const macro_identifier_metavariable_statement$184_name = (
 	value: macro_identifier_metavariable_statement$184_name$Item
 ) => {
@@ -135357,7 +135327,7 @@ const macro_identifier_metavariable_statement$184_name = (
 			return unbuilt('macro.identifier.metavariable.statement.name', value);
 	}
 };
-type macro_identifier_metavariable_token_tree$184_name$Item = _I65;
+type macro_identifier_metavariable_token_tree$184_name$Item = _I64;
 const macro_identifier_metavariable_token_tree$184_name = (
 	value: macro_identifier_metavariable_token_tree$184_name$Item
 ) => {
@@ -135381,7 +135351,7 @@ const macro_identifier_metavariable_token_tree$184_name = (
 			return unbuilt('macro.identifier.metavariable.token_tree.name', value);
 	}
 };
-type macro_identifier_metavariable_type$184_name$Item = _I65;
+type macro_identifier_metavariable_type$184_name$Item = _I64;
 const macro_identifier_metavariable_type$184_name = (value: macro_identifier_metavariable_type$184_name$Item) => {
 	if (typeof value === 'string') {
 		return untexted('macro.identifier.metavariable.type.name', value);
@@ -135400,7 +135370,7 @@ const macro_identifier_metavariable_type$184_name = (value: macro_identifier_met
 			return unbuilt('macro.identifier.metavariable.type.name', value);
 	}
 };
-type macro_identifier_metavariable_visibility$184_name$Item = _I65;
+type macro_identifier_metavariable_visibility$184_name$Item = _I64;
 const macro_identifier_metavariable_visibility$184_name = (
 	value: macro_identifier_metavariable_visibility$184_name$Item
 ) => {
@@ -135440,7 +135410,7 @@ const macro_repetition_one_or_more$185_separator = (value: macro_repetition_one_
 	throw new Error('macro.repetition.one_or_more.separator takes no structure');
 };
 type macro_repetition_one_or_more$185_tokens$Item =
-	| _I66
+	| _I65
 	| RustMap['narrowings']['macro.repetition.one_or_more']['tokens']['macro.token_tree.brace']
 	| RustMap['narrowings']['macro.repetition.one_or_more']['tokens']['macro.token_tree.bracket']
 	| RustMap['narrowings']['macro.repetition.one_or_more']['tokens']['macro.token_tree.paren'];
@@ -135934,7 +135904,7 @@ const macro_repetition_one_or_more$188_separator = (value: macro_repetition_one_
 	throw new Error('macro.repetition.one_or_more.separator takes no structure');
 };
 type macro_repetition_one_or_more$188_tokens$Item =
-	| _I67
+	| _I66
 	| RustMap['narrowings']['macro.repetition.one_or_more']['tokens']['macro.token_tree.brace']
 	| RustMap['narrowings']['macro.repetition.one_or_more']['tokens']['macro.token_tree.bracket']
 	| RustMap['narrowings']['macro.repetition.one_or_more']['tokens']['macro.token_tree.paren'];
@@ -136383,7 +136353,7 @@ const macro_repetition_zero_or_more$185_separator = (value: macro_repetition_zer
 	throw new Error('macro.repetition.zero_or_more.separator takes no structure');
 };
 type macro_repetition_zero_or_more$185_tokens$Item =
-	| _I66
+	| _I65
 	| RustMap['narrowings']['macro.repetition.zero_or_more']['tokens']['macro.token_tree.brace']
 	| RustMap['narrowings']['macro.repetition.zero_or_more']['tokens']['macro.token_tree.bracket']
 	| RustMap['narrowings']['macro.repetition.zero_or_more']['tokens']['macro.token_tree.paren'];
@@ -136877,7 +136847,7 @@ const macro_repetition_zero_or_more$188_separator = (value: macro_repetition_zer
 	throw new Error('macro.repetition.zero_or_more.separator takes no structure');
 };
 type macro_repetition_zero_or_more$188_tokens$Item =
-	| _I67
+	| _I66
 	| RustMap['narrowings']['macro.repetition.zero_or_more']['tokens']['macro.token_tree.brace']
 	| RustMap['narrowings']['macro.repetition.zero_or_more']['tokens']['macro.token_tree.bracket']
 	| RustMap['narrowings']['macro.repetition.zero_or_more']['tokens']['macro.token_tree.paren'];
@@ -137326,7 +137296,7 @@ const macro_repetition_zero_or_one$185_separator = (value: macro_repetition_zero
 	throw new Error('macro.repetition.zero_or_one.separator takes no structure');
 };
 type macro_repetition_zero_or_one$185_tokens$Item =
-	| _I66
+	| _I65
 	| RustMap['narrowings']['macro.repetition.zero_or_one']['tokens']['macro.token_tree.brace']
 	| RustMap['narrowings']['macro.repetition.zero_or_one']['tokens']['macro.token_tree.bracket']
 	| RustMap['narrowings']['macro.repetition.zero_or_one']['tokens']['macro.token_tree.paren'];
@@ -137820,7 +137790,7 @@ const macro_repetition_zero_or_one$188_separator = (value: macro_repetition_zero
 	throw new Error('macro.repetition.zero_or_one.separator takes no structure');
 };
 type macro_repetition_zero_or_one$188_tokens$Item =
-	| _I67
+	| _I66
 	| RustMap['narrowings']['macro.repetition.zero_or_one']['tokens']['macro.token_tree.brace']
 	| RustMap['narrowings']['macro.repetition.zero_or_one']['tokens']['macro.token_tree.bracket']
 	| RustMap['narrowings']['macro.repetition.zero_or_one']['tokens']['macro.token_tree.paren'];
@@ -138254,7 +138224,7 @@ const macro_repetition_zero_or_one$188_tokens = (value: macro_repetition_zero_or
 	}
 };
 type macro_token_tree_brace$410_tokens$Item =
-	| _I66
+	| _I65
 	| RustMap['narrowings']['macro.token_tree.brace']['tokens']['macro.token_tree.brace']
 	| RustMap['narrowings']['macro.token_tree.brace']['tokens']['macro.token_tree.bracket']
 	| RustMap['narrowings']['macro.token_tree.brace']['tokens']['macro.token_tree.paren'];
@@ -138733,7 +138703,7 @@ const macro_token_tree_brace$410_tokens = (value: macro_token_tree_brace$410_tok
 	}
 };
 type macro_token_tree_brace$413_tokens$Item =
-	| _I67
+	| _I66
 	| RustMap['narrowings']['macro.token_tree.brace']['tokens']['macro.token_tree.brace']
 	| RustMap['narrowings']['macro.token_tree.brace']['tokens']['macro.token_tree.bracket']
 	| RustMap['narrowings']['macro.token_tree.brace']['tokens']['macro.token_tree.paren'];
@@ -139167,7 +139137,7 @@ const macro_token_tree_brace$413_tokens = (value: macro_token_tree_brace$413$Slo
 	}
 };
 type macro_token_tree_bracket$409_tokens$Item =
-	| _I66
+	| _I65
 	| RustMap['narrowings']['macro.token_tree.bracket']['tokens']['macro.token_tree.brace']
 	| RustMap['narrowings']['macro.token_tree.bracket']['tokens']['macro.token_tree.bracket']
 	| RustMap['narrowings']['macro.token_tree.bracket']['tokens']['macro.token_tree.paren'];
@@ -139646,7 +139616,7 @@ const macro_token_tree_bracket$409_tokens = (value: macro_token_tree_bracket$409
 	}
 };
 type macro_token_tree_bracket$412_tokens$Item =
-	| _I67
+	| _I66
 	| RustMap['narrowings']['macro.token_tree.bracket']['tokens']['macro.token_tree.brace']
 	| RustMap['narrowings']['macro.token_tree.bracket']['tokens']['macro.token_tree.bracket']
 	| RustMap['narrowings']['macro.token_tree.bracket']['tokens']['macro.token_tree.paren'];
@@ -140080,7 +140050,7 @@ const macro_token_tree_bracket$412_tokens = (value: macro_token_tree_bracket$412
 	}
 };
 type macro_token_tree_paren$408_tokens$Item =
-	| _I66
+	| _I65
 	| RustMap['narrowings']['macro.token_tree.paren']['tokens']['macro.token_tree.brace']
 	| RustMap['narrowings']['macro.token_tree.paren']['tokens']['macro.token_tree.bracket']
 	| RustMap['narrowings']['macro.token_tree.paren']['tokens']['macro.token_tree.paren'];
@@ -140559,7 +140529,7 @@ const macro_token_tree_paren$408_tokens = (value: macro_token_tree_paren$408_tok
 	}
 };
 type macro_token_tree_paren$411_tokens$Item =
-	| _I67
+	| _I66
 	| RustMap['narrowings']['macro.token_tree.paren']['tokens']['macro.token_tree.brace']
 	| RustMap['narrowings']['macro.token_tree.paren']['tokens']['macro.token_tree.bracket']
 	| RustMap['narrowings']['macro.token_tree.paren']['tokens']['macro.token_tree.paren'];
@@ -140992,7 +140962,7 @@ const macro_token_tree_paren$411_tokens = (value: macro_token_tree_paren$411$Slo
 			return unbuilt('macro.token_tree.paren.tokens', value);
 	}
 };
-type modifier_extern$233_abi$Item = _I68;
+type modifier_extern$233_abi$Item = _I67;
 const modifier_extern$233_abi = (value: modifier_extern$233_abi$Item) => {
 	if (typeof value === 'string') {
 		return untexted('modifier.extern.abi', value);
@@ -142250,7 +142220,7 @@ const pattern_expression_call_construct$315_arguments$item = (
 	}
 };
 type pattern_expression_call_construct$315_type$Item =
-	| _I69
+	| _I68
 	| RustMap['narrowings']['pattern.expression.call.construct']['type']['identifier.qualified'];
 const pattern_expression_call_construct$315_type = (value: pattern_expression_call_construct$Slots['type']) => {
 	if (typeof value === 'string') {
@@ -142278,7 +142248,7 @@ const pattern_expression_call_construct$315_type = (value: pattern_expression_ca
 			return unbuilt('pattern.expression.call.construct.type', value);
 	}
 };
-type pattern_expression_call_construct$316_fields$item$Item = _I70;
+type pattern_expression_call_construct$316_fields$item$Item = _I69;
 const pattern_expression_call_construct$316_fields$item = (
 	value: pattern_expression_call_construct$Slots['fields']
 ) => {
@@ -142307,7 +142277,7 @@ const pattern_expression_call_construct$316_fields$item = (
 	}
 };
 type pattern_expression_call_construct$316_type$Item =
-	| _I69
+	| _I68
 	| RustMap['narrowings']['pattern.expression.call.construct']['type']['identifier.qualified'];
 const pattern_expression_call_construct$316_type = (value: pattern_expression_call_construct$Slots['type']) => {
 	if (typeof value === 'string') {
@@ -142985,7 +142955,7 @@ const pattern_expression_parenthesized$439_pattern = (value: pattern_expression_
 	}
 };
 type pattern_expression_range$424_start$Item =
-	| _I71
+	| _I70
 	| RustMap['narrowings']['pattern.expression.range']['start']['identifier.qualified'];
 const pattern_expression_range$424_start = (value: pattern_expression_range$Slots['start']) => {
 	if (typeof value === 'string') {
@@ -143128,7 +143098,7 @@ const pattern_expression_range$424_start = (value: pattern_expression_range$Slot
 	}
 };
 type pattern_expression_range_exclusive$422_end$Item =
-	| _I71
+	| _I70
 	| RustMap['narrowings']['pattern.expression.range.exclusive']['end']['identifier.qualified'];
 const pattern_expression_range_exclusive$422_end = (value: pattern_expression_range_exclusive$Slots['end']) => {
 	if (typeof value === 'string') {
@@ -143271,7 +143241,7 @@ const pattern_expression_range_exclusive$422_end = (value: pattern_expression_ra
 	}
 };
 type pattern_expression_range_exclusive$423_end$Item =
-	| _I71
+	| _I70
 	| RustMap['narrowings']['pattern.expression.range.exclusive']['end']['identifier.qualified'];
 const pattern_expression_range_exclusive$423_end = (value: pattern_expression_range_exclusive$Slots['end']) => {
 	if (typeof value === 'string') {
@@ -143414,7 +143384,7 @@ const pattern_expression_range_exclusive$423_end = (value: pattern_expression_ra
 	}
 };
 type pattern_expression_range_exclusive$423_start$Item =
-	| _I71
+	| _I70
 	| RustMap['narrowings']['pattern.expression.range.exclusive']['start']['identifier.qualified'];
 const pattern_expression_range_exclusive$423_start = (value: pattern_expression_range_exclusive$Slots['start']) => {
 	if (typeof value === 'string') {
@@ -143557,7 +143527,7 @@ const pattern_expression_range_exclusive$423_start = (value: pattern_expression_
 	}
 };
 type pattern_expression_range_exclusive$424_start$Item =
-	| _I71
+	| _I70
 	| RustMap['narrowings']['pattern.expression.range.exclusive']['start']['identifier.qualified'];
 const pattern_expression_range_exclusive$424_start = (value: pattern_expression_range_exclusive$Slots['start']) => {
 	if (typeof value === 'string') {
@@ -143700,7 +143670,7 @@ const pattern_expression_range_exclusive$424_start = (value: pattern_expression_
 	}
 };
 type pattern_expression_range_inclusive$422_end$Item =
-	| _I71
+	| _I70
 	| RustMap['narrowings']['pattern.expression.range.inclusive']['end']['identifier.qualified'];
 const pattern_expression_range_inclusive$422_end = (value: pattern_expression_range_inclusive$Slots['end']) => {
 	if (typeof value === 'string') {
@@ -143843,7 +143813,7 @@ const pattern_expression_range_inclusive$422_end = (value: pattern_expression_ra
 	}
 };
 type pattern_expression_range_inclusive$423_end$Item =
-	| _I71
+	| _I70
 	| RustMap['narrowings']['pattern.expression.range.inclusive']['end']['identifier.qualified'];
 const pattern_expression_range_inclusive$423_end = (value: pattern_expression_range_inclusive$Slots['end']) => {
 	if (typeof value === 'string') {
@@ -143986,7 +143956,7 @@ const pattern_expression_range_inclusive$423_end = (value: pattern_expression_ra
 	}
 };
 type pattern_expression_range_inclusive$423_start$Item =
-	| _I71
+	| _I70
 	| RustMap['narrowings']['pattern.expression.range.inclusive']['start']['identifier.qualified'];
 const pattern_expression_range_inclusive$423_start = (value: pattern_expression_range_inclusive$Slots['start']) => {
 	if (typeof value === 'string') {
@@ -144129,7 +144099,7 @@ const pattern_expression_range_inclusive$423_start = (value: pattern_expression_
 	}
 };
 type pattern_expression_range_inclusive_legacy$423_end$Item =
-	| _I71
+	| _I70
 	| RustMap['narrowings']['pattern.expression.range.inclusive.legacy']['end']['identifier.qualified'];
 const pattern_expression_range_inclusive_legacy$423_end = (
 	value: pattern_expression_range_inclusive_legacy$Slots['end']
@@ -144274,7 +144244,7 @@ const pattern_expression_range_inclusive_legacy$423_end = (
 	}
 };
 type pattern_expression_range_inclusive_legacy$423_start$Item =
-	| _I71
+	| _I70
 	| RustMap['narrowings']['pattern.expression.range.inclusive.legacy']['start']['identifier.qualified'];
 const pattern_expression_range_inclusive_legacy$423_start = (
 	value: pattern_expression_range_inclusive_legacy$Slots['start']
@@ -144419,7 +144389,7 @@ const pattern_expression_range_inclusive_legacy$423_start = (
 	}
 };
 type pattern_expression_reference$323_pattern$Item =
-	| _I72
+	| _I71
 	| RustMap['narrowings']['pattern.expression.reference']['pattern']['identifier.qualified'];
 const pattern_expression_reference$323_pattern = (value: pattern_expression_reference$Slots['pattern']) => {
 	if (typeof value === 'string') {
@@ -145665,7 +145635,7 @@ const pattern_statement_block_const$487_trailingExpression = (
 			return unbuilt('pattern.statement.block.const.trailingExpression', value);
 	}
 };
-type statement_block$310_label$Item = _I73;
+type statement_block$310_label$Item = _I72;
 const statement_block$310_label = (value: statement_block$310_label$Item) => {
 	if (typeof value === 'string') {
 		return untexted('statement.block.label', value);
@@ -152532,7 +152502,7 @@ const statement_break$301_expression = (value: statement_break$Slots['expression
 			return unbuilt('statement.break.expression', value);
 	}
 };
-type statement_break$301_label$Item = _I73;
+type statement_break$301_label$Item = _I72;
 const statement_break$301_label = (value: statement_break$301_label$Item) => {
 	if (typeof value === 'string') {
 		return untexted('statement.break.label', value);
@@ -152546,7 +152516,7 @@ const statement_break$301_label = (value: statement_break$301_label$Item) => {
 	}
 	return identifier_label$300(value);
 };
-type statement_continue$302_label$Item = _I73;
+type statement_continue$302_label$Item = _I72;
 const statement_continue$302_label = (value: statement_continue$302_label$Item) => {
 	if (typeof value === 'string') {
 		return untexted('statement.continue.label', value);
@@ -152560,7 +152530,7 @@ const statement_continue$302_label = (value: statement_continue$302_label$Item) 
 	}
 	return identifier_label$300(value);
 };
-type statement_if$284_alternative$Item = _I74;
+type statement_if$284_alternative$Item = _I73;
 const statement_if$284_alternative = (value: statement_if$Slots['alternative']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.if.alternative', value);
@@ -154473,7 +154443,7 @@ const statement_import_public_restricted$223_path = (value: statement_import_pub
 			return unbuilt('statement.import.public.restricted.path', value);
 	}
 };
-type statement_loop$295_label$Item = _I73;
+type statement_loop$295_label$Item = _I72;
 const statement_loop$295_label = (value: statement_loop$295_label$Item) => {
 	if (typeof value === 'string') {
 		return untexted('statement.loop.label', value);
@@ -155933,7 +155903,7 @@ const statement_loop_for_each$296_iterable = (value: statement_loop_for_each$Slo
 			return unbuilt('statement.loop.for_each.iterable', value);
 	}
 };
-type statement_loop_for_each$296_label$Item = _I73;
+type statement_loop_for_each$296_label$Item = _I72;
 const statement_loop_for_each$296_label = (value: statement_loop_for_each$296_label$Item) => {
 	if (typeof value === 'string') {
 		return untexted('statement.loop.for_each.label', value);
@@ -157581,7 +157551,7 @@ const statement_loop_while$294_condition = (value: statement_loop_while$Slots['c
 			return unbuilt('statement.loop.while.condition', value);
 	}
 };
-type statement_loop_while$294_label$Item = _I73;
+type statement_loop_while$294_label$Item = _I72;
 const statement_loop_while$294_label = (value: statement_loop_while$294_label$Item) => {
 	if (typeof value === 'string') {
 		return untexted('statement.loop.while.label', value);
@@ -158676,7 +158646,7 @@ const statement_loop_while$294_trailingExpression = (value: statement_loop_while
 			return unbuilt('statement.loop.while.trailingExpression', value);
 	}
 };
-type statement_match$289_arms$Item = _I75;
+type statement_match$289_arms$Item = _I74;
 const statement_match$289_arms = (value: statement_match$Slots['arms']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.match.arms', value);
@@ -158699,7 +158669,7 @@ const statement_match$289_arms = (value: statement_match$Slots['arms']) => {
 		return clause_case_match$401(value);
 	return clause_case_match$400(value);
 };
-type statement_match$289_arms$last$Item = _I75;
+type statement_match$289_arms$last$Item = _I74;
 const statement_match$289_arms$last = (value: statement_match$Slots['arms']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.match.arms', value);
@@ -159443,7 +159413,7 @@ const statement_return$271_expression = (value: statement_return$Slots['expressi
 			return unbuilt('statement.return.expression', value);
 	}
 };
-type type_abstract$252_bounds$Item = _I76 | RustMap['narrowings']['type.abstract']['bounds']['identifier.qualified'];
+type type_abstract$252_bounds$Item = _I75 | RustMap['narrowings']['type.abstract']['bounds']['identifier.qualified'];
 const type_abstract$252_bounds = (value: type_abstract$Slots['bounds']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -159488,7 +159458,7 @@ const type_abstract$252_bounds = (value: type_abstract$Slots['bounds']) => {
 			return unbuilt('type.abstract.bounds', value);
 	}
 };
-type type_dynamic$253_bounds$Item = _I76 | RustMap['narrowings']['type.dynamic']['bounds']['identifier.qualified'];
+type type_dynamic$253_bounds$Item = _I75 | RustMap['narrowings']['type.dynamic']['bounds']['identifier.qualified'];
 const type_dynamic$253_bounds = (value: type_dynamic$Slots['bounds']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -159534,7 +159504,7 @@ const type_dynamic$253_bounds = (value: type_dynamic$Slots['bounds']) => {
 	}
 };
 type type_dynamic_bare$245_bounds$Item =
-	| _I76
+	| _I75
 	| RustMap['narrowings']['type.dynamic.bare']['bounds']['identifier.qualified'];
 const type_dynamic_bare$245_bounds = (value: type_dynamic_bare$Slots['bounds']) => {
 	if (typeof value === 'string') {
@@ -160628,7 +160598,7 @@ const type_expression_function$386_returnType = (value: type_expression_function
 	}
 };
 type type_expression_function$386_trait$Item =
-	| _I77
+	| _I76
 	| RustMap['narrowings']['type.expression.function']['trait']['identifier.qualified'];
 const type_expression_function$386_trait = (value: type_expression_function$Slots['trait']) => {
 	if (typeof value === 'string') {
@@ -160994,7 +160964,7 @@ const type_expression_function$387_typeParameters$item = (value: type_expression
 	}
 };
 type type_expression_instantiation$243_type$Item =
-	| _I77
+	| _I76
 	| RustMap['narrowings']['type.expression.instantiation']['type']['identifier.qualified'];
 const type_expression_instantiation$243_type = (value: type_expression_instantiation$Slots['type']) => {
 	if (typeof value === 'string') {
@@ -161204,7 +161174,7 @@ const type_expression_parenthesized$362_type = (value: type_expression_parenthes
 	}
 };
 type type_expression_parenthesized$435_type$Item =
-	| _I78
+	| _I77
 	| RustMap['narrowings']['type.expression.parenthesized']['type']['identifier.qualified'];
 const type_expression_parenthesized$435_type = (value: type_expression_parenthesized$435$Slots['type']) => {
 	if (typeof value === 'string') {
@@ -171040,7 +171010,7 @@ const expression_call_macro$256 = (
 	});
 };
 const expression_call_member$273 = (
-	input: ArmInput<PathInput<RustMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
+	input: ArmInput<PathInput<RustMap, 'expression.call.member', 'call.member' | 'member'>, expression_call_member$Slots>
 ): ReturnType<typeof b.callExpression> => {
 	const unroutedSlot = unroutedIn(input, ['arguments', 'callee', 'typeArguments']);
 	if (unroutedSlot !== undefined) return unrouted('expression.call.member', unroutedSlot);
@@ -171093,7 +171063,10 @@ const expression_call_member$273 = (
 	throw noFormBuildsError('rust', 'expression.call.member', input, []);
 };
 const expression_call_qualified$273 = (
-	input: ArmInput<PathInput<RustMap, 'expression.call.qualified', 'call.qualified'>, expression_call_qualified$Slots>
+	input: ArmInput<
+		PathInput<RustMap, 'expression.call.qualified', 'call.qualified' | 'qualified'>,
+		expression_call_qualified$Slots
+	>
 ): ReturnType<typeof b.callExpression> => {
 	const unroutedSlot = unroutedIn(input, ['arguments', 'callee', 'typeArguments']);
 	if (unroutedSlot !== undefined) return unrouted('expression.call.qualified', unroutedSlot);

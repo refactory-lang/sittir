@@ -180,10 +180,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.StringLiteralTextBlock.Parsed;
 			readonly path: V.Read<JavaMap, 'identifier'> | V.Read<JavaMap, 'identifier.qualified', 'scoped_identifier'>;
 			readonly $forms: V.Form<'path', 'arguments'> | V.Form<'arguments' | 'path'>;
-			readonly $arms: {
-				readonly annotation: V.Form<'arguments' | 'path'>;
-				readonly marker_annotation: V.Form<'path', 'arguments'>;
-			};
 		};
 		readonly 'clause.bounds': {
 			readonly $forms: V.Form<'types'>;
@@ -999,10 +995,6 @@ export interface JavaMap extends V.GrammarMap {
 			readonly $forms:
 				| V.Form<'body' | 'name', 'modifiers' | 'parameters'>
 				| V.Form<'body' | 'name' | 'parameters', 'extends' | 'permits'>;
-			readonly $arms: {
-				readonly class_declaration: V.Form<'body' | 'name', 'modifiers' | 'parameters'>;
-				readonly record_declaration: V.Form<'body' | 'name' | 'parameters', 'extends' | 'permits'>;
-			};
 		};
 		readonly 'declaration.type.enum': {
 			readonly name: V.Read<JavaMap, 'identifier'>;
@@ -5201,29 +5193,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.OctalIntegerLiteral.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly callee: V.Read<JavaMap, 'identifier'>;
-			readonly typeArguments:
-				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified', 'scoped_type_identifier'>
-				| V.Read<JavaMap, 'type.expression.collection.list'>
-				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
-				| V.Unmapped<'java:annotated_type'>
-				| V.Unmapped<'java:wildcard'>;
+			readonly typeArguments: never;
 			readonly $forms: V.Form<'arguments' | 'callee'>;
 		};
 		readonly 'expression.call.construct': {
@@ -5562,10 +5532,6 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Form<'content' | 'type', 'elements' | 'variableInitializers'>;
 			readonly $arms: {
 				readonly array_creation_expression: V.Form<'content' | 'type', 'elements' | 'variableInitializers'>;
-				readonly element_value_array_initializer: V.Form<
-					never,
-					'annotations' | 'content' | 'type' | 'variableInitializers'
-				>;
 			};
 		};
 		readonly 'expression.conditional': {
@@ -6511,13 +6477,6 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'literal.string.escape': {
 			readonly elements: never;
 			readonly $forms: V.Form<'$value'>;
-			readonly $arms: {
-				readonly escape_sequence_arm1: V.Form<'$value', 'elements'>;
-				readonly escape_sequence_arm2: V.Form<'$value', 'elements'>;
-				readonly escape_sequence_arm3: V.Form<'$value', 'elements'>;
-				readonly escape_sequence_arm4: V.Form<'$value', 'elements'>;
-				readonly escape_sequence_arm5: V.Form<'$value', 'elements'>;
-			};
 		};
 		readonly 'literal.string.multiline': {
 			readonly elements:
@@ -6529,10 +6488,7 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'literal.string.text': {
 			readonly elements: never;
 			readonly $forms: V.Form<'$value'>;
-			readonly $arms: {
-				readonly multiline_string_fragment: V.Form<'$value', 'elements'>;
-				readonly string_fragment: V.Form<'$value', 'elements'>;
-			};
+			readonly $arms: { readonly multiline_string_fragment: V.Form<'$value', 'elements'> };
 		};
 		readonly modifier: {
 			readonly $forms: V.Form<'elements'>;
@@ -11404,19 +11360,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-			};
-			readonly typeArguments: {
-				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
 			};
 		};
 		readonly 'expression.call.construct': {

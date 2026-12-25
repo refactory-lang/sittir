@@ -1,4 +1,4 @@
-import { type PortableBranch, type PortableBuildArm, type PortableBuildPath, type PortableBuildTable, type PortableCallShape, type PortableContainer, type PortableDelimiterToken, type PortableHeldSlot, type PortableKeyedMount, type PortableModifierStep, type PortableMount, type PortableMountCall, type PortablePickTest, type PortablePreset, type PortableReadTexts, type PortableSeat, type PortableSlotRoute, type PortableSlotStep, type PortableSlotText, type PortableSpelledFact, type PortableTemplate, type PortableValueBuild, builtSlots, builtSteps, containerSlots, takesTextValue, textBuilt } from '@sittir/model/portable-table';
+import { type HoledSeat, type PortableBranch, type PortableBuildArm, type PortableBuildPath, type PortableBuildTable, type PortableCallShape, type PortableContainer, type PortableDelimiterToken, type PortableHeldSlot, type PortableKeyedMount, type PortableModifierStep, type PortableMount, type PortableMountCall, type PortablePickTest, type PortablePreset, type PortableReadTexts, type PortableSeat, type PortableSlotRoute, type PortableSlotStep, type PortableSlotText, type PortableSpelledFact, type PortableTemplate, type PortableValueBuild, builtSlots, builtSteps, containerSlots, takesTextValue, textBuilt } from '@sittir/model/portable-table';
 import { asciiJson } from '../../../util/generated-source.ts';
 import { kindsWithWrappers, wrapperSeats } from '@sittir/model/portable-seats';
 import { type SlotClaim, slotClaimsOf } from '@sittir/model/portable-unread';
@@ -11,7 +11,8 @@ import { buildsOnlyItem, holdsList, reachApart } from '@sittir/model/portable-se
 import { holds, portablePathHasFacts, readableEntries } from '@sittir/common/engine';
 import type { ChildTest, GrammarRoutes, SlotRoute, ReadEntry } from '../../../bindings/routes.ts';
 import type { SlotStep } from '@sittir/model/node-model-portable';
-import { capturedKinds, concreteKinds, entryRoutes, exceptOf, guaranteedBy, heldSteps, modelNode, mountHoldersOf, partsOf, guardedOf, portableClaims, reachedBy, seatedKindsOf, shownSlots, spelledMemberText, VALUE, valueTokensOf, type Guaranteed, type MountHolder } from '../../../bindings/routes.ts';
+import { capturedKinds, concreteKinds, entryRoutes, exceptOf, guaranteedBy, modelNode, mountHoldersOf, partsOf, guardedOf, portableClaims, seatedKindsOf, shownSlots, spelledMemberText, VALUE, valueTokensOf, type Guaranteed, type MountHolder } from '../../../bindings/routes.ts';
+import { claimFormsOf, type ClaimForm } from './claim-forms.ts';
 import { slotSubjectOf, tableReadEntries, type PortableFactRecord } from './read-tests.ts';
 import { portableSpelledFactOf } from './spelled-facts.ts';
 import { renderBodyOf } from '../../templates.ts';
@@ -87,7 +88,7 @@ export interface PortableBuildOutput {
 	readonly presetCarried: ReadonlySet<ReadEntry>;
 	readonly totalIntegerReads: ReadonlySet<number>;
 	readonly freeTextClosedBy: ReadonlyMap<ReadEntry, readonly string[]>;
-	readonly holes: readonly (readonly [holder: number, key: string])[];
+	readonly holes: readonly HoledSeat[];
 	readonly textChoices: Readonly<Record<string, readonly string[]>>;
 }
 
@@ -372,6 +373,8 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		return forms.filter((form) => able.includes(form) || [...namesIn(form)].some((name) => !buildable.has(name)));
 	};
 	const storageName = (kind: string): string => modelNode(model, kind)?.kind ?? kind;
+	const { sameStep, stepsTo, formOf, formBeyond, holdsKind, entersOtherKind } = claimFormsOf(model, nodeMap);
+	const held = (owner: string, subject: ChildTest['subject']): readonly SlotStep[] | undefined => stepsTo(owner, subject)?.map(({ owner: holder, slot }) => ({ owner: holder, slot }));
 	const flagSites = new Map<string, Set<string> | 'any'>();
 	for (const slots of routes.slots.values())
 		for (const route of slots) {
@@ -610,7 +613,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		const tokens = [...byText].filter(([, kinds]) => kinds.length === 1).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
 		return tokens.length === 0 ? undefined : Object.fromEntries(tokens.map(([text, [kind]]) => [text, typeOf(kind!)!]));
 	};
-	const holes = new Map<string, readonly [holder: number, key: string]>();
+	const holes = new Map<string, HoledSeat>();
 	const presenceDiagnostics = new Map<string, PickDiagnostic>();
 	const textChoices: Record<string, readonly string[]> = {};
 	const slotWords: Readonly<Record<string, string | number>>[] = [];
@@ -795,19 +798,6 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		const builder = builderOf(kind);
 		return builder === undefined ? undefined : { steps, builder };
 	};
-	const held = (owner: string, selectorPath: ChildTest['subject']): SlotStep[] | undefined => {
-		if (selectorPath.up !== 0) return undefined;
-		let holder: string | undefined = owner;
-		const out: SlotStep[] = [];
-		for (const selector of selectorPath.down) {
-			if (holder === undefined) return undefined;
-			const steps = heldSteps(model, holder, selector);
-			if (steps === undefined) return undefined;
-			out.push(...steps.map((step) => ({ owner: step.holder, slot: step.slot.name })));
-			holder = selector.kind ?? undefined;
-		}
-		return out;
-	};
 
 	const readsOf = (route: SlotRoute, slot: AssembledNonterminal): readonly number[] | undefined => {
 		const all = admitted(slot);
@@ -972,7 +962,6 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		if (!(nodeStorage instanceof AbstractAssembledCompound) || textLeaf(kind)) return [];
 		return nodeStorage.slots.flatMap((slot) => (slot.registeredOption !== undefined || slotFilledWhenOmitted(slot, nodeMap) ? [] : [slot.name]));
 	};
-	const sameStep = (a: SlotStep, b: SlotStep): boolean => storageName(a.owner) === storageName(b.owner) && a.slot === b.slot;
 	const samePath = (a: readonly SlotStep[], b: readonly SlotStep[]): boolean => a.length === b.length && a.every((step, i) => sameStep(step, b[i]!));
 	const fillsWhole = (filler: Filler, frame: Frame): boolean =>
 		filler.slot !== undefined &&
@@ -1072,68 +1061,32 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 	const partialIntegerReads = new Set<number>();
 	const unfilledBy = new Map<string, Set<string>>();
 
-	interface RefinedForm {
-		readonly path: readonly SlotStep[];
-		readonly kinds: readonly string[];
+	interface RefinedForm extends ClaimForm {
 		readonly own: boolean;
 	}
-	const formOf = (kind: string, other: ReadEntry): Omit<RefinedForm, 'own'> | undefined => {
-		const childTestsOnly =
-			other.pins.length === 0 &&
-			other.claim.predicates.length === 0 &&
-			other.claim.tokens.length === 0 &&
-			other.claim.within.length === 0 &&
-			Object.keys(other.claim.fieldLiterals).length === 0;
-		if (!childTestsOnly) return undefined;
-		const tests = other.children.flatMap((child) => {
-			if (!('kinds' in child)) return [];
-			const path = held(kind, child.subject);
-			return path === undefined || path.length === 0 ? [] : [{ path, kinds: child.kinds }];
-		});
-		if (tests.length === 0 || tests.length < other.children.length) return undefined;
-		const deepest = tests.reduce((a, b) => (b.path.length > a.path.length ? b : a));
-		const implied = (test: (typeof tests)[number]): boolean =>
-			test === deepest ||
-			(test.path.length < deepest.path.length &&
-				test.path.every((step, i) => sameStep(step, deepest.path[i]!)) &&
-				test.kinds.length === 1 &&
-				storageName(test.kinds[0]!) === storageName(deepest.path[test.path.length]!.owner));
-		return tests.every(implied) ? deepest : undefined;
-	};
 	const refinedFormsOf = (kind: string, entry: ReadEntry): readonly RefinedForm[] => {
 		const entries = routes.readEntries.get(kind) ?? [];
 		const own = entries.filter((other) => other.vocab === entry.vocab).map((other) => formOf(kind, other));
-		const refining = entries.filter((other) => other.refines.includes(entry.vocab));
-		const under = (other: ReadEntry): boolean => other.vocab.startsWith(`${entry.vocab}.`);
-		const below = refining.filter(under).flatMap((other) => formOf(kind, other) ?? []);
-		const untested = (other: ReadEntry): ReadEntry => ({ ...other, children: other.children.filter((child) => !entry.children.some((mine) => JSON.stringify(mine) === JSON.stringify(child))) });
-		const beside = refining.filter((other) => !under(other)).flatMap((other) => formOf(kind, untested(other)) ?? []);
-		const isForm = (form: Omit<RefinedForm, 'own'> | undefined): form is Omit<RefinedForm, 'own'> => form !== undefined;
-		return [...(own.every(isForm) ? own.map((form) => ({ ...form, own: true })) : []), ...[...below, ...beside].map((form) => ({ ...form, own: false }))];
+		const refining = entries.flatMap((other) => (other.refines.includes(entry.vocab) ? (formBeyond(kind, entry, other) ?? []) : []));
+		const isForm = (form: ClaimForm | undefined): form is ClaimForm => form !== undefined;
+		return [...(own.every(isForm) ? own.map((form) => ({ ...form, own: true })) : []), ...refining.map((form) => ({ ...form, own: false }))];
 	};
-	const pinHolds = (pin: RefinedForm, held: string): boolean =>
-		pin.kinds.some((named) => reachedBy(model, held, named).length > 0 || concreteKinds(model, [named]).flatMap((kind) => [kind, ...membershipKindsOf([kind], nodeMap)]).includes(held));
 	const reaches = (path: readonly SlotStep[], pin: RefinedForm): boolean => path.length >= pin.path.length && pin.path.every((step, i) => sameStep(step, path[i]!));
 	const endsAt = (path: readonly SlotStep[], pin: RefinedForm): boolean => reaches(path, pin) && path.length === pin.path.length;
 	const entersPinned = (path: readonly SlotStep[], pin: RefinedForm): boolean => {
 		const next = path[pin.path.length];
-		return reaches(path, pin) && next !== undefined && pinHolds(pin, next.owner) !== pin.own;
+		return reaches(path, pin) && next !== undefined && holdsKind(pin.kinds, next.owner) !== pin.own;
 	};
 	const outOfForms = (path: readonly SlotStep[], pins: readonly RefinedForm[]): boolean => {
 		const own = pins.filter((pin) => pin.own);
 		return pins.some((pin) => !pin.own && entersPinned(path, pin)) || (own.length > 0 && own.every((pin) => entersPinned(path, pin)));
 	};
-	const entersOtherKind = (path: readonly SlotStep[], guaranteed: Guaranteed): boolean =>
-		path.slice(1).some((step, i) => {
-			const kinds = guaranteed.present(path.slice(0, i + 1));
-			return kinds !== undefined && kinds.length > 0 && !pinHolds({ path: [], kinds, own: true }, step.owner);
-		});
 	const narrowedBy = (path: readonly SlotStep[], at: Seat, pin: RefinedForm): Seat | undefined => {
 		if (!endsAt(path, pin)) return at;
 		const [first] = at.entered;
-		if (first !== undefined) return pinHolds(pin, first) === pin.own ? at : undefined;
+		if (first !== undefined) return holdsKind(pin.kinds, first) === pin.own ? at : undefined;
 		if (at.kinds.size === 0) return at;
-		const kinds = new Set([...at.kinds].filter((held) => pinHolds(pin, held) === pin.own));
+		const kinds = new Set([...at.kinds].filter((held) => holdsKind(pin.kinds, held) === pin.own));
 		return kinds.size === 0 ? undefined : { ...at, kinds, refined: new Set([...at.refined].filter((held) => kinds.has(held))) };
 	};
 	const pinnedSeat = (path: readonly SlotStep[], seat: Seat, pins: readonly RefinedForm[]): Seat | undefined => {
