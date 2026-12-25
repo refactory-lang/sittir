@@ -12,7 +12,7 @@ Full dev-command reference: [DEVELOPMENT.md](../DEVELOPMENT.md). Routine checks:
 - `pnpm format:check`
 - `pnpm build` when the task changes emitted/runtime code broadly enough to justify a full rebuild
 
-Workspace packages use `tsc` under their local `type-check`/`build` scripts; the root `pnpm type-check` and `pnpm build` commands fan out across the workspace. `pnpm run validate:native` (regen all three grammars + `sittir validate counts`) is the primary gate for codegen-affecting work; `sittir validate history [n]` compares runs objectively.
+Workspace packages use `tsrs` under their local `type-check`/`build` scripts; the root `pnpm type-check` and `pnpm build` commands fan out across the workspace. `pnpm run validate:native` (regen all three grammars + `sittir validate counts`) is the primary gate for codegen-affecting work; `sittir validate history [n]` compares runs objectively.
 
 ## Diagnostic tools (`@sittir/tools`)
 

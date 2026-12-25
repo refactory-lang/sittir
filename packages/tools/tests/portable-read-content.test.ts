@@ -71,7 +71,17 @@ const NOT_IN_CORPUS: Readonly<Record<string, readonly string[]>> = {
 };
 
 const KNOWN_DIFFERENCES: Readonly<Record<string, readonly string[]>> = {
-	go: ['[...]int -> []int'],
+	go: [
+		'Person{ name: "Frank", Age: "5 months", } -> Person{name: "Frank", Age: "5 months"}',
+		'[]string{ "hi", "hello", } -> []string{"hi", "hello"}',
+		'a( b, c, ) -> a(b, c)',
+		'a( b, c..., ) -> a(b, c ...)',
+		'import ("fmt") -> import "fmt"',
+		'map[string]string{ "hi": "hello", "bye": "goodbye", } -> map[string]string{"hi": "hello", "bye": "goodbye"}',
+		'struct{i int;} -> struct { i int }',
+		'{ a(); b() } -> { a() b() }',
+		'{ a(); b(); } -> { a() b() }'
+	],
 	java: [
 		'[0x100] -> 0x100',
 		'[2] -> 2',

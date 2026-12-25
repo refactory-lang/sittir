@@ -73,3 +73,20 @@ export function onlyParsedNodesQuery(): void {
 	// @ts-expect-error a draft has no query facet
 	draft.$query();
 }
+
+export function repeatedKeyword(): void {
+	const prefixes = descendants.ofType(engine.kinds.ImportPrefix);
+	const prefix = prefixes.find()!;
+	expectTrue<Equals<ReturnType<typeof prefix.dots>, number>>();
+	const { dots } = prefix.$query();
+	expectTrue<Equals<ItemOf<typeof dots>, typeof engine.kinds.Dot>>();
+	expectTrue<Equals<ItemOf<ReturnType<typeof narrowed>>, typeof engine.kinds.Dot>>();
+	// @ts-expect-error the slot holds dots alone
+	dots.ofType(engine.kinds.FunctionDefinition);
+	function narrowed() {
+		return dots.ofType(engine.kinds.Dot);
+	}
+	void [...prefixes.where((c) => c.dots.eq(true))];
+	// @ts-expect-error a slot that repeats a keyword compares its presence, not its text
+	prefixes.where((c) => c.dots.eq('.'));
+}

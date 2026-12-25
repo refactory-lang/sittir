@@ -12,4 +12,6 @@ export const rebuiltText = (value: unknown, ctx: PrintContext): string => printV
 
 export const printedAs = (kindId: number, text: string, kind?: string): Printed => new Printed(kindId, verbatimValue(text), kind);
 
-export const withoutLayout = (source: string): string => source.replace(/\s+/g, '').replace(/,([)\]}])/g, '$1');
+const STRING_OR_LAYOUT = /('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"|`(?:[^`\\]|\\.)*`)|\s+|,(?=\s*[)\]}])/g;
+
+export const withoutLayout = (source: string): string => source.replace(STRING_OR_LAYOUT, (_layout, literal?: string) => literal ?? '');

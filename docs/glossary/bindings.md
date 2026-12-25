@@ -2378,7 +2378,7 @@ The paths of the kind's other read entries this one refines: where both hold, th
 
 ### `packages/codegen/src/bindings/plan-holds.ts::holds`
 
-The JavaScript evaluation of a plan over what its `PlanSubjects` read: the texts, the node types for an `is` leaf, and the child subjects for a `child` step. A presence leaf (`present`) holds when its subject reads any text: a child sits in the slot. A `child` step takes the nodes and units its slot holds, narrows them by its anchor (`anchoredValues`), and holds when its condition holds on one of them, evaluated with that child as the node. It is the oracle the native evaluator is tested against. The classifier runs a portable read test's plans, whose subject may be the node itself, through it; the reader codegen generates for a grammar evaluates the same plans in its own code.
+The JavaScript evaluation of a plan over what its `PlanSubjects` read: the texts, the node types for an `is` leaf, and the child subjects for a `child` step. A presence leaf (`present`) holds when its subject reads any text: a child sits in the slot. An absence leaf (`absent`) holds when a reached node has the slot and the slot holds nothing, so on a node without the slot both fail. A `child` step takes the nodes and units its slot holds, narrows them by its anchor (`anchoredValues`), and holds when its condition holds on one of them, evaluated with that child as the node. It is the oracle the native evaluator is tested against. The classifier runs a portable read test's plans, whose subject may be the node itself, through it; the reader codegen generates for a grammar evaluates the same plans in its own code.
 
 ### `packages/codegen/src/bindings/plan-holds.ts::PlanSubjects`
 
@@ -2392,6 +2392,10 @@ The node-type reader of a caller that reads none: an `is` plan is refused there 
 
 The child reader of a caller that reads none: a `child` step is refused there rather than read as holding nowhere.
 
+### `packages/codegen/src/bindings/plan-holds.ts::PlanSubjects::empty`
+
+Whether a node the plan reaches has the subject's slot and holds nothing there. A caller that can't tell a slot that holds nothing from one the node doesn't have leaves it out, and an `absent` leaf is refused there.
+
 ### `packages/codegen/src/bindings/plan-holds.ts::PlanSubjects::count`
 
 The number of subjects a query plan counts.
@@ -2402,7 +2406,7 @@ The delimiter subjects a query plan reads through.
 
 ### `packages/codegen/src/bindings/read-entries.ts::PlanItems`
 
-How a caller of `planSubjects` reads the items a plan reaches: which items are nodes, which a `child` step reaches (`isChild`: a node or a unit, and not the part of a token), a node's items in the slot a subject numbers for its kind, an item's text, its node types, and its delimiter flags. The path of a bare kind id (`id-paths.ts::idPathOf`) reads the id alone through it, and the family coverage check (`covered.ts::familyCoverageOf`) reads the cases a kind's slots allow through it, and its readers throw for a text, a type or a delimiter the grammar does not fix, so such a case is never taken as decided.
+How a caller of `planSubjects` reads the items a plan reaches: which items are nodes, which a `child` step reaches (`isChild`: a node or a unit, and not the part of a token), a node's items in the slot a subject numbers for its kind (`undefined` where the kind has no such slot, which an `absent` leaf tells from a slot that holds nothing), an item's text, its node types, and its delimiter flags. The path of a bare kind id (`id-paths.ts::idPathOf`) reads the id alone through it, and the family coverage check (`covered.ts::familyCoverageOf`) reads the cases a kind's slots allow through it, and its readers throw for a text, a type or a delimiter the grammar does not fix, so such a case is never taken as decided.
 
 ### `packages/codegen/src/bindings/read-entries.ts::reachedBy`
 

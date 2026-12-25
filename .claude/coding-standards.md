@@ -34,7 +34,8 @@ scope.
    1. targeted probes of the specific cases fixed (wrap AND render layers);
    2. `sittir validate history` comparison across all three grammars —
       numbers compared, not eyeballed;
-   3. the full unit suite, with any new failure isolated via stash-and-rerun
+   3. the unit tests for what changed; then CI runs the full suite on the
+      draft pull request. Any new failure is isolated via stash-and-rerun
       before accepting it as pre-existing.
 
    A change outside that pipeline (repo tooling, git hooks, CI, docs,

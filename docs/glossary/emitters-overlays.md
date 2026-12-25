@@ -128,11 +128,7 @@ A read entry's test, as the `PortableCondition`s that must all hold, lowered fro
 
 ### `packages/codegen/src/emitters/overlays/portable/read-tests.ts::absenceConditionOf`
 
-The condition that a slot below or beside the read node holds nothing: its steps lead to the node that would hold it, and the plan negates the slot's presence there. A site no slot answers gives the reason as a string. It runs on the same node as the condition whose capture the site leads to, so a container's fact tests one item for both the text it holds and the slot it leaves empty.
-
-### `packages/codegen/src/emitters/overlays/portable/read-tests.ts::testsAbsence`
-
-Whether a plan only asks that a slot hold nothing. `portableFactOf` leaves such a test on the item itself out when it looks for the one slot every test enters, which is what the item spells.
+The condition that a slot below or beside the read node holds nothing: its steps lead to the node that would hold it, and the plan is an `absent` leaf on the slot, so an item of a kind without the slot fails it, as the negated field's pattern names the kind. A site no slot answers gives the reason as a string. It runs on the same node as the condition whose capture the site leads to, so a container's fact tests one item for both the text it holds and the slot it leaves empty.
 
 ### `packages/codegen/src/emitters/overlays/portable/read-tests.ts::childPredicate`
 

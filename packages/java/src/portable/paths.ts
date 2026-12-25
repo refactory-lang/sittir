@@ -638,9 +638,7 @@ export const pathOf292 = (node: any): any => {
 	const held5 = holds2(node_modifiers_items) && holds9(node_body_items);
 	const held6 = holds3(node_modifiers_items) && holds9(node_body_items);
 	const held7 = holds4(node_modifiers_items) && holds9(node_body_items);
-	const held8 =
-		holds5(node_modifiers_items) &&
-		!presentItems(node_body).some((item0: any) => valueText(item0, fixedText) !== undefined);
+	const held8 = holds5(node_modifiers_items) && presentItems(node_body).length === 0;
 	const held9 =
 		node_modifiers_items.some((item0: any) => valueKind(item0) === 247) &&
 		node_modifiers_items
@@ -649,32 +647,16 @@ export const pathOf292 = (node: any): any => {
 		node_modifiers_items
 			.flatMap((item: any) => (isNode(item) ? (item.$type === 247 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'protected') &&
-		!presentItems(node_body).some((item0: any) => valueText(item0, fixedText) !== undefined);
-	const held10 =
-		holds8(node_modifiers_items) &&
-		!presentItems(node_body).some((item0: any) => valueText(item0, fixedText) !== undefined);
-	const held11 =
-		holds10(node_modifiers_items) &&
-		!presentItems(node_body).some((item0: any) => valueText(item0, fixedText) !== undefined);
-	const held12 =
-		holds11(node_modifiers_items) &&
-		!presentItems(node_body).some((item0: any) => valueText(item0, fixedText) !== undefined);
-	const held13 =
-		holds6(node_modifiers_items) &&
-		!presentItems(node_body).some((item0: any) => valueText(item0, fixedText) !== undefined);
-	const held14 =
-		holds12(node_modifiers_items) &&
-		!presentItems(node_body).some((item0: any) => valueText(item0, fixedText) !== undefined);
-	const held15 =
-		holds2(node_modifiers_items) &&
-		!presentItems(node_body).some((item0: any) => valueText(item0, fixedText) !== undefined);
-	const held16 =
-		holds3(node_modifiers_items) &&
-		!presentItems(node_body).some((item0: any) => valueText(item0, fixedText) !== undefined);
-	const held17 =
-		holds4(node_modifiers_items) &&
-		!presentItems(node_body).some((item0: any) => valueText(item0, fixedText) !== undefined);
-	const held18 = !presentItems(node_body).some((item0: any) => valueText(item0, fixedText) !== undefined);
+		presentItems(node_body).length === 0;
+	const held10 = holds8(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held11 = holds10(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held12 = holds11(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held13 = holds6(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held14 = holds12(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held15 = holds2(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held16 = holds3(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held17 = holds4(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held18 = presentItems(node_body).length === 0;
 	if (
 		!held1 &&
 		!held2 &&

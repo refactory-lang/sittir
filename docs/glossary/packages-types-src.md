@@ -408,7 +408,11 @@ Whether a type carries the `CountedKeyword` brand. It distributes over a union, 
 
 ### `packages/types/src/query-plan.ts::QueryPlan`
 
-The plan language one condition compiles to, which the native walk and `holds` both evaluate. Leaves read the values a slot holds, the slot named by its number in each kind (`SlotSubject`): `eq` and `match` their text, `present` that one exists, and `is` their kind ids: the id the read stores for a value it stores as a unit (an enum kind's member, however its node spells it), and the stamped kind id of any other. An `is` leaf may instead test the reached value itself (`SelfText`), a node by its stamped kind and a unit by the id the read stores for it: under a `child` step that guards a kind's own plan to the nodes of that kind. The ids are expanded by membership when the plan is compiled, as `ofType` expands them, so the evaluators compare ids and never names. `child` moves the condition to a value the slot holds, a node or a unit, narrowed by an anchor that counts both, so a flag spelled inside a wrapper (rust `function_item (function_modifiers "async")`) is still one plan. `not`, `and` and `or` combine. A constant is `and` or `or` over no plans, never an op of its own: a plan that always holds (a flag the kind's own form spells) is `{ op: 'and', of: [] }`, and one that never holds is `{ op: 'or', of: [] }`.
+The plan language one condition compiles to, which the native walk and `holds` both evaluate. Leaves read the values a slot holds, the slot named by its number in each kind (`SlotSubject`): `eq` and `match` their text, `present` that one exists, `absent` that the node has the slot and it holds none, so on a node without the slot both fail and only a `not` around one holds, and `is` their kind ids: the id the read stores for a value it stores as a unit (an enum kind's member, however its node spells it), and the stamped kind id of any other. An `is` leaf may instead test the reached value itself (`SelfText`), a node by its stamped kind and a unit by the id the read stores for it: under a `child` step that guards a kind's own plan to the nodes of that kind. The ids are expanded by membership when the plan is compiled, as `ofType` expands them, so the evaluators compare ids and never names. `child` moves the condition to a value the slot holds, a node or a unit, narrowed by an anchor that counts both, so a flag spelled inside a wrapper (rust `function_item (function_modifiers "async")`) is still one plan. `not`, `and` and `or` combine. A constant is `and` or `or` over no plans, never an op of its own: a plan that always holds (a flag the kind's own form spells) is `{ op: 'and', of: [] }`, and one that never holds is `{ op: 'or', of: [] }`.
+
+### `packages/types/src/node-surface.ts::CountedHintOf`
+
+The `$counted` entry of a node type's `__slotHints__`: each slot that counts a repeated keyword, by its accessor, with the keyword's kind id; `{}` for a type with none. The accessor's type is the count, so the element type of the slot's view (`query.ts::SlotItem`) and its recorder member (`query.ts::SlotRefOf`) are read from here.
 
 ### `packages/types/src/node-surface.ts::SlotModifiersHintOf`
 
@@ -544,7 +548,7 @@ A slot by its number in each kind that has it, keyed by stamped kind id. The num
 
 ### `packages/types/src/query.ts::SlotRefOf`
 
-The recorder member of one slot of a node type: a `PresenceRef` when the slot's hint takes a `BooleanKeyword`, else a `SlotRef`. Over a union it is the union of each member's, so a slot that is boolean in one kind and text in another has an `eq` taking `string & boolean`, which no argument satisfies: the union rule the recorder applies to slots, applied to their members.
+The recorder member of one slot of a node type: a `PresenceRef` when the slot's hint takes a `BooleanKeyword` or the slot counts a repeated keyword (`CountedHintOf`), else a `SlotRef`. Over a union it is the union of each member's, so a slot that is boolean in one kind and text in another has an `eq` taking `string & boolean`, which no argument satisfies: the union rule the recorder applies to slots, applied to their members.
 
 ### `packages/types/src/query-plan.ts::QueryPlan::delimiter`
 

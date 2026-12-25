@@ -247,17 +247,15 @@ export const pathOf157 = (node: any): any => {
 	const node_name = node.name();
 	const node_name_items = presentItems(node_name);
 	const node_body = node.body();
-	const held0 =
-		holds0(node_name_items) && !presentItems(node_body).some((item0: any) => valueText(item0, fixedText) !== undefined);
+	const held0 = holds0(node_name_items) && presentItems(node_body).length === 0;
 	if (held0) return 'declaration.function.signature.public';
-	const held1 =
-		holds1(node_name_items) && !presentItems(node_body).some((item0: any) => valueText(item0, fixedText) !== undefined);
+	const held1 = holds1(node_name_items) && presentItems(node_body).length === 0;
 	if (held1) return 'declaration.function.signature.private';
 	const held2 = holds0(node_name_items);
 	if (held2) return 'declaration.function.public';
 	const held3 = holds1(node_name_items);
 	if (held3) return 'declaration.function.private';
-	const held5 = !presentItems(node_body).some((item0: any) => valueText(item0, fixedText) !== undefined);
+	const held5 = presentItems(node_body).length === 0;
 	if (!held5) return 'declaration.function';
 	return 'declaration.function.signature';
 };
@@ -266,17 +264,15 @@ export const pathOf158 = (node: any): any => {
 	const node_name = node.name();
 	const node_name_items = presentItems(node_name);
 	const node_body = node.body();
-	const held0 =
-		holds0(node_name_items) && !presentItems(node_body).some((item0: any) => valueText(item0, fixedText) !== undefined);
+	const held0 = holds0(node_name_items) && presentItems(node_body).length === 0;
 	if (held0) return 'declaration.member.method.signature.public';
-	const held1 =
-		holds1(node_name_items) && !presentItems(node_body).some((item0: any) => valueText(item0, fixedText) !== undefined);
+	const held1 = holds1(node_name_items) && presentItems(node_body).length === 0;
 	if (held1) return 'declaration.member.method.signature.private';
 	const held2 = holds0(node_name_items);
 	if (held2) return 'declaration.member.method.public';
 	const held3 = holds1(node_name_items);
 	if (held3) return 'declaration.member.method.private';
-	const held5 = !presentItems(node_body).some((item0: any) => valueText(item0, fixedText) !== undefined);
+	const held5 = presentItems(node_body).length === 0;
 	if (!held5) return 'declaration.member.method';
 	return 'declaration.member.method.signature';
 };

@@ -169136,12 +169136,10 @@ const declaration_import_clause$197 = (
 						sitsIn(specifiers$first, ['declaration.import.namespace', 'namespace'], [199])
 							? declaration_import_clause$197_specifiers$1(specifiers$first)
 							: b.namedImports(
-									holdsNone('declaration.import.clause.specifiers', specifiers$first, input.specifiers ?? [])
-										? undefined
-										: b.importSpecifiers(
-												declaration_import_clause$197_specifiers$1$item(specifiers$first),
-												...specifiers$rest.map(declaration_import_clause$197_specifiers$1$item)
-											)
+									b.importSpecifiers(
+										declaration_import_clause$197_specifiers$1$item(specifiers$first),
+										...specifiers$rest.map(declaration_import_clause$197_specifiers$1$item)
+									)
 								)
 				});
 	throw noFormBuildsError('typescript', 'declaration.import.clause', input, []);

@@ -2171,6 +2171,9 @@ export interface ImportPrefix {
 	};
 	readonly __slotHints__?: {
 		readonly dots: SlotHint<NonNullable<T.ImportPrefix.Config>['dots']>;
+		readonly $counted: {
+			readonly dots: TSKindId.Dot;
+		};
 	};
 	readonly dots: () => number;
 }

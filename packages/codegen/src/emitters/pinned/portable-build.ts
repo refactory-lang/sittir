@@ -576,7 +576,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	const alone = (routed: Routed, present = false): Expression => {
 		const tree = treeOf();
 		fill(tree, routed);
-		return writeFrame(frameCode, tree, present ? routed.part : undefined);
+		return writeFrame(frameCode, tree, present ? { held: routed.part } : {});
 	};
 	const wrapOne = (within: readonly PortableContainer[] | undefined, value: Expression, held?: Held): Expression => {
 		const root = treeOf(within?.[0]?.builder);

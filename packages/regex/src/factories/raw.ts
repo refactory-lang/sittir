@@ -5,64 +5,128 @@ import { dispatched, recordBuilders } from '@sittir/common/utils';
 
 export * from './objects.js';
 
-const backend = (): typeof O => recordBuilders<typeof O>() ?? O;
+const records = recordBuilders<typeof O>;
 
-export const buildPattern = dispatched(() => backend().buildPattern);
-export const buildAlternation = dispatched(() => backend().buildAlternation);
-export const buildTerm = dispatched(() => backend().buildTerm);
+export const buildPattern = /* @__PURE__ */ dispatched(() => records()?.buildPattern ?? O.buildPattern);
+export const buildAlternation = /* @__PURE__ */ dispatched(() => records()?.buildAlternation ?? O.buildAlternation);
+export const buildTerm = /* @__PURE__ */ dispatched(() => records()?.buildTerm ?? O.buildTerm);
 export const buildAnyCharacter = O.buildAnyCharacter;
 export const buildStartAssertion = O.buildStartAssertion;
 export const buildEndAssertion = O.buildEndAssertion;
 export const buildBoundaryAssertion = O.buildBoundaryAssertion;
 export const buildNonBoundaryAssertion = O.buildNonBoundaryAssertion;
-export const buildLookaroundAssertion = dispatched(() => backend().buildLookaroundAssertion);
-export const buildLookaheadAssertion = dispatched(() => backend().buildLookaheadAssertion);
-export const buildLookbehindAssertion = dispatched(() => backend().buildLookbehindAssertion);
-export const buildPatternCharacter = dispatched(() => backend().buildPatternCharacter);
-export const buildCharacterClass = dispatched(() => backend().buildCharacterClass);
-export const buildPosixCharacterClass = dispatched(() => backend().buildPosixCharacterClass);
-export const buildPosixClassName = dispatched(() => backend().buildPosixClassName);
-export const buildClassRange = dispatched(() => backend().buildClassRange);
-export const buildClassCharacter = dispatched(() => backend().buildClassCharacter);
-export const buildAnonymousCapturingGroup = dispatched(() => backend().buildAnonymousCapturingGroup);
-export const buildNamedCapturingGroup = dispatched(() => backend().buildNamedCapturingGroup);
-export const buildNonCapturingGroup = dispatched(() => backend().buildNonCapturingGroup);
-export const buildFlags = dispatched(() => backend().buildFlags);
-export const buildZeroOrMore = dispatched(() => backend().buildZeroOrMore);
-export const buildOneOrMore = dispatched(() => backend().buildOneOrMore);
-export const buildOptional = dispatched(() => backend().buildOptional);
-export const buildCountQuantifier = dispatched(() => backend().buildCountQuantifier);
-export const buildBackreferenceEscape = dispatched(() => backend().buildBackreferenceEscape);
-export const buildNamedGroupBackreference = dispatched(() => backend().buildNamedGroupBackreference);
-export const buildDecimalEscape = dispatched(() => backend().buildDecimalEscape);
-export const buildCharacterClassEscape = dispatched(() => backend().buildCharacterClassEscape);
-export const buildCharacterClassEscapeText1 = dispatched(() => backend().buildCharacterClassEscapeText1);
-export const buildCharacterClassEscapeText2 = dispatched(() => backend().buildCharacterClassEscapeText2);
-export const buildUnicodeCharacterEscape = dispatched(() => backend().buildUnicodeCharacterEscape);
-export const buildUnicodePropertyValueExpression = dispatched(() => backend().buildUnicodePropertyValueExpression);
-export const buildUnicodePropertyValue = dispatched(() => backend().buildUnicodePropertyValue);
-export const buildControlEscape = dispatched(() => backend().buildControlEscape);
-export const buildControlLetterEscape = dispatched(() => backend().buildControlLetterEscape);
-export const buildIdentityEscape = dispatched(() => backend().buildIdentityEscape);
-export const buildGroupName = dispatched(() => backend().buildGroupName);
-export const buildDecimalDigits = dispatched(() => backend().buildDecimalDigits);
+export const buildLookaroundAssertion = /* @__PURE__ */ dispatched(
+	() => records()?.buildLookaroundAssertion ?? O.buildLookaroundAssertion
+);
+export const buildLookaheadAssertion = /* @__PURE__ */ dispatched(
+	() => records()?.buildLookaheadAssertion ?? O.buildLookaheadAssertion
+);
+export const buildLookbehindAssertion = /* @__PURE__ */ dispatched(
+	() => records()?.buildLookbehindAssertion ?? O.buildLookbehindAssertion
+);
+export const buildPatternCharacter = /* @__PURE__ */ dispatched(
+	() => records()?.buildPatternCharacter ?? O.buildPatternCharacter
+);
+export const buildCharacterClass = /* @__PURE__ */ dispatched(
+	() => records()?.buildCharacterClass ?? O.buildCharacterClass
+);
+export const buildPosixCharacterClass = /* @__PURE__ */ dispatched(
+	() => records()?.buildPosixCharacterClass ?? O.buildPosixCharacterClass
+);
+export const buildPosixClassName = /* @__PURE__ */ dispatched(
+	() => records()?.buildPosixClassName ?? O.buildPosixClassName
+);
+export const buildClassRange = /* @__PURE__ */ dispatched(() => records()?.buildClassRange ?? O.buildClassRange);
+export const buildClassCharacter = /* @__PURE__ */ dispatched(
+	() => records()?.buildClassCharacter ?? O.buildClassCharacter
+);
+export const buildAnonymousCapturingGroup = /* @__PURE__ */ dispatched(
+	() => records()?.buildAnonymousCapturingGroup ?? O.buildAnonymousCapturingGroup
+);
+export const buildNamedCapturingGroup = /* @__PURE__ */ dispatched(
+	() => records()?.buildNamedCapturingGroup ?? O.buildNamedCapturingGroup
+);
+export const buildNonCapturingGroup = /* @__PURE__ */ dispatched(
+	() => records()?.buildNonCapturingGroup ?? O.buildNonCapturingGroup
+);
+export const buildFlags = /* @__PURE__ */ dispatched(() => records()?.buildFlags ?? O.buildFlags);
+export const buildZeroOrMore = /* @__PURE__ */ dispatched(() => records()?.buildZeroOrMore ?? O.buildZeroOrMore);
+export const buildOneOrMore = /* @__PURE__ */ dispatched(() => records()?.buildOneOrMore ?? O.buildOneOrMore);
+export const buildOptional = /* @__PURE__ */ dispatched(() => records()?.buildOptional ?? O.buildOptional);
+export const buildCountQuantifier = /* @__PURE__ */ dispatched(
+	() => records()?.buildCountQuantifier ?? O.buildCountQuantifier
+);
+export const buildBackreferenceEscape = /* @__PURE__ */ dispatched(
+	() => records()?.buildBackreferenceEscape ?? O.buildBackreferenceEscape
+);
+export const buildNamedGroupBackreference = /* @__PURE__ */ dispatched(
+	() => records()?.buildNamedGroupBackreference ?? O.buildNamedGroupBackreference
+);
+export const buildDecimalEscape = /* @__PURE__ */ dispatched(
+	() => records()?.buildDecimalEscape ?? O.buildDecimalEscape
+);
+export const buildCharacterClassEscape = /* @__PURE__ */ dispatched(
+	() => records()?.buildCharacterClassEscape ?? O.buildCharacterClassEscape
+);
+export const buildCharacterClassEscapeText1 = /* @__PURE__ */ dispatched(
+	() => records()?.buildCharacterClassEscapeText1 ?? O.buildCharacterClassEscapeText1
+);
+export const buildCharacterClassEscapeText2 = /* @__PURE__ */ dispatched(
+	() => records()?.buildCharacterClassEscapeText2 ?? O.buildCharacterClassEscapeText2
+);
+export const buildUnicodeCharacterEscape = /* @__PURE__ */ dispatched(
+	() => records()?.buildUnicodeCharacterEscape ?? O.buildUnicodeCharacterEscape
+);
+export const buildUnicodePropertyValueExpression = /* @__PURE__ */ dispatched(
+	() => records()?.buildUnicodePropertyValueExpression ?? O.buildUnicodePropertyValueExpression
+);
+export const buildUnicodePropertyValue = /* @__PURE__ */ dispatched(
+	() => records()?.buildUnicodePropertyValue ?? O.buildUnicodePropertyValue
+);
+export const buildControlEscape = /* @__PURE__ */ dispatched(
+	() => records()?.buildControlEscape ?? O.buildControlEscape
+);
+export const buildControlLetterEscape = /* @__PURE__ */ dispatched(
+	() => records()?.buildControlLetterEscape ?? O.buildControlLetterEscape
+);
+export const buildIdentityEscape = /* @__PURE__ */ dispatched(
+	() => records()?.buildIdentityEscape ?? O.buildIdentityEscape
+);
+export const buildGroupName = /* @__PURE__ */ dispatched(() => records()?.buildGroupName ?? O.buildGroupName);
+export const buildDecimalDigits = /* @__PURE__ */ dispatched(
+	() => records()?.buildDecimalDigits ?? O.buildDecimalDigits
+);
 export const buildLazy = O.buildLazy;
-export const buildTermGroup = dispatched(() => backend().buildTermGroup);
-export const buildCountQuantifierGroup = dispatched(() => backend().buildCountQuantifierGroup);
-export const buildCountQuantifierArm = dispatched(() => backend().buildCountQuantifierArm);
-export const buildCharacterClassEscapeArm = dispatched(() => backend().buildCharacterClassEscapeArm);
-export const buildUnicodePropertyValueExpressionGroup = dispatched(
-	() => backend().buildUnicodePropertyValueExpressionGroup
+export const buildTermGroup = /* @__PURE__ */ dispatched(() => records()?.buildTermGroup ?? O.buildTermGroup);
+export const buildCountQuantifierGroup = /* @__PURE__ */ dispatched(
+	() => records()?.buildCountQuantifierGroup ?? O.buildCountQuantifierGroup
+);
+export const buildCountQuantifierArm = /* @__PURE__ */ dispatched(
+	() => records()?.buildCountQuantifierArm ?? O.buildCountQuantifierArm
+);
+export const buildCharacterClassEscapeArm = /* @__PURE__ */ dispatched(
+	() => records()?.buildCharacterClassEscapeArm ?? O.buildCharacterClassEscapeArm
+);
+export const buildUnicodePropertyValueExpressionGroup = /* @__PURE__ */ dispatched(
+	() => records()?.buildUnicodePropertyValueExpressionGroup ?? O.buildUnicodePropertyValueExpressionGroup
 );
 export const buildNegation = O.buildNegation;
-export const buildInlineFlagsGroupEnable = dispatched(() => backend().buildInlineFlagsGroupEnable);
-export const buildInlineFlagsGroupToggle = dispatched(() => backend().buildInlineFlagsGroupToggle);
-export const buildInlineFlagsGroupDisable = dispatched(() => backend().buildInlineFlagsGroupDisable);
+export const buildInlineFlagsGroupEnable = /* @__PURE__ */ dispatched(
+	() => records()?.buildInlineFlagsGroupEnable ?? O.buildInlineFlagsGroupEnable
+);
+export const buildInlineFlagsGroupToggle = /* @__PURE__ */ dispatched(
+	() => records()?.buildInlineFlagsGroupToggle ?? O.buildInlineFlagsGroupToggle
+);
+export const buildInlineFlagsGroupDisable = /* @__PURE__ */ dispatched(
+	() => records()?.buildInlineFlagsGroupDisable ?? O.buildInlineFlagsGroupDisable
+);
 export const buildTight = O.buildTight;
 export const buildNewline = O.buildNewline;
 export const buildBlankline = O.buildBlankline;
 export const buildDoubleBlankline = O.buildDoubleBlankline;
-export const buildUnicodePropertyName = dispatched(() => backend().buildUnicodePropertyName);
+export const buildUnicodePropertyName = /* @__PURE__ */ dispatched(
+	() => records()?.buildUnicodePropertyName ?? O.buildUnicodePropertyName
+);
 
 export const _factoryMap = {
 	pattern: buildPattern,

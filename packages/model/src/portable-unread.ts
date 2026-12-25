@@ -183,6 +183,8 @@ export function seatReadsOf(facts: SeatFacts): SeatReads {
 				return holds ? held : plan.of.reduce((at, one) => told(at, one, false, about), held);
 			case 'present':
 				return !holds && about(plan) ? { ...held, kinds: [] } : held;
+			case 'absent':
+				return holds && about(plan) ? { ...held, kinds: [] } : held;
 			case 'count':
 				return holds || plan.min > 2 || !about(plan) ? held : { kinds: plan.min < 2 ? [] : held.kinds, single: true };
 			case 'is':

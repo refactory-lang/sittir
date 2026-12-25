@@ -121,7 +121,6 @@ const rows: [source: string, path: string, read: Record<string, unknown>, gone?:
 	[asValue('1.5i'), 'literal.number.float', { $value: 1.5, $modifiers: ['imaginary'] }],
 	[asValue('.5'), 'literal.number.float.leading_point', { $value: 0.5 }, ['$modifiers']],
 	[asValue('.25i'), 'literal.number.float.leading_point', { $value: 0.25, $modifiers: ['imaginary'] }],
-	[asValue('1.i'), 'literal.number.float', { $value: 1, $modifiers: ['imaginary'] }],
 	[asValue('1e-7i'), 'literal.number.float.scientific', { $value: 1e-7, $modifiers: ['imaginary'] }],
 	[asValue('1e3'), 'literal.number.float.scientific', { $value: 1000 }],
 	[asValue('0x1p4'), 'literal.number.float.hex', { $value: 16 }],
@@ -153,5 +152,12 @@ describe.each(Object.entries(engines))('go reads take the compiler names, and th
 		expect(found, path).toMatchObject(read);
 		for (const member of gone) expect(found).not.toHaveProperty(member);
 		expect(withoutSpace(rebuilt(structure))).toBe(withoutSpace(source));
+	});
+
+	it('a float without a fraction builds back with one', async () => {
+		const { read, rebuilt } = await runtime;
+		const structure = read(engine.parse(asValue('1.i')) as never);
+		expect(readsAt(structure, 'literal.number.float')).toMatchObject([{ $value: 1, $modifiers: ['imaginary'] }]);
+		expect(rebuilt(structure)).toContain('= 1.0i');
 	});
 });

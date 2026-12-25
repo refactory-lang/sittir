@@ -2415,12 +2415,9 @@
 						"up": 0,
 						"via": [],
 						"plan": {
-							"op": "not",
-							"of": {
-								"op": "present",
-								"slots": {
-									"157": 4
-								}
+							"op": "absent",
+							"slots": {
+								"157": 4
 							}
 						}
 					},
@@ -2450,12 +2447,9 @@
 						"up": 0,
 						"via": [],
 						"plan": {
-							"op": "not",
-							"of": {
-								"op": "present",
-								"slots": {
-									"157": 4
-								}
+							"op": "absent",
+							"slots": {
+								"157": 4
 							}
 						}
 					},
@@ -2530,12 +2524,9 @@
 						"up": 0,
 						"via": [],
 						"plan": {
-							"op": "not",
-							"of": {
-								"op": "present",
-								"slots": {
-									"157": 4
-								}
+							"op": "absent",
+							"slots": {
+								"157": 4
 							}
 						}
 					}
@@ -2554,12 +2545,9 @@
 						"up": 0,
 						"via": [],
 						"plan": {
-							"op": "not",
-							"of": {
-								"op": "present",
-								"slots": {
-									"158": 4
-								}
+							"op": "absent",
+							"slots": {
+								"158": 4
 							}
 						}
 					},
@@ -2589,12 +2577,9 @@
 						"up": 0,
 						"via": [],
 						"plan": {
-							"op": "not",
-							"of": {
-								"op": "present",
-								"slots": {
-									"158": 4
-								}
+							"op": "absent",
+							"slots": {
+								"158": 4
 							}
 						}
 					},
@@ -2669,12 +2654,9 @@
 						"up": 0,
 						"via": [],
 						"plan": {
-							"op": "not",
-							"of": {
-								"op": "present",
-								"slots": {
-									"158": 4
-								}
+							"op": "absent",
+							"slots": {
+								"158": 4
 							}
 						}
 					}

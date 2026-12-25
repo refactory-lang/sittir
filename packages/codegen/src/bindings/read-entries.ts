@@ -37,6 +37,7 @@ const readsItself = (plan: QueryPlan<QuerySubject>): boolean => {
 		case 'is':
 			return 'self' in plan;
 		case 'present':
+		case 'absent':
 		case 'count':
 		case 'delimiter':
 		case 'child':
@@ -54,23 +55,25 @@ export const decidesKindId = (entry: PortableReadEntry): boolean => entry.test.e
 export interface PlanItems<N> {
 	readonly isNode: (item: unknown) => item is N;
 	readonly isChild: (item: unknown) => boolean;
-	readonly itemsIn: (node: N, subject: SlotSubject) => readonly unknown[];
+	readonly itemsIn: (node: N, subject: SlotSubject) => readonly unknown[] | undefined;
 	readonly textOf: (item: unknown) => string | undefined;
 	readonly typeOf: (item: unknown) => readonly number[];
 	readonly delimiterOf: (item: unknown) => readonly number[];
 }
 
 function reachedBy<N>(from: readonly unknown[], steps: readonly PortableStep[], { isNode, itemsIn }: PlanItems<N>): readonly unknown[] {
-	return steps.reduce<readonly unknown[]>((reached, step) => reached.filter(isNode).flatMap((node) => anchoredValues(itemsIn(node, step), step.anchor)), from);
+	return steps.reduce<readonly unknown[]>((reached, step) => reached.filter(isNode).flatMap((node) => anchoredValues(itemsIn(node, step) ?? [], step.anchor)), from);
 }
 
 function planSubjects<N>(reached: readonly unknown[], items: PlanItems<N>): PlanSubjects {
 	const { isNode, isChild, itemsIn, textOf, typeOf, delimiterOf } = items;
-	const subjects = (subject: QuerySubject): readonly unknown[] => reached.flatMap((item) => ('self' in subject ? [item] : isNode(item) ? itemsIn(item, subject) : []));
+	const heldBy = (item: unknown, subject: SlotSubject): readonly unknown[] | undefined => (isNode(item) ? itemsIn(item, subject) : undefined);
+	const subjects = (subject: QuerySubject): readonly unknown[] => reached.flatMap((item) => ('self' in subject ? [item] : (heldBy(item, subject) ?? [])));
 	return {
 		texts: (subject) => subjects(subject).flatMap((item) => textOf(item) ?? []),
 		types: (subject) => subjects(subject).flatMap(typeOf),
 		children: (subject) => subjects(subject).filter(isChild).map((child) => planSubjects([child], items)),
+		empty: (subject) => reached.some((item) => heldBy(item, subject)?.length === 0),
 		count: (subject) => subjects(subject).length,
 		delimiters: () => reached.flatMap(delimiterOf)
 	};
