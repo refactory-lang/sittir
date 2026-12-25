@@ -30,13 +30,13 @@ async function bundled(grammar: string, builder: string): Promise<string> {
 }
 
 function declarationsOf(bundle: string): ReadonlyMap<string, string> {
-	const starts = [...bundle.matchAll(/^(?:async )?(?:function\*?|var|let|const|class) (\w+)/gm)];
+	const starts = [...bundle.matchAll(/^(?:async )?(?:function\*?|var|let|const|class) ([\w$]+)/gm)];
 	return new Map(starts.map((start, i) => [start[1]!, bundle.slice(start.index, starts[i + 1]?.index)]));
 }
 
 function reachedFrom(name: string, declarations: ReadonlyMap<string, string>): ReadonlySet<string> {
 	const reached = new Set([name]);
-	for (const at of reached) for (const [word] of declarations.get(at)?.matchAll(/\w+/g) ?? []) if (declarations.has(word)) reached.add(word);
+	for (const at of reached) for (const [word] of declarations.get(at)?.matchAll(/[\w$]+/g) ?? []) if (declarations.has(word)) reached.add(word);
 	return reached;
 }
 
@@ -44,7 +44,7 @@ describe('a bundle of one strict builder', () => {
 	it.each(Object.entries(BUILDERS))('%s: holds no builder function that %s does not reach', async (grammar, builder) => {
 		const bundle = await bundled(grammar, builder);
 		const declarations = declarationsOf(bundle);
-		const wanted = /(\w+) as wanted/.exec(bundle)![1]!;
+		const wanted = /([\w$]+) as wanted/.exec(bundle)![1]!;
 		const reached = reachedFrom(wanted, declarations);
 		const builders = [...declarations].filter(([name, text]) => /^build[A-Z]/.test(name) && /^function|= \/\* @__PURE__ \*\/ dispatched\(|= dispatched\(/.test(text)).map(([name]) => name);
 		expect(builders).toContain(wanted);
