@@ -227,7 +227,7 @@ The clause dissolves, as "a bounds clause is its bounds, read at its holder" alr
 
 ### V: syntax tree-sitter accepts and tsc rejects (grammar patches)
 
-Each removes the arm with a grammar edit: a member-level edit for V1–V4 and V9, the rule written out for V12, copies for V5, V6, V8, V10 and V11, since their arms sit under supertypes, and for V7 sub-supertypes written out in the layer. For V1–V4 a local corpus entry records tsc's refusal, as the `typeof f()` entries at `packages/typescript/grammar.sittir.ts:92–98` do (the layout-table spec, "Where the parser and the language's compiler disagree").
+Each removes the arm with a grammar edit: a member-level edit for V1–V4 and V9, the rule written out for V12, copies for V5, V6, V8, V10 and V11, since their arms sit under supertypes, and for V7 sub-supertypes written out in the layer. For V1–V4 a local corpus entry records tsc's refusal, as the `typeof f()` entries at `packages/typescript/grammar.sittir.ts:92–98` do ([shared grammar rules, section 1](../specs/2026-12-25-grammar-rules-design.md#1-what-a-grammars-layer-is-for)).
 
 **No API name comes from a hidden copy** (the user, 2026-12-07, "Types too").
 - No type, kind-id entry, `is` guard or builder is named after a hidden copy. A slot that holds one is typed as its source narrowed: `_declaration_without_using`'s slot is `Exclude<Declaration, UsingDeclaration>`. This completes the authoring spec §4.1's "a slot that holds a copy takes the copy's own shape".

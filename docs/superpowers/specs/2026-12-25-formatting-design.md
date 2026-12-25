@@ -2,7 +2,7 @@
 
 How sittir decides the whitespace and the optional tokens it writes, what a caller can set, how a style is taken from files, and how whole files are formatted.
 
-**Status:** waits for the user's approval. What isn't built is marked here and in its section.
+**Status:** approved by the user (2026-12-25). What isn't built is marked here and in its section.
 
 The aim: code from a builder looks as the language's own formatter would write it. A caller can choose every gap. A project's style is learned from its files. A repository is formatted without its text passing through JavaScript.
 
@@ -302,12 +302,15 @@ Both format with [reformat](#11-reformat) and the engine's own options, and take
 For each file, all in native code: read, parse, write anew, compare, write the file if it changed, release the parse.
 
 - **The result** is one entry per path, in order: `{ path, changed, errors }`, or `{ path, refused }` with the reason, when a file can't be read, isn't UTF-8 or can't be written. One refused file stops no other. A file with parse errors is formatted all the same.
-- **Threads.** `createEngine({ threads })` sets their number; the machine's own is the default. Each thread has an engine of its own with the caller's options, and they share only the read-only tables. Files are handed out largest first, in chunks of at most 8 files or 128 KiB, and no thread holds more than one parse. JavaScript's thread stays free, and the calling engine isn't touched.
+- **One file twice,** also under two spellings of its path, refuses the call before any work.
+- **Threads.** `createEngine({ threads })` sets their number; the machine's own is the default. An engine in object storage refuses the option. Each thread has an engine of its own with the caller's options, and they share only the read-only tables. Files are handed out largest first, in chunks of at most 8 files or 128 KiB, and no thread holds more than one parse. JavaScript's thread stays free, and the calling engine isn't touched.
 - **The bytes are the same** for any number of threads, and the same as writing each file alone.
 - **Refused by name:** object storage, and an engine with a `render`, `parse` or `file` interceptor, because native threads can't call JavaScript.
 - **Files are written** as the [file spec](2026-11-10-native-file-io-and-format-batch-design.md#the-native-writer) says: in place, and only when their bytes change.
 
-**Measured** against `oxfmt --write` and `oxfmt --check` with 1, 2, 4 and 8 threads, on the same files with the same line ending: time as a ratio, and peak memory.
+**Measured** against `oxfmt --write` and `oxfmt --check` with 1, 2, 4 and 8 threads, on the same files with the same line ending: time as a ratio, and peak memory. A probe of read, parse, render and write over matter.js (2,410 files, 17.6 MB) took 1.74 s on one thread and 0.33 s on eight.
+
+Not planned: `worker_threads` as a feature of sittir (a caller can run workers), and splitting one file's render across threads, which gained about 5 % in the same probe.
 
 ## 14. How the writer does it
 
