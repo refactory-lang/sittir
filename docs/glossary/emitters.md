@@ -2609,7 +2609,7 @@ render.
 
 Emits the render module for a grammar: `node.rs` (the node
 types, their `Display` impls and the per-kind render functions), the
-options module, the hash files, `mod.rs`, and `records.ts` (`recordsTs`),
+input of the options module, and `records.ts` (`recordsTs`),
 the record layouts the node structs stamp. Takes the emitted bodies —
 the per-kind bodies are what the render functions and the validators'
 sidecar are both read from — the assembled node map, and the parser's
@@ -3045,7 +3045,7 @@ The carrier's shape (leading, trailing and inner entries, each with its
 same-line facts) and where each entry renders are the core module's, the
 same for every grammar.
 
-It also emits a `Text` variant (`sittir_core::trivia::TriviaText`): a detached read entry that carries its stamped kind and captured text. `TriviaNode` implements `FromTriviaText` as that variant, so a snapshot read builds each extra it places as its text and span. Its `from_layout` takes the member's read text (`TriviaText`) and builds the variant its kind names, one line per whitespace or continuation trivia kind, the same kinds `TriviaSeam` names: a whitespace kind's unit variant, whatever the text, and a continuation kind's variant holding the text with its adjacency. A parsed tree's trivia table reads each stored run of line layout as the member it classifies into. It writes that kind's edges around the text, like a rendered node of the kind. It is decoded from an object with `$text` whose kind is a compound trivia kind; a leaf trivia kind stores `$text` itself and keeps its own native node. A trivia entry needs no line-end handling of its own: each variant's render tells the sink its kind (`NodeLayout::render` for a typed variant, the kind's render function for a unit, `TriviaText`'s own render for `Text`), and the sink holds the line end from the grammar's `KIND_FLAGS` table (`renderOptionsRs`), as it does for any node.
+It also emits a `Text` variant (`sittir_core::trivia::TriviaText`): a detached read entry that carries its stamped kind and captured text. `TriviaNode` implements `FromTriviaText` as that variant, so a snapshot read builds each extra it places as its text and span. Its `from_layout` takes the member's read text (`TriviaText`) and builds the variant its kind names, one line per whitespace or continuation trivia kind, the same kinds `TriviaSeam` names: a whitespace kind's unit variant, whatever the text, and a continuation kind's variant holding the text with its adjacency. A parsed tree's trivia table reads each stored run of line layout as the member it classifies into. It writes that kind's edges around the text, like a rendered node of the kind. It is decoded from an object with `$text` whose kind is a compound trivia kind; a leaf trivia kind stores `$text` itself and keeps its own native node. A trivia entry needs no line-end handling of its own: each variant's render tells the sink its kind (`NodeLayout::render` for a typed variant, the kind's render function for a unit, `TriviaText`'s own render for `Text`), and the sink holds the line end from the grammar's `KIND_FLAGS` table (`renderOptionsInput`), as it does for any node.
 
 The grammar's depth pair (`depthMembersOf`) takes its own unit variants, `Indent` and `Dedent`, kept out of the per-kind variants: each renders as a change to the writer's excess indentation (`RenderSink::layout_depth`) rather than as the template's depth mark, decodes from its kind id, is built by `from_layout`, and answers `TriviaSeam::depth`; `TriviaSeam::depth_member` builds the variant a change's sign names.
 
@@ -11276,7 +11276,7 @@ and after edge, plus, for a kind whose edge is a choice of tokens, the arm sites
 of each side: one `{ arm, site }` per arm site (`edgeArm`), keyed by the arm
 token's stamped kind id. An arm token with no kind id halts emit with a `kind-id-literal-not-in-parser` diagnostic naming the site and its token. Kinds whose name
 resolves to more than one id are dropped, and rows come out in id order.
-`renderOptionsRs` writes them as `EDGE_SITES` (`before_arms`/`after_arms`) and
+`emitRenderOptions` writes them as `EDGE_SITES` (`before_arms`/`after_arms`) and
 indexes them by kind id in the dense `EDGE_ROWS` table (`denseTable`), so the
 runtime reaches a kind's row by one array read. A source coordinate of that
 kind meets these seams like a rendered node would, and a native node's
@@ -11352,7 +11352,7 @@ grouping whether a slot has seats.
 
 `newlineArms` is the grammar's line-ending arms (`newlineArms`), written as `OptionTables.newline_arms`: the runtime refuses a `layout.newline` outside them, naming them, and treats `layout.newline` as an unknown key when there are none. `newline` is the preferred arm (`PREFERRED_NEWLINE`), written into the generated `defaults()` as `newline: "<arm>".to_string()`, so the default ending comes from the model's preference; core's own `Default` holds the writer's internal spelling only, for tables built outside a generated grammar.
 
-`indent` is the grammar's declared indent unit (`indentUnitOf`), empty for a grammar whose whitespace admits no indent characters. `renderOptionsRs` writes it into the generated `defaults()` as `indent: "<unit>".to_string()`, so the unit is the grammar's and core has no default of its own; an empty unit emits no line and `defaults()` keeps core's empty unit.
+`indent` is the grammar's declared indent unit (`indentUnitOf`), empty for a grammar whose whitespace admits no indent characters. `emitRenderOptions` writes it into the generated `defaults()` as `indent: "<unit>".to_string()`, so the unit is the grammar's and core has no default of its own; an empty unit emits no line and `defaults()` keeps core's empty unit.
 
 `rootFlanks` is the sides on which the grammar root's edges are flanks only (`rootFlanksOf`). `options.rs` does not hold them: the root's generated render passes each side's to `RenderSink::root_edge` as `flank`.
 
@@ -11425,23 +11425,9 @@ A site's blank arm is the blank id (`armIdOf`) in its allowed ids and as its def
 
 `seatWrappers` are the wrappers' seat passages (`seatWrappersOf`), sorted by kind id.
 
-### `packages/codegen/src/emitters/render-options-rs.ts::renderOptionsRs`
+### `packages/codegen/src/emitters/render-options-rs.ts::renderOptionsInput`
 
-Source text of a render crate's `options.rs`: the site constants,
-`SPACING_SITES`/`DELIMITER_SITES`/`SITE_SPECS`, the edge rows and their
-kind-indexed `EDGE_ROWS`, one dense `SEATS_*` table per seated slot
-(`seatTablesOf`), `DEPTH_SITES`, `spacing_text`, `defaults()`, the address
-trie `ADDRESSES` (`emitAddressTrie`), a `Sites` marker implementing
-`sittir_core::options::OptionSites` over those tables, and
-`pub type Options = sittir_core::options::Options<Sites>`. `KIND_FLAGS` (`kindFlagsOf`, through `denseFlags`) sits beside `EDGE_ROWS`, and `defaults()` hands it to the resolved options as `kind_flags`. `SEAT_WRAPPERS` (per kind id, the `SeatPath` a wrapper's seat passes through, `None` for any other kind) follows the seat tables, and `defaults()` hands it over as `seat_wrappers`. No per-grammar
-struct, deserializer or resolver is emitted: reading a JS object through the
-trie and resolving it over a base table live once in core, and this file only
-supplies the tables. `defaults()` builds `spacing` through
-`ResolvedOptions::default_spacing`, so every site is already a `SeamArm` at
-its default arm and strength. A text whitespace kind's string is written with
-the core writer's seam mark in front, so every option-driven whitespace
-coalesces in the writer; the indent and dedent kinds keep their own mark
-constants.
+Decides every fact of a render crate's `options.rs` from the plan, the address tables and the boundary arms: the sites, the edge rows and their kind-indexed `edgeRows`, the dense per-kind tables (`denseOf`), the address trie (`addressNodesOf`) and the resolve tests (`resolveTestsOf`). It refuses a site, edge row or field id past `u16`, since its newtype could not hold it.
 
 ### `packages/codegen/src/emitters/render-options-rs.ts::allowed`
 
@@ -11475,43 +11461,20 @@ also fails.
 
 Builds a `SiteIndex`: every `plan.sitePaths` entry keyed by
 `formatPreferencePath` of its own `segments`, the canonical string identity
-`siteRefsOf`, `childIndexOf` and `emitAddressLevel` all share.
+`siteRefsOf`, `childIndexOf` and `addressNodesOf` all share.
 
-### `packages/codegen/src/emitters/render-options-rs.ts::resolveTests`
+### `packages/codegen/src/emitters/render-options-rs.ts::resolveTestsOf`
 
-The generated `#[cfg(test)] mod resolve_tests`, one smoke test per error
-shape the core walk can raise, since the core trie test cannot know a
-grammar's real addresses: no options leaves `defaults()`; an unknown root key
-is refused; an unknown key beneath the first branch is refused naming the
-branch's canonical path; the first leaf with an arm every site it names admits
-and at least one does not hold by default (`admittedEverywhere`) changes
-exactly those sites' arms; the first spacing leaf refuses `65535` naming its
-path; and, where `unbalancedLeafOf` finds one, a single-site indent leaf
-refuses an indent its kind never dedents. Each test feeds a JSON object built
-by `jsonAt` through `Options::read` over a `serde_json` map, the second
-`OptionObject` impl.
+The facts of the generated `#[cfg(test)] mod resolve_tests`, one smoke test per error shape the core walk can raise, since the core trie test cannot know a grammar's real addresses: an unknown key beneath the first branch is refused naming the branch's canonical path; the first leaf with an arm every site it names admits and at least one does not hold by default (`admittedEverywhere`) changes exactly those sites' arms; the first spacing leaf refuses `65535` naming its path; and, where `unbalancedLeafOf` finds one, a single-site indent leaf refuses an indent its kind never dedents. The two tests every grammar has (no options leaves `defaults()`, an unknown root key is refused) need no fact.
 
 ### `packages/codegen/src/emitters/render-options-rs.ts::siteConstOf`
 
 The `SITE_*`/`DELIM_*` constant name a `SitePath` stands for, from the
 spacing or delimiter site it indexes.
 
-### `packages/codegen/src/emitters/render-options-rs.ts::emitAddressLevel`
+### `packages/codegen/src/emitters/render-options-rs.ts::addressNodesOf`
 
-One level of `ADDRESSES`: every child beneath `prefix` from the shared
-`ChildIndex`, in its snake-name order, as an `AddressNode::Branch` carrying
-its canonical path (the `at` an unknown key beneath it is reported against)
-and its children recursively, or an `AddressNode::Spacing`/`Delimiter` leaf
-carrying every `SiteRef` (site constant plus canonical path) its `canonical`
-entries name. The key is the child's `optionKey`, the same camel spelling
-the TypeScript hint uses, so the key a caller writes is the key the trie
-matches.
-
-### `packages/codegen/src/emitters/render-options-rs.ts::emitAddressTrie`
-
-`pub static ADDRESSES: &[AddressNode]`, the whole address trie from the
-roots down (`emitAddressLevel`), over one `ChildIndex` (`childIndexOf`)
-built for the emit, the same index the TypeScript hints are printed from.
+One level of `ADDRESSES`: every child beneath `prefix` from the shared `ChildIndex`, in its snake-name order, as a branch carrying its canonical path (the `at` an unknown key beneath it is reported against) and its children, or a `Spacing`/`Delimiter` leaf carrying every site (constant plus canonical path) its `canonical` entries name. The key is the child's `optionKey`, the same camel spelling the TypeScript hint uses, so the key a caller writes is the key the trie matches.
 
 ### `packages/codegen/src/emitters/render-options-rs.ts::SmokeLeaf`
 
@@ -11544,21 +11507,6 @@ by default, with that row's kind: setting it to indent must trip the
 resolver's depth balance. `undefined` when the grammar has no such leaf
 (python), and the smoke test is then not emitted.
 
-### `packages/codegen/src/emitters/render-options-rs.ts::IdType`
-
-The `sittir_core::types` id newtypes an options table cell can hold: `SiteId`,
-`FlankId`, `EdgeRow` and `FieldId`.
-
-### `packages/codegen/src/emitters/render-options-rs.ts::idLiteral`
-
-An id as its Rust newtype literal, `SiteId(3)`. An id past `u16` fails at
-codegen, since the newtype could not hold it.
-
-### `packages/codegen/src/emitters/render-options-rs.ts::idOrNone`
-
-An optional id as a Rust `Option`: `Some(SiteId(3))`, or `None` (an edge row
-side with no site).
-
 ### `packages/codegen/src/emitters/render-options-rs.ts::UNCATALOGUED_KIND_ID`
 
 A kind id no grammar's catalog holds, one below `ERROR_KIND_ID`. The emitted resolve test feeds it to a site to show that a value the site does not admit is refused with its path.
@@ -11567,22 +11515,17 @@ A kind id no grammar's catalog holds, one below `ERROR_KIND_ID`. The emitted res
 
 The cell count of a dense table: one past its highest key. It fails at codegen when a key reaches `ERROR_KIND_ID`, since one ERROR row would make a 65536-cell static. ERROR carries no flag, edge or seat, so no table ever needs its row.
 
-### `packages/codegen/src/emitters/render-options-rs.ts::denseTable`
+### `packages/codegen/src/emitters/render-options-rs.ts::fitsId`
 
-A dense table of one id type: each value written as its newtype literal
-(`idLiteral`) through `denseCells`. `EDGE_ROWS` (`EdgeRow`) and the `SEATS_*`
-tables (`SiteId`) are written through it so a runtime lookup by kind id is one
-array read instead of a search.
+An id that fits the `u16` of its `sittir_core::types` newtype (`SiteId`, `FlankId`, `EdgeRow`, `FieldId`); a larger one fails at codegen.
 
-### `packages/codegen/src/emitters/render-options-rs.ts::denseCells`
+### `packages/codegen/src/emitters/render-options-rs.ts::denseOf`
 
-`pub static NAME: &[Option<T>]`, a table indexed by kind id up to the highest
-key present: `Some(cell)` at a key, `None` in every gap, sixteen cells to a
-line. `SEAT_WRAPPERS` writes its `SeatPath` cells through it directly.
+A table indexed by kind id up to the highest key present, `null` in every gap, so a runtime lookup by kind id is one array read instead of a search.
 
-### `packages/codegen/src/emitters/render-options-rs.ts::denseFlags`
+### `packages/codegen/src/emitters/render-options-rs.ts::denseFlagsOf`
 
-`pub static NAME: &[cell]`, a table indexed by kind id up to the highest flagged id, the empty set in every gap, thirty-two cells to a line. `KIND_FLAGS` is written through it as `KindFlags(bits)` cells, and `LEAF_EDGES` as packed `u16`s. It is separate from `denseTable` because a flag cell's empty value is the empty set, not `None`.
+`denseOf` for a flag table, whose empty cell is the empty set rather than no value.
 
 ### `packages/codegen/src/emitters/render-options-rs.ts::leafEdgesTable`
 
@@ -11620,7 +11563,7 @@ The render inputs a grammar's real emission passes: the caller's facts plus the 
 ```text
 /** The three things `planRenderOptionsFor` produces together: the site
  *  table plan, the address tables, and the kind catalog they were both
- *  built from — kept together because `renderOptionsRs` needs all three and
+ *  built from — kept together because `renderOptionsInput` needs all three and
  *  they must be the one build, not three independent ones. */
 ```
 
@@ -14962,3 +14905,67 @@ Writes a grammar crate's `src/lib.rs` through the pinned Rust builders: the pars
 ### `packages/codegen/src/util/generated-source.ts::generatedNotice`
 
 The two sentences a generated Rust file opens with, without comment markers, so a string writer and a comment builder share them.
+
+### `packages/codegen/src/emitters/inputs/render-options.ts::RenderOptionsEmitInput`
+
+What `src/render/options.rs` is written from: the sites, the edge rows, the dense per-kind tables, the whitespace facts, the address trie and the resolve tests.
+
+### `packages/codegen/src/emitters/inputs/render-options.ts::RenderOptionsSpacingSite`
+
+A spacing site's constant name, its row in `SPACING_SITES` and its default arm with that default's strength.
+
+### `packages/codegen/src/emitters/inputs/render-options.ts::RenderOptionsDelimiterSite`
+
+A delimiter site's constant name and its row in `DELIMITER_SITES`.
+
+### `packages/codegen/src/emitters/inputs/render-options.ts::ArmSiteInput`
+
+An edge arm token's kind id and the site its seam reads.
+
+### `packages/codegen/src/emitters/inputs/render-options.ts::EdgeSiteInput`
+
+One kind's `EDGE_SITES` row: its edge sites, their arm sites and its boundary arms.
+
+### `packages/codegen/src/emitters/inputs/render-options.ts::SeatPathInput`
+
+How a wrapper's seat passes through to the node it holds: its unfielded content, or the child a field tags.
+
+### `packages/codegen/src/emitters/inputs/render-options.ts::SeatTableInput`
+
+One dense `SEATS_*` table: per kind id, the site a seated element's after gap reads.
+
+### `packages/codegen/src/emitters/inputs/render-options.ts::RunTableInput`
+
+One slot's run sites: per seat site of an item that ends a run, that kind's own run site, and the one every other kind's run takes.
+
+### `packages/codegen/src/emitters/inputs/render-options.ts::AddressNodeInput`
+
+A node of the address trie: a branch with its children, or a leaf with the sites its address names.
+
+### `packages/codegen/src/emitters/inputs/render-options.ts::RefusalTestInput`
+
+The options object a resolve test feeds in, as JSON, and the message the resolver refuses it with.
+
+### `packages/codegen/src/emitters/inputs/render-options.ts::ResolveTestsInput`
+
+The resolve tests a grammar's addresses allow; a shape no address has is left out.
+
+### `packages/codegen/src/emitters/pinned/render-options.ts::emitRenderOptions`
+
+Writes `src/render/options.rs` through the pinned Rust builders: the site constants, `SPACING_SITES`/`DELIMITER_SITES`/`SITE_SPECS`, the edge rows and `EDGE_ROWS`, the per-kind tables, `spacing_text`, `defaults()`, the address trie, a `Sites` marker implementing `sittir_core::options::OptionSites` over those tables, `pub type Options`, and the resolve tests. No per-grammar struct, deserializer or resolver is emitted: reading a JS object through the trie and resolving it over a base table live once in core, and this file only supplies the tables. `defaults()` builds `spacing` through `ResolvedOptions::default_spacing`, so every site is already a `SeamArm` at its default arm and strength.
+
+### `packages/codegen/src/emitters/pinned/rust-code.ts::rustKit`
+
+The pieces every pinned Rust emitter writes: module paths of two, three and four names (one helper each, since no one builder type covers a path of any depth), an integer literal and an escaped string literal.
+
+### `packages/codegen/src/emitters/render-module.ts::RustRenderModuleParts`
+
+What one `emitRenderModule` pass gives: `node.rs`, `records.ts`, the helper slot reads and the input `options.rs` is written from, which the pinned builders write afterwards.
+
+### `packages/codegen/src/emitters/render-module.ts::RenderModuleDraft`
+
+The render module before `options.rs` and the hash files are written, with the grammar it was emitted for.
+
+### `packages/codegen/src/emitters/render-module.ts::completeRenderModule`
+
+Adds `options.rs` and the two hash files to a render module's parts. The hash covers the text of `node.rs` and `options.rs`, so it is taken once both are written.
