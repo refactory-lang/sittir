@@ -2382,7 +2382,7 @@ Whether a node the plan reaches has the subject's slot and holds nothing there. 
 
 ### `packages/codegen/src/bindings/plan-holds.ts::PlanSubjects::count`
 
-The number of subjects a query plan counts.
+How many values a slot holds, over the reached nodes that have it, or `undefined` when none of them has it: a `count` leaf fails there, whatever its minimum.
 
 ### `packages/codegen/src/bindings/plan-holds.ts::PlanSubjects::delimiters`
 
@@ -2398,7 +2398,7 @@ The items a condition's `via` steps reach from the given items: each step keeps 
 
 ### `packages/codegen/src/bindings/read-entries.ts::planSubjects`
 
-The `PlanSubjects` of reached items, read through `PlanItems`: a subject reads the items themselves (`self`) or the items of the slot it numbers on each reached node, and from those their texts, their node types, the subjects of each node or unit a `child` step reaches, and how many there are; a `child` step does not reach the part of a token (`PlanItems.isChild`), which `eq`, `match` and `present` read; the delimiter flags are the reached items' own.
+The `PlanSubjects` of reached items, read through `PlanItems`: a subject reads the items themselves (`self`) or the items of the slot it numbers on each reached node, and from those their texts, their node types, the subjects of each node or unit a `child` step reaches, and how many there are, over the reached nodes that have the slot; a `child` step does not reach the part of a token (`PlanItems.isChild`), which `eq`, `match` and `present` read; the delimiter flags are the reached items' own.
 
 ### `packages/codegen/src/bindings/read-entries.ts::conditionHolds`
 

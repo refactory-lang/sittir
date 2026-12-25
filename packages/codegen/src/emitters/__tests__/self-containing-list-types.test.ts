@@ -1,11 +1,10 @@
-import { spawnSync } from 'node:child_process';
 import { ERROR_KIND_NAME } from '@sittir/model/error-kind';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
-import { dirname, join } from 'node:path';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, it } from 'vitest';
 import { makeNodeMapWith, withGeneratedIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
+import { configErrorLines } from '../../__tests__/helpers/typecheck-ceiling.ts';
 import { AssembledList, AssembledPattern, type AssembledNode } from '../../compiler/model/node-map.ts';
 import { ERROR_KIND_ROW, type GeneratedKindEntry } from '../../dsl/symbol-table.ts';
 import type { RenderRule, SimplifiedRule } from '@sittir/model/rule';
@@ -94,20 +93,7 @@ loose({ unrelated: true });
 					references: []
 				})
 			);
-			const compilerPackage = createRequire(import.meta.url).resolve('typescript/package.json');
-			const result = spawnSync(
-				process.execPath,
-				[
-					join(dirname(compilerPackage), 'bin', 'tsc'),
-					'-p',
-					join(dir, 'tsconfig.json'),
-					'--pretty',
-					'false'
-				],
-				{ encoding: 'utf8', timeout: 60_000 }
-			);
-			expect(result.error).toBeUndefined();
-			expect(result.status, result.stdout + result.stderr).toBe(0);
+			expect(configErrorLines(join(dir, 'tsconfig.json'), root)).toEqual([]);
 		} finally {
 			rmSync(dir, { recursive: true, force: true });
 		}

@@ -1,11 +1,10 @@
-import { spawnSync } from 'node:child_process';
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
-import { dirname, join } from 'node:path';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, it } from 'vitest';
 import { assemblePredicted, rawIdTablesOf, withFixtureLexicalRanks } from '../../__tests__/helpers/linked.ts';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
+import { configErrorLines } from '../../__tests__/helpers/typecheck-ceiling.ts';
 import { emitTypesModules, printTypesInput } from '../types.ts';
 import { isEmitInput } from '../is.ts';
 import { emitThroughPin } from '../pinned/__tests__/support.ts';
@@ -95,11 +94,7 @@ async function typeCheck(upstream: typeof UPSTREAM, check: string): Promise<void
 			join(dir, 'tsconfig.json'),
 			JSON.stringify({ extends: '../tsconfig.json', compilerOptions: { noEmit: true, types: ['node'] }, include: ['*.ts'], references: [] })
 		);
-		const compiler = join(dirname(createRequire(import.meta.url).resolve('typescript/package.json')), 'bin', 'tsc');
-		const result = spawnSync(process.execPath, [compiler, '-p', join(dir, 'tsconfig.json'), '--pretty', 'false'], { encoding: 'utf8', timeout: 60_000 });
-		expect(result.error).toBeUndefined();
-		expect(result.stdout + result.stderr).toBe('');
-		expect(result.status).toBe(0);
+		expect(configErrorLines(join(dir, 'tsconfig.json'), root)).toEqual([]);
 	} finally {
 		rmSync(dir, { recursive: true, force: true });
 	}

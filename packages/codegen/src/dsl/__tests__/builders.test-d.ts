@@ -4,7 +4,7 @@
  * `StructuralBuilder` narrows each construction to the rule node it builds;
  * `AttributeBuilder` preserves the refined input type where it only stamps
  * attributes, and deliberately WIDENS where flattening rebuilds the node
- * (a SEQ under repeat/optional). Executed by `tsc -p packages/codegen`
+ * (a SEQ under repeat/optional). Executed by `tsrs -p packages/codegen`
  * (vitest excludes `*.test-d.ts` from runtime).
  */
 import { describe, it, expectTypeOf } from 'vitest';

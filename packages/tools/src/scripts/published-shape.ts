@@ -140,7 +140,7 @@ try {
 	run('npm', ['install', '--no-audit', '--no-fund'], consumer);
 	writeFileSync(join(consumer, 'types.ts'), TYPES_CHECK);
 	writeFileSync(join(consumer, 'tsconfig.json'), JSON.stringify(TYPES_CHECK_CONFIG));
-	run(process.execPath, [packageBin('typescript', 'tsc'), '-p', consumer], consumer);
+	run(process.execPath, [packageBin('tsrs', 'tsrs'), '-p', consumer], consumer);
 	console.log('@sittir/types: type-checks from the installed package, without its devDependencies');
 	writeFileSync(join(consumer, 'imports.mjs'), IMPORT_CHECK);
 	process.stdout.write(run('node', ['imports.mjs', ...specifiers], consumer));

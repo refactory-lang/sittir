@@ -9,7 +9,7 @@
  *   3. Direct map index: NamespaceMap[TSKindId.FunctionItem]['Config']
  *
  * If the three diverge, NamespaceMap is broken. This is a type-level
- * test — tsc --noEmit failure IS the failure. The runtime body is empty.
+ * test — a type-check failure IS the failure. The runtime body is empty.
  */
 
 import { describe, it } from 'vitest';

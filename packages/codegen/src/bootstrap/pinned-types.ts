@@ -1,6 +1,6 @@
-import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, realpathSync } from 'node:fs';
 import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
+import { tsrsOutput } from '../typecheck.ts';
 
 export const PINNED_TYPES_TSCONFIG = join('packages', 'codegen', 'tsconfig.pinned-types.json');
 
@@ -87,8 +87,7 @@ export function pinnedTypeEscapes(explained: string, { cwd, checkout, pinned }: 
 }
 
 export function explainFiles(config: string, cwd: string): string {
-	const { stdout, stderr, error } = spawnSync('pnpm', ['exec', 'tsc', '-p', config, '--noEmit', '--noCheck', '--explainFiles'], { cwd, encoding: 'utf8', maxBuffer: 1 << 28 });
-	if (error !== undefined) throw error;
-	if (stdout.trim() === '') throw new Error(`tsc listed no files for ${config}: ${stderr}`);
-	return stdout;
+	const explained = tsrsOutput(['-p', config, '--noEmit', '--noCheck', '--explainFiles'], cwd);
+	if (explained.trim() === '') throw new Error(`tsrs listed no files for ${config}`);
+	return explained;
 }

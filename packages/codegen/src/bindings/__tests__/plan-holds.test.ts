@@ -117,6 +117,14 @@ describe('holds', () => {
 		expect(read([WORD, REST], 0)).toBe(false);
 	});
 
+	it('holds no count leaf on a slot the node does not have, a count of zero included, whose negation holds', () => {
+		const counting = (held: number | undefined): PlanSubjects => ({ texts, count: () => held });
+		const least = (min: number): QueryPlan => ({ op: 'count', min, ...NAME });
+		expect([0, 1].map((min) => holds(least(min), counting(undefined)))).toEqual([false, false]);
+		expect([0, 1].map((min) => holds(least(min), counting(0)))).toEqual([true, false]);
+		expect(holds({ op: 'not', of: least(0) }, counting(undefined))).toBe(true);
+	});
+
 	it('refuses a count or delimiter leaf when the caller reads no counts or stamps', () => {
 		expect(() => holds({ op: 'count', min: 1, ...NAME }, subjects)).toThrow(/count/);
 		expect(() => holds({ op: 'delimiter', delimiter: 2 }, subjects)).toThrow(/delimiter/);
