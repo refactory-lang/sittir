@@ -273,8 +273,9 @@ Render runs the generated per-kind render bodies in the native engine. An
 edited node writes its own children through those bodies and renders every
 untouched child from the bytes it was read from. Layout that the language
 leaves open (indentation, spacing, line breaks) comes from render options.
-Parsed with `adoptStyle: true`, a file's own indentation and line breaks become
-the engine's options, so edits match the file around them.
+Parsed with `adoptStyle: true`, a file's own indentation, and the line breaks at
+its start and end, become the engine's options, so edits are indented like the
+file around them.
 
 #### Portable engine
 
