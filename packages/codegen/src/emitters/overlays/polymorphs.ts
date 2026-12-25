@@ -663,7 +663,7 @@ function shape(
 				`export const ${m} = <${PF}, ${CF}${generic}>(parent: PF, child: CF) =>`,
 				`	(${config}: OmitEach<ArgsOf<PF>[0], '${k}'>, options?: OptionsArg<PF>): ${type} => _s<${type}>(parent)({ ...config, ${k}: ${CALL_C}() } as never, options as never);`
 			],
-			paramFor: (p) => refusingConfig(`OmitEach<ArgsOf<${p}>[0], '${k}'>`, p, loose, config === 'config?')
+			paramFor: (p) => refusingConfig(`OmitEach<ConfigObject<ArgsOf<${p}>[0]>, '${k}'>`, p, loose, config === 'config?')
 		};
 	}
 	if (call === 'keyed') {
@@ -1028,7 +1028,7 @@ export function pinnedReads(pins: readonly SlotPin[], nodeMap: NodeMap, kindEntr
 
 function formParams({ given, pins, optional }: ReadForm, parentType: string, childType: string | undefined, loose: LooseRefusal, words: TypeExpression | undefined): RefusingParams {
 	const config = withoutPins(`ArgsOf<${parentType}>[0]`, pins);
-	if (given.shape === 'config') return refusingConfig(config, parentType, loose, optional);
+	if (given.shape === 'config') return refusingConfig(pins.length === 0 ? config : withoutPins(`ConfigObject<ArgsOf<${parentType}>[0]>`, pins), parentType, loose, optional);
 	const key = asciiJson(given.slot.propertyName);
 	if (given.shape === 'spread') return refusingParam('items', `FormItems<${config}, ${key}>`, { rest: true, loose });
 	const value = `FormValue<${config}, ${key}>`;

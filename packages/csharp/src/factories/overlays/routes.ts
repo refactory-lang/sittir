@@ -196,15 +196,15 @@ export interface Routes<Builders extends AnyBuilders> {
 	};
 	readonly attributeList: Builders['attributeList$seated'];
 	readonly recordDeclaration$class: <
-		const V extends OmitEach<ArgsOf<Builders['buildRecordDeclaration']>[0], 'operator'>
+		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildRecordDeclaration']>[0]>, 'operator'>
 	>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildRecordDeclaration']>[0], 'operator'>>,
+		config: V & RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildRecordDeclaration']>[0]>, 'operator'>>,
 		options?: OptionsArg<Builders['buildRecordDeclaration']>
 	) => ReturnType<Builders['buildRecordDeclaration']>;
 	readonly recordDeclaration$struct: <
-		const V extends OmitEach<ArgsOf<Builders['buildRecordDeclaration']>[0], 'operator'>
+		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildRecordDeclaration']>[0]>, 'operator'>
 	>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildRecordDeclaration']>[0], 'operator'>>,
+		config: V & RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildRecordDeclaration']>[0]>, 'operator'>>,
 		options?: OptionsArg<Builders['buildRecordDeclaration']>
 	) => ReturnType<Builders['buildRecordDeclaration']>;
 	readonly recordDeclaration$names: <
@@ -234,9 +234,9 @@ export interface Routes<Builders extends AnyBuilders> {
 		options?: OptionsArg<Builders['buildRecordDeclaration']>
 	) => ReturnType<Builders['buildRecordDeclaration']>;
 	readonly recordDeclaration$class$applied: <
-		const V extends OmitEach<ArgsOf<Builders['buildRecordDeclaration']>[0], 'operator'>
+		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildRecordDeclaration']>[0]>, 'operator'>
 	>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildRecordDeclaration']>[0], 'operator'>>,
+		config: V & RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildRecordDeclaration']>[0]>, 'operator'>>,
 		options?: OptionsArg<Builders['buildRecordDeclaration']>
 	) => ReturnType<Builders['buildRecordDeclaration']>;
 	readonly recordDeclaration$classnames: <
@@ -266,9 +266,9 @@ export interface Routes<Builders extends AnyBuilders> {
 		options?: OptionsArg<Overlay.Routes<Builders>['recordDeclaration$class$applied']>
 	) => ReturnType<Overlay.Routes<Builders>['recordDeclaration$class$applied']>;
 	readonly recordDeclaration$struct$applied: <
-		const V extends OmitEach<ArgsOf<Builders['buildRecordDeclaration']>[0], 'operator'>
+		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildRecordDeclaration']>[0]>, 'operator'>
 	>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildRecordDeclaration']>[0], 'operator'>>,
+		config: V & RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildRecordDeclaration']>[0]>, 'operator'>>,
 		options?: OptionsArg<Builders['buildRecordDeclaration']>
 	) => ReturnType<Builders['buildRecordDeclaration']>;
 	readonly recordDeclaration$structnames: <
@@ -309,12 +309,16 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly names: Overlay.Routes<Builders>['recordDeclaration$names'];
 		readonly primaryConstructor: Overlay.Routes<Builders>['recordDeclaration$primaryConstructor'];
 	};
-	readonly typeParameter$in: <const V extends OmitEach<ArgsOf<Builders['buildTypeParameter']>[0], 'operator'>>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildTypeParameter']>[0], 'operator'>>,
+	readonly typeParameter$in: <
+		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildTypeParameter']>[0]>, 'operator'>
+	>(
+		config: V & RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildTypeParameter']>[0]>, 'operator'>>,
 		options?: OptionsArg<Builders['buildTypeParameter']>
 	) => ReturnType<Builders['buildTypeParameter']>;
-	readonly typeParameter$out: <const V extends OmitEach<ArgsOf<Builders['buildTypeParameter']>[0], 'operator'>>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildTypeParameter']>[0], 'operator'>>,
+	readonly typeParameter$out: <
+		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildTypeParameter']>[0]>, 'operator'>
+	>(
+		config: V & RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildTypeParameter']>[0]>, 'operator'>>,
 		options?: OptionsArg<Builders['buildTypeParameter']>
 	) => ReturnType<Builders['buildTypeParameter']>;
 	readonly typeParameter: Builders['buildTypeParameter'] & {
@@ -323,15 +327,23 @@ export interface Routes<Builders extends AnyBuilders> {
 	};
 	readonly operatorDeclaration: Builders['operatorDeclaration$seated'];
 	readonly conversionOperatorDeclaration$implicit: <
-		const V extends OmitEach<ArgsOf<Builders['conversionOperatorDeclaration$seated']>[0], 'operator'>
+		const V extends OmitEach<ConfigObject<ArgsOf<Builders['conversionOperatorDeclaration$seated']>[0]>, 'operator'>
 	>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['conversionOperatorDeclaration$seated']>[0], 'operator'>>,
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ConfigObject<ArgsOf<Builders['conversionOperatorDeclaration$seated']>[0]>, 'operator'>
+			>,
 		options?: OptionsArg<Builders['conversionOperatorDeclaration$seated']>
 	) => ReturnType<Builders['conversionOperatorDeclaration$seated']>;
 	readonly conversionOperatorDeclaration$explicit: <
-		const V extends OmitEach<ArgsOf<Builders['conversionOperatorDeclaration$seated']>[0], 'operator'>
+		const V extends OmitEach<ConfigObject<ArgsOf<Builders['conversionOperatorDeclaration$seated']>[0]>, 'operator'>
 	>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['conversionOperatorDeclaration$seated']>[0], 'operator'>>,
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ConfigObject<ArgsOf<Builders['conversionOperatorDeclaration$seated']>[0]>, 'operator'>
+			>,
 		options?: OptionsArg<Builders['conversionOperatorDeclaration$seated']>
 	) => ReturnType<Builders['conversionOperatorDeclaration$seated']>;
 	readonly conversionOperatorDeclaration: Builders['conversionOperatorDeclaration$seated'] & {
@@ -519,10 +531,10 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly identifier: Overlay.Routes<Builders>['declarationPattern$identifier'];
 	};
 	readonly recursivePattern$discard: <
-		const V extends OmitEach<ArgsOf<Builders['recursivePattern$seated']>[0], 'variableDesignation'>
+		const V extends OmitEach<ConfigObject<ArgsOf<Builders['recursivePattern$seated']>[0]>, 'variableDesignation'>
 	>(
 		...config: [config?: V, options?: OptionsArg<Builders['recursivePattern$seated']>] &
-			RefuseUndeclared<V, OmitEach<ArgsOf<Builders['recursivePattern$seated']>[0], 'variableDesignation'>>
+			RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['recursivePattern$seated']>[0]>, 'variableDesignation'>>
 	) => ReturnType<Builders['recursivePattern$seated']>;
 	readonly recursivePattern$parenthesizedVariableDesignation: <
 		const V extends OmitEach<ArgsOf<Builders['recursivePattern$seated']>[0], 'variableDesignation'> & {
@@ -1980,78 +1992,96 @@ export interface Routes<Builders extends AnyBuilders> {
 	};
 	readonly interpolatedStringExpression: Builders['interpolatedStringExpression$seated'];
 	readonly memberAccessExpression$base: <
-		const V extends OmitEach<ArgsOf<Builders['buildMemberAccessExpression']>[0], 'expression'>
+		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildMemberAccessExpression']>[0]>, 'expression'>
 	>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildMemberAccessExpression']>[0], 'expression'>>,
+		config: V &
+			RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildMemberAccessExpression']>[0]>, 'expression'>>,
 		options?: OptionsArg<Builders['buildMemberAccessExpression']>
 	) => ReturnType<Builders['buildMemberAccessExpression']>;
 	readonly memberAccessExpression$this: <
-		const V extends OmitEach<ArgsOf<Builders['buildMemberAccessExpression']>[0], 'expression'>
+		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildMemberAccessExpression']>[0]>, 'expression'>
 	>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildMemberAccessExpression']>[0], 'expression'>>,
+		config: V &
+			RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildMemberAccessExpression']>[0]>, 'expression'>>,
 		options?: OptionsArg<Builders['buildMemberAccessExpression']>
 	) => ReturnType<Builders['buildMemberAccessExpression']>;
 	readonly memberAccessExpression$dot: <
-		const V extends OmitEach<ArgsOf<Builders['buildMemberAccessExpression']>[0], 'operator'>
+		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildMemberAccessExpression']>[0]>, 'operator'>
 	>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildMemberAccessExpression']>[0], 'operator'>>,
+		config: V &
+			RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildMemberAccessExpression']>[0]>, 'operator'>>,
 		options?: OptionsArg<Builders['buildMemberAccessExpression']>
 	) => ReturnType<Builders['buildMemberAccessExpression']>;
 	readonly memberAccessExpression$dashGt: <
-		const V extends OmitEach<ArgsOf<Builders['buildMemberAccessExpression']>[0], 'operator'>
+		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildMemberAccessExpression']>[0]>, 'operator'>
 	>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildMemberAccessExpression']>[0], 'operator'>>,
+		config: V &
+			RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildMemberAccessExpression']>[0]>, 'operator'>>,
 		options?: OptionsArg<Builders['buildMemberAccessExpression']>
 	) => ReturnType<Builders['buildMemberAccessExpression']>;
 	readonly memberAccessExpression$base$applied: <
-		const V extends OmitEach<ArgsOf<Builders['buildMemberAccessExpression']>[0], 'expression'>
+		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildMemberAccessExpression']>[0]>, 'expression'>
 	>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildMemberAccessExpression']>[0], 'expression'>>,
+		config: V &
+			RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildMemberAccessExpression']>[0]>, 'expression'>>,
 		options?: OptionsArg<Builders['buildMemberAccessExpression']>
 	) => ReturnType<Builders['buildMemberAccessExpression']>;
 	readonly memberAccessExpression$basedot: <
-		const V extends OmitEach<ArgsOf<Overlay.Routes<Builders>['memberAccessExpression$base$applied']>[0], 'operator'>
+		const V extends OmitEach<
+			ConfigObject<ArgsOf<Overlay.Routes<Builders>['memberAccessExpression$base$applied']>[0]>,
+			'operator'
+		>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Overlay.Routes<Builders>['memberAccessExpression$base$applied']>[0], 'operator'>
+				OmitEach<ConfigObject<ArgsOf<Overlay.Routes<Builders>['memberAccessExpression$base$applied']>[0]>, 'operator'>
 			>,
 		options?: OptionsArg<Overlay.Routes<Builders>['memberAccessExpression$base$applied']>
 	) => ReturnType<Overlay.Routes<Builders>['memberAccessExpression$base$applied']>;
 	readonly memberAccessExpression$basedashGt: <
-		const V extends OmitEach<ArgsOf<Overlay.Routes<Builders>['memberAccessExpression$base$applied']>[0], 'operator'>
+		const V extends OmitEach<
+			ConfigObject<ArgsOf<Overlay.Routes<Builders>['memberAccessExpression$base$applied']>[0]>,
+			'operator'
+		>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Overlay.Routes<Builders>['memberAccessExpression$base$applied']>[0], 'operator'>
+				OmitEach<ConfigObject<ArgsOf<Overlay.Routes<Builders>['memberAccessExpression$base$applied']>[0]>, 'operator'>
 			>,
 		options?: OptionsArg<Overlay.Routes<Builders>['memberAccessExpression$base$applied']>
 	) => ReturnType<Overlay.Routes<Builders>['memberAccessExpression$base$applied']>;
 	readonly memberAccessExpression$this$applied: <
-		const V extends OmitEach<ArgsOf<Builders['buildMemberAccessExpression']>[0], 'expression'>
+		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildMemberAccessExpression']>[0]>, 'expression'>
 	>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildMemberAccessExpression']>[0], 'expression'>>,
+		config: V &
+			RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildMemberAccessExpression']>[0]>, 'expression'>>,
 		options?: OptionsArg<Builders['buildMemberAccessExpression']>
 	) => ReturnType<Builders['buildMemberAccessExpression']>;
 	readonly memberAccessExpression$thisdot: <
-		const V extends OmitEach<ArgsOf<Overlay.Routes<Builders>['memberAccessExpression$this$applied']>[0], 'operator'>
+		const V extends OmitEach<
+			ConfigObject<ArgsOf<Overlay.Routes<Builders>['memberAccessExpression$this$applied']>[0]>,
+			'operator'
+		>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Overlay.Routes<Builders>['memberAccessExpression$this$applied']>[0], 'operator'>
+				OmitEach<ConfigObject<ArgsOf<Overlay.Routes<Builders>['memberAccessExpression$this$applied']>[0]>, 'operator'>
 			>,
 		options?: OptionsArg<Overlay.Routes<Builders>['memberAccessExpression$this$applied']>
 	) => ReturnType<Overlay.Routes<Builders>['memberAccessExpression$this$applied']>;
 	readonly memberAccessExpression$thisdashGt: <
-		const V extends OmitEach<ArgsOf<Overlay.Routes<Builders>['memberAccessExpression$this$applied']>[0], 'operator'>
+		const V extends OmitEach<
+			ConfigObject<ArgsOf<Overlay.Routes<Builders>['memberAccessExpression$this$applied']>[0]>,
+			'operator'
+		>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Overlay.Routes<Builders>['memberAccessExpression$this$applied']>[0], 'operator'>
+				OmitEach<ConfigObject<ArgsOf<Overlay.Routes<Builders>['memberAccessExpression$this$applied']>[0]>, 'operator'>
 			>,
 		options?: OptionsArg<Overlay.Routes<Builders>['memberAccessExpression$this$applied']>
 	) => ReturnType<Overlay.Routes<Builders>['memberAccessExpression$this$applied']>;

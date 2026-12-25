@@ -1,6 +1,6 @@
 import { createEngine } from '@sittir/common';
 import { describe, expect, it } from 'vitest';
-import { type Builder, type Node, outcomeOf, type Root, written } from './typed-calls.ts';
+import { type Builder, type Call, type Node, outcomeOf, refusals, type Root, written } from './typed-calls.ts';
 
 interface Given {
 	readonly grammar: string;
@@ -41,14 +41,16 @@ interface Whole {
 	readonly kind: string;
 	readonly builder: string;
 	readonly form: string;
+	readonly config: string;
 }
 
 const WHOLE: readonly Whole[] = [
-	{ grammar: 'rust', source: 'fn f() { a..b; }', kind: 'RangeExpressionBounded', builder: 'rangeExpressionBounded', form: 'inclusive' },
-	{ grammar: 'typescript', source: 'a.b;', kind: 'MemberExpression', builder: 'memberExpression', form: 'optional' },
-	{ grammar: 'java', source: 'class A { Object a = this::x; }', kind: 'MethodReference', builder: 'methodReference', form: 'super' },
-	{ grammar: 'csharp', source: 'interface I<V> {}', kind: 'TypeParameter', builder: 'typeParameter', form: 'in' },
-	{ grammar: 'scm', source: '(a)', kind: 'NamedNodePlain', builder: 'namedNodePlain', form: 'underscore' }
+	{ grammar: 'rust', source: 'fn f() { a..b; }', kind: 'RangeExpressionBounded', builder: 'rangeExpressionBounded', form: 'inclusive', config: "{ start: 'a', end: 'b' }" },
+	{ grammar: 'typescript', source: 'a.b;', kind: 'MemberExpression', builder: 'memberExpression', form: 'optional', config: "{ object: 'a', property: 'b' }" },
+	{ grammar: 'java', source: 'class A { Object a = this::x; }', kind: 'MethodReference', builder: 'methodReference', form: 'super', config: "{ method: 'x' }" },
+	{ grammar: 'csharp', source: 'interface I<V> {}', kind: 'TypeParameter', builder: 'typeParameter', form: 'in', config: "{ name: 'T' }" },
+	{ grammar: 'regex', source: '(?<a>b)', kind: 'NamedCapturingGroup', builder: 'namedCapturingGroup', form: 'lparenQmarkPLt', config: "{ groupName: 'a', pattern: build.term('b') }" },
+	{ grammar: 'scm', source: '(a)', kind: 'NamedNodePlain', builder: 'namedNodePlain', form: 'underscore', config: "{}" }
 ];
 
 describe('a builder that sets a slot of its kind itself, given a whole node', () => {
@@ -62,5 +64,11 @@ describe('a builder that sets a slot of its kind itself, given a whole node', ()
 			const build = (engine.build as unknown as Record<string, Record<string, Builder>>)[builder]![form]!;
 			expect(outcomeOf(() => build(node as never)), verifyStructure).toMatch(/^throws.*takes a config, not a node/);
 		}
+	});
+
+	it.each(WHOLE)('$grammar $builder $form takes a config by type, and refuses a node', ({ grammar, kind, builder, form, config }) => {
+		const call = (given: string): Call => ({ what: given, text: `build.${builder}.${form}(${given});`, build: () => undefined });
+		const [taken, bound, parsed] = [call(config), call(`null as never as T.${kind}.Bound`), call(`null as never as T.${kind}.Parsed`)];
+		expect([...refusals(grammar, [taken, bound, parsed])]).toEqual([bound, parsed]);
 	});
 });

@@ -413,21 +413,24 @@ export interface Routes<Builders extends AnyBuilders> {
 	};
 	readonly parametersElements: Builders['parametersElements$seated'];
 	readonly rangeExpressionBounded$exclusive: <
-		const V extends OmitEach<ArgsOf<Builders['buildRangeExpressionBounded']>[0], 'operator'>
+		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildRangeExpressionBounded']>[0]>, 'operator'>
 	>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildRangeExpressionBounded']>[0], 'operator'>>,
+		config: V &
+			RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildRangeExpressionBounded']>[0]>, 'operator'>>,
 		options?: OptionsArg<Builders['buildRangeExpressionBounded']>
 	) => T.RangeExpressionBounded.Exclusive.Bound;
 	readonly rangeExpressionBounded$inclusive: <
-		const V extends OmitEach<ArgsOf<Builders['buildRangeExpressionBounded']>[0], 'operator'>
+		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildRangeExpressionBounded']>[0]>, 'operator'>
 	>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildRangeExpressionBounded']>[0], 'operator'>>,
+		config: V &
+			RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildRangeExpressionBounded']>[0]>, 'operator'>>,
 		options?: OptionsArg<Builders['buildRangeExpressionBounded']>
 	) => T.RangeExpressionBounded.Inclusive.Bound;
 	readonly rangeExpressionBounded$legacy: <
-		const V extends OmitEach<ArgsOf<Builders['buildRangeExpressionBounded']>[0], 'operator'>
+		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildRangeExpressionBounded']>[0]>, 'operator'>
 	>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildRangeExpressionBounded']>[0], 'operator'>>,
+		config: V &
+			RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildRangeExpressionBounded']>[0]>, 'operator'>>,
 		options?: OptionsArg<Builders['buildRangeExpressionBounded']>
 	) => T.RangeExpressionBounded.Legacy.Bound;
 	readonly rangeExpressionBounded: Builders['buildRangeExpressionBounded'] & {
@@ -459,21 +462,24 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly inclusive: Overlay.Routes<Builders>['rangePatternUpperBounded$inclusive'];
 	};
 	readonly rangePatternBounded$exclusive: <
-		const V extends OmitEach<ArgsOf<Builders['buildRangePatternBounded']>[0], 'operator'>
+		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildRangePatternBounded']>[0]>, 'operator'>
 	>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildRangePatternBounded']>[0], 'operator'>>,
+		config: V &
+			RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildRangePatternBounded']>[0]>, 'operator'>>,
 		options?: OptionsArg<Builders['buildRangePatternBounded']>
 	) => T.RangePatternBounded.Exclusive.Bound;
 	readonly rangePatternBounded$inclusive: <
-		const V extends OmitEach<ArgsOf<Builders['buildRangePatternBounded']>[0], 'operator'>
+		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildRangePatternBounded']>[0]>, 'operator'>
 	>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildRangePatternBounded']>[0], 'operator'>>,
+		config: V &
+			RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildRangePatternBounded']>[0]>, 'operator'>>,
 		options?: OptionsArg<Builders['buildRangePatternBounded']>
 	) => T.RangePatternBounded.Inclusive.Bound;
 	readonly rangePatternBounded$legacy: <
-		const V extends OmitEach<ArgsOf<Builders['buildRangePatternBounded']>[0], 'operator'>
+		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildRangePatternBounded']>[0]>, 'operator'>
 	>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildRangePatternBounded']>[0], 'operator'>>,
+		config: V &
+			RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildRangePatternBounded']>[0]>, 'operator'>>,
 		options?: OptionsArg<Builders['buildRangePatternBounded']>
 	) => T.RangePatternBounded.Legacy.Bound;
 	readonly rangePatternBounded: Builders['buildRangePatternBounded'] & {
