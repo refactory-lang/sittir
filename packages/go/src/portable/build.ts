@@ -164,6 +164,7 @@ const clause_import_wildcard$136_module = (value: clause_import_wildcard$136_mod
 		if (seated(value, [227, 228])) return value;
 		return unseated('clause.import.wildcard.module', value);
 	}
+	if (value === null || value === undefined) return unbuilt('clause.import.wildcard.module', value);
 	switch (value.$path) {
 		case undefined:
 		case 'string':
@@ -188,6 +189,7 @@ const declaration_import_namespace$136_module = (value: declaration_import_names
 		if (seated(value, [227, 228])) return value;
 		return unseated('declaration.import.namespace.module', value);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.import.namespace.module', value);
 	switch (value.$path) {
 		case undefined:
 		case 'string':
@@ -222,6 +224,7 @@ const declaration_import_namespace$136_name = (value: declaration_import_namespa
 		if (seated(value, [1, 6])) return value;
 		return unseated('declaration.import.namespace.name', value);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.import.namespace.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return statesOnly(value, '_') ? 6 : identifier$1(admittedStructure(value, refusedWords0, 'ImportSpec.name'));
@@ -239,11 +242,11 @@ const declaration_parameter$150_names = (value: declaration_parameter$150_names$
 	if (typeof value === 'number') {
 		return unnumbered('declaration.parameter.names', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.parameter.names', value);
 	if (isNode(value)) {
 		if (seated(value, [1])) return value;
 		return unseated('declaration.parameter.names', value);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.parameter.names', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ParameterDeclaration.names'));
@@ -655,6 +658,7 @@ const declaration_parameter$150_type = (value: declaration_parameter$150_type$It
 			return b.channelTypeBidirectional(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.negatedType(value))));
 		return unseated('declaration.parameter.type', value);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.parameter.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ParameterDeclaration.type'));
@@ -700,6 +704,7 @@ const declaration_parameter_variadic$151_name = (value: declaration_parameter_va
 		if (seated(value, [1])) return value;
 		return unseated('declaration.parameter.variadic.name', value);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.parameter.variadic.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'VariadicParameterDeclaration.name'));
@@ -1111,6 +1116,7 @@ const declaration_parameter_variadic$151_type = (value: declaration_parameter_va
 			return b.channelTypeBidirectional(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.negatedType(value))));
 		return unseated('declaration.parameter.variadic.type', value);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.parameter.variadic.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'VariadicParameterDeclaration.type'));
@@ -1150,11 +1156,11 @@ const declaration_type_parameter$148_bounds = (value: declaration_type_parameter
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type_parameter.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type_parameter.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [294])) return value;
 		return unseated('declaration.type_parameter.bounds', value);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type_parameter.bounds', value);
 	return unbuilt('declaration.type_parameter.bounds', value);
 };
 const declaration_type_parameter$148_bounds$only = (
@@ -1175,11 +1181,11 @@ const declaration_type_parameter$148_names = (value: declaration_type_parameter$
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type_parameter.names', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type_parameter.names', value);
 	if (isNode(value)) {
 		if (seated(value, [1])) return value;
 		return unseated('declaration.type_parameter.names', value);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type_parameter.names', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'TypeParameterDeclaration.names'));
@@ -1199,6 +1205,7 @@ const literal_character$117_content = (value: literal_character$117_content$Item
 	if (isNode(value)) {
 		return unseated('literal.character.content', value);
 	}
+	if (value === null || value === undefined) return unbuilt('literal.character.content', value);
 	throw new Error('literal.character.content takes no structure');
 };
 type literal_character$118_content$Item = _I5;
@@ -1213,6 +1220,7 @@ const literal_character$118_content = (value: literal_character$118_content$Item
 	if (isNode(value)) {
 		return unseated('literal.character.content', value);
 	}
+	if (value === null || value === undefined) return unbuilt('literal.character.content', value);
 	throw new Error('literal.character.content takes no structure');
 };
 type literal_character$119_content$Item = _I5;
@@ -1227,6 +1235,7 @@ const literal_character$119_content = (value: literal_character$119_content$Item
 	if (isNode(value)) {
 		return unseated('literal.character.content', value);
 	}
+	if (value === null || value === undefined) return unbuilt('literal.character.content', value);
 	throw new Error('literal.character.content takes no structure');
 };
 type literal_character$120_content$Item = _I5;
@@ -1241,6 +1250,7 @@ const literal_character$120_content = (value: literal_character$120_content$Item
 	if (isNode(value)) {
 		return unseated('literal.character.content', value);
 	}
+	if (value === null || value === undefined) return unbuilt('literal.character.content', value);
 	throw new Error('literal.character.content takes no structure');
 };
 type literal_character$121_content$Item = _I5;
@@ -1255,6 +1265,7 @@ const literal_character$121_content = (value: literal_character$121_content$Item
 	if (isNode(value)) {
 		return unseated('literal.character.content', value);
 	}
+	if (value === null || value === undefined) return unbuilt('literal.character.content', value);
 	throw new Error('literal.character.content takes no structure');
 };
 type literal_character$122_content$Item = _I5;
@@ -1283,6 +1294,7 @@ const literal_character$122_content = (value: literal_character$122_content$Item
 	if (isNode(value)) {
 		return unseated('literal.character.content', value);
 	}
+	if (value === null || value === undefined) return unbuilt('literal.character.content', value);
 	throw new Error('literal.character.content takes no structure');
 };
 type literal_string$228_elements$Item = _I6;
@@ -1294,11 +1306,11 @@ const literal_string$228_elements = (value: literal_string$228_elements$Item) =>
 	if (typeof value === 'number') {
 		return unnumbered('literal.string.elements', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
-	if (value === null || value === undefined) return unbuilt('literal.string.elements', value);
 	if (isNode(value)) {
 		if (seated(value, [74, 75, 76, 77, 78, 79, 229])) return value;
 		return unseated('literal.string.elements', value);
 	}
+	if (value === null || value === undefined) return unbuilt('literal.string.elements', value);
 	switch (value.$path) {
 		case 'escape':
 		case 'literal.string.escape':
@@ -1341,6 +1353,7 @@ const statement_break$189_label = (value: statement_break$189_label$Item) => {
 		if (seated(value, [1])) return value;
 		return unseated('statement.break.label', value);
 	}
+	if (value === null || value === undefined) return unbuilt('statement.break.label', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'BreakStatement.label'));
@@ -1362,6 +1375,7 @@ const statement_continue$190_label = (value: statement_continue$190_label$Item) 
 		if (seated(value, [1])) return value;
 		return unseated('statement.continue.label', value);
 	}
+	if (value === null || value === undefined) return unbuilt('statement.continue.label', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ContinueStatement.label'));
@@ -1773,6 +1787,7 @@ const type_expression_collection_list$163_element = (value: type_expression_coll
 			return b.channelTypeBidirectional(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.negatedType(value))));
 		return unseated('type.expression.collection.list.element', value);
 	}
+	if (value === null || value === undefined) return unbuilt('type.expression.collection.list.element', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'SliceType.element'));
@@ -1818,6 +1833,7 @@ const type_expression_instantiation$158_type = (value: type_expression_instantia
 		if (seated(value, [1, 226])) return value;
 		return unseated('type.expression.instantiation.type', value);
 	}
+	if (value === null || value === undefined) return unbuilt('type.expression.instantiation.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'GenericType.type'));
@@ -2365,7 +2381,6 @@ const type_expression_instantiation$158_typeArguments$item = (
 	if (typeof value === 'number') {
 		return unnumbered('type.expression.instantiation.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
-	if (value === null || value === undefined) return unbuilt('type.expression.instantiation.typeArguments', value);
 	if (isNode(value)) {
 		if (seated(value, [1, 156, 157, 158, 160, 161, 163, 164, 171, 172, 173, 226])) return b.typeElem(value);
 		if (seated(value, [260])) return b.typeElem(b.interfaceType(value));
@@ -2379,6 +2394,7 @@ const type_expression_instantiation$158_typeArguments$item = (
 			);
 		return unseated('type.expression.instantiation.typeArguments', value);
 	}
+	if (value === null || value === undefined) return unbuilt('type.expression.instantiation.typeArguments', value);
 	switch (value.$path) {
 		case 'identifier':
 			return b.typeElem(identifier$1(admittedStructure(value, refusedWords0, 'TypeElem.types')));
@@ -2814,6 +2830,7 @@ const type_expression_parenthesized$156_type = (value: type_expression_parenthes
 			return b.channelTypeBidirectional(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.negatedType(value))));
 		return unseated('type.expression.parenthesized.type', value);
 	}
+	if (value === null || value === undefined) return unbuilt('type.expression.parenthesized.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ParenthesizedType.type'));
@@ -3249,6 +3266,7 @@ const type_expression_reference$160_type = (value: type_expression_reference$160
 			return b.channelTypeBidirectional(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.negatedType(value))));
 		return unseated('type.expression.reference.type', value);
 	}
+	if (value === null || value === undefined) return unbuilt('type.expression.reference.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'PointerType.type'));

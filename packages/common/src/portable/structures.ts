@@ -73,6 +73,12 @@ export const unbuilt = (owner: string, value: { readonly $path?: string } | null
 	throw new Error(`${owner} takes no ${value?.$path ?? (typeof value === 'object' ? 'structure with no $path' : typeof value)}`);
 };
 
+export const holdsNone = (owner: string, end: unknown, items: readonly unknown[]): end is undefined => {
+	if (end !== undefined) return false;
+	if (items.length > 0) unbuilt(owner, end);
+	return true;
+};
+
 export const unset = (owner: string, fact: string): never => {
 	throw new Error(`${owner}: $at names ${fact}, which it does not set`);
 };
@@ -84,7 +90,7 @@ export function refuseUnheld(owner: string, structure: unknown, slots: readonly 
 		if (value === undefined || key === '$path') continue;
 		if (value === null) unbuilt(`${owner}.${key}`, value);
 		if (key === '$modifiers') {
-			const modifier = [(value ?? []) as string | readonly string[]].flat().find((name) => !modifiers.includes(name));
+			const modifier = [value as string | readonly string[]].flat().find((name) => !modifiers.includes(name));
 			if (modifier !== undefined) throw new Error(`${owner} builds no modifier ${modifier}`);
 		} else if (key === '$at') {
 			for (const fact in value) if ((value as Readonly<Record<string, unknown>>)[fact] !== undefined && !facts.includes(fact)) unset(owner, fact);

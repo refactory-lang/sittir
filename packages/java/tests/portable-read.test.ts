@@ -382,4 +382,24 @@ describe.each(Object.entries(engines))('a modifier beside a flag the read sets i
 		const signatures = [...descendants.ofType(engine.kinds.portable.declaration.member.method.signature)];
 		expect(signatures.map((node) => withoutSpace(String(engine.render(node as never))))).toEqual(['voidf();', 'abstractvoidg();']);
 	});
+
+	it.each([
+		['a default method', 'interface I { default void f() {} }'],
+		['a method with a body', 'class C { void f() {} }']
+	])('takes %s for no signature in a query', (_which, source) => {
+		const descendants = engine.parse(source).$query().$descendants;
+		expect([...descendants.ofType(engine.kinds.portable.declaration.member.method)]).toHaveLength(1);
+		expect([...descendants.ofType(engine.kinds.portable.declaration.member.method.signature)]).toEqual([]);
+	});
+
+	it.each([
+		['native', 'class C { native void f(); }', 1],
+		['default', 'interface I { default void f() {} }', 0]
+	])('keeps a %s method as its node, since no claim reads that modifier, and a query goes by its body', async (_modifier, source, signatures) => {
+		const runtime = await portableOn(engine);
+		const descendants = engine.parse(source).$query().$descendants;
+		const [method] = [...descendants.ofType(kinds.MethodDeclaration as never)];
+		expect(runtime.read(method as never)).toBe(method);
+		expect([...descendants.ofType(engine.kinds.portable.declaration.member.method.signature)]).toHaveLength(signatures);
+	});
 });

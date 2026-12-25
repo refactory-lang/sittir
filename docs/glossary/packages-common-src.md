@@ -1647,7 +1647,7 @@ The refusal of a structure that no form of a path builds, in the one wording eve
 
 ### `packages/common/src/portable/structures.ts::refuseUnheld`
 
-Refuses a structure that states something its builder doesn't place: a slot, a modifier in `$modifiers`, or a fact in `$at`. A key that holds a `null` is refused too, a slot's and a `$` key's alike (`unbuilt`), so a slot function checks for a `null` only where it takes the items of a list. A generated build calls it first, with the three lists of what the function it stands in places, so a misspelled name is an error that names it and not a detail missing from the output. The lists are the function's and not the path's: a holder that writes a modifier itself (python's class, for `override`) takes it off the structure before it calls the function for what it holds. Every other key counts as a slot, `$value` and a misspelled `$modifers` too; only `$path` is left to the caller. A key whose value is `undefined` is not stated. `$modifiers` given as one text, which only untyped code can do, is read as a list of one. A text or a number has nothing to refuse.
+Refuses a structure that states something its builder doesn't place: a slot, a modifier in `$modifiers`, or a fact in `$at`. A key that holds a `null` is refused too, a list's and a `$` key's alike (`unbuilt`). What this check doesn't look at, a list's items and a slot left out, the slot functions refuse: each asks for `null` and `undefined` once a value is neither text, number nor node. A generated build calls it first, with the three lists of what the function it stands in places, so a misspelled name is an error that names it and not a detail missing from the output. The lists are the function's and not the path's: a holder that writes a modifier itself (python's class, for `override`) takes it off the structure before it calls the function for what it holds. Every other key counts as a slot, `$value` and a misspelled `$modifers` too; only `$path` is left to the caller. A key whose value is `undefined` is not stated. `$modifiers` given as one text, which only untyped code can do, is read as a list of one. A text or a number has nothing to refuse.
 
 ### `packages/common/src/portable/structures.ts::refuseOtherPath`
 
@@ -1660,6 +1660,10 @@ Raises that a path has no such slot: `<path> has no slot <slot>`.
 ### `packages/common/src/portable/structures.ts::unset`
 
 Raises that `$at` places a fact the structure doesn't set, or one its path doesn't have.
+
+### `packages/common/src/portable/structures.ts::holdsNone`
+
+Whether a list a build takes is empty, told by the item at one of its ends, which the generated build has already taken off it. An `undefined` at that end of a list with items is refused (`unbuilt`): read as empty, it would drop the items beside it.
 
 ### `packages/common/src/portable/structures.ts::unbuilt`
 

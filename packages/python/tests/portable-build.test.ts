@@ -103,8 +103,22 @@ describe('the portable build through the strict table', () => {
 		expect(() => runtime.build(structure)).toThrow(`${at} ${NULL}`);
 	});
 
-	it('refuses an item of a list that is undefined', () => {
-		expect(() => runtime.build({ $path: 'expression.call', callee: 'f', arguments: ['a', undefined] })).toThrow('expression.call.arguments takes no undefined');
+	it.each([
+		['a slot that takes any expression', { $path: 'argument.named', parameter: 'a' }, 'argument.named.value takes no undefined'],
+		['a slot that takes a word', { $path: 'argument.named', value: 'a' }, 'argument.named.parameter takes no undefined'],
+		['a slot of a structure inside', { $path: 'statement.return', expression: { $path: 'expression.member', object: 'a' } }, 'expression.member.property takes no undefined'],
+		['a slot that decides the form', { $path: 'expression.lambda', parameters: ['a'] }, 'expression.lambda.body']
+	])('names the slot that is left out: %s', (_where, structure, message) => {
+		expect(() => runtime.build(structure)).toThrow(message);
+	});
+
+	it.each([
+		['the only one', [undefined]],
+		['the first one', [undefined, 'a']],
+		['a later one', ['a', undefined]]
+	])('refuses an item of a list that is undefined: %s', (_which, given) => {
+		expect(() => runtime.build({ $path: 'expression.call', callee: 'f', arguments: given })).toThrow('expression.call.arguments takes no undefined');
+		expect(render(runtime.build({ $path: 'expression.call', callee: 'f', arguments: [] }))).toBe('f()');
 	});
 
 	it('refuses a null in place of the structure', async () => {
