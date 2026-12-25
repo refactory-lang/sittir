@@ -17,19 +17,17 @@ describe('an argument of the builder\'s own kind', () => {
 		expect(ts.build.awaitExpression(ts.build.awaitExpression(x)).$render()).toBe('await await x');
 	});
 
+	it('is wrapped by parentheses', () => {
+		expect(ts.build.parenthesizedExpression(ts.build.parenthesizedExpression(x)).$render()).toBe('((x))');
+		expect(tsStrict.build.parenthesizedExpression(tsStrict.build.parenthesizedExpression(tsStrict.build.identifier('x'))).$render()).toBe('((x))');
+	});
+
 	it('is one element of a list that can hold itself', () => {
 		expect(ts.build.tupleType(ts.build.tupleType('A', 'B')).$render()).toBe('[[A, B]]');
 	});
 
 	it('is one element of a spread kind', () => {
 		expect(ts.build.array(ts.build.array(x)).$render()).toBe('[[x]]');
-	});
-
-	it('is one element of the child whose elements the builder takes', () => {
-		const strictInner = tsStrict.build.parenthesizedExpression.sequence(tsStrict.build.identifier('x'), tsStrict.build.identifier('y'));
-		expect(strictInner.$render()).toBe('(x, y)');
-		expect(ts.build.parenthesizedExpression.sequence(ts.build.parenthesizedExpression.sequence(x, ts.build.identifier('y'))).$render()).toBe('((x, y))');
-		expect(tsStrict.build.parenthesizedExpression.sequence(strictInner).$render()).toBe('((x, y))');
 	});
 
 	it('is still the elements of a list that cannot hold itself', () => {

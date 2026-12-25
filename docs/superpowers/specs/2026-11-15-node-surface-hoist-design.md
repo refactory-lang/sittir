@@ -130,6 +130,7 @@ Master's models. The holder slots are named `Type.getter`. The rule holds at 287
 | `type_annotation` | `let x: T` | 14: the parameters', properties' and declarators' `type` | `TypeAnnotation` → `T` |
 | `decorator` | `@x class A {}` | 11: every decorated class, member and parameter's `decorators` | `Decorator[]` → `[x]` |
 | `arguments` | `f(a, b)` | 4: the call forms' `arguments` | `Arguments` → `[a, b]` |
+| `parenthesized_expression` | `if (a) {}` | 5: the conditions of `if`, `while` and `do`, `SwitchStatement.value` and `WithStatement.object` | `ParenthesizedExpression` → `Expression \| SequenceExpression` |
 | `class_body` | `class A { m() {} }` | 3: the class forms' `body` | `ClassBody` → `[m() {}]` |
 | `class_heritage` | `class A extends B {}` | 3: the class forms' `heritage` | `ClassHeritage` → its form: `ClassHeritageExtendsClause \| ImplementsClause` |
 | `object_type_content` | `interface I { a: string; b(): void }` | 2: `InterfaceBody.members`, `ObjectType.members` | the content → `[a: string, b(): void]` |
@@ -139,7 +140,7 @@ Master's models. The holder slots are named `Type.getter`. The rule holds at 287
 | `extends_type_clause` | `interface I extends A, B {}` | `InterfaceDeclaration.extendsTypeClause` | `ExtendsTypeClause` → `[A, B]` |
 | `implements_clause` | `class A implements I, J {}` | `ClassHeritageExtendsClause.implementsClause` | `ImplementsClause` → `[I, J]` |
 | `finally_clause` | `try {} finally {}` | `TryStatement.finalizer` | `FinallyClause` → the block |
-| `import_clause` | `import a, { b } from "m"` | `ImportStatementClauseFrom.importClause` | `ImportClause` → its form: `ImportClauseDefaultImport \| NamedImports \| NamespaceImport` |
+| `import_clause` | `import a, { b } from "m"` | `ImportStatementClause.importClause` | `ImportClause` → its form: `ImportClauseDefaultImport \| NamedImports \| NamespaceImport` |
 | `import_clause_group` | `import a, * as ns from "m"` | `ImportClauseDefaultImport.importClauseGroup` | `ImportClauseGroup` → `* as ns` |
 | `object` | `import j from "./a.json" with { type: "json" }` | `ImportAttribute.object` | §7 |
 | `switch_body` | `switch (x) { case 1: break; }` | `SwitchStatement.body` | `SwitchBody` → `[case 1: break;]` |
@@ -190,7 +191,6 @@ In most of these 37, the holder is a wrapper that hoists at none of its holders,
 | `AssertsAnnotation.asserts` | t | `asserts` | `Asserts` → `Identifier \| This \| TypePredicate` |
 | `FormalParametersElementsReceiverGroup.elements` | t | `formal_parameters_elements` | `FormalParametersElements` → `(OptionalParameter \| RequiredParameter)[]` ⚑ |
 | `NamedImports.importSpecifiers` | t | `import_specifiers` | `ImportSpecifiers` → `ImportSpecifier[]` ⚑ |
-| `ParenthesizedExpressionSequence.sequenceExpression` | t | `sequence_expression` | `SequenceExpression` → `Expression[]` |
 | `TupleType.tupleTypeMembers` | t | `tuple_type_members` | `TupleTypeMembers` → `(OptionalTupleParameter \| OptionalType \| RestType \| TupleParameter \| Type)[]` ⚑ |
 
 ### Chain hops

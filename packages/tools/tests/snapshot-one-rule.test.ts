@@ -93,8 +93,8 @@ describe('a snapshot of an ERROR side or a MISSING token', () => {
 	it.each(STORAGES)('%s: a missing closing parenthesis takes no span of its own', async (nodeStorage) => {
 		using ts = await createEngine(typescript, { nodeStorage });
 		const root = ts.parse('let a = (1;\n', WHOLE);
-		expect(snapshotOf(kindIn(root, ts.kinds.ParenthesizedExpressionTyped))).toEqual({
-			$type: ts.kinds.ParenthesizedExpressionTyped,
+		expect(snapshotOf(kindIn(root, ts.kinds.ParenthesizedExpression))).toEqual({
+			$type: ts.kinds.ParenthesizedExpression,
 			$_layout: { span: span([0, 0], [0, 2]), flanks: 257 },
 			_expression: { $type: ts.kinds.NumberDecimal, $_layout: { span: span([0, 1], [0, 2]) }, $text: '1' }
 		});

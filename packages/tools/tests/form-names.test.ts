@@ -21,6 +21,7 @@ const FORMS = {
 		['extern "C" { fn f(); }\n', 'foreign_mod_item', 'foreignModItem']
 	],
 	typescript: [
+		['import a from "m";\n', 'import_statement_clause', 'importStatement.clause'],
 		['import { a as b } from "m";\n', 'import_specifier_renamed', 'importSpecifier.renamed'],
 		['export = x;\n', 'export_statement_assignment', 'exportStatement.assignment'],
 		[

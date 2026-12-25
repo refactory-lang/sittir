@@ -1,6 +1,6 @@
 # Principle #14 Sweep + Module Reorg — Proposal (execution rows for review)
 
-> **Status: PROPOSAL — not authorized for implementation.** Companion to the
+> **Status: built since, except for the functions `.principle14-baseline.json` still lists.** Written as a proposal; a companion to the
 > compiler-simplification design (`2026-05-22-compiler-simplification-design.md`,
 > §7.7 + Principle #14) and the master plan
 > (`2026-05-26-compiler-simplification-master-plan.md`). This doc proposes the

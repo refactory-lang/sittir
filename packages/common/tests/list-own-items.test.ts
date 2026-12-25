@@ -1,12 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import csharp from '../../csharp/src/index.ts';
+import go from '../../go/src/index.ts';
 import java from '../../java/src/index.ts';
 import python from '../../python/src/index.ts';
 import rust from '../../rust/src/index.ts';
 import typescript from '../../typescript/src/index.ts';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
-const GRAMMARS: Readonly<Record<string, any>> = { csharp, java, python, rust, typescript };
+const GRAMMARS: Readonly<Record<string, any>> = { csharp, go, java, python, rust, typescript };
 
 const itemsOf = (value: any): readonly unknown[] => (Array.isArray(value) ? value : [value]);
 
@@ -36,15 +37,22 @@ const NESTED: readonly Nested[] = [
 	['a csharp checked block', 'csharp', 'class C { void M() { checked { { X(); } } } void N() { Y(); } }\n', 'CheckedStatement', 'block', (node) => node.block(), 'Block'],
 	['a typescript function body', 'typescript', 'function f() { { x(); } }\nfunction g() { y(); }\n', 'FunctionDeclaration', 'body', (node) => node.body().statements(), 'StatementBlock'],
 	['a rust use list', 'rust', 'use a::{{x, b}};\nuse c::{d};\n', 'ScopedUseList', 'list', (node) => node.list(), 'UseList'],
-	['a java condition', 'java', 'class C { void m() { if ((x)) y(); while (z) y(); } }\n', 'IfStatement', 'condition', (node) => [node.condition()], 'ParenthesizedExpression']
+	['a java condition', 'java', 'class C { void m() { if ((x)) y(); while (z) y(); } }\n', 'IfStatement', 'condition', (node) => [node.condition()], 'ParenthesizedExpression'],
+	["go: a keyed element's value", 'go', 'package p\n\nvar a = map[string][]int{"k": {x}}\nvar b = []int{y}\n', 'KeyedElement', 'value', (node) => node.value().elements(), 'LiteralElement'],
+	["go: a keyed element's key", 'go', 'package p\n\nvar a = map[[1]int]string{{x}: "v"}\nvar b = []int{y}\n', 'KeyedElement', 'key', (node) => node.key().elements(), 'LiteralElement'],
+	['typescript: an if condition', 'typescript', 'if ((x)) y();\nwhile (z) y();\n', 'IfStatement', 'condition', (node) => [node.condition()], 'ParenthesizedExpression'],
+	['typescript: a while condition', 'typescript', 'while ((x)) y();\nif (z) y();\n', 'WhileStatement', 'condition', (node) => [node.condition()], 'ParenthesizedExpression'],
+	['typescript: a do condition', 'typescript', 'do y(); while ((x));\nif (z) y();\n', 'DoStatement', 'condition', (node) => [node.condition()], 'ParenthesizedExpression'],
+	['typescript: a switch value', 'typescript', 'switch ((x)) {}\nif (z) y();\n', 'SwitchStatement', 'value', (node) => [node.value()], 'ParenthesizedExpression'],
+	['typescript: a with object', 'typescript', 'with ((x)) y();\nif (z) y();\n', 'WithStatement', 'object', (node) => [node.object()], 'ParenthesizedExpression']
 ];
 
 const unspaced = (value: unknown): string => String(value).replace(/\s+/g, '');
 
 describe.each(['object', 'arena'] as const)('a list set from the items it gave, in %s storage', (nodeStorage) => {
-	const find = async (grammar: string, source: string, kind: string): Promise<Found> => {
+	const find = async (grammar: string, source: string, kind: string, api: 'default' | 'strict' = 'default'): Promise<Found> => {
 		const lang = GRAMMARS[grammar];
-		const engine = await lang.createEngine({ nodeStorage });
+		const engine = await lang.createEngine({ nodeStorage, api });
 		const root = engine.parse(source);
 		return { engine, root, node: root.$query().$descendants.ofType(lang.kinds[kind]).at(0), [Symbol.dispose]: () => engine.dispose() };
 	};
@@ -67,14 +75,14 @@ describe.each(['object', 'arena'] as const)('a list set from the items it gave, 
 	});
 
 	describe.each(NESTED)('%s that holds one of its own kind', (_, grammar, source, kind, slot, items, other) => {
-		it('takes the one it holds as its item', async () => {
-			using found = await find(grammar, source, kind);
+		it.each(['default', 'strict'] as const)('takes the one it holds as its item, in the %s api', async (api) => {
+			using found = await find(grammar, source, kind, api);
 			const { node } = found;
 			expect(unspaced(node.$with[slot](...items(node)))).toBe(unspaced(node));
 		});
 
-		it('takes another as the whole of it', async () => {
-			using found = await find(grammar, source, kind);
+		it.each(['default', 'strict'] as const)('takes another as the whole of it, in the %s api', async (api) => {
+			using found = await find(grammar, source, kind, api);
 			const { engine, root, node } = found;
 			const whole = root.$query().$descendants.ofType(GRAMMARS[grammar].kinds[other]).at(-1);
 			const made = unspaced(node.$with[slot](whole));

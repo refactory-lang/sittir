@@ -3,10 +3,8 @@
  * strict builder does not take its own node as a copy or a pass-through; the
  * only kinds whose `BuildArgs` admit it are the ones whose one slot can hold
  * the kind itself, where the node is that slot's value and the call wraps
- * it. `parenthesizedExpressionSequence` is here through its sequence: its
- * strict builder takes the sequence's elements, and the kind is an
- * expression, so its own node is one element. `statementBlock` takes its
- * statements positionally, and a statement block is a statement.
+ * it. `statementBlock` takes its statements positionally, and a statement
+ * block is a statement.
  *
  * Compile-time only: `pnpm --filter @sittir/typescript type-check`.
  */
@@ -22,7 +20,7 @@ export type StrictRowsThatTakeTheirOwnNode = Expect<
 		| 'awaitExpression'
 		| 'indexTypeQuery'
 		| 'nonNullExpression'
-		| 'parenthesizedExpressionSequence'
+		| 'parenthesizedExpression'
 		| 'parenthesizedType'
 		| 'readonlyType'
 		| 'statementBlock'
