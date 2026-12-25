@@ -1321,6 +1321,12 @@ function _takesAlone(holder: string, kind: string | undefined): boolean {
 
 function _takesBare(holder: string, kind: string | undefined): boolean {
 	switch (holder) {
+		case 'lifetime_parameter':
+			switch (kind) {
+				case 'identifier':
+					return true;
+			}
+			return _takesAlone(holder, kind);
 		case 'reference_expression_raw':
 		case 'reference_expression_raw_mutable':
 		case 'reference_expression_mutable':

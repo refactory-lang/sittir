@@ -8033,6 +8033,10 @@ The words a slot holds as fixed text, by the name of the kind each parses as.
 
 The words a kind takes alone by their kind id: those held (`wordsHeldAt`) by the slot a node would go to (`placedSlotOf`), and where that slot holds only one other kind, the words that kind takes. A kind that folds a fixed word takes none: it is taken only as itself, as `kindsTakenBare` says of its nodes.
 
+### `packages/codegen/src/compiler/model/from.ts::soleFormsAt`
+
+The only kind a slot holds, as the forms of it the slot takes, or the kind itself where it takes it whole. Empty for a slot of several kinds or of a leaf.
+
 ### `packages/codegen/src/compiler/model/from.ts::NodePlacement`
 
 One kind of node a slot takes though it doesn't hold it (`kind`), and the slot's own kind it is put into (`taker`). `nodePlacementsAt` lists them.
@@ -8154,7 +8158,7 @@ The slot a holder fills through a kind whose own builder takes no bare value: th
 
 ### `packages/codegen/src/compiler/model/from.ts::kindsTakenByContent`
 
-What the content slot of such a kind (`heldContentSlot`) takes beyond `kindsTakenAlone`: nodes that a kind further in writes something around. It counts only where the kind is all a slot holds, since the node then has nowhere else to go: C#'s `positionalPatternClause(call)` puts the call into a subpattern, whose pattern takes it as a constant in parentheses.
+What the content slot of such a kind (`heldContentSlot`) takes beyond `kindsTakenAlone`: nodes that a kind further in writes something around. It counts only where the kind is all a slot holds, since the node then has nowhere else to go: C#'s `positionalPatternClause(call)` puts the call into a subpattern, whose pattern takes it as a constant in parentheses. A content slot that holds one kind takes what that kind takes in turn: go's `import_spec_list_group` holds only `import_specs`, so the text of a raw string goes through it into a quoted import.
 
 ### `packages/codegen/src/compiler/model/from.ts::bareContentSlot`
 

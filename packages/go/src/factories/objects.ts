@@ -249,6 +249,7 @@ export function place3<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.ImportSpecListGroup:
 			return value;
+		case TSKindId.RawStringLiteralContent:
 		case TSKindId.ImportSpec:
 		case TSKindId.RawStringLiteral:
 		case TSKindId.InterpretedStringLiteral:

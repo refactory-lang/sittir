@@ -970,6 +970,25 @@ function _takesBare(holder: string, kind: string | undefined): boolean {
 					return true;
 			}
 			return _takesAlone(holder, kind);
+		case 'call_signature':
+			switch (kind) {
+				case '_lhs_expression':
+				case 'array_pattern':
+				case 'formal_parameters_elements':
+				case 'formal_parameters_elements_receiver':
+				case 'identifier':
+				case 'member_expression':
+				case 'non_null_expression':
+				case 'object_pattern':
+				case 'optional_parameter':
+				case 'receiver_parameter_declaration':
+				case 'required_parameter':
+				case 'rest_pattern':
+				case 'subscript_expression':
+				case 'undefined':
+					return true;
+			}
+			return _takesAlone(holder, kind);
 		case 'property_signature':
 		case 'public_field_definition_plain':
 			switch (kind) {
@@ -1030,6 +1049,77 @@ function _takesBare(holder: string, kind: string | undefined): boolean {
 				case 'number_hex':
 				case 'number_legacy_octal':
 				case 'number_octal':
+					return true;
+			}
+			return _takesAlone(holder, kind);
+		case 'class_heritage_extends_clause':
+			switch (kind) {
+				case 'array':
+				case 'arrow_function':
+				case 'as_expression':
+				case 'assignment_expression':
+				case 'augmented_assignment_expression':
+				case 'await_expression':
+				case 'binary_expression_default':
+				case 'binary_expression_in':
+				case 'call_expression_call':
+				case 'call_expression_member':
+				case 'call_expression_template_call':
+				case 'class':
+				case 'extends_clause_single':
+				case 'false':
+				case 'function_expression':
+				case 'generator_function':
+				case 'identifier':
+				case 'instantiation_expression':
+				case 'member_expression':
+				case 'meta_property_import_meta':
+				case 'meta_property_new_target':
+				case 'new_expression':
+				case 'non_null_expression':
+				case 'null':
+				case 'number_bigint_binary':
+				case 'number_bigint_decimal':
+				case 'number_bigint_hex':
+				case 'number_bigint_octal':
+				case 'number_binary':
+				case 'number_decimal':
+				case 'number_float_leading_point':
+				case 'number_float_point':
+				case 'number_float_scientific':
+				case 'number_hex':
+				case 'number_legacy_octal':
+				case 'number_octal':
+				case 'object':
+				case 'parenthesized_expression':
+				case 'regex':
+				case 'satisfies_expression':
+				case 'string_double':
+				case 'string_single':
+				case 'subscript_expression':
+				case 'super':
+				case 'template_string':
+				case 'ternary_expression':
+				case 'this':
+				case 'true':
+				case 'type_assertion':
+				case 'unary_expression':
+				case 'undefined':
+				case 'update_expression_postfix':
+				case 'update_expression_prefix':
+				case 'yield_expression':
+					return true;
+			}
+			return _takesAlone(holder, kind);
+		case 'export_statement_default_from_named':
+			switch (kind) {
+				case 'escape_sequence':
+				case 'export_specifier':
+				case 'export_specifiers':
+				case 'identifier':
+				case 'string_double':
+				case 'string_single':
+				case 'unescaped_double_string_fragment':
 					return true;
 			}
 			return _takesAlone(holder, kind);

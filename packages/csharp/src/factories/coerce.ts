@@ -1340,6 +1340,12 @@ function _takesBare(holder: string, kind: string | undefined): boolean {
 					return true;
 			}
 			return _takesAlone(holder, kind);
+		case 'property_declaration_arm':
+			switch (kind) {
+				case 'accessor_declaration':
+					return true;
+			}
+			return _takesAlone(holder, kind);
 		default:
 			return _takesAlone(holder, kind);
 	}

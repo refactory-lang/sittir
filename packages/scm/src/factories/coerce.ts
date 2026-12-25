@@ -297,7 +297,18 @@ function _takesAlone(holder: string, kind: string | undefined): boolean {
 }
 
 function _takesBare(holder: string, kind: string | undefined): boolean {
-	return _takesAlone(holder, kind);
+	switch (holder) {
+		case 'anonymous_node':
+			switch (kind) {
+				case 'escape_sequence':
+				case 'string_content':
+				case 'string_content_text':
+					return true;
+			}
+			return _takesAlone(holder, kind);
+		default:
+			return _takesAlone(holder, kind);
+	}
 }
 
 function _takesByDefault(_holder: string, _kind: string | undefined): boolean {

@@ -824,8 +824,26 @@ function _takesAlone(holder: string, kind: string | undefined): boolean {
 function _takesBare(holder: string, kind: string | undefined): boolean {
 	switch (holder) {
 		case 'import_spec':
+		case 'import_spec_list_group':
 			switch (kind) {
 				case 'raw_string_literal_content':
+					return true;
+			}
+			return _takesAlone(holder, kind);
+		case 'statement_list_arm':
+			switch (kind) {
+				case 'const_declaration_arm':
+				case 'const_spec':
+				case 'empty_labeled_statement':
+				case 'expression_list':
+				case 'statement_list':
+				case 'statement_list_arm':
+				case 'type_alias':
+				case 'type_declaration_arm':
+				case 'type_declaration_group':
+				case 'type_spec':
+				case 'var_spec':
+				case 'var_spec_list':
 					return true;
 			}
 			return _takesAlone(holder, kind);

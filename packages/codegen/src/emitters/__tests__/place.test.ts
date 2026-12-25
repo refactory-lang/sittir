@@ -12,7 +12,9 @@ const UPSTREAM = {
 	supertypes: '$._statement, $._expression',
 	rules: [
 		'source: ($) => repeat($.loop)',
-		"loop: ($) => seq('loop', field('body', $._statement), field('name', $.word), optional(field('pace', $.pace)), optional(field('gate', $.gate)))",
+		"loop: ($) => seq('loop', field('body', $._statement), field('name', $.word), optional(field('pace', $.pace)), optional(field('gate', $.gate)), optional(field('label', $.label)))",
+		"label: ($) => seq(field('title', $.quoted), optional(field('gate', $.gate)))",
+		"quoted: ($) => seq('<', field('text', $.word), '>')",
 		"gate: ($) => seq(field('state', choice('open', 'shut')), '{', optional(field('note', $.word)), '}')",
 		"pace: ($) => seq('[', choice('fast', $.word), ']')",
 		'_statement: ($) => choice($.expression_statement, $.block, $.jump)',
@@ -76,6 +78,16 @@ it('puts neither a word nor a node into a kind that would add text of its own to
 	expect(placedSlotOf('gate', nodeMap)).toBeUndefined();
 	expect(nodePlacementsAt(gate, nodeMap)).toEqual([]);
 	expect(placerAt(gate, nodeMap)).toBeUndefined();
+});
+
+it('puts a node through a kind that adds no text into the one kind its content slot holds', async () => {
+	const { nodeMap, slotAt, functions } = await demo();
+	const label = slotAt('loop', 'label');
+	expect(nodePlacementsAt(label, nodeMap)).toEqual([
+		{ kind: 'word', taker: 'label' },
+		{ kind: 'quoted', taker: 'label' }
+	]);
+	expect(functions.get(placerAt(label, nodeMap)!)).toContain(`({ title: ${placerAt(slotAt('label', 'title'), nodeMap)}(value) } as never) as T;`);
 });
 
 it('writes one function for slots that take the same nodes, and none for a slot that takes its own kinds alone', async () => {

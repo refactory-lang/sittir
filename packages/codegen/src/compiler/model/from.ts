@@ -189,10 +189,14 @@ export function wordsHeldAt(slot: { readonly values: readonly NodeOrTerminal[] }
 function wordsTakenBy(kind: string, nodeMap: NodeMap, entered: ReadonlySet<string> = new Set()): readonly string[] {
 	const content = entered.has(kind) || storageNodeOf(nodeMap.nodes.get(kind))?.foldsFixedWord === true ? undefined : placedSlotOf(kind, nodeMap);
 	if (content === undefined) return [];
-	const { leafKinds, branchKinds, forms } = armsOf(content, nodeMap);
-	const sole = leafKinds.length === 0 && branchKinds.length === 1 ? branchKinds[0]! : undefined;
 	const within = new Set([...entered, kind]);
-	return [...wordsHeldAt(content), ...(sole === undefined ? [] : (forms.get(sole) ?? [sole]).flatMap((form) => wordsTakenBy(form, nodeMap, within)))];
+	return [...wordsHeldAt(content), ...soleFormsAt(content, nodeMap).flatMap((form) => wordsTakenBy(form, nodeMap, within))];
+}
+
+function soleFormsAt(slot: AssembledNonterminal, nodeMap: NodeMap): readonly string[] {
+	const { leafKinds, branchKinds, forms } = armsOf(slot, nodeMap);
+	const sole = leafKinds.length === 0 && branchKinds.length === 1 ? branchKinds[0]! : undefined;
+	return sole === undefined ? [] : (forms.get(sole) ?? [sole]);
 }
 
 export function bareNodeKindsOf(slot: AssembledNonterminal, nodeMap: NodeMap): readonly string[] | undefined {
@@ -371,16 +375,21 @@ export function heldContentSlot(node: AssembledNode, nodeMap: NodeMap): Assemble
 	return bareSlotOf(node, nodeMap) === undefined && addsNoText(node.kind, nodeMap) ? bareContentSlot(node, nodeMap) : undefined;
 }
 
-function kindsTakenAround(kind: string, nodeMap: NodeMap): ReadonlySet<string> {
+function kindsTakenAround(kind: string, nodeMap: NodeMap, entered: ReadonlySet<string> = new Set()): ReadonlySet<string> {
 	const node = nodeMap.nodes.get(kind)!;
-	return wrapsChildren(node, nodeMap) ? kindsTakenAsItem(kind, nodeMap) : new Set([...kindsTakenByContent(node, nodeMap), ...(kindsTakenAlone(nodeMap).get(kind) ?? [])]);
+	return wrapsChildren(node, nodeMap)
+		? kindsTakenAsItem(kind, nodeMap)
+		: new Set([...kindsTakenByContent(node, nodeMap, entered), ...(kindsTakenAlone(nodeMap).get(kind) ?? [])]);
 }
 
-export function kindsTakenByContent(node: AssembledNode, nodeMap: NodeMap): ReadonlySet<string> {
+export function kindsTakenByContent(node: AssembledNode, nodeMap: NodeMap, entered: ReadonlySet<string> = new Set()): ReadonlySet<string> {
 	if (storageNodeOf(node).foldsFixedWord === true) return node.bareAccepts ?? NO_KINDS;
-	const content = heldContentSlot(node, nodeMap);
+	const content = entered.has(node.kind) ? undefined : heldContentSlot(node, nodeMap);
+	if (content === undefined) return NO_KINDS;
+	const within = new Set([...entered, node.kind]);
+	const taken = bareNodeKindsOf(content, nodeMap) ?? soleFormsAt(content, nodeMap).flatMap((form) => [...kindsTakenAround(form, nodeMap, within)]);
 	const alone = kindsTakenAlone(nodeMap).get(node.kind);
-	return new Set(content === undefined ? [] : bareNodeKindsOf(content, nodeMap)?.filter((kind) => alone?.has(kind) !== true));
+	return new Set(taken.filter((kind) => alone?.has(kind) !== true));
 }
 
 interface ContentOf {
