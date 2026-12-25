@@ -48,14 +48,20 @@ function putInto({ slots, nodes }: Corpus, what: string, item: string, form: (no
 	return outcomeOf(() => build({ ...given, [key]: form(nodes.get(item)!) }));
 }
 
-const typedAt = ({ slots }: Corpus, slot: string, what: string, value: string): Call => {
-	const { name, key } = slots.get(slot)!;
-	return { what, text: `null as never as { ${key}: ${value} } satisfies { ${key}?: T.${name}.LooseConfig['${key}'] };`, build: () => undefined };
-};
+interface Offer {
+	readonly slot: string;
+	readonly what: string;
+	readonly value: string;
+}
 
-function acceptedOf(grammar: string, calls: readonly Call[]): readonly string[] {
-	const refused = refusals(grammar, calls);
-	return calls.filter((call) => !refused.has(call)).map(({ what }) => what);
+/** The offers the slots' types take. Each slot is asked about all its offers at once, and pair by pair only where it takes one. */
+function takenByTypes(grammar: string, { slots }: Corpus, offers: readonly Offer[]): readonly string[] {
+	const slotType = (slot: string): string => `At<T.${slots.get(slot)!.name}.LooseConfig, '${slots.get(slot)!.key}'>`;
+	const refusesAll = (what: string, slot: string, values: readonly string[]): Call => ({ what, text: `null as never as Taken<${values.join(' | ')}, ${slotType(slot)}> satisfies never;`, build: () => undefined });
+	const perSlot = [...Map.groupBy(offers, ({ slot }) => slot)].map(([slot, own]) => refusesAll(slot, slot, own.map(({ value }) => value)));
+	const taking = new Set([...refusals(grammar, perSlot)].map(({ what }) => what));
+	const single = offers.filter(({ slot }) => taking.has(slot)).map(({ slot, what, value }) => refusesAll(what, slot, [value]));
+	return single.length === 0 ? [] : [...refusals(grammar, single)].map(({ what }) => what);
 }
 
 const KNOWN: Readonly<Record<string, readonly string[]>> = {
@@ -67,18 +73,18 @@ describe.each(GRAMMARS)('a node alone in a slot (%s)', (grammar) => {
 		const lang = (await import(`../../../${grammar}/src/index.ts`)).default;
 		using engine = await createEngine(lang, { nodeStorage: 'object', verifyStructure: 'runtime' });
 		const corpus = corpusOf(grammar, engine);
-		const refusedAlone: Call[] = [];
+		const refusedAlone: Offer[] = [];
 		let taken = 0;
 		for (const slot of corpus.slots.keys()) {
 			for (const item of corpus.nodes.keys()) {
 				if (!builds(putInto(corpus, slot, item, (node) => [node]))) continue;
 				const alone = putInto(corpus, slot, item, (node) => node);
 				if (builds(alone)) taken++;
-				else refusedAlone.push(typedAt(corpus, slot, `${slot}: ${item} ${alone}`, `[T.${item}.Bound]`));
+				else refusedAlone.push({ slot, what: `${slot}: ${item} ${alone}`, value: `[T.${item}.Bound]` });
 			}
 		}
 		expect(taken).toBeGreaterThan(0);
-		expect(acceptedOf(grammar, refusedAlone)).toEqual([]);
+		expect(takenByTypes(grammar, corpus, refusedAlone)).toEqual([]);
 	}, 240_000);
 
 	it('is refused by the types where the structure check refuses it', async () => {
@@ -86,14 +92,14 @@ describe.each(GRAMMARS)('a node alone in a slot (%s)', (grammar) => {
 		using checking = await createEngine(lang, { nodeStorage: 'object', verifyStructure: 'runtime' });
 		using trusting = await createEngine(lang, { nodeStorage: 'object', verifyStructure: 'compileTimeOnly' });
 		const [checked, trusted] = [corpusOf(grammar, checking), corpusOf(grammar, trusting)];
-		const refused: Call[] = [];
+		const refused: Offer[] = [];
 		for (const slot of checked.slots.keys()) {
 			for (const item of checked.nodes.keys()) {
 				const outcome = putInto(checked, slot, item, (node) => node);
 				if (builds(outcome) || !builds(putInto(trusted, slot, item, (node) => node))) continue;
-				refused.push(typedAt(checked, slot, `${slot}: ${item} ${outcome}`, `T.${item}.Bound`));
+				refused.push({ slot, what: `${slot}: ${item} ${outcome}`, value: `T.${item}.Bound` });
 			}
 		}
-		expect(acceptedOf(grammar, refused).map((what) => what.split(' throws')[0])).toEqual(KNOWN[grammar] ?? []);
+		expect(takenByTypes(grammar, checked, refused).map((what) => what.split(' throws')[0])).toEqual(KNOWN[grammar] ?? []);
 	}, 240_000);
 });

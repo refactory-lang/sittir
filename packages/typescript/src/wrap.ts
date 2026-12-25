@@ -1377,13 +1377,32 @@ function wrapIfStatement$with(node: Held, setter: string, args: readonly unknown
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'condition':
-			return applySetter(args, (v: NonNullable<T.IfStatement['_condition']>) =>
-				rebuilt(node, handle, () =>
-					wrapIfStatement(
-						{ ...$edited(data), _condition: admitSlot(handle, TSKindId.IfStatement, 'condition', v) },
-						tree
-					)
-				)
+			return hoistedWith(
+				node,
+				'condition',
+				'_condition',
+				'expression',
+				false,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (v: NonNullable<T.IfStatement['_condition']>) =>
+						rebuilt(node, handle, () =>
+							wrapIfStatement(
+								{ ...$edited(data), _condition: admitSlot(handle, TSKindId.IfStatement, 'condition', v) },
+								tree
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) =>
+					args.map((v) =>
+						wrapHoisted(v, (v: never) => RAW.buildParenthesizedExpression(v), TSKindId.ParenthesizedExpression)
+					),
+				TSKindId.ParenthesizedExpression,
+				undefined,
+				true
 			);
 		case 'consequence':
 			return applySetter(args, (v: NonNullable<T.IfStatement['_consequence']>) =>
@@ -1420,6 +1439,11 @@ function wrapIfStatement$with(node: Held, setter: string, args: readonly unknown
 			);
 	}
 	throw new Error(`if_statement has no $with.${setter}`);
+}
+
+function wrapIfStatement$condition$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.ParenthesizedExpression>(this, '_condition', tree);
 }
 
 function wrapIfStatement$alternative$native(this: object) {
@@ -1461,13 +1485,32 @@ function wrapSwitchStatement$with(node: Held, setter: string, args: readonly unk
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'value':
-			return applySetter(args, (v: NonNullable<T.SwitchStatement['_value']>) =>
-				rebuilt(node, handle, () =>
-					wrapSwitchStatement(
-						{ ...$edited(data), _value: admitSlot(handle, TSKindId.SwitchStatement, 'value', v) },
-						tree
-					)
-				)
+			return hoistedWith(
+				node,
+				'value',
+				'_value',
+				'expression',
+				false,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (v: NonNullable<T.SwitchStatement['_value']>) =>
+						rebuilt(node, handle, () =>
+							wrapSwitchStatement(
+								{ ...$edited(data), _value: admitSlot(handle, TSKindId.SwitchStatement, 'value', v) },
+								tree
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) =>
+					args.map((v) =>
+						wrapHoisted(v, (v: never) => RAW.buildParenthesizedExpression(v), TSKindId.ParenthesizedExpression)
+					),
+				TSKindId.ParenthesizedExpression,
+				undefined,
+				true
 			);
 		case 'body':
 			return hoistedWith(
@@ -1511,6 +1554,11 @@ function wrapSwitchStatement$with(node: Held, setter: string, args: readonly unk
 			);
 	}
 	throw new Error(`switch_statement has no $with.${setter}`);
+}
+
+function wrapSwitchStatement$value$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.ParenthesizedExpression>(this, '_value', tree);
 }
 
 function wrapSwitchStatement$body$native(this: object) {
@@ -1720,13 +1768,32 @@ function wrapWhileStatement$with(node: Held, setter: string, args: readonly unkn
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'condition':
-			return applySetter(args, (v: NonNullable<T.WhileStatement['_condition']>) =>
-				rebuilt(node, handle, () =>
-					wrapWhileStatement(
-						{ ...$edited(data), _condition: admitSlot(handle, TSKindId.WhileStatement, 'condition', v) },
-						tree
-					)
-				)
+			return hoistedWith(
+				node,
+				'condition',
+				'_condition',
+				'expression',
+				false,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (v: NonNullable<T.WhileStatement['_condition']>) =>
+						rebuilt(node, handle, () =>
+							wrapWhileStatement(
+								{ ...$edited(data), _condition: admitSlot(handle, TSKindId.WhileStatement, 'condition', v) },
+								tree
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) =>
+					args.map((v) =>
+						wrapHoisted(v, (v: never) => RAW.buildParenthesizedExpression(v), TSKindId.ParenthesizedExpression)
+					),
+				TSKindId.ParenthesizedExpression,
+				undefined,
+				true
 			);
 		case 'body':
 			return applySetter(args, (v: NonNullable<T.WhileStatement['_body']>) =>
@@ -1736,6 +1803,11 @@ function wrapWhileStatement$with(node: Held, setter: string, args: readonly unkn
 			);
 	}
 	throw new Error(`while_statement has no $with.${setter}`);
+}
+
+function wrapWhileStatement$condition$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.ParenthesizedExpression>(this, '_condition', tree);
 }
 
 export function wrapDoStatement(data: T.DoStatement, tree: TreeHandle): T.DoStatement.Parsed {
@@ -1784,13 +1856,32 @@ function wrapDoStatement$with(node: Held, setter: string, args: readonly unknown
 				)
 			);
 		case 'condition':
-			return applySetter(args, (v: NonNullable<T.DoStatement['_condition']>) =>
-				rebuilt(node, handle, () =>
-					wrapDoStatement(
-						{ ...$edited(data), _condition: admitSlot(handle, TSKindId.DoStatement, 'condition', v) },
-						tree
-					)
-				)
+			return hoistedWith(
+				node,
+				'condition',
+				'_condition',
+				'expression',
+				false,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (v: NonNullable<T.DoStatement['_condition']>) =>
+						rebuilt(node, handle, () =>
+							wrapDoStatement(
+								{ ...$edited(data), _condition: admitSlot(handle, TSKindId.DoStatement, 'condition', v) },
+								tree
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) =>
+					args.map((v) =>
+						wrapHoisted(v, (v: never) => RAW.buildParenthesizedExpression(v), TSKindId.ParenthesizedExpression)
+					),
+				TSKindId.ParenthesizedExpression,
+				undefined,
+				true
 			);
 		case 'terminator':
 			return applySetter(args, (v: NonNullable<T.DoStatement['_terminator']> | null) =>
@@ -1803,6 +1894,11 @@ function wrapDoStatement$with(node: Held, setter: string, args: readonly unknown
 			);
 	}
 	throw new Error(`do_statement has no $with.${setter}`);
+}
+
+function wrapDoStatement$condition$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.ParenthesizedExpression>(this, '_condition', tree);
 }
 
 export function wrapTryStatement(data: T.TryStatement, tree: TreeHandle): T.TryStatement.Parsed {
@@ -1963,10 +2059,32 @@ function wrapWithStatement$with(node: Held, setter: string, args: readonly unkno
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'object':
-			return applySetter(args, (v: NonNullable<T.WithStatement['_object']>) =>
-				rebuilt(node, handle, () =>
-					wrapWithStatement({ ...$edited(data), _object: admitSlot(handle, TSKindId.WithStatement, 'object', v) }, tree)
-				)
+			return hoistedWith(
+				node,
+				'object',
+				'_object',
+				'expression',
+				false,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (v: NonNullable<T.WithStatement['_object']>) =>
+						rebuilt(node, handle, () =>
+							wrapWithStatement(
+								{ ...$edited(data), _object: admitSlot(handle, TSKindId.WithStatement, 'object', v) },
+								tree
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) =>
+					args.map((v) =>
+						wrapHoisted(v, (v: never) => RAW.buildParenthesizedExpression(v), TSKindId.ParenthesizedExpression)
+					),
+				TSKindId.ParenthesizedExpression,
+				undefined,
+				true
 			);
 		case 'body':
 			return applySetter(args, (v: NonNullable<T.WithStatement['_body']>) =>
@@ -1976,6 +2094,11 @@ function wrapWithStatement$with(node: Held, setter: string, args: readonly unkno
 			);
 	}
 	throw new Error(`with_statement has no $with.${setter}`);
+}
+
+function wrapWithStatement$object$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.ParenthesizedExpression>(this, '_object', tree);
 }
 
 export function wrapBreakStatement(data: T.BreakStatement, tree: TreeHandle): T.BreakStatement.Parsed {
@@ -2644,6 +2767,54 @@ function wrapFinallyClause$with(node: Held, setter: string, args: readonly unkno
 			);
 	}
 	throw new Error(`finally_clause has no $with.${setter}`);
+}
+
+export function wrapParenthesizedExpression(
+	data: T.ParenthesizedExpression,
+	tree: TreeHandle
+): T.ParenthesizedExpression.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.ParenthesizedExpression as const,
+		$with: undefined as unknown as object,
+		expression: O.objectParenthesizedExpression$expression,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapParenthesizedExpression$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { expression: O.objectParenthesizedExpression$with$expression, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.ParenthesizedExpression.Parsed;
+}
+function wrapParenthesizedExpression$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.ParenthesizedExpression;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'expression':
+			return applySetter(args, (v: NonNullable<T.ParenthesizedExpression['_expression']>) =>
+				rebuilt(node, handle, () =>
+					wrapParenthesizedExpression(
+						{ ...$edited(data), _expression: admitSlot(handle, TSKindId.ParenthesizedExpression, 'expression', v) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`parenthesized_expression has no $with.${setter}`);
 }
 
 export function wrapYieldExpression(data: T.YieldExpression, tree: TreeHandle): T.YieldExpression.Parsed {
@@ -6366,57 +6537,6 @@ function wrapFunctionSignature$typeParameters$native(this: object) {
 function wrapFunctionSignature$parameters$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
 	return hydrateSlot<T.FormalParameters>(this, '_parameters', tree);
-}
-
-export function wrapDecoratorParenthesizedExpression(
-	data: T.DecoratorParenthesizedExpression,
-	tree: TreeHandle
-): T.DecoratorParenthesizedExpression.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.DecoratorParenthesizedExpression as const,
-		$with: undefined as unknown as object,
-		expression: O.objectDecoratorParenthesizedExpression$expression,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapDecoratorParenthesizedExpression$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { expression: O.objectDecoratorParenthesizedExpression$with$expression, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.DecoratorParenthesizedExpression.Parsed;
-}
-function wrapDecoratorParenthesizedExpression$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.DecoratorParenthesizedExpression;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'expression':
-			return applySetter(args, (v: NonNullable<T.DecoratorParenthesizedExpression['_expression']>) =>
-				rebuilt(node, handle, () =>
-					wrapDecoratorParenthesizedExpression(
-						{
-							...$edited(data),
-							_expression: admitSlot(handle, TSKindId.DecoratorParenthesizedExpression, 'expression', v)
-						},
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`decorator_parenthesized_expression has no $with.${setter}`);
 }
 
 export function wrapTypeAssertion(data: T.TypeAssertion, tree: TreeHandle): T.TypeAssertion.Parsed {
@@ -14416,17 +14536,17 @@ function wrapAmbientDeclarationGlobal$with(node: Held, setter: string, args: rea
 	throw new Error(`ambient_declaration_global has no $with.${setter}`);
 }
 
-export function wrapImportStatementClauseFrom(
-	data: T.ImportStatementClauseFrom,
+export function wrapImportStatementClause(
+	data: T.ImportStatementClause,
 	tree: TreeHandle
-): T.ImportStatementClauseFrom.Parsed {
+): T.ImportStatementClause.Parsed {
 	const handle = currentHandle();
 	const node = {
 		...data,
-		$type: TSKindId.ImportStatementClauseFrom as const,
+		$type: TSKindId.ImportStatementClause as const,
 		$with: undefined as unknown as object,
-		importClause: O.objectImportStatementClauseFrom$importClause,
-		source: O.objectImportStatementClauseFrom$source,
+		importClause: O.objectImportStatementClause$importClause,
+		source: O.objectImportStatementClause$source,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -14440,20 +14560,20 @@ export function wrapImportStatementClauseFrom(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
-		[WITH]: wrapImportStatementClauseFrom$with,
+		[WITH]: wrapImportStatementClause$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		importClause: O.objectImportStatementClauseFrom$with$importClause,
-		source: O.objectImportStatementClauseFrom$with$source,
+		importClause: O.objectImportStatementClause$with$importClause,
+		source: O.objectImportStatementClause$with$source,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ImportStatementClauseFrom.Parsed;
+	return node as unknown as T.ImportStatementClause.Parsed;
 }
-function wrapImportStatementClauseFrom$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+function wrapImportStatementClause$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const data = node[INPUT] as T.ImportStatementClauseFrom;
+	const data = node[INPUT] as T.ImportStatementClause;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'importClause':
@@ -14474,12 +14594,12 @@ function wrapImportStatementClauseFrom$with(node: Held, setter: string, args: re
 				args,
 				(args) =>
 					args.length === 0
-						? applySetter(args, (v: NonNullable<T.ImportStatementClauseFrom['_import_clause']>) =>
+						? applySetter(args, (v: NonNullable<T.ImportStatementClause['_import_clause']>) =>
 								rebuilt(node, handle, () =>
-									wrapImportStatementClauseFrom(
+									wrapImportStatementClause(
 										{
 											...$edited(data),
-											_import_clause: admitSlot(handle, TSKindId.ImportStatementClauseFrom, 'importClause', v)
+											_import_clause: admitSlot(handle, TSKindId.ImportStatementClause, 'importClause', v)
 										},
 										tree
 									)
@@ -14487,23 +14607,23 @@ function wrapImportStatementClauseFrom$with(node: Held, setter: string, args: re
 							)
 						: applySetter(args, (list: never) =>
 								rebuilt(node, handle, () =>
-									((v: NonNullable<T.ImportStatementClauseFrom['_import_clause']>) =>
-										wrapImportStatementClauseFrom(
+									((v: NonNullable<T.ImportStatementClause['_import_clause']>) =>
+										wrapImportStatementClause(
 											{
 												...$edited(data),
-												_import_clause: admitSlot(handle, TSKindId.ImportStatementClauseFrom, 'importClause', v)
+												_import_clause: admitSlot(handle, TSKindId.ImportStatementClause, 'importClause', v)
 											},
 											tree
 										))((list === undefined ? undefined : RAW.buildImportClause(list)) as never)
 								)
 							),
 				(value) =>
-					applySetter([value], (v: NonNullable<T.ImportStatementClauseFrom['_import_clause']>) =>
+					applySetter([value], (v: NonNullable<T.ImportStatementClause['_import_clause']>) =>
 						rebuilt(node, handle, () =>
-							wrapImportStatementClauseFrom(
+							wrapImportStatementClause(
 								{
 									...$edited(data),
-									_import_clause: admitSlot(handle, TSKindId.ImportStatementClauseFrom, 'importClause', v)
+									_import_clause: admitSlot(handle, TSKindId.ImportStatementClause, 'importClause', v)
 								},
 								tree
 							)
@@ -14526,19 +14646,19 @@ function wrapImportStatementClauseFrom$with(node: Held, setter: string, args: re
 							make: RAW.buildStringDouble,
 							arrays: true
 						},
-						(v: NonNullable<T.ImportStatementClauseFrom['_source']>) =>
-							wrapImportStatementClauseFrom(
-								{ ...$edited(data), _source: admitSlot(handle, TSKindId.ImportStatementClauseFrom, 'source', v) },
+						(v: NonNullable<T.ImportStatementClause['_source']>) =>
+							wrapImportStatementClause(
+								{ ...$edited(data), _source: admitSlot(handle, TSKindId.ImportStatementClause, 'source', v) },
 								tree
 							)
 					)
 				)
 			);
 	}
-	throw new Error(`import_statement_clause_from has no $with.${setter}`);
+	throw new Error(`import_statement_clause has no $with.${setter}`);
 }
 
-function wrapImportStatementClauseFrom$importClause$native(this: object) {
+function wrapImportStatementClause$importClause$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
 	return hydrateSlot<T.ImportClause>(this, '_import_clause', tree);
 }
@@ -14734,184 +14854,6 @@ function wrapImportSpecifierRenamed$with(node: Held, setter: string, args: reado
 			);
 	}
 	throw new Error(`import_specifier_renamed has no $with.${setter}`);
-}
-
-export function wrapParenthesizedExpressionTyped(
-	data: T.ParenthesizedExpressionTyped,
-	tree: TreeHandle
-): T.ParenthesizedExpressionTyped.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.ParenthesizedExpressionTyped as const,
-		$with: undefined as unknown as object,
-		expression: O.objectParenthesizedExpressionTyped$expression,
-		type: O.objectParenthesizedExpressionTyped$type,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapParenthesizedExpressionTyped$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		expression: O.objectParenthesizedExpressionTyped$with$expression,
-		type: O.objectParenthesizedExpressionTyped$with$type,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ParenthesizedExpressionTyped.Parsed;
-}
-function wrapParenthesizedExpressionTyped$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.ParenthesizedExpressionTyped;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'expression':
-			return applySetter(args, (v: NonNullable<T.ParenthesizedExpressionTyped['_expression']>) =>
-				rebuilt(node, handle, () =>
-					wrapParenthesizedExpressionTyped(
-						{
-							...$edited(data),
-							_expression: admitSlot(handle, TSKindId.ParenthesizedExpressionTyped, 'expression', v)
-						},
-						tree
-					)
-				)
-			);
-		case 'type':
-			return hoistedWith(
-				node,
-				'type',
-				'_type',
-				'type',
-				true,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (v: NonNullable<T.ParenthesizedExpressionTyped['_type']>) =>
-						rebuilt(node, handle, () =>
-							wrapParenthesizedExpressionTyped(
-								{ ...$edited(data), _type: admitSlot(handle, TSKindId.ParenthesizedExpressionTyped, 'type', v) },
-								tree
-							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) =>
-					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildTypeAnnotation(v), TSKindId.TypeAnnotation)),
-				TSKindId.TypeAnnotation
-			);
-	}
-	throw new Error(`parenthesized_expression_typed has no $with.${setter}`);
-}
-
-function wrapParenthesizedExpressionTyped$type$native(this: object) {
-	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.TypeAnnotation | undefined>(this, '_type', tree);
-}
-
-export function wrapParenthesizedExpressionSequence(
-	data: T.ParenthesizedExpressionSequence,
-	tree: TreeHandle
-): T.ParenthesizedExpressionSequence.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.ParenthesizedExpressionSequence as const,
-		$with: undefined as unknown as object,
-		sequenceExpression: O.objectParenthesizedExpressionSequence$sequenceExpression,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapParenthesizedExpressionSequence$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		sequenceExpression: O.objectParenthesizedExpressionSequence$with$sequenceExpression,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ParenthesizedExpressionSequence.Parsed;
-}
-function wrapParenthesizedExpressionSequence$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.ParenthesizedExpressionSequence;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'sequenceExpression':
-			return hoistedWith(
-				node,
-				'sequenceExpression',
-				'_sequence_expression',
-				'expressions',
-				false,
-				undefined,
-				handle,
-				restItems(args),
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								node,
-								args,
-								{
-									slot: 'sequenceExpression',
-									kind: TSKindId.SequenceExpression as const,
-									items: 'expressions',
-									optional: false,
-									make: RAW.buildSequenceExpression
-								},
-								(v: NonNullable<T.ParenthesizedExpressionSequence['_sequence_expression']>) =>
-									wrapParenthesizedExpressionSequence(
-										{
-											...$edited(data),
-											_sequence_expression: admitSlot(
-												handle,
-												TSKindId.ParenthesizedExpressionSequence,
-												'sequenceExpression',
-												v
-											)
-										},
-										tree
-									)
-							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						(RAW.buildSequenceExpression as unknown as (...items: never[]) => never)(...(v as never[])))(args)
-				],
-				TSKindId.SequenceExpression
-			);
-	}
-	throw new Error(`parenthesized_expression_sequence has no $with.${setter}`);
-}
-
-function wrapParenthesizedExpressionSequence$sequenceExpression$native(this: object) {
-	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.SequenceExpression>(this, '_sequence_expression', tree);
 }
 
 export function wrapExportStatementAssignment(
@@ -21086,7 +21028,7 @@ function viewImportStatement$typeOnly(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
 function viewImportStatement$moduleSpecifier(this: RecordHandle) {
-	return viewSlot<T.ImportStatementClauseFrom | T.String>(this, 3);
+	return viewSlot<T.ImportStatementClause | T.String>(this, 3);
 }
 function viewImportStatement$attributes(this: RecordHandle) {
 	return viewSlot<T.ImportAttribute | undefined>(this, 4);
@@ -21504,7 +21446,15 @@ function viewElseClause(data: RecordPosition, tree: TreeHandle): T.ElseClause.Pa
 }
 
 function viewIfStatement$condition(this: RecordHandle) {
-	return viewSlot<T.ParenthesizedExpression>(this, 2);
+	return hoistRead(
+		viewSlot<T.ParenthesizedExpression>(this, 2),
+		[
+			function (this: RecordHandle) {
+				return viewSlot<T.Expression | T.SequenceExpression>(this, 2);
+			}
+		],
+		false
+	);
 }
 function viewIfStatement$consequence(this: RecordHandle) {
 	return viewSlot<
@@ -21549,6 +21499,9 @@ function viewIfStatement$alternative(this: RecordHandle) {
 		false
 	);
 }
+function viewIfStatement$condition$native(this: RecordHandle) {
+	return viewSlot<T.ParenthesizedExpression>(this, 2);
+}
 function viewIfStatement$alternative$native(this: RecordHandle) {
 	return viewSlot<T.ElseClause | undefined>(this, 4);
 }
@@ -21585,7 +21538,15 @@ function viewIfStatement(data: RecordPosition, tree: TreeHandle): T.IfStatement.
 }
 
 function viewSwitchStatement$value(this: RecordHandle) {
-	return viewSlot<T.ParenthesizedExpression>(this, 2);
+	return hoistRead(
+		viewSlot<T.ParenthesizedExpression>(this, 2),
+		[
+			function (this: RecordHandle) {
+				return viewSlot<T.Expression | T.SequenceExpression>(this, 2);
+			}
+		],
+		false
+	);
 }
 function viewSwitchStatement$body(this: RecordHandle) {
 	return hoistRead(
@@ -21597,6 +21558,9 @@ function viewSwitchStatement$body(this: RecordHandle) {
 		],
 		true
 	);
+}
+function viewSwitchStatement$value$native(this: RecordHandle) {
+	return viewSlot<T.ParenthesizedExpression>(this, 2);
 }
 function viewSwitchStatement$body$native(this: RecordHandle) {
 	return viewSlot<T.SwitchBody>(this, 3);
@@ -21753,7 +21717,15 @@ function viewForInStatement(data: RecordPosition, tree: TreeHandle): T.ForInStat
 }
 
 function viewWhileStatement$condition(this: RecordHandle) {
-	return viewSlot<T.ParenthesizedExpression>(this, 2);
+	return hoistRead(
+		viewSlot<T.ParenthesizedExpression>(this, 2),
+		[
+			function (this: RecordHandle) {
+				return viewSlot<T.Expression | T.SequenceExpression>(this, 2);
+			}
+		],
+		false
+	);
 }
 function viewWhileStatement$body(this: RecordHandle) {
 	return viewSlot<
@@ -21771,6 +21743,9 @@ function viewWhileStatement$body(this: RecordHandle) {
 			| T.UsingDeclaration
 		>
 	>(this, 3);
+}
+function viewWhileStatement$condition$native(this: RecordHandle) {
+	return viewSlot<T.ParenthesizedExpression>(this, 2);
 }
 function viewWhileStatement(data: RecordPosition, tree: TreeHandle): T.WhileStatement.Parsed {
 	const node = {
@@ -21816,10 +21791,21 @@ function viewDoStatement$body(this: RecordHandle) {
 	>(this, 2);
 }
 function viewDoStatement$condition(this: RecordHandle) {
-	return viewSlot<T.ParenthesizedExpression>(this, 3);
+	return hoistRead(
+		viewSlot<T.ParenthesizedExpression>(this, 3),
+		[
+			function (this: RecordHandle) {
+				return viewSlot<T.Expression | T.SequenceExpression>(this, 2);
+			}
+		],
+		false
+	);
 }
 function viewDoStatement$terminator(this: RecordHandle) {
 	return blankArmRead(childSlot(this, 4));
+}
+function viewDoStatement$condition$native(this: RecordHandle) {
+	return viewSlot<T.ParenthesizedExpression>(this, 3);
 }
 function viewDoStatement(data: RecordPosition, tree: TreeHandle): T.DoStatement.Parsed {
 	const node = {
@@ -21896,7 +21882,15 @@ function viewTryStatement(data: RecordPosition, tree: TreeHandle): T.TryStatemen
 }
 
 function viewWithStatement$object(this: RecordHandle) {
-	return viewSlot<T.ParenthesizedExpression>(this, 2);
+	return hoistRead(
+		viewSlot<T.ParenthesizedExpression>(this, 2),
+		[
+			function (this: RecordHandle) {
+				return viewSlot<T.Expression | T.SequenceExpression>(this, 2);
+			}
+		],
+		false
+	);
 }
 function viewWithStatement$body(this: RecordHandle) {
 	return viewSlot<
@@ -21914,6 +21908,9 @@ function viewWithStatement$body(this: RecordHandle) {
 			| T.UsingDeclaration
 		>
 	>(this, 3);
+}
+function viewWithStatement$object$native(this: RecordHandle) {
+	return viewSlot<T.ParenthesizedExpression>(this, 2);
 }
 function viewWithStatement(data: RecordPosition, tree: TreeHandle): T.WithStatement.Parsed {
 	const node = {
@@ -22302,6 +22299,34 @@ function viewFinallyClause(data: RecordPosition, tree: TreeHandle): T.FinallyCla
 	return node as unknown as T.FinallyClause.Parsed;
 }
 
+function viewParenthesizedExpression$expression(this: RecordHandle) {
+	return viewSlot<T.Expression | T.SequenceExpression>(this, 2);
+}
+function viewParenthesizedExpression(data: RecordPosition, tree: TreeHandle): T.ParenthesizedExpression.Parsed {
+	const node = {
+		$type: TSKindId.ParenthesizedExpression as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		expression: viewParenthesizedExpression$expression,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { expression: $with$expression, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	return node as unknown as T.ParenthesizedExpression.Parsed;
+}
+
 function viewYieldExpression$expression(this: RecordHandle) {
 	return viewSlot<T.YieldExpressionDelegate | T.Expression | undefined>(this, 2);
 }
@@ -22599,9 +22624,10 @@ function viewClass$attributes(this: RecordHandle) {
 		viewSlots<T.Decorator>(this, 2, true),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<
-					T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression
-				>(this, 2);
+				return viewSlot<T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.ParenthesizedExpression>(
+					this,
+					2
+				);
 			}
 		],
 		true
@@ -22688,9 +22714,10 @@ function viewClassDeclaration$attributes(this: RecordHandle) {
 		viewSlots<T.Decorator>(this, 2, true),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<
-					T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression
-				>(this, 2);
+				return viewSlot<T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.ParenthesizedExpression>(
+					this,
+					2
+				);
 			}
 		],
 		true
@@ -23693,9 +23720,10 @@ function viewArguments(data: RecordPosition, tree: TreeHandle): T.Arguments.Pars
 }
 
 function viewDecorator$expression(this: RecordHandle) {
-	return viewSlot<
-		T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression
-	>(this, 2);
+	return viewSlot<T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.ParenthesizedExpression>(
+		this,
+		2
+	);
 }
 function viewDecorator(data: RecordPosition, tree: TreeHandle): T.Decorator.Parsed {
 	const node = {
@@ -24091,37 +24119,6 @@ function viewFunctionSignature(data: RecordPosition, tree: TreeHandle): T.Functi
 	return node as unknown as T.FunctionSignature.Parsed;
 }
 
-function viewDecoratorParenthesizedExpression$expression(this: RecordHandle) {
-	return viewSlot<T.Expression | T.SequenceExpression>(this, 2);
-}
-function viewDecoratorParenthesizedExpression(
-	data: RecordPosition,
-	tree: TreeHandle
-): T.DecoratorParenthesizedExpression.Parsed {
-	const node = {
-		$type: TSKindId.DecoratorParenthesizedExpression as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		expression: viewDecoratorParenthesizedExpression$expression,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { expression: $with$expression, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.DecoratorParenthesizedExpression.Parsed;
-}
-
 function viewTypeAssertion$type(this: RecordHandle) {
 	return viewSlot<T.Type>(this, 2);
 }
@@ -24380,9 +24377,10 @@ function viewAbstractClassDeclaration$attributes(this: RecordHandle) {
 		viewSlots<T.Decorator>(this, 2, true),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<
-					T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression
-				>(this, 2);
+				return viewSlot<T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.ParenthesizedExpression>(
+					this,
+					2
+				);
 			}
 		],
 		true
@@ -24811,9 +24809,10 @@ function viewRequiredParameter$attributes(this: RecordHandle) {
 		viewSlots<T.Decorator>(this, 3, true),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<
-					T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression
-				>(this, 2);
+				return viewSlot<T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.ParenthesizedExpression>(
+					this,
+					2
+				);
 			}
 		],
 		true
@@ -24896,9 +24895,10 @@ function viewOptionalParameter$attributes(this: RecordHandle) {
 		viewSlots<T.Decorator>(this, 3, true),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<
-					T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression
-				>(this, 2);
+				return viewSlot<T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.ParenthesizedExpression>(
+					this,
+					2
+				);
 			}
 		],
 		true
@@ -28154,9 +28154,10 @@ function viewClassBodyMemberMethod$decorators(this: RecordHandle) {
 		viewSlots<T.Decorator>(this, 2, true),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<
-					T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression
-				>(this, 2);
+				return viewSlot<T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.ParenthesizedExpression>(
+					this,
+					2
+				);
 			}
 		],
 		true
@@ -28295,7 +28296,7 @@ function viewAmbientDeclarationGlobal(data: RecordPosition, tree: TreeHandle): T
 	return node as unknown as T.AmbientDeclarationGlobal.Parsed;
 }
 
-function viewImportStatementClauseFrom$importClause(this: RecordHandle) {
+function viewImportStatementClause$importClause(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.ImportClause>(this, 2),
 		[
@@ -28306,22 +28307,22 @@ function viewImportStatementClauseFrom$importClause(this: RecordHandle) {
 		false
 	);
 }
-function viewImportStatementClauseFrom$source(this: RecordHandle) {
+function viewImportStatementClause$source(this: RecordHandle) {
 	return viewSlot<T.String>(this, 3);
 }
-function viewImportStatementClauseFrom$importClause$native(this: RecordHandle) {
+function viewImportStatementClause$importClause$native(this: RecordHandle) {
 	return viewSlot<T.ImportClause>(this, 2);
 }
-function viewImportStatementClauseFrom(data: RecordPosition, tree: TreeHandle): T.ImportStatementClauseFrom.Parsed {
+function viewImportStatementClause(data: RecordPosition, tree: TreeHandle): T.ImportStatementClause.Parsed {
 	const node = {
-		$type: TSKindId.ImportStatementClauseFrom as const,
+		$type: TSKindId.ImportStatementClause as const,
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		importClause: viewImportStatementClauseFrom$importClause,
-		source: viewImportStatementClauseFrom$source,
+		importClause: viewImportStatementClause$importClause,
+		source: viewImportStatementClause$source,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -28335,7 +28336,7 @@ function viewImportStatementClauseFrom(data: RecordPosition, tree: TreeHandle): 
 	};
 	node.$with = { importClause: $with$importClause, source: $with$source, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.ImportStatementClauseFrom.Parsed;
+	return node as unknown as T.ImportStatementClause.Parsed;
 }
 
 function viewYieldExpressionDelegate$expression(this: RecordHandle) {
@@ -28432,94 +28433,6 @@ function viewImportSpecifierRenamed(data: RecordPosition, tree: TreeHandle): T.I
 	node.$with = { typeOnly: $with$typeOnly, export: $with$export, name: $with$name, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ImportSpecifierRenamed.Parsed;
-}
-
-function viewParenthesizedExpressionTyped$expression(this: RecordHandle) {
-	return viewSlot<T.Expression>(this, 2);
-}
-function viewParenthesizedExpressionTyped$type(this: RecordHandle) {
-	return hoistRead(
-		viewSlot<T.TypeAnnotation | undefined>(this, 3),
-		[
-			function (this: RecordHandle) {
-				return viewSlot<T.Type>(this, 2);
-			}
-		],
-		false
-	);
-}
-function viewParenthesizedExpressionTyped$type$native(this: RecordHandle) {
-	return viewSlot<T.TypeAnnotation | undefined>(this, 3);
-}
-function viewParenthesizedExpressionTyped(
-	data: RecordPosition,
-	tree: TreeHandle
-): T.ParenthesizedExpressionTyped.Parsed {
-	const node = {
-		$type: TSKindId.ParenthesizedExpressionTyped as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		expression: viewParenthesizedExpressionTyped$expression,
-		type: viewParenthesizedExpressionTyped$type,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { expression: $with$expression, type: $with$type, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.ParenthesizedExpressionTyped.Parsed;
-}
-
-function viewParenthesizedExpressionSequence$sequenceExpression(this: RecordHandle) {
-	return hoistRead(
-		viewSlot<T.SequenceExpression>(this, 2),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.Expression>(this, 2, true);
-			}
-		],
-		true
-	);
-}
-function viewParenthesizedExpressionSequence$sequenceExpression$native(this: RecordHandle) {
-	return viewSlot<T.SequenceExpression>(this, 2);
-}
-function viewParenthesizedExpressionSequence(
-	data: RecordPosition,
-	tree: TreeHandle
-): T.ParenthesizedExpressionSequence.Parsed {
-	const node = {
-		$type: TSKindId.ParenthesizedExpressionSequence as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		sequenceExpression: viewParenthesizedExpressionSequence$sequenceExpression,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { sequenceExpression: $with$sequenceExpression, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.ParenthesizedExpressionSequence.Parsed;
 }
 
 function viewExportStatementAssignment$value(this: RecordHandle) {
@@ -29030,9 +28943,10 @@ function viewExportStatementDefaultDeclaration$attributes(this: RecordHandle) {
 		viewSlots<T.Decorator>(this, 2, true),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<
-					T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression
-				>(this, 2);
+				return viewSlot<T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.ParenthesizedExpression>(
+					this,
+					2
+				);
 			}
 		],
 		true
@@ -29615,9 +29529,10 @@ function viewSetterParameter$decorators(this: RecordHandle) {
 		viewSlots<T.Decorator>(this, 3, true),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<
-					T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression
-				>(this, 2);
+				return viewSlot<T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.ParenthesizedExpression>(
+					this,
+					2
+				);
 			}
 		],
 		true
@@ -30403,9 +30318,10 @@ function viewPublicFieldDefinitionPlain$attributes(this: RecordHandle) {
 		viewSlots<T.Decorator>(this, 3, true),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<
-					T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression
-				>(this, 2);
+				return viewSlot<T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.ParenthesizedExpression>(
+					this,
+					2
+				);
 			}
 		],
 		true
@@ -30508,9 +30424,10 @@ function viewPublicFieldDefinitionAccessor$attributes(this: RecordHandle) {
 		viewSlots<T.Decorator>(this, 3, true),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<
-					T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression
-				>(this, 2);
+				return viewSlot<T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.ParenthesizedExpression>(
+					this,
+					2
+				);
 			}
 		],
 		true
@@ -30601,9 +30518,10 @@ function viewPublicFieldDefinitionAccessorDefinite$attributes(this: RecordHandle
 		viewSlots<T.Decorator>(this, 3, true),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<
-					T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression
-				>(this, 2);
+				return viewSlot<T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.ParenthesizedExpression>(
+					this,
+					2
+				);
 			}
 		],
 		true
@@ -30863,9 +30781,10 @@ function viewReceiverParameterDeclaration$attributes(this: RecordHandle) {
 		viewSlots<T.Decorator>(this, 3, true),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<
-					T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression
-				>(this, 2);
+				return viewSlot<T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.ParenthesizedExpression>(
+					this,
+					2
+				);
 			}
 		],
 		true
@@ -31564,9 +31483,6 @@ function $with$right(this: Received<RecordPosition>, ...args: unknown[]): unknow
 function $with$separator(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.separator'), _wrap, 'separator', args);
 }
-function $with$sequenceExpression(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.sequenceExpression'), _wrap, 'sequenceExpression', args);
-}
 function $with$shebang(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.shebang'), _wrap, 'shebang', args);
 }
@@ -31718,6 +31634,8 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.SwitchDefault]: (d, t) => wrapSwitchDefault(d as unknown as T.SwitchDefault, t),
 	[TSKindId.CatchClause]: (d, t) => wrapCatchClause(d as unknown as T.CatchClause, t),
 	[TSKindId.FinallyClause]: (d, t) => wrapFinallyClause(d as unknown as T.FinallyClause, t),
+	[TSKindId.ParenthesizedExpression]: (d, t) =>
+		wrapParenthesizedExpression(d as unknown as T.ParenthesizedExpression, t),
 	[TSKindId.YieldExpression]: (d, t) => wrapYieldExpression(d as unknown as T.YieldExpression, t),
 	[TSKindId.Object]: (d, t) => wrapObject(d as unknown as T.Object, t),
 	[TSKindId.ObjectPattern]: (d, t) => wrapObjectPattern(d as unknown as T.ObjectPattern, t),
@@ -31762,13 +31680,11 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.ClassStaticBlock]: (d, t) => wrapClassStaticBlock(d as unknown as T.ClassStaticBlock, t),
 	[TSKindId.RestPattern]: (d, t) => wrapRestPattern(d as unknown as T.RestPattern, t),
 	[TSKindId.Pair]: (d, t) => wrapPair(d as unknown as T.Pair, t),
-	[468]: (d, t) => wrapPair(d as unknown as T.Pair, t),
+	[465]: (d, t) => wrapPair(d as unknown as T.Pair, t),
 	[TSKindId.PairPattern]: (d, t) => wrapPairPattern(d as unknown as T.PairPattern, t),
 	[TSKindId.ComputedPropertyName]: (d, t) => wrapComputedPropertyName(d as unknown as T.ComputedPropertyName, t),
 	[TSKindId.NonNullExpression]: (d, t) => wrapNonNullExpression(d as unknown as T.NonNullExpression, t),
 	[TSKindId.FunctionSignature]: (d, t) => wrapFunctionSignature(d as unknown as T.FunctionSignature, t),
-	[TSKindId.DecoratorParenthesizedExpression]: (d, t) =>
-		wrapDecoratorParenthesizedExpression(d as unknown as T.DecoratorParenthesizedExpression, t),
 	[TSKindId.TypeAssertion]: (d, t) => wrapTypeAssertion(d as unknown as T.TypeAssertion, t),
 	[TSKindId.AsExpression]: (d, t) => wrapAsExpression(d as unknown as T.AsExpression, t),
 	[TSKindId.SatisfiesExpression]: (d, t) => wrapSatisfiesExpression(d as unknown as T.SatisfiesExpression, t),
@@ -31882,16 +31798,11 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 		wrapClassBodyMemberDeclaration(d as unknown as T.ClassBodyMemberDeclaration, t),
 	[TSKindId.AmbientDeclarationGlobal]: (d, t) =>
 		wrapAmbientDeclarationGlobal(d as unknown as T.AmbientDeclarationGlobal, t),
-	[TSKindId.ImportStatementClauseFrom]: (d, t) =>
-		wrapImportStatementClauseFrom(d as unknown as T.ImportStatementClauseFrom, t),
+	[TSKindId.ImportStatementClause]: (d, t) => wrapImportStatementClause(d as unknown as T.ImportStatementClause, t),
 	[TSKindId.YieldExpressionDelegate]: (d, t) =>
 		wrapYieldExpressionDelegate(d as unknown as T.YieldExpressionDelegate, t),
 	[TSKindId.ImportSpecifierName]: (d, t) => wrapImportSpecifierName(d as unknown as T.ImportSpecifierName, t),
 	[TSKindId.ImportSpecifierRenamed]: (d, t) => wrapImportSpecifierRenamed(d as unknown as T.ImportSpecifierRenamed, t),
-	[TSKindId.ParenthesizedExpressionTyped]: (d, t) =>
-		wrapParenthesizedExpressionTyped(d as unknown as T.ParenthesizedExpressionTyped, t),
-	[TSKindId.ParenthesizedExpressionSequence]: (d, t) =>
-		wrapParenthesizedExpressionSequence(d as unknown as T.ParenthesizedExpressionSequence, t),
 	[TSKindId.ExportStatementAssignment]: (d, t) =>
 		wrapExportStatementAssignment(d as unknown as T.ExportStatementAssignment, t),
 	[TSKindId.ExportStatementNamespaceExport]: (d, t) =>
@@ -31978,8 +31889,8 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 		wrapFormalParametersElementsReceiverGroup(d as unknown as T.FormalParametersElementsReceiverGroup, t),
 	[TSKindId.QualifiedIdentifier]: (d, t) => wrapQualifiedIdentifier(d as unknown as T.QualifiedIdentifier, t),
 	[TSKindId.NestedTypeIdentifier]: (d, t) => wrapQualifiedIdentifier(d as unknown as T.QualifiedIdentifier, t),
-	[470]: (d, t) => wrapQualifiedIdentifier(d as unknown as T.QualifiedIdentifier, t),
-	[471]: (d, t) => wrapQualifiedIdentifier(d as unknown as T.QualifiedIdentifier, t),
+	[467]: (d, t) => wrapQualifiedIdentifier(d as unknown as T.QualifiedIdentifier, t),
+	[468]: (d, t) => wrapQualifiedIdentifier(d as unknown as T.QualifiedIdentifier, t),
 	[TSKindId.InterfaceBody]: (d, t) => wrapInterfaceBody(d as unknown as T.InterfaceBody, t),
 	[TSKindId.OrTypeExpression]: (d, t) => wrapOrTypeExpression(d as unknown as T.OrTypeExpression, t),
 	[TSKindId.UnionTypePrefix]: (d, t) => wrapOrTypeExpression(d as unknown as T.OrTypeExpression, t),
@@ -32033,6 +31944,7 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.SwitchDefault]: viewSwitchDefault,
 	[TSKindId.CatchClause]: viewCatchClause,
 	[TSKindId.FinallyClause]: viewFinallyClause,
+	[TSKindId.ParenthesizedExpression]: viewParenthesizedExpression,
 	[TSKindId.YieldExpression]: viewYieldExpression,
 	[TSKindId.Object]: viewObject,
 	[TSKindId.ObjectPattern]: viewObjectPattern,
@@ -32072,12 +31984,11 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.ClassStaticBlock]: viewClassStaticBlock,
 	[TSKindId.RestPattern]: viewRestPattern,
 	[TSKindId.Pair]: viewPair,
-	[468]: viewPair,
+	[465]: viewPair,
 	[TSKindId.PairPattern]: viewPairPattern,
 	[TSKindId.ComputedPropertyName]: viewComputedPropertyName,
 	[TSKindId.NonNullExpression]: viewNonNullExpression,
 	[TSKindId.FunctionSignature]: viewFunctionSignature,
-	[TSKindId.DecoratorParenthesizedExpression]: viewDecoratorParenthesizedExpression,
 	[TSKindId.TypeAssertion]: viewTypeAssertion,
 	[TSKindId.AsExpression]: viewAsExpression,
 	[TSKindId.SatisfiesExpression]: viewSatisfiesExpression,
@@ -32174,12 +32085,10 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.ClassBodyMemberMethodSig]: viewClassBodyMemberMethodSig,
 	[TSKindId.ClassBodyMemberDeclaration]: viewClassBodyMemberDeclaration,
 	[TSKindId.AmbientDeclarationGlobal]: viewAmbientDeclarationGlobal,
-	[TSKindId.ImportStatementClauseFrom]: viewImportStatementClauseFrom,
+	[TSKindId.ImportStatementClause]: viewImportStatementClause,
 	[TSKindId.YieldExpressionDelegate]: viewYieldExpressionDelegate,
 	[TSKindId.ImportSpecifierName]: viewImportSpecifierName,
 	[TSKindId.ImportSpecifierRenamed]: viewImportSpecifierRenamed,
-	[TSKindId.ParenthesizedExpressionTyped]: viewParenthesizedExpressionTyped,
-	[TSKindId.ParenthesizedExpressionSequence]: viewParenthesizedExpressionSequence,
 	[TSKindId.ExportStatementAssignment]: viewExportStatementAssignment,
 	[TSKindId.ExportStatementNamespaceExport]: viewExportStatementNamespaceExport,
 	[TSKindId.CallExpressionCall]: viewCallExpressionCall,
@@ -32231,8 +32140,8 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.FormalParametersElementsReceiverGroup]: viewFormalParametersElementsReceiverGroup,
 	[TSKindId.QualifiedIdentifier]: viewQualifiedIdentifier,
 	[TSKindId.NestedTypeIdentifier]: viewQualifiedIdentifier,
-	[470]: viewQualifiedIdentifier,
-	[471]: viewQualifiedIdentifier,
+	[467]: viewQualifiedIdentifier,
+	[468]: viewQualifiedIdentifier,
 	[TSKindId.InterfaceBody]: viewInterfaceBody,
 	[TSKindId.OrTypeExpression]: viewOrTypeExpression,
 	[TSKindId.UnionTypePrefix]: viewOrTypeExpression,
@@ -32263,6 +32172,11 @@ export const nativeSlots: NativeSlots = Object.freeze({
 		}
 	}),
 	[TSKindId.IfStatement]: Object.freeze({
+		condition(this: object) {
+			return isRecordPosition(this)
+				? viewIfStatement$condition$native.call(this as unknown as RecordHandle)
+				: wrapIfStatement$condition$native.call(this);
+		},
 		alternative(this: object) {
 			return isRecordPosition(this)
 				? viewIfStatement$alternative$native.call(this as unknown as RecordHandle)
@@ -32270,10 +32184,29 @@ export const nativeSlots: NativeSlots = Object.freeze({
 		}
 	}),
 	[TSKindId.SwitchStatement]: Object.freeze({
+		value(this: object) {
+			return isRecordPosition(this)
+				? viewSwitchStatement$value$native.call(this as unknown as RecordHandle)
+				: wrapSwitchStatement$value$native.call(this);
+		},
 		body(this: object) {
 			return isRecordPosition(this)
 				? viewSwitchStatement$body$native.call(this as unknown as RecordHandle)
 				: wrapSwitchStatement$body$native.call(this);
+		}
+	}),
+	[TSKindId.WhileStatement]: Object.freeze({
+		condition(this: object) {
+			return isRecordPosition(this)
+				? viewWhileStatement$condition$native.call(this as unknown as RecordHandle)
+				: wrapWhileStatement$condition$native.call(this);
+		}
+	}),
+	[TSKindId.DoStatement]: Object.freeze({
+		condition(this: object) {
+			return isRecordPosition(this)
+				? viewDoStatement$condition$native.call(this as unknown as RecordHandle)
+				: wrapDoStatement$condition$native.call(this);
 		}
 	}),
 	[TSKindId.TryStatement]: Object.freeze({
@@ -32281,6 +32214,13 @@ export const nativeSlots: NativeSlots = Object.freeze({
 			return isRecordPosition(this)
 				? viewTryStatement$finalizer$native.call(this as unknown as RecordHandle)
 				: wrapTryStatement$finalizer$native.call(this);
+		}
+	}),
+	[TSKindId.WithStatement]: Object.freeze({
+		object(this: object) {
+			return isRecordPosition(this)
+				? viewWithStatement$object$native.call(this as unknown as RecordHandle)
+				: wrapWithStatement$object$native.call(this);
 		}
 	}),
 	[TSKindId.Object]: Object.freeze({
@@ -32683,25 +32623,11 @@ export const nativeSlots: NativeSlots = Object.freeze({
 				: wrapClassBodyMemberMethod$decorators$native.call(this);
 		}
 	}),
-	[TSKindId.ImportStatementClauseFrom]: Object.freeze({
+	[TSKindId.ImportStatementClause]: Object.freeze({
 		importClause(this: object) {
 			return isRecordPosition(this)
-				? viewImportStatementClauseFrom$importClause$native.call(this as unknown as RecordHandle)
-				: wrapImportStatementClauseFrom$importClause$native.call(this);
-		}
-	}),
-	[TSKindId.ParenthesizedExpressionTyped]: Object.freeze({
-		type(this: object) {
-			return isRecordPosition(this)
-				? viewParenthesizedExpressionTyped$type$native.call(this as unknown as RecordHandle)
-				: wrapParenthesizedExpressionTyped$type$native.call(this);
-		}
-	}),
-	[TSKindId.ParenthesizedExpressionSequence]: Object.freeze({
-		sequenceExpression(this: object) {
-			return isRecordPosition(this)
-				? viewParenthesizedExpressionSequence$sequenceExpression$native.call(this as unknown as RecordHandle)
-				: wrapParenthesizedExpressionSequence$sequenceExpression$native.call(this);
+				? viewImportStatementClause$importClause$native.call(this as unknown as RecordHandle)
+				: wrapImportStatementClause$importClause$native.call(this);
 		}
 	}),
 	[TSKindId.CallExpressionCall]: Object.freeze({

@@ -24,20 +24,20 @@ export interface Routes<Builders extends AnyBuilders> {
 	readonly namespaceExport: Builders['buildNamespaceExport'] & {
 		readonly default: Overlay.Routes<Builders>['namespaceExport$default'];
 	};
-	readonly importStatement$clauseFrom: <
+	readonly importStatement$clause: <
 		const V extends OmitEach<ArgsOf<Builders['buildImportStatement']>[0], 'moduleSpecifier'> &
-			ConfigObject<ArgsOf<Builders['buildImportStatementClauseFrom']>[0]>
+			ConfigObject<ArgsOf<Builders['buildImportStatementClause']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Builders['buildImportStatement']>[0], 'moduleSpecifier'> &
-					ConfigObject<ArgsOf<Builders['buildImportStatementClauseFrom']>[0]>
+					ConfigObject<ArgsOf<Builders['buildImportStatementClause']>[0]>
 			>,
 		options?: OptionsArg<Builders['buildImportStatement']>
 	) => ReturnType<Builders['buildImportStatement']>;
 	readonly importStatement: Builders['buildImportStatement'] & {
-		readonly clauseFrom: Overlay.Routes<Builders>['importStatement$clauseFrom'];
+		readonly clause: Overlay.Routes<Builders>['importStatement$clause'];
 	};
 	readonly importClauseGroup$namespaceImport: Seat<
 		ArgsOf<Builders['buildNamespaceImport']>,
@@ -395,13 +395,6 @@ export interface Routes<Builders extends AnyBuilders> {
 	readonly importSpecifierRenamed: Builders['buildImportSpecifierRenamed'] & {
 		readonly default: Overlay.Routes<Builders>['importSpecifierRenamed$default'];
 	};
-	readonly parenthesizedExpressionSequence$sequenceExpression: Seat<
-		ArgsOf<Builders['buildSequenceExpression']>,
-		ReturnType<typeof F.buildParenthesizedExpressionSequence>
-	>;
-	readonly parenthesizedExpressionSequence: Builders['buildParenthesizedExpressionSequence'] & {
-		readonly sequenceExpression: Overlay.Routes<Builders>['parenthesizedExpressionSequence$sequenceExpression'];
-	};
 	readonly exportStatementDefaultFrom$all: <
 		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultFrom']>[0], 'content'> & {
 			content: ArgsOf<Builders['buildExportStatementDefaultFromAll']>[0];
@@ -555,10 +548,6 @@ export interface Routes<Builders extends AnyBuilders> {
 	readonly variableDeclarator: {
 		readonly plain: Builders['buildVariableDeclaratorPlain'];
 		readonly definite: Builders['buildVariableDeclaratorDefinite'];
-	};
-	readonly parenthesizedExpression: {
-		readonly typed: Builders['buildParenthesizedExpressionTyped'];
-		readonly sequence: Overlay.Routes<Builders>['parenthesizedExpressionSequence'];
 	};
 	readonly callExpression: {
 		readonly call: Builders['buildCallExpressionCall'];
@@ -1704,7 +1693,7 @@ export const namespaceExport$default =
 	(options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(value as never, options as never);
 
-export const importStatement$clauseFrom =
+export const importStatement$clause =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
 		config: OmitEach<ArgsOf<PF>[0], 'moduleSpecifier'> & ConfigObject<ArgsOf<CF>[0]>,
@@ -2126,11 +2115,6 @@ export const importSpecifierRenamed$default =
 	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
 	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), export: pins.export }, options);
-
-export const parenthesizedExpressionSequence$sequenceExpression =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 
 export const exportStatementDefaultFrom$all =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>

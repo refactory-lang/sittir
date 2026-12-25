@@ -19,7 +19,7 @@ describe('the update expression default', () => {
 	});
 
 	it('resolves the default and named arm in the explicitly named expression field', () => {
-		expect(ts.build.parenthesizedExpression.typed({ type: 'T', expression: ts.build.updateExpression({ argument: 'i', operator: '++' }) }).$render()).toBe('(i++: T)');
-		expect(ts.build.parenthesizedExpression.typed({ type: 'T', expression: ts.build.updateExpression.prefix({ argument: 'i', operator: '++' }) }).$render()).toBe('(++i: T)');
+		expect(ts.build.asExpression({ type: 'T', expression: ts.build.updateExpression({ argument: 'i', operator: '++' }) }).$render()).toBe('i++ as T');
+		expect(ts.build.asExpression({ type: 'T', expression: ts.build.updateExpression.prefix({ argument: 'i', operator: '++' }) }).$render()).toBe('++i as T');
 	});
 });

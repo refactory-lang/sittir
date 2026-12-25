@@ -64,6 +64,8 @@ const HEAD = [
 	"import { createEngine } from '@sittir/common';",
 	'type Item<V> = V extends readonly unknown[] ? { [I in keyof V]: NonNullable<V[I]> } : NonNullable<V>;',
 	'type Slot<N, K extends keyof N> = N[K] extends (...args: never[]) => infer R ? Item<NonNullable<R>> : never;',
+	'type Taken<V, S> = V extends S ? V : never;',
+	'type At<C, K extends PropertyKey> = C extends unknown ? (K extends keyof C ? C[K] : never) : never;',
 	"const { build, kinds } = await createEngine(lang, { verifyStructure: 'runtime' });"
 ];
 

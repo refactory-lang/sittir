@@ -81,3 +81,26 @@ it('a list slot says when one of its own kind can stand among its items', async 
 	expect(flat).toContain('items: ');
 	expect(flat).not.toContain('nests');
 });
+
+const inParentheses = (content: string) => ({
+	extras: '/\\s/',
+	rules: [
+		'source: ($) => repeat($.tried)',
+		"tried: ($) => seq('try', field('value', $.wrapped))",
+		`wrapped: ($) => seq('(', choice(${content}), ')')`,
+		"exprs: ($) => seq($.word, repeat1(seq(',', $.word)))",
+		'word: () => /[a-z]+/'
+	].join(', ')
+});
+
+it('a slot read through a wrapper that takes a list by default says when that wrapper can stand in itself', async () => {
+	const setter = (text: string): string | undefined => /return hoistedWith\(node, "value", .*?TSKindId\.Wrapped(?:, undefined, (?:true|false))?\);/.exec(text.replace(/\s+/g, ' '))?.[0];
+	const beside = inParentheses('$.word, $.wrapped, $.exprs');
+	const nested = setter(await emitDemo(beside, "edits: { wrapped: { '1/2': arm.default } }"));
+	expect(nested).toContain("make:");
+	expect(nested).toMatch(/TSKindId\.Wrapped, undefined, true\);$/);
+	expect(setter(await emitDemo(beside))).not.toContain('make:');
+	const flat = setter(await emitDemo(inParentheses('$.word, $.exprs')));
+	expect(flat).toContain("make:");
+	expect(flat).toMatch(/TSKindId\.Wrapped\);$/);
+});

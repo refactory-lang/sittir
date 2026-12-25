@@ -2117,7 +2117,8 @@ export function compoundStructureRow(
 	const final = stored.flatMap((f) => finalRowsOf(f, f.storageKey, `${node.kind}.${f === spreadFacts?.slot ? 'children' : f.propertyName}`, nodeMap));
 	const hoisted = stored.flatMap((f) => {
 		const chain = wrapperChainFor(nodeMap, node.kind, f.name);
-		const kinds = chain === undefined ? undefined : hoistedKindIds(chain, nodeMap);
+		const list = heldListAt(node, f, nodeMap, kindEntries);
+		const kinds = chain === undefined ? undefined : hoistedKindIds(chain, list?.arrays?.kind ?? list?.kind, nodeMap);
 		return kinds === undefined ? [] : [[f.propertyName, bareTextLabel(f, node.typeName), bareTextExpectation(f, nodeMap) ?? 'a built node', kinds] as const];
 	});
 	const folds = stored.flatMap((f) => foldPlacementsOf(f, f.storageKey, `${node.kind}.${f === spreadFacts?.slot ? 'children' : f.propertyName}`, nodeMap, kindEntries));
@@ -2228,7 +2229,7 @@ function foldReadsUnder(member: AssembledNode, narrowed: readonly (readonly [acc
 	});
 }
 
-function hoistedKindIds(chain: WrapperChain, nodeMap: NodeMap): number[] | undefined {
+function hoistedKindIds(chain: WrapperChain, list: AssembledNode | undefined, nodeMap: NodeMap): number[] | undefined {
 	const ids = new Set<number>();
 	let complete = true;
 	const visited = new Set<AssembledNode>();
@@ -2254,6 +2255,7 @@ function hoistedKindIds(chain: WrapperChain, nodeMap: NodeMap): number[] | undef
 		if (node?.kindId !== undefined) ids.add(node.kindId);
 	}
 	visitSlot(chain.slots[chain.slots.length - 1]!);
+	if (list !== undefined) visitSlot(soleSlotFacts(list, nodeMap)!.slot);
 	return complete ? [...ids].sort((a, b) => a - b) : undefined;
 }
 
@@ -3258,9 +3260,13 @@ function listSlotTargets(node: AssembledNode, ctx: InnerSideCtx, kindEntries: re
 			const arrays = itemsWrapped(node, slot, nodeMap) ? { arrays: { holder: slot, kind: own, through: [] } } : {};
 			return [target(slot, { holder: slot, kind: own, wrappers: [], emptied: undefined, ...arrays })];
 		}
-		const held = hoistedListKind(node, slot, nodeMap) ?? heldByArray(node, slot, nodeMap, kindEntries);
+		const held = heldListAt(node, slot, nodeMap, kindEntries);
 		return held === undefined ? [] : [target(slot, held)];
 	});
+}
+
+function heldListAt(node: AssembledNode, slot: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): HeldList | undefined {
+	return hoistedListKind(node, slot, nodeMap) ?? heldByArray(node, slot, nodeMap, kindEntries);
 }
 
 function heldByArray(node: AssembledNode, slot: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): HeldList | undefined {

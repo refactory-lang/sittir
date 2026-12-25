@@ -1,7 +1,7 @@
 import { createEngine } from '@sittir/common';
 import { describe, expect, it } from 'vitest';
 import { loadCorpusEntries } from '../../src/validate/common.ts';
-import { calleeOf, GRAMMARS, isNode, itemsWithin, outcomeOf, refusals, slotsBeside, slotsOf, typedSlot, type Builder, type Call, type Node, type Root } from './typed-calls.ts';
+import { calleeOf, GRAMMARS, isNode, itemsWithin, outcomeOf, refusals, slotsBeside, slotsOf, typedSlot, written, type Builder, type Call, type Node, type Root } from './typed-calls.ts';
 
 interface ArrayCase {
 	readonly builder: Call;
@@ -62,6 +62,39 @@ function casesOf(grammar: string, engine: Engine): ReadonlyMap<string, ArrayCase
 	return cases;
 }
 
+interface Replaced {
+	readonly setter: Call;
+	readonly items: string;
+	readonly held: () => string;
+}
+
+const textOf = (items: readonly Node[]): string => items.map((item) => written(String(item))).join(' ');
+
+/** Every slot that holds a list, set to the items the same slot holds in a second parse of the source. */
+function replacedIn(grammar: string, engine: Engine): ReadonlyMap<string, Replaced> {
+	const names = new Map(Object.entries(engine.kinds as Record<string, number>).map(([name, kind]) => [kind, name]));
+	const cases = new Map<string, Replaced>();
+	for (const { source } of loadCorpusEntries(grammar)) {
+		const [holders, others] = [engine.parse(source) as Root, engine.parse(source) as Root].map((root): readonly Node[] => [root, ...root.$query().$descendants]);
+		for (const [index, holder] of holders!.entries()) {
+			const name = names.get(holder.$type);
+			if (name === undefined) continue;
+			for (const [key, value] of slotsOf(holder)) {
+				if (itemsWithin(value) === undefined) continue;
+				const what = `${name}.${key}: ${names.get((value as Node).$type)}`;
+				if (cases.has(what)) continue;
+				const items = itemsWithin(heldAt(others![index], key))!;
+				cases.set(what, {
+					setter: { what, text: `(null as never as T.${name}.Bound).$with.${key}([${items.map((item) => `null as never as T.${names.get(item.$type)}.Bound`).join(', ')}]);`, build: () => (holder.$with![key] as Builder)(items) },
+					items: textOf(items),
+					held: () => outcomeOf(() => textOf(itemsWithin(heldAt((holder.$with![key] as Builder)(items), key)) ?? []))
+				});
+			}
+		}
+	}
+	return cases;
+}
+
 describe.each(GRAMMARS)('an array of the items a slot holds in a list (%s)', (grammar) => {
 	it('is taken by a setter where a builder takes it and nowhere else, and changes nothing where the slot already holds that list', async () => {
 		const lang = (await import(`../../../${grammar}/src/index.ts`)).default;
@@ -80,6 +113,24 @@ describe.each(GRAMMARS)('an array of the items a slot holds in a list (%s)', (gr
 					return set === wanted ? [] : [`${what} (${storage}): the setter writes ${JSON.stringify(set)}, not ${JSON.stringify(wanted)}`];
 				});
 			})
+		).toEqual([]);
+	}, 240_000);
+
+	it('is taken by a setter in nodes the slot does not hold yet, where its types take it', async () => {
+		const lang = (await import(`../../../${grammar}/src/index.ts`)).default;
+		using objects = await createEngine(lang, { nodeStorage: 'object', verifyStructure: 'runtime' });
+		using arena = await createEngine(lang, { nodeStorage: 'arena', verifyStructure: 'runtime' });
+		const [cases, inArena] = [replacedIn(grammar, objects), replacedIn(grammar, arena)];
+		const refused = refusals(grammar, [...cases.values()].map(({ setter }) => setter));
+		const taken = [...cases].filter(([, { setter }]) => !refused.has(setter));
+		expect(taken.length).toBeGreaterThan(0);
+		expect(
+			taken.flatMap(([what, inObjects]) =>
+				([['object', inObjects], ['arena', inArena.get(what)!]] as const).flatMap(([storage, { held, items }]) => {
+					const now = held();
+					return now === items.replace(/\s+/g, '') ? [] : [`${what} (${storage}): holds ${JSON.stringify(now)}, not ${JSON.stringify(items)}`];
+				})
+			)
 		).toEqual([]);
 	}, 240_000);
 });

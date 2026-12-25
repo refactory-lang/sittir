@@ -1353,7 +1353,7 @@ function storedFieldCall(
 			elementType,
 			defaultArmKindOf(field, nodeMap),
 			site,
-			slot === undefined ? undefined : takerFormsAt(slot, nodeMap)
+			slot === undefined ? undefined : takerFormsAt(slot, nodeMap)?.map((form) => formKeyOf(form, nodeMap))
 		);
 	const baseCall = callFor(prop);
 	if (storageInfo?.kind !== 'kindEnum' && storageInfo?.kind !== 'mixedEnum') return baseCall;
@@ -1557,7 +1557,7 @@ function bareRoutingTables(nodeMap: NodeMap, kindEntries: readonly KindEnumEntry
 	for (const [kind, node] of nodeMap.nodes) {
 		if (isFoldedCopy(node) && !forms.has(kind)) continue;
 		const ids = storedIdsOf(kindsTakenBare(kind, nodeMap), nodeMap, kindEntries);
-		if (ids.length > 0) accepts.push([kind, ids]);
+		if (ids.length > 0) accepts.push([formKeyOf(kind, nodeMap), ids]);
 	}
 	const setOf = (ids: readonly number[]) => newValue(nameValue('Set'), arrayValue(ids.map(numberValue)));
 	const idSet = genericType('ReadonlySet', predefinedType('number'));
@@ -1586,6 +1586,11 @@ function storedNamesOf(kinds: ReadonlySet<string>, nodeMap: NodeMap, kindEntries
 	return [...new Set([...kinds, ...kindEntries.filter((entry) => ids.has(entry.id)).map((entry) => modelKindOfEntry(entry, kindEntries))])].sort();
 }
 
+function formKeyOf(kind: string, nodeMap: NodeMap): string {
+	const node = nodeMap.nodes.get(kind);
+	return node !== undefined && isFoldedCopy(node) ? `${node.foldedInto!.kind}$${node.kindId}` : kind;
+}
+
 function heldForms(nodeMap: NodeMap): ReadonlySet<string> {
 	return new Set([...nodeMap.nodes.values()].flatMap((node) => storageNodeOf(node).slots.flatMap((slot) => takerFormsAt(slot, nodeMap) ?? [])));
 }
@@ -1596,7 +1601,7 @@ function emitTakesHelper(lines: string[], name: string, takenBy: Iterable<readon
 		const node = nodeMap.nodes.get(holder);
 		if (kinds.size === 0 || (!forms.has(holder) && (node?.fromFunctionName === undefined || isFoldedCopy(node)))) continue;
 		const cases = storedNamesOf(kinds, nodeMap, kindEntries).map((kind) => `        case ${asciiJson(kind)}:`).join('\n');
-		holdersByKinds.set(cases, [...(holdersByKinds.get(cases) ?? []), holder]);
+		holdersByKinds.set(cases, [...(holdersByKinds.get(cases) ?? []), formKeyOf(holder, nodeMap)]);
 	}
 	if (holdersByKinds.size === 0) {
 		const unread = otherwise === 'false' ? '_' : '';

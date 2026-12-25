@@ -2711,7 +2711,7 @@ const _K27: readonly string[] = [
 	'float_scientific',
 	'simple_pattern_negative',
 	'complex_pattern',
-	'_dotted_name_key_value_pattern'
+	'dotted_name$319'
 ];
 const _K28: readonly string[] = ['integer_decimal_imaginary', 'integer_decimal_plain'];
 const _K29: readonly string[] = [

@@ -97,10 +97,10 @@ const GRAMMARS: Record<'rust' | 'python' | 'typescript', Grammar> = {
 			trailing: 'if (a) {\n  b;\n  c; // w\n}',
 			built: 'if (a) {\n  b;\n}'
 		},
-		condition: (e, name) => e.build.parenthesizedExpressionTyped({ expression: e.build.identifier(name) }),
+		condition: (e, name) => e.build.parenthesizedExpression(e.build.identifier(name)),
 		comment: (e) => e.build.comment(' w'),
 		build: (e, inner) => e.build.functionDeclaration({ name: 'g', parameters: e.build.formalParameters(), body: e.build.statementBlock(inner) }),
-		buildIf: (e) => e.build.ifStatement({ condition: e.build.parenthesizedExpressionTyped({ expression: e.build.identifier('a') }), consequence: e.build.statementBlock(e.build.expressionStatement(e.build.identifier('b'))) })
+		buildIf: (e) => e.build.ifStatement({ condition: e.build.parenthesizedExpression(e.build.identifier('a')), consequence: e.build.statementBlock(e.build.expressionStatement(e.build.identifier('b'))) })
 	}
 };
 

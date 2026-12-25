@@ -6411,7 +6411,9 @@ function wrapKeyedElement$with(node: Held, setter: string, args: readonly unknow
 						)
 					),
 				undefined,
-				TSKindId.LiteralElement
+				TSKindId.LiteralElement,
+				undefined,
+				true
 			);
 		case 'value':
 			return hoistedWith(
@@ -6504,7 +6506,9 @@ function wrapKeyedElement$with(node: Held, setter: string, args: readonly unknow
 						)
 					),
 				undefined,
-				TSKindId.LiteralElement
+				TSKindId.LiteralElement,
+				undefined,
+				true
 			);
 	}
 	throw new Error(`keyed_element has no $with.${setter}`);

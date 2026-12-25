@@ -550,7 +550,7 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	channel_type_receive_only: new Set([
 		1, 156, 158, 160, 161, 163, 164, 165, 166, 168, 171, 173, 226, 258, 260, 265, 266, 267
 	]),
-	_pointer_type_field_declaration_arm: new Set([1, 158, 226])
+	pointer_type$269: new Set([1, 158, 226])
 };
 const _ENUMS_OF_MEMBER: Record<number, readonly string[] | undefined> = {};
 function _takesAlone(holder: string, kind: string | undefined): boolean {
@@ -1933,7 +1933,7 @@ const _K34: readonly string[] = [
 ];
 const _K35: readonly string[] = ['literal_element', 'keyed_element'];
 const _K36: readonly string[] = ['pointer_type', 'qualified_type', 'generic_type'];
-const _K37: readonly string[] = ['_pointer_type_field_declaration_arm', 'qualified_type', 'generic_type'];
+const _K37: readonly string[] = ['pointer_type$269', 'qualified_type', 'generic_type'];
 const _S0: ReadonlyMap<string, string> = new Map([
 	['break', 'is a reserved word'],
 	['default', 'is a reserved word'],

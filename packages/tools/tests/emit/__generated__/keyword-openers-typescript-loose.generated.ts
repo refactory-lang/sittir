@@ -26,41 +26,31 @@ export function rebuildKeywordOpenersTypescriptLoose() {
 				declarators: [ts.build.variableDeclaratorPlain({
 					name: "x",
 					value: ts.build.binaryExpressionDefault({
-						left: ts.build.parenthesizedExpressionTyped({
-							expression: ts.build.binaryExpressionDefault({
-								left: "1",
-								operator: ts.kinds.Plus,
-								right: "2",
-							}),
-						}),
+						left: ts.build.parenthesizedExpression(ts.build.binaryExpressionDefault({
+							left: "1",
+							operator: ts.kinds.Plus,
+							right: "2",
+						})),
 						operator: ts.kinds.Star,
 						right: "3",
 					}),
 				})],
 			}), ts.build.ifStatement({
-				condition: ts.build.parenthesizedExpressionTyped({
-					expression: "x",
-				}),
+				condition: "x",
 				consequence: ts.build.statementBlock({
 					terminator: ts.kinds.AutomaticSemicolon,
-				}, ts.build.returnStatement(ts.build.parenthesizedExpressionTyped({
-					expression: "x",
-				}))),
+				}, ts.build.returnStatement(ts.build.parenthesizedExpression("x"))),
 			}), ts.build.whileStatement({
-				condition: ts.build.parenthesizedExpressionTyped({
-					expression: "x",
-				}),
+				condition: "x",
 				body: ts.build.statementBlock({
 					terminator: ts.kinds.AutomaticSemicolon,
 				}, ts.build.expressionStatement(ts.build.assignmentExpression({
 					left: "x",
-					right: ts.build.parenthesizedExpressionTyped({
-						expression: ts.build.binaryExpressionDefault({
-							left: "x",
-							operator: ts.kinds.Dash,
-							right: "1",
-						}),
-					}),
+					right: ts.build.parenthesizedExpression(ts.build.binaryExpressionDefault({
+						left: "x",
+						operator: ts.kinds.Dash,
+						right: "1",
+					})),
 				}))),
 			}), ts.build.forStatement({
 				initializer: ts.build.forInitializerBlockScoped({
@@ -88,41 +78,27 @@ export function rebuildKeywordOpenersTypescriptLoose() {
 					declarators: "i",
 				}),
 				operator: ts.kinds.OfKeyword,
-				iterable: ts.build.parenthesizedExpressionTyped({
-					expression: "a",
-				}),
+				iterable: ts.build.parenthesizedExpression("a"),
 				body: ts.build.statementBlock({
 					terminator: ts.kinds.AutomaticSemicolon,
 				}, ts.build.continueStatement()),
 			}), ts.build.switchStatement({
-				value: ts.build.parenthesizedExpressionTyped({
-					expression: "x",
-				}),
+				value: "x",
 				body: ts.build.switchCase({
-					labels: ts.build.parenthesizedExpressionTyped({
-						expression: "1",
-					}),
+					labels: ts.build.parenthesizedExpression("1"),
 					statements: [ts.build.breakStatement()],
 				}),
-			}), ts.build.throwStatement(ts.build.parenthesizedExpressionTyped({
-				expression: ts.build.newExpression({
-					callee: "Error",
-					arguments: ts.build.stringDouble("x"),
-				}),
-			})), ts.build.expressionStatement(ts.build.awaitExpression(ts.build.parenthesizedExpressionTyped({
-				expression: ts.build.callExpressionCall({
-					callee: "foo",
-					arguments: ts.build.arguments(),
-				}),
-			}))), ts.build.expressionStatement(ts.build.unaryExpression({
+			}), ts.build.throwStatement(ts.build.parenthesizedExpression(ts.build.newExpression({
+				callee: "Error",
+				arguments: ts.build.stringDouble("x"),
+			}))), ts.build.expressionStatement(ts.build.awaitExpression(ts.build.parenthesizedExpression(ts.build.callExpressionCall({
+				callee: "foo",
+				arguments: ts.build.arguments(),
+			})))), ts.build.expressionStatement(ts.build.unaryExpression({
 				operator: ts.kinds.TypeofKeyword,
-				argument: ts.build.parenthesizedExpressionTyped({
-					expression: "x",
-				}),
+				argument: ts.build.parenthesizedExpression("x"),
 			})), ts.build.expressionStatement(ts.build.newExpression({
-				callee: ts.build.parenthesizedExpressionTyped({
-					expression: "Foo",
-				}),
+				callee: ts.build.parenthesizedExpression("Foo"),
 				arguments: ts.build.arguments(),
 			})), ts.build.lexicalDeclaration({
 				kind: ts.kinds.ConstKeyword,
@@ -135,9 +111,7 @@ export function rebuildKeywordOpenersTypescriptLoose() {
 				kind: ts.kinds.ConstKeyword,
 				declarators: [ts.build.variableDeclaratorPlain({
 					name: "arr",
-					value: ts.build.array(ts.build.parenthesizedExpressionTyped({
-						expression: "1",
-					}), ts.build.array("2")),
+					value: ts.build.array(ts.build.parenthesizedExpression("1"), ts.build.array("2")),
 				})],
 			}), ts.build.lexicalDeclaration({
 				kind: ts.kinds.ConstKeyword,
@@ -159,25 +133,19 @@ export function rebuildKeywordOpenersTypescriptLoose() {
 								name: "z",
 							})),
 						}),
-						body: ts.build.parenthesizedExpressionTyped({
-							expression: "z",
-						}),
+						body: ts.build.parenthesizedExpression("z"),
 					}),
 				})],
 			}), ts.build.expressionStatement(ts.build.unaryExpression({
 				operator: ts.kinds.VoidKeyword,
-				argument: ts.build.parenthesizedExpressionTyped({
-					expression: "0",
-				}),
+				argument: ts.build.parenthesizedExpression("0"),
 			})), ts.build.expressionStatement(ts.build.unaryExpression({
 				operator: ts.kinds.DeleteKeyword,
-				argument: ts.build.parenthesizedExpressionTyped({
-					expression: ts.build.memberExpression({
-						object: "a",
-						operator: ts.kinds.Dot,
-						property: "b",
-					}),
-				}),
+				argument: ts.build.parenthesizedExpression(ts.build.memberExpression({
+					object: "a",
+					operator: ts.kinds.Dot,
+					property: "b",
+				})),
 			})), ts.build.lexicalDeclaration({
 				kind: ts.kinds.ConstKeyword,
 				declarators: [ts.build.variableDeclaratorPlain({
@@ -185,9 +153,7 @@ export function rebuildKeywordOpenersTypescriptLoose() {
 					value: ts.build.binaryExpressionDefault({
 						left: "x",
 						operator: ts.kinds.InstanceofKeyword,
-						right: ts.build.parenthesizedExpressionTyped({
-							expression: "Foo",
-						}),
+						right: ts.build.parenthesizedExpression("Foo"),
 					}),
 				})],
 			}), ts.build.lexicalDeclaration({
@@ -196,18 +162,14 @@ export function rebuildKeywordOpenersTypescriptLoose() {
 					name: "inn",
 					value: ts.build.binaryExpressionIn({
 						left: ts.build.stringDouble("a"),
-						right: ts.build.parenthesizedExpressionTyped({
-							expression: "obj",
-						}),
+						right: ts.build.parenthesizedExpression("obj"),
 					}),
 				})],
 			}), ts.build.lexicalDeclaration({
 				kind: ts.kinds.ConstKeyword,
 				declarators: [ts.build.variableDeclaratorPlain({
 					name: "tpl",
-					value: ts.build.templateString("a", ts.build.parenthesizedExpressionTyped({
-						expression: "x",
-					}), "b"),
+					value: ts.build.templateString("a", ts.build.parenthesizedExpression("x"), "b"),
 				})],
 			}), ts.build.lexicalDeclaration({
 				kind: ts.kinds.ConstKeyword,
@@ -215,9 +177,7 @@ export function rebuildKeywordOpenersTypescriptLoose() {
 					name: "o",
 					value: ts.build.object(ts.build.pair({
 						key: "a",
-						value: ts.build.parenthesizedExpressionTyped({
-							expression: "1",
-						}),
+						value: ts.build.parenthesizedExpression("1"),
 					}), ts.build.pair({
 						key: "b",
 						value: ts.build.array("2"),
@@ -249,9 +209,7 @@ export function rebuildKeywordOpenersTypescriptLoose() {
 					index: "1",
 				}),
 				arguments: "y",
-			})), ts.build.returnStatement(ts.build.array("x", ts.build.parenthesizedExpressionTyped({
-				expression: "y",
-			})))],
+			})), ts.build.returnStatement(ts.build.array("x", ts.build.parenthesizedExpression("y")))],
 		}, {
 			terminator: ts.kinds.AutomaticSemicolon,
 		})],
