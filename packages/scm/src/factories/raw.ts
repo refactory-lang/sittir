@@ -5,35 +5,65 @@ import { dispatched, recordBuilders } from '@sittir/common/utils';
 
 export * from './objects.js';
 
-const backend = (): typeof O => recordBuilders<typeof O>() ?? O;
+const records = recordBuilders<typeof O>;
 
-export const buildProgram = dispatched(() => backend().buildProgram);
-export const buildEscapeSequence = dispatched(() => backend().buildEscapeSequence);
-export const buildIdentifier = dispatched(() => backend().buildIdentifier);
-export const buildImmediateIdentifier = dispatched(() => backend().buildImmediateIdentifier);
-export const buildCapture = dispatched(() => backend().buildCapture);
-export const buildString = dispatched(() => backend().buildString);
-export const buildImmediateString = dispatched(() => backend().buildImmediateString);
-export const buildStringContent = dispatched(() => backend().buildStringContent);
-export const buildStringContentText = dispatched(() => backend().buildStringContentText);
-export const buildParameters = dispatched(() => backend().buildParameters);
-export const buildComment = dispatched(() => backend().buildComment);
-export const buildList = dispatched(() => backend().buildList);
-export const buildGrouping = dispatched(() => backend().buildGrouping);
-export const buildMissingNode = dispatched(() => backend().buildMissingNode);
-export const buildAnonymousNode = dispatched(() => backend().buildAnonymousNode);
-export const buildFieldDefinition = dispatched(() => backend().buildFieldDefinition);
-export const buildNegatedField = dispatched(() => backend().buildNegatedField);
-export const buildPredicate = dispatched(() => backend().buildPredicate);
-export const buildListElementQuantifier = dispatched(() => backend().buildListElementQuantifier);
-export const buildGroupExpressionArm = dispatched(() => backend().buildGroupExpressionArm);
-export const buildNamedNodeExpressionArm = dispatched(() => backend().buildNamedNodeExpressionArm);
-export const buildGroupingGroup = dispatched(() => backend().buildGroupingGroup);
+export const buildProgram = /* @__PURE__ */ dispatched(() => records()?.buildProgram ?? O.buildProgram);
+export const buildEscapeSequence = /* @__PURE__ */ dispatched(
+	() => records()?.buildEscapeSequence ?? O.buildEscapeSequence
+);
+export const buildIdentifier = /* @__PURE__ */ dispatched(() => records()?.buildIdentifier ?? O.buildIdentifier);
+export const buildImmediateIdentifier = /* @__PURE__ */ dispatched(
+	() => records()?.buildImmediateIdentifier ?? O.buildImmediateIdentifier
+);
+export const buildCapture = /* @__PURE__ */ dispatched(() => records()?.buildCapture ?? O.buildCapture);
+export const buildString = /* @__PURE__ */ dispatched(() => records()?.buildString ?? O.buildString);
+export const buildImmediateString = /* @__PURE__ */ dispatched(
+	() => records()?.buildImmediateString ?? O.buildImmediateString
+);
+export const buildStringContent = /* @__PURE__ */ dispatched(
+	() => records()?.buildStringContent ?? O.buildStringContent
+);
+export const buildStringContentText = /* @__PURE__ */ dispatched(
+	() => records()?.buildStringContentText ?? O.buildStringContentText
+);
+export const buildParameters = /* @__PURE__ */ dispatched(() => records()?.buildParameters ?? O.buildParameters);
+export const buildComment = /* @__PURE__ */ dispatched(() => records()?.buildComment ?? O.buildComment);
+export const buildList = /* @__PURE__ */ dispatched(() => records()?.buildList ?? O.buildList);
+export const buildGrouping = /* @__PURE__ */ dispatched(() => records()?.buildGrouping ?? O.buildGrouping);
+export const buildMissingNode = /* @__PURE__ */ dispatched(() => records()?.buildMissingNode ?? O.buildMissingNode);
+export const buildAnonymousNode = /* @__PURE__ */ dispatched(
+	() => records()?.buildAnonymousNode ?? O.buildAnonymousNode
+);
+export const buildFieldDefinition = /* @__PURE__ */ dispatched(
+	() => records()?.buildFieldDefinition ?? O.buildFieldDefinition
+);
+export const buildNegatedField = /* @__PURE__ */ dispatched(() => records()?.buildNegatedField ?? O.buildNegatedField);
+export const buildPredicate = /* @__PURE__ */ dispatched(() => records()?.buildPredicate ?? O.buildPredicate);
+export const buildListElementQuantifier = /* @__PURE__ */ dispatched(
+	() => records()?.buildListElementQuantifier ?? O.buildListElementQuantifier
+);
+export const buildGroupExpressionArm = /* @__PURE__ */ dispatched(
+	() => records()?.buildGroupExpressionArm ?? O.buildGroupExpressionArm
+);
+export const buildNamedNodeExpressionArm = /* @__PURE__ */ dispatched(
+	() => records()?.buildNamedNodeExpressionArm ?? O.buildNamedNodeExpressionArm
+);
+export const buildGroupingGroup = /* @__PURE__ */ dispatched(
+	() => records()?.buildGroupingGroup ?? O.buildGroupingGroup
+);
 export const buildAnchor = O.buildAnchor;
-export const buildNamedNodePlain = dispatched(() => backend().buildNamedNodePlain);
-export const buildNamedNodeSupertyped = dispatched(() => backend().buildNamedNodeSupertyped);
-export const buildNamedNodeGroupChildren = dispatched(() => backend().buildNamedNodeGroupChildren);
-export const buildNamedNodeGroupAnchoredLast = dispatched(() => backend().buildNamedNodeGroupAnchoredLast);
+export const buildNamedNodePlain = /* @__PURE__ */ dispatched(
+	() => records()?.buildNamedNodePlain ?? O.buildNamedNodePlain
+);
+export const buildNamedNodeSupertyped = /* @__PURE__ */ dispatched(
+	() => records()?.buildNamedNodeSupertyped ?? O.buildNamedNodeSupertyped
+);
+export const buildNamedNodeGroupChildren = /* @__PURE__ */ dispatched(
+	() => records()?.buildNamedNodeGroupChildren ?? O.buildNamedNodeGroupChildren
+);
+export const buildNamedNodeGroupAnchoredLast = /* @__PURE__ */ dispatched(
+	() => records()?.buildNamedNodeGroupAnchoredLast ?? O.buildNamedNodeGroupAnchoredLast
+);
 export const buildTight = O.buildTight;
 export const buildSpace = O.buildSpace;
 export const buildTab = O.buildTab;
