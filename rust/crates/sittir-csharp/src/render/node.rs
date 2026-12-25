@@ -60118,6 +60118,7 @@ fn render_type_argument_list_unbound<N: TypeArgumentListUnboundFields + ?Sized>(
     w.edge(::sittir_core::types::KindId(556), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("<")?;
     w.site_at(options::SITE_TYPE_ARGUMENT_LIST_UNBOUND_LT_AFTER);
+    ::sittir_core::layout::BodyLayout::render_inner(node.layout(), w)?;
     for _ in 0..comma {
         w.site_at(options::SITE_TYPE_ARGUMENT_LIST_UNBOUND_COMMA_BEFORE);
         w.text(",")?;

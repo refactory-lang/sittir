@@ -391,6 +391,13 @@ describe('gateOptionalSlotSeams', () => {
 		]);
 	});
 
+	it('writes the inner trivia before the tokens a slot only counts', () => {
+		const counted = concat(text('<'), [{ kind: 'repeat' as const, test: 'commas', body: text(',') }], text('>'));
+		const run = { tag: 'repeat', count: 'commas', body: [{ tag: 'text', text: ',' }] };
+		expect(renderStatements(counted, { ...NAMED, innerGap: (n) => n === 'commas' })).toEqual([{ tag: 'text', text: '<' }, { tag: 'innerGap' }, run, { tag: 'text', text: '>' }]);
+		expect(renderStatements(counted, NAMED)).toEqual([{ tag: 'text', text: '<' }, run, { tag: 'text', text: '>' }]);
+	});
+
 	it('leaves a gate with a fallback, a kinds test, or a body that is not the bare slot alone', () => {
 		const withFallback = branches([{ test: 'x', body: slot('x') }], text('none'));
 		const kinded = [{ kind: 'if' as const, arms: [{ test: 'x', kinds: ['a'], body: slot('x') }], fallback: undefined }];

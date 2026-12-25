@@ -3747,7 +3747,7 @@ list view's `units`.
 
 ### `packages/codegen/src/emitters/render-body.ts::RenderBodyFacts::innerGap`
 
-Whether a slot name is the node's inner site (`AbstractAssembledCompound.innerSite`), where the body renders the native node's inner entries. `render-module.ts` supplies it from the node the body renders.
+Whether a slot name is the node's inner site (`AbstractAssembledCompound.innerSite`), where the body renders the native node's inner entries: before the slot, inside its gate where the gate's body is the bare slot, or before the first of the tokens a slot only counts. `render-module.ts` supplies it from the node the body renders.
 
 ### `packages/codegen/src/emitters/render-body.ts::escapeBraces`
 

@@ -848,6 +848,7 @@ export function renderStatements(body: Body, facts: RenderBodyFacts, seatedGaps:
 			}
 			case 'repeat':
 				flush();
+				seatGap(node.test);
 				statements.push({ tag: 'repeat', count: facts.field(node.test), body: renderStatements(node.body, facts, seated) });
 				break;
 			default: {
