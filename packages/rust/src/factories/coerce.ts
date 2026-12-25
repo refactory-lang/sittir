@@ -1817,10 +1817,10 @@ function _armOfText(
 	v: string,
 	leafKinds: readonly string[],
 	branchKinds: readonly string[],
-	defaultArm: string | undefined
+	defaultArm: string | undefined,
+	list: string | undefined
 ): string | undefined {
 	if (leafKinds.includes('identifier')) return undefined;
-	const list = branchKinds.length === 1 ? branchKinds[0] : defaultArm;
 	for (const kind of _TEXT_KINDS_BY_RANK) {
 		const arms = branchKinds.filter((b) => _takesAlone(b, kind));
 		const byDefault = defaultArm !== undefined && _takesByDefault(defaultArm, kind);
@@ -1872,7 +1872,8 @@ function _resolveOne<T>(
 	refused?: ReadonlyMap<string, string>,
 	where?: string,
 	members?: () => readonly (readonly [string, number])[],
-	place?: (value: unknown) => unknown
+	place?: (value: unknown) => unknown,
+	textList?: string
 ): Admit<T> {
 	if (v === undefined || v === null) return v as Admit<T>;
 	const kindId = isNodeValue(v) ? v.$type : typeof v === 'number' && _KIND_ID_STORED.has(v) ? v : undefined;
@@ -1917,7 +1918,7 @@ function _resolveOne<T>(
 		) as _LooseFieldInput;
 		return (
 			isNodeValue(built)
-				? _resolveOne<T>(built, leafKinds, branchKinds, defaultArm, undefined, undefined, undefined, place)
+				? _resolveOne<T>(built, leafKinds, branchKinds, defaultArm, undefined, undefined, undefined, place, textList)
 				: built
 		) as Admit<T>;
 	}
@@ -1933,7 +1934,7 @@ function _resolveOne<T>(
 				: defaultArm !== undefined && candidates.includes(defaultArm)
 					? defaultArm
 					: typeof v === 'string'
-						? _armOfText(v, leafKinds, branchKinds, defaultArm)
+						? _armOfText(v, leafKinds, branchKinds, defaultArm, textList)
 						: undefined;
 		if (target !== undefined && Array.isArray(v) && target in _wrapKindIds) return _listOf(target, v) as Admit<T>;
 		if (target !== undefined && !Array.isArray(v) && _buildsFrom(target)) return _resolveByName(target, v) as Admit<T>;
@@ -1971,11 +1972,14 @@ function _resolveMany<T>(
 	refused?: ReadonlyMap<string, string>,
 	where?: string,
 	members?: () => readonly (readonly [string, number])[],
-	place?: (value: unknown) => unknown
+	place?: (value: unknown) => unknown,
+	textList?: string
 ): readonly Admit<T>[] {
 	if (v === undefined || v === null) return [];
 	const arr: readonly _LooseFieldInput[] = Array.isArray(v) ? v : [v];
-	return arr.map((e) => _resolveOne<T>(e, leafKinds, branchKinds, defaultArm, refused, where, members, place));
+	return arr.map((e) =>
+		_resolveOne<T>(e, leafKinds, branchKinds, defaultArm, refused, where, members, place, textList)
+	);
 }
 
 function _listElements(
@@ -4149,7 +4153,8 @@ export function resolveMacroRule_matcher(value: T.MacroRule.LooseConfig['matcher
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.placeTokenTreePattern
+		RawBuilders.placeTokenTreePattern,
+		'paren_token_tree_macro'
 	);
 }
 
@@ -4164,7 +4169,8 @@ export function resolveMacroRule_transcriber(
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.placeTokenTree
+		RawBuilders.placeTokenTree,
+		'paren_token_tree_macro'
 	);
 }
 
@@ -4256,7 +4262,17 @@ export function resolveTokenRepetitionPattern_tokens(
 ): Admit<T.TokenRepetitionPattern['_tokens']> {
 	return _resolveMany<
 		T.TokenTreePattern | T.TokenRepetitionPattern | T.TokenBindingPattern | T.Metavariable | T.NonSpecialToken
-	>(value, _K2, _K4, 'paren_token_tree_macro', undefined, undefined, undefined, RawBuilders.place1);
+	>(
+		value,
+		_K2,
+		_K4,
+		'paren_token_tree_macro',
+		undefined,
+		undefined,
+		undefined,
+		RawBuilders.place1,
+		'paren_token_tree_macro'
+	);
 }
 
 export function resolveTokenRepetitionPattern_separator(
@@ -4318,7 +4334,8 @@ export function resolveTokenRepetition_tokens(
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.place2
+		RawBuilders.place2,
+		'paren_token_tree_macro'
 	);
 }
 
@@ -6633,7 +6650,7 @@ export function resolveUseDeclaration_argument(
 						| T.UseList
 						| T.ScopedUseList
 						| T.UseWildcard
-					>(value, _K8, _K26, 'use_list', _S4, 'UseDeclaration.argument', undefined, RawBuilders.place23)
+					>(value, _K8, _K26, 'use_list', _S4, 'UseDeclaration.argument', undefined, RawBuilders.place23, 'use_list')
 				),
 				[['self', TSKindId.SelfModule] as const, ['super', TSKindId.Super] as const, ['crate', TSKindId.Crate] as const]
 			)
@@ -6820,7 +6837,8 @@ export function resolveParameters_elements(
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.place27
+		RawBuilders.place27,
+		'parameters_elements'
 	);
 }
 
@@ -6849,7 +6867,8 @@ export function coerceToParameters(input?: T.Parameters.Loose): ReturnType<typeo
 			undefined,
 			undefined,
 			undefined,
-			RawBuilders.place27
+			RawBuilders.place27,
+			'parameters_elements'
 		)
 	);
 }
@@ -7605,7 +7624,8 @@ export function resolveMacroInvocation_arguments(
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.placeDelimTokenTree
+		RawBuilders.placeDelimTokenTree,
+		'delim_token_tree_paren'
 	);
 }
 
@@ -10396,7 +10416,7 @@ export function coerceToUseClauses(...input: T.UseClauses.LooseArgs): ReturnType
 									| T.UseList
 									| T.ScopedUseList
 									| T.UseWildcard
-								>(_e, _K8, _K26, 'use_list', _S4, 'UseClauses.items', undefined, RawBuilders.place23)
+								>(_e, _K8, _K26, 'use_list', _S4, 'UseClauses.items', undefined, RawBuilders.place23, 'use_list')
 							),
 							[
 								['self', TSKindId.SelfModule] as const,
@@ -12199,7 +12219,8 @@ export function resolveAttributeInput_arguments(
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.placeDelimTokenTree
+		RawBuilders.placeDelimTokenTree,
+		'delim_token_tree_paren'
 	);
 }
 
@@ -13707,7 +13728,8 @@ export function coerceToDelimTokenTreeParen(
 					undefined,
 					undefined,
 					undefined,
-					RawBuilders.place63
+					RawBuilders.place63,
+					'delim_token_tree_paren'
 				)
 			),
 			(item) => coerceMixedEnumStorage(item, [['$', TSKindId.Dollar] as const])
@@ -13741,7 +13763,8 @@ export function coerceToDelimTokenTreeBracket(
 					undefined,
 					undefined,
 					undefined,
-					RawBuilders.place63
+					RawBuilders.place63,
+					'delim_token_tree_paren'
 				)
 			),
 			(item) => coerceMixedEnumStorage(item, [['$', TSKindId.Dollar] as const])
@@ -13775,7 +13798,8 @@ export function coerceToDelimTokenTreeBrace(
 					undefined,
 					undefined,
 					undefined,
-					RawBuilders.place63
+					RawBuilders.place63,
+					'delim_token_tree_paren'
 				)
 			),
 			(item) => coerceMixedEnumStorage(item, [['$', TSKindId.Dollar] as const])
@@ -15575,7 +15599,8 @@ export function resolveMacroType_arguments(
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.placeDelimTokenTree
+		RawBuilders.placeDelimTokenTree,
+		'delim_token_tree_paren'
 	);
 }
 
@@ -15693,7 +15718,8 @@ export function resolveMacroPattern_arguments(
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.placeDelimTokenTree
+		RawBuilders.placeDelimTokenTree,
+		'delim_token_tree_paren'
 	);
 }
 

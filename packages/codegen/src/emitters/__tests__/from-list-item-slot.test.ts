@@ -49,7 +49,7 @@ describe('a loose list item resolves as a value of the list slot', () => {
 	}, 120_000);
 
 	it('a bare array builds no list kind the grammar does not name the default, not even the only one', async () => {
-		expect(await itemResolverOf('choice($.word, $.group)')).toMatch(/\(els, _K\d+, _K\d+(?:, undefined)*(?:, RawBuilders\.place\w+)?\)/);
+		expect(await itemResolverOf('choice($.word, $.group)')).toMatch(/\(els, _K\d+, _K\d+(?:, undefined)*(?:, RawBuilders\.place\w+)?(?:, "group")?\)/);
 		expect(await itemResolverOf('choice($.word, $.group, $.bag)')).toMatch(/\(els, _K\d+, _K\d+(?:, undefined)*(?:, RawBuilders\.place\w+)?\)/);
 		expect(await itemResolverOf('choice($.word, $._grouped)')).toMatch(/\(els, _K\d+, \w+(?:, undefined)*(?:, RawBuilders\.place\w+)?\)/);
 	}, 120_000);
@@ -78,6 +78,6 @@ describe('a compound slot that ends a wrapper chain', () => {
 	}, 120_000);
 
 	it('a bare array builds no list kind the grammar does not name the default', async () => {
-		expect(await contentResolverOf('choice($.word, $.group)')).toMatch(/\(value, _K\d+, _K\d+(?:, undefined)*(?:, RawBuilders\.place\w+)?\)/);
+		expect(await contentResolverOf('choice($.word, $.group)')).toMatch(/\(value, _K\d+, _K\d+(?:, undefined)*(?:, RawBuilders\.place\w+)?(?:, "group")?\)/);
 	}, 120_000);
 });

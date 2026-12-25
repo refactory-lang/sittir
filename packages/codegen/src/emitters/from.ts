@@ -1243,13 +1243,14 @@ function buildInternedArrayResolverCall(
 	elementType?: string,
 	defaultArmKind?: string,
 	site?: readonly string[],
-	placer?: string
+	placer?: string,
+	textList?: string
 ): string {
 	const leafArr = intern(leafKinds);
 	const branchArr = intern(branchKinds);
 	const helper = fieldMultiple ? '_resolveMany' : '_resolveOne';
 	const tArg = elementType ? `<${elementType}>` : '';
-	const given = [defaultArmKind === undefined ? undefined : asciiJson(defaultArmKind), site?.[0], site?.[1], site?.[2], placer === undefined ? undefined : `RawBuilders.${placer}`];
+	const given = [defaultArmKind === undefined ? undefined : asciiJson(defaultArmKind), site?.[0], site?.[1], site?.[2], placer === undefined ? undefined : `RawBuilders.${placer}`, textList === undefined ? undefined : asciiJson(textList)];
 	const args = given.slice(0, given.findLastIndex((arg) => arg !== undefined) + 1).map((arg) => arg ?? 'undefined');
 	return `${helper}${tArg}(${[prop, leafArr, branchArr, ...args].join(', ')})`;
 }
@@ -1303,6 +1304,12 @@ function takesNumber(kinds: readonly string[], nodeMap: NodeMap): boolean {
 	});
 }
 
+function listOfTextAt(slot: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string | undefined {
+	const list = arrayKindAt(slot, nodeMap)?.kind;
+	const items = list === undefined ? undefined : kindsTakenAsItem(list, nodeMap);
+	return rankedTextChecks(nodeMap, kindEntries).some(({ kind }) => items?.has(kind)) ? list : undefined;
+}
+
 function storedFieldCall(
 	prop: string,
 	field: { values: readonly NodeOrTerminal[] },
@@ -1354,7 +1361,8 @@ function storedFieldCall(
 			elementType,
 			defaultArmKindOf(field, nodeMap),
 			site,
-			slot === undefined ? undefined : placerAt(slot, nodeMap)
+			slot === undefined ? undefined : placerAt(slot, nodeMap),
+			slot === undefined ? undefined : listOfTextAt(slot, nodeMap, kindEntries)
 		);
 	const baseCall = callFor(prop);
 	if (storageInfo?.kind !== 'kindEnum' && storageInfo?.kind !== 'mixedEnum') return baseCall;
@@ -1619,9 +1627,8 @@ function emitArmHelpers(lines: string[], nodeMap: NodeMap, kindEntries: readonly
 		if (content !== undefined) lines.push(`    case ${asciiJson(kind)}:`, `      return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { ${asciiJson(content.propertyName)}: v };`);
 	}
 	lines.push('    default:', '      return v;', '  }', '}', '');
-	lines.push('function _armOfText(v: string, leafKinds: readonly string[], branchKinds: readonly string[], defaultArm: string | undefined): string | undefined {');
+	lines.push('function _armOfText(v: string, leafKinds: readonly string[], branchKinds: readonly string[], defaultArm: string | undefined, list: string | undefined): string | undefined {');
 	if (nodeMap.word != null) lines.push(`  if (leafKinds.includes(${asciiJson(nodeMap.word)})) return undefined;`);
-	lines.push('  const list = branchKinds.length === 1 ? branchKinds[0] : defaultArm;');
 	lines.push('  for (const kind of _TEXT_KINDS_BY_RANK) {');
 	lines.push('    const arms = branchKinds.filter((b) => _takesAlone(b, kind));');
 	lines.push('    const byDefault = defaultArm !== undefined && _takesByDefault(defaultArm, kind);');
@@ -1668,6 +1675,7 @@ function emitResolveOneHelper(lines: string[], resolvesScalars: boolean): void {
 	lines.push('  where?: string,');
 	lines.push('  members?: () => readonly (readonly [string, number])[],');
 	lines.push('  place?: (value: unknown) => unknown,');
+	lines.push('  textList?: string,');
 	lines.push('): Admit<T> {');
 	lines.push('  if (v === undefined || v === null) return v as Admit<T>;');
 	lines.push(
@@ -1710,7 +1718,7 @@ function emitResolveOneHelper(lines: string[], resolvesScalars: boolean): void {
 	lines.push('  if (tagged !== undefined) {');
 	lines.push('    const built = _resolveByName(_fromOfTag(tagged.tag, [...leafKinds, ...branchKinds]), tagged.rest, undefined, refused, where) as _LooseFieldInput;');
 	lines.push(
-		'    return (isNodeValue(built) ? _resolveOne<T>(built, leafKinds, branchKinds, defaultArm, undefined, undefined, undefined, place) : built) as Admit<T>;'
+		'    return (isNodeValue(built) ? _resolveOne<T>(built, leafKinds, branchKinds, defaultArm, undefined, undefined, undefined, place, textList) : built) as Admit<T>;'
 	);
 	lines.push('  }');
 	lines.push('  if (branchKinds.length === 1 && typeof v === "object" && !Array.isArray(v)) {');
@@ -1722,7 +1730,7 @@ function emitResolveOneHelper(lines: string[], resolvesScalars: boolean): void {
 		'    const candidates = typeof v === "string" ? branchKinds.filter((b) => _STRING_CAPABLE_BRANCHES.has(b)) : branchKinds;'
 	);
 	lines.push(
-		'    const target = candidates.length === 1 && branchKinds.length === 1 ? candidates[0] : defaultArm !== undefined && candidates.includes(defaultArm) ? defaultArm : typeof v === "string" ? _armOfText(v, leafKinds, branchKinds, defaultArm) : undefined;'
+		'    const target = candidates.length === 1 && branchKinds.length === 1 ? candidates[0] : defaultArm !== undefined && candidates.includes(defaultArm) ? defaultArm : typeof v === "string" ? _armOfText(v, leafKinds, branchKinds, defaultArm, textList) : undefined;'
 	);
 	lines.push('    if (target !== undefined && Array.isArray(v) && target in _wrapKindIds) return _listOf(target, v) as Admit<T>;');
 	lines.push('    if (target !== undefined && !Array.isArray(v) && _buildsFrom(target)) return _resolveByName(target, v) as Admit<T>;');
@@ -2040,10 +2048,11 @@ function emitResolverHelpers(
 	lines.push('  where?: string,');
 	lines.push('  members?: () => readonly (readonly [string, number])[],');
 	lines.push('  place?: (value: unknown) => unknown,');
+	lines.push('  textList?: string,');
 	lines.push('): readonly Admit<T>[] {');
 	lines.push('  if (v === undefined || v === null) return [];');
 	lines.push('  const arr: readonly _LooseFieldInput[] = Array.isArray(v) ? v : [v];');
-	lines.push('  return arr.map(e => _resolveOne<T>(e, leafKinds, branchKinds, defaultArm, refused, where, members, place));');
+	lines.push('  return arr.map(e => _resolveOne<T>(e, leafKinds, branchKinds, defaultArm, refused, where, members, place, textList));');
 	lines.push('}');
 	lines.push('');
 

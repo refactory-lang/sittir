@@ -60,6 +60,25 @@ describe('a list slot setter given one argument that is a kind the slot admits',
 		expect(listSlotWith(holder, ['text'], arrays, set as never)).toBe('text');
 	});
 
+	it('builds one list for a node that goes into the list, and none where the slot holds one', () => {
+		const node = (type: number) => ({ $type: type, [SOURCE]: Source.Factory });
+		const built: string[] = [];
+		const listOf = (by: string) => (...items: unknown[]) => {
+			built.push(by);
+			return { ...node(LIST), items: () => items };
+		};
+		const wrapped = { ...node(71) };
+		const place = (value: unknown, itemsOf?: number): unknown => ((value as { $type: number }).$type === 2 ? wrapped : itemsOf === LIST ? value : listOf('placed')(value));
+		const seated = { ...spec, make: listOf('made'), place };
+		const item = node(3);
+		expect((listSlotWith({}, [item], seated, set as never) as { items: () => unknown }).items()).toEqual([item]);
+		expect(built.splice(0)).toEqual(['made']);
+		const holder = { list: () => ({ ...listOf('held')(), $with: { items: listOf('kept') } }) };
+		expect((listSlotWith(holder, [item], seated, set as never) as { items: () => unknown }).items()).toEqual([item]);
+		expect(built.splice(0)).toEqual(['held', 'kept']);
+		expect(listSlotWith(holder, [node(2)], seated, set as never)).toBe(wrapped);
+	});
+
 	it('builds the list from a number when the slot admits no other kind', () => {
 		const { units: _units, ...bare } = spec;
 		expect(listSlotWith({}, [STORED], bare, set as never)).toEqual({ $type: LIST, items: [STORED] });

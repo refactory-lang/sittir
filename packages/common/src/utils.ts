@@ -548,7 +548,7 @@ interface ListSlotSpec {
 	readonly forms?: readonly number[];
 	readonly units?: readonly number[];
 	readonly arrays?: true;
-	readonly place?: (value: unknown) => unknown;
+	readonly place?: (value: unknown, itemsOf: number) => unknown;
 	readonly inner?: number;
 	readonly alone?: readonly number[];
 }
@@ -759,8 +759,8 @@ function listSlotValue(given: readonly unknown[], spec: Omit<ListSlotSpec, 'slot
 	if (args.length === 0) return make();
 	const whole = args.length === 1 && (spec.arrays === true ? !Array.isArray(args[0]) : isWholeListSlotValue(args[0], spec));
 	if (args.length === 1 && spec.inner !== undefined && isNodeOfKind(args[0], spec.inner)) return args[0];
-	const placed = spec.place === undefined || whole || args.length > 1 ? undefined : spec.place(args[0]);
-	if (isNodeValue(placed) && placed !== args[0] && placed.$type !== spec.kind) return placed;
+	const placed = spec.place === undefined || whole || args.length > 1 ? undefined : spec.place(args[0], spec.kind);
+	if (placed !== args[0] && isNodeValue(placed)) return placed;
 	if (whole && !(spec.nests === true && couldHold(holder, args[0]))) return args[0];
 	const held = holder === undefined ? undefined : readSlot(holder, slot!);
 	const list = isNodeOfKind(held, spec.kind) ? (held as object) : undefined;
@@ -885,8 +885,9 @@ export function isNodeOfKind(v: unknown, kind: number): boolean {
 	return (v as { readonly $type?: unknown } | null | undefined)?.$type === kind && isNodeValue(v);
 }
 
-export function nodeOfKind(v: unknown, kind: number): unknown {
-	return isNodeOfKind(v, kind) ? v : undefined;
+export function isNodeWhere(v: unknown, holds: (kind: number) => boolean): boolean {
+	const kind = (v as { readonly $type?: unknown } | null | undefined)?.$type;
+	return typeof kind === 'number' && holds(kind) && isNodeValue(v);
 }
 
 /** `node` with each defined option set through its `$with` setter; throws when the node has no setter for one. */
@@ -1117,7 +1118,7 @@ export { admitChildren, admitSlot, engineArenaOf, currentHandle, dispatched, inE
 export { checkDelimited, type DelimitedSpec } from './delimited-check.ts';
 export { inTreeEngine } from './engine-scope.ts';
 export { metricsEnabled, recordFfi } from './metrics.ts';
-export { toNodeData, toDetachedNodeData, PLAIN_KINDS, coordinateOf, indexOf, spanOf, sourceTextOf, nodeText, hasNodeText, textOf, sideOf, sidesOf, writtenSides, carryPlace, type NodeDataLayout, type KindView, markEdited, detachCoordinate, treeHandleOf, isStorageKey, isDataKey, holdsSlots, holdTree, carryParsed, carryParsedTree, placeOf } from './node-data.ts';
+export { toNodeData, toDetachedNodeData, PLAIN_KINDS, coordinateOf, indexOf, spanOf, sourceTextOf, nodeText, hasNodeText, textOf, sideOf, sidesOf, hasLeading, writtenSides, carryPlace, type NodeDataLayout, type KindView, markEdited, detachCoordinate, treeHandleOf, isStorageKey, isDataKey, holdsSlots, holdTree, carryParsed, carryParsedTree, placeOf } from './node-data.ts';
 export { TREE, holdTreeOn, treeOf, treeTokenOf, type TreeToken } from './tree-token.ts';
 export { SOURCE, sourceOf } from './source-stamp.ts';
 export { LEAF_HOLDER, LEAF_LITERAL, leafLiteral, leafText, type LeafLiteral } from './leaf-literal.ts';

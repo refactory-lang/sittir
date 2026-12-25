@@ -1549,10 +1549,10 @@ function _armOfText(
 	v: string,
 	leafKinds: readonly string[],
 	branchKinds: readonly string[],
-	defaultArm: string | undefined
+	defaultArm: string | undefined,
+	list: string | undefined
 ): string | undefined {
 	if (leafKinds.includes('identifier')) return undefined;
-	const list = branchKinds.length === 1 ? branchKinds[0] : defaultArm;
 	for (const kind of _TEXT_KINDS_BY_RANK) {
 		const arms = branchKinds.filter((b) => _takesAlone(b, kind));
 		const byDefault = defaultArm !== undefined && _takesByDefault(defaultArm, kind);
@@ -1604,7 +1604,8 @@ function _resolveOne<T>(
 	refused?: ReadonlyMap<string, string>,
 	where?: string,
 	members?: () => readonly (readonly [string, number])[],
-	place?: (value: unknown) => unknown
+	place?: (value: unknown) => unknown,
+	textList?: string
 ): Admit<T> {
 	if (v === undefined || v === null) return v as Admit<T>;
 	const kindId = isNodeValue(v) ? v.$type : typeof v === 'number' && _KIND_ID_STORED.has(v) ? v : undefined;
@@ -1649,7 +1650,7 @@ function _resolveOne<T>(
 		) as _LooseFieldInput;
 		return (
 			isNodeValue(built)
-				? _resolveOne<T>(built, leafKinds, branchKinds, defaultArm, undefined, undefined, undefined, place)
+				? _resolveOne<T>(built, leafKinds, branchKinds, defaultArm, undefined, undefined, undefined, place, textList)
 				: built
 		) as Admit<T>;
 	}
@@ -1665,7 +1666,7 @@ function _resolveOne<T>(
 				: defaultArm !== undefined && candidates.includes(defaultArm)
 					? defaultArm
 					: typeof v === 'string'
-						? _armOfText(v, leafKinds, branchKinds, defaultArm)
+						? _armOfText(v, leafKinds, branchKinds, defaultArm, textList)
 						: undefined;
 		if (target !== undefined && Array.isArray(v) && target in _wrapKindIds) return _listOf(target, v) as Admit<T>;
 		if (target !== undefined && !Array.isArray(v) && _buildsFrom(target)) return _resolveByName(target, v) as Admit<T>;
@@ -1703,11 +1704,14 @@ function _resolveMany<T>(
 	refused?: ReadonlyMap<string, string>,
 	where?: string,
 	members?: () => readonly (readonly [string, number])[],
-	place?: (value: unknown) => unknown
+	place?: (value: unknown) => unknown,
+	textList?: string
 ): readonly Admit<T>[] {
 	if (v === undefined || v === null) return [];
 	const arr: readonly _LooseFieldInput[] = Array.isArray(v) ? v : [v];
-	return arr.map((e) => _resolveOne<T>(e, leafKinds, branchKinds, defaultArm, refused, where, members, place));
+	return arr.map((e) =>
+		_resolveOne<T>(e, leafKinds, branchKinds, defaultArm, refused, where, members, place, textList)
+	);
 }
 
 function _listElements(
@@ -3880,7 +3884,8 @@ export function resolveIfStatement_consequence(
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.placeSuite
+		RawBuilders.placeSuite,
+		'suite_block'
 	);
 }
 
@@ -3938,7 +3943,8 @@ export function resolveElifClause_consequence(
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.placeSuite
+		RawBuilders.placeSuite,
+		'suite_block'
 	);
 }
 
@@ -3983,7 +3989,8 @@ export function resolveElseClause_body(value: T.ElseClause.LooseConfig['body']):
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.placeSuite
+		RawBuilders.placeSuite,
+		'suite_block'
 	);
 }
 
@@ -4004,7 +4011,8 @@ export function coerceToElseClause(input: T.ElseClause.Loose): ReturnType<typeof
 			undefined,
 			undefined,
 			undefined,
-			RawBuilders.placeSuite
+			RawBuilders.placeSuite,
+			'suite_block'
 		)
 	);
 }
@@ -4090,7 +4098,8 @@ export function resolveCaseClause_body(value: T.CaseClause.LooseConfig['body']):
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.placeSuite
+		RawBuilders.placeSuite,
+		'suite_block'
 	);
 }
 
@@ -4141,7 +4150,8 @@ export function resolveForStatement_body(value: T.ForStatement.LooseConfig['body
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.placeSuite
+		RawBuilders.placeSuite,
+		'suite_block'
 	);
 }
 
@@ -4197,7 +4207,8 @@ export function resolveWhileStatement_body(
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.placeSuite
+		RawBuilders.placeSuite,
+		'suite_block'
 	);
 }
 
@@ -4238,7 +4249,8 @@ export function resolveTryStatement_body(value: T.TryStatement.LooseConfig['body
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.placeSuite
+		RawBuilders.placeSuite,
+		'suite_block'
 	);
 }
 
@@ -4312,7 +4324,8 @@ export function resolveExceptClause_body(value: T.ExceptClause.LooseConfig['body
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.placeSuite
+		RawBuilders.placeSuite,
+		'suite_block'
 	);
 }
 
@@ -4342,7 +4355,8 @@ export function resolveFinallyClause_body(value: T.FinallyClause.LooseConfig['bo
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.placeSuite
+		RawBuilders.placeSuite,
+		'suite_block'
 	);
 }
 
@@ -4363,7 +4377,8 @@ export function coerceToFinallyClause(input: T.FinallyClause.Loose): ReturnType<
 			undefined,
 			undefined,
 			undefined,
-			RawBuilders.placeSuite
+			RawBuilders.placeSuite,
+			'suite_block'
 		)
 	);
 }
@@ -4385,7 +4400,8 @@ export function resolveWithStatement_resources(
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.placeWithClause
+		RawBuilders.placeWithClause,
+		'with_clause_bare'
 	);
 }
 
@@ -4398,7 +4414,8 @@ export function resolveWithStatement_body(value: T.WithStatement.LooseConfig['bo
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.placeSuite
+		RawBuilders.placeSuite,
+		'suite_block'
 	);
 }
 
@@ -4520,7 +4537,8 @@ export function resolveFunctionDefinition_body(
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.placeSuite
+		RawBuilders.placeSuite,
+		'suite_block'
 	);
 }
 
@@ -4872,7 +4890,8 @@ export function resolveClassDefinition_body(
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.place21
+		RawBuilders.place21,
+		'suite_block_class_declaration'
 	);
 }
 
@@ -5849,7 +5868,8 @@ export function resolveDefaultParameter_name(
 		_S0,
 		'DefaultParameter.name',
 		undefined,
-		RawBuilders.place32
+		RawBuilders.place32,
+		'tuple_pattern'
 	);
 }
 
@@ -6444,7 +6464,8 @@ export function resolveCall_arguments(value: T.Call.LooseConfig['arguments']): A
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.place38
+		RawBuilders.place38,
+		'argument_list'
 	);
 }
 
@@ -11618,7 +11639,8 @@ export function resolveConstructorDeclaration_body(
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.placeSuite
+		RawBuilders.placeSuite,
+		'suite_block'
 	);
 }
 
@@ -12088,7 +12110,8 @@ export function resolveMethodDeclaration_body(
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.placeSuite
+		RawBuilders.placeSuite,
+		'suite_block'
 	);
 }
 

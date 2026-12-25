@@ -1,20 +1,20 @@
 import type { NodeMap } from '../compiler/types.ts';
 import { AssembledSupertype, isMultiple, isNamelessCopy, storageNodeOf, type AssembledNonterminal } from '../compiler/model/node-map.ts';
-import { armsOf, itemSlotAt, nodePlacementsAt, placedSlotOf, wordsHeldAt, type SlotArms } from '../compiler/model/from.ts';
+import { armsOf, formsPlacing, itemSlotAt, nodePlacementsAt, placedSlotOf, wordsHeldAt, type ResolvedArms } from '../compiler/model/from.ts';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import { onlyNodeKind, wrapperChainFor } from '../compiler/model/wrapper-chain.ts';
 import { classifyFactoryShape } from '../compiler/model/shared.ts';
 import type { KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import { quoteKey } from '../util/identifier-shape.ts';
 import { storedIdsOf } from './shared.ts';
-import { kindDiscriminantExprForId } from './kind-discriminant.ts';
+import { kindDiscriminantExpr, kindDiscriminantExprForId } from './kind-discriminant.ts';
 
 const EACH = 'placeEach';
 
 interface Placer {
 	readonly name: string;
 	readonly slot: AssembledNonterminal;
-	readonly arms: SlotArms;
+	readonly arms: ResolvedArms;
 }
 
 const placersByNodeMap = new WeakMap<NodeMap, ReadonlyMap<string, Placer>>();
@@ -94,16 +94,21 @@ export function placedIdsAt(owner: { readonly kind: string }, slot: AssembledNon
 }
 
 function placedInText({ slot, arms }: Placer, taker: string, kinds: readonly string[], nodeMap: NodeMap): string {
-	const node = nodeMap.nodes.get(taker)!;
-	const forms = arms.forms.get(taker) ?? [taker];
-	const content = placedSlotOf(forms[0]!, nodeMap);
-	if (forms.some((form) => keyOf(placedSlotOf(form, nodeMap)!, nodeMap) !== keyOf(content!, nodeMap))) {
+	const forms = formsPlacing(arms, taker, kinds[0]!, nodeMap);
+	const [text, ...others] = new Set(forms.map((form) => placedInFormText(slot, taker, form, kinds, nodeMap)));
+	if (others.length > 0) {
 		throw emitShapeFailure({
 			code: 'slot-forms-of-one-kind',
-			message: `slot '${slot.name}' holds '${taker}' in ${forms.length} forms (${forms.join(', ')}) that take different nodes; a node put into it can go into one`,
+			message: `slot '${slot.name}' holds '${taker}' in ${forms.length} forms (${forms.join(', ')}) that each take ${kinds.join(', ')} in their own way; a node put into it can go into one`,
 			details: { slot: slot.name, kind: taker }
 		});
 	}
+	return text!;
+}
+
+function placedInFormText(slot: AssembledNonterminal, taker: string, form: string, kinds: readonly string[], nodeMap: NodeMap): string {
+	const node = nodeMap.nodes.get(taker)!;
+	const content = placedSlotOf(form, nodeMap);
 	if (content === undefined || node.rawFactoryName === undefined) throw new Error(`place: '${taker}' takes a node at slot '${slot.name}' but has no builder or no slot for it`);
 	const { leafKinds, branchKinds } = armsOf(content, nodeMap);
 	const held = new Set([...leafKinds, ...branchKinds, ...wordsHeldAt(content)]);
@@ -114,20 +119,29 @@ function placedInText({ slot, arms }: Placer, taker: string, kinds: readonly str
 	return `(recordBuilders<{ readonly ${build}: typeof ${build} }>()?.${build} ?? ${build})(${given} as never)`;
 }
 
-function placerText(placer: Placer, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string {
-	const byTaker = Map.groupBy(nodePlacementsAt(placer.slot, nodeMap), ({ taker }) => taker);
-	const own = storedIdsOf([...placer.arms.leafKinds, ...placer.arms.branchKinds], nodeMap, kindEntries);
+function placerText(placer: Placer, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], forLists: boolean): string {
+	const { leafKinds, branchKinds } = placer.arms;
+	const list = forLists ? placer.arms.list : undefined;
+	const placements = nodePlacementsAt(placer.slot, nodeMap);
+	const byTakers = Map.groupBy(placements, ({ kind, taker, takerWithLeading }) => JSON.stringify([taker, takerWithLeading, formsPlacing(placer.arms, taker, kind, nodeMap)]));
+	const built = (taker: string, kinds: readonly string[]): string => {
+		const text = placedInText(placer, taker, kinds, nodeMap);
+		return taker === list ? `(itemsOf === ${kindDiscriminantExpr(list, nodeMap, kindEntries)} ? value : ${text})` : text;
+	};
+	const own = storedIdsOf([...leafKinds, ...branchKinds], nodeMap, kindEntries);
 	const placed = new Set(own);
 	const labels = (ids: readonly number[]): string[] => ids.map((id) => `    case ${kindDiscriminantExprForId(id, kindEntries)}:`);
-	const cases = [...byTaker].flatMap(([taker, placements]) => {
-		const kinds = placements.map(({ kind }) => kind);
+	const cases = [...byTakers.values()].flatMap((alike) => {
+		const { taker, takerWithLeading } = alike[0]!;
+		const kinds = alike.map(({ kind }) => kind);
 		const ids = storedIdsOf(kinds, nodeMap, kindEntries).filter((id) => !placed.has(id));
 		for (const id of ids) placed.add(id);
-		return ids.length === 0 ? [] : [...labels(ids), `      return ${placedInText(placer, taker, kinds, nodeMap)} as T;`];
+		const text = takerWithLeading === undefined ? built(taker, kinds) : `(hasLeading(value) ? ${built(takerWithLeading, kinds)} : ${built(taker, kinds)})`;
+		return ids.length === 0 ? [] : [...labels(ids), `      return ${text} as T;`];
 	});
 	const ownFirst = own.length < placed.size - own.length ? [...labels(own), '      return value;'] : [];
 	return [
-		`export function ${placer.name}<T>(value: T): T {`,
+		`export function ${placer.name}<T>(value: T${list === undefined ? '' : ', itemsOf?: number'}): T {`,
 		'  switch (typeof value === "number" ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {',
 		...ownFirst,
 		...cases,
@@ -149,7 +163,7 @@ const EACH_TEXT = [
 	'}'
 ].join('\n');
 
-export function placerTexts(nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): ReadonlyMap<string, string> {
-	const texts = [...placersOf(nodeMap).values()].map((placer) => [placer.name, placerText(placer, nodeMap, kindEntries)] as const);
+export function placerTexts(nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], ofLists: ReadonlySet<string> = new Set()): ReadonlyMap<string, string> {
+	const texts = [...placersOf(nodeMap).values()].map((placer) => [placer.name, placerText(placer, nodeMap, kindEntries, ofLists.has(placer.name))] as const);
 	return new Map(texts.length === 0 ? [] : [[EACH, EACH_TEXT], ...texts]);
 }

@@ -152,6 +152,14 @@ export function codeKit(t: B, kinds: PinnedKinds) {
 		const [first, ...rest] = names.map((name) => t.requiredParameter({ name, ...(type === undefined ? {} : { type: t.typeAnnotation(type) }) }));
 		return t.arrowFunction.callSignature({ parameters: first === undefined ? t.formalParameters() : t.formalParameters(t.formalParametersElements(first, ...rest)), body });
 	};
+	const switched = <K>(on: string, cases: readonly (readonly [labels: readonly K[], result: Statement])[], label: (key: K) => Expression, otherwise: Expression) =>
+		t.switchStatement({
+			value: paren(id(on)),
+			body: t.switchBody(
+				...cases.flatMap(([labels, result]) => labels.map((held, i) => t.switchCase({ labels: label(held), statements: i === labels.length - 1 ? [result] : [] }))),
+				t.switchDefault({ statements: [ret(otherwise)] })
+			)
+		});
 	const freeze = (value: Expression) => call(dot(id('Object'), 'freeze'), value);
-	return { defaultImport, header, doc, specifier, typeSpecifier, renamed, imported, typeImported, values, types, literal, member, lambda, freeze, id, dot, call, builderRef, str, num, key, obj, objectOf, binary, and, paren, typeIs, ternary, ret, block, when, constant, typeRef, queried, builtType, union, intersection, arrow, listOf, flagged, shaped, raise, kindOf };
+	return { defaultImport, header, doc, specifier, typeSpecifier, renamed, imported, typeImported, values, types, literal, member, lambda, freeze, id, dot, call, builderRef, str, num, key, obj, objectOf, binary, and, paren, typeIs, ternary, ret, block, switched, when, constant, typeRef, queried, builtType, union, intersection, arrow, listOf, flagged, shaped, raise, kindOf };
 }

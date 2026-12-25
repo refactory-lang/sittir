@@ -12,7 +12,6 @@ import {
 	coerceMixedEnumStorage,
 	delegate,
 	listStorage,
-	nodeOfKind,
 	rejectBareText
 } from '../src/utils.ts';
 
@@ -84,11 +83,12 @@ describe('grammar-free runtime helpers', () => {
 	it('a loose choice builder gives back a node of another of its forms, and builds from anything else', () => {
 		const [ownForm, otherForm] = [factoryNode({ $type: 3, $text: 'own' }), factoryNode({ $type: 4, $text: 'other' })];
 		const shared = (input: unknown) => ({ built: input });
-		const formNode = (input: unknown): unknown => nodeOfKind(input, 4);
-		const loose = choiceBuilder(shared, true, formNode);
+		const isOtherForm = (kind: number): boolean => kind === 4;
+		const loose = choiceBuilder(shared, true, isOtherForm);
 		expect(loose(otherForm)).toBe(otherForm);
 		expect(loose(ownForm)).toEqual({ built: ownForm });
 		expect(loose('text')).toEqual({ built: 'text' });
-		expect(choiceBuilder(shared, false, formNode)(otherForm)).toEqual({ built: otherForm });
+		expect(loose({ $type: 4, name: 'config' } as never)).toEqual({ built: { $type: 4, name: 'config' } });
+		expect(choiceBuilder(shared, false, isOtherForm)(otherForm)).toEqual({ built: otherForm });
 	});
 });

@@ -14082,7 +14082,8 @@ export interface ParametersElementsReceiver {
 		>;
 		readonly $listSlots: {
 			readonly parametersElementsReceiverGroup: ListSlotHint<
-				T.ParametersElementsReceiverGroup.BuildArgs | [readonly [Admit<T.ParametersElementsReceiverGroup>]],
+				| T.ParametersElementsReceiverGroup.BuildArgs
+				| [readonly [Admit<T.ParametersElementsReceiverGroup | T.ParametersElements>]],
 				true
 			>;
 		};

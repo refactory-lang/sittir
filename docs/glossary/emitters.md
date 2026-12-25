@@ -331,6 +331,10 @@ An object type that opens with an index signature, followed by any property sign
 
 An arrow function whose body is one value: `() => F.buildAnchor()`, `(content: string) => _resolveByKind('comment', content)`.
 
+### `packages/codegen/src/emitters/value-expression.ts::kindTestValue`
+
+A function that takes a kind id and answers whether it is one of the given ones, as one `switch`, which costs the same for forty kinds as for one: `(kind: number) => { switch (kind) { case TSKindId.A: case TSKindId.B: return true; default: return false; } }`.
+
 ### `packages/codegen/src/emitters/value-expression.ts::memberValuesOf`
 
 The values one member of an object value holds: its spread, or its value, after its computed key when it has one.
@@ -1301,6 +1305,10 @@ The empty forms the types module declares, each with the node it is the empty fo
 ### `packages/codegen/src/emitters/types.ts::emitGrammarTypeMap`
 
 The grammar's `GrammarTypeMap`: `namespaces` is its `NamespaceMap`, `empty` pairs each kind that realizes empty (`emptyForms`) with its `Empty<TypeName>` form (`never` when none does), once per form of the node: the main interface and `.Bound` with `Empty<TypeName>`, and `.Parsed` with `Empty<TypeName>.Parsed`. `engine.isEmptyNode` looks its argument up by exact form, so the node an accessor returns narrows without the checker comparing a parsed surface to a built one; `Empty<TypeName>.Parsed` adds only the inner-trivia `$trivia` to `.Parsed`, because the built empty form extends `.Bound` and intersecting the two surfaces in full exceeds the checker's depth. and `trivia` is the union of its trivia kind types (`buildTriviaNodeType`). The three per-grammar aliases the node types use read the map's `trivia` member, so it is their one source: `NodeMethodsOf`, `TriviaSetterOf<Self>`, and `InnerTrivia<N>`.
+
+### `packages/codegen/src/emitters/from.ts::listOfTextAt`
+
+The list an array builds at a slot (`arrayKindAt`), where a leaf that has a text can be one of its items. The slot's resolver call hands it to `_armOfText`, which puts a text whose leaf goes nowhere else into that list.
 
 ### `packages/codegen/src/emitters/from.ts::buildSupertypeByKey`
 
@@ -6384,7 +6392,7 @@ The ids a node of one of these kinds can carry: each kind's own id, the ids of t
 
 ### `packages/codegen/src/emitters/place.ts::placerTexts`
 
-The placement functions of a grammar package by name, each as its source text: one function per distinct slot, and `placeEach`, which runs one over the items of an array. Such a function takes a value and gives back the value the slot stores: a `switch` on the value's kind id has a case for each kind the slot doesn't hold but one of its kinds takes, and builds that kind around it. The slot's own kinds are given back as they are, and so is every value the `switch` doesn't name: the function refuses nothing, and an engine that verifies structure at run time throws for such a value where the node is built. The own kinds are the first case where they are fewer than the kinds it places, so that a value that needs nothing leaves the function first; where they are more, `default` answers for them, which keeps the `switch` short. Two slots that hold the same kinds, with the same default and the same forms, share one function.
+The placement functions of a grammar package by name, each as its source text: one function per distinct slot, and `placeEach`, which runs one over the items of an array. Such a function takes a value and gives back the value the slot stores: a `switch` on the value's kind id has a case for each kind the slot doesn't hold but one of its kinds takes, and builds that kind around it. The slot's own kinds are given back as they are, and so is every value the `switch` doesn't name: the function refuses nothing, and an engine that verifies structure at run time throws for such a value where the node is built. The own kinds are the first case where they are fewer than the kinds it places, so that a value that needs nothing leaves the function first; where they are more, `default` answers for them, which keeps the `switch` short. A case for kinds with a second place behind leading trivia (`NodePlacement.takerWithLeading`) asks `hasLeading` first; no other case looks at trivia. The functions of slots whose setters put items into a list beside other kinds (`listPlacersOf`) take the list's kind id as a second argument (`itemsOf`): a node that would be that list's only item is then given back as it is, for a setter that puts it into the list the slot holds (`listSlotWith`). Two slots that hold the same kinds, with the same default and the same forms, share one function.
 
 The functions stand in `factories/objects.ts`, beside the builders they call: a builder places what its setters are given and a placement builds, so in a module of their own the two would import each other, and whichever loaded first would read the other half-built. `factories/records.ts` imports them by name; a parsed node's setters and the coercers reach them through `factories/raw.ts`, as they reach the builders. A placement builds with the record builders of the engine in scope where it has them (`recordBuilders`), with the module's own builders otherwise.
 
@@ -6410,7 +6418,7 @@ The expression that places each item of an array at a slot, or the array itself 
 
 The builder call in one `case`: the kind that takes the node (`taker`) around the value. Where the taker's own slot doesn't hold the node either, that slot's placement function runs first.
 
-A slot that holds the taker in several forms whose slots place nodes differently halts codegen (`slot-forms-of-one-kind`): the node could go into one of them, and nothing says which.
+Where a slot holds the taker in several forms, a node goes into the one that takes it (`formsPlacing`). A node that several take, each in its own way, halts codegen (`slot-forms-of-one-kind`): it could go into one of them, and nothing says which.
 
 ### `packages/codegen/src/emitters/place.ts::placedIdsAt`
 
@@ -6419,6 +6427,14 @@ The kind ids a slot's setter takes besides the slot's own input, given alone (`a
 ### `packages/codegen/src/emitters/place.ts::PlacedIds`
 
 The two lists of `placedIdsAt`.
+
+### `packages/codegen/src/emitters/factories.ts::lonePlacerOf`
+
+The placement function a list slot's setter calls on a single argument: that of the slot holding the list, where that slot holds other kinds as well.
+
+### `packages/codegen/src/emitters/factories.ts::listPlacersOf`
+
+The placement functions that list slots' setters call on a single argument (`loneSpecOf`), by name. Only these are written with the argument that leaves a list's items to the caller (`placerTexts`).
 
 ### `packages/codegen/src/emitters/factories.ts::loneSpecOf`
 
@@ -11865,7 +11881,7 @@ The facts of each slot `listSlotTargets` names: the slot's accessor name, the ki
 
 ### `packages/codegen/src/emitters/factories.ts::ListSlotHintFacts`
 
-One slot of `listSlotHints`. `empty` is what the slot's setter makes of an empty array:
+One slot of `listSlotHints`. `alone` lists the kinds that stand for the slot's value when a node of one is an array's only item, where the builder hands the array to the kind the slot holds as its arguments (`aloneInArray`); it is empty elsewhere, since there the arguments say it. `empty` is what the slot's setter makes of an empty array:
 
 - `cleared`: the slot is left out, as with no argument.
 - `emptied`: a wrapper stays, without the list. The setter also takes no argument there.
@@ -13291,7 +13307,7 @@ An object literal reference with the given members.
 
 ### `packages/codegen/src/emitters/overlays/module.ts::withMembers`
 
-A callable reference with the given members attached. `owned` says that the callable is the entry's own function, which can carry the members itself; a shared one is wrapped first (`delegate`). `formNode`, for a choice with a default form, is the code that recognizes a node of the choice's other forms, and the wrapper is then `choiceBuilder`.
+A callable reference with the given members attached. `owned` says that the callable is the entry's own function, which can carry the members itself; a shared one is wrapped first (`delegate`). `isOtherForm`, for a choice with a default form, is the code that recognizes the kind id of the choice's other forms (`kindTestValue`), and the wrapper is then `choiceBuilder`.
 
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::builderKeyOf`
 

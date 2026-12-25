@@ -1166,12 +1166,12 @@ function narrowingType(member: AssembledNode, slots: readonly (readonly [accesso
 	]);
 }
 
-function listSlotHintType({ holder, kind, empty, takesOwnInArray, arrays }: ListSlotHintFacts, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): TypeExpression {
+function listSlotHintType({ holder, kind, empty, alone, arrays }: ListSlotHintFacts, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): TypeExpression {
 	const built =
 		arrays === undefined
 			? heldArgumentsType(holder, kind, 'BuildArgs', nodeMap, kindEntries)
 			: genericType('ArrayArgs', heldArgumentsType(arrays.holder, arrays.kind, 'BuildArgs', nodeMap, kindEntries));
-	const args = takesOwnInArray ? unionType([built, tupleType([readonlyType(tupleType([genericType('Admit', typeNamed('T.', kind.typeName))]))])]) : built;
+	const args = alone.length === 0 ? built : unionType([built, tupleType([readonlyType(tupleType([genericType('Admit', unionType(alone.map((node) => typeNamed('T.', node.typeName))))]))])]);
 	if (empty === 'cleared') return genericType('ListSlotHint', args, literalType(true));
 	return genericType('ListSlotHint', unionType([args, ...(empty === 'emptied' ? [tupleType([])] : []), ...(empty === 'refused' ? [] : [tupleType([readonlyType(tupleType([]))])])]));
 }

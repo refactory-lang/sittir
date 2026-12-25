@@ -14310,7 +14310,8 @@ export interface FormalParametersElementsReceiver {
 		};
 		readonly $listSlots: {
 			readonly formalParametersElementsReceiverGroup: ListSlotHint<
-				T.FormalParametersElementsReceiverGroup.BuildArgs | [readonly [Admit<T.FormalParametersElementsReceiverGroup>]],
+				| T.FormalParametersElementsReceiverGroup.BuildArgs
+				| [readonly [Admit<T.FormalParametersElementsReceiverGroup | T.FormalParametersElements>]],
 				true
 			>;
 		};

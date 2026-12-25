@@ -24,6 +24,7 @@ import {
 	currentHandle,
 	recordBuilders,
 	admitChildren,
+	hasLeading,
 	hasSlot,
 	hoistedWith,
 	hoistRead,
@@ -617,8 +618,15 @@ export function placeSuite<T>(value: T): T {
 		case TSKindId.NamespaceImportDeclaration:
 		case TSKindId.Names:
 			return (
-				recordBuilders<{ readonly buildSuiteInline: typeof buildSuiteInline }>()?.buildSuiteInline ?? buildSuiteInline
-			)(place0(value) as never) as T;
+				hasLeading(value)
+					? (
+							recordBuilders<{ readonly buildSuiteBlock: typeof buildSuiteBlock }>()?.buildSuiteBlock ?? buildSuiteBlock
+						)(place58(value) as never)
+					: (
+							recordBuilders<{ readonly buildSuiteInline: typeof buildSuiteInline }>()?.buildSuiteInline ??
+							buildSuiteInline
+						)(place0(value) as never)
+			) as T;
 		case TSKindId.SimpleStatements:
 		case TSKindId.IfStatement:
 		case TSKindId.MatchStatement:
@@ -1442,8 +1450,16 @@ export function place21<T>(value: T): T {
 		case TSKindId.NamespaceImportDeclaration:
 		case TSKindId.Names:
 			return (
-				recordBuilders<{ readonly buildSuiteInline: typeof buildSuiteInline }>()?.buildSuiteInline ?? buildSuiteInline
-			)(place0(value) as never) as T;
+				hasLeading(value)
+					? (
+							recordBuilders<{ readonly buildSuiteBlockClassDeclaration: typeof buildSuiteBlockClassDeclaration }>()
+								?.buildSuiteBlockClassDeclaration ?? buildSuiteBlockClassDeclaration
+						)(place63(value) as never)
+					: (
+							recordBuilders<{ readonly buildSuiteInline: typeof buildSuiteInline }>()?.buildSuiteInline ??
+							buildSuiteInline
+						)(place0(value) as never)
+			) as T;
 		case TSKindId.SimpleStatements:
 		case TSKindId.IfStatement:
 		case TSKindId.MatchStatement:

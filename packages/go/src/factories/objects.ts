@@ -397,8 +397,14 @@ export function place8<T>(value: T): T {
 		case TSKindId.RuneLiteralEscapedBigU:
 		case TSKindId.RuneLiteralEscapedChar:
 		case TSKindId.ConstDeclaration:
+		case TSKindId.ConstSpec:
 		case TSKindId.VarDeclaration:
+		case TSKindId.VarSpec:
+		case TSKindId.VarSpecList:
+		case TSKindId.TypeAlias:
 		case TSKindId.TypeDeclaration:
+		case TSKindId.TypeSpec:
+		case TSKindId.ExpressionList:
 		case TSKindId.StatementList:
 		case TSKindId.EmptyStatement:
 		case TSKindId.ExpressionStatement:
@@ -438,6 +444,9 @@ export function place8<T>(value: T): T {
 		case TSKindId.Statements:
 		case TSKindId.CallExpressionArm1:
 		case TSKindId.CallExpressionArm2:
+		case TSKindId.ConstDeclarationArm:
+		case TSKindId.TypeDeclarationGroup:
+		case TSKindId.TypeDeclarationArm:
 		case TSKindId.StatementListArm:
 			return (recordBuilders<{ readonly buildBlock: typeof buildBlock }>()?.buildBlock ?? buildBlock)(
 				place19(value) as never
@@ -702,8 +711,14 @@ export function place19<T>(value: T): T {
 		case TSKindId.RuneLiteralEscapedBigU:
 		case TSKindId.RuneLiteralEscapedChar:
 		case TSKindId.ConstDeclaration:
+		case TSKindId.ConstSpec:
 		case TSKindId.VarDeclaration:
+		case TSKindId.VarSpec:
+		case TSKindId.VarSpecList:
+		case TSKindId.TypeAlias:
 		case TSKindId.TypeDeclaration:
+		case TSKindId.TypeSpec:
+		case TSKindId.ExpressionList:
 		case TSKindId.Block:
 		case TSKindId.EmptyStatement:
 		case TSKindId.ExpressionStatement:
@@ -743,6 +758,9 @@ export function place19<T>(value: T): T {
 		case TSKindId.Statements:
 		case TSKindId.CallExpressionArm1:
 		case TSKindId.CallExpressionArm2:
+		case TSKindId.ConstDeclarationArm:
+		case TSKindId.TypeDeclarationGroup:
+		case TSKindId.TypeDeclarationArm:
 		case TSKindId.StatementListArm:
 			return (
 				recordBuilders<{ readonly buildStatementList: typeof buildStatementList }>()?.buildStatementList ??
@@ -1779,7 +1797,7 @@ export function place32<T>(value: T): T {
 	}
 }
 
-export function place33<T>(value: T): T {
+export function place33<T>(value: T, itemsOf?: number): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.CallExpressionArm1:
 		case TSKindId.CallExpressionArm2:
@@ -1791,9 +1809,13 @@ export function place33<T>(value: T): T {
 		case TSKindId.KeyedElement:
 		case TSKindId.LiteralValueElements:
 			return (
-				recordBuilders<{ readonly buildLiteralValue: typeof buildLiteralValue }>()?.buildLiteralValue ??
-				buildLiteralValue
-			)(place32(value) as never) as T;
+				itemsOf === TSKindId.LiteralValue
+					? value
+					: (
+							recordBuilders<{ readonly buildLiteralValue: typeof buildLiteralValue }>()?.buildLiteralValue ??
+							buildLiteralValue
+						)(place32(value) as never)
+			) as T;
 		default:
 			return value;
 	}

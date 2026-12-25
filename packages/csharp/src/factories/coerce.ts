@@ -1602,10 +1602,10 @@ function _armOfText(
 	v: string,
 	leafKinds: readonly string[],
 	branchKinds: readonly string[],
-	defaultArm: string | undefined
+	defaultArm: string | undefined,
+	list: string | undefined
 ): string | undefined {
 	if (leafKinds.includes('identifier')) return undefined;
-	const list = branchKinds.length === 1 ? branchKinds[0] : defaultArm;
 	for (const kind of _TEXT_KINDS_BY_RANK) {
 		const arms = branchKinds.filter((b) => _takesAlone(b, kind));
 		const byDefault = defaultArm !== undefined && _takesByDefault(defaultArm, kind);
@@ -1657,7 +1657,8 @@ function _resolveOne<T>(
 	refused?: ReadonlyMap<string, string>,
 	where?: string,
 	members?: () => readonly (readonly [string, number])[],
-	place?: (value: unknown) => unknown
+	place?: (value: unknown) => unknown,
+	textList?: string
 ): Admit<T> {
 	if (v === undefined || v === null) return v as Admit<T>;
 	const kindId = isNodeValue(v) ? v.$type : typeof v === 'number' && _KIND_ID_STORED.has(v) ? v : undefined;
@@ -1702,7 +1703,7 @@ function _resolveOne<T>(
 		) as _LooseFieldInput;
 		return (
 			isNodeValue(built)
-				? _resolveOne<T>(built, leafKinds, branchKinds, defaultArm, undefined, undefined, undefined, place)
+				? _resolveOne<T>(built, leafKinds, branchKinds, defaultArm, undefined, undefined, undefined, place, textList)
 				: built
 		) as Admit<T>;
 	}
@@ -1718,7 +1719,7 @@ function _resolveOne<T>(
 				: defaultArm !== undefined && candidates.includes(defaultArm)
 					? defaultArm
 					: typeof v === 'string'
-						? _armOfText(v, leafKinds, branchKinds, defaultArm)
+						? _armOfText(v, leafKinds, branchKinds, defaultArm, textList)
 						: undefined;
 		if (target !== undefined && Array.isArray(v) && target in _wrapKindIds) return _listOf(target, v) as Admit<T>;
 		if (target !== undefined && !Array.isArray(v) && _buildsFrom(target)) return _resolveByName(target, v) as Admit<T>;
@@ -1756,11 +1757,14 @@ function _resolveMany<T>(
 	refused?: ReadonlyMap<string, string>,
 	where?: string,
 	members?: () => readonly (readonly [string, number])[],
-	place?: (value: unknown) => unknown
+	place?: (value: unknown) => unknown,
+	textList?: string
 ): readonly Admit<T>[] {
 	if (v === undefined || v === null) return [];
 	const arr: readonly _LooseFieldInput[] = Array.isArray(v) ? v : [v];
-	return arr.map((e) => _resolveOne<T>(e, leafKinds, branchKinds, defaultArm, refused, where, members, place));
+	return arr.map((e) =>
+		_resolveOne<T>(e, leafKinds, branchKinds, defaultArm, refused, where, members, place, textList)
+	);
 }
 
 function _listElements(
@@ -7410,7 +7414,17 @@ export function coerceToTuplePattern(...input: T.TuplePattern.LooseArgs): Return
 	return F.buildTuplePattern(
 		...(listStorage(
 			_resolveKindEnumItems(_elems, [], (_v) =>
-				_resolveMany<T.TuplePatternElement>(_v, _K23, _K24, undefined, _S0, 'TuplePattern.elements')
+				_resolveMany<T.TuplePatternElement>(
+					_v,
+					_K23,
+					_K24,
+					undefined,
+					_S0,
+					'TuplePattern.elements',
+					undefined,
+					undefined,
+					'tuple_pattern'
+				)
 			),
 			(item) => coerceMixedEnumStorage(item, [])
 		) as unknown as Parameters<typeof F.buildTuplePattern>)
@@ -7627,7 +7641,8 @@ export function resolveVariableDeclarator_content(
 		_S0,
 		'VariableDeclarator.content',
 		undefined,
-		RawBuilders.place22
+		RawBuilders.place22,
+		'tuple_pattern'
 	);
 }
 
@@ -10115,7 +10130,10 @@ export function resolveParenthesizedPatternWithDesignation_variableDesignation(
 					_K39,
 					undefined,
 					_S4,
-					'ParenthesizedPatternWithDesignation.variableDesignation'
+					'ParenthesizedPatternWithDesignation.variableDesignation',
+					undefined,
+					undefined,
+					'parenthesized_variable_designation'
 				)
 			),
 			[['_', TSKindId.Discard] as const]
@@ -10261,7 +10279,10 @@ export function resolveVarPattern_variableDesignation(
 					_K39,
 					undefined,
 					_S4,
-					'VarPattern.variableDesignation'
+					'VarPattern.variableDesignation',
+					undefined,
+					undefined,
+					'parenthesized_variable_designation'
 				)
 			),
 			[['_', TSKindId.Discard] as const]
@@ -10293,7 +10314,10 @@ export function coerceToVarPattern(input: T.VarPattern.Loose): ReturnType<typeof
 								_K39,
 								undefined,
 								_S4,
-								'VarPattern.variableDesignation'
+								'VarPattern.variableDesignation',
+								undefined,
+								undefined,
+								'parenthesized_variable_designation'
 							)
 					),
 					[['_', TSKindId.Discard] as const]
@@ -10516,7 +10540,10 @@ export function resolveRecursivePattern_variableDesignation(
 					_K39,
 					undefined,
 					_S4,
-					'RecursivePattern.variableDesignation'
+					'RecursivePattern.variableDesignation',
+					undefined,
+					undefined,
+					'parenthesized_variable_designation'
 				)
 			),
 			[['_', TSKindId.Discard] as const]
@@ -10978,7 +11005,10 @@ export function resolveDeclarationPattern_variableDesignation(
 					_K39,
 					undefined,
 					_S4,
-					'DeclarationPattern.variableDesignation'
+					'DeclarationPattern.variableDesignation',
+					undefined,
+					undefined,
+					'parenthesized_variable_designation'
 				)
 			),
 			[['_', TSKindId.Discard] as const]
@@ -11016,7 +11046,10 @@ export function resolveVariableDesignation_content(
 					_K39,
 					undefined,
 					_S4,
-					'VariableDesignation.content'
+					'VariableDesignation.content',
+					undefined,
+					undefined,
+					'parenthesized_variable_designation'
 				)
 			),
 			[['_', TSKindId.Discard] as const]
@@ -11051,7 +11084,10 @@ export function coerceToVariableDesignation(
 								_K39,
 								undefined,
 								_S4,
-								'VariableDesignation.content'
+								'VariableDesignation.content',
+								undefined,
+								undefined,
+								'parenthesized_variable_designation'
 							)
 					),
 					[['_', TSKindId.Discard] as const]
@@ -11093,7 +11129,10 @@ export function coerceToParenthesizedVariableDesignation(
 							_K39,
 							undefined,
 							_S4,
-							'ParenthesizedVariableDesignation.variableDesignations'
+							'ParenthesizedVariableDesignation.variableDesignations',
+							undefined,
+							undefined,
+							'parenthesized_variable_designation'
 						)
 					),
 					[['_', TSKindId.Discard] as const]
@@ -13231,7 +13270,8 @@ export function resolveLambdaExpression_parameters(
 		_S0,
 		'LambdaExpression.parameters',
 		undefined,
-		RawBuilders.place50
+		RawBuilders.place50,
+		'parameter_list'
 	);
 }
 
@@ -17454,7 +17494,8 @@ export function resolveForeachStatementInitializerArm_left(
 		_S0,
 		'ForeachStatementInitializerArm.left',
 		undefined,
-		RawBuilders.place22
+		RawBuilders.place22,
+		'tuple_pattern'
 	);
 }
 

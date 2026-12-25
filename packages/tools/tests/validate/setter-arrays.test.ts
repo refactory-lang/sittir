@@ -7,6 +7,7 @@ interface ArrayCase {
 	readonly builder: Call;
 	readonly setter: Call;
 	readonly strict: Call | undefined;
+	readonly ofAnyLength: { readonly builder: Call; readonly setter: Call };
 	readonly expected: () => string;
 }
 
@@ -47,12 +48,17 @@ function casesOf(grammar: string, engine: Engine): ReadonlyMap<string, ArrayCase
 				const slots = slotsBeside(filled, key);
 				const given = Object.fromEntries(slots);
 				const array = `[${items.map((item) => `null as never as T.${names.get(item.$type)}.Bound`).join(', ')}]`;
+				const many = `null as never as readonly (${[...new Set(items.map((item) => `T.${names.get(item.$type)}.Bound`))].join(' | ')})[]`;
 				const beside = slots.flatMap(([other]) => (other === key ? [] : [typedSlot(name, other)]));
+				const calling = (given: string, build: ArrayCase['builder']['build'], set: ArrayCase['setter']['build']) => ({
+					builder: { what, text: `build.${calleeOf(name)}({ ${[...beside, `${key}: ${given}`].join(', ')} });`, build },
+					setter: { what, text: `(null as never as T.${name}.Bound).$with.${key}(${given});`, build: set }
+				});
 				const withArray = (): unknown => build({ ...given, [key]: items });
 				const made = madeKind(withArray, key, names);
 				cases.set(what, {
-					builder: { what, text: `build.${calleeOf(name)}({ ${[...beside, `${key}: ${array}`].join(', ')} });`, build: withArray },
-					setter: { what, text: `(null as never as T.${name}.Bound).$with.${key}(${array});`, build: () => ((build(given) as Node).$with![key] as Builder)(items) },
+					...calling(array, withArray, () => ((build(given) as Node).$with![key] as Builder)(items)),
+					ofAnyLength: calling(many, () => undefined, () => undefined),
 					strict: made === undefined ? undefined : { what, text: `[${array}] satisfies T.${made}.BuildArgs;`, build: () => undefined },
 					expected: () => outcomeOf(made === held ? () => build(given) : withArray)
 				});
@@ -96,6 +102,17 @@ function replacedIn(grammar: string, engine: Engine): ReadonlyMap<string, Replac
 }
 
 describe.each(GRAMMARS)('an array of the items a slot holds in a list (%s)', (grammar) => {
+	it('is taken by a setter where a builder takes it when its type does not say how long it is', async () => {
+		const lang = (await import(`../../../${grammar}/src/index.ts`)).default;
+		using engine = await createEngine(lang, { nodeStorage: 'object' });
+		const calls = [...casesOf(grammar, engine).values()].map(({ ofAnyLength }) => ofAnyLength);
+		const refused = refusals(grammar, calls.flatMap(({ builder, setter }) => [builder, setter]));
+		const taken = calls.filter(({ builder }) => !refused.has(builder));
+		expect(taken.length).toBeGreaterThan(0);
+		expect(taken.filter(({ setter }) => refused.has(setter)).map(({ setter: { what } }) => what)).toEqual([]);
+		expect(calls.filter(({ builder, setter }) => refused.has(builder) && !refused.has(setter)).map(({ builder: { what } }) => what)).toEqual([]);
+	}, 240_000);
+
 	it('is taken by a setter where a builder takes it and nowhere else, and changes nothing where the slot already holds that list', async () => {
 		const lang = (await import(`../../../${grammar}/src/index.ts`)).default;
 		using objects = await createEngine(lang, { nodeStorage: 'object', verifyStructure: 'runtime' });

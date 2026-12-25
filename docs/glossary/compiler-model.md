@@ -8037,6 +8037,18 @@ The chosen kind's own slot places the node again, so both steps are asked here: 
 
 A word that a kind's slot holds as fixed text has no node, only a kind id (C#'s `cdecl` in `unmanaged [Cdecl]`, java's `default` label). At a slot that holds one kind, the words that kind takes (`wordsTakenBy`) are listed too, less the words the slot holds itself. A slot of several kinds takes no such word, as its builder doesn't.
 
+### `packages/codegen/src/compiler/model/from.ts::formsPlacing`
+
+The forms a slot holds a kind in (`ResolvedArms.forms`) that take a node of the given kind, or all of them where none does alone, as for a word. A slot that holds a list in two forms, one for names and one for numbers, puts each node into the form that takes it.
+
+### `packages/codegen/src/compiler/model/from.ts::placedInside`
+
+The kinds that the slot inside a kind places (`placedSlotOf`, `nodePlacementsAt`), followed through kinds that are the only one their slot holds. A slot of one kind takes them all: go's function body takes what its statement list does, down to a constant's spec. `entered` are the kinds already on the way, and a kind that folds a fixed word passes nothing on.
+
+### `packages/codegen/src/compiler/model/from.ts::opensOnNewLine`
+
+Whether a kind's rule begins with a layout token, python's indent before a block, so that what follows, a comment included, starts on a line of its own.
+
 ### `packages/codegen/src/compiler/model/from.ts::furtherItemsOf`
 
 The placements a slot of several kinds gains from the lists inside its kinds. A kind that already takes an item of its list at the slot takes every item of that list that no other kind of the slot can hold: python's `else` takes an `if` as it takes a call. A kind that takes only its own body there gains nothing, so an expression among a typescript class's members never becomes a `static { … }` block.
@@ -8055,7 +8067,7 @@ The only kind a slot holds, as the forms of it the slot takes, or the kind itsel
 
 ### `packages/codegen/src/compiler/model/from.ts::NodePlacement`
 
-One kind of node a slot takes though it doesn't hold it (`kind`), and the slot's own kind it is put into (`taker`). `nodePlacementsAt` lists them.
+One kind of node a slot takes though it doesn't hold it (`kind`), and the slot's own kind it is put into (`taker`). `takerWithLeading` is the list the node goes into instead when it has leading trivia: it is set where the list opens on a new line and its items take the node, while `taker` keeps the node on the line it opens on. Python's `while a: foo` is such a slot: a comment before `foo` ends that line, so `foo` would stand outside the loop. `nodePlacementsAt` lists the placements.
 
 ### `packages/codegen/src/compiler/model/from.ts::placedSlotOf`
 
@@ -8107,13 +8119,13 @@ The form the slot holds its array kind in, when that form takes fewer items than
 
 `arrayKindAt` for the slot's declared default only. The loose types ask it to write `BareArray` for a slot whose default the interface can't show; at a slot with one kind that has a structure, the types find the arrays by themselves.
 
-### `packages/codegen/src/compiler/model/from.ts::SlotArms`
+### `packages/codegen/src/compiler/model/from.ts::ResolvedArms`
 
 What placing a value at a slot goes by: the kinds the slot holds, sorted into leaves and kinds with a structure, the declared default, the kind an array builds there (`list`), and the narrower forms the slot holds some kinds in (`forms`). `armsOf` reads it off a slot.
 
 ### `packages/codegen/src/compiler/model/from.ts::armsOf`
 
-The facts a slot places a value by (`SlotArms`). The slot of a list's items is read the same way as any other, so a node is placed by one rule at every level.
+The facts a slot places a value by (`ResolvedArms`). The slot of a list's items is read the same way as any other, so a node is placed by one rule at every level.
 
 ### `packages/codegen/src/compiler/model/from.ts::narrowerFormsAt`
 

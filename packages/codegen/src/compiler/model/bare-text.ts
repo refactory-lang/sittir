@@ -26,7 +26,7 @@ import { anchoredLeafRegex } from './leaf-pattern.ts';
 import { interiorOf, type NodeInterior } from './interior.ts';
 import { enumArmsOf } from './field-storage.ts';
 import { findKindEntry, type KindEnumEntry } from './kind-discriminant.ts';
-import { armsOf, type SlotArms, bareContentSlot, bareSlotKinds, kindsTakenAlone, kindsTakenAsItem, kindsTakenByDefault } from './from.ts';
+import { armsOf, type ResolvedArms, bareContentSlot, bareSlotKinds, kindsTakenAlone, kindsTakenAsItem, kindsTakenByDefault } from './from.ts';
 import { classifyFactoryEmission, forwardedTargetKind, lexedContentSlot, soleSlotFacts } from './shared.ts';
 import { slotKindNames } from './slot-kinds.ts';
 
@@ -150,12 +150,18 @@ export function textCheckOf(kind: string, node: AssembledNode, nodeMap: NodeMap,
 	}
 }
 
+const rankedByNodeMap = new WeakMap<NodeMap, readonly TextKindCheck[]>();
+
 export function rankedTextChecks(nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly TextKindCheck[] {
+	const known = rankedByNodeMap.get(nodeMap);
+	if (known !== undefined) return known;
 	const ranked = [...nodeMap.nodes].flatMap(([kind, node]) => {
 		const check = textCheckOf(kind, node, nodeMap, kindEntries);
 		return check === undefined ? [] : [{ check, rank: findKindEntry(kindEntries, kind)?.lexicalRank ?? Number.POSITIVE_INFINITY }];
 	});
-	return ranked.sort((a, b) => (a.rank === b.rank ? 0 : a.rank < b.rank ? -1 : 1)).map(({ check }) => check);
+	const checks = ranked.sort((a, b) => (a.rank === b.rank ? 0 : a.rank < b.rank ? -1 : 1)).map(({ check }) => check);
+	rankedByNodeMap.set(nodeMap, checks);
+	return checks;
 }
 
 export interface BareTextTables {
@@ -215,7 +221,7 @@ function takesTextThrough(kind: string, nodeMap: NodeMap): boolean {
 	return (nodeMap.nodes.get(kind)?.textLeavesThrough.length ?? 0) > 0 && takesFrom(kind, nodeMap);
 }
 
-function viaKindsAt(arms: SlotArms, ctx: RouteCtx): readonly string[] {
+function viaKindsAt(arms: ResolvedArms, ctx: RouteCtx): readonly string[] {
 	const { leafKinds, branchKinds } = arms;
 	const kinds = [...leafKinds, ...branchKinds];
 	if (kinds.length === 1) return branchKinds.length === 1 && takesFrom(branchKinds[0]!, ctx.nodeMap) ? branchKinds : [];
@@ -247,7 +253,7 @@ function acceptingLeaves(text: string, ctx: RouteCtx): readonly string[] {
 	return held;
 }
 
-function routeOfText(text: string, arms: SlotArms, ctx: RouteCtx): string | undefined {
+function routeOfText(text: string, arms: ResolvedArms, ctx: RouteCtx): string | undefined {
 	const { leafKinds, branchKinds } = arms;
 	const kinds = [...leafKinds, ...branchKinds];
 	if (kinds.length === 1) return branchKinds.length === 1 && takesFrom(branchKinds[0]!, ctx.nodeMap) ? branchKinds[0] : undefined;
@@ -265,7 +271,7 @@ function holdsWord(leafKinds: readonly string[], nodeMap: NodeMap): boolean {
 	return nodeMap.word != null && leafKinds.includes(nodeMap.word);
 }
 
-function leafArmOf(text: string, { leafKinds, branchKinds, defaultArm, list }: SlotArms, ctx: RouteCtx): string | undefined {
+function leafArmOf(text: string, { leafKinds, branchKinds, defaultArm, list }: ResolvedArms, ctx: RouteCtx): string | undefined {
 	if (holdsWord(leafKinds, ctx.nodeMap)) return undefined;
 	const alone = kindsTakenAlone(ctx.nodeMap);
 	const byDefault = defaultArm === undefined || !takesFrom(defaultArm, ctx.nodeMap) ? undefined : kindsTakenByDefault(defaultArm, ctx.nodeMap);
@@ -279,14 +285,14 @@ function leafArmOf(text: string, { leafKinds, branchKinds, defaultArm, list }: S
 	return undefined;
 }
 
-function leafArmsAt({ leafKinds, branchKinds, defaultArm, list }: SlotArms, textKinds: ReadonlySet<string>, nodeMap: NodeMap): readonly string[] {
+function leafArmsAt({ leafKinds, branchKinds, defaultArm, list }: ResolvedArms, textKinds: ReadonlySet<string>, nodeMap: NodeMap): readonly string[] {
 	if (holdsWord(leafKinds, nodeMap)) return [];
 	const alone = kindsTakenAlone(nodeMap);
 	const taken = (kind: string): Iterable<string> => [...(alone.get(kind) ?? []), ...(kind === defaultArm ? kindsTakenByDefault(kind, nodeMap) : []), ...(kind === list ? kindsTakenAsItem(kind, nodeMap) : [])];
 	return branchKinds.filter((kind) => takesFrom(kind, nodeMap) && [...taken(kind)].some((leaf) => textKinds.has(leaf)));
 }
 
-function textArmOf({ branchKinds, defaultArm }: SlotArms, stringCapable: ReadonlySet<string>, nodeMap: NodeMap): string | undefined {
+function textArmOf({ branchKinds, defaultArm }: ResolvedArms, stringCapable: ReadonlySet<string>, nodeMap: NodeMap): string | undefined {
 	const candidates = branchKinds.filter((kind) => stringCapable.has(kind));
 	const target = candidates.length === 1 && branchKinds.length === 1 ? candidates[0] : defaultArm !== undefined && candidates.includes(defaultArm) ? defaultArm : undefined;
 	return target !== undefined && takesFrom(target, nodeMap) ? target : undefined;

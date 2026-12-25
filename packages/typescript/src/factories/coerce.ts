@@ -1377,10 +1377,10 @@ function _armOfText(
 	v: string,
 	leafKinds: readonly string[],
 	branchKinds: readonly string[],
-	defaultArm: string | undefined
+	defaultArm: string | undefined,
+	list: string | undefined
 ): string | undefined {
 	if (leafKinds.includes('identifier')) return undefined;
-	const list = branchKinds.length === 1 ? branchKinds[0] : defaultArm;
 	for (const kind of _TEXT_KINDS_BY_RANK) {
 		const arms = branchKinds.filter((b) => _takesAlone(b, kind));
 		const byDefault = defaultArm !== undefined && _takesByDefault(defaultArm, kind);
@@ -1432,7 +1432,8 @@ function _resolveOne<T>(
 	refused?: ReadonlyMap<string, string>,
 	where?: string,
 	members?: () => readonly (readonly [string, number])[],
-	place?: (value: unknown) => unknown
+	place?: (value: unknown) => unknown,
+	textList?: string
 ): Admit<T> {
 	if (v === undefined || v === null) return v as Admit<T>;
 	const kindId = isNodeValue(v) ? v.$type : typeof v === 'number' && _KIND_ID_STORED.has(v) ? v : undefined;
@@ -1477,7 +1478,7 @@ function _resolveOne<T>(
 		) as _LooseFieldInput;
 		return (
 			isNodeValue(built)
-				? _resolveOne<T>(built, leafKinds, branchKinds, defaultArm, undefined, undefined, undefined, place)
+				? _resolveOne<T>(built, leafKinds, branchKinds, defaultArm, undefined, undefined, undefined, place, textList)
 				: built
 		) as Admit<T>;
 	}
@@ -1493,7 +1494,7 @@ function _resolveOne<T>(
 				: defaultArm !== undefined && candidates.includes(defaultArm)
 					? defaultArm
 					: typeof v === 'string'
-						? _armOfText(v, leafKinds, branchKinds, defaultArm)
+						? _armOfText(v, leafKinds, branchKinds, defaultArm, textList)
 						: undefined;
 		if (target !== undefined && Array.isArray(v) && target in _wrapKindIds) return _listOf(target, v) as Admit<T>;
 		if (target !== undefined && !Array.isArray(v) && _buildsFrom(target)) return _resolveByName(target, v) as Admit<T>;
@@ -1531,11 +1532,14 @@ function _resolveMany<T>(
 	refused?: ReadonlyMap<string, string>,
 	where?: string,
 	members?: () => readonly (readonly [string, number])[],
-	place?: (value: unknown) => unknown
+	place?: (value: unknown) => unknown,
+	textList?: string
 ): readonly Admit<T>[] {
 	if (v === undefined || v === null) return [];
 	const arr: readonly _LooseFieldInput[] = Array.isArray(v) ? v : [v];
-	return arr.map((e) => _resolveOne<T>(e, leafKinds, branchKinds, defaultArm, refused, where, members, place));
+	return arr.map((e) =>
+		_resolveOne<T>(e, leafKinds, branchKinds, defaultArm, refused, where, members, place, textList)
+	);
 }
 
 function _listElements(
@@ -3583,7 +3587,8 @@ export function resolveNamespaceExport_moduleExportName(
 					_S0,
 					'NamespaceExport.moduleExportName',
 					undefined,
-					RawBuilders.place0
+					RawBuilders.place0,
+					'string_double'
 				)
 			),
 			[['default', TSKindId.DefaultKeyword] as const]
@@ -3618,7 +3623,8 @@ export function coerceToNamespaceExport(input: T.NamespaceExport.Loose): ReturnT
 								_S0,
 								'NamespaceExport.moduleExportName',
 								undefined,
-								RawBuilders.place0
+								RawBuilders.place0,
+								'string_double'
 							)
 					),
 					[['default', TSKindId.DefaultKeyword] as const]
@@ -3690,7 +3696,8 @@ export function resolveExportSpecifier_name(
 					_S0,
 					'ExportSpecifier.name',
 					undefined,
-					RawBuilders.place0
+					RawBuilders.place0,
+					'string_double'
 				)
 			),
 			[['default', TSKindId.DefaultKeyword] as const]
@@ -3712,7 +3719,8 @@ export function resolveExportSpecifier_alias(
 					_S0,
 					'ExportSpecifier.alias',
 					undefined,
-					RawBuilders.place0
+					RawBuilders.place0,
+					'string_double'
 				)
 			),
 			[['default', TSKindId.DefaultKeyword] as const]
@@ -3758,7 +3766,8 @@ export function resolveImportStatement_moduleSpecifier(
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.place2
+		RawBuilders.place2,
+		'string_double'
 	);
 }
 
@@ -3814,7 +3823,8 @@ export function resolveImportClause_content(
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.place3
+		RawBuilders.place3,
+		'named_imports'
 	);
 }
 
@@ -3835,7 +3845,8 @@ export function coerceToImportClause(input: T.ImportClause.Loose): ReturnType<ty
 			undefined,
 			undefined,
 			undefined,
-			RawBuilders.place3
+			RawBuilders.place3,
+			'named_imports'
 		)
 	);
 }
@@ -7059,7 +7070,8 @@ export function resolveFormalParameters_elements(
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.place34
+		RawBuilders.place34,
+		'formal_parameters_elements'
 	);
 }
 
@@ -7085,7 +7097,8 @@ export function coerceToFormalParameters(input?: T.FormalParameters.Loose): Retu
 			undefined,
 			undefined,
 			undefined,
-			RawBuilders.place34
+			RawBuilders.place34,
+			'formal_parameters_elements'
 		)
 	);
 }
@@ -7203,7 +7216,8 @@ export function resolvePair_key(value: T.Pair.LooseConfig['key']): Admit<T.Pair[
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.place35
+		RawBuilders.place35,
+		'string_double'
 	);
 }
 
@@ -7239,7 +7253,8 @@ export function resolvePairPattern_key(value: T.PairPattern.LooseConfig['key']):
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.place35
+		RawBuilders.place35,
+		'string_double'
 	);
 }
 
@@ -7838,7 +7853,8 @@ export function resolveModule_name(value: T.Module.LooseConfig['name']): Admit<T
 		_S1,
 		'Module.name',
 		undefined,
-		RawBuilders.place38
+		RawBuilders.place38,
+		'string_double'
 	);
 }
 
@@ -7873,7 +7889,8 @@ export function resolveInternalModule_name(
 		_S1,
 		'InternalModule.name',
 		undefined,
-		RawBuilders.place38
+		RawBuilders.place38,
+		'string_double'
 	);
 }
 
@@ -8075,7 +8092,8 @@ export function resolveEnumAssignment_name(
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.place35
+		RawBuilders.place35,
+		'string_double'
 	);
 }
 
@@ -9188,7 +9206,8 @@ export function resolveTypeQuerySubscriptExpression_index(
 							undefined,
 							'TypeQuerySubscriptExpression.index',
 							_members1,
-							RawBuilders.place47
+							RawBuilders.place47,
+							'string_double'
 						)
 				),
 				[
@@ -9449,7 +9468,7 @@ export function resolveLiteralType_content(
 						| TSKindId.False
 						| TSKindId.Null
 						| TSKindId.Undefined
-					>(value, _K59, _K60, 'string_double', undefined, undefined, undefined, RawBuilders.place49)
+					>(value, _K59, _K60, 'string_double', undefined, undefined, undefined, RawBuilders.place49, 'string_double')
 				),
 				[
 					['true', TSKindId.True] as const,
@@ -9500,7 +9519,8 @@ export function coerceToLiteralType(input: T.LiteralType.Loose): ReturnType<type
 								undefined,
 								undefined,
 								undefined,
-								RawBuilders.place49
+								RawBuilders.place49,
+								'string_double'
 							)
 					),
 					[
@@ -9746,7 +9766,8 @@ export function resolvePropertySignature_name(
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.place35
+		RawBuilders.place35,
+		'string_double'
 	);
 }
 
@@ -10349,7 +10370,8 @@ export function coerceToExportSpecifiers(
 									_S0,
 									'ExportSpecifiers.name',
 									undefined,
-									RawBuilders.place0
+									RawBuilders.place0,
+									'string_double'
 								)
 							),
 							[['default', TSKindId.DefaultKeyword] as const]
@@ -10469,7 +10491,8 @@ export function resolveEnumBodyElementName_name(
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.place35
+		RawBuilders.place35,
+		'string_double'
 	);
 }
 
@@ -10493,7 +10516,8 @@ export function coerceToEnumBodyElementName(
 			undefined,
 			undefined,
 			undefined,
-			RawBuilders.place35
+			RawBuilders.place35,
+			'string_double'
 		)
 	);
 }
@@ -10742,7 +10766,8 @@ export function resolveImportClauseGroup_content(
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.place61
+		RawBuilders.place61,
+		'named_imports'
 	);
 }
 
@@ -10766,7 +10791,8 @@ export function coerceToImportClauseGroup(
 			undefined,
 			undefined,
 			undefined,
-			RawBuilders.place61
+			RawBuilders.place61,
+			'named_imports'
 		)
 	);
 }
@@ -10914,7 +10940,8 @@ export function resolveImportType_source(value: T.ImportType.LooseConfig['source
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.placeString
+		RawBuilders.placeString,
+		'string_double'
 	);
 }
 
@@ -12576,7 +12603,8 @@ export function resolveImportStatementClause_source(
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.placeString
+		RawBuilders.placeString,
+		'string_double'
 	);
 }
 
@@ -12694,7 +12722,8 @@ export function resolveImportSpecifierRenamed_export(
 					_S0,
 					'ImportSpecifierRenamed.export',
 					undefined,
-					RawBuilders.place0
+					RawBuilders.place0,
+					'string_double'
 				)
 			),
 			[['default', TSKindId.DefaultKeyword] as const]
@@ -13318,7 +13347,8 @@ export function resolveExportStatementDefaultFromAll_source(
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.placeString
+		RawBuilders.placeString,
+		'string_double'
 	);
 }
 
@@ -13342,7 +13372,8 @@ export function coerceToExportStatementDefaultFromAll(
 			undefined,
 			undefined,
 			undefined,
-			RawBuilders.placeString
+			RawBuilders.placeString,
+			'string_double'
 		)
 	);
 }
@@ -13364,7 +13395,8 @@ export function resolveExportStatementDefaultFromNamespace_source(
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.placeString
+		RawBuilders.placeString,
+		'string_double'
 	);
 }
 
@@ -13412,7 +13444,8 @@ export function resolveExportStatementDefaultFromNamed_source(
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.placeString
+		RawBuilders.placeString,
+		'string_double'
 	);
 }
 
@@ -14100,7 +14133,8 @@ export function resolveMethodDefinitionPlain_name(
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.place35
+		RawBuilders.place35,
+		'string_double'
 	);
 }
 
@@ -14224,7 +14258,8 @@ export function resolveMethodDefinitionGetter_name(
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.place35
+		RawBuilders.place35,
+		'string_double'
 	);
 }
 
@@ -14308,7 +14343,8 @@ export function resolveMethodDefinitionSetter_name(
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.place35
+		RawBuilders.place35,
+		'string_double'
 	);
 }
 
@@ -14404,7 +14440,8 @@ export function resolveMethodSignaturePlain_name(
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.place35
+		RawBuilders.place35,
+		'string_double'
 	);
 }
 
@@ -14521,7 +14558,8 @@ export function resolveMethodSignatureGetter_name(
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.place35
+		RawBuilders.place35,
+		'string_double'
 	);
 }
 
@@ -14598,7 +14636,8 @@ export function resolveMethodSignatureSetter_name(
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.place35
+		RawBuilders.place35,
+		'string_double'
 	);
 }
 
@@ -14708,7 +14747,8 @@ export function resolveImportAliasExternalModuleReference_module(
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.placeString
+		RawBuilders.placeString,
+		'string_double'
 	);
 }
 
@@ -14786,7 +14826,8 @@ export function resolveAbstractMethodSignaturePlain_name(
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.place35
+		RawBuilders.place35,
+		'string_double'
 	);
 }
 
@@ -14894,7 +14935,8 @@ export function resolveAbstractMethodSignatureGetter_name(
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.place35
+		RawBuilders.place35,
+		'string_double'
 	);
 }
 
@@ -14964,7 +15006,8 @@ export function resolveAbstractMethodSignatureSetter_name(
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.place35
+		RawBuilders.place35,
+		'string_double'
 	);
 }
 
@@ -15061,7 +15104,8 @@ export function resolvePublicFieldDefinitionPlain_name(
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.place35
+		RawBuilders.place35,
+		'string_double'
 	);
 }
 
@@ -15175,7 +15219,8 @@ export function resolvePublicFieldDefinitionAccessor_name(
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.place35
+		RawBuilders.place35,
+		'string_double'
 	);
 }
 
@@ -15265,7 +15310,8 @@ export function resolvePublicFieldDefinitionAccessorDefinite_name(
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.place35
+		RawBuilders.place35,
+		'string_double'
 	);
 }
 

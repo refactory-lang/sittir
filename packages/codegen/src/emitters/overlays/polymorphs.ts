@@ -18,7 +18,7 @@ import { kindDiscriminantExpr, kindDiscriminantType, kindIdRef } from '../kind-d
 import type { TypeExpression } from '../inputs/type-expression.ts';
 import type { ValueExpression } from '../inputs/value-expression.ts';
 import { genericType, printTypeExpression, replaceTypeIdentifiers, typeIdentifier, typeofType, verbatimType } from '../type-expression.ts';
-import { referencedValueNames, arrowValue, callValue, dottedValue, memberValue, nameValue, nullishValue, objectValue, printValueExpression, valueOfKindType, verbatimValue } from '../value-expression.ts';
+import { referencedValueNames, callValue, dottedValue, kindTestValue, memberValue, nameValue, objectValue, printValueExpression, valueOfKindType, verbatimValue } from '../value-expression.ts';
 import {
 	armConfigKeys,
 	claimantOf,
@@ -1354,11 +1354,8 @@ export function emitPolymorphsOverlay(
 			}
 			if (!isBlankVariantName(route.name)) members.push({ key: name, ref: (target as VariantRoute).value });
 		}
-		const [form, ...forms] = otherFormsOf(parent, nodeMap).map((other) =>
-			callValue(nameValue('nodeOfKind'), nameValue('input'), valueOfKindType(kindDiscriminantType(other.kind, nodeMap, wires.kindEntries)))
-		);
-		const formNode = form === undefined ? undefined : arrowValue([{ name: 'input', type: 'unknown' }], forms.reduce(nullishValue, form));
-		const entryRef = withMembers(fallback?.callable, false, members, formNode);
+		const otherForms = otherFormsOf(parent, nodeMap).map((other) => valueOfKindType(kindDiscriminantType(other.kind, nodeMap, wires.kindEntries)));
+		const entryRef = withMembers(fallback?.callable, false, members, otherForms.length === 0 ? undefined : kindTestValue(otherForms));
 		locals.set(parent.key, entryRef);
 		const entry = declOf(parent.key, entryRef);
 		chunks.push({ kind: parent.node.kind, name: parent.key, combinators: [], decls: [], entry, seated: { loose: [], strict: [] }, seatedRefs: { loose: [], strict: [] }, uses });

@@ -133,7 +133,8 @@ type PlacedOf<Self, K> = HintsOf<Self> extends { readonly $placed: infer P } ? (
 type NodeIn<V> = V extends NodeMarker & { readonly $type: number } ? V : never;
 type PlacedAt<Self, K> = NodeIn<PlacedOf<Self, K>['input']> | PlacedOf<Self, K>['alone'];
 type PlacedItemAt<Self, K> = NodeIn<Extract<PlacedOf<Self, K>['input'], readonly unknown[]>[number]> | PlacedOf<Self, K>['items'];
-type PlacedList<Self, K> = PlacedOf<Self, K>['input'] extends infer Input ? (Input extends ListItems<infer List> ? SettingItems<Self, K, { readonly [I in keyof List]: NodeIn<List[I]> | PlacedOf<Self, K>['items'] }> : never) : never;
+type PlacedItems<Self, K> = PlacedOf<Self, K>['input'] extends infer Input ? (Input extends ListItems<infer List> ? { readonly [I in keyof List]: NodeIn<List[I]> | PlacedOf<Self, K>['items'] } : never) : never;
+type PlacedList<Self, K> = PlacedItems<Self, K> extends infer List extends readonly unknown[] ? SettingItems<Self, K, List> : never;
 type SettingItems<Self, K, List extends readonly unknown[]> = [] extends List ? (ListSlotsOf<Self> extends { readonly [P in K & PropertyKey]: { readonly cleared: true } } ? readonly [List[number], ...List] : List) : List;
 type SpreadRows<Rows> = Exclude<Rows, readonly [] | readonly [ListItems<readonly unknown[]>]>;
 type PlacedRows<Self, K, Rows> = PlacedList<Self, K> extends infer List extends readonly unknown[] ? readonly [ListItems<List>] | ([SpreadRows<Rows>] extends [never] ? never : List) : never;
@@ -157,7 +158,7 @@ type NarrowedReads<R, K extends keyof R, ByKindId> = { readonly [P in K]: R[P] e
 type MembersOf<S, K extends PropertyKey> = S extends { readonly [P in K]: infer M } ? M : {};
 type NarrowedSetters<S, R, Reads> = {
 	readonly [P in keyof SlotHintsOf<S> & keyof MembersOf<S, '$with'>]: (SlotRest<S, P> extends true ? NarrowedItemsSetter<S, R, Reads, P> : NarrowedValueSetter<S, R, Reads, P>) &
-		(P extends keyof ListSlotsOf<S> ? (ListSlotsOf<S>[P] extends ListSlotHint<infer Args, infer Cleared> ? ClearingSetter<Cleared, SetNarrowed<S, R, Reads, P, undefined>> & NarrowedRowSetter<S, R, Reads, P, Args> & (<const A extends PlacedRows<S, P, Args>>(...args: A) => SetNarrowed<S, R, Reads, P, unknown>) : unknown) : unknown);
+		(P extends keyof ListSlotsOf<S> ? (ListSlotsOf<S>[P] extends ListSlotHint<infer Args, infer Cleared> ? ClearingSetter<Cleared, SetNarrowed<S, R, Reads, P, undefined>> & OpenItemsSetter<S, P, Cleared, SetNarrowed<S, R, Reads, P, unknown>> & NarrowedRowSetter<S, R, Reads, P, Args> & (<const A extends PlacedRows<S, P, Args>>(...args: A) => SetNarrowed<S, R, Reads, P, unknown>) : unknown) : unknown);
 };
 type NarrowedValueSetter<S, R, Reads, P extends keyof SlotHintsOf<S>> = (<V extends Admit<SlotInput<S, P>>>(value: V & RefuseUndeclared<V, RefusedWordsAt<S, P, ReadAt<Reads, P>>>) => SetNarrowed<S, R, Reads, P, V>) &
 	([PlacedAt<S, P>] extends [never] ? unknown : (placed: PlacedAt<S, P>) => SetNarrowed<S, R, Reads, P, unknown>) &
@@ -883,6 +884,8 @@ export type ArrayArgs<Args extends readonly unknown[]> = Extract<Args, readonly 
 
 type ClearingSetter<Cleared, Result> = Cleared extends true ? (items: readonly []) => Result : unknown;
 
+type OpenItemsSetter<Of, K, Cleared, Result> = Cleared extends true ? <const A extends ListItems<PlacedItems<Of, K>>>(items: [] extends A ? A : never) => Result : unknown;
+
 type ItemsSetter<Self, Of, K extends keyof SlotHintsOf<Of>, Args extends readonly unknown[], ByBound, Reflect extends boolean> = <const A extends Args>(
 	...args: RefusingInput<A, Args>
 ) => SetResult<Self, K, SlotInput<Of, K>, ByBound, Reflect>;
@@ -890,7 +893,7 @@ type ItemsSetter<Self, Of, K extends keyof SlotHintsOf<Of>, Args extends readonl
 type SlotSetterOf<Self, Of, K extends keyof SlotHintsOf<Of>, ByBound, Reflect extends boolean> =
 	K extends keyof ListSlotsOf<Of>
 		? ListSlotsOf<Of>[K] extends ListSlotHint<infer Args, infer Cleared>
-			? ValueSetter<Self, Of, K, ByBound, Reflect> & ClearingSetter<Cleared, SetResult<Self, K, undefined, ByBound, Reflect>> & ItemsSetter<Self, Of, K, Args | PlacedRows<Of, K, Args>, ByBound, Reflect>
+			? ValueSetter<Self, Of, K, ByBound, Reflect> & ClearingSetter<Cleared, SetResult<Self, K, undefined, ByBound, Reflect>> & OpenItemsSetter<Of, K, Cleared, SetResult<Self, K, SlotInput<Of, K> | undefined, ByBound, Reflect>> & ItemsSetter<Self, Of, K, Args | PlacedRows<Of, K, Args>, ByBound, Reflect>
 			: ValueSetter<Self, Of, K, ByBound, Reflect>
 		: ValueSetter<Self, Of, K, ByBound, Reflect>;
 

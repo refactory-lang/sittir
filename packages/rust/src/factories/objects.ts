@@ -1407,7 +1407,7 @@ export function place26<T>(value: T): T {
 	}
 }
 
-export function place27<T>(value: T): T {
+export function place27<T>(value: T, itemsOf?: number): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.ParametersElements:
 		case TSKindId.ParametersElementsReceiver:
@@ -1452,9 +1452,13 @@ export function place27<T>(value: T): T {
 		case TSKindId.AttributedParameter:
 		case TSKindId.MacroType:
 			return (
-				recordBuilders<{ readonly buildParametersElements: typeof buildParametersElements }>()
-					?.buildParametersElements ?? buildParametersElements
-			)(place55(value) as never) as T;
+				itemsOf === TSKindId.ParametersElements
+					? value
+					: (
+							recordBuilders<{ readonly buildParametersElements: typeof buildParametersElements }>()
+								?.buildParametersElements ?? buildParametersElements
+						)(place55(value) as never)
+			) as T;
 		case TSKindId.SelfParameter:
 		case TSKindId.ReceiverParameterDeclaration:
 		case TSKindId.AttributedParameterReceiver:
