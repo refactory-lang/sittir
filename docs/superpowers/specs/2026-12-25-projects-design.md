@@ -801,7 +801,7 @@ The user settled both on 2026-12-22.
 - **No tidying.** Unused imports aren't removed, code isn't moved around, files aren't watched.
 - **Rust.** The resolver is shared. The codemods come to Rust with the portable layer.
 
-**Lowerings,** and then **translation,** get specs of their own. A lowering finds what to rewrite by path: the paths whose feature the target lacks. It asks the resolver for a free temporary name. A translation reads one language's projection, comments included, and builds in a project of the other language. Which declaration becomes which is stated, and never found by name.
+**Lowerings,** and then **translation,** get specs of their own. A lowering finds what to rewrite by path: the paths whose feature the target lacks. It asks the resolver for a free temporary name. A translation reads one language's projection and builds in a project of the other language. The projection has to carry the comments first: today it drops them ([issue 1033](https://github.com/refactory-lang/sittir/issues/1033)). Which declaration becomes which is stated, and never found by name.
 
 ## 18. Checks
 
