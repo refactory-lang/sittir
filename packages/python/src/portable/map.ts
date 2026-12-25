@@ -15448,15 +15448,12 @@ export interface PythonMap extends V.GrammarMap {
 			};
 		};
 		readonly 'literal.number.float': {
-			readonly imaginary: string;
 			readonly $forms: V.Form<'$value'>;
 		};
 		readonly 'literal.number.float.leading_point': {
-			readonly imaginary: string;
 			readonly $forms: V.Form<'$value'>;
 		};
 		readonly 'literal.number.float.scientific': {
-			readonly imaginary: string;
 			readonly $forms: V.Form<'$value'>;
 		};
 		readonly 'literal.number.integer': {
@@ -20646,9 +20643,9 @@ export interface PythonMap extends V.GrammarMap {
 		readonly 'literal.boolean.true': never;
 		readonly 'literal.ellipsis': never;
 		readonly 'literal.null': never;
-		readonly 'literal.number.float': never;
-		readonly 'literal.number.float.leading_point': never;
-		readonly 'literal.number.float.scientific': never;
+		readonly 'literal.number.float': 'imaginary';
+		readonly 'literal.number.float.leading_point': 'imaginary';
+		readonly 'literal.number.float.scientific': 'imaginary';
 		readonly 'literal.number.integer': never;
 		readonly 'literal.number.integer.big': never;
 		readonly 'literal.number.integer.big.binary': never;

@@ -13,7 +13,7 @@ interface TestedForms {
 	readonly sameStep: (a: SlotStep, b: SlotStep) => boolean;
 	readonly stepsTo: (owner: string, subject: ChildTest['subject']) => readonly SlotStep[] | undefined;
 	readonly formOf: (kind: string, entry: ReadEntry) => TestedForm | undefined;
-	readonly formBeyond: (kind: string, entry: ReadEntry, refining: ReadEntry) => TestedForm | undefined;
+	readonly formsReadBefore: (kind: string, entry: ReadEntry, entries: readonly ReadEntry[]) => readonly TestedForm[];
 	readonly holdsKind: (kinds: readonly string[], held: string) => boolean;
 	readonly entersOtherKind: (path: readonly SlotStep[], guaranteed: Guaranteed) => boolean;
 }
@@ -53,8 +53,15 @@ export function testedFormsOf(model: SlotModel, nodeMap: NodeMap): TestedForms {
 				storageName(test.kinds[0]!) === storageName(deepest.path[test.path.length]!.owner));
 		return tests.every(implied) ? deepest : undefined;
 	};
-	const formBeyond = (kind: string, entry: ReadEntry, refining: ReadEntry): TestedForm | undefined =>
-		formOf(kind, { ...refining, children: refining.children.filter((child) => !entry.children.some((own) => JSON.stringify(own) === JSON.stringify(child))) });
+	const formBeyond = (kind: string, entry: ReadEntry, other: ReadEntry): TestedForm | undefined =>
+		formOf(kind, { ...other, children: other.children.filter((child) => !entry.children.some((own) => JSON.stringify(own) === JSON.stringify(child))) });
+	const formsReadBefore = (kind: string, entry: ReadEntry, entries: readonly ReadEntry[]): readonly TestedForm[] => {
+		const at = entries.indexOf(entry);
+		return entries.flatMap((other, i) => {
+			const first = other.refines.includes(entry.vocab) || (i < at && other.vocab !== entry.vocab && !entry.refines.includes(other.vocab));
+			return first && other.absent.length === 0 ? (formBeyond(kind, entry, other) ?? []) : [];
+		});
+	};
 	const holdsKind = (kinds: readonly string[], held: string): boolean =>
 		kinds.some((named) => reachedBy(model, held, named).length > 0 || concreteKinds(model, [named]).flatMap((kind) => [kind, ...membershipKindsOf([kind], nodeMap)]).includes(held));
 	const entersOtherKind = (path: readonly SlotStep[], guaranteed: Guaranteed): boolean =>
@@ -62,5 +69,5 @@ export function testedFormsOf(model: SlotModel, nodeMap: NodeMap): TestedForms {
 			const kinds = guaranteed.present(path.slice(0, i + 1));
 			return kinds !== undefined && kinds.length > 0 && !holdsKind(kinds, step.owner);
 		});
-	return { sameStep, stepsTo, formOf, formBeyond, holdsKind, entersOtherKind };
+	return { sameStep, stepsTo, formOf, formsReadBefore, holdsKind, entersOtherKind };
 }

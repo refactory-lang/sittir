@@ -683,6 +683,21 @@ describe('guaranteedBy', () => {
 		expect(base.present).toEqual([]);
 	});
 
+	it('guarantees a slot present where an entry read earlier tests the same and negates it', async () => {
+		const names = { public: '^[A-Z]', private: '^[a-z_]' };
+		const facets = (more: string, path: string): string[] => Object.entries(names).map(([name, pattern]) => `((function_definition name: (_) @_n${more}) @${path}.${name} (#match? @_n "${pattern}"))`);
+		const claims = ['(function_definition) @declaration.function', '(function_definition !modifiers) @declaration.function.plain', ...facets(' !modifiers', 'declaration.function.plain'), ...facets('', 'declaration.function')];
+		const entries = resolveRoutes(await grammar(claims.join('\n'))).readEntries.get('function_definition') ?? [];
+		expect(Object.fromEntries(entries.map(({ vocab, present }) => [vocab, present]))).toEqual({
+			'declaration.function': ['modifiers'],
+			'declaration.function.public': ['modifiers'],
+			'declaration.function.private': ['modifiers'],
+			'declaration.function.plain': [],
+			'declaration.function.plain.public': [],
+			'declaration.function.plain.private': []
+		});
+	});
+
 	it('implies neither slot present on the refined entry when the negating refinement negates two slots, since the base holds whenever one is present', async () => {
 		const model = new Map(MODEL.map((n) => [n.kind, n]));
 		model.set('pair_opt', node('pair_opt', [slot('a', ['identifier'], { required: false }), slot('b', ['identifier'], { required: false })]));
@@ -1391,6 +1406,17 @@ describe("keptKinds over a supertype the slot holds", () => {
 		expect(statements?.[1]).not.toHaveProperty('readOnly');
 	});
 
+	it('reads the items of the one kind a slot holds, where the slot is captured under the same name to give its grammar slot that name', async () => {
+		const items = '(init_holder body: (init_list item: (_) @elements))';
+		const routes = resolveRoutes(await grammar(`(init_holder) @expression.tuple\n(init_holder body: (_) @elements)\n${items}`));
+		expect(routes.slots.get('init_holder')).toEqual([
+			expect.objectContaining({ name: 'elements', path: [{ owner: 'init_holder', slot: 'body' }, { owner: 'init_list', slot: 'item' }] })
+		]);
+		await expect(grammar(`(init_holder) @expression.tuple\n(init_holder body: (_) @clause)\n${items}`).then(resolveRoutes)).rejects.toThrow(
+			/init_holder's capture @clause reaches no slot of its path: its body slot is the path of a deeper slot/
+		);
+	});
+
 	it("routes a slot nested in a container as it routes the container's own slot: the block's statements and the named if build, and any other statement reads only, excluding its siblings' kinds", async () => {
 		const routes = resolveRoutes(
 			await grammar(
@@ -1464,6 +1490,13 @@ describe("keptKinds over a supertype the slot holds", () => {
 	it("takes a form out of a grammar slot only for routes of the same slot: a route of another slot through it leaves the grammar slot reading it", async () => {
 		const routes = resolveRoutes(await grammar('(suite_holder_x) @expression.tuple\n(suite_holder_x body: (suite_blk_x statements: (_) @statements))'));
 		expect(routes.slots.get('suite_holder_x')?.find((m) => m.name === 'body')).toEqual(expect.objectContaining({ route: 'slot', slot: expect.objectContaining({ kinds: ['_suite_x'] }) }));
+	});
+
+	it('leaves out a supertype slot whose one kind the claim itself names and a deeper capture passes through', async () => {
+		const held = 'body: (suite_blk_x statements: (_) @statements)';
+		const routes = resolveRoutes(await grammar(`(suite_holder_x) @expression.collection\n(suite_holder_x ${held}) @expression.tuple`));
+		const slots = Object.fromEntries((routes.readEntries.get('suite_holder_x') ?? []).map((entry) => [entry.vocab, entry.slots.map((route) => route.name)]));
+		expect(slots).toEqual({ 'expression.tuple': ['statements'], 'expression.collection': ['body'] });
 	});
 
 	it('reads the kinds an alternation captures in one slot as one route, so the items keep their order', async () => {

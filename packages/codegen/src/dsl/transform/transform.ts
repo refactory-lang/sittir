@@ -294,14 +294,16 @@ function refuseOffDotEntry(entry: DotOnlyEntry, key: string): void {
 function clearSiblingDefaults(rule: RuntimeRule, segments: readonly PathSegment[]): RuntimeRule {
 	const last = segments[segments.length - 1];
 	if (last?.kind !== 'index') return rule;
-	return applyPath(rule, segments.slice(0, -1), (parent) => {
+	const cleared = (parent: RuntimeRule): RuntimeRule => {
+		if (enrichLiftArmOf(parent) !== null) return editGroupLift(parent, (body) => ({ rule: cleared(body), matched: true })).rule;
 		const members = (parent as { members?: RuntimeRule[] }).members;
 		if (members === undefined) return parent;
 		return {
 			...parent,
 			members: members.map((m, i) => (i === memberIndex(last.value, members.length) || !isDefaultArm(m) ? m : dropDefault(m)))
 		} as RuntimeRule;
-	});
+	};
+	return applyPath(rule, segments.slice(0, -1), cleared);
 }
 
 function dropDefault(rule: RuntimeRule): RuntimeRule {
@@ -531,7 +533,6 @@ function applyVariantPatches(
 	const inArms = hoisted === null ? entriesInUnnamedArms(rule, ordered, keysAfterGathering(variantKeys, authored, variantEntries)) : [];
 	const deferred = new Set(inArms.map(([key]) => key));
 	let result = hoisted ? hoisted.rule : rule;
-	const missed = new Set<string>();
 	let place = (path: readonly PathSegment[]): readonly PathSegment[] => path;
 	const applyEntry = ([key, value]: readonly [string, VariantPlaceholder]): void => {
 		const segments = place(parsePath(key));
@@ -542,8 +543,7 @@ function applyVariantPatches(
 					applyPath(current, segments, (member, enclosing) => resolveAt(value, member, key, enclosing))
 				)
 			);
-			if (applied === undefined) missed.add(key);
-			else result = applied;
+			if (applied !== undefined) result = value.default === true ? clearSiblingDefaults(applied, segments) : applied;
 		} catch (error) {
 			if (error instanceof Error) error.message = `${wireGetCurrentRuleKind()} patch ${key}: ${error.message}`;
 			throw error;
@@ -556,9 +556,6 @@ function applyVariantPatches(
 	if (armHoist !== null) ({ rule: result, place } = armHoist);
 	for (const entry of inArms) {
 		if (!armHoist?.consumed.has(entry[0])) applyEntry(entry);
-	}
-	for (const [key, value] of variantEntries) {
-		if (value.default === true && !missed.has(key) && !hoisted?.consumed.has(key) && !armHoist?.consumed.has(key)) result = clearSiblingDefaults(result, place(parsePath(key)));
 	}
 	registerIfPureVariantChoice(result);
 	return result;

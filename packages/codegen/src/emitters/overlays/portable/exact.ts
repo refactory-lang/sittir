@@ -259,9 +259,8 @@ export function exactSetsOf(input: PortableMapInput, reads: ExactReads = exactRe
 				}
 	const parts = partsOf(routes);
 	const takesHoles = holeTakerOf(seatsWithHoles);
-	const { formBeyond, holdsKind, entersOtherKind } = testedFormsOf(model, nodeMap);
-	const refiningForms = (kind: string, list: readonly ReadEntry[], entry: ReadEntry): readonly TestedForm[] =>
-		entry.claim.within.length > 0 ? [] : list.flatMap((other) => (other.refines.includes(entry.vocab) && other.absent.length === 0 && other.present.length === 0 ? (formBeyond(kind, entry, other) ?? []) : []));
+	const { formsReadBefore, holdsKind, entersOtherKind } = testedFormsOf(model, nodeMap);
+	const formsTaken = (kind: string, list: readonly ReadEntry[], entry: ReadEntry): readonly TestedForm[] => (entry.claim.within.length > 0 ? [] : formsReadBefore(kind, entry, list));
 	const takenAt = (forms: readonly TestedForm[], path: readonly SlotStep[]): readonly string[] => forms.flatMap((form) => (pathKey(form.path) === pathKey(path) ? form.kinds : []));
 	const entersTaken = (forms: readonly TestedForm[], path: readonly SlotStep[]): boolean => path.slice(1).some((step, i) => holdsKind(takenAt(forms, path.slice(0, i + 1)), step.owner));
 	const seatedIn = (seated: SeatedKinds, holder: string, kind: string, texts: Set<string>): readonly (readonly [holder: string, kind: string])[] => {
@@ -295,10 +294,10 @@ export function exactSetsOf(input: PortableMapInput, reads: ExactReads = exactRe
 				if (entry.vocab !== path || (!reading.has(entry) && readPaths.has(path))) continue;
 				const closes = new Set(freeTextClosedBy.get(entry) ?? []);
 				const sure = guaranteedBy(model, entry);
-				const refining = refiningForms(kind, list, entry);
+				const before = formsTaken(kind, list, entry);
 				for (const route of entry.slots) {
 					if (route.name !== name || route.modifier === true) continue;
-					if (route.path !== undefined && (entersOtherKind(route.path, sure) || entersTaken(refining, route.path))) continue;
+					if (route.path !== undefined && (entersOtherKind(route.path, sure) || entersTaken(before, route.path))) continue;
 					const except = new Set(exceptOf(route));
 					const slotKinds = route.route === 'kind' ? [route.kind] : route.route === 'slot' || route.route === 'nested' ? (route.slot?.kinds ?? []).filter((k) => !except.has(k)) : [];
 					const last = route.path?.at(-1);
@@ -317,7 +316,7 @@ export function exactSetsOf(input: PortableMapInput, reads: ExactReads = exactRe
 					const named = pinned === null ? undefined : concreteKinds(model, pinned).filter((at) => held.has(at));
 					const both = named?.filter((at) => found?.includes(at) === true) ?? [];
 					const read = both.length > 0 ? both : (named ?? found ?? slotKinds);
-					const taken = new Set(concreteKinds(model, route.path === undefined ? [] : takenAt(refining, route.path)));
+					const taken = new Set(concreteKinds(model, route.path === undefined ? [] : takenAt(before, route.path)));
 					const unrefined = taken.size === 0 ? read : concreteKinds(model, read).filter((at) => !taken.has(at));
 					const seated = seatedKindsOf(route, slotKinds);
 					const own = (holder: string, k: string): void => void (owned.get(holder) ?? owned.set(holder, new Set()).get(holder)!).add(k);

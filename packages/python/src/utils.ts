@@ -719,7 +719,8 @@ export const structure: StructureTable = Object.freeze({
 		],
 		texts: [
 			['_marker', 'FloatPoint.marker', ['e', 'E']],
-			['_exponent_sign', 'FloatPoint.exponentSign', ['-', '+']]
+			['_exponent_sign', 'FloatPoint.exponentSign', ['-', '+']],
+			['_imaginary', 'FloatPoint.imaginary', ['j', 'J']]
 		],
 		config: ['integer', 'fraction', 'marker', 'exponentSign', 'exponent', 'imaginary'],
 		options: ['marker']
@@ -737,7 +738,8 @@ export const structure: StructureTable = Object.freeze({
 		],
 		texts: [
 			['_marker', 'FloatLeadingPoint.marker', ['e', 'E']],
-			['_exponent_sign', 'FloatLeadingPoint.exponentSign', ['-', '+']]
+			['_exponent_sign', 'FloatLeadingPoint.exponentSign', ['-', '+']],
+			['_imaginary', 'FloatLeadingPoint.imaginary', ['j', 'J']]
 		],
 		config: ['integer', 'fraction', 'marker', 'exponentSign', 'exponent', 'imaginary'],
 		options: ['marker']
@@ -757,7 +759,8 @@ export const structure: StructureTable = Object.freeze({
 		],
 		texts: [
 			['_marker', 'FloatScientific.marker', ['e', 'E']],
-			['_exponent_sign', 'FloatScientific.exponentSign', ['-', '+']]
+			['_exponent_sign', 'FloatScientific.exponentSign', ['-', '+']],
+			['_imaginary', 'FloatScientific.imaginary', ['j', 'J']]
 		],
 		config: ['integer', 'marker', 'exponentSign', 'exponent', 'imaginary'],
 		options: ['marker']

@@ -21533,7 +21533,7 @@ function viewFloatPoint$exponent(this: RecordHandle) {
 	return viewSlot<string | undefined>(this, 6);
 }
 function viewFloatPoint$imaginary(this: RecordHandle) {
-	return viewSlot<string | undefined>(this, 7);
+	return viewSlot<'j' | 'J' | undefined>(this, 7);
 }
 function viewFloatPoint(data: RecordPosition, tree: TreeHandle): T.FloatPoint.Parsed {
 	const node = {
@@ -21592,7 +21592,7 @@ function viewFloatLeadingPoint$exponent(this: RecordHandle) {
 	return viewSlot<string | undefined>(this, 6);
 }
 function viewFloatLeadingPoint$imaginary(this: RecordHandle) {
-	return viewSlot<string | undefined>(this, 7);
+	return viewSlot<'j' | 'J' | undefined>(this, 7);
 }
 function viewFloatLeadingPoint(data: RecordPosition, tree: TreeHandle): T.FloatLeadingPoint.Parsed {
 	const node = {
@@ -21648,7 +21648,7 @@ function viewFloatScientific$exponent(this: RecordHandle) {
 	return viewSlot<string>(this, 5);
 }
 function viewFloatScientific$imaginary(this: RecordHandle) {
-	return viewSlot<string | undefined>(this, 6);
+	return viewSlot<'j' | 'J' | undefined>(this, 6);
 }
 function viewFloatScientific(data: RecordPosition, tree: TreeHandle): T.FloatScientific.Parsed {
 	const node = {

@@ -4536,7 +4536,8 @@
               "owner": "float_leading_point",
               "slot": "imaginary"
             }
-          ]
+          ],
+          "modifier": true
         }
       ]
     },
@@ -4561,7 +4562,8 @@
               "owner": "float_point",
               "slot": "imaginary"
             }
-          ]
+          ],
+          "modifier": true
         }
       ]
     },
@@ -4586,7 +4588,8 @@
               "owner": "float_scientific",
               "slot": "imaginary"
             }
-          ]
+          ],
+          "modifier": true
         }
       ]
     },

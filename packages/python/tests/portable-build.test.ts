@@ -87,8 +87,8 @@ describe('the portable build through the strict table', () => {
 		expect(() => runtime.build({ $path: 'literal.number.float', integer: '1', fraction: '5' })).toThrow('literal.number.float has no slot integer');
 	});
 
-	it('takes text as given at a slot that holds text', () => {
-		expect(render(runtime.build({ $path: 'literal.number.float', $value: 1.5, imaginary: 'j' }))).toBe('1.5j');
+	it('writes a flag with the first spelling its slot takes', () => {
+		expect(render(runtime.build({ $path: 'literal.number.float', $value: 1.5, $modifiers: ['imaginary'] }))).toBe('1.5j');
 	});
 
 	it('takes a route only beside the slots that complete the kind it enters', () => {

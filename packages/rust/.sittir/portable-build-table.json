@@ -88634,7 +88634,22 @@
 						}
 					],
 					"presets": [],
-					"modifiers": {},
+					"modifiers": {
+						"byte": {
+							"presets": [
+								{
+									"steps": [
+										{
+											"key": "byte",
+											"optional": true
+										}
+									],
+									"text": "b",
+									"presence": true
+								}
+							]
+						}
+					},
 					"when": [
 						{
 							"variant": "char_literal",
@@ -88683,7 +88698,22 @@
 						}
 					],
 					"presets": [],
-					"modifiers": {},
+					"modifiers": {
+						"byte": {
+							"presets": [
+								{
+									"steps": [
+										{
+											"key": "byte",
+											"optional": true
+										}
+									],
+									"text": "b",
+									"presence": true
+								}
+							]
+						}
+					},
 					"when": [
 						{
 							"variant": "char_literal",
@@ -88731,7 +88761,22 @@
 						}
 					],
 					"presets": [],
-					"modifiers": {},
+					"modifiers": {
+						"byte": {
+							"presets": [
+								{
+									"steps": [
+										{
+											"key": "byte",
+											"optional": true
+										}
+									],
+									"text": "b",
+									"presence": true
+								}
+							]
+						}
+					},
 					"when": [
 						{
 							"variant": "char_literal",
@@ -88779,7 +88824,22 @@
 						}
 					],
 					"presets": [],
-					"modifiers": {},
+					"modifiers": {
+						"byte": {
+							"presets": [
+								{
+									"steps": [
+										{
+											"key": "byte",
+											"optional": true
+										}
+									],
+									"text": "b",
+									"presence": true
+								}
+							]
+						}
+					},
 					"when": [
 						{
 							"variant": "char_literal",
@@ -88827,7 +88887,22 @@
 						}
 					],
 					"presets": [],
-					"modifiers": {},
+					"modifiers": {
+						"byte": {
+							"presets": [
+								{
+									"steps": [
+										{
+											"key": "byte",
+											"optional": true
+										}
+									],
+									"text": "b",
+									"presence": true
+								}
+							]
+						}
+					},
 					"when": [
 						{
 							"variant": "char_literal",

@@ -9224,7 +9224,7 @@ export function resolveFloatPoint_exponent(
 export function resolveFloatPoint_imaginary(
 	value: T.FloatPoint.LooseConfig['imaginary']
 ): Admit<T.FloatPoint['_imaginary']> {
-	return _resolveOne<string>(value, _K0, _K0);
+	return _resolveOne<'j' | 'J'>(value, _K0, _K0);
 }
 
 export function coerceToFloatPoint<const I extends T.FloatPoint.Loose>(
@@ -9310,7 +9310,7 @@ export function resolveFloatLeadingPoint_exponent(
 export function resolveFloatLeadingPoint_imaginary(
 	value: T.FloatLeadingPoint.LooseConfig['imaginary']
 ): Admit<T.FloatLeadingPoint['_imaginary']> {
-	return _resolveOne<string>(value, _K0, _K0);
+	return _resolveOne<'j' | 'J'>(value, _K0, _K0);
 }
 
 export function coerceToFloatLeadingPoint<const I extends T.FloatLeadingPoint.Loose>(
@@ -9388,7 +9388,7 @@ export function resolveFloatScientific_exponent(
 export function resolveFloatScientific_imaginary(
 	value: T.FloatScientific.LooseConfig['imaginary']
 ): Admit<T.FloatScientific['_imaginary']> {
-	return _resolveOne<string>(value, _K0, _K0);
+	return _resolveOne<'j' | 'J'>(value, _K0, _K0);
 }
 
 export function coerceToFloatScientific<const I extends T.FloatScientific.Loose>(
@@ -10865,9 +10865,9 @@ export function coerceToBareTuplePattern(...input: T.BareTuplePattern.LooseArgs)
 	};
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.BareTuplePattern))
-		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildBareTuplePattern>;
+		return withOptions(_rest[0], options) as unknown as T.BareTuplePattern.Bound;
 	if (_rest.length === 1 && isWrapperConfig(_rest[0], 'elements', TSKindId.BareTuplePattern, ['delimiter']))
-		return (coerceToBareTuplePattern as (...args: readonly unknown[]) => ReturnType<typeof F.buildBareTuplePattern>)(
+		return (coerceToBareTuplePattern as (...args: readonly unknown[]) => T.BareTuplePattern.Bound)(
 			...configArguments(_rest[0], 'elements', ['delimiter'], options)
 		);
 	const _elems = restItems(_rest);
@@ -10896,7 +10896,7 @@ export function coerceToBareTuplePattern(...input: T.BareTuplePattern.LooseArgs)
 				'case_pattern'
 			]
 		) as unknown as NonEmptyArray<Admit<T.Pattern | T.CasePattern | T.SplatPatternList>>)
-	);
+	) as unknown as T.BareTuplePattern.Bound;
 }
 
 export function resolveSpreadPattern_pattern(

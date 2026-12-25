@@ -714,7 +714,7 @@ A claim's own test narrows what its slots hold, and so does the failure of a cla
 
 ### `packages/model/src/portable-forms.ts::modifierFormOf`
 
-The flag that picks the form a route's steps build through, and the state the route needs it in. A flag's preset whose every step names a builder places that form, as rust's kind-tested `negative` places `impl_item_negative_clause` at an impl's `trait`. A route whose steps start at the same keys through the same builders needs the flag `set`; one whose steps reach those keys through another builder needs it unset, since one step holds one form. A preset with a step that names no builder places a keyword, not a form, and decides nothing. It imports nothing: each parameter is typed by the members it reads, so each caller passes its own steps. The table emitter does not report two owners as undecided when a flag tells them apart (`portable-owner-undecided`).
+The flag that picks the form a route's steps build through, and the state the route needs it in. A flag's preset whose every step names a builder places that form, as rust's kind-tested `negative` places `impl_item_negative_clause` at an impl's `trait`; the last step's builder may stand on the preset itself, as go's `define` places `range_clause_define` at a `for`'s `clause`. A route whose steps start at the same keys through the same builders needs the flag `set`; one whose steps reach those keys through another builder needs it unset, since one step holds one form. A preset with a step that names no builder places a keyword, not a form, and decides nothing. It imports nothing: each parameter is typed by the members it reads, so each caller passes its own steps. The table emitter does not report two owners as undecided when a flag tells them apart (`portable-owner-undecided`).
 
 ### `packages/model/src/wire.ts::SittirRuleFn`
 
@@ -1220,7 +1220,7 @@ tree-sitter's end-of-input rule, in every phase's union. It matches no text, tak
  *  position. */
 ```
 
-Beside its flanks and `terminated`, it carries the kinds a list's positions add: `finalKinds` (only its last element takes them) and `singleElementNoTrailingKinds` (a terminated list writes them alone). They ride the separator because link's list lowering is where the recognizer's reading becomes a stamp every later phase carries.
+Beside its flanks and `terminated`, it carries the kinds a list's positions add: `finalKinds` (only its last element takes them), `singleElementNoTrailingKinds` (a terminated list writes them alone) and `lastElementNoTrailingKinds` (no separator follows them at the end). They ride the separator because link's list lowering is where the recognizer's reading becomes a stamp every later phase carries.
 
 ### `packages/model/src/rule.ts::FieldRule`
 
@@ -2034,6 +2034,10 @@ Set on a separator whose lead is optional, where one item always takes it: `| A`
 ### `packages/model/src/rule.ts::RuleSeparator::singleElementNoTrailingKinds`
 
 The kinds a terminated list writes alone, with no separator after a single element of one of them. Link stamps it from the recognizer (`SeparatedListBodyInfo::singleElementNoTrailingKinds`); `AssembledList::singleElementNoTrailingKinds` reads it.
+
+### `packages/model/src/rule.ts::RuleSeparator::lastElementNoTrailingKinds`
+
+The kinds that end a list with no separator after them, though the list may write one after any other last element. Link stamps it from the recognizer (`SeparatedListBodyInfo::lastElementNoTrailingKinds`); `AssembledList::lastElementNoTrailingKinds` reads it.
 
 ### `packages/model/src/rule-annotations-brand.ts::RuleAnnotations`
 

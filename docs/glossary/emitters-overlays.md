@@ -671,7 +671,7 @@ Where a read entry's child tests lead: the steps to the deepest slot they reach,
 What read entries' child tests say of a node's shape, over one model. The build table and the exact sets both read it, so an arm that is built and a slot that is typed follow the same tests.
 
 - `formOf` gives an entry's form where its child tests alone decide it, with no pins, predicates, tokens, field literals or container, and where every test lies on the way to the deepest one. Any other entry has none.
-- `formBeyond` gives the form of an entry that refines another, from the tests the two don't share.
+- `formsReadBefore` gives the forms of the entries a node is read by before a given one: each that refines it, and each other path listed ahead of it that it doesn't refine. A form comes from the tests the two entries don't share, and an entry that tests a slot's absence gives none.
 - `holdsKind` says whether named kinds take in a kind: by a subtype, a fold or a membership.
 - `entersOtherKind` says whether a route passes a slot that the entry's tests fill with a kind other than the one the route enters. The entry never reads through such a route.
 - `sameStep` and `stepsTo` compare two steps by the kinds that store them, and give the steps a test's subject takes from its owner.

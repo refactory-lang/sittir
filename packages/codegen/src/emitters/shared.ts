@@ -43,6 +43,7 @@ import {
 	deriveSlotCardinality,
 	deriveChildrenCardinality,
 	storageKindOfRef,
+	storageKindOfValue,
 	storageTargetOf,
 	isSurfaceHiddenIn,
 	AbstractAssembledCompound,
@@ -393,6 +394,11 @@ export function finalSeatOf(slot: AssembledNonterminal): { readonly rest: Assemb
 	return { rest: slot.with({ values: slot.values.filter((v) => v.final !== true) }), last: slot.with({ values: last }) };
 }
 
+function lastTakesRest({ rest, last }: NonNullable<ReturnType<typeof finalSeatOf>>): boolean {
+	const taken = new Set(last.values.map((value) => storageKindOfValue(value)));
+	return rest.values.every((value) => taken.has(storageKindOfValue(value)));
+}
+
 export const LIST_ROW_TYPES = ['ListItems', 'ListOptions', 'NonEmptyArgs', 'TwoOrMoreArgs'] as const;
 
 export function itemsTypeOf(minimum: 0 | 1 | 2, element: string): string {
@@ -408,9 +414,20 @@ export function slotListType(slot: AssembledNonterminal, element: (slot: Assembl
 	const seat = finalSeatOf(slot);
 	const minimum = armRequired ? (Math.max(1, slotMinimum(slot)) as 1 | 2) : slotMinimum(slot);
 	const tuple = (items: readonly TypeExpression[]): TypeExpression => (form === 'readonly' ? readonlyType(tupleType(items)) : tupleType(items));
-	if (seat !== undefined) return tuple([restType(arrayType(element(seat.rest))), element(seat.last)]);
+	if (seat !== undefined) {
+		const [each, rest] = [element(seat.rest), restType(arrayType(element(seat.rest)))];
+		const ended = tuple([rest, element(seat.last)]);
+		return lastTakesRest(seat) ? unionType([form === 'readonly' ? arrayTypeExpression(1, each, form) : tuple([each, rest]), ended]) : ended;
+	}
 	if (slotMaximum(slot) !== 1) return arrayTypeExpression(minimum, element(slot), form);
 	return minimum === 0 ? unionType([tuple([element(slot)]), tuple([])]) : tuple([element(slot)]);
+}
+
+export function possiblyEmptyListTypes(slot: AssembledNonterminal, element: (slot: AssembledNonterminal) => TypeExpression): readonly TypeExpression[] {
+	const seat = finalSeatOf(slot);
+	if (seat === undefined) return [readonlyType(arrayType(element(slot)))];
+	const empty = lastTakesRest(seat) ? arrayType(element(seat.rest)) : tupleType([]);
+	return [slotListType(slot, element, 'readonly'), readonlyType(empty)];
 }
 
 export const slotListTypeOf = (slot: AssembledNonterminal, element: (slot: AssembledNonterminal) => string, form: 'readonly' | 'mutable', armRequired: boolean = false): string =>

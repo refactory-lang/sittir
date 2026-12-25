@@ -618,6 +618,27 @@
   {
     "scope": "grammar",
     "grammar": "python",
+    "code": "accessor-class-clash",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "accessor 'imaginary' holds single (complex_pattern); choice (float_point, float_leading_point, float_scientific); rename the choice side, or name the slot for what it holds",
+    "details": {
+      "name": "imaginary",
+      "classes": {
+        "single": [
+          "complex_pattern"
+        ],
+        "choice": [
+          "float_point",
+          "float_leading_point",
+          "float_scientific"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
     "code": "portable-narrowing-intersected",
     "severity": "info",
     "canProceed": true,

@@ -171416,10 +171416,11 @@ const literal_boolean_true$118 = (input: PathInput<RustMap, 'literal.boolean.tru
 const literal_character$145 = (
 	input: PathInput<RustMap, 'literal.character', 'character'>
 ): ReturnType<typeof b.charLiteralPlain> => {
-	refuseUnheld('literal.character', input, ['content']);
+	refuseUnheld('literal.character', input, ['content'], ['byte']);
 	return b.charLiteralPlain({
 		content:
-			input.content === undefined ? missing('literal.character.content') : literal_character$145_content(input.content)
+			input.content === undefined ? missing('literal.character.content') : literal_character$145_content(input.content),
+		byte: (input.$modifiers ?? []).includes('byte')
 	});
 };
 const literal_character$146 = (
@@ -171433,37 +171434,41 @@ const literal_character$146 = (
 const literal_character$147 = (
 	input: PathInput<RustMap, 'literal.character', 'character'>
 ): ReturnType<typeof b.charLiteralEscapedSimple> => {
-	refuseUnheld('literal.character', input, ['content']);
+	refuseUnheld('literal.character', input, ['content'], ['byte']);
 	return b.charLiteralEscapedSimple({
 		content:
-			input.content === undefined ? missing('literal.character.content') : literal_character$147_content(input.content)
+			input.content === undefined ? missing('literal.character.content') : literal_character$147_content(input.content),
+		byte: (input.$modifiers ?? []).includes('byte')
 	});
 };
 const literal_character$148 = (
 	input: PathInput<RustMap, 'literal.character', 'character'>
 ): ReturnType<typeof b.charLiteralEscapedUnicodeFixed> => {
-	refuseUnheld('literal.character', input, ['content']);
+	refuseUnheld('literal.character', input, ['content'], ['byte']);
 	return b.charLiteralEscapedUnicodeFixed({
 		content:
-			input.content === undefined ? missing('literal.character.content') : literal_character$148_content(input.content)
+			input.content === undefined ? missing('literal.character.content') : literal_character$148_content(input.content),
+		byte: (input.$modifiers ?? []).includes('byte')
 	});
 };
 const literal_character$149 = (
 	input: PathInput<RustMap, 'literal.character', 'character'>
 ): ReturnType<typeof b.charLiteralEscapedUnicodeBraced> => {
-	refuseUnheld('literal.character', input, ['content']);
+	refuseUnheld('literal.character', input, ['content'], ['byte']);
 	return b.charLiteralEscapedUnicodeBraced({
 		content:
-			input.content === undefined ? missing('literal.character.content') : literal_character$149_content(input.content)
+			input.content === undefined ? missing('literal.character.content') : literal_character$149_content(input.content),
+		byte: (input.$modifiers ?? []).includes('byte')
 	});
 };
 const literal_character$150 = (
 	input: PathInput<RustMap, 'literal.character', 'character'>
 ): ReturnType<typeof b.charLiteralEscapedHex> => {
-	refuseUnheld('literal.character', input, ['content']);
+	refuseUnheld('literal.character', input, ['content'], ['byte']);
 	return b.charLiteralEscapedHex({
 		content:
-			input.content === undefined ? missing('literal.character.content') : literal_character$150_content(input.content)
+			input.content === undefined ? missing('literal.character.content') : literal_character$150_content(input.content),
+		byte: (input.$modifiers ?? []).includes('byte')
 	});
 };
 const literal_number_float$162 = (

@@ -541,20 +541,23 @@ function absentSlotsOf(model: SlotModel, kind: string, claim: ClaimFact): string
 	return claim.absent.flatMap((field) => slotByField(slots, field)?.name ?? []);
 }
 
-const negatesOneSlot = (entry: ReadEntry): boolean =>
-	entry.absent.length === 1 &&
-	entry.pins.length === 0 &&
-	entry.children.length === 0 &&
-	entry.claim.predicates.length === 0 &&
-	entry.claim.tokens.length === 0 &&
-	Object.keys(entry.claim.fieldLiterals).length === 0;
+function testsOf(entry: ReadEntry): readonly string[] {
+	const { pins, children, claim, separated } = guardedOf(entry);
+	const tests = { pins, children, predicates: claim.predicates, tokens: claim.tokens, literals: Object.entries(claim.fieldLiterals), separated: separated === true ? [separated] : [] };
+	return Object.entries(tests).flatMap(([name, each]) => each.map((test) => `${name} ${JSON.stringify(test)}`));
+}
 
 function presentSlotsOf(entry: ReadEntry, entries: readonly ReadEntry[]): string[] {
 	const placement = entry.claim.within.join('/');
-	const refinements = entries.filter(
-		(other) => other !== entry && other.vocab.startsWith(`${entry.vocab}.`) && other.claim.toplevel === entry.claim.toplevel && other.claim.within.join('/') === placement && negatesOneSlot(other)
-	);
-	return [...new Set(refinements.flatMap((other) => other.absent))].filter((slot) => !entry.absent.includes(slot));
+	const tests = new Set(testsOf(entry));
+	const at = entries.indexOf(entry);
+	const negated = entries.flatMap((other, i) => {
+		const first = i < at || other.vocab.startsWith(`${entry.vocab}.`);
+		if (!first || other === entry || other.claim.toplevel !== entry.claim.toplevel || other.claim.within.join('/') !== placement || !testsOf(other).every((test) => tests.has(test))) return [];
+		const lacking = other.absent.filter((slot) => !entry.absent.includes(slot));
+		return lacking.length === 1 ? lacking : [];
+	});
+	return [...new Set(negated)];
 }
 
 interface Reached {
@@ -1272,12 +1275,14 @@ function slotsOf(
 				const subtypes = modelNode(input.model, k)?.subtypes ?? [];
 				return subtypes.length > 0 && under.some(out) && !under.every(out) ? opened(subtypes) : [k];
 			});
+		const only = share.captures.length > 0 || slot.multiple ? [] : (guaranteed.present(pathTo(slot)) ?? []);
+		if (only.length > 0 && only.every((k) => entered.has(`${slot.name} ${k}`))) continue;
 		const arms = below ? [...new Set(opened(slot.kinds))] : slot.kinds;
 		const except = below
 			? arms.filter((k) => (slot.kinds.includes(k) && taken(k)) || concreteKinds(input.model, [k]).every(out))
 			: arms.filter((k) => taken(k) || !kept.has(k));
 		if (except.length > 0 && except.length === arms.length) {
-			unrouted(share, 'is the path of a deeper slot');
+			if (!except.some((k) => entered.get(`${slot.name} ${k}`)?.has(named) === true)) unrouted(share, 'is the path of a deeper slot');
 			continue;
 		}
 		const read = except.length === 0 ? slot : { ...slot, kinds: arms.filter((k) => !except.includes(k)), terminals: share.terminals };

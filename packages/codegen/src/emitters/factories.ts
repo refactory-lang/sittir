@@ -1942,6 +1942,13 @@ function forwardedConstruction(
 	};
 }
 
+function forwardedFoldType(node: AssembledNode, { typeParams }: RefusingParams, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string | undefined {
+	const [slot, ...others] = foldSlotsOf(node, nodeMap);
+	const [given, ...more] = typeParams;
+	if (slot === undefined || others.length > 0 || given === undefined || more.length > 0) return undefined;
+	return foldBuiltType(node, { shape: 'slots', reads: [{ slot, param: given.name }] }, nodeMap, kindEntries);
+}
+
 export type ArgumentRow = 'BuildArgs' | 'LooseArgs';
 
 function kindsHeldAs(slot: AssembledNonterminal, kind: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly AssembledNode[] {
@@ -2674,8 +2681,9 @@ function fieldCarryingFactoryText(
 			.map((kind) => `(args[0] as { $type?: unknown }).$type === (${factoryTypeDiscriminant(kind, nodeMap, kindEntries)})`)
 			.join(' || ');
 		const prebuiltCheck = `(${prebuiltTest})`;
+		const returnOf = (declared: RefusingParams): string => forwardedFoldType(node, declared, nodeMap, kindEntries) ?? `ReturnType<typeof _${fn}>`;
 		const wrapper = [
-			...[...emptyOverloads(ctx, node.kind), ...forwarded.overloads.flatMap((declared) => declaredOverload(declared, `ReturnType<typeof _${fn}>`))].map(overloadText),
+			...[...emptyOverloads(ctx, node.kind), ...forwarded.overloads.flatMap((declared) => declaredOverload(declared, returnOf(declared)))].map(overloadText),
 			`${exportKw}function ${fn}(...args: unknown[]) {`
 		];
 		if (!forwardsTargetArguments(node, nodeMap)) {
@@ -3500,7 +3508,7 @@ export function separatedListSurface(
 	const looseElemTypeForArray = parenthesizeUnion(looseElemType);
 	const itemsOver = (side: BuilderSurface, element: (own: string, slot: AssembledNonterminal) => string): string =>
 		seated
-			? slotListTypeOf(contentSlot, (slot) => element(side === 'strict' ? admitNodes(rawOf(slot)) : looseSlotOf(storageOf(slot), node, slot, nodeMap, kindEntries), slot), 'mutable')
+			? slotItemsTypeOf(contentSlot, (slot) => element(side === 'strict' ? admitNodes(rawOf(slot)) : looseSlotOf(storageOf(slot), node, slot, nodeMap, kindEntries), slot))
 			: itemsTypeOf(nodeStorage.minimum, element(side === 'strict' ? strictElemType : looseSlotOf(looseElemTypeForArray, node, contentSlot, nodeMap, kindEntries), contentSlot));
 	return {
 		elemType,

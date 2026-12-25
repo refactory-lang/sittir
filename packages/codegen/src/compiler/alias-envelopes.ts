@@ -10,7 +10,7 @@ import type { DisplayUnions } from '@sittir/model/node-model-members';
 import { withOwnAnnotations } from '../dsl/annotations.ts';
 import { absorbAlignedIds, reownRuleIds, withKindFacts } from '../dsl/rule-attrs.ts';
 import { runToFixpoint } from './fixpoint.ts';
-import { wideningOf, type KindOf, type NarrowingCtx } from './copy-narrowing.ts';
+import { wideningOf, withoutLeftOut, type KindOf, type NarrowingCtx } from './copy-narrowing.ts';
 import { asSourceHolds, copyDifference, foldDifference, heldFoldDifference, heldFoldShape, isSlotLayout, layoutOf, slotKindsInLayout, slotText, type HeldFoldShape, type MergeShape } from './merge-shape.ts';
 import { AbstractAssembledCompound, AssembledSupertype, aliasContentRefs, concreteKindsOf, foldedKindOf, isAliasEnvelopeKind, isFixedTextLeaf, isMergeDisplay, isMultiple, isNamelessCopy, isNodeRef, isRequired, isTerminalValue, isUnresolvedRef, nodeOfRef, slotMaximum, slotMinimum, storageKindOfRef, storageKindOfValue, storageNodeOf, surfaceNodeOf, withoutMinimum, type AssembledNode, type AssembledNonterminal, type DeriveCtx, type NodeBackedRef, type NodeOrTerminal, type NodesCtx, type StorageNode, type SubtypeRef } from './model/node-map.ts';
 import { type UnresolvedRef } from '@sittir/model/node-model-members';
@@ -339,18 +339,28 @@ function compoundOf(node: StorageNode): AbstractAssembledCompound | undefined {
 	return node instanceof AbstractAssembledCompound ? node : undefined;
 }
 
-function comparedShapes({ copy, source }: ShownCopy, ctx: NodesCtx): Readonly<Record<'copy' | 'source', MergeShape>> {
+const heldSlotNames = ({ slots }: StorageNode): ReadonlySet<string> => new Set(slots.map(({ name }) => name));
+
+function heldSourceRule({ copy, source }: ShownCopy, rules: NormalizedRules): RenderRule | undefined {
+	const rule = rules[source.kind];
+	return rule === undefined ? undefined : withoutLeftOut(rule, heldSlotNames(copy));
+}
+
+function comparedShapes({ copy, source }: ShownCopy, ctx: Pick<FoldFacts, 'nodes' | 'rules'>): Readonly<Record<'copy' | 'source', MergeShape>> {
 	const armsCompared = choosesContentArms(copy) && choosesContentArms(source);
 	const shape = (node: StorageNode): MergeShape => {
 		const { template, ...whole } = shapeOf(node, ctx);
 		const slots = node.slots.map((slot, at) => ({ ...whole.slots[at]!, maximum: slotMaximum(slot) }));
 		return { ...whole, slots, ...(armsCompared || template === undefined ? {} : { template }) };
 	};
-	return { copy: shape(copy), source: shape(source) };
+	const [ours, theirs, held] = [shape(copy), shape(source), heldSourceRule({ copy, source }, ctx.rules)];
+	if (held === undefined || held === ctx.rules[source.kind]) return { copy: ours, source: theirs };
+	const names = heldSlotNames(copy);
+	return { copy: ours, source: { ...theirs, slots: theirs.slots.filter(({ name, required }) => required || names.has(name)), template: layoutOf(held) } };
 }
 
 const wideningBetween = ({ copy, source }: ShownCopy, ctx: FoldCtx): string | undefined => {
-	const [ours, theirs] = [ctx.rules[copy.kind], ctx.rules[source.kind]];
+	const [ours, theirs] = [ctx.rules[copy.kind], heldSourceRule({ copy, source }, ctx.rules)];
 	return ours === undefined || theirs === undefined ? 'its rule is not known' : wideningOf({ copy: ours, source: theirs, slot: source.slots[0]?.name ?? '' }, ctx);
 };
 

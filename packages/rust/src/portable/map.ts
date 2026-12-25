@@ -114,11 +114,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -241,11 +236,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -429,11 +419,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -544,11 +529,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -603,11 +583,6 @@ export interface RustMap extends V.GrammarMap {
 				| '_'
 				| 'false'
 				| 'true'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ConstPattern.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
@@ -739,11 +714,6 @@ export interface RustMap extends V.GrammarMap {
 								| 'self'
 								| 'true'
 								| T.AsyncBlock.Parsed
-								| T.CharLiteralEscapedHex.Parsed
-								| T.CharLiteralEscapedSimple.Parsed
-								| T.CharLiteralEscapedUnicodeBraced.Parsed
-								| T.CharLiteralEscapedUnicodeFixed.Parsed
-								| T.CharLiteralPlain.Parsed
 								| T.ClosureExpressionBlock.Parsed
 								| T.ClosureExpressionExpr.Parsed
 								| T.ConstBlock.Parsed
@@ -836,11 +806,6 @@ export interface RustMap extends V.GrammarMap {
 				| '_'
 				| 'false'
 				| 'true'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ConstPattern.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
@@ -940,11 +905,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -1058,11 +1018,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -1173,11 +1128,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -1359,11 +1309,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -1526,11 +1471,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -1693,11 +1633,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -1860,11 +1795,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -2027,11 +1957,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -2201,11 +2126,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -2682,11 +2602,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -2796,11 +2711,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -3116,11 +3026,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -3230,11 +3135,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -3550,11 +3450,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -3664,11 +3559,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -3984,11 +3874,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -4098,11 +3983,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -4418,11 +4298,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -4532,11 +4407,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -4859,11 +4729,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -4973,11 +4838,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -5891,11 +5751,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -6010,11 +5865,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -6129,11 +5979,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -6248,11 +6093,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -6367,11 +6207,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -6493,11 +6328,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -6618,11 +6448,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -6743,11 +6568,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -6868,11 +6688,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -6993,11 +6808,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -7118,11 +6928,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -7250,11 +7055,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -7375,11 +7175,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -7500,11 +7295,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -7625,11 +7415,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -7750,11 +7535,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -7875,11 +7655,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -8007,11 +7782,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -8684,11 +8454,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -8798,11 +8563,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -9118,11 +8878,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -9232,11 +8987,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -9552,11 +9302,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -9666,11 +9411,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -9986,11 +9726,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -10100,11 +9835,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -10420,11 +10150,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -10534,11 +10259,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -10861,11 +10581,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -10975,11 +10690,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -12701,11 +12411,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -12815,11 +12520,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -13135,11 +12835,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -13249,11 +12944,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -13569,11 +13259,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -13683,11 +13368,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -14003,11 +13683,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -14117,11 +13792,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -14437,11 +14107,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -14551,11 +14216,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -14878,11 +14538,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -14992,11 +14647,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -15767,11 +15417,6 @@ export interface RustMap extends V.GrammarMap {
 				| '_'
 				| 'false'
 				| 'true'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ConstPattern.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
@@ -15879,11 +15524,6 @@ export interface RustMap extends V.GrammarMap {
 							| '_'
 							| 'false'
 							| 'true'
-							| T.CharLiteralEscapedHex.Parsed
-							| T.CharLiteralEscapedSimple.Parsed
-							| T.CharLiteralEscapedUnicodeBraced.Parsed
-							| T.CharLiteralEscapedUnicodeFixed.Parsed
-							| T.CharLiteralPlain.Parsed
 							| T.ConstPattern.Parsed
 							| T.FloatLiteral.Parsed
 							| T.IntegerLiteralBinary.Parsed
@@ -16040,11 +15680,6 @@ export interface RustMap extends V.GrammarMap {
 				| '_'
 				| 'false'
 				| 'true'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ConstPattern.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
@@ -18244,11 +17879,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.block'>
 				| 'false'
 				| 'true'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -18348,11 +17978,6 @@ export interface RustMap extends V.GrammarMap {
 				| '_'
 				| 'false'
 				| 'true'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ConstPattern.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
@@ -18502,11 +18127,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -18670,11 +18290,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -18838,11 +18453,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -19006,11 +18616,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -19174,11 +18779,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -19349,11 +18949,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -19466,11 +19061,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -19746,11 +19336,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -19873,11 +19458,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -19964,11 +19544,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'u64'
 				| 'u8'
 				| 'usize'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.FloatLiteral.Parsed
 				| T.FunctionTypePointer.Parsed
 				| T.FunctionTypeTrait.Parsed
@@ -20178,11 +19753,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -20291,11 +19861,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -20407,11 +19972,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -20520,11 +20080,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -20635,11 +20190,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -20748,11 +20298,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -20864,11 +20409,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -20977,11 +20517,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -21093,11 +20628,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -21206,11 +20736,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -21322,11 +20847,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -21435,11 +20955,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -21551,11 +21066,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -21664,11 +21174,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -21780,11 +21285,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -21893,11 +21393,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -22009,11 +21504,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -22122,11 +21612,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -22238,11 +21723,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -22351,11 +21831,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -22467,11 +21942,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -22580,11 +22050,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -22696,11 +22161,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -22809,11 +22269,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -22925,11 +22380,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -23041,11 +22491,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -23154,11 +22599,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -23269,11 +22709,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -23382,11 +22817,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -23498,11 +22928,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -23611,11 +23036,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -23727,11 +23147,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -23840,11 +23255,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -23956,11 +23366,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -24069,11 +23474,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -24185,11 +23585,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -24298,11 +23693,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -24414,11 +23804,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -24527,11 +23912,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -24643,11 +24023,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -24756,11 +24131,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -24872,11 +24242,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -24985,11 +24350,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -25101,11 +24461,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -25214,11 +24569,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -25330,11 +24680,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -25443,11 +24788,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -25559,11 +24899,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -25672,11 +25007,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -25788,11 +25118,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -25901,11 +25226,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -26017,11 +25337,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -26130,11 +25445,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -26246,11 +25556,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -26359,11 +25664,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -26475,11 +25775,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -26588,11 +25883,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -26704,11 +25994,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -26817,11 +26102,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -26933,11 +26213,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -27046,11 +26321,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -27162,11 +26432,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -27275,11 +26540,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -27392,11 +26652,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -27499,11 +26754,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -27629,11 +26879,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -27748,11 +26993,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -27866,11 +27106,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -28033,11 +27268,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -28148,11 +27378,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -28262,11 +27487,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -28388,11 +27608,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -28513,11 +27728,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -28770,11 +27980,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -28884,11 +28089,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -29000,11 +28200,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -29126,11 +28321,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -29242,11 +28432,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -29358,11 +28543,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -29471,11 +28651,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -29587,11 +28762,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -29700,11 +28870,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -29820,11 +28985,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -29933,11 +29093,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -30049,11 +29204,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -30162,11 +29312,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -30278,11 +29423,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -30394,11 +29534,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -30507,11 +29642,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -30623,11 +29753,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -30738,11 +29863,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -30854,11 +29974,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -30970,11 +30085,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -31089,11 +30199,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -31297,11 +30402,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -31662,11 +30762,6 @@ export interface RustMap extends V.GrammarMap {
 				| '|'
 				| '|='
 				| '||'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -31776,11 +30871,6 @@ export interface RustMap extends V.GrammarMap {
 				| '|'
 				| '|='
 				| '||'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -31890,11 +30980,6 @@ export interface RustMap extends V.GrammarMap {
 				| '|'
 				| '|='
 				| '||'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -32004,11 +31089,6 @@ export interface RustMap extends V.GrammarMap {
 				| '|'
 				| '|='
 				| '||'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -32200,11 +31280,6 @@ export interface RustMap extends V.GrammarMap {
 				| '|'
 				| '|='
 				| '||'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -32320,11 +31395,6 @@ export interface RustMap extends V.GrammarMap {
 							| '|'
 							| '|='
 							| '||'
-							| T.CharLiteralEscapedHex.Parsed
-							| T.CharLiteralEscapedSimple.Parsed
-							| T.CharLiteralEscapedUnicodeBraced.Parsed
-							| T.CharLiteralEscapedUnicodeFixed.Parsed
-							| T.CharLiteralPlain.Parsed
 							| T.FloatLiteral.Parsed
 							| T.IntegerLiteralBinary.Parsed
 							| T.IntegerLiteralHex.Parsed
@@ -32457,11 +31527,6 @@ export interface RustMap extends V.GrammarMap {
 				| '|'
 				| '|='
 				| '||'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -32577,11 +31642,6 @@ export interface RustMap extends V.GrammarMap {
 							| '|'
 							| '|='
 							| '||'
-							| T.CharLiteralEscapedHex.Parsed
-							| T.CharLiteralEscapedSimple.Parsed
-							| T.CharLiteralEscapedUnicodeBraced.Parsed
-							| T.CharLiteralEscapedUnicodeFixed.Parsed
-							| T.CharLiteralPlain.Parsed
 							| T.FloatLiteral.Parsed
 							| T.IntegerLiteralBinary.Parsed
 							| T.IntegerLiteralHex.Parsed
@@ -32714,11 +31774,6 @@ export interface RustMap extends V.GrammarMap {
 				| '|'
 				| '|='
 				| '||'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -32834,11 +31889,6 @@ export interface RustMap extends V.GrammarMap {
 							| '|'
 							| '|='
 							| '||'
-							| T.CharLiteralEscapedHex.Parsed
-							| T.CharLiteralEscapedSimple.Parsed
-							| T.CharLiteralEscapedUnicodeBraced.Parsed
-							| T.CharLiteralEscapedUnicodeFixed.Parsed
-							| T.CharLiteralPlain.Parsed
 							| T.FloatLiteral.Parsed
 							| T.IntegerLiteralBinary.Parsed
 							| T.IntegerLiteralHex.Parsed
@@ -32970,11 +32020,6 @@ export interface RustMap extends V.GrammarMap {
 				| '|'
 				| '|='
 				| '||'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -33102,11 +32147,6 @@ export interface RustMap extends V.GrammarMap {
 				| '|'
 				| '|='
 				| '||'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -33222,11 +32262,6 @@ export interface RustMap extends V.GrammarMap {
 							| '|'
 							| '|='
 							| '||'
-							| T.CharLiteralEscapedHex.Parsed
-							| T.CharLiteralEscapedSimple.Parsed
-							| T.CharLiteralEscapedUnicodeBraced.Parsed
-							| T.CharLiteralEscapedUnicodeFixed.Parsed
-							| T.CharLiteralPlain.Parsed
 							| T.FloatLiteral.Parsed
 							| T.IntegerLiteralBinary.Parsed
 							| T.IntegerLiteralHex.Parsed
@@ -33358,11 +32393,6 @@ export interface RustMap extends V.GrammarMap {
 				| '|'
 				| '|='
 				| '||'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -33478,11 +32508,6 @@ export interface RustMap extends V.GrammarMap {
 							| '|'
 							| '|='
 							| '||'
-							| T.CharLiteralEscapedHex.Parsed
-							| T.CharLiteralEscapedSimple.Parsed
-							| T.CharLiteralEscapedUnicodeBraced.Parsed
-							| T.CharLiteralEscapedUnicodeFixed.Parsed
-							| T.CharLiteralPlain.Parsed
 							| T.FloatLiteral.Parsed
 							| T.IntegerLiteralBinary.Parsed
 							| T.IntegerLiteralHex.Parsed
@@ -33614,11 +32639,6 @@ export interface RustMap extends V.GrammarMap {
 				| '|'
 				| '|='
 				| '||'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -33734,11 +32754,6 @@ export interface RustMap extends V.GrammarMap {
 							| '|'
 							| '|='
 							| '||'
-							| T.CharLiteralEscapedHex.Parsed
-							| T.CharLiteralEscapedSimple.Parsed
-							| T.CharLiteralEscapedUnicodeBraced.Parsed
-							| T.CharLiteralEscapedUnicodeFixed.Parsed
-							| T.CharLiteralPlain.Parsed
 							| T.FloatLiteral.Parsed
 							| T.IntegerLiteralBinary.Parsed
 							| T.IntegerLiteralHex.Parsed
@@ -33809,11 +32824,6 @@ export interface RustMap extends V.GrammarMap {
 				| '_'
 				| 'false'
 				| 'true'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ConstPattern.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
@@ -33866,11 +32876,6 @@ export interface RustMap extends V.GrammarMap {
 				| '_'
 				| 'false'
 				| 'true'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ConstPattern.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
@@ -33918,11 +32923,6 @@ export interface RustMap extends V.GrammarMap {
 				| '_'
 				| 'false'
 				| 'true'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ConstPattern.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
@@ -33971,11 +32971,6 @@ export interface RustMap extends V.GrammarMap {
 				| '_'
 				| 'false'
 				| 'true'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ConstPattern.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
@@ -34044,11 +33039,6 @@ export interface RustMap extends V.GrammarMap {
 				| '_'
 				| 'false'
 				| 'true'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ConstPattern.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
@@ -34096,11 +33086,6 @@ export interface RustMap extends V.GrammarMap {
 				| '_'
 				| 'false'
 				| 'true'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ConstPattern.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
@@ -34156,11 +33141,6 @@ export interface RustMap extends V.GrammarMap {
 				| '_'
 				| 'false'
 				| 'true'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ConstPattern.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
@@ -34195,11 +33175,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'super'
 				| 'true'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -34230,11 +33205,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'super'
 				| 'true'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -34268,11 +33238,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'super'
 				| 'true'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -34303,11 +33268,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'super'
 				| 'true'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -34341,11 +33301,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'super'
 				| 'true'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -34376,11 +33331,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'super'
 				| 'true'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -34414,11 +33364,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'super'
 				| 'true'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -34449,11 +33394,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'super'
 				| 'true'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -34497,11 +33437,6 @@ export interface RustMap extends V.GrammarMap {
 				| '_'
 				| 'false'
 				| 'true'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ConstPattern.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
@@ -34697,11 +33632,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -34811,11 +33741,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -35023,11 +33948,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -35137,11 +34057,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -35346,11 +34261,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -35460,11 +34370,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -35669,11 +34574,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -35783,11 +34683,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -35992,11 +34887,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -36106,11 +34996,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -36315,11 +35200,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -36429,11 +35309,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -36638,11 +35513,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -36752,11 +35622,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -36867,11 +35732,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -36995,11 +35855,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -37201,11 +36056,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -37315,11 +36165,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -37616,11 +36461,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -37730,11 +36570,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -37845,11 +36680,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -38052,11 +36882,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -38112,11 +36937,6 @@ export interface RustMap extends V.GrammarMap {
 				| '_'
 				| 'false'
 				| 'true'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ConstPattern.Parsed
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
@@ -38216,11 +37036,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -38334,11 +37149,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -38541,11 +37351,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -38655,11 +37460,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -38772,11 +37572,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -38888,11 +37683,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -39162,11 +37952,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'true'
 				| T.AsyncBlock.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
 				| T.ClosureExpressionBlock.Parsed
 				| T.ClosureExpressionExpr.Parsed
 				| T.ConstBlock.Parsed
@@ -40436,7 +39221,7 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'literal.boolean': never;
 		readonly 'literal.boolean.false': never;
 		readonly 'literal.boolean.true': never;
-		readonly 'literal.character': never;
+		readonly 'literal.character': 'byte';
 		readonly 'literal.number.float': never;
 		readonly 'literal.number.integer': never;
 		readonly 'literal.number.integer.binary': never;

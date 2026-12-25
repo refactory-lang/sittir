@@ -8943,8 +8943,17 @@
               "type": "CHOICE",
               "members": [
                 {
-                  "type": "PATTERN",
-                  "value": "[jJ]"
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "STRING",
+                      "value": "j"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "J"
+                    }
+                  ]
                 },
                 {
                   "type": "BLANK"
@@ -9099,8 +9108,17 @@
               "type": "CHOICE",
               "members": [
                 {
-                  "type": "PATTERN",
-                  "value": "[jJ]"
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "STRING",
+                      "value": "j"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "J"
+                    }
+                  ]
                 },
                 {
                   "type": "BLANK"
@@ -9221,8 +9239,17 @@
               "type": "CHOICE",
               "members": [
                 {
-                  "type": "PATTERN",
-                  "value": "[jJ]"
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "STRING",
+                      "value": "j"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "J"
+                    }
+                  ]
                 },
                 {
                   "type": "BLANK"

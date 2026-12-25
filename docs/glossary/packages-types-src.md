@@ -1062,11 +1062,19 @@ A builder's parameter takes only what the slot holds, a node or a config alike a
 
 What text and scalars build depends on the grammar and not on the builder, so it is not spelled at each builder: `Facts` is the grammar's one table (the generated `FoldFacts`), and a config nested in a slot is read from the same table as the outer one. `Depth` counts the configs of folds opened on the way down. A fold's loose config holds its own kind again, so without a limit TypeScript would expand it without end; past `MaxFoldDepth` a config reads as the slot's node of its fold.
 
-A slot whose read is a list goes to `FoldList`, any other to `FoldValue`. Some node types are list-like, so `ListIn` counts only the members with no `$type`. A value typed `any` reads as `any`, so it passes in a narrower place as it does everywhere.
+A slot whose read is a list goes to `FoldList`, any other to `FoldValue`, through `FoldThrough` for a slot that reads through a wrapper. Some node types are list-like, so `ListIn` counts only the members with no `$type`. A value typed `any` reads as `any`, so it passes in a narrower place as it does everywhere.
+
+### `packages/types/src/node-surface.ts::FoldThrough`
+
+What a slot that reads through a wrapper reads from the wrapper passed whole: what the wrapper's own accessor gives, so a list built one step before keeps what it was given. `Slot.through` names that accessor by the wrapper's kind id. Any other value reads as `Otherwise`.
 
 ### `packages/types/src/node-surface.ts::FoldList`
 
-What a list slot reads from the value given for it. A tuple keeps its length and each item's own read, taken apart by first and rest because a mapped type over a tuple that carries a marker is no longer a tuple. An array with no items reads as `undefined` where it leaves the slot absent, and as an empty list elsewhere, which a slot that needs an item doesn't take. An array of unknown length may be either (`FoldArray`). One value given alone is a list of that value. A node that is not one of the slot's items is the list node or the wrapper passed whole, so it reads as the slot's own read. The read is `readonly`, as the kind's accessor declares it: without that, the kind's bound node would not be assignable to what its builder returns.
+What a list slot reads from the value given for it. A tuple keeps its length and each item's own read. A spread between a first and a last item of unknown count (`FoldEnded`) keeps the last item's read apart from the others'. A slot left out reads as `undefined`, or as an empty list where the slot's read may be empty and has no `undefined`. An array with no items reads as `undefined` where it leaves the slot absent, and as an empty list elsewhere, which a slot that needs an item doesn't take. An array of unknown length may be either (`FoldArray`). One value given alone is a list of that value. A node that is not one of the slot's items is the list node or the wrapper passed whole, so it reads as the slot's own read. The read is `readonly`, as the kind's accessor declares it: without that, the kind's bound node would not be assignable to what its builder returns.
+
+### `packages/types/src/node-surface.ts::FoldEnded`
+
+The list an array of unknown length with a last item (`[...items, last]`) reads as: never empty, and ending in the last item's read. Where that read is one of the others', the position says nothing more, and the list reads as a non-empty array.
 
 ### `packages/types/src/node-surface.ts::FoldItem`
 
@@ -3588,6 +3596,10 @@ Says that a slot of several kinds takes the arrays of one of them, the kind the 
 
 The arrays a slot takes for its default kind: what that kind's own bare slot takes, less everything that is no array. A list may hold lists of its own kind (java's `{ { 1 }, { 2 } }`), so the kind is entered again where the other bare forms stop at a kind they have been through. `MaxBareHops` ends it.
 
+### `packages/types/src/index.ts::BareNarrowed`
+
+The bare slot of a kind that a slot holds only narrowed, among other kinds: what the narrowing's accessor reads there, widened as any slot is. A narrowing is written with accessors alone and has no stored field for `BareLoose` to look up, so the row's node names the accessor. Go's `results: 'int'` is typed through it: a result without parentheses is a parameter with no names.
+
 ### `packages/types/src/index.ts::HeldBareLoose`
 
 What the slot that a holder reaches bare through a kind takes, one hop further on. `BareArm` asks it for the kinds it has not been through, and `WidenBareArrays` for any. When the kind's own builder takes nothing bare (`Bare` is `never`), a bag or an array there is the kind's own config, so only nodes, tagged bags, texts and scalars pass.
@@ -3643,6 +3655,22 @@ The hexadecimal-floats feature: a float written in base sixteen with a power of 
 ### `packages/types/src/vocabulary/features/hexadecimal-floats/literal.ts::Literal`
 
 The `literal.number.float.hex` literal, a float in every respect but its notation: its `$value` is the number it means.
+
+### `packages/types/src/vocabulary/features/legacy-octals/index.ts::LegacyOctals`
+
+The legacy-octals feature: an octal integer written with a bare leading zero, as Go's `0600`, in a language that also has the `0o` notation. It gates the path `literal.number.integer.octal.legacy`.
+
+### `packages/types/src/vocabulary/features/legacy-octals/literal.ts::Literal`
+
+An octal integer in every respect but its spelling: its `$value` is the number, and the path says that the source wrote no `o`. A reader that asks for any octal integer finds both spellings.
+
+### `packages/types/src/vocabulary/features/complex-numbers/imaginary-integer-radixes/index.ts::ImaginaryIntegerRadixes`
+
+The imaginary-integer-radixes feature: an imaginary integer literal written in binary, octal or hex, as in `0x1Fi`. It gates the paths `literal.number.integer.imaginary.binary`, `.hex` and `.octal`. Go holds it.
+
+### `packages/types/src/vocabulary/features/complex-numbers/imaginary-integer-radixes/literal.ts::Literal`
+
+The three notations of an imaginary integer besides the decimal one. Each is an imaginary integer in every respect but its notation: its `$value` is the number before the `i`.
 
 ### `packages/types/src/vocabulary/features/literal-suffixes/literal.ts::Literal`
 

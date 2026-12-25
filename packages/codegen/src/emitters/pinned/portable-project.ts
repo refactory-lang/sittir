@@ -641,6 +641,9 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 				routeMembers.push(listed && !apart ? { name, held: ternary(binary(id(`${name}_seated`), '===', id('undefined')), t.array(), readItem(items, modeOf(own[0]!), own[0])) } : { name, seated: `${name}_seated`, held: readItem(items, modeOf(own[0]!), own[0]) });
 			}
 		}
+		const facts = arm.facts.filter((fact) => states(arm, fact));
+		const flagNames = [...new Set([...Object.keys(arm.modifiers), ...facts.flatMap((fact) => (fact.modifier === undefined ? [] : [fact.modifier]))])];
+		const settable = settableKinds.has(arm.kind);
 		if (built.scalar !== undefined) {
 			const digits = built.digits;
 			const big = built.scalar === 'bigint';
@@ -662,17 +665,17 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 							: call(value('integerFrom'), text, num(digits.base), str(digits.affix), big ? t.true : t.false);
 			body.push(constant('scalar', scalar));
 			body.push(when(binary(id('scalar'), '===', id('undefined')), ret(keep(reason('scalar')))));
-			const scalarStructure = ret(object(pair('$path', str(arm.path)), pair('$value', id('scalar'))));
-			if (absent.length === 0) {
-				body.push(scalarStructure);
-				return;
+			if (flagNames.length === 0 && facts.length === 0 && !settable) {
+				const scalarStructure = ret(object(pair('$path', str(arm.path)), pair('$value', id('scalar'))));
+				if (absent.length === 0) {
+					body.push(scalarStructure);
+					return;
+				}
+				body.push(when(and(absent), scalarStructure));
 			}
-			body.push(when(and(absent), scalarStructure));
 		}
 		const placedFlags = binary(id('placed'), '===', id('undefined'));
 		const spelledFlags = (flag: string) => call(dot(paren(ternary(placedFlags, t.array(), dot(id('placed'), 'modifiers'))), 'includes'), str(flag));
-		const facts = arm.facts.filter((fact) => states(arm, fact));
-		const flagNames = [...new Set([...Object.keys(arm.modifiers), ...facts.flatMap((fact) => (fact.modifier === undefined ? [] : [fact.modifier]))])];
 		const setBy = (flag: string): Operand => {
 			const plan = arm.modifiers[flag];
 			return or([...(plan === undefined ? [] : [paren(planOf(plan, { node: 'node', kind: arm.kind }))]), ...(facts.some((fact) => fact.modifier === flag) ? [spelledFlags(flag)] : [])]);
@@ -697,7 +700,6 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		}
 		const flagged = arm.readable.filter((flag) => flagNames.includes(flag));
 		const flagged_ = (flag: string) => flagged.includes(flag);
-		const settable = settableKinds.has(arm.kind);
 		if (flagged.length > 0 || settable) body.push(constant('flags', flagList(flagged, settable ? [binary(id('extra'), '??', t.array())] : [])));
 		const members: Parameters<typeof object> = [pair('$path', str(arm.path))];
 		if (flagged.length > 0 || settable) members.push(spread(paren(ternary(binary(dot(id('flags'), 'length'), '===', num(0)), object(), object(pair('$modifiers', id('flags')))))));

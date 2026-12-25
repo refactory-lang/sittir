@@ -103,6 +103,13 @@ describe('the portable build through the strict table', () => {
 		expect(render(runtime.build({ ...member, $modifiers: ['privateName'] }))).toBe('a.#b');
 	});
 
+	it('spells a method\'s name by its flag', () => {
+		const method = { $path: 'declaration.member.method', name: 'x', parameters: [], statements: [] } as const;
+		expect(render(runtime.build(method))).toBe('x() {}');
+		expect(render(runtime.build({ ...method, $modifiers: ['privateName'] }))).toBe('#x() {}');
+		expect(render(runtime.build({ ...method, $modifiers: ['computed'] }))).toBe('[x]() {}');
+	});
+
 	it('builds a number $value by its type at literal.number, a hex integer through its numeric slot, and a boolean by its declared value', () => {
 		expect((runtime.build({ $path: 'literal.number', $value: 1.5 }) as { $type: number }).$type).toBe(typescript.kinds.NumberFloatPoint);
 		expect(render(runtime.build({ $path: 'literal.number', $value: 1.5 }))).toBe('1.5');

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { isTerminalRootRule, precedenceEntryOf, terminalContentOf, hiddenChoiceClass, mapTerminatedListElements, separatedListBodyInfo, separatorOf, rulesEqual, throughEnrichedField, transparentReach } from '../rule-patterns.ts';
+import { isTerminalRootRule, precedenceEntryOf, terminalContentOf, hiddenChoiceClass, mapListElements, separatedListBodyInfo, separatorOf, rulesEqual, throughEnrichedField, transparentReach } from '../rule-patterns.ts';
 import { childFields } from '../bind.ts';
 import { predictedSymbolSourceOf } from '../symbol-table.ts';
 
@@ -190,13 +190,13 @@ describe('a separated list whose first element carries a required separator', ()
 	});
 
 	it('rewrites every element of the suffix spelling and nothing else', () => {
-		expect(mapTerminatedListElements(suffix as never, symbols, field as never)).toEqual(
+		expect(mapListElements(suffix as never, symbols, field as never)).toEqual(
 			seq(seq(field(sym('item')), str(',')), { type: 'REPEAT', content: seq(field(sym('item')), str(',')) }, optional(field(sym('item'))))
 		);
 	});
 
 	it('rewrites every element of the choice spelling and nothing else', () => {
-		expect(mapTerminatedListElements(choice as never, symbols, field as never)).toEqual(
+		expect(mapListElements(choice as never, symbols, field as never)).toEqual(
 			seq(field(sym('item')), {
 				type: 'CHOICE',
 				members: [str(','), seq({ type: 'REPEAT1', content: seq(str(','), field(sym('item'))) }, optional(str(',')))]
@@ -212,7 +212,7 @@ describe('a separated list whose first element carries a required separator', ()
 	it('is not the form when the first element has no separator of its own', () => {
 		const tailForm = seq({ type: 'REPEAT', content: seq(sym('item'), str(',')) }, optional(sym('item')));
 		expect(separatedListBodyInfo(tailForm as never, symbols)?.form).toBe('tail');
-		expect(mapTerminatedListElements(tailForm as never, symbols, field as never)).toBeNull();
+		expect(mapListElements(tailForm as never, symbols, field as never)).toBeNull();
 	});
 
 	it('is not the form when two positions share a field name but admit different rules', () => {
@@ -226,7 +226,7 @@ describe('a separated list whose first element carries a required separator', ()
 	it('is not the form when the suffix spelling demands a second element', () => {
 		const twoOrMore = seq(seq(sym('item'), str(',')), { type: 'REPEAT1', content: seq(sym('item'), str(',')) }, optional(sym('item')));
 		expect(separatedListBodyInfo(twoOrMore as never, symbols)?.form).not.toBe('terminated');
-		expect(mapTerminatedListElements(twoOrMore as never, symbols, field as never)).toBeNull();
+		expect(mapListElements(twoOrMore as never, symbols, field as never)).toBeNull();
 	});
 
 	it('is not the form when the separators differ', () => {
@@ -321,8 +321,14 @@ describe('separatedListBodyInfo: a list whose last position takes a kind of its 
 		expect(info!.trailing).toBeUndefined();
 	});
 
-	it('is no list when the last position adds no kind, or does not take the repeated element', () => {
-		expect(read(seq(pairs, sym('pair'), optional(str(','))))).toBeNull();
+	it('reads a required last position that adds no kind as the last of the repeated elements', () => {
+		const info = read(seq(pairs, sym('pair'), optional(str(','))));
+		expect(info).toMatchObject({ form: 'tail', repeat: pairs, element: sym('pair'), separatorRule: str(','), trailing: 'optional', final: sym('pair') });
+		expect(info!.finalKinds).toBeUndefined();
+	});
+
+	it('is no list when the last position does not take the repeated element, or another separator follows it', () => {
+		expect(read(seq(pairs, sym('rest'), optional(str(','))))).toBeNull();
 		expect(read(seq(pairs, choice(sym('other'), sym('rest')), optional(str(','))))).toBeNull();
 		expect(read(seq(pairs, last, optional(str(';'))))).toBeNull();
 	});
@@ -480,5 +486,69 @@ describe('precedenceEntryOf', () => {
 
 	it('reads nothing from an entry that is neither a level nor a rule', () => {
 		expect([{ type: 'PATTERN', value: 'x' }, /x/, { type: 'SEQ', members: [] }, 7].map(precedenceEntryOf)).toEqual([undefined, undefined, undefined, undefined]);
+	});
+});
+
+describe('separatedListBodyInfo: a list whose last separator may bring one element of a kind of its own', () => {
+	const sym = (name: string) => ({ type: 'SYMBOL', name });
+	const str = (value: string) => ({ type: 'STRING', value });
+	const seq = (...members: unknown[]) => ({ type: 'SEQ', members });
+	const choice = (...members: unknown[]) => ({ type: 'CHOICE', members });
+	const optional = (content: unknown) => choice(content, { type: 'BLANK' });
+	const field = (content: unknown) => ({ type: 'FIELD', name: 'item', content });
+	const run = { type: 'REPEAT', content: seq(str(';'), sym('statement')) };
+	const listWith = (added: unknown) => seq(sym('statement'), run, optional(seq(str(';'), optional(added))));
+	const list = listWith(sym('label'));
+	const read = (body: unknown) => separatedListBodyInfo(body as never, symbols);
+	const reading = {
+		form: 'head',
+		element: sym('statement'),
+		separatorRule: str(';'),
+		repeat: run,
+		trailing: 'optional',
+		final: choice(sym('statement'), sym('label')),
+		finalKinds: ['label'],
+		lastElementNoTrailingKinds: ['label']
+	};
+
+	it('reads it as a head list whose final position takes that kind too, with no separator after it', () => {
+		expect(read(list)).toMatchObject(reading);
+	});
+
+	it('reads that list beside the added kind written alone as the same list, in either order', () => {
+		expect(read(choice(list, sym('label')))).toMatchObject(reading);
+		expect(read(choice(sym('label'), list))).toMatchObject(reading);
+	});
+
+	it('gives the final position the field the elements carry', () => {
+		const fieldedRun = { type: 'REPEAT', content: seq(str(';'), field(sym('statement'))) };
+		const fielded = seq(field(sym('statement')), fieldedRun, optional(seq(str(';'), optional(field(sym('label'))))));
+		expect(read(fielded)).toMatchObject({ final: field(choice(sym('statement'), sym('label'))), finalKinds: ['label'] });
+		expect(read(choice(fielded, field(sym('label'))))).toMatchObject({ finalKinds: ['label'] });
+	});
+
+	it('is no list when the last separator brings the repeated element, a hidden symbol, a literal or another separator', () => {
+		for (const added of [sym('statement'), sym('_label'), str('x')]) expect(read(listWith(added))).toBeNull();
+		expect(read(seq(sym('statement'), run, optional(seq(str(','), optional(sym('label'))))))).toBeNull();
+	});
+
+	it('is no list beside an arm that is no element of it', () => {
+		expect(read(choice(list, sym('other')))).toBeNull();
+	});
+
+	it('maps every position an element stands in', () => {
+		const seen: unknown[] = [];
+		const mapped = mapListElements(choice(list, sym('label')) as never, symbols, (element) => {
+			seen.push(element);
+			return field(element) as never;
+		});
+		expect(seen).toEqual([sym('statement'), sym('statement'), sym('label'), sym('label')]);
+		expect(mapped).toEqual(
+			choice(
+				seq(field(sym('statement')), { type: 'REPEAT', content: seq(str(';'), field(sym('statement'))) }, optional(seq(str(';'), optional(field(sym('label')))))),
+				field(sym('label'))
+			)
+		);
+		expect(mapListElements(seq(sym('statement'), run) as never, symbols, (element) => element)).toBeNull();
 	});
 });

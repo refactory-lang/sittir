@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { PortableCallShape, PortableSlotStep } from '@sittir/model/portable-table';
-import { Frame, buildText, containerSteps, descend, leavesOut, place, writeFrame, type FrameCode, type Given, type Part } from '../portable-frames.ts';
+import { Frame, buildText, containerSteps, descend, leavesOut, place, writeFlat, writeFrame, type FrameCode, type Given, type Part } from '../portable-frames.ts';
 
 const SHAPES: Readonly<Record<string, PortableCallShape>> = {
 	arm: 'config',
@@ -86,6 +86,13 @@ describe('the tree of an arm, walked by one step after another', () => {
 		const seated = armOf();
 		put(seated, [{ key: 'group', seated: 'spread' }, { key: 'items' }], { items: [{ spread: 'xs' }] });
 		expect(writeFrame(code, seated)).toBe('arm({ group: [...xs] })');
+	});
+
+	it('writes what a frame holds as one config, for an arm that is given as its input', () => {
+		const arm = new Frame<string, string>(undefined);
+		place(arm, 'left', { value: 'l' });
+		place(arm, 'right', { value: 'r', presence: { absent: 'r === undefined' } });
+		expect(writeFlat(code, arm)).toBe('{ left: l, right: (r === undefined ? undefined : r) }');
 	});
 
 	it('gives a step whose kind has no builder its value as it is', () => {
@@ -323,6 +330,14 @@ describe('a mount that may be left out', () => {
 		put(arm, [pub, { key: 'name' }], { value: 'n' });
 		put(arm, [pub, { key: 'scope', builder: 'holder.pub.as', optional: true, mounted: { call: 'keyed', key: 'scope', seats: 'direct' } }, { key: 'items' }], { items: ['x', { spread: 'xs' }], presence: { absent: 'x === undefined' } });
 		expect(writeFrame(code, arm)).toBe('(x === undefined ? holder.pub({ name: n }) : holder.pub.as({ name: n, scope: [x, ...xs] }))');
+	});
+
+	it('leaves out of a list the part it knows is absent, where two lists share the one place the mount fills', () => {
+		const items: PortableSlotStep = { key: 'items', builder: 'holder.pub', optional: true, mounted: { call: 'child', key: 'items' } };
+		const arm = new Frame<string, string>('holder');
+		put(arm, [items, { key: 'elements' }], { items: ['x', { spread: 'xs' }], presence: { absent: 'noX' }, slot: 'xs' });
+		put(arm, [items, { key: 'elements' }], { items: ['y', { spread: 'ys' }], presence: { absent: 'noY' }, slot: 'ys' });
+		expect(writeFrame(code, arm)).toBe('(noX ? (noY ? holder({}) : holder.pub({ elements: [y, ...ys] })) : holder.pub({ elements: [x, ...xs, ...(noY ? [] : [y, ...ys])] }))');
 	});
 
 	it('is a flattened group too, which fills its keys in the holder or leaves them all out', () => {

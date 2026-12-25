@@ -5,6 +5,7 @@ import { assemblePredicted } from '../../../../__tests__/helpers/linked.ts';
 import { evaluateTempGrammar } from '../../../../__tests__/helpers/temp-grammar.ts';
 import { declaredVocabulary } from '../../../../__tests__/helpers/vocabulary.ts';
 import { readBindings, slotModelOf } from '../../../../bindings/index.ts';
+import { resolveModifiers } from '../../../../bindings/vocabulary.ts';
 import { hydrateSlotRefs } from '../../../../compiler/assemble.ts';
 import { collectKindEntries } from '../../../../compiler/model/kind-discriminant.ts';
 import { buildNodeModel } from '../../../node-model.ts';
@@ -53,6 +54,47 @@ describe('a number path one of whose arms needs more than the number: `5f` besid
 		expect(diagnostics).toEqual([]);
 		expect(text).toMatch(
 			new RegExp(`const literal_number_float = .*\\n.*\\n.*isSafeInteger\\(\\w+\\.\\$value\\).*suffix !== undefined.*return literal_number_float\\$${id('suffixed')}\\(\\w+\\);\\s*return literal_number_float\\$${id('point')}\\(`)
+		);
+	}, 150_000);
+});
+
+describe('a number path one of whose arms always sets a modifier: `5.0i` beside `5.0`', () => {
+	it('builds a number alone through the arm that sets none, and one that states the modifier through the other', async () => {
+		const raw = await evaluateTempGrammar(
+			{
+				extras: '/\\s/',
+				rules: [
+					'source: ($) => repeat($.item)',
+					"item: ($) => seq('=', field('value', choice($.point, $.imaginary)), ';')",
+					'point: () => token(/[0-9]+\\.[0-9]+/)',
+					"imaginary: () => token(seq(/[0-9]+\\.[0-9]+/, 'i'))"
+				].join(', ')
+			},
+			''
+		);
+		const { nodeMap, generatedIdTables } = assemblePredicted(raw);
+		hydrateSlotRefs(nodeMap);
+		const kindEntries = collectKindEntries(nodeMap, generatedIdTables);
+		const model = slotModelOf(buildNodeModel(nodeMap, generatedIdTables), raw);
+		const vocabulary = declaredVocabulary({ 'statement.item': { value: false }, 'literal.number.float': { $value: { scalar: 'number' }, imaginary: true } });
+		const claims = ['(item) @statement.item', '(item value: (_) @value)', '(point) @literal.number.float', '(imaginary) @literal.number.float', '(imaginary "i" @imaginary)'];
+		const bindings = resolveModifiers(await readBindings(claims.join('\n')), vocabulary, model);
+		const { emit, pickDiagnostics } = emitPortable({ grammar: 'g', bindings, model, textTokens: new Set(), layoutSlots: [], vocabulary }, nodeMap, kindEntries, new Map());
+		const { builds, arms } = emit.table.paths['literal.number.float']!;
+		const id = (kind: string): number => kindEntries.find((entry) => entry.kind === kind)!.id;
+		expect(arms.map(({ kind, when }) => [kind, when[0]])).toEqual([
+			[id('imaginary'), { modifier: 'imaginary', set: true }],
+			[id('point'), { modifier: 'imaginary', set: false }]
+		]);
+		expect(pickDiagnostics).toEqual([]);
+		expect(builds).toEqual({ float: id('point') });
+		if (!isBootstrapped(bootstrapDir())) return;
+		const { text, diagnostics } = emitThroughPin('src/portable/build.ts', emit);
+		expect(diagnostics).toEqual([]);
+		expect(text).toMatch(
+			new RegExp(
+				`const literal_number_float = [\\s\\S]*?if \\(\\(input\\.\\$modifiers \\?\\? \\[\\]\\)\\.includes\\('imaginary'\\)\\)\\s*return literal_number_float\\$${id('imaginary')}\\(input\\);\\s*return literal_number_float\\$${id('point')}\\(input\\);`
+			)
 		);
 	}, 150_000);
 });

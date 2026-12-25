@@ -312,6 +312,34 @@ describe('a copy shown as its source', () => {
 		await expect(refusal).rejects.toThrow(reason);
 	});
 
+	it('folds into its source when it leaves out a slot its source may leave out', async () => {
+		const nodeMap = await assembledWith("seq('h', field('pair', edit(copy($.pair), { 2: blank() })))");
+		expect(nodeMap.nodes.get('_pair_holder')!.foldedInto).toBe(nodeMap.nodes.get('pair'));
+		expect(nodeMap.nodes.get('_pair_holder')!.foldsWhole).toBe(false);
+	});
+
+	it('is refused when it leaves out a slot its source requires', async () => {
+		await expect(assembledWith("seq('h', field('pair', edit(copy($.pair), { 1: blank() })))")).rejects.toThrow(
+			/shown-copy-not-narrowing: _pair_holder is shown as pair but does not narrow it: its shape is not the source shape: 'pair' has slot 'left' \(required, one\) where '_pair_holder' has slot 'right' \(optional, one\)/
+		);
+	});
+
+	describe('where only the last item of its source may be of a kind', () => {
+		const LAST_NUM = "seq(repeat(seq(field('item', $.word), ',')), field('item', choice($.word, $.num)), optional(','))";
+		const listHolding = (list: string) => assembledWith(`seq('h', field('pair', replace(copy($.pair), '.', seq(${list}))))`, LAST_NUM);
+
+		it('folds when it never takes that kind', async () => {
+			const nodeMap = await listHolding("repeat(seq(field('item', $.word), ',')), field('item', $.word), optional(',')");
+			expect(nodeMap.nodes.get('_pair_holder')!.foldedInto).toBe(nodeMap.nodes.get('pair'));
+		});
+
+		it('is refused when it takes that kind at every position', async () => {
+			await expect(listHolding("field('item', choice($.word, $.num)), repeat(seq(',', field('item', choice($.word, $.num)))), optional(',')")).rejects.toThrow(
+				/item holds num at every position, where the source slot holds it only at the last one/
+			);
+		});
+	});
+
 	const LIST = "seq(field('item', $.word), repeat1(seq('|', field('item', $.word))))";
 	const LEADING_LIST = "seq('|', field('item', $.word), repeat(seq('|', field('item', $.word))))";
 	it.each([

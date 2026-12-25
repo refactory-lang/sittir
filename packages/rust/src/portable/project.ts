@@ -21829,17 +21829,15 @@ const literal_character$145 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'literal.character', carried);
 	const content_seated = route218(node);
 	const node_byte = node.byte();
-	const unreadable = keywordItems(node_byte, 'b', undefined).some(
-		(item0: any) => valueText(item0, fixedText) !== undefined
-	)
+	const flags = keywordItems(node_byte, 'b', undefined).some((item0: any) => valueText(item0, fixedText) !== undefined)
 		? ['byte']
 		: [];
-	if (unreadable.length > 0) return kept(node, { reason: 'modifiers', modifiers: unreadable }, carried);
 	const structure0 = {
 		$path: 'literal.character',
+		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(content_seated === undefined ? {} : { content: read(content_seated, carried, 2) })
 	};
-	const unread = lostIn(node_byte, false, meaning0) ? 'byte' : undefined;
+	const unread = lostIn(node_byte, false, meaning0) && !flags.includes('byte') ? 'byte' : undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
@@ -21855,17 +21853,15 @@ const literal_character$150 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'literal.character', carried);
 	const content_seated = route219(node);
 	const node_byte = node.byte();
-	const unreadable = keywordItems(node_byte, 'b', undefined).some(
-		(item0: any) => valueText(item0, fixedText) !== undefined
-	)
+	const flags = keywordItems(node_byte, 'b', undefined).some((item0: any) => valueText(item0, fixedText) !== undefined)
 		? ['byte']
 		: [];
-	if (unreadable.length > 0) return kept(node, { reason: 'modifiers', modifiers: unreadable }, carried);
 	const structure0 = {
 		$path: 'literal.character',
+		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(content_seated === undefined ? {} : { content: read(content_seated, carried, 2) })
 	};
-	const unread = lostIn(node_byte, false, meaning0) ? 'byte' : undefined;
+	const unread = lostIn(node_byte, false, meaning0) && !flags.includes('byte') ? 'byte' : undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
@@ -21881,17 +21877,15 @@ const literal_character$147 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'literal.character', carried);
 	const content_seated = route220(node);
 	const node_byte = node.byte();
-	const unreadable = keywordItems(node_byte, 'b', undefined).some(
-		(item0: any) => valueText(item0, fixedText) !== undefined
-	)
+	const flags = keywordItems(node_byte, 'b', undefined).some((item0: any) => valueText(item0, fixedText) !== undefined)
 		? ['byte']
 		: [];
-	if (unreadable.length > 0) return kept(node, { reason: 'modifiers', modifiers: unreadable }, carried);
 	const structure0 = {
 		$path: 'literal.character',
+		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(content_seated === undefined ? {} : { content: read(content_seated, carried, 2) })
 	};
-	const unread = lostIn(node_byte, false, meaning0) ? 'byte' : undefined;
+	const unread = lostIn(node_byte, false, meaning0) && !flags.includes('byte') ? 'byte' : undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
@@ -21907,17 +21901,15 @@ const literal_character$149 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'literal.character', carried);
 	const content_seated = route221(node);
 	const node_byte = node.byte();
-	const unreadable = keywordItems(node_byte, 'b', undefined).some(
-		(item0: any) => valueText(item0, fixedText) !== undefined
-	)
+	const flags = keywordItems(node_byte, 'b', undefined).some((item0: any) => valueText(item0, fixedText) !== undefined)
 		? ['byte']
 		: [];
-	if (unreadable.length > 0) return kept(node, { reason: 'modifiers', modifiers: unreadable }, carried);
 	const structure0 = {
 		$path: 'literal.character',
+		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(content_seated === undefined ? {} : { content: read(content_seated, carried, 2) })
 	};
-	const unread = lostIn(node_byte, false, meaning0) ? 'byte' : undefined;
+	const unread = lostIn(node_byte, false, meaning0) && !flags.includes('byte') ? 'byte' : undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
@@ -21933,17 +21925,15 @@ const literal_character$148 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'literal.character', carried);
 	const content_seated = route222(node);
 	const node_byte = node.byte();
-	const unreadable = keywordItems(node_byte, 'b', undefined).some(
-		(item0: any) => valueText(item0, fixedText) !== undefined
-	)
+	const flags = keywordItems(node_byte, 'b', undefined).some((item0: any) => valueText(item0, fixedText) !== undefined)
 		? ['byte']
 		: [];
-	if (unreadable.length > 0) return kept(node, { reason: 'modifiers', modifiers: unreadable }, carried);
 	const structure0 = {
 		$path: 'literal.character',
+		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(content_seated === undefined ? {} : { content: read(content_seated, carried, 2) })
 	};
-	const unread = lostIn(node_byte, false, meaning0) ? 'byte' : undefined;
+	const unread = lostIn(node_byte, false, meaning0) && !flags.includes('byte') ? 'byte' : undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };

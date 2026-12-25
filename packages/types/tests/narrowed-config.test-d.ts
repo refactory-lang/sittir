@@ -16,7 +16,9 @@ declare enum Kind {
 	HereWord = 5,
 	Items = 6,
 	Call = 7,
-	Group = 8
+	Group = 8,
+	Param = 9,
+	Params = 10
 }
 
 interface Word {
@@ -59,6 +61,28 @@ interface Group {
 	readonly content: () => Word | Call | undefined;
 }
 
+interface Param {
+	readonly $type: Kind.Param;
+	readonly _names?: readonly Word[];
+	readonly _type: Word | Call;
+	readonly __slotNames__?: { readonly _names: 'names'; readonly _type: 'type' };
+	readonly names: () => readonly Word[];
+	readonly type: () => Word | Call;
+}
+interface Params {
+	readonly $type: Kind.Params;
+	readonly _elements: readonly Param[];
+	readonly __slotNames__?: { readonly _elements: 'elements' };
+	readonly elements: () => readonly Param[];
+}
+
+/** A parameter with no names, whose type is a word. */
+type BareParam = {
+	readonly $type: Kind.Param;
+	readonly names: () => readonly [];
+	readonly type: () => Word;
+};
+
 /** A path whose name is a word, whose items are words, and which starts at no kind above it. */
 type WordPath = {
 	readonly $type: Kind.Path;
@@ -88,17 +112,25 @@ interface PathNs extends NodeNs<Path, {}, Texts, Rows, Path, never, Kind.Path> {
 interface CallNs extends NodeNs<Call, {}, Texts, Rows, Call, never, Kind.Call> {}
 interface ItemsNs extends NodeNs<Items, {}, Texts, Rows, Items, never, Kind.Items> {}
 interface GroupNs extends NodeNs<Group, {}, Texts, Rows, Group, never, Kind.Group> {}
+interface ParamNs extends NodeNs<Param, {}, Texts, Rows, Param, never, Kind.Param, Param, never, 'type'> {}
+interface ParamsNs extends NodeNs<Params, {}, Texts, Rows, Params, never, Kind.Params> {}
 interface Rows {
 	readonly [Kind.Path]: PathNs;
 	readonly [Kind.Call]: CallNs;
 	readonly [Kind.Items]: ItemsNs;
 	readonly [Kind.Group]: GroupNs;
+	readonly [Kind.Param]: ParamNs;
+	readonly [Kind.Params]: ParamsNs;
 }
 
 type Wide = LooseValue<Path, {}, Texts, Rows>;
 type Narrow = LooseValue<WordPath, {}, Texts, Rows>;
 type Started = LooseValue<StartedPath, {}, Texts, Rows>;
 type Grouped = LooseValue<WordGroup, {}, Texts, Rows>;
+type Result = LooseValue<Params | BareParam, {}, Texts, Rows>;
+type Bare = LooseValue<BareParam, {}, Texts, Rows>;
+declare function bare<const V extends Bare>(value: V & RefuseUndeclared<V, Bare>): void;
+declare function result<const V extends Result>(value: V & RefuseUndeclared<V, Result>): void;
 declare function wide<const V extends Wide>(value: V & RefuseUndeclared<V, Wide>): void;
 declare function narrow<const V extends Narrow>(value: V & RefuseUndeclared<V, Narrow>): void;
 declare function started<const V extends Started>(value: V & RefuseUndeclared<V, Started>): void;
@@ -174,4 +206,26 @@ export function aValueThatIsNoConfigIsRefused(): void {
 	grouped([word]);
 	// @ts-expect-error a boolean is no config
 	grouped(true);
+}
+
+export function aNarrowedKindAmongOthersTakesWhatItsBareSlotReads(text: string): void {
+	result('a');
+	result(text);
+	result(word);
+	result({ $type: Kind.Param, type: 'a' });
+	// @ts-expect-error the type of a bare parameter is no call
+	result(call);
+	// @ts-expect-error a bare parameter has no names
+	result({ $type: Kind.Param, names: ['a'], type: 'a' });
+	// @ts-expect-error among several kinds a config names its own
+	result({ type: 'a' });
+}
+
+export function aListThatANarrowingLeavesOutIsNoRequiredKey(): void {
+	bare({ type: 'a' });
+	bare({ names: [], type: 'a' });
+	// @ts-expect-error a bare parameter has no names
+	bare({ names: ['a'], type: 'a' });
+	// @ts-expect-error its type is always read
+	bare({ names: [] });
 }

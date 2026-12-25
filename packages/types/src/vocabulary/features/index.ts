@@ -115,6 +115,7 @@ export type { HigherRankPolymorphism } from './parametric-polymorphism/bounded-q
 export type { HtmlComments } from './html-comments/index.ts';
 export type { IdentityComparison } from './identity-comparison/index.ts';
 export type { IfAlternative } from './if-alternative/index.ts';
+export type { ImaginaryIntegerRadixes } from './complex-numbers/imaginary-integer-radixes/index.ts';
 export type { ImplicitConcatenation } from './implicit-concatenation/index.ts';
 export type { ImportAliases } from './modules/import-aliases/index.ts';
 export type { ImportLists } from './modules/namespace-imports/import-lists/index.ts';
@@ -138,6 +139,7 @@ export type { KeyValuePairs } from './key-value-pairs/index.ts';
 export type { LabeledControlFlow } from './labeled-control-flow/index.ts';
 export type { LabeledStatements } from './labeled-control-flow/labeled-statements/index.ts';
 export type { LeadingPointFloats } from './leading-point-floats/index.ts';
+export type { LegacyOctals } from './legacy-octals/index.ts';
 export type { LetPatterns } from './match-expressions/let-patterns/index.ts';
 export type { Lifetimes } from './parametric-polymorphism/lifetimes/index.ts';
 export type { LineDocComments } from './line-doc-comments/index.ts';

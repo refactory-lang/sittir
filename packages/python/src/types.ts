@@ -3710,8 +3710,9 @@ export interface DictPattern {
 	};
 	readonly __inputHints__?: {
 		readonly elements?:
+			| NonEmptyArray<KeyValuePattern>
 			| readonly [...KeyValuePattern[], KeyValuePattern | SplatPatternDictionary]
-			| readonly []
+			| readonly KeyValuePattern[]
 			| undefined;
 	};
 	readonly __wrapperHints__?: {
@@ -3719,8 +3720,9 @@ export interface DictPattern {
 	};
 	readonly __looseHints__?: {
 		readonly elements?:
+			| NonEmptyArray<KeyValuePattern>
 			| readonly [...KeyValuePattern[], KeyValuePattern | SplatPatternDictionary]
-			| readonly []
+			| readonly KeyValuePattern[]
 			| DictPatternElements;
 	};
 	readonly __bareNodes__?: {
@@ -3741,7 +3743,10 @@ export interface DictPattern {
 			readonly elements: ListSlotHint<T.DictPatternElements.BuildArgs, true>;
 		};
 	};
-	readonly elements: () => readonly [...KeyValuePattern[], KeyValuePattern | SplatPatternDictionary] | undefined;
+	readonly elements: () =>
+		| NonEmptyArray<KeyValuePattern>
+		| readonly [...KeyValuePattern[], KeyValuePattern | SplatPatternDictionary]
+		| undefined;
 }
 
 export interface KeyValuePattern {
@@ -5647,7 +5652,9 @@ export interface ListPatternCasePatterns {
 
 export interface DictPatternElements {
 	readonly $type: TSKindId.DictPatternElements;
-	readonly _item: readonly [...KeyValuePattern[], KeyValuePattern | SplatPatternDictionary];
+	readonly _item:
+		| NonEmptyArray<KeyValuePattern>
+		| readonly [...KeyValuePattern[], KeyValuePattern | SplatPatternDictionary];
 	readonly _delimiter?: Delimiter;
 	readonly __slotNames__?: {
 		readonly _item: 'items';
@@ -5656,7 +5663,12 @@ export interface DictPatternElements {
 		readonly item: _N17;
 	};
 	readonly __slotHints__?: {
-		readonly items: SlotHint<[...T.KeyValuePattern[], T.KeyValuePattern | T.SplatPatternDictionary], false, true>;
+		readonly items: SlotHint<
+			| [T.KeyValuePattern, ...T.KeyValuePattern[]]
+			| [...T.KeyValuePattern[], T.KeyValuePattern | T.SplatPatternDictionary],
+			false,
+			true
+		>;
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
 		readonly $listView: ListViewHint<
 			T.KeyValuePattern | T.SplatPatternDictionary,
@@ -5665,7 +5677,9 @@ export interface DictPatternElements {
 			}
 		>;
 	};
-	readonly items: () => readonly [...KeyValuePattern[], KeyValuePattern | SplatPatternDictionary];
+	readonly items: () =>
+		| NonEmptyArray<KeyValuePattern>
+		| readonly [...KeyValuePattern[], KeyValuePattern | SplatPatternDictionary];
 }
 
 export interface Subscripts {
@@ -6250,7 +6264,7 @@ export interface FloatPoint {
 	readonly _marker?: 'e' | 'E';
 	readonly _exponent_sign?: '-' | '+';
 	readonly _exponent?: string;
-	readonly _imaginary?: string;
+	readonly _imaginary?: 'j' | 'J';
 	readonly __slotNames__?: {
 		readonly _integer: 'integer';
 		readonly _fraction: 'fraction';
@@ -6267,7 +6281,7 @@ export interface FloatPoint {
 		readonly fraction: SlotHint<string | number | bigint, true>;
 		readonly exponentSign: SlotHint<'-' | '+', true>;
 		readonly exponent: SlotHint<string | number | bigint, true>;
-		readonly imaginary: SlotHint<string, true>;
+		readonly imaginary: SlotHint<'j' | 'J', true>;
 		readonly marker: SlotHint<'e' | 'E', true>;
 		readonly $branch: BranchHint<'exponentSign' | 'exponent' | 'marker', 'marker' | 'exponent', 'exponent'>;
 	};
@@ -6276,7 +6290,7 @@ export interface FloatPoint {
 	readonly marker: () => 'e' | 'E' | undefined;
 	readonly exponentSign: () => '-' | '+' | undefined;
 	readonly exponent: () => string | undefined;
-	readonly imaginary: () => string | undefined;
+	readonly imaginary: () => 'j' | 'J' | undefined;
 }
 
 export interface FloatLeadingPoint {
@@ -6286,7 +6300,7 @@ export interface FloatLeadingPoint {
 	readonly _marker?: 'e' | 'E';
 	readonly _exponent_sign?: '-' | '+';
 	readonly _exponent?: string;
-	readonly _imaginary?: string;
+	readonly _imaginary?: 'j' | 'J';
 	readonly __slotNames__?: {
 		readonly _integer: 'integer';
 		readonly _fraction: 'fraction';
@@ -6303,7 +6317,7 @@ export interface FloatLeadingPoint {
 		readonly fraction: SlotHint<string | number | bigint>;
 		readonly exponentSign: SlotHint<'-' | '+', true>;
 		readonly exponent: SlotHint<string | number | bigint, true>;
-		readonly imaginary: SlotHint<string, true>;
+		readonly imaginary: SlotHint<'j' | 'J', true>;
 		readonly marker: SlotHint<'e' | 'E', true>;
 		readonly $branch: BranchHint<'exponentSign' | 'exponent' | 'marker', 'marker' | 'exponent', 'exponent'>;
 	};
@@ -6312,7 +6326,7 @@ export interface FloatLeadingPoint {
 	readonly marker: () => 'e' | 'E' | undefined;
 	readonly exponentSign: () => '-' | '+' | undefined;
 	readonly exponent: () => string | undefined;
-	readonly imaginary: () => string | undefined;
+	readonly imaginary: () => 'j' | 'J' | undefined;
 }
 
 export interface FloatScientific {
@@ -6321,7 +6335,7 @@ export interface FloatScientific {
 	readonly _marker: 'e' | 'E';
 	readonly _exponent_sign?: '-' | '+';
 	readonly _exponent: string;
-	readonly _imaginary?: string;
+	readonly _imaginary?: 'j' | 'J';
 	readonly __slotNames__?: {
 		readonly _integer: 'integer';
 		readonly _marker: 'marker';
@@ -6336,14 +6350,14 @@ export interface FloatScientific {
 		readonly integer: SlotHint<string | number | bigint>;
 		readonly exponentSign: SlotHint<'-' | '+', true>;
 		readonly exponent: SlotHint<string | number | bigint>;
-		readonly imaginary: SlotHint<string, true>;
+		readonly imaginary: SlotHint<'j' | 'J', true>;
 		readonly marker: SlotHint<'e' | 'E'>;
 	};
 	readonly integer: () => string;
 	readonly marker: () => 'e' | 'E';
 	readonly exponentSign: () => '-' | '+' | undefined;
 	readonly exponent: () => string;
-	readonly imaginary: () => string | undefined;
+	readonly imaginary: () => 'j' | 'J' | undefined;
 }
 
 export interface EscapeSequenceUnicodeFixed {
@@ -19653,69 +19667,101 @@ export namespace DictPatternElements {
 	export type Loose = LooseFor<TSKindId.DictPatternElements>;
 	export type LooseConfig = LooseConfigFor<TSKindId.DictPatternElements>;
 	export type BuildArgs =
-		| [...elements: [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]]
 		| [
-				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
-				...elements: [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]
-		  ]
-		| [elements: ListItems<[...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]>]
-		| [
-				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
-				elements: ListItems<[...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]>
-		  ];
-	export type LooseArgs =
-		| [
-				...elements: [
-					...LooseValue<T.KeyValuePattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[],
-					LooseValue<
-						T.KeyValuePattern | T.SplatPatternDictionary,
-						T.LeafScalarMap,
-						T.LeafStringMap,
-						T.NamespaceMap,
-						BareNodesAt<T.DictPatternElements, 'item'>
-					>
-				]
+				...elements:
+					| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+					| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]
 		  ]
 		| [
 				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
-				...elements: [
-					...LooseValue<T.KeyValuePattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[],
-					LooseValue<
-						T.KeyValuePattern | T.SplatPatternDictionary,
-						T.LeafScalarMap,
-						T.LeafStringMap,
-						T.NamespaceMap,
-						BareNodesAt<T.DictPatternElements, 'item'>
-					>
-				]
+				...elements:
+					| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+					| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]
 		  ]
 		| [
 				elements: ListItems<
-					[
-						...LooseValue<T.KeyValuePattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[],
-						LooseValue<
-							T.KeyValuePattern | T.SplatPatternDictionary,
-							T.LeafScalarMap,
-							T.LeafStringMap,
-							T.NamespaceMap,
-							BareNodesAt<T.DictPatternElements, 'item'>
-						>
-					]
+					| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+					| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]
 				>
 		  ]
 		| [
 				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				elements: ListItems<
-					[
-						...LooseValue<T.KeyValuePattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[],
-						LooseValue<
-							T.KeyValuePattern | T.SplatPatternDictionary,
-							T.LeafScalarMap,
-							T.LeafStringMap,
-							T.NamespaceMap,
-							BareNodesAt<T.DictPatternElements, 'item'>
-						>
-					]
+					| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+					| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]
+				>
+		  ];
+	export type LooseArgs =
+		| [
+				...elements:
+					| [
+							LooseValue<T.KeyValuePattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>,
+							...LooseValue<T.KeyValuePattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[]
+					  ]
+					| [
+							...LooseValue<T.KeyValuePattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[],
+							LooseValue<
+								T.KeyValuePattern | T.SplatPatternDictionary,
+								T.LeafScalarMap,
+								T.LeafStringMap,
+								T.NamespaceMap,
+								BareNodesAt<T.DictPatternElements, 'item'>
+							>
+					  ]
+		  ]
+		| [
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+				...elements:
+					| [
+							LooseValue<T.KeyValuePattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>,
+							...LooseValue<T.KeyValuePattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[]
+					  ]
+					| [
+							...LooseValue<T.KeyValuePattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[],
+							LooseValue<
+								T.KeyValuePattern | T.SplatPatternDictionary,
+								T.LeafScalarMap,
+								T.LeafStringMap,
+								T.NamespaceMap,
+								BareNodesAt<T.DictPatternElements, 'item'>
+							>
+					  ]
+		  ]
+		| [
+				elements: ListItems<
+					| [
+							LooseValue<T.KeyValuePattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>,
+							...LooseValue<T.KeyValuePattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[]
+					  ]
+					| [
+							...LooseValue<T.KeyValuePattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[],
+							LooseValue<
+								T.KeyValuePattern | T.SplatPatternDictionary,
+								T.LeafScalarMap,
+								T.LeafStringMap,
+								T.NamespaceMap,
+								BareNodesAt<T.DictPatternElements, 'item'>
+							>
+					  ]
+				>
+		  ]
+		| [
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+				elements: ListItems<
+					| [
+							LooseValue<T.KeyValuePattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>,
+							...LooseValue<T.KeyValuePattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[]
+					  ]
+					| [
+							...LooseValue<T.KeyValuePattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[],
+							LooseValue<
+								T.KeyValuePattern | T.SplatPatternDictionary,
+								T.LeafScalarMap,
+								T.LeafStringMap,
+								T.NamespaceMap,
+								BareNodesAt<T.DictPatternElements, 'item'>
+							>
+					  ]
 				>
 		  ]
 		| [list: Admit<T.DictPatternElements> | T.DictPatternElements.LooseConfig]

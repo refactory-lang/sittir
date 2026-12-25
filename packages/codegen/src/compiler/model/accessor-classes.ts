@@ -2,7 +2,7 @@
 import type { LeadEffect } from '../../dsl/verbs/effects.ts';
 import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import type { NodeMap } from '../types.ts';
-import { storageNodeOf, AbstractAssembledCompound, AssembledList, isMultiple, valueParseKindsOf, type AssembledNonterminal } from './node-map.ts';
+import { storageNodeOf, AbstractAssembledCompound, AssembledList, isMultiple, isPatternValue, isTerminalValue, valueParseKindsOf, type AssembledNonterminal } from './node-map.ts';
 import { isTextEnum, resolveFieldStorageInfo } from './field-storage.ts';
 
 export type AccessorValueClass = 'boolean' | 'count' | 'flags' | 'choice' | 'single' | 'list';
@@ -60,10 +60,13 @@ const isNodePair = (
 	led: LedLists
 ): boolean => classes.size === 2 && classes.has('single') && classes.has('list') && singles.every((slot) => holdsAContainer(slot, nodeMap, led));
 
+const readText = (slots: readonly AssembledNonterminal[], nodeMap: NodeMap): boolean =>
+	slots.every((slot) => !isMultiple(slot) && resolveFieldStorageInfo(slot, nodeMap).kind === 'verbatim' && slot.values.every((value) => isTerminalValue(value) || isPatternValue(value)));
+
 export function accessorClassClashes(nodeMap: NodeMap, leads: readonly LeadEffect[] = []): AccessorClassClash[] {
 	const led: LedLists = new Map(leads.map((lead) => [lead.receiver, lead.list]));
 	const byName = new Map<string, Map<AccessorValueClass, string[]>>();
-	const singlesByName = new Map<string, AssembledNonterminal[]>();
+	const slotsByName = new Map<string, AssembledNonterminal[]>();
 	for (const node of nodeMap.nodes.values()) {
 		const nodeStorage = storageNodeOf(node);
 		if (!(nodeStorage instanceof AbstractAssembledCompound) || !node.userFacing) continue;
@@ -71,11 +74,15 @@ export function accessorClassClashes(nodeMap: NodeMap, leads: readonly LeadEffec
 			const classes = byName.get(slot.propertyName) ?? byName.set(slot.propertyName, new Map()).get(slot.propertyName)!;
 			const valueClass = accessorValueClassOf(slot, nodeMap);
 			(classes.get(valueClass) ?? classes.set(valueClass, []).get(valueClass)!).push(node.kind);
-			if (valueClass === 'single') (singlesByName.get(slot.propertyName) ?? singlesByName.set(slot.propertyName, []).get(slot.propertyName)!).push(slot);
+			(slotsByName.get(slot.propertyName) ?? slotsByName.set(slot.propertyName, []).get(slot.propertyName)!).push(slot);
 		}
 	}
 	return [...byName]
-		.filter(([name, classes]) => classes.size > 1 && !isNodePair(classes, singlesByName.get(name) ?? [], nodeMap, led))
+		.filter(([name, classes]) => {
+			const slots = slotsByName.get(name) ?? [];
+			const singles = slots.filter((slot) => accessorValueClassOf(slot, nodeMap) === 'single');
+			return classes.size > 1 && !isNodePair(classes, singles, nodeMap, led) && !readText(slots, nodeMap);
+		})
 		.map(([name, classes]) => ({ name, classes }));
 }
 

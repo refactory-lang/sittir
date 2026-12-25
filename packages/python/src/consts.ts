@@ -33,7 +33,7 @@ export const TOKEN_INTERIORS = {
 	},
 	float_leading_point: {
 		regex:
-			'^(?<integer>[0-9](?:_?[0-9])*_?)?\\.(?<fraction>[0-9](?:_?[0-9])*_?)(?:(?<marker>e|E)?(?<exponent_sign>-|\\+)?(?<exponent>[0-9](?:_?[0-9])*_?)?)?(?<imaginary>(?:[jJ]))?$',
+			'^(?<integer>[0-9](?:_?[0-9])*_?)?\\.(?<fraction>[0-9](?:_?[0-9])*_?)(?:(?<marker>e|E)?(?<exponent_sign>-|\\+)?(?<exponent>[0-9](?:_?[0-9])*_?)?)?(?<imaginary>j|J)?$',
 		slots: [
 			{ name: 'integer', propertyName: 'integer' },
 			{ name: 'fraction', propertyName: 'fraction' },
@@ -45,7 +45,7 @@ export const TOKEN_INTERIORS = {
 	},
 	float_point: {
 		regex:
-			'^(?<integer>[0-9](?:_?[0-9])*_?)\\.(?<fraction>[0-9](?:_?[0-9])*_?)?(?:(?<marker>e|E)?(?<exponent_sign>-|\\+)?(?<exponent>[0-9](?:_?[0-9])*_?)?)?(?<imaginary>(?:[jJ]))?$',
+			'^(?<integer>[0-9](?:_?[0-9])*_?)\\.(?<fraction>[0-9](?:_?[0-9])*_?)?(?:(?<marker>e|E)?(?<exponent_sign>-|\\+)?(?<exponent>[0-9](?:_?[0-9])*_?)?)?(?<imaginary>j|J)?$',
 		slots: [
 			{ name: 'integer', propertyName: 'integer' },
 			{ name: 'fraction', propertyName: 'fraction' },
@@ -57,7 +57,7 @@ export const TOKEN_INTERIORS = {
 	},
 	float_scientific: {
 		regex:
-			'^(?<integer>[0-9](?:_?[0-9])*_?)(?<marker>e|E)(?<exponent_sign>-|\\+)?(?<exponent>[0-9](?:_?[0-9])*_?)(?<imaginary>(?:[jJ]))?$',
+			'^(?<integer>[0-9](?:_?[0-9])*_?)(?<marker>e|E)(?<exponent_sign>-|\\+)?(?<exponent>[0-9](?:_?[0-9])*_?)(?<imaginary>j|J)?$',
 		slots: [
 			{ name: 'integer', propertyName: 'integer' },
 			{ name: 'marker', propertyName: 'marker' },

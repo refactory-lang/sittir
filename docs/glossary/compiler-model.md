@@ -5579,7 +5579,7 @@ The value class a slot's low-level accessor belongs to: `boolean` for a boolean 
 
 ### `packages/codegen/src/compiler/model/accessor-classes.ts::accessorClassClashes`
 
-The accessor names that hold more than one value class across the user-facing nodes, each with its classes and the kinds that hold each class. A list, and a single slot that only wraps a list, under one name are the one sanctioned pair, so `isNodePair` leaves that name out. A wrapper may hold a keyword or a setting beside its list: typescript's `attributes` is a list on a class and one `import_attribute` on an import, whose `with` or `assert` is a choice beside its list. A wrapper that holds another node beside its list still clashes.
+The accessor names that hold more than one value class across the user-facing nodes, each with its classes and the kinds that hold each class. A list, and a single slot that only wraps a list, under one name are the one sanctioned pair, so `isNodePair` leaves that name out. A wrapper may hold a keyword or a setting beside its list: typescript's `attributes` is a list on a class and one `import_attribute` on an import, whose `with` or `assert` is a choice beside its list. A wrapper that holds another node beside its list still clashes. A name whose every slot reads as text is no clash either, whether the grammar lists the texts or leaves them free: rust's `suffix` is one of a few on an integer and any on a float.
 
 ### `packages/codegen/src/compiler/model/accessor-classes.ts::accessorClassDiagnostics`
 
@@ -8484,6 +8484,10 @@ On a slot of a fold's display, the slots of the same name under each kind the fo
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledList::singleElementNoTrailingKinds`
 
 The kinds a terminated list writes alone: a single element of one of them renders no separator after it (rust's `(..)`, beside `(p,)`). Read from link's separator stamp; empty for a list with none. The render module asks the single element's kind (`KindTest::kind_in`) only for a list that stamps one, so every other list's trailing condition is unchanged; a separator read from the source is still written.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledList::lastElementNoTrailingKinds`
+
+The kinds after which a list writes no trailing separator, whatever its `delimiter` option says: Go's label at the end of a block. Read from link's separator stamp; empty for a list with none. The render module asks the last element's kind only for a list that stamps one.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::finalSeatValuesOf`
 

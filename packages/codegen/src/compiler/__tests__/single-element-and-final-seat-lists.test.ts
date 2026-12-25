@@ -47,6 +47,18 @@ const TUPLE = {
 	].join(', ')
 };
 
+const BLOCK = {
+	extras: '/\\s/',
+	rules: [
+		'source: ($) => repeat($.block)',
+		"block: ($) => seq('{', optional($.statement_list), '}')",
+		"statement_list: ($) => choice(seq($.statement, repeat(seq(choice(/\\n+/, ';'), $.statement)), optional(seq(choice(/\\n+/, ';'), optional($.label)))), $.label)",
+		"statement: ($) => seq($.word, '++')",
+		"label: ($) => seq($.word, ':')",
+		'word: () => /[a-z]+/'
+	].join(', ')
+};
+
 const kindsOf = (slot: AssembledNonterminal): string[] => slot.values.flatMap((v) => (isNodeRef(v) ? [storageKindOfRef(v.node) ?? '?'] : []));
 const listOf = (nodeMap: NodeMap, kind: string): AssembledList => {
 	const node = storageNodeOf(nodeMap.nodes.get(kind)!);
@@ -104,19 +116,18 @@ describe('a separated list whose last position takes a kind of its own', () => {
 		expect(values(true).sort()).toEqual(['pair', 'rest']);
 	});
 
-	it('types the builder elements as pairs, then a last pair or rest, so a rest before a pair or a second rest is refused', () => {
+	it('types the builder elements as pairs alone, or pairs then a last pair or rest, so a rest before a pair or a second rest is refused', () => {
 		const kindEntries = collectKindEntries(nodeMap, generatedIdTables);
 		const surface = separatedListSurface(nodeMap.nodes.get('mapping_elements') as AssembledList, nodeMap, kindEntries);
-		expect(surface.elementsType).toMatch(/^\[\.\.\.Admit<T\.Pair>\[\], Admit<T\.(Pair \| T\.Rest|Rest \| T\.Pair)>\]$/);
+		expect(surface.elementsType).toMatch(/^\[Admit<T\.Pair>, \.\.\.Admit<T\.Pair>\[\]\] \| \[\.\.\.Admit<T\.Pair>\[\], Admit<T\.(Pair \| T\.Rest|Rest \| T\.Pair)>\]$/);
 	});
 
-	it('declares the same positions in the rows both builders take', () => {
+	it('takes the same lists in the rows of both builders: one pair or more, or pairs before a last pair or rest', () => {
 		const { buildArgs, looseArgs } = builtTypeSurfaceOf(nodeMap.nodes.get('mapping_elements')!, nodeMap, collectKindEntries(nodeMap, generatedIdTables))!;
-		const kindsAt = (type: string) => type.match(/T\.(Pair|Rest)\b/g)!.sort();
 		for (const row of [buildArgs, looseArgs]) {
-			const forms = [...row.matchAll(/\[\.\.\.([^[\]]*)\[\], ([^[\]]*)\]/g)].map(([, rest, last]) => [kindsAt(rest!), kindsAt(last!)]);
-			expect(forms.length).toBe(row.match(/elements: /g)!.length);
-			for (const form of forms) expect(form).toEqual([['T.Pair'], ['T.Pair', 'T.Rest']]);
+			const lists = [...row.matchAll(/\[\(([^()]*)\), \.\.\.\([^()]*\)\[\]\] \| \[\.\.\.\(([^()]*)\)\[\], \(([^()]*)\)\]/g)].map(([, ...elements]) => elements.map((element) => element!.match(/T\.(Pair|Rest)\b/g)));
+			expect(lists.length).toBe(row.match(/elements: /g)!.length);
+			for (const list of lists) expect(list.map((kinds) => [...kinds!].sort())).toEqual([['T.Pair'], ['T.Pair'], ['T.Pair', 'T.Rest']]);
 		}
 	});
 
@@ -138,11 +149,11 @@ describe('a terminated list beside a lone element written without its separator'
 		({ nodeMap, generatedIdTables } = assemblePredicted(raw));
 	}, 120_000);
 
-	it('enrich keeps the choice of the list and its lone element as written', () => {
+	it('enrich keeps the choice of the list and its lone element as written, and labels the lone element as the others', () => {
 		expect((raw.layerDiagnostics ?? []).map((d) => d.code)).toEqual([]);
 		const body = raw.rules.tuple_elements as { type: string; members: { type: string; name?: string }[] };
 		expect(body.type).toBe('CHOICE');
-		expect(body.members.map((m) => m.type)).toEqual(['SEQ', 'SYMBOL']);
+		expect(body.members).toMatchObject([{ type: 'SEQ' }, { type: 'FIELD', name: 'item', content: { type: 'SYMBOL', name: 'rest' } }]);
 		expect(annotated(body)).toBe(false);
 	});
 
@@ -229,5 +240,67 @@ describe('such lists with their elements in a field, and the added kind shown un
 			)
 		);
 		expect(listOf(nodeMap, 'tuple_elements').singleElementNoTrailingKinds).toEqual(['rest']);
+	});
+});
+
+describe('a separated list written with its last element after the repeated ones', () => {
+	it('assembles as one never-empty list whose last position is no place of its own', async () => {
+		const rules = [
+			'source: ($) => repeat($.mapping)',
+			"mapping: ($) => seq('{', optional($.mapping_elements), '}')",
+			"mapping_elements: ($) => seq(repeat(seq($.pair, ',')), $.pair, optional(','))",
+			"pair: ($) => seq($.word, ':', $.word)",
+			'word: () => /[a-z]+/'
+		].join(', ');
+		const { nodeMap } = assemblePredicted(await evaluateTempGrammar({ extras: '/\\s/', rules }, ''));
+		const list = listOf(nodeMap, 'mapping_elements');
+		expect([...list.elementKinds]).toEqual(['pair']);
+		expect(list.nonEmpty).toBe(true);
+		expect(list.separator).toBe(',');
+		expect(list.trailingDelimiter).toBe('optional');
+		expect(finalSeatOf(canonicalSeparatedListField(list))).toBeUndefined();
+	}, 120_000);
+});
+
+describe('a separated list whose last separator may bring one element of a kind of its own, beside that kind alone', () => {
+	let raw: ProjectedGrammar<RawGrammar>;
+	let nodeMap: NodeMap;
+	let generatedIdTables: GeneratedIdTables;
+
+	beforeAll(async () => {
+		raw = await evaluateTempGrammar(BLOCK, '');
+		({ nodeMap, generatedIdTables } = assemblePredicted(raw));
+	}, 120_000);
+
+	it('enrich keeps the choice as written and hoists nothing out of it', () => {
+		expect((raw.layerDiagnostics ?? []).map((d) => d.code)).toEqual([]);
+		expect((raw.rules.statement_list as { type: string }).type).toBe('CHOICE');
+		expect(annotated(raw.rules.statement_list)).toBe(false);
+		expect(Object.keys(raw.rules).filter((name) => /statement_list./.test(name))).toEqual(['statement_list_text']);
+	});
+
+	it('assembles one never-empty list kind, whose last element alone may be of the added kind', () => {
+		const list = listOf(nodeMap, 'statement_list');
+		expect([...list.elementKinds].sort()).toEqual(['label', 'statement']);
+		expect(list.nonEmpty).toBe(true);
+		expect(list.terminatedSeparator).toBe(false);
+		expect(list.trailingDelimiter).toBe('optional');
+		expect(list.lastElementNoTrailingKinds).toEqual(['label']);
+		const seat = finalSeatOf(canonicalSeparatedListField(list))!;
+		expect(kindsOf(seat.rest)).toEqual(['statement']);
+		expect(kindsOf(seat.last).sort()).toEqual(['label', 'statement']);
+	});
+
+	it('reads its items through the kind that holds it', () => {
+		expect(wrapperChainsOf(nodeMap).filter(({ holder }) => holder === 'block').map(({ wrappers }) => wrappers)).toEqual([['statement_list']]);
+	});
+
+	it('writes no separator after a last element of the added kind', () => {
+		expect(trailingOf(nodeMap, generatedIdTables, 'statement_list')).toEqual({ mode: 'optional', exceptLastKindIds: [nodeMap.nodes.get('label')!.kindId!] });
+	});
+
+	it('takes a never-empty list of the repeated kind from either end, or one whose last element may be of either kind', () => {
+		const surface = separatedListSurface(listOf(nodeMap, 'statement_list'), nodeMap, collectKindEntries(nodeMap, generatedIdTables));
+		expect(surface.itemsType).toMatch(/^\[Admit<T\.Statement>, \.\.\.Admit<T\.Statement>\[\]\] \| \[\.\.\.Admit<T\.Statement>\[\], Admit<T\.(Statement \| T\.Label|Label \| T\.Statement)>\]$/);
 	});
 });

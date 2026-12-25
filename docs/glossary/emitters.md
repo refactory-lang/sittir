@@ -8765,7 +8765,7 @@ Wraps an element type in parentheses only when it has a union at its top level. 
  */
 ```
 
-A list whose element slot has a final seat (`finalSeatOf`) types its elements as the repeated kinds, then the last (`slotListTypeOf`): `[...Admit<T.Pair>[], Admit<T.Pair | T.Rest>]` refuses a rest before a pair and a second rest at compile time. The strict, raw and storage forms all take that shape; every other list keeps `arrayTypeOf`.
+A list whose element slot has a final seat (`finalSeatOf`) types its elements as the repeated kinds, then the last (`slotListTypeOf`): `[...Admit<T.Pair>[], Admit<T.Pair | T.Rest>]` refuses a rest before a pair and a second rest at compile time. The strict, raw and storage forms all take that shape; every other list keeps `arrayTypeOf`. Where the last position also takes every repeated kind (`shared.ts::lastTakesRest`), a non-empty array of the repeated kinds is a second arm of the type: such an array fits the slot, but TypeScript relates `[E, ...E[]]` to `[...E[], E | X]` in neither direction.
 
 #### body
 
@@ -12709,7 +12709,11 @@ Writes `FoldFacts` in the grammar's internal types module when the grammar has f
 
 ### `packages/codegen/src/emitters/types.ts::foldSlotType`
 
-What text builds at one slot of a fold, as the generated resolver decides it (`compiler/model/bare-text.ts::slotTextKinds`). `texts` maps each keyword or enum member's text to its kind id, and a text a keyword branch claims to that branch's kind. `leaf` is the union of the leaves other text builds and the kinds it goes into as a leaf (`leafArms`), or `never` where other text goes to a compound kind's coercer. A slot that reads through its wrapper is described by the last slot of the chain, the one its accessor returns.
+What text builds at one slot of a fold, as the generated resolver decides it (`compiler/model/bare-text.ts::slotTextKinds`). `texts` maps each keyword or enum member's text to its kind id, and a text a keyword branch claims to that branch's kind. `leaf` is the union of the leaves other text builds and the kinds it goes into as a leaf (`leafArms`), or `never` where other text goes to a compound kind's coercer. A slot that reads through its wrapper is described by the last slot of the chain, the one its accessor returns, and `through` names the accessor of the wrapper by the wrapper's kind id, for a wrapper passed whole (`FoldThrough`).
+
+### `packages/codegen/src/emitters/types.ts::leftOutRead`
+
+What a fold's accessor returns for a slot the narrowing copy leaves out: an empty list for a list slot, as the accessor of a list never returns `undefined`, and `undefined` for any other.
 
 ### `packages/codegen/src/emitters/boundary-arms.ts::BoundarySide`
 
@@ -13559,7 +13563,15 @@ The type of a list slot: an array of the element type, or, when the slot has a f
 
 ### `packages/codegen/src/emitters/shared.ts::slotListType`
 
-The type expression behind `slotListTypeOf`: the same choice between an array and a tuple with a final value, over elements that are already type expressions. A list held to one item (`node-map.ts::slotMaximum`) is a tuple of one, or that or an empty one where it may be empty. `slotListTypeOf` is its printer for the producers that hold element text.
+The type expression behind `slotListTypeOf`: the same choice between an array and a tuple with a final value, over elements that are already type expressions. A final value whose position takes the repeated kinds too adds a non-empty array of those as an arm of its own (`lastTakesRest`). A list held to one item (`node-map.ts::slotMaximum`) is a tuple of one, or that or an empty one where it may be empty. `slotListTypeOf` is its printer for the producers that hold element text.
+
+### `packages/codegen/src/emitters/shared.ts::lastTakesRest`
+
+Whether a list's final seat takes every kind its repeated elements have, so that a list of those alone is one it takes: a Go block of statements, with or without a label at its end. The two sets are compared by the kinds the slots store.
+
+### `packages/codegen/src/emitters/shared.ts::possiblyEmptyListTypes`
+
+The arms of the type of a list that may be empty: a plain array for a list with no final seat; otherwise its non-empty type (`slotListType`) and the empty case, an array of the repeated kinds where the last position takes them (`lastTakesRest`) and an empty tuple where it doesn't. The storage and accessor types of a list slot (`types.ts`) both read it.
 
 ### `packages/codegen/src/emitters/shared.ts::spelledReadExpr`
 
@@ -13852,6 +13864,10 @@ Where a fold builder's input holds its slots: `slots`, each slot in a type param
 ### `packages/codegen/src/emitters/factories.ts::foldBuiltType`
 
 The return type of a fold's builder, strict or loose, or `undefined` for a kind that is no fold. A fold position narrows its slot type to the grammar kind it holds, so a builder that returned the fold's widest type would be refused where its input fits (a parsed case tuple's case patterns rebuilt with `bareTuplePattern` and placed at `case_clause.pattern`) and accepted where it does not. It writes only how the input is put as a config of the fold's slots (`FoldInput`) and names the grammar's `FoldFacts` for the rest, so what a slot builds from text or a scalar has one source for every builder. A fold that holds its own kind is flagged (`holdsOwnKind`), since its builder takes a node of that kind as the slot's value. The loose emitter declares the builder as an overload with this return over an implementation that keeps the builder's own return type, since the body can't produce a type that depends on its input.
+
+### `packages/codegen/src/emitters/factories.ts::forwardedFoldType`
+
+The return type of a fold's builder that forwards its arguments to the builder of the one list it holds: the fold narrowed to what the arguments build (`foldBuiltType` over that one slot), so `parameterList(p)` fits a receiver, which takes no variadic parameter. `undefined` for a kind that is no fold, has another slot, or whose forwarded builder infers no single type; its caller then keeps the implementation's own return type.
 
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::foldTypeHolding`
 

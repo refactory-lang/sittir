@@ -96,7 +96,7 @@ export interface RenderListInput {
 	readonly before: SeparatorSpacingInput;
 	readonly after: SeparatorSpacingInput;
 	readonly leading: { readonly mode: DelimiterMode | 'none'; readonly opensItems?: true };
-	readonly trailing: { readonly mode: DelimiterMode | 'none'; readonly singleElement?: { readonly exceptKindIds: readonly number[] } };
+	readonly trailing: { readonly mode: DelimiterMode | 'none'; readonly singleElement?: { readonly exceptKindIds: readonly number[] }; readonly exceptLastKindIds?: readonly number[] };
 	readonly head?: string;
 	readonly tail?: string;
 	readonly join: JoinArmMember;

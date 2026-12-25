@@ -35,6 +35,24 @@ describe('accessor value classes', () => {
 		expect(clashesBesideAList({ type: 'SEQ', members: [field('name', sym('label')), S('{'), field('elements', repeat(sym('item'))), S('}')] })).toEqual(['items']);
 	});
 
+	it('takes a free text beside one of a few texts as the text both read as, and flags a node beside them', () => {
+		const suffixed = (suffix: unknown, other: unknown): readonly string[] =>
+			accessorClassClashes(
+				assemblePredicted(
+					predictedRawGrammarOf({
+						source: repeat(choice(sym('whole'), sym('point'))),
+						whole: { type: 'TOKEN', content: { type: 'SEQ', members: [field('digits', { type: 'PATTERN', value: '[0-9]+' }), field('suffix', suffix)] } },
+						point: other,
+						label: { type: 'PATTERN', value: '[A-Z]+' }
+					})
+				).nodeMap
+			).map((clash) => clash.name);
+		const listed = choice(S('u8'), S('i8'));
+		const free = { type: 'TOKEN', content: { type: 'SEQ', members: [field('digits', { type: 'PATTERN', value: '[0-9]+\\.' }), field('suffix', { type: 'PATTERN', value: '[uif][0-9]+' })] } };
+		expect(suffixed(listed, free)).toEqual([]);
+		expect(suffixed(listed, { type: 'SEQ', members: [S('.'), field('suffix', sym('label'))] })).toEqual(['suffix']);
+	});
+
 	it.each([
 		['rust', 'parameters_elements_receiver', ['elements', 'parameters'], []],
 		['typescript', 'formal_parameters_elements_receiver', ['declarators', 'elements'], ['declarators']]

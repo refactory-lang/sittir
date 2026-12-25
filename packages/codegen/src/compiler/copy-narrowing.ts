@@ -1,5 +1,6 @@
 import { isBlank, separatorFactsEqual } from '../dsl/rule-patterns.ts';
 import { structuralKey } from '../dsl/rule-attrs.ts';
+import { RuleWalker } from '../dsl/rule-walker.ts';
 import { guaranteesOne, isRepeatedMultiplicity, isSingle } from '@sittir/model/multiplicity';
 import { CHOICE, SEQ } from '@sittir/model/rule-types'; // @rule-type-consts
 import type { RenderRule } from '@sittir/model/rule';
@@ -79,7 +80,14 @@ function outsideOf(held: ReadonlySet<string>, kind: string, other: ReadonlySet<s
 const kindsWithin = (own: HeldKinds, other: HeldKinds, ctx: NarrowingCtx): boolean =>
 	[...own].every(([kind, held]) => other.has(kind) && outsideOf(held, kind, other.get(kind)!, ctx) === undefined);
 
-const separatedAlike = (own: RenderRule, other: RenderRule): boolean => separatorFactsEqual(own.separator, other.separator) && (own.optionalElement !== true || other.optionalElement === true);
+const withoutFinalKinds = ({ separator }: RenderRule): RenderRule['separator'] => (separator === undefined ? undefined : { ...separator, finalKinds: undefined });
+
+const separatedAlike = (own: RenderRule, other: RenderRule): boolean => separatorFactsEqual(withoutFinalKinds(own), withoutFinalKinds(other)) && (own.optionalElement !== true || other.optionalElement === true);
+
+function kindTakenBeforeLast({ rule, kinds }: SlotArm, other: SlotArm): string | undefined {
+	const lastOnly = rule.separator?.finalKinds ?? [];
+	return other.rule.separator?.finalKinds?.find((kind) => kinds?.has(kind) === true && !lastOnly.includes(kind));
+}
 
 const mayBeLeftOut = (rule: RenderRule): boolean => !guaranteesOne(rule.multiplicity) || isBlank(rule) || (rule.type === CHOICE && rule.members.some(mayBeLeftOut));
 
@@ -102,7 +110,8 @@ const holdsWithin = (own: SlotArm, other: SlotArm, ctx: NarrowingCtx): boolean =
 
 function fits(own: SlotArm, other: SlotArm, ctx: NarrowingCtx): boolean {
 	if (structuralKey(own.rule) === structuralKey(other.rule)) return true;
-	return countWithin(own.count, other.count) && (own.count.most === 1 || separatedAlike(own.rule, other.rule)) && holdsWithin(own, other, ctx);
+	const listedAlike = own.count.most === 1 || (separatedAlike(own.rule, other.rule) && kindTakenBeforeLast(own, other) === undefined);
+	return countWithin(own.count, other.count) && listedAlike && holdsWithin(own, other, ctx);
 }
 
 function armWidening(own: SlotArm, source: readonly SlotArm[], ctx: NarrowingCtx): string {
@@ -123,7 +132,24 @@ function armWidening(own: SlotArm, source: readonly SlotArm[], ctx: NarrowingCtx
 	const items = `${slot} holds ${countWords(count)} ${[...kinds.keys()].sort().join(', ')}`;
 	if (holding.length === 0) return `${items}, which no one arm of the source slot does`;
 	const otherCounts = holding.filter((other) => !countWithin(count, other.count));
-	return otherCounts.length === 0 ? `${slot} separates its items otherwise than the source slot` : `${items}, where the source slot holds ${otherCounts.map((other) => countWords(other.count)).join(', or ')}`;
+	if (otherCounts.length > 0) return `${items}, where the source slot holds ${otherCounts.map((other) => countWords(other.count)).join(', or ')}`;
+	const early = holding.map((other) => kindTakenBeforeLast(own, other)).find((kind) => kind !== undefined);
+	return early === undefined ? `${slot} separates its items otherwise than the source slot` : `${slot} holds ${early} at every position, where the source slot holds it only at the last one`;
+}
+
+const namedSlotsWalker = new RuleWalker<RenderRule>();
+
+const namedSlotsIn = (rule: RenderRule): readonly string[] =>
+	namedSlotsWalker.fold<readonly string[]>(rule, [], (names, { fieldName }) => (fieldName === undefined ? names : [...names, fieldName]));
+
+export function withoutLeftOut(source: RenderRule, held: ReadonlySet<string>): RenderRule {
+	if (source.type !== SEQ) return source;
+	const members = source.members.filter((member) => {
+		const names = mayBeLeftOut(member) ? namedSlotsIn(member) : [];
+		return names.length === 0 || names.some((name) => held.has(name));
+	});
+	if (members.length === source.members.length) return source;
+	return members.length === 1 ? members[0]! : { ...source, members };
 }
 
 export function wideningOf({ copy, source, slot }: ComparedRules, ctx: NarrowingCtx): string | undefined {

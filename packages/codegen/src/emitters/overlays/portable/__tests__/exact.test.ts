@@ -55,9 +55,8 @@ describe('exactSetsOf', () => {
 		expect(setAt('attribute', 'path').kinds).toEqual(['identifier', 'identifier.qualified']);
 	});
 
-	it('makes a kind with a modifier no arm builds a raw arm with reason modifiers, in the per-kind group', () => {
-		const arm = setAt('type.expression.collection.list.sized', 'length').raw.find((candidate) => candidate.kind === 'char_literal_plain');
-		expect(arm?.reasons).toContain('modifiers');
+	it('keeps a kind whose modifier its arm builds out of raw, and puts one whose modifier no arm builds in the per-kind group', () => {
+		expect(setAt('type.expression.collection.list.sized', 'length').raw.map((arm) => arm.kind)).not.toContain('char_literal_plain');
 		expect(rawGroupOf(['modifiers'])).toBe('kind');
 	});
 

@@ -167,18 +167,18 @@ export const _slotRe_buildFloatPoint_fraction = _leafRe_buildIntegerDecimalPlain
 export const _slotRe_buildFloatPoint_marker = /^(?:e|E)$/u;
 export const _slotRe_buildFloatPoint_exponent_sign = /^(?:-|\+)$/u;
 export const _slotRe_buildFloatPoint_exponent = _leafRe_buildIntegerDecimalPlain;
-export const _slotRe_buildFloatPoint_imaginary = /^(?:(?:[jJ]))$/u;
+export const _slotRe_buildFloatPoint_imaginary = _slotRe_buildIntegerDecimalImaginary_marker;
 export const _slotRe_buildFloatLeadingPoint_integer = _leafRe_buildIntegerDecimalPlain;
 export const _slotRe_buildFloatLeadingPoint_fraction = _leafRe_buildIntegerDecimalPlain;
 export const _slotRe_buildFloatLeadingPoint_marker = _slotRe_buildFloatPoint_marker;
 export const _slotRe_buildFloatLeadingPoint_exponent_sign = _slotRe_buildFloatPoint_exponent_sign;
 export const _slotRe_buildFloatLeadingPoint_exponent = _leafRe_buildIntegerDecimalPlain;
-export const _slotRe_buildFloatLeadingPoint_imaginary = _slotRe_buildFloatPoint_imaginary;
+export const _slotRe_buildFloatLeadingPoint_imaginary = _slotRe_buildIntegerDecimalImaginary_marker;
 export const _slotRe_buildFloatScientific_integer = _leafRe_buildIntegerDecimalPlain;
 export const _slotRe_buildFloatScientific_marker = _slotRe_buildFloatPoint_marker;
 export const _slotRe_buildFloatScientific_exponent_sign = _slotRe_buildFloatPoint_exponent_sign;
 export const _slotRe_buildFloatScientific_exponent = _leafRe_buildIntegerDecimalPlain;
-export const _slotRe_buildFloatScientific_imaginary = _slotRe_buildFloatPoint_imaginary;
+export const _slotRe_buildFloatScientific_imaginary = _slotRe_buildIntegerDecimalImaginary_marker;
 export const _slotRe_buildEscapeSequenceUnicodeFixed_content = /^(?:(?:u[a-fA-F0-9]{4}))$/u;
 export const _slotRe_buildEscapeSequenceUnicodeWide_content = /^(?:(?:U[a-fA-F0-9]{8}))$/u;
 export const _slotRe_buildEscapeSequenceHex_content = /^(?:(?:x[a-fA-F0-9]{2}))$/u;
@@ -5115,22 +5115,32 @@ export function buildDictPattern<V extends Admit<T.DictPatternElements>>(
 	...value: [value?: V] & RefuseUndeclared<V>
 ): ReturnType<typeof _buildDictPattern>;
 export function buildDictPattern<
-	A extends [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]
+	A extends
+		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildDictPattern>;
 export function buildDictPattern<
-	A extends [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]
+	A extends
+		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]
 >(...elements: A & RefuseUndeclared<A>): ReturnType<typeof _buildDictPattern>;
 export function buildDictPattern<
-	V extends ListItems<[...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]>
+	V extends ListItems<
+		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]
+	>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	elements: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildDictPattern>;
 export function buildDictPattern<
-	V extends ListItems<[...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]>
+	V extends ListItems<
+		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]
+	>
 >(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildDictPattern>;
 export function buildDictPattern(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
@@ -11101,19 +11111,29 @@ export function objectListPatternCasePatterns$with$delimiter(this: WithMembers, 
 }
 
 export function buildDictPatternElements<
-	A extends [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]
+	A extends
+		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]
 >(...elements: A & RefuseUndeclared<A>): ReturnType<typeof _buildDictPatternElements>;
 export function buildDictPatternElements<
-	V extends ListItems<[...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]>
+	V extends ListItems<
+		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]
+	>
 >(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildDictPatternElements>;
 export function buildDictPatternElements<
-	A extends [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]
+	A extends
+		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildDictPatternElements>;
 export function buildDictPatternElements<
-	V extends ListItems<[...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]>
+	V extends ListItems<
+		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]
+	>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	elements: V & RefuseUndeclared<V>
@@ -11129,14 +11149,15 @@ export function buildDictPatternElements(...args: unknown[]) {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as [
-		...Admit<T.KeyValuePattern>[],
-		Admit<T.KeyValuePattern | T.SplatPatternDictionary>
-	];
+	const elements = restItems(given) as unknown as
+		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>];
 	return _buildDictPatternElements(elements, options);
 }
 function _buildDictPatternElements(
-	elements: [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>],
+	elements:
+		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>],
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.DictPatternElements.Bound {
 	currentHandle()?.admit?.(TSKindId.DictPatternElements, elements);
@@ -11209,13 +11230,19 @@ function _buildDictPatternElements(
 
 function buildDictPatternElements$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const elements = node[INPUT] as [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>];
+	const elements = node[INPUT] as
+		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>];
 	const options = node[OPTIONS] as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken };
 	switch (setter) {
 		case 'items':
 			return applySetter(
 				args,
-				(...vs: [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]) =>
+				(
+					...vs:
+						| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+						| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]
+				) =>
 					rebuilt(node, handle, () =>
 						typeof vs[0] === 'object' &&
 						vs[0] !== null &&
@@ -14109,7 +14136,7 @@ function buildFloatPoint$with(node: Held, setter: string, args: readonly unknown
 				)
 			);
 		case 'imaginary':
-			return applySetter(args, (value?: Admit<string>) =>
+			return applySetter(args, (value?: Admit<'j' | 'J'>) =>
 				rebuilt(node, handle, () => buildFloatPoint({ ...config, imaginary: value }, options))
 			);
 	}
@@ -14312,7 +14339,7 @@ function buildFloatLeadingPoint$with(node: Held, setter: string, args: readonly 
 				)
 			);
 		case 'imaginary':
-			return applySetter(args, (value?: Admit<string>) =>
+			return applySetter(args, (value?: Admit<'j' | 'J'>) =>
 				rebuilt(node, handle, () => buildFloatLeadingPoint({ ...config, imaginary: value }, options))
 			);
 	}
@@ -14471,7 +14498,7 @@ function buildFloatScientific$with(node: Held, setter: string, args: readonly un
 				rebuilt(node, handle, () => buildFloatScientific({ ...config, exponent: value }, options))
 			);
 		case 'imaginary':
-			return applySetter(args, (value?: Admit<string>) =>
+			return applySetter(args, (value?: Admit<'j' | 'J'>) =>
 				rebuilt(node, handle, () => buildFloatScientific({ ...config, imaginary: value }, options))
 			);
 	}

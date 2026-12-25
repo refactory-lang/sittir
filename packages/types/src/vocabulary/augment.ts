@@ -113,6 +113,7 @@ import type * as higherRankPolymorphism from './features/parametric-polymorphism
 import type * as htmlComments from './features/html-comments/index.ts';
 import type * as identityComparison from './features/identity-comparison/index.ts';
 import type * as ifAlternative from './features/if-alternative/index.ts';
+import type * as imaginaryIntegerRadixes from './features/complex-numbers/imaginary-integer-radixes/index.ts';
 import type * as implicitConcatenation from './features/implicit-concatenation/index.ts';
 import type * as importAliases from './features/modules/import-aliases/index.ts';
 import type * as importLists from './features/modules/namespace-imports/import-lists/index.ts';
@@ -135,6 +136,7 @@ import type * as javascriptStatements from './features/javascript-statements/ind
 import type * as keyValuePairs from './features/key-value-pairs/index.ts';
 import type * as labeledControlFlow from './features/labeled-control-flow/index.ts';
 import type * as labeledStatements from './features/labeled-control-flow/labeled-statements/index.ts';
+import type * as legacyOctals from './features/legacy-octals/index.ts';
 import type * as letPatterns from './features/match-expressions/let-patterns/index.ts';
 import type * as lifetimes from './features/parametric-polymorphism/lifetimes/index.ts';
 import type * as lineDocComments from './features/line-doc-comments/index.ts';
@@ -4885,7 +4887,13 @@ declare module './literal.ts' {
 				interface Hex<
 					G extends GrammarMap,
 					K extends gate.Under<'literal.number.float.hex'> = 'literal.number.float.hex'
-				> extends hexadecimalFloats.Literal.Number.Float.Hex<G, K> {}
+				> extends hexadecimalFloats.Literal.Number.Float.Hex<G, K> {
+					readonly imaginary?: gate.In<
+						G,
+						features.ComplexNumbers,
+						complexNumbers.Literal.Number.Float.Hex<G, K>['imaginary']
+					>;
+				}
 				interface LeadingPoint<
 					G extends GrammarMap,
 					K extends gate.Under<'literal.number.float.leading_point'> = 'literal.number.float.leading_point'
@@ -4966,6 +4974,25 @@ declare module './literal.ts' {
 					G extends GrammarMap,
 					K extends gate.Under<'literal.number.integer.imaginary'> = 'literal.number.integer.imaginary'
 				> extends complexNumbers.Literal.Number.Integer.Imaginary<G, K> {}
+				namespace Imaginary {
+					interface Binary<
+						G extends GrammarMap,
+						K extends gate.Under<'literal.number.integer.imaginary.binary'> = 'literal.number.integer.imaginary.binary'
+					> extends imaginaryIntegerRadixes.Literal.Number.Integer.Imaginary.Binary<G, K> {}
+					interface Hex<
+						G extends GrammarMap,
+						K extends gate.Under<'literal.number.integer.imaginary.hex'> = 'literal.number.integer.imaginary.hex'
+					> extends imaginaryIntegerRadixes.Literal.Number.Integer.Imaginary.Hex<G, K> {}
+					interface Octal<
+						G extends GrammarMap,
+						K extends gate.Under<'literal.number.integer.imaginary.octal'> = 'literal.number.integer.imaginary.octal'
+					> extends imaginaryIntegerRadixes.Literal.Number.Integer.Imaginary.Octal<G, K> {}
+					type Any<G extends GrammarMap> =
+						| V.Literal.Number.Integer.Imaginary<G>
+						| V.Literal.Number.Integer.Imaginary.Binary<G>
+						| V.Literal.Number.Integer.Imaginary.Hex<G>
+						| V.Literal.Number.Integer.Imaginary.Octal<G>;
+				}
 				interface Octal<
 					G extends GrammarMap,
 					K extends gate.Under<'literal.number.integer.octal'> = 'literal.number.integer.octal'
@@ -4976,6 +5003,13 @@ declare module './literal.ts' {
 						literalSuffixes.Literal.Number.Integer.Octal<G, K>['suffix']
 					>;
 				}
+				namespace Octal {
+					interface Legacy<
+						G extends GrammarMap,
+						K extends gate.Under<'literal.number.integer.octal.legacy'> = 'literal.number.integer.octal.legacy'
+					> extends legacyOctals.Literal.Number.Integer.Octal.Legacy<G, K> {}
+					type Any<G extends GrammarMap> = V.Literal.Number.Integer.Octal<G> | V.Literal.Number.Integer.Octal.Legacy<G>;
+				}
 				type Any<G extends GrammarMap> =
 					| V.Literal.Number.Integer<G>
 					| V.Literal.Number.Integer.Big<G>
@@ -4985,7 +5019,11 @@ declare module './literal.ts' {
 					| V.Literal.Number.Integer.Binary<G>
 					| V.Literal.Number.Integer.Hex<G>
 					| V.Literal.Number.Integer.Imaginary<G>
-					| V.Literal.Number.Integer.Octal<G>;
+					| V.Literal.Number.Integer.Imaginary.Binary<G>
+					| V.Literal.Number.Integer.Imaginary.Hex<G>
+					| V.Literal.Number.Integer.Imaginary.Octal<G>
+					| V.Literal.Number.Integer.Octal<G>
+					| V.Literal.Number.Integer.Octal.Legacy<G>;
 			}
 			type Any<G extends GrammarMap> =
 				| V.Literal.Number<G>
@@ -5001,7 +5039,11 @@ declare module './literal.ts' {
 				| V.Literal.Number.Integer.Binary<G>
 				| V.Literal.Number.Integer.Hex<G>
 				| V.Literal.Number.Integer.Imaginary<G>
+				| V.Literal.Number.Integer.Imaginary.Binary<G>
+				| V.Literal.Number.Integer.Imaginary.Hex<G>
+				| V.Literal.Number.Integer.Imaginary.Octal<G>
 				| V.Literal.Number.Integer.Octal<G>
+				| V.Literal.Number.Integer.Octal.Legacy<G>
 				| V.Literal.Number.Negative<G>;
 		}
 		interface Regex<
@@ -5189,7 +5231,11 @@ declare module './literal.ts' {
 			| V.Literal.Number.Integer.Binary<G>
 			| V.Literal.Number.Integer.Hex<G>
 			| V.Literal.Number.Integer.Imaginary<G>
+			| V.Literal.Number.Integer.Imaginary.Binary<G>
+			| V.Literal.Number.Integer.Imaginary.Hex<G>
+			| V.Literal.Number.Integer.Imaginary.Octal<G>
 			| V.Literal.Number.Integer.Octal<G>
+			| V.Literal.Number.Integer.Octal.Legacy<G>
 			| V.Literal.Number.Negative<G>
 			| V.Literal.Regex<G>
 			| V.Literal.Regex.Flags<G>
@@ -8137,7 +8183,27 @@ declare module './map.ts' {
 			features.ComplexNumbers,
 			V.Literal.Number.Integer.Imaginary<G>
 		>;
+		readonly 'literal.number.integer.imaginary.binary': gate.In<
+			G,
+			features.ImaginaryIntegerRadixes,
+			V.Literal.Number.Integer.Imaginary.Binary<G>
+		>;
+		readonly 'literal.number.integer.imaginary.hex': gate.In<
+			G,
+			features.ImaginaryIntegerRadixes,
+			V.Literal.Number.Integer.Imaginary.Hex<G>
+		>;
+		readonly 'literal.number.integer.imaginary.octal': gate.In<
+			G,
+			features.ImaginaryIntegerRadixes,
+			V.Literal.Number.Integer.Imaginary.Octal<G>
+		>;
 		readonly 'literal.number.integer.octal': V.Literal.Number.Integer.Octal<G>;
+		readonly 'literal.number.integer.octal.legacy': gate.In<
+			G,
+			features.LegacyOctals,
+			V.Literal.Number.Integer.Octal.Legacy<G>
+		>;
 		readonly 'literal.number.negative': V.Literal.Number.Negative<G>;
 		readonly 'literal.regex': gate.In<G, features.RegularExpressions, V.Literal.Regex<G>>;
 		readonly 'literal.regex.flags': gate.In<G, features.RegularExpressions, V.Literal.Regex.Flags<G>>;
@@ -10108,6 +10174,10 @@ declare module './utils.ts' {
 		readonly 'expression.update.decrement': { readonly prefix: object };
 		readonly 'expression.update.increment': { readonly prefix: object };
 		readonly 'literal.character': { readonly byte: object };
+		readonly 'literal.number.float': { readonly imaginary: features.ComplexNumbers };
+		readonly 'literal.number.float.hex': { readonly imaginary: features.ComplexNumbers };
+		readonly 'literal.number.float.leading_point': { readonly imaginary: features.ComplexNumbers };
+		readonly 'literal.number.float.scientific': { readonly imaginary: features.ComplexNumbers };
 		readonly 'pattern.declaration.variable': {
 			readonly byReference: features.RustDeclarations;
 			readonly exclusive: features.RustDeclarations;

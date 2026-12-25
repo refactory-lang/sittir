@@ -69871,50 +69871,6 @@ const identifier_qualified$319_qualifier = (value: identifier_qualified$319$Slot
 			return unbuilt('identifier.qualified.qualifier', value);
 	}
 };
-type literal_number_float$101_imaginary$Item = string;
-const literal_number_float$101_imaginary = (value: literal_number_float$101_imaginary$Item) => {
-	if (typeof value === 'string') {
-		return value;
-	}
-	if (typeof value === 'number') {
-		return unnumbered('literal.number.float.imaginary', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		return unseated('literal.number.float.imaginary', value);
-	}
-	throw new Error('literal.number.float.imaginary takes no structure');
-};
-type literal_number_float_leading_point$102_imaginary$Item = string;
-const literal_number_float_leading_point$102_imaginary = (
-	value: literal_number_float_leading_point$102_imaginary$Item
-) => {
-	if (typeof value === 'string') {
-		return value;
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'literal.number.float.leading_point.imaginary',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		return unseated('literal.number.float.leading_point.imaginary', value);
-	}
-	throw new Error('literal.number.float.leading_point.imaginary takes no structure');
-};
-type literal_number_float_scientific$103_imaginary$Item = string;
-const literal_number_float_scientific$103_imaginary = (value: literal_number_float_scientific$103_imaginary$Item) => {
-	if (typeof value === 'string') {
-		return value;
-	}
-	if (typeof value === 'number') {
-		return unnumbered('literal.number.float.scientific.imaginary', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		return unseated('literal.number.float.scientific.imaginary', value);
-	}
-	throw new Error('literal.number.float.scientific.imaginary takes no structure');
-};
 type literal_number_negative$295$189_value$Item = _I37;
 const literal_number_negative$295$189_value = (value: literal_number_negative$295$189_value$Item) => {
 	if (typeof value === 'string') {
@@ -90271,7 +90227,7 @@ const literal_null$70 = (input: PathInput<PythonMap, 'literal.null', 'null'>) =>
 const literal_number_float$101 = (
 	input: PathInput<PythonMap, 'literal.number.float', 'float'>
 ): ReturnType<typeof b.floatPoint> => {
-	refuseUnheld('literal.number.float', input, ['$value', 'imaginary']);
+	refuseUnheld('literal.number.float', input, ['$value'], ['imaginary']);
 	if (typeof input.$value === 'bigint') return unnumbered('literal.number.float', 'bigint');
 	const parts = decimalSpelling(
 		input.$value,
@@ -90281,14 +90237,12 @@ const literal_number_float$101 = (
 	if (parts === undefined) return unspelled('literal.number.float', input.$value);
 	if (parts.exponent === undefined)
 		return b.floatPoint({
-			imaginary: input.imaginary === undefined ? undefined : literal_number_float$101_imaginary(input.imaginary),
 			integer: parts.integer,
 			fraction: parts.fraction,
 			exponentSign: undefined,
 			exponent: undefined
 		});
 	return b.floatPoint({
-		imaginary: input.imaginary === undefined ? undefined : literal_number_float$101_imaginary(input.imaginary),
 		integer: parts.integer,
 		fraction: parts.fraction,
 		exponentSign: parts.exponentSign,
@@ -90298,7 +90252,7 @@ const literal_number_float$101 = (
 const literal_number_float_leading_point$102 = (
 	input: PathInput<PythonMap, 'literal.number.float.leading_point', 'leading_point'>
 ): ReturnType<typeof b.floatLeadingPoint> => {
-	refuseUnheld('literal.number.float.leading_point', input, ['$value', 'imaginary']);
+	refuseUnheld('literal.number.float.leading_point', input, ['$value'], ['imaginary']);
 	if (typeof input.$value === 'bigint') return unnumbered('literal.number.float.leading_point', 'bigint');
 	const parts = decimalSpelling(
 		input.$value,
@@ -90308,16 +90262,12 @@ const literal_number_float_leading_point$102 = (
 	if (parts === undefined) return unspelled('literal.number.float.leading_point', input.$value);
 	if (parts.exponent === undefined)
 		return b.floatLeadingPoint({
-			imaginary:
-				input.imaginary === undefined ? undefined : literal_number_float_leading_point$102_imaginary(input.imaginary),
 			integer: parts.integer,
 			fraction: parts.fraction,
 			exponentSign: undefined,
 			exponent: undefined
 		});
 	return b.floatLeadingPoint({
-		imaginary:
-			input.imaginary === undefined ? undefined : literal_number_float_leading_point$102_imaginary(input.imaginary),
 		integer: parts.integer,
 		fraction: parts.fraction,
 		exponentSign: parts.exponentSign,
@@ -90327,7 +90277,7 @@ const literal_number_float_leading_point$102 = (
 const literal_number_float_scientific$103 = (
 	input: PathInput<PythonMap, 'literal.number.float.scientific', 'scientific'>
 ): ReturnType<typeof b.floatScientific> => {
-	refuseUnheld('literal.number.float.scientific', input, ['$value', 'imaginary']);
+	refuseUnheld('literal.number.float.scientific', input, ['$value'], ['imaginary']);
 	if (typeof input.$value === 'bigint') return unnumbered('literal.number.float.scientific', 'bigint');
 	const parts = decimalSpelling(
 		input.$value,
@@ -90335,13 +90285,7 @@ const literal_number_float_scientific$103 = (
 		true
 	);
 	if (parts === undefined) return unspelled('literal.number.float.scientific', input.$value);
-	return b.floatScientific({
-		imaginary:
-			input.imaginary === undefined ? undefined : literal_number_float_scientific$103_imaginary(input.imaginary),
-		integer: parts.integer,
-		exponentSign: parts.exponentSign,
-		exponent: parts.exponent
-	});
+	return b.floatScientific({ integer: parts.integer, exponentSign: parts.exponentSign, exponent: parts.exponent });
 };
 const literal_number_integer$100 = (
 	input: PathInput<PythonMap, 'literal.number.integer', 'integer'>

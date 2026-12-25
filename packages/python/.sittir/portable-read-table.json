@@ -6166,6 +6166,30 @@
 		68
 	],
 	"modifiers": {
+		"101": {
+			"imaginary": {
+				"op": "present",
+				"slots": {
+					"101": 5
+				}
+			}
+		},
+		"102": {
+			"imaginary": {
+				"op": "present",
+				"slots": {
+					"102": 5
+				}
+			}
+		},
+		"103": {
+			"imaginary": {
+				"op": "present",
+				"slots": {
+					"103": 4
+				}
+			}
+		},
 		"162": {
 			"async": {
 				"op": "present",
@@ -6410,6 +6434,14 @@
 		},
 		"145": {
 			"expression": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -6420,6 +6452,14 @@
 		},
 		"146": {
 			"condition": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -6428,6 +6468,14 @@
 				}
 			},
 			"message": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -6438,6 +6486,14 @@
 		},
 		"147": {
 			"content": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -6454,6 +6510,14 @@
 		},
 		"148": {
 			"right": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -6464,6 +6528,14 @@
 		},
 		"150": {
 			"expressions": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -6480,6 +6552,14 @@
 		},
 		"151": {
 			"expressions": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -6496,6 +6576,14 @@
 		},
 		"152": {
 			"expressions": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -6510,6 +6598,14 @@
 				}
 			},
 			"cause": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -6520,6 +6616,14 @@
 		},
 		"156": {
 			"condition": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -6530,6 +6634,14 @@
 		},
 		"157": {
 			"condition": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -6540,6 +6652,14 @@
 		},
 		"159": {
 			"subject": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -6564,6 +6684,14 @@
 				}
 			},
 			"iterable": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -6580,6 +6708,14 @@
 		},
 		"163": {
 			"condition": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -6600,6 +6736,14 @@
 		},
 		"169": {
 			"value": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -6610,6 +6754,14 @@
 		},
 		"173": {
 			"expression": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -6620,6 +6772,14 @@
 		},
 		"174": {
 			"expression": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -6630,6 +6790,14 @@
 		},
 		"177": {
 			"globals": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -6638,6 +6806,14 @@
 				}
 			},
 			"locals": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -6658,6 +6834,14 @@
 		},
 		"184": {
 			"expression": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -6680,6 +6864,14 @@
 		},
 		"186": {
 			"elements": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -6690,6 +6882,14 @@
 		},
 		"189": {
 			"content": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"negative": {
 					"types": [],
 					"kinds": [
@@ -6700,6 +6900,14 @@
 		},
 		"191": {
 			"patterns": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"negative": {
 					"types": [],
 					"kinds": [
@@ -6710,6 +6918,14 @@
 		},
 		"193": {
 			"key": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"negative": {
 					"types": [],
 					"kinds": [
@@ -6720,10 +6936,40 @@
 		},
 		"194": {
 			"pattern": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"negative": {
 					"types": [],
 					"kinds": [
 						196
+					]
+				}
+			}
+		},
+		"196": {
+			"real": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				}
+			},
+			"imaginary": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
 					]
 				}
 			}
@@ -6740,6 +6986,14 @@
 		},
 		"203": {
 			"default": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -6750,6 +7004,14 @@
 		},
 		"204": {
 			"default": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -6780,6 +7042,14 @@
 		},
 		"207": {
 			"expression": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -6790,6 +7060,14 @@
 		},
 		"211": {
 			"argument": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -6800,6 +7078,14 @@
 		},
 		"212": {
 			"left": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -6808,6 +7094,14 @@
 				}
 			},
 			"right": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -6818,6 +7112,14 @@
 		},
 		"213": {
 			"left": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -6826,6 +7128,14 @@
 				}
 			},
 			"right": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -6836,6 +7146,14 @@
 		},
 		"214": {
 			"argument": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -6846,6 +7164,14 @@
 		},
 		"217": {
 			"left": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -6856,6 +7182,14 @@
 		},
 		"218": {
 			"body": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -6866,6 +7200,14 @@
 		},
 		"219": {
 			"body": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -6884,6 +7226,14 @@
 				}
 			},
 			"right": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -6910,6 +7260,14 @@
 		},
 		"224": {
 			"content": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -6926,6 +7284,14 @@
 		},
 		"225": {
 			"object": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -6936,6 +7302,14 @@
 		},
 		"226": {
 			"object": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -6954,6 +7328,14 @@
 		},
 		"227": {
 			"start": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -6962,6 +7344,14 @@
 				}
 			},
 			"stop": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -6972,6 +7362,14 @@
 		},
 		"228": {
 			"callee": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -6982,6 +7380,14 @@
 		},
 		"230": {
 			"content": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -6992,6 +7398,14 @@
 		},
 		"231": {
 			"type": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -7002,6 +7416,14 @@
 		},
 		"233": {
 			"types": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -7012,6 +7434,14 @@
 		},
 		"236": {
 			"value": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -7022,6 +7452,14 @@
 		},
 		"241": {
 			"key": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -7030,6 +7468,14 @@
 				}
 			},
 			"value": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -7040,6 +7486,14 @@
 		},
 		"242": {
 			"body": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -7050,6 +7504,14 @@
 		},
 		"244": {
 			"body": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -7060,6 +7522,14 @@
 		},
 		"245": {
 			"body": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -7070,6 +7540,14 @@
 		},
 		"246": {
 			"expression": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -7080,6 +7558,14 @@
 		},
 		"247": {
 			"items": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -7098,6 +7584,14 @@
 				}
 			},
 			"iterables": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -7108,6 +7602,14 @@
 		},
 		"249": {
 			"condition": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -7118,6 +7620,14 @@
 		},
 		"250": {
 			"consequence": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -7126,6 +7636,14 @@
 				}
 			},
 			"condition": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -7134,6 +7652,14 @@
 				}
 			},
 			"alternative": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -7154,6 +7680,14 @@
 		},
 		"254": {
 			"expression": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -7180,6 +7714,14 @@
 		},
 		"261": {
 			"expression": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -7190,6 +7732,14 @@
 		},
 		"267": {
 			"items": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -7200,6 +7750,14 @@
 		},
 		"270": {
 			"elements": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -7210,6 +7768,14 @@
 		},
 		"272": {
 			"expression": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -7230,6 +7796,14 @@
 		},
 		"281": {
 			"items": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -7240,6 +7814,14 @@
 		},
 		"283": {
 			"items": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -7250,6 +7832,14 @@
 		},
 		"284": {
 			"items": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -7274,8 +7864,28 @@
 				}
 			}
 		},
+		"295": {
+			"value": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				}
+			}
+		},
 		"296": {
 			"value": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -7284,6 +7894,14 @@
 				}
 			},
 			"alias": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -7294,6 +7912,14 @@
 		},
 		"297": {
 			"values": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -7312,6 +7938,14 @@
 				}
 			},
 			"value": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -7346,6 +7980,14 @@
 				}
 			},
 			"value": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -7362,6 +8004,14 @@
 		},
 		"305": {
 			"elements": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -7372,6 +8022,14 @@
 		},
 		"312": {
 			"primaryExpression": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -7382,6 +8040,14 @@
 		},
 		"313": {
 			"expression": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -7392,6 +8058,14 @@
 		},
 		"318": {
 			"content": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"negative": {
 					"types": [],
 					"kinds": [
@@ -7454,6 +8128,14 @@
 		},
 		"371": {
 			"content": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -7464,6 +8146,14 @@
 		},
 		"372": {
 			"expression": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [

@@ -117,13 +117,14 @@ export const renderFunctionsOf = (t: PinnedRustBuilders, kinds: PinnedRustKinds)
 		const written = () => leading(list.leading.opensItems === true ? 'OpensItems' : 'Written');
 		const leads = { optional: () => on(written(), 'if_asked', delimiter()), mandatory: written, none: () => leading('No') }[list.leading.mode]();
 		const trails = { optional: () => call(trailing('of'), delimiter()), mandatory: () => trailing('Always'), none: () => trailing('No') }[list.trailing.mode]();
-		const { singleElement } = list.trailing;
+		const { singleElement, exceptLastKindIds } = list.trailing;
+		const itemIs = (index: Item, kindIds: readonly number[]) => call(coreMember('view', 'KindTest', 'kind_in'), ref(call(ofItems('item'), ref(held()), index)), sinkRead(), kindSlice(kindIds));
 		const closes = () => {
 			if (singleElement === undefined || singleElement.exceptKindIds.length === 0) return single();
-			const item = call(ofItems('item'), ref(held()), num(0));
-			const excepted = call(coreMember('view', 'KindTest', 'kind_in'), ref(item), sinkRead(), kindSlice(singleElement.exceptKindIds));
-			return joined(kinds.AmpAmp, single(), t.unaryExpression({ operator: kinds.Bang, argument: excepted }));
+			return joined(kinds.AmpAmp, single(), t.unaryExpression({ operator: kinds.Bang, argument: itemIs(num(0), singleElement.exceptKindIds) }));
 		};
+		const lastIndex = () => on(call(ofItems('count'), ref(held())), 'wrapping_sub', num(1));
+		const follows = exceptLastKindIds === undefined ? trails : either(itemIs(lastIndex(), exceptLastKindIds), trailing('No'), trails);
 		const separator = () => str(list.separator);
 		const picked = `${name}_separator`;
 		return [
@@ -157,7 +158,7 @@ export const renderFunctionsOf = (t: PinnedRustBuilders, kinds: PinnedRustKinds)
 						field('before', spacing(list.before)),
 						field('after', spacing(list.after)),
 						field('leading', list.leading.opensItems === true ? either(single(), leading('OpensItems'), leads) : leads),
-						field('trailing', singleElement === undefined ? trails : either(closes(), trailing('Always'), trails)),
+						field('trailing', singleElement === undefined ? follows : either(closes(), trailing('Always'), follows)),
 						field('head', maybeOption(list.head)),
 						field('tail', maybeOption(list.tail)),
 						field('units', items === undefined ? 'None' : call(inLayout('list_units'), layout(), str(items.units))),

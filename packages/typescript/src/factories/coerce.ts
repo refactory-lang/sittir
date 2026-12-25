@@ -14594,9 +14594,9 @@ export function coerceToOrTypeExpression(...input: T.OrTypeExpression.LooseArgs)
 	const options = (_optsFirst ? (input[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Leading };
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.OrTypeExpression))
-		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildOrTypeExpression>;
+		return withOptions(_rest[0], options) as unknown as T.OrTypeExpression.Bound;
 	if (_rest.length === 1 && isWrapperConfig(_rest[0], 'types', TSKindId.OrTypeExpression, ['delimiter']))
-		return (coerceToOrTypeExpression as (...args: readonly unknown[]) => ReturnType<typeof F.buildOrTypeExpression>)(
+		return (coerceToOrTypeExpression as (...args: readonly unknown[]) => T.OrTypeExpression.Bound)(
 			...configArguments(_rest[0], 'types', ['delimiter'], options)
 		);
 	const _elems = restItems(_rest);
@@ -14643,7 +14643,7 @@ export function coerceToOrTypeExpression(...input: T.OrTypeExpression.LooseArgs)
 				'infer_type'
 			]
 		) as unknown as NonEmptyArray<Admit<T.IntersectionType | T.PrimaryType | T.ReadonlyType | T.InferType>>)
-	);
+	) as unknown as T.OrTypeExpression.Bound;
 }
 
 export function coerceToAndTypeExpression<const A extends T.AndTypeExpression.LooseArgs>(
@@ -14661,9 +14661,9 @@ export function coerceToAndTypeExpression(...input: T.AndTypeExpression.LooseArg
 	const options = (_optsFirst ? (input[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Leading };
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.AndTypeExpression))
-		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildAndTypeExpression>;
+		return withOptions(_rest[0], options) as unknown as T.AndTypeExpression.Bound;
 	if (_rest.length === 1 && isWrapperConfig(_rest[0], 'types', TSKindId.AndTypeExpression, ['delimiter']))
-		return (coerceToAndTypeExpression as (...args: readonly unknown[]) => ReturnType<typeof F.buildAndTypeExpression>)(
+		return (coerceToAndTypeExpression as (...args: readonly unknown[]) => T.AndTypeExpression.Bound)(
 			...configArguments(_rest[0], 'types', ['delimiter'], options)
 		);
 	const _elems = restItems(_rest);
@@ -14709,7 +14709,7 @@ export function coerceToAndTypeExpression(...input: T.AndTypeExpression.LooseArg
 				'infer_type'
 			]
 		) as unknown as NonEmptyArray<Admit<T.PrimaryType | T.ReadonlyType | T.InferType>>)
-	);
+	) as unknown as T.AndTypeExpression.Bound;
 }
 
 export interface _FromMap {

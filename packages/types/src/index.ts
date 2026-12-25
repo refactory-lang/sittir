@@ -1324,7 +1324,20 @@ type BareLoose<
 	Depth extends number[],
 	NsMap,
 	Visited extends number[] = []
-> = Key extends keyof FieldsOf<T> ? Exclude<WidenLooseFieldValue<T, Key, Scalars, Strings, Depth, NsMap, Visited>, undefined> : never;
+> = Key extends keyof FieldsOf<T>
+	? Exclude<WidenLooseFieldValue<T, Key, Scalars, Strings, Depth, NsMap, Visited>, undefined>
+	: T extends { readonly $type: infer K extends keyof NsMap }
+		? NsMap[K] extends { readonly Node: infer N }
+			? BareNarrowed<T, N, Key & string, Scalars, Strings, Depth, NsMap, Visited>
+			: never
+		: never;
+
+/** @internal — the bare slot `Key` of a kind `N` where a slot holds the kind only as the narrowing `T`, which names what its accessors read and stores no field: what `T` reads there. */
+type BareNarrowed<T, N, Key extends string, Scalars, Strings, Depth extends number[], NsMap, Visited extends number[]> = ReadAt<T, SlotKey<N, Key>> extends infer Read
+	? [Read] extends [never]
+		? never
+		: WidenSlotValue<Exclude<Read, undefined>, Scalars, Strings, Depth, NsMap, Visited>
+	: never;
 
 /**
  * BareArm<T, …> — the {@link BareLoose} arm for a SINGLE kind reached through

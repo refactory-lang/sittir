@@ -30169,35 +30169,23 @@
 						"exponentSign": "exponentSign",
 						"exponent": "exponent"
 					},
-					"slots": [
-						{
-							"name": "imaginary",
-							"steps": [
+					"slots": [],
+					"presets": [],
+					"modifiers": {
+						"imaginary": {
+							"presets": [
 								{
-									"key": "imaginary",
-									"optional": true
-								}
-							],
-							"multiple": false,
-							"list": false,
-							"seats": [
-								{
-									"at": [
-										101,
-										"imaginary"
+									"steps": [
+										{
+											"key": "imaginary",
+											"optional": true
+										}
 									],
-									"kinds": [],
-									"text": true,
-									"pattern": {
-										"source": "^(?:(?:[jJ]))$",
-										"flags": "u"
-									}
+									"text": "j"
 								}
 							]
 						}
-					],
-					"presets": [],
-					"modifiers": {},
+					},
 					"scalar": "float",
 					"when": [
 						{
@@ -30215,7 +30203,10 @@
 			"builds": {
 				"float": 101
 			},
-			"scalar": true
+			"scalar": true,
+			"modifiers": [
+				"imaginary"
+			]
 		},
 		"literal.number.float.leading_point": {
 			"root": true,
@@ -30229,35 +30220,23 @@
 						"exponentSign": "exponentSign",
 						"exponent": "exponent"
 					},
-					"slots": [
-						{
-							"name": "imaginary",
-							"steps": [
+					"slots": [],
+					"presets": [],
+					"modifiers": {
+						"imaginary": {
+							"presets": [
 								{
-									"key": "imaginary",
-									"optional": true
-								}
-							],
-							"multiple": false,
-							"list": false,
-							"seats": [
-								{
-									"at": [
-										102,
-										"imaginary"
+									"steps": [
+										{
+											"key": "imaginary",
+											"optional": true
+										}
 									],
-									"kinds": [],
-									"text": true,
-									"pattern": {
-										"source": "^(?:(?:[jJ]))$",
-										"flags": "u"
-									}
+									"text": "j"
 								}
 							]
 						}
-					],
-					"presets": [],
-					"modifiers": {},
+					},
 					"scalar": "float",
 					"when": [
 						{
@@ -30275,7 +30254,10 @@
 			"builds": {
 				"float": 102
 			},
-			"scalar": true
+			"scalar": true,
+			"modifiers": [
+				"imaginary"
+			]
 		},
 		"literal.number.float.scientific": {
 			"root": true,
@@ -30289,35 +30271,23 @@
 						"exponent": "exponent"
 					},
 					"scientific": true,
-					"slots": [
-						{
-							"name": "imaginary",
-							"steps": [
+					"slots": [],
+					"presets": [],
+					"modifiers": {
+						"imaginary": {
+							"presets": [
 								{
-									"key": "imaginary",
-									"optional": true
-								}
-							],
-							"multiple": false,
-							"list": false,
-							"seats": [
-								{
-									"at": [
-										103,
-										"imaginary"
+									"steps": [
+										{
+											"key": "imaginary",
+											"optional": true
+										}
 									],
-									"kinds": [],
-									"text": true,
-									"pattern": {
-										"source": "^(?:(?:[jJ]))$",
-										"flags": "u"
-									}
+									"text": "j"
 								}
 							]
 						}
-					],
-					"presets": [],
-					"modifiers": {},
+					},
 					"scalar": "float",
 					"when": [
 						{
@@ -30335,7 +30305,10 @@
 			"builds": {
 				"float": 103
 			},
-			"scalar": true
+			"scalar": true,
+			"modifiers": [
+				"imaginary"
+			]
 		},
 		"literal.number.integer": {
 			"root": true,

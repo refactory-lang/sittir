@@ -198,3 +198,59 @@ describe('the element field of a rule that is a list', () => {
 		expect(new Set(fieldNames(rules.named))).toEqual(new Set(['key']));
 	});
 });
+
+describe('a list whose separator is a choice, with an optional one after the last element', () => {
+	const separatorOf = (line: unknown) => ({ type: 'CHOICE', members: [line, str(';'), sym('other')] });
+	const [written, enriched] = [{ type: 'PATTERN', value: '\\n+' }, sym('owner_text')].map(separatorOf);
+	const list = (element: unknown, separator: unknown) => seq(element, { type: 'REPEAT', content: seq(separator, element) }, optional(separator));
+	const mintsOf = (rules: Record<string, unknown>): string[] => Object.keys(rules).filter((name) => !['source', 'owner', 'item', 'other', '_layout'].includes(name));
+
+	it('is hoisted as one list rule that keeps the optional separator', () => {
+		const rules = enrichedRules({ owner: seq(str('('), optional(list(sym('item'), written)), str(')')), other: str('o') });
+		expect(rules.owner).toMatchObject(seq(str('('), optional(sym('items')), str(')')));
+		expect(stripped(rules.items)).toEqual(list(fielded, enriched));
+		expect(mintsOf(rules).sort()).toEqual(['items', 'owner_text']);
+	});
+
+	it('stays one list where it is the whole rule', () => {
+		const rules = enrichedRules({ owner: list(sym('item'), written), other: str('o') });
+		expect(stripped(rules.owner)).toEqual(list(fielded, enriched));
+		expect(mintsOf(rules)).toEqual(['owner_text']);
+	});
+
+	it('keeps an optional separator before the first element too', () => {
+		const led = (element: unknown, separator: unknown) => seq(optional(separator), element, { type: 'REPEAT1', content: seq(separator, element) });
+		const rules = enrichedRules({ owner: led(sym('item'), written), other: str('o') });
+		expect(stripped(rules.owner)).toEqual(led(fielded, enriched));
+		expect(mintsOf(rules)).toEqual(['owner_text']);
+	});
+});
+
+describe('a list whose last separator may bring one element of a kind of its own, beside that kind alone', () => {
+	const separatorOf = (line: unknown) => ({ type: 'CHOICE', members: [line, str(';')] });
+	const [written, enriched] = [{ type: 'PATTERN', value: '\\n+' }, sym('owner_text')].map(separatorOf);
+	const label = { type: 'FIELD', name: 'item', content: sym('label') };
+	const bodyOf = (element: unknown, added: unknown, separator: unknown) => ({
+		type: 'CHOICE',
+		members: [seq(element, { type: 'REPEAT', content: seq(separator, element) }, optional(seq(separator, optional(added)))), added]
+	});
+	const labelled = { label: seq(sym('item'), str(':')) };
+
+	it('stays one rule, with every element fielded and nothing hoisted', () => {
+		const rules = enrichedRules({ owner: bodyOf(sym('item'), sym('label'), written), ...labelled });
+		expect(stripped(rules.owner)).toEqual(bodyOf(fielded, label, enriched));
+		expect(JSON.stringify(rules.owner)).not.toContain('variant');
+		expect(Object.keys(rules).filter((name) => /owner./.test(name))).toEqual(['owner_text']);
+	});
+
+	it('takes the field an element already carries', () => {
+		const statement = { type: 'FIELD', name: 'statement', content: sym('item') };
+		const rules = enrichedRules({ owner: bodyOf(statement, sym('label'), written), ...labelled });
+		expect(stripped(rules.owner)).toEqual(bodyOf(statement, { type: 'FIELD', name: 'statement', content: sym('label') }, enriched));
+	});
+
+	it('is left alone by a second run', () => {
+		const { source: _, item: __, ...rules } = enrichedRules({ owner: bodyOf(sym('item'), sym('label'), written), ...labelled });
+		expect(stripped(enrichedRules(rules).owner)).toEqual(stripped(rules.owner));
+	});
+});

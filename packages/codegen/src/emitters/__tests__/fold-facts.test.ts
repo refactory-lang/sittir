@@ -40,6 +40,21 @@ describe('what text builds in the slots of a fold', () => {
 		expect(facts).toMatch(/readonly \[TSKindId\.Rest\]: \{ readonly pattern: \{ readonly texts: \{ readonly wild: TSKindId\.Wild; \}; readonly leaf: Word; \}; \}/);
 	});
 
+	it('names the accessor of the wrapper a slot is read through', async () => {
+		const rules = [
+			'source: ($) => repeat(choice($.wide, $.narrow))',
+			"wide: ($) => seq('w', field('held', $.held))",
+			"narrow: ($) => seq('n', field('held', $.held))",
+			"held: ($) => seq('(', optional($.items), ')')",
+			"items: ($) => seq(field('item', $._each), repeat(seq(',', field('item', $._each))))",
+			'_each: ($) => choice($.word, $.count)',
+			'count: () => /[0-9]+/'
+		].join(', ');
+		const { facts } = await emitTypes(rules, "narrow: { 'held:': ($) => edit(copy('held'), { 'items:': edit(copy('items'), { 'item:': narrow.except($.count) }) }) }");
+		expect(facts).toMatch(/readonly \[TSKindId\.Held\]: \{ readonly items: \{ readonly texts: \{ ?\}; readonly leaf: [^;]*; readonly through: \{ readonly \[TSKindId\.Items\]: "items"; \}; \}; \}/);
+		expect(facts).toMatch(/readonly \[TSKindId\.Items\]: \{ readonly items: \{ readonly texts: \{ ?\}; readonly leaf: [^;]*; \}; \}/);
+	});
+
 	it('is not written for a grammar without folds', async () => {
 		expect((await emitTypes(RESTS, '')).facts).toBeUndefined();
 	});
@@ -63,5 +78,20 @@ describe('a keyword only some kinds of a fold hold', () => {
 	it('is freed again when that kind holds no other kind of the fold', async () => {
 		const { types } = await emitTypes(paths('$.word'), MERGED_PATHS);
 		expect(/export interface Path \{.*?readonly __slotHints__/.exec(types)![0]).toContain('readonly __foldKeywords__?: { readonly name: { readonly super: TSKindId.Super; }; }');
+	});
+});
+
+describe('what a copy that leaves a slot out reads there', () => {
+	it('is an empty list for a list slot the copy leaves out, and undefined for one value', async () => {
+		const rules = [
+			'source: ($) => repeat(choice($.wide, $.bare))',
+			"wide: ($) => seq('w', field('param', $.param))",
+			"bare: ($) => seq('b', field('param', $.param))",
+			"param: ($) => seq(repeat(field('name', $.word)), optional(field('mark', $.mark)), field('type', $.count))",
+			"mark: () => /[!?]/",
+			'count: () => /[0-9]+/'
+		].join(', ');
+		const { types } = await emitTypes(rules, "bare: { 'param:': ($) => edit(copy('param'), { 0: blank(), 1: blank() }) }");
+		expect(types).toContain('readonly _param: { readonly $type: TSKindId.Param; readonly names: () => readonly []; readonly mark: () => undefined; }');
 	});
 });

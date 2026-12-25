@@ -2298,6 +2298,17 @@ afterwards on its own. The separator's flanks come from the recognizer
 The `terminated` form is not read here; it is lifted for a whole seq only, by
 `liftTerminatedList`.
 
+A list whose last separator brings one element of a kind of its own carries
+`finalKinds` and `lastElementNoTrailingKinds` on its separator.
+
+### `packages/codegen/src/compiler/link.ts::liftListBesideLoneElements`
+
+Lifts a choice of a list and elements written alone, `choice(<list>, $.label)`,
+to that list: `separatedListBodyInfo` has said that each lone element is one the
+list takes, so one element is the list's own shortest text. The dropped arms' rule
+ids move to the list (`absorbDroppedIds`). A choice of a `terminated` list is
+`liftTerminatedList`'s, which is tried first.
+
 ### `packages/codegen/src/compiler/link.ts::carrySeqAttrs`
 
 ```text
@@ -5110,7 +5121,7 @@ carries a required separator) to one `repeat1` with
 sole member of a seq. The body is the list's seq, or a choice of it and
 elements written alone: then the stamp also names their kinds as
 `singleElementNoTrailingKinds`, and the choice becomes that seq.
-`liftSeparators` tries a choice here before it lifts the choice's arms. The form is read from `separatedListBodyInfo`, the same
+`liftSeparators` tries a choice here, then as `liftListBesideLoneElements`, before it lifts the choice's arms. The form is read from `separatedListBodyInfo`, the same
 recognizer enrich used on the same body, so it matches either spelling (the
 suffix one and the choice one) and link holds no window of its own for it.
 
@@ -7378,7 +7389,15 @@ Every shown copy starts in the set, and while it is there it counts as its sourc
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::comparedShapes`
 
-The shapes a copy and its source are compared by: each slot as `shapeOf` gives it, with the fewest and most items it holds (`node-map.ts::slotMinimum`, `slotMaximum`), and each template, left out where both are exactly the choice of their content slot's arms (`choosesContentArms`), since comparing the two rules (`wideningBetween`) compares those arms.
+The shapes a copy and its source are compared by: each slot as `shapeOf` gives it, with the fewest and most items it holds (`node-map.ts::slotMinimum`, `slotMaximum`), and each template, left out where both are exactly the choice of their content slot's arms (`choosesContentArms`), since comparing the two rules (`wideningBetween`) compares those arms. Where the copy leaves optional slots of its source out, the source's shape is that of its rule without them (`heldSourceRule`); a slot the source requires stays in it, so a copy that lacks one differs.
+
+### `packages/codegen/src/compiler/alias-envelopes.ts::heldSlotNames`
+
+The names of the slots a storage node holds, which say what a copy kept of its source.
+
+### `packages/codegen/src/compiler/alias-envelopes.ts::heldSourceRule`
+
+The source's normalized rule as its copy holds it: without the optional members whose slots the copy has none of (`copy-narrowing.ts::withoutLeftOut`). `undefined` where the source has no rule.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::asListOfOne`
 
@@ -7425,7 +7444,7 @@ What comparing a copy's rule with its source's needs to know of the grammar. `de
 What a copy's rule admits at one place that its source's rule doesn't, in words, or undefined where every form the copy takes there is one the source takes. The two rules are read side by side:
 
 - A place the copy may leave out must be one its source may leave out.
-- Each arm of the copy (`armsOf`) must fit inside one arm of the source with the same slot (`fits`): it admits only kinds that arm admits, and only as many items as that arm takes, separated alike.
+- Each arm of the copy (`armsOf`) must fit inside one arm of the source with the same slot (`fits`): it admits only kinds that arm admits, and only as many items as that arm takes, separated alike. A kind the source's list holds only at its last position (`finalKinds`) must be held only there by the copy's too, or the copy admits an order its source doesn't.
 - A sequence fits a sequence of the same length whose members fit one by one (`memberWidening`). This compares what a field's sequence writes too, which a slot's layout leaves out.
 - Any other pair fits only where the two rules are the same (`dsl/rule-attrs.ts::structuralKey`), such as a repeat of lists.
 
@@ -7445,7 +7464,19 @@ How many items a rule takes: one where it doesn't repeat, and otherwise its fewe
 
 ### `packages/codegen/src/compiler/copy-narrowing.ts::fits`
 
-Whether one arm of a copy lies inside one arm of its source: the two are written alike, or the copy's takes no fewer and no more items, separates them the same way, and holds only what the source's holds.
+Whether one arm of a copy lies inside one arm of its source: the two are written alike, or the copy's takes no fewer and no more items, separates them the same way, and holds only what the source's holds, a kind the source takes only at the last position at no earlier one (`kindTakenBeforeLast`).
+
+### `packages/codegen/src/compiler/copy-narrowing.ts::withoutFinalKinds`
+
+A list's separator facts without `finalKinds`, for comparing how two lists separate their items: which kinds only the last position takes is a fact about the items, compared by `kindTakenBeforeLast`.
+
+### `packages/codegen/src/compiler/copy-narrowing.ts::kindTakenBeforeLast`
+
+A kind a copy's list holds at every position where its source's list holds it only at the last one, or undefined where there is none.
+
+### `packages/codegen/src/compiler/copy-narrowing.ts::withoutLeftOut`
+
+A source's sequence without the members its copy leaves out: a member that may be left out and that writes named slots, none of which the copy holds. A separator or bracket that such a member writes goes with it, so the rest is the layout the copy has. A member that writes no named slot stays, since nothing says the copy left it out.
 
 ### `packages/codegen/src/compiler/copy-narrowing.ts::memberWidening`
 
@@ -7453,7 +7484,7 @@ What the members of a copy's sequence admit that the members in the same positio
 
 ### `packages/codegen/src/compiler/copy-narrowing.ts::armWidening`
 
-Why an arm of a copy fits no arm of its source, for the refusal: a held copy outside those the source holds, a count no arm holding those kinds takes, kinds that no one arm holds together, or a sequence written otherwise.
+Why an arm of a copy fits no arm of its source, for the refusal: a held copy outside those the source holds, a count no arm holding those kinds takes, kinds that no one arm holds together, a kind held before the last position where the source holds it only there, or a sequence written otherwise.
 
 ### `packages/codegen/src/compiler/copy-narrowing.ts::outsideOf`
 
