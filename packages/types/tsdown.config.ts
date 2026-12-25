@@ -5,5 +5,5 @@ export default defineConfig({
 	tsconfig: 'tsconfig.build.json',
 	dts: { sourcemap: false },
 	fixedExtension: false,
-	deps: { onlyBundle: ['type-fest'], onlyImport: [] }
+	deps: { onlyBundle: ['type-fest'], onlyImport: [], neverBundle: [/^\.\/vocabulary\//] }
 });

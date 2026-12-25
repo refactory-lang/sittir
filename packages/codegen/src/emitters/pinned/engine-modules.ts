@@ -640,7 +640,8 @@ export function emitBackend(builders: B, input: BackendEmitInput, pin: string, k
 
 export function emitApi(builders: B, input: ApiEmitInput, pin: string, kinds: PinnedKinds): EmitBuilt {
 	const t = pinnedGapsOf(builders, pin);
-	const { objectOf,
+	const {
+		objectOf,
 		id,
 		dot,
 		call,
@@ -752,7 +753,17 @@ export function emitApi(builders: B, input: ApiEmitInput, pin: string, kinds: Pi
 				),
 				member('indentChar', 'IndentChar'),
 				member('empty', t.lookupType({ objectType: typeMap, indexType: literal('empty') })),
-				...bound.map(() => member('portable', record(member('kinds', 'PortableKinds'), member('is', 'PortableIs'))))
+				...bound.map(({ map }) =>
+					member(
+						'portable',
+						record(
+							member('map', map.name),
+							member('kinds', 'PortableKinds'),
+							member('is', 'PortableIs'),
+							member('build', typeQuery('portableBuild'))
+						)
+					)
+				)
 			]
 		})
 	});
@@ -809,9 +820,17 @@ export function emitApi(builders: B, input: ApiEmitInput, pin: string, kinds: Pi
 				call(id('hydrate'), id('node'), t.asExpression({ expression: id('tree'), type: 'TreeHandle' }))
 			)
 		),
-		...bound.flatMap(({ table }) => [
+		...bound.flatMap(({ build, project }) => [
 			pair('portable', id('rows')),
-			pair('portableBuild', lambda([], loaded(table, dot(id('m'), 'build')))),
+			pair(
+				'portableModules',
+				freeze(
+					t.object(
+						pair('build', lambda([], loaded(build, dot(id('m'), 'portableBuild')))),
+						pair('project', lambda([], loaded(project, dot(id('m'), 'project'))))
+					)
+				)
+			),
 			'queryModifiers',
 			'querySlotModifiers'
 		])
@@ -823,7 +842,7 @@ export function emitApi(builders: B, input: ApiEmitInput, pin: string, kinds: Pi
 			imported('@sittir/common/engine', specifier('nativeLanguageEngine'), typeSpecifier('ParsedRoot')),
 			...modeImports,
 			imported('./is.js', specifier('isMember'), specifier('membersOf'), typeSpecifier('is')),
-			...bound.map(({ surface }) =>
+			...bound.flatMap(({ surface, build, map }) => [
 				imported(
 					surface,
 					specifier('rows'),
@@ -831,8 +850,10 @@ export function emitApi(builders: B, input: ApiEmitInput, pin: string, kinds: Pi
 					specifier('querySlotModifiers'),
 					typeSpecifier('PortableIs'),
 					typeSpecifier('PortableKinds')
-				)
-			),
+				),
+				types(build, 'portableBuild'),
+				types(map.module, map.name)
+			]),
 			types('./kinds.js', 'TSKindId'),
 			types('./types.js', 'FixedTextKindId', 'TypeKeyOf', 'NamespaceMap', nodeType, typeMap),
 			types('./options.js', 'IndentChar', 'Options'),

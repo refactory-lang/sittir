@@ -36,8 +36,13 @@ describe('apiEmitInput', () => {
 		expect(input.spelledTrivia).toEqual(spelled);
 	});
 
-	it("names the portable surface's and table's modules for a bound grammar", () => {
-		expect(apiEmitInput({ ...api, portable: true }).portable).toEqual({ surface: './portable/index.js', table: './portable/table.js' });
+	it("names the portable surface's, build's, projection's and map's modules for a bound grammar", () => {
+		expect(apiEmitInput({ ...api, portable: true }).portable).toEqual({
+			surface: './portable/index.js',
+			build: './portable/build.js',
+			project: './portable/project.js',
+			map: { module: './portable/map.js', name: 'PythonMap' }
+		});
 	});
 });
 

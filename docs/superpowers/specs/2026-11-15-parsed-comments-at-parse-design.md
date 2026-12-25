@@ -1,6 +1,6 @@
 # A parse places comments and nothing else
 
-**Status:** approved in direction by the maintainer, 2026-11-15. The output examples, the deletion list and the order below were proposed by the peer that owns the arena work, from the engine's code. Entries marked "to verify" are checked on a probe before they are built. This supersedes lazy whitespace placement and the tree-owned placed-sides design that followed from it.
+**Status:** built. Approved in direction by the maintainer, 2026-11-15; the output examples, the deletion list and the order below were proposed from the engine's code. This supersedes lazy whitespace placement and the tree-owned placed-sides design that followed from it.
 
 ## Decided by the maintainer
 
@@ -29,13 +29,13 @@
 - An untouched parsed node is written as its source bytes, as today.
 - A gap that a rebuilt parent writes comes from the render options. The source's whitespace there is not consulted.
 - Comments and other extras are placed onto their owners during parse and kept. A parsed node's sides are read the same way a built node's are.
-- No whitespace run, excess or baseline is computed for a parsed tree, in either storage. No per-tree placement state exists, and no render places anything.
+- No whitespace run, excess or baseline is computed for a parsed tree, in either storage. In arena storage no per-tree placement state exists, and no render places anything; object storage keeps its placer (ruled 2026-11-20).
 
 ## Comments at parse
 
 - **The rule is unchanged.** An extra's owner is the smallest node holding both tokens round its gap. An entry that starts on the previous token's row trails the child before it; the rest lead the child after; with neither beside it, it is the owner's `inner`; a list passes it to the item.
 - **Nothing under an ERROR or an extra is placed.** An ERROR is an entry written as its source text, so an ERROR or comment inside it is part of that text and lands in no side. `case *x,:` parses to an outer ERROR holding an inner ERROR for `:`; only the outer one is placed.
-- **A source that is wholly an ERROR.** The root is the ERROR and nothing is above it, so the rule above does not apply: its text is one entry on the root's own `inner`, with no in-line run either side. Without it such a source would render empty once a render reads only the store.
+- **A source that is wholly an ERROR.** `parse` gives the grammar's root kind for every source (the user, 2026-12-24, on issue 1514: "Always a Program"). Where tree-sitter's own root is an ERROR, a root of that kind spans the whole source, with its blanks at both ends, and holds the ERROR node as its one item, as it holds an ERROR elsewhere in a file. So the type `parse` states is true for every source, `statements()` works, and `$errors` names the region. The rule above then places the ERROR as it places any other.
 - **When.** In the hydration walk. The walk meets each extra between its siblings in document order with their rows in hand, so it needs no rank, no token walk and no navigation. This assumes the parser attaches an extra as a child of its gap's owner (an extra never begins or ends a node). The parity test of step 1 proves it on every fixture; where one disagrees, the walk hands the extra up or down to the owner by the two tokens' spans, which it holds.
 - **Where.** In the held-sides store, under the key a parsed node's written side already uses. A parse-placed side and a caller-written side of the same node are then one entry in one store, read by one path, and a write replaces the entry. The store's contract changes with it: written trivia was an overlay over what placement assigned, and with no placement there is nothing underneath.
 - **The entry's form is the built one.** A placed comment or ERROR is stored as a pointer to its own record, the entry a built node's side holds when a parsed comment is written onto it, and the render writes that record's source text. No coordinate is stored in a side. This follows the arena design: "A parsed node uses the built node's address-keyed paths where one exists: written sides, the render entry, cell and side-record reads, counts." Two consequences, both making a parsed node match a built one:
@@ -76,7 +76,7 @@ A list item before the last that a blank line follows in the source carries that
 
 One rule, for every grammar:
 
-- A line a rebuilt parent writes is indented with the source's inferred indentation unit. The unit is inferred once per source, for every grammar, and kept when it differs from the engine's. To verify on the probe: that every line a rebuilt parent writes uses the inferred unit, with no deviation in play.
+- A line a rebuilt parent writes is indented with the engine's unit. A parse infers nothing from its source unless it is asked to (`adoptStyle: true`), and then the source's unit becomes the engine's.
 - An untouched slice moved to another depth is re-indented from its first line: each later line that starts with the first line's source indentation has that prefix replaced by the unit times the new depth. A later line indented less than the first, a line that begins inside a token, and a blank line keep their bytes.
 - In a grammar that has depth tokens, the slice's net depth move is applied to the writer. Whether a grammar has depth tokens is a fact of the grammar, never its name.
 

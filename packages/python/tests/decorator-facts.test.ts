@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { portableRuntime } from '@sittir/common/engine';
-import { sharedEngine } from '@sittir/common/testing';
+import { portableOn, sharedEngine } from '@sittir/common/testing';
 import type { NodeStorageOptions } from '@sittir/types';
 import python from '../src/index.ts';
 
@@ -14,7 +13,7 @@ const STORAGES: readonly (readonly [string, NodeStorageOptions])[] = [
 const classOf = (...lines: readonly string[]): string => `class A:\n${lines.map((line) => `    ${line}\n`).join('')}`;
 const cache: Read = { $path: 'expression.member', object: 'functools', property: 'cache' };
 
-const runtimes = new Map(await Promise.all(STORAGES.map(async ([name, storage]) => [name, await portableRuntime(await sharedEngine(() => createEngine(python, { api: 'strict', ...storage })))] as const)));
+const runtimes = new Map(await Promise.all(STORAGES.map(async ([name, storage]) => [name, await portableOn(await sharedEngine(() => createEngine(python, { api: 'strict', ...storage })))] as const)));
 
 describe.each(STORAGES)('a decorator that states a fact is that fact, in %s', (name) => {
 	const runtime = runtimes.get(name)!;
@@ -112,17 +111,22 @@ describe.each(STORAGES)('a decorator that states a fact is that fact, in %s', (n
 		expect(inClass({ ...method, $at: { override: { index: 0, spelling: 'typing.override' } } })).toBe(classOf('@typing.override', 'def f(self):', '    pass'));
 		expect(inClass({ ...method, $at: { override: { index: 0 } } })).toBe(classOf('@override', 'def f(self):', '    pass'));
 		expect(() => inClass({ ...method, $at: { override: { index: 0, spelling: 'typing_extensions.override' } } })).toThrow(
-			/declaration\.member\.method's override has no python spelling "typing_extensions\.override"/
+			'declaration.member.method.override has no spelling "typing_extensions.override"'
 		);
 		expect(() => inClass({ $path: 'declaration.member.method', name: 'f', parameters: [], statements: ['pass'], $at: { override: { index: 0 } } })).toThrow(
-			/declaration\.member\.method: \$at names override, which it does not set/
+			'declaration.member.method: $at names override, which it does not set'
 		);
 	});
 
-	it('refuses a getter built on its own, since only its container spells it', () => {
-		expect(() => runtime.build({ $path: 'declaration.member.accessor.getter', name: 'x', statements: ['pass'] } as never)).toThrow(
-			/declaration\.member\.accessor\.getter's getter is spelled in its container's decorators, which a structure built on its own has none of/
-		);
+	it('builds a getter on its own in the container that spells it', () => {
+		const getter = runtime.build({ $path: 'declaration.member.accessor.getter', name: 'x', statements: ['pass'] } as never);
+		expect(String(runtime.engine.render(getter as never))).toBe('@property\ndef x(self):\n    pass\n');
+		expect(runtime.read(getter as never)).toMatchObject({ $path: 'declaration.member.accessor.getter', name: 'x', $at: { getter: { index: 0, spelling: 'property' } } });
+	});
+
+	it('keeps a decorator that spells a fact its path cannot state as a decorator', () => {
+		const source = classOf('@override', 'def f(x):', '    pass');
+		expect(memberOf(source)).toEqual({ $path: 'declaration.function', name: 'f', parameters: ['x'], statements: ['pass'], decorators: ['override'] });
 	});
 
 	it('reads a decorator that only resembles a fact as a decorator', () => {

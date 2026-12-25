@@ -4,7 +4,7 @@ import python from '@sittir/python';
 import rust from '@sittir/rust';
 import typescript from '@sittir/typescript';
 import { createEngine } from '../src/create-engine.ts';
-import { portableRuntime } from '../src/engine-boundary.ts';
+import { portableOn } from '../src/testing.ts';
 import { portable } from '../src/portable/index.ts';
 import { identityOf } from './support/occurrences.ts';
 
@@ -62,7 +62,7 @@ describe('ofType takes a portable kind', async () => {
 
 describe('a guard and ofType read a python method without its decorators', async () => {
 	const py = await createEngine(python, { api: 'strict' });
-	const runtime = await portableRuntime(py);
+	const runtime = await portableOn(py);
 	const { member } = kinds.declaration;
 
 	it.each([

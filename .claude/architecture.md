@@ -30,10 +30,12 @@ Each generated package (`@sittir/rust`, `@sittir/typescript`, `@sittir/python`) 
 - `ir.ts` — the default engine's short-name namespace, `builderNamespace` over the loose builder module
 - `consts.ts` — discoverable arrays/maps of kinds, keywords, operators
 - `engine.ts` / `backend.ts` / `hash.ts` — native-only `createEngine()`, backend selection, baked render-module hash
-- `portable/index.ts`, `portable/build.ts`, `portable/map.ts` — a bound grammar's portable surface, build table and grammar map (the map is not built into `dist`)
+- `portable/index.ts`, `portable/build.ts`, `portable/project.ts`, `portable/map.ts` — a bound grammar's portable surface, a build function per path, the projection of a parsed node, and the grammar map, which is types only
+- `refused-words.ts` — the words each kind's text refuses
 - `index.ts` — barrel exports
 - `../.sittir/render-bodies.json` — one render body per renderable kind (the validators' catalog; the same bodies are compiled into the native crate)
 - `../.sittir/node-model.json5`, `../.sittir/node-model-portable.json5` — debug snapshot of the assembled model, and a bound grammar's portable routes
+- `../.sittir/portable-build-table.json` — a record of the arms, steps and seats the portable build functions are generated from; no code reads it at run time
 
 ## Current UntypedNode shape
 

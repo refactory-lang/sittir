@@ -75,6 +75,6 @@ Gate numbers are **necessary but not sufficient**: when the dispatcher names a c
 
 ## Reference
 
-- The governing spec + plan for your task: the dispatcher names them — do not assume a default. The newest file under `docs/superpowers/handoffs/` is the current state of the branch; read it when the brief's context is not enough.
+- The governing spec + plan for your task: the dispatcher names them — do not assume a default. The plan's task and its Status line are the current state of the branch; read them when the brief's context is not enough.
 - Project rules: `CLAUDE.md` and `.claude/*.md` — **`.claude/coding-standards.md` first** (DRY at the root, stamped facts, verification gates, ratchets).
 - Compiler reference: `docs/compiler-phase-glossary.md` (read first for any compiler-phase question).

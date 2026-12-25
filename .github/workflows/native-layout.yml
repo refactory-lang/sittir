@@ -83,7 +83,7 @@ jobs:
       - name: Install Node.js
         uses: actions/setup-node@v6
         with:
-          node-version: 24.x
+          node-version: 26.x
           cache: pnpm
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -109,7 +109,7 @@ jobs:
       - name: Install Node.js
         uses: actions/setup-node@v6
         with:
-          node-version: 24.x
+          node-version: 26.x
           cache: pnpm
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -214,7 +214,7 @@ jobs:
       - name: Install Node.js
         uses: actions/setup-node@v6
         with:
-          node-version: 24.x
+          node-version: 26.x
           cache: pnpm
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -254,7 +254,7 @@ jobs:
       - name: Install Node.js
         uses: actions/setup-node@v6
         with:
-          node-version: 24.x
+          node-version: 26.x
           cache: pnpm
       # The tools only: nothing here builds.
       - name: Install dependencies

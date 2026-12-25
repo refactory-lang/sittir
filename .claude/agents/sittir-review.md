@@ -13,7 +13,7 @@ You review sittir codegen changes for correctness-of-DESIGN, not just correctnes
 
 1. **DRY — the core correctness rule** (`CLAUDE.md`: "each fact should have one source and one derivation"). Hunt for: a new helper that duplicates logic already living elsewhere (before accepting a helper as "new," search for the same computation via infigraph `search` / `find_all_references`); parallel code paths for one concept; a value re-derived where a getter/model field already holds it; copy-pasted choice/arm handling; one attribute name carrying two meanings (e.g. `aliasedFrom` MUST mean the alias SOURCE name everywhere — link's provenance form is canonical). A DRY violation in codegen is a **correctness** risk (two sources drift out of sync), not a style nit — rank it as such.
    - **Layering rulings** are DRY rulings too: compiler phase modules never import each other (builders in `dsl/builders.ts`, recognizers in `dsl/rule-patterns.ts`); link only adds attributes / resolves references / fills sidecars and never restructures the tree; normalize's builders stamp leaf facts bottom-up, one level down, never deferring to a parent; assemble never sees a wrapper node. A change that pushes a fact into the wrong phase, or re-derives a stamped fact (`nonterminal`, `multiplicity`, `tokenized`, `kindId`) with a shape walk / regex / name lookup, is a blocker.
-2. **Design-principle conformance** (the spec's numbered principles). Load-bearing ones:
+2. **Design-principle conformance** (`docs/design-principles.md`, the compiler's principles, cited by number). Load-bearing ones:
    - **#1 single source** — no second *stored* identity for a fact; derived values are getters/projections, not stored duplicates.
    - **#3 pure** — no heuristics, no hardcoded maps/tables (a hand-maintained operator/token table is forbidden; literal names come from `parser.c`); deterministic from grammar+overrides only.
    - **#9 emitters are pure projections** — emitters READ the model (slot getters, `slotByRuleId`), never re-derive a name/kind/multiplicity.
@@ -43,6 +43,6 @@ A prioritized findings list — each with **severity** (blocker / important / ni
 
 ## Reference
 - **`.claude/coding-standards.md`** — the nine working standards are explicit review dimensions: flag re-derived facts/predicates that have a stamped or canonical source (rule 3), local patches where the root fix was in reach (rule 2), raised ratchet ceilings (rule 8), and provenance-narrating comments (rule 9).
-- The active spec + plan: the dispatcher names them. The newest file under `docs/superpowers/handoffs/` carries the standing rulings for the branch.
+- The active spec + plan: the dispatcher names them. Standing rulings are in the spec, dated, with who ruled.
 - `CLAUDE.md` (Universal rules — DRY is the core correctness rule) + `.claude/*.md` (architecture / codegen-conventions / grammar-workflow / project-workflow).
 - `docs/compiler-phase-glossary.md` — read first for any compiler-phase question.

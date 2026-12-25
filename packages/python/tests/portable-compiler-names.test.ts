@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { portableRuntime } from '@sittir/common/engine';
-import { sharedEngine } from '@sittir/common/testing';
+import { portableOn, sharedEngine } from '@sittir/common/testing';
 import language from '../src/index.ts';
 
 type Read = { readonly $path?: string; readonly [slot: string]: unknown };
@@ -217,7 +216,7 @@ const normalized: ReadonlyArray<readonly [row: string, source: string, path: str
 ];
 
 describe.each(Object.entries(engines))('python reads take the compiler names, and build back, in %s storage', (_, engine) => {
-	const runtime = portableRuntime(engine);
+	const runtime = portableOn(engine);
 
 	it('D16: a relative import reads its module, and builds it after the dots with a space, which no option reaches yet', async () => {
 		const { read: readOf, build } = await runtime;

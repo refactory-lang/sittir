@@ -13,7 +13,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-09-emitters-on-pinned-builders-design.md` (approved by the user, 2026-12-09).
 
-**Status:** Task 1 done (2026-12-10): its census is in Task 1 notes, and it added Task 22b. Task 22 is out: the vocabulary generator isn't migrated (the user, 2026-12-10, "Leave it out"). Task 5 done: the `emit` mode, with the portable build as its first module. Task 6 done: the four small modules. Task 7 done: the three engine modules. Task 8 done: the consts and options modules. Task 9 done: the type guards. Task 10 done: the three type modules are built from emit inputs through the pinned builders, with text only at the factory-sourced fields that Task 10 names. Task 11 done: the client utils module. Task 16 done: the node tests. Task 21 done: the grammar shapes. The other tasks from 2 on keep their own checkboxes. Executor: sittir-implement, one task per PR unless a task says otherwise. They start once the model package plan's Part 2 merges (the user, 2026-12-11: "After model Part 2"), with that plan's Part 3 fitted in between them. Each PR ticks its task and this line.
+**Status:** Task 1 done (2026-12-10): its census is in Task 1 notes, and it added Task 22b. Task 22 is out: the vocabulary generator isn't migrated (the user, 2026-12-10, "Leave it out"). Task 5 done: the `emit` mode, with the portable build as its first module. Task 6 done: the four small modules. Task 7 done: the three engine modules. Task 8 done: the consts and options modules. Task 9 done: the type guards. Task 10 done: the three type modules are built from emit inputs through the pinned builders, with text only at the factory-sourced fields that Task 10 names. Task 11 done: the client utils module. Task 16 done: the node tests. Task 21 done: the grammar shapes. The other tasks from 2 on keep their own checkboxes. Executor: sittir-implement, one task per PR unless a task says otherwise. They start once the model package plan's Part 2 merges (the user, 2026-12-11: "After model Part 2"), with that plan's Part 3 fitted in between them. Each PR ticks its task and this line. Task 18 done: the five small Rust modules.
 
 ## Global Constraints
 
@@ -32,7 +32,7 @@
 **Emit inputs**
 - Emit inputs are plain data: strings, numbers, booleans, arrays and plain objects.
 - They never hold the source text of a construct: a type, an expression or a statement.
-- Their modules take shared types from `@sittir/model` and from the files `EMITTER_INPUTS` lists (`packages/codegen/src/bootstrap/pinned-types.ts`), such as `@sittir/types/portable-build`. The pinned type check reads those from the workspace, as it reads codegen's own files (model package spec, "The end state"). It reads every other `@sittir/*` type from the pinned build, so an input takes one only for a value the emitter writes out as it comes, as it does a `StructureRow`.
+- Their modules take shared types from `@sittir/model` and from the files `EMITTER_INPUTS` lists (`packages/codegen/src/bootstrap/pinned-types.ts`), such as `@sittir/types/query-plan`. The pinned type check reads those from the workspace, as it reads codegen's own files (model package spec, "The end state"). It reads every other `@sittir/*` type from the pinned build, so an input takes one only for a value the emitter writes out as it comes, as it does a `StructureRow`.
 
 **Gaps**
 - A construct the pinned builders can't express is `emit-pinned-gap`. It halts generation. A layout of today's text that no render option of the pinned renderer reproduces is a layout gap, which the census finds (Task 4).
@@ -533,7 +533,7 @@ May split into two PRs (objects and records, then raw) if the diff passes review
 - **What it does.** A `switch` on the kind id serves a node, a stored kind id and a `$type` config, and each `case` calls the coercer or builder directly. The slot's fixed texts and patterns are tried in today's order, one `if` each. Refused members are `case`s. A slot with one kind calls that kind's coercer directly.
 - **Kind names stand in error text only.** The keys an error calls stray come from a destructuring of the config, not from a list of keys.
 - **Numbers and booleans** go through one function per module, which calls the literal builders directly.
-- **Refused words** become one function per distinct list, a `switch` on the text that returns the reason, in a module the package doesn't export (`src/refused-words.ts`). The portable builders import the same functions: today `src/portable/build.ts` holds the same words in objects of its own (`slotWords…`) and passes them to `admittedWord` and `admittedStructure`. Whichever comes first writes the module, this task or the removal of the portable build table.
+- **Refused words** become one function per distinct list, a `switch` on the text that returns the reason, in a module the package doesn't export (`src/refused-words.ts`). The portable builders import the same functions: the removal of the portable build table wrote the module, for the words `src/portable/build.ts` refuses, and this task adds the lists only the loose builders have.
 - **No new export,** here or in `@sittir/common`.
 - **A bundle holds what it reaches.** Today it holds everything, for three reasons, and only the first is a table. `_fromOptioned` is built by a call at the top level, which a bundler must keep, with every coercer it names. `coerce.ts` holds the whole of `raw.ts` in one constant (`const F = RawBuilders as PlainBuilders<…>`), so it keeps every builder. And each builder in `raw.ts` is picked from the whole storage module (`backend().buildModule`), inside a top-level call. So `coerce.ts` calls the builders through its import, each `raw.ts` builder names its own object-storage function, and its top-level call is marked `/* @__PURE__ */`.
 
@@ -601,6 +601,8 @@ The recipe, for:
 Review Focus 5: a grammar without bindings requests no portable emit, and its portable files are removed as `run-codegen.ts` removes them today. A test runs `generate()` for such a grammar and asserts no `emit` request names a portable module.
 
 ### Task 18: Small Rust modules
+
+**Status:** done, in its PR. `field_ids.rs` and `mod.rs` are byte-identical; `kind_ids.rs`, `build.rs` and `src/lib.rs` hold the same tokens and comments, with the renderer's layout. In `src/lib.rs` the blank lines inside `records_codec!{…}` are lost with its line breaks (Task 4, Step 4), `#![recursion_limit= "256"]` is issue 1532, and a parameterless closure is written `| |`. No native build ran locally: the tokens match, so CI compiles the crates.
 
 The recipe, on `@sittir/rust`'s pinned builders, for:
 - `src/render/kind_ids.rs` (`emitters/kind-id-rust.ts`);

@@ -1,29 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { allGrammars } from '@sittir/codegen/grammars';
 import { treeParser } from '../validate/common.ts';
-import { operatorsOf, overriddenPrecedences, predict, rulesOf, sampleOf, type Operator, type Operators } from './operator-grouping.ts';
+import { ATOM, FRAMES, NAMES, operatorsOf, overriddenPrecedences, predict, rulesOf, sampleOf, touch, type Operator, type Operators } from './operator-grouping.ts';
 import { namedNodes, namedSpans, ourLanguageOf } from './upstream-parse.ts';
 
 type Difference = readonly [example: string, kinds: string, count: number];
 type Listed = readonly [...Difference, reason: string];
-
-interface Frame {
-	readonly expression: string;
-	readonly before: string;
-	readonly after: string;
-}
-
-const FRAMES: Readonly<Record<string, Frame>> = {
-	csharp: { expression: 'expression', before: 'class C { async void M() { var q = ', after: '; } }' },
-	go: { expression: '_expression', before: 'package p\nvar q = ', after: '\n' },
-	java: { expression: 'expression', before: 'class C { Object q = ', after: '; }' },
-	python: { expression: 'expression', before: 'q = ', after: '\n' },
-	rust: { expression: '_expression', before: 'fn f() { let q = ', after: '; }' },
-	typescript: { expression: 'expression', before: 'async function* f() { const q = ', after: '; }' }
-};
-
-const ATOM = 'identifier';
-const NAMES: ReadonlySet<string> = new Set([ATOM, 'type_identifier', '_identifier']);
 
 const TYPE = 'the operand is a type, and a type takes everything that can continue it';
 const NAME_AFTER_IS = 'the name after `is` also starts an expression, so what continues it makes the operand a pattern';
@@ -193,7 +175,7 @@ const READ_APART: Readonly<Record<string, readonly (readonly [text: string, ours
 };
 
 const kindsOf = (operators: readonly Operator[]): string => operators.map(({ kind }) => kind).join(' · ');
-const joins = (left: Operator, right: Operator): boolean => (left.right !== undefined) !== (right.left !== undefined) || left.right !== undefined;
+const joins = (left: Operator, right: Operator): boolean => touch(left, right) || left.right !== undefined;
 
 async function groupingOf(grammar: string) {
 	const { expression, before, after } = FRAMES[grammar]!;

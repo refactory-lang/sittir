@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { portableRuntime } from '@sittir/common/engine';
-import { sharedEngine } from '@sittir/common/testing';
+import { portableOn, sharedEngine } from '@sittir/common/testing';
 import language from '../src/index.ts';
 
 type Read = { readonly $path?: string; readonly [slot: string]: unknown };
@@ -17,7 +16,7 @@ const parenthesized = (pattern: unknown) => ({ $path: 'pattern.expression.parent
 describe.each(['arena', 'object'] as const)('a python pattern in parentheses, %s storage', (storage) => {
 	const engine = engines[storage];
 	const statementOf = async (source: string) => {
-		const runtime = await portableRuntime(engine);
+		const runtime = await portableOn(engine);
 		const read = runtime.read(engine.parse(source, { errors: 'throw' }) as never) as { readonly statements: readonly Read[] };
 		return { runtime, read, statement: read.statements[0]! };
 	};

@@ -1,16 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { portableRuntime } from '@sittir/common/engine';
-import { sharedEngine } from '@sittir/common/testing';
+import { portableOn, sharedEngine } from '@sittir/common/testing';
 import typescript from '../src/index.ts';
 
-const runtime = await portableRuntime(await sharedEngine(() => createEngine(typescript, { api: 'strict' })));
+const runtime = await portableOn(await sharedEngine(() => createEngine(typescript, { api: 'strict' })));
 const render = (node: unknown): string => String(runtime.engine.render(node as never));
 const build = (input: object): unknown => runtime.build(input as never);
 
 describe('expression.binary is a family no build takes', () => {
 	it.each([{ left: 'a', right: 'b' }, { left: 'a', operator: '+', right: 'b' }, { left: 'a', operator: 'in', right: 'b' }])('throws for %j', (input) => {
-		expect(() => build({ $path: 'expression.binary', ...input })).toThrow(/does not build in typescript/);
+		expect(() => build({ $path: 'expression.binary', ...input })).toThrow('typescript builds no expression.binary');
 	});
 
 	it('still builds each refinement', () => {

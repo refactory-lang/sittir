@@ -103,6 +103,15 @@ export const readsList = (route: SlotRoute, slotHoldsList: boolean): boolean => 
 
 export const exceptOf = (route: SlotRoute): readonly string[] => (route.route === 'slot' || route.route === 'nested' ? (route.except ?? []) : []);
 
+export type SeatedKinds = { readonly only: readonly string[] } | { readonly apart: readonly string[] };
+
+export function seatedKindsOf(route: SlotRoute, items: readonly string[], named = (kind: string): string => kind): SeatedKinds | undefined {
+	if (route.route !== 'nested') return undefined;
+	if (route.holds !== undefined) return { only: route.holds.map(named) };
+	const apart = exceptOf(route).map(named).filter((kind) => !items.includes(kind));
+	return apart.length === 0 ? undefined : { apart };
+}
+
 export const VALUE = '$value';
 
 export const entryRoutes = (entry: Pick<ReadEntry, 'slots' | 'value'>): readonly SlotRoute[] => (entry.value === undefined ? entry.slots : [...entry.slots, entry.value]);
@@ -495,10 +504,15 @@ function pinnedLiterals(model: SlotModel, slots: readonly ModelSlot[], claim: Cl
 	return literals;
 }
 
-function pinsOf(model: SlotModel, kind: string, claim: ClaimFact, renames: SlotNames): Pin[] {
+function unheldTokens(model: SlotModel, kind: string, claim: ClaimFact): readonly string[] {
 	const slots = shownSlots(model, kind);
 	const separator = modelNode(model, kind)?.list?.separator;
-	const unheld = claim.tokens.filter((text) => text !== separator && slotHoldingText(model, slots, text) === undefined && !textsOfKind(model, kind).includes(text));
+	return claim.tokens.filter((text) => text !== separator && slotHoldingText(model, slots, text) === undefined && !textsOfKind(model, kind).includes(text));
+}
+
+function pinsOf(model: SlotModel, kind: string, claim: ClaimFact, renames: SlotNames): Pin[] {
+	const slots = shownSlots(model, kind);
+	const unheld = unheldTokens(model, kind, claim);
 	if (unheld.length > 0)
 		throw new Error(`bindings: ${kind}'s claim as ${claim.vocab} tests ${unheld.map((text) => `"${text}"`).join(', ')}, which no slot of ${kind} holds and its own text does not spell`);
 	return pinnedLiterals(model, slots, claim).map(([field, text]) => {
@@ -1142,7 +1156,8 @@ function slotsOf(
 		const own = slotNameOf(slotNames, slot.name, slot.propertyName);
 		const dropped = new Set(input.bindings.slots.flatMap((m) => (m.route === 'dropped' && owns(m) && slotFor(input.model, slots, m) === slot ? droppedForms(input.model, m, slot) : [])));
 		const whole = new Set(capturesOf(slot).flatMap((m) => (m.modifier !== true && m.kind !== null ? [m.kind] : [])));
-		const taken = (k: string): boolean => dropped.has(k) || (!whole.has(k) && (via.has(k) || entered.has(`${slot.name} ${k}`)));
+		const barred = barredKinds(input.model, slots, entry.claim, slot);
+		const taken = (k: string): boolean => dropped.has(k) || barred.has(k) || (!whole.has(k) && (via.has(k) || entered.has(`${slot.name} ${k}`)));
 		const form = (k: string): boolean => dropped.has(k) || entered.get(`${slot.name} ${k}`)?.has(own) === true;
 		const below = concreteKinds(input.model, slot.kinds).some((k) => form(k) && !slot.kinds.includes(k));
 		const keptBelow = new Set(concreteKinds(input.model, [...kept]));
@@ -1162,7 +1177,7 @@ function slotsOf(
 			continue;
 		}
 		const read = except.length === 0 ? slot : { ...slot, kinds: arms.filter((k) => !except.includes(k)) };
-		const rest = except.length === 0 ? slot : { ...read, required: false };
+		const rest = except.every((k) => barred.has(k)) ? read : { ...read, required: false };
 		const captured = capturesOf(slot).length > 0;
 		const present = concreteKinds(input.model, rest.kinds).filter((k) => guaranteed.present(pathTo(slot))?.includes(k) === true);
 		const pin = guaranteed.pinned(pathTo(slot));
@@ -1511,8 +1526,35 @@ function admittedKinds(model: SlotModel, claim: ClaimFact): string[] {
 	return concreteKinds(model, admitted);
 }
 
-const holdsChildTests = (model: SlotModel, kind: string, claim: ClaimFact): boolean =>
-	claimChildTests(model, kind, claim).every((test) => test.subject.up !== 0 || typeof heldStepsDown(model, kind, test.subject.down) !== 'string');
+export const holdsChildTests = (model: SlotModel, kind: string, claim: ClaimFact): boolean =>
+	claimChildTests(model, kind, claim).every((test) => {
+		if (test.subject.up !== 0) return true;
+		const down = heldStepsDown(model, kind, test.subject.down);
+		if (typeof down === 'string') return false;
+		const slot = down.held.at(-1)?.at(-1)?.slot;
+		if (slot === undefined || !('kinds' in test) || slot.terminals.length > 0) return true;
+		const admitted = new Set(concreteKinds(model, slot.kinds));
+		return concreteKinds(model, test.kinds).some((held) => admitted.has(held));
+	});
+
+function barredKinds(model: SlotModel, slots: readonly ModelSlot[], claim: ClaimFact, slot: ModelSlot): ReadonlySet<string> {
+	return new Set(
+		claim.predicates.flatMap(({ operator, subject, arguments: named }) => {
+			const [selector, ...deeper] = subject?.up === 0 ? subject.down : [];
+			if (operator !== 'not-kind-eq' || selector === undefined || deeper.length > 0 || slotFor(model, slots, selector) !== slot) return [];
+			return matchedKinds(model, named.flatMap((argument) => ('text' in argument ? [argument.text] : [])));
+		})
+	);
+}
+
+export function holdsClaim(model: SlotModel, kind: string, claim: ClaimFact): boolean {
+	const slots = shownSlots(model, kind);
+	const barred = (slot: ModelSlot): boolean => {
+		const kinds = barredKinds(model, slots, claim, slot);
+		return kinds.size > 0 && slot.required && slot.terminals.length === 0 && concreteKinds(model, slot.kinds).every((held) => kinds.has(held));
+	};
+	return unheldTokens(model, kind, claim).length === 0 && holdsChildTests(model, kind, claim) && !slots.some(barred);
+}
 
 const decidedOn = (model: SlotModel, claim: ClaimFact, form: string, naming: BoundNaming): boolean =>
 	literalClaimOf(claim) !== undefined && modelNode(model, form)?.splitFrom != null && form === boundKindName(claim.vocab, isParserHiddenName(form), naming);
@@ -1845,6 +1887,32 @@ function stampRefinements(entries: readonly ReadEntry[], namespaces: ReadonlySet
 	});
 }
 
+function anonymousTokens(model: SlotModel, slot: ModelSlot): readonly string[] {
+	const held = concreteKinds(model, slot.kinds).flatMap((kind) => [kind, ...(isParserHiddenName(kind) ? (modelNode(model, kind)?.enumMembers ?? []).map((member) => member.kind) : [])]);
+	return [...slot.terminals, ...held.flatMap((kind) => (modelNode(model, kind)?.anon === true ? [textOfKind(model, kind) ?? kind] : []))];
+}
+
+function anchoredSteps(model: SlotModel, entry: ReadEntry): readonly SlotStep[] {
+	const { claim, children } = guardedOf(entry);
+	const compared = claim.predicates.flatMap(({ subject, arguments: named }) => [subject, ...named.map((argument) => ('capture' in argument ? argument.site : undefined))]);
+	const tested = [...children.map((child) => child.subject), ...compared].flatMap((site) => {
+		const down = site == null ? undefined : heldStepsDown(model, site.up === 0 ? entry.kind : claim.within[site.up - 1], site.down);
+		return down === undefined || typeof down === 'string' ? [] : down.held.flatMap((held, i) => heldPath(held, slotAnchor(model, held.at(-1)!.holder, site!.down[i]!)));
+	});
+	return [...tested, ...entryRoutes(entry).flatMap((route) => route.path ?? [])].filter((step) => step.anchor !== undefined);
+}
+
+function refuseAnchoredTokens(model: SlotModel, entry: ReadEntry): void {
+	for (const { owner, slot: name } of anchoredSteps(model, entry)) {
+		const slot = modelNode(model, owner)?.slots.find((held) => held.name === name);
+		const [token] = slot?.multiple === true ? anonymousTokens(model, slot) : [];
+		if (token !== undefined)
+			throw new Error(
+				`bindings: ${entry.kind}'s claim as ${entry.vocab} anchors a node of ${owner}'s slot ${name}, which can also hold the token "${token}"; a query's anchor skips an anonymous token and a read counts it, so name the node with no anchor`
+			);
+	}
+}
+
 export function resolveRoutes(given: GrammarInput): GrammarRoutes {
 	const reads = readsByKind(given.model, given.bindings.claims, given.vocabulary);
 	const throughContainers = new Map<SlotFact, { readonly slot: string; readonly name: string }>(
@@ -1960,6 +2028,8 @@ export function resolveRoutes(given: GrammarInput): GrammarRoutes {
 		if (entries.length > 0) readEntries.set(kind, entries);
 	}
 	for (const [kind, entries] of readEntries) readEntries.set(kind, stampRefinements(entries, input.vocabulary.namespaces, (entry) => claims[entry.index]!.basePath));
+
+	for (const entries of readEntries.values()) for (const entry of entries) refuseAnchoredTokens(input.model, entry);
 
 	const slotRoutes = new Map<string, SlotRoute[]>();
 	for (const [kind, routed] of readEntries) {

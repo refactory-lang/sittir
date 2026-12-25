@@ -161,9 +161,12 @@ describe('formatIsolateGrammarSummary', () => {
 // runCountsCli isolate mode — mocked child process
 // ---------------------------------------------------------------------------
 
-/** Create a fake EventEmitter-based child mock that emits stdout/stderr/close. */
+const REPORT_LINE = '[isolate-report-json] []\n';
+
+/** Create a fake EventEmitter-based child mock that emits stdout/stderr/close. One that exits 0 prints an empty report, as a worker does, unless `report` says otherwise. */
 function makeMockChild(opts: {
 	stdout?: string;
+	report?: string;
 	stderr?: string;
 	exitCode: number | null;
 	signal?: NodeJS.Signals | null;
@@ -176,7 +179,8 @@ function makeMockChild(opts: {
 	child.stderr = new EventEmitter();
 	// Emit data asynchronously so the close handler fires after data is collected.
 	setImmediate(() => {
-		if (opts.stdout) child.stdout.emit('data', Buffer.from(opts.stdout));
+		const stdout = `${opts.stdout ?? ''}${opts.report ?? (opts.exitCode === 0 ? REPORT_LINE : '')}`;
+		if (stdout) child.stdout.emit('data', Buffer.from(stdout));
 		if (opts.stderr) child.stderr.emit('data', Buffer.from(opts.stderr));
 		child.emit('close', opts.exitCode, opts.signal ?? null);
 	});
@@ -256,6 +260,32 @@ describe('runCountsCli --isolate mode', () => {
 		expect(output).toMatch(/⚠ native engine SIGSEGV in typescript/);
 		expect(output).toMatch(/jsx_element/);
 		consoleSpy.mockRestore();
+	});
+
+	it.each([
+		['prints no report line', ''],
+		['prints a report line that is cut off', '[isolate-report-json] [{"code":']
+	])('fails the run when a worker exits 0 and %s', async (_, report) => {
+		vi.mocked(spawn).mockReturnValue(makeMockChild({ stdout: 'go/native:\n', report, exitCode: 0 }) as ReturnType<typeof spawn>);
+		const spies = [vi.spyOn(console, 'log').mockImplementation(() => {}), vi.spyOn(console, 'error').mockImplementation(() => {})];
+		const writeSpy = vi.spyOn(process.stdout, 'write').mockImplementation(() => true);
+
+		await runCountsCli(['go'], 'native', { isolate: true });
+		expect(process.exitCode).toBe(1);
+		const output = spies.flatMap((spy) => spy.mock.calls.flat()).join('\n');
+		expect(output).toContain('go/native: ERROR the isolation worker exited 0 without a readable report line');
+		expect(output).toContain('go grammar-collection-failure has 1 report entry');
+		for (const spy of [...spies, writeSpy]) spy.mockRestore();
+	});
+
+	it('passes the run when every worker reports no failure', async () => {
+		process.exitCode = 0;
+		vi.mocked(spawn).mockReturnValue(makeMockChild({ stdout: 'go/native:\n', exitCode: 0 }) as ReturnType<typeof spawn>);
+		const writeSpy = vi.spyOn(process.stdout, 'write').mockImplementation(() => true);
+
+		await runCountsCli(['go'], 'native', { isolate: true });
+		expect(process.exitCode).toBe(0);
+		writeSpy.mockRestore();
 	});
 
 	it('continues to the next grammar after a crash', async () => {

@@ -62,9 +62,9 @@ A parent flattens when all of these hold:
 - it is not an extra (a supertype cannot be one);
 - no rule references it in a position a supertype cannot occupy, which today means its name is another alias's value.
 
-Wire lists each such parent under `supertypes:` from the same analysis the hoist uses, so the listing reaches both pipelines from one place and the grammar files stay unchanged. Wire drops an alias whose content is a flattened parent, so the slot holds the parent's variants directly, as any supertype slot does; a flattened parent is never shown as a node. A parent that fails a condition keeps its wrapper, and the regen log names it with the condition.
+Wire lists each such parent under `supertypes:` from the same analysis the hoist uses, so the listing reaches both pipelines from one place and the grammar files stay unchanged. Wire drops an alias whose content is a flattened parent, so the slot holds the parent's variants directly, as any supertype slot does; a flattened parent is never shown as a node. A parent that fails a condition keeps its wrapper.
 
-After the hoist: python 6 of 7 variant parents, typescript 15 of 18, rust 19 of 21 are pure. The rest (python `except_clause`; typescript `binary_expression`, `import_statement`, `arrow_function`; rust `attribute`, `function_type`) keep their wrappers until their variants can be hoisted.
+The parents that keep their wrappers (python `except_clause`; typescript `import_statement` and `arrow_function`; rust `attribute`) are sequences with fields of their own, not choices.
 
 ## 6. Downstream
 

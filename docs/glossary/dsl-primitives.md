@@ -600,7 +600,7 @@ It carries no data; it is a placeholder like `arm.default`, recognised by
  * `polymorphVariants`-style channel (deleted in the V2 wire-channel-deletion
  * work; see `dsl/wire/wire.ts`'s `WireContext`, which has only `deposits` /
  * `syntheticInline` / `refineForms` / `groups`), per
- * `docs/superpowers/specs/2026-07-02-rule-type-model-ssot-research.md`
+ * `docs/archive/superpowers/specs/2026-07-02-rule-type-model-ssot-research.md`
  * decision 7.
  *
  * Usage in grammar.sittir.ts:

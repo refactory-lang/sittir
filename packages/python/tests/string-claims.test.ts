@@ -3,7 +3,7 @@ import { nodeModelPath } from '../../codegen/src/grammars.ts';
 import { NODE_MODEL_FILE } from '@sittir/model/grammars';
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { portableRuntime } from '@sittir/common/engine';
+import { portableOn } from '@sittir/common/testing';
 import { portable, vocabularyPaths } from '@sittir/common/portable';
 import python from '../src/index.ts';
 
@@ -53,7 +53,7 @@ describe('the string claims and the prefix enum agree', () => {
 
 	describe('a read-only spelling, which is read and never built', () => {
 		const carriesOf = async (source: string): Promise<readonly string[]> => {
-			const runtime = await portableRuntime(await createEngine(python, { api: 'strict' }));
+			const runtime = await portableOn(await createEngine(python, { api: 'strict' }));
 			const reasons: string[] = [];
 			runtime.read(runtime.engine.parse(`${source}\n`), (_node, carry) => reasons.push(carry.reason));
 			return reasons;
@@ -67,7 +67,7 @@ describe('the string claims and the prefix enum agree', () => {
 		});
 
 		it('carries no other spelling, under any quote, and reads each one back with the claims it was read with', async () => {
-			const runtime = await portableRuntime(await createEngine(python, { api: 'strict' }));
+			const runtime = await portableOn(await createEngine(python, { api: 'strict' }));
 			for (const { value: prefix } of prefixes.filter((spelled) => spelled.readOnly !== true))
 				for (const { value: quote } of quotes) {
 					const source = `${prefix}${quote}x${quote}`;
@@ -87,7 +87,7 @@ describe('the string claims and the prefix enum agree', () => {
 			expect(string.prefix()).toBeUndefined();
 			expect(String(engine.render(tree))).toBe(source);
 			expect(String(engine.render(string.$with.contents(engine.build.stringContent(engine.build.stringFragment('z'))) as never))).toBe(`${spelling}"z"`);
-			const runtime = await portableRuntime(engine);
+			const runtime = await portableOn(engine);
 			expect(String(engine.render(runtime.build(runtime.read(tree) as never) as never))).toBe(source);
 		});
 	});

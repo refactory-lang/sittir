@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { portableRuntime } from '@sittir/common/engine';
+import { portableOn } from '@sittir/common/testing';
 import { Delimiter } from '@sittir/common/utils';
 import python from '../src/index.ts';
 
 type Read = { readonly $path: string; readonly [slot: string]: unknown };
 
-const runtime = await portableRuntime(await createEngine(python, { api: 'strict' }));
+const runtime = await portableOn(await createEngine(python, { api: 'strict' }));
 const read = (source: string): Read => runtime.read(runtime.engine.parse(source)) as Read;
 const roundTrip = (source: string): string => String(runtime.engine.render(runtime.build(read(source)) as never));
 const firstOf = (source: string): unknown => (read(source).statements as readonly Read[])[0];
@@ -160,7 +160,7 @@ describe('the portable read', () => {
 		expect(firstOf('match x:\n    case -1:\n        pass\n')).toMatchObject({ arms: [{ pattern: negative }] });
 		expect(firstOf('match x:\n    case C(x=-1):\n        pass\n')).toMatchObject({ arms: [{ pattern: { fields: [{ $path: 'pattern.element.struct.field', pattern: negative }] } }] });
 		expect(firstOf('a, b,\n')).toEqual({ $path: 'expression.collection.tuple.bare', $modifiers: ['trailingComma'], elements: ['a', 'b'] });
-		expect(() => runtime.build(negative as never)).toThrow('portable build: literal.number.negative has no root build in python; it builds in a holder slot of _simple_pattern, key_value_pattern, keyword_pattern, union_pattern');
+		expect(() => runtime.build(negative as never)).toThrow('python builds no literal.number.negative');
 	});
 
 	it('reads a subscript or match subject list as the bare tuple by its comma, and builds its one item with the comma', () => {
@@ -281,12 +281,12 @@ describe('the portable read', () => {
 
 	it('refuses a print statement\'s trailing comma after no arguments', () => {
 		expect(() => runtime.build({ $path: 'statement.print', destination: 'f', arguments: [], $modifiers: ['suppressNewline'] } as never)).toThrow(
-			/suppressNewline is the trailing separator of the list at arguments, which holds nothing/
+			'suppressNewline is the trailing separator of arguments, which holds nothing'
 		);
 	});
 
 	it('refuses a print statement with no destination and no arguments, naming the list', () => {
-		expect(() => runtime.build({ $path: 'statement.print', arguments: [] } as never)).toThrow(/statement\.print: arguments requires at least one element/);
+		expect(() => runtime.build({ $path: 'statement.print', arguments: [] } as never)).toThrow('statement.print.arguments requires at least one element');
 	});
 
 	it('renders a print statement\'s trailing comma by its flag, whatever the render options say', () => {

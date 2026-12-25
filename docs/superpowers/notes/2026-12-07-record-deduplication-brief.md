@@ -37,9 +37,9 @@ Read the current implementation and reconcile the following documents:
 - `docs/superpowers/plans/2026-11-06-arena-trees-from-records.md`, especially Tasks 6, 6b, 6d, 6e and 6f.
 - `docs/superpowers/specs/2026-11-17-read-without-fixed-token-rows-design.md`
 - `docs/superpowers/probes/2026-11-17-read-coordinate-census/`
-- `docs/superpowers/specs/2026-11-26-set-in-place-design.md`
+- `docs/archive/superpowers/specs/2026-11-26-set-in-place-design.md`
 - `docs/superpowers/specs/2026-12-01-one-view-per-kind-design.md`
-- `docs/superpowers/plans/2026-12-01-one-view-per-kind.md`, especially Tasks 5 and 6.
+- `docs/archive/superpowers/plans/2026-12-01-one-view-per-kind.md`, especially Tasks 5 and 6.
 
 Use current master as the implementation baseline, including the merged one-view-per-kind Tasks 2–4 (plain built leaves, per-kind object members, arena views that refuse once released), alias identity (an alias over a visible kind keeps its identity; the word displays are dropped), and the one-word parsed cell with the five-word link (one-view-per-kind Tasks 5 and 6).
 

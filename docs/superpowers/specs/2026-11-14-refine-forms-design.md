@@ -2,6 +2,8 @@
 
 **Status:** approved, 2026-11-14: the user approved the design for the three sites and `object_type` declaring `default: 'curly'`. The user ruled "Post-parse: extend refine" on 2026-11-14 for typescript's `member_expression`, `using_declaration` and the for-header's `using`. The choice slot stays in the grammar, and the default and named forms come from `refine()`, not from parser variants. Extended on 2026-12-22 (the user, "Yes to all five") with [forms that leave one slot](#a-form-that-leaves-one-slot), [one name per form](#one-name-per-form) and [Rust's ranges](#rusts-ranges).
 
+**The `using` sites have no forms any more.** Since 2026-12-05 `await` is a field of `using_declaration` and of the for header's `using`, so the sections on both, and `.plain` and `.await` wherever they stand below, describe what was replaced. `member_expression` and `object_type` keep their forms.
+
 ## The end state
 
 - A form can select an arm that is a fixed-text node (`'?.'`, `'await using'`), and its builder pins that kind.

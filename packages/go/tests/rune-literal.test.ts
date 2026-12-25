@@ -1,13 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { portableRuntime, scopeBuilders } from '@sittir/common/engine';
-import { sharedEngine } from '@sittir/common/testing';
+import { portableOn, sharedEngine } from '@sittir/common/testing';
 import go from '../src/index.ts';
-import { portableBuild } from '../src/portable/build.ts';
 
 const engine = await sharedEngine(() => createEngine(go, { api: 'strict' }));
-const runtime = await portableRuntime(engine);
-const generated = scopeBuilders(engine, portableBuild) as unknown as { readonly literal: { readonly character: (input: object) => unknown } };
+const runtime = await portableOn(engine);
 
 const escape = (value: string) => ({ $path: 'literal.string.escape', $value: value });
 
@@ -25,11 +22,6 @@ const runeOf = (source: string) => {
 	return [...parsed.$query().$descendants].flatMap((node) => (typeof node === 'object' ? [node] : [])).find((node) => engine.trivia.kindName(node.$type)?.startsWith('rune_literal') === true)!;
 };
 
-const builds: Readonly<Record<string, (structure: object) => unknown>> = {
-	interpreted: (structure) => runtime.build(structure as never),
-	generated: (structure) => generated.literal.character(structure)
-};
-
 describe('a Go rune literal', () => {
 	it.each(runes)('%s parses as the Go spec production %s', (source, kind) => {
 		expect(engine.trivia.kindName(runeOf(source).$type)).toBe(kind);
@@ -39,10 +31,8 @@ describe('a Go rune literal', () => {
 		expect(runtime.read(runeOf(source) as never)).toEqual({ $path: 'literal.character', content });
 	});
 
-	describe.each(Object.entries(builds))('built %s', (_, build) => {
-		it.each(runes)('%s builds back from its read', (source, __, content) => {
-			expect(String(engine.render(build({ $path: 'literal.character', content }) as never))).toBe(source);
-		});
+	it.each(runes)('%s builds back from its read', (source, _, content) => {
+		expect(String(engine.render(runtime.build({ $path: 'literal.character', content }) as never))).toBe(source);
 	});
 
 	it('refuses an escape no escape arm spells, and an escape spelled as plain text', () => {

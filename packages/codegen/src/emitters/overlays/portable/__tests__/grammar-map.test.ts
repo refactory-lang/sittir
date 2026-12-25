@@ -1,8 +1,8 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { SHARED_HOOK_MS } from './shared-generated.ts';
-import { portableTypedOf as typedOf } from './shared-typed.ts';
+import { portableMapOf } from './shared-map.ts';
 
-const mapOf = async (grammar: string): Promise<string> => (await typedOf(grammar)).map;
+const mapOf = async (grammar: string): Promise<string> => (await portableMapOf(grammar)).source;
 
 const entryOf = (map: string, path: string): string | undefined => {
 	const start = map.indexOf(`\t\treadonly "${path}": {\n`);
@@ -31,7 +31,7 @@ describe('emitGrammarMap, rust', () => {
 	let fits: string;
 
 	beforeAll(async () => {
-		({ map, fits } = await typedOf('rust'));
+		({ source: map, fits } = await portableMapOf('rust'));
 	}, SHARED_HOOK_MS);
 
 	it("types a modifier a container's own token sets on what it holds: an inner attribute item sets inner on its attribute", () => {

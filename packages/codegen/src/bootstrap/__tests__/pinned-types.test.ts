@@ -32,7 +32,7 @@ function project(admitted = 'export type Table = { readonly paths: number };\n',
 	file(join(checkout, 'packages', 'live', 'root.d.ts'), 'declare const rooted: number;\n');
 	file(join(checkout, 'packages', 'other', 'other.ts'), 'export const other = 1;\n');
 	file(join(checkout, 'packages', 'types', 'package.json'), JSON.stringify({ name: '@sittir/types' }));
-	file(join(checkout, 'packages', 'types', 'src', 'portable-build.ts'), admitted);
+	file(join(checkout, 'packages', 'types', 'src', 'query-plan.ts'), admitted);
 	file(join(checkout, 'packages', 'types', 'src', 'query.ts'), 'export type Query = number;\n');
 	file(join(checkout, 'packages', 'codegen', 'helper.ts'), 'export const helper = 1;\n');
 	file(join(checkout, 'packages', 'model', 'package.json'), JSON.stringify({ name: '@sittir/model', exports: { './render-body': './src/render-body.ts' } }));
@@ -49,7 +49,7 @@ function project(admitted = 'export type Table = { readonly paths: number };\n',
 			"import { common } from '../../../../sibling/packages/common/index.ts';",
 			"import { third } from 'third';",
 			"import { nested } from '../node_modules/@sittir/nested/index.d.ts';",
-			"import type { Table } from '../../types/src/portable-build.ts';",
+			"import type { Table } from '../../types/src/query-plan.ts';",
 			"import type { Query } from '../../types/src/query.ts';",
 			"import { body } from '@sittir/model/render-body';",
 			'export type Input = [Table, Query];',
@@ -120,10 +120,10 @@ describe('the pinned build\'s type boundary', () => {
 	});
 
 	it('treats an admitted input declaration a pinned file imports as an escape', () => {
-		const { checkout, pinned } = project(undefined, "import type { Table } from '../../../checkout/packages/types/src/portable-build.ts';\nexport declare const pinned: Table;\n");
+		const { checkout, pinned } = project(undefined, "import type { Table } from '../../../checkout/packages/types/src/query-plan.ts';\nexport declare const pinned: Table;\n");
 		const cwd = process.cwd();
 		const escapes = pinnedTypeEscapes(explainFiles(join(checkout, 'tsconfig.json'), cwd), { cwd, checkout, pinned });
-		const input = escapes.find(({ file }) => file === join(checkout, 'packages', 'types', 'src', 'portable-build.ts'));
+		const input = escapes.find(({ file }) => file === join(checkout, 'packages', 'types', 'src', 'query-plan.ts'));
 		expect(input?.reason).toMatch(/from file .*pinned/);
 	});
 
@@ -131,7 +131,7 @@ describe('the pinned build\'s type boundary', () => {
 		const { checkout, pinned } = project();
 		const cwd = process.cwd();
 		const files = pinnedTypeEscapes(explainFiles(join(checkout, 'tsconfig.json'), cwd), { cwd, checkout, pinned }).map(({ file }) => file);
-		expect(files).not.toContain(join(checkout, 'packages', 'types', 'src', 'portable-build.ts'));
+		expect(files).not.toContain(join(checkout, 'packages', 'types', 'src', 'query-plan.ts'));
 		expect(files).toContain(join(checkout, 'packages', 'types', 'src', 'query.ts'));
 	});
 
@@ -142,12 +142,12 @@ describe('the pinned build\'s type boundary', () => {
 		const { checkout, pinned } = project(admitted);
 		const cwd = process.cwd();
 		const escapes = pinnedTypeEscapes(explainFiles(join(checkout, 'tsconfig.json'), cwd), { cwd, checkout, pinned });
-		const input = escapes.find(({ file }) => file === join(checkout, 'packages', 'types', 'src', 'portable-build.ts'));
+		const input = escapes.find(({ file }) => file === join(checkout, 'packages', 'types', 'src', 'query-plan.ts'));
 		expect(input?.reason).toMatch(/imports nothing/);
 	});
 
 	it('types no emitter input from the pinned build: a name the admitted declarations hold is imported by their subpath', () => {
-		const declared = new Set([...readFileSync(join(REPO_ROOT, 'packages', 'types', 'src', 'portable-build.ts'), 'utf8').matchAll(/^export (?:interface|type) (\w+)/gm)].map((match) => match[1]!));
+		const declared = new Set([...readFileSync(join(REPO_ROOT, 'packages', 'types', 'src', 'query-plan.ts'), 'utf8').matchAll(/^export (?:interface|type) (\w+)/gm)].map((match) => match[1]!));
 		const emitters = join(REPO_ROOT, 'packages', 'codegen', 'src', 'emitters');
 		const files = ['inputs', 'pinned'].flatMap((dir) => readdirSync(join(emitters, dir)).filter((name) => name.endsWith('.ts')).map((name) => join(emitters, dir, name)));
 		const fromPin = files.flatMap((file) =>

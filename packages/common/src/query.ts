@@ -66,7 +66,7 @@ export interface QueryHooks {
 export const BATCH_LIMITS: readonly number[] = [1, 4, 16, 64, 256];
 
 const NO_TREE =
-	'query: this node holds no parsed tree (a built node, a $with draft, or a copy that lost its tree); $commit() it, then $query()';
+	'query: this node holds no parsed tree (a built node, a $with draft, or a copy that lost its tree); render it, parse the text, and query the root that parse returns';
 
 export function queryFacet(node: object, hooks: QueryHooks): object {
 	const tree = treeOf(node) ?? handleArenaOf(node)?.tree;

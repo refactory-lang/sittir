@@ -42,7 +42,6 @@ const EXPECTED = [
 	'paired-refs',
 	'phantom-kinds',
 	'portable-admission',
-	'portable-conformance',
 	'probe-kind',
 	'probe-parity',
 	'probe-stages',

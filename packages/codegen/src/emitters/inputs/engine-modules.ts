@@ -17,6 +17,13 @@ export interface RenderEngineEmitInput {
 	readonly rootTypeName: string;
 }
 
+export interface PortableModulesInput {
+	readonly surface: string;
+	readonly build: string;
+	readonly project: string;
+	readonly map: { readonly module: string; readonly name: string };
+}
+
 export interface ApiEmitInput {
 	readonly grammar: string;
 	readonly api: string;
@@ -28,7 +35,7 @@ export interface ApiEmitInput {
 	readonly builderModes: readonly BuilderModeImport[];
 	readonly commentCoercer?: string;
 	readonly spelledTrivia: readonly SpelledTriviaBuilder[];
-	readonly portable?: { readonly surface: string; readonly table: string };
+	readonly portable?: PortableModulesInput;
 }
 
 export interface BackendEmitInput {

@@ -89,6 +89,17 @@ describe('emitRule — arms whose text before the slot differs, gated on the kin
 		expect(shape(body)).toEqual([{ if: [['v', ['expr'], ['assert']]] }, { slot: 'v' }, { if: [['v', ['expr'], [';']]] }]);
 	});
 
+	it('writes the shared slot with the join arms of every arm, whichever arm its text comes from', () => {
+		const joined = (name: string, id: string) => ({ ...(v(name) as object), absorbedIds: [id] }) as unknown as RenderRule;
+		const joins = { joinsNext: new Set(['own-next']), joinsPrevious: new Set(['lifted-previous']) } as unknown as EmitCtx['joins'];
+		const nodes = { arm_kind: branch('arm_kind'), expr_list: branch('expr_list'), no: keyword('no') };
+		const written = (rule: RenderRule) => emitRule(rule, { ...ctxWithKinds(nodes), joins }).find((n) => n.kind === 'slot');
+		const both = { kind: 'slot', name: 'v', join: { previous: true, next: true } };
+		expect(written(choice(joined('arm_kind', 'lifted-previous'), seq(str('='), joined('expr_list', 'own-next'))))).toEqual(both);
+		expect(written(choice(seq(joined('arm_kind', 'lifted-previous'), str(';')), joined('expr_list', 'own-next')))).toEqual(both);
+		expect(written(choice(joined('no', 'lifted-previous'), seq(str('='), joined('expr_list', 'own-next'))))).toEqual(both);
+	});
+
 	it('names a supertype in the gate when its members are not admitted by the other arm', () => {
 		const body = emitRule(choice(seq(str('extends'), v('_type')), v('bounds_arm')), ctxWithKinds({ _type: supertype('_type', ['a', 'b']), a: branch('a'), b: branch('b'), bounds_arm: branch('bounds_arm') }));
 		expect(shape(body)).toEqual([{ if: [['v', ['_type'], ['extends']]] }, { slot: 'v' }]);

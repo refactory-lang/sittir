@@ -82,7 +82,7 @@ function makeOptionalKeywordChildNodeMap(kindEntries: readonly GeneratedKindEntr
 }
 
 describe('types emitter child slot arity', () => {
-	// Kind-named slots (docs/superpowers/specs/2026-05-17-kind-named-slots-design.md)
+	// Kind-named slots (docs/archive/superpowers/specs/2026-05-17-kind-named-slots-design.md)
 	// keeps unnamed positional children under their own kind-derived field name
 	// (`_identifier`, `_number_literal`, ...) rather than folding them into a
 	// generic `$other` key. AssembledBranch's own doc comment (node-map.ts)

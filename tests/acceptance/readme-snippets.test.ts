@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -37,11 +37,34 @@ function withAssertions(block: string): string {
 	return `import { expect } from 'vitest';\n${body}`;
 }
 
+type Exports = Readonly<Record<string, string | { readonly types?: string }>>;
+
+interface Manifest {
+	readonly name: string;
+	readonly exports?: Exports;
+	readonly publishConfig?: { readonly exports?: Exports };
+}
+
 interface Snippet {
 	readonly readme: string;
 	readonly index: number;
 	readonly heading: string;
 	readonly file: string;
+}
+
+// The declarations each package publishes, as an install resolves them. Its source is checked by the package itself.
+function publishedTypes(): Record<string, string[]> {
+	const manifests = readdirSync(join(ROOT, 'packages')).map((dir) => ({ dir, file: join(ROOT, 'packages', dir, 'package.json') }));
+	return Object.fromEntries(
+		manifests
+			.filter(({ file }) => existsSync(file))
+			.flatMap(({ dir, file }) => {
+				const { name, exports, publishConfig } = JSON.parse(readFileSync(file, 'utf8')) as Manifest;
+				return Object.entries(publishConfig?.exports ?? exports ?? {}).flatMap(([at, target]) =>
+					typeof target === 'object' && target.types !== undefined ? [[`${name}${at.slice(1)}`, [join(ROOT, 'packages', dir, target.types)]]] : []
+				);
+			})
+	);
 }
 
 function writeSnippets(): Snippet[] {
@@ -62,6 +85,7 @@ function writeSnippets(): Snippet[] {
 			compilerOptions: {
 				noEmit: true,
 				types: ['node'],
+				paths: publishedTypes(),
 				composite: false,
 				declaration: false,
 				declarationMap: false,

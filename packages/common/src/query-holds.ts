@@ -74,11 +74,11 @@ export interface PlanItems<N> {
 	readonly delimiterOf: (item: unknown) => readonly number[];
 }
 
-export function reachedBy<N>(from: readonly unknown[], steps: readonly PortableStep[], { isNode, itemsIn }: PlanItems<N>): readonly unknown[] {
+function reachedBy<N>(from: readonly unknown[], steps: readonly PortableStep[], { isNode, itemsIn }: PlanItems<N>): readonly unknown[] {
 	return steps.reduce<readonly unknown[]>((reached, step) => reached.filter(isNode).flatMap((node) => anchored(itemsIn(node, step), step.anchor)), from);
 }
 
-export function planSubjects<N>(reached: readonly unknown[], items: PlanItems<N>): PlanSubjects {
+function planSubjects<N>(reached: readonly unknown[], items: PlanItems<N>): PlanSubjects {
 	const { isNode, isChild, itemsIn, textOf, typeOf, delimiterOf } = items;
 	const subjects = (subject: QuerySubject): readonly unknown[] =>
 		reached.flatMap((item) => ('self' in subject ? [item] : isNode(item) ? itemsIn(item, subject) : []));

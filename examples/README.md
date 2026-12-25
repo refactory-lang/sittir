@@ -35,4 +35,4 @@ pnpm run type-check:generated-examples
 pnpm exec vitest run tests/acceptance/examples-run.test.ts tests/acceptance/readme-snippets.test.ts
 ```
 
-`tsconfig.json` defines the handwritten compile set. The acceptance test calls every exported function in that set and renders returned nodes; a new function with arguments needs a sample input there. `tsconfig.generated.json` defines the generated set. See [Development](../DEVELOPMENT.md#everyday-checks) for setup and the documentation gates.
+`tsconfig.json` defines the handwritten compile set. The acceptance test calls every exported function in that set and renders returned nodes; a new function with arguments needs a sample input there. `tsconfig.generated.json` defines the generated set. See [Development](../DEVELOPMENT.md#everyday-commands) for setup and the documentation gates.

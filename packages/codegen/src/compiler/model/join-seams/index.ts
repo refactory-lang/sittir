@@ -137,6 +137,10 @@ export function ruleJoinArm(
 	return joinArmOf(joins, ownRuleIds(rule));
 }
 
+export function slotJoinArm(joins: JoinFacts, rule: AnyRule): JoinArm {
+	return joinArmOf(joins, ruleIdsWithin(rule));
+}
+
 interface SeamArms {
 	readonly joinsNext: ReadonlySet<string>;
 	readonly joinsPrevious: ReadonlySet<string>;
@@ -536,8 +540,18 @@ export function deriveJoinSeams(input: JoinSeamInput): JoinSeamsFile {
 		}
 		return out;
 	};
+	const keptKeys = new Set(kept.map(({ seam, state, symbol, next }) => checkKey(seam, state, symbol, next)));
+	const statesOf = new Map(seams.map(({ key, pairs }) => [key, Map.groupBy(pairs, (pair) => walk.symbolOfPair(pair))]));
+	const joinsInEveryState = ({ seam, symbol, next }: JoinCheck): boolean =>
+		statesOf.get(seam)!.get(symbol)!.every((pair) => keptKeys.has(checkKey(seam, walk.sourceOfPair(pair), symbol, next)));
+	const firstsOf = (list: readonly JoinCheck[]): string[] => {
+		const always = new Map<string, boolean>();
+		for (const check of list)
+			for (const first of closure.firstsBefore(check.seam, check.state, check.symbol)) always.set(first, always.get(first) !== false && joinsInEveryState(check));
+		return [...always].flatMap(([first, joined]) => (joined ? [first] : []));
+	};
 	const armsOf = (list: readonly JoinCheck[]): SeamArms => ({
-		joinsNext: new Set([...joinsNextOf(pairKeys(list)), ...list.flatMap((check) => (check.after === undefined ? [] : [check.after]))]),
+		joinsNext: new Set([...joinsNextOf(pairKeys(list)), ...list.flatMap((check) => (check.after === undefined ? [] : [check.after])), ...firstsOf(list)]),
 		joinsPrevious: new Set(list.map((check) => check.seam)),
 		pairs: new Set(list.map(pairOf))
 	});

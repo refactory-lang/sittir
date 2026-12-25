@@ -230,7 +230,6 @@ describe('render pipeline optimization — retained baseline convergence', () =>
 		expect(emitted.hashRs.path).toBe('rust/crates/sittir-rust/src/render/hash.rs');
 		expect(emitted.hashTs.path).toBe('packages/rust/src/hash.ts');
 		expect(emitted.nodeRs.path).toBe('rust/crates/sittir-rust/src/render/node.rs');
-		expect(emitted.libRs.path).toBe('rust/crates/sittir-rust/src/render/mod.rs');
 	});
 
 	it('writes extracted parity fixtures beside the grammar native crate', () => {
@@ -298,7 +297,7 @@ describe('render pipeline optimization — views built as locals in the kind ren
 	});
 
 	it('keeps token-only singular children on direct node views so jjjj does not widen', () => {
-		// Kind-named slots (docs/superpowers/specs/2026-05-17-kind-named-slots-design.md)
+		// Kind-named slots (docs/archive/superpowers/specs/2026-05-17-kind-named-slots-design.md)
 		// give the token-only singular child its own kind-derived storage
 		// key (`kw_j`) on the node struct — there is no generic
 		// `children` field for the emitted binding to match against, so the
@@ -450,17 +449,6 @@ describe('render pipeline optimization — level 3 direct render path', () => {
 		expect(emitted.nodeRs.contents).toContain('fn render_function_item<');
 		expect(emitted.nodeRs.contents).not.toContain('TemplateContext');
 		expect(emitted.nodeRs.contents).not.toContain('pub struct RustGrammarMeta');
-		// mod.rs re-exports from node only (bridge/dispatch retired).
-		expect(emitted.libRs.contents).not.toContain('pub mod bridge');
-		expect(emitted.libRs.contents).not.toContain('pub mod dispatch');
-		expect(emitted.libRs.contents).not.toContain('render_nodedata_into');
-		expect(emitted.libRs.contents).not.toContain('render_dispatch');
-		// render_node itself was retired (R5 — dead node→UntypedNode
-		// inverse bridge deleted); only the dispatch/parts helpers remain.
-		expect(emitted.libRs.contents).toContain(
-			'pub use node::{render_node_dispatch, render_node_parts, AnyNode, RenderRoot};'
-		);
-		expect(emitted.libRs.contents).not.toContain('RustGrammarMeta');
 	});
 
 	it('marks unguarded required template fields as hard-required', () => {

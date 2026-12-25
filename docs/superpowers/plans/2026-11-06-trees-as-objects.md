@@ -22,7 +22,7 @@
 - The generated `[TREE]` stamps: python 354, typescript 480, rust 482, regex 60 and scm 48 sites.
 - The native render's tree id is at `napi_engine.rs:612-660, 945, 974`, and `renderTreeOf` at `engine.ts:70-73`.
 
-**Executor:** sittir-engine-api. **Reviewer:** sittir-brainstorm, at the end of every task. **Base:** master after the shared-library plan (`2026-11-06-engine-dylib-library.md`) merges.
+**Executor:** sittir-engine-api. **Reviewer:** sittir-brainstorm, at the end of every task. **Base:** master after the shared-library plan (`docs/archive/superpowers/plans/2026-11-06-engine-dylib-library.md`) merges.
 
 ## Global Constraints
 

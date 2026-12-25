@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { portableRuntime } from '@sittir/common/engine';
-import { sharedEngine } from '@sittir/common/testing';
+import { portableOn, sharedEngine } from '@sittir/common/testing';
 import python from '../../../python/src/index.ts';
 import rust from '../../../rust/src/index.ts';
 import typescript from '../../../typescript/src/index.ts';
@@ -15,9 +14,9 @@ interface Runtime {
 }
 
 const runtimes: Readonly<Record<'python' | 'rust' | 'typescript', Runtime>> = {
-	python: await portableRuntime(await sharedEngine(() => createEngine(python, { api: 'strict' }))),
-	rust: await portableRuntime(await sharedEngine(() => createEngine(rust, { api: 'strict' }))),
-	typescript: await portableRuntime(await sharedEngine(() => createEngine(typescript, { api: 'strict' })))
+	python: await portableOn(await sharedEngine(() => createEngine(python, { api: 'strict' }))),
+	rust: await portableOn(await sharedEngine(() => createEngine(rust, { api: 'strict' }))),
+	typescript: await portableOn(await sharedEngine(() => createEngine(typescript, { api: 'strict' })))
 };
 
 const isRead = (value: unknown): value is Read => typeof value === 'object' && value !== null && '$path' in value;

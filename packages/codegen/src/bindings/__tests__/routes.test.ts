@@ -863,6 +863,34 @@ describe('guaranteedBy', () => {
 		expect(() => resolveRoutes(input)).toThrow(/reaches no slot of its path/);
 	});
 
+	const anchoredRead = async (claim: string, items: Partial<ModelSlot> & Pick<ModelSlot, 'kinds'>): Promise<ReadEntry[]> => {
+		const model = new Map(MODEL.map((n) => [n.kind, n]));
+		model.set('method', node('method', [slot('name', ['identifier']), slot('parameters', ['mixed_list'])]));
+		model.set('mixed_list', node('mixed_list', [slot('items', items.kinds, { multiple: true, ...items })]));
+		model.set('semi', node('semi', [], { modelType: 'punctuation', unit: true, anon: true, text: ';' }));
+		model.set('self_word', node('self_word', [], { modelType: 'keyword', unit: true, text: 'self' }));
+		model.set('_words', node('_words', [], { modelType: 'enum', enumMembers: [{ kind: 'semi', text: ';' }] }));
+		return [...(resolveRoutes({ ...(await grammar(claim)), model }).readEntries.get('method') ?? [])];
+	};
+	const ANCHORED = [
+		['a test of the first item', '((method parameters: (mixed_list . (identifier))) @declaration.function.plain)'],
+		['a test of the last item', '((method parameters: (mixed_list (identifier) .)) @declaration.function.plain)'],
+		["a comparison of the first item's text", '((method parameters: (mixed_list . (identifier) @_self)) @declaration.function.receiver (#eq? @_self "self"))'],
+		['a capture of the first item', '(method parameters: (mixed_list . (identifier) @receiver)) @declaration.function.receiver']
+	] as const;
+
+	it.each(ANCHORED)('refuses %s in a slot that can also hold an anonymous token, which the anchor skips and a read counts', async (_what, claim) => {
+		const refusal = /method's claim as declaration\.function\.\w+ anchors a node of mixed_list's slot items, which can also hold the token ";"/;
+		await expect(anchoredRead(claim, { kinds: ['identifier', 'expr'], terminals: [';'] })).rejects.toThrow(refusal);
+		await expect(anchoredRead(claim, { kinds: ['identifier', 'semi'] })).rejects.toThrow(refusal);
+		await expect(anchoredRead(claim, { kinds: ['identifier', '_words'] })).rejects.toThrow(refusal);
+	});
+
+	it.each(ANCHORED)('admits %s where the slot holds nodes and named keywords alone, or one value', async (_what, claim) => {
+		await expect(anchoredRead(claim, { kinds: ['identifier', 'self_word'] })).resolves.not.toEqual([]);
+		await expect(anchoredRead(claim, { kinds: ['identifier', 'semi'], multiple: false })).resolves.not.toEqual([]);
+	});
+
 	it('keeps the route of a list an entry pins only one item of, since an unanchored pin tells the item and not the whole list', async () => {
 		const model = new Map(MODEL.map((n) => [n.kind, n]));
 		model.set('method', node('method', [slot('name', ['identifier']), slot('parameters', ['mixed_list'])]));
@@ -1409,6 +1437,12 @@ describe("keptKinds over a supertype the slot holds", () => {
 		const routes = resolveRoutes(placed);
 		expect(['binary', 'binary_copied'].map((kind) => routes.readEntries.get(kind)?.map((e) => e.vocab))).toEqual([['argument'], ['argument']]);
 		expect(unenteredForms(placed, routes)).toEqual([]);
+	});
+
+	it("leaves the kinds a claim's own predicate rules out of a slot out of that slot's route", async () => {
+		const claim = '((choice_holder part: (_) @value) @argument (#set! claim argument) (#not-kind-eq? @value "modifiers"))';
+		const routes = resolveRoutes(await grammar(`${claim}\n(choice_holder part: (modifiers) @element)`));
+		expect(routes.readEntries.get('choice_holder')![0]!.slots).toEqual([expect.objectContaining({ route: 'slot', name: 'value', slot: expect.objectContaining({ kinds: ['identifier'] }), except: ['modifiers'] })]);
 	});
 
 	it('stamps a declared container whose only claims are refinements as refined: it names no path of its own, and reads through its element where no claim holds', async () => {
