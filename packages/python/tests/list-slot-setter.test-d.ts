@@ -55,3 +55,10 @@ export function anEmptyArrayIsRefusedWhereTheListIsNeverEmpty(): void {
 	// @ts-expect-error the brackets hold at least one type
 	bound.$with.types([]);
 }
+
+declare const generic: T.GenericType.Bound;
+
+export function aNeverEmptyListReadThroughItsWrappersPassesBack(): void {
+	build.typeParameter({ types: bound.types() });
+	build.genericType({ type: 'List', typeParameter: generic.typeParameter() });
+}
