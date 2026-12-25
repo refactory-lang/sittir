@@ -237,15 +237,15 @@ describe.each(['object', 'arena'] as const)('a copy of a parsed node, in %s stor
 
 	it.each(givenBack)('is not made of a node an update gives back to the place it has, %s', (_, give) => {
 		const root = engine.parse('fn k() {}\nfn l() { x(); }\nfn m() {}\n');
-		const held = root.statements()[1].body().statements()[0];
+		const inside = (): any => root.statements()[1].body().statements()[0];
+		const held = inside();
 		update(root, (draft) => {
 			give(draft, root.statements());
 			draft.statements[0].name = 'g';
 		});
-		const write = (): void => void held.$trivia.leading(comment(' c '));
-		if (nodeStorage === 'arena') expect(write).toThrow('read it again');
-		else write();
-		expect(print(root)).toBe(`fn g() {}\n\nfn l() { ${nodeStorage === 'arena' ? '' : '/* c */ '}x(); }\n\nfn m() {}`);
+		expect(() => held.$trivia.leading(comment(' c '))).toThrow('read it again');
+		if (nodeStorage === 'object') expect(held.$equals(inside())).toBe(true);
+		expect(print(root)).toBe('fn g() {}\n\nfn l() { x(); }\n\nfn m() {}');
 	});
 });
 

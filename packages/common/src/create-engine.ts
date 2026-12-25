@@ -33,15 +33,16 @@ import { dataBytes, metricsEnabled, recordFfi } from './metrics.ts';
 import { checkHoisted, checkInput, checkRow, checkTexts, verifyStructure, type NamedMembership } from './verify-structure.ts';
 import { Arena, type BuiltViews } from './built-arena.ts';
 import { copiedData } from './node-data.ts';
-import { ObjectStorage, objectsOf, startOf, type NodeData } from './object-storage.ts';
-import type { TreeHandle } from './read.ts';
+import { ObjectStorage, objectsOf, type NodeData } from './object-storage.ts';
+import { isCoordinate, type TreeHandle } from './read.ts';
+import { childView } from './stored-slot.ts';
 import { storedNodeOf } from './stored-node.ts';
 import { queryFacet, type QueryHooks } from './query.ts';
 import { refuseReviver } from './json-refusal.ts';
 import { ARENA_FEATURE_REFUSED, createRenderHandle, nativeArenaRecords, saverOf, type TextWriter } from './engine.ts';
 import { currentText, pendingFile, type FileVerb } from './pending.ts';
 import { portable, portableGuardsOf, registerPortableRows } from './portable/index.ts';
-import type { Held } from './handle.ts';
+import { INPUT, isLeafLiteral, isObjectNode, isRecordPosition, type Held } from './handle.ts';
 import { handleOf, isEmptyNode as isEmptyUntypedNode, isErrorNode, isFactoryNode, isNode, isParsedNode } from './utils.ts';
 
 type Middleware<Call, Result> = (call: Call, next: () => Result) => Result;
@@ -170,9 +171,17 @@ function scopedBuild<B>(build: B, call: BuilderCall): B {
 }
 
 function releasing(rendered: Rendered, release: () => void, writeText: TextWriter): Rendered {
-	return createRenderHandle(() => rendered.toString(), saverOf(rendered), writeText, () => {
-		rendered[Symbol.dispose]();
+	const printed = (): string => {
+		const text = rendered.toString();
 		release();
+		return text;
+	};
+	return createRenderHandle(printed, saverOf(rendered), writeText, () => {
+		try {
+			rendered[Symbol.dispose]();
+		} finally {
+			release();
+		}
 	});
 }
 
@@ -329,11 +338,32 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 		node: target,
 		options: mergeRenderOptions(options?.render, renderOptions)
 	});
-	const renderInput = (target: RenderCall<API>['node'], renderOptions: API['options'] | undefined): Rendered => {
+	const refuseForeign = (target: unknown): void => {
 		const foreign = foreignEngine(target, identity);
-		if (foreign !== undefined) {
-			throw new Error(`cannot render a ${foreign.language.name} node through a ${language.name} engine`);
-		}
+		if (foreign !== undefined) throw new Error(`cannot render a ${foreign.language.name} node through a ${language.name} engine`);
+	};
+	const isOfOther = (node: unknown): boolean => {
+		const owner = engineOf(node);
+		return owner !== undefined && owner !== engine && owner !== identity;
+	};
+	const returned = <T>(built: T): T => {
+		if (handle.current !== engine) throw new Error('a callback of render or create disposed its engine: return the node, and dispose the engine afterwards');
+		if (typeof built !== 'number' && typeof (built as { readonly $type?: unknown } | null | undefined)?.$type !== 'number') throw new TypeError(`a callback of render or create returns the node it built, not ${built === null ? 'null' : Array.isArray(built) ? 'an array' : typeof built}`);
+		refuseForeign(built);
+		if (isOfOther(built)) throw new Error('a callback of render or create returned a node another engine parsed or built: render or write it through that engine');
+		return built;
+	};
+	const shown = <T>(built: T): T => {
+		if (renderChain === undefined || typeof built !== 'object' || built === null || isLeafLiteral(built) || isRecordPosition(built)) return built;
+		if (!isObjectNode(built)) return childView(built, handle, null, view) as T;
+		return isCoordinate(built[INPUT]) ? (childView(built[INPUT], handle, built.$link ?? null, view) as T) : built;
+	};
+	const calling = <T>(verb: 'render' | 'create', callback: () => T): T => {
+		if (handle.current !== engine) throw new Error(`${verb}: engine disposed; call it on a live engine`);
+		return shown(attempting(handle, callback));
+	};
+	const renderInput = (target: RenderCall<API>['node'], renderOptions: API['options'] | undefined): Rendered => {
+		refuseForeign(target);
 		const rendered = native.render(target, renderOptions);
 		return renderChain === undefined ? measured(target, rendered) : interceptedRender(renderCall(target, renderOptions), renderChain, rendered, () => materializeNative(target, rendered), writeText);
 	};
@@ -360,7 +390,7 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 					file
 				) as API['root'];
 			const { root } = readAndBind(source, parseOptions);
-			return view(copiedData(root as object) as NodeData, handle, startOf(handle)) as API['root'];
+			return handle.objects!.parsedRoot(copiedData(root as object) as NodeData) as API['root'];
 		};
 		if (parseChain === undefined) return run();
 		return parseChain({ source: () => (typeof source === 'string' ? source : (file!.text ??= source.text())) }, run);
@@ -374,33 +404,35 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 	const kindNameOf = (kind: number): string => hooks.trivia.kindName(kind as API['kindId']) ?? String(kind);
 	type RootInput = Parameters<Engine<API, M>['write']>[1];
 	const writable = (root: RootInput): RootInput => {
-		const owner = engineOf(root);
-		if (owner !== undefined && owner !== engine && owner !== identity) throw new Error(`cannot write a root another engine parsed or built; write it through that engine`);
+		if (isOfOther(root)) throw new Error(`cannot write a root another engine parsed or built; write it through that engine`);
 		const kind = (root as AnyUntypedNode).$type as number;
 		if (!hooks.rootKinds.includes(kind)) throw new Error(`cannot write ${kindNameOf(kind)} as a file: write and create take a ${hooks.rootKinds.map(kindNameOf).join(' or ')} root`);
 		return root;
 	};
 	const fileChangeOf = (path: string, rendered: Rendered): FileChange => Object.freeze({ path, before: currentText(path), after: rendered.toString() });
-	const pendingWrite = (path: string, verb: FileVerb, root: RootInput, release?: () => void): Pending =>
+	const pendingWrite = (path: string, verb: FileVerb, root: () => RootInput, release?: () => void): Pending =>
 		pendingFile(
 			path,
 			verb,
 			() => {
 				let rendered: Rendered | undefined;
-				const renderedNow = (): Rendered => (rendered ??= engine.render(writable(root)));
+				const renderedNow = (): Rendered => (rendered ??= engine.render(root()));
 				return {
 					diff: () => fileChangeOf(path, renderedNow()),
 					commit: () => {
 						saverOf(renderedNow())(path, verb === 'create');
 					},
 					[Symbol.dispose]: () => {
-						rendered?.[Symbol.dispose]();
-						release?.();
+						try {
+							rendered?.[Symbol.dispose]();
+						} finally {
+							release?.();
+						}
 					}
 				};
 			},
 			() => {
-				using rendered = engine.render(writable(root));
+				using rendered = engine.render(root());
 				return fileChangeOf(path, rendered);
 			},
 			fileHooks
@@ -459,15 +491,30 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 		},
 		render(node: RenderArgument<API, M>, renderOptions?: API['options']) {
 			if (typeof node !== 'function') return renderInput(node, renderOptions);
-			const built = attempting(handle, () => node(build));
-			return releasing(renderInput(built, renderOptions), () => engine.release(built), writeText);
+			const built = calling('render', () => returned(node(build)));
+			const release = (): void => engine.release(built);
+			try {
+				return releasing(renderInput(built, renderOptions), release, writeText);
+			} catch (error) {
+				release();
+				throw error;
+			}
 		},
 		create(path, fn) {
-			const root = attempting(handle, () => fn(build));
-			return pendingWrite(path, 'create', root, () => engine.release(root));
+			let root: RootInput | undefined = calling('create', () => writable(returned(fn(build))));
+			const own = (): RootInput => {
+				if (root === undefined) throw new Error(`the create of ${path} is done, and the root it wrote is released`);
+				if (!open) throw new Error('create: engine disposed; nothing is written');
+				return root;
+			};
+			return pendingWrite(path, 'create', own, () => {
+				const made = root;
+				root = undefined;
+				if (made !== undefined) engine.release(made);
+			});
 		},
 		write(path, root) {
-			return pendingWrite(path, 'write', root);
+			return pendingWrite(path, 'write', () => writable(root));
 		},
 		release(node) {
 			const owner = handleOf(node as unknown as Held);

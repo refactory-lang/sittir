@@ -27,6 +27,7 @@ interface UpdateCounts {
 	readonly counted: Readonly<Record<string, Readonly<Record<string, number>>>>;
 	readonly replaced: Readonly<Record<string, number>>;
 	readonly released: Readonly<Record<string, number>>;
+	readonly noted: Readonly<Record<string, number>>;
 }
 
 let updateCounts: UpdateCounts | undefined;
@@ -45,6 +46,10 @@ it('nothing holds the read an update replaced whole once the updated tree is rel
 	expect(updated().released).toEqual({ object: 0, arena: 0 });
 }, 120_000);
 
+it('an open scope keeps no note of a root that was updated and then released or placed, in either storage', () => {
+	expect(updated().noted).toEqual({ object: 0, arena: 0 });
+}, 120_000);
+
 it.fails.each(['object', 'arena'])('an updated tree holds nothing of the read it replaced whole once it has rendered, in %s storage', (storage) => {
 	expect(updated().replaced[storage]).toBe(0);
 }, 120_000);
@@ -58,7 +63,7 @@ interface KeptChild {
 	readonly inOneRun: readonly string[];
 }
 
-const NOT_KEPT = '$update: the tree this node was read from was released, or collected because nothing kept its root: keep the root as long as you edit through its children';
+const NOT_KEPT = '$update: the tree this node was read from was collected, because nothing kept its root: keep the root as long as you edit through its children';
 
 it('a child kept from a tree of object storage does not keep the tree: it reads on, and $update through it asks for the root', () => {
 	const { trees, report } = counts<{ readonly trees: number; readonly report: Readonly<Record<string, KeptChild>> }>('child-of-collected-tree.mts');

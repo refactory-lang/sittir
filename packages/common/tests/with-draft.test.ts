@@ -640,13 +640,29 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 		const [before, during] = [gone(), gone()];
 		before[Symbol.dispose]();
 		const release: Callback = () => void during[Symbol.dispose]();
-		if (nodeStorage === 'object') {
+		if (nodeStorage === 'object' && editor === '$with') {
 			expect(edit(before, () => undefined)).toBe(before);
 			expect(edit(during, release)).toBe(during);
 			return;
 		}
 		expect(() => edit(before, () => undefined)).toThrow(released);
 		expect(() => edit(during, release)).toThrow(released);
+	});
+
+	it.each<[title: string, change: (call: any, build: any) => void]>([
+		['is left as it was', () => {}],
+		['gets another argument', (call, build) => void call.arguments.push(build.identifier('z'))],
+		['has its arguments read', (call) => void call.arguments.length],
+		['has one of the two read', (call) => void call.arguments[0].expression.function]
+	])('makes two nodes of a part that goes twice into a new call, which then %s', (_, change) => {
+		const outer = read('fn f() { g(h(), k()); }', (fn) => fn.body().statements()[0].content().expression());
+		const edited = edit(outer, (draft, build) => {
+			const part = draft.arguments[0];
+			draft.arguments[0] = build.callExpression({ function: 'm', arguments: [part, part] });
+			change(draft.arguments[0].expression, build);
+		});
+		const [first, second] = edited.arguments()[0].expression().arguments();
+		expect([text(first), text(second), first.$equals(second)]).toEqual(['h()', 'h()', false]);
 	});
 
 	it('needs a node it was given live until the callback ends, unless something else took its place', () => {
@@ -663,8 +679,7 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 			draft.parameters[0] = used;
 			used[Symbol.dispose]();
 		};
-		if (nodeStorage === 'arena') expect(() => edit(node, releasing)).toThrow('was released');
-		else expect(text(edit(read('fn foo(a: A) {}'), releasing))).toBe('fn foo(x: X) {}');
+		expect(() => edit(node, releasing)).toThrow('was released');
 		expect(text(node)).toBe('fn foo(a: A) {}');
 	});
 

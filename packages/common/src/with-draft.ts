@@ -8,7 +8,7 @@ import { DraftNode, GIVEN_ELSEWHERE, type DraftData, type DraftOptionsData, type
 import type { DraftKind, DraftProperty, DraftStep, DraftSteps } from './draft-kinds.ts';
 import { draftArray, DraftList, UNREAD } from './draft-list.ts';
 import { admitEngines, engineOf, hydrateStored, inEngine, Part, type EngineHandle, type PartEdit, type TreeEngineHandle } from './engine-scope.ts';
-import { changeCount, isBeingEdited, isChangedSince, isLeafLiteral, NOT_EDITABLE, refuseExpired, resolveRoot, takeMembers, whileEditing, type RouteStep } from './handle.ts';
+import { changeCount, isBeingEdited, isChangedSince, isExpiredView, isLeafLiteral, NOT_EDITABLE, refuseExpired, resolveRoot, takeMembers, whileEditing, type RouteStep } from './handle.ts';
 import { holdsDecoration, type ListViewWrapper } from './list-fills.ts';
 import { CopyTokens, couldHold, inOwnWrappers, isSameItem, joinedUnits, nodeIdentity, nodeText, realignedUnits, unitSidesOf, type KnownItems } from './node-data.ts';
 import { objectsOf } from './object-storage.ts';
@@ -206,6 +206,7 @@ export class DraftEdit implements PartEdit {
 	readonly #root: DraftItem;
 	readonly #receiver: DraftItem;
 	readonly #copies: CopyTokens | undefined;
+	readonly #isExpired: boolean;
 	readonly #repeated = new Set<DraftItem>();
 	#entry: SideEntry | undefined;
 	#writes = 0;
@@ -215,6 +216,7 @@ export class DraftEdit implements PartEdit {
 		this.#handle = handle;
 		this.#session = session;
 		this.#copies = copies ? new CopyTokens() : undefined;
+		this.#isExpired = copies && isExpiredView(root);
 		const stored = root instanceof StoredNode ? root : storedNodeOf(root);
 		this.#root = new DraftItem(stored.kind, { form: 'node', stored });
 		this.#receiver = steps.reduce((item, step) => this.#reached(item, step), this.#root);
@@ -855,9 +857,15 @@ export class DraftEdit implements PartEdit {
 		}
 	}
 
-	#unreadParts({ base, cells, kind }: DraftItem): readonly unknown[] {
+	#unreadParts(item: DraftItem): readonly unknown[] {
+		const { base, cells, kind } = item;
 		if (base.form === 'options') return [base.node, ...Object.values(base.options)];
-		return base.form === 'slots' ? this.#rows(kind).flatMap(([slot, , , key]) => (cells.has(slot) ? [] : [base.slots[key]])) : [];
+		if (base.form !== 'slots') return [];
+		return this.#rows(kind).flatMap(([slot, , , key]) => {
+			const held = cells.get(slot);
+			if (held instanceof DraftList) return Array.from(held.places()).flatMap((place) => (place?.value === UNREAD ? [this.#storedItem(item, slot, place.original!)] : []));
+			return cells.has(slot) ? [] : [base.slots[key]];
+		});
 	}
 
 	#made(value: unknown): unknown {
@@ -932,7 +940,7 @@ export class DraftEdit implements PartEdit {
 		if (base.form === 'leaf') return this.#session.literal(base, this.#handle);
 		if (base.form !== 'slots') {
 			if (base.form === 'node' && base.given === undefined && item !== this.#root && item.sides === undefined && changes.size === 0) return base.stored.kept(copies);
-			refuseChanged(base.form === 'node' ? base.stored.node : base.node, base.given);
+			if (item !== this.#root && !(this.#isExpired && base.given === undefined)) refuseChanged(base.form === 'node' ? base.stored.node : base.node, base.given);
 			const node = base.form === 'node' ? base.stored.node : this.#optioned(base);
 			if (item.sides === undefined) return changes.size === 0 ? node : this.#rewritten(node, item, changes, copies !== undefined);
 			if (this.#isLeaf(item)) return this.#session.literal({ form: 'leaf', kind, text: nodeText(node)! }, this.#handle);

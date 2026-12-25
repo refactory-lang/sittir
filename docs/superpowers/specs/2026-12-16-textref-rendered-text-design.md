@@ -289,7 +289,7 @@ Keep the parent alive to use a borrowed occurrence. There is no public `$copy()`
 
 | Public operation | End of ownership |
 | --- | --- |
-| `render(fn)` | `Rendered` owns the selected result through repeated lazy `toString`, `print` and `save` calls. Dispose it once, even if nothing was printed. |
+| `render(fn)` | `Rendered` owns the selected result until its text was made. Later `toString`, `print` and `save` calls use that text, so a handle that is printed and never disposed holds no records. Until then dispose it once, even if nothing was printed. |
 | `create(path, fn)` | `Pending` owns the result through `diff()`, commit and hooks. Await and async disposal start the operation once. Release in final cleanup, including skip, refusal and errors. Engine teardown reclaims abandoned results without starting a write. |
 | `write(path, root)` | Borrow the caller's root for the operation. The caller retains ownership. |
 

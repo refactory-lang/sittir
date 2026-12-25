@@ -1,4 +1,5 @@
 import type {
+	AnyUntypedNode,
 	ByteSpan,
 	CommitScope,
 	EngineIdentity,
@@ -8,8 +9,9 @@ import type {
 	UnitSidesWire,
 	WireNode
 } from '@sittir/types';
+import { closes, runWithin, type OpenScope } from './commit-scope.ts';
 import { bindTree, engineOf, isLive, sameLanguage, treeArena, type TreeEngineHandle } from './engine-scope.ts';
-import { asReadOutput, coordinateIndex, coordinateOf, forEachReadObject, holdParsedCoordinate, holdParsedTree, isParsed, type KindView, keyName, nodeKey, type ReadOutput, refuseReleasedCoordinate, type SourceIdentity, isUnitItem, standFor, unitPlaces } from './node-data.ts';
+import { asReadOutput, coordinateIndex, coordinateOf, forEachReadObject, holdParsedCoordinate, holdParsedTree, isParsed, type KindView, keyName, nodeKey, type ReadOutput, refuseReleasedCoordinate, type SourceIdentity, isUnitItem, standFor, toDetachedNodeData, unitPlaces } from './node-data.ts';
 import { decodeTree, flanksBeside, isCoordinate } from './read.ts';
 import { mintTreeToken, nameInTree, nativeTreeOf, registerTree, treeOf, treeTokenOf, type NativeTree, type TreeToken } from './tree-token.ts';
 import type { ChunkWords, ReadIdentity, TreeHandle, TriviaSideName } from './read.ts';
@@ -24,7 +26,7 @@ import { builtLeafOf, arenaRefOf, handleArenaOf, liveRecordAt, packSite, refuseR
 import { leafLiteral, type LeafLiteral } from './leaf-literal.ts';
 import { cacheOf, freedRecord, linkUnder, parsedLeaf, parsedPosition } from './record-view.ts';
 import { memberIn } from './spelled.ts';
-import { CALLBACK_IN_BUILD, HANDLE, heldRootOf, isBeingUpdated, isExpired, isInCallback, isLeafHandle, isLeafLiteral, isRecordPosition, LEAF_TEXT, LINK, NO_READ_ROUTES, NO_STEP, noteChange, OTHER_READ, OWN_LINK, ownStartOf, PLACED_WHILE_UPDATED, refuseExpiredLink, RELEASE_COUNT, replaceStart, resolveRoot, SCOPE_IN_BUILD, takeMembers, UPDATE_IN_BUILD, type LeafHandle, type LeafMaker, type LeafSite, type Link, type NoReadRoute, type RecordHandle, type RecordPosition, type RouteRoot, type RouteStep, type Routed, type RoutedCoordinate } from './handle.ts';
+import { CALLBACK_IN_BUILD, endRoot, HANDLE, heldRootOf, isBeingUpdated, isExpired, isInCallback, isLeafHandle, isLeafLiteral, isRecordPosition, LEAF_TEXT, LINK, NO_READ_ROUTES, NO_STEP, noteChange, OTHER_READ, OWN_LINK, ownStartOf, PLACED_WHILE_UPDATED, refuseExpiredLink, RELEASE_COUNT, replaceStart, resolveRoot, RETURNED_ROOT, SCOPE_IN_BUILD, takeMembers, UPDATE_IN_BUILD, type LeafHandle, type LeafMaker, type LeafSite, type Link, type NoReadRoute, type RecordHandle, type RecordPosition, type RouteRoot, type RouteStep, type Routed, type RoutedCoordinate, type TreeOwner } from './handle.ts';
 import { keepExemplar } from './exemplars.ts';
 import { forEachTriviaList, keepsSource, mapTriviaEntries, standsForReplaced, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
 import { Source } from './source.ts';
@@ -145,11 +147,9 @@ interface OwnSide {
 	readonly side: number;
 }
 
-interface CommitMark {
+interface CommitMark extends OpenScope {
 	readonly unread: RouteRoot;
 	readonly minted: number;
-	readonly kept: Set<unknown>;
-	closed: boolean;
 }
 const releasedRecord = (at: number): string => `the node at ${at} was released: its record holds no count`;
 const encoder = new TextEncoder();
@@ -359,6 +359,7 @@ const BUILT_OWNER: NoReadRoute = NO_READ_ROUTES[0];
 const UNREAD = -1;
 const SIDES_AFTER_SLOTS = 2 ** 40;
 const UNSCOPED = unreadIn(0);
+const RETURNED: TreeOwner<RouteRoot> = { start: UNSCOPED, follow: () => {}, refusal: RETURNED_ROOT };
 const OUTSIDE_ARENA: SideRoute = Object.freeze({ link: Object.freeze(startOf(UNREAD, 0, 0, OTHER_READ)), step: NO_STEP });
 const UNROUTED_VIEW = 'this view of a read was reached by no route from its root, so it names no read';
 const DISPOSED_ENGINE = 'engine disposed; write it through a live engine';
@@ -819,24 +820,40 @@ export class Arena {
 	attempt<T>(build: () => T): T {
 		if (this.#scopes > 0) throw new Error(CALLBACK_IN_BUILD);
 		const mark = this.#open();
-		let built: T;
-		try {
-			built = build();
-		} catch (error) {
-			this.#settle(mark, false);
-			throw error;
-		}
-		this.#settle(mark, true);
-		return built;
+		return runWithin(this.#commits, mark, (scope) => this.#close(scope), () => this.#ownResult(build(), mark));
 	}
 
-	#settle(mark: CommitMark, keepAll: boolean): void {
-		for (let top = this.#commits.at(-1); top !== undefined && top !== mark; top = this.#commits.at(-1)) this.#close(top, false);
-		this.#close(mark, keepAll);
+	#ownResult<T>(built: T, mark: CommitMark): T {
+		if (typeof built !== 'object' || built === null || isLeafLiteral(built)) return built;
+		if (!isRecordPosition(built)) return (isLeafHandle(built) || treeTokenOf(built) === this.token ? toDetachedNodeData(built as unknown as AnyUntypedNode, this.kinds) : built) as T;
+		const at = this.liveAt(built);
+		const link = this.linkOf(built);
+		const isDocument = this.isRoot(at);
+		const made = built.$cellWord === OWN_LINK && link!.link === null ? this.#mintedAt(at, mark.minted) : -1;
+		if (made < 0) {
+			const own = this.#copyAt(at);
+			this.#untake(own);
+			return this.#ownRoot(own, BUILT_OWNER, isDocument) as T;
+		}
+		this.#mintedWords[made] = RELEASED_WORDS;
+		endRoot(link as RouteRoot, RETURNED);
+		this.#releaseCount++;
+		return this.#ownRoot(at, link!.read, isDocument) as T;
+	}
+
+	#ownRoot(at: number, read: Link['read'], isDocument: boolean): object {
+		const start = startOf(at, this.#allocationOf(at), 0, read);
+		return isDocument ? this.#documentView(at, start) : this.#viewOf(at, start, OWN_LINK);
+	}
+
+	#mintedAt(at: number, from: number): number {
+		for (let n = this.#mintedCount - 1; n >= from; n--) if (this.#minted[n] === at && this.#current(at, this.#mintedWords[n]!)) return n;
+		return -1;
 	}
 
 	#open(): CommitMark {
-		const mark: CommitMark = { unread: unreadIn(++this.#commitCount), minted: this.#mintedCount, kept: new Set(), closed: false };
+		const number = ++this.#commitCount;
+		const mark: CommitMark = { number, unread: unreadIn(number), minted: this.#mintedCount, closed: false };
 		this.#commits.push(mark);
 		this.#unread = mark.unread;
 		return mark;
@@ -845,25 +862,7 @@ export class Arena {
 	commit(): CommitScope {
 		if (this.#scopes > 0) throw new Error(SCOPE_IN_BUILD);
 		const mark = this.#open();
-		return {
-			keep: <N extends object>(node: N): N => this.#keep(mark, node),
-			[Symbol.dispose]: () => this.#close(mark, false)
-		};
-	}
-
-	#keep<N extends object>(mark: CommitMark, node: N): N {
-		if (mark.closed || !isLive(this.#handle.current)) throw new Error(`keep: commit scope ${mark.unread.scope} is closed, so it keeps nothing more`);
-		const arena = handleArenaOf(node);
-		if (arena === undefined) return node;
-		if (arena !== this) throw new Error('an engine keeps only the nodes its own builders returned');
-		if (!isRecordPosition(node)) return node;
-		resolveRoot(node);
-		const at = node.$at;
-		if (this.parsed(at) && !this.isRoot(at)) return node;
-		this.refuseReleased(this.liveAt(node));
-		if (!this.#ownedByHandle(at)) this.#giveBack(at);
-		mark.kept.add(at);
-		return node;
+		return { [Symbol.dispose]: () => this.#close(mark) };
 	}
 
 	#ownedByHandle(at: number): boolean {
@@ -871,39 +870,16 @@ export class Arena {
 		return (counts[index]! & this.format.countOwned) !== 0 && (counts[index]! & this.format.countSaturated) !== 0;
 	}
 
-	#close(mark: CommitMark, keepAll: boolean): void {
+	#close(mark: CommitMark): void {
 		if (mark.closed) return;
-		if (!isLive(this.#handle.current)) {
-			for (const open of this.#commits) open.closed = true;
-			this.#commits.length = 0;
-			this.#unread = UNSCOPED;
-			return;
-		}
-		const inner = this.#commits.at(-1)!;
-		if (inner !== mark) throw new Error(`commit scope ${mark.unread.scope} closed while scope ${inner.unread.scope}, opened inside it, is still open: close scope ${inner.unread.scope} first`);
-		if (this.#scopes > 0) throw new Error(`commit scope ${mark.unread.scope} closed while a build is running`);
-		this.#commits.pop();
+		const releases = closes(this.#commits, mark, this.#scopes > 0, this.#handle.current);
 		this.#unread = this.#commits.at(-1)?.unread ?? UNSCOPED;
-		mark.closed = true;
-		if (keepAll) {
-			if (this.#commits.length > 0) return;
-			this.#forgetMinted(mark.minted);
-			return;
-		}
-		const keptAt: number[] = [];
-		const keptWords: WritableWords[] = [];
+		if (!releases) return;
 		for (let n = mark.minted; n < this.#mintedCount; n++) {
 			const at = this.#minted[n]!;
-			const words = this.#mintedWords[n]!;
-			if (!this.#current(at, words)) continue;
-			if (mark.kept.has(at) || this.#kept(at)) {
-				keptAt.push(at);
-				keptWords.push(words);
-			} else if (this.#ownedByHandle(at)) this.release(at);
+			if (this.#current(at, this.#mintedWords[n]!) && this.#ownedByHandle(at)) this.release(at);
 		}
 		this.#forgetMinted(mark.minted);
-		if (this.#commits.length === 0) return;
-		for (let n = 0; n < keptAt.length; n++) this.#recordMinted(keptAt[n]!, keptWords[n]!);
 	}
 
 	#current(at: number, words: WritableWords): boolean {
@@ -971,8 +947,12 @@ export class Arena {
 		return own;
 	}
 
+	#copyAt(at: number): number {
+		return this.#asGiven(at, () => this.#ownCell(builtCell(at), false)) >>> 2;
+	}
+
 	placeCopy(at: number, record: BuiltDraft): number {
-		const own = this.#asGiven(at, () => this.#ownCell(builtCell(at), false)) >>> 2;
+		const own = this.#copyAt(at);
 		if (record.copyOf !== undefined) (record.origins ??= new Map()).set(own, at);
 		return own;
 	}
@@ -1017,7 +997,7 @@ export class Arena {
 		if ((link as RouteRoot).scope < this.#unread.scope) return undefined;
 		this.#crossReleases();
 		const count = this.#countAt(at);
-		return (count.counts[count.index]! & this.format.countOwned) === 0 || this.#kept(at) ? undefined : count;
+		return (count.counts[count.index]! & this.format.countOwned) === 0 ? undefined : count;
 	}
 
 	#take(node: RecordHandle): boolean {
@@ -1195,10 +1175,6 @@ export class Arena {
 		this.#crossReleases();
 		const { counts, index } = this.#countAt(at);
 		this.#countOneMore(at, counts, index);
-	}
-
-	#kept(held: unknown): boolean {
-		return this.#commits.length > 0 && this.#commits.some((mark) => mark.kept.has(held));
 	}
 
 	/** Holds once more what the cell `cell` names: a record or run, or the TextRef chunk of a leaf or captured text. */
@@ -2788,7 +2764,6 @@ export class Arena {
 	}
 
 	#takeOverScope(from: number, to: number): void {
-		for (const { kept } of this.#commits) if (kept.delete(from)) kept.add(to);
 		const last = this.#mintedCount - 1;
 		const made = this.#minted.lastIndexOf(to, last);
 		if (made < 0) return;
@@ -2975,7 +2950,6 @@ export class Arena {
 		const { root, errors, source: entry, length, read, allocation } = this.#parse(source, options);
 		if (root === null) throw new Error("the source's root has no record, so the arena holds no node of it");
 		const start = startOf(root, this.#allocationOf(root), this.#unread.scope, [read, allocation]);
-		this.#roots.set(root, start);
 		const sources = chunkOf(entry, this.format);
 		this.#sweepIfFreed(sources);
 		(this.#sourceTexts[sources] ??= new Map()).set(entry, {
@@ -2989,6 +2963,12 @@ export class Arena {
 		if (this.#commits.length > 0) this.#recordMinted(root, this.#chunk(root, 1));
 		const regions = Object.freeze(errors);
 		if (regions.length > 0) this.#errors.set(entry, regions);
+		return this.#documentView(root, start);
+	}
+
+	#documentView(root: number, start: RouteRoot): object {
+		this.#roots.set(root, start);
+		const regions = this.#errors.get(this.sourceOf(root)) ?? NO_ERRORS;
 		const view = this.#readView(root, regions, start, OWN_LINK, -1);
 		if ((view as { readonly $errors?: unknown }).$errors === undefined) Object.assign(view, { $errors: regions });
 		if (!isRecordPosition(view)) this.#holdRootWithoutView(view, root);

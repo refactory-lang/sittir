@@ -6,7 +6,7 @@ import { Source } from './source.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
 import { engineArenaOf as handleArena, currentHandle, engineOf, hydrateOn, hydrateStored, inEngine, isLive, NO_ENGINE, renderText, treeArena, treeEngineHandle, type EngineHandle, type TreeEngineHandle, type ViewNode, admitEngines } from './engine-scope.ts';
 import { Delimiter } from './delimiter.ts';
-import { isCoordinate, readNode, type TreeHandle, type TriviaSideName } from './read.ts';
+import { isCoordinate, readNode, type ReadIdentity, type TreeHandle, type TriviaSideName } from './read.ts';
 import { undoIfFillFails } from './list-fills.ts';
 import { childView, hydrateWith, isTypedNode, linked, linkOf, readChild, standsAt, storedSlotRead, viewsOf, wasReadAt, type WrapNode } from './stored-slot.ts';
 import { objectDispose, objectsOf, type NodeData, type SlotChange } from './object-storage.ts';
@@ -20,7 +20,7 @@ import { refuseJSON } from './json-refusal.ts';
 import { nodeEquals } from './equals.ts';
 import { cacheOf, chosenSeparatorOf, recordSlot, recordSlots, rowTrivia, storedSlotValues } from './record-view.ts';
 import { draftInScope } from './draft.ts';
-import { dataOf, HANDLE, INPUT, isObjectNode, isRecordPosition, optionSetter, RECEIVER, receiverOf, SELF, setterOf, type Held, type LeafHandle, type ObjectLink, type Received, type RecordHandle, type RecordPosition, type WithMembers } from './handle.ts';
+import { dataOf, HANDLE, INPUT, isObjectNode, isRecordPosition, optionSetter, RECEIVER, receiverOf, refuseExpired, SELF, setterOf, type Held, type LeafHandle, type ObjectLink, type Received, type RecordHandle, type RecordPosition, type WithMembers } from './handle.ts';
 import { builtLeafOf, arenaRefOf, refuseReleasedLeaf, siteOf } from './built-ref.ts';
 import { builtRecordOf, holdSideEntries, isArenaNode, isFlagPlace, patchCell, patchFlag, patchList, refuseArenaEntries, sideEntryOf, storeListOptions, type Arena, type BuiltDraft, type BuiltPlaceRow, patchCount } from './built-arena.ts';
 
@@ -262,7 +262,7 @@ export function writeTrivia(node: object, trivia: NodeTrivia): void {
 		return;
 	}
 	const wired = wireSides(node, trivia);
-	const read = at.tree.arena?.readOfView(node);
+	const read = liveIdentityOf(at.tree, node);
 	for (const side of TRIVIA_SIDES) {
 		const entries = trivia[side];
 		const wire = wired[side];
@@ -270,6 +270,12 @@ export function writeTrivia(node: object, trivia: NodeTrivia): void {
 		at.tree.writeTriviaSide(at.index, read, side, wire, node);
 		holdSideEntries(at.tree, `${at.index}:${side}`, namedEntries(at.tree, entries, wire));
 	}
+}
+
+function liveIdentityOf(tree: TreeHandle, node: object): ReadIdentity | undefined {
+	if (tree.arena !== undefined) return tree.arena.readOfView(node);
+	refuseExpired(node);
+	return undefined;
 }
 
 export function leafWireSides(leaf: object): TriviaSides<WireNode> | undefined {
@@ -312,7 +318,7 @@ export function writeUnitSides(node: object, units: readonly UnitSidesWire[]): v
 			return wire;
 		})
 	}));
-	at.tree.writeUnitSides(at.index, at.tree.arena?.readOfView(node), wired, node);
+	at.tree.writeUnitSides(at.index, liveIdentityOf(at.tree, node), wired, node);
 	holdSideEntries(at.tree, `${at.index}:units`, named);
 }
 
@@ -330,6 +336,7 @@ function entryWire(node: object, side: TriviaSideName, unit?: UnitSidesWire): (e
 	};
 	return (entry) => {
 		if (typeof entry === 'number') return entry;
+		if (arena === undefined) refuseExpired(entry);
 		const named = sideEntryOf(entry, arena, holder);
 		if (named === undefined) return toNodeData(snapshotOf(entry) as AnyUntypedNode, PLAIN_KINDS);
 		if (arena !== undefined) return named;

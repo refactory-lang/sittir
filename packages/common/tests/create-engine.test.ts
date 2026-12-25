@@ -48,6 +48,7 @@ function fakeLanguage(name = 'fake', loaders: { readonly default?: NamespaceLoad
 						writesNoFile
 					),
 				parseAndRead: (s: string) => ({ root: { $type: 1, text: s }, tree: { source: s } }),
+				release: () => undefined,
 				dispose: () => {
 					disposed = true;
 				},

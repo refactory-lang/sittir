@@ -5,7 +5,9 @@
 // apart. `replaced` reports the same for the read an update replaced whole,
 // once the tree has rendered: in object storage by its tree's token, in arena
 // storage by whether its root's record still holds a count; `released` is its
-// control, the same once the updated tree is released too. A child process,
+// control, the same once the updated tree is released too. `noted` reports how
+// many roots that were updated and then released or placed an open scope still
+// has a note of, by the start each had before its update. A child process,
 // because a collection can only be forced under `--expose-gc`.
 import rust, { type RustAPI } from '../../../rust/src/index.ts';
 import type { Engine } from '@sittir/types';
@@ -72,6 +74,8 @@ function replacedRead(root: any, keep: boolean): { readonly kept: unknown; reado
 
 const counted: Record<string, Record<string, number>> = {};
 const replaced: Record<string, number> = {};
+const noted: Record<string, number> = {};
+const UNRELATED = 3000;
 const released: Record<string, number> = {};
 for (const nodeStorage of ['object', 'arena'] as const) {
 	const engine: Engine<RustAPI> = await rust.createEngine({ nodeStorage });
@@ -90,5 +94,21 @@ for (const nodeStorage of ['object', 'arena'] as const) {
 	replaced[nodeStorage] = await stillAlive(kept);
 	if (kept.some((made) => made.kept === undefined)) throw new Error('an updated root was not kept');
 	released[nodeStorage] = await stillAlive(updated(false));
+	{
+		using _scope = engine.scope();
+		const built = (): any => engine.build.functionItem({ name: engine.build.identifier('f'), parameters: engine.build.parameters(), body: engine.build.block() });
+		const holders: unknown[] = [];
+		const starts = Array.from({ length: 2 * TREES }, (_, n) => {
+			const root = built();
+			const start = new WeakRef(root.$link);
+			rename(root, 'z');
+			if (n % 2 === 0) root[Symbol.dispose]();
+			else holders.push(engine.build.block({ statements: [root] }));
+			return { alive: () => start.deref() !== undefined };
+		});
+		for (let n = 0; n < UNRELATED; n++) built()[Symbol.dispose]();
+		noted[nodeStorage] = await stillAlive(starts);
+		if (holders.length !== TREES) throw new Error('the placed roots were not kept');
+	}
 }
-console.log(JSON.stringify({ trees: TREES, counted, replaced, released }));
+console.log(JSON.stringify({ trees: TREES, counted, replaced, released, noted }));

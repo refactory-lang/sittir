@@ -60,6 +60,7 @@ function fakeLanguage(name: string) {
 					trees.push(tree);
 					return { root: { $type: 4, _items: [] }, tree };
 				},
+				release: () => undefined,
 				dispose: () => undefined
 			};
 		},

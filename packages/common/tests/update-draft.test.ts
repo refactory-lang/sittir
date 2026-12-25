@@ -266,19 +266,20 @@ describe.each(['object', 'arena'] as const)('$update in %s storage', (nodeStorag
 
 	it('leaves what it changes to the scope that holds it', () => {
 		const outer = parse(FILE);
-		let [released, kept]: any[] = [];
+		const own = build.functionItem({ name: 'f' });
+		let released: any;
 		{
-			using scope = engine.scope();
+			using _scope = engine.scope();
 			update(outer.statements()[0], renamed('z'));
-			[released, kept] = [build.functionItem({ name: 'f' }), build.functionItem({ name: 'f' })];
+			update(own, renamed('k'));
+			released = build.functionItem({ name: 'f' });
 			update(released, renamed('r'));
-			update(kept, renamed('k'));
-			scope.keep(kept);
 		}
-		expect([text(outer), text(kept)]).toEqual([FILE.replace('fn f', 'fn z'), 'fn k() {}']);
-		if (nodeStorage === 'arena') expect(() => text(released)).toThrow('was released');
-		update(kept, renamed('again'));
-		expect(text(kept)).toBe('fn again() {}');
+		expect([text(outer), text(own)]).toEqual([FILE.replace('fn f', 'fn z'), 'fn k() {}']);
+		expect(() => update(released, renamed('again'))).toThrow('was released');
+		if (nodeStorage === 'object') expect(text(released)).toBe('fn r() {}');
+		update(own, renamed('again'));
+		expect(text(own)).toBe('fn again() {}');
 	});
 
 	it.each([
@@ -293,8 +294,8 @@ describe.each(['object', 'arena'] as const)('$update in %s storage', (nodeStorag
 		expect(called).toBe(false);
 		if (nodeStorage === 'arena') return void expect(() => text(child)).toThrow('was released');
 		expect(text(child)).toBe('a: A');
-		update(childOf(root), renamed('z'));
-		expect(text(root).trim()).toBe('fn f(z: A) {}');
+		expect(() => update(childOf(root), renamed('z'))).toThrow('was released');
+		expect(text(root).trim()).toBe('fn f(a: A) {}');
 	});
 
 	it.each<[way: string, change: (root: any) => void]>([

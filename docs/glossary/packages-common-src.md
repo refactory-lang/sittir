@@ -1619,7 +1619,23 @@ What an arena is made with, from the engine that owns it: the cell format its re
 
 ### `packages/common/src/built-arena.ts::Arena::attempt`
 
-Runs a build callback as one commit. A callback that throws settles its commit as not kept, giving back what it minted, and rethrows; one that returns keeps its records. A build started inside another build's callback is refused.
+Runs a build callback as a commit scope of its own, which closes when the callback ends: what it made and doesn't return is released. A callback started while a builder runs is refused.
+
+What it returns is a root that belongs to nobody but the caller, `render` or `create`. A whole root the callback made is that root: the scope lets go of it, and a new handle holds it. The handle the callback had is refused from then on (`RETURNED_ROOT`), since the caller releases the root when it is done with it. Anything else is copied: a node of a tree the callback made or parsed, whose tree goes with the scope, and any node that was there before, which stays its owner's.
+
+### `packages/common/src/commit-scope.ts::OpenScope`
+
+A commit scope while it is open: its number, which its refusals name, and whether it has closed. Each storage keeps what was made in the scope beside it (`Arena::commit`, `ObjectStorage::commit`).
+
+### `packages/common/src/commit-scope.ts::closes`
+
+Whether closing `scope` now is to release what was made in it. Both storages ask it, so they refuse in the same words.
+
+A scope closes after every scope opened inside it, and never while a builder runs: what the builder is making stands in the scope. Once the engine is disposed every scope counts as closed, and nothing is left to release.
+
+### `packages/common/src/commit-scope.ts::runWithin`
+
+Runs a build callback inside `scope` and closes the scope when it ends, by a return or by a throw. A scope the callback opened and left open is closed first, the innermost one before the others, so a forgotten `using` in the callback can't keep the caller from closing a scope of its own.
 
 ### `packages/common/src/built-arena.ts::Arena::errorsOf`
 
@@ -1999,11 +2015,11 @@ The text check of a callback's builders on an engine with the strict builders (`
 
 ### `packages/common/src/create-engine.ts::attempting`
 
-Runs a build callback through the `attempt` of the engine's storage, so a callback that throws leaves nothing behind and one started while a builder runs is refused.
+Runs a callback of `render` or `create` through the `attempt` of the engine's storage, so a callback that throws leaves nothing behind, one that returns leaves the node it returned alone, and one started while a builder runs is refused.
 
 ### `packages/common/src/create-engine.ts::releasing`
 
-A render handle whose text and save are the wrapped render's, written through `writeText`. Disposing it disposes the wrapped render, then calls `release`.
+A render handle whose text and save are the wrapped render's, written through `writeText`. It calls `release` once the text was made, because the text is kept and answers `toString`, `print` and `save` from then on. A handle that is disposed first disposes the wrapped render, then calls `release`, also when that first step throws. One that was only saved holds on to the node: each save is written from it anew.
 
 ### `packages/common/src/verify-structure.ts::checkRow`
 
@@ -2818,9 +2834,25 @@ One step down a route: item `item` of the slot a kind stores under `key` (-1 for
 
 What stands for one tree while its root is replaced: `start`, the start of the routes into what it holds now, and `follow`. A root gets its owner at its first `$update`, or when its handle goes to a copy of it (`Arena::place`); any other tree has none. A view is of an earlier state of its tree when its route's root is not the owner's current one (`isReplaced`). An owner holds no root handle, so a view never keeps one alive.
 
+An owner with a `refusal` stands for no tree any more: the root was released, or belongs to what a callback returned. The refusal is the text a use of the root is refused with.
+
 ### `packages/common/src/handle.ts::TreeOwner::follow`
 
 Makes a root handle a view of what its owner holds now, in place, so the reference a caller has stays the root of the tree.
+
+### `packages/common/src/handle.ts::endRoot`
+
+Makes every view of a tree out of date for good: the owner `ended` stands for its root from now on, and a use is refused with `ended.refusal`. `last` is the start its latest root has. A tree that was updated has an owner already, which views of earlier states name as well, so that one is changed in place. `follow` is what a root handle still does when it is next used, for a storage in which it reads on.
+
+All roots that end the same way share one owner, so a release makes no object.
+
+### `packages/common/src/handle.ts::RELEASED_ROOT`
+
+The refusal of a root that was released, by its caller or with the commit scope it was made in, in object storage. In arena storage its memory is gone, and every read of it is refused as well (`Arena::refuseReleased`).
+
+### `packages/common/src/handle.ts::RETURNED_ROOT`
+
+The refusal of the handle a callback of `render` or `create` had of the root it returned (`Arena::attempt`), in either storage.
 
 ### `packages/common/src/handle.ts::giveOwner`
 
@@ -2834,7 +2866,7 @@ Puts the start `next` in the place of the start `start`. Both have one owner fro
 
 What a route starts at in object storage, one object for each root. `link`, `key`, `item` and `root` say where the root stands: nowhere (`null`, and `root` names itself) or at a step below its holder. Placing the root writes the place into this object, so its handle and every view read from it before lead on into the holder's tree, and nothing walks its parts to say so.
 
-`held` is the root's data: strongly for the rest of the run that made or read the root, then through a `WeakRef` (`ObjectStorage::keep`). `heldAt` is the root's place in the storage's list of what to let go of then. `owner` names what stands for the root once an `$update` replaced what it held or its handle went to a copy of it (`TreeOwner`). `born` is when it was made, which says whether it belongs to the commit scope that is open.
+`held` is the root's data: strongly for the rest of the run that made or read the root, then through a `WeakRef` (`ObjectStorage::keep`). `heldAt` is the root's place in the storage's list of what to let go of then. `owner` names what stands for the root once an `$update` replaced what it held or its handle went to a copy of it (`TreeOwner`). `born` is when it was made, which says whether it belongs to the commit scope that is open; -1 marks one that belongs to no scope any more, as a released root.
 
 It names no view, so a child kept past its root keeps nothing else that was read of the tree.
 
@@ -2868,11 +2900,15 @@ Whether the view a link reached was read before an edit changed its tree, or the
 
 ### `packages/common/src/handle.ts::refuseExpiredLink`
 
-Refuses a view reached by `link` once its tree changed. An arena read asks it where it already checks for a release, and only when the release count moved, which an update makes it do, so a read with nothing released since costs nothing more. An object-storage read never asks it: such a view reads on from the data it holds, and only an edit refuses it.
+Refuses a view reached by `link` once its tree changed, or ended, in the words its owner has for that (`TreeOwner`). An arena read asks it where it already checks for a release, and only when the release count moved, which an update makes it do, so a read with nothing released since costs nothing more. An object-storage read never asks it: such a view reads on from the data it holds, and only an edit refuses it.
 
 ### `packages/common/src/handle.ts::refuseExpired`
 
 `refuseExpiredLink` for a view in hand. A root handle catches up with its owner first (`resolveRoot`), so it is never refused.
+
+### `packages/common/src/handle.ts::isExpiredView`
+
+`isExpired` for a view in hand. A root handle catches up with its owner first (`resolveRoot`).
 
 ### `packages/common/src/handle.ts::resolveRoot`
 
@@ -3348,6 +3384,8 @@ A list of a draft is an array and may be a node as well. Builders and assignment
 
 Opens an edit of `root`, and goes down `steps` to the node the callback gets. It reads one slot or item at each step and nothing else. With `copies` the result is a tree beside the old one, as `withDraft` makes it, so what the callback left alone is copied into it; the parts it read and left alone share one set of tokens (`CopyTokens`). Without it the result takes the old tree's place (`updateDraft`), and what was left alone stays where it is.
 
+A `root` that is out of date or released when the edit opens can still be read in object storage, and so can its parts. The copy takes them as they read, at any depth. A node given to the draft is checked as in any other edit (`refuseChanged`).
+
 ### `packages/common/src/with-draft.ts::DraftEdit::draft`
 
 The view of the node being edited, which the callback gets.
@@ -3758,11 +3796,17 @@ See `Arena::refuseUpdateInBuild`.
 
 ### `packages/common/src/object-storage.ts::ObjectStorage::attempt`
 
-Runs a build callback, refused while a builder runs. It is a commit scope of its own (`commit`): a root the caller had before is copied into what the callback makes, so it is still the caller's root when the tree the callback made is dropped.
+See `Arena::attempt`. Nothing here is freed by hand, so releasing what the callback made means that its nodes can be read and no longer updated or placed (`ObjectStorage::release`).
 
 ### `packages/common/src/object-storage.ts::ObjectStorage::commit`
 
-Opens a commit scope: a root made before it stays its caller's, and is copied where it is placed inside. In object storage nothing is released when the scope closes, and `keep` returns the node it is given. Refused while a builder runs.
+Opens a commit scope: a root made before it stays its caller's, and is copied where it is placed inside. When the scope closes, every root made in it that stands alone is released (`ObjectStorage::release`). A root that was placed belongs to its holder.
+
+While a scope is open, the start of each root is noted, a parsed one's as well. The notes hold no data, so a node the caller dropped can still be collected. The list forgets the roots that were placed or released since whenever it has doubled, so a scope around a long build keeps one note for each root that stands alone. A root that was updated is judged by the start it has now, not by the one it was noted with.
+
+### `packages/common/src/object-storage.ts::ObjectStorage::parsedRoot`
+
+The root view of a parsed file's data, which belongs to the innermost open commit scope like a root a builder made.
 
 ### `packages/common/src/object-storage.ts::ObjectStorage::keep`
 
@@ -3772,7 +3816,9 @@ It holds the root's own data and nothing that was read through it: a run that re
 
 ### `packages/common/src/object-storage.ts::ObjectStorage::release`
 
-What `engine.release` and `[Symbol.dispose]` do to a root in object storage: they let go of its data, so its memory can go before the run ends. A view that is still there reads as before, and `$update` through a child is refused once the tree is collected. For a child it does nothing.
+What `engine.release`, `[Symbol.dispose]` and the end of a commit scope do to a root in object storage. They let go of its data, so its memory can go before the run ends, and give the root an owner that stands for nothing (`endRoot`): the root and the views read from it read on, and an `$update`, a placement or a side written through one of them is refused with the reason. For a child it does nothing.
+
+The root of a tree that was updated is found through its owner first, so a handle that still shows the state before ends the tree as it is now.
 
 ### `packages/common/src/object-storage.ts::ObjectStorage::place`
 
@@ -3782,7 +3828,7 @@ What a holder's slot or side gets for `node`, a view.
 - A parsed node is stored as a copy of its position with a token of its own (`copiedPosition`): it reads on from its tree, and what is written on it, or on the node it was made from, stays there.
 - Any other built node is copied with everything built below it (`copyOf`): a node that stands somewhere already, a root of another engine, one made outside the open commit scope, the node a `$with` starts from, and the root an `$update` puts under itself.
 
-A root that would move is refused while the callback of its `$update` runs. A view read before an edit changed its tree is always refused.
+A root that would move is refused while the callback of its `$update` runs. A view read before an edit changed its tree is refused, and so is one of a tree that was released. Only the `$with` of a released node takes that node's own parts: a changed copy of it can still be made, and its children belong to the copy.
 
 ### `packages/common/src/object-storage.ts::ObjectStorage::copyOf`
 
@@ -3794,7 +3840,7 @@ What a slot stores for data that no view shows. The coordinate of a parsed node 
 
 ### `packages/common/src/object-storage.ts::ObjectStorage::editing`
 
-See `Arena::editing`.
+See `Arena::editing`. The result of a `$with` that runs while another one reads its input is noted for the open commit scope as well. Some are steps of the outer edit, which places them at once. One that the caller makes in an accessor or a proxy may be kept.
 
 ### `packages/common/src/object-storage.ts::ObjectStorage::rewriting`
 

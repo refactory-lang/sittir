@@ -1,8 +1,10 @@
 import type { AnyUntypedNode, CommitScope, UnitSidesWire } from '@sittir/types';
+import { closes, runWithin, type OpenScope } from './commit-scope.ts';
 import { admitChild, hydrateStored, type EngineHandle, type TreeEngineHandle } from './engine-scope.ts';
 import {
 	CALLBACK_IN_BUILD,
 	dataOf,
+	endRoot,
 	EXPIRED_VIEW,
 	giveOwner,
 	HANDLE,
@@ -16,8 +18,10 @@ import {
 	ownStartOf,
 	PLACED_WHILE_UPDATED,
 	refuseExpiredLink,
+	RELEASED_ROOT,
 	replaceStart,
 	resolveRoot,
+	RETURNED_ROOT,
 	SCOPE_IN_BUILD,
 	takeMembers,
 	UPDATE_IN_BUILD,
@@ -83,8 +87,9 @@ export interface ObjectRoute {
 	readonly data: NodeData;
 }
 
-interface CommitMark {
+interface CommitMark extends OpenScope {
 	readonly openedAt: number;
+	readonly made: number;
 }
 
 interface Claim {
@@ -109,9 +114,10 @@ const GIVEN_BY_READ = [TREE, '$verbatim', '$errors'] as const;
 const NOT_HELD = -1;
 const MOVED_HERE = -2;
 const SIDES_AFTER_SLOTS = 2 ** 20;
+const FEWEST_SWEPT = 1024;
 const BUILT_BY_FAILED_CALL = 'this node was built by a call that failed: build it again';
 const UNROUTED_NODE = '$update: this node was reached by no route from the root of its tree, so nothing says what to change: read it from its root';
-const NOT_KEPT = '$update: the tree this node was read from was released, or collected because nothing kept its root: keep the root as long as you edit through its children';
+const NOT_KEPT = '$update: the tree this node was read from was collected, because nothing kept its root: keep the root as long as you edit through its children';
 
 const isObject = (value: unknown): value is object => typeof value === 'object' && value !== null;
 const isBuilt = (value: object): value is NodeData => (value as NodeData)[SOURCE] === Source.Factory;
@@ -140,6 +146,10 @@ const ABANDONED: TreeOwner<ObjectRoot> = {
 		throw new Error(BUILT_BY_FAILED_CALL);
 	}
 };
+
+const ended = (refusal: string): TreeOwner<ObjectRoot> => ({ start: newStart(-1), follow: () => {}, refusal });
+const RELEASED = ended(RELEASED_ROOT);
+const RETURNED = ended(RETURNED_ROOT);
 
 function heldDataOf({ held }: ObjectRoot): NodeData | undefined {
 	return (held instanceof WeakRef ? held.deref() : held) as NodeData | undefined;
@@ -176,15 +186,18 @@ function isSameData(held: unknown, data: object): boolean {
 export class ObjectStorage {
 	readonly #handle: TreeEngineHandle | undefined;
 	readonly #commits: CommitMark[] = [];
+	readonly #made: ObjectRoot[] = [];
 	readonly #moved: (ObjectRoot | undefined)[] = [];
 	readonly #held: (ObjectRoot | undefined)[] = [];
 	readonly #claims: Claim[] = [];
 	readonly #overwritten = new Map<NodeData, NodeData['$_layout']>();
+	#commitCount = 0;
 	#movedCount = 0;
 	#heldCount = 0;
 	#weakens = false;
 	#scopes = 0;
 	#openedAt = 0;
+	#sweepAt = FEWEST_SWEPT;
 	#receiver: ObjectRoot | undefined;
 	#updated: ObjectRoot | undefined;
 	#rewritten: object | undefined;
@@ -228,6 +241,7 @@ export class ObjectStorage {
 		this.#settleClaims(built, claims);
 		this.#settleMoved(moved);
 		if (this.#overwritten.size > overwritten) for (const data of [...this.#overwritten.keys()].slice(overwritten)) this.#overwritten.delete(data);
+		this.#registerMade(built);
 		if (this.#scopes > 1) this.time++;
 	}
 
@@ -271,39 +285,70 @@ export class ObjectStorage {
 	attempt<T>(build: () => T): T {
 		if (this.#scopes > 0) throw new Error(CALLBACK_IN_BUILD);
 		const mark = this.#open();
-		try {
-			return build();
-		} finally {
-			this.#close(mark);
-		}
+		return runWithin(this.#commits, mark, (scope) => this.#close(scope), () => this.#ownResult(build(), mark));
+	}
+
+	#ownResult<T>(built: T, mark: CommitMark): T {
+		if (!isObject(built) || !isObjectNode(built)) return built;
+		resolveRoot(built);
+		const { $link: link, [INPUT]: data } = built as Held;
+		refuseExpiredLink(link);
+		const made = link != null && link.link === null && link.root.born >= mark.openedAt;
+		if (made) this.#end(link.root, RETURNED);
+		return this.#handle!.view(made ? data : (this.copyOf(data) as NodeData), this.#handle, newStart(0)) as T;
 	}
 
 	commit(): CommitScope {
 		if (this.#scopes > 0) throw new Error(SCOPE_IN_BUILD);
 		const mark = this.#open();
-		return {
-			keep: <N extends object>(node: N): N => node,
-			[Symbol.dispose]: () => this.#close(mark)
-		};
+		return { [Symbol.dispose]: () => this.#close(mark) };
 	}
 
 	#open(): CommitMark {
-		const mark: CommitMark = { openedAt: ++this.time };
+		const mark: CommitMark = { number: ++this.#commitCount, openedAt: ++this.time, made: this.#made.length, closed: false };
 		this.#commits.push(mark);
 		this.#openedAt = mark.openedAt;
 		return mark;
 	}
 
 	#close(mark: CommitMark): void {
-		const at = this.#commits.indexOf(mark);
-		if (at < 0) return;
-		this.#commits.length = at;
+		if (mark.closed) return;
+		const releases = closes(this.#commits, mark, this.#scopes > 0, this.#handle!.current);
 		this.#openedAt = this.#commits.at(-1)?.openedAt ?? 0;
+		if (releases) for (let n = this.#made.length - 1; n >= mark.made; n--) this.#end(this.#made[n]!, RELEASED);
+		this.#made.length = releases ? mark.made : 0;
+	}
+
+	parsedRoot(data: NodeData): object {
+		const start = newStart(this.time);
+		if (this.#commits.length > 0) this.#register(start);
+		return this.#handle!.view(data, this.#handle, start);
+	}
+
+	#registerMade(built: unknown): void {
+		if (this.#commits.length > 0 && this.#updated === undefined) this.#register(unplacedStartOf(built));
+	}
+
+	#register(start: ObjectRoot | undefined): void {
+		if (start === undefined || start.born < this.#openedAt) return;
+		this.#made.push(start);
+		if (this.#scopes <= 1 && this.#made.length >= this.#sweepAt) this.#sweepPlaced(this.#commits.at(-1)!.made);
+	}
+
+	#sweepPlaced(from: number): void {
+		let kept = from;
+		for (let n = from; n < this.#made.length; n++) {
+			const start = this.#made[n]!.owner?.start ?? this.#made[n]!;
+			if (start.link === null && start.born >= 0) this.#made[kept++] = start;
+		}
+		this.#made.length = kept;
+		this.#sweepAt = Math.max(FEWEST_SWEPT, 2 * kept);
 	}
 
 	keep(start: ObjectRoot, data: object): void {
-		if (start.held === undefined) this.#hold(start, data);
-		else if (start.heldAt < 0) heldDataOf(start);
+		if (start.held === undefined) {
+			if (start.born >= 0) this.#hold(start, data);
+		} else if (start.heldAt < 0) heldDataOf(start);
 	}
 
 	#hold(start: ObjectRoot, data: object): void {
@@ -338,23 +383,36 @@ export class ObjectStorage {
 
 	release(node: object): void {
 		const link = isObjectNode(node) ? node.$link : undefined;
-		if (link == null || link.link !== null) return;
-		const start = link.root.owner?.start ?? link.root;
+		if (link != null && link.link === null) this.#end(link.root, RELEASED);
+	}
+
+	#end(root: ObjectRoot, how: TreeOwner<ObjectRoot>): void {
+		const start = root.owner?.start ?? root;
+		if (start.link !== null || start.born < 0) return;
 		if (start.heldAt >= 0) this.#forget(start);
 		start.held = undefined;
+		start.born = -1;
+		endRoot(start, how, start.owner === undefined ? undefined : (view) => this.#standAt(view as Held, start));
+	}
+
+	#standAt(view: Writable<Held>, start: ObjectRoot): void {
+		if (view.$link === start) return;
+		view.$link = start;
+		this.#refresh(view);
 	}
 
 	place(node: Held, holder: ObjectLink | null, key: string, item: number, own: boolean): object {
 		resolveRoot(node);
 		const data = node[INPUT];
 		const start = node.$link;
-		if (start != null && start.link !== null) refuseExpiredLink(start);
-		if (!isBuilt(data)) return copiedPosition(data);
-		if (start == null) return data;
-		if (start.link === null && own && holder !== null && this.#movable(start.root)) {
+		const built = isBuilt(data);
+		if (built && start != null && start.link === null && own && holder !== null && this.#movable(start.root)) {
 			this.#move(start.root, holder, key, item);
 			return data;
 		}
+		if (!this.#isOfReleased(start)) refuseExpiredLink(start);
+		if (!built) return copiedPosition(data);
+		if (start == null) return data;
 		const copy = this.copyOf(data);
 		if (own && holder !== null && this.#placedHere(start)) this.#claims.push({ node, place: linked(holder, key, item), data: copy as NodeData, made: undefined, from: undefined });
 		return copy;
@@ -363,6 +421,10 @@ export class ObjectStorage {
 	givenData(value: object): object {
 		const token = this.#updated === undefined ? treeTokenOf(value) : undefined;
 		return token === undefined || isCopyToken(token) ? value : copiedPosition(value);
+	}
+
+	#isOfReleased(link: ObjectLink | null | undefined): boolean {
+		return link != null && this.#receiver !== undefined && this.#receiver.born < 0 && heldRootOf(link) === this.#receiver;
 	}
 
 	#movable(start: ObjectRoot): boolean {
@@ -423,7 +485,11 @@ export class ObjectStorage {
 	}
 
 	editing<T>(source: object, build: () => T): T {
-		if (this.#receiver !== undefined || this.#updated !== undefined) return this.scope(build);
+		if (this.#receiver !== undefined || this.#updated !== undefined) {
+			const built = this.scope(build);
+			this.#registerMade(built);
+			return built;
+		}
 		const link = isObjectNode(source) ? source.$link : undefined;
 		if (link == null) return this.call(build);
 		this.#receiver = heldRootOf(link);

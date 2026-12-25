@@ -460,9 +460,9 @@ export interface Engine<API extends LanguageAPI, in out M extends ApiSurface = '
 	/**
 	 * The builders of this engine's mode, each returning a node this engine built. A builder reads its input while it
 	 * builds, so an accessor on that input (a getter, or a proxy's trap) runs inside the build. An accessor may build
-	 * further input, which stays built when the build it runs in throws. One that releases or keeps a node or writes a
-	 * side is unsupported: in arena storage a build's refusal can't account for it. Opening a scope, or calling `render`
-	 * or `create` with a build callback, from inside a build throws, and in arena storage so does closing a scope.
+	 * further input, which stays built when the build it runs in throws. One that releases a node or writes a side is
+	 * unsupported: in arena storage a build's refusal can't account for it. Opening or closing a scope, or calling
+	 * `render` or `create` with a build callback, from inside a build throws.
 	 */
 	readonly build: BuildSurface<API, M>;
 	readonly is: API['is'];
@@ -519,27 +519,32 @@ export interface Engine<API extends LanguageAPI, in out M extends ApiSurface = '
 	 */
 	readonly read: (path: string, options?: ParseOptions) => Promise<API['root']>;
 	/**
-	 * Renders `node`, a node this engine built, parsed or edited, as source text. A node a build callback returns is
-	 * released when the handle is disposed, so a node kept from inside the callback is then a released record. If the
-	 * callback throws, what it built is released, and so is a node it placed into that. A scope the callback opened
-	 * and left open is closed when the callback ends, as `using` would close it.
+	 * Renders `node`, a node this engine built, parsed or edited, as source text. With a build callback the handle owns
+	 * what is rendered: the root the callback built and returned, or a copy of a node that is part of a tree or was made
+	 * outside. Everything else the callback parsed, built or edited is released when it returns, and so is all of it when
+	 * it throws, with the nodes it placed into it. A node kept from inside the callback is out of date from then on. A
+	 * scope the callback opened and left open is closed when the callback ends, as `using` would close it. The handle
+	 * works on after a scope around the call has closed. It releases what it owns once its text was asked for, which it
+	 * keeps, or when it is disposed; one that was only saved, or never used, keeps it until then or until the engine is
+	 * disposed.
 	 *
-	 * @throws When `node` was built by another engine, and when it is a built record that was released, as a commit
-	 * scope's close releases the records it did not keep. What a build callback throws, and a build callback called
-	 * while a build is running.
+	 * @throws When `node` is of another language, and, under record construction, when it was released. What a build
+	 * callback throws, a callback that returns no node of this engine, and one called while a build is running. On a
+	 * disposed engine a build callback is refused before it runs.
 	 */
 	readonly render: RenderCall<API, NodeInput<API>> & RenderCall<API, StoredInput<API> | RenderBuilder<API, M> | SnapshotInput<API>>;
 	/**
 	 * Builds a root with `fn`, a node of the grammar's root kind, built, parsed or edited, and returns the pending
 	 * creation of `path` holding its render. `fn` runs now, so a builder that throws throws from `create`. Nothing is
 	 * written until the result is awaited or disposed, and then once: as {@link write} commits, except that a file
-	 * already at `path` is refused, never replaced. Once the commit is done, written, refused or skipped by a file
-	 * interceptor, the root `fn` built is released: a node kept from inside `fn` is then a released record, which a
-	 * later read or render refuses, and so does the pending's `diff()`. If `fn` throws, what it built is released, and
-	 * so is a node it placed into that. A scope `fn` opened and left open is closed when `fn` ends, as `using` would
-	 * close it.
+	 * already at `path` is refused, never replaced. The pending owns the root from the call on, as the handle of
+	 * {@link render} owns what a callback returned: a node kept from inside `fn` is out of date when `create` returns,
+	 * and a later edit through it, a comment included, doesn't reach the file. Once the commit is done, written, refused
+	 * or skipped by a file interceptor, the root is released, and the pending's `diff()` refuses. Disposing the engine
+	 * first releases it too, and nothing is written. A pending neither awaited nor disposed keeps the root until then.
 	 *
-	 * @throws What `fn` throws, and when called while a build is running.
+	 * @throws What `fn` throws, when `fn` returns no root of this engine, and when called while a build is running or on
+	 * a disposed engine, where `fn` doesn't run.
 	 */
 	readonly create: (path: string, fn: (build: BuildSurface<API, M>) => RootInput<API>) => Pending;
 	/**
@@ -561,18 +566,19 @@ export interface Engine<API extends LanguageAPI, in out M extends ApiSurface = '
 	 * is freed with every child only it held, and a read through a node whose memory was freed throws.
 	 * A result dropped without a release keeps its record until the engine is disposed. Under object
 	 * construction a result dropped without a release stays in memory until the synchronous run that
-	 * built it ends, and a release lets go of it at once. The node itself reads on.
+	 * built it ends, and a release lets go of it at once. The node itself reads on there, and `$with` on it still
+	 * gives a changed copy, but it and its children can no longer be updated or placed.
 	 *
 	 * @throws When another engine parsed or built `node`.
 	 */
 	readonly release: (node: { readonly $type: API['kindId'] }) => void;
 	/**
-	 * Opens a commit scope, which `using` closes at the end of its block. Under record construction, each record this
-	 * engine builds or edits while the scope is the innermost one open, and each built leaf whose sides hold records,
-	 * is released when the scope closes, except the nodes its `keep` keeps. Scopes nest, and a close releases only its
-	 * own scope's nodes. Parsed trees are left alone. Under object construction a scope holds nothing, so its close
-	 * does nothing and its `keep` returns what it is given. A node built before the scope opened stays a node of its
-	 * own: one built inside the scope gets a copy of it.
+	 * Opens a commit scope, which `using` closes at the end of its block. Each root this engine parses, builds or makes
+	 * with `$with` while the scope is the innermost one open is released when the scope closes ({@link release}).
+	 * Scopes nest, and a close releases only its own scope's roots. An `$update` changes a tree where it is: one made
+	 * before the scope opened stays, with what was placed in it inside the scope. A node built before the scope opened
+	 * stays a node of its own: one built inside the scope gets a copy of it. What a handle of {@link render} or a pending
+	 * of {@link create} owns stays with it when the scope closes.
 	 *
 	 * @throws When the engine is disposed, and while a build is running, as from an accessor on a builder's input.
 	 */
@@ -581,18 +587,8 @@ export interface Engine<API extends LanguageAPI, in out M extends ApiSurface = '
 	readonly dispose: () => void;
 }
 
-/** What `engine.scope()` opens: its close releases what was built or edited while it was the innermost open scope. */
+/** What `engine.scope()` opens: its close releases what was parsed, built or edited while it was the innermost open scope. */
 export interface CommitScope extends Disposable {
-	/**
-	 * Keeps `node` past this scope's close and returns it. It moves to the enclosing scope, which releases it unless
-	 * that scope keeps it too; with no scope open around this one, the caller releases it (`[Symbol.dispose]`,
-	 * `engine.release`), or the engine's dispose does. A kept node holds a count of its own (a leaf, of the records its
-	 * sides hold) whether it is placed in a parent before or after the keep, so it outlives every parent it sits in. A
-	 * parsed node, a node of object construction and a leaf whose sides hold no records are returned as they are.
-	 *
-	 * @throws When the scope is closed or its engine disposed, when `node` was released, and when another engine built it.
-	 */
-	keep<N extends object>(node: N): N;
 	/**
 	 * Closes the scope, releasing what it holds. A close of a scope already closed, or after the engine is disposed,
 	 * does nothing.
