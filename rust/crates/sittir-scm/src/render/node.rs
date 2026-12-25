@@ -5,22 +5,22 @@
 // node structs + typed dispatch (render_node_dispatch) + node
 // bridge helpers.
 
-#![allow(dead_code, unused_imports, non_snake_case, non_camel_case_types, unused_mut, unused_variables, reason = "One template serves every grammar: a grammar need not use every emitted item, import or binding, and type names follow tree-sitter kind spellings")]
+#![allow(non_camel_case_types, non_snake_case, reason = "A type, variant or function is named for its tree-sitter kind, and one with no name for its text's code points")]
+#![allow(unused_variables, reason = "A render function takes its node whatever it writes, and a kind can be all fixed text")]
 #![allow(clippy::large_enum_variant, reason = "Choice payload sizes are checked by the generated pinned ceiling assertions")]
 #![allow(clippy::used_underscore_items, reason = "A hidden kind's const is named for its grammar rule, whose leading underscore marks it hidden, not unused")]
 #![allow(clippy::unnecessary_wraps, clippy::trivially_copy_pass_by_ref, clippy::needless_pass_by_value, reason = "each generated function role has one signature: a render function takes its node by reference and returns RenderResult, and a conversion into AnyNode takes its node by value, whatever one body needs")]
 
-use ::sittir_core::view::{KindOf, KindTest, View, ListView, SeparatorSpacing, NO_ITEMS};
+use ::sittir_core::view::{KindTest, View, ListView, SeparatorSpacing};
 use ::sittir_core::render::Render;
-use ::sittir_core::types::{KindId, Source, Span};
+use ::sittir_core::types::KindId;
 
 use ::sittir_core::layout::Layout as _;
-use ::sittir_core::options::Edged as _;
 use super::options;
 use super::{field_ids as field, kind_ids as kind};
 use ::sittir_core::VerbatimNode;
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = AnyNodeRecord)]
 pub enum AnyNode {
     #[kind(kind::PROGRAM)]
@@ -374,8 +374,7 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
     }
 }
 
-
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, codec_only)]
 pub enum TriviaNode {
     #[kind(kind::COMMENT)]
@@ -476,8 +475,14 @@ impl ::sittir_core::render::Render for TriviaNode {
             TriviaNode::Newline => render_newline(w),
             TriviaNode::Blankline => render_blankline(w),
             TriviaNode::DoubleBlankline => render_double_blankline(w),
-            TriviaNode::Indent => { w.layout_depth(1); Ok(()) }
-            TriviaNode::Dedent => { w.layout_depth(-1); Ok(()) }
+            TriviaNode::Indent => {
+                w.layout_depth(1);
+                Ok(())
+            }
+            TriviaNode::Dedent => {
+                w.layout_depth(-1);
+                Ok(())
+            }
             TriviaNode::Verbatim(t) => t.render(w),
             TriviaNode::Text(t) => t.render(w),
         }
@@ -488,16 +493,31 @@ impl ::sittir_core::trivia::FromTriviaText for TriviaNode {
     fn from_text(text: ::sittir_core::trivia::TriviaText) -> Self {
         TriviaNode::Text(text)
     }
-
     fn from_layout(text: ::sittir_core::trivia::TriviaText) -> Option<Self> {
-        if text.kind == kind::_TIGHT { return Some(TriviaNode::Tight); }
-        if text.kind == kind::_SPACE { return Some(TriviaNode::Space); }
-        if text.kind == kind::_TAB { return Some(TriviaNode::Tab); }
-        if text.kind == kind::_NEWLINE { return Some(TriviaNode::Newline); }
-        if text.kind == kind::_BLANKLINE { return Some(TriviaNode::Blankline); }
-        if text.kind == kind::_DOUBLE_BLANKLINE { return Some(TriviaNode::DoubleBlankline); }
-        if text.kind == kind::_INDENT { return Some(TriviaNode::Indent); }
-        if text.kind == kind::_DEDENT { return Some(TriviaNode::Dedent); }
+        if text.kind == kind::_TIGHT {
+            return Some(TriviaNode::Tight);
+        }
+        if text.kind == kind::_SPACE {
+            return Some(TriviaNode::Space);
+        }
+        if text.kind == kind::_TAB {
+            return Some(TriviaNode::Tab);
+        }
+        if text.kind == kind::_NEWLINE {
+            return Some(TriviaNode::Newline);
+        }
+        if text.kind == kind::_BLANKLINE {
+            return Some(TriviaNode::Blankline);
+        }
+        if text.kind == kind::_DOUBLE_BLANKLINE {
+            return Some(TriviaNode::DoubleBlankline);
+        }
+        if text.kind == kind::_INDENT {
+            return Some(TriviaNode::Indent);
+        }
+        if text.kind == kind::_DEDENT {
+            return Some(TriviaNode::Dedent);
+        }
         None
     }
 }
@@ -514,7 +534,6 @@ impl ::sittir_core::trivia::TriviaSeam for TriviaNode {
             _ => None,
         }
     }
-
     fn depth(&self) -> i32 {
         match self {
             TriviaNode::Indent => 1,
@@ -522,7 +541,6 @@ impl ::sittir_core::trivia::TriviaSeam for TriviaNode {
             _ => 0,
         }
     }
-
     fn depth_member(delta: i32) -> Option<Self> {
         match delta.signum() {
             1 => Some(TriviaNode::Indent),
@@ -534,8 +552,7 @@ impl ::sittir_core::trivia::TriviaSeam for TriviaNode {
 
 pub type NodeLayout = ::sittir_core::layout::NodeLayout<TriviaNode>;
 
-
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = DefinitionNodeRecord)]
 pub enum DefinitionNode {
     #[kind(kind::NAMED_NODE_PLAIN, kind::NAMED_NODE_SUPERTYPED, kind::NAMED_NODE)]
@@ -647,10 +664,9 @@ impl ::sittir_core::render::Render for DefinitionNodeRecord<'_> {
         render_definition_record(self, w)
     }
 }
-
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = NamedNodeNodeRecord)]
 pub enum NamedNodeNode {
     #[kind(kind::NAMED_NODE_PLAIN)]
@@ -701,13 +717,6 @@ impl ::sittir_core::view::KindOf for NamedNodeNode {
     }
 }
 
-fn named_node_node_to_any(t: NamedNodeNode) -> AnyNode {
-    match t {
-        NamedNodeNode::NamedNodePlain(inner) => AnyNode::NamedNodePlain(inner),
-        NamedNodeNode::NamedNodeSupertyped(inner) => AnyNode::NamedNodeSupertyped(inner),
-    }
-}
-
 impl ::sittir_core::render::Render for NamedNodeNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         render_named_node(self, w)
@@ -729,10 +738,9 @@ impl ::sittir_core::render::Render for NamedNodeNodeRecord<'_> {
         render_named_node_record(self, w)
     }
 }
-
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = ListElementNodeRecord)]
 pub enum ListElementNode {
     #[kind(kind::CAPTURE)]
@@ -804,10 +812,9 @@ impl ::sittir_core::render::Render for ListElementNodeRecord<'_> {
         render_list_element_record(self, w)
     }
 }
-
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = NamedNodeGroupNodeRecord)]
 pub enum NamedNodeGroupNode {
     #[kind(kind::NAMED_NODE_GROUP_CHILDREN)]
@@ -879,11 +886,9 @@ impl ::sittir_core::render::Render for NamedNodeGroupNodeRecord<'_> {
         render_named_node_group_record(self, w)
     }
 }
-
 }
 
-
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = StringContentContentNodeSlotRecord)]
 pub enum StringContentContentNodeSlot {
     #[kind(kind::STRING_CONTENT_TEXT)]
@@ -945,8 +950,14 @@ impl ::sittir_core::render::Render for StringContentContentNodeSlot {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
             StringContentContentNodeSlot::StringContentText(inner) => inner.render(w),
-            StringContentContentNodeSlot::EscapeSequence(inner) => { w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT); inner.render(w) },
-            StringContentContentNodeSlot::Verbatim(inner) => { w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT); inner.render(w) },
+            StringContentContentNodeSlot::EscapeSequence(inner) => {
+                w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
+                inner.render(w)
+            },
+            StringContentContentNodeSlot::Verbatim(inner) => {
+                w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
+                inner.render(w)
+            },
         }
     }
 }
@@ -966,14 +977,20 @@ impl ::sittir_core::render::Render for StringContentContentNodeSlotRecord<'_> {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
             StringContentContentNodeSlotRecord::StringContentText(inner) => inner.render(w),
-            StringContentContentNodeSlotRecord::EscapeSequence(inner) => { w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT); inner.render(w) },
-            StringContentContentNodeSlotRecord::Verbatim(inner) => { w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT); inner.render(w) },
+            StringContentContentNodeSlotRecord::EscapeSequence(inner) => {
+                w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
+                inner.render(w)
+            },
+            StringContentContentNodeSlotRecord::Verbatim(inner) => {
+                w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
+                inner.render(w)
+            },
         }
     }
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = ParametersElementsNodeSlotRecord)]
 pub enum ParametersElementsNodeSlot {
     #[kind(kind::CAPTURE)]
@@ -1073,7 +1090,7 @@ impl ::sittir_core::render::Render for ParametersElementsNodeSlotRecord<'_> {
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = MissingNodeNameNodeSlotRecord)]
 pub enum MissingNodeNameNodeSlot {
     #[kind(kind::IDENTIFIER)]
@@ -1163,7 +1180,7 @@ impl ::sittir_core::render::Render for MissingNodeNameNodeSlotRecord<'_> {
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = AnonymousNodeNameNodeSlotRecord)]
 pub enum AnonymousNodeNameNodeSlot {
     #[kind(kind::STRING)]
@@ -1243,7 +1260,7 @@ impl ::sittir_core::render::Render for AnonymousNodeNameNodeSlotRecord<'_> {
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum PredicatePrefixNodeSlot {
     #[kind(kind::POUND)]
@@ -1285,7 +1302,7 @@ impl ::sittir_core::render::Render for PredicatePrefixNodeSlot {
     }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = GroupExpressionArmLeftNodeSlotRecord)]
 pub enum GroupExpressionArmLeftNodeSlot {
     #[kind(kind::NAMED_NODE_PLAIN)]
@@ -1435,7 +1452,7 @@ impl ::sittir_core::render::Render for GroupExpressionArmLeftNodeSlotRecord<'_> 
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = NamedNodeExpressionArmLeftNodeSlotRecord)]
 pub enum NamedNodeExpressionArmLeftNodeSlot {
     #[kind(kind::NAMED_NODE_PLAIN)]
@@ -1595,7 +1612,7 @@ impl ::sittir_core::render::Render for NamedNodeExpressionArmLeftNodeSlotRecord<
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = NamedNodePlainNameNodeSlotRecord)]
 pub enum NamedNodePlainNameNodeSlot {
     #[kind(kind::IDENTIFIER)]
@@ -1685,7 +1702,7 @@ impl ::sittir_core::render::Render for NamedNodePlainNameNodeSlotRecord<'_> {
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = NamedNodeSupertypedNameNodeSlotRecord)]
 pub enum NamedNodeSupertypedNameNodeSlot {
     #[kind(kind::_IMMEDIATE_IDENTIFIER, kind::IDENTIFIER)]
@@ -1748,7 +1765,10 @@ impl ::sittir_core::render::Render for NamedNodeSupertypedNameNodeSlot {
         match self {
             NamedNodeSupertypedNameNodeSlot::ImmediateIdentifier(inner) => inner.render(w),
             NamedNodeSupertypedNameNodeSlot::ImmediateString(inner) => inner.render(w),
-            NamedNodeSupertypedNameNodeSlot::Verbatim(inner) => { w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT); inner.render(w) },
+            NamedNodeSupertypedNameNodeSlot::Verbatim(inner) => {
+                w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
+                inner.render(w)
+            },
         }
     }
 }
@@ -1769,15 +1789,17 @@ impl ::sittir_core::render::Render for NamedNodeSupertypedNameNodeSlotRecord<'_>
         match self {
             NamedNodeSupertypedNameNodeSlotRecord::ImmediateIdentifier(inner) => inner.render(w),
             NamedNodeSupertypedNameNodeSlotRecord::ImmediateString(inner) => inner.render(w),
-            NamedNodeSupertypedNameNodeSlotRecord::Verbatim(inner) => { w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT); inner.render(w) },
+            NamedNodeSupertypedNameNodeSlotRecord::Verbatim(inner) => {
+                w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
+                inner.render(w)
+            },
         }
     }
 }
 }
 
-
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::PROGRAM, words = 3, order = [definitions], edges = ([slot(definitions)], [slot(definitions)]), fields = ProgramFields, prepare = ProgramPrepare, view = ProgramNodeRecord, prepare_fn = prepare_program)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::PROGRAM, words = 3, order = [definitions], edges =([slot(definitions)], [slot(definitions)]), fields = ProgramFields, prepare = ProgramPrepare, view = ProgramNodeRecord, prepare_fn = prepare_program)]
 pub struct ProgramNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -1799,9 +1821,15 @@ impl ::sittir_core::view::KindOf for ProgramNode {
 }
 
 impl ::sittir_core::options::Edged for ProgramNode {
-    fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(33) }
-    fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
-    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
+    fn kind_id(&self) -> ::sittir_core::types::KindId {
+        ::sittir_core::types::KindId(33)
+    }
+    fn edges(&self) -> &::sittir_core::options::Edges {
+        self.layout.edges()
+    }
+    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges {
+        self.layout.edges_mut()
+    }
 }
 
 impl ::sittir_core::render::Render for ProgramNode {
@@ -1822,7 +1850,6 @@ impl ::sittir_core::render::Render for ProgramNodeRecord<'_> {
         ::sittir_core::arena::RecordLayout::render(ProgramFields::layout(self), Some(::sittir_core::types::KindId(33)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_program(self, w))
     }
 }
-
 }
 
 impl ::sittir_core::prepare::Prepare for ProgramNode {
@@ -1856,14 +1883,17 @@ fn prepare_program<N: ProgramPrepare + ?Sized>(node: &mut N, overlay: &mut N::Ov
     let flanks = ::sittir_core::prepare::root_flanks(first, last, stamped, options::allowed(options::SITE_PROGRAM_PROGRAM_BEFORE), options::allowed(options::SITE_PROGRAM_PROGRAM_AFTER), &options::WHITESPACE, ctx);
     ::sittir_core::prepare::fill_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), flanks);
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(33), (None, None), ctx);
-    { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_definitions"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.definitions, overlay, slot.as_deref()); }
+    {
+        let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_definitions");
+        ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.definitions, overlay, slot.as_deref());
+    }
     ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.definitions, overlay, options::SEATS_PROGRAM_DEFINITIONS, ctx);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.definitions, overlay, ctx)?;
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::ESCAPE_SEQUENCE, interior = "^\\\\(?<content>(?:[^\\x0A]))$", affixes = ("\\", ""), words = 4, fields = EscapeSequenceFields, prepare = EscapeSequencePrepare, view = EscapeSequenceNodeRecord, prepare_fn = prepare_escape_sequence)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::ESCAPE_SEQUENCE, interior = "^\\\\(?<content>(?:[^\\x0A]))$", affixes =("\\", ""), words = 4, fields = EscapeSequenceFields, prepare = EscapeSequencePrepare, view = EscapeSequenceNodeRecord, prepare_fn = prepare_escape_sequence)]
 pub struct EscapeSequenceNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -1883,14 +1913,23 @@ impl ::sittir_core::view::KindOf for EscapeSequenceNode {
 }
 
 impl ::sittir_core::options::Edged for EscapeSequenceNode {
-    fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(1) }
-    fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
-    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
+    fn kind_id(&self) -> ::sittir_core::types::KindId {
+        ::sittir_core::types::KindId(1)
+    }
+    fn edges(&self) -> &::sittir_core::options::Edges {
+        self.layout.edges()
+    }
+    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges {
+        self.layout.edges_mut()
+    }
 }
 
 impl ::sittir_core::render::Render for EscapeSequenceNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(1)), ::sittir_core::layout::TriviaRole::Owner, w, |w| match EscapeSequenceFields::verbatim(self) { Some(text) => w.text(text), None => render_escape_sequence(self, w) })
+        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(1)), ::sittir_core::layout::TriviaRole::Owner, w, |w| match EscapeSequenceFields::verbatim(self) {
+            Some(text) => w.text(text),
+            None => render_escape_sequence(self, w)
+        })
     }
 }
 
@@ -1903,10 +1942,12 @@ impl ::sittir_core::view::KindOf for EscapeSequenceNodeRecord<'_> {
 
 impl ::sittir_core::render::Render for EscapeSequenceNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        ::sittir_core::arena::RecordLayout::render(EscapeSequenceFields::layout(self), Some(::sittir_core::types::KindId(1)), ::sittir_core::layout::TriviaRole::Owner, w, |w| match EscapeSequenceFields::verbatim(self) { Some(text) => w.text(text), None => render_escape_sequence(self, w) })
+        ::sittir_core::arena::RecordLayout::render(EscapeSequenceFields::layout(self), Some(::sittir_core::types::KindId(1)), ::sittir_core::layout::TriviaRole::Owner, w, |w| match EscapeSequenceFields::verbatim(self) {
+            Some(text) => w.text(text),
+            None => render_escape_sequence(self, w)
+        })
     }
 }
-
 }
 
 impl ::sittir_core::prepare::Prepare for EscapeSequenceNode {
@@ -1936,7 +1977,7 @@ fn prepare_escape_sequence<N: EscapeSequencePrepare + ?Sized>(node: &mut N, over
     Ok(())
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq,::sittir_core::Node)]
 #[node(kind = kind::QUANTIFIER, spelled)]
 pub enum QuantifierEnum {
     #[kind(kind::STAR)]
@@ -1972,14 +2013,29 @@ impl ::sittir_core::view::KindOf for QuantifierEnum {
 impl ::sittir_core::render::Render for QuantifierEnum {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            Self::Star => { w.site_at(options::SITE_QUANTIFIER_STAR_BEFORE); w.text("*")?; w.site_at(options::SITE_QUANTIFIER_STAR_AFTER); Ok(()) }
-            Self::Plus => { w.site_at(options::SITE_QUANTIFIER_PLUS_BEFORE); w.text("+")?; w.site_at(options::SITE_QUANTIFIER_PLUS_AFTER); Ok(()) }
-            Self::Question => { w.site_at(options::SITE_QUANTIFIER_QMARK_BEFORE); w.text("?")?; w.site_at(options::SITE_QUANTIFIER_QMARK_AFTER); Ok(()) }
+            Self::Star => {
+                w.site_at(options::SITE_QUANTIFIER_STAR_BEFORE);
+                w.text("*")?;
+                w.site_at(options::SITE_QUANTIFIER_STAR_AFTER);
+                Ok(())
+            }
+            Self::Plus => {
+                w.site_at(options::SITE_QUANTIFIER_PLUS_BEFORE);
+                w.text("+")?;
+                w.site_at(options::SITE_QUANTIFIER_PLUS_AFTER);
+                Ok(())
+            }
+            Self::Question => {
+                w.site_at(options::SITE_QUANTIFIER_QMARK_BEFORE);
+                w.text("?")?;
+                w.site_at(options::SITE_QUANTIFIER_QMARK_AFTER);
+                Ok(())
+            }
         }
     }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(kind = kind::IDENTIFIER, text, words = 2, fields = IdentifierFields, prepare = IdentifierPrepare, view = IdentifierNodeRecord, prepare_fn = prepare_identifier)]
 pub struct IdentifierNode {
     #[wire(key = "$_layout")]
@@ -1997,9 +2053,15 @@ impl ::sittir_core::view::KindOf for IdentifierNode {
 }
 
 impl ::sittir_core::options::Edged for IdentifierNode {
-    fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(5) }
-    fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
-    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
+    fn kind_id(&self) -> ::sittir_core::types::KindId {
+        ::sittir_core::types::KindId(5)
+    }
+    fn edges(&self) -> &::sittir_core::options::Edges {
+        self.layout.edges()
+    }
+    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges {
+        self.layout.edges_mut()
+    }
 }
 
 impl ::sittir_core::render::Render for IdentifierNode {
@@ -2020,7 +2082,6 @@ impl ::sittir_core::render::Render for IdentifierNodeRecord<'_> {
         ::sittir_core::arena::RecordLayout::render(IdentifierFields::layout(self), Some(::sittir_core::types::KindId(5)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_identifier(self, w))
     }
 }
-
 }
 
 impl ::sittir_core::prepare::Prepare for IdentifierNode {
@@ -2050,7 +2111,7 @@ fn prepare_identifier<N: IdentifierPrepare + ?Sized>(node: &mut N, overlay: &mut
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(kind = kind::_IMMEDIATE_IDENTIFIER, text, words = 2, fields = ImmediateIdentifierFields, prepare = ImmediateIdentifierPrepare, view = ImmediateIdentifierNodeRecord, prepare_fn = prepare_immediate_identifier)]
 pub struct ImmediateIdentifierNode {
     #[wire(key = "$_layout")]
@@ -2068,9 +2129,15 @@ impl ::sittir_core::view::KindOf for ImmediateIdentifierNode {
 }
 
 impl ::sittir_core::options::Edged for ImmediateIdentifierNode {
-    fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(6) }
-    fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
-    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
+    fn kind_id(&self) -> ::sittir_core::types::KindId {
+        ::sittir_core::types::KindId(6)
+    }
+    fn edges(&self) -> &::sittir_core::options::Edges {
+        self.layout.edges()
+    }
+    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges {
+        self.layout.edges_mut()
+    }
 }
 
 impl ::sittir_core::render::Render for ImmediateIdentifierNode {
@@ -2091,7 +2158,6 @@ impl ::sittir_core::render::Render for ImmediateIdentifierNodeRecord<'_> {
         ::sittir_core::arena::RecordLayout::render(ImmediateIdentifierFields::layout(self), Some(::sittir_core::types::KindId(6)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_immediate_identifier(self, w))
     }
 }
-
 }
 
 impl ::sittir_core::prepare::Prepare for ImmediateIdentifierNode {
@@ -2121,8 +2187,8 @@ fn prepare_immediate_identifier<N: ImmediateIdentifierPrepare + ?Sized>(node: &m
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::CAPTURE, layout = [kind::AT], words = 3, order = [name], edges = ([token(kind::AT)], [slot(name)]), fields = CaptureFields, prepare = CapturePrepare, view = CaptureNodeRecord, prepare_fn = prepare_capture)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::CAPTURE, layout = [kind::AT], words = 3, order = [name], edges =([token(kind::AT)], [slot(name)]), fields = CaptureFields, prepare = CapturePrepare, view = CaptureNodeRecord, prepare_fn = prepare_capture)]
 pub struct CaptureNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -2141,9 +2207,15 @@ impl ::sittir_core::view::KindOf for CaptureNode {
 }
 
 impl ::sittir_core::options::Edged for CaptureNode {
-    fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(39) }
-    fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
-    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
+    fn kind_id(&self) -> ::sittir_core::types::KindId {
+        ::sittir_core::types::KindId(39)
+    }
+    fn edges(&self) -> &::sittir_core::options::Edges {
+        self.layout.edges()
+    }
+    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges {
+        self.layout.edges_mut()
+    }
 }
 
 impl ::sittir_core::render::Render for CaptureNode {
@@ -2164,7 +2236,6 @@ impl ::sittir_core::render::Render for CaptureNodeRecord<'_> {
         ::sittir_core::arena::RecordLayout::render(CaptureFields::layout(self), Some(::sittir_core::types::KindId(39)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_capture(self, w))
     }
 }
-
 }
 
 impl ::sittir_core::prepare::Prepare for CaptureNode {
@@ -2196,8 +2267,8 @@ fn prepare_capture<N: CapturePrepare + ?Sized>(node: &mut N, overlay: &mut N::Ov
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::STRING, layout = [kind::DQUOTE | kind::DQUOTE2], words = 3, order = [string_content], edges = ([token(kind::DQUOTE)], [token(kind::DQUOTE)]), fields = StringFields, prepare = StringPrepare, view = StringNodeRecord, prepare_fn = prepare_string)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::STRING, layout = [kind::DQUOTE | kind::DQUOTE2], words = 3, order = [string_content], edges =([token(kind::DQUOTE)], [token(kind::DQUOTE)]), fields = StringFields, prepare = StringPrepare, view = StringNodeRecord, prepare_fn = prepare_string)]
 pub struct StringNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -2216,9 +2287,15 @@ impl ::sittir_core::view::KindOf for StringNode {
 }
 
 impl ::sittir_core::options::Edged for StringNode {
-    fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(40) }
-    fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
-    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
+    fn kind_id(&self) -> ::sittir_core::types::KindId {
+        ::sittir_core::types::KindId(40)
+    }
+    fn edges(&self) -> &::sittir_core::options::Edges {
+        self.layout.edges()
+    }
+    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges {
+        self.layout.edges_mut()
+    }
 }
 
 impl ::sittir_core::render::Render for StringNode {
@@ -2239,7 +2316,6 @@ impl ::sittir_core::render::Render for StringNodeRecord<'_> {
         ::sittir_core::arena::RecordLayout::render(StringFields::layout(self), Some(::sittir_core::types::KindId(40)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_string(self, w))
     }
 }
-
 }
 
 impl ::sittir_core::prepare::Prepare for StringNode {
@@ -2271,8 +2347,8 @@ fn prepare_string<N: StringPrepare + ?Sized>(node: &mut N, overlay: &mut N::Over
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::_IMMEDIATE_STRING, layout = [kind::DQUOTE | kind::DQUOTE2], words = 3, order = [string_content], edges = ([token(kind::DQUOTE)], [token(kind::DQUOTE)]), fields = ImmediateStringFields, prepare = ImmediateStringPrepare, view = ImmediateStringNodeRecord, prepare_fn = prepare_immediate_string)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::_IMMEDIATE_STRING, layout = [kind::DQUOTE | kind::DQUOTE2], words = 3, order = [string_content], edges =([token(kind::DQUOTE)], [token(kind::DQUOTE)]), fields = ImmediateStringFields, prepare = ImmediateStringPrepare, view = ImmediateStringNodeRecord, prepare_fn = prepare_immediate_string)]
 pub struct ImmediateStringNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -2291,9 +2367,15 @@ impl ::sittir_core::view::KindOf for ImmediateStringNode {
 }
 
 impl ::sittir_core::options::Edged for ImmediateStringNode {
-    fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(41) }
-    fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
-    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
+    fn kind_id(&self) -> ::sittir_core::types::KindId {
+        ::sittir_core::types::KindId(41)
+    }
+    fn edges(&self) -> &::sittir_core::options::Edges {
+        self.layout.edges()
+    }
+    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges {
+        self.layout.edges_mut()
+    }
 }
 
 impl ::sittir_core::render::Render for ImmediateStringNode {
@@ -2314,7 +2396,6 @@ impl ::sittir_core::render::Render for ImmediateStringNodeRecord<'_> {
         ::sittir_core::arena::RecordLayout::render(ImmediateStringFields::layout(self), Some(::sittir_core::types::KindId(41)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_immediate_string(self, w))
     }
 }
-
 }
 
 impl ::sittir_core::prepare::Prepare for ImmediateStringNode {
@@ -2346,8 +2427,8 @@ fn prepare_immediate_string<N: ImmediateStringPrepare + ?Sized>(node: &mut N, ov
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::STRING_CONTENT, words = 3, order = [content], edges = ([slot(content)], [slot(content)]), fields = StringContentFields, prepare = StringContentPrepare, view = StringContentNodeRecord, prepare_fn = prepare_string_content)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::STRING_CONTENT, words = 3, order = [content], edges =([slot(content)], [slot(content)]), fields = StringContentFields, prepare = StringContentPrepare, view = StringContentNodeRecord, prepare_fn = prepare_string_content)]
 pub struct StringContentNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -2366,9 +2447,15 @@ impl ::sittir_core::view::KindOf for StringContentNode {
 }
 
 impl ::sittir_core::options::Edged for StringContentNode {
-    fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(42) }
-    fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
-    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
+    fn kind_id(&self) -> ::sittir_core::types::KindId {
+        ::sittir_core::types::KindId(42)
+    }
+    fn edges(&self) -> &::sittir_core::options::Edges {
+        self.layout.edges()
+    }
+    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges {
+        self.layout.edges_mut()
+    }
 }
 
 impl ::sittir_core::render::Render for StringContentNode {
@@ -2389,7 +2476,6 @@ impl ::sittir_core::render::Render for StringContentNodeRecord<'_> {
         ::sittir_core::arena::RecordLayout::render(StringContentFields::layout(self), Some(::sittir_core::types::KindId(42)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_string_content(self, w))
     }
 }
-
 }
 
 impl ::sittir_core::prepare::Prepare for StringContentNode {
@@ -2416,12 +2502,15 @@ impl ::sittir_core::prepare::Prepare for StringContentNode {
 fn prepare_string_content<N: StringContentPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_content"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.content, overlay, slot.as_deref()); }
+    {
+        let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_content");
+        ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.content, overlay, slot.as_deref());
+    }
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.content, overlay, ctx)?;
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(kind = kind::STRING_CONTENT_TEXT, text, swallows_cr, words = 2, fields = StringContentTextFields, prepare = StringContentTextPrepare, view = StringContentTextNodeRecord, prepare_fn = prepare_string_content_text)]
 pub struct StringContentTextNode {
     #[wire(key = "$_layout")]
@@ -2439,9 +2528,15 @@ impl ::sittir_core::view::KindOf for StringContentTextNode {
 }
 
 impl ::sittir_core::options::Edged for StringContentTextNode {
-    fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(11) }
-    fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
-    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
+    fn kind_id(&self) -> ::sittir_core::types::KindId {
+        ::sittir_core::types::KindId(11)
+    }
+    fn edges(&self) -> &::sittir_core::options::Edges {
+        self.layout.edges()
+    }
+    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges {
+        self.layout.edges_mut()
+    }
 }
 
 impl ::sittir_core::render::Render for StringContentTextNode {
@@ -2462,7 +2557,6 @@ impl ::sittir_core::render::Render for StringContentTextNodeRecord<'_> {
         ::sittir_core::arena::RecordLayout::render(StringContentTextFields::layout(self), Some(::sittir_core::types::KindId(11)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_string_content_text(self, w))
     }
 }
-
 }
 
 impl ::sittir_core::prepare::Prepare for StringContentTextNode {
@@ -2492,8 +2586,8 @@ fn prepare_string_content_text<N: StringContentTextPrepare + ?Sized>(node: &mut 
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::PARAMETERS, words = 3, order = [elements], edges = ([slot(elements)], [slot(elements)]), fields = ParametersFields, prepare = ParametersPrepare, view = ParametersNodeRecord, prepare_fn = prepare_parameters)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::PARAMETERS, words = 3, order = [elements], edges =([slot(elements)], [slot(elements)]), fields = ParametersFields, prepare = ParametersPrepare, view = ParametersNodeRecord, prepare_fn = prepare_parameters)]
 pub struct ParametersNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -2515,9 +2609,15 @@ impl ::sittir_core::view::KindOf for ParametersNode {
 }
 
 impl ::sittir_core::options::Edged for ParametersNode {
-    fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(43) }
-    fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
-    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
+    fn kind_id(&self) -> ::sittir_core::types::KindId {
+        ::sittir_core::types::KindId(43)
+    }
+    fn edges(&self) -> &::sittir_core::options::Edges {
+        self.layout.edges()
+    }
+    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges {
+        self.layout.edges_mut()
+    }
 }
 
 impl ::sittir_core::render::Render for ParametersNode {
@@ -2538,7 +2638,6 @@ impl ::sittir_core::render::Render for ParametersNodeRecord<'_> {
         ::sittir_core::arena::RecordLayout::render(ParametersFields::layout(self), Some(::sittir_core::types::KindId(43)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_parameters(self, w))
     }
 }
-
 }
 
 impl ::sittir_core::prepare::Prepare for ParametersNode {
@@ -2566,14 +2665,17 @@ fn prepare_parameters<N: ParametersPrepare + ?Sized>(node: &mut N, overlay: &mut
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(43), (None, None), ctx);
-    { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_elements"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.elements, overlay, slot.as_deref()); }
+    {
+        let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_elements");
+        ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.elements, overlay, slot.as_deref());
+    }
     ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.elements, overlay, options::SEATS_PARAMETERS_ELEMENTS, ctx);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.elements, overlay, ctx)?;
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::COMMENT, interior = "^;(?<content>(?:[^\\x0A]*))$", affixes = (";", ""), words = 4, fields = CommentFields, prepare = CommentPrepare, view = CommentNodeRecord, prepare_fn = prepare_comment)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::COMMENT, interior = "^;(?<content>(?:[^\\x0A]*))$", affixes =(";", ""), words = 4, fields = CommentFields, prepare = CommentPrepare, view = CommentNodeRecord, prepare_fn = prepare_comment)]
 pub struct CommentNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -2593,14 +2695,23 @@ impl ::sittir_core::view::KindOf for CommentNode {
 }
 
 impl ::sittir_core::options::Edged for CommentNode {
-    fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(12) }
-    fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
-    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
+    fn kind_id(&self) -> ::sittir_core::types::KindId {
+        ::sittir_core::types::KindId(12)
+    }
+    fn edges(&self) -> &::sittir_core::options::Edges {
+        self.layout.edges()
+    }
+    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges {
+        self.layout.edges_mut()
+    }
 }
 
 impl ::sittir_core::render::Render for CommentNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(12)), ::sittir_core::layout::TriviaRole::Owner, w, |w| match CommentFields::verbatim(self) { Some(text) => w.text(text), None => render_comment(self, w) })
+        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(12)), ::sittir_core::layout::TriviaRole::Owner, w, |w| match CommentFields::verbatim(self) {
+            Some(text) => w.text(text),
+            None => render_comment(self, w)
+        })
     }
 }
 
@@ -2613,10 +2724,12 @@ impl ::sittir_core::view::KindOf for CommentNodeRecord<'_> {
 
 impl ::sittir_core::render::Render for CommentNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        ::sittir_core::arena::RecordLayout::render(CommentFields::layout(self), Some(::sittir_core::types::KindId(12)), ::sittir_core::layout::TriviaRole::Owner, w, |w| match CommentFields::verbatim(self) { Some(text) => w.text(text), None => render_comment(self, w) })
+        ::sittir_core::arena::RecordLayout::render(CommentFields::layout(self), Some(::sittir_core::types::KindId(12)), ::sittir_core::layout::TriviaRole::Owner, w, |w| match CommentFields::verbatim(self) {
+            Some(text) => w.text(text),
+            None => render_comment(self, w)
+        })
     }
 }
-
 }
 
 impl ::sittir_core::prepare::Prepare for CommentNode {
@@ -2646,8 +2759,8 @@ fn prepare_comment<N: CommentPrepare + ?Sized>(node: &mut N, overlay: &mut N::Ov
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::LIST, layout = [kind::LBRACK, kind::RBRACK], words = 4, order = [definitions, elements], edges = ([token(kind::LBRACK)], [slot(elements), token(kind::RBRACK)]), fields = ListFields, prepare = ListPrepare, view = ListNodeRecord, prepare_fn = prepare_list)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::LIST, layout = [kind::LBRACK, kind::RBRACK], words = 4, order = [definitions, elements], edges =([token(kind::LBRACK)], [slot(elements), token(kind::RBRACK)]), fields = ListFields, prepare = ListPrepare, view = ListNodeRecord, prepare_fn = prepare_list)]
 pub struct ListNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -2675,9 +2788,15 @@ impl ::sittir_core::view::KindOf for ListNode {
 }
 
 impl ::sittir_core::options::Edged for ListNode {
-    fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(44) }
-    fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
-    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
+    fn kind_id(&self) -> ::sittir_core::types::KindId {
+        ::sittir_core::types::KindId(44)
+    }
+    fn edges(&self) -> &::sittir_core::options::Edges {
+        self.layout.edges()
+    }
+    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges {
+        self.layout.edges_mut()
+    }
 }
 
 impl ::sittir_core::render::Render for ListNode {
@@ -2698,7 +2817,6 @@ impl ::sittir_core::render::Render for ListNodeRecord<'_> {
         ::sittir_core::arena::RecordLayout::render(ListFields::layout(self), Some(::sittir_core::types::KindId(44)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_list(self, w))
     }
 }
-
 }
 
 impl ::sittir_core::prepare::Prepare for ListNode {
@@ -2726,8 +2844,14 @@ fn prepare_list<N: ListPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay,
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(44), (None, None), ctx);
-    { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_definitions"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.definitions, overlay, slot.as_deref()); }
-    { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_elements"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.elements, overlay, slot.as_deref()); }
+    {
+        let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_definitions");
+        ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.definitions, overlay, slot.as_deref());
+    }
+    {
+        let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_elements");
+        ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.elements, overlay, slot.as_deref());
+    }
     ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.definitions, overlay, options::SEATS_LIST_DEFINITIONS, ctx);
     ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.elements, overlay, options::SEATS_LIST_ELEMENTS, ctx);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.definitions, overlay, ctx)?;
@@ -2735,8 +2859,8 @@ fn prepare_list<N: ListPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay,
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::GROUPING, layout = [kind::LPAREN, kind::RPAREN], words = 4, order = [grouping_group, elements], edges = ([token(kind::LPAREN)], [slot(elements), token(kind::RPAREN)]), fields = GroupingFields, prepare = GroupingPrepare, view = GroupingNodeRecord, prepare_fn = prepare_grouping)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::GROUPING, layout = [kind::LPAREN, kind::RPAREN], words = 4, order = [grouping_group, elements], edges =([token(kind::LPAREN)], [slot(elements), token(kind::RPAREN)]), fields = GroupingFields, prepare = GroupingPrepare, view = GroupingNodeRecord, prepare_fn = prepare_grouping)]
 pub struct GroupingNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -2764,9 +2888,15 @@ impl ::sittir_core::view::KindOf for GroupingNode {
 }
 
 impl ::sittir_core::options::Edged for GroupingNode {
-    fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(45) }
-    fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
-    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
+    fn kind_id(&self) -> ::sittir_core::types::KindId {
+        ::sittir_core::types::KindId(45)
+    }
+    fn edges(&self) -> &::sittir_core::options::Edges {
+        self.layout.edges()
+    }
+    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges {
+        self.layout.edges_mut()
+    }
 }
 
 impl ::sittir_core::render::Render for GroupingNode {
@@ -2787,7 +2917,6 @@ impl ::sittir_core::render::Render for GroupingNodeRecord<'_> {
         ::sittir_core::arena::RecordLayout::render(GroupingFields::layout(self), Some(::sittir_core::types::KindId(45)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_grouping(self, w))
     }
 }
-
 }
 
 impl ::sittir_core::prepare::Prepare for GroupingNode {
@@ -2815,8 +2944,14 @@ fn prepare_grouping<N: GroupingPrepare + ?Sized>(node: &mut N, overlay: &mut N::
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(45), (None, None), ctx);
-    { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_elements"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.elements, overlay, slot.as_deref()); }
-    { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_grouping_group"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.grouping_group, overlay, slot.as_deref()); }
+    {
+        let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_elements");
+        ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.elements, overlay, slot.as_deref());
+    }
+    {
+        let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_grouping_group");
+        ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.grouping_group, overlay, slot.as_deref());
+    }
     ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.elements, overlay, options::SEATS_GROUPING_ELEMENTS, ctx);
     ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.grouping_group, overlay, options::SEATS_GROUPING_GROUPING_GROUP, ctx);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.grouping_group, overlay, ctx)?;
@@ -2824,8 +2959,8 @@ fn prepare_grouping<N: GroupingPrepare + ?Sized>(node: &mut N, overlay: &mut N::
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::MISSING_NODE, layout = [kind::LPAREN, kind::MISSING_KEYWORD, kind::RPAREN], words = 4, order = [name, elements], edges = ([token(kind::LPAREN)], [slot(elements), token(kind::RPAREN)]), fields = MissingNodeFields, prepare = MissingNodePrepare, view = MissingNodeNodeRecord, prepare_fn = prepare_missing_node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::MISSING_NODE, layout = [kind::LPAREN, kind::MISSING_KEYWORD, kind::RPAREN], words = 4, order = [name, elements], edges =([token(kind::LPAREN)], [slot(elements), token(kind::RPAREN)]), fields = MissingNodeFields, prepare = MissingNodePrepare, view = MissingNodeNodeRecord, prepare_fn = prepare_missing_node)]
 pub struct MissingNodeNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -2850,9 +2985,15 @@ impl ::sittir_core::view::KindOf for MissingNodeNode {
 }
 
 impl ::sittir_core::options::Edged for MissingNodeNode {
-    fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(46) }
-    fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
-    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
+    fn kind_id(&self) -> ::sittir_core::types::KindId {
+        ::sittir_core::types::KindId(46)
+    }
+    fn edges(&self) -> &::sittir_core::options::Edges {
+        self.layout.edges()
+    }
+    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges {
+        self.layout.edges_mut()
+    }
 }
 
 impl ::sittir_core::render::Render for MissingNodeNode {
@@ -2873,7 +3014,6 @@ impl ::sittir_core::render::Render for MissingNodeNodeRecord<'_> {
         ::sittir_core::arena::RecordLayout::render(MissingNodeFields::layout(self), Some(::sittir_core::types::KindId(46)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_missing_node(self, w))
     }
 }
-
 }
 
 impl ::sittir_core::prepare::Prepare for MissingNodeNode {
@@ -2901,15 +3041,18 @@ fn prepare_missing_node<N: MissingNodePrepare + ?Sized>(node: &mut N, overlay: &
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(46), (None, None), ctx);
-    { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_elements"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.elements, overlay, slot.as_deref()); }
+    {
+        let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_elements");
+        ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.elements, overlay, slot.as_deref());
+    }
     ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.elements, overlay, options::SEATS_MISSING_NODE_ELEMENTS, ctx);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.elements, overlay, ctx)?;
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::ANONYMOUS_NODE, words = 4, order = [name, elements], edges = ([slot(name)], [slot(elements), slot(name)]), fields = AnonymousNodeFields, prepare = AnonymousNodePrepare, view = AnonymousNodeNodeRecord, prepare_fn = prepare_anonymous_node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::ANONYMOUS_NODE, words = 4, order = [name, elements], edges =([slot(name)], [slot(elements), slot(name)]), fields = AnonymousNodeFields, prepare = AnonymousNodePrepare, view = AnonymousNodeNodeRecord, prepare_fn = prepare_anonymous_node)]
 pub struct AnonymousNodeNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -2934,9 +3077,15 @@ impl ::sittir_core::view::KindOf for AnonymousNodeNode {
 }
 
 impl ::sittir_core::options::Edged for AnonymousNodeNode {
-    fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(47) }
-    fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
-    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
+    fn kind_id(&self) -> ::sittir_core::types::KindId {
+        ::sittir_core::types::KindId(47)
+    }
+    fn edges(&self) -> &::sittir_core::options::Edges {
+        self.layout.edges()
+    }
+    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges {
+        self.layout.edges_mut()
+    }
 }
 
 impl ::sittir_core::render::Render for AnonymousNodeNode {
@@ -2957,7 +3106,6 @@ impl ::sittir_core::render::Render for AnonymousNodeNodeRecord<'_> {
         ::sittir_core::arena::RecordLayout::render(AnonymousNodeFields::layout(self), Some(::sittir_core::types::KindId(47)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_anonymous_node(self, w))
     }
 }
-
 }
 
 impl ::sittir_core::prepare::Prepare for AnonymousNodeNode {
@@ -2985,15 +3133,18 @@ fn prepare_anonymous_node<N: AnonymousNodePrepare + ?Sized>(node: &mut N, overla
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(47), (None, None), ctx);
-    { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_elements"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.elements, overlay, slot.as_deref()); }
+    {
+        let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_elements");
+        ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.elements, overlay, slot.as_deref());
+    }
     ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.elements, overlay, options::SEATS_ANONYMOUS_NODE_ELEMENTS, ctx);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.elements, overlay, ctx)?;
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::FIELD_DEFINITION, words = 4, order = [name, definition], edges = ([slot(name)], [slot(definition)]), fields = FieldDefinitionFields, prepare = FieldDefinitionPrepare, view = FieldDefinitionNodeRecord, prepare_fn = prepare_field_definition)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::FIELD_DEFINITION, words = 4, order = [name, definition], edges =([slot(name)], [slot(definition)]), fields = FieldDefinitionFields, prepare = FieldDefinitionPrepare, view = FieldDefinitionNodeRecord, prepare_fn = prepare_field_definition)]
 pub struct FieldDefinitionNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -3015,9 +3166,15 @@ impl ::sittir_core::view::KindOf for FieldDefinitionNode {
 }
 
 impl ::sittir_core::options::Edged for FieldDefinitionNode {
-    fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(50) }
-    fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
-    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
+    fn kind_id(&self) -> ::sittir_core::types::KindId {
+        ::sittir_core::types::KindId(50)
+    }
+    fn edges(&self) -> &::sittir_core::options::Edges {
+        self.layout.edges()
+    }
+    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges {
+        self.layout.edges_mut()
+    }
 }
 
 impl ::sittir_core::render::Render for FieldDefinitionNode {
@@ -3038,7 +3195,6 @@ impl ::sittir_core::render::Render for FieldDefinitionNodeRecord<'_> {
         ::sittir_core::arena::RecordLayout::render(FieldDefinitionFields::layout(self), Some(::sittir_core::types::KindId(50)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_field_definition(self, w))
     }
 }
-
 }
 
 impl ::sittir_core::prepare::Prepare for FieldDefinitionNode {
@@ -3071,8 +3227,8 @@ fn prepare_field_definition<N: FieldDefinitionPrepare + ?Sized>(node: &mut N, ov
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::NEGATED_FIELD, layout = [kind::BANG | kind::BANG2], words = 3, order = [identifier], edges = ([token(kind::BANG)], [slot(identifier)]), fields = NegatedFieldFields, prepare = NegatedFieldPrepare, view = NegatedFieldNodeRecord, prepare_fn = prepare_negated_field)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::NEGATED_FIELD, layout = [kind::BANG | kind::BANG2], words = 3, order = [identifier], edges =([token(kind::BANG)], [slot(identifier)]), fields = NegatedFieldFields, prepare = NegatedFieldPrepare, view = NegatedFieldNodeRecord, prepare_fn = prepare_negated_field)]
 pub struct NegatedFieldNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -3091,9 +3247,15 @@ impl ::sittir_core::view::KindOf for NegatedFieldNode {
 }
 
 impl ::sittir_core::options::Edged for NegatedFieldNode {
-    fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(51) }
-    fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
-    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
+    fn kind_id(&self) -> ::sittir_core::types::KindId {
+        ::sittir_core::types::KindId(51)
+    }
+    fn edges(&self) -> &::sittir_core::options::Edges {
+        self.layout.edges()
+    }
+    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges {
+        self.layout.edges_mut()
+    }
 }
 
 impl ::sittir_core::render::Render for NegatedFieldNode {
@@ -3114,7 +3276,6 @@ impl ::sittir_core::render::Render for NegatedFieldNodeRecord<'_> {
         ::sittir_core::arena::RecordLayout::render(NegatedFieldFields::layout(self), Some(::sittir_core::types::KindId(51)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_negated_field(self, w))
     }
 }
-
 }
 
 impl ::sittir_core::prepare::Prepare for NegatedFieldNode {
@@ -3146,8 +3307,8 @@ fn prepare_negated_field<N: NegatedFieldPrepare + ?Sized>(node: &mut N, overlay:
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::PREDICATE, layout = [kind::LPAREN, kind::RPAREN], words = 6, order = [prefix, name, type_, parameters], edges = ([token(kind::LPAREN)], [token(kind::RPAREN)]), fields = PredicateFields, prepare = PredicatePrepare, view = PredicateNodeRecord, prepare_fn = prepare_predicate)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::PREDICATE, layout = [kind::LPAREN, kind::RPAREN], words = 6, order = [prefix, name, type_, parameters], edges =([token(kind::LPAREN)], [token(kind::RPAREN)]), fields = PredicateFields, prepare = PredicatePrepare, view = PredicateNodeRecord, prepare_fn = prepare_predicate)]
 pub struct PredicateNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -3175,9 +3336,15 @@ impl ::sittir_core::view::KindOf for PredicateNode {
 }
 
 impl ::sittir_core::options::Edged for PredicateNode {
-    fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(52) }
-    fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
-    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
+    fn kind_id(&self) -> ::sittir_core::types::KindId {
+        ::sittir_core::types::KindId(52)
+    }
+    fn edges(&self) -> &::sittir_core::options::Edges {
+        self.layout.edges()
+    }
+    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges {
+        self.layout.edges_mut()
+    }
 }
 
 impl ::sittir_core::render::Render for PredicateNode {
@@ -3198,7 +3365,6 @@ impl ::sittir_core::render::Render for PredicateNodeRecord<'_> {
         ::sittir_core::arena::RecordLayout::render(PredicateFields::layout(self), Some(::sittir_core::types::KindId(52)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_predicate(self, w))
     }
 }
-
 }
 
 impl ::sittir_core::prepare::Prepare for PredicateNode {
@@ -3233,7 +3399,7 @@ fn prepare_predicate<N: PredicatePrepare + ?Sized>(node: &mut N, overlay: &mut N
     Ok(())
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq,::sittir_core::Node)]
 #[node(kind = kind::PREDICATE_TYPE, spelled)]
 pub enum PredicateTypeEnum {
     #[kind(kind::QMARK, folded(kind::QMARK2))]
@@ -3272,8 +3438,8 @@ impl ::sittir_core::render::Render for PredicateTypeEnum {
     }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::LIST_ELEMENT_QUANTIFIER, words = 3, order = [quantifier], edges = ([slot(quantifier)], [slot(quantifier)]), fields = ListElementQuantifierFields, prepare = ListElementQuantifierPrepare, view = ListElementQuantifierNodeRecord, prepare_fn = prepare_list_element_quantifier)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::LIST_ELEMENT_QUANTIFIER, words = 3, order = [quantifier], edges =([slot(quantifier)], [slot(quantifier)]), fields = ListElementQuantifierFields, prepare = ListElementQuantifierPrepare, view = ListElementQuantifierNodeRecord, prepare_fn = prepare_list_element_quantifier)]
 pub struct ListElementQuantifierNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -3292,9 +3458,15 @@ impl ::sittir_core::view::KindOf for ListElementQuantifierNode {
 }
 
 impl ::sittir_core::options::Edged for ListElementQuantifierNode {
-    fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(54) }
-    fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
-    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
+    fn kind_id(&self) -> ::sittir_core::types::KindId {
+        ::sittir_core::types::KindId(54)
+    }
+    fn edges(&self) -> &::sittir_core::options::Edges {
+        self.layout.edges()
+    }
+    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges {
+        self.layout.edges_mut()
+    }
 }
 
 impl ::sittir_core::render::Render for ListElementQuantifierNode {
@@ -3315,7 +3487,6 @@ impl ::sittir_core::render::Render for ListElementQuantifierNodeRecord<'_> {
         ::sittir_core::arena::RecordLayout::render(ListElementQuantifierFields::layout(self), Some(::sittir_core::types::KindId(54)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_list_element_quantifier(self, w))
     }
 }
-
 }
 
 impl ::sittir_core::prepare::Prepare for ListElementQuantifierNode {
@@ -3346,8 +3517,8 @@ fn prepare_list_element_quantifier<N: ListElementQuantifierPrepare + ?Sized>(nod
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::GROUP_EXPRESSION_ARM, layout = [kind::DOT], words = 4, order = [left, right], edges = ([slot(left)], [slot(right)]), fields = GroupExpressionArmFields, prepare = GroupExpressionArmPrepare, view = GroupExpressionArmNodeRecord, prepare_fn = prepare_group_expression_arm)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::GROUP_EXPRESSION_ARM, layout = [kind::DOT], words = 4, order = [left, right], edges =([slot(left)], [slot(right)]), fields = GroupExpressionArmFields, prepare = GroupExpressionArmPrepare, view = GroupExpressionArmNodeRecord, prepare_fn = prepare_group_expression_arm)]
 pub struct GroupExpressionArmNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -3369,9 +3540,15 @@ impl ::sittir_core::view::KindOf for GroupExpressionArmNode {
 }
 
 impl ::sittir_core::options::Edged for GroupExpressionArmNode {
-    fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(56) }
-    fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
-    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
+    fn kind_id(&self) -> ::sittir_core::types::KindId {
+        ::sittir_core::types::KindId(56)
+    }
+    fn edges(&self) -> &::sittir_core::options::Edges {
+        self.layout.edges()
+    }
+    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges {
+        self.layout.edges_mut()
+    }
 }
 
 impl ::sittir_core::render::Render for GroupExpressionArmNode {
@@ -3392,7 +3569,6 @@ impl ::sittir_core::render::Render for GroupExpressionArmNodeRecord<'_> {
         ::sittir_core::arena::RecordLayout::render(GroupExpressionArmFields::layout(self), Some(::sittir_core::types::KindId(56)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_group_expression_arm(self, w))
     }
 }
-
 }
 
 impl ::sittir_core::prepare::Prepare for GroupExpressionArmNode {
@@ -3425,8 +3601,8 @@ fn prepare_group_expression_arm<N: GroupExpressionArmPrepare + ?Sized>(node: &mu
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::NAMED_NODE_EXPRESSION_ARM, layout = [kind::DOT], words = 4, order = [left, right], edges = ([slot(left)], [slot(right)]), fields = NamedNodeExpressionArmFields, prepare = NamedNodeExpressionArmPrepare, view = NamedNodeExpressionArmNodeRecord, prepare_fn = prepare_named_node_expression_arm)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::NAMED_NODE_EXPRESSION_ARM, layout = [kind::DOT], words = 4, order = [left, right], edges =([slot(left)], [slot(right)]), fields = NamedNodeExpressionArmFields, prepare = NamedNodeExpressionArmPrepare, view = NamedNodeExpressionArmNodeRecord, prepare_fn = prepare_named_node_expression_arm)]
 pub struct NamedNodeExpressionArmNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -3448,9 +3624,15 @@ impl ::sittir_core::view::KindOf for NamedNodeExpressionArmNode {
 }
 
 impl ::sittir_core::options::Edged for NamedNodeExpressionArmNode {
-    fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(57) }
-    fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
-    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
+    fn kind_id(&self) -> ::sittir_core::types::KindId {
+        ::sittir_core::types::KindId(57)
+    }
+    fn edges(&self) -> &::sittir_core::options::Edges {
+        self.layout.edges()
+    }
+    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges {
+        self.layout.edges_mut()
+    }
 }
 
 impl ::sittir_core::render::Render for NamedNodeExpressionArmNode {
@@ -3471,7 +3653,6 @@ impl ::sittir_core::render::Render for NamedNodeExpressionArmNodeRecord<'_> {
         ::sittir_core::arena::RecordLayout::render(NamedNodeExpressionArmFields::layout(self), Some(::sittir_core::types::KindId(57)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_named_node_expression_arm(self, w))
     }
 }
-
 }
 
 impl ::sittir_core::prepare::Prepare for NamedNodeExpressionArmNode {
@@ -3504,8 +3685,8 @@ fn prepare_named_node_expression_arm<N: NamedNodeExpressionArmPrepare + ?Sized>(
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::GROUPING_GROUP, words = 4, order = [group_expression, anchor], edges = ([slot(group_expression)], [slot(anchor), slot(group_expression)]), fields = GroupingGroupFields, prepare = GroupingGroupPrepare, view = GroupingGroupNodeRecord, prepare_fn = prepare_grouping_group)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::GROUPING_GROUP, words = 4, order = [group_expression, anchor], edges =([slot(group_expression)], [slot(anchor), slot(group_expression)]), fields = GroupingGroupFields, prepare = GroupingGroupPrepare, view = GroupingGroupNodeRecord, prepare_fn = prepare_grouping_group)]
 pub struct GroupingGroupNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -3527,9 +3708,15 @@ impl ::sittir_core::view::KindOf for GroupingGroupNode {
 }
 
 impl ::sittir_core::options::Edged for GroupingGroupNode {
-    fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(58) }
-    fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
-    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
+    fn kind_id(&self) -> ::sittir_core::types::KindId {
+        ::sittir_core::types::KindId(58)
+    }
+    fn edges(&self) -> &::sittir_core::options::Edges {
+        self.layout.edges()
+    }
+    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges {
+        self.layout.edges_mut()
+    }
 }
 
 impl ::sittir_core::render::Render for GroupingGroupNode {
@@ -3550,7 +3737,6 @@ impl ::sittir_core::render::Render for GroupingGroupNodeRecord<'_> {
         ::sittir_core::arena::RecordLayout::render(GroupingGroupFields::layout(self), Some(::sittir_core::types::KindId(58)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_grouping_group(self, w))
     }
 }
-
 }
 
 impl ::sittir_core::prepare::Prepare for GroupingGroupNode {
@@ -3582,7 +3768,7 @@ fn prepare_grouping_group<N: GroupingGroupPrepare + ?Sized>(node: &mut N, overla
     Ok(())
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum AnchorNode {
     #[kind(kind::_ANCHOR)]
@@ -3613,8 +3799,8 @@ impl ::sittir_core::render::Render for AnchorNode {
     }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::NAMED_NODE_PLAIN, layout = [kind::LPAREN, kind::RPAREN], words = 5, order = [name, named_node_group, elements], edges = ([token(kind::LPAREN)], [slot(elements), token(kind::RPAREN)]), fields = NamedNodePlainFields, prepare = NamedNodePlainPrepare, view = NamedNodePlainNodeRecord, prepare_fn = prepare_named_node_plain)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::NAMED_NODE_PLAIN, layout = [kind::LPAREN, kind::RPAREN], words = 5, order = [name, named_node_group, elements], edges =([token(kind::LPAREN)], [slot(elements), token(kind::RPAREN)]), fields = NamedNodePlainFields, prepare = NamedNodePlainPrepare, view = NamedNodePlainNodeRecord, prepare_fn = prepare_named_node_plain)]
 pub struct NamedNodePlainNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -3642,9 +3828,15 @@ impl ::sittir_core::view::KindOf for NamedNodePlainNode {
 }
 
 impl ::sittir_core::options::Edged for NamedNodePlainNode {
-    fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(61) }
-    fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
-    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
+    fn kind_id(&self) -> ::sittir_core::types::KindId {
+        ::sittir_core::types::KindId(61)
+    }
+    fn edges(&self) -> &::sittir_core::options::Edges {
+        self.layout.edges()
+    }
+    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges {
+        self.layout.edges_mut()
+    }
 }
 
 impl ::sittir_core::render::Render for NamedNodePlainNode {
@@ -3665,7 +3857,6 @@ impl ::sittir_core::render::Render for NamedNodePlainNodeRecord<'_> {
         ::sittir_core::arena::RecordLayout::render(NamedNodePlainFields::layout(self), Some(::sittir_core::types::KindId(61)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_named_node_plain(self, w))
     }
 }
-
 }
 
 impl ::sittir_core::prepare::Prepare for NamedNodePlainNode {
@@ -3693,7 +3884,10 @@ fn prepare_named_node_plain<N: NamedNodePlainPrepare + ?Sized>(node: &mut N, ove
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(61), (None, None), ctx);
-    { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_elements"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.elements, overlay, slot.as_deref()); }
+    {
+        let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_elements");
+        ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.elements, overlay, slot.as_deref());
+    }
     ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.elements, overlay, options::SEATS_NAMED_NODE_PLAIN_ELEMENTS, ctx);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.named_node_group, overlay, ctx)?;
@@ -3701,8 +3895,8 @@ fn prepare_named_node_plain<N: NamedNodePlainPrepare + ?Sized>(node: &mut N, ove
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::NAMED_NODE_SUPERTYPED, layout = [kind::LPAREN, kind::SLASH, kind::RPAREN], words = 6, order = [supertype, name, named_node_group, elements], edges = ([token(kind::LPAREN)], [slot(elements), token(kind::RPAREN)]), fields = NamedNodeSupertypedFields, prepare = NamedNodeSupertypedPrepare, view = NamedNodeSupertypedNodeRecord, prepare_fn = prepare_named_node_supertyped)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::NAMED_NODE_SUPERTYPED, layout = [kind::LPAREN, kind::SLASH, kind::RPAREN], words = 6, order = [supertype, name, named_node_group, elements], edges =([token(kind::LPAREN)], [slot(elements), token(kind::RPAREN)]), fields = NamedNodeSupertypedFields, prepare = NamedNodeSupertypedPrepare, view = NamedNodeSupertypedNodeRecord, prepare_fn = prepare_named_node_supertyped)]
 pub struct NamedNodeSupertypedNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -3733,9 +3927,15 @@ impl ::sittir_core::view::KindOf for NamedNodeSupertypedNode {
 }
 
 impl ::sittir_core::options::Edged for NamedNodeSupertypedNode {
-    fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(62) }
-    fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
-    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
+    fn kind_id(&self) -> ::sittir_core::types::KindId {
+        ::sittir_core::types::KindId(62)
+    }
+    fn edges(&self) -> &::sittir_core::options::Edges {
+        self.layout.edges()
+    }
+    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges {
+        self.layout.edges_mut()
+    }
 }
 
 impl ::sittir_core::render::Render for NamedNodeSupertypedNode {
@@ -3756,7 +3956,6 @@ impl ::sittir_core::render::Render for NamedNodeSupertypedNodeRecord<'_> {
         ::sittir_core::arena::RecordLayout::render(NamedNodeSupertypedFields::layout(self), Some(::sittir_core::types::KindId(62)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_named_node_supertyped(self, w))
     }
 }
-
 }
 
 impl ::sittir_core::prepare::Prepare for NamedNodeSupertypedNode {
@@ -3784,7 +3983,10 @@ fn prepare_named_node_supertyped<N: NamedNodeSupertypedPrepare + ?Sized>(node: &
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(62), (None, None), ctx);
-    { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_elements"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.elements, overlay, slot.as_deref()); }
+    {
+        let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_elements");
+        ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.elements, overlay, slot.as_deref());
+    }
     ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.elements, overlay, options::SEATS_NAMED_NODE_SUPERTYPED_ELEMENTS, ctx);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.supertype, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
@@ -3793,8 +3995,8 @@ fn prepare_named_node_supertyped<N: NamedNodeSupertypedPrepare + ?Sized>(node: &
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::NAMED_NODE_GROUP_CHILDREN, words = 4, order = [anchor, named_node_expressions], edges = ([slot(anchor), slot(named_node_expressions)], [slot(named_node_expressions)]), fields = NamedNodeGroupChildrenFields, prepare = NamedNodeGroupChildrenPrepare, view = NamedNodeGroupChildrenNodeRecord, prepare_fn = prepare_named_node_group_children)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::NAMED_NODE_GROUP_CHILDREN, words = 4, order = [anchor, named_node_expressions], edges =([slot(anchor), slot(named_node_expressions)], [slot(named_node_expressions)]), fields = NamedNodeGroupChildrenFields, prepare = NamedNodeGroupChildrenPrepare, view = NamedNodeGroupChildrenNodeRecord, prepare_fn = prepare_named_node_group_children)]
 pub struct NamedNodeGroupChildrenNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -3819,9 +4021,15 @@ impl ::sittir_core::view::KindOf for NamedNodeGroupChildrenNode {
 }
 
 impl ::sittir_core::options::Edged for NamedNodeGroupChildrenNode {
-    fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(63) }
-    fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
-    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
+    fn kind_id(&self) -> ::sittir_core::types::KindId {
+        ::sittir_core::types::KindId(63)
+    }
+    fn edges(&self) -> &::sittir_core::options::Edges {
+        self.layout.edges()
+    }
+    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges {
+        self.layout.edges_mut()
+    }
 }
 
 impl ::sittir_core::render::Render for NamedNodeGroupChildrenNode {
@@ -3842,7 +4050,6 @@ impl ::sittir_core::render::Render for NamedNodeGroupChildrenNodeRecord<'_> {
         ::sittir_core::arena::RecordLayout::render(NamedNodeGroupChildrenFields::layout(self), Some(::sittir_core::types::KindId(63)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_named_node_group_children(self, w))
     }
 }
-
 }
 
 impl ::sittir_core::prepare::Prepare for NamedNodeGroupChildrenNode {
@@ -3870,14 +4077,17 @@ fn prepare_named_node_group_children<N: NamedNodeGroupChildrenPrepare + ?Sized>(
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(63), (None, None), ctx);
-    { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_named_node_expressions"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.named_node_expressions, overlay, slot.as_deref()); }
+    {
+        let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_named_node_expressions");
+        ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.named_node_expressions, overlay, slot.as_deref());
+    }
     ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.named_node_expressions, overlay, options::SEATS_NAMED_NODE_GROUP_CHILDREN_NAMED_NODE_EXPRESSIONS, ctx);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.named_node_expressions, overlay, ctx)?;
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::NAMED_NODE_GROUP_ANCHORED_LAST, layout = [kind::DOT], words = 5, order = [anchor, named_node_expressions, last], edges = ([slot(anchor), slot(named_node_expressions), slot(last)], [token(kind::DOT)]), fields = NamedNodeGroupAnchoredLastFields, prepare = NamedNodeGroupAnchoredLastPrepare, view = NamedNodeGroupAnchoredLastNodeRecord, prepare_fn = prepare_named_node_group_anchored_last)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::NAMED_NODE_GROUP_ANCHORED_LAST, layout = [kind::DOT], words = 5, order = [anchor, named_node_expressions, last], edges =([slot(anchor), slot(named_node_expressions), slot(last)], [token(kind::DOT)]), fields = NamedNodeGroupAnchoredLastFields, prepare = NamedNodeGroupAnchoredLastPrepare, view = NamedNodeGroupAnchoredLastNodeRecord, prepare_fn = prepare_named_node_group_anchored_last)]
 pub struct NamedNodeGroupAnchoredLastNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -3905,9 +4115,15 @@ impl ::sittir_core::view::KindOf for NamedNodeGroupAnchoredLastNode {
 }
 
 impl ::sittir_core::options::Edged for NamedNodeGroupAnchoredLastNode {
-    fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(64) }
-    fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
-    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
+    fn kind_id(&self) -> ::sittir_core::types::KindId {
+        ::sittir_core::types::KindId(64)
+    }
+    fn edges(&self) -> &::sittir_core::options::Edges {
+        self.layout.edges()
+    }
+    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges {
+        self.layout.edges_mut()
+    }
 }
 
 impl ::sittir_core::render::Render for NamedNodeGroupAnchoredLastNode {
@@ -3928,7 +4144,6 @@ impl ::sittir_core::render::Render for NamedNodeGroupAnchoredLastNodeRecord<'_> 
         ::sittir_core::arena::RecordLayout::render(NamedNodeGroupAnchoredLastFields::layout(self), Some(::sittir_core::types::KindId(64)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_named_node_group_anchored_last(self, w))
     }
 }
-
 }
 
 impl ::sittir_core::prepare::Prepare for NamedNodeGroupAnchoredLastNode {
@@ -3956,14 +4171,17 @@ fn prepare_named_node_group_anchored_last<N: NamedNodeGroupAnchoredLastPrepare +
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(64), (None, None), ctx);
-    { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_named_node_expressions"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.named_node_expressions, overlay, slot.as_deref()); }
+    {
+        let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_named_node_expressions");
+        ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.named_node_expressions, overlay, slot.as_deref());
+    }
     ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.named_node_expressions, overlay, options::SEATS_NAMED_NODE_GROUP_ANCHORED_LAST_NAMED_NODE_EXPRESSIONS, ctx);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.named_node_expressions, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.last, overlay, ctx)?;
     Ok(())
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum TightNode {
     #[kind(kind::_TIGHT)]
@@ -3994,7 +4212,7 @@ impl ::sittir_core::render::Render for TightNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum SpaceNode {
     #[kind(kind::_SPACE)]
@@ -4025,7 +4243,7 @@ impl ::sittir_core::render::Render for SpaceNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum TabNode {
     #[kind(kind::_TAB)]
@@ -4056,7 +4274,7 @@ impl ::sittir_core::render::Render for TabNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum NewlineNode {
     #[kind(kind::_NEWLINE)]
@@ -4087,7 +4305,7 @@ impl ::sittir_core::render::Render for NewlineNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum BlanklineNode {
     #[kind(kind::_BLANKLINE)]
@@ -4118,7 +4336,7 @@ impl ::sittir_core::render::Render for BlanklineNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum DoubleBlanklineNode {
     #[kind(kind::_DOUBLE_BLANKLINE)]
@@ -4149,7 +4367,7 @@ impl ::sittir_core::render::Render for DoubleBlanklineNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum IndentNode {
     #[kind(kind::_INDENT)]
@@ -4180,7 +4398,7 @@ impl ::sittir_core::render::Render for IndentNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum DedentNode {
     #[kind(kind::_DEDENT)]
@@ -4211,7 +4429,7 @@ impl ::sittir_core::render::Render for DedentNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum StarNode {
     #[kind(kind::STAR)]
@@ -4242,7 +4460,7 @@ impl ::sittir_core::render::Render for StarNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum PlusNode {
     #[kind(kind::PLUS)]
@@ -4273,7 +4491,7 @@ impl ::sittir_core::render::Render for PlusNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum QmarkNode {
     #[kind(kind::QMARK)]
@@ -4304,7 +4522,7 @@ impl ::sittir_core::render::Render for QmarkNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum AtNode {
     #[kind(kind::AT)]
@@ -4335,7 +4553,7 @@ impl ::sittir_core::render::Render for AtNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum DquoteNode {
     #[kind(kind::DQUOTE)]
@@ -4366,7 +4584,7 @@ impl ::sittir_core::render::Render for DquoteNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum LbrackNode {
     #[kind(kind::LBRACK)]
@@ -4397,7 +4615,7 @@ impl ::sittir_core::render::Render for LbrackNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum RbrackNode {
     #[kind(kind::RBRACK)]
@@ -4428,7 +4646,7 @@ impl ::sittir_core::render::Render for RbrackNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum LparenNode {
     #[kind(kind::LPAREN)]
@@ -4459,7 +4677,7 @@ impl ::sittir_core::render::Render for LparenNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum RparenNode {
     #[kind(kind::RPAREN)]
@@ -4490,7 +4708,7 @@ impl ::sittir_core::render::Render for RparenNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum MissingKeywordNode {
     #[kind(kind::MISSING_KEYWORD)]
@@ -4521,7 +4739,7 @@ impl ::sittir_core::render::Render for MissingKeywordNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum UnderscoreNode {
     #[kind(kind::UNDERSCORE)]
@@ -4552,7 +4770,7 @@ impl ::sittir_core::render::Render for UnderscoreNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum ColonNode {
     #[kind(kind::COLON)]
@@ -4583,7 +4801,7 @@ impl ::sittir_core::render::Render for ColonNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum BangNode {
     #[kind(kind::BANG)]
@@ -4614,7 +4832,7 @@ impl ::sittir_core::render::Render for BangNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum PoundNode {
     #[kind(kind::POUND)]
@@ -4645,7 +4863,7 @@ impl ::sittir_core::render::Render for PoundNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum DotNode {
     #[kind(kind::DOT)]
@@ -4676,7 +4894,7 @@ impl ::sittir_core::render::Render for DotNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum SlashNode {
     #[kind(kind::SLASH)]
@@ -4861,7 +5079,9 @@ impl ::sittir_core::prepare::SeatTarget for ParametersElementsNodeSlot {
         match self {
             Self::Capture(t) => t.seat_target(table, ctx),
             Self::String(t) => t.seat_target(table, ctx),
-            Self::Identifier { .. } | Self::Verbatim { .. } => None,
+                Self::Identifier { .. } |
+                Self::Verbatim { .. }
+            => None,
         }
     }
 }
@@ -4870,7 +5090,9 @@ impl ::sittir_core::prepare::SeatTarget for MissingNodeNameNodeSlot {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         match self {
             Self::String(t) => t.seat_target(table, ctx),
-            Self::Identifier { .. } | Self::Verbatim { .. } => None,
+                Self::Identifier { .. } |
+                Self::Verbatim { .. }
+            => None,
         }
     }
 }
@@ -4933,12 +5155,51 @@ impl ::sittir_core::prepare::SeatTarget for AnyNode {
             Self::GroupingGroup(t) => t.seat_target(table, ctx),
             Self::NamedNodePlain(t) => t.seat_target(table, ctx),
             Self::NamedNodeSupertyped(t) => t.seat_target(table, ctx),
-            Self::Program { .. } | Self::EscapeSequence { .. } | Self::Quantifier { .. } | Self::Identifier { .. } | Self::ImmediateIdentifier { .. } | Self::ImmediateString { .. } | Self::StringContent { .. } | Self::StringContentText { .. } | Self::Parameters { .. } | Self::Comment { .. } | Self::PredicateType { .. } | Self::ListElementQuantifier { .. } | Self::GroupExpressionArm { .. } | Self::NamedNodeGroupChildren { .. } | Self::NamedNodeGroupAnchoredLast { .. } | Self::Anchor { .. } | Self::Tight { .. } | Self::Space { .. } | Self::Tab { .. } | Self::Newline { .. } | Self::Blankline { .. } | Self::DoubleBlankline { .. } | Self::Indent { .. } | Self::Dedent { .. } | Self::Star { .. } | Self::Plus { .. } | Self::Qmark { .. } | Self::At { .. } | Self::Dquote { .. } | Self::Lbrack { .. } | Self::Rbrack { .. } | Self::Lparen { .. } | Self::Rparen { .. } | Self::MissingKeyword { .. } | Self::Underscore { .. } | Self::Colon { .. } | Self::Bang { .. } | Self::Pound { .. } | Self::Dot { .. } | Self::Slash { .. } | Self::Verbatim { .. } => None,
+                Self::Program { .. } |
+                Self::EscapeSequence { .. } |
+                Self::Quantifier { .. } |
+                Self::Identifier { .. } |
+                Self::ImmediateIdentifier { .. } |
+                Self::ImmediateString { .. } |
+                Self::StringContent { .. } |
+                Self::StringContentText { .. } |
+                Self::Parameters { .. } |
+                Self::Comment { .. } |
+                Self::PredicateType { .. } |
+                Self::ListElementQuantifier { .. } |
+                Self::GroupExpressionArm { .. } |
+                Self::NamedNodeGroupChildren { .. } |
+                Self::NamedNodeGroupAnchoredLast { .. } |
+                Self::Anchor { .. } |
+                Self::Tight { .. } |
+                Self::Space { .. } |
+                Self::Tab { .. } |
+                Self::Newline { .. } |
+                Self::Blankline { .. } |
+                Self::DoubleBlankline { .. } |
+                Self::Indent { .. } |
+                Self::Dedent { .. } |
+                Self::Star { .. } |
+                Self::Plus { .. } |
+                Self::Qmark { .. } |
+                Self::At { .. } |
+                Self::Dquote { .. } |
+                Self::Lbrack { .. } |
+                Self::Rbrack { .. } |
+                Self::Lparen { .. } |
+                Self::Rparen { .. } |
+                Self::MissingKeyword { .. } |
+                Self::Underscore { .. } |
+                Self::Colon { .. } |
+                Self::Bang { .. } |
+                Self::Pound { .. } |
+                Self::Dot { .. } |
+                Self::Slash { .. } |
+                Self::Verbatim { .. }
+            => None,
         }
     }
 }
-
-
 
 fn render_program<N: ProgramFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let definitions = ListView {
@@ -4967,10 +5228,6 @@ fn render_escape_sequence<N: EscapeSequenceFields + ?Sized>(node: &N, w: &mut dy
     w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_content", ::sittir_core::types::ItemIndex(0), w, |w| content.render(w))?;
     Ok(())
-}
-
-fn render_quantifier(t: &QuantifierEnum, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    t.render(w)
 }
 
 fn render_identifier<N: IdentifierFields + ?Sized>(t: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
@@ -5188,7 +5445,9 @@ fn render_anonymous_node<N: AnonymousNodeFields + ?Sized>(node: &N, w: &mut dyn 
     let name = node.name();
     w.edge(::sittir_core::types::KindId(47), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::sittir_core::types::ItemIndex(0), w, |w| name.render(w))?;
-    if name.kind_in(&*w, &[::sittir_core::types::KindId(7)]) { w.site_at(options::SITE_ANONYMOUS_NODE_UNDERSCORE_AFTER); }
+    if name.kind_in(&*w, &[::sittir_core::types::KindId(7)]) {
+        w.site_at(options::SITE_ANONYMOUS_NODE_UNDERSCORE_AFTER);
+    }
     elements.render(w)?;
     w.edge(::sittir_core::types::KindId(47), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -5236,11 +5495,6 @@ fn render_predicate<N: PredicateFields + ?Sized>(node: &N, w: &mut dyn ::sittir_
     w.text(")")?;
     w.edge(::sittir_core::types::KindId(52), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
-}
-
-fn render_predicate_type(t: &PredicateTypeEnum, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    w.leaf_kind(::sittir_core::types::KindId(53));
-    t.render(w)
 }
 
 fn render_list_element_quantifier<N: ListElementQuantifierFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
@@ -5307,9 +5561,13 @@ fn render_named_node_plain<N: NamedNodePlainFields + ?Sized>(node: &N, w: &mut d
     w.edge(::sittir_core::types::KindId(61), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("(")?;
     w.site_at(options::SITE_NAMED_NODE_PLAIN_LPAREN_AFTER);
-    if name.kind_in(&*w, &[::sittir_core::types::KindId(7)]) { w.site_at(options::SITE_NAMED_NODE_PLAIN_UNDERSCORE_BEFORE); }
+    if name.kind_in(&*w, &[::sittir_core::types::KindId(7)]) {
+        w.site_at(options::SITE_NAMED_NODE_PLAIN_UNDERSCORE_BEFORE);
+    }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::sittir_core::types::ItemIndex(0), w, |w| name.render(w))?;
-    if name.kind_in(&*w, &[::sittir_core::types::KindId(7)]) { w.site_at(options::SITE_NAMED_NODE_PLAIN_UNDERSCORE_AFTER); }
+    if name.kind_in(&*w, &[::sittir_core::types::KindId(7)]) {
+        w.site_at(options::SITE_NAMED_NODE_PLAIN_UNDERSCORE_AFTER);
+    }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_named_node_group", ::sittir_core::types::ItemIndex(0), w, |w| named_node_group.render(w))?;
     w.site_at(options::SITE_NAMED_NODE_PLAIN_RPAREN_BEFORE);
     w.text(")")?;
@@ -5342,7 +5600,9 @@ fn render_named_node_supertyped<N: NamedNodeSupertypedFields + ?Sized>(node: &N,
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_supertype", ::sittir_core::types::ItemIndex(0), w, |w| supertype.render(w))?;
     w.text("/")?;
     w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
-    if name.kind_in(&*w, &[::sittir_core::types::KindId(41)]) { w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT); }
+    if name.kind_in(&*w, &[::sittir_core::types::KindId(41)]) {
+        w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
+    }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::sittir_core::types::ItemIndex(0), w, |w| name.render(w))?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_named_node_group", ::sittir_core::types::ItemIndex(0), w, |w| named_node_group.render(w))?;
     w.site_at(options::SITE_NAMED_NODE_SUPERTYPED_RPAREN_BEFORE);
@@ -5412,41 +5672,66 @@ fn render_anchor(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core
 }
 
 fn render_tight(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    NodeLayout::render(None, Some(::sittir_core::types::KindId(25)), ::sittir_core::layout::TriviaRole::Owner, w, |w| { w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT); Ok::<(), ::sittir_core::render::RenderError>(()) })
+    NodeLayout::render(None, Some(::sittir_core::types::KindId(25)), ::sittir_core::layout::TriviaRole::Owner, w, |w| {
+        w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
+        Ok::<(), ::sittir_core::render::RenderError>(())
+    })
 }
 
 fn render_space(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    NodeLayout::render(None, Some(::sittir_core::types::KindId(26)), ::sittir_core::layout::TriviaRole::Owner, w, |w| { w.seam(::sittir_core::layout_kinds::LayoutKinds::SPACE); Ok::<(), ::sittir_core::render::RenderError>(()) })
+    NodeLayout::render(None, Some(::sittir_core::types::KindId(26)), ::sittir_core::layout::TriviaRole::Owner, w, |w| {
+        w.seam(::sittir_core::layout_kinds::LayoutKinds::SPACE);
+        Ok::<(), ::sittir_core::render::RenderError>(())
+    })
 }
 
 fn render_tab(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    NodeLayout::render(None, Some(::sittir_core::types::KindId(27)), ::sittir_core::layout::TriviaRole::Owner, w, |w| { w.seam(::sittir_core::layout_kinds::LayoutKinds::TAB); Ok::<(), ::sittir_core::render::RenderError>(()) })
+    NodeLayout::render(None, Some(::sittir_core::types::KindId(27)), ::sittir_core::layout::TriviaRole::Owner, w, |w| {
+        w.seam(::sittir_core::layout_kinds::LayoutKinds::TAB);
+        Ok::<(), ::sittir_core::render::RenderError>(())
+    })
 }
 
 fn render_newline(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    NodeLayout::render(None, Some(::sittir_core::types::KindId(28)), ::sittir_core::layout::TriviaRole::Owner, w, |w| { w.seam(::sittir_core::layout_kinds::LayoutKinds::NEWLINE); Ok::<(), ::sittir_core::render::RenderError>(()) })
+    NodeLayout::render(None, Some(::sittir_core::types::KindId(28)), ::sittir_core::layout::TriviaRole::Owner, w, |w| {
+        w.seam(::sittir_core::layout_kinds::LayoutKinds::NEWLINE);
+        Ok::<(), ::sittir_core::render::RenderError>(())
+    })
 }
 
 fn render_blankline(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    NodeLayout::render(None, Some(::sittir_core::types::KindId(29)), ::sittir_core::layout::TriviaRole::Owner, w, |w| { w.seam(::sittir_core::layout_kinds::LayoutKinds::BLANKLINE); Ok::<(), ::sittir_core::render::RenderError>(()) })
+    NodeLayout::render(None, Some(::sittir_core::types::KindId(29)), ::sittir_core::layout::TriviaRole::Owner, w, |w| {
+        w.seam(::sittir_core::layout_kinds::LayoutKinds::BLANKLINE);
+        Ok::<(), ::sittir_core::render::RenderError>(())
+    })
 }
 
 fn render_double_blankline(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    NodeLayout::render(None, Some(::sittir_core::types::KindId(30)), ::sittir_core::layout::TriviaRole::Owner, w, |w| { w.seam(::sittir_core::layout_kinds::LayoutKinds::DOUBLE_BLANKLINE); Ok::<(), ::sittir_core::render::RenderError>(()) })
+    NodeLayout::render(None, Some(::sittir_core::types::KindId(30)), ::sittir_core::layout::TriviaRole::Owner, w, |w| {
+        w.seam(::sittir_core::layout_kinds::LayoutKinds::DOUBLE_BLANKLINE);
+        Ok::<(), ::sittir_core::render::RenderError>(())
+    })
 }
 
 fn render_indent(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     if w.standalone_depth(::sittir_core::types::KindId(31)) {
         return Ok(());
     }
-    NodeLayout::render(None, Some(::sittir_core::types::KindId(31)), ::sittir_core::layout::TriviaRole::Owner, w, |w| { w.indent(); w.seam(::sittir_core::layout_kinds::LayoutKinds::from_bits(120)); Ok::<(), ::sittir_core::render::RenderError>(()) })
+    NodeLayout::render(None, Some(::sittir_core::types::KindId(31)), ::sittir_core::layout::TriviaRole::Owner, w, |w| {
+        w.indent();
+        w.seam(::sittir_core::layout_kinds::LayoutKinds::from_bits(120));
+        Ok::<(), ::sittir_core::render::RenderError>(())
+    })
 }
 
 fn render_dedent(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     if w.standalone_depth(::sittir_core::types::KindId(32)) {
         return Ok(());
     }
-    NodeLayout::render(None, Some(::sittir_core::types::KindId(32)), ::sittir_core::layout::TriviaRole::Owner, w, |w| { w.dedent(::sittir_core::layout_kinds::LayoutKinds::NEWLINE); Ok::<(), ::sittir_core::render::RenderError>(()) })
+    NodeLayout::render(None, Some(::sittir_core::types::KindId(32)), ::sittir_core::layout::TriviaRole::Owner, w, |w| {
+        w.dedent(::sittir_core::layout_kinds::LayoutKinds::NEWLINE);
+        Ok::<(), ::sittir_core::render::RenderError>(())
+    })
 }
 
 fn render_star(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
@@ -5537,7 +5822,6 @@ fn render_definition_record(t: &DefinitionNodeRecord<'_>, w: &mut dyn ::sittir_c
         DefinitionNodeRecord::FieldDefinition(inner) => inner.render(w),
     }
 }
-
 }
 
 fn render_named_node(t: &NamedNodeNode, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
@@ -5554,7 +5838,6 @@ fn render_named_node_record(t: &NamedNodeNodeRecord<'_>, w: &mut dyn ::sittir_co
         NamedNodeNodeRecord::NamedNodeSupertyped(inner) => inner.render(w),
     }
 }
-
 }
 
 fn render_list_element(t: &ListElementNode, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
@@ -5571,7 +5854,6 @@ fn render_list_element_record(t: &ListElementNodeRecord<'_>, w: &mut dyn ::sitti
         ListElementNodeRecord::ListElementQuantifier(inner) => inner.render(w),
     }
 }
-
 }
 
 fn render_named_node_group(t: &NamedNodeGroupNode, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
@@ -5588,15 +5870,142 @@ fn render_named_node_group_record(t: &NamedNodeGroupNodeRecord<'_>, w: &mut dyn 
         NamedNodeGroupNodeRecord::NamedNodeGroupAnchoredLast(inner) => inner.render(w),
     }
 }
-
 }
 
 /// Word-class table derived from this grammar's Link-pinned word pattern.
 static GRAMMAR_WORD_MATCHER: ::sittir_core::spacing::WordMatcher = ::sittir_core::spacing::WordMatcher::new(
-    [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+    ],
     char::is_alphanumeric,
-)
-.with_join_pairs(&[]); // no two tokens of this grammar join into a third
+).with_join_pairs(&[]); // no two tokens of this grammar join into a third
 
 /// Render a node tree to text. Takes the root's own `SlotValue`
 /// carrier, so the root renders through the SAME single `SpacingWriter`
@@ -5612,21 +6021,14 @@ pub fn render_node_dispatch(node: &RenderRoot, ctx: &::sittir_core::prepare::Ren
 
 /// Write one root through `sittir_core`'s writer under this grammar's
 /// word matcher and whitespace table.
-fn render_root(
-    ctx: &::sittir_core::prepare::RenderContext<'_>,
-    document: impl FnOnce(&dyn ::sittir_core::render::RenderSink) -> bool,
-    root: impl FnOnce(&mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult,
-) -> Result<Vec<u8>, ::sittir_core::render::RenderError> {
+fn render_root(ctx: &::sittir_core::prepare::RenderContext<'_>, document: impl FnOnce(&dyn ::sittir_core::render::RenderSink) -> bool, root: impl FnOnce(&mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult) -> Result<Vec<u8>, ::sittir_core::render::RenderError> {
     ::sittir_core::render::write_root(ctx, &GRAMMAR_WORD_MATCHER, &options::WHITESPACE, document, root)
 }
 
 /// Write the node `at` names as the root `render_root` writes: nothing
 /// for a depth token alone (`RenderSink::standalone_depth`), its bytes
 /// otherwise.
-fn write_source_root(
-    at: ::sittir_core::slot::NodeIdOrCoordinate<'_>,
-    w: &mut dyn ::sittir_core::render::RenderSink,
-) -> ::sittir_core::render::RenderResult {
+fn write_source_root(at: ::sittir_core::slot::NodeIdOrCoordinate<'_>, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     if w.kind_of(at).is_some_and(|kind| w.standalone_depth(kind)) {
         return Ok(());
     }
@@ -5638,13 +6040,7 @@ fn write_source_root(
 /// the coordinate a native read of its row renders as; any other
 /// prepared into a fresh overlay, then written through its view by the
 /// writer a node renders through.
-pub fn render_record(
-    root: ::sittir_core::arena::CellAt,
-    reads: Option<&dyn ::sittir_core::arena::ArenaRead>,
-    built: &dyn ::sittir_core::arena::ArenaRead,
-    store: &::sittir_core::trivia_store::TriviaStore<TriviaNode>,
-    ctx: &::sittir_core::prepare::RenderContext<'_>,
-) -> Result<Vec<u8>, ::sittir_core::render::RenderError> {
+pub fn render_record(root: ::sittir_core::arena::CellAt, reads: Option<&dyn ::sittir_core::arena::ArenaRead>, built: &dyn ::sittir_core::arena::ArenaRead, store: &::sittir_core::trivia_store::TriviaStore<TriviaNode>, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<Vec<u8>, ::sittir_core::render::RenderError> {
     if let Some(at) = ::sittir_core::arena::source_root(root, built, reads, store, ctx.sources).map_err(::sittir_core::render::RenderError::Record)? {
         return render_source_root(at, ctx);
     }
@@ -5654,10 +6050,7 @@ pub fn render_record(
 /// Render the node a read left that `at` names as a render root: its
 /// source bytes between its kind's edges, by the writer a node renders
 /// through.
-pub fn render_source_root(
-    at: ::sittir_core::slot::NodeIdOrCoordinate<'_>,
-    ctx: &::sittir_core::prepare::RenderContext<'_>,
-) -> Result<Vec<u8>, ::sittir_core::render::RenderError> {
+pub fn render_source_root(at: ::sittir_core::slot::NodeIdOrCoordinate<'_>, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<Vec<u8>, ::sittir_core::render::RenderError> {
     let at = ::sittir_core::prepare::prepared_source(at, ctx)?;
     render_root(ctx, |w| w.kind_of(at).is_some_and(|kind| kind::ROOT_KINDS.contains(&kind)), |w| write_source_root(at, w))
 }
@@ -5940,7 +6333,6 @@ impl ::sittir_core::render::Render for AnyNodeRecord<'_> {
         }
     }
 }
-
 }
 
 use ::sittir_core::types::Source as NodeSource;
@@ -5951,10 +6343,7 @@ use ::sittir_core::types::Source as NodeSource;
 /// deserialize as its own kind.
 pub type RenderRoot = ::sittir_core::SlotValue<AnyNode>;
 
-pub fn render_node_parts(
-    mut node: RenderRoot,
-    ctx: &::sittir_core::prepare::RenderContext<'_>,
-) -> Result<(NodeSource, Vec<u8>), ::sittir_core::render::RenderError> {
+pub fn render_node_parts(mut node: RenderRoot, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(NodeSource, Vec<u8>), ::sittir_core::render::RenderError> {
     let rendered = match ::sittir_core::prepare::Prepare::prepare(&mut node, ctx) {
         Ok(()) => render_node_dispatch(&node, ctx),
         Err(error) => Err(error),
@@ -5994,6 +6383,7 @@ const _: () = assert!(::core::mem::size_of::<StringContentTextNode>() <= 256, "S
 const _: () = assert!(::core::mem::size_of::<StringNode>() <= 256, "StringNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 
 ::sittir_core::grammar_nodes!(TriviaNode; AnyNode, DefinitionNode, NamedNodeNode, ListElementNode, NamedNodeGroupNode, StringContentContentNodeSlot, ParametersElementsNodeSlot, MissingNodeNameNodeSlot, AnonymousNodeNameNodeSlot, PredicatePrefixNodeSlot, GroupExpressionArmLeftNodeSlot, NamedNodeExpressionArmLeftNodeSlot, NamedNodePlainNameNodeSlot, NamedNodeSupertypedNameNodeSlot, ProgramNode, EscapeSequenceNode, QuantifierEnum, IdentifierNode, ImmediateIdentifierNode, CaptureNode, StringNode, ImmediateStringNode, StringContentNode, StringContentTextNode, ParametersNode, CommentNode, ListNode, GroupingNode, MissingNodeNode, AnonymousNodeNode, FieldDefinitionNode, NegatedFieldNode, PredicateNode, PredicateTypeEnum, ListElementQuantifierNode, GroupExpressionArmNode, NamedNodeExpressionArmNode, GroupingGroupNode, AnchorNode, NamedNodePlainNode, NamedNodeSupertypedNode, NamedNodeGroupChildrenNode, NamedNodeGroupAnchoredLastNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, IndentNode, DedentNode, StarNode, PlusNode, QmarkNode, AtNode, DquoteNode, LbrackNode, RbrackNode, LparenNode, RparenNode, MissingKeywordNode, UnderscoreNode, ColonNode, BangNode, PoundNode, DotNode, SlashNode, TriviaNode);
+
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AnchorNode>() == 0, "AnchorNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]

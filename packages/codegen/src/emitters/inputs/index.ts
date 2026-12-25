@@ -1,5 +1,7 @@
+import type { NodeRsEmitInput, RecordsEmitInput, RenderHashEmitInput } from './render-module.ts';
 import type { RenderOptionsEmitInput } from './render-options.ts';
 import type { PortableBuildTable } from '@sittir/model/portable-table';
+import type { GrammarBindingsEmitInput } from './grammar-bindings.ts';
 import type { GrammarShapeEmitInput } from './grammar-shape.ts';
 import type { KindsEmitInput } from './kinds.ts';
 import type { NativeCrateEmitInput, RenderModEmitInput } from './native-modules.ts';
@@ -11,12 +13,17 @@ import type { ConstsEmitInput, OptionsEmitInput } from './consts-options.ts';
 import type { IsEmitInput } from './guards.ts';
 import type { ApiEmitInput, BackendEmitInput, RenderEngineEmitInput } from './engine-modules.ts';
 import type { PortableEmitCode, PortableEmitInput } from './portable-build.ts';
-import type { ProjectionEmitInput } from './portable-project.ts';
+import type { PortableIsEmitInput } from './portable-is.ts';
+import type { PathsEmitInput, ProjectionEmitInput } from './portable-project.ts';
+import type { PortableQueryEmitInput } from './portable-query.ts';
 import type { RefusedWordsEmitInput } from './refused-words.ts';
 import type { ConfigEmitInput, DescriptorEmitInput, IndexEmitInput, ReparseHostsEmitInput } from './small-modules.ts';
 
 export interface EmitInputs {
 	'src/portable/build.ts': PortableEmitInput<PortableBuildTable>;
+	'src/portable/paths.ts': PathsEmitInput;
+	'src/portable/is.ts': PortableIsEmitInput;
+	'src/portable/query.ts': PortableQueryEmitInput;
 	'src/portable/project.ts': ProjectionEmitInput;
 	'src/refused-words.ts': RefusedWordsEmitInput;
 	'vitest.config.ts': ConfigEmitInput;
@@ -43,12 +50,17 @@ export interface EmitInputs {
 	'src/ir.ts': TypesEmitInput;
 	'src/ir-strict.ts': TypesEmitInput;
 	'grammar-shape.ts': GrammarShapeEmitInput;
+	'grammar.bindings.ts': GrammarBindingsEmitInput;
 	'src/render/field_ids.rs': FieldIdsEmitInput;
 	'src/render/kind_ids.rs': KindIdsEmitInput;
 	'src/render/mod.rs': RenderModEmitInput;
 	'build.rs': NativeCrateEmitInput;
 	'src/lib.rs': NativeCrateEmitInput;
 	'src/render/options.rs': RenderOptionsEmitInput;
+	'src/render/hash.rs': RenderHashEmitInput;
+	'src/render/node.rs': NodeRsEmitInput;
+	'src/hash.ts': RenderHashEmitInput;
+	'src/records.ts': RecordsEmitInput;
 }
 
 export type EmitModule = keyof EmitInputs;

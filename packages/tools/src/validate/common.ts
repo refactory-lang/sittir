@@ -74,9 +74,10 @@ import {
 	type FactoryEntry,
 	type Hydrate
 } from '../grammar-internals.ts';
-import { resolvedModelNodes } from '@sittir/codegen/bindings';
+import { readableEntries, resolvedModelNodes } from '@sittir/codegen/bindings';
 import type { NodeModelRecord } from '@sittir/model/node-model';
-import { REPO_ROOT, assertGrammar, grammarPackage, grammarPackageDir, isGrammar, nodeModelPath, readPortableTable, sittirDirOf } from '@sittir/codegen/grammars';
+import { onlyPathOf, slotClaimsOf } from '@sittir/model/portable-unread';
+import { REPO_ROOT, assertGrammar, grammarPackage, grammarPackageDir, isGrammar, nodeModelPath, readPortableReadTable, readPortableTable, sittirDirOf } from '@sittir/codegen/grammars';
 import { NODE_MODEL_FILE } from '@sittir/model/grammars';
 import type { CodegenSurface, ParserLanguage, FactorySlotMeta } from '../codegen-surface.ts';
 import type { PolymorphVariantMap, FactoryShape, DelimiterFacetRole } from '@sittir/model/node-model-members';
@@ -597,6 +598,16 @@ export interface DelimiterFacet {
 export interface DelimiterSpelling {
 	readonly interior: TokenInterior;
 	readonly facets: Readonly<Record<string, DelimiterFacet>>;
+}
+
+export async function loadPathReader(grammar: string): Promise<((node: { readonly $type: number }) => string | undefined) | undefined> {
+	const table = readPortableReadTable(assertGrammar(grammar));
+	if (table === undefined) return undefined;
+	const paths = await requireGrammarModule(grammar, 'portable/paths.ts');
+	return (node) => {
+		const pathOf = paths[`pathOf${node.$type}`];
+		return pathOf === undefined ? onlyPathOf(slotClaimsOf(readableEntries(table.entries[node.$type] ?? []))) : pathOf(node);
+	};
 }
 
 export async function loadDelimiterSpellings(grammar: string): Promise<Readonly<Record<string, DelimiterSpelling>>> {

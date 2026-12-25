@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import rust from '../src/index.ts';
 import { hooks } from '../src/api.ts';
-import { queryModifiers } from '../src/portable/index.ts';
+import { queryModifiers } from '../src/portable/query.ts';
 import { TSKindId } from '../src/types.ts';
 
 const rs = await createEngine(rust);
@@ -45,7 +45,7 @@ describe('c.is(modifier) in a where condition', () => {
 		};
 		const found = [...hooks.wrap(data, native).$query().$descendants.ofType(rs.kinds.FunctionItem).where((c) => c.is('const'))];
 		expect(found).toHaveLength(1);
-		expect(steps).toContainEqual(expect.objectContaining({ kinds: [TSKindId.FunctionItem], plan: queryModifiers[TSKindId.FunctionItem]!['const'] }));
+		expect(steps).toContainEqual(expect.objectContaining({ kinds: [TSKindId.FunctionItem], plan: queryModifiers.planOf(TSKindId.FunctionItem, 'const') }));
 	});
 
 	it('refuses a modifier the kind does not declare, naming the kind', () => {

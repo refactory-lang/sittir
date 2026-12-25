@@ -2,8 +2,8 @@ import type { AnyUntypedNode, ErrorNode, ErrorRegion, GrammarTriviaEntry, Trivia
 import type { IndentOption } from './options.ts';
 import type { Admit, HoldsSource, HoldsTree, Snapshot } from './node-surface.ts';
 import type { IsExactly } from './type-utils.ts';
-import type { KindMembership, QueryFacet, QueryModifiers, NativeSlots, QuerySlotModifiers, QuerySlots } from './query.ts';
-import type { PortableCarried, PortableModules, PortableRows, PortableSurface } from './portable.ts';
+import type { KindMembership, QueryFacet, QueryModifiers, NativeSlots, QueryPaths, QuerySlotModifiers, QuerySlots } from './query.ts';
+import type { PortableCarried, PortableModules, PortableSurface } from './portable.ts';
 import type { File } from './vocabulary/file.ts';
 import type { ReadOf } from './vocabulary/input.ts';
 
@@ -101,8 +101,6 @@ export interface EngineIdentity<API extends LanguageAPI = LanguageAPI> {
 	readonly trivia: TriviaFacts<API['kindId']>;
 	/** The kinds of the grammar's root, the nodes `write` and `create` take. */
 	readonly rootKinds: readonly number[];
-	/** The rows the language's portable classifications are read from, when its grammar has bindings. */
-	readonly portable?: PortableRows;
 }
 
 export interface GrammarTypeMap {
@@ -206,12 +204,12 @@ export interface Language<API extends LanguageAPI> {
 	 * to the copy instead). Each narrows a node of this language by its kind, and refuses
 	 * a node of another language or a value no engine stamped. A supertype or member guard also takes a bare kind id, and passes
 	 * it when it is one of its kinds. Importing the descriptor gives them without loading the engine. On a grammar with bindings,
-	 * `is.portable` holds the language's portable guards: a view over the shared portable tree, with the same paths, whose guards
-	 * read a node of this language or a kind id of it (a keyword leaf such as `u8` classifies). A kind id is read through the rows an
-	 * engine of the language loaded, so a guard given one before any engine of the language exists throws.
+	 * `is.portable` holds a guard for each vocabulary path the language reads, nested by segment. It reads a node of this language, a kind
+	 * id of it (a keyword leaf such as `u8` classifies), or a token's text. A guard sees the node alone, not what is written around it, so
+	 * a python method reads as if it had no decorators.
 	 */
 	readonly is: API['is'];
-	/** The language's kind ids by name, the same object as every engine's `kinds`. On a grammar with bindings, `kinds.portable` holds the shared portable kinds. */
+	/** The language's kind ids by name, the same object as every engine's `kinds`. On a grammar with bindings, `kinds.portable` holds the vocabulary paths the language reads. */
 	readonly kinds: API['kinds'];
 	load(): Promise<LanguageHooks<API>>;
 	readonly __api?: API;
@@ -315,6 +313,7 @@ export interface LanguageHooks<API extends LanguageAPI> {
 	readonly rootKinds: readonly number[];
 	readonly querySlots: QuerySlots;
 	readonly nativeSlots?: NativeSlots;
+	readonly queryPaths?: QueryPaths;
 	readonly queryModifiers?: QueryModifiers;
 	readonly querySlotModifiers?: QuerySlotModifiers;
 	readonly structure: StructureTable;
@@ -324,7 +323,6 @@ export interface LanguageHooks<API extends LanguageAPI> {
 	hydrate(node: unknown, tree: unknown): unknown;
 	/** The node an engine's object storage shows for `data`, reached by `route` from its tree's root; `given` and `contents` are what a builder was given for a list it shows. */
 	view(data: object, handle: unknown, route: unknown, given?: unknown, contents?: unknown): object;
-	readonly portable?: PortableRows;
 	/** Loads the language's portable build functions and projection, which only a portable engine uses; a language with no bindings has none. */
 	readonly portableModules?: PortableModules;
 }
@@ -515,8 +513,8 @@ export interface Engine<API extends LanguageAPI, in out M extends ApiSurface = '
 	 * leaf has no `$query` member; its facet has no slots and nothing below it.
 	 *
 	 * @throws When `node` holds no parsed tree: it was built, changed after it was parsed, or copied
-	 * without its tree. Parse its text and query the root that gives. Also when its tree's engine is
-	 * disposed.
+	 * without its tree. Render it, parse the text, and query the root that `parse` returns. Also when its
+	 * tree's engine is disposed.
 	 */
 	readonly query: <N extends API['node']>(node: N) => FacetOf<N>;
 	/**
@@ -647,7 +645,7 @@ type LayoutKeysCheck<API extends LanguageAPI, R> = R extends { readonly layout?:
 	: unknown;
 
 /** A language whose grammar has bindings, so it has a portable surface. */
-export type PortableLanguageAPI = LanguageAPI & { readonly portable: PortableSurface };
+export type PortableLanguageAPI = LanguageAPI & { readonly is: { readonly portable: object }; readonly kinds: { readonly portable: object }; readonly portable: PortableSurface };
 
 /** The options of a portable engine: `api: 'portable'`, and the options every engine takes, with the `render` block checked against the language's render options. */
 export type PortableEngineOptions<API extends LanguageAPI = LanguageAPI, R = API['options']> = { readonly api: 'portable'; readonly render?: R & RenderOptionsCheck<API, R> } & EngineSettings<API> & NodeStorageOptions;

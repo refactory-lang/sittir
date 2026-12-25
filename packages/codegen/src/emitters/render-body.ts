@@ -1,9 +1,9 @@
-import { rustStringLiteral } from '../util/string-literal.ts';
-import { NO_KINDS, SEPARATING_KINDS, TIGHT_KINDS, breakingKindsOfText, layoutKindsOfText } from '../compiler/model/layout-kinds.ts';
+import { breakingKindsRefOfText, layoutKindsRefOfText } from '../compiler/model/layout-kinds.ts';
 import { isDepthText, DEPTH_BREAK } from '../dsl/primitives/spacing.ts';
 import { DEDENT_TEXT, INDENT_TEXT } from '@sittir/model/spacing';
 import type { JoinArm, TextNode, SlotNode, SeamNode, TokenSeamNode, IfArm, IfNode, RepeatNode, BodyNode, Body } from '@sittir/model/render-body';
 import { armOf, concat, text } from '@sittir/model/render-body';
+import type { JoinArmMember, RenderStatementInput, RenderTestInput } from './inputs/render-module.ts';
 
 export function isWhitespaceOnly(text: string): boolean {
 	return text.trim() === '';
@@ -650,14 +650,11 @@ export function liftGates(body: Body, viewOf: (name: string) => ViewKind): Lifte
 	return { body: lift(body), flanks };
 }
 
-export interface RustBodyPrinter {
+export interface RenderBodyFacts {
 	readonly field: (name: string) => string;
-	/** The kind id and side of a seam that is the kind's own edge, written from the node's base edges. */
 	readonly edge?: (name: string) => KindEdge | undefined;
-	/** The `options::SITE_*` constant of the seam site a body names. */
 	readonly site: (name: string) => string;
-	/** The Rust slice literal naming these kinds' ids, for a kind-gated arm. */
-	readonly kinds: (names: readonly string[]) => string;
+	readonly kindIds: (names: readonly string[]) => readonly number[];
 	readonly innerGap?: (name: string) => boolean;
 	readonly optional?: (name: string) => boolean;
 	readonly unitSlot?: (name: string) => string | undefined;
@@ -665,21 +662,22 @@ export interface RustBodyPrinter {
 }
 
 export interface ArmSeams {
-	readonly kinds: string;
+	readonly kindIds: readonly number[];
 	readonly before?: string;
 	readonly immediate: boolean;
 	readonly after?: string;
 }
 
-function armSeamLines(field: string, arms: readonly ArmSeams[], side: 'before' | 'after'): string[] {
-	return arms.flatMap((arm) => {
-		const writes =
-			side === 'before'
-				? [...(arm.before === undefined ? [] : [`w.site_at(options::${arm.before});`]), ...(arm.immediate ? [`w.seam(${TIGHT_KINDS});`] : [])]
-				: arm.after === undefined
-					? []
-					: [`w.site_at(options::${arm.after});`];
-		return writes.length === 0 ? [] : [`if ${field}.kind_in(&*w, ${arm.kinds}) { ${writes.join(' ')} }`];
+const TIGHT_SEAM: RenderStatementInput = { tag: 'seam', kinds: { member: 'TIGHT' } };
+
+const when = (test: RenderTestInput, body: readonly RenderStatementInput[]): RenderStatementInput => ({ tag: 'if', arms: [{ when: test, body }] });
+
+const whenPresent = (field: string, statement: RenderStatementInput): RenderStatementInput => when({ tag: 'present', fields: [field] }, [statement]);
+
+function armSeamStatements(field: string, arms: readonly ArmSeams[], side: 'before' | 'after'): RenderStatementInput[] {
+	return arms.flatMap(({ kindIds, immediate, [side]: site }) => {
+		const body: RenderStatementInput[] = [...(site === undefined ? [] : [{ tag: 'site' as const, site }]), ...(side === 'before' && immediate ? [TIGHT_SEAM] : [])];
+		return body.length === 0 ? [] : [when({ tag: 'kindIn', field, kindIds }, body)];
 	});
 }
 
@@ -719,12 +717,8 @@ export function doubledFlanks(body: Body, path = 'body', precededBySeam = false)
 	return found;
 }
 
-export function joinArmConst(arm: JoinArm): string {
-	return `::sittir_core::render::JoinArm::${arm.previous ? (arm.next ? 'BOTH' : 'PREVIOUS') : arm.next ? 'NEXT' : 'NONE'}`;
-}
-
-export function printRustBody(body: Body, printer: RustBodyPrinter): string[] {
-	return [...printStatements(body, printer, 1), '    Ok(())'];
+export function joinArmMember(arm: JoinArm): JoinArmMember {
+	return arm.previous ? (arm.next ? 'BOTH' : 'PREVIOUS') : arm.next ? 'NEXT' : 'NONE';
 }
 
 function splitLeadingWhitespace(text: string): { readonly run: string; readonly rest: string } {
@@ -733,21 +727,13 @@ function splitLeadingWhitespace(text: string): { readonly run: string; readonly 
 	return { run: text.slice(0, end), rest: text.slice(end) };
 }
 
-function printStatements(
-	body: Body,
-	printer: RustBodyPrinter,
-	depth: number,
-	seatedGaps: ReadonlySet<string> = new Set()
-): string[] {
-	const pad = '    '.repeat(depth);
-	const lines: string[] = [];
+export function renderStatements(body: Body, facts: RenderBodyFacts, seatedGaps: ReadonlySet<string> = new Set()): RenderStatementInput[] {
+	const statements: RenderStatementInput[] = [];
 	const seated = new Set(seatedGaps);
 	const seatGap = (name: string): void => {
-		if (seated.has(name) || printer.innerGap?.(name) !== true) return;
+		if (seated.has(name) || facts.innerGap?.(name) !== true) return;
 		seated.add(name);
-		lines.push(
-			`${pad}::sittir_core::layout::BodyLayout::render_inner(node.layout(), w)?;`
-		);
+		statements.push({ tag: 'innerGap' });
 	};
 	let literal = '';
 	let runText = false;
@@ -756,8 +742,8 @@ function printStatements(
 	const flush = (): void => {
 		if (literal === '') return;
 		const arm = armOf(runPrevious, runNext);
-		if (arm !== undefined) lines.push(`${pad}w.join_arm(${joinArmConst(arm)});`);
-		lines.push(`${pad}w.text(${rustStringLiteral(literal)})?;`);
+		if (arm !== undefined) statements.push({ tag: 'joinArm', arm: joinArmMember(arm) });
+		statements.push({ tag: 'text', text: literal });
 		literal = '';
 		runText = false;
 		runPrevious = false;
@@ -793,61 +779,47 @@ function printStatements(
 			case 'adjacent': {
 				flush();
 				const left = body[i - 1];
-				if (left?.kind === 'slot' && printer.optional?.(left.name) === true) {
-					lines.push(`${pad}if ${printer.field(left.name)}.is_present() {`);
-					lines.push(`${pad}    w.seam(${TIGHT_KINDS});`);
-					lines.push(`${pad}}`);
-				} else {
-					lines.push(`${pad}w.seam(${TIGHT_KINDS});`);
-				}
+				statements.push(left?.kind === 'slot' && facts.optional?.(left.name) === true ? whenPresent(facts.field(left.name), TIGHT_SEAM) : TIGHT_SEAM);
 				break;
 			}
 			case 'slot': {
 				flush();
 				seatGap(node.name);
-				const unit = printer.unitSlot?.(node.name);
-				const field = printer.field(node.name);
-				const arms = printer.armSeams?.(node.name) ?? [];
-				const render =
-					unit === undefined
-						? `${field}.render(w)?;`
-						: `::sittir_core::layout::BodyLayout::render_unit(node.layout(), ${rustStringLiteral(unit)}, ::sittir_core::types::ItemIndex(0), w, |w| ${field}.render(w))?;`;
-				const join = node.join === undefined ? [] : [printer.optional?.(node.name) === true ? `if ${field}.is_present() { w.join_arm(${joinArmConst(node.join)}); }` : `w.join_arm(${joinArmConst(node.join)});`];
-				lines.push(...[...join, ...armSeamLines(field, arms, 'before'), render, ...armSeamLines(field, arms, 'after')].map((line) => `${pad}${line}`));
+				const unit = facts.unitSlot?.(node.name);
+				const field = facts.field(node.name);
+				const arms = facts.armSeams?.(node.name) ?? [];
+				const join: RenderStatementInput | undefined = node.join === undefined ? undefined : { tag: 'joinArm', arm: joinArmMember(node.join) };
+				statements.push(
+					...(join === undefined ? [] : [facts.optional?.(node.name) === true ? whenPresent(field, join) : join]),
+					...armSeamStatements(field, arms, 'before'),
+					unit === undefined ? { tag: 'slot', field } : { tag: 'slot', field, unit },
+					...armSeamStatements(field, arms, 'after')
+				);
 				break;
 			}
 			case 'seam': {
 				flush();
-				const edge = printer.edge?.(node.field);
-				if (edge !== undefined) {
-					const side = edge.side === 'before' ? 'Before' : 'After';
-					const args = `::sittir_core::types::KindId(${edge.kindId}), ::sittir_core::options::Side::${side}, ::sittir_core::layout::BodyLayout::edges(node.layout()).${edge.side}`;
-					lines.push(`${pad}${edge.flank === undefined ? `w.edge(${args})` : `w.root_edge(${args}, ${edge.flank})`};`);
-				} else {
-					lines.push(`${pad}w.site_at(${printer.site(node.field)});`);
-				}
+				const edge = facts.edge?.(node.field);
+				statements.push(edge === undefined ? { tag: 'site', site: facts.site(node.field) } : { tag: 'edge', ...edge });
 				break;
 			}
 			case 'indent':
 				flush();
-				lines.push(`${pad}w.indent();`);
-				lines.push(`${pad}w.seam(${breakingKindsOfText(payload === '' ? DEPTH_BREAK : payload)});`);
+				statements.push({ tag: 'indent' }, { tag: 'seam', kinds: breakingKindsRefOfText(payload === '' ? DEPTH_BREAK : payload) });
 				break;
 			case 'dedent':
 				flush();
-				if (payload !== '') {
-					lines.push(`${pad}w.dedent(${layoutKindsOfText(payload)});`);
-				} else {
-					lines.push(`${pad}w.dedent(${NO_KINDS});`);
-				}
+				statements.push({ tag: 'dedent', kinds: payload === '' ? { member: 'NONE' } : layoutKindsRefOfText(payload) });
 				break;
-			case 'tokenSeam':
+			case 'tokenSeam': {
 				flush();
-				lines.push(`${pad}w.${node.lexeme === true ? 'lexeme_seam' : 'seam'}(${layoutKindsOfText(node.text + payload)});`);
+				const kinds = layoutKindsRefOfText(node.text + payload);
+				statements.push(node.lexeme === true ? { tag: 'seam', kinds, lexeme: true } : { tag: 'seam', kinds });
 				break;
+			}
 			case 'wordSeam':
 				flush();
-				lines.push(`${pad}w.seam(${SEPARATING_KINDS});`);
+				statements.push({ tag: 'seam', kinds: { member: 'SEPARATING' } });
 				break;
 			case 'if': {
 				flush();
@@ -858,42 +830,32 @@ function printStatements(
 					only.kinds === undefined &&
 					only.or === undefined &&
 					!seated.has(only.test) &&
-					printer.innerGap?.(only.test) === true
+					facts.innerGap?.(only.test) === true
 						? only.test
 						: undefined;
 				for (const arm of node.arms) {
 					if (arm.kinds === undefined) for (const test of armTests(arm)) if (test !== paddedGap) seatGap(test);
 				}
 				const gatedGaps = new Set(seated);
-				node.arms.forEach((arm, i) => {
-					const test =
-						arm.kinds === undefined
-							? arm.test === paddedGap
-								? `${printer.field(arm.test)}.is_present() || ::sittir_core::layout::BodyLayout::has_inner(node.layout())`
-								: armTests(arm).map((test) => `${printer.field(test)}.is_present()`).join(' || ')
-							: `${printer.field(arm.test)}.kind_in(&*w, ${printer.kinds(arm.kinds)})`;
-					lines.push(`${pad}${i === 0 ? 'if' : '} else if'} ${test} {`);
-					lines.push(...printStatements(arm.body, printer, depth + 1, gatedGaps));
-				});
-				if (node.fallback !== undefined) {
-					lines.push(`${pad}} else {`);
-					lines.push(...printStatements(node.fallback, printer, depth + 1, gatedGaps));
-				}
-				lines.push(`${pad}}`);
+				const testOf = (arm: IfArm): RenderTestInput => {
+					if (arm.kinds !== undefined) return { tag: 'kindIn', field: facts.field(arm.test), kindIds: facts.kindIds(arm.kinds) };
+					const present = { tag: 'present', fields: armTests(arm).map(facts.field) } as const;
+					return arm.test === paddedGap ? { ...present, inner: true } : present;
+				};
+				const arms = node.arms.map((arm) => ({ when: testOf(arm), body: renderStatements(arm.body, facts, gatedGaps) }));
+				statements.push(node.fallback === undefined ? { tag: 'if', arms } : { tag: 'if', arms, fallback: renderStatements(node.fallback, facts, gatedGaps) });
 				break;
 			}
 			case 'repeat':
 				flush();
-				lines.push(`${pad}for _ in 0..${printer.field(node.test)} {`);
-				lines.push(...printStatements(node.body, printer, depth + 1, seated));
-				lines.push(`${pad}}`);
+				statements.push({ tag: 'repeat', count: facts.field(node.test), body: renderStatements(node.body, facts, seated) });
 				break;
 			default: {
 				const _exhaustive: never = node;
-				throw new Error(`printRustBody: unhandled node ${(_exhaustive as BodyNode).kind}`);
+				throw new Error(`renderStatements: unhandled node ${(_exhaustive as BodyNode).kind}`);
 			}
 		}
 	}
 	flush();
-	return lines;
+	return statements;
 }

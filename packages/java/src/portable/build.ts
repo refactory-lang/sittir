@@ -8,36 +8,19 @@ import {
 	admittedWord,
 	atLeast,
 	noFormBuildsError,
+	refuseOtherPath,
+	refuseUnheld,
 	spelledValueIs,
-	statesOnly
+	statesOnly,
+	unbuilt
 } from '@sittir/common/portable/utils';
 import { refusedWords0, refusedWords1, refusedWords2, refusedWords3 } from '../refused-words.js';
 import type { JavaNode } from '../types.js';
 import { isNode as isAnyNode } from '@sittir/common/utils';
 const isNode = (value: unknown): value is JavaNode => isAnyNode(value);
-const unbuilt = (
-	owner: string,
-	value: {
-		readonly $path?: string;
-	}
-): never => {
-	throw new Error(
-		owner + ' takes no ' + (value.$path ?? (typeof value === 'object' ? 'structure with no $path' : typeof value))
-	);
-};
 const missing = (owner: string): never => {
 	throw new Error(owner + ' is required');
 };
-const unrouted = (owner: string, slot: string): never => {
-	throw new Error(owner + ' has no slot ' + slot);
-};
-const unroutedIn = (input: unknown, routed: ReadonlyArray<string>): string | undefined =>
-	typeof input === 'object' && input !== null
-		? Object.entries(input).find(
-				(entry) =>
-					entry[1] !== undefined && (!entry[0].startsWith('$') || entry[0] === '$value') && !routed.includes(entry[0])
-			)?.[0]
-		: undefined;
 const sitsIn = (value: unknown, paths: ReadonlyArray<unknown>, kinds: ReadonlyArray<unknown>): boolean => {
 	if (typeof value !== 'object' || value === null) return kinds.includes(value);
 	const held: {
@@ -18655,8 +18638,7 @@ const type_expression_instantiation$292_typeArguments$item = (
 const argument_named$238 = (
 	input: ArmInput<PathInput<JavaMap, 'argument.named', 'named'>, argument_named$Slots>
 ): ReturnType<typeof b.elementValuePair> => {
-	const unroutedSlot = unroutedIn(input, ['parameter', 'value']);
-	if (unroutedSlot !== undefined) return unrouted('argument.named', unroutedSlot);
+	refuseUnheld('argument.named', input, ['parameter', 'value']);
 	return b.elementValuePair({
 		parameter: argument_named$238_parameter(input.parameter),
 		value: argument_named$238_value(input.value)
@@ -18665,15 +18647,13 @@ const argument_named$238 = (
 const attribute$235 = (
 	input: ArmInput<PathInput<JavaMap, 'attribute'>, attribute$Slots>
 ): ReturnType<typeof b.markerAnnotation> => {
-	const unroutedSlot = unroutedIn(input, ['path']);
-	if (unroutedSlot !== undefined) return unrouted('attribute', unroutedSlot);
+	refuseUnheld('attribute', input, ['path']);
 	return b.markerAnnotation(input.path === undefined ? missing('attribute.path') : attribute$235_path(input.path));
 };
 const attribute$236 = (
 	input: ArmInput<PathInput<JavaMap, 'attribute'>, attribute$Slots>
 ): ReturnType<typeof b.annotation> => {
-	const unroutedSlot = unroutedIn(input, ['arguments', 'path']);
-	if (unroutedSlot !== undefined) return unrouted('attribute', unroutedSlot);
+	refuseUnheld('attribute', input, ['arguments', 'path']);
 	const arguments$first = (input.arguments ?? [])[0];
 	const arguments$rest = (input.arguments ?? []).slice(1);
 	return b.annotation({
@@ -18690,37 +18670,32 @@ const attribute$236 = (
 const clause_import_wildcard$253 = (
 	input: PathInput<JavaMap, 'clause.import.wildcard', 'wildcard'>
 ): ReturnType<typeof b.asterisk> => {
-	const unroutedSlot = unroutedIn(input, ['path']);
-	if (unroutedSlot !== undefined) return unrouted('clause.import.wildcard', unroutedSlot);
+	refuseUnheld('clause.import.wildcard', input, ['path']);
 	return b.asterisk(
 		input.path === undefined ? missing('clause.import.wildcard.path') : clause_import_wildcard$253_path(input.path)
 	);
 };
 const comment_block$118 = (input: PathInput<JavaMap, 'comment.block'>): ReturnType<typeof b.blockComment> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('comment.block', unroutedSlot);
+	refuseUnheld('comment.block', input, ['$value']);
 	const text = input.$value;
 	return b.blockComment(text);
 };
 const comment_block_doc$118 = (input: PathInput<JavaMap, 'comment.block.doc'>): ReturnType<typeof b.blockComment> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('comment.block.doc', unroutedSlot);
+	refuseUnheld('comment.block.doc', input, ['$value']);
 	const text = input.$value;
 	if (!new RegExp('^/\\*\\*', 'u').test('/*' + text + '/'))
 		throw new Error('portable build: the block_comment built for comment.block.doc does not read as comment.block.doc');
 	return b.blockComment(text);
 };
 const comment_line$117 = (input: PathInput<JavaMap, 'comment.line'>): ReturnType<typeof b.lineComment> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('comment.line', unroutedSlot);
+	refuseUnheld('comment.line', input, ['$value']);
 	const text = input.$value;
 	return b.lineComment(text);
 };
 const declaration_member_field$274 = (
 	input: PathInput<JavaMap, 'declaration.member.field'>
 ): ReturnType<typeof b.fieldDeclaration> => {
-	const unroutedSlot = unroutedIn(input, ['declarators', 'type']);
-	if (unroutedSlot !== undefined) return unrouted('declaration.member.field', unroutedSlot);
+	refuseUnheld('declaration.member.field', input, ['declarators', 'type'], ['readonly', 'static']);
 	return b.fieldDeclaration({
 		type:
 			input.type === undefined
@@ -18745,8 +18720,7 @@ const declaration_member_field$274 = (
 const declaration_member_field_private$274 = (
 	input: PathInput<JavaMap, 'declaration.member.field.private'>
 ): ReturnType<typeof b.fieldDeclaration> => {
-	const unroutedSlot = unroutedIn(input, ['declarators', 'type']);
-	if (unroutedSlot !== undefined) return unrouted('declaration.member.field.private', unroutedSlot);
+	refuseUnheld('declaration.member.field.private', input, ['declarators', 'type'], ['readonly', 'static']);
 	return b.fieldDeclaration({
 		type:
 			input.type === undefined
@@ -18767,8 +18741,7 @@ const declaration_member_field_private$274 = (
 const declaration_member_field_protected$274 = (
 	input: PathInput<JavaMap, 'declaration.member.field.protected'>
 ): ReturnType<typeof b.fieldDeclaration> => {
-	const unroutedSlot = unroutedIn(input, ['declarators', 'type']);
-	if (unroutedSlot !== undefined) return unrouted('declaration.member.field.protected', unroutedSlot);
+	refuseUnheld('declaration.member.field.protected', input, ['declarators', 'type'], ['readonly', 'static']);
 	return b.fieldDeclaration({
 		type:
 			input.type === undefined
@@ -18789,8 +18762,7 @@ const declaration_member_field_protected$274 = (
 const declaration_member_field_public$274 = (
 	input: PathInput<JavaMap, 'declaration.member.field.public'>
 ): ReturnType<typeof b.fieldDeclaration> => {
-	const unroutedSlot = unroutedIn(input, ['declarators', 'type']);
-	if (unroutedSlot !== undefined) return unrouted('declaration.member.field.public', unroutedSlot);
+	refuseUnheld('declaration.member.field.public', input, ['declarators', 'type'], ['readonly', 'static']);
 	return b.fieldDeclaration({
 		type:
 			input.type === undefined
@@ -18811,8 +18783,7 @@ const declaration_member_field_public$274 = (
 const declaration_variable$205 = (
 	input: PathInput<JavaMap, 'declaration.variable', 'variable'>
 ): ReturnType<typeof b.typePattern> => {
-	const unroutedSlot = unroutedIn(input, ['name', 'type']);
-	if (unroutedSlot !== undefined) return unrouted('declaration.variable', unroutedSlot);
+	refuseUnheld('declaration.variable', input, ['name', 'type']);
 	return b.typePattern({
 		type: input.type === undefined ? missing('declaration.variable.type') : declaration_variable$205_type(input.type),
 		name: input.name === undefined ? missing('declaration.variable.name') : declaration_variable$205_name(input.name)
@@ -18821,8 +18792,7 @@ const declaration_variable$205 = (
 const declaration_variable_constant$205 = (
 	input: PathInput<JavaMap, 'declaration.variable.constant', 'constant'>
 ): ReturnType<typeof b.typePattern> => {
-	const unroutedSlot = unroutedIn(input, ['name', 'type']);
-	if (unroutedSlot !== undefined) return unrouted('declaration.variable.constant', unroutedSlot);
+	refuseUnheld('declaration.variable.constant', input, ['name', 'type']);
 	return b.typePattern({
 		type:
 			input.type === undefined
@@ -18841,8 +18811,7 @@ const expression_assignment_compound_add$174 = (
 		expression_assignment_compound_add$Slots
 	>
 ): ReturnType<typeof b.assignmentExpression> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.assignment.compound.add', unroutedSlot);
+	refuseUnheld('expression.assignment.compound.add', input, ['left', 'right']);
 	return b.assignmentExpression({
 		left: expression_assignment_compound_add$174_left(input.left),
 		right: expression_assignment_compound_add$174_right(input.right),
@@ -18855,8 +18824,7 @@ const expression_assignment_compound_bitwise_and$174 = (
 		expression_assignment_compound_bitwise_and$Slots
 	>
 ): ReturnType<typeof b.assignmentExpression> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.assignment.compound.bitwise_and', unroutedSlot);
+	refuseUnheld('expression.assignment.compound.bitwise_and', input, ['left', 'right']);
 	return b.assignmentExpression({
 		left: expression_assignment_compound_bitwise_and$174_left(input.left),
 		right: expression_assignment_compound_bitwise_and$174_right(input.right),
@@ -18869,8 +18837,7 @@ const expression_assignment_compound_bitwise_or$174 = (
 		expression_assignment_compound_bitwise_or$Slots
 	>
 ): ReturnType<typeof b.assignmentExpression> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.assignment.compound.bitwise_or', unroutedSlot);
+	refuseUnheld('expression.assignment.compound.bitwise_or', input, ['left', 'right']);
 	return b.assignmentExpression({
 		left: expression_assignment_compound_bitwise_or$174_left(input.left),
 		right: expression_assignment_compound_bitwise_or$174_right(input.right),
@@ -18883,8 +18850,7 @@ const expression_assignment_compound_bitwise_xor$174 = (
 		expression_assignment_compound_bitwise_xor$Slots
 	>
 ): ReturnType<typeof b.assignmentExpression> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.assignment.compound.bitwise_xor', unroutedSlot);
+	refuseUnheld('expression.assignment.compound.bitwise_xor', input, ['left', 'right']);
 	return b.assignmentExpression({
 		left: expression_assignment_compound_bitwise_xor$174_left(input.left),
 		right: expression_assignment_compound_bitwise_xor$174_right(input.right),
@@ -18897,8 +18863,7 @@ const expression_assignment_compound_divide$174 = (
 		expression_assignment_compound_divide$Slots
 	>
 ): ReturnType<typeof b.assignmentExpression> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.assignment.compound.divide', unroutedSlot);
+	refuseUnheld('expression.assignment.compound.divide', input, ['left', 'right']);
 	return b.assignmentExpression({
 		left: expression_assignment_compound_divide$174_left(input.left),
 		right: expression_assignment_compound_divide$174_right(input.right),
@@ -18911,8 +18876,7 @@ const expression_assignment_compound_modulo$174 = (
 		expression_assignment_compound_modulo$Slots
 	>
 ): ReturnType<typeof b.assignmentExpression> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.assignment.compound.modulo', unroutedSlot);
+	refuseUnheld('expression.assignment.compound.modulo', input, ['left', 'right']);
 	return b.assignmentExpression({
 		left: expression_assignment_compound_modulo$174_left(input.left),
 		right: expression_assignment_compound_modulo$174_right(input.right),
@@ -18925,8 +18889,7 @@ const expression_assignment_compound_multiply$174 = (
 		expression_assignment_compound_multiply$Slots
 	>
 ): ReturnType<typeof b.assignmentExpression> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.assignment.compound.multiply', unroutedSlot);
+	refuseUnheld('expression.assignment.compound.multiply', input, ['left', 'right']);
 	return b.assignmentExpression({
 		left: expression_assignment_compound_multiply$174_left(input.left),
 		right: expression_assignment_compound_multiply$174_right(input.right),
@@ -18939,8 +18902,7 @@ const expression_assignment_compound_shift_left$174 = (
 		expression_assignment_compound_shift_left$Slots
 	>
 ): ReturnType<typeof b.assignmentExpression> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.assignment.compound.shift_left', unroutedSlot);
+	refuseUnheld('expression.assignment.compound.shift_left', input, ['left', 'right']);
 	return b.assignmentExpression({
 		left: expression_assignment_compound_shift_left$174_left(input.left),
 		right: expression_assignment_compound_shift_left$174_right(input.right),
@@ -18953,8 +18915,7 @@ const expression_assignment_compound_shift_right$174 = (
 		expression_assignment_compound_shift_right$Slots
 	>
 ): ReturnType<typeof b.assignmentExpression> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.assignment.compound.shift_right', unroutedSlot);
+	refuseUnheld('expression.assignment.compound.shift_right', input, ['left', 'right']);
 	return b.assignmentExpression({
 		left: expression_assignment_compound_shift_right$174_left(input.left),
 		right: expression_assignment_compound_shift_right$174_right(input.right),
@@ -18967,8 +18928,7 @@ const expression_assignment_compound_shift_right_unsigned$174 = (
 		expression_assignment_compound_shift_right_unsigned$Slots
 	>
 ): ReturnType<typeof b.assignmentExpression> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.assignment.compound.shift_right_unsigned', unroutedSlot);
+	refuseUnheld('expression.assignment.compound.shift_right_unsigned', input, ['left', 'right']);
 	return b.assignmentExpression({
 		left: expression_assignment_compound_shift_right_unsigned$174_left(input.left),
 		right: expression_assignment_compound_shift_right_unsigned$174_right(input.right),
@@ -18981,8 +18941,7 @@ const expression_assignment_compound_subtract$174 = (
 		expression_assignment_compound_subtract$Slots
 	>
 ): ReturnType<typeof b.assignmentExpression> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.assignment.compound.subtract', unroutedSlot);
+	refuseUnheld('expression.assignment.compound.subtract', input, ['left', 'right']);
 	return b.assignmentExpression({
 		left: expression_assignment_compound_subtract$174_left(input.left),
 		right: expression_assignment_compound_subtract$174_right(input.right),
@@ -18995,8 +18954,7 @@ const expression_binary_arithmetic_add$175 = (
 		expression_binary_arithmetic_add$Slots
 	>
 ): ReturnType<typeof b.binaryExpression> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.binary.arithmetic.add', unroutedSlot);
+	refuseUnheld('expression.binary.arithmetic.add', input, ['left', 'right']);
 	return b.binaryExpression({
 		left:
 			input.left === undefined
@@ -19015,8 +18973,7 @@ const expression_binary_arithmetic_divide$175 = (
 		expression_binary_arithmetic_divide$Slots
 	>
 ): ReturnType<typeof b.binaryExpression> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.binary.arithmetic.divide', unroutedSlot);
+	refuseUnheld('expression.binary.arithmetic.divide', input, ['left', 'right']);
 	return b.binaryExpression({
 		left:
 			input.left === undefined
@@ -19035,8 +18992,7 @@ const expression_binary_arithmetic_modulo$175 = (
 		expression_binary_arithmetic_modulo$Slots
 	>
 ): ReturnType<typeof b.binaryExpression> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.binary.arithmetic.modulo', unroutedSlot);
+	refuseUnheld('expression.binary.arithmetic.modulo', input, ['left', 'right']);
 	return b.binaryExpression({
 		left:
 			input.left === undefined
@@ -19055,8 +19011,7 @@ const expression_binary_arithmetic_multiply$175 = (
 		expression_binary_arithmetic_multiply$Slots
 	>
 ): ReturnType<typeof b.binaryExpression> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.binary.arithmetic.multiply', unroutedSlot);
+	refuseUnheld('expression.binary.arithmetic.multiply', input, ['left', 'right']);
 	return b.binaryExpression({
 		left:
 			input.left === undefined
@@ -19075,8 +19030,7 @@ const expression_binary_arithmetic_subtract$175 = (
 		expression_binary_arithmetic_subtract$Slots
 	>
 ): ReturnType<typeof b.binaryExpression> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.binary.arithmetic.subtract', unroutedSlot);
+	refuseUnheld('expression.binary.arithmetic.subtract', input, ['left', 'right']);
 	return b.binaryExpression({
 		left:
 			input.left === undefined
@@ -19095,8 +19049,7 @@ const expression_binary_bitwise_and$175 = (
 		expression_binary_bitwise_and$Slots
 	>
 ): ReturnType<typeof b.binaryExpression> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.binary.bitwise.and', unroutedSlot);
+	refuseUnheld('expression.binary.bitwise.and', input, ['left', 'right']);
 	return b.binaryExpression({
 		left:
 			input.left === undefined
@@ -19112,8 +19065,7 @@ const expression_binary_bitwise_and$175 = (
 const expression_binary_bitwise_or$175 = (
 	input: ArmInput<PathInput<JavaMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.binary.bitwise.or', unroutedSlot);
+	refuseUnheld('expression.binary.bitwise.or', input, ['left', 'right']);
 	return b.binaryExpression({
 		left:
 			input.left === undefined
@@ -19129,8 +19081,7 @@ const expression_binary_bitwise_or$175 = (
 const expression_binary_bitwise_xor$175 = (
 	input: ArmInput<PathInput<JavaMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.binary.bitwise.xor', unroutedSlot);
+	refuseUnheld('expression.binary.bitwise.xor', input, ['left', 'right']);
 	return b.binaryExpression({
 		left:
 			input.left === undefined
@@ -19149,8 +19100,7 @@ const expression_binary_comparison_equal$175 = (
 		expression_binary_comparison_equal$Slots
 	>
 ): ReturnType<typeof b.binaryExpression> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.binary.comparison.equal', unroutedSlot);
+	refuseUnheld('expression.binary.comparison.equal', input, ['left', 'right']);
 	return b.binaryExpression({
 		left:
 			input.left === undefined
@@ -19169,8 +19119,7 @@ const expression_binary_comparison_greater$175 = (
 		expression_binary_comparison_greater$Slots
 	>
 ): ReturnType<typeof b.binaryExpression> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.binary.comparison.greater', unroutedSlot);
+	refuseUnheld('expression.binary.comparison.greater', input, ['left', 'right']);
 	return b.binaryExpression({
 		left:
 			input.left === undefined
@@ -19189,8 +19138,7 @@ const expression_binary_comparison_greater_equal$175 = (
 		expression_binary_comparison_greater_equal$Slots
 	>
 ): ReturnType<typeof b.binaryExpression> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.binary.comparison.greater_equal', unroutedSlot);
+	refuseUnheld('expression.binary.comparison.greater_equal', input, ['left', 'right']);
 	return b.binaryExpression({
 		left:
 			input.left === undefined
@@ -19209,8 +19157,7 @@ const expression_binary_comparison_less$175 = (
 		expression_binary_comparison_less$Slots
 	>
 ): ReturnType<typeof b.binaryExpression> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.binary.comparison.less', unroutedSlot);
+	refuseUnheld('expression.binary.comparison.less', input, ['left', 'right']);
 	return b.binaryExpression({
 		left:
 			input.left === undefined
@@ -19229,8 +19176,7 @@ const expression_binary_comparison_less_equal$175 = (
 		expression_binary_comparison_less_equal$Slots
 	>
 ): ReturnType<typeof b.binaryExpression> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.binary.comparison.less_equal', unroutedSlot);
+	refuseUnheld('expression.binary.comparison.less_equal', input, ['left', 'right']);
 	return b.binaryExpression({
 		left:
 			input.left === undefined
@@ -19249,8 +19195,7 @@ const expression_binary_comparison_not_equal$175 = (
 		expression_binary_comparison_not_equal$Slots
 	>
 ): ReturnType<typeof b.binaryExpression> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.binary.comparison.not_equal', unroutedSlot);
+	refuseUnheld('expression.binary.comparison.not_equal', input, ['left', 'right']);
 	return b.binaryExpression({
 		left:
 			input.left === undefined
@@ -19269,8 +19214,7 @@ const expression_binary_logical_and$175 = (
 		expression_binary_logical_and$Slots
 	>
 ): ReturnType<typeof b.binaryExpression> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.binary.logical.and', unroutedSlot);
+	refuseUnheld('expression.binary.logical.and', input, ['left', 'right']);
 	return b.binaryExpression({
 		left:
 			input.left === undefined
@@ -19286,8 +19230,7 @@ const expression_binary_logical_and$175 = (
 const expression_binary_logical_or$175 = (
 	input: ArmInput<PathInput<JavaMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.binary.logical.or', unroutedSlot);
+	refuseUnheld('expression.binary.logical.or', input, ['left', 'right']);
 	return b.binaryExpression({
 		left:
 			input.left === undefined
@@ -19306,8 +19249,7 @@ const expression_binary_membership_instanceof$176 = (
 		expression_binary_membership_instanceof$Slots
 	>
 ): ReturnType<typeof b.instanceofExpression> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('expression.binary.membership.instanceof', unroutedSlot);
+	refuseUnheld('expression.binary.membership.instanceof', input, ['left', 'right']);
 	return b.instanceofExpression({
 		left:
 			input.left === undefined
@@ -19322,8 +19264,7 @@ const expression_binary_membership_instanceof$176 = (
 const expression_call$192 = (
 	input: ArmInput<PathInput<JavaMap, 'expression.call', 'call'>, expression_call$Slots>
 ): ReturnType<typeof b.methodInvocation> => {
-	const unroutedSlot = unroutedIn(input, ['arguments', 'callee']);
-	if (unroutedSlot !== undefined) return unrouted('expression.call', unroutedSlot);
+	refuseUnheld('expression.call', input, ['arguments', 'callee']);
 	const arguments$first = (listed(input.arguments) ? input.arguments : [])[0];
 	const arguments$rest = (listed(input.arguments) ? input.arguments : []).slice(1);
 	return b.methodInvocation({
@@ -19343,16 +19284,14 @@ const expression_call$192 = (
 const expression_call_member$192 = (
 	input: ArmInput<PathInput<JavaMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
 ): ReturnType<typeof b.methodInvocation> => {
-	const unroutedSlot = unroutedIn(input, ['arguments', 'callee', 'typeArguments']);
-	if (unroutedSlot !== undefined) return unrouted('expression.call.member', unroutedSlot);
+	refuseUnheld('expression.call.member', input, ['arguments', 'callee', 'typeArguments']);
 	const arguments$first = (listed(input.arguments) ? input.arguments : [])[0];
 	const arguments$rest = (listed(input.arguments) ? input.arguments : []).slice(1);
 	const typeArguments$first = (input.typeArguments ?? [])[0];
 	const typeArguments$rest = (input.typeArguments ?? []).slice(1);
 	const callee$given = input.callee;
 	if (typeof callee$given === 'object' && !isNode(callee$given)) {
-		const unroutedSlot = unroutedIn(callee$given, ['object', 'property']);
-		if (unroutedSlot !== undefined) return unrouted('expression.member', unroutedSlot);
+		refuseUnheld('expression.member', callee$given, ['object', 'property']);
 		return b.methodInvocation.arm({
 			arguments: listed(input.arguments)
 				? arguments$first === undefined
@@ -19392,8 +19331,7 @@ const expression_collection_list$240 = (
 		expression_collection_list$287_240_183$Slots
 	>
 ): ReturnType<typeof b.elementValueArrayInitializer> => {
-	const unroutedSlot = unroutedIn(input, ['elements']);
-	if (unroutedSlot !== undefined) return unrouted('expression.collection.list', unroutedSlot);
+	refuseUnheld('expression.collection.list', input, ['elements']);
 	const elements$first = (input.elements ?? [])[0];
 	const elements$rest = (input.elements ?? []).slice(1);
 	return b.elementValueArrayInitializer(
@@ -19408,8 +19346,7 @@ const expression_collection_list$240 = (
 const expression_conditional$179 = (
 	input: ArmInput<PathInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 ): ReturnType<typeof b.ternaryExpression> => {
-	const unroutedSlot = unroutedIn(input, ['alternative', 'condition', 'consequence']);
-	if (unroutedSlot !== undefined) return unrouted('expression.conditional', unroutedSlot);
+	refuseUnheld('expression.conditional', input, ['alternative', 'condition', 'consequence']);
 	return b.ternaryExpression({
 		condition: expression_conditional$179_condition(input.condition),
 		consequence: expression_conditional$179_consequence(input.consequence),
@@ -19419,8 +19356,7 @@ const expression_conditional$179 = (
 const expression_interpolation$169 = (
 	input: ArmInput<PathInput<JavaMap, 'expression.interpolation', 'interpolation'>, expression_interpolation$Slots>
 ): ReturnType<typeof b.stringInterpolation> => {
-	const unroutedSlot = unroutedIn(input, ['expression']);
-	if (unroutedSlot !== undefined) return unrouted('expression.interpolation', unroutedSlot);
+	refuseUnheld('expression.interpolation', input, ['expression']);
 	return b.stringInterpolation(
 		input.expression === undefined
 			? missing('expression.interpolation.expression')
@@ -19430,8 +19366,7 @@ const expression_interpolation$169 = (
 const expression_lambda$177 = (
 	input: ArmInput<PathInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 ): ReturnType<typeof b.lambdaExpression> => {
-	const unroutedSlot = unroutedIn(input, ['body', 'parameters']);
-	if (unroutedSlot !== undefined) return unrouted('expression.lambda', unroutedSlot);
+	refuseUnheld('expression.lambda', input, ['body', 'parameters']);
 	const parameters$first = (listed(input.parameters) ? input.parameters : [])[0];
 	const parameters$rest = (listed(input.parameters) ? input.parameters : []).slice(1);
 	return b.lambdaExpression({
@@ -19452,8 +19387,7 @@ const expression_lambda$177 = (
 const expression_member$189 = (
 	input: ArmInput<PathInput<JavaMap, 'expression.member', 'member'>, expression_member$325_326_189$Slots>
 ): ReturnType<typeof b.fieldAccess> => {
-	const unroutedSlot = unroutedIn(input, ['object', 'property']);
-	if (unroutedSlot !== undefined) return unrouted('expression.member', unroutedSlot);
+	refuseUnheld('expression.member', input, ['object', 'property']);
 	return b.fieldAccess({
 		object: expression_member$189_object(input.object),
 		property: expression_member$189_property(input.property)
@@ -19462,15 +19396,13 @@ const expression_member$189 = (
 const expression_member$325 = (
 	input: ArmInput<PathInput<JavaMap, 'expression.member', 'member'>, expression_member$325_326_189$Slots>
 ): ReturnType<typeof b.qualifiedSuper> => {
-	const unroutedSlot = unroutedIn(input, ['object', 'property']);
-	if (unroutedSlot !== undefined) return unrouted('expression.member', unroutedSlot);
+	refuseUnheld('expression.member', input, ['object', 'property']);
 	return b.qualifiedSuper(expression_member$325_object(input.object));
 };
 const expression_member$326 = (
 	input: ArmInput<PathInput<JavaMap, 'expression.member', 'member'>, expression_member$325_326_189$Slots>
 ): ReturnType<typeof b.qualifiedThis> => {
-	const unroutedSlot = unroutedIn(input, ['object', 'property']);
-	if (unroutedSlot !== undefined) return unrouted('expression.member', unroutedSlot);
+	refuseUnheld('expression.member', input, ['object', 'property']);
 	return b.qualifiedThis(expression_member$326_object(input.object));
 };
 const expression_member_reference$194 = (
@@ -19479,8 +19411,7 @@ const expression_member_reference$194 = (
 		expression_member_reference$Slots
 	>
 ): ReturnType<typeof b.methodReference> => {
-	const unroutedSlot = unroutedIn(input, ['method', 'object', 'typeArguments']);
-	if (unroutedSlot !== undefined) return unrouted('expression.member_reference', unroutedSlot);
+	refuseUnheld('expression.member_reference', input, ['method', 'object', 'typeArguments']);
 	const typeArguments$first = (input.typeArguments ?? [])[0];
 	const typeArguments$rest = (input.typeArguments ?? []).slice(1);
 	return b.methodReference({
@@ -19498,67 +19429,56 @@ const expression_member_reference$194 = (
 const expression_parenthesized$185 = (
 	input: ArmInput<PathInput<JavaMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
 ): ReturnType<typeof b.parenthesizedExpression> => {
-	const unroutedSlot = unroutedIn(input, ['expression']);
-	if (unroutedSlot !== undefined) return unrouted('expression.parenthesized', unroutedSlot);
+	refuseUnheld('expression.parenthesized', input, ['expression']);
 	return b.parenthesizedExpression(expression_parenthesized$185_expression(input.expression));
 };
 const identifier$1 = (input: PathInput<JavaMap, 'identifier'>): ReturnType<typeof b.identifier> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('identifier', unroutedSlot);
+	refuseUnheld('identifier', input, ['$value']);
 	return b.identifier(typeof input === 'string' ? input : input.$value);
 };
 const identifier_receiver$115 = (input: PathInput<JavaMap, 'identifier.receiver', 'receiver'>) => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('identifier.receiver', unroutedSlot);
+	refuseUnheld('identifier.receiver', input, ['$value']);
 	return 115;
 };
 const identifier_super$116 = (input: PathInput<JavaMap, 'identifier.super', 'super'>) => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('identifier.super', unroutedSlot);
+	refuseUnheld('identifier.super', input, ['$value']);
 	return 116;
 };
 const literal_boolean_false$6 = (input: PathInput<JavaMap, 'literal.boolean.false', 'false'>) => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.boolean.false', unroutedSlot);
+	refuseUnheld('literal.boolean.false', input, ['$value']);
 	return 6;
 };
 const literal_boolean_true$5 = (input: PathInput<JavaMap, 'literal.boolean.true', 'true'>) => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.boolean.true', unroutedSlot);
+	refuseUnheld('literal.boolean.true', input, ['$value']);
 	return 5;
 };
 const literal_character$7 = (
 	input: PathInput<JavaMap, 'literal.character', 'character'>
 ): ReturnType<typeof b.characterLiteral> => {
-	const unroutedSlot = unroutedIn(input, ['content']);
-	if (unroutedSlot !== undefined) return unrouted('literal.character', unroutedSlot);
+	refuseUnheld('literal.character', input, ['content']);
 	return b.characterLiteral(
 		input.content === undefined ? missing('literal.character.content') : literal_character$7_content(input.content)
 	);
 };
 const literal_class$186 = (input: PathInput<JavaMap, 'literal.class', 'class'>): ReturnType<typeof b.classLiteral> => {
-	const unroutedSlot = unroutedIn(input, ['type']);
-	if (unroutedSlot !== undefined) return unrouted('literal.class', unroutedSlot);
+	refuseUnheld('literal.class', input, ['type']);
 	return b.classLiteral(literal_class$186_type(input.type));
 };
 const literal_null$16 = (input: PathInput<JavaMap, 'literal.null', 'null'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('literal.null', unroutedSlot);
+	refuseUnheld('literal.null', input);
 	return 16;
 };
 const literal_number_integer$121 = (
 	input: PathInput<JavaMap, 'literal.number.integer', 'integer'>
 ): ReturnType<typeof b.decimalIntegerLiteral.arm2> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.number.integer', unroutedSlot);
+	refuseUnheld('literal.number.integer', input, ['$value']);
 	const value = input.$value;
 	return typeof value === 'bigint' ? b.decimalIntegerLiteral.arm2(value) : b.decimalIntegerLiteral.arm2(value);
 };
 const literal_number_integer_binary$4 = (
 	input: PathInput<JavaMap, 'literal.number.integer.binary', 'binary'>
 ): ReturnType<typeof b.binaryIntegerLiteral> => {
-	const unroutedSlot = unroutedIn(input, ['$value', 'suffix']);
-	if (unroutedSlot !== undefined) return unrouted('literal.number.integer.binary', unroutedSlot);
+	refuseUnheld('literal.number.integer.binary', input, ['$value', 'suffix']);
 	return b.binaryIntegerLiteral({
 		suffix: input.suffix === undefined ? undefined : literal_number_integer_binary$4_suffix(input.suffix),
 		prefix: '0b',
@@ -19568,16 +19488,14 @@ const literal_number_integer_binary$4 = (
 const literal_number_integer_hex$2 = (
 	input: PathInput<JavaMap, 'literal.number.integer.hex', 'hex'>
 ): ReturnType<typeof b.hexIntegerLiteral> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.number.integer.hex', unroutedSlot);
+	refuseUnheld('literal.number.integer.hex', input, ['$value']);
 	const value = input.$value;
 	return typeof value === 'bigint' ? b.hexIntegerLiteral(value) : b.hexIntegerLiteral(value);
 };
 const literal_number_integer_octal$3 = (
 	input: PathInput<JavaMap, 'literal.number.integer.octal', 'octal'>
 ): ReturnType<typeof b.octalIntegerLiteral> => {
-	const unroutedSlot = unroutedIn(input, ['$value', 'suffix']);
-	if (unroutedSlot !== undefined) return unrouted('literal.number.integer.octal', unroutedSlot);
+	refuseUnheld('literal.number.integer.octal', input, ['$value', 'suffix']);
 	return b.octalIntegerLiteral({
 		suffix: input.suffix === undefined ? undefined : literal_number_integer_octal$3_suffix(input.suffix),
 		prefix: '0o',
@@ -19587,109 +19505,94 @@ const literal_number_integer_octal$3 = (
 const literal_string$329 = (
 	input: ArmInput<PathInput<JavaMap, 'literal.string', 'string'>, literal_string$Slots>
 ): ReturnType<typeof b.stringLiteralLine> => {
-	const unroutedSlot = unroutedIn(input, ['elements']);
-	if (unroutedSlot !== undefined) return unrouted('literal.string', unroutedSlot);
+	refuseUnheld('literal.string', input, ['elements']);
 	return b.stringLiteralLine(...(input.elements ?? []).map(literal_string$329_elements));
 };
 const literal_string$330 = (
 	input: ArmInput<PathInput<JavaMap, 'literal.string', 'string'>, literal_string$Slots>
 ): ReturnType<typeof b.stringLiteralTextBlock> => {
-	const unroutedSlot = unroutedIn(input, ['elements']);
-	if (unroutedSlot !== undefined) return unrouted('literal.string', unroutedSlot);
+	refuseUnheld('literal.string', input, ['elements']);
 	return b.stringLiteralTextBlock({ elements: (input.elements ?? []).map(literal_string$330_elements) });
 };
 const literal_string_escape$130 = (
 	input: PathInput<JavaMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceArm1> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.string.escape', unroutedSlot);
+	refuseUnheld('literal.string.escape', input, ['$value']);
 	const text = input.$value;
 	return b.escapeSequenceArm1(text);
 };
 const literal_string_escape$131 = (
 	input: PathInput<JavaMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceArm2> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.string.escape', unroutedSlot);
+	refuseUnheld('literal.string.escape', input, ['$value']);
 	const text = input.$value;
 	return b.escapeSequenceArm2(text);
 };
 const literal_string_escape$132 = (
 	input: PathInput<JavaMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceArm3> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.string.escape', unroutedSlot);
+	refuseUnheld('literal.string.escape', input, ['$value']);
 	const text = input.$value;
 	return b.escapeSequenceArm3(text);
 };
 const literal_string_escape$133 = (
 	input: PathInput<JavaMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceArm4> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.string.escape', unroutedSlot);
+	refuseUnheld('literal.string.escape', input, ['$value']);
 	const text = input.$value;
 	return b.escapeSequenceArm4(text);
 };
 const literal_string_escape$134 = (
 	input: PathInput<JavaMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceArm5> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.string.escape', unroutedSlot);
+	refuseUnheld('literal.string.escape', input, ['$value']);
 	const text = input.$value;
 	return b.escapeSequenceArm5(text);
 };
 const literal_string_multiline$330 = (
 	input: ArmInput<PathInput<JavaMap, 'literal.string.multiline', 'multiline'>, literal_string_multiline$Slots>
 ): ReturnType<typeof b.stringLiteralTextBlock> => {
-	const unroutedSlot = unroutedIn(input, ['elements']);
-	if (unroutedSlot !== undefined) return unrouted('literal.string.multiline', unroutedSlot);
+	refuseUnheld('literal.string.multiline', input, ['elements']);
 	return b.stringLiteralTextBlock({ elements: (input.elements ?? []).map(literal_string_multiline$330_elements) });
 };
 const literal_string_text$10 = (
 	input: PathInput<JavaMap, 'literal.string.text', 'text'>
 ): ReturnType<typeof b.stringFragment> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.string.text', unroutedSlot);
+	refuseUnheld('literal.string.text', input, ['$value']);
 	return b.stringFragment(typeof input === 'string' ? input : input.$value);
 };
 const literal_string_text$168 = (
 	input: PathInput<JavaMap, 'literal.string.text', 'text'>
 ): ReturnType<typeof b.multilineStringFragment> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.string.text', unroutedSlot);
+	refuseUnheld('literal.string.text', input, ['$value']);
 	return b.multilineStringFragment(typeof input === 'string' ? input : input.$value);
 };
 const pattern_wildcard$67 = (input: PathInput<JavaMap, 'pattern.wildcard', 'wildcard'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('pattern.wildcard', unroutedSlot);
+	refuseUnheld('pattern.wildcard', input);
 	return 67;
 };
 const statement_block$211 = (
 	input: ArmInput<PathInput<JavaMap, 'statement.block', 'block'>, statement_block$Slots>
 ): ReturnType<typeof b.block> => {
-	const unroutedSlot = unroutedIn(input, ['statements']);
-	if (unroutedSlot !== undefined) return unrouted('statement.block', unroutedSlot);
+	refuseUnheld('statement.block', input, ['statements']);
 	return b.block(...(input.statements ?? []).map(statement_block$211_statements));
 };
 const statement_break$216 = (
 	input: PathInput<JavaMap, 'statement.break', 'break'>
 ): ReturnType<typeof b.breakStatement> => {
-	const unroutedSlot = unroutedIn(input, ['label']);
-	if (unroutedSlot !== undefined) return unrouted('statement.break', unroutedSlot);
+	refuseUnheld('statement.break', input, ['label']);
 	return b.breakStatement(input.label === undefined ? undefined : statement_break$216_label(input.label));
 };
 const statement_continue$217 = (
 	input: PathInput<JavaMap, 'statement.continue', 'continue'>
 ): ReturnType<typeof b.continueStatement> => {
-	const unroutedSlot = unroutedIn(input, ['label']);
-	if (unroutedSlot !== undefined) return unrouted('statement.continue', unroutedSlot);
+	refuseUnheld('statement.continue', input, ['label']);
 	return b.continueStatement(input.label === undefined ? undefined : statement_continue$217_label(input.label));
 };
 const statement_import$252 = (
 	input: PathInput<JavaMap, 'statement.import', 'import'>
 ): ReturnType<typeof b.importDeclaration> => {
-	const unroutedSlot = unroutedIn(input, ['argument']);
-	if (unroutedSlot !== undefined) return unrouted('statement.import', unroutedSlot);
+	refuseUnheld('statement.import', input, ['argument'], ['static']);
 	return b.importDeclaration({
 		argument:
 			input.argument === undefined
@@ -19701,8 +19604,7 @@ const statement_import$252 = (
 const statement_return$218 = (
 	input: ArmInput<PathInput<JavaMap, 'statement.return', 'return'>, statement_return$Slots>
 ): ReturnType<typeof b.returnStatement> => {
-	const unroutedSlot = unroutedIn(input, ['expression']);
-	if (unroutedSlot !== undefined) return unrouted('statement.return', unroutedSlot);
+	refuseUnheld('statement.return', input, ['expression']);
 	return b.returnStatement(
 		input.expression === undefined ? undefined : statement_return$218_expression(input.expression)
 	);
@@ -19710,8 +19612,7 @@ const statement_return$218 = (
 const statement_throw$221 = (
 	input: ArmInput<PathInput<JavaMap, 'statement.throw', 'throw'>, statement_throw$Slots>
 ): ReturnType<typeof b.throwStatement> => {
-	const unroutedSlot = unroutedIn(input, ['expression']);
-	if (unroutedSlot !== undefined) return unrouted('statement.throw', unroutedSlot);
+	refuseUnheld('statement.throw', input, ['expression']);
 	return b.throwStatement(
 		input.expression === undefined
 			? missing('statement.throw.expression')
@@ -19721,15 +19622,13 @@ const statement_throw$221 = (
 const statement_try$332 = (
 	input: PathInput<JavaMap, 'statement.try', 'try'>
 ): ReturnType<typeof b.tryStatementFinally> => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('statement.try', unroutedSlot);
+	refuseUnheld('statement.try', input);
 	return b.tryStatementFinally({});
 };
 const type_expression_instantiation$292 = (
 	input: PathInput<JavaMap, 'type.expression.instantiation', 'instantiation'>
 ): ReturnType<typeof b.genericType> => {
-	const unroutedSlot = unroutedIn(input, ['type', 'typeArguments']);
-	if (unroutedSlot !== undefined) return unrouted('type.expression.instantiation', unroutedSlot);
+	refuseUnheld('type.expression.instantiation', input, ['type', 'typeArguments']);
 	const typeArguments$first = (input.typeArguments ?? [])[0];
 	const typeArguments$rest = (input.typeArguments ?? []).slice(1);
 	return b.genericType({
@@ -19747,99 +19646,85 @@ const type_expression_instantiation$292 = (
 	});
 };
 const type_primitive_boolean$109 = (input: PathInput<JavaMap, 'type.primitive.boolean', 'boolean'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('type.primitive.boolean', unroutedSlot);
+	refuseUnheld('type.primitive.boolean', input);
 	return 109;
 };
 const type_primitive_character$106 = (
 	input: PathInput<JavaMap, 'type.primitive.character', 'character' | 'primitive.character'>
 ) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('type.primitive.character', unroutedSlot);
+	refuseUnheld('type.primitive.character', input);
 	return 106;
 };
 const type_primitive_floating$107 = (input: PathInput<JavaMap, 'type.primitive.floating'>) => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('type.primitive.floating', unroutedSlot);
+	refuseUnheld('type.primitive.floating', input, ['$value']);
 	return 107;
 };
 const type_primitive_floating$108 = (input: PathInput<JavaMap, 'type.primitive.floating'>) => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('type.primitive.floating', unroutedSlot);
+	refuseUnheld('type.primitive.floating', input, ['$value']);
 	return 108;
 };
 const type_primitive_floating_float32$107 = (
 	input: PathInput<JavaMap, 'type.primitive.floating.float32', 'float32'>
 ) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('type.primitive.floating.float32', unroutedSlot);
+	refuseUnheld('type.primitive.floating.float32', input);
 	return 107;
 };
 const type_primitive_floating_float64$108 = (
 	input: PathInput<JavaMap, 'type.primitive.floating.float64', 'float64'>
 ) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('type.primitive.floating.float64', unroutedSlot);
+	refuseUnheld('type.primitive.floating.float64', input);
 	return 108;
 };
 const type_primitive_integral$102 = (input: PathInput<JavaMap, 'type.primitive.integral'>) => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral', unroutedSlot);
+	refuseUnheld('type.primitive.integral', input, ['$value']);
 	return 102;
 };
 const type_primitive_integral$103 = (input: PathInput<JavaMap, 'type.primitive.integral'>) => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral', unroutedSlot);
+	refuseUnheld('type.primitive.integral', input, ['$value']);
 	return 103;
 };
 const type_primitive_integral$104 = (input: PathInput<JavaMap, 'type.primitive.integral'>) => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral', unroutedSlot);
+	refuseUnheld('type.primitive.integral', input, ['$value']);
 	return 104;
 };
 const type_primitive_integral$105 = (input: PathInput<JavaMap, 'type.primitive.integral'>) => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral', unroutedSlot);
+	refuseUnheld('type.primitive.integral', input, ['$value']);
 	return 105;
 };
 const type_primitive_integral$106 = (input: PathInput<JavaMap, 'type.primitive.integral'>) => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral', unroutedSlot);
+	refuseUnheld('type.primitive.integral', input, ['$value']);
 	return 106;
 };
 const type_primitive_integral_int16$103 = (input: PathInput<JavaMap, 'type.primitive.integral.int16', 'int16'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int16', unroutedSlot);
+	refuseUnheld('type.primitive.integral.int16', input);
 	return 103;
 };
 const type_primitive_integral_int32$104 = (input: PathInput<JavaMap, 'type.primitive.integral.int32', 'int32'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int32', unroutedSlot);
+	refuseUnheld('type.primitive.integral.int32', input);
 	return 104;
 };
 const type_primitive_integral_int64$105 = (input: PathInput<JavaMap, 'type.primitive.integral.int64', 'int64'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int64', unroutedSlot);
+	refuseUnheld('type.primitive.integral.int64', input);
 	return 105;
 };
 const type_primitive_integral_int8$102 = (input: PathInput<JavaMap, 'type.primitive.integral.int8', 'int8'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int8', unroutedSlot);
+	refuseUnheld('type.primitive.integral.int8', input);
 	return 102;
 };
 const type_primitive_void$110 = (input: PathInput<JavaMap, 'type.primitive.void', 'void'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('type.primitive.void', unroutedSlot);
+	refuseUnheld('type.primitive.void', input);
 	return 110;
 };
 const argument_named = (
 	input: ArmInput<PathInput<JavaMap, 'argument.named'>, argument_named$Slots>
 ): ReturnType<typeof b.elementValuePair> => {
+	refuseOtherPath('argument.named', input);
 	return argument_named$238(input);
 };
 const attribute = (
 	input: ArmInput<PathInput<JavaMap, 'attribute'>, attribute$Slots>
 ): ReturnType<typeof b.markerAnnotation> | ReturnType<typeof b.annotation> => {
+	refuseOtherPath('attribute', input);
 	if (input.path !== undefined && input.arguments === undefined) return attribute$235(input);
 	if (input.arguments !== undefined && input.path !== undefined) return attribute$236(input);
 	throw noFormBuildsError('java', 'attribute', input, [
@@ -19848,40 +19733,49 @@ const attribute = (
 	]);
 };
 const clause_import_wildcard = (input: PathInput<JavaMap, 'clause.import.wildcard'>): ReturnType<typeof b.asterisk> => {
+	refuseOtherPath('clause.import.wildcard', input);
 	return clause_import_wildcard$253(input);
 };
 const comment_block = (input: PathInput<JavaMap, 'comment.block'>): ReturnType<typeof b.blockComment> => {
+	refuseOtherPath('comment.block', input);
 	return comment_block$118(input);
 };
 const comment_block_doc = (input: PathInput<JavaMap, 'comment.block.doc'>): ReturnType<typeof b.blockComment> => {
+	refuseOtherPath('comment.block.doc', input);
 	return comment_block_doc$118(input);
 };
 const comment_line = (input: PathInput<JavaMap, 'comment.line'>): ReturnType<typeof b.lineComment> => {
+	refuseOtherPath('comment.line', input);
 	return comment_line$117(input);
 };
 const declaration_member_field = (
 	input: PathInput<JavaMap, 'declaration.member.field'>
 ): ReturnType<typeof b.fieldDeclaration> => {
+	refuseOtherPath('declaration.member.field', input);
 	return declaration_member_field$274(input);
 };
 const declaration_member_field_private = (
 	input: PathInput<JavaMap, 'declaration.member.field.private'>
 ): ReturnType<typeof b.fieldDeclaration> => {
+	refuseOtherPath('declaration.member.field.private', input);
 	return declaration_member_field_private$274(input);
 };
 const declaration_member_field_protected = (
 	input: PathInput<JavaMap, 'declaration.member.field.protected'>
 ): ReturnType<typeof b.fieldDeclaration> => {
+	refuseOtherPath('declaration.member.field.protected', input);
 	return declaration_member_field_protected$274(input);
 };
 const declaration_member_field_public = (
 	input: PathInput<JavaMap, 'declaration.member.field.public'>
 ): ReturnType<typeof b.fieldDeclaration> => {
+	refuseOtherPath('declaration.member.field.public', input);
 	return declaration_member_field_public$274(input);
 };
 const expression_assignment_compound_add = (
 	input: ArmInput<PathInput<JavaMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
 ): ReturnType<typeof b.assignmentExpression> => {
+	refuseOtherPath('expression.assignment.compound.add', input);
 	return expression_assignment_compound_add$174(input);
 };
 const expression_assignment_compound_bitwise_and = (
@@ -19890,6 +19784,7 @@ const expression_assignment_compound_bitwise_and = (
 		expression_assignment_compound_bitwise_and$Slots
 	>
 ): ReturnType<typeof b.assignmentExpression> => {
+	refuseOtherPath('expression.assignment.compound.bitwise_and', input);
 	return expression_assignment_compound_bitwise_and$174(input);
 };
 const expression_assignment_compound_bitwise_or = (
@@ -19898,6 +19793,7 @@ const expression_assignment_compound_bitwise_or = (
 		expression_assignment_compound_bitwise_or$Slots
 	>
 ): ReturnType<typeof b.assignmentExpression> => {
+	refuseOtherPath('expression.assignment.compound.bitwise_or', input);
 	return expression_assignment_compound_bitwise_or$174(input);
 };
 const expression_assignment_compound_bitwise_xor = (
@@ -19906,6 +19802,7 @@ const expression_assignment_compound_bitwise_xor = (
 		expression_assignment_compound_bitwise_xor$Slots
 	>
 ): ReturnType<typeof b.assignmentExpression> => {
+	refuseOtherPath('expression.assignment.compound.bitwise_xor', input);
 	return expression_assignment_compound_bitwise_xor$174(input);
 };
 const expression_assignment_compound_divide = (
@@ -19914,6 +19811,7 @@ const expression_assignment_compound_divide = (
 		expression_assignment_compound_divide$Slots
 	>
 ): ReturnType<typeof b.assignmentExpression> => {
+	refuseOtherPath('expression.assignment.compound.divide', input);
 	return expression_assignment_compound_divide$174(input);
 };
 const expression_assignment_compound_modulo = (
@@ -19922,6 +19820,7 @@ const expression_assignment_compound_modulo = (
 		expression_assignment_compound_modulo$Slots
 	>
 ): ReturnType<typeof b.assignmentExpression> => {
+	refuseOtherPath('expression.assignment.compound.modulo', input);
 	return expression_assignment_compound_modulo$174(input);
 };
 const expression_assignment_compound_multiply = (
@@ -19930,6 +19829,7 @@ const expression_assignment_compound_multiply = (
 		expression_assignment_compound_multiply$Slots
 	>
 ): ReturnType<typeof b.assignmentExpression> => {
+	refuseOtherPath('expression.assignment.compound.multiply', input);
 	return expression_assignment_compound_multiply$174(input);
 };
 const expression_assignment_compound_shift_left = (
@@ -19938,6 +19838,7 @@ const expression_assignment_compound_shift_left = (
 		expression_assignment_compound_shift_left$Slots
 	>
 ): ReturnType<typeof b.assignmentExpression> => {
+	refuseOtherPath('expression.assignment.compound.shift_left', input);
 	return expression_assignment_compound_shift_left$174(input);
 };
 const expression_assignment_compound_shift_right = (
@@ -19946,6 +19847,7 @@ const expression_assignment_compound_shift_right = (
 		expression_assignment_compound_shift_right$Slots
 	>
 ): ReturnType<typeof b.assignmentExpression> => {
+	refuseOtherPath('expression.assignment.compound.shift_right', input);
 	return expression_assignment_compound_shift_right$174(input);
 };
 const expression_assignment_compound_shift_right_unsigned = (
@@ -19954,6 +19856,7 @@ const expression_assignment_compound_shift_right_unsigned = (
 		expression_assignment_compound_shift_right_unsigned$Slots
 	>
 ): ReturnType<typeof b.assignmentExpression> => {
+	refuseOtherPath('expression.assignment.compound.shift_right_unsigned', input);
 	return expression_assignment_compound_shift_right_unsigned$174(input);
 };
 const expression_assignment_compound_subtract = (
@@ -19962,21 +19865,25 @@ const expression_assignment_compound_subtract = (
 		expression_assignment_compound_subtract$Slots
 	>
 ): ReturnType<typeof b.assignmentExpression> => {
+	refuseOtherPath('expression.assignment.compound.subtract', input);
 	return expression_assignment_compound_subtract$174(input);
 };
 const expression_binary_arithmetic_add = (
 	input: ArmInput<PathInput<JavaMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
+	refuseOtherPath('expression.binary.arithmetic.add', input);
 	return expression_binary_arithmetic_add$175(input);
 };
 const expression_binary_arithmetic_divide = (
 	input: ArmInput<PathInput<JavaMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
+	refuseOtherPath('expression.binary.arithmetic.divide', input);
 	return expression_binary_arithmetic_divide$175(input);
 };
 const expression_binary_arithmetic_modulo = (
 	input: ArmInput<PathInput<JavaMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
+	refuseOtherPath('expression.binary.arithmetic.modulo', input);
 	return expression_binary_arithmetic_modulo$175(input);
 };
 const expression_binary_arithmetic_multiply = (
@@ -19985,6 +19892,7 @@ const expression_binary_arithmetic_multiply = (
 		expression_binary_arithmetic_multiply$Slots
 	>
 ): ReturnType<typeof b.binaryExpression> => {
+	refuseOtherPath('expression.binary.arithmetic.multiply', input);
 	return expression_binary_arithmetic_multiply$175(input);
 };
 const expression_binary_arithmetic_subtract = (
@@ -19993,26 +19901,31 @@ const expression_binary_arithmetic_subtract = (
 		expression_binary_arithmetic_subtract$Slots
 	>
 ): ReturnType<typeof b.binaryExpression> => {
+	refuseOtherPath('expression.binary.arithmetic.subtract', input);
 	return expression_binary_arithmetic_subtract$175(input);
 };
 const expression_binary_bitwise_and = (
 	input: ArmInput<PathInput<JavaMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
+	refuseOtherPath('expression.binary.bitwise.and', input);
 	return expression_binary_bitwise_and$175(input);
 };
 const expression_binary_bitwise_or = (
 	input: ArmInput<PathInput<JavaMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
+	refuseOtherPath('expression.binary.bitwise.or', input);
 	return expression_binary_bitwise_or$175(input);
 };
 const expression_binary_bitwise_xor = (
 	input: ArmInput<PathInput<JavaMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
+	refuseOtherPath('expression.binary.bitwise.xor', input);
 	return expression_binary_bitwise_xor$175(input);
 };
 const expression_binary_comparison_equal = (
 	input: ArmInput<PathInput<JavaMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
+	refuseOtherPath('expression.binary.comparison.equal', input);
 	return expression_binary_comparison_equal$175(input);
 };
 const expression_binary_comparison_greater = (
@@ -20021,6 +19934,7 @@ const expression_binary_comparison_greater = (
 		expression_binary_comparison_greater$Slots
 	>
 ): ReturnType<typeof b.binaryExpression> => {
+	refuseOtherPath('expression.binary.comparison.greater', input);
 	return expression_binary_comparison_greater$175(input);
 };
 const expression_binary_comparison_greater_equal = (
@@ -20029,11 +19943,13 @@ const expression_binary_comparison_greater_equal = (
 		expression_binary_comparison_greater_equal$Slots
 	>
 ): ReturnType<typeof b.binaryExpression> => {
+	refuseOtherPath('expression.binary.comparison.greater_equal', input);
 	return expression_binary_comparison_greater_equal$175(input);
 };
 const expression_binary_comparison_less = (
 	input: ArmInput<PathInput<JavaMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
+	refuseOtherPath('expression.binary.comparison.less', input);
 	return expression_binary_comparison_less$175(input);
 };
 const expression_binary_comparison_less_equal = (
@@ -20042,6 +19958,7 @@ const expression_binary_comparison_less_equal = (
 		expression_binary_comparison_less_equal$Slots
 	>
 ): ReturnType<typeof b.binaryExpression> => {
+	refuseOtherPath('expression.binary.comparison.less_equal', input);
 	return expression_binary_comparison_less_equal$175(input);
 };
 const expression_binary_comparison_not_equal = (
@@ -20050,16 +19967,19 @@ const expression_binary_comparison_not_equal = (
 		expression_binary_comparison_not_equal$Slots
 	>
 ): ReturnType<typeof b.binaryExpression> => {
+	refuseOtherPath('expression.binary.comparison.not_equal', input);
 	return expression_binary_comparison_not_equal$175(input);
 };
 const expression_binary_logical_and = (
 	input: ArmInput<PathInput<JavaMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
+	refuseOtherPath('expression.binary.logical.and', input);
 	return expression_binary_logical_and$175(input);
 };
 const expression_binary_logical_or = (
 	input: ArmInput<PathInput<JavaMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
+	refuseOtherPath('expression.binary.logical.or', input);
 	return expression_binary_logical_or$175(input);
 };
 const expression_binary_membership_instanceof = (
@@ -20068,36 +19988,43 @@ const expression_binary_membership_instanceof = (
 		expression_binary_membership_instanceof$Slots
 	>
 ): ReturnType<typeof b.instanceofExpression> => {
+	refuseOtherPath('expression.binary.membership.instanceof', input);
 	return expression_binary_membership_instanceof$176(input);
 };
 const expression_call = (
 	input: ArmInput<PathInput<JavaMap, 'expression.call'>, expression_call$Slots>
 ): ReturnType<typeof b.methodInvocation> => {
+	refuseOtherPath('expression.call', input);
 	return expression_call$192(input);
 };
 const expression_call_member = (
 	input: ArmInput<PathInput<JavaMap, 'expression.call.member'>, expression_call_member$Slots>
 ): ReturnType<typeof b.methodInvocation> => {
+	refuseOtherPath('expression.call.member', input);
 	return expression_call_member$192(input);
 };
 const expression_conditional = (
 	input: ArmInput<PathInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 ): ReturnType<typeof b.ternaryExpression> => {
+	refuseOtherPath('expression.conditional', input);
 	return expression_conditional$179(input);
 };
 const expression_interpolation = (
 	input: ArmInput<PathInput<JavaMap, 'expression.interpolation'>, expression_interpolation$Slots>
 ): ReturnType<typeof b.stringInterpolation> => {
+	refuseOtherPath('expression.interpolation', input);
 	return expression_interpolation$169(input);
 };
 const expression_lambda = (
 	input: ArmInput<PathInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
 ): ReturnType<typeof b.lambdaExpression> => {
+	refuseOtherPath('expression.lambda', input);
 	return expression_lambda$177(input);
 };
 const expression_member = (
 	input: ArmInput<PathInput<JavaMap, 'expression.member'>, expression_member$Slots>
 ): ReturnType<typeof b.fieldAccess> => {
+	refuseOtherPath('expression.member', input);
 	if (spelledValueIs(input.property, 'super', false))
 		throw new Error('portable build: expression.member\'s property "super" builds only in its holder\'s object slot');
 	if (spelledValueIs(input.property, 'this', false))
@@ -20109,60 +20036,75 @@ const expression_member = (
 const expression_member_reference = (
 	input: ArmInput<PathInput<JavaMap, 'expression.member_reference'>, expression_member_reference$Slots>
 ): ReturnType<typeof b.methodReference> => {
+	refuseOtherPath('expression.member_reference', input);
 	return expression_member_reference$194(input);
 };
 const expression_parenthesized = (
 	input: ArmInput<PathInput<JavaMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 ): ReturnType<typeof b.parenthesizedExpression> => {
+	refuseOtherPath('expression.parenthesized', input);
 	return expression_parenthesized$185(input);
 };
 const identifier = (input: PathInput<JavaMap, 'identifier'>): ReturnType<typeof b.identifier> => {
+	refuseOtherPath('identifier', input);
 	return identifier$1(input);
 };
 const identifier_receiver = (input: PathInput<JavaMap, 'identifier.receiver'>) => {
+	refuseOtherPath('identifier.receiver', input);
 	return identifier_receiver$115(input);
 };
 const identifier_super = (input: PathInput<JavaMap, 'identifier.super'>) => {
+	refuseOtherPath('identifier.super', input);
 	return identifier_super$116(input);
 };
 const literal_boolean_false = (input: PathInput<JavaMap, 'literal.boolean.false'>) => {
+	refuseOtherPath('literal.boolean.false', input);
 	return literal_boolean_false$6(input);
 };
 const literal_boolean_true = (input: PathInput<JavaMap, 'literal.boolean.true'>) => {
+	refuseOtherPath('literal.boolean.true', input);
 	return literal_boolean_true$5(input);
 };
 const literal_character = (input: PathInput<JavaMap, 'literal.character'>): ReturnType<typeof b.characterLiteral> => {
+	refuseOtherPath('literal.character', input);
 	return literal_character$7(input);
 };
 const literal_class = (input: PathInput<JavaMap, 'literal.class'>): ReturnType<typeof b.classLiteral> => {
+	refuseOtherPath('literal.class', input);
 	return literal_class$186(input);
 };
 const literal_null = (input: PathInput<JavaMap, 'literal.null'>) => {
+	refuseOtherPath('literal.null', input);
 	return literal_null$16(input);
 };
 const literal_number_integer = (
 	input: PathInput<JavaMap, 'literal.number.integer'>
 ): ReturnType<typeof b.decimalIntegerLiteral.arm2> | ReturnType<typeof b.decimalIntegerLiteral.arm1> => {
+	refuseOtherPath('literal.number.integer', input);
 	return literal_number_integer$121(input);
 };
 const literal_number_integer_binary = (
 	input: PathInput<JavaMap, 'literal.number.integer.binary'>
 ): ReturnType<typeof b.binaryIntegerLiteral> => {
+	refuseOtherPath('literal.number.integer.binary', input);
 	return literal_number_integer_binary$4(input);
 };
 const literal_number_integer_hex = (
 	input: PathInput<JavaMap, 'literal.number.integer.hex'>
 ): ReturnType<typeof b.hexIntegerLiteral> => {
+	refuseOtherPath('literal.number.integer.hex', input);
 	return literal_number_integer_hex$2(input);
 };
 const literal_number_integer_octal = (
 	input: PathInput<JavaMap, 'literal.number.integer.octal'>
 ): ReturnType<typeof b.octalIntegerLiteral> => {
+	refuseOtherPath('literal.number.integer.octal', input);
 	return literal_number_integer_octal$3(input);
 };
 const literal_string = (
 	input: ArmInput<PathInput<JavaMap, 'literal.string'>, literal_string$Slots>
 ): ReturnType<typeof b.stringLiteralLine> | ReturnType<typeof b.stringLiteralTextBlock> => {
+	refuseOtherPath('literal.string', input);
 	if ((input.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
 		return literal_string$329(input);
 	return literal_string$330(input);
@@ -20175,6 +20117,7 @@ const literal_string_escape = (
 	| ReturnType<typeof b.escapeSequenceArm3>
 	| ReturnType<typeof b.escapeSequenceArm4>
 	| ReturnType<typeof b.escapeSequenceArm5> => {
+	refuseOtherPath('literal.string.escape', input);
 	if ((typeof input.$value !== 'string' || /^(?:(?:[^xu0-7]))$/u.test(input.$value)) && input.$value !== undefined)
 		return literal_string_escape$130(input);
 	if ((typeof input.$value !== 'string' || /^(?:(?:[0-7]{1,3}))$/u.test(input.$value)) && input.$value !== undefined)
@@ -20194,63 +20137,79 @@ const literal_string_escape = (
 const literal_string_multiline = (
 	input: ArmInput<PathInput<JavaMap, 'literal.string.multiline'>, literal_string_multiline$Slots>
 ): ReturnType<typeof b.stringLiteralTextBlock> => {
+	refuseOtherPath('literal.string.multiline', input);
 	return literal_string_multiline$330(input);
 };
 const pattern_wildcard = (input: PathInput<JavaMap, 'pattern.wildcard'>) => {
+	refuseOtherPath('pattern.wildcard', input);
 	return pattern_wildcard$67(input);
 };
 const statement_block = (
 	input: ArmInput<PathInput<JavaMap, 'statement.block'>, statement_block$Slots>
 ): ReturnType<typeof b.block> => {
+	refuseOtherPath('statement.block', input);
 	return statement_block$211(input);
 };
 const statement_break = (input: PathInput<JavaMap, 'statement.break'>): ReturnType<typeof b.breakStatement> => {
+	refuseOtherPath('statement.break', input);
 	return statement_break$216(input);
 };
 const statement_continue = (
 	input: PathInput<JavaMap, 'statement.continue'>
 ): ReturnType<typeof b.continueStatement> => {
+	refuseOtherPath('statement.continue', input);
 	return statement_continue$217(input);
 };
 const statement_import = (input: PathInput<JavaMap, 'statement.import'>): ReturnType<typeof b.importDeclaration> => {
+	refuseOtherPath('statement.import', input);
 	return statement_import$252(input);
 };
 const statement_return = (
 	input: ArmInput<PathInput<JavaMap, 'statement.return'>, statement_return$Slots>
 ): ReturnType<typeof b.returnStatement> => {
+	refuseOtherPath('statement.return', input);
 	return statement_return$218(input);
 };
 const statement_throw = (
 	input: ArmInput<PathInput<JavaMap, 'statement.throw'>, statement_throw$Slots>
 ): ReturnType<typeof b.throwStatement> => {
+	refuseOtherPath('statement.throw', input);
 	return statement_throw$221(input);
 };
 const statement_try = (input: PathInput<JavaMap, 'statement.try'>): ReturnType<typeof b.tryStatementFinally> => {
+	refuseOtherPath('statement.try', input);
 	return statement_try$332(input);
 };
 const type_expression_instantiation = (
 	input: PathInput<JavaMap, 'type.expression.instantiation'>
 ): ReturnType<typeof b.genericType> => {
+	refuseOtherPath('type.expression.instantiation', input);
 	return type_expression_instantiation$292(input);
 };
 const type_primitive_boolean = (input: PathInput<JavaMap, 'type.primitive.boolean'>) => {
+	refuseOtherPath('type.primitive.boolean', input);
 	return type_primitive_boolean$109(input);
 };
 const type_primitive_character = (input: PathInput<JavaMap, 'type.primitive.character'>) => {
+	refuseOtherPath('type.primitive.character', input);
 	return type_primitive_character$106(input);
 };
 const type_primitive_floating = (input: PathInput<JavaMap, 'type.primitive.floating'>) => {
+	refuseOtherPath('type.primitive.floating', input);
 	if (input === 'float') return type_primitive_floating$107(input);
 	if (input === 'double') return type_primitive_floating$108(input);
 	throw noFormBuildsError('java', 'type.primitive.floating', input, []);
 };
 const type_primitive_floating_float32 = (input: PathInput<JavaMap, 'type.primitive.floating.float32'>) => {
+	refuseOtherPath('type.primitive.floating.float32', input);
 	return type_primitive_floating_float32$107(input);
 };
 const type_primitive_floating_float64 = (input: PathInput<JavaMap, 'type.primitive.floating.float64'>) => {
+	refuseOtherPath('type.primitive.floating.float64', input);
 	return type_primitive_floating_float64$108(input);
 };
 const type_primitive_integral = (input: PathInput<JavaMap, 'type.primitive.integral'>) => {
+	refuseOtherPath('type.primitive.integral', input);
 	if (input === 'byte') return type_primitive_integral$102(input);
 	if (input === 'short') return type_primitive_integral$103(input);
 	if (input === 'int') return type_primitive_integral$104(input);
@@ -20259,23 +20218,28 @@ const type_primitive_integral = (input: PathInput<JavaMap, 'type.primitive.integ
 	throw noFormBuildsError('java', 'type.primitive.integral', input, []);
 };
 const type_primitive_integral_int16 = (input: PathInput<JavaMap, 'type.primitive.integral.int16'>) => {
+	refuseOtherPath('type.primitive.integral.int16', input);
 	return type_primitive_integral_int16$103(input);
 };
 const type_primitive_integral_int32 = (input: PathInput<JavaMap, 'type.primitive.integral.int32'>) => {
+	refuseOtherPath('type.primitive.integral.int32', input);
 	return type_primitive_integral_int32$104(input);
 };
 const type_primitive_integral_int64 = (input: PathInput<JavaMap, 'type.primitive.integral.int64'>) => {
+	refuseOtherPath('type.primitive.integral.int64', input);
 	return type_primitive_integral_int64$105(input);
 };
 const type_primitive_integral_int8 = (input: PathInput<JavaMap, 'type.primitive.integral.int8'>) => {
+	refuseOtherPath('type.primitive.integral.int8', input);
 	return type_primitive_integral_int8$102(input);
 };
 const type_primitive_void = (input: PathInput<JavaMap, 'type.primitive.void'>) => {
+	refuseOtherPath('type.primitive.void', input);
 	return type_primitive_void$110(input);
 };
 const literal_number = (input: PathInput<JavaMap, 'literal.number'>) => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.number', unroutedSlot);
+	refuseOtherPath('literal.number', input);
+	refuseUnheld('literal.number', input, ['$value']);
 	if (typeof input.$value === 'bigint' || Number.isSafeInteger(input.$value))
 		return literal_number_integer({ $path: 'literal.number.integer', $value: input.$value });
 	throw noFormBuildsError('java', 'literal.number', input, []);

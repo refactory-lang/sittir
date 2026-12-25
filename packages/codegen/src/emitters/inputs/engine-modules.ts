@@ -19,6 +19,7 @@ export interface RenderEngineEmitInput {
 
 export interface PortableModulesInput {
 	readonly surface: string;
+	readonly query: string;
 	readonly build: string;
 	readonly project: string;
 	readonly map: { readonly module: string; readonly name: string };

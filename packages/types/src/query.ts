@@ -20,8 +20,13 @@ export type NativeSlotReader = (this: object) => unknown;
 
 export type NativeSlots = Readonly<Record<number, Readonly<Record<string, NativeSlotReader>>>>;
 
-/** Each kind's modifiers, by stamped kind id: the plan that tests the modifier on a node of the kind, or `null` for a modifier that depends on the node's context. */
-export type QueryModifiers = Readonly<Record<number, Readonly<Record<string, QueryPlan | null>>>>;
+/** Each kind's vocabulary modifiers. */
+export interface QueryModifiers {
+	/** The plan that tests `modifier` on a node of `kind`: `null` where it depends on the node's context, `undefined` where the kind declares no such modifier. */
+	planOf(kind: number, modifier: string): QueryPlan | null | undefined;
+	/** Whether any kind declares `modifier`. */
+	isDeclared(modifier: string): boolean;
+}
 
 /**
  * How a slot test reads one modifier: the types of the kinds the slot can hold that always carry it, and the stamped ids of the
@@ -37,8 +42,24 @@ export interface SlotModifierRefusal {
 	readonly kind: number;
 }
 
-/** The modifiers the values of each kind's slots can carry, by stamped kind id and slot accessor. */
-export type QuerySlotModifiers = Readonly<Record<number, Readonly<Record<string, Readonly<Record<string, SlotModifierTest | SlotModifierRefusal>>>>>>;
+/** The vocabulary modifiers the values of each kind's slots can carry. */
+export interface QuerySlotModifiers {
+	/** How a test on the slot `slot` of `kind` reads `modifier`; `undefined` where no kind the slot holds declares it. */
+	testOf(kind: number, slot: string, modifier: string): SlotModifierTest | SlotModifierRefusal | undefined;
+	/** Whether a kind held by a slot named `slot`, of any kind, declares `modifier`. */
+	isDeclared(slot: string, modifier: string): boolean;
+}
+
+/** What a language reads at or under a vocabulary path. */
+export interface QueryPath {
+	/** The kinds of the nodes read there. */
+	readonly kinds: readonly number[];
+	/** Whether a node of one of those kinds is read there, or, with no node, its bare kind id. Absent where every one of them is. */
+	readonly reads?: (kind: number, node?: object) => boolean;
+}
+
+/** Each vocabulary path and namespace a language reads; `undefined` for any other. */
+export type QueryPaths = (path: string) => QueryPath | undefined;
 
 declare const CONDITION: unique symbol;
 
@@ -58,9 +79,14 @@ export interface SlotRef<F extends string = never> {
 	/** Holds when a value in the slot has exactly `text`. */
 	eq(text: string): Cond;
 	/**
-	 * Holds when a value in the slot matches `pattern`, as the native `regex` crate reads the pattern's source.
+	 * Holds when a value in the slot matches `pattern`, which is read as JavaScript reads it under the `u` flag, with or without
+	 * that flag. `\w`, `\d` and `\b` know ASCII alone: spell a letter, digit or underscore of any script `[\p{L}\p{N}_]`, and a
+	 * digit `\p{Nd}`. A character that Unicode added or reclassified recently can be judged by another version of Unicode than
+	 * the JavaScript engine's own.
 	 *
-	 * @throws When `pattern` carries a flag, or uses syntax the native matcher cannot compile (a back-reference, a look-around).
+	 * @throws When `pattern` carries a flag other than `u`, is not valid under `u`, or uses a look-around, a back-reference or an
+	 * inline flag. `filter` takes any of these. When the view runs, it throws for a pattern that grows too large to compile, such
+	 * as `\p{L}{1,1000}`, or that names a property the native matcher doesn't know.
 	 */
 	match(pattern: RegExp): Cond;
 	/**
@@ -126,8 +152,8 @@ type MembersOf<K, Members> = Extract<K extends keyof Members ? Members[K] : K, n
  * the view's plan and read only as many nodes as they need.
  *
  * @typeParam T - The elements.
- * @typeParam Ids - Each vocabulary path, mapped to the kind ids the elements' language reads at or under it (`never` where it
- * reads none), which a portable kind narrows by; `{}` takes no portable kind.
+ * @typeParam Ids - Each vocabulary path the elements' language reads, mapped to the kind ids it reads at or under it, which a
+ * portable kind narrows by; `{}` takes no portable kind.
  * @typeParam Members - Each supertype and enum kind id of the elements' language, mapped to the kind ids it holds for, as its
  * `is` guards narrow; `{}` takes only the kinds the elements carry.
  */
@@ -152,18 +178,18 @@ export interface View<T, Ids = {}, Members = {}> extends Iterable<T> {
 	 * The elements that read as a path under the namespace `kind` names, as the namespace's portable guard reads them, narrowed to
 	 * the kinds the language reads there: `ofType(kinds.declaration.member)` selects the nodes `is.declaration.member` holds for.
 	 *
-	 * @param kind - A portable namespace (`portable.kinds.…` at a namespace).
+	 * @param kind - A namespace of the language's portable kinds (`kinds.portable.…` at a namespace).
 	 */
 	ofType<N extends PortableNamespace<keyof Ids & string>>(kind: N): View<NarrowTo<T, Extract<Ids[N['$namespace']], number>>, Ids, Members>;
 	/**
 	 * The elements that read as the vocabulary path `kind` names or a path under it, as the portable guards read them, narrowed
-	 * to the kinds the language reads there. A path the language does not read yields nothing.
+	 * to the kinds the language reads there. A path the language does not read is refused by the type; untyped, it yields nothing.
 	 *
 	 * A path its kinds do not decide is read per element, so the type is an upper bound. An element is read alone, as the portable
 	 * guards read it, without what is written around it: python's `@staticmethod` and `@classmethod` methods read as functions, and
 	 * its property getters and setters as methods.
 	 *
-	 * @param kind - A portable kind (`portable.kinds.…`).
+	 * @param kind - One of the language's portable kinds (`kinds.portable.…`).
 	 */
 	ofType<P extends PortableKind<keyof Ids & string>>(kind: P): View<NarrowTo<T, Extract<Ids[P['$path']], number>>, Ids, Members>;
 	/**

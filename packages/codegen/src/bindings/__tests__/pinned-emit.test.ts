@@ -43,8 +43,6 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			modifiers: {},
-			facts: {},
 			holes: [],
 				decided: {},
 			narrowings: {}
@@ -76,8 +74,6 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			modifiers: {},
-			facts: {},
 			holes: [],
 			decided: {},
 			narrowings: {},
@@ -105,8 +101,6 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			modifiers: {},
-			facts: {},
 			holes: [],
 			decided: {},
 			narrowings: {},
@@ -143,8 +137,6 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			modifiers: {},
-			facts: {},
 			holes: [],
 				decided: {},
 			narrowings: {}
@@ -198,8 +190,6 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			modifiers: {},
-			facts: {},
 			holes: [],
 			decided: {},
 			narrowings: {}
@@ -224,8 +214,6 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			modifiers: {},
-			facts: {},
 			holes: [],
 				decided: {},
 			narrowings: {}
@@ -255,8 +243,6 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			modifiers: {},
-			facts: {},
 			holes: [],
 				decided: {},
 			narrowings: {}
@@ -295,8 +281,6 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			modifiers: {},
-			facts: {},
 			holes: [],
 				decided: {},
 			narrowings: {}
@@ -335,8 +319,6 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			modifiers: {},
-			facts: {},
 			holes: [],
 				decided: {},
 			narrowings: {}
@@ -366,8 +348,6 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			modifiers: {},
-			facts: {},
 			holes,
 			decided: {},
 			narrowings: {}
@@ -422,8 +402,6 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			modifiers: {},
-			facts: {},
 			holes: [],
 				decided: {},
 			narrowings: {}
@@ -483,8 +461,6 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			modifiers: {},
-			facts: {},
 			holes: [],
 			decided: {},
 			narrowings: {}
@@ -540,8 +516,6 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			modifiers: {},
-			facts: {},
 			holes: [],
 			decided: {},
 			narrowings: {}
@@ -587,8 +561,6 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			modifiers: {},
-			facts: {},
 			holes: [],
 			decided: {},
 			narrowings: {}
@@ -624,8 +596,6 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			modifiers: {},
-			facts: {},
 			holes: [],
 				decided: {},
 			narrowings: {}
@@ -748,8 +718,6 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			modifiers: {},
-			facts: {},
 			holes: [],
 			decided: {},
 			narrowings: {}
@@ -795,8 +763,6 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			modifiers: {},
-			facts: {},
 			holes: [],
 			decided: {},
 			narrowings: {}
@@ -847,14 +813,12 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			modifiers: {},
-			facts: {},
 			holes: [],
 			decided: {},
 			narrowings: {}
 		});
 		expect(diagnostics).toEqual([]);
-		expect(text).toContain("import { decimalSpelling, noFormBuildsError } from '@sittir/common/portable/utils';");
+		expect(text).toContain("import { decimalSpelling, noFormBuildsError, refuseOtherPath, refuseUnheld } from '@sittir/common/portable/utils';");
 		expect(text).toContain("const parts = decimalSpelling(input.$value, { integer: 'integer', fraction: 'fraction' }, false);");
 		expect(text).toContain("const parts = decimalSpelling(input.$value, { integer: 'integer', exponent: 'exponent', marker: 'marker' }, true);");
 		expect(text).toContain("if (parts === undefined) return unspelled('literal.number.float', input.$value);");
@@ -876,8 +840,6 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			modifiers: {},
-			facts: {},
 			holes: [],
 			decided: {},
 			narrowings
@@ -925,8 +887,6 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			modifiers: {},
-			facts: {},
 			holes: [],
 			decided: {},
 			narrowings: {}
@@ -958,8 +918,6 @@ describe('the pinned child emits a portable build module', () => {
 				textInputs: [],
 				textValues: [],
 				textKinds: [],
-				modifiers: {},
-				facts: {},
 				holes: [],
 				decided: {},
 			narrowings: {}
@@ -995,8 +953,6 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: ['literal.string.text'],
 			textValues,
 			textKinds: [],
-			modifiers: {},
-			facts: {},
 			holes: [],
 				decided: {},
 			narrowings: {}
@@ -1028,8 +984,6 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			modifiers: {},
-			facts: {},
 			holes: [],
 			narrowings: {},
 		decided: { 'declaration.function': { body: 'statement.block' } }
@@ -1064,8 +1018,6 @@ describe('the pinned child emits a portable build module', () => {
 		textInputs: [],
 		textValues: [],
 		textKinds: [],
-		modifiers: {},
-		facts: {},
 		holes: [],
 		narrowings: {},
 		decided: { 'declaration.function': { body: 'statement.block' } }
@@ -1079,7 +1031,7 @@ describe('the pinned child emits a portable build module', () => {
 		expect(built(stated)).toEqual({ functionDefinition: { body: { block: [] } } });
 		expect(built({ ...stated, decorators: [], doc: undefined })).toEqual(built(stated));
 		for (const slot of ['doc', 'returnType', 'unexpected']) expect(() => built({ ...stated, [slot]: 'x' })).toThrow(`declaration.function has no slot ${slot}`);
-		expect(text).toContain('const unrouted = (owner: string, slot: string): never => {');
+		expect(text).toContain("refuseUnheld('declaration.function', input, [");
 	}, 60_000);
 
 	it('refuses a list for a slot the vocabulary takes as one value or a list where the grammar holds one, as the interpreter does', async () => {
@@ -1120,8 +1072,6 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			modifiers: {},
-			facts: {},
 			holes: [],
 			narrowings: {},
 			decided: { 'declaration.function': { body: 'statement.block', doc: 'literal.string', typeParameters: 'declaration.type_parameter', parameters: 'declaration.parameter' } }
@@ -1179,8 +1129,6 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			modifiers: {},
-			facts: {},
 			holes: [],
 			decided: {},
 			narrowings: {}
@@ -1243,8 +1191,6 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			modifiers: {},
-			facts: {},
 			holes: [],
 			narrowings: {},
 			decided: { 'declaration.owner': Object.fromEntries(ownerSlots.map((slot) => [slot, 'expression.held'])) }
@@ -1341,8 +1287,6 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			modifiers: {},
-			facts: {},
 			holes: [],
 			decided: {},
 			narrowings: {}
@@ -1393,8 +1337,6 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			modifiers: {},
-			facts: {},
 			holes: [],
 			decided: {},
 			narrowings: {}
@@ -1440,8 +1382,6 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			modifiers: { 'expression.call.macro': ['terminated'] },
-			facts: {},
 			holes: [],
 			decided: {},
 			narrowings: {}
@@ -1487,8 +1427,6 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			modifiers: {},
-			facts: {},
 			holes: [],
 			decided: {},
 			narrowings: {}
@@ -1531,8 +1469,6 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			modifiers: {},
-			facts: {},
 			holes: [],
 			decided: {},
 			narrowings: {}
@@ -1573,8 +1509,6 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: ['type.primitive.boolean'],
-			modifiers: {},
-			facts: {},
 			holes: [],
 			decided: {},
 			narrowings: {}
@@ -1653,8 +1587,6 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: ['identifier'],
 			textKinds: [],
-			modifiers: {},
-			facts: { 'declaration.method': ['override', 'static'], 'declaration.property.getter': ['getter', 'override'], 'declaration.property.setter': ['setter'] },
 			holes: [],
 			decided: {},
 			narrowings: {}
@@ -1735,8 +1667,6 @@ describe('the generated build of an arm whose slot a merge mount fills', () => {
 		textInputs: [],
 		textValues: ['identifier'],
 		textKinds: [],
-		modifiers: {},
-		facts: {},
 		holes: [],
 		decided: {},
 		narrowings: {}
@@ -1749,7 +1679,7 @@ describe('the generated build of an arm whose slot a merge mount fills', () => {
 		expect(builder).toContain("if (!(input.typeArguments === undefined)) throw noFormBuildsError('g', 'expression.call.member', input, []);");
 		expect(builder).toContain('return b.call({ content: ');
 		expect(builder).toContain("if (typeof function$given === 'object' && !isNode(function$given) && (function$given.$path === 'expression.member'))");
-		expect(builder).toContain("unroutedIn(function$given, ['object', 'property'])");
+		expect(builder).toContain("refuseUnheld('expression.member', function$given, ['object', 'property'])");
 		expect(builder).toContain('return b.call.arm({ object: ');
 		for (const read of ['expression_member$20$10_object(function$given.object)', 'expression_member$20$10_property(function$given.property)', 'expression_call_member$10_typeArguments(input.typeArguments)'])
 			expect(builder).toContain(read);
@@ -1816,8 +1746,6 @@ describe('the generated build of arms picked by the texts of a slot', () => {
 		textInputs: [],
 		textValues: ['identifier'],
 		textKinds: [],
-		modifiers: {},
-		facts: {},
 		holes: [],
 		decided: {},
 		narrowings: {}
@@ -1855,8 +1783,6 @@ describe('the generated build of a route to the items after a first one', () => 
 		textInputs: [],
 		textValues: ['identifier'],
 		textKinds: [],
-		modifiers: {},
-		facts: {},
 		holes: [],
 		decided: {},
 		narrowings: {}
@@ -1919,8 +1845,6 @@ describe('the generated build of a slot spelled from holes', () => {
 		textInputs: [],
 		textValues: ['identifier'],
 		textKinds: [],
-		modifiers: { 'declaration.method': ['hidden'] },
-		facts: {},
 		holes: [],
 		decided: {},
 		narrowings: {}
@@ -2012,8 +1936,6 @@ describe('the generated build of a form built through the container that sets it
 		textInputs: [],
 		textValues: [],
 		textKinds: [],
-		modifiers: { 'declaration.module.global': ['ambient'], 'declaration.variable': ['ambient'] },
-		facts: {},
 		holes: [],
 		decided: {},
 		narrowings: {}

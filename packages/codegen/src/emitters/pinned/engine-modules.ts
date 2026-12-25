@@ -823,7 +823,6 @@ export function emitApi(builders: B, input: ApiEmitInput, pin: string, kinds: Pi
 		),
 		pair('view', id('viewNode')),
 		...bound.flatMap(({ build, project }) => [
-			pair('portable', id('rows')),
 			pair(
 				'portableModules',
 				freeze(
@@ -833,6 +832,7 @@ export function emitApi(builders: B, input: ApiEmitInput, pin: string, kinds: Pi
 					)
 				)
 			),
+			'queryPaths',
 			'queryModifiers',
 			'querySlotModifiers'
 		])
@@ -844,15 +844,9 @@ export function emitApi(builders: B, input: ApiEmitInput, pin: string, kinds: Pi
 			imported('@sittir/common/engine', specifier('nativeLanguageEngine'), typeSpecifier('ParsedRoot')),
 			...modeImports,
 			imported('./is.js', specifier('isMember'), specifier('membersOf'), typeSpecifier('is')),
-			...bound.flatMap(({ surface, build, map }) => [
-				imported(
-					surface,
-					specifier('rows'),
-					specifier('queryModifiers'),
-					specifier('querySlotModifiers'),
-					typeSpecifier('PortableIs'),
-					typeSpecifier('PortableKinds')
-				),
+			...bound.flatMap(({ surface, query, build, map }) => [
+				values(query, 'queryPaths', 'queryModifiers', 'querySlotModifiers'),
+				types(surface, 'PortableIs', 'PortableKinds'),
 				types(build, 'portableBuild'),
 				types(map.module, map.name)
 			]),

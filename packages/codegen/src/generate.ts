@@ -21,6 +21,7 @@ import { readVocabulary } from './bindings/vocabulary.ts';
 import { grammarInput } from './bindings/input.ts';
 import { vocabularyDiagnostics } from './bindings/derive.ts';
 import { emitPortable } from './emitters/overlays/portable/index.ts';
+import type { PortableTables } from './emitters/projection-input.ts';
 import type { EmitInputs, EmitModule } from './emitters/inputs/index.ts';
 import type { TypesEmitInput } from './emitters/inputs/types.ts';
 import type { OverlayModulePath } from './emitters/overlays/builder-namespace.ts';
@@ -34,9 +35,9 @@ import { completeRenderModule, type RenderModuleBundle } from './emitters/render
 import { loadPackageIdTables } from './compiler/generated-metadata.ts';
 import { assertGrammarJsonInlineIntegrity } from './compiler/inline-sets.ts';
 import { DiagnosticSink, PICK_DIAGNOSTIC_CODES, type CompilerDiagnostic } from './types/diagnostics.ts';
+import { refusedWordsOf } from '@sittir/model/portable-table';
 import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import { REFUSED_WORDS_FILE } from '@sittir/model/grammars';
-import { type PortableBuildTable, refusedWordsOf } from '@sittir/model/portable-table';
 import { assertGatePasses, expectationsInEitherSpelling, FLOORED_PORTABLE_CODES, formatCompilerDiagnostics, formatNamingEvents, fromStaleJoinSeams, GrammarDiagnosticError, REFUSED_PORTABLE_CODES, staleExpectEntries } from './compiler/diagnostics/grammar-diagnostics.ts';
 import { addUnnamedChoiceListener } from './compiler/collect-slots.ts';
 
@@ -81,7 +82,7 @@ export interface GeneratedFiles {
 	portableNodeModel: string | undefined;
 	enrichedShape: string | undefined;
 	portable: string | undefined;
-	portableTable: PortableBuildTable | undefined;
+	portableTables: PortableTables | undefined;
 	portableBuild: string | undefined;
 	refusedWords: string | undefined;
 	emitDiagnostics: readonly GrammarDiagnostic[];
@@ -304,7 +305,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 		const renderModule =
 			draft === undefined
 				? undefined
-				: { emit: completeRenderModule(draft.grammar, draft.emit, await moduleText('src/render/options.rs', join(renderModuleSrcDir(cfg.grammar), 'options.rs'), draft.emit.optionsInput)) };
+				: { emit: await completeRenderModule(draft.grammar, draft.emit, moduleText) };
 		const nativeCrate = nativeCrateInput(cfg.grammar, parserNameOf(grammarPackage(cfg.grammar)));
 		const result: GeneratedFiles = {
 			renderEngine,
@@ -335,7 +336,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			portableNodeModel: portable?.nodeModel,
 			enrichedShape: compilation.evaluated.firstLayerBase === undefined ? undefined : await emitEnrichedShapeSource(pkg, compilation.evaluated.firstLayerBase),
 			portable: portable?.surface,
-			portableTable: portable?.emit.table,
+			portableTables: portable === undefined ? undefined : { read: portable.read, build: portable.emit.table },
 			portableBuild: portableModule?.text,
 			refusedWords: refusedLists.length === 0 ? undefined : await moduleText('src/refused-words.ts', REFUSED_WORDS_FILE, { lists: refusedLists }),
 			portableMap: portable?.map,

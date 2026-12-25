@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { RECORD_HEADER_WORDS, recordArgs, recordLayoutOf, slotRecordForm } from '../record-layout.ts';
+import { argumentsText } from './rust-arguments-text.ts';
 
 describe('recordLayoutOf', () => {
 	it('places the presence bits in words after the header, then each cell in field order, one word each', () => {
@@ -33,7 +34,7 @@ describe('recordLayoutOf', () => {
 	it("names a child's record from a cell, and a list of them from a cell naming the run of their cells", () => {
 		const layout = recordLayoutOf([{ field: 'child', form: slotRecordForm(false, false) }]);
 		expect(layout).toEqual({ words: 3, places: [{ field: 'child', word: 2, run: false }] });
-		expect(recordArgs(layout.places[0]!)).toBe('word = 2');
+		expect(argumentsText(recordArgs(layout.places[0]!))).toBe('word = 2');
 		expect(slotRecordForm(false, true)).toEqual({ tag: 'cell', run: true });
 	});
 
@@ -45,9 +46,9 @@ describe('recordLayoutOf', () => {
 
 describe('recordArgs', () => {
 	it('spells a cell, a list cell, a count and a bit as the derive reads them on a slot', () => {
-		expect(recordArgs({ field: 'a', word: 3, run: false })).toBe('word = 3');
-		expect(recordArgs({ field: 'a', word: 8, run: true })).toBe('word = 8, run');
-		expect(recordArgs({ field: 'a', word: 4, count: true })).toBe('word = 4, count');
-		expect(recordArgs({ field: 'a', word: 2, bit: 7 })).toBe('word = 2, bit = 7');
+		expect(argumentsText(recordArgs({ field: 'a', word: 3, run: false }))).toBe('word = 3');
+		expect(argumentsText(recordArgs({ field: 'a', word: 8, run: true }))).toBe('word = 8, run');
+		expect(argumentsText(recordArgs({ field: 'a', word: 4, count: true }))).toBe('word = 4, count');
+		expect(argumentsText(recordArgs({ field: 'a', word: 2, bit: 7 }))).toBe('word = 2, bit = 7');
 	});
 });

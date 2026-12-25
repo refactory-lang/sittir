@@ -30,6 +30,7 @@ pub mod output;
 mod output_string;
 pub mod points;
 pub mod trivia_table;
+pub mod pattern;
 pub mod prepare;
 pub mod query;
 pub mod nodes;

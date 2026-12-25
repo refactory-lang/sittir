@@ -1,5 +1,4 @@
 import type * as Rust from '@sittir/rust';
-import type { LayoutKindsRef } from '../../compiler/model/layout-kinds.ts';
 import type { BoundaryArm, BoundaryMark } from '../boundary-arms.ts';
 import type {
 	AddressNodeInput,
@@ -30,13 +29,9 @@ export function emitRenderOptions(
 	kinds: PinnedRustKinds
 ): EmitBuilt {
 	const t = pinnedGapsOf(builders, pin);
-	const { path, num, str } = rustKit(t);
-
-	const core = t.qualifiedIdentifier({ name: 'sittir_core' });
-	const inCore = (module: string, name: string) =>
-		t.qualifiedIdentifier({ qualifier: t.qualifiedIdentifier({ qualifier: core, name: module }), name });
+	const { path, num, str, core, inCore, coreMember, layoutKinds } = rustKit(t);
 	const inOptions = (name: string) => inCore('options', name);
-	const addressVariant = (name: string) => t.qualifiedIdentifier({ qualifier: inOptions('AddressNode'), name });
+	const addressVariant = (name: string) => coreMember('options', 'AddressNode', name);
 
 	const newId = (type: string, value: Rust.IntegerLiteral.Bound) =>
 		t.callExpression({ function: type, arguments: t.arguments(value) });
@@ -76,19 +71,10 @@ export function emitRenderOptions(
 
 	const mustUse = () => gap(t.attributeItem(t.attribute({ path: 'must_use' })));
 
-	const layoutKinds = (ref: LayoutKindsRef) => {
-		const type = inCore('layout_kinds', 'LayoutKinds');
-		return 'member' in ref
-			? t.qualifiedIdentifier({ qualifier: type, name: ref.member })
-			: t.callExpression({
-					function: t.qualifiedIdentifier({ qualifier: type, name: 'from_bits' }),
-					arguments: t.arguments(num(ref.bits))
-				});
-	};
 	const mark = (value: BoundaryMark) => {
 		const of = (name: string, argument: ReturnType<typeof siteId> | ReturnType<typeof layoutKinds>) =>
 			t.callExpression({
-				function: t.qualifiedIdentifier({ qualifier: inOptions('BoundaryMark'), name }),
+				function: coreMember('options', 'BoundaryMark', name),
 				arguments: t.arguments(argument)
 			});
 		switch (value.at) {
@@ -310,7 +296,7 @@ export function emitRenderOptions(
 							field('default_arm', kindId(s.defaultId)),
 							field(
 								'strength',
-								t.qualifiedIdentifier({ qualifier: inCore('spacing', 'SeamStrength'), name: s.strength })
+								coreMember('spacing', 'SeamStrength', s.strength)
 							)
 						)
 					)

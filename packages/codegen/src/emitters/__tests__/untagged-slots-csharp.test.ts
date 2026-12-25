@@ -7,6 +7,7 @@ import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import { queryRoutesOf } from '../client-utils.ts';
 import { emitRenderModule, grammarRenderInputs } from '../render-module.ts';
 import { runTemplateEmitter } from '../templates.ts';
+import { nodeRsText } from './node-rs-text.ts';
 
 interface ReaderEmit {
 	readonly nodeMap: Awaited<ReturnType<typeof emitReadyModel>>['nodeMap'];
@@ -22,7 +23,8 @@ async function readerEmit(grammar: string): Promise<ReaderEmit> {
 			...grammarRenderInputs(grammar, { renderRules, renderAs: raw.renderAs, options: raw.options, joins }),
 			envelopePins: undefined
 		});
-		return { nodeMap, halts: [], nodeRs: emitted.nodeRs.contents };
+		const nodeRs = await nodeRsText(emitted);
+		return { nodeMap, halts: [], nodeRs: nodeRs };
 	} catch (error) {
 		if (error instanceof EmitHaltedError) return { nodeMap, halts: error.blocking as readonly GrammarDiagnostic[], nodeRs: '' };
 		throw error;

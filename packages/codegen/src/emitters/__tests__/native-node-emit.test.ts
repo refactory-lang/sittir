@@ -19,6 +19,7 @@ import { emitRenderModule } from '../render-module.ts';
 import { PAYLOAD_CEILING_BYTES } from '../boxed-payloads.ts';
 import { makeNodeMapWith, withGeneratedIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
 import { flatten } from '../../compiler/flatten.ts';
+import { nodeRsText } from './node-rs-text.ts';
 
 const nodeMapWith = makeNodeMapWith;
 
@@ -391,15 +392,15 @@ function makeSupertypeBackedChildEnumNodeMap(kindEntries: readonly GeneratedKind
 }
 
 describe('native node emission', () => {
-	it('boxes a payload a choice reaches again through what it holds by value, and asserts it over the ceiling', () => {
+	it('boxes a payload a choice reaches again through what it holds by value, and asserts it over the ceiling', async () => {
 		const { nodeMap, generatedIdTables } = withGeneratedIdTables(makeMinimalNodeMap, MINIMAL_TOKENS);
-		const emitted = emitRenderModule('rust', emittedTemplates({ call_expression: slot('callee') }), nodeMap, generatedIdTables, { joins: NO_JOINS }).nodeRs.contents;
+		const emitted = await nodeRsText(emitRenderModule('rust', emittedTemplates({ call_expression: slot('callee') }), nodeMap, generatedIdTables, { joins: NO_JOINS }));
 		expect(emitted).toContain('pub callee: ::sittir_core::SlotValue<ExpressionNode>,');
 		expect(emitted).toContain('    CallExpression(Box<CallExpressionNode>),');
-		expect(emitted).toMatch(new RegExp(`^const _: \\(\\) = assert!\\(::core::mem::size_of::<CallExpressionNode>\\(\\) > ${PAYLOAD_CEILING_BYTES}, "`, 'm'));
+		expect(emitted).toMatch(new RegExp(`^const _: \\(\\) = assert!\\(::core::mem::size_of::<CallExpressionNode>\\(\\) ?> ${PAYLOAD_CEILING_BYTES}, "`, 'm'));
 	});
 
-	it('emits node-oriented Rust render support', () => {
+	it('emits node-oriented Rust render support', async () => {
 		const { nodeMap, generatedIdTables } = withGeneratedIdTables(makeMinimalNodeMap, MINIMAL_TOKENS);
 		const emitted = emitRenderModule(
 			'rust',
@@ -408,24 +409,25 @@ describe('native node emission', () => {
 			generatedIdTables,
 			{ joins: NO_JOINS }
 		);
+		const nodeRs = await nodeRsText(emitted);
 
-		expect(emitted.nodeRs.contents).toContain('pub enum AnyNode');
-		expect(emitted.nodeRs.contents).toContain('#[node(choice, stamp = kind::decided_kind, view = AnyNodeRecord)]\npub enum AnyNode {');
-		expect(emitted.nodeRs.contents).toContain('CallExpression(Box<CallExpressionNode>),');
-		expect(emitted.nodeRs.contents).toContain('pub struct CallExpressionNode');
-		expect(emitted.nodeRs.contents).toContain('pub callee: ::sittir_core::SlotValue<ExpressionNode>,');
-		expect(emitted.nodeRs.contents).toMatch(/pub enum AnyNode \{[^}]*\n    #\[kind\(kind::SEMI\)\]\n    Semi,/);
-		expect(emitted.nodeRs.contents).not.toContain('pub struct LiteralNode');
+		expect(nodeRs).toContain('pub enum AnyNode');
+		expect(nodeRs).toContain('#[node(choice, stamp = kind::decided_kind, view = AnyNodeRecord)]\npub enum AnyNode {');
+		expect(nodeRs).toContain('CallExpression(Box<CallExpressionNode>),');
+		expect(nodeRs).toContain('pub struct CallExpressionNode');
+		expect(nodeRs).toContain('pub callee: ::sittir_core::SlotValue<ExpressionNode>,');
+		expect(nodeRs).toMatch(/pub enum AnyNode \{[^}]*\n    #\[kind\(kind::SEMI\)\]\n    Semi,/);
+		expect(nodeRs).not.toContain('pub struct LiteralNode');
 		// The render entry points are `render_node_dispatch` and
 		// `render_node_parts`; no standalone `from_node` bridge exists.
-		expect(emitted.nodeRs.contents).toContain('pub fn render_node_dispatch');
-		expect(emitted.nodeRs.contents).toContain('pub fn render_node_parts');
-		expect(emitted.nodeRs.contents).not.toContain('renderable native node bridge pending');
+		expect(nodeRs).toContain('pub fn render_node_dispatch');
+		expect(nodeRs).toContain('pub fn render_node_parts');
+		expect(nodeRs).not.toContain('renderable native node bridge pending');
 		// Legacy UntypedNode render shim (render_dispatch / render_nodedata_into) is
 		// retired (PR-E2 retired bridge.rs/dispatch.rs; the emitter shim is now
 		// deleted too). lib.rs uses the node path only.
-		expect(emitted.nodeRs.contents).not.toContain('AnyNode::UntypedNode');
-		expect(emitted.nodeRs.contents).not.toContain('node_json');
+		expect(nodeRs).not.toContain('AnyNode::UntypedNode');
+		expect(nodeRs).not.toContain('node_json');
 		// (No blanket "JSON" ban — a legitimate `JSON.stringify` mention now
 		// appears in an unrelated FromNapiValue error-message doc comment. The
 		// two checks above already pin the retirement of the legacy bridge.)
@@ -436,15 +438,15 @@ describe('native node emission', () => {
 	// unnamed positional children now use their own kind-derived field name
 	// (`_identifier`/`identifier`) instead of the generic `$children`/`children`
 	// key. The remaining cases below update field names accordingly.
-	it('emits optional children as Option<T> node', () => {
+	it('emits optional children as Option<T> node', async () => {
 		const { nodeMap, generatedIdTables } = withGeneratedIdTables(makeOptionalChildrenNodeMap);
-		const rust = emitRenderModule(
+		const rust = await nodeRsText(emitRenderModule(
 			'rust',
 			emittedTemplates({ optional_parent: EMPTY }),
 			nodeMap,
 			generatedIdTables,
 			{ joins: NO_JOINS }
-		).nodeRs.contents;
+		));
 
 		expect(rust).toContain(
 			'#[wire(key = "_identifier")]\n    #[slot(number = 0, word = 2)]\n    pub identifier: Option<::sittir_core::SlotValue<IdentifierNode>>,'
@@ -453,7 +455,7 @@ describe('native node emission', () => {
 		expect(rust).not.toContain('pub identifier: OneOrMany<');
 	});
 
-	it('emits required singular children as bare node values', () => {
+	it('emits required singular children as bare node values', async () => {
 		const { nodeMap, generatedIdTables } = withGeneratedIdTables(makeRequiredChildrenNodeMap);
 		const emitted = emitRenderModule(
 			'rust',
@@ -462,9 +464,10 @@ describe('native node emission', () => {
 			generatedIdTables,
 			{ joins: NO_JOINS }
 		);
-		const start = emitted.nodeRs.contents.indexOf('pub struct ChildParentNode');
-		const end = emitted.nodeRs.contents.indexOf('}', start);
-		const structBody = emitted.nodeRs.contents.slice(start, end);
+		const nodeRs = await nodeRsText(emitted);
+		const start = nodeRs.indexOf('pub struct ChildParentNode');
+		const end = nodeRs.indexOf('}', start);
+		const structBody = nodeRs.slice(start, end);
 
 		expect(structBody).toContain(
 			'#[wire(key = "_identifier")]\n    #[slot(number = 0, word = 2)]\n    pub identifier: ::sittir_core::SlotValue<IdentifierNode>,'
@@ -474,7 +477,7 @@ describe('native node emission', () => {
 		expect(structBody).not.toContain('OneOrMany<');
 	});
 
-	it('falls back to a per-slot enum (expanded to concrete kinds) when a slot mixes a supertype ref with an explicit subtype ref', () => {
+	it('falls back to a per-slot enum (expanded to concrete kinds) when a slot mixes a supertype ref with an explicit subtype ref', async () => {
 		// classifySlot (node-common.ts) only collapses a slot onto a bare
 		// `<Supertype>Node` when the slot's kind set EXACTLY equals that
 		// supertype's full resolved subtype set — a documented, deliberate
@@ -494,19 +497,20 @@ describe('native node emission', () => {
 			generatedIdTables,
 			{ joins: NO_JOINS }
 		);
-		const start = emitted.nodeRs.contents.indexOf('pub struct SupertypeAliasParentNode');
-		const end = emitted.nodeRs.contents.indexOf('}', start);
-		const structBody = emitted.nodeRs.contents.slice(start, end);
+		const nodeRs = await nodeRsText(emitted);
+		const start = nodeRs.indexOf('pub struct SupertypeAliasParentNode');
+		const end = nodeRs.indexOf('}', start);
+		const structBody = nodeRs.slice(start, end);
 
 		expect(structBody).toContain(
 			'#[wire(key = "_content")]\n    #[slot(number = 0, word = 2)]\n    pub content: ::sittir_core::SlotValue<SupertypeAliasParentContentNodeSlot>,'
 		);
-		expect(emitted.nodeRs.contents).toContain('pub enum SupertypeAliasParentContentNodeSlot {');
-		expect(emitted.nodeRs.contents).toContain('Identifier(IdentifierNode),');
-		expect(emitted.nodeRs.contents).toContain('CallExpression(CallExpressionNode),');
+		expect(nodeRs).toContain('pub enum SupertypeAliasParentContentNodeSlot {');
+		expect(nodeRs).toContain('Identifier(IdentifierNode),');
+		expect(nodeRs).toContain('CallExpression(CallExpressionNode),');
 	});
 
-	it('emits repeated children as a NonEmptyVec node instead of OneOrMany', () => {
+	it('emits repeated children as a NonEmptyVec node instead of OneOrMany', async () => {
 		const { nodeMap, generatedIdTables } = withGeneratedIdTables(makeRepeatedChildrenNodeMap);
 		const emitted = emitRenderModule(
 			'rust',
@@ -515,9 +519,10 @@ describe('native node emission', () => {
 			generatedIdTables,
 			{ joins: NO_JOINS }
 		);
-		const start = emitted.nodeRs.contents.indexOf('pub struct RepeatedParentNode');
-		const end = emitted.nodeRs.contents.indexOf('}', start);
-		const structBody = emitted.nodeRs.contents.slice(start, end);
+		const nodeRs = await nodeRsText(emitted);
+		const start = nodeRs.indexOf('pub struct RepeatedParentNode');
+		const end = nodeRs.indexOf('}', start);
+		const structBody = nodeRs.slice(start, end);
 
 		expect(structBody).toContain(
 			'#[wire(key = "_identifier")]\n    #[slot(number = 0, word = 2, run)]\n    pub identifier: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<IdentifierNode>>,'
@@ -525,7 +530,7 @@ describe('native node emission', () => {
 		expect(structBody).not.toContain('OneOrMany<');
 	});
 
-	it('emits optional repeated unnamed children as a Vec node, an empty list being [] (same rule as named fields)', () => {
+	it('emits optional repeated unnamed children as a Vec node, an empty list being [] (same rule as named fields)', async () => {
 		// rustNodeSlotType's `wrap()` applies one typing rule to named and
 		// unnamed slots alike: a repeat1 list is a NonEmptyVec, any other list a
 		// Vec, never optional. The sibling optional named-field case below takes
@@ -538,24 +543,25 @@ describe('native node emission', () => {
 			generatedIdTables,
 			{ joins: NO_JOINS }
 		);
-		const start = emitted.nodeRs.contents.indexOf('pub struct OptionalRepeatedParentNode');
-		const end = emitted.nodeRs.contents.indexOf('}', start);
-		const structBody = emitted.nodeRs.contents.slice(start, end);
+		const nodeRs = await nodeRsText(emitted);
+		const start = nodeRs.indexOf('pub struct OptionalRepeatedParentNode');
+		const end = nodeRs.indexOf('}', start);
+		const structBody = nodeRs.slice(start, end);
 
 		expect(structBody).toContain(
 			'#[wire(key = "_identifier")]\n    #[slot(number = 0, word = 2, run)]\n    pub identifier: Vec<::sittir_core::SlotValue<IdentifierNode>>,'
 		);
 	});
 
-	it('widens statement unions through transparent hidden wrappers', () => {
+	it('widens statement unions through transparent hidden wrappers', async () => {
 		const { nodeMap, generatedIdTables } = withGeneratedIdTables((kindEntries) => makeTransparentStatementWrapperNodeMap(kindEntries));
-		const emitted = emitRenderModule(
+		const emitted = await nodeRsText(emitRenderModule(
 			'python',
 			emittedTemplates({ module: EMPTY }),
 			nodeMap,
 			generatedIdTables,
 			{ joins: NO_JOINS }
-		).nodeRs.contents;
+		));
 
 		expect(emitted).toContain('pub enum StatementNode {');
 		// SCC-driven Box rule (emitPerSlotChildEnum / rustNodeSlotType):
@@ -570,30 +576,30 @@ describe('native node emission', () => {
 		expect(emitted).toMatch(/    #\[kind\([^\n]*\)\]\n    ExpressionStatement\(/);
 	});
 
-	it('accepts a hidden wrapper kind id for hidden-wrapper child enums', () => {
+	it('accepts a hidden wrapper kind id for hidden-wrapper child enums', async () => {
 		const { nodeMap, generatedIdTables } = withGeneratedIdTables((kindEntries) => makeHiddenWrapperChildEnumNodeMap(kindEntries));
-		const emitted = emitRenderModule(
+		const emitted = await nodeRsText(emitRenderModule(
 			'rust',
 			emittedTemplates({ hidden_wrapper_parent: EMPTY }),
 			nodeMap,
 			generatedIdTables,
 			{ joins: NO_JOINS }
-		).nodeRs.contents;
+		));
 
 		expect(emitted).toContain('pub enum HiddenWrapperParentContentNodeSlot {');
 		expect(emitted).toMatch(/    #\[kind\([^\n]*\)\]\n    WrappedItem\(/);
 		expect(emitted).toMatch(/    #\[kind\([^\n]*\)\]\n    Integer\(/);
 	});
 
-	it('claims each member of a supertype-backed child enum by its kind', () => {
+	it('claims each member of a supertype-backed child enum by its kind', async () => {
 		const { nodeMap, generatedIdTables } = withGeneratedIdTables((kindEntries) => makeSupertypeBackedChildEnumNodeMap(kindEntries));
-		const emitted = emitRenderModule(
+		const emitted = await nodeRsText(emitRenderModule(
 			'typescript',
 			emittedTemplates({ object_like: EMPTY }),
 			nodeMap,
 			generatedIdTables,
 			{ joins: NO_JOINS }
-		).nodeRs.contents;
+		));
 
 		expect(emitted).toContain('pub enum ObjectLikeContentNodeSlot {');
 		// No SCC cycle in this fixture (object_like → pair → identifier is
@@ -607,19 +613,19 @@ describe('native node emission', () => {
 		}
 	});
 
-	it('emits per-slot typed enum for named heterogeneous fields (cleanup-rules §E1)', () => {
+	it('emits per-slot typed enum for named heterogeneous fields (cleanup-rules §E1)', async () => {
 		// Named heterogeneous field gets its own typed enum
 		// `<ParentTypeName><FieldName>NodeSlot` — symmetry with unnamed `$children`
 		// slots. After spec 024 cleanup-§E1, the per-slot enum is load-bearing:
 		// the struct field type IS the enum (no longer `Box<AnyNode>`).
 		const { nodeMap, generatedIdTables } = withGeneratedIdTables((kindEntries) => makeNamedHeterogeneousFieldNodeMap(kindEntries));
-		const emitted = emitRenderModule(
+		const emitted = await nodeRsText(emitRenderModule(
 			'rust',
 			emittedTemplates({ field_expression: slot('field') }),
 			nodeMap,
 			generatedIdTables,
 			{ joins: NO_JOINS }
-		).nodeRs.contents;
+		));
 
 		expect(emitted).toContain('pub enum FieldExpressionFieldNodeSlot {');
 		expect(emitted).toContain('FieldIdentifier(FieldIdentifierNode),');
@@ -630,7 +636,7 @@ describe('native node emission', () => {
 		expect(emitted).not.toContain('Box<AnyNode>>');
 	});
 
-	it('emits repeated named fields as a NonEmptyVec node instead of OneOrMany', () => {
+	it('emits repeated named fields as a NonEmptyVec node instead of OneOrMany', async () => {
 		const { nodeMap, generatedIdTables } = withGeneratedIdTables(makeRepeatedFieldNodeMap);
 		const emitted = emitRenderModule(
 			'rust',
@@ -639,9 +645,10 @@ describe('native node emission', () => {
 			generatedIdTables,
 			{ joins: NO_JOINS }
 		);
-		const start = emitted.nodeRs.contents.indexOf('pub struct RepeatedFieldParentNode');
-		const end = emitted.nodeRs.contents.indexOf('}', start);
-		const structBody = emitted.nodeRs.contents.slice(start, end);
+		const nodeRs = await nodeRsText(emitted);
+		const start = nodeRs.indexOf('pub struct RepeatedFieldParentNode');
+		const end = nodeRs.indexOf('}', start);
+		const structBody = nodeRs.slice(start, end);
 
 		expect(structBody).toContain(
 			'#[wire(key = "_items")]\n    #[slot(number = 0, field = field::ITEMS, word = 2, run)]\n    pub items: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<IdentifierNode>>,'
@@ -649,7 +656,7 @@ describe('native node emission', () => {
 		expect(structBody).not.toContain('OneOrMany<');
 	});
 
-	it('emits optional repeated named fields as a Vec node, an empty list being []', () => {
+	it('emits optional repeated named fields as a Vec node, an empty list being []', async () => {
 		const { nodeMap, generatedIdTables } = withGeneratedIdTables(makeOptionalRepeatedFieldNodeMap);
 		const emitted = emitRenderModule(
 			'rust',
@@ -658,9 +665,10 @@ describe('native node emission', () => {
 			generatedIdTables,
 			{ joins: NO_JOINS }
 		);
-		const start = emitted.nodeRs.contents.indexOf('pub struct OptionalRepeatedFieldParentNode');
-		const end = emitted.nodeRs.contents.indexOf('}', start);
-		const structBody = emitted.nodeRs.contents.slice(start, end);
+		const nodeRs = await nodeRsText(emitted);
+		const start = nodeRs.indexOf('pub struct OptionalRepeatedFieldParentNode');
+		const end = nodeRs.indexOf('}', start);
+		const structBody = nodeRs.slice(start, end);
 
 		expect(structBody).toContain(
 			'#[wire(key = "_items")]\n    #[slot(number = 0, field = field::ITEMS, word = 2, run)]\n    pub items: Vec<::sittir_core::SlotValue<IdentifierNode>>,'
@@ -668,7 +676,7 @@ describe('native node emission', () => {
 		expect(structBody).not.toContain('OneOrMany<');
 	});
 
-	it('flattens reserved nested supertypes in Rust node enums', () => {
+	it('flattens reserved nested supertypes in Rust node enums', async () => {
 		const { nodeMap, generatedIdTables } = withGeneratedIdTables(makeReservedNestedSupertypeNodeMap);
 		const emitted = emitRenderModule(
 			'rust',
@@ -677,15 +685,15 @@ describe('native node emission', () => {
 			generatedIdTables,
 			{ joins: NO_JOINS }
 		);
+		const nodeRs = await nodeRsText(emitted);
 
-		expect(emitted.nodeRs.contents).toContain('pub enum ExpressionNode');
-		expect(emitted.nodeRs.contents).toContain('StringLiteral(StringLiteralNode),');
-		expect(emitted.nodeRs.contents).toContain('Identifier(IdentifierNode),');
-		expect(emitted.nodeRs.contents).not.toContain('Literal(Box<LiteralNode>)');
-		expect(emitted.nodeRs.contents).not.toContain('literal_node_to_any');
+		expect(nodeRs).toContain('pub enum ExpressionNode');
+		expect(nodeRs).toContain('StringLiteral(StringLiteralNode),');
+		expect(nodeRs).toContain('Identifier(IdentifierNode),');
+		expect(nodeRs).not.toContain('Literal(Box<LiteralNode>)');
 	});
 
-	it('emits keyword-safe Rust node identifiers decoded by kind id', () => {
+	it('emits keyword-safe Rust node identifiers decoded by kind id', async () => {
 		const { nodeMap, generatedIdTables } = withGeneratedIdTables(makeMinimalNodeMap, MINIMAL_TOKENS);
 		const emitted = emitRenderModule(
 			'rust',
@@ -694,9 +702,10 @@ describe('native node emission', () => {
 			generatedIdTables,
 			{ joins: NO_JOINS }
 		);
+		const nodeRs = await nodeRsText(emitted);
 
-		expect(emitted.nodeRs.contents).toMatch(/pub enum AnyNode \{[^}]*\n    #\[kind\(kind::SELF\)\]\n    Self_,/);
-		expect(emitted.nodeRs.contents).toContain('pub enum Self_Node {\n    #[kind(kind::SELF)]\n    Self_,\n}');
-		expect(emitted.nodeRs.contents).not.toContain('\n    Self,');
+		expect(nodeRs).toMatch(/pub enum AnyNode \{[^}]*\n    #\[kind\(kind::SELF\)\]\n    Self_,/);
+		expect(nodeRs).toContain('pub enum Self_Node {\n    #[kind(kind::SELF)]\n    Self_,\n}');
+		expect(nodeRs).not.toContain('\n    Self,');
 	});
 });

@@ -83,6 +83,10 @@ See [AGENTS.md § Wave-style decomposition before commits](../../AGENTS.md).
 // caller below and re-exported so this module's public surface keeps it.
 ```
 
+### `packages/tools/src/validate/common.ts::loadPathReader`
+
+Reads a node of a grammar as its vocabulary path: by the generated path function of its kind, or by the one path a kind without a function reads as. `undefined` for a grammar with no bindings.
+
 ### `packages/tools/src/validate/common.ts::SlotArity`
 
 ```text
@@ -2065,3 +2069,11 @@ The places where a grammar map does not fit the vocabulary: each `fitsNoDefault`
 ### `packages/tools/src/portable/misfits.ts::portableMisfits`
 
 A grammar's misfits (`misfitsOf`) under its package tsconfig, read from its committed portable map without regenerating. The misfit ratchet (`packages/tools/tests/portable-misfit-ratchet.test.ts`) holds each count exactly at its ceiling in `portable-misfits.ceiling.json` beside it: a rise fails, and a fall asks for the ceiling to be lowered. Every grammar with a portable map has a ceiling.
+
+### `packages/tools/src/validate/encode-stack.ts::heightKinds`
+
+The structs of `node.rs` with a field stamped `#[height]`, read with sittir's rust engine. A file with none is refused.
+
+### `packages/tools/src/validate/encode-stack.ts::codecBounds`
+
+`RECURSION_LIMIT` and `ENCODE_STACK_BUDGET` as `codec.rs` declares them, read with sittir's rust engine. A missing one is refused.

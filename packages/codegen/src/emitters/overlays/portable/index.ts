@@ -17,6 +17,9 @@ import { uncoveredListPresets } from './list-presets.ts';
 import type { Body } from '@sittir/model/render-body';
 import { ownTextClaimsOf, portableFactOf, presenceKeywordOf, readTestOf, slotSubjectOf } from './read-tests.ts';
 import { emitPortableSurface } from './surface.ts';
+import { namespaceTree } from './namespaces.ts';
+import { portableReadTable } from './read-table.ts';
+import type { PortableReadTable } from '@sittir/model/portable-read-table';
 import { emitPortableMap, type PortableMapOutput } from './portable-map.ts';
 import { grammarMapName, scalarInputsOf, VOCABULARY_MODULE } from './grammar-map.ts';
 import type { ExactSlots } from './exact.ts';
@@ -43,6 +46,7 @@ const withHeldSlots = (table: PortableBuildTable, exact: ExactSlots): PortableBu
 export interface PortableOutputs {
 	readonly nodeModel: string;
 	readonly surface: string;
+	readonly read: PortableReadTable;
 	readonly emit: PortableEmitInput<PortableBuildTable>;
 	readonly map: PortableMapOutput;
 	readonly pickDiagnostics: readonly PickDiagnostic[];
@@ -53,15 +57,19 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 	const typeOf = (kind: string) => findKindEntry(kindEntries, kind)?.id;
 	const readTest = (entry: ReadEntry) => readTestOf(entry, input.model, slotSubjectOf(nodeMap), presenceKeywordOf(nodeMap), typeOf);
 	const kindIdOf = (kind: string) => kindDiscriminantExpr(kind, nodeMap, kindEntries);
+	const root = namespaceTree(routes.readEntries, input.vocabulary.aliases);
+	const fixedText = fixedTextKinds(nodeMap, kindEntries);
+	const literals = [...valueTokensOf(routes, new Map(fixedText))].sort();
 	const modifierTest = (entry: ReadEntry) => readTest({ ...entry, guards: undefined });
 	const factOf = (entry: ReadEntry) =>
 		portableFactOf(entry, entry.claim.modifier === undefined ? readTest(entry) : modifierTest(entry), input.model, slotSubjectOf(nodeMap), (container, slot) => routes.containers.get(container)?.slots?.find((candidate) => candidate.slot.name === slot)?.name);
 	const typesOf = (kind: string): readonly number[] => [...new Set(membershipKindsOf([kind], nodeMap).flatMap((member) => typeOf(member) ?? []))];
-	const flags = new Map<string, ReadonlyMap<string, QueryPlan | null>>();
+	const flags = new Map<number, ReadonlyMap<string, QueryPlan | null>>();
 	const plansByKind = new Map<string, ReadonlyMap<string, QueryPlan | null>>();
 	const flagTypes: (readonly [string, readonly string[]])[] = [];
 	for (const kind of [...new Set([...routes.slots.keys(), ...routes.readEntries.keys()])].sort()) {
-		if (typeOf(kind) === undefined) continue;
+		const id = typeOf(kind);
+		if (id === undefined) continue;
 		const plans = modifierPlansOf({
 			kind,
 			slots: routes.slots.get(kind) ?? [],
@@ -73,7 +81,6 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 			typesOf
 		});
 		if (plans.size === 0) continue;
-		const id = kindIdOf(kind);
 		const claimed = flags.get(id);
 		if (claimed !== undefined && JSON.stringify([...claimed]) !== JSON.stringify([...plans])) throw new Error(`portable: kind id ${id} ('${kind}') has two modifier tables`);
 		flags.set(id, plans);
@@ -129,8 +136,6 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 			textInputs: map.textInputs,
 			textValues: map.textValues,
 			textKinds: [...input.vocabulary.kinds.keys()].filter((path) => textKind(input.vocabulary, path)).sort(byCodepoint),
-			modifiers: Object.fromEntries(map.modifiers),
-			facts: Object.fromEntries(map.facts),
 			holes: build.holes,
 			readsEmptyWhenAbsent: Object.fromEntries(
 				Object.entries(build.table.paths).flatMap(([path, row]) => {
@@ -170,16 +175,25 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 			nodeType: grammarNodeTypeName(nodeMap.name),
 			namespaces: input.vocabulary.namespaces,
 			aliases: input.vocabulary.aliases,
+			root,
+			kindIdOf,
+			fixedText: fixedText.map(([kind, text]) => [kindIdOf(kind), text] as const),
+			literals: literals.map(kindIdOf),
+			modifierTypes: flagTypes,
+			slotModifierTypes: slotFlagTypes
+		}),
+		read: portableReadTable({
+			root,
+			namespaces: input.vocabulary.namespaces,
+			aliases: input.vocabulary.aliases,
 			routes,
 			readTest,
 			factOf,
-			kindIdOf,
-			fixedText: fixedTextKinds(nodeMap, kindEntries).map(([kind, text]) => [kindIdOf(kind), text] as const),
-			literals: [...valueTokensOf(routes, new Map(fixedTextKinds(nodeMap, kindEntries)))].sort().map(kindIdOf),
-			modifiers: [...flags],
-			modifierTypes: flagTypes,
-			slotModifiers: [...slotFlags].map(([id, { slots }]) => [id, slots] as const),
-			slotModifierTypes: slotFlagTypes
+			typeOf,
+			fixedText,
+			literals,
+			modifiers: flags,
+			slotModifiers: new Map([...slotFlags].map(([id, { slots }]) => [id, slots]))
 		})
 	};
 }

@@ -117,7 +117,7 @@ describe('the bindings of a rule whose two fields are renamed together', () => {
 		writeSittirGrammarPackage(pkg, baseModule, 'bindtest');
 		writeFileSync(
 			join(pkg, BINDINGS_MODULE),
-			printBindingsModule({ ...bindings, renames: {} }, 'h')
+			(await printBindingsModule('probe', { ...bindings, renames: {} }, 'h'))
 				.replace("'../codegen/src/dsl/dsl-authoring.ts'", JSON.stringify(join(__dirname, '../../dsl/dsl-authoring.ts')))
 				.replace(/^\/\/\/ <reference.*\n/m, '')
 		);

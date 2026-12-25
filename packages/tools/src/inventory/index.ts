@@ -2,7 +2,6 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import type { NodeModelRecord } from '@sittir/model/node-model';
 import { relative } from 'node:path';
-import { portableRowHasFacts } from '@sittir/common/engine';
 import { bindingIssues, compileQuery } from './bindings.ts';
 import {
 	type GrammarBindings,
@@ -22,6 +21,7 @@ import {
 	grammarInput,
 	loadBindingsHash,
 	modelNode,
+	portableRowHasFacts,
 	printBindingsModule,
 	readVocabulary,
 	resolveRoutes,
@@ -111,7 +111,7 @@ export async function bindingsModule(grammar: GrammarName): Promise<BindingsModu
 		model: input.model
 	});
 	await invoke('grammarDiagnostics', 'assertGatePasses', diagnostics, undefined);
-	return { text: printBindingsModule(bindings, grammarBindingsHash(grammar)), bindings, report };
+	return { text: await printBindingsModule(grammar, bindings, grammarBindingsHash(grammar)), bindings, report };
 }
 
 export async function generatedLayerFixpoint(grammar: GrammarName): Promise<readonly GrammarDiagnostic[]> {

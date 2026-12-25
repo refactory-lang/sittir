@@ -5,7 +5,7 @@ import { routeReadOf } from '../../common/src/record-view.ts';
 import type { QueryPlan } from '@sittir/types';
 import python from '../src/index.ts';
 import { hooks } from '../src/api.ts';
-import { queryModifiers } from '../src/portable/index.ts';
+import { queryModifiers } from '../src/portable/query.ts';
 import { TSKindId } from '../src/types.ts';
 import { querySlots } from '../src/utils.ts';
 
@@ -65,7 +65,7 @@ describe('c.is(\'trailingComma\') on a bare tuple in a where condition', () => {
 			return walk(step);
 		};
 		expect([...hooks.wrap(data, native).$query().$descendants.ofType(py.kinds.ExpressionList).where((c) => c.is('trailingComma'))]).toHaveLength(1);
-		expect(steps).toContainEqual(expect.objectContaining({ kinds: [TSKindId.ExpressionList], plan: queryModifiers[TSKindId.ExpressionList]!['trailingComma'] }));
+		expect(steps).toContainEqual(expect.objectContaining({ kinds: [TSKindId.ExpressionList], plan: queryModifiers.planOf(TSKindId.ExpressionList, 'trailingComma') }));
 	});
 });
 

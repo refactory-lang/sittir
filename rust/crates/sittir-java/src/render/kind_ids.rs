@@ -1,10 +1,9 @@
 // @generated from packages/java/.sittir/src/parser.c - do not hand-edit.
 // Per-kind numeric ID constants matching the TS-side `TSKindId` enum.
 //
-// IDs come from `enum ts_symbol_identifiers` in parser.c (KindID
-// runtime migration design, 2026-04-30). Use these constants when
-// matching on `KindId` values; the inner u16 is the parser.c-derived
-// symbol id.
+// IDs come from `enum ts_symbol_identifiers` in parser.c. Use these
+// constants when matching on `KindId` values; the inner u16 is the
+// parser.c-derived symbol id.
 
 use ::sittir_core::types::KindId;
 

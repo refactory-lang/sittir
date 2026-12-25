@@ -1,8 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { holds } from '../../common/src/query-holds.ts';
+import { holds } from '../../codegen/src/bindings/plan-holds.ts';
+import { identityOf } from '../../common/tests/support/occurrences.ts';
+import { conditionReads, readRowsOf } from '../../common/tests/support/probed.ts';
+import { slotSubjects } from '../../common/tests/support/slot-subjects.ts';
 import python from '../src/index.ts';
 import { hooks } from '../src/api.ts';
 import { createEngine } from '@sittir/common';
+import { nodeAddressOf, treeOf } from '@sittir/common/utils';
+import { routeReadOf } from '../../common/src/record-view.ts';
 import type { QueryPlan } from '@sittir/types';
 
 const py = await createEngine(python);
@@ -31,7 +36,7 @@ const textOf = (source: string, node: unknown): string => {
 	return source.slice(span.start, span.end);
 };
 const firstLine = (source: string, node: unknown): string => textOf(source, node).split('\n')[0]!;
-const occurrence = (node: unknown): string => `${(node as Spanned).$type}@${spanOf(node).start}-${spanOf(node).end}`;
+const occurrence = (node: unknown): string => identityOf(node);
 
 const root = py.parse(SOURCE);
 const descendants = () => root.$query().$descendants;
@@ -163,7 +168,7 @@ describe('traversal', () => {
 type NameRecorder = { readonly name: { eq(text: string): never; match(pattern: RegExp): never } };
 type Combinable = { and(other: unknown): never; not(): never };
 
-const slotOf = (kind: number, accessor: string) => ({ slots: { [kind]: hooks.querySlots[kind]!.find(([name]) => name === accessor)![1] } });
+const slotOf = slotSubjects(hooks.querySlots);
 
 describe('where', () => {
 	const NAME = slotOf(K.FunctionDefinition, 'name');
@@ -192,6 +197,24 @@ describe('where', () => {
 			expect(native.length).toBeGreaterThan(0);
 		});
 	}
+
+	it.each(['arena', 'object'] as const)('counts a keyword as often as it is written, natively and in the JavaScript evaluator, in %s storage', async (nodeStorage) => {
+		using engine = await createEngine(python, { nodeStorage });
+		const [prefix] = engine.parse('from ..a import b\n').$query().$descendants.ofType(engine.kinds.ImportPrefix);
+		const dots = slotOf(K.ImportPrefix, 'dots');
+		const isDot: QueryPlan = { op: 'is', self: true, types: [K.Dot] };
+		const plans: readonly (readonly [QueryPlan, boolean])[] = [
+			[{ op: 'present', ...dots }, true],
+			[{ op: 'count', ...dots, min: 2 }, true],
+			[{ op: 'count', ...dots, min: 3 }, false],
+			[{ op: 'is', ...dots, types: [K.Dot] }, true],
+			[{ op: 'child', ...dots, anchor: 'rest', of: isDot }, true],
+			[{ op: 'child', ...dots, anchor: 'only', of: isDot }, false]
+		];
+		const natively = plans.map(([plan]) => treeOf(prefix!)!.query!.planHolds([nodeAddressOf(prefix!)!], plan, routeReadOf(prefix!))[0]);
+		expect(natively).toEqual(plans.map(([, expected]) => expected));
+		expect(plans.map(([plan]) => conditionReads(readRowsOf('python', hooks.querySlots), prefix!, { up: 0, via: [], plan }))).toEqual(natively);
+	});
 
 	it('evaluates over a slot view and over the children', () => {
 		const defs = [
@@ -277,14 +300,14 @@ describe('where', () => {
 		expect(() => defs.where((c) => (c.name as unknown as () => never)())).toThrow();
 		expect(() => defs.where((() => true) as never)).toThrow(/recorded condition/);
 		expect(() => defs.where((c) => c.name.match(/a/i))).toThrow(/flags/);
+		expect(() => defs.where((c) => c.name.match(/(a)\1/))).toThrow(/back-reference/);
 	});
 
-	it('refuses a pattern the native matcher cannot compile when it runs', () => {
-		expect(() => [
-			...descendants()
-				.ofType(K.FunctionDefinition)
-				.where((c) => c.name.match(/(a)\1/))
-		]).toThrow();
+	it('refuses a pattern that grows too large for the native matcher when it runs', () => {
+		const large = descendants()
+			.ofType(K.FunctionDefinition)
+			.where((c) => c.name.match(/\p{L}{1,1000}/u));
+		expect(() => [...large]).toThrow(/grows too large/);
 	});
 });
 
@@ -350,17 +373,17 @@ describe('the view verbs', () => {
 });
 
 describe('refusals', () => {
-	it('a built node has no $query, and engine.query says to parse its text and query that', () => {
+	it('a built node has no $query, and engine.query names the way through render and parse', () => {
 		const built = py.build.parameters();
 		expect((built as { $query?: unknown }).$query).toBeUndefined();
-		expect(() => py.query(built as never)).toThrow('engine.parse(String(node)).$query()');
+		expect(() => py.query(built as never)).toThrow(/render it, parse the text, and query the root/);
 	});
 
 	it('a $with draft has no $query, and engine.query refuses it', () => {
 		const fn = descendants().ofType(K.FunctionDefinition).find()!;
 		const draft = fn.$with.name(py.build.identifier('z'));
 		expect((draft as { $query?: unknown }).$query).toBeUndefined();
-		expect(() => py.query(draft as never)).toThrow('engine.parse(String(node)).$query()');
+		expect(() => py.query(draft as never)).toThrow(/render it, parse the text, and query the root/);
 	});
 
 	describe.each(['object', 'arena'] as const)('a parsed leaf in %s storage', (nodeStorage) => {

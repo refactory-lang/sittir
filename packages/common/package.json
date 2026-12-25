@@ -78,6 +78,11 @@
 			"import": "./dist/portable/index.js",
 			"default": "./dist/portable/index.js"
 		},
+		"./portable/guards": {
+			"types": "./dist/portable/guards.d.ts",
+			"import": "./dist/portable/guards.js",
+			"default": "./dist/portable/guards.js"
+		},
 		"./portable/utils": {
 			"types": "./dist/portable/utils.d.ts",
 			"import": "./dist/portable/utils.js",
@@ -158,6 +163,11 @@
 				"types": "./dist/portable/index.d.ts",
 				"import": "./dist/portable/index.js",
 				"default": "./dist/portable/index.js"
+			},
+			"./portable/guards": {
+				"types": "./dist/portable/guards.d.ts",
+				"import": "./dist/portable/guards.js",
+				"default": "./dist/portable/guards.js"
 			},
 			"./portable/utils": {
 				"types": "./dist/portable/utils.d.ts",

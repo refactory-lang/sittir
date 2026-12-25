@@ -63,7 +63,7 @@ export async function exportedStringsInProcess(code: string): Promise<Record<str
 			if (declarator.$type !== K.VariableDeclaratorPlain) continue;
 			const name = declarator.name();
 			const value = declarator.value();
-			if (name.$type === K.Identifier && isNode(value) && value.$type === K.StringDouble) strings[spelled(name)] = JSON.parse(spelled(value)) as string;
+			if (name.$type === K.Identifier && isNode(value) && (value.$type === K.StringSingle || value.$type === K.StringDouble)) strings[spelled(name)] = spelled(value).slice(1, -1);
 		}
 	}
 	return strings;

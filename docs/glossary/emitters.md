@@ -221,7 +221,7 @@ It imports no wrapper: built nodes render themselves, so `factories → utils �
 
 ### `packages/codegen/src/emitters/pinned/engine-modules.ts::emitApi`
 
-The grammar's `api.ts`: the implementation a language descriptor loads. It declares the grammar's `LanguageAPI` (the builder namespaces, the guards' and kind ids' types, `kindId`, the grammar's `TSKindId`, the kind-to-node-type map keyed by each kind's ir key, the parsed root, the node union, the render options, and `indentChar`, which names the grammar's `IndentChar` alias from `options.ts`, and `empty`, the grammar's type-map member naming each kind's empty form) and exports `hooks`, which wire the package's render module hash, the builder table and trivia facts (joined by the grammar's comment coercer, `commentCoercer`, when it has a default trivia form, so a loose trivia string builds a comment), a native engine per engine through the shared `nativeLanguageEngine` adapter over `createRenderEngine`, and `wrapNode` for a parsed root and its tree, and `membership` (`isMember`, `membersOf`), the guards' member sets, from which a query's `ofType` takes the kinds it selects. The `hydrate` hook points to the existing `hydrateChild`, so factories resolve bound list stubs through the grammar's single child-hydration implementation. `setters` loads `factories/setters.ts`, and `view` is `viewNode`, which shows an object engine's data as a node. A grammar with bindings (`portable`) also declares the types of its `portable` surface (the portable surface's `PortableKinds` and `PortableIs`; the declaration is type-only), adds them as `portable` to its `kinds` and `is` types, and hands over the portable surface's `rows`, as the `portable` hook, and `queryFlags`; the others carry neither.
+The grammar's `api.ts`: the implementation a language descriptor loads. It declares the grammar's `LanguageAPI` (the builder namespaces, the guards' and kind ids' types, `kindId`, the grammar's `TSKindId`, the kind-to-node-type map keyed by each kind's ir key, the parsed root, the node union, the render options, and `indentChar`, which names the grammar's `IndentChar` alias from `options.ts`, and `empty`, the grammar's type-map member naming each kind's empty form) and exports `hooks`, which wire the package's render module hash, the builder table and trivia facts (joined by the grammar's comment coercer, `commentCoercer`, when it has a default trivia form, so a loose trivia string builds a comment), a native engine per engine through the shared `nativeLanguageEngine` adapter over `createRenderEngine`, and `wrapNode` for a parsed root and its tree, and `membership` (`isMember`, `membersOf`), the guards' member sets, from which a query's `ofType` takes the kinds it selects. The `hydrate` hook points to the existing `hydrateChild`, so factories resolve bound list stubs through the grammar's single child-hydration implementation. `setters` loads `factories/setters.ts`, and `view` is `viewNode`, which shows an object engine's data as a node. A grammar with bindings (`portable`) also declares the types of its `portable` surface (the portable surface's `PortableKinds` and `PortableIs`; the declaration is type-only), adds them as `portable` to its `kinds` and `is` types, and hands over its build and projection modules, loaded on demand, and the query module's `queryPaths`, `queryModifiers` and `querySlotModifiers`; the others carry none of them.
 
 `hooks` is frozen, and so is the trivia hook it carries (the grammar's facts, joined by the comment coercer when there is one), so every engine of the language shares facts that none can change.
 
@@ -403,6 +403,11 @@ Builds a types module through the pinned builders: each item's statements, in or
 
 Reads source text into the statements of a pinned engine's parse, for an emitter that places text it has not yet modelled. It is the only way a pinned emitter reaches the engine's parser.
 
+### `packages/codegen/src/emitters/pinned/engine.ts::PinnedPrint`
+
+Renders built nodes with the pinned engine: how an emitter gets the text of items
+that a macro's braces hold as tokens (`emitNodeRs`).
+
 ### `packages/codegen/src/emitters/pinned/engine.ts::PinnedKinds`
 
 The kind ids of a pinned TypeScript engine. An emitter takes a keyword kind from here where no builder reaches it by text: `void` in type position is one.
@@ -488,35 +493,11 @@ by kind and slot (interiorSlotGuards); the raw builder tests a slot value agains
 // path doesn't widen.
 ```
 
-### `packages/codegen/src/emitters/render-module.ts::seatLoops`
-
-One `SeatSlot::fill_seats` call for each seated slot (`seatedSlots`),
-passing the slot's seat table (`SEATS_<KIND>_<SLOT>`). The runtime walks the
-elements, so there is no per-list match block: each element answers its own
-seat through `SeatTarget`. The same list stamps each of those slots
-`seated`, which gives its handle `SeatSlot`, so a seated slot whose elements
-answer no seat is a compile error.
-
-The core walk skips the last present element. A child's edge is written at
-the end of its own body and cannot know whether a sibling follows, so
-seating the final element would leak the gap past the end of the list
-(`extern"C"fn foo` became `extern"C"\nfn foo` when it did). An absent
-element renders nothing, so it is neither seated nor the sibling that makes
-a gap. Skipping the last present one leaves its edge on the kind's own arm,
-which makes "a sibling gap belongs to the child before it" literally true:
-an element is seated only when a present element follows it. The seating happens in the parent's prepare, not in
-the element's, because only the parent knows an element's position.
-
-The seat fills an `after` edge only when nothing set it first. The slot's
-stored layout fills first (`slotGapFills`), so a separator gap whose list
-slot stores a class for its side keeps that class; every other gap takes the
-seat of the kind before it.
-
 ### `packages/codegen/src/emitters/render-module.ts::seatedListFields`
 
 The repeat slots of a kind that take seats: named, multiple, with a seat
 table (`SEATS_<KIND>_<SLOT>`), and with elements that can reach a seat
-(`slotElementsReach`). `seatLoops` emits a call for each of them.
+(`slotElementsReach`). The prepare function seats each of them (`seatedSlots`).
 
 ### `packages/codegen/src/emitters/render-module.ts::SeatReach`
 
@@ -557,14 +538,6 @@ kinds whose own base `after` edge a seat table fills.
 `seatReachOf`'s memo, keyed weakly by the render plan so a plan's reach set
 is computed once and dropped with the plan.
 
-### `packages/codegen/src/emitters/render-module.ts::seatTargetSig`
-
-The emitted `seat_target` signature line, shared by the struct and enum
-impls so the two cannot drift from the core trait. It names the render
-context `ctx` where the impl reads it (a delegating arm, a wrapper's
-descent) and `_ctx` where it does not (an impl of fixed-literal arms only, a
-seated kind that wraps nothing).
-
 ### `packages/codegen/src/emitters/render-module.ts::seatReachOf`
 
 The `SeatReach` for a plan, as a fixpoint over the node map: a kind reaches
@@ -574,18 +547,17 @@ reach. Only kinds that reach get a `SeatTarget` impl, so the runtime descent
 follows data and the emitter needs no visited-set. Cached per plan, since
 every struct and enum impl asks it.
 
-### `packages/codegen/src/emitters/render-module.ts::seatTargetMatchImpl`
+### `packages/codegen/src/emitters/render-module.ts::seatTargetOfVariants`
 
-`impl SeatTarget` for an enum (a supertype node enum, a per-slot child
-enum, `AnyNode`, a fixed literal's own type): one arm per reaching
-variant (`seatArm`). The variants that don't reach share one closing arm,
-`Self::A { .. } | Self::B { .. } => None` (a braced pattern fits unit and
-tuple variants alike), so the match names every variant and has no
-wildcard: none of its arms is unreachable, and a variant added later can't
-fall through unnoticed. The variant list is the one the enum's emitter
-recorded in `read.variants` while printing the enum (Verbatim, blank and
-fixed-literal variants included); an enum with seat arms and no recorded
-list is a codegen error. An enum with no reaching variant gets no impl.
+The seat target (`SeatTargetImplInput`) of an enum (a supertype node enum, a per-slot child
+enum, `AnyNode`, a fixed literal's own type): one arm per reaching variant
+(`seatArm`), and the variants that don't reach by name. So the match the
+emitter writes names every variant and has no wildcard: none of its arms is
+unreachable, and a variant added later can't fall through unnoticed. The
+variant list is the one the enum's emitter recorded in `read.variants` while
+declaring the enum (Verbatim, blank and fixed-literal variants included); an
+enum with seat arms and no recorded list is a codegen error. An enum with no
+reaching variant gets no impl.
 
 ### `packages/codegen/src/emitters/render-module.ts::seatArm`
 
@@ -593,9 +565,9 @@ The seat arm of one reaching variant, with the variant it covers: a
 payload delegates to its own `seat_target`, and an edged unit answers its
 seat itself (`fixedSeatArm`).
 
-### `packages/codegen/src/emitters/render-module.ts::seatTargetStructImpl`
+### `packages/codegen/src/emitters/render-module.ts::seatTargetOfNode`
 
-`impl SeatTarget` for one node struct that reaches a seat. A seated
+The seat target (`SeatTargetImplInput`) of one node struct that reaches a seat, or none. A seated
 kind looks itself up in the table by its kind id (`seat_site`) and answers
 its own base `edges` with the site; a polymorph wrapper that is not itself
 seated descends into its content slot: into a node through its own
@@ -613,7 +585,7 @@ carries to its record's seat too.
 
 ### `packages/codegen/src/emitters/render-module.ts::seatThroughSlotOf`
 
-The content slot a wrapper's seat descends into (`seatTargetStructImpl`):
+The content slot a wrapper's seat descends into (`seatTargetOfNode`):
 the wrapper's one slot (`wrapperSlotOf`) when the wrapper reaches a seat and
 the slot's elements do (`slotElementsReach`); `undefined` for every other
 node. The native seat and the record seat both read it, so the two descend
@@ -626,7 +598,7 @@ The struct's `seat_through = <field>` stamp, naming the slot
 none. The derive's record seat (`PrepareRecord::seat_record`) tries the
 record's own kind, then descends into that slot as the native seat does.
 
-### `packages/codegen/src/emitters/render-module.ts::renderSeatTargets`
+### `packages/codegen/src/emitters/render-module.ts::seatTargetImpls`
 
 Every `SeatTarget` impl for one render module, in one pass: struct impls for
 the reaching nodes, then match impls for the used supertype enums, the
@@ -2318,11 +2290,11 @@ The slots a body needs, merged over the slot model: every gate test is a
 guarded scalar, every slot reference a scalar, a name seen both ways keeps
 the stricter presence. `variant` and `text` are the node's own
 members, not slots; `children` is a legacy name no walker emits, and a
-body that still names it fails in `buildTypedTemplateBody`.
+body that still names it fails in `renderTypedBranchFn`.
 
 ### `packages/codegen/src/emitters/render-module.ts::renderTypedDispatch`
 
-Emits the per-kind `render_<kind>` functions, the per-supertype render
+The items of the per-kind `render_<kind>` functions, the per-supertype render
 helpers, the grammar's word-class table, `render_node_dispatch`, and
 `impl Render for AnyNode`. The supertype helpers come after every
 per-kind function so each concrete subtype's function is declared before a
@@ -2330,8 +2302,8 @@ match arm names it.
 
 `render_node_dispatch` takes the root's own `SlotValue` carrier, so the
 root renders through the same single `SpacingWriter` wrap, and writes it
-through `render_root` (`renderRootFn`), the one writer a record's render
-(`renderRecordFn`) writes through too; a second writer would be a second
+through `render_root` (`renderEntriesOf`), the one writer a record's render
+writes through too; a second writer would be a second
 place the root seam policy could drift. `render_root` takes the render
 context and builds the writer from it: `.with_table(&options::WHITESPACE)` so
 `w.site(...)` resolves against this grammar's whitespace vocabulary,
@@ -2359,87 +2331,21 @@ whitespace.
 
 Takes the generated kind entries. The emitted pair table holds the character pairs of the join checks the parse proves (`joins.pairs`), not every literal pair the node projection carries.
 
-### `packages/codegen/src/emitters/render-module.ts::renderRootFn`
-
-The generated `render_root`: the grammar's one root writer, a
-`SpacingWriter` built from the render context as `renderTypedDispatch`
-describes, a document when the `document` test it is handed answers so of
-it, writing the root through the `root` closure and finishing the writer.
-A native root's dispatch and a record's render both call it, each with its
-own document test: a native root's `KindTest` of its carrier, a record's
-view's `KindOf`.
-
-Beside it, the generated `write_source_root` writes a coordinate root: a
-native root's `Coord` carrier in `render_node_dispatch`, and the node
-`render_source_root` names. A depth token rendered alone writes nothing
-(`RenderSink::standalone_depth`), so its depth move never reaches a writer
-that holds no owner to close it; anything else writes its bytes through
-`write_coordinate`. Only those two entries call it, once per render, with
-no frame open; a coordinate written inside a render goes through
-`write_coordinate` and keeps its depth move.
-
-### `packages/codegen/src/emitters/render-module.ts::renderRecordFn`
-
-The generated `render_record`, under `records_codec!`: renders the record
-a root cell names (`CellAt`). A parsed address must name a record start stamped by the native writer before
-`sittir_core::arena::source_root` can fold it. Content records carry this stamp
-even when they share their envelope's row and have no row-index entry. A parsed root with no write in its range
-renders as its row's coordinate, through
-`render_node_parts` as a native coordinate root does, so an untouched parsed
-node renders as its source bytes on both sides (shared-arena design
-§ Render; trivia-table design § 4). Any other root is prepared into a fresh
-overlay (`sittir_core::arena::prepare_root`, as the grammar's `AnyNode`),
-read through `AnyNode`'s record view over that overlay, and written through
-`render_root`. A parsed node it holds renders as its row's source unless a
-write lies in its rows, so a record renders as its node read one level down
-does, however deep the read that wrote it.
-
-Built input is an `ArenaRead` borrow: native-owned records and caller-owned
-chunks use the same checked prepare, view and render path without copying
-the chunks into an owned native arena.
-
 ### `packages/codegen/src/emitters/render-module.ts::TRIVIA_NODE`
 
 The name of the grammar's trivia choice, `TriviaNode`: the type its node
 declaration, its prepare impl, its record render's store and the native
 crate's `EngineGrammar::Trivia` all name.
 
-### `packages/codegen/src/emitters/render-module.ts::renderNodeEntry`
-
-The render entry the napi engine calls: `RenderRoot` is the root in the
-same `SlotValue` carrier every slot position uses, and
-`render_node_parts(mut node, ctx)` runs the prepare walk over the
-whole tree (`Prepare::prepare(&mut node, ctx)?`) before a single byte
-is written, then renders through `render_node_dispatch` with the same
-context. A coordinate the sources cannot resolve fails here, before the
-writer exists.
-
 ### `packages/codegen/src/emitters/render-module.ts::renderTypedKindFn`
 
-```text
-/**
- * Emit the `render_<kind>(node: &<Kind>Node, f: &mut Formatter)`
- * function for a single node. Dispatches based on modelType:
- *
- * - branch / envelope / list / polymorph with a body → views as locals,
- *   one `write!` (renderTypedBranchFn); without a body, the slot-by-slot
- *   fallback (renderTypedBranchFallbackFn)
- * - pattern / token / enum → write the text (renderTypedLeafFn)
- */
-```
-
-#### body
-
-```text
-// 'list' shares 'branch'/'envelope'/'polymorph's typed-render
-// path — see isSlotBearingCompound's doc comment (shared.ts).
-```
-
-#### body
-
-```text
-// No template for this kind — fall back to joining children/text.
-```
+The render function of one kind (`NodeRsItem`), or none for a supertype and a leaf
+enum, whose types write what they hold themselves. A branch, envelope, list, lexed
+pattern or polymorph with a body gives its views and statements
+(`renderTypedBranchFn`); one without a body writes its slots in order
+(`renderTypedBranchFallbackFn`). A pattern gives a leaf function
+(`renderTypedLeafFn`). A keyword or punctuation kind is refused: its text is fixed, so it is
+written as a fixed literal, where a text of whitespace alone is a layout gap.
 
 ### `packages/codegen/src/emitters/render-module.ts::renderTypedBranchFallbackFn`
 
@@ -2449,183 +2355,88 @@ it too: each slot is written in declaration order through its own `Render`
 (`Slot::write_slot`, with no affixes), a list slot item by item
 (`SlotItems`). A slot that may be absent writes nothing.
 
-### `packages/codegen/src/emitters/render-module.ts::literalWrite`
+### `packages/codegen/src/emitters/render-module.ts::fixedWrites`
 
-The one classification every literal-render call site shares, whether the
-value is known at codegen time (`valueExpr` a Rust string literal) or read
-at runtime (`valueExpr` a field reference): `fixed` is always the
-codegen-known text, used only to classify. The depth arms' stamped
-identity (`isDepthText`) moves the writer's depth (`w.indent()`/
-`w.dedent()`, never a written byte); a whitespace-only value is a token
-seam (`w.token_seam(valueExpr)` — coalesces with the seams around it but,
-unlike a seam, is never dropped, since it is a token the source holds);
-anything else writes `valueExpr` as plain text. `leafTextWrite` (a leaf's
-`text()`, which its typed render function writes and its node's `Render`
-calls) and every fixed literal's render function
-(`renderFixedLiteralFn`, which every unit arm calls) go through this, so a
-newline terminator renders the same whether it arrived as a kind id or as a
-node.
-
-The DEDENT arm here (`w.dedent()`, no seam) differs from
-`SpacingWriter::site(DEDENT)`, which always merges a break seam after
-dedenting: this route only calls `w.seam` when a body payload follows the
-dedent at that edge. No grammar exercises both routes on the same edge
-today, so the difference is inert; a future grammar that mixes them would
-need one route's break behavior reconciled with the other's.
-
-```text
-/// The one classification a literal's render call makes, whether the value
-/// is known at codegen time (`valueExpr` a Rust string literal) or read at
-/// runtime (`valueExpr` a field reference) — `fixed` is always the
-/// codegen-known text, used only to classify: the depth arms' stamped
-/// identity moves the writer's depth, a whitespace-only value is a token
-/// seam (survives a render's end, unlike a seam), and anything else writes
-/// `valueExpr` as plain text.
-```
-
-The dedent arm hands the sink the break it should merge (`w.dedent("\n")`), so the cancel rule lives in the writer and the emitter states only what the break is; the body printer's dedent node does the same with its payload (`w.dedent(<payload>)`, or `w.dedent("")` when nothing follows). There is no second route that decides whether a break may follow a dedent.
+The writes of a fixed literal's render function, as statements
+(`RenderStatementInput`). A depth literal (`isDepthText`) moves the writer's
+depth and is never a written byte; a whitespace-only literal is a seam;
+anything else is written as text. An immediate literal marks a tight seam
+first. The dedent carries the break it should merge, so the cancel rule lives
+in the writer and the data states only what the break is, as a body's dedent
+does with its payload (`renderStatements`).
 
 ### `packages/codegen/src/emitters/render-module.ts::renderTypedLeafFn`
 
-The render function for a pattern, token or enum kind. An enum node writes
-through its own `Render` (`fn render_<kind>(t: &<Kind>Enum, w)`). Every other
-leaf is generic over its fields trait (`rustNodeFieldsTraitName`),
-`fn render_<kind><N: <Kind>Fields + ?Sized>(t: &N, w)`, and writes `t.text()`
-through `leafTextWrite` after the leaf's edge call (`leafEdgesCall`). The
-leaf's own `Render` calls it, so the native node and a record's view of it
-render through one body.
+The render function of a pattern kind (`LeafFunctionInput`), which reads
+the leaf's text through its fields trait. The leaf's own `Render` calls the function, so
+the native node and a record's view of it render through one body.
 
 ### `packages/codegen/src/emitters/render-module.ts::isImmediateLeaf`
 
-A leaf declared immediate in the grammar, the predicate its typed render
-function's edge call reads (`leafEdgesCall`). The leaf's own `Render` calls
-that function, so a leaf rendered as a child and one rendered through its own
-`Render` agree on whether adjacency is marked.
+A leaf declared immediate in the grammar: a fixed literal of such a kind marks
+a tight seam before its text (`fixedWrites`).
 
-### `packages/codegen/src/emitters/render-module.ts::leafEdgesCall`
+### `packages/codegen/src/emitters/render-module.ts::leafFunctionKindId`
 
-The sink call a leaf makes before its text. A stamped leaf (`leafEdgesOf`)
-names its kind to the writer (`leaf_kind`), which reads the stamp from the
-whitespace table, so the typed render path and a leaf sliced from the source
-read one table. A leaf declared immediate that carries no stamp marks
-adjacency alone (`w.adjacent()`): no whitespace may precede it. A call made
-here, inside the trivia-wrapped render function, lets factory-attached
-leading trivia seam normally before the edge applies to the leaf's own text.
+The kind id a leaf names to the writer before its text, or none. A leaf of free
+text and a stamped one (`leafEdgesOf`) name it: the writer reads the stamp from
+the whitespace table by that id, so the typed render path and a leaf sliced
+from the source read one table.
 
 ### `packages/codegen/src/emitters/render-module.ts::renderTypedBranchFn`
 
-The one render function for a kind with a body, generic over the kind's
-fields trait (`rustNodeFieldsTraitName`):
-`fn render_<kind><N: <Kind>Fields + ?Sized>(node: &N, w: &mut dyn RenderSink) -> RenderResult`,
-whose statements `buildTypedTemplateBody` produces. Its node reads every
-slot, its layout and its list facts through the trait's accessors, so one
-function renders the native node and a record's view of it. A list slot's
-separator and delimiters come from `listDelimitersOf`.
+The render function of a kind with a body (`RenderFunctionInput`): one view per
+slot the body names, then the body's statements (`renderStatements`), which
+read the views by name. Its node reads every slot, its layout and its list
+facts through the kind's fields trait (`rustNodeFieldsTraitName`), so one
+function renders the native node and a record's view of it.
 
-### `packages/codegen/src/emitters/render-module.ts::separatorTextFn`
+A required slot with a node field is read as it is, since a child is `Render`
+on its own. Every other slot is a view (`RenderViewInput`) over the slot's
+accessor and the slot's template, `templateOf(struct.flanks.get(name))`:
 
-The closure a list whose separator is chosen per instance renders its
-separator kinds by: `|kind| match kind { <id> => "<text>", ..., _ => <fallback> }`,
-one arm per candidate kind (`separatorCandidateKindNames`, the arms the
-wire capture reads), so the render never stores separator text and only
-spells a kind. The list's view binds it once (`<slot>_separator`) and its
-token (`node.separator_kind()`) reads it. `undefined` when no
-candidate has a kind id, and the plain literal is the token.
-
-When the plan holds a separator site for the list, the `_ =>` fallback is
-the declared default's token text (`SpacingSite.defaultText`) rather than
-the template's own separator literal: the prepare walk has already set
-`separator_kind`, so the fallback only covers a node that skipped it.
-
-### `packages/codegen/src/emitters/render-module.ts::buildTypedTemplateBody`
-
-The statements of a kind's render function: one local per slot the body
-names, then the body printed by `printRustBody`.
-The locals are the views; the body's sink calls reference them by name.
-Every read goes through the node's fields trait: a slot's accessor
-(`node.x()`), its layout (`node.layout()`, read through `BodyLayout`) and
-its list facts (`node.delimiter()`, `node.separator_kind()`, a spacing
-site's `node.<site>()`). A seam is not bound as a local at all:
-`printRustBody` prints it directly as a site call; a body naming a seam the
-node has no spacing site for is an error, like a slot naming a field the
-node doesn't have.
-
-A terminated list's trailing condition renders the separator after a single
-element (`AssembledList::singleElementNeedsTrailing`), or when the read or
-built `delimiter` says so. For a list with `singleElementNoTrailingKinds` the
-single element must also not be of one of those kinds, asked through
-`KindTest::kind_in` on the list's first item: one kind compare, made only when
-the list holds one element.
-
-A required slot with a node field is its accessor's value
-(`let name = node.name();`), since a child is `Render` on its own.
-Every other slot is a view built from the slot's accessor and the slot's
-template, `templateOf(struct.flanks.get(name))`:
-
-- optional native node slot: `View::new(node.x(), "->{}")`;
+- an optional slot: a template around the value;
+- a presence (the slot's `nodeSlotShapeOf`): the keyword's text with the slot's
+  flanks around it and no placeholder, so it is written whole when the flag is
+  set. A presence that names its kind holds that kind's variant instead, so the
+  keyword renders through its kind's render function (a named kind seats held
+  trivia, a line-terminated one ends its line). A kind a list seats is an
+  edged variant, built with default edges, since a flag has none to carry;
+- text: read as it is when required, a template when optional;
+- a list: a list view (`RenderListInput`). Its separator and delimiters come
+  from `listDelimitersOf` for the slot whose storage the view reads, for a list
+  kind and a compound kind alike. With a declared separator site, the default
+  of a separator chosen per node is the site's `defaultText`: preparing has
+  already set `separator_kind`, so the default covers only a node that
+  skipped it;
 - an optional slot the surface reads through a hoisted helper's inner field
-  (`backingNodeField`) is refused: a body over the node's fields trait
-  cannot reach a child's fields;
-- presence (the slot's `nodeSlotShapeOf`): `View::new(node.x(), "<keyword>")`,
-  the keyword being the presence's text with the slot's flanks around it and
-  no placeholder, so it is written whole when the flag is set; a presence
-  that names its kind is `View::new(Presence::new(node.x(), <Kind>Node::<Variant>), "{}")`
-  instead, so the keyword renders through its kind's render function (a
-  named kind seats held trivia, a line-terminated one ends its line); a kind
-  a list seats is an edged variant carrying `Edges`, so the view builds
-  `<Kind>Node::<Variant>(Edges::default())`, the presence flag having no edges
-  of its own to carry;
-- text: a plain reference when required, a view when optional;
-- list: a `ListView` literal with `items` from the slot's accessor
-  (`node.x()`, a list field being never optional, or `NO_ITEMS` when
-  the node has no field), the template, the separator token or the
-  `separator_kind` match, `before`/`after`/`head`/`tail` from the node's
-  stamped spacing sites, `leading`/`trailing` (`delimiterExpr`), and
-  `units`, the node's layout under the slot's wire key
-  (`BodyLayout::list_units`), which frames each unit item by its sides.
-  The separator token and `leading`/`trailing` come from
-  `listDelimitersOf` for the slot whose storage the view reads, for a
-  list kind and a compound kind alike.
+  (`backingNodeField`) is absent: a function over the node's fields trait
+  cannot reach a child's fields.
 
-`variant` binds when the body names it. A body that names a
-slot the node has no field for is a codegen error raised here, with
-the fields the node does have, rather than a Rust compile error in
-generated code.
+A body that names a slot the node has no field for, or a seam it has no spacing
+site for, is an error raised here with the slots the node does have, rather
+than a Rust compile error in generated code. So is a gap with two seams
+(`doubledFlanks`).
 
-There is no captured-text fast path. A compound node carries no
-text: a node that arrives with storage renders from its storage, and an
-untouched node arrives as a coordinate the slot carrier slices. The path
-that once returned a compound's `$text` when every slot was empty
-returned before the body's `dedent`, and leaked depth for the rest of the
-render.
-
-### `packages/codegen/src/emitters/render-module.ts::emitHashFiles`
-
-```text
-/**
- * Emit `hash.rs` + `hash.ts` for a single grammar: the render-module hash
- * over the generated render sources, baked into the native crate and
- * mirrored on the TS side so the backend shim can tell a binary built
- * from older generated code apart from the current package.
- */
-```
+There is no captured-text fast path. A compound node carries no text: a node
+that arrives with storage renders from its storage, and an untouched node
+arrives as a coordinate the slot carrier slices.
 
 ### `packages/codegen/src/emitters/render-module.ts::emitRenderModule`
 
 Emits the render module for a grammar: `node.rs` (the node
 types, their `Display` impls and the per-kind render functions), the
-input of the options module, and `records.ts` (`recordsTs`),
+inputs of the options module and of `records.ts`,
 the record layouts the node structs stamp. Takes the emitted bodies —
 the per-kind bodies are what the render functions and the validators'
 sidecar are both read from — the assembled node map, and the parser's
 kind-id tables. The tables are required: every node decodes by kind id,
 so the parser is generated before the render module is emitted.
 `node.rs` imports `sittir_core::VerbatimNode`, so every verbatim
-variant the module names holds the core's type. Its node support is
-printed twice: once boxing no payload, which `boxedPayloadsOf` sizes
-to answer the payloads every choice boxes, and again boxing those. Kinds
-are taken in ordinal order of their names, so the output is the same from
-run to run.
+variant the module names holds the core's type. It
+hands `node.rs` on as input (`NodeRsEmitInput`), which the pinned
+builders write. Kinds are taken in ordinal order of their names, so the
+output is the same from run to run.
 
 ### `packages/codegen/src/emitters/render-module.ts::helperSlotReadsOf`
 
@@ -2634,50 +2445,9 @@ are backed by a hidden helper's field (`backingNodeField`), one
 `HelperSlotRead` each. A backed field the template never names renders
 nothing either way, so it is not reported.
 
-### `packages/codegen/src/emitters/render-module.ts::grammarNodesStatement`
-
-The render module's last statement, `::sittir_core::grammar_nodes!(TriviaNode; …)`, which names once every native node the module emits (each `pub struct` or `pub enum` deriving `Node`, unit-only enums included). It states that the grammar's trivia type is `TriviaNode` (`HasTrivia`), so a coordinate in any slot decodes and frames the outside trivia a folded node carries, whatever the slot's native node type. It also builds the grammar's wire codec over those nodes: the enum a node is held whole in while the codec's loop hands it down or takes it apart (`codec::Nodes`), and the decode and encode frames that loop runs. The names come from `ReadPrint.nodes`, which `nodeDeclaration` fills as each native node is printed.
-
 ### `packages/codegen/src/emitters/render-module.ts::nodeDeclaration`
 
-The head of a node's declaration: its derive, its `#[node(...)]` arguments and `pub struct` or `pub enum` with its name. Every printer of a node goes through it, so it records the name in `ReadPrint.nodes` where the type is printed.
-
-### `packages/codegen/src/emitters/render-module.ts::pruneUnreferencedBridges`
-
-```text
-/**
- * reachability gate: drop any `*_node_to_any` bridge fn that nothing in
- * the assembled node.rs references. The file-top `#![allow(dead_code)]`
- * means rustc will never flag an unreferenced bridge, so without this prune
- * a dead bridge survives silently (exactly how the deleted
- * node→UntypedNode island hid). Reachability is computed against the FINAL
- * assembled text — by construction, every emitted bridge has a live caller.
- */
-```
-
-```text
-// swallow the trailing blank line
-```
-
-### `packages/codegen/src/emitters/render-module.ts::commonRustUseImports`
-
-The `use` block at the top of `node.rs`: the views (`View`,
-`ListView`, `NO_ITEMS`) and the node support types. `fmt::Write` is
-deliberately not imported; the kind bodies write through `Formatter`'s
-inherent `write_fmt`, and the render root spells the trait call in full.
-
-The module allows `clippy::unnecessary_wraps`,
-`clippy::trivially_copy_pass_by_ref` and `clippy::needless_pass_by_value`
-because each generated function role keeps one signature: a render
-function takes its node by reference and returns `RenderResult`, and a
-conversion into `AnyNode` takes its node by value, whatever one body needs.
-
-The module permits `clippy::large_enum_variant` because
-`payloadCeilingAssertions` enforces the canonical pinned payload ceiling
-in both directions. Clippy's generic size heuristic does not override the
-measured boxing policy. This allowance applies to the node module.
-See [Clippy policy](../clippy-policy.md) for the CI command and the separate
-legacy-deserializer exception.
+A node declaration's attributes, its derive and its `#[node(...)]` arguments, and its name. Every native node is declared through it, so it records the name in `ReadPrint.nodes`.
 
 ### `packages/codegen/src/emitters/render-module.ts::collectUsedSupertypeNames`
 
@@ -2722,16 +2492,16 @@ as variants.
 `AnyNode`'s `Prepare` arms: a payload arm per node that is not a fixed
 literal, a unit arm per fixed-literal kind, and `Verbatim`.
 
-### `packages/codegen/src/emitters/render-module.ts::emitSupertypeRenderHelper`
+### `packages/codegen/src/emitters/render-module.ts::supertypeRenderFunctions`
 
-Emits `render_<supertype>(t: &<Supertype>Node, w: &mut dyn RenderSink) -> RenderResult`,
-and, for an enum with a record view (`supertypeViewed`), the view's
-`render_<supertype>_record` from the same lines (`recordViewImpls`),
-as a bounded match over the enum variants, each arm delegating to the
-subtype payload's `.render(w)` so its own trivia-wrapped impl fires; a
-fixed-literal subtype's unit arm calls its kind's render function. A boxed
-payload (`boxedInEnum`, given the emission's pins) is reached through `.as_ref()`. Arm count
-is bounded by the supertype's subtype count, not the grammar.
+The function a supertype's enum renders through (`ChoiceFunctionInput`),
+`render_<supertype>`, and, for an enum with a record view (`supertypeViewed`),
+the view's `render_<supertype>_record`, both from one function of the subject
+(`recordViewImpls`). It matches the enum's variants: a subtype's payload renders
+itself, so its own trivia-wrapped impl fires, and a fixed-literal subtype calls
+its kind's render function. A boxed payload (`BoxedPayloads`) is reached through
+`.as_ref()`. Arm count is bounded by the supertype's subtype count, not the
+grammar.
 
 ### `packages/codegen/src/emitters/render-module.ts::hasAnyConcreteChildKind`
 
@@ -2809,7 +2579,8 @@ and seat targets look a slot's choice up.
 
 ### `packages/codegen/src/emitters/render-module.ts::SharedChoices`
 
-The choices `shareIdenticalChoices` emits, each with its generated lines,
+The choices `shareIdenticalChoices` emits, each with its declaration and
+support (`Declared`),
 and the `ChoiceNames` every slot's field resolves through.
 
 ### `packages/codegen/src/emitters/render-module.ts::choiceKey`
@@ -2883,9 +2654,10 @@ arm can write only one set.
 
 ### `packages/codegen/src/emitters/render-module.ts::choiceUnitArm`
 
-The render arm of a unit: a call to its kind's render function
-(`fixedRenderCall`), after `w.adjacent()` when the site is immediate,
-and between the owner's seam sites when it has any (`literalSeamedArm`).
+The render arm of a unit: its kind's render function (`fixedRenderArm`), after a
+tight seam when the site is immediate, and between the owner's seam sites when
+it has any. A unit whose holder writes its seams (`seamed` false) is the call
+alone.
 
 ### `packages/codegen/src/emitters/render-module.ts::emitPerSlotChildEnum`
 
@@ -2964,17 +2736,17 @@ and between the owner's seam sites when it has any (`literalSeamedArm`).
 A unit arm whose token has seam sites under the owner kind (a statement's
 `;` terminator, `semi_before`) is still a unit variant: `literalSeamsOf`
 finds the owner's `before` and `after` site constants in the render plan,
-and `literalSeamedArm` writes `w.site_at(SITE)` around the call, so the sink
+and the arm's `before` and `after` write `w.site_at(SITE)` around the call, so the sink
 reads the arm from its resolved options. The
 choice's seams sit inside the arm in the render rule, and the template
 collapses the choice to one slot, so the enum is where they are written;
 the parent never sees them.
 
-Each payload is written by `choicePayloadType`, boxed when it is pinned over the payload ceiling, and its render arm reaches a boxed payload through `.as_ref()`.
+Each payload is declared unboxed (`choicePayload`) and boxed afterwards by `boxPayloads`; its render arm reaches a boxed payload through `.as_ref()`.
 
 The unit variants' kind ids are computed once (`unitKindIdsOf`) and become
 their `#[kind]` claims. Each claim prints as the variant's `#[kind]` line
-(`variantKindLines`), which is what the derive's codec decodes from, and from
+(`variantKindAttributes`), which is what the derive's codec decodes from, and from
 which the derive implements `FromKindId` for an enum whose arms are all units
 or blank: a prepare-filled slot fills from its option's resolved kind id
 through it (`UnitSlot`), so a slot whose enum has a payload arm fails to
@@ -3007,7 +2779,7 @@ alias claims its own id, which its storage's variant then leaves out: a unit
 variant stores no id and the codec writes its first claim, so one variant
 claiming both would give a node read on its own (by its index) the storage's
 kind id. Each claim prints as the variant's `#[kind]` line
-(`variantKindLines`), which is what the derive's codec decodes from.
+(`variantKindAttributes`), which is what the derive's codec decodes from.
 
 `Verbatim` carries `#[node(error)]`, not `#[node(verbatim)]`: an
 `ERROR` entry, a value of its kind and source text, decodes into it, so one
@@ -3068,25 +2840,21 @@ owns trivia; `immediate` whether the grammar forbids whitespace before it;
 `edged` whether a list seats the kind (`seatedUnitKinds`): its variant then
 holds the `Edges` a list gap stamps on it.
 
-### `packages/codegen/src/emitters/render-module.ts::fixedVariantLines`
+### `packages/codegen/src/emitters/render-module.ts::fixedVariant`
 
-A fixed literal's variant declaration: `<Variant>,`, or, edged,
-`#[node(edged)] <Variant>(Edges)`, which the derive decodes and reads
+A fixed literal's variant: a unit, or, edged, one marked `#[node(edged)]` that holds `Edges`, which the derive decodes and reads
 from the bare kind id with no edge set and writes back as that id.
-
-### `packages/codegen/src/emitters/render-module.ts::fixedPattern`
-
-A fixed literal's match pattern, binding its edges when it is edged.
-
-### `packages/codegen/src/emitters/render-module.ts::fixedRenderCall`
-
-How an arm writes a fixed literal: its render function, or, edged, that
-function between its kind's two edges (`sittir_core::render::render_edged`),
-the way a node's render writes its own.
 
 ### `packages/codegen/src/emitters/render-module.ts::fixedRenderArm`
 
-A fixed literal's render arm: `fixedPattern` to `fixedRenderCall`.
+A fixed literal's render arm: its kind's render function, or, edged, that
+function between its kind's two edges (`edgedKindId`,
+`sittir_core::render::render_edged`), the way a node's render writes its own.
+
+### `packages/codegen/src/emitters/render-module.ts::edgedKindIdOf`
+
+The kind id an edged fixed literal's edges are found by, none for a literal that
+holds no edges. An edged literal with no kind id fails codegen.
 
 ### `packages/codegen/src/emitters/render-module.ts::fixedSeatArm`
 
@@ -3116,13 +2884,12 @@ kind under another spelling, fails codegen.
 ### `packages/codegen/src/emitters/render-module.ts::renderFixedLiteralFn`
 
 `render_<kind>(w)`: a fixed literal's kind rendered through the layout's
-render protocol with no layout (`layoutRenderCall`), exactly as a node of
+render protocol with no layout, exactly as a node of
 the kind that carries no trivia or edges renders. A named kind (an owner,
 `ownsTrivia`) seats pending trailing trivia before and after itself, and a
 line-terminated kind ends its line (`end_line_after`). The body marks
-`w.adjacent()` for an immediate kind and writes the text with
-`literalWrite` (an indent or dedent marker, a whitespace token as a token
-seam). Every arm that holds the kind calls this function.
+a tight seam for an immediate kind and writes the literal (`fixedWrites`).
+Every arm that holds the kind calls this function.
 
 For the whitespace table's indent and dedent kinds (`RenderOptionsPlan`'s
 `indentId` and `dedentId`), the function first returns nothing when the
@@ -3133,39 +2900,18 @@ record, `render_to_string`. No other node makes it, and a template that
 writes a depth move inline (`w.indent()`, `w.dedent(...)`) does not call
 this function.
 
-### `packages/codegen/src/emitters/render-module.ts::layoutRenderCall`
-
-The render call every node goes through:
-`NodeLayout::render(layout, kind, role, w, |w| body)`, one protocol
-for a struct node, which passes its own layout, and a fixed literal's
-unit, which has none. `owner` picks the trivia role. A record view passes
-its `RecordLayout` as `layoutType`, which takes the same arguments.
-
-### `packages/codegen/src/emitters/render-module.ts::RenderSubject`
-
-What a choice's or a struct's `KindOf` and `Render` impls are written for:
-the native type, or its record view. `type` is the type an impl names (a
-view's with its lifetime elided), `path` the path its variants are matched
-by, and `view` whether it is the view, whose payloads are their own views,
-never boxes (`payloadExpr`).
-
 ### `packages/codegen/src/emitters/render-module.ts::rustRecordViewName`
 
 The name of a type's record view, `<Type>Record`: the one spelling codegen
 stamps (`viewArg`) and writes the view's impls for (`recordViewImpls`).
 
-### `packages/codegen/src/emitters/render-module.ts::nativeSubject`
-
-The `RenderSubject` of a native type: its impls name it and match it by its
-own name.
-
 ### `packages/codegen/src/emitters/render-module.ts::recordViewImpls`
 
-The impls `emit` writes for a type's record view, inside
-`::sittir_core::records_codec!`, so they exist only where the derive emits
-the view: in a build with the arena. Each emitter writes its native impls
-and its view's from one function of the `RenderSubject`, so the two cannot
-drift.
+The items `implsFor` gives for a type's record view, inside
+`::sittir_core::records_codec!`, so they exist only where the derive emits the
+view: in a build with the arena. Each emitter gives its native items and its
+view's from one function of the subject (`ImplSubjectInput`), so the two cannot
+drift. A view's payloads are their own views, never boxes (`heldRenderArm`).
 
 ### `packages/codegen/src/emitters/render-module.ts::viewArg`
 
@@ -3174,11 +2920,6 @@ record view for the derive. Codegen stamps it on every struct and on every
 choice with a payload variant, the types it writes view impls for. A choice
 of units is its own view and takes none, as an enum kind does, and
 `TriviaNode`, which no record holds, takes none either.
-
-### `packages/codegen/src/emitters/render-module.ts::payloadExpr`
-
-How a choice's render arm reaches its payload: a boxed native payload through
-`.as_ref()`, anything else, a view's payload included, as it is.
 
 ### `packages/codegen/src/emitters/render-module.ts::supertypeViewed`
 
@@ -3206,7 +2947,7 @@ here.
 The fixed literal's own type, the one a slot typed by the kind holds: the
 one-variant enum `<Kind>Node { <Variant> }`. Its `KindOf` answers its
 own id, its `Prepare` is inert (an edged one answers its `gap_edges`), it
-renders through `fixedRenderCall`, and the derive decodes it from the ids its
+renders through `fixedRenderArm`, and the derive decodes it from the ids its
 `#[kind]` line claims (`fixedLiteralIds`).
 
 ### `packages/codegen/src/emitters/render-module.ts::enumMemberId`
@@ -3214,19 +2955,11 @@ renders through `fixedRenderCall`, and the derive decodes it from the ids its
 An enum member's kind id (`AssembledEnum.resolvedByText`). A member with none
 is a codegen error, since the node has no other way to decode it.
 
-### `packages/codegen/src/emitters/render-module.ts::renderLayoutField`
-
-The `layout` field (`LAYOUT_FIELD`) a compound node struct carries
-besides its slots, keyed `#[wire(key = "$_layout")]` (`wireKeyAttr`) and
-stamped `#[layout]`, the role the derive knows it by. A
-compound declares no text field — its content is its slots, and a node that
-arrives with storage renders from that storage.
-
-### `packages/codegen/src/emitters/render-module.ts::renderLeafTextField`
+### `packages/codegen/src/emitters/render-module.ts::LEAF_TEXT_FIELD`
 
 A text leaf's `text: String` field, keyed `$text` and stamped `#[text]`
 (the role the derive knows it by): the leaf's own content,
-after its layout field (`renderLayoutField`). The struct's
+after its layout field (`LAYOUT_FIELD`). The struct's
 `#[node(…, text …)]` (`nodeArgs`) has the derive expand the text
 leaf codec: a bare string is its text, a number its fixed text, and an object
 its `$text` and its layout.
@@ -3247,7 +2980,7 @@ asks what a slot holds reads it: the field's Rust type
 registers a slot's choice exactly when its shape is `union`, so every
 emitted choice is some field's type), the supertype enums emitted
 (`collectUsedSupertypeNames`), and the template locals
-(`buildTypedTemplateBody`).
+(`renderTypedBranchFn`).
 
 A slot `classifyPrimitiveField` types as a primitive is `presence` or
 `text`; a presence slot that references a fixed-literal kind names it
@@ -3725,7 +3458,7 @@ The expression a builder binds a registered slot to: the option, else the regist
 // native render option site: when the built node leaves it unset, the
 // node's prepare fills it from the option chain (the render call, the
 // engine's options, an adopted style, the grammar's default;
-// render-module.ts's optionDefaultFills). Baking
+// PrepareFunctionInput's units). Baking
 // the declared default into the built node would pre-empt that chain, so the
 // factory only SETS the slot when the caller passes it. Only a
 // spelling-mode slot (no kind ids, no render-time resolution) gets the
@@ -3800,7 +3533,8 @@ the template walk and the Rust printer. A body is a flat sequence of
 nodes — literal `text`, structural `whitespace`, a `slot` reference, a
 static `space` seam, the `adjacent` mark, and an `if` chain of
 presence-gated arms with an optional literal fallback. The walk in
-templates.ts builds it; `printRustBody` prints it into `node.rs`, and
+templates.ts builds it; `renderStatements` turns it into the statements of a
+kind's render function, and
 the JSON of the same nodes is the sidecar the validators read.
 
 Both templates a body becomes use the `write!` vocabulary: the kind template
@@ -3962,73 +3696,56 @@ flanks inline as body text. A gate over more than one slot, or a chain
 with a fallback, stays a gate. Two different flank sets for one slot is an
 error, since one view carries one template.
 
-### `packages/codegen/src/emitters/render-body.ts::printRustBody`
+### `packages/codegen/src/emitters/render-body.ts::renderStatements`
 
-Prints a lifted body as the statements of a kind's render function over
-the sink `w`, with the slots already bound as locals by their field names.
-A run of literal text is one `w.text(...)?;`; a slot is its own
-`<local>.render(w)?;`; a seam is `w.site(node.<field>.unwrap_or(0));`
-resolved straight from the node field, with no local bound for it. An
-`indent`/`dedent`/`tokenSeam` node is its own sink call (`w.indent()` plus
-its seam payload, `w.dedent()`, `w.token_seam(...)`) — see
-`printStatements`'s payload rule for how a following literal's leading
-whitespace becomes that call's argument. A residual gate chain is an
-`if … else if … else` block over the views' `is_present`.
+The statements of a body (`RenderStatementInput`), with every name resolved
+through the facts (`RenderBodyFacts`): the pinned Rust builders write each one
+as it stands and decide nothing. The slots are read by name from the views
+bound before the body.
 
-A `seam` node that is the kind's own edge (the printer's `edge(name)`
-answers its kind id and side) prints as `w.edge(KindId(N), Side::…,
-node.layout.edges().<side>)`: the sink takes the node's stamp when it
-carries one (arm and strength, from the site that set it: the kind's own
-edge site or a list's seat), else the kind's edge row. Every
-other seam prints as `w.site_at(<SITE const>)`: the node carries no
-field for it, and the sink reads the site's arm from its resolved options.
-The printer's `site(name)` names the `options::SITE_*` constant from the
-public kind name and the field, the same spelling `render-options-rs.ts`
-emits.
+- Runs of `text` and `space` merge into one text write, closed by any other
+  node. A join arm (`JoinArm`) stands before the write it belongs to: the first
+  text's `previous` and the last one's `next`.
+- When an `indent`, `dedent` or `tokenSeam` node is followed by text that
+  begins with whitespace, that leading run is the node's own payload rather
+  than literal text: the indent's seam, the dedent's break, or the end of the
+  token seam. An indent with none takes a bare newline.
+- Inner trivia is written at its gap, before the slot `innerGap` names. A slot
+  under a presence gate gets it before the gate instead, since a node holding
+  inner trivia has no named child, so the gated slot is empty and its arm never
+  runs. A padded gate stays present for inner trivia, and writes it between its
+  pads. `seatedGaps` carries the gaps already written into nested arms, so a
+  gap is written once.
+- A seam that is the kind's own edge (`edge`) is an edge write, which takes the
+  node's stamp when it carries one, else the kind's edge row. Every other seam
+  is a site write, whose arm the sink reads from its resolved options.
+- A tight seam or a join arm after an optional slot stands inside that slot's
+  presence test, since the gap exists only when the slot does.
+- A residual gate chain is an `if` whose arms test presence or kind ids.
 
-### `packages/codegen/src/emitters/render-body.ts::printStatements`
+An arm's `requires` is not in the statement: only the boundary arms read it, and
+they read the body.
 
-The statement-by-statement printer `printRustBody` wraps. Runs of `text`/
-`space` nodes coalesce into one `w.text(...)` call, flushed before any
-sink-call node. The payload rule: when an `indent`, `dedent` or `tokenSeam`
-node is immediately followed by a `text` node beginning with whitespace,
-that leading run is split off and becomes the node's own payload — a
-`w.seam(...)` call right after `w.indent()`/`w.dedent()`, or folded into a
-`tokenSeam`'s own text — rather than ordinary literal text.
+### `packages/codegen/src/emitters/render-body.ts::RenderBodyFacts`
 
-A `dedent`'s own `w.seam(...)` call is conditioned on `w.dedent()`'s return:
-`if w.dedent() { w.seam(<run>); }` when a payload run follows, a bare
-`w.dedent();` otherwise. `dedent()` returns whether the indent it closes
-had text written — false cancels an empty body's payload along with its
-own, so `{}` stays bare rather than gaining a stray blank line.
+What the names in a body stand for in the kind's render function: a slot's Rust field, a seam's site or edge, a kind gate's ids, and which slots are optional, hold a unit or a choice with seams of its own, or carry the inner trivia.
 
-Inner trivia prints at its gap: before a `slot` the printer's `innerGap`
-names, `BodyLayout::render_inner(node.layout(), w)`. A
-slot under a presence gate gets it before the `if` instead, since a node
-holding inner trivia has no named child, so the gated slot is empty and its
-arm never runs. `seatedGaps` carries the gaps already printed into nested
-arms, so a gap prints once.
+### `packages/codegen/src/emitters/render-body.ts::joinArmMember`
 
-A slot that can hold a unit (`RustBodyPrinter.unitSlot`) prints through
-`BodyLayout::render_unit(node.layout(), "<key>", 0, w, |w| <slot>.render(w))`.
+A body's join arm as the core's member name.
 
-A seam that is a kind's own edge (`RustBodyPrinter.edge`, a `KindEdge`)
-prints as `w.edge(<kind>, <side>, <stamp>)`, and the grammar root's as
-`w.root_edge(<kind>, <side>, <stamp>, <flank>)`; any other seam prints as
-`w.site_at(<site>)`.
-
-### `packages/codegen/src/emitters/render-body.ts::RustBodyPrinter::unitSlot`
+### `packages/codegen/src/emitters/render-body.ts::RenderBodyFacts::unitSlot`
 
 The wire key (`slotWireKey`) of a slot that can hold a unit, a kind its
 slot stores bare and that so carries no layout of its own, or of a flag,
 whose keyword holds the flag's sides; `undefined` for a list, a count slot,
-or a slot with no node field. `printStatements` writes such a slot through
+or a slot with no node field. Such a slot is written through
 `BodyLayout::render_unit`, which frames the value by the sides the node's
 layout holds for item 0 of that slot (`NodeLayout::units`); a flag with no
 sides there writes its keyword bare. A list's items are framed by its
-`ListView`'s `units`.
+list view's `units`.
 
-### `packages/codegen/src/emitters/render-body.ts::RustBodyPrinter::innerGap`
+### `packages/codegen/src/emitters/render-body.ts::RenderBodyFacts::innerGap`
 
 Whether a slot name is the node's inner site (`AbstractAssembledCompound.innerSite`), where the body renders the native node's inner entries. `render-module.ts` supplies it from the node the body renders.
 
@@ -4036,8 +3753,7 @@ Whether a slot name is the node's inner site (`AbstractAssembledCompound.innerSi
 
 Doubles `{` and `}` so literal text can sit in a view template
 (`templateOf`), which `View`'s `write_literal` unescapes at render time.
-`printRustBody`'s own literal runs are plain `w.text(...)` calls and need
-no escaping — a literal brace is just a byte in the string.
+A body's own text is written as it is and needs no escaping.
 
 ### `packages/codegen/src/emitters/render-body.ts::templateOf`
 
@@ -4069,9 +3785,17 @@ The payload ceiling: a choice the reader reads holds every payload larger than t
 
 ### `packages/codegen/src/emitters/boxed-payloads.ts::boxedPayloadsOf`
 
-The node types a choice holds boxed: each of `payloads` (the types the choices of a `node.rs` hold, `ReadPrint.choicePayloads`) whose Rust size is over `PAYLOAD_CEILING_BYTES`, or that is unbounded (`unboundedPayloads`). Sizes come from the declarations `nodeRs` prints with no payload boxed (`declarationsOf`), so they are the types `render-module.ts` emits, never a list kept beside them. `emitRenderModule` prints `node.rs`'s support once with none boxed, hands it here, and prints it again with the answer.
+The node types a choice holds boxed: each of `payloads` (`choicePayloadsOf`) whose Rust size is over `PAYLOAD_CEILING_BYTES`, or that is unbounded (`unboundedPayloads`). Sizes come from `node.rs`'s own declarations with no payload boxed, so they are the types it declares, never a list kept beside them. Every choice boxes the same types, so a payload passes between choices, a supertype's bridge to `AnyNode` included, as it is.
 
-Each type is sized from the leaves up: a declared struct or enum from its fields or variants by rustc's layout rule (`structLayout`, `enumLayout`), a core type from its fixed layout (`LEAVES`), and `Option` and `SlotValue` as the enums they are. A payload's size depends only on what it holds by value, and a choice it holds already boxes its own payloads by the same rule, so one pass settles every size. The generated assertions (`payloadCeilingAssertions`) check every answer against rustc both ways, so a layout the rule gets wrong fails the Rust build naming the payload. A type the rule has no layout for is refused, naming it.
+Each type is sized from the leaves up: a declared struct or enum from its fields or variants by rustc's layout rule (`structLayout`, `enumLayout`), a core type from its fixed layout (`LEAVES`), and `Option` and `SlotValue` as the enums they are. A payload's size depends only on what it holds by value, and a choice it holds already boxes its own payloads by the same rule, so one pass settles every size. The generated assertions (`SizeAssertionInput`) check every answer against rustc both ways, so a layout the rule gets wrong fails the Rust build naming the payload. A type the rule has no layout for is refused, naming it.
+
+### `packages/codegen/src/emitters/boxed-payloads.ts::choicePayloadsOf`
+
+The node types a set of choices holds as payloads, which are the ones a choice may box. A core type a variant holds (`LEAVES`) is not among them.
+
+### `packages/codegen/src/emitters/boxed-payloads.ts::boxPayloads`
+
+A choice's declaration with each payload in `boxed` held in a `Box`. The trivia enum is not given to it, since its payloads are held as they are.
 
 ### `packages/codegen/src/emitters/boxed-payloads.ts::LEAVES`
 
@@ -4104,14 +3828,6 @@ The payloads a choice reaches again through what it holds by value: each payload
 ### `packages/codegen/src/emitters/boxed-payloads.ts::heldByValue`
 
 The declared types a field of `type` holds by value: the type itself when declared, else those its arguments hold, none behind a `Box`, `Vec`, `NonEmptyVec` or `String` (`BY_REFERENCE`).
-
-### `packages/codegen/src/emitters/boxed-payloads.ts::declarationsOf`
-
-The structs and enums a `node.rs` declares, by name: a struct's field types, an enum's variants' payload types, a unit variant `undefined`. It reads the shapes the render module prints, one field or variant per line.
-
-### `packages/codegen/src/emitters/boxed-payloads.ts::parseType`
-
-A Rust type as written in a declaration: its last path segment and its generic arguments, a const argument (`true`) among them.
 
 ### `packages/codegen/src/emitters/bundle-hash.ts::computeBundleHash`
 
@@ -4277,7 +3993,7 @@ A count slot (`resolveFieldStorageInfo` gives `count`) emits a repeat of its tok
  * statement and outranked by a blank-line gap, rather than stacking a
  * second break on top of either. The depth arms' own stamped text
  * (`isDepthText`) is neither: it becomes the `indent`/`dedent` node itself,
- * the payload rule's job in `printStatements`.
+ * the payload rule's job in `renderStatements`.
  */
 ```
 
@@ -5522,7 +5238,7 @@ The module's interner, passed through every resolver emitter call: called with a
 
 ### `packages/codegen/src/emitters/render-module.ts::RustRenderModuleEmit`
 
-`recordsTs` is `packages/<lang>/src/records.ts` (`recordsTs`). `helperSlotReads` lists the slots the templates name that only a hidden helper's field holds (`helperSlotReadsOf`); it is not a file, and the CLI refuses on it before writing.
+`recordsTs` is `packages/<lang>/src/records.ts`. `helperSlotReads` lists the slots the templates name that only a hidden helper's field holds (`helperSlotReadsOf`); it is not a file, and the CLI refuses on it before writing.
 
 ```text
 /**
@@ -5535,22 +5251,10 @@ The module's interner, passed through every resolver emitter call: called with a
  */
 ```
 
-### `packages/codegen/src/emitters/render-module.ts::RustRenderModuleEmit::hashRs`
-
-```text
-/** `rust/crates/sittir-{lang}/src/render/hash.rs` */
-```
-
-### `packages/codegen/src/emitters/render-module.ts::RustRenderModuleEmit::hashTs`
-
-```text
-/** `packages/{lang}/src/hash.ts` */
-```
-
 ### `packages/codegen/src/emitters/render-module.ts::nodeRs`
 
 ```text
-/** `rust/crates/sittir-{lang}/src/render/node.rs` — AnyNode + FromNapiValue + typed dispatch + node bridge */
+/** `rust/crates/sittir-{lang}/src/render/node.rs` — AnyNode + FromNapiValue + typed dispatch */
 ```
 
 ### `packages/codegen/src/emitters/render-module.ts::EffectiveSupertypeNodeShape::parseNames`
@@ -5595,7 +5299,7 @@ The module's interner, passed through every resolver emitter call: called with a
 	 *
 	 * When set, the kind's render body binds the slot absent: a body generic
 	 * over the node's fields trait reads its own fields and cannot reach the
-	 * helper's inner field (`buildTypedTemplateBody`).
+	 * helper's inner field (`renderTypedBranchFn`).
 	 */
 ```
 
@@ -5922,8 +5626,9 @@ The one field every struct node carries besides its content:
 `$_layout` → `layout: Option<NodeLayout>`, the node's layout
 (`sittir_core::layout::NodeLayout`): the trivia it owns, its base
 edges, and the source evidence a rebuilt node keeps, its gap toward the list
-item before it and, for a list, its flanks. Its `wireKey` is the key
-`wireKeyAttr` prints. It is an `Option` because the derive's codec reads a
+item before it and, for a list, its flanks. It is stamped `#[layout]`, the
+role the derive knows it by. A compound declares no text field: its content is
+its slots, and a node that arrives with storage renders from that storage. It is an `Option` because the derive's codec reads a
 non-`Option` field as required, and a node with no layout sends no
 `$_layout`. The generated
 code reads it through `sittir_core::layout::Layout`, so an absent layout
@@ -5943,14 +5648,14 @@ carrier, never a field on the node.
 
 The wire key of a slot field, `_<storage name>`: the one spelling the
 node field's `#[wire(key)]` and the render body's unit framing
-(`RustBodyPrinter.unitSlot`, a `ListView`'s `units`) both use, which is the
+(`RenderBodyFacts.unitSlot`, a list view's `units`) both use, which is the
 slot a node's `$_layout.units` entry names.
 
-### `packages/codegen/src/emitters/render-module.ts::wireKeyAttr`
+### `packages/codegen/src/emitters/render-module.ts::wireField`
 
-The `#[wire(key = "…")]` line above a node field: the property the
-derive's codec reads the field from and writes it under. Every field key
-prints through it.
+A public node field under its wire key, `#[wire(key = "…")]`: the property the
+derive's codec reads the field from and writes it under. Every keyed field is
+made by it.
 
 ### `packages/codegen/src/emitters/render-module.ts::LITERAL_TO_VARIANT_NAME`
 
@@ -10102,61 +9807,37 @@ filtered once here.
 
 ```text
 // Typed dispatch: render_node_dispatch + the per-kind render_<kind> fns,
-// emitted BEFORE renderNodeEntry() so render_node_parts can call
+// emitted before the `nodeParts` item, so render_node_parts can call
 // render_node_dispatch.
 ```
 
-### `packages/codegen/src/emitters/render-module.ts::boxedInEnum`
+### `packages/codegen/src/emitters/render-module.ts::choicePayload`
 
-Whether a choice holds a payload boxed: when the payload's node type is among the payloads the emission boxes (`ReadPrint.boxedPayloads`, which `emitRenderModule` derives with `boxedPayloadsOf`). Those hold every payload type over `PAYLOAD_CEILING_BYTES`, and the generated assertions (`payloadCeilingAssertions`) check each against rustc, so a choice is no larger than the ceiling plus its tag. Every choice the reader reads boxes the same types, so a payload passes between choices, a supertype's bridge to `AnyNode` included, as it is.
-
-### `packages/codegen/src/emitters/render-module.ts::choicePayloadType`
-
-The type a choice variant holds its payload as: the payload's node type, boxed when `boxedInEnum` says so. It records the payload in `ReadPrint.choicePayloads`, so every payload a choice holds is checked against the ceiling.
-
-### `packages/codegen/src/emitters/render-module.ts::payloadCeilingAssertions`
-
-One `const` assertion per payload any choice holds, each one way: a boxed payload must be over `PAYLOAD_CEILING_BYTES`, any other at most that. The boxed payloads are what the byte rule (`boxedPayloadsOf`) sized over the ceiling, so an assertion that fails names a payload whose layout the rule got wrong. Each assertion is its own item, so one build reports every payload on the wrong side. A boxed payload no choice holds is refused while printing. `renderNodeSupport` prints them after every choice.
+The type a choice variant holds a node as, unboxed: `boxPayloads` boxes it once every size is known.
 
 ### `packages/codegen/src/emitters/render-module.ts::emitSupertypeNodeEnum`
 
 A supertype whose concrete expansion (`supertypeAdmitsVerbatim`) holds a
 pattern-modeled kind admits `Verbatim(VerbatimNode)`, marked
-`#[node(verbatim)]`, beside its members: a prepare arm, a bridge arm to
-`AnyNode::Verbatim`, and a render arm in the supertype's render helper.
+`#[node(verbatim)]`, beside its members: a prepare arm, and a render arm in the
+supertype's render helper.
 
 An enum with a payload variant (`supertypeViewed`) names its record view
 (`viewArg`) and writes the view's `KindOf` and `Render` from the functions
 that write its own.
 
-Each payload is written by `choicePayloadType`, boxed when it is pinned over the payload ceiling. The bridge to `AnyNode` passes a payload as it is, a box included, since both choices box the same types; a boxed supertype payload is unboxed to call its own bridge.
+Each payload is declared unboxed (`choicePayload`) and boxed afterwards by `boxPayloads`.
 
 Each member's claims (`claimSupertypeIds`) print as its `#[kind]` line
-(`variantKindLines`), which is what the derive's codec decodes from. A
-fixed-literal member is a unit variant named by its kind: its bridge arm
-builds the unit and its `KindOf` arm answers the kind's own id.
-
-#### body
-
-```text
-// Bridge helper: converts <Supertype>Node → AnyNode for the
-// per-slot→AnyNode bridges. Each variant
-// wraps the inner concrete node into the matching AnyNode variant.
-// AnyNode is a sized enum — no Box needed.
-```
-
-#### body
-
-```text
-// Sub-supertype: delegate to its own bridge function which expands
-// the sub-supertype enum into the correct concrete AnyNode variant.
-```
+(`variantKindAttributes`), which is what the derive's codec decodes from. A
+fixed-literal member is a unit variant named by its kind, whose `KindOf` arm
+answers the kind's own id.
 
 #### body
 
 ```text
 // Render for the supertype enum — delegates to the per-supertype
-// render helper (declared later by emitSupertypeRenderHelper; forward fn
+// render helper (declared later by supertypeRenderFunctions; forward fn
 // references are fine at Rust module scope).
 ```
 
@@ -10505,7 +10186,7 @@ Emits a concrete native node struct and its typed render/prepare implementations
 // Tokens are anonymous (named=false); patterns and keywords are named (named=true).
 ```
 
-Every field prints its wire key (`wireKeyAttr`): `$_layout` for the layout,
+Every field carries its wire key (`wireField`): `$_layout` for the layout,
 `_<storageName>` for a slot, `_delimiter` and `_separator` for a list's
 captured flank and separator, and each spacing site's own key. The derive
 expands the struct's codec from those keys.
@@ -10543,7 +10224,7 @@ optional.
 
 ```text
 // Generator-owned UntypedNode stores raw fields as `_<storageName>` top-level
-// keys, and each slot's field is keyed the same (`wireKeyAttr`), so the
+// keys, and each slot's field is keyed the same (`wireField`), so the
 // boundary reads storage keys directly. Named and unnamed slots alike.
 ```
 
@@ -10688,21 +10369,9 @@ that stops reproducing its source fails the build instead of dropping out of
 the fixture set unseen. Excluded from the manifest for the same reason the
 fixture file is: both land in the validator's own commit.
 
-### `packages/codegen/src/emitters/render-module.ts::kindOfImplLines`
+### `packages/codegen/src/emitters/render-module.ts::gatedKindIds`
 
-The `KindOf` answer a generated node type gives a kind-gated body: a
-struct is its own kind, an enum answers for the variant it holds (a payload
-variant delegates, a literal variant names its id), and a verbatim value
-stands for whichever pattern kinds the position admits. `AnyNode`'s
-`Verbatim` admits no kind, so its arm answers `false`; every match names
-all its variants. Every node
-struct, supertype enum, per-slot enum, literal enum and `AnyNode` gets
-one, so a `SlotValue` of any generated type satisfies `KindTest`, and
-each record view gets the same lines, written for the view.
-
-### `packages/codegen/src/emitters/render-module.ts::rustKindIdSlice`
-
-The Rust slice literal a kind-gated arm tests against, and that an edge part
+The ids a kind-gated arm tests against, and that an edge part
 under the arm carries: the arm's kind names
 expanded through `concreteKindsOf` (a supertype to its members) and mapped to
 ids. A name with no id is an error, since a gate that can never fire would
@@ -11131,7 +10800,7 @@ id, site index), sorted by kind id.
 ### `packages/codegen/src/emitters/render-options-rs.ts::seatTableName`
 
 `SEATS_<KIND>_<SLOT>`, the constant a slot's seat table is emitted under
-and `seatLoops` passes to `SeatSlot::fill_seats`.
+and a prepare function passes to `SeatSlot::fill_seats`.
 
 ### `packages/codegen/src/emitters/render-options-rs.ts::seatEdgeSide`
 
@@ -11156,7 +10825,7 @@ are written as a dense table indexed by kind id (`denseTable`).
 ### `packages/codegen/src/emitters/render-options-rs.ts::seatedTableNames`
 
 The seat-table name of every list that seats something, from the same
-grouping key `seatTablesOf` uses, so `seatLoops` asks the tables' own
+grouping key `seatTablesOf` uses, so `seatedSlots` asks the tables' own
 grouping whether a slot has seats.
 
 ### `packages/codegen/src/emitters/render-options-rs.ts::DelimiterSite`
@@ -11414,140 +11083,58 @@ The render inputs a grammar's real emission passes: the caller's facts plus the 
  */
 ```
 
-### `packages/codegen/src/emitters/render-module.ts::prepareEnumImpl`
-
-A `Prepare` impl for a generated enum: payload variants delegate to the
-payload's `prepare(ctx)`, unit variants (literals) are `Ok(())`. The match
-is the tail expression, so the impl's result is whichever arm ran. An enum
-with payloads or edged units (`PrepareArm.edged`) also delegates
-`gap_edges`, `snapshot_edge` and `source_coordinate`, an edged unit
-answering `gap_edges` with the edges it holds and nothing else,
-so a list's gap fill reaches the edges and the geometry of
-whichever kind the item is. An enum the reader reads into also reads a
-coordinate (`READ_COORDINATE`), `AnyNode` among them: a render root is
-a coordinate of it, read when a write lies in its range. `TriviaNode`,
-which no read produces, passes `reads` false.
-
 ### `packages/codegen/src/emitters/render-module.ts::PrepareArm`
 
-One variant of a generated enum as `prepareEnumImpl` sees it: whether it
-holds a node payload, and whether it is an edged unit.
+One variant of a generated enum as its `Prepare` impl sees it: whether it holds a
+node, an edged unit's edges, or nothing.
 
-### `packages/codegen/src/emitters/render-module.ts::READ_COORDINATE`
+### `packages/codegen/src/emitters/render-module.ts::listSpacingOf`
 
-The `Prepare::read_coordinate` every generated native node the reader reads into overrides: the node a coordinate names, read one level into the type (`sittir_core::read::read_coordinate`). The render reads an edited coordinate's node through it.
+A list view's spacing: the accessors and sites of the node's own separator
+fields for that slot (`before`, `after`) and the sites of its flanks (`head`,
+`tail`), never a token seam's site. What is absent writes nothing there.
 
-### `packages/codegen/src/emitters/render-module.ts::PREPARE_MOD`
+### `packages/codegen/src/emitters/render-module.ts::rootFlanksOf`
 
-The core module path the generated `Prepare` impls name, spelled once.
+The facts that give an edited grammar root its source flanks, ahead of its edges:
+the child fields in declaration order, whose first and last present items bound
+the content, and the site of each edge. A field order that put a non-edge item
+first only costs evidence: the bytes before it are not whitespace and classify to
+nothing. A side with no edge site (a root whose edge is tight there) admits no
+class, so none is ever set on it. None for every other kind.
 
-### `packages/codegen/src/emitters/render-module.ts::PREPARE_SIG`
+### `packages/codegen/src/emitters/render-module.ts::slotGapsOf`
 
-The one signature every generated `prepare` shares:
-`fn prepare(&mut self, ctx: &RenderContext<'_>) -> Result<(), CoordinateError>`.
-An impl whose body never reads the context binds it as `_ctx` by string
-replacement on this constant, so the two spellings cannot drift.
+Every repeated slot a prepare function fills the separator gaps of, by its field
+and its slot's wire key. A list slot's stored layout holds the class most of its
+separator gaps have on each side of the separator, stored only where it differs
+from what the read-time options write. The fill gives every gap between two
+present items those classes at slot strength (`SeamStrength::Slot`): the side
+before the separator on the earlier item's `after` edge, the side after it on the
+later item's `before` edge. So an item inserted or moved into the list takes the
+slot's class, a gap's own deviation (trivia, which is stronger) keeps its class,
+and an option fills only what the slot stores nothing for. A node built afresh
+has no layout, and its gaps are the options'.
 
-### `packages/codegen/src/emitters/render-module.ts::inertPrepareImpl`
+### `packages/codegen/src/emitters/render-module.ts::preparedDelimiterOf`
 
-A `Prepare` impl for a type that owns no slots and no coordinates (leaf
-enums, `VerbatimNode`): `Ok(())`. It reads a coordinate (`READ_COORDINATE`).
+The delimiter a list takes when unset: its site, and, when its trailing delimiter
+is optional, the kind id its source is found by, so a list read with a trailing
+delimiter keeps it. Such a list with no kind id fails codegen.
 
-### `packages/codegen/src/emitters/render-module.ts::spacingFieldExprs`
+### `packages/codegen/src/emitters/render-module.ts::delimitersOf`
 
-```text
-/** The node expressions a list view reads its `before`, `after`, `head`
- *  and `tail` from: the accessors of the node's own separator and flank
- *  fields for that slot (`node.<site>()`), never a token seam site; absent
- *  means the view writes nothing there. */
-```
+The facts a delimited kind's delimiters are chosen by when its content changes
+(`sittir_core::delimiters::fill`): the slots that hold them, the content slots the
+choice reads, and the kind's delimiter spec from its model facets. A facet kind
+with no kind id, or a run or escape that is not one character, fails codegen.
 
-### `packages/codegen/src/emitters/render-module.ts::rootEdgeStamp`
+### `packages/codegen/src/emitters/render-module.ts::prepareFunctionOf`
 
-The grammar root's prepare lines that give an edited root its source flanks, ahead of `prepare_edges`: the first and last present item across its child fields (`EdgeItems`, fields in declaration order), whose coordinates `root_flanks` reads the tree bytes around, each framed by its sides (`SourceTable::framed_span`: a comment an end item holds is its own, not the root's flank), classified into the root's before and after sites by the whitespace classes they admit (for a snapshot root, the gap kinds its read stamped, `LayoutTarget::flanks`, while its end items are still the snapshot's placed items; `outermost` puts the root's inner trivia, `LayoutTarget::inner_item`, in place of an end item it lies beyond or of a missing one, as the source bytes its entries span or their geometry); `fill_edges` sets only the sides the wire left unset, on the base edges the layout's handle gives (`LayoutTarget::edges_mut`). Every read and write goes through the prepare body's parts (`prepare_parts`). A field order that put a non-edge item first only costs evidence: the bytes before it are not whitespace and classify to nothing. A side with no edge site (a root whose edge is tight there) classifies against `&[]`, so no class is ever set on it. Empty for every other kind.
-
-### `packages/codegen/src/emitters/render-module.ts::prepareStructImpl`
-
-A node struct's `Prepare` impl and the prepare function it calls. The
-function, `prepare_<kind>` (`rustTypedPrepareFnName`), is generic over the
-kind's prepare trait (`<Kind>Prepare`, `rustNodePrepareTraitName`, which the
-derive emits from the struct's stamps), so one body prepares the struct and
-a record alike. It takes every place at once (`prepare_parts`) and writes
-each through its handle's core trait (`sittir_core::prepare`): the layout
-through `LayoutTarget`, a slot through `SlotTarget` (and `SeatSlot`,
-`UnitSlot`, `ArmOf` where its stamp gives it them), a print setting through
-`Setting`. Every operation, a read as well as a write, passes the overlay
-the prepare trait names (`Overlay`), which the function takes beside the
-node: a record's facts go there, since a record is never rewritten, and a
-record's handle holds only its place, so it reads through the overlay too.
-A read's answer borrows from the handle alone, so a call that reads into
-the argument of a write first binds what it read (`slotGapFills`, the
-delimiter fill). The struct's own impl calls the
-function with itself and `&mut ()`, its overlay, so a native node is written
-in place and its callers are unchanged.
-
-Every struct also answers `gap_edges` with its own base edges, made when the
-layout holds none, `snapshot_edge` from its layout's span
-and trivia, so a snapshot root's edges read geometry, and
-`source_coordinate` from its layout's `at`, the coordinate a read node came
-from, by which a read node with no write in its range prepares and renders
-as that coordinate (`SlotValue::prepare`).
-
-The body prepares the layout first, leaves included: a trivia entry that is a
-source coordinate takes its kind's edges there, as a coordinate in a slot
-does. A compound kind then fills its own base edges (for the grammar root,
-from its source flanks, `rootEdgeStamp`; then, for a kind that owns kind-edge
-sites, from its edge row, `prepareEdgesLine`). A list node's own flanks need
-nothing more: they are its sides' layout runs, which its layout renders. Then
-each repeated slot's separator gaps take the classes the slot's stored layout
-holds (`slotGapFills`), and this kind's own facts fill: each spacing field
-that carries a per-node value (`carriesPerNodeValue`) takes the resolved arm
-when unset; the seat calls (`seatLoops`) write each seated element's gap into
-that element's own base `after` edge; a separated list takes its `delimiter`
-from its site when unset, its `separator_kind` from its slot's stored
-separator (`listItemWireKey`, read through the derive's `separator_kind_of`)
-before its site, so every gap of a rebuilt list writes the list's separator;
-and a required registered choice
-option the caller left unset is built from its option site's resolved arm
-(`optionDefaultFills`). Only then does it walk the children (each field
-`preparesSlot` admits, through `SlotTarget::prepare`). The order matters: a
-seat fills the child's base edge only when unset, and the child's own
-`prepare_edges` fills that same edge from its kind's row, so the parent must
-seat before the child sees it. A wire-carried value always wins; a coordinate
-that names no tree or a span outside its source is the walk's error, not the
-render's.
-
-A list's delimiter is filled from the table like any site, zero included:
-the table's value is the grammar's declared default or a render option, and
-the node's own value still wins.
-
-It reads a coordinate (`READ_COORDINATE`).
-
-### `packages/codegen/src/emitters/render-module.ts::optionDefaultFills`
-
-The `prepare` lines that fill a node's prepare-filled slots
-(`defaultedSlots`) when the node arrived without them: `UnitSlot::fill_unit`
-with `ctx.options.site_arm(<site>).arm`, the arm the option chain resolved for
-the slot's choice site (the render call, the engine's options, an adopted
-style, then the grammar's declared default), which builds the unit that arm
-names (`FromKindId`). A value the
-caller set is never replaced.
-
-### `packages/codegen/src/emitters/render-module.ts::slotGapFills`
-
-The call a generated `prepare` makes for every repeated slot, before the
-seats and the option fills: `SlotTarget::fill_gaps` on the slot's handle,
-with the layout the node's source stores for that slot (`LayoutTarget::slot`,
-by the slot's wire key), read first in a block of its own, since the fill
-takes the overlay that read borrows. A list slot's layout holds the class most of its separator gaps
-have on each side of the separator, stored only where it differs from what
-the read-time options write. The fill gives every gap between two present
-items those classes at slot strength (`SeamStrength::Slot`): the side before the
-separator on the earlier item's `after` edge, the side after it on the later
-item's `before` edge. So an item inserted or moved into the list takes the
-slot's class, a gap's own deviation (trivia, which is stronger) keeps its
-class, and an option fills only what the slot stores nothing for. A node
-built afresh has no layout, and its gaps are the options'.
+The facts of a kind's prepare function (`PrepareFunctionInput`), whose steps the
+pinned emitter orders (`pinned/render-prepare.ts::prepareFunctionOf`). A leaf
+prepares its layout only, so all its lists are empty. The kind's children are
+the fields `preparesSlot` admits.
 
 ### `packages/codegen/src/emitters/render-module.ts::listItemField`
 
@@ -11578,7 +11165,7 @@ The slot each side's arm is read from, for a kind whose edge has arm sites. For
 each kind-edge seam of the body whose side has arm sites, the member beside the
 seam (the one after a before seam, the one before an after seam) must be a slot;
 its name is the answer, the slot the kind's prepare reads the arm from
-(`prepareEdgesLine`). Anything else is an error, since the arm could not be
+(`preparedEdgesOf`). Anything else is an error, since the arm could not be
 read at prepare time. Arm sites exist only where the compiler saw such a slot
 (`spacingSitesOf`), so the error marks a disagreement between the two.
 
@@ -11588,7 +11175,7 @@ read at prepare time. Arm sites exist only where the compiler saw such a slot
 
 ### `packages/codegen/src/emitters/render-module.ts::kindEdgeWriterOf`
 
-The body printer's `edge` lookup for one struct (`KindEdge`): a seam name answers its
+The body's `edge` lookup for one struct (`KindEdge`): a seam name answers its
 kind id and side when it is the kind's own edge, nothing otherwise. On the
 grammar root's edges it also answers whether the side is a flank only (the
 plan's `rootFlanks`), so the printer writes them through
@@ -11611,13 +11198,6 @@ silently gone.
 
 The kind ids that have an edge row, from `edgeSitesOf`, computed once per
 plan so `edgeIdOf` is a set lookup per node.
-
-### `packages/codegen/src/emitters/render-module.ts::edgedImplLines`
-
-A node's `Edged` impl: its edge-row id, and access to its base `edges`,
-inserting the default on first write. `edges()` answers `Edges::NONE` for a
-node not yet prepared. The arm an edge with arm sites holds is read in the
-kind's prepare body (`prepareEdgesLine`), not here.
 
 ### `packages/codegen/src/emitters/render-module.ts::delimiterSiteOf`
 
@@ -11886,15 +11466,15 @@ A body with the join marks taken off its slots, for comparing alternatives that 
 
 ### `packages/codegen/src/emitters/render-body.ts::doubledFlanks`
 
-The one-seam-per-flank check: every internal gap and each edge of a template carries at most one seam, decided in codegen, and coalescing (strength, then rank) happens only where flanks of different templates meet. It lists each run of seam-class nodes in a body (descending into gates) that holds a join (`adjacent`) or a static word seam (`wordSeam`) beside another, and generation fails naming the kind and the run. Two declared sites at one gap, or a site beside a whitespace token, are legal and permanent: each is an option address of its own, and the writer's coalescing resolves them. With `SEAM_FLANK_CENSUS` set the run is logged instead of failing, for counting.
+The one-seam-per-flank check: every internal gap and each edge of a template carries at most one seam, decided in codegen, and coalescing (strength, then rank) happens only where flanks of different templates meet. It lists each run of seam-class nodes in a body (descending into gates) that holds a join (`adjacent`) or a static word seam (`wordSeam`) beside another, and generation fails naming the kind and the run. Two declared sites at one gap, or a site beside a whitespace token, are legal and permanent: each is an option address of its own, and the writer's coalescing resolves them.
 
-### `packages/codegen/src/emitters/render-body.ts::RustBodyPrinter::optional`
+### `packages/codegen/src/emitters/render-body.ts::RenderBodyFacts::optional`
 
-Whether a slot may be absent at render time (its node field is not required). A join printed after such a slot is written inside the slot's presence test, since the gap between a slot and what follows exists only when the slot does: a join with no left neighbour would otherwise coalesce with the seam of the template before it.
+Whether a slot may be absent at render time (its node field is not required). A join after such a slot is written inside the slot's presence test, since the gap between a slot and what follows exists only when the slot does: a join with no left neighbour would otherwise coalesce with the seam of the template before it.
 
 ### `packages/codegen/src/emitters/render-body.ts::armTests`
 
-Every slot whose presence opens an `if` arm: its `test`, then the slots of its `or`. The readers that ask which slots an arm tests (`references`, `mentions`, `weight`, seam ownership in `dropSlotSeams`, the Rust printer) go through it.
+Every slot whose presence opens an `if` arm: its `test`, then the slots of its `or`. The readers that ask which slots an arm tests (`references`, `mentions`, `weight`, seam ownership in `dropSlotSeams`, `renderStatements`) go through it.
 
 ### `packages/codegen/src/emitters/render-body.ts::alternativesOf`
 
@@ -11922,7 +11502,7 @@ Builds a `RepeatNode`: `body` written once per occurrence the count slot `test` 
 
 ### `packages/codegen/src/emitters/render-body.ts::KindEdge`
 
-A kind's own edge, as the body printer's `edge` lookup answers it for a seam name (`kindEdgeWriterOf`): the kind's id, the side, and on the grammar root's edges only `flank`, whether that side is a flank only. `printStatements` writes an edge that has a `flank` through `RenderSink::root_edge`, passing it, and any other through `RenderSink::edge`.
+A kind's own edge, as the body's `edge` lookup answers it for a seam name (`kindEdgeWriterOf`): the kind's id, the side, and on the grammar root's edges only `flank`, whether that side is a flank only. An edge that has a `flank` is written through `RenderSink::root_edge`, with it, and any other through `RenderSink::edge`.
 
 ### `packages/codegen/src/emitters/factories.ts::slotGuardKey`
 
@@ -12249,7 +11829,7 @@ Whether a slot stores what it holds as a scalar (a presence flag, a bit flag or 
 
 ### `packages/codegen/src/emitters/node-projection.ts::ReadNames`
 
-The constants a read attribute names: `kind(id)` gives `kind::X` for a kind id and `field(name)` gives `field::X` for a parser field. Both throw when the id or the field has no generated constant, so a missing fact fails at generation.
+The names of the constants a read attribute refers to: `kind(id)` gives a kind id's constant in `kind_ids.rs` and `field(name)` a parser field's in `field_ids.rs`, each without its module. Both throw when the id or the field has no generated constant, so a missing fact fails at generation.
 
 ### `packages/codegen/src/emitters/node-projection.ts::readNames`
 
@@ -12261,11 +11841,11 @@ What the read facts are computed from: the node map, the kind entries, the names
 
 ### `packages/codegen/src/emitters/node-projection.ts::tokenGroup`
 
-A token as an entry of a reader table (`layout`, an unaliased `presence`, `separator`, separator `candidates`): its kind, then each raw symbol the parser folds into it (`foldedTokens`), written `KIND | RAW`. The reader takes a child as this token when the child's grammar id is any of them, and stores the kind.
+A token as an entry of a reader table (`layout`, an unaliased `presence`, `separator`, separator `candidates`): its kind, then each raw symbol the parser folds into it (`foldedTokens`), given as a choice of paths (`KIND | RAW`). The reader takes a child as this token when the child's grammar id is any of them, and stores the kind.
 
 ### `packages/codegen/src/emitters/node-projection.ts::oneOrList`
 
-A path, or a bracketed list of paths when there are several.
+A value, or a list of values when there are several.
 
 ### `packages/codegen/src/emitters/node-projection.ts::layoutTokens`
 
@@ -12337,13 +11917,13 @@ The fold table it reads is `shownFolds`, the parser's own plus the relaxed keywo
 
 Records ids a printed type admits, so a slot typed by it can be checked against the other slots of its struct.
 
-### `packages/codegen/src/emitters/render-module.ts::variantKindLines`
+### `packages/codegen/src/emitters/render-module.ts::variantKindAttributes`
 
-The `#[kind(…)]` line of one choice variant. An alias envelope reads by its
+The `#[kind(…)]` attribute of one choice variant. An alias envelope reads by its
 display id alone; the other ids the decode claims for it are recorded for the
-pin check and printed in `decodes(…)`, ids the derive's codec decodes as the
-variant and its reader ignores. A variant the decode gives no id gets no line
-and is never read.
+pin check and given in `decodes(…)`, ids the derive's codec decodes as the
+variant and its reader ignores. A variant the decode gives no id gets no
+attribute and is never read.
 
 ### `packages/codegen/src/emitters/kind-id-rust.ts::foldedTokens`
 
@@ -12476,41 +12056,32 @@ A spacing row's seam address, for a row that must be a seam: a kind's edge
 or one of its edge arms. A row without one is malformed and fails generation,
 naming the site.
 
-### `packages/codegen/src/emitters/render-module.ts::recordsTs`
+### `packages/codegen/src/emitters/render-module.ts::preparedEdgesOf`
 
-`records.ts` for a grammar: `RECORD_HEADER_WORDS` and `records`, each struct's
-words and its fields' places by Rust field name (a cell's word, with
-`run: true` for a list's; a presence's word and bit; a count's word), the
-same numbers `node.rs` stamps. JavaScript reads a record through these
-literal offsets and never computes one.
-
-### `packages/codegen/src/emitters/render-module.ts::prepareEdgesLine`
-
-The prepare line that fills a kind's unset base edges from its edge row
-(`prepare_edges`), for a kind that owns kind-edge sites: on the edges its
-layout's handle gives, by its kind id, with the arm token each side's edge
-holds, read from the slot beside that edge (`edgeArmSlotsOf`) through
-`ArmOf::arm_among` over the row's arm sites, so the edge takes that arm's
-site and not the shared one. A side with no arm sites reads none. A kind with
-kind-edge sites and no kind id fails codegen.
+The facts that fill a kind's unset base edges from its edge row, for a kind that
+owns kind-edge sites: its kind id, and the slot beside each edge the edge's arm is
+read from (`edgeArmSlotsOf`), so the edge takes that arm's site and not the shared
+one. A side with no arm sites reads none. A kind with kind-edge sites and no kind
+id fails codegen.
 
 ### `packages/codegen/src/emitters/render-module.ts::seatedSlots`
 
 A kind's seated slots (`seatedListFields`), each as its struct field and
-its seat table (`SeatedSlot`): the one list both the prepare body's seat
-calls (`seatLoops`) and the slots' `seated` stamps (`slotAttr`) read, so a
+its seat table (`SeatedSlot`): the one list both the prepare function's
+seats and the slots' `seated` stamps (`slotAttr`) read, so a
 slot is seated in its body exactly when its handle can be.
 
 ### `packages/codegen/src/emitters/render-module.ts::SeatedSlot`
 
-A seated slot (`seatedSlots`): its struct field and the seat table
-(`options::SEATS_<KIND>_<SLOT>`) its gaps are filled from.
+A seated slot (`seatedSlots`): its struct field, the seat table
+(`SEATS_<KIND>_<SLOT>`) its gaps are filled from, and its run tables when it has
+any. One entry of `PrepareFunctionInput`'s `seats`.
 
 ### `packages/codegen/src/emitters/render-module.ts::defaultedSlots`
 
 A kind's prepare-filled slots (`isPrepareFilled`), each as its struct
 field and the option site that fills it (`DefaultedSlot`): the one list both
-the prepare body's fills (`optionDefaultFills`) and the slots' `defaulted`
+the prepare function's `units` and the slots' `defaulted`
 stamps (`slotAttr`) read. The site is the one choice site in the render plan
 for the kind and slot, with no side and no seat. A slot with no such site
 fails codegen: the option would have nothing to resolve from.
@@ -12518,7 +12089,8 @@ fails codegen: the option would have nothing to resolve from.
 ### `packages/codegen/src/emitters/render-module.ts::DefaultedSlot`
 
 A prepare-filled slot (`defaultedSlots`): its struct field and the
-choice site whose resolved arm fills it when unset.
+choice site whose resolved arm fills it when unset. One entry of
+`PrepareFunctionInput`'s `units`.
 
 ### `packages/codegen/src/emitters/render-module.ts::preparesSlot`
 
@@ -12544,7 +12116,7 @@ list of the struct, fails codegen.
 
 ### `packages/codegen/src/emitters/render-module.ts::separatorSideOf`
 
-The side of a list slot's separator a spacing site is written on, read from its address (`SpacingAddress`): a separator address's own side, and `after` for one with no side (a list with no separator token, whose render writes it after); `undefined` for a seam or a flank. It takes the synthesized sites `synthesizedSpacingSites` gives, whose address is always present. The list view's `before` and `after` (`spacingFieldExprs`) and the field's `#[space]` stamp (`spaceAttr`) both read it.
+The side of a list slot's separator a spacing site is written on, read from its address (`SpacingAddress`): a separator address's own side, and `after` for one with no side (a list with no separator token, whose render writes it after); `undefined` for a seam or a flank. It takes the synthesized sites `synthesizedSpacingSites` gives, whose address is always present. The list view's `before` and `after` (`listSpacingOf`) and the field's `#[space]` stamp (`spaceAttr`) both read it.
 
 ### `packages/codegen/src/emitters/render-module.ts::rustNodePrepareTraitName`
 
@@ -12556,7 +12128,7 @@ kind's prepare function by.
 ### `packages/codegen/src/emitters/render-module.ts::rustTypedPrepareFnName`
 
 The name of a kind's prepare function, `prepare_<kind>`, generic over its
-prepare trait (`prepareStructImpl`), as `rustTypedRenderFnName` names its
+prepare trait (`prepareFunctionOf`), as `rustTypedRenderFnName` names its
 render function.
 
 ### `packages/codegen/src/emitters/render-module.ts::nodeRecordLayout`
@@ -12622,7 +12194,7 @@ in the cell that holds it. A field added later lands by the same split.
 
 ### `packages/codegen/src/emitters/record-layout.ts::recordArgs`
 
-Formats a place as the derive reads it on a slot: word and bit for a presence, word and `count` for a count, otherwise the cell's word, with `run` for a list's. All values are stamps, and the derive only checks their fit.
+A place as the arguments the derive reads on a slot: word and bit for a presence, word and `count` for a count, otherwise the cell's word, with `run` for a list's. All values are stamps, and the derive only checks their fit.
 
 ### `packages/codegen/src/emitters/node-model-read.ts::module`
 
@@ -12912,7 +12484,7 @@ The stamped grammar id of the fixed token a kind's body spells `text` at an edge
 
 ### `packages/codegen/src/emitters/render-module.ts::bodyFactsArg`
 
-The `order` and `edges` arguments of a struct's `#[node(…)]`, from its render body. A text leaf, a token with an interior and an envelope get none: the parser gives the first two no children, and an envelope's shape is its list's. An edge part with kinds prints them as the slice the arm's own test reads (`rustKindIdSlice`). A slot with a place that the body never writes follows the written ones in `order`, so the macro's check that every cell and flag is listed holds.
+The `order` and `edges` arguments of a struct's `#[node(…)]`, from its render body. A text leaf, a token with an interior and an envelope get none: the parser gives the first two no children, and an envelope's shape is its list's. An edge part with kinds prints them as the slice the arm's own test reads (`gatedKindIds`). A slot with a place that the body never writes follows the written ones in `order`, so the macro's check that every cell and flag is listed holds.
 
 ### `packages/codegen/src/emitters/render-module.ts::numberedSlotsOf`
 
@@ -12921,22 +12493,6 @@ A kind's native node slots in number order, the list `nodeSlotNumbers` numbers (
 ### `packages/codegen/src/emitters/render-module.ts::StructSlot`
 
 A slot of a kind's native node struct: the model slot, the node that owns it (the kind itself, or the hidden helper its slot comes from), and whether the struct holds it optional although its model slot may be required, as it does a helper's slot.
-
-### `packages/codegen/src/emitters/render-module.ts::leadingExprOf`
-
-The Rust `Leading` a `ListView`'s `leading` takes for a delimiter mode (`ListDelimiters`): `written` for `mandatory`, `No` for `none`, and for `optional` `written.if_asked(node.delimiter())`, which reads the node's `delimiter` field, a field only a list kind has. `written` is the `Leading` the list writes when it writes one. A slot stamped `singleElementNeedsLeading` takes `OpensItems`: a list whose one item always spells the separator is one whose separators open their items, as a union's operators do, so a blank line between two items stays before the separator. Such a slot writes it for one item whatever its delimiter says. Every other list takes `Written`: its first item sits after one in another slot (Go's `make(T, a, b)`), or an optional separator opens it (typescript's `{; a; b }`), and each separator still ends the item before it, so a blank line goes after it.
-
-### `packages/codegen/src/emitters/render-module.ts::LEADING`
-
-The path of the core's `Leading` enum in generated code.
-
-### `packages/codegen/src/emitters/render-module.ts::trailingExprOf`
-
-The `Trailing` a `ListView`'s `trailing` takes for a delimiter mode: `Always` for `mandatory`, `No` for `none`, and for `optional` `Trailing::of` the node's `delimiter` field, which answers `IfBroken` when the node asks for the separator only on a broken list.
-
-### `packages/codegen/src/emitters/render-module.ts::TRAILING_ALWAYS`
-
-The one spelling of `Trailing::Always`, shared by a mandatory trailing mode and by a list whose single element needs its separator.
 
 ### `packages/codegen/src/emitters/render-module.ts::anyNodeUnitsOf`
 
@@ -13962,7 +13518,7 @@ What a list view writes between and around a list slot's items: `separator`, the
 
 ### `packages/codegen/src/emitters/shared.ts::listDelimitersOf`
 
-The separator and delimiters (`ListDelimiters`) of the list view a slot renders through: the one source the render module's `ListView` (`buildTypedTemplateBody`), its boundary facts (`boundarySlotOf`'s `list`) and the template placement check (`positionedDroppedLiterals`) read. It reads the slot for every kind (`AssembledNonterminal.leadingDelimiter`, `trailingDelimiter` and `separator`): a list kind's own delimiters and separator are getters over its elements slot (`canonicalSeparatedListField`), so the slot is the one source for a list kind and a compound alike. So a `repeat(seq(',', x))` after another slot, which simplifies to a list member whose separator leads its items, writes its `,` before the first item, as Go's `make([]int, 1)` needs. With no slot, or a slot without a separator, the separator is `''`: a list slot never takes another slot's separator. A compound kind has no `delimiter` field to record per node whether an optional delimiter is present, so an optional leading or trailing delimiter on a compound kind's slot is refused (`optional-delimiter-on-compound-slot`). The caller passes the slot whose storage the view reads, so a name that aliases a slot's storage takes that slot's delimiters.
+The separator and delimiters (`ListDelimiters`) of the list view a slot renders through: the one source the render module's list view (`renderTypedBranchFn`), its boundary facts (`boundarySlotOf`'s `list`) and the template placement check (`positionedDroppedLiterals`) read. It reads the slot for every kind (`AssembledNonterminal.leadingDelimiter`, `trailingDelimiter` and `separator`): a list kind's own delimiters and separator are getters over its elements slot (`canonicalSeparatedListField`), so the slot is the one source for a list kind and a compound alike. So a `repeat(seq(',', x))` after another slot, which simplifies to a list member whose separator leads its items, writes its `,` before the first item, as Go's `make([]int, 1)` needs. With no slot, or a slot without a separator, the separator is `''`: a list slot never takes another slot's separator. A compound kind has no `delimiter` field to record per node whether an optional delimiter is present, so an optional leading or trailing delimiter on a compound kind's slot is refused (`optional-delimiter-on-compound-slot`). The caller passes the slot whose storage the view reads, so a name that aliases a slot's storage takes that slot's delimiters.
 
 ### `packages/codegen/src/emitters/shared.ts::ParamSeat`
 
@@ -14550,9 +14106,17 @@ Each module's pinned emitter.
 
 Emits one module in the current process: it loads the pinned build, opens an engine of the module's language, runs the module's emitter and renders what it built. A pinned gap gives no text: one the emitter throws becomes an `emit-pinned-gap` diagnostic, and one it reports for a part it left out is returned with the others. Any other error propagates. The engine is disposed when the call returns. The pinned child calls it for its `emit` mode, through `EMITTERS_ENTRY`.
 
-### `packages/codegen/src/emitters/projection-input.ts::projectionInputOf`
+### `packages/codegen/src/emitters/projection-input.ts::portableModuleInputsOf`
 
-The input of the portable projection module, read from what a generation has already written: the rows and the build table of the grammar's portable modules, the native slot readers of its wrap module and its node model. The kinds each arm reads, the slots its tests cover, the containers that wrap an element and the folds are derived from the table once, here, so a test and `gen` emit the same module.
+The emit inputs of a grammar's path, guards, query and reader modules, made from its read table, its build table, the native slot readers of its wrap module and its node model. The kinds each arm reads, the slots its tests cover, the containers that wrap an element and the folds are derived from the tables once, here, so a test and `gen` emit the same modules.
+
+### `packages/codegen/src/emitters/projection-input.ts::PortableModuleInputs`
+
+The emit inputs of a grammar's four portable read modules, from one reading of its tables.
+
+### `packages/codegen/src/emitters/projection-input.ts::PortableTables`
+
+A grammar's two portable tables: how its nodes read (`PortableReadTable`) and how each path is built (`PortableBuildTable`).
 
 ### `packages/codegen/src/emitters/inputs/small-modules.ts::ConfigEmitInput`
 
@@ -14564,7 +14128,27 @@ The emit input of `src/index.ts`, which holds no fact.
 
 ### `packages/codegen/src/emitters/inputs/small-modules.ts::DescriptorEmitInput`
 
-The emit input of `src/descriptor.ts`. `portableSurface` is present where the grammar has a portable surface.
+The emit input of `src/descriptor.ts`. `portable` is present where the grammar has bindings.
+
+### `packages/codegen/src/emitters/inputs/small-modules.ts::PortableGuardsInput`
+
+The modules a bound grammar's descriptor imports its portable guards and kinds from: `surface` for their types, `is` for their values.
+
+### `packages/codegen/src/emitters/inputs/portable-is.ts::PortableIsEmitInput`
+
+What a grammar's guards module (`portable/is.ts`) is emitted from: its paths, and the kinds each token text spells.
+
+### `packages/codegen/src/emitters/inputs/portable-is.ts::GuardedPath`
+
+One path a guard is written for: the kinds that decide it, those of which only some nodes read there, and, where there are any of those, the name of its test, which the guards module declares and the query module imports.
+
+### `packages/codegen/src/emitters/inputs/portable-is.ts::GuardedKind`
+
+A kind of which only some nodes read at a path: the paths it can read as that hold the guard's path, those that do not (`null` where it may read as none), and whether its bare id holds.
+
+### `packages/codegen/src/emitters/inputs/portable-query.ts::PortableQueryEmitInput`
+
+What a grammar's query module (`portable/query.ts`) is emitted from: the guards' paths, and the modifier plans of each kind and slot.
 
 ### `packages/codegen/src/emitters/inputs/small-modules.ts::ReparseHostsEmitInput`
 
@@ -14580,7 +14164,15 @@ The grammar's `index.ts`: the descriptor module (`emitDescriptor`) as the defaul
 
 ### `packages/codegen/src/emitters/pinned/small-modules.ts::emitDescriptor`
 
-The grammar's `descriptor.ts`, the language descriptor. A namespace cannot merge with a `const`, so the descriptor is a module: its values are `name`, `fileTypes` (the model's file types, an empty list for a grammar with none), `kinds` (the grammar's `TSKindId`; a bound grammar's adds `portable`, the shared portable kinds typed by its `PortableKinds`), `is` (the grammar's guards, built by its `guardsWith` with the language's kind test against the module itself, `languageGuards`; a bound grammar's adds `portable`, the language's view of the portable guards, typed by its `PortableIs` and built by `languageGuards`' `shared` builder (`portableGuardsOf`), which reads a node of the language or a bare kind id of it and checks the language itself), `load`, which imports `./api.js` on demand, and `createEngine`, which imports `@sittir/common` on the first call and delegates to the one `createEngine` there. Its types are the grammar's types, its options, `IsGuards`, the language API type and `Engine`, the engine type for a surface. At import it loads only the kind-id module, the guards, `@sittir/common/language` and, for a bound grammar, `@sittir/common/portable` (the grammar's `portable.ts` is imported for its types only), so naming the language loads no factories, no wrap, no 824 KB types module and no native binding; `rust.is` and `rust.kinds` work before any engine exists, and every engine's `is` and `kinds` are these objects. The module checks itself against `Language` (`satisfies`).
+The grammar's `descriptor.ts`, the language descriptor. A namespace cannot merge with a `const`, so the descriptor is a module: its values are `name`, `fileTypes` (the model's file types, an empty list for a grammar with none), `kinds` (the grammar's `TSKindId`; a bound grammar's adds `portable`, its portable kinds typed by `PortableKinds`), `is` (the grammar's guards, built by its `guardsWith` with the language's kind test against the module itself, `languageGuards`; a bound grammar's adds `portable`, its generated portable guards, typed by its `PortableIs` and built by `languageGuards`' `shared` builder (`portableGuards`), which checks the language itself), `load`, which imports `./api.js` on demand, and `createEngine`, which imports `@sittir/common` on the first call and delegates to the one `createEngine` there. Its types are the grammar's types, its options, `IsGuards`, the language API type and `Engine`, the engine type for a surface. At import it loads only the kind-id module, the guards, `@sittir/common/language` and, for a bound grammar, its guards and path modules with `@sittir/common/portable/utils` (the portable surface is imported for its types only), so naming the language loads no factories, no wrap, no 824 KB types module and no native binding; `rust.is` and `rust.kinds` work before any engine exists, and every engine's `is` and `kinds` are these objects. The module checks itself against `Language` (`satisfies`).
+
+### `packages/codegen/src/emitters/pinned/portable-is.ts::emitPortableIs`
+
+Writes a grammar's guards module through the pinned builders: the paths nested by segment as one function (`PathTree`), each with its test (`PathTest`), and the grammar's `portableKinds` and `portableGuards`, both made from that function. A test compares the kind id with the kinds that decide the path, and for the others compares the path the kind's path function returns with the paths that hold, each listed: no path is tested by its beginning. Where only one path of a kind fails, it compares with that one. A set of paths or of more than three kinds is one shared function. A test that reads the node is a constant of its own, exported for the query module and shared by the paths that have the same one (`GuardedPath.test`); a test of the kind alone stands where it is used. A descriptor loads the module before any engine exists, so its size counts.
+
+### `packages/codegen/src/emitters/pinned/portable-query.ts::emitPortableQuery`
+
+Writes a grammar's query module through the pinned builders: `queryPaths`, which gives the kinds of a path and its guard's test where they do not decide it, and `queryModifiers` and `querySlotModifiers`, which give the plan of a modifier. Each is a `switch`. A plan that several kinds or slots share is one constant, handed to the native walk as it is.
 
 ### `packages/codegen/src/emitters/pinned/small-modules.ts::emitReparseHosts`
 
@@ -14612,7 +14204,7 @@ The emit input of `src/api.ts`. `portable` is present for a grammar with a porta
 
 ### `packages/codegen/src/emitters/inputs/engine-modules.ts::PortableModulesInput`
 
-The portable modules a bound grammar's `api.ts` names: the modules of the language's rows, its build functions and its projection, each loaded on demand, and the module and name of the type that maps the grammar's paths.
+The portable modules a bound grammar's `api.ts` names: the types of its surface, its query module, and its build functions and projection, which are loaded on demand, and the module and name of the type that maps the grammar's paths.
 
 ### `packages/codegen/src/emitters/inputs/refused-words.ts::RefusedWordsEmitInput`
 
@@ -14697,6 +14289,39 @@ One grammar's shape file as data: the constant's name, its type alias's name and
 ### `packages/codegen/src/emitters/pinned/grammar-shape.ts::emitGrammarShape`
 
 A grammar shape module through the pinned typescript builders: the `GrammarJson` type import, the shape as a literal asserted `as const` and checked with `satisfies`, and the alias of its type. A negative number is a unary minus over its magnitude, which is how the grammar reads it.
+
+### `packages/codegen/src/emitters/inputs/grammar-bindings.ts::BindingsRuleInput`
+
+A rule an edit of the generated layer writes, by the authoring call that makes it:
+- `field`: a field of that name around the member the edit replaces.
+- `text`: a string.
+- `member`: the member the edit replaces.
+- `blank`: nothing, in the place of a member a copy leaves out.
+- `copy`: a copy of a kind's rule, with edits of its own when it is narrowed.
+- `alias`: the content shown as a name, or the replaced member shown as it when there is no content.
+- `choice`: one of several rules.
+- `dynamic`: a rule under a dynamic precedence.
+- `widened`: the replaced choice with more members after its own.
+
+### `packages/codegen/src/emitters/inputs/grammar-bindings.ts::BindingsRuleEditsInput`
+
+The edits of a narrowed copy, each at its path in the copied rule.
+
+### `packages/codegen/src/emitters/inputs/grammar-bindings.ts::BindingsEditInput`
+
+What the generated layer does at one path: a rule in the member's place, a `function` of the grammar's symbols (and of the replaced member) that returns one, a `merge` of several kinds under one name, or a `lead`.
+
+### `packages/codegen/src/emitters/inputs/grammar-bindings.ts::BindingsEditSetInput`
+
+Edits applied together, each at its path in the rule as it stands before the set.
+
+### `packages/codegen/src/emitters/inputs/grammar-bindings.ts::GrammarBindingsEmitInput`
+
+One grammar's generated layer as data: the command its header names, the layer it stands over, the hash of its sources, the renames, and each edited kind with its edit sets in the order they apply.
+
+### `packages/codegen/src/emitters/pinned/grammar-bindings.ts::emitGrammarBindings`
+
+A grammar's generated layer (`grammar.bindings.ts`) through the pinned typescript builders. It imports the authoring helpers its edits call and no others: the names are collected as the calls are built. Helpers that tree-sitter's globals already give (`blank`, `choice`, `grammar`, `prec`) are not imported. A kind with one edit set gets it bare, one with several gets an array.
 
 ### `packages/codegen/src/emitters/inputs/tests.ts::NodeTestMatcher`
 
@@ -14929,11 +14554,30 @@ Writes `src/render/options.rs` through the pinned Rust builders: the site consta
 
 ### `packages/codegen/src/emitters/pinned/rust-code.ts::rustKit`
 
-The pieces every pinned Rust emitter writes: module paths of two, three and four names (one helper each, since no one builder type covers a path of any depth), an integer literal and an escaped string literal.
+The pieces every pinned Rust emitter writes: module paths of two, three and four names (one helper each, since no one builder type covers a path of any depth), absolute paths into `sittir_core` (an item of a module, or a member of it), a set of layout kinds, an integer literal, and an escaped string or character literal.
+
+### `packages/codegen/src/emitters/pinned/rust-code.ts::rustCodeOf`
+
+The Rust forms the render module's emitters share, over `rustKit`: calls and
+method calls, field access, references, blocks, statements, `Some`, `Ok(())`,
+kind ids, option sites, and the types every generated signature names (`types`).
+
+### `packages/codegen/src/emitters/pinned/rust-code.ts::RustItem`
+
+What a Rust expression slot takes: a name, or a built expression.
+
+### `packages/codegen/src/emitters/pinned/rust-code.ts::RustType`
+
+What a Rust type slot takes: a name, or a built type.
+
+### `packages/codegen/src/emitters/pinned/rust-code.ts::RustStatement`
+
+What stands in a generated block: a statement, or a block-like expression that
+needs no semicolon.
 
 ### `packages/codegen/src/emitters/render-module.ts::RustRenderModuleParts`
 
-What one `emitRenderModule` pass gives: `node.rs`, `records.ts`, the helper slot reads and the input `options.rs` is written from, which the pinned builders write afterwards.
+What one `emitRenderModule` pass gives: the inputs `node.rs`, `options.rs` and `records.ts` are written from, which the pinned builders write afterwards, and the helper slot reads.
 
 ### `packages/codegen/src/emitters/render-module.ts::RenderModuleDraft`
 
@@ -14941,4 +14585,356 @@ The render module before `options.rs` and the hash files are written, with the g
 
 ### `packages/codegen/src/emitters/render-module.ts::completeRenderModule`
 
-Adds `options.rs` and the two hash files to a render module's parts. The hash covers the text of `node.rs` and `options.rs`, so it is taken once both are written.
+Writes `node.rs`, `options.rs`, the two hash files and `records.ts` for a render module's parts. The hash covers the text of `node.rs` and `options.rs`, so it is taken once both are written.
+
+### `packages/codegen/src/emitters/inputs/render-module.ts::RenderHashEmitInput`
+
+What the two hash files are written from: the grammar, its render module's directory and the hash.
+
+### `packages/codegen/src/emitters/inputs/render-module.ts::RecordsEmitInput`
+
+What `packages/<lang>/src/records.ts` is written from: each node's record layout and the header's word count.
+
+### `packages/codegen/src/emitters/pinned/native-modules.ts::emitHashRs`
+
+Writes `src/render/hash.rs` through the pinned Rust builders. The native module exports the hash as `SittirEngine.renderModuleHash`, and the package's backend compares it with its own copy to detect a binary built from older generated code.
+
+### `packages/codegen/src/emitters/pinned/render-module-files.ts::emitHashTs`
+
+Writes `packages/<lang>/src/hash.ts`, the TypeScript copy of the render module hash, through the pinned builders.
+
+### `packages/codegen/src/emitters/pinned/render-module-files.ts::emitRecords`
+
+Writes `packages/<lang>/src/records.ts` through the pinned builders: `RECORD_HEADER_WORDS` and `records`, each struct's words and its fields' places by Rust field name (a cell's word, with `run: true` for a list's; a presence's word and bit; a count's word), the same numbers `node.rs` stamps. JavaScript reads a record through these literal offsets and never computes one.
+
+### `packages/codegen/src/emitters/render-module.ts::ModuleWriter`
+
+Writes one module's text from its emit input, as `generate.ts` does through the pinned builders.
+
+### `packages/codegen/src/emitters/inputs/render-module.ts::NodeRsItem`
+
+A piece of `node.rs`, by what it is: the file's head, a struct or enum, a type
+alias, a trait impl or function of a type, a render or prepare function of a kind, the
+items inside `records_codec!`, the word matcher, the entry points every grammar
+shares, the `grammar_nodes!` list, or a size assertion. Each trait has its own input
+shape, already resolved, so no piece is Rust text.
+
+### `packages/codegen/src/emitters/inputs/render-module.ts::JoinArmMember`
+
+A `JoinArm` of the core by its member name: which sides of a write may join the text beside them.
+
+### `packages/codegen/src/emitters/inputs/render-module.ts::RenderTestInput`
+
+What an `if` arm of a render function tests. `present` holds when one of the slots is, or, with `inner`, when the node holds inner trivia; `kindIn` when the slot's value is of one of the kinds.
+
+### `packages/codegen/src/emitters/inputs/render-module.ts::RenderStatementInput`
+
+One statement of a render function, resolved: Rust field names, kind ids, site constants and layout kinds, so the emitter only writes it. `slot` renders a view, inside the layout of its unit when it has one. `write` and `writeItems` are what a kind without a body does with a slot: it writes the value, or each item of a list, through its own `Render`. `flank` is given only for the grammar root's edge, and says whether the source flanks that side.
+
+### `packages/codegen/src/emitters/inputs/render-module.ts::SeparatorSpacingInput`
+
+One side of a list's separator: the accessor of the node's own stamp and the site it falls back to, each absent when the list has none.
+
+### `packages/codegen/src/emitters/inputs/render-module.ts::RenderListInput`
+
+What a list slot's view is made of. `items` is absent when the node has no field for the slot, and then the list is empty. `candidates` are the texts of a separator chosen per node, by its kind; `separator` is then the default.
+
+`leading` and `trailing` follow the slot's delimiter modes (`ListDelimiters`). A `mandatory` one is always written, `none` never, and `optional` asks the node's `delimiter` field, which only a list kind has. `opensItems` is a slot stamped `singleElementNeedsLeading`: a list whose one item always spells the separator is one whose separators open their items, as a union's operators do, so a blank line between two items stays before the separator, and one item is led by it whatever the delimiter says. In every other list a separator ends the item before it, so a blank line goes after it.
+
+`singleElement` is a terminated list that writes its separator after a single element (`singleElementNeedsTrailing`), except one of the kinds in `exceptKindIds`: one kind compare, made only when the list holds one element.
+
+### `packages/codegen/src/emitters/inputs/render-module.ts::RenderViewInput`
+
+The local a render function reads a slot through, bound before the first write. `read` is the accessor's value; `template` writes the slot's flanks around it, and nothing when it is absent; `presence` is a flag that renders as a kind's variant; `list` is a list view; `empty` is an empty text, for a slot the node has no field for.
+
+### `packages/codegen/src/emitters/inputs/render-module.ts::RenderFunctionInput`
+
+A kind's render function: its name, the fields trait it reads its node through, its views and its statements.
+
+### `packages/codegen/src/emitters/inputs/render-module.ts::LeafFunctionInput`
+
+A leaf's render function, which writes its text, read through its fields trait. `kindId` is named to the writer first, for a leaf whose edges it reads by kind. A leaf enum has none: it writes its own text.
+
+### `packages/codegen/src/emitters/inputs/render-module.ts::FixedLiteralFunctionInput`
+
+A fixed literal's render function, which takes no node. `own` is the kind the literal has, and `depth` marks one that moves the depth, which writes nothing when it is rendered alone. `role` says whether the kind owns trivia or is a token.
+
+### `packages/codegen/src/emitters/inputs/render-module.ts::ImplSubjectInput`
+
+The type an impl or a choice's function is written for. `view` marks a record view,
+whose name takes a lifetime.
+
+### `packages/codegen/src/emitters/inputs/render-module.ts::KindOfImplInput`
+
+How a type answers whether it is one of some kinds: from the kind it stores (`field`),
+from its own `kindIds`, or by the variant held. A variant that holds a node and names no
+kind ids asks the node; any other answers from its kind ids, none being no.
+
+### `packages/codegen/src/emitters/inputs/render-module.ts::RenderArmInput`
+
+What a choice writes for one variant. `held` renders the node it holds, `boxed` when it
+is behind a box. `fixed` calls a fixed literal's render function, between its kind's
+edges when `edgedKindId` is given, and between the sites the holder's seams have for it.
+`depth` moves the writer's depth, `blank` writes nothing. `tight` puts a tight seam
+first.
+
+### `packages/codegen/src/emitters/inputs/render-module.ts::RenderMatchInput`
+
+A choice's match: the path its variants are named by, the name each binds what it holds
+to, and an arm per variant.
+
+### `packages/codegen/src/emitters/inputs/render-module.ts::RenderImplInput`
+
+A type's `Render` impl. `variants` matches the choice, `choice` calls a supertype's
+function and `literal` a fixed literal's. `layout` renders a node through its layout,
+for its kind id and trivia role, and `verbatim` names the accessor of the source text a
+node with a token interior may hold instead. `texts` writes a leaf enum's member, between
+its sites when it has them.
+
+### `packages/codegen/src/emitters/inputs/render-module.ts::ChoiceFunctionInput`
+
+The function a supertype's enum, or its record view, renders through.
+
+### `packages/codegen/src/emitters/inputs/render-module.ts::PrepareImplInput`
+
+A type's `Prepare` impl: `nothing` to prepare, through the kind's prepare `function`, or
+by the variant held, which is a node, an edged unit's edges, or nothing. `codecOnly` marks a type
+no read produces.
+
+### `packages/codegen/src/emitters/inputs/render-module.ts::SeatTargetImplInput`
+
+Where a type's seat is. A node has its own (`kindId`), or passes the question to the slot
+it wraps (`through`), or both. A choice asks the node an arm holds, or answers for an
+edged unit by its kind id; the variants in `rest` answer none.
+
+### `packages/codegen/src/emitters/inputs/render-module.ts::EdgedImplInput`
+
+A node's `Edged` impl: the kind id its edge row is found by.
+
+### `packages/codegen/src/emitters/inputs/render-module.ts::DelimiterTokenImplInput`
+
+A delimiter token's reads, each by the accessor of its fields trait: the facet that
+chooses it, its content and its gate where it has them, and the source text it holds
+when nothing chose it.
+
+### `packages/codegen/src/emitters/inputs/render-module.ts::SetFacetImplInput`
+
+The field a delimiter token's facet is set on.
+
+### `packages/codegen/src/emitters/inputs/render-module.ts::FromTriviaTextImplInput`
+
+The trivia variant each layout kind reads as. `holdsText` marks one that keeps the text it
+was read from.
+
+### `packages/codegen/src/emitters/inputs/render-module.ts::TriviaSeamImplInput`
+
+What a trivia variant means to a seam: the layout kinds a whitespace variant stands for,
+and the step a depth variant moves.
+
+### `packages/codegen/src/emitters/inputs/render-module.ts::TypeAliasInput`
+
+A public type alias.
+
+### `packages/codegen/src/emitters/inputs/render-module.ts::DelimiterSpecInput`
+
+A delimited kind's `DelimiterSpec`: the arms its delimiter is chosen from, the character a
+run repeats and how often it may, what closes it, what escapes it, and the content kinds
+the choice reads. `gate` lists the spellings that open the content to more.
+
+### `packages/codegen/src/emitters/inputs/render-module.ts::ContentKindInput`
+
+A kind a delimiter's content may hold, by name and id.
+
+### `packages/codegen/src/emitters/inputs/render-module.ts::PrepareFunctionInput`
+
+A kind's prepare function: its name, the prepare trait it takes its `parts` through, and the facts of each
+step it has. The order of the steps is the emitter's
+(`pinned/render-prepare.ts::prepareFunctionOf`). Fields are Rust field names, sites and tables the names
+of their constants in `options.rs`.
+
+### `packages/codegen/src/emitters/inputs/render-module.ts::WordMatcherInput`
+
+The grammar's word characters below 128, and the character pairs that join two of its
+tokens into a third.
+
+### `packages/codegen/src/emitters/inputs/render-module.ts::RenderEntriesInput`
+
+The types the entry points name: the grammar's node, its record view and its trivia.
+
+### `packages/codegen/src/emitters/inputs/render-module.ts::RecordsCodecItem`
+
+A piece of `node.rs` that can stand inside `records_codec!`, which keeps its items only in
+a build with the arena.
+
+### `packages/codegen/src/emitters/inputs/render-module.ts::NodeRsEmitInput`
+
+What `src/render/node.rs` is written from: its pieces in order.
+
+### `packages/codegen/src/emitters/pinned/render-node.ts::emitNodeRs`
+
+Writes `src/render/node.rs` through the pinned Rust builders, each piece by the emitter
+of its kind (`renderFunctionsOf`, `renderTraitsOf`, `prepareFunctionOf`,
+`renderEntriesOf`). Attribute arguments are written as the token trees they are. Each
+piece starts after a blank line, before the comments it already leads with; size
+assertions that follow each other stay together.
+
+A macro's braces hold a token tree, not items, so the pieces inside `records_codec!`
+are built as items, rendered (`PinnedPrint`), and read back inside the macro with the
+pinned engine (`PinnedRead`). The builders' types then check them like any other item.
+
+### `packages/codegen/src/emitters/pinned/render-functions.ts::renderFunctionsOf`
+
+Writes the render functions of `node.rs` through the pinned Rust builders: a kind's, a leaf's and a fixed literal's. Each statement and view of the input is one piece of Rust, and nothing is decided here but Rust's own form: an edge's side is a `Side`, and a fixed literal's body that doesn't end in a text write, which gives the result, ends in an explicit one.
+
+A path is written by a helper of its depth, and a call's arguments by its first and the rest, since that is what the builders' types take.
+
+### `packages/codegen/src/emitters/pinned/render-traits.ts::renderTraitsOf`
+
+Writes the trait impls of `node.rs` and the functions a choice renders through,
+each from its own input shape.
+
+- `KindOf` answers from the kind a struct stores, from its own ids, or from the
+  variant held. A verbatim value stands for whichever pattern kinds the position
+  admits.
+- `Render` calls the kind's render function, inside the layout's render protocol
+  for a node: a struct passes its own layout, a record view its `RecordLayout`. A
+  leaf enum writes its variant's text, with one write for the whole match when no
+  variant has sites.
+- `Prepare` has one signature; an impl that never reads the context names it
+  `_ctx`. An enum with nodes or edges also answers `gap_edges`, `snapshot_edge`
+  and `source_coordinate` from the variant held, so a list's gap fill reaches the
+  edges and the geometry of whichever kind the item is. Every type the reader
+  reads into also reads a coordinate (`read_coordinate`), `AnyNode` among them: a
+  render root is a coordinate of it, read when a write lies in its range. A type
+  no read produces (`codecOnly`) reads none.
+- `SeatTarget` names the context only where it descends. A struct's own seat is
+  tried before the slot it wraps. A wrapper keeps its own edges: the descent is a
+  separate trait, not an `Edged` delegation, so filling a seat never overwrites
+  the wrapper's own kind edges.
+- `Edged` gives a node's edge-row id and its base edges. `edges()` answers
+  `Edges::NONE` for a node not yet prepared.
+
+### `packages/codegen/src/emitters/pinned/render-prepare.ts::prepareFunctionOf`
+
+Writes `prepare_<kind>`, generic over the kind's prepare trait (`<Kind>Prepare`,
+which the derive emits from the struct's stamps), so one body prepares the struct
+and a record alike. It takes every place at once (`prepare_parts`) and writes each
+through its handle's core trait (`sittir_core::prepare`): the layout through
+`LayoutTarget`, a slot through `SlotTarget` (and `SeatSlot`, `UnitSlot`, `ArmOf`
+where its stamp gives it them), a print setting through `Setting`. Every
+operation, a read as well as a write, passes the overlay the function takes beside
+the node: a record's facts go there, since a record is never rewritten. A read's
+answer borrows from the handle alone, so a call that reads into the argument of a
+write first binds what it read.
+
+The steps stand in one order, and a kind has only the ones its input names:
+
+1. The layout, leaves included: a trivia entry that is a source coordinate takes
+   its kind's edges there, as a coordinate in a slot does.
+2. The grammar root's source flanks, from the tree bytes around its first and last
+   present items (`root_flanks`), on the sides the wire left unset.
+3. The kind's own base edges, from its edge row.
+4. Each repeated slot's separator gaps, from the classes its stored layout holds.
+5. The seats: each seated element's gap into that element's own `after` edge. The
+   core walk skips the last present element, since a child's edge is written at the
+   end of its own body and cannot know whether a sibling follows.
+6. A list's delimiter, then its separator: from its slot's stored separator before
+   its site, so every gap of a rebuilt list writes the list's separator.
+7. A choice option the caller left unset, from its site's resolved arm. A value the
+   caller set is never replaced.
+8. The children.
+9. A delimited kind's delimiters, chosen over the rendered content.
+
+The order matters: a seat fills the child's base edge only when unset, and the
+child's own prepare fills that same edge from its kind's row, so the parent seats
+before the child sees it.
+
+### `packages/codegen/src/emitters/pinned/render-entries.ts::renderEntriesOf`
+
+Writes what every `node.rs` holds alike: its header comment, allowed lints and
+imports (`head`), the word matcher, and the entry points.
+
+`render_root` is the grammar's one root writer; a native root's dispatch and a
+record's render both call it, each with its own document test. `write_source_root`
+writes a coordinate root: a depth token rendered alone writes nothing
+(`RenderSink::standalone_depth`), so its depth move never reaches a writer that
+holds no owner to close it. A coordinate written inside a render goes through
+`write_coordinate` and keeps its depth move.
+
+`render_record`, inside `records_codec!`, renders the record a root cell names. A
+parsed root with no write in its range renders as its row's coordinate, so an
+untouched parsed node renders as its source bytes. Any other root is prepared into
+a fresh overlay and read through `AnyNode`'s record view over it. Built input is an
+`ArenaRead` borrow, so native-owned records and caller-owned chunks take the same
+path without a copy.
+
+`render_node_parts` is the entry the napi engine calls: it prepares the whole tree
+before a single byte is written, so a coordinate the sources cannot resolve fails
+before the writer exists.
+
+The module allows a name that is no camel case, since a token with no name is named
+for its text's code points, and an unused variable, since a render function takes its
+node whatever it writes. It allows `clippy::large_enum_variant` because the generated size
+assertions (`SizeAssertionInput`) enforce the payload ceiling in both directions.
+See [Clippy policy](../clippy-policy.md) for the CI command and the separate
+legacy-deserializer exception.
+
+### `packages/codegen/src/emitters/inputs/render-module.ts::RustTypeInput`
+
+A Rust type as data: its name, its generic arguments (`true` is a const argument), and its path when it is named in `sittir_core` or one of that crate's modules. The boxing rule sizes the same types the builders write.
+
+### `packages/codegen/src/emitters/inputs/render-module.ts::RustAttributeInput`
+
+An outer attribute: its name and, where it has them, its arguments (`RustArgumentInput`).
+
+### `packages/codegen/src/emitters/inputs/render-module.ts::RustFieldInput`
+
+A struct field with its attributes. `public` is `false` for a field only its own module reads, like a node's height.
+
+### `packages/codegen/src/emitters/inputs/render-module.ts::RustVariantInput`
+
+An enum variant with its attributes and the one type it holds, or none for a unit.
+
+### `packages/codegen/src/emitters/inputs/render-module.ts::RustDeclarationInput`
+
+A public struct or enum of `node.rs`: its attributes, its name, and its fields or variants.
+
+### `packages/codegen/src/emitters/inputs/render-module.ts::SizeAssertionInput`
+
+A `const` assertion on a type's Rust size, which fails the Rust build when the byte rule (`boxed-payloads.ts`) sized the type wrong. `exactly` holds for one size on 64-bit targets; `over` and `within` put a choice's payload on its side of the payload ceiling, boxed ones over it. Each assertion is its own item, so one build reports every type sized wrong.
+
+### `packages/codegen/src/emitters/rust-types.ts::rustType`
+
+A type `node.rs` names without a path.
+
+### `packages/codegen/src/emitters/rust-types.ts::coreType`
+
+A type at the root of `sittir_core`, named by its absolute path.
+
+### `packages/codegen/src/emitters/rust-types.ts::coreModuleType`
+
+A type in a module of `sittir_core`, named by its absolute path.
+
+### `packages/codegen/src/emitters/render-module.ts::Declared`
+
+One struct or enum of `node.rs` with the text of the impls that follow it. That text is written only once the boxed payloads are known, since an arm that hands a boxed payload on unboxes it; the declaration is what decides them.
+
+### `packages/codegen/src/emitters/boxed-payloads.ts::nodeSizesOf`
+
+The size in bytes of every declared struct and enum on a 64-bit target, by name, from declarations whose payloads are already boxed. Each becomes an `exactly` assertion (`SizeAssertionInput`).
+
+### `packages/codegen/src/emitters/inputs/render-module.ts::RustArgumentInput`
+
+One argument of an attribute, as the node derive reads it: a path, a number, a string, a list, a tuple, a choice of values (`A | B`), a call, or a name with its value. `kindIds` is a slice of kind ids by number, which an edge part's gate tests against.
+
+### `packages/codegen/src/emitters/rust-arguments.ts::rustArg`
+
+Builds attribute arguments (`RustArgumentInput`). `either` gives a single value as it is, with no choice around it.
+
+### `packages/codegen/src/emitters/node-projection.ts::kindArg`
+
+A kind's constant as an attribute argument, `kind::X`.
+
+### `packages/codegen/src/emitters/rust-arguments.ts::orderedKindIds`
+
+Kind ids as a generated slice lists them: each once, in ascending order.

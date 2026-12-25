@@ -10,6 +10,7 @@ import { emittedTemplates } from './support/emitted-templates.ts';
 import { slot } from '@sittir/model/render-body';
 import { makeNodeMapWith } from '../../__tests__/helpers/node-map-fixtures.ts';
 import { flatten } from '../../compiler/flatten.ts';
+import { nodeRsText } from './node-rs-text.ts';
 
 const kindEntries = [
 	{ id: 28, kind: 'u8', symbolName: 'primitive_type', literalText: 'u8', anon: true },
@@ -47,19 +48,19 @@ function makeNodeMap() {
 }
 
 describe('supertype node arm precedence', () => {
-	it('routes an enum member id to the enum variant even when a pattern subtype also wears it', () => {
+	it('routes an enum member id to the enum variant even when a pattern subtype also wears it', async () => {
 		const generatedIdTables: GeneratedIdTables = { folds: new Map(),
 			kindIds: { identifier: 1, u8: 28, bool: 2, _t: 50, _prim: 51, param: 60 },
 			fieldIds: { type: 1 },
 			sourceArtifact: 'test', parser: null
 		};
-		const emitted = emitRenderModule(
+		const emitted = await nodeRsText(emitRenderModule(
 			'rust',
 			emittedTemplates({ param: slot('type') }),
 			makeNodeMap(),
 			generatedIdTables,
 			{ joins: NO_JOINS }
-		).nodeRs.contents;
+		));
 		expect(emitted).toContain('    #[kind(kind::IDENTIFIER)]\n    Identifier(IdentifierNode),');
 		expect(emitted).toContain('    #[kind(kind::_PRIM, kind::U8, kind::BOOL)]\n    Prim(PrimEnum),');
 	});

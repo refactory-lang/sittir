@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { doubledFlanks, ADJACENT, DEDENT, DYNAMIC_EDGE, INDENT, MARKER_EDGE, SPACE, bodyEdgeParts, bodySlotOrder, branches, duplicateSlots, edgeChar, equalBodies, gateKeywordSlotSeams, gateOptionalSlotSeams, WORD_SEAM, isExpression, liftGates, mentions, printRustBody, refersTo, references, seam, templateOf, tokenSeam, weight, withJoinArm, writesDepth } from '../render-body.ts';
+import { doubledFlanks, ADJACENT, DEDENT, DYNAMIC_EDGE, INDENT, MARKER_EDGE, SPACE, bodyEdgeParts, bodySlotOrder, branches, duplicateSlots, edgeChar, equalBodies, gateKeywordSlotSeams, gateOptionalSlotSeams, WORD_SEAM, isExpression, liftGates, mentions, refersTo, references, renderStatements, repeat, seam, templateOf, tokenSeam, weight, withJoinArm, writesDepth } from '../render-body.ts';
 import { EMPTY, concat, gate, slot, text } from '@sittir/model/render-body';
 import type { Body, IfNode } from '@sittir/model/render-body';
 import { DEDENT_TEXT, INDENT_TEXT } from '@sittir/model/spacing';
@@ -9,6 +9,8 @@ const bodyOf = (grammar: string, kind: string): Body => {
 	const bodies = JSON.parse(readFileSync(new URL(`../../../../${grammar}/.sittir/render-bodies.json`, import.meta.url), 'utf8')) as Record<string, Body>;
 	return bodies[kind]!;
 };
+
+const NAMED = { field: (name: string) => name, site: (name: string) => `SITE_${name.toUpperCase()}`, kindIds: (names: readonly string[]) => names.map((name) => name.length) };
 
 describe('bodySlotOrder', () => {
 	it('lists each slot where the body first writes it', () => {
@@ -220,89 +222,107 @@ describe('liftGates', () => {
 	});
 });
 
-describe('printRustBody', () => {
-	const printer = { field: (name: string) => (name === 'type' ? 'type_' : name), site: (name: string) => `options::SITE_CALL_${name.toUpperCase()}`, kinds: (names: readonly string[]) => `&[${names.join(', ')}]` };
+describe('renderStatements', () => {
+	const facts = { field: (name: string) => (name === 'type' ? 'type_' : name), site: (name: string) => `SITE_CALL_${name.toUpperCase()}`, kindIds: (names: readonly string[]) => names.map((name) => name.length) };
 
-	it('writes each run of text as one w.text call and each slot as its own render call over the sink w', () => {
+	it('gives each run of text as one text write and each slot as its own render', () => {
 		const body = concat(text('fn '), slot('name'), text('('), ADJACENT, slot('parameters'), SPACE, tokenSeam('\n'), text('{}'));
-		expect(printRustBody(body, printer)).toEqual([
-			'    w.text("fn ")?;',
-			'    name.render(w)?;',
-			'    w.text("(")?;',
-			'    w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);',
-			'    parameters.render(w)?;',
-			'    w.text(" ")?;',
-			'    w.seam(::sittir_core::layout_kinds::LayoutKinds::NEWLINE);',
-			'    w.text("{}")?;',
-			'    Ok(())'
+		expect(renderStatements(body, facts)).toEqual([
+			{ tag: 'text', text: 'fn ' },
+			{ tag: 'slot', field: 'name' },
+			{ tag: 'text', text: '(' },
+			{ tag: 'seam', kinds: { member: 'TIGHT' } },
+			{ tag: 'slot', field: 'parameters' },
+			{ tag: 'text', text: ' ' },
+			{ tag: 'seam', kinds: { member: 'NEWLINE' } },
+			{ tag: 'text', text: '{}' }
 		]);
 	});
 
-	it('writes whitespace a lexed token spells as a lexeme seam, and a whitespace token as a seam', () => {
-		expect(printRustBody(concat(text('#!'), slot('content'), tokenSeam('\n', true)), printer)).toEqual([
-			'    w.text("#!")?;',
-			'    content.render(w)?;',
-			'    w.lexeme_seam(::sittir_core::layout_kinds::LayoutKinds::NEWLINE);',
-			'    Ok(())'
+	it('gives whitespace a lexed token spells as a lexeme seam, and a whitespace token as a seam', () => {
+		expect(renderStatements(concat(text('#!'), slot('content'), tokenSeam('\n', true)), facts)).toEqual([
+			{ tag: 'text', text: '#!' },
+			{ tag: 'slot', field: 'content' },
+			{ tag: 'seam', kinds: { member: 'NEWLINE' }, lexeme: true }
 		]);
 		expect(equalBodies(tokenSeam('\n', true), tokenSeam('\n'))).toBe(false);
 	});
 
-	it('writes a literal brace as-is (no escaping) and maps slot names through the printer', () => {
-		expect(printRustBody(concat(text('{'), slot('type'), text('}')), printer)).toEqual([
-			'    w.text("{")?;',
-			'    type_.render(w)?;',
-			'    w.text("}")?;',
-			'    Ok(())'
+	it('gives a brace as it is and names a slot by its Rust field', () => {
+		expect(renderStatements(concat(text('{'), slot('type'), text('}')), facts)).toEqual([
+			{ tag: 'text', text: '{' },
+			{ tag: 'slot', field: 'type_' },
+			{ tag: 'text', text: '}' }
 		]);
 	});
 
-	it('writes literal-only runs without formatting and keeps a residual chain as if / else if / else on is_present', () => {
+	it('keeps a residual chain as arms on presence with a fallback', () => {
 		const body = concat(text('('), branches([{ test: 'type', body: slot('type') }, { test: 'value', body: slot('value') }], text('_')), text(')'));
-		expect(printRustBody(body, printer)).toEqual([
-			'    w.text("(")?;',
-			'    if type_.is_present() {',
-			'        type_.render(w)?;',
-			'    } else if value.is_present() {',
-			'        value.render(w)?;',
-			'    } else {',
-			'        w.text("_")?;',
-			'    }',
-			'    w.text(")")?;',
-			'    Ok(())'
+		expect(renderStatements(body, facts)).toEqual([
+			{ tag: 'text', text: '(' },
+			{
+				tag: 'if',
+				arms: [
+					{ when: { tag: 'present', fields: ['type_'] }, body: [{ tag: 'slot', field: 'type_' }] },
+					{ when: { tag: 'present', fields: ['value'] }, body: [{ tag: 'slot', field: 'value' }] }
+				],
+				fallback: [{ tag: 'text', text: '_' }]
+			},
+			{ tag: 'text', text: ')' }
 		]);
 	});
 
-	it('prints a kind-gated arm as a kind_in test over the sink with the arm kinds', () => {
+	it('gives a kind-gated arm its kind ids', () => {
 		const body = concat(slot('condition'), branches([{ test: 'condition', kinds: ['expression'], body: text(';') }], undefined));
-		expect(printRustBody(body, printer)).toEqual([
-			'    condition.render(w)?;',
-			'    if condition.kind_in(&*w, &[expression]) {',
-			'        w.text(";")?;',
-			'    }',
-			'    Ok(())'
+		expect(renderStatements(body, facts)).toEqual([
+			{ tag: 'slot', field: 'condition' },
+			{ tag: 'if', arms: [{ when: { tag: 'kindIn', field: 'condition', kindIds: [10] }, body: [{ tag: 'text', text: ';' }] }] }
 		]);
 	});
 
-	it('prints an indent/dedent pair as depth calls, defaulting the indent seam to a bare newline', () => {
-		expect(printRustBody(concat(text(':'), INDENT, slot('block'), DEDENT), printer)).toEqual([
-			'    w.text(":")?;',
-			'    w.indent();',
-			'    w.seam(::sittir_core::layout_kinds::LayoutKinds::from_bits(120));',
-			'    block.render(w)?;',
-			'    w.dedent(::sittir_core::layout_kinds::LayoutKinds::NONE);',
-			'    Ok(())'
+	it('gives an indent and a dedent as depth writes, the indent followed by a bare newline seam', () => {
+		expect(renderStatements(concat(text(':'), INDENT, slot('block'), DEDENT), facts)).toEqual([
+			{ tag: 'text', text: ':' },
+			{ tag: 'indent' },
+			{ tag: 'seam', kinds: { bits: 120 } },
+			{ tag: 'slot', field: 'block' },
+			{ tag: 'dedent', kinds: { member: 'NONE' } }
 		]);
 	});
 
 	it('folds a whitespace run that follows a depth node in the same literal into its payload', () => {
-		expect(printRustBody(concat(text(':'), INDENT, text('  \na'), DEDENT), printer)).toEqual([
-			'    w.text(":")?;',
-			'    w.indent();',
-			'    w.seam(::sittir_core::layout_kinds::LayoutKinds::from_bits(120));',
-			'    w.text("a")?;',
-			'    w.dedent(::sittir_core::layout_kinds::LayoutKinds::NONE);',
-			'    Ok(())'
+		expect(renderStatements(concat(text(':'), INDENT, text('  \na'), DEDENT), facts)).toEqual([
+			{ tag: 'text', text: ':' },
+			{ tag: 'indent' },
+			{ tag: 'seam', kinds: { bits: 120 } },
+			{ tag: 'text', text: 'a' },
+			{ tag: 'dedent', kinds: { member: 'NONE' } }
+		]);
+	});
+
+	it('gives a layout unit, a kind edge and a counted repeat their own statements', () => {
+		const body = concat(seam('own_before'), slot('name'), repeat('commas', text(',')), seam('own_after'));
+		const edge = (name: string) => (name === 'own_before' ? { kindId: 7, side: 'before' as const } : name === 'own_after' ? { kindId: 7, side: 'after' as const, flank: true } : undefined);
+		expect(renderStatements(body, { ...facts, edge, unitSlot: (name) => `_${name}` })).toEqual([
+			{ tag: 'edge', kindId: 7, side: 'before' },
+			{ tag: 'slot', field: 'name', unit: '_name' },
+			{ tag: 'repeat', count: 'commas', body: [{ tag: 'text', text: ',' }] },
+			{ tag: 'edge', kindId: 7, side: 'after', flank: true }
+		]);
+	});
+
+	it('seats a choice arm on its own seams, before and after the slot', () => {
+		const arms = [
+			{ kindIds: [3], before: 'SITE_X_BEFORE', immediate: true, after: 'SITE_X_AFTER' },
+			{ kindIds: [4], immediate: true }
+		];
+		const when = (kindId: number) => ({ tag: 'kindIn', field: 'x', kindIds: [kindId] });
+		const tight = { tag: 'seam', kinds: { member: 'TIGHT' } };
+		expect(renderStatements(slot('x'), { ...facts, armSeams: () => arms })).toEqual([
+			{ tag: 'if', arms: [{ when: when(3), body: [{ tag: 'site', site: 'SITE_X_BEFORE' }, tight] }] },
+			{ tag: 'if', arms: [{ when: when(4), body: [tight] }] },
+			{ tag: 'slot', field: 'x' },
+			{ tag: 'if', arms: [{ when: when(3), body: [{ tag: 'site', site: 'SITE_X_AFTER' }] }] }
 		]);
 	});
 });
@@ -316,13 +336,12 @@ describe('templateOf', () => {
 });
 
 describe('seam nodes', () => {
-	it('print as a site call read from the resolved options, compare by field, and are listed by references', () => {
-		expect(printRustBody(concat(text('fn'), seam('lparen_before'), text('('), slot('x')), { field: (n) => n, site: (n) => `options::SITE_CALL_${n.toUpperCase()}`, kinds: (names) => `&[${names.join(', ')}]` })).toEqual([
-			'    w.text("fn")?;',
-			'    w.site_at(options::SITE_CALL_LPAREN_BEFORE);',
-			'    w.text("(")?;',
-			'    x.render(w)?;',
-			'    Ok(())'
+	it('are written at the site they name, compare by field, and are listed by references', () => {
+		expect(renderStatements(concat(text('fn'), seam('lparen_before'), text('('), slot('x')), NAMED)).toEqual([
+			{ tag: 'text', text: 'fn' },
+			{ tag: 'site', site: 'SITE_LPAREN_BEFORE' },
+			{ tag: 'text', text: '(' },
+			{ tag: 'slot', field: 'x' }
 		]);
 		expect(equalBodies(seam('a'), seam('a'))).toBe(true);
 		expect(equalBodies(seam('a'), seam('b'))).toBe(false);
@@ -347,37 +366,28 @@ describe('gateOptionalSlotSeams', () => {
 		expect(gateOptionalSlotSeams(body, own)).toEqual(concat(gate('x', concat(seam('x_before'), slot('x'), seam('x_after'))), seam('y_before'), slot('y')));
 	});
 
-	it('prints the seam call only inside the gate, so an absent slot leaves no site behind', () => {
-		const lines = printRustBody(gateOptionalSlotSeams(concat(text('in'), seam('comma_before'), gate('comma', slot('comma'))), own), {
-			field: (n) => n,
-			site: (n) => `options::SITE_${n.toUpperCase()}`,
-			kinds: (names) => `&[${names.join(', ')}]`
-		});
-		const site = lines.findIndex((l) => l.includes('site_at'));
-		const open = lines.findIndex((l) => l.trimStart().startsWith('if '));
-		expect(open).toBeGreaterThanOrEqual(0);
-		expect(site).toBeGreaterThan(open);
+	it('writes the site only inside the gate, so an absent slot leaves none behind', () => {
+		expect(renderStatements(gateOptionalSlotSeams(concat(text('in'), seam('comma_before'), gate('comma', slot('comma'))), own), NAMED)).toEqual([
+			{ tag: 'text', text: 'in' },
+			{ tag: 'if', arms: [{ when: { tag: 'present', fields: ['comma'] }, body: [{ tag: 'site', site: 'SITE_COMMA_BEFORE' }, { tag: 'slot', field: 'comma' }] }] }
+		]);
 	});
 
-	it('keeps a folded gate present for inner trivia and prints the pad, the trivia and the slot in source order', () => {
+	it('keeps a folded gate present for inner trivia and gives the pad, the trivia and the slot in source order', () => {
 		const padding = (field: string): boolean => field === 'lbrace_after' || field === 'rbrace_before';
 		const body = gateOptionalSlotSeams(concat(text('{'), seam('lbrace_after'), gate('x', slot('x')), seam('rbrace_before'), text('}')), own, padding);
-		const lines = printRustBody(body, {
-			field: (n) => n,
-			site: (n) => `options::SITE_${n.toUpperCase()}`,
-			kinds: (names) => `&[${names.join(', ')}]`,
-			innerGap: (n) => n === 'x'
-		}).map((line) => line.trim());
-		expect(lines).toEqual([
-			'w.text("{")?;',
-			'if x.is_present() || ::sittir_core::layout::BodyLayout::has_inner(node.layout()) {',
-			'w.site_at(options::SITE_LBRACE_AFTER);',
-			'::sittir_core::layout::BodyLayout::render_inner(node.layout(), w)?;',
-			'x.render(w)?;',
-			'w.site_at(options::SITE_RBRACE_BEFORE);',
-			'}',
-			'w.text("}")?;',
-			'Ok(())'
+		expect(renderStatements(body, { ...NAMED, innerGap: (n) => n === 'x' })).toEqual([
+			{ tag: 'text', text: '{' },
+			{
+				tag: 'if',
+				arms: [
+					{
+						when: { tag: 'present', fields: ['x'], inner: true },
+						body: [{ tag: 'site', site: 'SITE_LBRACE_AFTER' }, { tag: 'innerGap' }, { tag: 'slot', field: 'x' }, { tag: 'site', site: 'SITE_RBRACE_BEFORE' }]
+					}
+				]
+			},
+			{ tag: 'text', text: '}' }
 		]);
 	});
 
@@ -460,13 +470,15 @@ describe('gateKeywordSlotSeams', () => {
 		expect(gateKeywordSlotSeams(body, operatorKeywords)).toEqual(body);
 	});
 
-	it('prints the word seam as a plain seam, which drops at the render edges', () => {
-		const lines = printRustBody(gateKeywordSlotSeams(concat(slot('operator'), seam('operator_after')), operatorKeywords), {
-			field: (n) => n,
-			site: (n) => `options::SITE_${n.toUpperCase()}`,
-			kinds: (names) => `&[${names.join(', ')}]`
-		});
-		expect(lines.join('\n')).toContain('if operator.kind_in(&*w, &[typeof_keyword]) {\n        w.seam(::sittir_core::layout_kinds::LayoutKinds::SEPARATING);\n    } else {\n        w.site_at(options::SITE_OPERATOR_AFTER);');
+	it('gives the word seam as a plain seam, which drops at the render edges', () => {
+		expect(renderStatements(gateKeywordSlotSeams(concat(slot('operator'), seam('operator_after')), operatorKeywords), NAMED)).toEqual([
+			{ tag: 'slot', field: 'operator' },
+			{
+				tag: 'if',
+				arms: [{ when: { tag: 'kindIn', field: 'operator', kindIds: [14] }, body: [{ tag: 'seam', kinds: { member: 'SEPARATING' } }] }],
+				fallback: [{ tag: 'site', site: 'SITE_OPERATOR_AFTER' }]
+			}
+		]);
 	});
 });
 
@@ -481,7 +493,7 @@ describe('doubledFlanks', () => {
 });
 
 describe('join arms', () => {
-	const printer = { field: (name: string) => name, site: (name: string) => `options::SITE_${name.toUpperCase()}`, kinds: (names: readonly string[]) => `&[${names.join(', ')}]`, optional: (name: string) => name === 'maybe' };
+	const facts = { ...NAMED, optional: (name: string) => name === 'maybe' };
 	const PREVIOUS = { previous: true, next: false } as const;
 	const NEXT = { previous: false, next: true } as const;
 
@@ -499,22 +511,20 @@ describe('join arms', () => {
 
 	it('arms a text write from its first text and its last before writing it', () => {
 		const body = concat(withJoinArm(text('-'), PREVIOUS), SPACE, withJoinArm(text('-'), NEXT), slot('x'));
-		expect(printRustBody(body, printer)).toEqual([
-			'    w.join_arm(::sittir_core::render::JoinArm::BOTH);',
-			'    w.text("- -")?;',
-			'    x.render(w)?;',
-			'    Ok(())'
+		expect(renderStatements(body, facts)).toEqual([
+			{ tag: 'joinArm', arm: 'BOTH' },
+			{ tag: 'text', text: '- -' },
+			{ tag: 'slot', field: 'x' }
 		]);
 	});
 
 	it('arms a slot before it renders, and an optional slot only when it is present', () => {
 		const body = concat(withJoinArm(slot('x'), PREVIOUS), withJoinArm(slot('maybe'), NEXT));
-		expect(printRustBody(body, printer)).toEqual([
-			'    w.join_arm(::sittir_core::render::JoinArm::PREVIOUS);',
-			'    x.render(w)?;',
-			'    if maybe.is_present() { w.join_arm(::sittir_core::render::JoinArm::NEXT); }',
-			'    maybe.render(w)?;',
-			'    Ok(())'
+		expect(renderStatements(body, facts)).toEqual([
+			{ tag: 'joinArm', arm: 'PREVIOUS' },
+			{ tag: 'slot', field: 'x' },
+			{ tag: 'if', arms: [{ when: { tag: 'present', fields: ['maybe'] }, body: [{ tag: 'joinArm', arm: 'NEXT' }] }] },
+			{ tag: 'slot', field: 'maybe' }
 		]);
 	});
 });
