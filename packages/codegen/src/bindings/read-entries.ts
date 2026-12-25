@@ -67,14 +67,21 @@ function reachedBy<N>(from: readonly unknown[], steps: readonly PortableStep[], 
 
 function planSubjects<N>(reached: readonly unknown[], items: PlanItems<N>): PlanSubjects {
 	const { isNode, isChild, itemsIn, textOf, typeOf, delimiterOf } = items;
-	const heldBy = (item: unknown, subject: SlotSubject): readonly unknown[] | undefined => (isNode(item) ? itemsIn(item, subject) : undefined);
-	const subjects = (subject: QuerySubject): readonly unknown[] => reached.flatMap((item) => ('self' in subject ? [item] : (heldBy(item, subject) ?? [])));
+	const listsIn = (subject: SlotSubject): readonly (readonly unknown[])[] =>
+		reached
+			.filter(isNode)
+			.map((node) => itemsIn(node, subject))
+			.filter((held) => held !== undefined);
+	const subjects = (subject: QuerySubject): readonly unknown[] => ('self' in subject ? reached : listsIn(subject).flat());
 	return {
 		texts: (subject) => subjects(subject).flatMap((item) => textOf(item) ?? []),
 		types: (subject) => subjects(subject).flatMap(typeOf),
 		children: (subject) => subjects(subject).filter(isChild).map((child) => planSubjects([child], items)),
-		empty: (subject) => reached.some((item) => heldBy(item, subject)?.length === 0),
-		count: (subject) => subjects(subject).length,
+		empty: (subject) => listsIn(subject).some((held) => held.length === 0),
+		count: (subject) => {
+			const lists = listsIn(subject);
+			return lists.length === 0 ? undefined : lists.flat().length;
+		},
 		delimiters: () => reached.flatMap(delimiterOf)
 	};
 }
