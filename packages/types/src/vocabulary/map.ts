@@ -125,6 +125,8 @@ export type Formed<G extends GrammarMap, R> = R extends { readonly $path: infer 
 		: R
 	: R;
 
+export type FormsRead<G extends GrammarMap, P extends keyof Paths<G>, A extends string> = [A] extends [never] ? Formed<G, Paths<G>[P]> : Applied<Paths<G>[P], ArmsAt<G, P, A>>;
+
 /**
  * What the portable reader returns for the path `P` in the language whose map is `G`: `V.Read<PythonMap, 'expression.call'>`.
  *
@@ -133,7 +135,7 @@ export type Formed<G extends GrammarMap, R> = R extends { readonly $path: infer 
  * `V.Read<PythonMap, 'expression.subscript'>['index']`.
  */
 export type Read<G extends GrammarMap, P extends keyof Paths<G>, A extends string = never> =
-	| NamedModifiers<G, [A] extends [never] ? Formed<G, Paths<G>[P]> : Applied<Paths<G>[P], ArmsAt<G, P, A>>>
+	| NamedModifiers<G, FormsRead<G, P, A>>
 	| Valued<G, Paths<G>[P]>;
 
 type Defaults<G extends GrammarMap> = Paths<Contract<G['features']>>;

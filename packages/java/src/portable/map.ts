@@ -6472,8 +6472,7 @@ export interface JavaMap extends V.GrammarMap {
 			readonly elements:
 				| V.Read<JavaMap, 'expression.interpolation'>
 				| V.Read<JavaMap, 'literal.string.escape'>
-				| V.Read<JavaMap, 'literal.string.text'>
-				| string;
+				| V.Read<JavaMap, 'literal.string.text', 'string_fragment'>;
 		};
 		readonly 'literal.string.escape': {
 			readonly elements: never;
@@ -6489,7 +6488,10 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'literal.string.text': {
 			readonly elements: never;
 			readonly $forms: V.Form<'$value'>;
-			readonly $arms: { readonly multiline_string_fragment: V.Form<'$value', 'elements'> };
+			readonly $arms: {
+				readonly multiline_string_fragment: V.Form<'$value', 'elements'>;
+				readonly string_fragment: V.Form<'$value', 'elements'>;
+			};
 		};
 		readonly modifier: {
 			readonly $forms: V.Form<'elements'>;

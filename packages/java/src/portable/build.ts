@@ -349,8 +349,8 @@ type _I1 =
 	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
-	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
-	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$326$Slots>
+	| ArmInput<BuildInput<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>, expression_member$Slots>
+	| ArmInput<BuildInput<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>, expression_member$326$Slots>
 	| JavaMap['nodes']['expression.member']
 	| ArmInput<BuildInput<JavaMap, 'expression.member_reference'>, expression_member_reference$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.member_reference', 'member_reference'>, expression_member_reference$Slots>
@@ -424,8 +424,8 @@ type _I2 =
 	| Text<JavaMap, 'identifier'>
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| PathInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
+	| PathInput<JavaMap, 'identifier.qualified', never, 'scoped_identifier'>
+	| TailInput<JavaMap, 'identifier.qualified', 'qualified', 'scoped_identifier'>
 	| JavaMap['nodes']['identifier.qualified'];
 type _I3 =
 	| 'this'
@@ -680,8 +680,8 @@ type _I3 =
 	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
-	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
-	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$326$Slots>
+	| ArmInput<BuildInput<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>, expression_member$Slots>
+	| ArmInput<BuildInput<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>, expression_member$326$Slots>
 	| JavaMap['nodes']['expression.member']
 	| ArmInput<BuildInput<JavaMap, 'expression.member_reference'>, expression_member_reference$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.member_reference', 'member_reference'>, expression_member_reference$Slots>
@@ -771,8 +771,8 @@ type _I4 =
 	| Text<JavaMap, 'type.primitive.integral.int8'>
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
+	| BuildInput<JavaMap, 'identifier.qualified', 'scoped_type_identifier'>
+	| TailInput<JavaMap, 'identifier.qualified', 'qualified', 'scoped_type_identifier'>
 	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'type.expression.collection.list'>
 	| TailInput<JavaMap, 'type.expression.collection.list', 'list'>
@@ -800,8 +800,8 @@ type _I5 =
 	| Text<JavaMap, 'type.primitive.integral.int8'>
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
+	| BuildInput<JavaMap, 'identifier.qualified', 'scoped_type_identifier'>
+	| TailInput<JavaMap, 'identifier.qualified', 'qualified', 'scoped_type_identifier'>
 	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'type.expression.collection.list'>
 	| TailInput<JavaMap, 'type.expression.collection.list', 'list'>
@@ -812,8 +812,8 @@ type _I5 =
 	| Unmapped<'java:annotated_type'>;
 type _I6 =
 	| Text<JavaMap, 'identifier'>
-	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
-	| ArmInput<TailInput<JavaMap, 'expression.member', 'member'>, expression_member$Slots>
+	| ArmInput<BuildInput<JavaMap, 'expression.member', 'field_access'>, expression_member$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.member', 'member', 'field_access'>, expression_member$Slots>
 	| JavaMap['nodes']['expression.member']
 	| BuildInput<JavaMap, 'expression.subscript'>
 	| TailInput<JavaMap, 'expression.subscript', 'subscript'>
@@ -1041,8 +1041,8 @@ type _I7 =
 	| BuildInput<JavaMap, 'expression.cast'>
 	| TailInput<JavaMap, 'expression.cast', 'cast'>
 	| JavaMap['nodes']['expression.cast']
-	| BuildInput<JavaMap, 'expression.collection.list'>
-	| TailInput<JavaMap, 'expression.collection.list', 'list'>
+	| BuildInput<JavaMap, 'expression.collection.list', 'array_creation_expression'>
+	| TailInput<JavaMap, 'expression.collection.list', 'list', 'array_creation_expression'>
 	| JavaMap['nodes']['expression.collection.list']
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
@@ -1050,8 +1050,8 @@ type _I7 =
 	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
-	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
-	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$326$Slots>
+	| ArmInput<BuildInput<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>, expression_member$Slots>
+	| ArmInput<BuildInput<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>, expression_member$326$Slots>
 	| JavaMap['nodes']['expression.member']
 	| ArmInput<BuildInput<JavaMap, 'expression.member_reference'>, expression_member_reference$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.member_reference', 'member_reference'>, expression_member_reference$Slots>
@@ -1139,16 +1139,16 @@ type _I8 =
 	| Text<JavaMap, 'type.primitive.integral.int32'>
 	| Text<JavaMap, 'type.primitive.integral.int64'>
 	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| BuildInput<JavaMap, 'declaration.variable'>
-	| TailInput<JavaMap, 'declaration.variable', 'variable'>
+	| BuildInput<JavaMap, 'declaration.variable', 'type_pattern'>
+	| TailInput<JavaMap, 'declaration.variable', 'variable', 'type_pattern'>
 	| JavaMap['nodes']['declaration.variable']
 	| BuildInput<JavaMap, 'declaration.variable.constant'>
 	| TailInput<JavaMap, 'declaration.variable.constant', 'constant'>
 	| JavaMap['nodes']['declaration.variable.constant']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
+	| BuildInput<JavaMap, 'identifier.qualified', 'scoped_type_identifier'>
+	| TailInput<JavaMap, 'identifier.qualified', 'qualified', 'scoped_type_identifier'>
 	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'pattern.expression.call.construct'>
 	| TailInput<JavaMap, 'pattern.expression.call.construct', 'construct'>
@@ -1161,7 +1161,7 @@ type _I8 =
 	| JavaMap['nodes']['type.expression.instantiation']
 	| Unmapped<'java:annotated_type'>;
 type _I9 =
-	| ArmInput<PathInput<JavaMap, 'expression.member'>, expression_member$318$192$Slots>
+	| ArmInput<PathInput<JavaMap, 'expression.member', never, 'method_invocation_arm'>, expression_member$318$192$Slots>
 	| JavaMap['nodes']['expression.member'];
 type _I10 =
 	| 'boolean'
@@ -1183,8 +1183,8 @@ type _I10 =
 	| Text<JavaMap, 'type.primitive.integral.int8'>
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
+	| BuildInput<JavaMap, 'identifier.qualified', 'scoped_type_identifier'>
+	| TailInput<JavaMap, 'identifier.qualified', 'qualified', 'scoped_type_identifier'>
 	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'type.expression.collection.list'>
 	| TailInput<JavaMap, 'type.expression.collection.list', 'list'>
@@ -1415,8 +1415,8 @@ type _I11 =
 	| BuildInput<JavaMap, 'expression.cast'>
 	| TailInput<JavaMap, 'expression.cast', 'cast'>
 	| JavaMap['nodes']['expression.cast']
-	| BuildInput<JavaMap, 'expression.collection.list'>
-	| TailInput<JavaMap, 'expression.collection.list', 'list'>
+	| BuildInput<JavaMap, 'expression.collection.list', 'array_creation_expression'>
+	| TailInput<JavaMap, 'expression.collection.list', 'list', 'array_creation_expression'>
 	| JavaMap['nodes']['expression.collection.list']
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
@@ -1424,8 +1424,8 @@ type _I11 =
 	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
-	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
-	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$326$Slots>
+	| ArmInput<BuildInput<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>, expression_member$Slots>
+	| ArmInput<BuildInput<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>, expression_member$326$Slots>
 	| JavaMap['nodes']['expression.member']
 	| ArmInput<BuildInput<JavaMap, 'expression.member_reference'>, expression_member_reference$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.member_reference', 'member_reference'>, expression_member_reference$Slots>
@@ -1528,12 +1528,21 @@ type _I13 =
 	| BuildInput<JavaMap, 'expression.call.template'>
 	| TailInput<JavaMap, 'expression.call.template', 'template'>
 	| JavaMap['nodes']['expression.call.template']
-	| BuildInput<JavaMap, 'expression.collection.list'>
-	| TailInput<JavaMap, 'expression.collection.list', 'list'>
+	| BuildInput<JavaMap, 'expression.collection.list', 'array_creation_expression'>
+	| TailInput<JavaMap, 'expression.collection.list', 'list', 'array_creation_expression'>
 	| JavaMap['nodes']['expression.collection.list']
-	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
-	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$325$Slots>
-	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$326$Slots>
+	| ArmInput<
+			BuildInput<JavaMap, 'expression.member', 'field_access' | 'qualified_super' | 'qualified_this'>,
+			expression_member$Slots
+	  >
+	| ArmInput<
+			BuildInput<JavaMap, 'expression.member', 'field_access' | 'qualified_super' | 'qualified_this'>,
+			expression_member$325$Slots
+	  >
+	| ArmInput<
+			BuildInput<JavaMap, 'expression.member', 'field_access' | 'qualified_super' | 'qualified_this'>,
+			expression_member$326$Slots
+	  >
 	| JavaMap['nodes']['expression.member']
 	| ArmInput<BuildInput<JavaMap, 'expression.member_reference'>, expression_member_reference$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.member_reference', 'member_reference'>, expression_member_reference$Slots>
@@ -1602,8 +1611,8 @@ type _I15 =
 	| number
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
+	| BuildInput<JavaMap, 'identifier.qualified', 'scoped_identifier'>
+	| TailInput<JavaMap, 'identifier.qualified', 'qualified', 'scoped_identifier'>
 	| JavaMap['nodes']['identifier.qualified']
 	| {
 			readonly $path: 'literal.number.integer';
@@ -1652,11 +1661,20 @@ type _I17 =
 	| BuildInput<JavaMap, 'expression.call.template'>
 	| TailInput<JavaMap, 'expression.call.template', 'template'>
 	| JavaMap['nodes']['expression.call.template']
-	| BuildInput<JavaMap, 'expression.collection.list'>
+	| BuildInput<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 	| JavaMap['nodes']['expression.collection.list']
-	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
-	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$325$Slots>
-	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$326$Slots>
+	| ArmInput<
+			BuildInput<JavaMap, 'expression.member', 'field_access' | 'qualified_super' | 'qualified_this'>,
+			expression_member$Slots
+	  >
+	| ArmInput<
+			BuildInput<JavaMap, 'expression.member', 'field_access' | 'qualified_super' | 'qualified_this'>,
+			expression_member$325$Slots
+	  >
+	| ArmInput<
+			BuildInput<JavaMap, 'expression.member', 'field_access' | 'qualified_super' | 'qualified_this'>,
+			expression_member$326$Slots
+	  >
 	| JavaMap['nodes']['expression.member']
 	| ArmInput<BuildInput<JavaMap, 'expression.member_reference'>, expression_member_reference$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.member_reference', 'member_reference'>, expression_member_reference$Slots>
@@ -1669,8 +1687,8 @@ type _I17 =
 	| JavaMap['nodes']['expression.subscript']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
+	| BuildInput<JavaMap, 'identifier.qualified', 'scoped_type_identifier'>
+	| TailInput<JavaMap, 'identifier.qualified', 'qualified', 'scoped_type_identifier'>
 	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
@@ -1735,8 +1753,8 @@ type _I18 =
 	| Text<JavaMap, 'type.primitive.void'>
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
+	| BuildInput<JavaMap, 'identifier.qualified', 'scoped_type_identifier'>
+	| TailInput<JavaMap, 'identifier.qualified', 'qualified', 'scoped_type_identifier'>
 	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'type.expression.collection.list'>
 	| TailInput<JavaMap, 'type.expression.collection.list', 'list'>
@@ -1746,6 +1764,17 @@ type _I18 =
 	| JavaMap['nodes']['type.expression.instantiation'];
 type _I19 = 'L' | 'l';
 type _I20 =
+	| Text<JavaMap, 'literal.string.text'>
+	| ArmInput<PathInput<JavaMap, 'expression.interpolation'>, expression_interpolation$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.interpolation', 'interpolation'>, expression_interpolation$Slots>
+	| JavaMap['nodes']['expression.interpolation']
+	| BuildInput<JavaMap, 'literal.string.escape'>
+	| TailInput<JavaMap, 'literal.string.escape', 'escape'>
+	| JavaMap['nodes']['literal.string.escape']
+	| BuildInput<JavaMap, 'literal.string.text', 'string_fragment'>
+	| TailInput<JavaMap, 'literal.string.text', 'text', 'string_fragment'>
+	| JavaMap['nodes']['literal.string.text'];
+type _I21 =
 	| string
 	| Text<JavaMap, 'literal.string.text'>
 	| ArmInput<PathInput<JavaMap, 'expression.interpolation'>, expression_interpolation$Slots>
@@ -1754,10 +1783,10 @@ type _I20 =
 	| BuildInput<JavaMap, 'literal.string.escape'>
 	| TailInput<JavaMap, 'literal.string.escape', 'escape'>
 	| JavaMap['nodes']['literal.string.escape']
-	| BuildInput<JavaMap, 'literal.string.text'>
-	| TailInput<JavaMap, 'literal.string.text', 'text'>
+	| BuildInput<JavaMap, 'literal.string.text', 'multiline_string_fragment'>
+	| TailInput<JavaMap, 'literal.string.text', 'text', 'multiline_string_fragment'>
 	| JavaMap['nodes']['literal.string.text'];
-type _I21 =
+type _I22 =
 	| ';'
 	| 'this'
 	| Text<JavaMap, 'identifier'>
@@ -1784,11 +1813,11 @@ type _I21 =
 	| BuildInput<JavaMap, 'declaration.type.interface'>
 	| TailInput<JavaMap, 'declaration.type.interface', 'interface'>
 	| JavaMap['nodes']['declaration.type.interface']
-	| BuildInput<JavaMap, 'declaration.variable'>
-	| TailInput<JavaMap, 'declaration.variable', 'variable'>
+	| BuildInput<JavaMap, 'declaration.variable', 'local_variable_declaration'>
+	| TailInput<JavaMap, 'declaration.variable', 'variable', 'local_variable_declaration'>
 	| JavaMap['nodes']['declaration.variable']
-	| BuildInput<JavaMap, 'declaration.variable.constant'>
-	| TailInput<JavaMap, 'declaration.variable.constant', 'constant'>
+	| BuildInput<JavaMap, 'declaration.variable.constant', 'local_variable_declaration'>
+	| TailInput<JavaMap, 'declaration.variable.constant', 'constant', 'local_variable_declaration'>
 	| JavaMap['nodes']['declaration.variable.constant']
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -2003,8 +2032,8 @@ type _I21 =
 	| BuildInput<JavaMap, 'expression.cast'>
 	| TailInput<JavaMap, 'expression.cast', 'cast'>
 	| JavaMap['nodes']['expression.cast']
-	| BuildInput<JavaMap, 'expression.collection.list'>
-	| TailInput<JavaMap, 'expression.collection.list', 'list'>
+	| BuildInput<JavaMap, 'expression.collection.list', 'array_creation_expression'>
+	| TailInput<JavaMap, 'expression.collection.list', 'list', 'array_creation_expression'>
 	| JavaMap['nodes']['expression.collection.list']
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
@@ -2012,8 +2041,8 @@ type _I21 =
 	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
-	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
-	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$326$Slots>
+	| ArmInput<BuildInput<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>, expression_member$Slots>
+	| ArmInput<BuildInput<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>, expression_member$326$Slots>
 	| JavaMap['nodes']['expression.member']
 	| ArmInput<BuildInput<JavaMap, 'expression.member_reference'>, expression_member_reference$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.member_reference', 'member_reference'>, expression_member_reference$Slots>
@@ -2131,15 +2160,22 @@ type _I21 =
 	| Unmapped<'java:package_declaration'>
 	| Unmapped<'java:synchronized_statement'>
 	| Unmapped<'java:try_statement_catches'>;
-type _I22 =
+type _I23 =
 	| Text<JavaMap, 'identifier'>
 	| BuildInput<JavaMap, 'clause.import.wildcard'>
 	| TailInput<JavaMap, 'clause.import.wildcard', 'wildcard'>
 	| JavaMap['nodes']['clause.import.wildcard']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
+	| BuildInput<JavaMap, 'identifier.qualified', 'scoped_identifier'>
+	| TailInput<JavaMap, 'identifier.qualified', 'qualified', 'scoped_identifier'>
+	| JavaMap['nodes']['identifier.qualified'];
+type _I24 =
+	| Text<JavaMap, 'identifier'>
+	| BuildInput<JavaMap, 'identifier'>
+	| JavaMap['nodes']['identifier']
+	| PathInput<JavaMap, 'identifier.qualified', never, 'scoped_type_identifier'>
+	| TailInput<JavaMap, 'identifier.qualified', 'qualified', 'scoped_type_identifier'>
 	| JavaMap['nodes']['identifier.qualified'];
 type argument_named$Slots = {
 	readonly value: argument_named$238_value$Item;
@@ -17631,7 +17667,7 @@ const literal_string$330_elements = (value: literal_string$Slots['elements']) =>
 			return unbuilt('literal.string.elements', value);
 	}
 };
-type literal_string_multiline$330_elements$Item = _I20;
+type literal_string_multiline$330_elements$Item = _I21;
 const literal_string_multiline$330_elements = (value: literal_string_multiline$Slots['elements']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(?:[^"\\]+)|(?:"([^"\\]|\\")*)))$/u.test(value)) return b.multilineStringFragment(value);
@@ -17677,7 +17713,7 @@ const literal_string_multiline$330_elements = (value: literal_string_multiline$S
 			return unbuilt('literal.string.multiline.elements', value);
 	}
 };
-type statement_block$211_statements$Item = _I21;
+type statement_block$211_statements$Item = _I22;
 const statement_block$211_statements = (value: statement_block$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -18042,7 +18078,7 @@ const statement_continue$217_label = (value: statement_continue$217_label$Item) 
 			return unbuilt('statement.continue.label', value);
 	}
 };
-type statement_import$252_argument$Item = _I22;
+type statement_import$252_argument$Item = _I23;
 const statement_import$252_argument = (value: statement_import$252_argument$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
@@ -18539,7 +18575,7 @@ const statement_throw$221_expression = (value: statement_throw$Slots['expression
 			return unbuilt('statement.throw.expression', value);
 	}
 };
-type type_expression_instantiation$292_type$Item = _I2;
+type type_expression_instantiation$292_type$Item = _I24;
 const type_expression_instantiation$292_type = (value: type_expression_instantiation$292_type$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))

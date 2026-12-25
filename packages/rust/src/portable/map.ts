@@ -15733,7 +15733,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
 				| V.Read<RustMap, 'literal.character'>
@@ -15767,7 +15766,6 @@ export interface RustMap extends V.GrammarMap {
 				| '..'
 				| '_'
 				| 'false'
-				| 'self'
 				| 'true'
 				| T.CharLiteralEscapedHex.Parsed
 				| T.CharLiteralEscapedSimple.Parsed
@@ -15839,62 +15837,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Form<'attributes' | 'type', 'name'>;
 			readonly $arms: {
 				readonly attributed_parameter: V.Form<'attributes' | 'type', 'name'>;
-				readonly closure_parameter: V.Form<
-					never,
-					'attributes' | 'type',
-					{
-						readonly name:
-							| V.Read<RustMap, 'identifier'>
-							| V.Text<RustMap, 'identifier'>
-							| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-							| V.Read<RustMap, 'literal.boolean.false'>
-							| V.Read<RustMap, 'literal.boolean.true'>
-							| V.Read<RustMap, 'literal.character'>
-							| V.Read<RustMap, 'literal.number.float'>
-							| V.Read<RustMap, 'literal.number.integer'>
-							| V.Read<RustMap, 'literal.number.integer.binary'>
-							| V.Read<RustMap, 'literal.number.integer.hex'>
-							| V.Read<RustMap, 'literal.number.integer.octal'>
-							| V.Read<RustMap, 'literal.number.negative'>
-							| V.Read<RustMap, 'literal.string'>
-							| V.Read<RustMap, 'literal.string.bytes'>
-							| V.Read<RustMap, 'literal.string.bytes.raw'>
-							| V.Read<RustMap, 'literal.string.c'>
-							| V.Read<RustMap, 'literal.string.c.raw'>
-							| V.Read<RustMap, 'literal.string.raw'>
-							| V.Read<RustMap, 'pattern.declaration.variable'>
-							| V.Text<RustMap, 'pattern.element.struct.base'>
-							| V.Read<RustMap, 'pattern.expression.binary.logical.or'>
-							| V.Read<RustMap, 'pattern.expression.call.construct'>
-							| V.Read<RustMap, 'pattern.expression.call.macro'>
-							| V.Read<RustMap, 'pattern.expression.collection.list'>
-							| V.Read<RustMap, 'pattern.expression.collection.tuple'>
-							| V.Read<RustMap, 'pattern.expression.instantiation'>
-							| V.Read<RustMap, 'pattern.expression.parenthesized'>
-							| V.Read<RustMap, 'pattern.expression.range.exclusive'>
-							| V.Read<RustMap, 'pattern.expression.range.inclusive'>
-							| V.Read<RustMap, 'pattern.expression.range.inclusive.legacy'>
-							| V.Read<RustMap, 'pattern.expression.reference'>
-							| V.Read<RustMap, 'pattern.statement.block.const'>
-							| V.Text<RustMap, 'pattern.wildcard'>
-							| '..'
-							| '_'
-							| 'false'
-							| 'true'
-							| T.CharLiteralEscapedHex.Parsed
-							| T.CharLiteralEscapedSimple.Parsed
-							| T.CharLiteralEscapedUnicodeBraced.Parsed
-							| T.CharLiteralEscapedUnicodeFixed.Parsed
-							| T.CharLiteralPlain.Parsed
-							| T.ConstPattern.Parsed
-							| T.FloatLiteral.Parsed
-							| T.IntegerLiteralBinary.Parsed
-							| T.IntegerLiteralHex.Parsed
-							| T.IntegerLiteralOctal.Parsed
-							| T.RawStringLiteral.Parsed
-							| T.StringLiteral.Parsed;
-					}
-				>;
+				readonly closure_parameter: V.Form<'name', 'attributes' | 'type'>;
 				readonly parameter: V.Form<
 					never,
 					never,
@@ -17304,12 +17247,12 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'declaration.type.struct': {
 			readonly bounds: V.Read<RustMap, 'element.predicate'> | V.Read<RustMap, 'element.predicate.lifetime'>;
 			readonly fields:
-				| V.Read<RustMap, 'declaration.member.field'>
-				| V.Read<RustMap, 'declaration.member.field.private'>
-				| V.Read<RustMap, 'declaration.member.field.public'>
-				| V.Read<RustMap, 'declaration.member.field.public.internal'>
-				| V.Read<RustMap, 'declaration.member.field.public.parent'>
-				| V.Read<RustMap, 'declaration.member.field.public.restricted'>;
+				| V.Read<RustMap, 'declaration.member.field', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.private', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.public', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.public.internal', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.public.parent', 'field_declaration'>
+				| V.Read<RustMap, 'declaration.member.field.public.restricted', 'field_declaration'>;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
@@ -17331,20 +17274,7 @@ export interface RustMap extends V.GrammarMap {
 							)[];
 						}
 				  >
-				| V.Form<
-						'name',
-						never,
-						{
-							readonly fields: (
-								| V.Read<RustMap, 'declaration.member.field', 'attributed_ordered_field'>
-								| V.Read<RustMap, 'declaration.member.field.private', 'attributed_ordered_field'>
-								| V.Read<RustMap, 'declaration.member.field.public', 'attributed_ordered_field'>
-								| V.Read<RustMap, 'declaration.member.field.public.internal', 'attributed_ordered_field'>
-								| V.Read<RustMap, 'declaration.member.field.public.parent', 'attributed_ordered_field'>
-								| V.Read<RustMap, 'declaration.member.field.public.restricted', 'attributed_ordered_field'>
-							)[];
-						}
-				  >;
+				| V.Form<'name', never, { readonly fields: never[] }>;
 		};
 		readonly 'declaration.type.struct.private': {
 			readonly bounds: V.Read<RustMap, 'element.predicate'> | V.Read<RustMap, 'element.predicate.lifetime'>;
@@ -54954,7 +54884,6 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'declaration.parameter': {
 			readonly name: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';

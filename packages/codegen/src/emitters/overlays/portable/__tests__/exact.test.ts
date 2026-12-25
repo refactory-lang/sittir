@@ -110,6 +110,13 @@ describe('exactSetsOf', () => {
 		expect(callees).not.toContain('identifier.qualified');
 	});
 
+	it("leaves out of a base path's slot an entry that never reads there: a plain struct's fields are named ones, a parameter's name is no receiver", () => {
+		const readersOf = (path: string): readonly string[] => setAt(path, 'fields').readers['declaration.member.field'] ?? [];
+		expect(readersOf('declaration.type.struct')).toEqual(['field_declaration']);
+		expect(readersOf('declaration.type.struct.tuple')).toEqual(['attributed_ordered_field']);
+		expect(setAt('declaration.parameter', 'name').texts).not.toContain('self');
+	});
+
 	it("gives an enum member the fields of its own form, and none to the plain one", () => {
 		const fieldsOf = (path: string): readonly string[] => setAt(path, 'fields').kinds;
 		expect(fieldsOf('declaration.member.enum_member.struct')).toEqual(fieldsOf('declaration.type.struct'));

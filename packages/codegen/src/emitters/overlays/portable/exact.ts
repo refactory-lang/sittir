@@ -1,6 +1,5 @@
 import { type PortableBuildArm, holeTakerOf, nullaryBuilt, readableModifiers, tableSeats, textBuilt } from '@sittir/model/portable-table';
 import { seatReadsOf, slotFactsOf } from '@sittir/model/portable-unread';
-import { readableEntries } from '@sittir/common/engine';
 import type { PortableCarry } from '@sittir/types';
 import { type ModelNode } from '../../../bindings/facts.ts';
 import { type ModelSlot } from '@sittir/model/node-model-portable';
@@ -12,6 +11,7 @@ import { fixedTextKinds } from '../../kind-discriminant.ts';
 import { findKindEntry } from '../../../compiler/model/kind-discriminant.ts';
 import { foldNarrowingNameOf, foldNarrowingsOf } from '../../types.ts';
 import { claimFormsOf, type ClaimForm } from './claim-forms.ts';
+import { readableOf } from './covered.ts';
 import type { PortableMapInput } from './portable-map.ts';
 
 export type RawReason = Exclude<PortableCarry['reason'], 'unclaimed' | 'error'>;
@@ -81,9 +81,7 @@ export function exactReadsOf({ routes, input, nodeMap, kindEntries, readTest, co
 	const own = derive([input]);
 	const nodeOf = (kind: string): ModelNode | undefined => modelNode(model, kind);
 	const entries = [...routes.readEntries].filter(([, list]) => list.length > 0).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
-	const readPathsOf = (list: readonly ReadEntry[]): string[] => [
-		...new Set(readableEntries(list.map((entry) => ({ entry, path: entry.vocab, refines: entry.refines, within: entry.claim.within, test: readTest(entry) }))).flatMap(({ entry, path }) => (covered.has(entry) ? [] : [path])))
-	];
+	const readPathsOf = (list: readonly ReadEntry[]): string[] => [...new Set(readableOf(list, readTest).flatMap(({ entry, path }) => (covered.has(entry) ? [] : [path])))];
 	const placedPathsOf = (list: readonly ReadEntry[], holder?: string): string[] => [
 		...new Set(list.flatMap((entry) => (entry.claim.within.length === 0 || covered.has(entry) || (holder !== undefined && entry.claim.within[0] !== holder) ? [] : [entry.vocab])))
 	];
@@ -120,7 +118,7 @@ export function exactReadsOf({ routes, input, nodeMap, kindEntries, readTest, co
 	const viewClassOf = (kind: string): ViewClass => {
 		if (textual(kind)) return 'text';
 		const unwrap = routes.containers.get(kind);
-		if (entriesFor(kind) !== undefined && !armless(kind)) return unwrap?.refined === true ? 'refined' : 'claimed';
+		if (entriesFor(kind) !== undefined) return armless(kind) ? 'unmapped' : unwrap?.refined === true ? 'refined' : 'claimed';
 		if (unclaimed.has(kind)) return 'never';
 		if (literalTextsOf(kind) !== undefined) return 'token';
 		if (varies(kind)) return 'varies';
@@ -177,7 +175,7 @@ export function exactReadsOf({ routes, input, nodeMap, kindEntries, readTest, co
 }
 
 export function exactSetsOf(input: PortableMapInput, reads: ExactReads = exactReadsOf(input)): ExactSets {
-	const { routes, input: grammarInput, nodeMap, kindEntries, table, claims, holes: seatsWithHoles, presetCarried, totalIntegerReads, freeTextClosedBy, modifiers: flags } = input;
+	const { routes, input: grammarInput, nodeMap, kindEntries, readTest, table, claims, holes: seatsWithHoles, presetCarried, totalIntegerReads, freeTextClosedBy, modifiers: flags } = input;
 	const { model, vocabulary } = grammarInput;
 	const { own, readPaths, entriesFor, readPathsOf, placedPathsOf, literalTextsOf, slotLevelOf, readsIn, readsHeld, viewClassOf } = reads;
 	const nodeOf = (kind: string): ModelNode | undefined => modelNode(model, kind);
@@ -275,6 +273,7 @@ export function exactSetsOf(input: PortableMapInput, reads: ExactReads = exactRe
 			});
 		return visit(holder, kind, new Set());
 	};
+	const reading = new Set([...routes.readEntries.values()].flatMap((list) => [...readableOf(list, readTest).map(({ entry }) => entry), ...list.filter((entry) => entry.claim.within.length > 0)]));
 	const routeKinds = (
 		path: string,
 		name: string,
@@ -288,7 +287,7 @@ export function exactSetsOf(input: PortableMapInput, reads: ExactReads = exactRe
 		let interior = false;
 		for (const [kind, list] of routes.readEntries)
 			for (const entry of reader === undefined || reader === kind ? list : []) {
-				if (entry.vocab !== path) continue;
+				if (entry.vocab !== path || (!reading.has(entry) && readPaths.has(path))) continue;
 				const closes = new Set(freeTextClosedBy.get(entry) ?? []);
 				const sure = guaranteedBy(model, entry);
 				const refining = refiningForms(kind, list, entry);

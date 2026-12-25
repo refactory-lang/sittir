@@ -72,6 +72,14 @@ describe('emitGrammarMap, rust', () => {
 		expect(tokens).not.toContain('V.Read<RustMap, "macro.group">');
 	});
 
+	it("holds nothing in a slot's form where no reader of the slot passes the form's kind test: a plain struct's build takes tuple fields its reads never give", () => {
+		const fields = (type: string): string => `{ readonly fields: ${type}[] }`;
+		const forms = typeAt(map, 'declaration.type.struct', '$forms');
+		expect(forms).toContain('"declaration.member.field", "field_declaration"');
+		expect(forms).toContain(fields('never').replace('never', '(never)'));
+		expect(forms).not.toContain('V.Read<RustMap, "declaration.member.field">');
+	});
+
 	it('overrides only a path the grammar reads, and holds a family by the slots it holds', () => {
 		expect(entryOf(map, 'attribute.decorator')).toBeUndefined();
 		const elements = armsAt(map, 'literal.string', 'elements');

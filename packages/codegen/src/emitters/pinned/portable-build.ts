@@ -105,12 +105,13 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	const partOf = (route: PortableSlotRoute): string | undefined => route.seats.find((seat) => seat.part !== undefined)?.part;
 	const partedOf = (owner: string, name: string): readonly string[] =>
 		[...new Set((rowOf(owner)?.arms ?? []).flatMap((arm) => arm.slots.flatMap((route) => (route.name === name ? (partOf(route) ?? []) : []))))].sort();
-	const pathType = (path: string) => typeRef(uses('BuildInput'), input.map, t.literalType(str(path)));
-	const pathInputType = (path: string, tails: readonly string[] = []) =>
-		tails.length === 0
+	const armTypes = (arms: readonly string[]): readonly TypeNode[] => (arms.length === 0 ? [] : [union(arms.map((arm) => t.literalType(str(arm))))]);
+	const pathType = (path: string, arms: readonly string[] = []) => typeRef(uses('BuildInput'), input.map, t.literalType(str(path)), ...armTypes(arms));
+	const pathInputType = (path: string, tails: readonly string[] = [], arms: readonly string[] = []) =>
+		tails.length === 0 && arms.length === 0
 			? typeRef(uses('PathInput'), input.map, t.literalType(str(path)))
-			: typeRef(uses('PathInput'), input.map, t.literalType(str(path)), union(tails.map((tail) => t.literalType(str(tail)))));
-	const tailInputType = (path: string, tail: string) => typeRef(uses('TailInput'), input.map, t.literalType(str(path)), t.literalType(str(tail)));
+			: typeRef(uses('PathInput'), input.map, t.literalType(str(path)), tails.length === 0 ? neverType : union(tails.map((tail) => t.literalType(str(tail)))), ...armTypes(arms));
+	const tailInputType = (path: string, tail: string, arms: readonly string[] = []) => typeRef(uses('TailInput'), input.map, t.literalType(str(path)), t.literalType(str(tail)), ...armTypes(arms));
 	const tailsOfPath = new Map<string, Set<string>>();
 	for (const slots of Object.values(input.tails ?? {}))
 		for (const tails of Object.values(slots)) for (const [path, tail] of Object.entries(tails)) (tailsOfPath.get(path) ?? tailsOfPath.set(path, new Set()).get(path)!).add(tail);
@@ -1221,9 +1222,10 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			...placed.flatMap((path) => {
 				const keys = holds.get(path);
 				const tail = keys === undefined ? undefined : tails[path];
+				const arms = exact.arms?.[path];
 				return [
-					...(keys === undefined ? [] : [narrowedInput(path === decided ? pathInputType(path) : pathType(path), keys, path)]),
-					...(keys === undefined || tail === undefined ? [] : [narrowedInput(tailInputType(path, tail), keys, path)]),
+					...(keys === undefined ? [] : [narrowedInput(path === decided ? pathInputType(path, [], arms) : pathType(path, arms), keys, path)]),
+					...(keys === undefined || tail === undefined ? [] : [narrowedInput(tailInputType(path, tail, arms), keys, path)]),
 					...(exact.narrowed.includes(path) ? [] : [nodesType(path)])
 				];
 			}),

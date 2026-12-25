@@ -70,8 +70,11 @@ export interface HeldArms {
 	readonly kinds: readonly string[];
 }
 
+export type ArmNames = Readonly<Record<string, readonly string[]>>;
+
 export interface MapArms {
 	readonly armsOf: (set: ExactSet) => readonly string[];
+	readonly namesOf: (set: ExactSet) => ArmNames;
 	readonly held: ReadonlyMap<string, HeldArms>;
 }
 
@@ -115,8 +118,17 @@ export function mapArmsOf(mapInput: PortableMapInput, reads: ExactReads, map: st
 	const viewed = new Set(reads.viewed);
 	const texts = new Set(reads.textPaths);
 	const held = new Map<string, HeldArms>();
-	const readOf = (path: string, kinds: readonly string[]): string => {
-		if (kinds.length === 0 || kinds.length >= (exact.get(path)?.size ?? 0) || !kinds.every((kind) => stated.get(path)?.has(kind) === true)) return `V.Read<${map}, ${q(path)}>`;
+	const armsHeld = (path: string, kinds: readonly string[]): readonly string[] => (kinds.length < (exact.get(path)?.size ?? 0) && kinds.every((kind) => stated.get(path)?.has(kind) === true) ? kinds : []);
+	const namesOf = (set: ExactSet): ArmNames =>
+		Object.fromEntries(
+			set.kinds.flatMap((path) => {
+				const kinds = armsHeld(path, set.readers[path] ?? []);
+				return kinds.length === 0 ? [] : [[path, kinds.map((kind) => armNameOf(nodeMap, kind))]];
+			})
+		);
+	const readOf = (path: string, readers: readonly string[]): string => {
+		const kinds = armsHeld(path, readers);
+		if (kinds.length === 0) return `V.Read<${map}, ${q(path)}>`;
 		const read = `V.Read<${map}, ${q(path)}, ${kinds.map((kind) => q(armNameOf(nodeMap, kind))).join(' | ')}>`;
 		held.set(read, { path, kinds });
 		return read;
@@ -143,7 +155,7 @@ export function mapArmsOf(mapInput: PortableMapInput, reads: ExactReads, map: st
 			...set.raw.flatMap((arm) => lowOf(arm.kind, set))
 		])
 	];
-	return { armsOf, held };
+	return { armsOf, namesOf, held };
 }
 
 export function namedArmsOf(texts: Iterable<string>, held: MapArms['held'], stated: MapForms['arms']): MapForms['arms'] {
@@ -214,16 +226,17 @@ export function mapFormsOf(
 		const ids = new Set(kinds);
 		const names = new Set(kinds.flatMap((id) => kindsOfId.get(id) ?? []));
 		const reached = new Set(reads.readsIn([...names]).texts);
+		const readers = Object.fromEntries(Object.entries(set.readers).map(([at, held]) => [at, held.filter((reader) => kinds.some((id) => readsId(reader, id)))]));
 		const tested = {
 			arms: set.arms,
-			kinds: set.kinds.filter((at) => builtBy(at, ids)),
+			kinds: set.kinds.filter((at) => (readers[at] === undefined ? builtBy(at, ids) : readers[at].length > 0)),
 			texts: set.texts.filter((text) => reached.has(text)),
 			unmapped: set.unmapped.filter((name) => names.has(name.slice(name.indexOf(':') + 1))),
 			scalars: [],
 			raw: set.raw.filter((arm) => names.has(arm.kind)),
 			narrowings: set.narrowings,
 			holes: set.holes,
-			readers: Object.fromEntries(Object.entries(set.readers).map(([at, readers]) => [at, readers.filter((reader) => kinds.some((id) => readsId(reader, id)))]))
+			readers
 		};
 		return { slot: [slot, unionAt(path, slot, tested)] };
 	};
@@ -459,6 +472,7 @@ export interface GrammarMapOutput {
 	readonly facts: readonly (readonly [path: string, facts: readonly string[]])[];
 	readonly decided: MapDecided;
 	readonly tails: MapTails;
+	readonly slotArms: ReadonlyMap<string, ReadonlyMap<string, ArmNames>>;
 	readonly copies: readonly string[];
 }
 
@@ -471,14 +485,14 @@ export function emitGrammarMap(mapInput: PortableMapInput, exact: ExactSets): Gr
 		const arms = mapArmsOf(mapInput, reads, map, exact.arms, stated);
 		return { ...mapFormsOf(mapInput, reads, slots, exact.arms, arms.armsOf), ...arms };
 	};
-	const namesOf = (stated: MapForms['arms']): string => JSON.stringify([...stated].map(([path, kinds]) => [path, [...kinds.keys()]]));
+	const statedNames = (stated: MapForms['arms']): string => JSON.stringify([...stated].map(([path, kinds]) => [path, [...kinds.keys()]]));
 	let stated: MapForms['arms'] = new Map();
 	let formed = formsWith(stated);
-	while (namesOf(formed.arms) !== namesOf(stated)) {
+	while (statedNames(formed.arms) !== statedNames(stated)) {
 		stated = formed.arms;
 		formed = formsWith(stated);
 	}
-	const { forms, arms: statedArms, unformed, armsOf, held } = formed;
+	const { forms, arms: statedArms, unformed, armsOf, namesOf, held } = formed;
 	const flags = mapModifiersOf(mapInput);
 	const facts = mapFactsOf(mapInput);
 	const lines = [
@@ -595,6 +609,17 @@ export function emitGrammarMap(mapInput: PortableMapInput, exact: ExactSets): Gr
 		facts: facts.map(([path, named]) => [path, named.map(([fact]) => fact)] as const),
 		decided,
 		tails,
+		slotArms: new Map(
+			[...exact.slots].map(([path, sets]) => [
+				path,
+				new Map(
+					[...sets].flatMap(([slot, set]) => {
+						const names = namesOf(set);
+						return Object.keys(names).length === 0 ? [] : [[slot, names] as const];
+					})
+				)
+			])
+		),
 		copies: copyNames
 	};
 }

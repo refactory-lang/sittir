@@ -1,4 +1,4 @@
-import type { Formed, GrammarMap, NodesAt, Paths, Read, Valued } from './map.ts';
+import type { Formed, FormsRead, GrammarMap, NodesAt, Paths, Read, Valued } from './map.ts';
 import type { Missing, NamedModifiers } from './utils.ts';
 
 type Extra<G extends GrammarMap, P> = P extends keyof G['inputs'] ? G['inputs'][P] : never;
@@ -49,9 +49,9 @@ type Tailed<R, G extends GrammarMap, S> = [S] extends [never] ? never : R extend
 
 export type InputOf<R, G extends GrammarMap> = Inputs<NamedModifiers<G, Formed<G, R>>, G> | Valued<G, R>;
 
-export type BuildInput<G extends GrammarMap, P extends keyof Paths<G>> = InputOf<Paths<G>[P], G>;
+export type BuildInput<G extends GrammarMap, P extends keyof Paths<G>, A extends string = never> = Inputs<NamedModifiers<G, FormsRead<G, P, A>>, G> | Valued<G, Paths<G>[P]>;
 
-export type TailInput<G extends GrammarMap, P extends keyof Paths<G>, S> = Tailed<NamedModifiers<G, Formed<G, Paths<G>[P]>>, G, S>;
+export type TailInput<G extends GrammarMap, P extends keyof Paths<G>, S, A extends string = never> = Tailed<NamedModifiers<G, FormsRead<G, P, A>>, G, S>;
 
 type TextRead<G extends GrammarMap, P> = P extends keyof G['overrides'] ? (G['overrides'][P] extends { readonly $text: infer T } ? T : never) : never;
 
@@ -69,10 +69,10 @@ type ArmSlot<V, E> = [Exclude<V, undefined>] extends [readonly never[]]
 
 export type ArmInput<I, S> = I extends { readonly $type: unknown } ? I : { readonly [K in keyof I]: K extends keyof S ? ArmSlot<I[K], S[K]> : I[K] };
 
-export type PathInput<G extends GrammarMap, P extends keyof Paths<G>, S = never> =
-	| BuildInput<G, P>
-	| Pathless<NamedModifiers<G, Formed<G, Paths<G>[P]>>, G>
-	| TailInput<G, P, S>
+export type PathInput<G extends GrammarMap, P extends keyof Paths<G>, S = never, A extends string = never> =
+	| BuildInput<G, P, A>
+	| Pathless<NamedModifiers<G, FormsRead<G, P, A>>, G>
+	| TailInput<G, P, S, A>
 	| TextRead<G, P>;
 
 type TextReads<G extends GrammarMap> = { readonly [P in keyof G['overrides']]: TextRead<G, P> }[keyof G['overrides']];
