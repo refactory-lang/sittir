@@ -1010,20 +1010,6 @@
     ]
   },
   {
-    "type": "parenthesized_expression",
-    "named": true,
-    "subtypes": [
-      {
-        "type": "parenthesized_expression_sequence",
-        "named": true
-      },
-      {
-        "type": "parenthesized_expression_typed",
-        "named": true
-      }
-    ]
-  },
-  {
     "type": "pattern",
     "named": true,
     "subtypes": [
@@ -3234,11 +3220,11 @@
             "named": true
           },
           {
-            "type": "decorator_parenthesized_expression",
+            "type": "identifier",
             "named": true
           },
           {
-            "type": "identifier",
+            "type": "parenthesized_expression",
             "named": true
           },
           {
@@ -3283,26 +3269,6 @@
         "types": [
           {
             "type": "type_arguments",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
-    "type": "decorator_parenthesized_expression",
-    "named": true,
-    "fields": {
-      "expression": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "expression",
-            "named": true
-          },
-          {
-            "type": "sequence_expression",
             "named": true
           }
         ]
@@ -5280,7 +5246,7 @@
         "required": true,
         "types": [
           {
-            "type": "import_statement_clause_from",
+            "type": "import_statement_clause",
             "named": true
           },
           {
@@ -5316,7 +5282,7 @@
     }
   },
   {
-    "type": "import_statement_clause_from",
+    "type": "import_statement_clause",
     "named": true,
     "fields": {
       "source": {
@@ -7388,22 +7354,7 @@
     }
   },
   {
-    "type": "parenthesized_expression_sequence",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "sequence_expression",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "parenthesized_expression_typed",
+    "type": "parenthesized_expression",
     "named": true,
     "fields": {
       "expression": {
@@ -7413,15 +7364,9 @@
           {
             "type": "expression",
             "named": true
-          }
-        ]
-      },
-      "type": {
-        "multiple": false,
-        "required": false,
-        "types": [
+          },
           {
-            "type": "type_annotation",
+            "type": "sequence_expression",
             "named": true
           }
         ]

@@ -642,7 +642,7 @@ function buildImportStatement$with(node: Held, setter: string, args: readonly un
 				rebuilt(node, handle, () => buildImportStatement({ ...config, typeOnly: value }, options))
 			);
 		case 'moduleSpecifier':
-			return applySetter(args, (value: Admit<T.ImportStatementClauseFrom | T.String>) =>
+			return applySetter(args, (value: Admit<T.ImportStatementClause | T.String>) =>
 				rebuilt(node, handle, () => buildImportStatement({ ...config, moduleSpecifier: value }, options))
 			);
 		case 'attributes':
@@ -1606,7 +1606,11 @@ export function buildIfStatement<
 ): T.IfStatement.Bound;
 export function buildIfStatement(config: T.IfStatement.Config): T.IfStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.IfStatement, [config]);
-	const _condition = config.condition;
+	const _condition = wrapHoisted(
+		config.condition,
+		(v: never) => buildParenthesizedExpression(v),
+		TSKindId.ParenthesizedExpression
+	);
 	const _consequence = config.consequence;
 	const _alternative = wrapHoisted(config.alternative, (v: never) => buildElseClause(v), TSKindId.ElseClause);
 	const handle = currentHandle();
@@ -1653,8 +1657,107 @@ function buildIfStatement$with(node: Held, setter: string, args: readonly unknow
 	const config = node[INPUT] as T.IfStatement.Config;
 	switch (setter) {
 		case 'condition':
-			return applySetter(args, (value: Admit<T.ParenthesizedExpression>) =>
-				rebuilt(node, handle, () => buildIfStatement({ ...config, condition: value }))
+			return hoistedWith(
+				node,
+				'condition',
+				'_condition',
+				'expression',
+				false,
+				{
+					kind: TSKindId.SequenceExpression as const,
+					items: 'expressions',
+					nests: true,
+					optional: false,
+					make: buildSequenceExpression,
+					forms: [
+						TSKindId.AsExpression,
+						TSKindId.SatisfiesExpression,
+						TSKindId.InstantiationExpression,
+						TSKindId.TypeAssertion,
+						TSKindId.SubscriptExpression,
+						TSKindId.MemberExpression,
+						TSKindId.ParenthesizedExpression,
+						TSKindId.Undefined,
+						TSKindId.Identifier,
+						TSKindId.This,
+						TSKindId.Super,
+						TSKindId.NumberHex,
+						TSKindId.NumberFloatPoint,
+						TSKindId.NumberFloatLeadingPoint,
+						TSKindId.NumberFloatScientific,
+						TSKindId.NumberLegacyOctal,
+						TSKindId.NumberDecimal,
+						TSKindId.NumberBinary,
+						TSKindId.NumberOctal,
+						TSKindId.NumberBigintHex,
+						TSKindId.NumberBigintBinary,
+						TSKindId.NumberBigintOctal,
+						TSKindId.NumberBigintDecimal,
+						TSKindId.StringDouble,
+						TSKindId.StringSingle,
+						TSKindId.TemplateString,
+						TSKindId.Regex,
+						TSKindId.True,
+						TSKindId.False,
+						TSKindId.Null,
+						TSKindId.Object,
+						TSKindId.Array,
+						TSKindId.FunctionExpression,
+						TSKindId.GeneratorFunction,
+						TSKindId.Class,
+						TSKindId.MetaPropertyNewTarget,
+						TSKindId.MetaPropertyImportMeta,
+						TSKindId.CallExpressionCall,
+						TSKindId.CallExpressionTemplateCall,
+						TSKindId.CallExpressionMember,
+						TSKindId.NonNullExpression,
+						TSKindId.AssignmentExpression,
+						TSKindId.AugmentedAssignmentExpression,
+						TSKindId.AwaitExpression,
+						TSKindId.UnaryExpression,
+						TSKindId.BinaryExpressionDefault,
+						TSKindId.BinaryExpressionIn,
+						TSKindId.TernaryExpression,
+						TSKindId.UpdateExpressionPostfix,
+						TSKindId.UpdateExpressionPrefix,
+						TSKindId.NewExpression,
+						TSKindId.YieldExpression,
+						TSKindId.ArrowFunction
+					],
+					units: [
+						TSKindId.Undefined,
+						TSKindId.This,
+						TSKindId.Super,
+						TSKindId.True,
+						TSKindId.False,
+						TSKindId.Null,
+						TSKindId.MetaPropertyNewTarget,
+						TSKindId.MetaPropertyImportMeta
+					]
+				},
+				handle,
+				args,
+				(args) =>
+					args.length === 0
+						? applySetter(args, (value: Admit<NonNullable<T.IfStatement.Config>['condition']>) =>
+								rebuilt(node, handle, () => buildIfStatement({ ...config, condition: value }))
+							)
+						: applySetter(args, (list: never) =>
+								rebuilt(node, handle, () =>
+									((value: Admit<NonNullable<T.IfStatement.Config>['condition']>) =>
+										buildIfStatement({ ...config, condition: value }))(
+										(list === undefined ? undefined : buildParenthesizedExpression(list)) as never
+									)
+								)
+							),
+				(value) =>
+					applySetter([value], (value: Admit<NonNullable<T.IfStatement.Config>['condition']>) =>
+						rebuilt(node, handle, () => buildIfStatement({ ...config, condition: value }))
+					),
+				undefined,
+				TSKindId.ParenthesizedExpression,
+				undefined,
+				true
 			);
 		case 'consequence':
 			return applySetter(
@@ -1700,8 +1803,9 @@ function buildIfStatement$with(node: Held, setter: string, args: readonly unknow
 	}
 	throw new Error(`if_statement has no $with.${setter}`);
 }
+const objectIfStatement$condition$hops: readonly HoistHop[] = [objectHop('expression', '_expression', false)];
 export function objectIfStatement$condition(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_condition');
+	return hoistRead(objectSlot(this, '_condition'), objectIfStatement$condition$hops, false);
 }
 export function objectIfStatement$consequence(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_consequence');
@@ -1726,7 +1830,11 @@ export function buildSwitchStatement<
 >(config: RefusingConfig<T.SwitchStatement.Config, { value: ValueSlot; body: BodySlot }>): T.SwitchStatement.Bound;
 export function buildSwitchStatement(config: T.SwitchStatement.Config): T.SwitchStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.SwitchStatement, [config]);
-	const _value = config.value;
+	const _value = wrapHoisted(
+		config.value,
+		(v: never) => buildParenthesizedExpression(v),
+		TSKindId.ParenthesizedExpression
+	);
 	const _body = orDefault(
 		wrapHoisted(
 			config.body,
@@ -1770,8 +1878,107 @@ function buildSwitchStatement$with(node: Held, setter: string, args: readonly un
 	const config = node[INPUT] as T.SwitchStatement.Config;
 	switch (setter) {
 		case 'value':
-			return applySetter(args, (value: Admit<T.ParenthesizedExpression>) =>
-				rebuilt(node, handle, () => buildSwitchStatement({ ...config, value: value }))
+			return hoistedWith(
+				node,
+				'value',
+				'_value',
+				'expression',
+				false,
+				{
+					kind: TSKindId.SequenceExpression as const,
+					items: 'expressions',
+					nests: true,
+					optional: false,
+					make: buildSequenceExpression,
+					forms: [
+						TSKindId.AsExpression,
+						TSKindId.SatisfiesExpression,
+						TSKindId.InstantiationExpression,
+						TSKindId.TypeAssertion,
+						TSKindId.SubscriptExpression,
+						TSKindId.MemberExpression,
+						TSKindId.ParenthesizedExpression,
+						TSKindId.Undefined,
+						TSKindId.Identifier,
+						TSKindId.This,
+						TSKindId.Super,
+						TSKindId.NumberHex,
+						TSKindId.NumberFloatPoint,
+						TSKindId.NumberFloatLeadingPoint,
+						TSKindId.NumberFloatScientific,
+						TSKindId.NumberLegacyOctal,
+						TSKindId.NumberDecimal,
+						TSKindId.NumberBinary,
+						TSKindId.NumberOctal,
+						TSKindId.NumberBigintHex,
+						TSKindId.NumberBigintBinary,
+						TSKindId.NumberBigintOctal,
+						TSKindId.NumberBigintDecimal,
+						TSKindId.StringDouble,
+						TSKindId.StringSingle,
+						TSKindId.TemplateString,
+						TSKindId.Regex,
+						TSKindId.True,
+						TSKindId.False,
+						TSKindId.Null,
+						TSKindId.Object,
+						TSKindId.Array,
+						TSKindId.FunctionExpression,
+						TSKindId.GeneratorFunction,
+						TSKindId.Class,
+						TSKindId.MetaPropertyNewTarget,
+						TSKindId.MetaPropertyImportMeta,
+						TSKindId.CallExpressionCall,
+						TSKindId.CallExpressionTemplateCall,
+						TSKindId.CallExpressionMember,
+						TSKindId.NonNullExpression,
+						TSKindId.AssignmentExpression,
+						TSKindId.AugmentedAssignmentExpression,
+						TSKindId.AwaitExpression,
+						TSKindId.UnaryExpression,
+						TSKindId.BinaryExpressionDefault,
+						TSKindId.BinaryExpressionIn,
+						TSKindId.TernaryExpression,
+						TSKindId.UpdateExpressionPostfix,
+						TSKindId.UpdateExpressionPrefix,
+						TSKindId.NewExpression,
+						TSKindId.YieldExpression,
+						TSKindId.ArrowFunction
+					],
+					units: [
+						TSKindId.Undefined,
+						TSKindId.This,
+						TSKindId.Super,
+						TSKindId.True,
+						TSKindId.False,
+						TSKindId.Null,
+						TSKindId.MetaPropertyNewTarget,
+						TSKindId.MetaPropertyImportMeta
+					]
+				},
+				handle,
+				args,
+				(args) =>
+					args.length === 0
+						? applySetter(args, (value: Admit<NonNullable<T.SwitchStatement.Config>['value']>) =>
+								rebuilt(node, handle, () => buildSwitchStatement({ ...config, value: value }))
+							)
+						: applySetter(args, (list: never) =>
+								rebuilt(node, handle, () =>
+									((value: Admit<NonNullable<T.SwitchStatement.Config>['value']>) =>
+										buildSwitchStatement({ ...config, value: value }))(
+										(list === undefined ? undefined : buildParenthesizedExpression(list)) as never
+									)
+								)
+							),
+				(value) =>
+					applySetter([value], (value: Admit<NonNullable<T.SwitchStatement.Config>['value']>) =>
+						rebuilt(node, handle, () => buildSwitchStatement({ ...config, value: value }))
+					),
+				undefined,
+				TSKindId.ParenthesizedExpression,
+				undefined,
+				true
 			);
 		case 'body':
 			return hoistedWith(
@@ -1813,8 +2020,9 @@ function buildSwitchStatement$with(node: Held, setter: string, args: readonly un
 	}
 	throw new Error(`switch_statement has no $with.${setter}`);
 }
+const objectSwitchStatement$value$hops: readonly HoistHop[] = [objectHop('expression', '_expression', false)];
 export function objectSwitchStatement$value(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_value');
+	return hoistRead(objectSlot(this, '_value'), objectSwitchStatement$value$hops, false);
 }
 const objectSwitchStatement$body$hops: readonly HoistHop[] = [objectHop('cases', '_cases', true)];
 export function objectSwitchStatement$body(this: Held & Readonly<Record<string, unknown>>): unknown {
@@ -2067,7 +2275,11 @@ export function buildWhileStatement<
 ): T.WhileStatement.Bound;
 export function buildWhileStatement(config: T.WhileStatement.Config): T.WhileStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.WhileStatement, [config]);
-	const _condition = config.condition;
+	const _condition = wrapHoisted(
+		config.condition,
+		(v: never) => buildParenthesizedExpression(v),
+		TSKindId.ParenthesizedExpression
+	);
 	const _body = kindIdStorage<NonNullable<T.WhileStatement['_body']>>(config.body);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'while_statement', { condition: _condition, body: _body });
@@ -2105,8 +2317,107 @@ function buildWhileStatement$with(node: Held, setter: string, args: readonly unk
 	const config = node[INPUT] as T.WhileStatement.Config;
 	switch (setter) {
 		case 'condition':
-			return applySetter(args, (value: Admit<T.ParenthesizedExpression>) =>
-				rebuilt(node, handle, () => buildWhileStatement({ ...config, condition: value }))
+			return hoistedWith(
+				node,
+				'condition',
+				'_condition',
+				'expression',
+				false,
+				{
+					kind: TSKindId.SequenceExpression as const,
+					items: 'expressions',
+					nests: true,
+					optional: false,
+					make: buildSequenceExpression,
+					forms: [
+						TSKindId.AsExpression,
+						TSKindId.SatisfiesExpression,
+						TSKindId.InstantiationExpression,
+						TSKindId.TypeAssertion,
+						TSKindId.SubscriptExpression,
+						TSKindId.MemberExpression,
+						TSKindId.ParenthesizedExpression,
+						TSKindId.Undefined,
+						TSKindId.Identifier,
+						TSKindId.This,
+						TSKindId.Super,
+						TSKindId.NumberHex,
+						TSKindId.NumberFloatPoint,
+						TSKindId.NumberFloatLeadingPoint,
+						TSKindId.NumberFloatScientific,
+						TSKindId.NumberLegacyOctal,
+						TSKindId.NumberDecimal,
+						TSKindId.NumberBinary,
+						TSKindId.NumberOctal,
+						TSKindId.NumberBigintHex,
+						TSKindId.NumberBigintBinary,
+						TSKindId.NumberBigintOctal,
+						TSKindId.NumberBigintDecimal,
+						TSKindId.StringDouble,
+						TSKindId.StringSingle,
+						TSKindId.TemplateString,
+						TSKindId.Regex,
+						TSKindId.True,
+						TSKindId.False,
+						TSKindId.Null,
+						TSKindId.Object,
+						TSKindId.Array,
+						TSKindId.FunctionExpression,
+						TSKindId.GeneratorFunction,
+						TSKindId.Class,
+						TSKindId.MetaPropertyNewTarget,
+						TSKindId.MetaPropertyImportMeta,
+						TSKindId.CallExpressionCall,
+						TSKindId.CallExpressionTemplateCall,
+						TSKindId.CallExpressionMember,
+						TSKindId.NonNullExpression,
+						TSKindId.AssignmentExpression,
+						TSKindId.AugmentedAssignmentExpression,
+						TSKindId.AwaitExpression,
+						TSKindId.UnaryExpression,
+						TSKindId.BinaryExpressionDefault,
+						TSKindId.BinaryExpressionIn,
+						TSKindId.TernaryExpression,
+						TSKindId.UpdateExpressionPostfix,
+						TSKindId.UpdateExpressionPrefix,
+						TSKindId.NewExpression,
+						TSKindId.YieldExpression,
+						TSKindId.ArrowFunction
+					],
+					units: [
+						TSKindId.Undefined,
+						TSKindId.This,
+						TSKindId.Super,
+						TSKindId.True,
+						TSKindId.False,
+						TSKindId.Null,
+						TSKindId.MetaPropertyNewTarget,
+						TSKindId.MetaPropertyImportMeta
+					]
+				},
+				handle,
+				args,
+				(args) =>
+					args.length === 0
+						? applySetter(args, (value: Admit<NonNullable<T.WhileStatement.Config>['condition']>) =>
+								rebuilt(node, handle, () => buildWhileStatement({ ...config, condition: value }))
+							)
+						: applySetter(args, (list: never) =>
+								rebuilt(node, handle, () =>
+									((value: Admit<NonNullable<T.WhileStatement.Config>['condition']>) =>
+										buildWhileStatement({ ...config, condition: value }))(
+										(list === undefined ? undefined : buildParenthesizedExpression(list)) as never
+									)
+								)
+							),
+				(value) =>
+					applySetter([value], (value: Admit<NonNullable<T.WhileStatement.Config>['condition']>) =>
+						rebuilt(node, handle, () => buildWhileStatement({ ...config, condition: value }))
+					),
+				undefined,
+				TSKindId.ParenthesizedExpression,
+				undefined,
+				true
 			);
 		case 'body':
 			return applySetter(args, (value: Admit<NonNullable<T.WhileStatement.Config>['body']>) =>
@@ -2115,8 +2426,9 @@ function buildWhileStatement$with(node: Held, setter: string, args: readonly unk
 	}
 	throw new Error(`while_statement has no $with.${setter}`);
 }
+const objectWhileStatement$condition$hops: readonly HoistHop[] = [objectHop('expression', '_expression', false)];
 export function objectWhileStatement$condition(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_condition');
+	return hoistRead(objectSlot(this, '_condition'), objectWhileStatement$condition$hops, false);
 }
 export function objectWhileStatement$body(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_body');
@@ -2138,7 +2450,11 @@ export function buildDoStatement<
 export function buildDoStatement(config: T.DoStatement.Config, options?: T.DoStatement.Options): T.DoStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.DoStatement, [config]);
 	const _body = kindIdStorage<NonNullable<T.DoStatement['_body']>>(config.body);
-	const _condition = config.condition;
+	const _condition = wrapHoisted(
+		config.condition,
+		(v: never) => buildParenthesizedExpression(v),
+		TSKindId.ParenthesizedExpression
+	);
 	const _terminator = coerceKindEnumStorage<NonNullable<T.DoStatement['_terminator']>>(
 		blankArmStored(options?.terminator),
 		[['\n', TSKindId.AutomaticSemicolon] as const, [';', TSKindId.Semi] as const]
@@ -2189,8 +2505,107 @@ function buildDoStatement$with(node: Held, setter: string, args: readonly unknow
 				rebuilt(node, handle, () => buildDoStatement({ ...config, body: value }, options))
 			);
 		case 'condition':
-			return applySetter(args, (value: Admit<T.ParenthesizedExpression>) =>
-				rebuilt(node, handle, () => buildDoStatement({ ...config, condition: value }, options))
+			return hoistedWith(
+				node,
+				'condition',
+				'_condition',
+				'expression',
+				false,
+				{
+					kind: TSKindId.SequenceExpression as const,
+					items: 'expressions',
+					nests: true,
+					optional: false,
+					make: buildSequenceExpression,
+					forms: [
+						TSKindId.AsExpression,
+						TSKindId.SatisfiesExpression,
+						TSKindId.InstantiationExpression,
+						TSKindId.TypeAssertion,
+						TSKindId.SubscriptExpression,
+						TSKindId.MemberExpression,
+						TSKindId.ParenthesizedExpression,
+						TSKindId.Undefined,
+						TSKindId.Identifier,
+						TSKindId.This,
+						TSKindId.Super,
+						TSKindId.NumberHex,
+						TSKindId.NumberFloatPoint,
+						TSKindId.NumberFloatLeadingPoint,
+						TSKindId.NumberFloatScientific,
+						TSKindId.NumberLegacyOctal,
+						TSKindId.NumberDecimal,
+						TSKindId.NumberBinary,
+						TSKindId.NumberOctal,
+						TSKindId.NumberBigintHex,
+						TSKindId.NumberBigintBinary,
+						TSKindId.NumberBigintOctal,
+						TSKindId.NumberBigintDecimal,
+						TSKindId.StringDouble,
+						TSKindId.StringSingle,
+						TSKindId.TemplateString,
+						TSKindId.Regex,
+						TSKindId.True,
+						TSKindId.False,
+						TSKindId.Null,
+						TSKindId.Object,
+						TSKindId.Array,
+						TSKindId.FunctionExpression,
+						TSKindId.GeneratorFunction,
+						TSKindId.Class,
+						TSKindId.MetaPropertyNewTarget,
+						TSKindId.MetaPropertyImportMeta,
+						TSKindId.CallExpressionCall,
+						TSKindId.CallExpressionTemplateCall,
+						TSKindId.CallExpressionMember,
+						TSKindId.NonNullExpression,
+						TSKindId.AssignmentExpression,
+						TSKindId.AugmentedAssignmentExpression,
+						TSKindId.AwaitExpression,
+						TSKindId.UnaryExpression,
+						TSKindId.BinaryExpressionDefault,
+						TSKindId.BinaryExpressionIn,
+						TSKindId.TernaryExpression,
+						TSKindId.UpdateExpressionPostfix,
+						TSKindId.UpdateExpressionPrefix,
+						TSKindId.NewExpression,
+						TSKindId.YieldExpression,
+						TSKindId.ArrowFunction
+					],
+					units: [
+						TSKindId.Undefined,
+						TSKindId.This,
+						TSKindId.Super,
+						TSKindId.True,
+						TSKindId.False,
+						TSKindId.Null,
+						TSKindId.MetaPropertyNewTarget,
+						TSKindId.MetaPropertyImportMeta
+					]
+				},
+				handle,
+				args,
+				(args) =>
+					args.length === 0
+						? applySetter(args, (value: Admit<NonNullable<T.DoStatement.Config>['condition']>) =>
+								rebuilt(node, handle, () => buildDoStatement({ ...config, condition: value }, options))
+							)
+						: applySetter(args, (list: never) =>
+								rebuilt(node, handle, () =>
+									((value: Admit<NonNullable<T.DoStatement.Config>['condition']>) =>
+										buildDoStatement({ ...config, condition: value }, options))(
+										(list === undefined ? undefined : buildParenthesizedExpression(list)) as never
+									)
+								)
+							),
+				(value) =>
+					applySetter([value], (value: Admit<NonNullable<T.DoStatement.Config>['condition']>) =>
+						rebuilt(node, handle, () => buildDoStatement({ ...config, condition: value }, options))
+					),
+				undefined,
+				TSKindId.ParenthesizedExpression,
+				undefined,
+				true
 			);
 		case 'terminator':
 			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | TSKindId.Semi | null) =>
@@ -2202,8 +2617,9 @@ function buildDoStatement$with(node: Held, setter: string, args: readonly unknow
 export function objectDoStatement$body(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_body');
 }
+const objectDoStatement$condition$hops: readonly HoistHop[] = [objectHop('expression', '_expression', false)];
 export function objectDoStatement$condition(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_condition');
+	return hoistRead(objectSlot(this, '_condition'), objectDoStatement$condition$hops, false);
 }
 export function objectDoStatement$terminator(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return blankArmRead(this._terminator);
@@ -2360,7 +2776,11 @@ export function buildWithStatement<
 >(config: RefusingConfig<T.WithStatement.Config, { object: ObjectSlot; body: BodySlot }>): T.WithStatement.Bound;
 export function buildWithStatement(config: T.WithStatement.Config): T.WithStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.WithStatement, [config]);
-	const _object = config.object;
+	const _object = wrapHoisted(
+		config.object,
+		(v: never) => buildParenthesizedExpression(v),
+		TSKindId.ParenthesizedExpression
+	);
 	const _body = kindIdStorage<NonNullable<T.WithStatement['_body']>>(config.body);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'with_statement', { object: _object, body: _body });
@@ -2394,8 +2814,107 @@ function buildWithStatement$with(node: Held, setter: string, args: readonly unkn
 	const config = node[INPUT] as T.WithStatement.Config;
 	switch (setter) {
 		case 'object':
-			return applySetter(args, (value: Admit<T.ParenthesizedExpression>) =>
-				rebuilt(node, handle, () => buildWithStatement({ ...config, object: value }))
+			return hoistedWith(
+				node,
+				'object',
+				'_object',
+				'expression',
+				false,
+				{
+					kind: TSKindId.SequenceExpression as const,
+					items: 'expressions',
+					nests: true,
+					optional: false,
+					make: buildSequenceExpression,
+					forms: [
+						TSKindId.AsExpression,
+						TSKindId.SatisfiesExpression,
+						TSKindId.InstantiationExpression,
+						TSKindId.TypeAssertion,
+						TSKindId.SubscriptExpression,
+						TSKindId.MemberExpression,
+						TSKindId.ParenthesizedExpression,
+						TSKindId.Undefined,
+						TSKindId.Identifier,
+						TSKindId.This,
+						TSKindId.Super,
+						TSKindId.NumberHex,
+						TSKindId.NumberFloatPoint,
+						TSKindId.NumberFloatLeadingPoint,
+						TSKindId.NumberFloatScientific,
+						TSKindId.NumberLegacyOctal,
+						TSKindId.NumberDecimal,
+						TSKindId.NumberBinary,
+						TSKindId.NumberOctal,
+						TSKindId.NumberBigintHex,
+						TSKindId.NumberBigintBinary,
+						TSKindId.NumberBigintOctal,
+						TSKindId.NumberBigintDecimal,
+						TSKindId.StringDouble,
+						TSKindId.StringSingle,
+						TSKindId.TemplateString,
+						TSKindId.Regex,
+						TSKindId.True,
+						TSKindId.False,
+						TSKindId.Null,
+						TSKindId.Object,
+						TSKindId.Array,
+						TSKindId.FunctionExpression,
+						TSKindId.GeneratorFunction,
+						TSKindId.Class,
+						TSKindId.MetaPropertyNewTarget,
+						TSKindId.MetaPropertyImportMeta,
+						TSKindId.CallExpressionCall,
+						TSKindId.CallExpressionTemplateCall,
+						TSKindId.CallExpressionMember,
+						TSKindId.NonNullExpression,
+						TSKindId.AssignmentExpression,
+						TSKindId.AugmentedAssignmentExpression,
+						TSKindId.AwaitExpression,
+						TSKindId.UnaryExpression,
+						TSKindId.BinaryExpressionDefault,
+						TSKindId.BinaryExpressionIn,
+						TSKindId.TernaryExpression,
+						TSKindId.UpdateExpressionPostfix,
+						TSKindId.UpdateExpressionPrefix,
+						TSKindId.NewExpression,
+						TSKindId.YieldExpression,
+						TSKindId.ArrowFunction
+					],
+					units: [
+						TSKindId.Undefined,
+						TSKindId.This,
+						TSKindId.Super,
+						TSKindId.True,
+						TSKindId.False,
+						TSKindId.Null,
+						TSKindId.MetaPropertyNewTarget,
+						TSKindId.MetaPropertyImportMeta
+					]
+				},
+				handle,
+				args,
+				(args) =>
+					args.length === 0
+						? applySetter(args, (value: Admit<NonNullable<T.WithStatement.Config>['object']>) =>
+								rebuilt(node, handle, () => buildWithStatement({ ...config, object: value }))
+							)
+						: applySetter(args, (list: never) =>
+								rebuilt(node, handle, () =>
+									((value: Admit<NonNullable<T.WithStatement.Config>['object']>) =>
+										buildWithStatement({ ...config, object: value }))(
+										(list === undefined ? undefined : buildParenthesizedExpression(list)) as never
+									)
+								)
+							),
+				(value) =>
+					applySetter([value], (value: Admit<NonNullable<T.WithStatement.Config>['object']>) =>
+						rebuilt(node, handle, () => buildWithStatement({ ...config, object: value }))
+					),
+				undefined,
+				TSKindId.ParenthesizedExpression,
+				undefined,
+				true
 			);
 		case 'body':
 			return applySetter(args, (value: Admit<NonNullable<T.WithStatement.Config>['body']>) =>
@@ -2404,8 +2923,9 @@ function buildWithStatement$with(node: Held, setter: string, args: readonly unkn
 	}
 	throw new Error(`with_statement has no $with.${setter}`);
 }
+const objectWithStatement$object$hops: readonly HoistHop[] = [objectHop('expression', '_expression', false)];
 export function objectWithStatement$object(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_object');
+	return hoistRead(objectSlot(this, '_object'), objectWithStatement$object$hops, false);
 }
 export function objectWithStatement$body(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_body');
@@ -3270,6 +3790,54 @@ export function objectFinallyClause$body(this: Held & Readonly<Record<string, un
 }
 export function objectFinallyClause$with$body(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'body', args);
+}
+
+export function buildParenthesizedExpression<V extends Admit<T.Expression | T.SequenceExpression>>(
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ParenthesizedExpression, 'expression'>>
+): T.ParenthesizedExpression.Bound;
+export function buildParenthesizedExpression(
+	value: Admit<T.Expression | T.SequenceExpression>
+): T.ParenthesizedExpression.Bound {
+	const _expression = kindIdStorage<NonNullable<T.ParenthesizedExpression['_expression']>>(value);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'parenthesized_expression', { expression: _expression });
+	const node = {
+		$type: TSKindId.ParenthesizedExpression as const,
+		_expression,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		expression: objectParenthesizedExpression$expression,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[WITH]: buildParenthesizedExpression$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { expression: objectParenthesizedExpression$with$expression, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.ParenthesizedExpression.Bound;
+}
+
+function buildParenthesizedExpression$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	switch (setter) {
+		case 'expression':
+			return applySetter(args, (value: Admit<NonNullable<T.Expression | T.SequenceExpression>>) =>
+				rebuilt(node, handle, () => buildParenthesizedExpression(value))
+			);
+	}
+	throw new Error(`parenthesized_expression has no $with.${setter}`);
+}
+export function objectParenthesizedExpression$expression(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_expression');
+}
+export function objectParenthesizedExpression$with$expression(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'expression', args);
 }
 
 export function buildYieldExpression<V extends Admit<T.YieldExpressionDelegate | T.Expression>>(
@@ -7048,10 +7616,10 @@ export function objectArguments$with$elements(this: WithMembers, ...args: unknow
 }
 
 export function buildDecorator<
-	V extends Admit<T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression>
+	V extends Admit<T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.ParenthesizedExpression>
 >(value: V & RefuseUndeclared<V, RefusedWordsAt<T.Decorator, 'expression'>>): T.Decorator.Bound;
 export function buildDecorator(
-	value: Admit<T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression>
+	value: Admit<T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.ParenthesizedExpression>
 ): T.Decorator.Bound {
 	const _expression = value;
 	const handle = currentHandle();
@@ -7084,11 +7652,8 @@ function buildDecorator$with(node: Held, setter: string, args: readonly unknown[
 		case 'expression':
 			return applySetter(
 				args,
-				(
-					value: Admit<
-						T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression
-					>
-				) => rebuilt(node, handle, () => buildDecorator(value))
+				(value: Admit<T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.ParenthesizedExpression>) =>
+					rebuilt(node, handle, () => buildDecorator(value))
 			);
 	}
 	throw new Error(`decorator has no $with.${setter}`);
@@ -8059,56 +8624,6 @@ export function objectFunctionSignature$with$returnType(this: WithMembers, ...ar
 }
 export function objectFunctionSignature$with$terminator(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'terminator', args);
-}
-
-export function buildDecoratorParenthesizedExpression<V extends Admit<T.Expression | T.SequenceExpression>>(
-	value: V & RefuseUndeclared<V, RefusedWordsAt<T.DecoratorParenthesizedExpression, 'expression'>>
-): T.DecoratorParenthesizedExpression.Bound;
-export function buildDecoratorParenthesizedExpression(
-	value: Admit<T.Expression | T.SequenceExpression>
-): T.DecoratorParenthesizedExpression.Bound {
-	const _expression = kindIdStorage<NonNullable<T.DecoratorParenthesizedExpression['_expression']>>(value);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'decorator_parenthesized_expression', { expression: _expression });
-	const node = {
-		$type: TSKindId.DecoratorParenthesizedExpression as const,
-		_expression,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		expression: objectDecoratorParenthesizedExpression$expression,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[WITH]: buildDecoratorParenthesizedExpression$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { expression: objectDecoratorParenthesizedExpression$with$expression, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.DecoratorParenthesizedExpression.Bound;
-}
-
-function buildDecoratorParenthesizedExpression$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	switch (setter) {
-		case 'expression':
-			return applySetter(args, (value: Admit<NonNullable<T.Expression | T.SequenceExpression>>) =>
-				rebuilt(node, handle, () => buildDecoratorParenthesizedExpression(value))
-			);
-	}
-	throw new Error(`decorator_parenthesized_expression has no $with.${setter}`);
-}
-export function objectDecoratorParenthesizedExpression$expression(
-	this: Held & Readonly<Record<string, unknown>>
-): unknown {
-	return objectSlot(this, '_expression');
-}
-export function objectDecoratorParenthesizedExpression$with$expression(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'expression', args);
 }
 
 export function buildTypeAssertion<
@@ -18111,29 +18626,27 @@ export function objectAmbientDeclarationGlobal$with$body(this: WithMembers, ...a
 	return callSetter(this, 'body', args);
 }
 
-export function buildImportStatementClauseFrom<
-	ImportClauseSlot extends T.ImportStatementClauseFrom.Config['importClause'],
-	SourceSlot extends T.ImportStatementClauseFrom.Config['source']
+export function buildImportStatementClause<
+	ImportClauseSlot extends T.ImportStatementClause.Config['importClause'],
+	SourceSlot extends T.ImportStatementClause.Config['source']
 >(
-	config: RefusingConfig<T.ImportStatementClauseFrom.Config, { importClause: ImportClauseSlot; source: SourceSlot }>
-): T.ImportStatementClauseFrom.Bound;
-export function buildImportStatementClauseFrom(
-	config: T.ImportStatementClauseFrom.Config
-): T.ImportStatementClauseFrom.Bound {
-	currentHandle()?.admit?.(TSKindId.ImportStatementClauseFrom, [config]);
+	config: RefusingConfig<T.ImportStatementClause.Config, { importClause: ImportClauseSlot; source: SourceSlot }>
+): T.ImportStatementClause.Bound;
+export function buildImportStatementClause(config: T.ImportStatementClause.Config): T.ImportStatementClause.Bound {
+	currentHandle()?.admit?.(TSKindId.ImportStatementClause, [config]);
 	const _import_clause = wrapHoisted(config.importClause, (v: never) => buildImportClause(v), TSKindId.ImportClause);
 	const _source = config.source;
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'import_statement_clause_from', { importClause: _import_clause, source: _source });
+		admitChildren(handle, 'import_statement_clause', { importClause: _import_clause, source: _source });
 	const node = {
-		$type: TSKindId.ImportStatementClauseFrom as const,
+		$type: TSKindId.ImportStatementClause as const,
 		_import_clause,
 		_source,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		importClause: objectImportStatementClauseFrom$importClause,
-		source: objectImportStatementClauseFrom$source,
+		importClause: objectImportStatementClause$importClause,
+		source: objectImportStatementClause$source,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -18143,21 +18656,21 @@ export function buildImportStatementClauseFrom(
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[INPUT]: config,
-		[WITH]: buildImportStatementClauseFrom$with,
+		[WITH]: buildImportStatementClause$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		importClause: objectImportStatementClauseFrom$with$importClause,
-		source: objectImportStatementClauseFrom$with$source,
+		importClause: objectImportStatementClause$with$importClause,
+		source: objectImportStatementClause$with$source,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ImportStatementClauseFrom.Bound;
+	return node as unknown as T.ImportStatementClause.Bound;
 }
 
-function buildImportStatementClauseFrom$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+function buildImportStatementClause$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const config = node[INPUT] as T.ImportStatementClauseFrom.Config;
+	const config = node[INPUT] as T.ImportStatementClause.Config;
 	switch (setter) {
 		case 'importClause':
 			return hoistedWith(
@@ -18177,44 +18690,42 @@ function buildImportStatementClauseFrom$with(node: Held, setter: string, args: r
 				args,
 				(args) =>
 					args.length === 0
-						? applySetter(args, (value: Admit<NonNullable<T.ImportStatementClauseFrom.Config>['importClause']>) =>
-								rebuilt(node, handle, () => buildImportStatementClauseFrom({ ...config, importClause: value }))
+						? applySetter(args, (value: Admit<NonNullable<T.ImportStatementClause.Config>['importClause']>) =>
+								rebuilt(node, handle, () => buildImportStatementClause({ ...config, importClause: value }))
 							)
 						: applySetter(args, (list: never) =>
 								rebuilt(node, handle, () =>
-									((value: Admit<NonNullable<T.ImportStatementClauseFrom.Config>['importClause']>) =>
-										buildImportStatementClauseFrom({ ...config, importClause: value }))(
+									((value: Admit<NonNullable<T.ImportStatementClause.Config>['importClause']>) =>
+										buildImportStatementClause({ ...config, importClause: value }))(
 										(list === undefined ? undefined : buildImportClause(list)) as never
 									)
 								)
 							),
 				(value) =>
-					applySetter([value], (value: Admit<NonNullable<T.ImportStatementClauseFrom.Config>['importClause']>) =>
-						rebuilt(node, handle, () => buildImportStatementClauseFrom({ ...config, importClause: value }))
+					applySetter([value], (value: Admit<NonNullable<T.ImportStatementClause.Config>['importClause']>) =>
+						rebuilt(node, handle, () => buildImportStatementClause({ ...config, importClause: value }))
 					),
 				undefined,
 				TSKindId.ImportClause
 			);
 		case 'source':
 			return applySetter(args, (value: Admit<T.String>) =>
-				rebuilt(node, handle, () => buildImportStatementClauseFrom({ ...config, source: value }))
+				rebuilt(node, handle, () => buildImportStatementClause({ ...config, source: value }))
 			);
 	}
-	throw new Error(`import_statement_clause_from has no $with.${setter}`);
+	throw new Error(`import_statement_clause has no $with.${setter}`);
 }
-const objectImportStatementClauseFrom$importClause$hops: readonly HoistHop[] = [
-	objectHop('content', '_content', false)
-];
-export function objectImportStatementClauseFrom$importClause(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_import_clause'), objectImportStatementClauseFrom$importClause$hops, false);
+const objectImportStatementClause$importClause$hops: readonly HoistHop[] = [objectHop('content', '_content', false)];
+export function objectImportStatementClause$importClause(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(objectSlot(this, '_import_clause'), objectImportStatementClause$importClause$hops, false);
 }
-export function objectImportStatementClauseFrom$source(this: Held & Readonly<Record<string, unknown>>): unknown {
+export function objectImportStatementClause$source(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_source');
 }
-export function objectImportStatementClauseFrom$with$importClause(this: WithMembers, ...args: unknown[]): unknown {
+export function objectImportStatementClause$with$importClause(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'importClause', args);
 }
-export function objectImportStatementClauseFrom$with$source(this: WithMembers, ...args: unknown[]): unknown {
+export function objectImportStatementClause$with$source(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'source', args);
 }
 
@@ -18418,227 +18929,6 @@ export function objectImportSpecifierRenamed$with$export(this: WithMembers, ...a
 }
 export function objectImportSpecifierRenamed$with$name(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'name', args);
-}
-
-export function buildParenthesizedExpressionTyped<
-	ExpressionSlot extends T.ParenthesizedExpressionTyped.Config['expression'],
-	TypeSlot extends T.ParenthesizedExpressionTyped.Config['type']
->(
-	config: RefusingConfig<
-		T.ParenthesizedExpressionTyped.Config,
-		{ expression: ExpressionSlot; type: TypeSlot },
-		T.ParenthesizedExpressionTyped
-	>
-): T.ParenthesizedExpressionTyped.Bound;
-export function buildParenthesizedExpressionTyped(
-	config: T.ParenthesizedExpressionTyped.Config
-): T.ParenthesizedExpressionTyped.Bound {
-	currentHandle()?.admit?.(TSKindId.ParenthesizedExpressionTyped, [config]);
-	const _expression = kindIdStorage<NonNullable<T.ParenthesizedExpressionTyped['_expression']>>(config.expression);
-	const _type = wrapHoisted(config.type, (v: never) => buildTypeAnnotation(v), TSKindId.TypeAnnotation);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'parenthesized_expression_typed', { expression: _expression, type: _type });
-	const node = {
-		$type: TSKindId.ParenthesizedExpressionTyped as const,
-		_expression,
-		_type,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		expression: objectParenthesizedExpressionTyped$expression,
-		type: objectParenthesizedExpressionTyped$type,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[WITH]: buildParenthesizedExpressionTyped$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		expression: objectParenthesizedExpressionTyped$with$expression,
-		type: objectParenthesizedExpressionTyped$with$type,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ParenthesizedExpressionTyped.Bound;
-}
-
-function buildParenthesizedExpressionTyped$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.ParenthesizedExpressionTyped.Config;
-	switch (setter) {
-		case 'expression':
-			return applySetter(args, (value: Admit<NonNullable<T.ParenthesizedExpressionTyped.Config>['expression']>) =>
-				rebuilt(node, handle, () => buildParenthesizedExpressionTyped({ ...config, expression: value }))
-			);
-		case 'type':
-			return hoistedWith(
-				node,
-				'type',
-				'_type',
-				'type',
-				true,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (value?: Admit<NonNullable<T.ParenthesizedExpressionTyped.Config>['type']>) =>
-						rebuilt(node, handle, () => buildParenthesizedExpressionTyped({ ...config, type: value }))
-					),
-				undefined,
-				(args: readonly never[]) =>
-					args.map((v) => wrapHoisted(v, (v: never) => buildTypeAnnotation(v), TSKindId.TypeAnnotation)),
-				TSKindId.TypeAnnotation
-			);
-	}
-	throw new Error(`parenthesized_expression_typed has no $with.${setter}`);
-}
-export function objectParenthesizedExpressionTyped$expression(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_expression');
-}
-const objectParenthesizedExpressionTyped$type$hops: readonly HoistHop[] = [objectHop('type', '_type', false)];
-export function objectParenthesizedExpressionTyped$type(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_type'), objectParenthesizedExpressionTyped$type$hops, false);
-}
-export function objectParenthesizedExpressionTyped$with$expression(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'expression', args);
-}
-export function objectParenthesizedExpressionTyped$with$type(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'type', args);
-}
-
-export function buildParenthesizedExpressionSequence<V extends Admit<T.SequenceExpression>>(
-	value: V & RefuseUndeclared<V>
-): ReturnType<typeof _buildParenthesizedExpressionSequence>;
-export function buildParenthesizedExpressionSequence<A extends NonEmptyArgs<Admit<T.Expression>>>(
-	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.SequenceExpression, 'expressions'>>
-): ReturnType<typeof _buildParenthesizedExpressionSequence>;
-export function buildParenthesizedExpressionSequence<V extends ListItems<NonEmptyArgs<Admit<T.Expression>>>>(
-	children: V & RefuseUndeclared<V, RefusedWordsAt<T.SequenceExpression, 'expressions'>>
-): ReturnType<typeof _buildParenthesizedExpressionSequence>;
-export function buildParenthesizedExpressionSequence(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildParenthesizedExpressionSequence(
-			args[0] as Parameters<typeof _buildParenthesizedExpressionSequence>[0]
-		);
-	}
-	const built =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.SequenceExpression as const);
-	const builtSelf =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.ParenthesizedExpressionSequence as const);
-	if (
-		(built || builtSelf) &&
-		typeof args[1] === 'object' &&
-		args[1] !== null &&
-		(args[1] as { $type?: unknown }).$type === undefined
-	) {
-		throw new TypeError(
-			'ParenthesizedExpressionSequence: a built node carries its own options; pass them when the node is built'
-		);
-	}
-	return built && args[1] === undefined
-		? _buildParenthesizedExpressionSequence(args[0] as Parameters<typeof _buildParenthesizedExpressionSequence>[0])
-		: _buildParenthesizedExpressionSequence(
-				(buildSequenceExpression as (...a: unknown[]) => unknown)(...args) as Parameters<
-					typeof _buildParenthesizedExpressionSequence
-				>[0]
-			);
-}
-function _buildParenthesizedExpressionSequence(
-	value: Admit<T.SequenceExpression>
-): T.ParenthesizedExpressionSequence.Bound {
-	const _sequence_expression = value;
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'parenthesized_expression_sequence', { sequenceExpression: _sequence_expression });
-	const node = {
-		$type: TSKindId.ParenthesizedExpressionSequence as const,
-		_sequence_expression,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		sequenceExpression: objectParenthesizedExpressionSequence$sequenceExpression,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[WITH]: buildParenthesizedExpressionSequence$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { sequenceExpression: objectParenthesizedExpressionSequence$with$sequenceExpression, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ParenthesizedExpressionSequence.Bound;
-}
-
-function buildParenthesizedExpressionSequence$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	switch (setter) {
-		case 'sequenceExpression':
-			return hoistedWith(
-				node,
-				'sequenceExpression',
-				'_sequence_expression',
-				'expressions',
-				false,
-				undefined,
-				handle,
-				restItems(args),
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								node,
-								args,
-								{
-									slot: 'sequenceExpression',
-									kind: TSKindId.SequenceExpression as const,
-									items: 'expressions',
-									optional: false,
-									make: buildSequenceExpression
-								},
-								(value: Admit<NonNullable<T.SequenceExpression>>) => _buildParenthesizedExpressionSequence(value)
-							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						(buildSequenceExpression as unknown as (...items: never[]) => never)(...(v as never[])))(args)
-				],
-				TSKindId.SequenceExpression
-			);
-	}
-	throw new Error(`parenthesized_expression_sequence has no $with.${setter}`);
-}
-const objectParenthesizedExpressionSequence$sequenceExpression$hops: readonly HoistHop[] = [
-	objectHop('expressions', '_expression', true)
-];
-export function objectParenthesizedExpressionSequence$sequenceExpression(
-	this: Held & Readonly<Record<string, unknown>>
-): unknown {
-	return hoistRead(
-		objectSlot(this, '_sequence_expression'),
-		objectParenthesizedExpressionSequence$sequenceExpression$hops,
-		true
-	);
-}
-export function objectParenthesizedExpressionSequence$with$sequenceExpression(
-	this: WithMembers,
-	...args: unknown[]
-): unknown {
-	return callSetter(this, 'sequenceExpression', args);
 }
 
 export function buildExportStatementAssignment<V extends Admit<T.Expression>>(
@@ -25892,6 +26182,7 @@ export type FluentKindMap = {
 	switch_default: T.SwitchDefault.Bound;
 	catch_clause: T.CatchClause.Bound;
 	finally_clause: T.FinallyClause.Bound;
+	parenthesized_expression: T.ParenthesizedExpression.Bound;
 	yield_expression: T.YieldExpression.Bound;
 	object: T.Object.Bound;
 	object_pattern: T.ObjectPattern.Bound;
@@ -25947,7 +26238,6 @@ export type FluentKindMap = {
 	computed_property_name: T.ComputedPropertyName.Bound;
 	non_null_expression: T.NonNullExpression.Bound;
 	function_signature: T.FunctionSignature.Bound;
-	decorator_parenthesized_expression: T.DecoratorParenthesizedExpression.Bound;
 	type_assertion: T.TypeAssertion.Bound;
 	as_expression: T.AsExpression.Bound;
 	satisfies_expression: T.SatisfiesExpression.Bound;
@@ -26048,13 +26338,11 @@ export type FluentKindMap = {
 	class_body_member_method_sig: T.ClassBodyMemberMethodSig.Bound;
 	class_body_member_declaration: T.ClassBodyMemberDeclaration.Bound;
 	ambient_declaration_global: T.AmbientDeclarationGlobal.Bound;
-	import_statement_clause_from: T.ImportStatementClauseFrom.Bound;
+	import_statement_clause: T.ImportStatementClause.Bound;
 	yield_expression_delegate: T.YieldExpressionDelegate.Bound;
 	optional_chain_marker: T.OptionalChainMarker;
 	import_specifier_name: T.ImportSpecifierName.Bound;
 	import_specifier_renamed: T.ImportSpecifierRenamed.Bound;
-	parenthesized_expression_typed: T.ParenthesizedExpressionTyped.Bound;
-	parenthesized_expression_sequence: T.ParenthesizedExpressionSequence.Bound;
 	export_statement_assignment: T.ExportStatementAssignment.Bound;
 	export_statement_namespace_export: T.ExportStatementNamespaceExport.Bound;
 	call_expression_call: T.CallExpressionCall.Bound;
@@ -26166,6 +26454,7 @@ export const _factoryMap = {
 	switch_default: buildSwitchDefault,
 	catch_clause: buildCatchClause,
 	finally_clause: buildFinallyClause,
+	parenthesized_expression: buildParenthesizedExpression,
 	yield_expression: buildYieldExpression,
 	object: buildObject,
 	object_pattern: buildObjectPattern,
@@ -26221,7 +26510,6 @@ export const _factoryMap = {
 	computed_property_name: buildComputedPropertyName,
 	non_null_expression: buildNonNullExpression,
 	function_signature: buildFunctionSignature,
-	decorator_parenthesized_expression: buildDecoratorParenthesizedExpression,
 	type_assertion: buildTypeAssertion,
 	as_expression: buildAsExpression,
 	satisfies_expression: buildSatisfiesExpression,
@@ -26322,13 +26610,11 @@ export const _factoryMap = {
 	class_body_member_method_sig: buildClassBodyMemberMethodSig,
 	class_body_member_declaration: buildClassBodyMemberDeclaration,
 	ambient_declaration_global: buildAmbientDeclarationGlobal,
-	import_statement_clause_from: buildImportStatementClauseFrom,
+	import_statement_clause: buildImportStatementClause,
 	yield_expression_delegate: buildYieldExpressionDelegate,
 	optional_chain_marker: buildOptionalChainMarker,
 	import_specifier_name: buildImportSpecifierName,
 	import_specifier_renamed: buildImportSpecifierRenamed,
-	parenthesized_expression_typed: buildParenthesizedExpressionTyped,
-	parenthesized_expression_sequence: buildParenthesizedExpressionSequence,
 	export_statement_assignment: buildExportStatementAssignment,
 	export_statement_namespace_export: buildExportStatementNamespaceExport,
 	call_expression_call: buildCallExpressionCall,

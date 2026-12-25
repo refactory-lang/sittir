@@ -158,10 +158,7 @@ describe('the portable build table', () => {
 	});
 
 	it('tells forms apart by the kinds a slot holds, where the slot reaches them through the containers its grammar slot holds', () => {
-		expect(armOf('typescript', 'expression.parenthesized', typescript.kinds.ParenthesizedExpressionSequence).when).toContainEqual({
-			slot: 'expression',
-			kinds: [typescript.kinds.SequenceExpression]
-		});
+		expect(armOf('rust', 'declaration.type.struct', rust.kinds.StructItemNamed).when).toContainEqual({ slot: 'fields', kinds: [rust.kinds.FieldDeclaration] });
 	});
 
 	it("gives rust's struct pattern forms one construction path, each form's arm requiring its own list and testing the other's absent", () => {
@@ -290,9 +287,9 @@ describe('the portable build table', () => {
 	});
 
 	it('never takes an arm for a structure stating a slot the arm lacks', () => {
-		const [sequence, typed] = armsOf('typescript', 'expression.parenthesized');
-		expect(sequence!.when).toContainEqual({ absent: ['type'], required: ['expression'] });
-		expect(typed!.kind).toBe(typescript.kinds.ParenthesizedExpressionTyped);
+		const [named, assigned] = armsOf('typescript', 'declaration.member.enum_member');
+		expect(named!.when).toContainEqual({ absent: ['value'], required: ['name'] });
+		expect(assigned!.kind).toBe(typescript.kinds.EnumAssignment);
 	});
 
 	it('builds a number through the arm its path names for the scalar type, apart from the structural tests', () => {

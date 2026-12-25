@@ -256,7 +256,7 @@ declare module Foo {
         (debugger_statement)
         (do_statement
           (statement_block)
-          (parenthesized_expression_typed
+          (parenthesized_expression
             (true)))
         (for_in_statement
           (lhs_expression
@@ -282,7 +282,7 @@ declare module Foo {
           (statement_block
             (automatic_semicolon)))
         (if_statement
-          (parenthesized_expression_typed
+          (parenthesized_expression
             (true))
           (statement_block)
           (else_clause
@@ -292,7 +292,7 @@ declare module Foo {
           (number_decimal))
         (return_statement)
         (switch_statement
-          (parenthesized_expression_typed
+          (parenthesized_expression
             (identifier))
           (switch_body
             (switch_case
@@ -548,7 +548,7 @@ import type, {addUser, type User} from './User.js';
 
 (program
   (import_statement
-    (import_statement_clause_from
+    (import_statement_clause
       (import_clause
         (named_imports
           (import_specifiers
@@ -559,7 +559,7 @@ import type, {addUser, type User} from './User.js';
       (string_double
         (string_fragment))))
   (import_statement
-    (import_statement_clause_from
+    (import_statement_clause
       (import_clause
         (named_imports
           (import_specifiers
@@ -570,7 +570,7 @@ import type, {addUser, type User} from './User.js';
       (string_double
         (string_fragment))))
   (import_statement
-    (import_statement_clause_from
+    (import_statement_clause
       (import_clause
         (named_imports
           (import_specifiers
@@ -580,7 +580,7 @@ import type, {addUser, type User} from './User.js';
       (string_double
         (string_fragment))))
   (import_statement
-    (import_statement_clause_from
+    (import_statement_clause
       (import_clause
         (import_clause_default_import
           (identifier)
@@ -594,14 +594,14 @@ import type, {addUser, type User} from './User.js';
       (string_single
         (string_fragment))))
   (import_statement
-    (import_statement_clause_from
+    (import_statement_clause
       (import_clause
         (import_clause_default_import
           (identifier)))
       (string_single
         (string_fragment))))
   (import_statement
-    (import_statement_clause_from
+    (import_statement_clause
       (import_clause
         (import_clause_default_import
           (identifier)
@@ -613,7 +613,7 @@ import type, {addUser, type User} from './User.js';
       (string_single
         (string_fragment))))
   (import_statement
-    (import_statement_clause_from
+    (import_statement_clause
       (import_clause
         (named_imports
           (import_specifiers
@@ -622,7 +622,7 @@ import type, {addUser, type User} from './User.js';
       (string_single
         (string_fragment))))
   (import_statement
-    (import_statement_clause_from
+    (import_statement_clause
       (import_clause
         (named_imports
           (import_specifiers
@@ -632,7 +632,7 @@ import type, {addUser, type User} from './User.js';
       (string_single
         (string_fragment))))
   (import_statement
-    (import_statement_clause_from
+    (import_statement_clause
       (import_clause
         (named_imports
           (import_specifiers
@@ -642,7 +642,7 @@ import type, {addUser, type User} from './User.js';
       (string_single
         (string_fragment))))
   (import_statement
-    (import_statement_clause_from
+    (import_statement_clause
       (import_clause
         (named_imports
           (import_specifiers
@@ -653,7 +653,7 @@ import type, {addUser, type User} from './User.js';
       (string_single
         (string_fragment))))
   (import_statement
-    (import_statement_clause_from
+    (import_statement_clause
       (import_clause
         (named_imports
           (import_specifiers
@@ -664,7 +664,7 @@ import type, {addUser, type User} from './User.js';
       (string_single
         (string_fragment))))
   (import_statement
-    (import_statement_clause_from
+    (import_statement_clause
       (import_clause
         (import_clause_default_import
           (identifier)
@@ -924,7 +924,31 @@ const repository = (foo++)!
     (variable_declarator_plain
       (identifier)
       (non_null_expression
-        (parenthesized_expression_typed
+        (parenthesized_expression
           (update_expression_postfix
             (identifier)))))
+    (automatic_semicolon)))
+
+================================================================================
+Type casts in parentheses without the Flow form
+================================================================================
+
+const range = (document as any).selection.createRange()
+
+--------------------------------------------------------------------------------
+
+(program
+  (lexical_declaration
+    (variable_declarator_plain
+      (identifier)
+      (call_expression_call
+        (member_expression
+          (member_expression
+            (parenthesized_expression
+              (as_expression
+                (identifier)
+                (predefined_type)))
+            (identifier))
+          (identifier))
+        (arguments)))
     (automatic_semicolon)))

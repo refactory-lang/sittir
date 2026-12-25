@@ -1,6 +1,77 @@
 {
+    "baselineCounterChange": {
+        "grammars": {
+            "typescript": {
+                "builtRenderParse": {
+                    "from": {
+                        "pass": 2467,
+                        "astMatchPass": 2467,
+                        "total": 2467
+                    },
+                    "to": {
+                        "pass": 2467,
+                        "astMatchPass": 2467,
+                        "total": 2467
+                    },
+                    "cases": {
+                        "type_annotation": {
+                            "from": 114,
+                            "to": 112
+                        }
+                    }
+                },
+                "factoryStorage": {
+                    "from": {
+                        "pass": 1246,
+                        "astMatchPass": 1246,
+                        "total": 1246
+                    },
+                    "to": {
+                        "pass": 1246,
+                        "astMatchPass": 1246,
+                        "total": 1246
+                    },
+                    "cases": {
+                        "type_annotation": {
+                            "from": 57,
+                            "to": 56
+                        }
+                    }
+                },
+                "parityFixtures": {
+                    "from": {
+                        "pass": 2420,
+                        "total": 2420
+                    },
+                    "to": {
+                        "pass": 2420,
+                        "total": 2420
+                    },
+                    "cases": {
+                        "type_annotation": {
+                            "from": 198,
+                            "to": 197
+                        }
+                    }
+                },
+                "roundtrip": {
+                    "from": {
+                        "pass": 121,
+                        "astMatchPass": 121,
+                        "total": 128
+                    },
+                    "to": {
+                        "pass": 121,
+                        "astMatchPass": 121,
+                        "total": 129
+                    }
+                }
+            }
+        },
+        "reason": "typescript: the upstream entry `Type annotations in parenthesized expressions` holds `(document: any)`, Flow's type cast, which tsc refuses. The parser refuses it too now, so the entry fails and its one type annotation is no longer a case. A local entry holds the form tsc accepts, `(document as any)`, and passes: `as_expression` gains what `type_annotation` loses. No case that is still read began to fail."
+    },
     "backend": "native",
-    "commit": "f584d6c",
+    "commit": "2a651f4",
     "grammars": {
         "python": {
             "kinds": [
@@ -2989,7 +3060,6 @@
                 "debugger_statement",
                 "decorator",
                 "decorator_call_expression",
-                "decorator_parenthesized_expression",
                 "default_type",
                 "do_statement",
                 "else_clause",
@@ -3050,7 +3120,7 @@
                 "import_specifier_renamed",
                 "import_specifiers",
                 "import_statement",
-                "import_statement_clause_from",
+                "import_statement_clause",
                 "import_type",
                 "import_type_attributes",
                 "index_signature",
@@ -3106,8 +3176,7 @@
                 "or_type_expression",
                 "pair",
                 "pair_pattern",
-                "parenthesized_expression_sequence",
-                "parenthesized_expression_typed",
+                "parenthesized_expression",
                 "parenthesized_type",
                 "private_property_identifier",
                 "program",
@@ -3186,7 +3255,7 @@
                     "array_type": 22,
                     "arrow_function": 3,
                     "arrow_function_parameter": 1,
-                    "as_expression": 6,
+                    "as_expression": 7,
                     "asserts": 4,
                     "asserts_annotation": 2,
                     "assignment_expression": 4,
@@ -3215,7 +3284,6 @@
                     "debugger_statement": 2,
                     "decorator": 11,
                     "decorator_call_expression": 2,
-                    "decorator_parenthesized_expression": 1,
                     "do_statement": 2,
                     "else_clause": 2,
                     "enum_assignment": 8,
@@ -3265,7 +3333,7 @@
                     "import_specifier_renamed": 3,
                     "import_specifiers": 11,
                     "import_statement": 13,
-                    "import_statement_clause_from": 13,
+                    "import_statement_clause": 13,
                     "import_type": 2,
                     "index_signature": 12,
                     "index_type_query": 16,
@@ -3301,7 +3369,7 @@
                     "optional_type": 1,
                     "or_type_expression": 16,
                     "pair": 8,
-                    "parenthesized_expression_typed": 11,
+                    "parenthesized_expression": 12,
                     "parenthesized_type": 11,
                     "private_property_identifier": 1,
                     "program": 121,
@@ -3334,7 +3402,7 @@
                     "tuple_type": 8,
                     "tuple_type_members": 7,
                     "type_alias_declaration": 75,
-                    "type_annotation": 198,
+                    "type_annotation": 197,
                     "type_arguments": 56,
                     "type_assertion": 2,
                     "type_parameter": 48,
@@ -3375,7 +3443,7 @@
                         "array_type": 22,
                         "arrow_function": 4,
                         "arrow_function_parameter": 1,
-                        "as_expression": 4,
+                        "as_expression": 6,
                         "asserts": 6,
                         "asserts_annotation": 4,
                         "assignment_expression": 6,
@@ -3404,7 +3472,6 @@
                         "debugger_statement": 4,
                         "decorator": 8,
                         "decorator_call_expression": 4,
-                        "decorator_parenthesized_expression": 2,
                         "do_statement": 4,
                         "else_clause": 4,
                         "enum_assignment": 2,
@@ -3454,7 +3521,7 @@
                         "import_specifier_renamed": 2,
                         "import_specifiers": 2,
                         "import_statement": 4,
-                        "import_statement_clause_from": 2,
+                        "import_statement_clause": 2,
                         "import_type": 4,
                         "index_signature": 12,
                         "index_type_query": 12,
@@ -3490,7 +3557,7 @@
                         "optional_type": 2,
                         "or_type_expression": 20,
                         "pair": 6,
-                        "parenthesized_expression_typed": 12,
+                        "parenthesized_expression": 14,
                         "parenthesized_type": 14,
                         "private_property_identifier": 2,
                         "program": 242,
@@ -3523,7 +3590,7 @@
                         "tuple_type": 6,
                         "tuple_type_members": 6,
                         "type_alias_declaration": 58,
-                        "type_annotation": 114,
+                        "type_annotation": 112,
                         "type_arguments": 58,
                         "type_assertion": 2,
                         "type_parameter": 36,
@@ -3598,7 +3665,6 @@
                         "debugger_statement": 1,
                         "decorator": 1,
                         "decorator_call_expression": 1,
-                        "decorator_parenthesized_expression": 1,
                         "default_type": 1,
                         "do_statement": 1,
                         "else_clause": 1,
@@ -3657,7 +3723,7 @@
                         "import_specifier_renamed": 1,
                         "import_specifiers": 1,
                         "import_statement": 1,
-                        "import_statement_clause_from": 1,
+                        "import_statement_clause": 1,
                         "import_type": 1,
                         "import_type_attributes": 1,
                         "index_signature": 1,
@@ -3702,8 +3768,7 @@
                         "or_type_expression": 1,
                         "pair": 1,
                         "pair_pattern": 1,
-                        "parenthesized_expression_sequence": 1,
-                        "parenthesized_expression_typed": 1,
+                        "parenthesized_expression": 1,
                         "parenthesized_type": 1,
                         "program": 1,
                         "property_signature": 1,
@@ -3769,8 +3834,8 @@
                     },
                     "failingKinds": [],
                     "formatDeferredKinds": [],
-                    "pass": 217,
-                    "total": 217
+                    "pass": 215,
+                    "total": 215
                 },
                 "factoryStorage": {
                     "astMatchPass": 1246,
@@ -3787,7 +3852,7 @@
                         "array_type": 11,
                         "arrow_function": 2,
                         "arrow_function_parameter": 1,
-                        "as_expression": 2,
+                        "as_expression": 3,
                         "asserts": 3,
                         "asserts_annotation": 2,
                         "assignment_expression": 3,
@@ -3816,7 +3881,6 @@
                         "debugger_statement": 2,
                         "decorator": 4,
                         "decorator_call_expression": 2,
-                        "decorator_parenthesized_expression": 1,
                         "do_statement": 2,
                         "else_clause": 2,
                         "enum_assignment": 1,
@@ -3866,7 +3930,7 @@
                         "import_specifier_renamed": 1,
                         "import_specifiers": 1,
                         "import_statement": 2,
-                        "import_statement_clause_from": 2,
+                        "import_statement_clause": 2,
                         "import_type": 2,
                         "index_signature": 6,
                         "index_type_query": 6,
@@ -3902,7 +3966,7 @@
                         "optional_type": 1,
                         "or_type_expression": 10,
                         "pair": 3,
-                        "parenthesized_expression_typed": 6,
+                        "parenthesized_expression": 7,
                         "parenthesized_type": 7,
                         "private_property_identifier": 1,
                         "program": 121,
@@ -3935,7 +3999,7 @@
                         "tuple_type": 3,
                         "tuple_type_members": 3,
                         "type_alias_declaration": 29,
-                        "type_annotation": 57,
+                        "type_annotation": 56,
                         "type_arguments": 29,
                         "type_assertion": 1,
                         "type_parameter": 18,
@@ -4004,7 +4068,6 @@
                         "debugger_statement": 1,
                         "decorator": 1,
                         "decorator_call_expression": 1,
-                        "decorator_parenthesized_expression": 1,
                         "default_case_label": 1,
                         "do_statement": 1,
                         "else_clause": 1,
@@ -4058,7 +4121,7 @@
                         "import_specifier_renamed": 1,
                         "import_specifiers": 1,
                         "import_statement": 1,
-                        "import_statement_clause_from": 1,
+                        "import_statement_clause": 1,
                         "import_type": 1,
                         "index_signature": 1,
                         "index_type_query": 1,
@@ -4097,7 +4160,7 @@
                         "or_type_expression": 1,
                         "override_modifier": 1,
                         "pair": 1,
-                        "parenthesized_expression_typed": 1,
+                        "parenthesized_expression": 1,
                         "parenthesized_type": 1,
                         "private_property_identifier": 1,
                         "program": 1,
@@ -4157,22 +4220,22 @@
                     },
                     "failingKinds": [],
                     "formatDeferredKinds": [],
-                    "pass": 193,
-                    "total": 193
+                    "pass": 192,
+                    "total": 192
                 },
                 "roundtrip": {
                     "astMatchPass": 121,
                     "failingKinds": [],
                     "formatDeferredKinds": [],
                     "pass": 121,
-                    "total": 128
+                    "total": 129
                 }
             }
         }
     },
     "totals": {
-        "fail": 10,
-        "pass": 25468,
-        "total": 25478
+        "fail": 11,
+        "pass": 25465,
+        "total": 25476
     }
 }

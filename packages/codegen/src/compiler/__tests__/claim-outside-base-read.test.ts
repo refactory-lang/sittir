@@ -13,7 +13,7 @@ import { rows as goRows } from '../../../../go/src/portable/index.ts';
 import typescript from '../../../../typescript/src/index.ts';
 import { rows as typescriptRows } from '../../../../typescript/src/portable/index.ts';
 
-const NAMES_ON_STATEMENT = '(import_statement module_specifier: (import_statement_clause_from)) @declaration.import.clause';
+const NAMES_ON_STATEMENT = '(import_statement module_specifier: (import_statement_clause)) @declaration.import.clause';
 
 vi.mock('../../bindings/input.ts', async (importOriginal) => {
 	const actual = await importOriginal<typeof import('../../bindings/input.ts')>();

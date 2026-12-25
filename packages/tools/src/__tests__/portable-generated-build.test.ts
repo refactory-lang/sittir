@@ -931,10 +931,10 @@ describe("the portable build, on a slot's tails", () => {
 	});
 });
 
-const KINDS_PICK_GRAMMARS = ['python', 'typescript'] as const;
+const KINDS_PICK_GRAMMARS = ['python', 'rust'] as const;
 
 const KINDS_PICKS: Readonly<Record<(typeof KINDS_PICK_GRAMMARS)[number], { readonly path: string; readonly sources: readonly string[]; readonly excluded?: (element: unknown) => Structure }>> = {
-	typescript: { path: 'expression.parenthesized', sources: ['(a, b);\n', '(a);\n'] },
+	rust: { path: 'clause.case.match', sources: ['match x {\n    a => {}\n    b => c,\n    _ => d\n}\n'] },
 	python: {
 		path: 'pattern.expression.collection.tuple',
 		sources: ['(a, b) = c\n', 'match p:\n    case (1, b):\n        pass\n'],
@@ -949,11 +949,10 @@ describe.each(KINDS_PICK_GRAMMARS)('the portable build of %s, on two arms that d
 		const table = readPortableTable(grammar)!;
 		const outcome = (run: () => unknown): string => textOrRefused((node) => engine.render(node), run);
 		const { path, sources, excluded } = KINDS_PICKS[grammar];
-		const tested = table.paths[path]!.arms.filter((arm) => arm.when.some((test) => 'kinds' in test)).map((arm) => arm.kind);
+		expect(table.paths[path]!.arms.filter((arm) => arm.when.some((test) => 'kinds' in test)).length).toBeGreaterThan(1);
 		const reads = sources.map((source) => (runtime.read(engine.parse(source)) as { readonly statements: readonly Structure[] }).statements[0]!);
 		for (const read of reads) expect(runtime.read(runtime.build(read) as never)).toEqual(read);
-		const kinds = reads.filter((read) => read.$path === path).map((read) => (runtime.build(read) as { readonly $type: number }).$type);
-		if (kinds.length > 0) expect(new Set(kinds)).toEqual(new Set(tested));
+		expect(reads.map((read) => outcome(() => runtime.build(read)).trimEnd())).toEqual(sources.map((source) => source.trimEnd()));
 		if (excluded !== undefined) {
 			expect(outcome(() => runtime.build(excluded('a')))).not.toBe('refused');
 			expect(outcome(() => runtime.build(excluded({ $path: 'literal.boolean.true' })))).toBe('refused');

@@ -116,6 +116,21 @@ describe('a declaration tsc refuses after declare', () => {
 	});
 });
 
+describe("Flow's type cast", () => {
+	it('rejects a type annotation in a parenthesized expression', () => {
+		expect(errorsOf('(x: any);\n')).not.toEqual([]);
+	});
+
+	it.each([
+		['a cast with as', '(x as any);\n'],
+		['a sequence in parentheses', '(a, b);\n'],
+		["an arrow function's typed parameter", '(x: any) => x;\n'],
+		['a conditional whose consequence stands in parentheses', 'a ? (b) : c;\n']
+	])('accepts %s', (_, source) => {
+		expect(errorsOf(source)).toEqual([]);
+	});
+});
+
 describe('declarations in a one-statement body', () => {
 	it.each([
 		['const declaration as an if body', 'if (x) const y = 1;\n'],

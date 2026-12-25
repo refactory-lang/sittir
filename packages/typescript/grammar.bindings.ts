@@ -3,7 +3,7 @@
 import sittir from './grammar.sittir.ts';
 import { alias, copy, edit, enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "6992e8e4b9952eeed1a8469d9a8177bf0db400838c18011da95550133969b594";
+export const hash = "f2e09f349f9980af91355f92c61bf938ea20ba10e81114eb86cb16cd67e1ce8c";
 
 export const renames = {
 	program: "file",
@@ -167,7 +167,6 @@ export default grammar(
 			new_expression: { "1/0": field("callee") },
 			object_assignment_pattern: [{ "0/left:": ($, member) => ({ ...member, members: [...member.members, alias("constructor", $.identifier)] }) }, { "0": field("name"), "2": field("default") }],
 			optional_parameter: { "1": field("optional") },
-			parenthesized_expression_typed: { "1/0": field("expression") },
 			program: { "0/0": field("shebang") },
 			public_field_definition_accessor: { "0/0": field("attributes") },
 			public_field_definition_accessor_definite: { "0/0": field("attributes") },

@@ -2,7 +2,8 @@
 
 **Status:** approved design, 2026-09-22 (supersedes the 2026-09-21 draft,
 which assumed the native read stamps the alias target; it stamps the grammar
-symbol). Implementation plan to follow.
+symbol). Built on 2026-12-05 by `docs/superpowers/plans/2026-12-02-alias-identity.md`; what is left is
+"Make it generic" below.
 
 **Amended 2026-12-02 (the maintainer):** an alias over a visible kind is not a node of its own, in storage or in types. On master, every alias of `identifier` was an envelope: a `$type` of the alias with a nested `content` slot holding an identifier. The parser issues one node there (the table below: terminal storage under an alias), so the slot isn't nested. The maintainer: "the slot shouldn't be nested.... from a storage PoV.... but also from a type PoV we should inventory all alias envelopes of this flavor.... they should be a different model kind with a different handling.... perhaps no node model at all". Such an alias is its storage kind under the alias's kind id and name. **The model type is `AssembledAlias`** (the maintainer: "a separate model type for this circumstance instead of having a storage alias field and effectively duplicating everything from the alias source"; "Make a new AssembledAlias class which is just a pointer to the storageTypeId"). In its end state:
 

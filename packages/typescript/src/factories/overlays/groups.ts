@@ -23,7 +23,7 @@ export interface Groups<Builders extends AnyBuilders> {
 	readonly primaryExpression: {
 		readonly subscript: Builders['buildSubscriptExpression'];
 		readonly member: Overlay.Routes<Builders>['memberExpression'];
-		readonly parenthesized: Overlay.Routes<Builders>['parenthesizedExpression'];
+		readonly parenthesized: Builders['buildParenthesizedExpression'];
 		readonly undefined: typeof F.buildUndefined;
 		readonly identifier: typeof F.buildIdentifier;
 		readonly this: typeof F.buildThis;
