@@ -30,6 +30,7 @@ export type ChildTest =
 	| { readonly subject: CaptureSite; readonly kinds: readonly string[] }
 	| { readonly subject: CaptureSite; readonly excludes: readonly string[] }
 	| { readonly subject: CaptureSite; readonly text: string }
+	| { readonly subject: CaptureSite; readonly absent: true }
 	| { readonly subject: CaptureSite; readonly exactly: number; readonly held: readonly string[] };
 
 export interface ReadEntry {
@@ -603,7 +604,7 @@ const anonymousTokens = (model: SlotModel, slot: ModelSlot): string[] => [
 	...storedKinds(model, slot).flatMap((kind) => (isAnonymous(model, kind) ? [textOfKind(model, kind) ?? kind] : []))
 ];
 
-function guarantees(model: SlotModel, slot: ModelSlot, child: Exclude<ChildFact, { readonly token: string } | SiblingsFact>): boolean {
+function guarantees(model: SlotModel, slot: ModelSlot, child: Exclude<ChildFact, { readonly token: string } | { readonly absent: true } | SiblingsFact>): boolean {
 	if (!slot.required || (!('text' in child) && anonymousTokens(model, slot).length > 0)) return false;
 	if ('present' in child) return true;
 	if ('text' in child) {
@@ -680,8 +681,14 @@ function siblingTests(model: SlotModel, kind: string, fact: SiblingsFact): Child
 const reachesThrough = (outer: CaptureSite, inner: CaptureSite): boolean =>
 	outer.up === inner.up && outer.down.length > inner.down.length && inner.down.every((step, i) => JSON.stringify(step) === JSON.stringify(outer.down[i]));
 
+function holdsNoSlotFor(model: SlotModel, kind: string, { up, down }: CaptureSite): boolean {
+	const holders = reachedAt(model, kind, { up, down: down.slice(0, -1) })?.holders ?? [];
+	return holders.length > 0 && holders.every((holder) => heldSteps(model, holder, down.at(-1)!) === undefined);
+}
+
 function childTestsOf(model: SlotModel, kind: string, fact: ChildFact, facts: readonly ChildFact[]): ChildTest[] | string {
 	if ('siblings' in fact) return siblingTests(model, kind, fact);
+	if ('absent' in fact) return holdsNoSlotFor(model, kind, fact.subject) ? [] : [fact];
 	const child = 'token' in fact ? { subject: tokenSite(model, kind, fact), text: fact.token } : fact;
 	const reached = reachedAt(model, kind, child.subject);
 	const slots = reached?.slots ?? [];
@@ -969,6 +976,7 @@ export function guaranteedBy(
 	const entry = guardedOf(given);
 	const one = new Map<string, Set<string>>();
 	const many = new Set<string>();
+	const absent = new Set<string>();
 	const reach = (down: readonly SlotSelector[], holder: string, path: readonly SlotStep[], i: number, visit: (at: readonly SlotStep[], selector: SlotSelector, final: boolean) => void): void => {
 		const selector = down[i];
 		const held = selector === undefined ? undefined : heldSteps(model, holder, selector);
@@ -986,6 +994,7 @@ export function guaranteedBy(
 					return;
 				}
 				const key = pathKey(at);
+				if (final && 'absent' in child) return void absent.add(key);
 				if (!('excludes' in child)) {
 					const kinds = one.get(key) ?? one.set(key, new Set<string>()).get(key)!;
 					for (const kind of final && 'kinds' in child ? child.kinds : selector.kind === null ? [] : [selector.kind]) kinds.add(kind);
@@ -1009,7 +1018,7 @@ export function guaranteedBy(
 		if (text === undefined || predicate.capture?.startsWith('_') !== true || predicate.subject?.up !== 0 || down.length < 2) continue;
 		reach(down, entry.kind, [], 0, (at, _, final) => void (final && pinned.set(pathKey(at), text)));
 	}
-	const absent = new Set((entry.absent ?? []).flatMap((slot) => heldSlot(slot).map(([key]) => key)));
+	for (const [key] of (entry.absent ?? []).flatMap(heldSlot)) absent.add(key);
 	for (const [key, slot] of (entry.present ?? []).flatMap(heldSlot)) if (!one.has(key)) one.set(key, new Set(slot.kinds));
 	const present = (path: readonly SlotStep[]): readonly string[] | undefined => {
 		const kinds = one.get(pathKey(path));

@@ -437,7 +437,7 @@ describe('readBindings', () => {
 		['a kind', '(holder value: (number) (item) @declaration.variable)', 'value: \\(number\\) at holder'],
 		['a test two nodes up', '(outer flag: (_) (middle (inner) @declaration.variable))', 'flag: \\(_\\) at outer'],
 		['a test beside a predicate\'s site', '((holder flag: (_) (decorator (identifier) @_d) (item) @declaration.method.static) (#eq? @_d "staticmethod"))', 'flag: \\(_\\) at holder'],
-		['a negated field on a predicate\'s site', '((holder (decorator !value (identifier) @_d) (item) @declaration.method.static) (#eq? @_d "staticmethod"))', '!value at decorator']
+		['a negated field on a node that holds the claim and a predicate\'s site', '((holder !value (decorator (identifier) @_d) (item) @declaration.method.static) (#eq? @_d "staticmethod"))', '!value at holder']
 	])('refuses a claim placed below %s the placement cannot keep, naming it', async (_what, pattern, condition) => {
 		await expect(readBindings(`(module) @file\n${pattern}`)).rejects.toThrow(new RegExp(`line 2: ${condition} constrains the placed claim @`));
 	});
@@ -448,6 +448,34 @@ describe('readBindings', () => {
 	])('places a claim whose enclosing nodes test %s', async (_what, pattern) => {
 		const { claims } = await readBindings(pattern);
 		expect(claims).toMatchObject([{ vocab: 'declaration.variable', kind: 'item', within: ['holder'] }]);
+	});
+
+	const step = (selector: { readonly field?: string; readonly kind?: string }) => ({ field: null, kind: null, after: null, anchor: null, ...selector });
+
+	it('keeps the fields each node of a predicate\'s site negates, so a claim it places tests that they are absent', async () => {
+		const { claims } = await readBindings('((holder (decorator !value path: (name !qualifier (identifier) @_d)) (item) @declaration.method.static) (#eq? @_d "staticmethod"))');
+		expect(claims).toMatchObject([
+			{
+				vocab: 'declaration.method.static',
+				within: ['holder'],
+				absent: [],
+				children: [
+					{ subject: { up: 1, down: [step({ kind: 'decorator' }), step({ field: 'value' })] }, absent: true },
+					{ subject: { up: 1, down: [step({ kind: 'decorator' }), step({ field: 'path', kind: 'name' }), step({ field: 'qualifier' })] }, absent: true }
+				]
+			}
+		]);
+	});
+
+	it('keeps a field a node below the claimed one negates', async () => {
+		const { claims } = await readBindings('(item (decorator !value)) @declaration.method');
+		expect(claims[0]).toMatchObject({
+			absent: [],
+			children: [
+				{ subject: { up: 0, down: [step({ kind: 'decorator' })] }, kinds: ['decorator'] },
+				{ subject: { up: 0, down: [step({ kind: 'decorator' }), step({ field: 'value' })] }, absent: true }
+			]
+		});
 	});
 
 	it('pins a child anchored on both sides to its parent\'s only named child', async () => {

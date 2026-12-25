@@ -44,6 +44,7 @@ export type ChildFact =
 	| { readonly subject: CaptureSite; readonly text: string }
 	| { readonly subject: CaptureSite; readonly token: string }
 	| { readonly subject: CaptureSite; readonly present: true }
+	| { readonly subject: CaptureSite; readonly absent: true }
 	| { readonly subject: CaptureSite; readonly siblings: readonly Sibling[] };
 export type MatchRead = { readonly match: LeadMatch } | { readonly refused: string };
 
