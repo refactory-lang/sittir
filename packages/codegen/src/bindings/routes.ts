@@ -1536,8 +1536,8 @@ function refinedParent(kind: string, entries: readonly { readonly vocab: string 
 function concreteKindsOf(model: SlotModel, kind: string, seen: Set<string>): string[] {
 	if (seen.has(kind)) return [];
 	seen.add(kind);
-	const subtypes = modelNode(model, kind)?.subtypes ?? [];
-	return subtypes.length === 0 ? [kind] : subtypes.flatMap((subtype) => concreteKindsOf(model, subtype, seen));
+	const node = modelNode(model, kind);
+	return node === undefined || node.subtypes.length === 0 ? [node?.kind ?? kind] : node.subtypes.flatMap((subtype) => concreteKindsOf(model, subtype, seen));
 }
 
 export function readEntriesLookup(routes: GrammarRoutes, model: SlotModel): (kind: string, seen?: Set<string>) => readonly ReadEntry[] | undefined {
