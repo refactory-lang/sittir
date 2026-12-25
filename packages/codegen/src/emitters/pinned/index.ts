@@ -17,7 +17,7 @@ import { emitPortableProjection } from './portable-project.ts';
 import { emitBuildRs, emitLibRs } from './native-crate.ts';
 import { emitRenderOptions } from './render-options.ts';
 import { emitHashTs, emitRecords } from './render-module-files.ts';
-import { emitHashRs, emitRenderMod } from './native-modules.ts';
+import { emitHashRs, emitNodeRs, emitRenderMod } from './native-modules.ts';
 import { emitFieldIds, emitKindIds } from './id-tables.ts';
 import { emitGrammarShape } from './grammar-shape.ts';
 
@@ -68,6 +68,7 @@ export const EMITTERS: { readonly [M in EmitModule]: PinnedEmitter<M> } = {
 	'src/lib.rs': emitLibRs,
 	'src/render/options.rs': emitRenderOptions,
 	'src/render/hash.rs': emitHashRs,
+	'src/render/node.rs': emitNodeRs,
 	'src/hash.ts': emitHashTs,
 	'src/records.ts': emitRecords
 };

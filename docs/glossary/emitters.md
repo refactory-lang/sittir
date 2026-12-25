@@ -15028,3 +15028,15 @@ Writes `packages/<lang>/src/records.ts` through the pinned builders: `RECORD_HEA
 ### `packages/codegen/src/emitters/render-module.ts::ModuleWriter`
 
 Writes one module's text from its emit input, as `generate.ts` does through the pinned builders.
+
+### `packages/codegen/src/emitters/inputs/render-module.ts::NodeRsItem`
+
+A piece of `node.rs`: for now, Rust text the emitter parses and splices in.
+
+### `packages/codegen/src/emitters/inputs/render-module.ts::NodeRsEmitInput`
+
+What `src/render/node.rs` is written from: its pieces in order.
+
+### `packages/codegen/src/emitters/pinned/native-modules.ts::emitNodeRs`
+
+Writes `src/render/node.rs` through the pinned Rust builders, parsing each text piece with the pinned engine and placing its items in the file.

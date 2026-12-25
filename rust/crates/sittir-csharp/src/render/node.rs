@@ -52480,7 +52480,6 @@ impl ::sittir_core::prepare::SeatTarget for AnyNode {
 }
 
 
-
 fn render_compilation_unit<N: CompilationUnitFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let shebang_directive = View::new(node.shebang_directive(), "{}");
     let top_level_items = ListView {

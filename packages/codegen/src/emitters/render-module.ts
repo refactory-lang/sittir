@@ -165,17 +165,19 @@ export type ModuleWriter = <M extends EmitModule>(module: M, path: string, input
 export async function completeRenderModule(lang: GrammarName, { optionsInput, recordsInput, ...parts }: RustRenderModuleParts, write: ModuleWriter): Promise<RustRenderModuleEmit> {
 	const renderDir = renderModuleSrcDir(lang);
 	const file = async <M extends EmitModule>(module: M, path: string, input: EmitInputs[M]) => ({ path, contents: await write(module, path, input) });
+	const nodeRs = await file('src/render/node.rs', `${renderDir}/node.rs`, { items: [{ kind: 'text', text: parts.nodeRs.contents }] });
 	const optionsRs = await file('src/render/options.rs', `${renderDir}/options.rs`, optionsInput);
 	const hashInput = {
 		grammar: lang,
 		renderDir,
 		hash: computeBundleHash([
-			{ filename: 'node.rs', content: parts.nodeRs.contents },
+			{ filename: 'node.rs', content: nodeRs.contents },
 			{ filename: 'options.rs', content: optionsRs.contents }
 		])
 	};
 	return {
 		...parts,
+		nodeRs,
 		optionsRs,
 		hashRs: await file('src/render/hash.rs', `${renderDir}/hash.rs`, hashInput),
 		hashTs: await file('src/hash.ts', `packages/${lang}/src/hash.ts`, hashInput),

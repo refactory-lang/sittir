@@ -48630,7 +48630,6 @@ impl ::sittir_core::prepare::SeatTarget for AnyNode {
 }
 
 
-
 fn render_program<N: ProgramFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let shebang = View::new(node.shebang(), "{}");
     let statements = ListView {

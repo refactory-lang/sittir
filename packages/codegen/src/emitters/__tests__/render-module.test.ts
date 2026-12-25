@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { completeRenderModule, type RustRenderModuleParts } from '../render-module.ts';
-import type { RenderHashEmitInput } from '../inputs/render-module.ts';
+import type { NodeRsEmitInput, RenderHashEmitInput } from '../inputs/render-module.ts';
 
 const parts = (nodeRs: string): RustRenderModuleParts => ({
 	nodeRs: { path: 'node.rs', contents: nodeRs },
@@ -13,7 +13,7 @@ async function complete(grammar: 'rust' | 'python', nodeRs = 'fn render_a() {}')
 	const inputs = new Map<string, unknown>();
 	const emit = await completeRenderModule(grammar, parts(nodeRs), async (module, _path, input) => {
 		inputs.set(module, input);
-		return module;
+		return module === 'src/render/node.rs' ? (input as NodeRsEmitInput).items.map((item) => item.text).join('') : module;
 	});
 	return { emit, hashRs: inputs.get('src/render/hash.rs') as RenderHashEmitInput, hashTs: inputs.get('src/hash.ts') as RenderHashEmitInput };
 }

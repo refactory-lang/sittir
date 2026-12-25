@@ -45,3 +45,16 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the render module hash and rec
 		expect(squashed).toContain('ClassNode:{words:5,negation:{word:2,bit:0},commas:{word:3,count:true},atoms:{word:4,run:true},end:{word:5}},EmptyNode:{words:2}}asconst;');
 	});
 });
+
+describe.skipIf(!isBootstrapped(bootstrapDir()))('node.rs through the pinned builders', () => {
+	it('splices the items still given as Rust text, keeping their comments', () => {
+		const { text, diagnostics } = emitThroughPin('src/render/node.rs', {
+			items: [
+				{ kind: 'text', text: '// the header\n\nuse a::B;\n' },
+				{ kind: 'text', text: '/// Held.\npub struct C {\n    pub d: u8,\n}\n' }
+			]
+		});
+		expect(diagnostics).toEqual([]);
+		expect(text.replace(/\s+/g, ' ').trim()).toBe('// the header use a::B; /// Held. pub struct C { pub d: u8, }');
+	});
+});

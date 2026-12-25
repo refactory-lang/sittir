@@ -36015,7 +36015,6 @@ impl ::sittir_core::prepare::SeatTarget for AnyNode {
 }
 
 
-
 fn render_module<N: ModuleFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let statements = ListView {
         items: node.statements(),

@@ -1,4 +1,4 @@
-import type { RecordsEmitInput, RenderHashEmitInput } from './render-module.ts';
+import type { NodeRsEmitInput, RecordsEmitInput, RenderHashEmitInput } from './render-module.ts';
 import type { RenderOptionsEmitInput } from './render-options.ts';
 import type { PortableBuildTable } from '@sittir/types/portable-build';
 import type { GrammarShapeEmitInput } from './grammar-shape.ts';
@@ -49,6 +49,7 @@ export interface EmitInputs {
 	'src/lib.rs': NativeCrateEmitInput;
 	'src/render/options.rs': RenderOptionsEmitInput;
 	'src/render/hash.rs': RenderHashEmitInput;
+	'src/render/node.rs': NodeRsEmitInput;
 	'src/hash.ts': RenderHashEmitInput;
 	'src/records.ts': RecordsEmitInput;
 }

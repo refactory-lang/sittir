@@ -1,9 +1,9 @@
-import type { RenderHashEmitInput } from '../inputs/render-module.ts';
+import type { NodeRsEmitInput, RenderHashEmitInput } from '../inputs/render-module.ts';
 import { rustKit } from './rust-code.ts';
 import { generatedNotice } from '../../util/generated-source.ts';
 import type { RenderModEmitInput } from '../inputs/native-modules.ts';
 import { pinnedGapsOf } from './code.ts';
-import type { PinnedRustBuilders, PinnedRustKinds } from './engine.ts';
+import type { PinnedRustBuilders, PinnedRead, PinnedRustKinds } from './engine.ts';
 import type { EmitBuilt } from './index.ts';
 
 export function emitRenderMod(builders: PinnedRustBuilders, input: RenderModEmitInput, pin: string): EmitBuilt {
@@ -39,5 +39,13 @@ export function emitHashRs(builders: PinnedRustBuilders, input: RenderHashEmitIn
 	const { str } = rustKit(t);
 	const constant = t.constItem({ visibilityModifier: 'pub', name: 'RENDER_MODULE_HASH', type: t.referenceType({ type: kinds.StrKeyword }), value: str(input.hash) });
 	const root = t.sourceFile({ statements: [constant.$trivia.leading(head!, ...rest.flatMap((line) => ['\n', line]), '\n\n')] });
+	return { root, diagnostics: [] };
+}
+
+export function emitNodeRs(builders: PinnedRustBuilders, input: NodeRsEmitInput, pin: string, _kinds: PinnedRustKinds, read: PinnedRead): EmitBuilt {
+	const t = pinnedGapsOf(builders, pin);
+	type Statement = Extract<Parameters<typeof t.sourceFile>[0], { statements?: unknown }>['statements'];
+	const statements = input.items.flatMap((item) => read(item.text) as unknown as readonly object[]);
+	const root = t.sourceFile({ statements: statements as unknown as Statement });
 	return { root, diagnostics: [] };
 }

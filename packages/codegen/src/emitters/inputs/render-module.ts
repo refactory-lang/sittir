@@ -12,3 +12,9 @@ export interface RecordsEmitInput {
 	readonly headerWords: number;
 	readonly records: readonly { readonly name: string; readonly words: number; readonly places: readonly RecordPlace[] }[];
 }
+
+export type NodeRsItem = { readonly kind: 'text'; readonly text: string };
+
+export interface NodeRsEmitInput {
+	readonly items: readonly NodeRsItem[];
+}
