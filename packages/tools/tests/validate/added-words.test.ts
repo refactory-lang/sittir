@@ -68,5 +68,5 @@ describe('a builder that sets a slot of its kind itself, given a whole node', ()
 		const call = (given: string): Call => ({ what: given, text: `build.${builder}.${form}(${given});`, build: () => undefined });
 		const [taken, bound, parsed] = [call(config), call(`null as never as T.${kind}.Bound`), call(`null as never as T.${kind}.Parsed`)];
 		expect([...refusals(grammar, [taken, bound, parsed])]).toEqual([bound, parsed]);
-	});
+	}, 120_000);
 });

@@ -104,13 +104,20 @@ describe.each(GRAMMARS)('a node alone in a slot (%s)', (grammar) => {
 	}, 240_000);
 });
 
-describe.each(GRAMMARS)('a list builder given one of its items alone (%s)', (grammar) => {
-	it('takes it by type wherever it builds the list from it', async () => {
+/** The node, and what it holds when it has one filled slot. */
+function withContent(node: Node): readonly Node[] {
+	const slots = slotsOf(node);
+	return slots.length === 1 && isNode(slots[0]![1]) ? [node, slots[0]![1]] : [node];
+}
+
+describe.each(GRAMMARS)('a list builder given one of its items alone, or what the item holds (%s)', (grammar) => {
+	it('takes it by type wherever its config takes an array of it', async () => {
 		const lang = (await import(`../../../${grammar}/src/index.ts`)).default;
 		using engine = await createEngine(lang, { nodeStorage: 'object', verifyStructure: 'runtime' });
 		const names = new Map(Object.entries(engine.kinds as unknown as Record<string, number>).map(([name, kind]) => [kind, name]));
 		const builders = engine.build as unknown as Record<string, Builder | undefined>;
-		const calls = new Map<string, Call>();
+		const pairs = new Map<string, readonly [alone: Call, config: Call]>();
+		const call = (what: string, text: string): Call => ({ what, text, build: () => undefined });
 		for (const entry of loadCorpusEntries(grammar)) {
 			const root = engine.parse(entry.source) as unknown as Root;
 			for (const holder of [root, ...root.$query().$descendants]) {
@@ -119,15 +126,19 @@ describe.each(GRAMMARS)('a list builder given one of its items alone (%s)', (gra
 				if (name === undefined || slots.length !== 1 || !Array.isArray(slots[0]![1])) continue;
 				const build = builders[calleeOf(name)];
 				if (typeof build !== 'function') continue;
-				for (const item of slots[0]![1].filter(isNode)) {
+				const [key, items] = slots[0]!;
+				for (const item of (items as readonly unknown[]).filter(isNode).flatMap(withContent)) {
 					const given = names.get(item.$type);
 					const what = `${calleeOf(name)}(<${given}>)`;
-					if (given === undefined || calls.has(what) || !builds(outcomeOf(() => build(item as never)))) continue;
-					calls.set(what, { what, text: `build.${calleeOf(name)}(null as never as T.${given}.Bound);`, build: () => undefined });
+					if (given === undefined || pairs.has(what) || !builds(outcomeOf(() => build(item as never)))) continue;
+					const node = `null as never as T.${given}.Bound`;
+					pairs.set(what, [call(what, `build.${calleeOf(name)}(${node});`), call(what, `build.${calleeOf(name)}({ ${key}: [${node}] });`)]);
 				}
 			}
 		}
-		expect(calls.size).toBeGreaterThan(0);
-		expect([...refusals(grammar, [...calls.values()])].map(({ what }) => what)).toEqual([]);
+		const refused = refusals(grammar, [...pairs.values()].flat());
+		const inConfig = [...pairs.values()].filter(([, config]) => !refused.has(config));
+		expect(inConfig.length).toBeGreaterThan(0);
+		expect(inConfig.filter(([alone]) => refused.has(alone)).map(([{ what }]) => what)).toEqual([]);
 	}, 240_000);
 });
