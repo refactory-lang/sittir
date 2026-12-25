@@ -10822,9 +10822,9 @@ struct, supertype enum, per-slot enum, literal enum and `AnyNode` gets
 one, so a `SlotValue` of any generated type satisfies `KindTest`, and
 each record view gets the same lines, written for the view.
 
-### `packages/codegen/src/emitters/render-module.ts::rustKindIdSlice`
+### `packages/codegen/src/emitters/render-module.ts::gatedKindIds`
 
-The Rust slice literal a kind-gated arm tests against, and that an edge part
+The ids a kind-gated arm tests against, and that an edge part
 under the arm carries: the arm's kind names
 expanded through `concreteKindsOf` (a supertype to its members) and mapped to
 ids. A name with no id is an error, since a gate that can never fire would
@@ -12372,7 +12372,7 @@ Whether a slot stores what it holds as a scalar (a presence flag, a bit flag or 
 
 ### `packages/codegen/src/emitters/node-projection.ts::ReadNames`
 
-The constants a read attribute names: `kind(id)` gives `kind::X` for a kind id and `field(name)` gives `field::X` for a parser field. Both throw when the id or the field has no generated constant, so a missing fact fails at generation.
+The names of the constants a read attribute refers to: `kind(id)` gives a kind id's constant in `kind_ids.rs` and `field(name)` a parser field's in `field_ids.rs`, each without its module. Both throw when the id or the field has no generated constant, so a missing fact fails at generation.
 
 ### `packages/codegen/src/emitters/node-projection.ts::readNames`
 
@@ -12384,11 +12384,11 @@ What the read facts are computed from: the node map, the kind entries, the names
 
 ### `packages/codegen/src/emitters/node-projection.ts::tokenGroup`
 
-A token as an entry of a reader table (`layout`, an unaliased `presence`, `separator`, separator `candidates`): its kind, then each raw symbol the parser folds into it (`foldedTokens`), written `KIND | RAW`. The reader takes a child as this token when the child's grammar id is any of them, and stores the kind.
+A token as an entry of a reader table (`layout`, an unaliased `presence`, `separator`, separator `candidates`): its kind, then each raw symbol the parser folds into it (`foldedTokens`), given as a choice of paths (`KIND | RAW`). The reader takes a child as this token when the child's grammar id is any of them, and stores the kind.
 
 ### `packages/codegen/src/emitters/node-projection.ts::oneOrList`
 
-A path, or a bracketed list of paths when there are several.
+A value, or a list of values when there are several.
 
 ### `packages/codegen/src/emitters/node-projection.ts::layoutTokens`
 
@@ -12737,7 +12737,7 @@ in the cell that holds it. A field added later lands by the same split.
 
 ### `packages/codegen/src/emitters/record-layout.ts::recordArgs`
 
-Formats a place as the derive reads it on a slot: word and bit for a presence, word and `count` for a count, otherwise the cell's word, with `run` for a list's. All values are stamps, and the derive only checks their fit.
+A place as the arguments the derive reads on a slot: word and bit for a presence, word and `count` for a count, otherwise the cell's word, with `run` for a list's. All values are stamps, and the derive only checks their fit.
 
 ### `packages/codegen/src/emitters/record-layout.ts::firstCell`
 
@@ -12907,7 +12907,7 @@ The stamped grammar id of the fixed token a kind's body spells `text` at an edge
 
 ### `packages/codegen/src/emitters/render-module.ts::bodyFactsArg`
 
-The `order` and `edges` arguments of a struct's `#[node(…)]`, from its render body. A text leaf, a token with an interior and an envelope get none: the parser gives the first two no children, and an envelope's shape is its list's. An edge part with kinds prints them as the slice the arm's own test reads (`rustKindIdSlice`). A slot with a place that the body never writes follows the written ones in `order`, so the macro's check that every cell and flag is listed holds.
+The `order` and `edges` arguments of a struct's `#[node(…)]`, from its render body. A text leaf, a token with an interior and an envelope get none: the parser gives the first two no children, and an envelope's shape is its list's. An edge part with kinds prints them as the slice the arm's own test reads (`gatedKindIds`). A slot with a place that the body never writes follows the written ones in `order`, so the macro's check that every cell and flag is listed holds.
 
 ### `packages/codegen/src/emitters/render-module.ts::numberedSlotsOf`
 
@@ -14944,15 +14944,15 @@ What `src/render/node.rs` is written from: its pieces in order.
 
 ### `packages/codegen/src/emitters/pinned/render-node.ts::emitNodeRs`
 
-Writes `src/render/node.rs` through the pinned Rust builders. Text pieces and attribute arguments are parsed with the pinned engine and placed in the file. Each piece starts after a blank line, before the comments it already leads with; size assertions that follow each other stay together.
+Writes `src/render/node.rs` through the pinned Rust builders. Text pieces are parsed with the pinned engine and placed in the file; attribute arguments are written as the token trees they are. Each piece starts after a blank line, before the comments it already leads with; size assertions that follow each other stay together.
 
 ### `packages/codegen/src/emitters/inputs/render-module.ts::RustTypeInput`
 
-A Rust type as data: its name, its generic arguments (the const argument `true` among them), and its path when it is named in `sittir_core` or one of that crate's modules. The boxing rule sizes the same types the builders write.
+A Rust type as data: its name, its generic arguments (`true` is a const argument), and its path when it is named in `sittir_core` or one of that crate's modules. The boxing rule sizes the same types the builders write.
 
 ### `packages/codegen/src/emitters/inputs/render-module.ts::RustAttributeInput`
 
-An outer attribute: its name and, where it has them, its arguments as Rust text.
+An outer attribute: its name and, where it has them, its arguments (`RustArgumentInput`).
 
 ### `packages/codegen/src/emitters/inputs/render-module.ts::RustFieldInput`
 
@@ -14989,3 +14989,19 @@ One struct or enum of `node.rs` with the text of the impls that follow it. That 
 ### `packages/codegen/src/emitters/boxed-payloads.ts::nodeSizesOf`
 
 The size in bytes of every declared struct and enum on a 64-bit target, by name, from declarations whose payloads are already boxed. Each becomes an `exactly` assertion (`SizeAssertionInput`).
+
+### `packages/codegen/src/emitters/inputs/render-module.ts::RustArgumentInput`
+
+One argument of an attribute, as the node derive reads it: a path, a number, a string, a list, a tuple, a choice of values (`A | B`), a call, or a name with its value. `kindIds` is a slice of kind ids by number, which an edge part's gate tests against.
+
+### `packages/codegen/src/emitters/rust-arguments.ts::rustArg`
+
+Builds attribute arguments (`RustArgumentInput`). `either` gives a single value as it is, with no choice around it.
+
+### `packages/codegen/src/emitters/node-projection.ts::kindArg`
+
+A kind's constant as an attribute argument, `kind::X`.
+
+### `packages/codegen/src/emitters/rust-arguments.ts::orderedKindIds`
+
+Kind ids as a generated slice lists them: each once, in ascending order.

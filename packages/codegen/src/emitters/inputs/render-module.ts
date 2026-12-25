@@ -16,12 +16,21 @@ export interface RecordsEmitInput {
 export interface RustTypeInput {
 	readonly path?: readonly ['sittir_core'] | readonly ['sittir_core', string];
 	readonly name: string;
-	readonly args: readonly RustTypeInput[];
+	readonly args: readonly (RustTypeInput | true)[];
 }
+
+export type RustArgumentInput =
+	| { readonly tag: 'path'; readonly segments: readonly string[]; readonly absolute?: true }
+	| { readonly tag: 'number'; readonly value: number }
+	| { readonly tag: 'text'; readonly text: string }
+	| { readonly tag: 'kindIds'; readonly ids: readonly number[] }
+	| { readonly tag: 'list' | 'tuple' | 'either'; readonly items: readonly RustArgumentInput[] }
+	| { readonly tag: 'call'; readonly name: string; readonly args: readonly RustArgumentInput[] }
+	| { readonly tag: 'named'; readonly name: string; readonly value: RustArgumentInput };
 
 export interface RustAttributeInput {
 	readonly name: string;
-	readonly args?: string;
+	readonly args?: readonly RustArgumentInput[];
 }
 
 export interface RustFieldInput {
