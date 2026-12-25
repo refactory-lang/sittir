@@ -2794,14 +2794,6 @@ impl ::sittir_core::view::KindOf for ExportStatementNode {
     }
 }
 
-fn export_statement_node_to_any(t: ExportStatementNode) -> AnyNode {
-    match t {
-        ExportStatementNode::ExportStatementDefault(inner) => export_statement_default_node_to_any(inner),
-        ExportStatementNode::ExportStatementAssignment(inner) => AnyNode::ExportStatementAssignment(inner),
-        ExportStatementNode::ExportStatementNamespaceExport(inner) => AnyNode::ExportStatementNamespaceExport(inner),
-    }
-}
-
 impl ::sittir_core::render::Render for ExportStatementNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         render_export_statement(self, w)
@@ -2966,26 +2958,6 @@ impl ::sittir_core::view::KindOf for DeclarationNode {
             Self::ImportAlias(inner) => inner.kind_in(kinds),
             Self::AmbientDeclaration(inner) => inner.kind_in(kinds),
         }
-    }
-}
-
-fn declaration_node_to_any(t: DeclarationNode) -> AnyNode {
-    match t {
-        DeclarationNode::FunctionDeclaration(inner) => AnyNode::FunctionDeclaration(inner),
-        DeclarationNode::GeneratorFunctionDeclaration(inner) => AnyNode::GeneratorFunctionDeclaration(inner),
-        DeclarationNode::ClassDeclaration(inner) => AnyNode::ClassDeclaration(inner),
-        DeclarationNode::LexicalDeclaration(inner) => AnyNode::LexicalDeclaration(inner),
-        DeclarationNode::VariableDeclaration(inner) => AnyNode::VariableDeclaration(inner),
-        DeclarationNode::UsingDeclaration(inner) => AnyNode::UsingDeclaration(inner),
-        DeclarationNode::FunctionSignature(inner) => AnyNode::FunctionSignature(inner),
-        DeclarationNode::AbstractClassDeclaration(inner) => AnyNode::AbstractClassDeclaration(inner),
-        DeclarationNode::Module(inner) => AnyNode::Module(inner),
-        DeclarationNode::InternalModule(inner) => AnyNode::InternalModule(inner),
-        DeclarationNode::TypeAliasDeclaration(inner) => AnyNode::TypeAliasDeclaration(inner),
-        DeclarationNode::EnumDeclaration(inner) => AnyNode::EnumDeclaration(inner),
-        DeclarationNode::InterfaceDeclaration(inner) => AnyNode::InterfaceDeclaration(inner),
-        DeclarationNode::ImportAlias(inner) => import_alias_node_to_any(inner),
-        DeclarationNode::AmbientDeclaration(inner) => AnyNode::AmbientDeclaration(inner),
     }
 }
 
@@ -3787,34 +3759,6 @@ impl ::sittir_core::view::KindOf for PrimaryExpressionNode {
     }
 }
 
-fn primary_expression_node_to_any(t: PrimaryExpressionNode) -> AnyNode {
-    match t {
-        PrimaryExpressionNode::SubscriptExpression(inner) => AnyNode::SubscriptExpression(inner),
-        PrimaryExpressionNode::MemberExpression(inner) => AnyNode::MemberExpression(inner),
-        PrimaryExpressionNode::ParenthesizedExpression(inner) => AnyNode::ParenthesizedExpression(inner),
-        PrimaryExpressionNode::Undefined(edges) => AnyNode::Undefined(edges),
-        PrimaryExpressionNode::Identifier(inner) => AnyNode::Identifier(inner),
-        PrimaryExpressionNode::This(edges) => AnyNode::This(edges),
-        PrimaryExpressionNode::Super(edges) => AnyNode::Super(edges),
-        PrimaryExpressionNode::Number(inner) => number_node_to_any(inner),
-        PrimaryExpressionNode::String(inner) => string_node_to_any(inner),
-        PrimaryExpressionNode::TemplateString(inner) => AnyNode::TemplateString(inner),
-        PrimaryExpressionNode::Regex(inner) => AnyNode::Regex(inner),
-        PrimaryExpressionNode::True(edges) => AnyNode::True(edges),
-        PrimaryExpressionNode::False(edges) => AnyNode::False(edges),
-        PrimaryExpressionNode::Null(edges) => AnyNode::Null(edges),
-        PrimaryExpressionNode::Object(inner) => AnyNode::Object(inner),
-        PrimaryExpressionNode::Array(inner) => AnyNode::Array(inner),
-        PrimaryExpressionNode::FunctionExpression(inner) => AnyNode::FunctionExpression(inner),
-        PrimaryExpressionNode::GeneratorFunction(inner) => AnyNode::GeneratorFunction(inner),
-        PrimaryExpressionNode::Class(inner) => AnyNode::Class(inner),
-        PrimaryExpressionNode::MetaProperty(inner) => meta_property_node_to_any(inner),
-        PrimaryExpressionNode::CallExpression(inner) => call_expression_node_to_any(inner),
-        PrimaryExpressionNode::NonNullExpression(inner) => AnyNode::NonNullExpression(inner),
-        PrimaryExpressionNode::Verbatim(inner) => AnyNode::Verbatim(inner),
-    }
-}
-
 impl ::sittir_core::render::Render for PrimaryExpressionNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         render_primary_expression(self, w)
@@ -3918,14 +3862,6 @@ impl ::sittir_core::view::KindOf for CallExpressionNode {
     }
 }
 
-fn call_expression_node_to_any(t: CallExpressionNode) -> AnyNode {
-    match t {
-        CallExpressionNode::CallExpressionCall(inner) => AnyNode::CallExpressionCall(inner),
-        CallExpressionNode::CallExpressionTemplateCall(inner) => AnyNode::CallExpressionTemplateCall(inner),
-        CallExpressionNode::CallExpressionMember(inner) => AnyNode::CallExpressionMember(inner),
-    }
-}
-
 impl ::sittir_core::render::Render for CallExpressionNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         render_call_expression(self, w)
@@ -3999,13 +3935,6 @@ impl ::sittir_core::view::KindOf for BinaryExpressionNode {
             Self::BinaryExpressionDefault(inner) => inner.kind_in(kinds),
             Self::BinaryExpressionIn(inner) => inner.kind_in(kinds),
         }
-    }
-}
-
-fn binary_expression_node_to_any(t: BinaryExpressionNode) -> AnyNode {
-    match t {
-        BinaryExpressionNode::BinaryExpressionDefault(inner) => AnyNode::BinaryExpressionDefault(inner),
-        BinaryExpressionNode::BinaryExpressionIn(inner) => AnyNode::BinaryExpressionIn(inner),
     }
 }
 
@@ -4084,13 +4013,6 @@ impl ::sittir_core::view::KindOf for UpdateExpressionNode {
     }
 }
 
-fn update_expression_node_to_any(t: UpdateExpressionNode) -> AnyNode {
-    match t {
-        UpdateExpressionNode::UpdateExpressionPostfix(inner) => AnyNode::UpdateExpressionPostfix(inner),
-        UpdateExpressionNode::UpdateExpressionPrefix(inner) => AnyNode::UpdateExpressionPrefix(inner),
-    }
-}
-
 impl ::sittir_core::render::Render for UpdateExpressionNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         render_update_expression(self, w)
@@ -4163,13 +4085,6 @@ impl ::sittir_core::view::KindOf for StringNode {
             Self::StringDouble(inner) => inner.kind_in(kinds),
             Self::StringSingle(inner) => inner.kind_in(kinds),
         }
-    }
-}
-
-fn string_node_to_any(t: StringNode) -> AnyNode {
-    match t {
-        StringNode::StringDouble(inner) => AnyNode::StringDouble(inner),
-        StringNode::StringSingle(inner) => AnyNode::StringSingle(inner),
     }
 }
 
@@ -4304,21 +4219,6 @@ impl ::sittir_core::view::KindOf for NumberNode {
     }
 }
 
-fn number_node_to_any(t: NumberNode) -> AnyNode {
-    match t {
-        NumberNode::NumberHex(inner) => AnyNode::NumberHex(inner),
-        NumberNode::NumberFloatPoint(inner) => AnyNode::NumberFloatPoint(inner),
-        NumberNode::NumberFloatLeadingPoint(inner) => AnyNode::NumberFloatLeadingPoint(inner),
-        NumberNode::NumberFloatScientific(inner) => AnyNode::NumberFloatScientific(inner),
-        NumberNode::NumberLegacyOctal(inner) => AnyNode::NumberLegacyOctal(inner),
-        NumberNode::NumberDecimal(inner) => AnyNode::NumberDecimal(inner),
-        NumberNode::NumberBinary(inner) => AnyNode::NumberBinary(inner),
-        NumberNode::NumberOctal(inner) => AnyNode::NumberOctal(inner),
-        NumberNode::NumberBigint(inner) => number_bigint_node_to_any(inner),
-        NumberNode::Verbatim(inner) => AnyNode::Verbatim(inner),
-    }
-}
-
 impl ::sittir_core::render::Render for NumberNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         render_number(self, w)
@@ -4401,13 +4301,6 @@ impl ::sittir_core::view::KindOf for MetaPropertyNode {
             Self::MetaPropertyNewTarget(_) => [::sittir_core::types::KindId(438)].iter().any(|k| kinds.contains(k)),
             Self::MetaPropertyImportMeta(_) => [::sittir_core::types::KindId(439)].iter().any(|k| kinds.contains(k)),
         }
-    }
-}
-
-fn meta_property_node_to_any(t: MetaPropertyNode) -> AnyNode {
-    match t {
-        MetaPropertyNode::MetaPropertyNewTarget(edges) => AnyNode::MetaPropertyNewTarget(edges),
-        MetaPropertyNode::MetaPropertyImportMeta(edges) => AnyNode::MetaPropertyImportMeta(edges),
     }
 }
 
@@ -4623,13 +4516,6 @@ impl ::sittir_core::view::KindOf for ImportAliasNode {
             Self::ImportAliasEntityName(inner) => inner.kind_in(kinds),
             Self::ImportAliasExternalModuleReference(inner) => inner.kind_in(kinds),
         }
-    }
-}
-
-fn import_alias_node_to_any(t: ImportAliasNode) -> AnyNode {
-    match t {
-        ImportAliasNode::ImportAliasEntityName(inner) => AnyNode::ImportAliasEntityName(inner),
-        ImportAliasNode::ImportAliasExternalModuleReference(inner) => AnyNode::ImportAliasExternalModuleReference(inner),
     }
 }
 
@@ -4952,29 +4838,6 @@ impl ::sittir_core::view::KindOf for PrimaryTypeNode {
     }
 }
 
-fn primary_type_node_to_any(t: PrimaryTypeNode) -> AnyNode {
-    match t {
-        PrimaryTypeNode::ParenthesizedType(inner) => AnyNode::ParenthesizedType(inner),
-        PrimaryTypeNode::PredefinedType(inner) => AnyNode::PredefinedType(inner),
-        PrimaryTypeNode::Identifier(inner) => AnyNode::Identifier(inner),
-        PrimaryTypeNode::QualifiedIdentifier(inner) => AnyNode::QualifiedIdentifier(inner),
-        PrimaryTypeNode::GenericType(inner) => AnyNode::GenericType(inner),
-        PrimaryTypeNode::ObjectType(inner) => AnyNode::ObjectType(inner),
-        PrimaryTypeNode::ArrayType(inner) => AnyNode::ArrayType(inner),
-        PrimaryTypeNode::TupleType(inner) => AnyNode::TupleType(inner),
-        PrimaryTypeNode::TypeQuery(inner) => AnyNode::TypeQuery(inner),
-        PrimaryTypeNode::IndexTypeQuery(inner) => AnyNode::IndexTypeQuery(inner),
-        PrimaryTypeNode::This(edges) => AnyNode::ThisType(edges),
-        PrimaryTypeNode::LiteralType(inner) => AnyNode::LiteralType(inner),
-        PrimaryTypeNode::LookupType(inner) => AnyNode::LookupType(inner),
-        PrimaryTypeNode::TemplateLiteralType(inner) => AnyNode::TemplateLiteralType(inner),
-        PrimaryTypeNode::ConstKeyword => AnyNode::ConstKeyword,
-        PrimaryTypeNode::MappedType(inner) => AnyNode::MappedType(inner),
-        PrimaryTypeNode::ImportType(inner) => AnyNode::ImportType(inner),
-        PrimaryTypeNode::Verbatim(inner) => AnyNode::Verbatim(inner),
-    }
-}
-
 impl ::sittir_core::render::Render for PrimaryTypeNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         render_primary_type(self, w)
@@ -5059,12 +4922,6 @@ impl ::sittir_core::view::KindOf for UnionTypeNode {
     }
 }
 
-fn union_type_node_to_any(t: UnionTypeNode) -> AnyNode {
-    match t {
-        UnionTypeNode::OrTypeExpression(inner) => AnyNode::OrTypeExpression(inner),
-    }
-}
-
 impl ::sittir_core::render::Render for UnionTypeNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         render_union_type(self, w)
@@ -5129,12 +4986,6 @@ impl ::sittir_core::view::KindOf for IntersectionTypeNode {
         match self {
             Self::AndTypeExpression(inner) => inner.kind_in(kinds),
         }
-    }
-}
-
-fn intersection_type_node_to_any(t: IntersectionTypeNode) -> AnyNode {
-    match t {
-        IntersectionTypeNode::AndTypeExpression(inner) => AnyNode::AndTypeExpression(inner),
     }
 }
 
@@ -5401,15 +5252,6 @@ impl ::sittir_core::view::KindOf for NumberBigintNode {
     }
 }
 
-fn number_bigint_node_to_any(t: NumberBigintNode) -> AnyNode {
-    match t {
-        NumberBigintNode::NumberBigintHex(inner) => AnyNode::NumberBigintHex(inner),
-        NumberBigintNode::NumberBigintBinary(inner) => AnyNode::NumberBigintBinary(inner),
-        NumberBigintNode::NumberBigintOctal(inner) => AnyNode::NumberBigintOctal(inner),
-        NumberBigintNode::NumberBigintDecimal(inner) => AnyNode::NumberBigintDecimal(inner),
-    }
-}
-
 impl ::sittir_core::render::Render for NumberBigintNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         render_number_bigint(self, w)
@@ -5484,13 +5326,6 @@ impl ::sittir_core::view::KindOf for ExportStatementDefaultNode {
             Self::ExportStatementDefaultFrom(inner) => inner.kind_in(kinds),
             Self::ExportStatementDefaultDeclaration(inner) => inner.kind_in(kinds),
         }
-    }
-}
-
-fn export_statement_default_node_to_any(t: ExportStatementDefaultNode) -> AnyNode {
-    match t {
-        ExportStatementDefaultNode::ExportStatementDefaultFrom(inner) => AnyNode::ExportStatementDefaultFrom(inner),
-        ExportStatementDefaultNode::ExportStatementDefaultDeclaration(inner) => AnyNode::ExportStatementDefaultDeclaration(inner),
     }
 }
 
@@ -5847,24 +5682,6 @@ impl ::sittir_core::view::KindOf for CaseClauseDeclarationNode {
             Self::InterfaceDeclaration(inner) => inner.kind_in(kinds),
             Self::AmbientDeclaration(inner) => inner.kind_in(kinds),
         }
-    }
-}
-
-fn case_clause_declaration_node_to_any(t: CaseClauseDeclarationNode) -> AnyNode {
-    match t {
-        CaseClauseDeclarationNode::FunctionDeclaration(inner) => AnyNode::FunctionDeclaration(inner),
-        CaseClauseDeclarationNode::GeneratorFunctionDeclaration(inner) => AnyNode::GeneratorFunctionDeclaration(inner),
-        CaseClauseDeclarationNode::ClassDeclaration(inner) => AnyNode::ClassDeclaration(inner),
-        CaseClauseDeclarationNode::LexicalDeclaration(inner) => AnyNode::LexicalDeclaration(inner),
-        CaseClauseDeclarationNode::VariableDeclaration(inner) => AnyNode::VariableDeclaration(inner),
-        CaseClauseDeclarationNode::FunctionSignature(inner) => AnyNode::FunctionSignature(inner),
-        CaseClauseDeclarationNode::AbstractClassDeclaration(inner) => AnyNode::AbstractClassDeclaration(inner),
-        CaseClauseDeclarationNode::Module(inner) => AnyNode::Module(inner),
-        CaseClauseDeclarationNode::InternalModule(inner) => AnyNode::InternalModule(inner),
-        CaseClauseDeclarationNode::TypeAliasDeclaration(inner) => AnyNode::TypeAliasDeclaration(inner),
-        CaseClauseDeclarationNode::EnumDeclaration(inner) => AnyNode::EnumDeclaration(inner),
-        CaseClauseDeclarationNode::InterfaceDeclaration(inner) => AnyNode::InterfaceDeclaration(inner),
-        CaseClauseDeclarationNode::AmbientDeclaration(inner) => AnyNode::AmbientDeclaration(inner),
     }
 }
 
@@ -6385,18 +6202,6 @@ impl ::sittir_core::view::KindOf for SingleStatementDeclarationNode {
             Self::AbstractClassDeclaration(inner) => inner.kind_in(kinds),
             Self::EnumDeclaration(inner) => inner.kind_in(kinds),
         }
-    }
-}
-
-fn single_statement_declaration_node_to_any(t: SingleStatementDeclarationNode) -> AnyNode {
-    match t {
-        SingleStatementDeclarationNode::FunctionDeclaration(inner) => AnyNode::FunctionDeclaration(inner),
-        SingleStatementDeclarationNode::GeneratorFunctionDeclaration(inner) => AnyNode::GeneratorFunctionDeclaration(inner),
-        SingleStatementDeclarationNode::ClassDeclaration(inner) => AnyNode::ClassDeclaration(inner),
-        SingleStatementDeclarationNode::VariableDeclaration(inner) => AnyNode::VariableDeclaration(inner),
-        SingleStatementDeclarationNode::FunctionSignature(inner) => AnyNode::FunctionSignature(inner),
-        SingleStatementDeclarationNode::AbstractClassDeclaration(inner) => AnyNode::AbstractClassDeclaration(inner),
-        SingleStatementDeclarationNode::EnumDeclaration(inner) => AnyNode::EnumDeclaration(inner),
     }
 }
 

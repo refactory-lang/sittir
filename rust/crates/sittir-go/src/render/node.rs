@@ -1940,24 +1940,6 @@ impl ::sittir_core::view::KindOf for SimpleTypeNode {
     }
 }
 
-fn simple_type_node_to_any(t: SimpleTypeNode) -> AnyNode {
-    match t {
-        SimpleTypeNode::Identifier(inner) => AnyNode::Identifier(inner),
-        SimpleTypeNode::GenericType(inner) => AnyNode::GenericType(inner),
-        SimpleTypeNode::QualifiedType(inner) => AnyNode::QualifiedType(inner),
-        SimpleTypeNode::PointerType(inner) => AnyNode::PointerType(inner),
-        SimpleTypeNode::StructType(inner) => AnyNode::StructType(inner),
-        SimpleTypeNode::InterfaceType(inner) => AnyNode::InterfaceType(inner),
-        SimpleTypeNode::ArrayType(inner) => AnyNode::ArrayType(inner),
-        SimpleTypeNode::SliceType(inner) => AnyNode::SliceType(inner),
-        SimpleTypeNode::MapType(inner) => AnyNode::MapType(inner),
-        SimpleTypeNode::ChannelType(inner) => channel_type_node_to_any(inner),
-        SimpleTypeNode::FunctionType(inner) => AnyNode::FunctionType(inner),
-        SimpleTypeNode::NegatedType(inner) => AnyNode::NegatedType(inner),
-        SimpleTypeNode::Verbatim(inner) => AnyNode::Verbatim(inner),
-    }
-}
-
 impl ::sittir_core::render::Render for SimpleTypeNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         render_simple_type(self, w)
@@ -2048,14 +2030,6 @@ impl ::sittir_core::view::KindOf for ChannelTypeNode {
             Self::ChannelTypeSendOnly(inner) => inner.kind_in(kinds),
             Self::ChannelTypeReceiveOnly(inner) => inner.kind_in(kinds),
         }
-    }
-}
-
-fn channel_type_node_to_any(t: ChannelTypeNode) -> AnyNode {
-    match t {
-        ChannelTypeNode::ChannelTypeBidirectional(inner) => AnyNode::ChannelTypeBidirectional(inner),
-        ChannelTypeNode::ChannelTypeSendOnly(inner) => AnyNode::ChannelTypeSendOnly(inner),
-        ChannelTypeNode::ChannelTypeReceiveOnly(inner) => AnyNode::ChannelTypeReceiveOnly(inner),
     }
 }
 
@@ -2373,17 +2347,6 @@ impl ::sittir_core::view::KindOf for SimpleStatementNode {
             Self::AssignmentStatement(inner) => inner.kind_in(kinds),
             Self::ShortVarDeclaration(inner) => inner.kind_in(kinds),
         }
-    }
-}
-
-fn simple_statement_node_to_any(t: SimpleStatementNode) -> AnyNode {
-    match t {
-        SimpleStatementNode::ExpressionStatement(inner) => AnyNode::ExpressionStatement(inner),
-        SimpleStatementNode::SendStatement(inner) => AnyNode::SendStatement(inner),
-        SimpleStatementNode::IncStatement(inner) => AnyNode::IncStatement(inner),
-        SimpleStatementNode::DecStatement(inner) => AnyNode::DecStatement(inner),
-        SimpleStatementNode::AssignmentStatement(inner) => AnyNode::AssignmentStatement(inner),
-        SimpleStatementNode::ShortVarDeclaration(inner) => AnyNode::ShortVarDeclaration(inner),
     }
 }
 
@@ -2750,17 +2713,6 @@ impl ::sittir_core::view::KindOf for IntLiteralNode {
     }
 }
 
-fn int_literal_node_to_any(t: IntLiteralNode) -> AnyNode {
-    match t {
-        IntLiteralNode::IntLiteralArm1(inner) => AnyNode::IntLiteralArm1(inner),
-        IntLiteralNode::IntLiteralArm2(edges) => AnyNode::IntLiteralArm2(edges),
-        IntLiteralNode::IntLiteralArm3(inner) => AnyNode::IntLiteralArm3(inner),
-        IntLiteralNode::IntLiteralArm4(inner) => AnyNode::IntLiteralArm4(inner),
-        IntLiteralNode::IntLiteralArm5(inner) => AnyNode::IntLiteralArm5(inner),
-        IntLiteralNode::Verbatim(inner) => AnyNode::Verbatim(inner),
-    }
-}
-
 impl ::sittir_core::render::Render for IntLiteralNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         render_int_literal(self, w)
@@ -2858,16 +2810,6 @@ impl ::sittir_core::view::KindOf for FloatLiteralNode {
             Self::FloatLiteralArm4(inner) => inner.kind_in(kinds),
             Self::Verbatim(_) => [::sittir_core::types::KindId(86)].iter().any(|k| kinds.contains(k)),
         }
-    }
-}
-
-fn float_literal_node_to_any(t: FloatLiteralNode) -> AnyNode {
-    match t {
-        FloatLiteralNode::FloatLiteralArm1(inner) => AnyNode::FloatLiteralArm1(inner),
-        FloatLiteralNode::FloatLiteralArm2(inner) => AnyNode::FloatLiteralArm2(inner),
-        FloatLiteralNode::FloatLiteralArm3(inner) => AnyNode::FloatLiteralArm3(inner),
-        FloatLiteralNode::FloatLiteralArm4(inner) => float_literal_arm4_node_to_any(inner),
-        FloatLiteralNode::Verbatim(inner) => AnyNode::Verbatim(inner),
     }
 }
 
@@ -2998,20 +2940,6 @@ impl ::sittir_core::view::KindOf for ImaginaryLiteralNode {
     }
 }
 
-fn imaginary_literal_node_to_any(t: ImaginaryLiteralNode) -> AnyNode {
-    match t {
-        ImaginaryLiteralNode::ImaginaryLiteralArm1(inner) => AnyNode::ImaginaryLiteralArm1(inner),
-        ImaginaryLiteralNode::ImaginaryLiteralArm2(inner) => AnyNode::ImaginaryLiteralArm2(inner),
-        ImaginaryLiteralNode::ImaginaryLiteralArm3(inner) => AnyNode::ImaginaryLiteralArm3(inner),
-        ImaginaryLiteralNode::ImaginaryLiteralArm4(inner) => AnyNode::ImaginaryLiteralArm4(inner),
-        ImaginaryLiteralNode::ImaginaryLiteralArm5(inner) => AnyNode::ImaginaryLiteralArm5(inner),
-        ImaginaryLiteralNode::ImaginaryLiteralArm6(inner) => AnyNode::ImaginaryLiteralArm6(inner),
-        ImaginaryLiteralNode::ImaginaryLiteralArm7(inner) => AnyNode::ImaginaryLiteralArm7(inner),
-        ImaginaryLiteralNode::ImaginaryLiteralArm8(inner) => AnyNode::ImaginaryLiteralArm8(inner),
-        ImaginaryLiteralNode::ImaginaryLiteralArm9(inner) => imaginary_literal_arm9_node_to_any(inner),
-    }
-}
-
 impl ::sittir_core::render::Render for ImaginaryLiteralNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         render_imaginary_literal(self, w)
@@ -3091,13 +3019,6 @@ impl ::sittir_core::view::KindOf for RuneLiteralNode {
             Self::RuneLiteralPlain(inner) => inner.kind_in(kinds),
             Self::RuneLiteralEscaped(inner) => inner.kind_in(kinds),
         }
-    }
-}
-
-fn rune_literal_node_to_any(t: RuneLiteralNode) -> AnyNode {
-    match t {
-        RuneLiteralNode::RuneLiteralPlain(inner) => AnyNode::RuneLiteralPlain(inner),
-        RuneLiteralNode::RuneLiteralEscaped(inner) => rune_literal_escaped_node_to_any(inner),
     }
 }
 
@@ -3183,14 +3104,6 @@ impl ::sittir_core::view::KindOf for FloatLiteralArm4Node {
     }
 }
 
-fn float_literal_arm4_node_to_any(t: FloatLiteralArm4Node) -> AnyNode {
-    match t {
-        FloatLiteralArm4Node::FloatLiteralArm4Arm1(inner) => AnyNode::FloatLiteralArm4Arm1(inner),
-        FloatLiteralArm4Node::FloatLiteralArm4Arm2(inner) => AnyNode::FloatLiteralArm4Arm2(inner),
-        FloatLiteralArm4Node::FloatLiteralArm4Arm3(inner) => AnyNode::FloatLiteralArm4Arm3(inner),
-    }
-}
-
 impl ::sittir_core::render::Render for FloatLiteralArm4Node {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         render_float_literal_arm4(self, w)
@@ -3271,14 +3184,6 @@ impl ::sittir_core::view::KindOf for ImaginaryLiteralArm9Node {
             Self::ImaginaryLiteralArm9Arm2(inner) => inner.kind_in(kinds),
             Self::ImaginaryLiteralArm9Arm3(inner) => inner.kind_in(kinds),
         }
-    }
-}
-
-fn imaginary_literal_arm9_node_to_any(t: ImaginaryLiteralArm9Node) -> AnyNode {
-    match t {
-        ImaginaryLiteralArm9Node::ImaginaryLiteralArm9Arm1(inner) => AnyNode::ImaginaryLiteralArm9Arm1(inner),
-        ImaginaryLiteralArm9Node::ImaginaryLiteralArm9Arm2(inner) => AnyNode::ImaginaryLiteralArm9Arm2(inner),
-        ImaginaryLiteralArm9Node::ImaginaryLiteralArm9Arm3(inner) => AnyNode::ImaginaryLiteralArm9Arm3(inner),
     }
 }
 
@@ -3376,16 +3281,6 @@ impl ::sittir_core::view::KindOf for RuneLiteralEscapedNode {
             Self::RuneLiteralEscapedBigU(inner) => inner.kind_in(kinds),
             Self::RuneLiteralEscapedChar(inner) => inner.kind_in(kinds),
         }
-    }
-}
-
-fn rune_literal_escaped_node_to_any(t: RuneLiteralEscapedNode) -> AnyNode {
-    match t {
-        RuneLiteralEscapedNode::RuneLiteralEscapedHexByte(inner) => AnyNode::RuneLiteralEscapedHexByte(inner),
-        RuneLiteralEscapedNode::RuneLiteralEscapedOctalByte(inner) => AnyNode::RuneLiteralEscapedOctalByte(inner),
-        RuneLiteralEscapedNode::RuneLiteralEscapedLittleU(inner) => AnyNode::RuneLiteralEscapedLittleU(inner),
-        RuneLiteralEscapedNode::RuneLiteralEscapedBigU(inner) => AnyNode::RuneLiteralEscapedBigU(inner),
-        RuneLiteralEscapedNode::RuneLiteralEscapedChar(inner) => AnyNode::RuneLiteralEscapedChar(inner),
     }
 }
 

@@ -806,8 +806,7 @@ function renderTypedBranchFn(
 		);
 	}
 	for (const flank of doubledFlanks(struct.body)) {
-		if (process.env.SEAM_FLANK_CENSUS) console.error(`SEAM2 ${struct.kind} ${flank}`);
-		else throw new Error(`render body for '${struct.kind}' emits two seams at one flank: ${flank}`);
+		throw new Error(`render body for '${struct.kind}' emits two seams at one flank: ${flank}`);
 	}
 	return {
 		kind: 'render',
@@ -1296,9 +1295,8 @@ function renderNodeSupport(
 		}
 	}
 	const supertypes = emittedSupertypes(nodeMap, usedSupertypeNames);
-	const bridged = calledBridges(supertypes, nodeMap);
 	const supertypeEnums = supertypes.map(({ kind, supertypeNode }) =>
-		emitSupertypeNodeEnum(supertypeNode, kidByKind, nodeMap, fixed, kindEntries, selfAliasIdsBySupertype.get(kind), bridged, read)
+		emitSupertypeNodeEnum(supertypeNode, kidByKind, nodeMap, fixed, kindEntries, selfAliasIdsBySupertype.get(kind), read)
 	);
 
 	const perSlotEnums = collectPerSlotChildEnums(owned, nodeMap);
@@ -1390,16 +1388,6 @@ function emittedSupertypes(nodeMap: NodeMap, used: ReadonlySet<string>): Emitted
 		if (!(supertypeNode instanceof AssembledSupertype) || !used.has(node.typeName)) return [];
 		return RESERVED_SUPERTYPE_ENUM_NAMES.has(`${rustTypeIdent(node.typeName)}Node`) ? [] : [{ kind: node.kind, supertypeNode }];
 	});
-}
-
-function calledBridges(supertypes: readonly EmittedSupertype[], nodeMap: NodeMap): ReadonlySet<string> {
-	return new Set(
-		supertypes.flatMap(({ supertypeNode }) =>
-			collectEffectiveSupertypeNodeShape(supertypeNode, nodeMap).subtypes.flatMap(({ subNode }) =>
-				storageNodeOf(subNode) instanceof AssembledSupertype && subNode.typeName !== supertypeNode.typeName ? [subNode.typeName] : []
-			)
-		)
-	);
 }
 
 function commonRustUseImports(): string {
@@ -1568,7 +1556,6 @@ function emitSupertypeNodeEnum(
 	fixed: FixedLiterals,
 	kindEntries: readonly KindEnumEntry[],
 	selfAliasIds: readonly number[] | undefined,
-	bridged: ReadonlySet<string>,
 	read: ReadPrint
 ): Declared {
 	const enumName = `${rustTypeIdent(supertypeNode.typeName)}Node`;
@@ -1617,30 +1604,6 @@ function emitSupertypeNodeEnum(
 						.filter((id): id is number => id !== undefined)
 				: undefined
 		);
-	const bridge = (boxed: BoxedPayloads): string[] => {
-		const lines: string[] = [];
-		lines.push(`fn ${rustSnakeIdent(supertypeNode.typeName)}_node_to_any(t: ${enumName}) -> AnyNode {`);
-		lines.push(`    match t {`);
-		for (const { subKind, subNode, variant } of validSubtypes) {
-			if (isFixedTextLeaf(subNode)) {
-				const unit = fixedLiteralOf(fixed, subKind);
-				const claimed = claimedBy.get(variant) ?? [];
-				const target = anyNodeUnitsOf(fixed).find((any) => any.literal === unit && claimed.every((id) => any.claims.includes(id)))?.variant ?? variant;
-				lines.push(`        ${fixedPattern(`${enumName}::${variant}`, unit, 'edges')} => ${fixedPattern(`AnyNode::${target}`, unit, 'edges')},`);
-			} else if (storageNodeOf(subNode) instanceof AssembledSupertype) {
-				const subBridgeFn = `${rustSnakeIdent(subNode.typeName)}_node_to_any`;
-				lines.push(`        ${enumName}::${variant}(inner) => ${subBridgeFn}(${boxed.has(rustNodeStructName(subNode)) ? '*inner' : 'inner'}),`);
-			} else {
-				lines.push(`        ${enumName}::${variant}(inner) => AnyNode::${variant}(inner),`);
-			}
-		}
-		if (admitsVerbatim) lines.push(`        ${enumName}::Verbatim(inner) => AnyNode::Verbatim(inner),`);
-		lines.push(`    }`);
-		lines.push(`}`);
-		lines.push(``);
-		return lines;
-	};
-
 	const render = (subject: RenderSubject): string[] => [
 		`impl ::sittir_core::render::Render for ${subject.type} {`,
 		`    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {`,
@@ -1651,10 +1614,9 @@ function emitSupertypeNodeEnum(
 	];
 	return {
 		declaration,
-		support: (boxed) => [
+		support: () => [
 			...prepared(),
 			...kindOf(nativeSubject(enumName)),
-			...(bridged.has(supertypeNode.typeName) ? bridge(boxed) : []),
 			...render(nativeSubject(enumName)),
 			...(viewed ? recordViewImpls(enumName, (subject) => [...kindOf(subject), ...render(subject)]) : [])
 		]

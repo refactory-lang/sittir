@@ -3090,32 +3090,6 @@ impl ::sittir_core::view::KindOf for DeclarationStatementNode {
     }
 }
 
-fn declaration_statement_node_to_any(t: DeclarationStatementNode) -> AnyNode {
-    match t {
-        DeclarationStatementNode::ConstItem(inner) => AnyNode::ConstItem(inner),
-        DeclarationStatementNode::MacroInvocation(inner) => AnyNode::MacroInvocation(inner),
-        DeclarationStatementNode::MacroDefinition(inner) => macro_definition_node_to_any(inner),
-        DeclarationStatementNode::EmptyStatement(edges) => AnyNode::EmptyStatement(edges),
-        DeclarationStatementNode::AttributeItem(inner) => AnyNode::AttributeItem(inner),
-        DeclarationStatementNode::InnerAttributeItem(inner) => AnyNode::InnerAttributeItem(inner),
-        DeclarationStatementNode::ModItem(inner) => mod_item_node_to_any(inner),
-        DeclarationStatementNode::ForeignModItem(inner) => AnyNode::ForeignModItem(inner),
-        DeclarationStatementNode::StructItem(inner) => struct_item_node_to_any(inner),
-        DeclarationStatementNode::UnionItem(inner) => AnyNode::UnionItem(inner),
-        DeclarationStatementNode::EnumItem(inner) => AnyNode::EnumItem(inner),
-        DeclarationStatementNode::TypeItem(inner) => AnyNode::TypeItem(inner),
-        DeclarationStatementNode::FunctionItem(inner) => AnyNode::FunctionItem(inner),
-        DeclarationStatementNode::FunctionSignatureItem(inner) => AnyNode::FunctionSignatureItem(inner),
-        DeclarationStatementNode::ImplItem(inner) => AnyNode::ImplItem(inner),
-        DeclarationStatementNode::TraitItem(inner) => AnyNode::TraitItem(inner),
-        DeclarationStatementNode::AssociatedType(inner) => AnyNode::AssociatedType(inner),
-        DeclarationStatementNode::LetDeclaration(inner) => AnyNode::LetDeclaration(inner),
-        DeclarationStatementNode::UseDeclaration(inner) => AnyNode::UseDeclaration(inner),
-        DeclarationStatementNode::ExternCrateDeclaration(inner) => AnyNode::ExternCrateDeclaration(inner),
-        DeclarationStatementNode::StaticItem(inner) => AnyNode::StaticItem(inner),
-    }
-}
-
 impl ::sittir_core::render::Render for DeclarationStatementNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         render_declaration_statement(self, w)
@@ -3214,14 +3188,6 @@ impl ::sittir_core::view::KindOf for MacroDefinitionNode {
             Self::MacroDefinitionBracket(inner) => inner.kind_in(kinds),
             Self::MacroDefinitionBrace(inner) => inner.kind_in(kinds),
         }
-    }
-}
-
-fn macro_definition_node_to_any(t: MacroDefinitionNode) -> AnyNode {
-    match t {
-        MacroDefinitionNode::MacroDefinitionParen(inner) => AnyNode::MacroDefinitionParen(inner),
-        MacroDefinitionNode::MacroDefinitionBracket(inner) => AnyNode::MacroDefinitionBracket(inner),
-        MacroDefinitionNode::MacroDefinitionBrace(inner) => AnyNode::MacroDefinitionBrace(inner),
     }
 }
 
@@ -3467,13 +3433,6 @@ impl ::sittir_core::view::KindOf for ModItemNode {
     }
 }
 
-fn mod_item_node_to_any(t: ModItemNode) -> AnyNode {
-    match t {
-        ModItemNode::ModItemExternal(inner) => AnyNode::ModItemExternal(inner),
-        ModItemNode::ModItemInline(inner) => AnyNode::ModItemInline(inner),
-    }
-}
-
 impl ::sittir_core::render::Render for ModItemNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         render_mod_item(self, w)
@@ -3553,14 +3512,6 @@ impl ::sittir_core::view::KindOf for StructItemNode {
             Self::StructItemTuple(inner) => inner.kind_in(kinds),
             Self::StructItemUnit(inner) => inner.kind_in(kinds),
         }
-    }
-}
-
-fn struct_item_node_to_any(t: StructItemNode) -> AnyNode {
-    match t {
-        StructItemNode::StructItemNamed(inner) => AnyNode::StructItemNamed(inner),
-        StructItemNode::StructItemTuple(inner) => AnyNode::StructItemTuple(inner),
-        StructItemNode::StructItemUnit(inner) => AnyNode::StructItemUnit(inner),
     }
 }
 
@@ -3920,13 +3871,6 @@ impl ::sittir_core::view::KindOf for FunctionTypeNode {
     }
 }
 
-fn function_type_node_to_any(t: FunctionTypeNode) -> AnyNode {
-    match t {
-        FunctionTypeNode::FunctionTypeTrait(inner) => AnyNode::FunctionTypeTrait(inner),
-        FunctionTypeNode::FunctionTypePointer(inner) => AnyNode::FunctionTypePointer(inner),
-    }
-}
-
 impl ::sittir_core::render::Render for FunctionTypeNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         render_function_type(self, w)
@@ -3999,13 +3943,6 @@ impl ::sittir_core::view::KindOf for PointerTypeNode {
             Self::PointerTypeImmutable(inner) => inner.kind_in(kinds),
             Self::PointerTypeMutable(inner) => inner.kind_in(kinds),
         }
-    }
-}
-
-fn pointer_type_node_to_any(t: PointerTypeNode) -> AnyNode {
-    match t {
-        PointerTypeNode::PointerTypeImmutable(inner) => AnyNode::PointerTypeImmutable(inner),
-        PointerTypeNode::PointerTypeMutable(inner) => AnyNode::PointerTypeMutable(inner),
     }
 }
 
@@ -4602,15 +4539,6 @@ impl ::sittir_core::view::KindOf for RangeExpressionNode {
     }
 }
 
-fn range_expression_node_to_any(t: RangeExpressionNode) -> AnyNode {
-    match t {
-        RangeExpressionNode::RangeExpressionBounded(inner) => AnyNode::RangeExpressionBounded(inner),
-        RangeExpressionNode::RangeExpressionLowerBounded(inner) => AnyNode::RangeExpressionLowerBounded(inner),
-        RangeExpressionNode::RangeExpressionUpperBounded(inner) => AnyNode::RangeExpressionUpperBounded(inner),
-        RangeExpressionNode::RangeExpressionUnbounded(inner) => AnyNode::RangeExpressionUnbounded(inner),
-    }
-}
-
 impl ::sittir_core::render::Render for RangeExpressionNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         render_range_expression(self, w)
@@ -4702,15 +4630,6 @@ impl ::sittir_core::view::KindOf for ReferenceExpressionNode {
     }
 }
 
-fn reference_expression_node_to_any(t: ReferenceExpressionNode) -> AnyNode {
-    match t {
-        ReferenceExpressionNode::ReferenceExpressionRaw(inner) => AnyNode::ReferenceExpressionRaw(inner),
-        ReferenceExpressionNode::ReferenceExpressionRawMutable(inner) => AnyNode::ReferenceExpressionRawMutable(inner),
-        ReferenceExpressionNode::ReferenceExpressionMutable(inner) => AnyNode::ReferenceExpressionMutable(inner),
-        ReferenceExpressionNode::ReferenceExpressionBare(inner) => AnyNode::ReferenceExpressionBare(inner),
-    }
-}
-
 impl ::sittir_core::render::Render for ReferenceExpressionNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         render_reference_expression(self, w)
@@ -4788,13 +4707,6 @@ impl ::sittir_core::view::KindOf for ArrayExpressionNode {
     }
 }
 
-fn array_expression_node_to_any(t: ArrayExpressionNode) -> AnyNode {
-    match t {
-        ArrayExpressionNode::ArrayExpressionRepeat(inner) => AnyNode::ArrayExpressionRepeat(inner),
-        ArrayExpressionNode::ArrayExpressionList(inner) => AnyNode::ArrayExpressionList(inner),
-    }
-}
-
 impl ::sittir_core::render::Render for ArrayExpressionNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         render_array_expression(self, w)
@@ -4867,13 +4779,6 @@ impl ::sittir_core::view::KindOf for ClosureExpressionNode {
             Self::ClosureExpressionBlock(inner) => inner.kind_in(kinds),
             Self::ClosureExpressionExpr(inner) => inner.kind_in(kinds),
         }
-    }
-}
-
-fn closure_expression_node_to_any(t: ClosureExpressionNode) -> AnyNode {
-    match t {
-        ClosureExpressionNode::ClosureExpressionBlock(inner) => AnyNode::ClosureExpressionBlock(inner),
-        ClosureExpressionNode::ClosureExpressionExpr(inner) => AnyNode::ClosureExpressionExpr(inner),
     }
 }
 
@@ -5042,14 +4947,6 @@ impl ::sittir_core::view::KindOf for RangePatternNode {
     }
 }
 
-fn range_pattern_node_to_any(t: RangePatternNode) -> AnyNode {
-    match t {
-        RangePatternNode::RangePatternBounded(inner) => AnyNode::RangePatternBounded(inner),
-        RangePatternNode::RangePatternLowerBounded(inner) => AnyNode::RangePatternLowerBounded(inner),
-        RangePatternNode::RangePatternUpperBounded(inner) => AnyNode::RangePatternUpperBounded(inner),
-    }
-}
-
 impl ::sittir_core::render::Render for RangePatternNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         render_range_pattern(self, w)
@@ -5123,13 +5020,6 @@ impl ::sittir_core::view::KindOf for OrPatternNode {
             Self::OrPatternList(inner) => inner.kind_in(kinds),
             Self::OrPatternPrefix(inner) => inner.kind_in(kinds),
         }
-    }
-}
-
-fn or_pattern_node_to_any(t: OrPatternNode) -> AnyNode {
-    match t {
-        OrPatternNode::OrPatternList(inner) => AnyNode::OrPatternList(inner),
-        OrPatternNode::OrPatternPrefix(inner) => AnyNode::OrPatternPrefix(inner),
     }
 }
 
@@ -5250,19 +5140,6 @@ impl ::sittir_core::view::KindOf for LiteralPatternNode {
     }
 }
 
-fn literal_pattern_node_to_any(t: LiteralPatternNode) -> AnyNode {
-    match t {
-        LiteralPatternNode::StringLiteral(inner) => AnyNode::StringLiteral(inner),
-        LiteralPatternNode::RawStringLiteral(inner) => AnyNode::RawStringLiteral(inner),
-        LiteralPatternNode::CharLiteral(inner) => char_literal_node_to_any(inner),
-        LiteralPatternNode::BooleanLiteral(inner) => AnyNode::BooleanLiteral(inner),
-        LiteralPatternNode::IntegerLiteral(inner) => integer_literal_node_to_any(inner),
-        LiteralPatternNode::FloatLiteral(inner) => AnyNode::FloatLiteral(inner),
-        LiteralPatternNode::NegativeLiteral(inner) => AnyNode::NegativeLiteral(inner),
-        LiteralPatternNode::Verbatim(inner) => AnyNode::Verbatim(inner),
-    }
-}
-
 impl ::sittir_core::render::Render for LiteralPatternNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         render_literal_pattern(self, w)
@@ -5358,15 +5235,6 @@ impl ::sittir_core::view::KindOf for IntegerLiteralNode {
     }
 }
 
-fn integer_literal_node_to_any(t: IntegerLiteralNode) -> AnyNode {
-    match t {
-        IntegerLiteralNode::IntegerLiteralDecimal(inner) => AnyNode::IntegerLiteralDecimal(inner),
-        IntegerLiteralNode::IntegerLiteralHex(inner) => AnyNode::IntegerLiteralHex(inner),
-        IntegerLiteralNode::IntegerLiteralBinary(inner) => AnyNode::IntegerLiteralBinary(inner),
-        IntegerLiteralNode::IntegerLiteralOctal(inner) => AnyNode::IntegerLiteralOctal(inner),
-    }
-}
-
 impl ::sittir_core::render::Render for IntegerLiteralNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         render_integer_literal(self, w)
@@ -5458,15 +5326,6 @@ impl ::sittir_core::view::KindOf for CharLiteralNode {
     }
 }
 
-fn char_literal_node_to_any(t: CharLiteralNode) -> AnyNode {
-    match t {
-        CharLiteralNode::CharLiteralEscaped(inner) => char_literal_escaped_node_to_any(inner),
-        CharLiteralNode::CharLiteralPlain(inner) => AnyNode::CharLiteralPlain(inner),
-        CharLiteralNode::CharLiteralEmpty(inner) => AnyNode::CharLiteralEmpty(inner),
-        CharLiteralNode::Verbatim(inner) => AnyNode::Verbatim(inner),
-    }
-}
-
 impl ::sittir_core::render::Render for CharLiteralNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         render_char_literal(self, w)
@@ -5548,14 +5407,6 @@ impl ::sittir_core::view::KindOf for PatternNoTopAltNode {
             Self::RangePattern(inner) => inner.kind_in(kinds),
             Self::Verbatim(_) => false,
         }
-    }
-}
-
-fn pattern_no_top_alt_node_to_any(t: PatternNoTopAltNode) -> AnyNode {
-    match t {
-        PatternNoTopAltNode::PatternWithoutRange(inner) => pattern_without_range_node_to_any(inner),
-        PatternNoTopAltNode::RangePattern(inner) => range_pattern_node_to_any(inner),
-        PatternNoTopAltNode::Verbatim(inner) => AnyNode::Verbatim(inner),
     }
 }
 
@@ -5646,15 +5497,6 @@ impl ::sittir_core::view::KindOf for CharLiteralEscapedNode {
             Self::CharLiteralEscapedUnicodeBraced(inner) => inner.kind_in(kinds),
             Self::CharLiteralEscapedHex(inner) => inner.kind_in(kinds),
         }
-    }
-}
-
-fn char_literal_escaped_node_to_any(t: CharLiteralEscapedNode) -> AnyNode {
-    match t {
-        CharLiteralEscapedNode::CharLiteralEscapedSimple(inner) => AnyNode::CharLiteralEscapedSimple(inner),
-        CharLiteralEscapedNode::CharLiteralEscapedUnicodeFixed(inner) => AnyNode::CharLiteralEscapedUnicodeFixed(inner),
-        CharLiteralEscapedNode::CharLiteralEscapedUnicodeBraced(inner) => AnyNode::CharLiteralEscapedUnicodeBraced(inner),
-        CharLiteralEscapedNode::CharLiteralEscapedHex(inner) => AnyNode::CharLiteralEscapedHex(inner),
     }
 }
 
@@ -6043,29 +5885,6 @@ impl ::sittir_core::view::KindOf for PatternWithoutRangeNode {
             Self::ParenthesizedPattern(inner) => inner.kind_in(kinds),
             Self::Verbatim(_) => [::sittir_core::types::KindId(1)].iter().any(|k| kinds.contains(k)),
         }
-    }
-}
-
-fn pattern_without_range_node_to_any(t: PatternWithoutRangeNode) -> AnyNode {
-    match t {
-        PatternWithoutRangeNode::LiteralPattern(inner) => literal_pattern_node_to_any(inner),
-        PatternWithoutRangeNode::Identifier(inner) => AnyNode::Identifier(inner),
-        PatternWithoutRangeNode::QualifiedIdentifier(inner) => AnyNode::QualifiedIdentifier(inner),
-        PatternWithoutRangeNode::GenericPattern(inner) => AnyNode::GenericPattern(inner),
-        PatternWithoutRangeNode::TuplePattern(inner) => AnyNode::TuplePattern(inner),
-        PatternWithoutRangeNode::TupleStructPattern(inner) => AnyNode::TupleStructPattern(inner),
-        PatternWithoutRangeNode::StructPattern(inner) => AnyNode::StructPattern(inner),
-        PatternWithoutRangeNode::RefPattern(inner) => AnyNode::RefPattern(inner),
-        PatternWithoutRangeNode::SlicePattern(inner) => AnyNode::SlicePattern(inner),
-        PatternWithoutRangeNode::CapturedPattern(inner) => AnyNode::CapturedPattern(inner),
-        PatternWithoutRangeNode::ReferencePattern(inner) => AnyNode::ReferencePattern(inner),
-        PatternWithoutRangeNode::RemainingFieldPattern(edges) => AnyNode::RemainingFieldPattern(edges),
-        PatternWithoutRangeNode::MutPattern(inner) => AnyNode::MutPattern(inner),
-        PatternWithoutRangeNode::ConstPattern(inner) => AnyNode::ConstPattern(inner),
-        PatternWithoutRangeNode::MacroPattern(inner) => AnyNode::MacroPattern(inner),
-        PatternWithoutRangeNode::WildcardPattern(edges) => AnyNode::WildcardPattern(edges),
-        PatternWithoutRangeNode::ParenthesizedPattern(inner) => AnyNode::ParenthesizedPattern(inner),
-        PatternWithoutRangeNode::Verbatim(inner) => AnyNode::Verbatim(inner),
     }
 }
 

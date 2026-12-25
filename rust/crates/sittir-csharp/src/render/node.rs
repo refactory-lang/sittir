@@ -3345,13 +3345,6 @@ impl ::sittir_core::view::KindOf for EnumDeclarationNode {
     }
 }
 
-fn enum_declaration_node_to_any(t: EnumDeclarationNode) -> AnyNode {
-    match t {
-        EnumDeclarationNode::EnumDeclarationWithBody(inner) => AnyNode::EnumDeclarationWithBody(inner),
-        EnumDeclarationNode::EnumDeclarationWithoutBody(inner) => AnyNode::EnumDeclarationWithoutBody(inner),
-    }
-}
-
 impl ::sittir_core::render::Render for EnumDeclarationNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         render_enum_declaration(self, w)
@@ -4407,13 +4400,6 @@ impl ::sittir_core::view::KindOf for SwitchStatementNode {
     }
 }
 
-fn switch_statement_node_to_any(t: SwitchStatementNode) -> AnyNode {
-    match t {
-        SwitchStatementNode::SwitchStatementParenthesized(inner) => AnyNode::SwitchStatementParenthesized(inner),
-        SwitchStatementNode::SwitchStatementTuple(inner) => AnyNode::SwitchStatementTuple(inner),
-    }
-}
-
 impl ::sittir_core::render::Render for SwitchStatementNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         render_switch_statement(self, w)
@@ -5066,60 +5052,6 @@ impl ::sittir_core::view::KindOf for NonLvalueExpressionNode {
     }
 }
 
-fn non_lvalue_expression_node_to_any(t: NonLvalueExpressionNode) -> AnyNode {
-    match t {
-        NonLvalueExpressionNode::BaseKeyword => AnyNode::BaseKeyword,
-        NonLvalueExpressionNode::BinaryExpression(inner) => AnyNode::BinaryExpression(inner),
-        NonLvalueExpressionNode::InterpolatedStringExpression(inner) => AnyNode::InterpolatedStringExpression(inner),
-        NonLvalueExpressionNode::ConditionalExpression(inner) => AnyNode::ConditionalExpression(inner),
-        NonLvalueExpressionNode::ConditionalAccessExpression(inner) => AnyNode::ConditionalAccessExpression(inner),
-        NonLvalueExpressionNode::NullLiteral(edges) => AnyNode::NullLiteral(edges),
-        NonLvalueExpressionNode::CharacterLiteral(inner) => AnyNode::CharacterLiteral(inner),
-        NonLvalueExpressionNode::IntegerLiteral(inner) => integer_literal_node_to_any(inner),
-        NonLvalueExpressionNode::RealLiteral(inner) => real_literal_node_to_any(inner),
-        NonLvalueExpressionNode::BooleanLiteral(inner) => AnyNode::BooleanLiteral(inner),
-        NonLvalueExpressionNode::StringLiteral(inner) => AnyNode::StringLiteral(inner),
-        NonLvalueExpressionNode::VerbatimStringLiteral(inner) => AnyNode::VerbatimStringLiteral(inner),
-        NonLvalueExpressionNode::RawStringLiteral(inner) => AnyNode::RawStringLiteral(inner),
-        NonLvalueExpressionNode::AssignmentExpression(inner) => AnyNode::AssignmentExpression(inner),
-        NonLvalueExpressionNode::InvocationExpression(inner) => AnyNode::InvocationExpression(inner),
-        NonLvalueExpressionNode::PostfixUnaryExpression(inner) => AnyNode::PostfixUnaryExpression(inner),
-        NonLvalueExpressionNode::PrefixUnaryExpression(inner) => AnyNode::PrefixUnaryExpression(inner),
-        NonLvalueExpressionNode::AwaitExpression(inner) => AnyNode::AwaitExpression(inner),
-        NonLvalueExpressionNode::ObjectCreationExpression(inner) => AnyNode::ObjectCreationExpression(inner),
-        NonLvalueExpressionNode::ParenthesizedExpression(inner) => AnyNode::ParenthesizedExpression(inner),
-        NonLvalueExpressionNode::IsExpression(inner) => AnyNode::IsExpression(inner),
-        NonLvalueExpressionNode::IsPatternExpression(inner) => AnyNode::IsPatternExpression(inner),
-        NonLvalueExpressionNode::AsExpression(inner) => AnyNode::AsExpression(inner),
-        NonLvalueExpressionNode::CastExpression(inner) => AnyNode::CastExpression(inner),
-        NonLvalueExpressionNode::CheckedExpression(inner) => AnyNode::CheckedExpression(inner),
-        NonLvalueExpressionNode::CollectionExpression(inner) => AnyNode::CollectionExpression(inner),
-        NonLvalueExpressionNode::SwitchExpression(inner) => AnyNode::SwitchExpression(inner),
-        NonLvalueExpressionNode::ThrowExpression(inner) => AnyNode::ThrowExpression(inner),
-        NonLvalueExpressionNode::DefaultExpression(inner) => AnyNode::DefaultExpression(inner),
-        NonLvalueExpressionNode::LambdaExpression(inner) => AnyNode::LambdaExpression(inner),
-        NonLvalueExpressionNode::WithExpression(inner) => AnyNode::WithExpression(inner),
-        NonLvalueExpressionNode::SizeofExpression(inner) => AnyNode::SizeofExpression(inner),
-        NonLvalueExpressionNode::TypeofExpression(inner) => AnyNode::TypeofExpression(inner),
-        NonLvalueExpressionNode::MakerefExpression(inner) => AnyNode::MakerefExpression(inner),
-        NonLvalueExpressionNode::RefExpression(inner) => AnyNode::RefExpression(inner),
-        NonLvalueExpressionNode::ReftypeExpression(inner) => AnyNode::ReftypeExpression(inner),
-        NonLvalueExpressionNode::RefvalueExpression(inner) => AnyNode::RefvalueExpression(inner),
-        NonLvalueExpressionNode::StackallocExpression(inner) => AnyNode::StackallocExpression(inner),
-        NonLvalueExpressionNode::RangeExpression(inner) => AnyNode::RangeExpression(inner),
-        NonLvalueExpressionNode::ArrayCreationExpression(inner) => AnyNode::ArrayCreationExpression(inner),
-        NonLvalueExpressionNode::AnonymousMethodExpression(inner) => AnyNode::AnonymousMethodExpression(inner),
-        NonLvalueExpressionNode::AnonymousObjectCreationExpression(inner) => AnyNode::AnonymousObjectCreationExpression(inner),
-        NonLvalueExpressionNode::ImplicitArrayCreationExpression(inner) => AnyNode::ImplicitArrayCreationExpression(inner),
-        NonLvalueExpressionNode::ImplicitObjectCreationExpression(inner) => AnyNode::ImplicitObjectCreationExpression(inner),
-        NonLvalueExpressionNode::ImplicitStackallocExpression(inner) => AnyNode::ImplicitStackallocExpression(inner),
-        NonLvalueExpressionNode::InitializerExpression(inner) => AnyNode::InitializerExpression(inner),
-        NonLvalueExpressionNode::QueryExpression(inner) => AnyNode::QueryExpression(inner),
-        NonLvalueExpressionNode::PreprocIfInExpression(inner) => AnyNode::PreprocIfInExpression(inner),
-        NonLvalueExpressionNode::Verbatim(inner) => AnyNode::Verbatim(inner),
-    }
-}
-
 impl ::sittir_core::render::Render for NonLvalueExpressionNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         render_non_lvalue_expression(self, w)
@@ -5291,20 +5223,6 @@ impl ::sittir_core::view::KindOf for LvalueExpressionNode {
     }
 }
 
-fn lvalue_expression_node_to_any(t: LvalueExpressionNode) -> AnyNode {
-    match t {
-        LvalueExpressionNode::ThisKeyword => AnyNode::ThisKeyword,
-        LvalueExpressionNode::MemberAccessExpression(inner) => AnyNode::MemberAccessExpression(inner),
-        LvalueExpressionNode::TupleExpression(inner) => AnyNode::TupleExpression(inner),
-        LvalueExpressionNode::Identifier(inner) => AnyNode::Identifier(inner),
-        LvalueExpressionNode::GenericName(inner) => AnyNode::GenericName(inner),
-        LvalueExpressionNode::ElementAccessExpression(inner) => AnyNode::ElementAccessExpression(inner),
-        LvalueExpressionNode::PointerIndirectionExpression(inner) => AnyNode::PointerIndirectionExpression(inner),
-        LvalueExpressionNode::ParenthesizedLvalueExpression(inner) => AnyNode::ParenthesizedLvalueExpression(inner),
-        LvalueExpressionNode::Verbatim(inner) => AnyNode::Verbatim(inner),
-    }
-}
-
 impl ::sittir_core::render::Render for LvalueExpressionNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         render_lvalue_expression(self, w)
@@ -5401,15 +5319,6 @@ impl ::sittir_core::view::KindOf for IntegerLiteralNode {
     }
 }
 
-fn integer_literal_node_to_any(t: IntegerLiteralNode) -> AnyNode {
-    match t {
-        IntegerLiteralNode::IntegerLiteralArm1(inner) => AnyNode::IntegerLiteralArm1(inner),
-        IntegerLiteralNode::IntegerLiteralArm2(inner) => AnyNode::IntegerLiteralArm2(inner),
-        IntegerLiteralNode::IntegerLiteralArm3(inner) => AnyNode::IntegerLiteralArm3(inner),
-        IntegerLiteralNode::Verbatim(inner) => AnyNode::Verbatim(inner),
-    }
-}
-
 impl ::sittir_core::render::Render for IntegerLiteralNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         render_integer_literal(self, w)
@@ -5498,15 +5407,6 @@ impl ::sittir_core::view::KindOf for RealLiteralNode {
             Self::RealLiteralArm3(inner) => inner.kind_in(kinds),
             Self::RealLiteralArm4(inner) => inner.kind_in(kinds),
         }
-    }
-}
-
-fn real_literal_node_to_any(t: RealLiteralNode) -> AnyNode {
-    match t {
-        RealLiteralNode::RealLiteralArm1(inner) => AnyNode::RealLiteralArm1(inner),
-        RealLiteralNode::RealLiteralArm2(inner) => AnyNode::RealLiteralArm2(inner),
-        RealLiteralNode::RealLiteralArm3(inner) => AnyNode::RealLiteralArm3(inner),
-        RealLiteralNode::RealLiteralArm4(inner) => AnyNode::RealLiteralArm4(inner),
     }
 }
 

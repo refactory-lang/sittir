@@ -699,13 +699,6 @@ impl ::sittir_core::view::KindOf for NamedNodeNode {
     }
 }
 
-fn named_node_node_to_any(t: NamedNodeNode) -> AnyNode {
-    match t {
-        NamedNodeNode::NamedNodePlain(inner) => AnyNode::NamedNodePlain(inner),
-        NamedNodeNode::NamedNodeSupertyped(inner) => AnyNode::NamedNodeSupertyped(inner),
-    }
-}
-
 impl ::sittir_core::render::Render for NamedNodeNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         render_named_node(self, w)

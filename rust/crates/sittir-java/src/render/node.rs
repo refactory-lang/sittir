@@ -2091,14 +2091,6 @@ impl ::sittir_core::view::KindOf for DecimalIntegerLiteralNode {
     }
 }
 
-fn decimal_integer_literal_node_to_any(t: DecimalIntegerLiteralNode) -> AnyNode {
-    match t {
-        DecimalIntegerLiteralNode::DecimalIntegerLiteralArm1(inner) => AnyNode::DecimalIntegerLiteralArm1(inner),
-        DecimalIntegerLiteralNode::DecimalIntegerLiteralArm2(inner) => AnyNode::DecimalIntegerLiteralArm2(inner),
-        DecimalIntegerLiteralNode::Verbatim(inner) => AnyNode::Verbatim(inner),
-    }
-}
-
 impl ::sittir_core::render::Render for DecimalIntegerLiteralNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         render_decimal_integer_literal(self, w)
@@ -2196,16 +2188,6 @@ impl ::sittir_core::view::KindOf for DecimalFloatingPointLiteralNode {
     }
 }
 
-fn decimal_floating_point_literal_node_to_any(t: DecimalFloatingPointLiteralNode) -> AnyNode {
-    match t {
-        DecimalFloatingPointLiteralNode::DecimalFloatingPointLiteralArm1(inner) => AnyNode::DecimalFloatingPointLiteralArm1(inner),
-        DecimalFloatingPointLiteralNode::DecimalFloatingPointLiteralArm2(inner) => AnyNode::DecimalFloatingPointLiteralArm2(inner),
-        DecimalFloatingPointLiteralNode::DecimalFloatingPointLiteralArm3(inner) => decimal_floating_point_literal_arm3_node_to_any(inner),
-        DecimalFloatingPointLiteralNode::DecimalFloatingPointLiteralArm4(inner) => decimal_floating_point_literal_arm4_node_to_any(inner),
-        DecimalFloatingPointLiteralNode::Verbatim(inner) => AnyNode::Verbatim(inner),
-    }
-}
-
 impl ::sittir_core::render::Render for DecimalFloatingPointLiteralNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         render_decimal_floating_point_literal(self, w)
@@ -2291,14 +2273,6 @@ impl ::sittir_core::view::KindOf for HexFloatingPointLiteralNode {
     }
 }
 
-fn hex_floating_point_literal_node_to_any(t: HexFloatingPointLiteralNode) -> AnyNode {
-    match t {
-        HexFloatingPointLiteralNode::HexFloatingPointLiteralArm1(inner) => AnyNode::HexFloatingPointLiteralArm1(inner),
-        HexFloatingPointLiteralNode::HexFloatingPointLiteralArm2(inner) => AnyNode::HexFloatingPointLiteralArm2(inner),
-        HexFloatingPointLiteralNode::Verbatim(inner) => AnyNode::Verbatim(inner),
-    }
-}
-
 impl ::sittir_core::render::Render for HexFloatingPointLiteralNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         render_hex_floating_point_literal(self, w)
@@ -2372,13 +2346,6 @@ impl ::sittir_core::view::KindOf for StringLiteralNode {
             Self::StringLiteralLine(inner) => inner.kind_in(kinds),
             Self::StringLiteralTextBlock(inner) => inner.kind_in(kinds),
         }
-    }
-}
-
-fn string_literal_node_to_any(t: StringLiteralNode) -> AnyNode {
-    match t {
-        StringLiteralNode::StringLiteralLine(inner) => AnyNode::StringLiteralLine(inner),
-        StringLiteralNode::StringLiteralTextBlock(inner) => AnyNode::StringLiteralTextBlock(inner),
     }
 }
 
@@ -2601,13 +2568,6 @@ impl ::sittir_core::view::KindOf for UpdateExpressionNode {
             Self::UpdateExpressionPostfix(inner) => inner.kind_in(kinds),
             Self::UpdateExpressionPrefix(inner) => inner.kind_in(kinds),
         }
-    }
-}
-
-fn update_expression_node_to_any(t: UpdateExpressionNode) -> AnyNode {
-    match t {
-        UpdateExpressionNode::UpdateExpressionPostfix(inner) => AnyNode::UpdateExpressionPostfix(inner),
-        UpdateExpressionNode::UpdateExpressionPrefix(inner) => AnyNode::UpdateExpressionPrefix(inner),
     }
 }
 
@@ -2841,35 +2801,6 @@ impl ::sittir_core::view::KindOf for PrimaryExpressionNode {
             Self::TemplateExpression(inner) => inner.kind_in(kinds),
             Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(2)].iter().any(|k| kinds.contains(k)),
         }
-    }
-}
-
-fn primary_expression_node_to_any(t: PrimaryExpressionNode) -> AnyNode {
-    match t {
-        PrimaryExpressionNode::DecimalIntegerLiteral(inner) => decimal_integer_literal_node_to_any(inner),
-        PrimaryExpressionNode::HexIntegerLiteral(inner) => AnyNode::HexIntegerLiteral(inner),
-        PrimaryExpressionNode::OctalIntegerLiteral(inner) => AnyNode::OctalIntegerLiteral(inner),
-        PrimaryExpressionNode::BinaryIntegerLiteral(inner) => AnyNode::BinaryIntegerLiteral(inner),
-        PrimaryExpressionNode::DecimalFloatingPointLiteral(inner) => decimal_floating_point_literal_node_to_any(inner),
-        PrimaryExpressionNode::HexFloatingPointLiteral(inner) => hex_floating_point_literal_node_to_any(inner),
-        PrimaryExpressionNode::True(edges) => AnyNode::True(edges),
-        PrimaryExpressionNode::False(edges) => AnyNode::False(edges),
-        PrimaryExpressionNode::CharacterLiteral(inner) => AnyNode::CharacterLiteral(inner),
-        PrimaryExpressionNode::StringLiteral(inner) => string_literal_node_to_any(inner),
-        PrimaryExpressionNode::NullLiteral(edges) => AnyNode::NullLiteral(edges),
-        PrimaryExpressionNode::ClassLiteral(inner) => AnyNode::ClassLiteral(inner),
-        PrimaryExpressionNode::This(edges) => AnyNode::This(edges),
-        PrimaryExpressionNode::QualifiedThis(inner) => AnyNode::QualifiedThis(inner),
-        PrimaryExpressionNode::Identifier(inner) => AnyNode::Identifier(inner),
-        PrimaryExpressionNode::ParenthesizedExpression(inner) => AnyNode::ParenthesizedExpression(inner),
-        PrimaryExpressionNode::ObjectCreationExpression(inner) => AnyNode::ObjectCreationExpression(inner),
-        PrimaryExpressionNode::FieldAccess(inner) => AnyNode::FieldAccess(inner),
-        PrimaryExpressionNode::ArrayAccess(inner) => AnyNode::ArrayAccess(inner),
-        PrimaryExpressionNode::MethodInvocation(inner) => AnyNode::MethodInvocation(inner),
-        PrimaryExpressionNode::MethodReference(inner) => AnyNode::MethodReference(inner),
-        PrimaryExpressionNode::ArrayCreationExpression(inner) => AnyNode::ArrayCreationExpression(inner),
-        PrimaryExpressionNode::TemplateExpression(inner) => AnyNode::TemplateExpression(inner),
-        PrimaryExpressionNode::Verbatim(inner) => AnyNode::Verbatim(inner),
     }
 }
 
@@ -3197,13 +3128,6 @@ impl ::sittir_core::view::KindOf for TryStatementNode {
     }
 }
 
-fn try_statement_node_to_any(t: TryStatementNode) -> AnyNode {
-    match t {
-        TryStatementNode::TryStatementCatches(inner) => AnyNode::TryStatementCatches(inner),
-        TryStatementNode::TryStatementFinally(inner) => AnyNode::TryStatementFinally(inner),
-    }
-}
-
 impl ::sittir_core::render::Render for TryStatementNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         render_try_statement(self, w)
@@ -3318,19 +3242,6 @@ impl ::sittir_core::view::KindOf for DeclarationNode {
             Self::AnnotationTypeDeclaration(inner) => inner.kind_in(kinds),
             Self::EnumDeclaration(inner) => inner.kind_in(kinds),
         }
-    }
-}
-
-fn declaration_node_to_any(t: DeclarationNode) -> AnyNode {
-    match t {
-        DeclarationNode::ModuleDeclaration(inner) => AnyNode::ModuleDeclaration(inner),
-        DeclarationNode::PackageDeclaration(inner) => AnyNode::PackageDeclaration(inner),
-        DeclarationNode::ImportDeclaration(inner) => AnyNode::ImportDeclaration(inner),
-        DeclarationNode::ClassDeclaration(inner) => AnyNode::ClassDeclaration(inner),
-        DeclarationNode::RecordDeclaration(inner) => AnyNode::RecordDeclaration(inner),
-        DeclarationNode::InterfaceDeclaration(inner) => AnyNode::InterfaceDeclaration(inner),
-        DeclarationNode::AnnotationTypeDeclaration(inner) => AnyNode::AnnotationTypeDeclaration(inner),
-        DeclarationNode::EnumDeclaration(inner) => AnyNode::EnumDeclaration(inner),
     }
 }
 
@@ -3644,20 +3555,6 @@ impl ::sittir_core::view::KindOf for UnannotatedTypeNode {
     }
 }
 
-fn unannotated_type_node_to_any(t: UnannotatedTypeNode) -> AnyNode {
-    match t {
-        UnannotatedTypeNode::SimpleType(inner) => simple_type_node_to_any(inner),
-        UnannotatedTypeNode::IntegralType(inner) => AnyNode::IntegralType(inner),
-        UnannotatedTypeNode::FloatingPointType(inner) => AnyNode::FloatingPointType(inner),
-        UnannotatedTypeNode::BooleanType(edges) => AnyNode::BooleanType(edges),
-        UnannotatedTypeNode::Identifier(inner) => AnyNode::Identifier(inner),
-        UnannotatedTypeNode::ScopedTypeIdentifier(inner) => AnyNode::ScopedTypeIdentifier(inner),
-        UnannotatedTypeNode::GenericType(inner) => AnyNode::GenericType(inner),
-        UnannotatedTypeNode::ArrayType(inner) => AnyNode::ArrayType(inner),
-        UnannotatedTypeNode::Verbatim(inner) => AnyNode::Verbatim(inner),
-    }
-}
-
 impl ::sittir_core::render::Render for UnannotatedTypeNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         render_unannotated_type(self, w)
@@ -3773,18 +3670,6 @@ impl ::sittir_core::view::KindOf for SimpleTypeNode {
             Self::GenericType(inner) => inner.kind_in(kinds),
             Self::Verbatim(_) => [::sittir_core::types::KindId(1)].iter().any(|k| kinds.contains(k)),
         }
-    }
-}
-
-fn simple_type_node_to_any(t: SimpleTypeNode) -> AnyNode {
-    match t {
-        SimpleTypeNode::IntegralType(inner) => AnyNode::IntegralType(inner),
-        SimpleTypeNode::FloatingPointType(inner) => AnyNode::FloatingPointType(inner),
-        SimpleTypeNode::BooleanType(edges) => AnyNode::BooleanType(edges),
-        SimpleTypeNode::Identifier(inner) => AnyNode::Identifier(inner),
-        SimpleTypeNode::ScopedTypeIdentifier(inner) => AnyNode::ScopedTypeIdentifier(inner),
-        SimpleTypeNode::GenericType(inner) => AnyNode::GenericType(inner),
-        SimpleTypeNode::Verbatim(inner) => AnyNode::Verbatim(inner),
     }
 }
 
@@ -3943,13 +3828,6 @@ impl ::sittir_core::view::KindOf for DecimalFloatingPointLiteralArm3Node {
     }
 }
 
-fn decimal_floating_point_literal_arm3_node_to_any(t: DecimalFloatingPointLiteralArm3Node) -> AnyNode {
-    match t {
-        DecimalFloatingPointLiteralArm3Node::DecimalFloatingPointLiteralArm3Arm1(inner) => AnyNode::DecimalFloatingPointLiteralArm3Arm1(inner),
-        DecimalFloatingPointLiteralArm3Node::DecimalFloatingPointLiteralArm3Arm2(inner) => AnyNode::DecimalFloatingPointLiteralArm3Arm2(inner),
-    }
-}
-
 impl ::sittir_core::render::Render for DecimalFloatingPointLiteralArm3Node {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         render_decimal_floating_point_literal_arm3(self, w)
@@ -4029,14 +3907,6 @@ impl ::sittir_core::view::KindOf for DecimalFloatingPointLiteralArm4Node {
             Self::DecimalFloatingPointLiteralArm4Arm2(inner) => inner.kind_in(kinds),
             Self::Verbatim(_) => [::sittir_core::types::KindId(126), ::sittir_core::types::KindId(127)].iter().any(|k| kinds.contains(k)),
         }
-    }
-}
-
-fn decimal_floating_point_literal_arm4_node_to_any(t: DecimalFloatingPointLiteralArm4Node) -> AnyNode {
-    match t {
-        DecimalFloatingPointLiteralArm4Node::DecimalFloatingPointLiteralArm4Arm1(inner) => AnyNode::DecimalFloatingPointLiteralArm4Arm1(inner),
-        DecimalFloatingPointLiteralArm4Node::DecimalFloatingPointLiteralArm4Arm2(inner) => AnyNode::DecimalFloatingPointLiteralArm4Arm2(inner),
-        DecimalFloatingPointLiteralArm4Node::Verbatim(inner) => AnyNode::Verbatim(inner),
     }
 }
 

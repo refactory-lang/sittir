@@ -2469,20 +2469,6 @@ impl ::sittir_core::view::KindOf for CompoundStatementNode {
     }
 }
 
-fn compound_statement_node_to_any(t: CompoundStatementNode) -> AnyNode {
-    match t {
-        CompoundStatementNode::IfStatement(inner) => AnyNode::IfStatement(inner),
-        CompoundStatementNode::ForStatement(inner) => AnyNode::ForStatement(inner),
-        CompoundStatementNode::WhileStatement(inner) => AnyNode::WhileStatement(inner),
-        CompoundStatementNode::TryStatement(inner) => AnyNode::TryStatement(inner),
-        CompoundStatementNode::WithStatement(inner) => AnyNode::WithStatement(inner),
-        CompoundStatementNode::FunctionDefinition(inner) => AnyNode::FunctionDefinition(inner),
-        CompoundStatementNode::ClassDefinition(inner) => AnyNode::ClassDefinition(inner),
-        CompoundStatementNode::DecoratedDefinition(inner) => AnyNode::DecoratedDefinition(inner),
-        CompoundStatementNode::MatchStatement(inner) => AnyNode::MatchStatement(inner),
-    }
-}
-
 impl ::sittir_core::render::Render for CompoundStatementNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         render_compound_statement(self, w)
@@ -3275,36 +3261,6 @@ impl ::sittir_core::view::KindOf for PrimaryExpressionNode {
     }
 }
 
-fn primary_expression_node_to_any(t: PrimaryExpressionNode) -> AnyNode {
-    match t {
-        PrimaryExpressionNode::Await(inner) => AnyNode::Await(inner),
-        PrimaryExpressionNode::BinaryOperator(inner) => AnyNode::BinaryOperator(inner),
-        PrimaryExpressionNode::Identifier(inner) => AnyNode::Identifier(inner),
-        PrimaryExpressionNode::String(inner) => AnyNode::String(inner),
-        PrimaryExpressionNode::ConcatenatedString(inner) => AnyNode::ConcatenatedString(inner),
-        PrimaryExpressionNode::Integer(inner) => integer_node_to_any(inner),
-        PrimaryExpressionNode::Float(inner) => float_node_to_any(inner),
-        PrimaryExpressionNode::True(edges) => AnyNode::True(edges),
-        PrimaryExpressionNode::False(edges) => AnyNode::False(edges),
-        PrimaryExpressionNode::None(edges) => AnyNode::None(edges),
-        PrimaryExpressionNode::UnaryOperator(inner) => AnyNode::UnaryOperator(inner),
-        PrimaryExpressionNode::Attribute(inner) => AnyNode::Attribute(inner),
-        PrimaryExpressionNode::Subscript(inner) => AnyNode::Subscript(inner),
-        PrimaryExpressionNode::Call(inner) => AnyNode::Call(inner),
-        PrimaryExpressionNode::List(inner) => AnyNode::List(inner),
-        PrimaryExpressionNode::ListComprehension(inner) => AnyNode::ListComprehension(inner),
-        PrimaryExpressionNode::Dictionary(inner) => AnyNode::Dictionary(inner),
-        PrimaryExpressionNode::DictionaryComprehension(inner) => AnyNode::DictionaryComprehension(inner),
-        PrimaryExpressionNode::Set(inner) => AnyNode::Set(inner),
-        PrimaryExpressionNode::SetComprehension(inner) => AnyNode::SetComprehension(inner),
-        PrimaryExpressionNode::Tuple(inner) => AnyNode::Tuple(inner),
-        PrimaryExpressionNode::ParenthesizedExpression(inner) => AnyNode::ParenthesizedExpression(inner),
-        PrimaryExpressionNode::GeneratorExpression(inner) => AnyNode::GeneratorExpression(inner),
-        PrimaryExpressionNode::Ellipsis(edges) => AnyNode::Ellipsis(edges),
-        PrimaryExpressionNode::Verbatim(inner) => AnyNode::Verbatim(inner),
-    }
-}
-
 impl ::sittir_core::render::Render for PrimaryExpressionNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         render_primary_expression(self, w)
@@ -3431,17 +3387,6 @@ impl ::sittir_core::view::KindOf for IntegerNode {
     }
 }
 
-fn integer_node_to_any(t: IntegerNode) -> AnyNode {
-    match t {
-        IntegerNode::IntegerHex(inner) => integer_hex_node_to_any(inner),
-        IntegerNode::IntegerOctal(inner) => integer_octal_node_to_any(inner),
-        IntegerNode::IntegerBinary(inner) => integer_binary_node_to_any(inner),
-        IntegerNode::IntegerLegacyOctal(inner) => integer_legacy_octal_node_to_any(inner),
-        IntegerNode::IntegerDecimal(inner) => integer_decimal_node_to_any(inner),
-        IntegerNode::Verbatim(inner) => AnyNode::Verbatim(inner),
-    }
-}
-
 impl ::sittir_core::render::Render for IntegerNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         render_integer(self, w)
@@ -3525,14 +3470,6 @@ impl ::sittir_core::view::KindOf for FloatNode {
             Self::FloatLeadingPoint(inner) => inner.kind_in(kinds),
             Self::FloatScientific(inner) => inner.kind_in(kinds),
         }
-    }
-}
-
-fn float_node_to_any(t: FloatNode) -> AnyNode {
-    match t {
-        FloatNode::FloatPoint(inner) => AnyNode::FloatPoint(inner),
-        FloatNode::FloatLeadingPoint(inner) => AnyNode::FloatLeadingPoint(inner),
-        FloatNode::FloatScientific(inner) => AnyNode::FloatScientific(inner),
     }
 }
 
@@ -3695,13 +3632,6 @@ impl ::sittir_core::view::KindOf for IntegerHexNode {
     }
 }
 
-fn integer_hex_node_to_any(t: IntegerHexNode) -> AnyNode {
-    match t {
-        IntegerHexNode::IntegerHexLong(inner) => AnyNode::IntegerHexLong(inner),
-        IntegerHexNode::IntegerHexPlain(inner) => AnyNode::IntegerHexPlain(inner),
-    }
-}
-
 impl ::sittir_core::render::Render for IntegerHexNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         render_integer_hex(self, w)
@@ -3774,13 +3704,6 @@ impl ::sittir_core::view::KindOf for IntegerOctalNode {
             Self::IntegerOctalLong(inner) => inner.kind_in(kinds),
             Self::IntegerOctalPlain(inner) => inner.kind_in(kinds),
         }
-    }
-}
-
-fn integer_octal_node_to_any(t: IntegerOctalNode) -> AnyNode {
-    match t {
-        IntegerOctalNode::IntegerOctalLong(inner) => AnyNode::IntegerOctalLong(inner),
-        IntegerOctalNode::IntegerOctalPlain(inner) => AnyNode::IntegerOctalPlain(inner),
     }
 }
 
@@ -3859,13 +3782,6 @@ impl ::sittir_core::view::KindOf for IntegerBinaryNode {
     }
 }
 
-fn integer_binary_node_to_any(t: IntegerBinaryNode) -> AnyNode {
-    match t {
-        IntegerBinaryNode::IntegerBinaryLong(inner) => AnyNode::IntegerBinaryLong(inner),
-        IntegerBinaryNode::IntegerBinaryPlain(inner) => AnyNode::IntegerBinaryPlain(inner),
-    }
-}
-
 impl ::sittir_core::render::Render for IntegerBinaryNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         render_integer_binary(self, w)
@@ -3938,13 +3854,6 @@ impl ::sittir_core::view::KindOf for IntegerLegacyOctalNode {
             Self::IntegerLegacyOctalLong(inner) => inner.kind_in(kinds),
             Self::IntegerLegacyOctalPlain(inner) => inner.kind_in(kinds),
         }
-    }
-}
-
-fn integer_legacy_octal_node_to_any(t: IntegerLegacyOctalNode) -> AnyNode {
-    match t {
-        IntegerLegacyOctalNode::IntegerLegacyOctalLong(inner) => AnyNode::IntegerLegacyOctalLong(inner),
-        IntegerLegacyOctalNode::IntegerLegacyOctalPlain(inner) => AnyNode::IntegerLegacyOctalPlain(inner),
     }
 }
 
@@ -4034,15 +3943,6 @@ impl ::sittir_core::view::KindOf for IntegerDecimalNode {
             Self::IntegerDecimalPlain(inner) => inner.kind_in(kinds),
             Self::Verbatim(_) => [::sittir_core::types::KindId(100)].iter().any(|k| kinds.contains(k)),
         }
-    }
-}
-
-fn integer_decimal_node_to_any(t: IntegerDecimalNode) -> AnyNode {
-    match t {
-        IntegerDecimalNode::IntegerDecimalLong(inner) => AnyNode::IntegerDecimalLong(inner),
-        IntegerDecimalNode::IntegerDecimalImaginary(inner) => AnyNode::IntegerDecimalImaginary(inner),
-        IntegerDecimalNode::IntegerDecimalPlain(inner) => AnyNode::IntegerDecimalPlain(inner),
-        IntegerDecimalNode::Verbatim(inner) => AnyNode::Verbatim(inner),
     }
 }
 
@@ -4414,21 +4314,6 @@ impl ::sittir_core::view::KindOf for CompoundStatementClassDefinitionNode {
             Self::DecoratedDefinitionClassDeclaration(inner) => inner.kind_in(kinds),
             Self::MatchStatement(inner) => inner.kind_in(kinds),
         }
-    }
-}
-
-fn compound_statement_class_definition_node_to_any(t: CompoundStatementClassDefinitionNode) -> AnyNode {
-    match t {
-        CompoundStatementClassDefinitionNode::IfStatement(inner) => AnyNode::IfStatement(inner),
-        CompoundStatementClassDefinitionNode::ForStatement(inner) => AnyNode::ForStatement(inner),
-        CompoundStatementClassDefinitionNode::WhileStatement(inner) => AnyNode::WhileStatement(inner),
-        CompoundStatementClassDefinitionNode::TryStatement(inner) => AnyNode::TryStatement(inner),
-        CompoundStatementClassDefinitionNode::WithStatement(inner) => AnyNode::WithStatement(inner),
-        CompoundStatementClassDefinitionNode::MethodDeclaration(inner) => AnyNode::MethodDeclaration(inner),
-        CompoundStatementClassDefinitionNode::ConstructorDeclaration(inner) => AnyNode::ConstructorDeclaration(inner),
-        CompoundStatementClassDefinitionNode::ClassDefinition(inner) => AnyNode::ClassDefinition(inner),
-        CompoundStatementClassDefinitionNode::DecoratedDefinitionClassDeclaration(inner) => AnyNode::DecoratedDefinitionClassDeclaration(inner),
-        CompoundStatementClassDefinitionNode::MatchStatement(inner) => AnyNode::MatchStatement(inner),
     }
 }
 

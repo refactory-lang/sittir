@@ -2524,10 +2524,6 @@ The render module's last statement, `::sittir_core::grammar_nodes!(TriviaNode; �
 
 A node declaration's attributes, its derive and its `#[node(...)]` arguments, and its name. Every native node is declared through it, so it records the name in `ReadPrint.nodes`.
 
-### `packages/codegen/src/emitters/render-module.ts::calledBridges`
-
-The supertypes whose `*_node_to_any` bridge another supertype's bridge calls, by type name. Only those bridges are written.
-
 ### `packages/codegen/src/emitters/render-module.ts::commonRustUseImports`
 
 The `use` block at the top of `node.rs`: the views (`View`,
@@ -5444,7 +5440,7 @@ The module's interner, passed through every resolver emitter call: called with a
 ### `packages/codegen/src/emitters/render-module.ts::nodeRs`
 
 ```text
-/** `rust/crates/sittir-{lang}/src/render/node.rs` — AnyNode + FromNapiValue + typed dispatch + node bridge */
+/** `rust/crates/sittir-{lang}/src/render/node.rs` — AnyNode + FromNapiValue + typed dispatch */
 ```
 
 
@@ -10124,35 +10120,19 @@ The type a choice variant holds a node as, unboxed: `boxPayloads` boxes it once 
 
 A supertype whose concrete expansion (`supertypeAdmitsVerbatim`) holds a
 pattern-modeled kind admits `Verbatim(VerbatimNode)`, marked
-`#[node(verbatim)]`, beside its members: a prepare arm, a bridge arm to
-`AnyNode::Verbatim`, and a render arm in the supertype's render helper.
+`#[node(verbatim)]`, beside its members: a prepare arm, and a render arm in the
+supertype's render helper.
 
 An enum with a payload variant (`supertypeViewed`) names its record view
 (`viewArg`) and writes the view's `KindOf` and `Render` from the functions
 that write its own.
 
-Each payload is declared unboxed (`choicePayload`) and boxed afterwards by `boxPayloads`. The bridge to `AnyNode` passes a payload as it is, a box included, since both choices box the same types; a boxed supertype payload is unboxed to call its own bridge.
+Each payload is declared unboxed (`choicePayload`) and boxed afterwards by `boxPayloads`.
 
 Each member's claims (`claimSupertypeIds`) print as its `#[kind]` line
 (`variantKindAttributes`), which is what the derive's codec decodes from. A
-fixed-literal member is a unit variant named by its kind: its bridge arm
-builds the unit and its `KindOf` arm answers the kind's own id.
-
-#### body
-
-```text
-// Bridge helper: converts <Supertype>Node → AnyNode for the
-// per-slot→AnyNode bridges. Each variant
-// wraps the inner concrete node into the matching AnyNode variant.
-// AnyNode is a sized enum — no Box needed.
-```
-
-#### body
-
-```text
-// Sub-supertype: delegate to its own bridge function which expands
-// the sub-supertype enum into the correct concrete AnyNode variant.
-```
+fixed-literal member is a unit variant named by its kind, whose `KindOf` arm
+answers the kind's own id.
 
 #### body
 
@@ -11886,7 +11866,7 @@ A body with the join marks taken off its slots, for comparing alternatives that 
 
 ### `packages/codegen/src/emitters/render-body.ts::doubledFlanks`
 
-The one-seam-per-flank check: every internal gap and each edge of a template carries at most one seam, decided in codegen, and coalescing (strength, then rank) happens only where flanks of different templates meet. It lists each run of seam-class nodes in a body (descending into gates) that holds a join (`adjacent`) or a static word seam (`wordSeam`) beside another, and generation fails naming the kind and the run. Two declared sites at one gap, or a site beside a whitespace token, are legal and permanent: each is an option address of its own, and the writer's coalescing resolves them. With `SEAM_FLANK_CENSUS` set the run is logged instead of failing, for counting.
+The one-seam-per-flank check: every internal gap and each edge of a template carries at most one seam, decided in codegen, and coalescing (strength, then rank) happens only where flanks of different templates meet. It lists each run of seam-class nodes in a body (descending into gates) that holds a join (`adjacent`) or a static word seam (`wordSeam`) beside another, and generation fails naming the kind and the run. Two declared sites at one gap, or a site beside a whitespace token, are legal and permanent: each is an option address of its own, and the writer's coalescing resolves them.
 
 ### `packages/codegen/src/emitters/render-body.ts::RenderBodyFacts::optional`
 
