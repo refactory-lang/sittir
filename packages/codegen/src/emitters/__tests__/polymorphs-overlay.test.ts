@@ -1,11 +1,7 @@
 import { CHOICE, FIELD, OPTIONAL, PATTERN, REPEAT, REPEAT1, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { makeAnnotations } from '../../dsl/annotations.ts';
-import { execFileSync } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
-import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
-import { dirname, join } from 'node:path';
+import { join } from 'node:path';
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import type { Rule } from '@sittir/model/rule';
 import type { RawGrammar } from '../../compiler/types.ts';
@@ -22,6 +18,7 @@ import { emitBuilderNamespace } from '../../__tests__/helpers/emit-tables.ts';
 import { itemsTypeOf, listRestParamType } from '../shared.ts';
 import { collectKindEntries } from '../../compiler/model/kind-discriminant.ts';
 import { stampConfigFacts, storageNodeOf } from '../../compiler/model/node-map.ts';
+import { probeDiagnostics } from '../../typecheck.ts';
 
 // ---------------------------------------------------------------------------
 // Synthetic grammar covering the sub-factory shapes exercised here:
@@ -429,35 +426,7 @@ describe('a visible wrapper declared flattened seats on its parent', () => {
 	});
 });
 
-function typeChecks(lines: readonly string[]): void {
-	const tscPackage = createRequire(import.meta.url).resolve('typescript/package.json');
-	const dir = mkdtempSync(join(tmpdir(), 'sittir-rest-param-'));
-	try {
-		const file = join(dir, 'check.ts');
-		writeFileSync(file, `${lines.join('\n')}\n`);
-		execFileSync(
-			process.execPath,
-			[
-				join(dirname(tscPackage), 'bin', 'tsc'),
-				'--ignoreConfig',
-				'--noEmit',
-				'--strict',
-				'--skipLibCheck',
-				'--allowImportingTsExtensions',
-				'--module',
-				'nodenext',
-				'--moduleResolution',
-				'nodenext',
-				'--target',
-				'esnext',
-				file
-			],
-			{ stdio: 'pipe' }
-		);
-	} finally {
-		rmSync(dir, { recursive: true, force: true });
-	}
-}
+const REPO_ROOT = fileURLToPath(new URL('../../../../../', import.meta.url));
 
 describe('a list takes its rest parameter by cardinality and options', () => {
 	it('requires an element from a non-empty list, as its items or one array of them, and puts the options object first', () => {
@@ -499,7 +468,7 @@ describe('a list takes its rest parameter by cardinality and options', () => {
 			lines.push(`${fn}({ separator: 1 }, element);`);
 			lines.push(`${fn}({ separator: 1 }, [element]);`);
 		}
-		expect(() => typeChecks(lines)).not.toThrow();
+		expect(probeDiagnostics({ extends: join(REPO_ROOT, 'tsconfig.json'), sources: { 'check.ts': `${lines.join('\n')}\n` } }, REPO_ROOT)).toEqual([]);
 	});
 
 	it('seats a list with an undeclared separator on its options-first form, through its row', () => {

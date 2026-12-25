@@ -1,12 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { expect } from 'vitest';
-import { parseTypeCheckDiagnostics, typeCheckOutput } from '../../typecheck.ts';
+import { type TypeCheckDiagnostic, parseTypeCheckDiagnostics, tsrsDiagnostics, typeCheckOutput } from '../../typecheck.ts';
 
 export type TypecheckCeiling = Readonly<Record<string, number | { readonly max: number; readonly issue: string }>>;
 
-export function typeCheckErrorLines(pnpmArgs: readonly string[], cwd: string): string[] {
-	return parseTypeCheckDiagnostics(typeCheckOutput('pnpm', pnpmArgs, cwd)).map((d) => d.head);
-}
+const headsOf = (diagnostics: readonly TypeCheckDiagnostic[]): string[] => diagnostics.map(({ head }) => head);
+
+export const typeCheckErrorLines = (pnpmArgs: readonly string[], cwd: string): string[] => headsOf(parseTypeCheckDiagnostics(typeCheckOutput('pnpm', pnpmArgs, cwd)));
+
+export const configErrorLines = (tsconfig: string, cwd: string): string[] => headsOf(tsrsDiagnostics(tsconfig, cwd));
 
 export function expectWithinTypecheckCeiling(errorLines: readonly string[], ceilingPath: string): void {
 	const ceiling: TypecheckCeiling = JSON.parse(readFileSync(ceilingPath, 'utf8'));

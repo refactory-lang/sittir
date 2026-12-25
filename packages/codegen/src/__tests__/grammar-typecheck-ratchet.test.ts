@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { grammarPackages } from '../grammars.ts';
 import { GRAMMAR_ENTRY, GRAMMAR_TSCONFIG, GRAMMAR_TYPECHECK_CEILING, GRAMMAR_TYPECHECK_SCRIPT } from '@sittir/model/grammars';
-import { expectWithinTypecheckCeiling, typeCheckErrorLines } from './helpers/typecheck-ceiling.ts';
+import { configErrorLines, expectWithinTypecheckCeiling, typeCheckErrorLines } from './helpers/typecheck-ceiling.ts';
 
 const SUPPRESSION = /@ts-(nocheck|ignore|expect-error)\b/;
 
@@ -26,7 +26,7 @@ describe('grammar type-check ratchet', () => {
 		['non-erasable-entry', GRAMMAR_ENTRY]
 	] as const) {
 		it(`refuses an enum in ${site}, reached from a grammar entry`, () => {
-			const errorLines = typeCheckErrorLines(['exec', 'tsc', '-p', GRAMMAR_TSCONFIG], join(import.meta.dirname, 'fixtures', fixture));
+			const errorLines = configErrorLines(GRAMMAR_TSCONFIG, join(import.meta.dirname, 'fixtures', fixture));
 			expect(nonErasable(errorLines).map((line) => line.split('(')[0])).toEqual([site]);
 		}, 120_000);
 	}
