@@ -556,7 +556,7 @@ The delimiter a query plan reads through, when it has one.
 
 ### `packages/types/src/query-plan.ts::QueryPlan::min`
 
-The minimum count a query plan requires.
+The least number of values the slot must hold. Zero holds on every node that has the slot, and on no other.
 
 ### `packages/types/src/engine-api.ts::StructureRow`
 

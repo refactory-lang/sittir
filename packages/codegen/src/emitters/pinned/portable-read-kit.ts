@@ -372,6 +372,15 @@ export function readKitOf(builders: B, input: PortableReadInput, imports: ReadIm
 		const item = fresh('item');
 		return some(subjectsOf(reached, subject), test(id(item)), item);
 	};
+	const onHolderOf = (reached: Reached, subject: SlotSubject, testsOn: (held: Primary) => readonly Operand[]): Operand => {
+		const holds = (node: string, kind: number | undefined): Operand => {
+			if (kind !== undefined) return subject.slots[kind] === undefined ? t.false : and(testsOn(subjectsOf({ node, kind }, subject)));
+			return and([paren(kindIn(dot(id(node), '$type'), Object.keys(subject.slots).map(Number))), ...testsOn(subjectsOf({ node }, subject))]);
+		};
+		if (reached.node !== undefined) return holds(reached.node, reached.kind);
+		const holder = fresh('holder');
+		return some(call(dot(listOf(reached), 'filter'), value('isNode')), holds(holder, undefined), holder);
+	};
 	const holdsOnNodesAlone = (plan: Plan): boolean => {
 		switch (plan.op) {
 			case 'eq':
@@ -380,11 +389,10 @@ export function readKitOf(builders: B, input: PortableReadInput, imports: ReadIm
 				return !('self' in plan);
 			case 'present':
 			case 'absent':
+			case 'count':
 			case 'delimiter':
 			case 'child':
 				return true;
-			case 'count':
-				return plan.min > 0;
 			case 'not':
 				return false;
 			case 'and':
@@ -411,18 +419,10 @@ export function readKitOf(builders: B, input: PortableReadInput, imports: ReadIm
 				const item = fresh('item');
 				return some(subjectsOf(reached, plan), binary(textOf(id(item)), '!==', id('undefined')), item);
 			}
-			case 'absent': {
-				const holds = (at: string, known: number | undefined): Operand => {
-					if (known !== undefined && plan.slots[known] === undefined) return t.false;
-					const nothing = binary(dot(subjectsOf({ node: at, ...(known === undefined ? {} : { kind: known }) }, plan), 'length'), '===', num(0));
-					return known !== undefined ? nothing : and([paren(kindIn(dot(id(at), '$type'), Object.keys(plan.slots).map(Number))), nothing]);
-				};
-				if (reached.node !== undefined) return holds(reached.node, reached.kind);
-				const holder = fresh('holder');
-				return some(call(dot(listOf(reached), 'filter'), value('isNode')), holds(holder, undefined), holder);
-			}
+			case 'absent':
+				return onHolderOf(reached, plan, (held) => [binary(dot(held, 'length'), '===', num(0))]);
 			case 'count':
-				return binary(dot(subjectsOf(reached, plan), 'length'), '>=', num(plan.min));
+				return plan.min > 0 ? binary(dot(subjectsOf(reached, plan), 'length'), '>=', num(plan.min)) : onHolderOf(reached, plan, () => []);
 			case 'delimiter': {
 				const item = fresh('item');
 				const flag = fresh('flag');

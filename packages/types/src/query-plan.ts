@@ -47,10 +47,11 @@ export type QuerySubject = SlotSubject | SelfText;
  * evaluated by the native walk; a portable read test may also read the node's own text (`QueryPlan<QuerySubject>`), which
  * the classifier and a grammar's generated reader evaluate and the native walk does not. An `is` leaf tests the kinds of the
  * values its slot holds, or the kind of the tested value itself: a node's stamped kind, or the id the read stores for a
- * unit. A `present` leaf holds when its slot holds a value, and an `absent` leaf when the node has the slot and it holds none: on
- * a node without the slot both fail. A `count` leaf holds when its slot holds at least `min` values, a `delimiter` leaf holds when the node is a list
- * whose delimiter flags hold one of `delimiter`'s (`Delimiter`), and a `child` step evaluates its condition on each value
- * its slot holds that its anchor keeps, a node or a unit. The parts of a token are neither.
+ * unit. A `present` leaf holds when its slot holds a value, an `absent` leaf when the node has the slot and it holds none, and a
+ * `count` leaf when the node has the slot and it holds at least `min` values: on a node without the slot all three fail, a
+ * `count` of zero too. A `delimiter` leaf holds when the node is a list whose delimiter flags hold one of `delimiter`'s
+ * (`Delimiter`), and a `child` step evaluates its condition on each value its slot holds that its anchor keeps, a node or a
+ * unit. The parts of a token are neither.
  */
 export type QueryPlan<S extends QuerySubject = SlotSubject> =
 	| ({ readonly op: 'eq'; readonly text: string } & S)
