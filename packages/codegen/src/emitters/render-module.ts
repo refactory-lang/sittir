@@ -659,9 +659,10 @@ function renderTypedKindFn(
 			return [renderTypedBranchFn(n, struct, nodeMap, kindIdByKind, plan, armSeams, joins)];
 		}
 		case 'pattern':
+			return [renderTypedLeafFn(node, nodeMap, kindIdByKind.get(node.kind))];
 		case 'keyword':
 		case 'punctuation':
-			return [renderTypedLeafFn(node as Extract<StorageNode, { readonly modelType: 'pattern' | 'keyword' | 'punctuation' }>, nodeMap, kindIdByKind.get(node.kind))];
+			throw new Error(`${node.kind}: a fixed-text leaf is written as a fixed literal, not by a function that reads its text`);
 		case 'enum':
 		case 'supertype':
 			return [];

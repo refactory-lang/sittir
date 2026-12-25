@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { QueryPlan, QuerySubject, SlotSubject } from '@sittir/types';
+import type { QueryPlan, QuerySubject, SlotSubject, StepAnchor } from '@sittir/types';
 import { holds, type PlanSubjects } from '../src/query-holds.ts';
 
 const DEF = 1;
@@ -59,13 +59,18 @@ describe('holds', () => {
 		const PARAM = { slots: { [PARAMETERS]: 0 } };
 		const params = (...texts: string[]): PlanSubjects =>
 			subjectsOf({ kind: PARAMETERS, slot: 0, text: '', children: texts.map((text) => ({ kind: PARAMETER, slot: 0, text, children: [leaf(TYPE, text)] })) });
-		const typed = (text: string, anchor?: 'first' | 'last' | 'only'): QueryPlan => ({ op: 'child', ...PARAM, ...(anchor === undefined ? {} : { anchor }), of: { op: 'eq', text, slots: { [PARAMETER]: 0 } } });
+		const typed = (text: string, anchor?: StepAnchor): QueryPlan => ({ op: 'child', ...PARAM, ...(anchor === undefined ? {} : { anchor }), of: { op: 'eq', text, slots: { [PARAMETER]: 0 } } });
 		expect(holds(typed('i32'), params('u8', 'i32'))).toBe(true);
 		expect(holds(typed('u8', 'first'), params('u8', 'i32'))).toBe(true);
 		expect(holds(typed('i32', 'first'), params('u8', 'i32'))).toBe(false);
 		expect(holds(typed('i32', 'last'), params('u8', 'i32'))).toBe(true);
 		expect(holds(typed('u8', 'only'), params('u8'))).toBe(true);
 		expect(holds(typed('u8', 'only'), params('u8', 'i32'))).toBe(false);
+		const rest: QueryPlan = { op: 'child', ...PARAM, anchor: 'rest', of: { op: 'and', of: [] } };
+		expect([params(), params('u8'), params('u8', 'i32'), params('u8', 'i32', 'f32')].map((list) => holds(rest, list))).toEqual([false, false, true, true]);
+		expect(holds(typed('u8', 'rest'), params('u8', 'i32'))).toBe(false);
+		expect(holds(typed('i32', 'rest'), params('u8', 'i32'))).toBe(true);
+		expect(holds(typed('f32', 'rest'), params('u8', 'i32', 'f32'))).toBe(true);
 		const fn = subjectsOf({ kind: FUNCTION, slot: 0, text: '', children: [{ kind: PARAMETERS, slot: 1, text: '', children: [{ kind: PARAMETER, slot: 0, text: 'u8', children: [leaf(TYPE, 'u8')] }] }] });
 		expect(holds({ op: 'child', slots: { [FUNCTION]: 1 }, of: typed('u8') }, fn)).toBe(true);
 		expect(holds({ op: 'child', slots: { [FUNCTION]: 0 }, of: typed('u8') }, fn)).toBe(false);
