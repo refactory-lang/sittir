@@ -136,8 +136,6 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 			textInputs: map.textInputs,
 			textValues: map.textValues,
 			textKinds: [...input.vocabulary.kinds.keys()].filter((path) => textKind(input.vocabulary, path)).sort(byCodepoint),
-			modifiers: Object.fromEntries(map.modifiers),
-			facts: Object.fromEntries(map.facts),
 			holes: build.holes,
 			readsEmptyWhenAbsent: Object.fromEntries(
 				Object.entries(build.table.paths).flatMap(([path, row]) => {

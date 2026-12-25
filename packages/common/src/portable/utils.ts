@@ -1,6 +1,6 @@
 export { decimalSpelling, integerSpelling, integerValue, type DecimalSpelling, type IntegerBase } from '../number.ts';
 export { admittedStructure, admittedWord, atLeast, literalValueIs, partIs, spelledValueIs, statedTextOf, statesOnly, textIsOneOf, textMatches } from './facts.ts';
-export { noFormBuildsError, respelled } from './structures.ts';
+export { noFormBuildsError, refuseOtherPath, refuseUnheld, respelled, unbuilt, unrouted, unset } from './structures.ts';
 export { blockedBy, contentText, carry, lostIn, handed, settled, withRead, accessedValues, closerTexts, decimalFrom, erred, facetText, factAt, floatFrom, integerFrom, joinedText, kept, keptWhole, leafText, listed, mapped, nodeText, openedIn, openedOr, presentValue, sameText, severalIn, slotValue, spelledText, spelledToken, storedRead, storedValues, templated, textsOf, unclaimed, unfit, unreadIn, withHeld } from './project-values.ts';
 export { Carrying, anchoredValues, asList, delimitersOf, isNode, keywordItems, PresentKeyword, presentItems, valueKind, valueText } from './slot-values.ts';
 export { storedSlotRead } from '../stored-slot.ts';
