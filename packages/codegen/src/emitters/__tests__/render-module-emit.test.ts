@@ -1,5 +1,6 @@
 import { rustLayoutKinds } from '../../compiler/model/layout-kinds.ts';
 import type { RenderOptionsEmitInput } from '../inputs/render-options.ts';
+import type { NodeRsEmitInput } from '../inputs/render-module.ts';
 /**
  * render-module-emit.test.ts — unit tests for Phase 1 typed node emission.
  *
@@ -15,7 +16,7 @@ import type { RenderOptionsEmitInput } from '../inputs/render-options.ts';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { DEDENT_TEXT, INDENT_TEXT } from '@sittir/model/spacing';
 
-import { closeUsedSupertypes, emitRenderModule, grammarRenderInputs, holderArmSeams, payloadCeilingAssertions, RenderModuleEmitter, rustNodeStructName, nodeSlotShapeOf } from '../render-module.ts';
+import { closeUsedSupertypes, emitRenderModule, grammarRenderInputs, holderArmSeams, RenderModuleEmitter, rustNodeStructName, nodeSlotShapeOf } from '../render-module.ts';
 import { NO_JOINS } from '@sittir/model/join-seams';
 import { PAYLOAD_CEILING_BYTES } from '../boxed-payloads.ts';
 import { ENVELOPE_PINS } from '../envelope-claims.ts';
@@ -58,6 +59,7 @@ import {
 } from '../node-projection.ts';
 import { classifySlot, buildSupertypeNodeSet, slotKindNames } from '../../compiler/model/slot-kinds.ts';
 import type { SlotClass } from '../../compiler/model/slot-kinds.ts';
+import { nodeRsText } from './node-rs-text.ts';
 
 // ---------------------------------------------------------------------------
 // classifySlot — exported helper
@@ -110,6 +112,8 @@ let _typescriptNodeRs: string | undefined;
 let _rustKindEntries: ReturnType<typeof collectKindEntries> | undefined;
 /** The `options.rs` input each cached emit produced beside its nodes, by grammar. */
 const _optionsInput = new Map<string, RenderOptionsEmitInput>();
+/** The `node.rs` input of each cached emit, by grammar. */
+const _nodeInput = new Map<string, NodeRsEmitInput>();
 
 const _models = new Map<string, ReturnType<typeof buildModel>>();
 
@@ -138,7 +142,8 @@ async function getNodeRsForGrammar(grammar: 'rust' | 'typescript' | 'scm' | 'pyt
 		{ ...grammarRenderInputs(grammar, { renderRules, renderAs: raw.renderAs, options: raw.options, joins }), envelopePins: undefined }
 	);
 	_optionsInput.set(grammar, emit.optionsInput);
-	return emit.nodeRs.contents;
+	_nodeInput.set(grammar, emit.nodeInput);
+	return nodeRsText(emit, `test ${grammar}`);
 }
 
 async function getRustOptions(): Promise<RenderOptionsEmitInput> {
@@ -1094,8 +1099,52 @@ describe('the render module emitter', () => {
 		const { raw, nodeMap, generatedIdTables, templates, renderRules, joins } = await modelFor('typescript');
 		const inputs = grammarRenderInputs('typescript', { renderRules, renderAs: raw.renderAs, options: raw.options, joins: { ...joins, pairs: ['=>'] } });
 		const joined = new RenderModuleEmitter({ grammar: 'typescript', nodeMap, generatedIdTables, ...inputs }).finalize(templates);
-		expect(joined.emit.nodeRs.contents).toContain('.with_join_pairs(&[(61, 62)]); // "=>"');
+		expect(await nodeRsText(joined.emit, 'test typescript joins')).toContain('.with_join_pairs(&[(61, 62)]); // "=>"');
 	}, 120_000);
+});
+
+/** The Rust item a line at the left margin starts, without the names it declares. */
+function rustForm(line: string): string | undefined {
+	const macro = /^(?:::)?(?:\w+::)*(\w+!)/.exec(line);
+	if (macro !== null) return macro[1];
+	const trait = /^impl(?:<[^>]*>)? (?:::)?(?:\w+::)*(\w+)(?:<[^>]*>)? for /.exec(line);
+	if (trait !== null) return `impl ${trait[1]}`;
+	return /^(?:pub )?(\w+) /.exec(line)?.[1] ?? /^#!\[\w+/.exec(line)?.[0];
+}
+
+describe('the node.rs input', () => {
+	it('gives as text only these forms, and no declaration', async () => {
+		await getRustTemplatesRs();
+		const { items } = _nodeInput.get('rust')!;
+		const forms = items.flatMap((item) => (item.kind === 'text' ? item.text.split('\n').flatMap((line) => rustForm(line) ?? []) : []));
+		expect([...new Set(forms)].sort()).toEqual([
+			'#![allow',
+			'fn',
+			'grammar_nodes!',
+			'impl DelimiterToken',
+			'impl Edged',
+			'impl FromTriviaText',
+			'impl KindOf',
+			'impl Prepare',
+			'impl Render',
+			'impl SeatTarget',
+			'impl SetFacet',
+			'impl TriviaSeam',
+			'records_codec!',
+			'static',
+			'type',
+			'use'
+		]);
+	});
+
+	it('gives as text the arguments of only these attributes', async () => {
+		await getRustTemplatesRs();
+		const { items } = _nodeInput.get('rust')!;
+		const attributes = items.flatMap((item) =>
+			item.kind === 'declaration' ? [item.attributes, ...(item.tag === 'struct' ? item.fields : item.variants).map((held) => held.attributes)].flat() : []
+		);
+		expect([...new Set(attributes.flatMap(({ name, args }) => (args === undefined ? [] : [name])))].sort()).toEqual(['derive', 'flank', 'kind', 'node', 'slot', 'space', 'wire']);
+	});
 });
 
 describe('the payload ceiling', () => {
@@ -1104,7 +1153,7 @@ describe('the payload ceiling', () => {
 
 	it('asserts every payload against the ceiling once, the boxed ones over it and the rest within', async () => {
 		const src = await getRustTemplatesRs();
-		const assertions = [...src.matchAll(/^const _: \(\) = assert!\(::core::mem::size_of::<(\w+)>\(\) (<=|>) (\d+), "/gm)];
+		const assertions = [...src.matchAll(/^const _: \(\) = assert!\(::core::mem::size_of::<(\w+)>\(\) ?(<=|>) (\d+), "/gm)];
 		const over = assertions.filter((m) => m[2] === '>').map((m) => m[1]!).sort();
 		expect(over.length).toBeGreaterThan(0);
 		expect(boxedIn(src)).toEqual(expect.arrayContaining(over));
@@ -1114,12 +1163,8 @@ describe('the payload ceiling', () => {
 
 	it('holds each payload over the ceiling boxed in every choice', async () => {
 		const src = await getRustTemplatesRs();
-		const over = [...src.matchAll(/^const _: \(\) = assert!\(::core::mem::size_of::<(\w+)>\(\) > /gm)].map((m) => m[1]!);
+		const over = [...src.matchAll(/^const _: \(\) = assert!\(::core::mem::size_of::<(\w+)>\(\) ?> /gm)].map((m) => m[1]!);
 		for (const name of over) expect(src.replace(/\npub enum TriviaNode \{[^}]*\}/, '')).not.toMatch(new RegExp(`\\n {4}\\w+\\(${name}\\),`));
-	});
-
-	it('refuses a boxed payload no choice holds', () => {
-		expect(() => payloadCeilingAssertions(['UnheldNode'], new Set())).toThrow('UnheldNode is boxed but no choice holds it');
 	});
 });
 
@@ -1191,10 +1236,10 @@ describe('the grammar root', () => {
 		const { raw, nodeMap, generatedIdTables, templates, renderRules, joins } = await modelFor('regex');
 		const root = [...nodeMap.nodes.values()].find((node) => node.grammarRoot === true)!;
 		const tightSides = new Map<string, ReadonlySet<'before' | 'after'>>([...(renderRules.tightSides ?? []), [root.kind, new Set(['before'] as const)]]);
-		const nodeRs = emitRenderModule('regex', templates, nodeMap, generatedIdTables, {
+		const nodeRs = await nodeRsText(emitRenderModule('regex', templates, nodeMap, generatedIdTables, {
 			...grammarRenderInputs('regex', { renderRules: { ...renderRules, tightSides }, renderAs: raw.renderAs, options: raw.options, joins }),
 			envelopePins: undefined
-		}).nodeRs.contents;
+		}));
 		expect(nodeRs).toContain(call(root.kindId!, 'before', true));
 		expect(nodeRs).toContain(call(root.kindId!, 'after', false));
 	});

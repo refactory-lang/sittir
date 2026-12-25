@@ -17,7 +17,8 @@ import { emitPortableProjection } from './portable-project.ts';
 import { emitBuildRs, emitLibRs } from './native-crate.ts';
 import { emitRenderOptions } from './render-options.ts';
 import { emitHashTs, emitRecords } from './render-module-files.ts';
-import { emitHashRs, emitNodeRs, emitRenderMod } from './native-modules.ts';
+import { emitHashRs, emitRenderMod } from './native-modules.ts';
+import { emitNodeRs } from './render-node.ts';
 import { emitFieldIds, emitKindIds } from './id-tables.ts';
 import { emitGrammarShape } from './grammar-shape.ts';
 

@@ -2598,9 +2598,9 @@ sidecar are both read from — the assembled node map, and the parser's
 kind-id tables. The tables are required: every node decodes by kind id,
 so the parser is generated before the render module is emitted.
 `node.rs` imports `sittir_core::VerbatimNode`, so every verbatim
-variant the module names holds the core's type. Its node support is
-printed twice: once boxing no payload, which `boxedPayloadsOf` sizes
-to answer the payloads every choice boxes, and again boxing those.
+variant the module names holds the core's type. It
+hands `node.rs` on as input (`NodeRsEmitInput`), which the pinned
+builders write.
 
 ### `packages/codegen/src/emitters/render-module.ts::helperSlotReadsOf`
 
@@ -2637,24 +2637,11 @@ The render module's last statement, `::sittir_core::grammar_nodes!(TriviaNode; �
 
 ### `packages/codegen/src/emitters/render-module.ts::nodeDeclaration`
 
-The head of a node's declaration: its derive, its `#[node(...)]` arguments and `pub struct` or `pub enum` with its name. Every printer of a node goes through it, so it records the name in `ReadPrint.nodes` where the type is printed.
+A node declaration's attributes, its derive and its `#[node(...)]` arguments, and its name. Every native node is declared through it, so it records the name in `ReadPrint.nodes`.
 
-### `packages/codegen/src/emitters/render-module.ts::pruneUnreferencedBridges`
+### `packages/codegen/src/emitters/render-module.ts::calledBridges`
 
-```text
-/**
- * reachability gate: drop any `*_node_to_any` bridge fn that nothing in
- * the assembled node.rs references. The file-top `#![allow(dead_code)]`
- * means rustc will never flag an unreferenced bridge, so without this prune
- * a dead bridge survives silently (exactly how the deleted
- * node→UntypedNode island hid). Reachability is computed against the FINAL
- * assembled text — by construction, every emitted bridge has a live caller.
- */
-```
-
-```text
-// swallow the trailing blank line
-```
+The supertypes whose `*_node_to_any` bridge another supertype's bridge calls, by type name. Only those bridges are written.
 
 ### `packages/codegen/src/emitters/render-module.ts::commonRustUseImports`
 
@@ -2670,8 +2657,8 @@ function takes its node by reference and returns `RenderResult`, and a
 conversion into `AnyNode` takes its node by value, whatever one body needs.
 
 The module permits `clippy::large_enum_variant` because
-`payloadCeilingAssertions` enforces the canonical pinned payload ceiling
-in both directions. Clippy's generic size heuristic does not override the
+the generated size assertions (`SizeAssertionInput`) enforce the payload
+ceiling in both directions. Clippy's generic size heuristic does not override the
 measured boxing policy. This allowance applies to the node module.
 See [Clippy policy](../clippy-policy.md) for the CI command and the separate
 legacy-deserializer exception.
@@ -2727,7 +2714,7 @@ and, for an enum with a record view (`supertypeViewed`), the view's
 as a bounded match over the enum variants, each arm delegating to the
 subtype payload's `.render(w)` so its own trivia-wrapped impl fires; a
 fixed-literal subtype's unit arm calls its kind's render function. A boxed
-payload (`boxedInEnum`, given the emission's pins) is reached through `.as_ref()`. Arm count
+payload (`BoxedPayloads`) is reached through `.as_ref()`. Arm count
 is bounded by the supertype's subtype count, not the grammar.
 
 ### `packages/codegen/src/emitters/render-module.ts::hasAnyConcreteChildKind`
@@ -2806,7 +2793,8 @@ and seat targets look a slot's choice up.
 
 ### `packages/codegen/src/emitters/render-module.ts::SharedChoices`
 
-The choices `shareIdenticalChoices` emits, each with its generated lines,
+The choices `shareIdenticalChoices` emits, each with its declaration and
+support (`Declared`),
 and the `ChoiceNames` every slot's field resolves through.
 
 ### `packages/codegen/src/emitters/render-module.ts::choiceKey`
@@ -2967,11 +2955,11 @@ choice's seams sit inside the arm in the render rule, and the template
 collapses the choice to one slot, so the enum is where they are written;
 the parent never sees them.
 
-Each payload is written by `choicePayloadType`, boxed when it is pinned over the payload ceiling, and its render arm reaches a boxed payload through `.as_ref()`.
+Each payload is declared unboxed (`choicePayload`) and boxed afterwards by `boxPayloads`; its render arm reaches a boxed payload through `.as_ref()`.
 
 The unit variants' kind ids are computed once (`unitKindIdsOf`) and become
 their `#[kind]` claims. Each claim prints as the variant's `#[kind]` line
-(`variantKindLines`), which is what the derive's codec decodes from, and from
+(`variantKindAttributes`), which is what the derive's codec decodes from, and from
 which the derive implements `FromKindId` for an enum whose arms are all units
 or blank: a prepare-filled slot fills from its option's resolved kind id
 through it (`UnitSlot`), so a slot whose enum has a payload arm fails to
@@ -3004,7 +2992,7 @@ alias claims its own id, which its storage's variant then leaves out: a unit
 variant stores no id and the codec writes its first claim, so one variant
 claiming both would give a node read on its own (by its index) the storage's
 kind id. Each claim prints as the variant's `#[kind]` line
-(`variantKindLines`), which is what the derive's codec decodes from.
+(`variantKindAttributes`), which is what the derive's codec decodes from.
 
 `Verbatim` carries `#[node(error)]`, not `#[node(verbatim)]`: an
 `ERROR` entry, a value of its kind and source text, decodes into it, so one
@@ -3065,10 +3053,9 @@ owns trivia; `immediate` whether the grammar forbids whitespace before it;
 `edged` whether a list seats the kind (`seatedUnitKinds`): its variant then
 holds the `Edges` a list gap stamps on it.
 
-### `packages/codegen/src/emitters/render-module.ts::fixedVariantLines`
+### `packages/codegen/src/emitters/render-module.ts::fixedVariant`
 
-A fixed literal's variant declaration: `<Variant>,`, or, edged,
-`#[node(edged)] <Variant>(Edges)`, which the derive decodes and reads
+A fixed literal's variant: a unit, or, edged, one marked `#[node(edged)]` that holds `Edges`, which the derive decodes and reads
 from the bare kind id with no edge set and writes back as that id.
 
 ### `packages/codegen/src/emitters/render-module.ts::fixedPattern`
@@ -3211,19 +3198,11 @@ renders through `fixedRenderCall`, and the derive decodes it from the ids its
 An enum member's kind id (`AssembledEnum.resolvedByText`). A member with none
 is a codegen error, since the node has no other way to decode it.
 
-### `packages/codegen/src/emitters/render-module.ts::renderLayoutField`
-
-The `layout` field (`LAYOUT_FIELD`) a compound node struct carries
-besides its slots, keyed `#[wire(key = "$_layout")]` (`wireKeyAttr`) and
-stamped `#[layout]`, the role the derive knows it by. A
-compound declares no text field — its content is its slots, and a node that
-arrives with storage renders from that storage.
-
-### `packages/codegen/src/emitters/render-module.ts::renderLeafTextField`
+### `packages/codegen/src/emitters/render-module.ts::LEAF_TEXT_FIELD`
 
 A text leaf's `text: String` field, keyed `$text` and stamped `#[text]`
 (the role the derive knows it by): the leaf's own content,
-after its layout field (`renderLayoutField`). The struct's
+after its layout field (`LAYOUT_FIELD`). The struct's
 `#[node(…, text …)]` (`nodeArgs`) has the derive expand the text
 leaf codec: a bare string is its text, a number its fixed text, and an object
 its `$text` and its layout.
@@ -4100,9 +4079,17 @@ The payload ceiling: a choice the reader reads holds every payload larger than t
 
 ### `packages/codegen/src/emitters/boxed-payloads.ts::boxedPayloadsOf`
 
-The node types a choice holds boxed: each of `payloads` (the types the choices of a `node.rs` hold, `ReadPrint.choicePayloads`) whose Rust size is over `PAYLOAD_CEILING_BYTES`, or that is unbounded (`unboundedPayloads`). Sizes come from the declarations `nodeRs` prints with no payload boxed (`declarationsOf`), so they are the types `render-module.ts` emits, never a list kept beside them. `emitRenderModule` prints `node.rs`'s support once with none boxed, hands it here, and prints it again with the answer.
+The node types a choice holds boxed: each of `payloads` (`choicePayloadsOf`) whose Rust size is over `PAYLOAD_CEILING_BYTES`, or that is unbounded (`unboundedPayloads`). Sizes come from `node.rs`'s own declarations with no payload boxed, so they are the types it declares, never a list kept beside them. Every choice boxes the same types, so a payload passes between choices, a supertype's bridge to `AnyNode` included, as it is.
 
-Each type is sized from the leaves up: a declared struct or enum from its fields or variants by rustc's layout rule (`structLayout`, `enumLayout`), a core type from its fixed layout (`LEAVES`), and `Option` and `SlotValue` as the enums they are. A payload's size depends only on what it holds by value, and a choice it holds already boxes its own payloads by the same rule, so one pass settles every size. The generated assertions (`payloadCeilingAssertions`) check every answer against rustc both ways, so a layout the rule gets wrong fails the Rust build naming the payload. A type the rule has no layout for is refused, naming it.
+Each type is sized from the leaves up: a declared struct or enum from its fields or variants by rustc's layout rule (`structLayout`, `enumLayout`), a core type from its fixed layout (`LEAVES`), and `Option` and `SlotValue` as the enums they are. A payload's size depends only on what it holds by value, and a choice it holds already boxes its own payloads by the same rule, so one pass settles every size. The generated assertions (`SizeAssertionInput`) check every answer against rustc both ways, so a layout the rule gets wrong fails the Rust build naming the payload. A type the rule has no layout for is refused, naming it.
+
+### `packages/codegen/src/emitters/boxed-payloads.ts::choicePayloadsOf`
+
+The node types a set of choices holds as payloads, which are the ones a choice may box. A core type a variant holds (`LEAVES`) is not among them.
+
+### `packages/codegen/src/emitters/boxed-payloads.ts::boxPayloads`
+
+A choice's declaration with each payload in `boxed` held in a `Box`. The trivia enum is not given to it, since its payloads are held as they are.
 
 ### `packages/codegen/src/emitters/boxed-payloads.ts::LEAVES`
 
@@ -4135,14 +4122,6 @@ The payloads a choice reaches again through what it holds by value: each payload
 ### `packages/codegen/src/emitters/boxed-payloads.ts::heldByValue`
 
 The declared types a field of `type` holds by value: the type itself when declared, else those its arguments hold, none behind a `Box`, `Vec`, `NonEmptyVec` or `String` (`BY_REFERENCE`).
-
-### `packages/codegen/src/emitters/boxed-payloads.ts::declarationsOf`
-
-The structs and enums a `node.rs` declares, by name: a struct's field types, an enum's variants' payload types, a unit variant `undefined`. It reads the shapes the render module prints, one field or variant per line.
-
-### `packages/codegen/src/emitters/boxed-payloads.ts::parseType`
-
-A Rust type as written in a declaration: its last path segment and its generic arguments, a const argument (`true`) among them.
 
 ### `packages/codegen/src/emitters/bundle-hash.ts::computeBundleHash`
 
@@ -5983,8 +5962,9 @@ The one field every struct node carries besides its content:
 `$_layout` → `layout: Option<NodeLayout>`, the node's layout
 (`sittir_core::layout::NodeLayout`): the trivia it owns, its base
 edges, and the source evidence a rebuilt node keeps, its gap toward the list
-item before it and, for a list, its flanks. Its `wireKey` is the key
-`wireKeyAttr` prints. It is an `Option` because the derive's codec reads a
+item before it and, for a list, its flanks. It is stamped `#[layout]`, the
+role the derive knows it by. A compound declares no text field: its content is
+its slots, and a node that arrives with storage renders from that storage. It is an `Option` because the derive's codec reads a
 non-`Option` field as required, and a node with no layout sends no
 `$_layout`. The generated
 code reads it through `sittir_core::layout::Layout`, so an absent layout
@@ -6007,11 +5987,11 @@ node field's `#[wire(key)]` and the render body's unit framing
 (`RustBodyPrinter.unitSlot`, a `ListView`'s `units`) both use, which is the
 slot a node's `$_layout.units` entry names.
 
-### `packages/codegen/src/emitters/render-module.ts::wireKeyAttr`
+### `packages/codegen/src/emitters/render-module.ts::wireField`
 
-The `#[wire(key = "…")]` line above a node field: the property the
-derive's codec reads the field from and writes it under. Every field key
-prints through it.
+A public node field under its wire key, `#[wire(key = "…")]`: the property the
+derive's codec reads the field from and writes it under. Every keyed field is
+made by it.
 
 ### `packages/codegen/src/emitters/render-module.ts::LITERAL_TO_VARIANT_NAME`
 
@@ -10339,17 +10319,9 @@ filtered once here.
 // render_node_dispatch.
 ```
 
-### `packages/codegen/src/emitters/render-module.ts::boxedInEnum`
+### `packages/codegen/src/emitters/render-module.ts::choicePayload`
 
-Whether a choice holds a payload boxed: when the payload's node type is among the payloads the emission boxes (`ReadPrint.boxedPayloads`, which `emitRenderModule` derives with `boxedPayloadsOf`). Those hold every payload type over `PAYLOAD_CEILING_BYTES`, and the generated assertions (`payloadCeilingAssertions`) check each against rustc, so a choice is no larger than the ceiling plus its tag. Every choice the reader reads boxes the same types, so a payload passes between choices, a supertype's bridge to `AnyNode` included, as it is.
-
-### `packages/codegen/src/emitters/render-module.ts::choicePayloadType`
-
-The type a choice variant holds its payload as: the payload's node type, boxed when `boxedInEnum` says so. It records the payload in `ReadPrint.choicePayloads`, so every payload a choice holds is checked against the ceiling.
-
-### `packages/codegen/src/emitters/render-module.ts::payloadCeilingAssertions`
-
-One `const` assertion per payload any choice holds, each one way: a boxed payload must be over `PAYLOAD_CEILING_BYTES`, any other at most that. The boxed payloads are what the byte rule (`boxedPayloadsOf`) sized over the ceiling, so an assertion that fails names a payload whose layout the rule got wrong. Each assertion is its own item, so one build reports every payload on the wrong side. A boxed payload no choice holds is refused while printing. `renderNodeSupport` prints them after every choice.
+The type a choice variant holds a node as, unboxed: `boxPayloads` boxes it once every size is known.
 
 ### `packages/codegen/src/emitters/render-module.ts::emitSupertypeNodeEnum`
 
@@ -10362,10 +10334,10 @@ An enum with a payload variant (`supertypeViewed`) names its record view
 (`viewArg`) and writes the view's `KindOf` and `Render` from the functions
 that write its own.
 
-Each payload is written by `choicePayloadType`, boxed when it is pinned over the payload ceiling. The bridge to `AnyNode` passes a payload as it is, a box included, since both choices box the same types; a boxed supertype payload is unboxed to call its own bridge.
+Each payload is declared unboxed (`choicePayload`) and boxed afterwards by `boxPayloads`. The bridge to `AnyNode` passes a payload as it is, a box included, since both choices box the same types; a boxed supertype payload is unboxed to call its own bridge.
 
 Each member's claims (`claimSupertypeIds`) print as its `#[kind]` line
-(`variantKindLines`), which is what the derive's codec decodes from. A
+(`variantKindAttributes`), which is what the derive's codec decodes from. A
 fixed-literal member is a unit variant named by its kind: its bridge arm
 builds the unit and its `KindOf` arm answers the kind's own id.
 
@@ -10739,7 +10711,7 @@ Emits a concrete native node struct and its typed render/prepare implementations
 // Tokens are anonymous (named=false); patterns and keywords are named (named=true).
 ```
 
-Every field prints its wire key (`wireKeyAttr`): `$_layout` for the layout,
+Every field carries its wire key (`wireField`): `$_layout` for the layout,
 `_<storageName>` for a slot, `_delimiter` and `_separator` for a list's
 captured flank and separator, and each spacing site's own key. The derive
 expands the struct's codec from those keys.
@@ -10777,7 +10749,7 @@ optional.
 
 ```text
 // Generator-owned UntypedNode stores raw fields as `_<storageName>` top-level
-// keys, and each slot's field is keyed the same (`wireKeyAttr`), so the
+// keys, and each slot's field is keyed the same (`wireField`), so the
 // boundary reads storage keys directly. Named and unnamed slots alike.
 ```
 
@@ -12559,13 +12531,13 @@ The fold table it reads is `shownFolds`, the parser's own plus the relaxed keywo
 
 Records ids a printed type admits, so a slot typed by it can be checked against the other slots of its struct.
 
-### `packages/codegen/src/emitters/render-module.ts::variantKindLines`
+### `packages/codegen/src/emitters/render-module.ts::variantKindAttributes`
 
-The `#[kind(…)]` line of one choice variant. An alias envelope reads by its
+The `#[kind(…)]` attribute of one choice variant. An alias envelope reads by its
 display id alone; the other ids the decode claims for it are recorded for the
-pin check and printed in `decodes(…)`, ids the derive's codec decodes as the
-variant and its reader ignores. A variant the decode gives no id gets no line
-and is never read.
+pin check and given in `decodes(…)`, ids the derive's codec decodes as the
+variant and its reader ignores. A variant the decode gives no id gets no
+attribute and is never read.
 
 ### `packages/codegen/src/emitters/kind-id-rust.ts::foldedTokens`
 
@@ -14995,7 +14967,7 @@ The pieces every pinned Rust emitter writes: module paths of two, three and four
 
 ### `packages/codegen/src/emitters/render-module.ts::RustRenderModuleParts`
 
-What one `emitRenderModule` pass gives: `node.rs`, `records.ts`, the helper slot reads and the input `options.rs` is written from, which the pinned builders write afterwards.
+What one `emitRenderModule` pass gives: the inputs `node.rs`, `options.rs` and `records.ts` are written from, which the pinned builders write afterwards, and the helper slot reads.
 
 ### `packages/codegen/src/emitters/render-module.ts::RenderModuleDraft`
 
@@ -15003,7 +14975,7 @@ The render module before `options.rs` and the hash files are written, with the g
 
 ### `packages/codegen/src/emitters/render-module.ts::completeRenderModule`
 
-Writes `options.rs`, the two hash files and `records.ts` for a render module's parts. The hash covers the text of `node.rs` and `options.rs`, so it is taken once both are written.
+Writes `node.rs`, `options.rs`, the two hash files and `records.ts` for a render module's parts. The hash covers the text of `node.rs` and `options.rs`, so it is taken once both are written.
 
 ### `packages/codegen/src/emitters/inputs/render-module.ts::RenderHashEmitInput`
 
@@ -15031,12 +15003,56 @@ Writes one module's text from its emit input, as `generate.ts` does through the 
 
 ### `packages/codegen/src/emitters/inputs/render-module.ts::NodeRsItem`
 
-A piece of `node.rs`: for now, Rust text the emitter parses and splices in.
+A piece of `node.rs`: a struct or enum, a size assertion, or Rust text the emitter parses and splices in.
 
 ### `packages/codegen/src/emitters/inputs/render-module.ts::NodeRsEmitInput`
 
 What `src/render/node.rs` is written from: its pieces in order.
 
-### `packages/codegen/src/emitters/pinned/native-modules.ts::emitNodeRs`
+### `packages/codegen/src/emitters/pinned/render-node.ts::emitNodeRs`
 
-Writes `src/render/node.rs` through the pinned Rust builders, parsing each text piece with the pinned engine and placing its items in the file.
+Writes `src/render/node.rs` through the pinned Rust builders. Text pieces and attribute arguments are parsed with the pinned engine and placed in the file. Each piece starts after a blank line, before the comments it already leads with; size assertions that follow each other stay together.
+
+### `packages/codegen/src/emitters/inputs/render-module.ts::RustTypeInput`
+
+A Rust type as data: its name, its generic arguments (the const argument `true` among them), and its path when it is named in `sittir_core` or one of that crate's modules. The boxing rule sizes the same types the builders write.
+
+### `packages/codegen/src/emitters/inputs/render-module.ts::RustAttributeInput`
+
+An outer attribute: its name and, where it has them, its arguments as Rust text.
+
+### `packages/codegen/src/emitters/inputs/render-module.ts::RustFieldInput`
+
+A struct field with its attributes. `public` is `false` for a field only its own module reads, like a node's height.
+
+### `packages/codegen/src/emitters/inputs/render-module.ts::RustVariantInput`
+
+An enum variant with its attributes and the one type it holds, or none for a unit.
+
+### `packages/codegen/src/emitters/inputs/render-module.ts::RustDeclarationInput`
+
+A public struct or enum of `node.rs`: its attributes, its name, and its fields or variants.
+
+### `packages/codegen/src/emitters/inputs/render-module.ts::SizeAssertionInput`
+
+A `const` assertion on a type's Rust size, which fails the Rust build when the byte rule (`boxed-payloads.ts`) sized the type wrong. `exactly` holds for one size on 64-bit targets; `over` and `within` put a choice's payload on its side of the payload ceiling, boxed ones over it. Each assertion is its own item, so one build reports every type sized wrong.
+
+### `packages/codegen/src/emitters/rust-types.ts::rustType`
+
+A type `node.rs` names without a path.
+
+### `packages/codegen/src/emitters/rust-types.ts::coreType`
+
+A type at the root of `sittir_core`, named by its absolute path.
+
+### `packages/codegen/src/emitters/rust-types.ts::coreModuleType`
+
+A type in a module of `sittir_core`, named by its absolute path.
+
+### `packages/codegen/src/emitters/render-module.ts::Declared`
+
+One struct or enum of `node.rs` with the text of the impls that follow it. That text is written only once the boxed payloads are known, since an arm that hands a boxed payload on unboxes it; the declaration is what decides them.
+
+### `packages/codegen/src/emitters/boxed-payloads.ts::nodeSizesOf`
+
+The size in bytes of every declared struct and enum on a 64-bit target, by name, from declarations whose payloads are already boxed. Each becomes an `exactly` assertion (`SizeAssertionInput`).

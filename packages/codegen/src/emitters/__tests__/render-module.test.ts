@@ -3,7 +3,7 @@ import { completeRenderModule, type RustRenderModuleParts } from '../render-modu
 import type { NodeRsEmitInput, RenderHashEmitInput } from '../inputs/render-module.ts';
 
 const parts = (nodeRs: string): RustRenderModuleParts => ({
-	nodeRs: { path: 'node.rs', contents: nodeRs },
+	nodeInput: { items: [{ kind: 'text', text: nodeRs }] },
 	helperSlotReads: [],
 	optionsInput: {} as RustRenderModuleParts['optionsInput'],
 	recordsInput: {} as RustRenderModuleParts['recordsInput']
@@ -13,7 +13,7 @@ async function complete(grammar: 'rust' | 'python', nodeRs = 'fn render_a() {}')
 	const inputs = new Map<string, unknown>();
 	const emit = await completeRenderModule(grammar, parts(nodeRs), async (module, _path, input) => {
 		inputs.set(module, input);
-		return module === 'src/render/node.rs' ? (input as NodeRsEmitInput).items.map((item) => item.text).join('') : module;
+		return module === 'src/render/node.rs' ? JSON.stringify((input as NodeRsEmitInput).items) : module;
 	});
 	return { emit, hashRs: inputs.get('src/render/hash.rs') as RenderHashEmitInput, hashTs: inputs.get('src/hash.ts') as RenderHashEmitInput };
 }

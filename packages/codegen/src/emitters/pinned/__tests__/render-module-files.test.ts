@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { bootstrapDir, isBootstrapped } from '../../../bootstrap/bootstrap.ts';
+import type { RustTypeInput } from '../../inputs/render-module.ts';
 import { emitThroughPin } from './support.ts';
 
 const hash = { grammar: 'regex', renderDir: 'rust/crates/sittir-regex/src/render', hash: 'abc123' };
@@ -51,10 +52,84 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('node.rs through the pinned bui
 		const { text, diagnostics } = emitThroughPin('src/render/node.rs', {
 			items: [
 				{ kind: 'text', text: '// the header\n\nuse a::B;\n' },
-				{ kind: 'text', text: '/// Held.\npub struct C {\n    pub d: u8,\n}\n' }
+				{ kind: 'text', text: '/// Held.\n// Kept.\npub struct C {\n    pub d: u8,\n}\n' }
 			]
 		});
 		expect(diagnostics).toEqual([]);
-		expect(text.replace(/\s+/g, ' ').trim()).toBe('// the header use a::B; /// Held. pub struct C { pub d: u8, }');
+		expect(text).toBe('// the header\n\nuse a::B;\n\n/// Held.\n// Kept.\npub struct C {\n    pub d: u8,\n}\n');
+	});
+
+	it('writes a struct and an enum from their declarations, a blank line from what stands before them', () => {
+		const name = (at: string, ...args: RustTypeInput[]): RustTypeInput => ({ name: at, args });
+		const { text, diagnostics } = emitThroughPin('src/render/node.rs', {
+			items: [
+				{ kind: 'text', text: 'use a::B;' },
+				{
+					kind: 'declaration',
+					tag: 'struct',
+					attributes: [{ name: 'derive', args: 'Debug, ::sittir_core::Node' }, { name: 'node', args: 'kind = kind::A' }],
+					name: 'ANode',
+					fields: [
+						{
+							attributes: [{ name: 'wire', args: 'key = "_x"' }, { name: 'slot' }],
+							public: true,
+							name: 'x',
+							type: name('Option', { path: ['sittir_core'], name: 'SlotValue', args: [name('Box', name('CNode')), name('true')] })
+						},
+						{ attributes: [], public: false, name: 'height', type: name('u16') }
+					]
+				},
+				{
+					kind: 'declaration',
+					tag: 'enum',
+					attributes: [],
+					name: 'Choice',
+					variants: [
+						{ attributes: [{ name: 'kind', args: 'kind::A' }], name: 'A', payload: name('Box', name('ANode')) },
+						{ attributes: [], name: 'Blank' }
+					]
+				},
+				{ kind: 'text', text: 'impl A for Choice {}' }
+			]
+		});
+		expect(diagnostics).toEqual([]);
+		expect(text).toBe(
+			[
+				'use a::B;',
+				'',
+				'#[derive(Debug, ::sittir_core::Node)]',
+				'#[node(kind = kind::A)]',
+				'pub struct ANode {',
+				'    #[wire(key = "_x")]',
+				'    #[slot]',
+				'    pub x: Option<::sittir_core::SlotValue<Box<CNode>, true>>,',
+				'    height: u16,',
+				'}',
+				'',
+				'pub enum Choice {',
+				'    #[kind(kind::A)]',
+				'    A(Box<ANode>),',
+				'    Blank,',
+				'}',
+				'',
+				'impl A for Choice {}'
+			].join('\n')
+		);
+	});
+
+	it('asserts an exact size on 64-bit targets, and a payload on its side of the ceiling everywhere', () => {
+		const { text, diagnostics } = emitThroughPin('src/render/node.rs', {
+			items: [
+				{ kind: 'size', name: 'At', is: 'exactly', bytes: 40 },
+				{ kind: 'size', name: 'Over', is: 'over', bytes: 256 },
+				{ kind: 'size', name: 'At', is: 'within', bytes: 256 }
+			]
+		});
+		expect(diagnostics).toEqual([]);
+		const squashed = text.replace(/\s+/g, '');
+		expect(squashed).toContain('#[cfg(target_pointer_width="64")]const_:()=assert!(::core::mem::size_of::<At>()==40,"Atisnotthe40bytes');
+		expect(squashed).toContain('const_:()=assert!(::core::mem::size_of::<Over>()>256,"Overiswithinthe256-bytepayloadceiling,');
+		expect(squashed).toContain('const_:()=assert!(::core::mem::size_of::<At>()<=256,"Atisoverthe256-bytepayloadceiling,');
+		expect(squashed.match(/#\[cfg/g)).toHaveLength(1);
 	});
 });

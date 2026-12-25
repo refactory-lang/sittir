@@ -18,6 +18,7 @@ import { fixturesOutputPath } from '../validate/parity-fixtures.ts';
 import { FIXTURE_LINE_ENDINGS, makeNodeMapWith, withGeneratedIdTables } from '../../../codegen/src/__tests__/helpers/node-map-fixtures.ts';
 import { stableGrammars } from '../../../codegen/src/grammars.ts';
 import { nativeCrateRelDir } from '@sittir/model/grammars';
+import { nodeRsText } from '../../../codegen/src/emitters/__tests__/node-rs-text.ts';
 
 const repoRoot = fileURLToPath(new URL('../../../..', import.meta.url)).replace(/\/$/, '');
 
@@ -230,7 +231,7 @@ describe('render pipeline optimization — retained baseline convergence', () =>
 		const complete = await completeRenderModule('rust', emitted, async () => '');
 		expect(complete.hashRs.path).toBe('rust/crates/sittir-rust/src/render/hash.rs');
 		expect(complete.hashTs.path).toBe('packages/rust/src/hash.ts');
-		expect(emitted.nodeRs.path).toBe('rust/crates/sittir-rust/src/render/node.rs');
+		expect(complete.nodeRs.path).toBe('rust/crates/sittir-rust/src/render/node.rs');
 	});
 
 	it('writes extracted parity fixtures beside the grammar native crate', () => {
@@ -249,47 +250,48 @@ describe('render pipeline optimization — retained baseline convergence', () =>
 });
 
 describe('render pipeline optimization — views built as locals in the kind render fn', () => {
-	it('binds model-driven slot views from the walker-owned slot contract', () => {
+	it('binds model-driven slot views from the walker-owned slot contract', async () => {
 		const files = emittedTemplates({ function_item: concat(gate('name', slot('name')), text(' ')) });
 
 		const { nodeMap, generatedIdTables } = withGeneratedIdTables(makeMinimalNodeMap);
 		const emitted = emitRenderModule('rust', files, nodeMap, generatedIdTables, { joins: NO_JOINS });
-		expect(emitted.nodeRs.contents).not.toContain("Template<'a> {");
-		expect(emitted.nodeRs.contents).toContain('let name = node.name();');
-		expect(emitted.nodeRs.contents).not.toContain("    pub text: &'a str,");
-		expect(emitted.nodeRs.contents).not.toContain("    pub variant: &'a str,");
-		expect(emitted.nodeRs.contents).not.toContain("    pub children: ListView<'a>,");
-		expect(emitted.nodeRs.contents).not.toContain("    pub name_list: &'a [String],");
-		expect(emitted.nodeRs.contents).not.toContain('    pub name_leading_sep: bool,');
-		expect(emitted.nodeRs.contents).not.toContain('    pub name_trailing_sep: bool,');
-		expect(emitted.nodeRs.contents).not.toContain('.cloned().unwrap_or_default()');
+		const nodeRs = await nodeRsText(emitted);
+		expect(nodeRs).not.toContain("Template<'a> {");
+		expect(nodeRs).toContain('let name = node.name();');
+		expect(nodeRs).not.toContain("    pub text: &'a str,");
+		expect(nodeRs).not.toContain("    pub variant: &'a str,");
+		expect(nodeRs).not.toContain("    pub children: ListView<'a>,");
+		expect(nodeRs).not.toContain("    pub name_list: &'a [String],");
+		expect(nodeRs).not.toContain('    pub name_leading_sep: bool,');
+		expect(nodeRs).not.toContain('    pub name_trailing_sep: bool,');
+		expect(nodeRs).not.toContain('.cloned().unwrap_or_default()');
 	});
 
-	it('emits cardinality-aware children views for singular and repeated child slots', () => {
+	it('emits cardinality-aware children views for singular and repeated child slots', async () => {
 		const required = withGeneratedIdTables(makeRequiredChildrenNodeMap);
 		const optional = withGeneratedIdTables(makeOptionalChildrenNodeMap);
 		const repeated = withGeneratedIdTables(makeRepeatedChildrenNodeMap);
-		const requiredRs = emitRenderModule(
+		const requiredRs = await nodeRsText(emitRenderModule(
 			'rust',
 			emittedTemplates({ required_child_parent: slot('identifier') }),
 			required.nodeMap,
 			required.generatedIdTables,
 			{ joins: NO_JOINS }
-		).nodeRs.contents;
-		const optionalRs = emitRenderModule(
+		));
+		const optionalRs = await nodeRsText(emitRenderModule(
 			'rust',
 			emittedTemplates({ optional_child_parent: gate('identifier', slot('identifier')) }),
 			optional.nodeMap,
 			optional.generatedIdTables,
 			{ joins: NO_JOINS }
-		).nodeRs.contents;
-		const repeatedRs = emitRenderModule(
+		));
+		const repeatedRs = await nodeRsText(emitRenderModule(
 			'rust',
 			emittedTemplates({ repeated_child_parent: slot('identifier') }),
 			repeated.nodeMap,
 			repeated.generatedIdTables,
 			{ joins: NO_JOINS }
-		).nodeRs.contents;
+		));
 
 		expect(requiredRs).toContain('let identifier = node.identifier();');
 		expect(optionalRs).toContain('let identifier = View::new(node.identifier(), "{}");');
@@ -297,7 +299,7 @@ describe('render pipeline optimization — views built as locals in the kind ren
 		expect(repeatedRs).toContain('let identifier = ListView {');
 	});
 
-	it('keeps token-only singular children on direct node views so jjjj does not widen', () => {
+	it('keeps token-only singular children on direct node views so jjjj does not widen', async () => {
 		// Kind-named slots (docs/superpowers/specs/2026-05-17-kind-named-slots-design.md)
 		// give the token-only singular child its own kind-derived storage
 		// key (`kw_j`) on the node struct — there is no generic
@@ -311,13 +313,14 @@ describe('render pipeline optimization — views built as locals in the kind ren
 			generatedIdTables,
 			{ joins: NO_JOINS }
 		);
+		const nodeRs = await nodeRsText(emitted);
 
-		expect(emitted.nodeRs.contents).toContain('let kw_j = node.kw_j();');
-		expect(emitted.nodeRs.contents).not.toContain('let kw_j = ListView {');
+		expect(nodeRs).toContain('let kw_j = node.kw_j();');
+		expect(nodeRs).not.toContain('let kw_j = ListView {');
 		assertRustRenderRuntimeBehavior();
 	});
 
-	it('keeps choice-parent singular unnamed children on direct node views', () => {
+	it('keeps choice-parent singular unnamed children on direct node views', async () => {
 		// mergeChoiceBranches (PR-A) arm-lifts a choice-parent's unnamed
 		// child onto a merged `content` slot (ExpressionContentNodeSlot)
 		// on the node struct — not a generic `children` field.
@@ -329,15 +332,16 @@ describe('render pipeline optimization — views built as locals in the kind ren
 			generatedIdTables,
 			{ joins: NO_JOINS }
 		);
-		const renderStart = emitted.nodeRs.contents.indexOf('fn render_expression<');
-		const renderEnd = emitted.nodeRs.contents.indexOf('\n}', renderStart) + 2;
-		const renderBody = emitted.nodeRs.contents.slice(renderStart, renderEnd);
+		const nodeRs = await nodeRsText(emitted);
+		const renderStart = nodeRs.indexOf('fn render_expression<');
+		const renderEnd = nodeRs.indexOf('\n}', renderStart) + 2;
+		const renderBody = nodeRs.slice(renderStart, renderEnd);
 
 		expect(renderBody).toContain('let content = node.content();');
 		expect(renderBody).not.toContain('let content = ListView {');
 	});
 
-	it('keeps repeated unnamed children on direct Vec-backed node views', () => {
+	it('keeps repeated unnamed children on direct Vec-backed node views', async () => {
 		const { nodeMap, generatedIdTables } = withGeneratedIdTables(makeOptionalRepeatedChildrenNodeMap);
 		const emitted = emitRenderModule(
 			'rust',
@@ -346,34 +350,36 @@ describe('render pipeline optimization — views built as locals in the kind ren
 			generatedIdTables,
 			{ joins: NO_JOINS }
 		);
-		const renderStart = emitted.nodeRs.contents.indexOf('fn render_optional_repeated_child_parent<');
-		const renderEnd = emitted.nodeRs.contents.indexOf('\n}', renderStart) + 2;
-		const renderBody = emitted.nodeRs.contents.slice(renderStart, renderEnd);
+		const nodeRs = await nodeRsText(emitted);
+		const renderStart = nodeRs.indexOf('fn render_optional_repeated_child_parent<');
+		const renderEnd = nodeRs.indexOf('\n}', renderStart) + 2;
+		const renderBody = nodeRs.slice(renderStart, renderEnd);
 
 		expect(renderBody).toContain('let identifier = ListView {');
 		// The slot may hold no item (its fixture name says "optional"), and an
 		// empty list is `[]`: the field is a bare `Vec`, borrowed as the items.
-		expect(emitted.nodeRs.contents).toMatch(/pub identifier: Vec</);
+		expect(nodeRs).toMatch(/pub identifier: Vec</);
 		expect(renderBody).toContain('items: node.identifier(),');
 	});
 
-	it('keeps fallback repeated unnamed children on direct Vec-backed node views', () => {
+	it('keeps fallback repeated unnamed children on direct Vec-backed node views', async () => {
 		// Same kind-named slot (`identifier`, a possibly empty `Vec`) as the
 		// test above, exercised via the fallback (no custom jinja) render path.
 		const { nodeMap, generatedIdTables } = withGeneratedIdTables(makeOptionalRepeatedChildrenNodeMap);
 		const emitted = emitRenderModule('rust', emittedTemplates({}), nodeMap, generatedIdTables, { joins: NO_JOINS });
-		const renderStart = emitted.nodeRs.contents.indexOf('fn render_optional_repeated_child_parent<N: OptionalRepeatedChildParentFields + ?Sized>(');
+		const nodeRs = await nodeRsText(emitted);
+		const renderStart = nodeRs.indexOf('fn render_optional_repeated_child_parent<N: OptionalRepeatedChildParentFields + ?Sized>(');
 		expect(renderStart).toBeGreaterThan(-1);
-		const renderEnd = emitted.nodeRs.contents.indexOf('\n}', renderStart) + 2;
-		const renderBody = emitted.nodeRs.contents.slice(renderStart, renderEnd);
+		const renderEnd = nodeRs.indexOf('\n}', renderStart) + 2;
+		const renderBody = nodeRs.slice(renderStart, renderEnd);
 
-		expect(emitted.nodeRs.contents).toMatch(/pub identifier: Vec</);
+		expect(nodeRs).toMatch(/pub identifier: Vec</);
 		expect(renderBody).toContain('let identifier = node.identifier();');
 		expect(renderBody).toContain('for index in 0..::sittir_core::view::SlotItems::count(&identifier) {');
 		expect(renderBody).not.toContain('if let Some(items)');
 	});
 
-	it('renders choice parents through the parent helper without per-form typed helpers', () => {
+	it('renders choice parents through the parent helper without per-form typed helpers', async () => {
 		const { nodeMap, generatedIdTables } = withGeneratedIdTables(makeChoiceParentSingularChildrenNodeMap);
 		const emitted = emitRenderModule(
 			'rust',
@@ -382,18 +388,19 @@ describe('render pipeline optimization — views built as locals in the kind ren
 			generatedIdTables,
 			{ joins: NO_JOINS }
 		);
+		const nodeRs = await nodeRsText(emitted);
 		const source = readFileSync(resolve(repoRoot, 'packages/codegen/src/emitters/render-module.ts'), 'utf8');
 
-		expect(emitted.nodeRs.contents).toContain('fn render_expression<');
-		expect(emitted.nodeRs.contents).not.toContain('fn render_expression__form_identifier');
-		expect(emitted.nodeRs.contents).not.toContain('fn render_expression__form_integer');
+		expect(nodeRs).toContain('fn render_expression<');
+		expect(nodeRs).not.toContain('fn render_expression__form_identifier');
+		expect(nodeRs).not.toContain('fn render_expression__form_integer');
 		expect(source).not.toContain('function renderTypedPolymorphFn(');
 		expect(source).not.toContain('function renderTypedFormFn(');
 	});
 });
 
 describe('render pipeline optimization — level 3 direct render path', () => {
-	it('emits direct node-data render helpers and per-kind render functions instead of TemplateContext + GrammarMeta dispatch', () => {
+	it('emits direct node-data render helpers and per-kind render functions instead of TemplateContext + GrammarMeta dispatch', async () => {
 		const files = emittedTemplates({ function_item: gate('name', slot('name')) });
 
 		// Phase D: render_dispatch uses numeric KindId matching (Phase C migration).
@@ -439,30 +446,32 @@ describe('render pipeline optimization — level 3 direct render path', () => {
 		};
 
 		const emitted = emitRenderModule('rust', files, withGeneratedIdTables((kindEntries) => makeMinimalNodeMap(kindEntries)).nodeMap, generatedIdTables, { joins: NO_JOINS });
+		const nodeRs = await nodeRsText(emitted);
 
-		expect(emitted.nodeRs.contents).toContain(
+		expect(nodeRs).toContain(
 			'#![allow(dead_code, unused_imports, non_snake_case, non_camel_case_types, unused_mut, unused_variables, reason = "One template serves every grammar: a grammar need not use every emitted item, import or binding, and type names follow tree-sitter kind spellings")]'
 		);
 		// bridge.rs and dispatch.rs retired (PR-E2). No bridge/dispatch artifacts emitted.
 		expect(emitted).not.toHaveProperty('bridgeRs');
 		expect(emitted).not.toHaveProperty('dispatchRs');
 		// node.rs is the only render path — emits per-kind render functions.
-		expect(emitted.nodeRs.contents).toContain('fn render_function_item<');
-		expect(emitted.nodeRs.contents).not.toContain('TemplateContext');
-		expect(emitted.nodeRs.contents).not.toContain('pub struct RustGrammarMeta');
+		expect(nodeRs).toContain('fn render_function_item<');
+		expect(nodeRs).not.toContain('TemplateContext');
+		expect(nodeRs).not.toContain('pub struct RustGrammarMeta');
 	});
 
-	it('marks unguarded required template fields as hard-required', () => {
+	it('marks unguarded required template fields as hard-required', async () => {
 		const files = emittedTemplates({ function_item: concat(slot('name'), text(' ')) });
 		const { nodeMap, generatedIdTables } = withGeneratedIdTables(makeMinimalNodeMap);
 
 		const emitted = emitRenderModule('rust', files, nodeMap, generatedIdTables, { joins: NO_JOINS });
+		const nodeRs = await nodeRsText(emitted);
 
 		// Per-kind render logic is in node.rs (bridge.rs retired in PR-E2).
-		expect(emitted.nodeRs.contents).toContain('render_function_item(');
+		expect(nodeRs).toContain('render_function_item(');
 	});
 
-	it('routes unnamed children through the shared slot accessor path', () => {
+	it('routes unnamed children through the shared slot accessor path', async () => {
 		const generatedIdTables: GeneratedIdTables = { fieldIds: new Map(), folds: new Map(),
 			kindIds: {
 				required_child_parent: {
@@ -498,11 +507,12 @@ describe('render pipeline optimization — level 3 direct render path', () => {
 			generatedIdTables,
 			{ joins: NO_JOINS }
 		);
+		const nodeRs = await nodeRsText(emitted);
 
 		// bridge.rs retired (PR-E2) — render_nodedata_into/SlotAccessor no longer emitted.
 		// The node path emits direct struct field access, not slot accessors.
 		expect(emitted).not.toHaveProperty('bridgeRs');
-		expect(emitted.nodeRs.contents).toContain('render_required_child_parent(');
+		expect(nodeRs).toContain('render_required_child_parent(');
 	});
 
 	it('renders through the node path only, with no UntypedNode render bridge', () => {

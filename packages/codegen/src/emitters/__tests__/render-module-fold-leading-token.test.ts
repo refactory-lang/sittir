@@ -9,6 +9,7 @@ import { computeNodeSCC } from '../../compiler/scc.ts';
 import { emitRenderModule } from '../render-module.ts';
 import { runTemplateEmitter, stampStaticSpacing } from '../templates.ts';
 import { emittedTemplates } from './support/emitted-templates.ts';
+import { nodeRsText } from './node-rs-text.ts';
 
 const listOf = (item: string): string => `seq(field('item', $.${item}), repeat1(seq('|', field('item', $.${item}))))`;
 const barredOf = (item: string, closing = ''): string => `seq('|', field('item', $.${item}), repeat(seq('|', field('item', $.${item})))${closing})`;
@@ -37,7 +38,7 @@ async function emitted(merged: readonly string[]) {
 		stampStaticSpacing(nodeMap, 'demo', spaced, kindEntries, NO_JOINS)
 	).seamed;
 	const { droppedTokens } = runTemplateEmitter({ grammar: 'demo', nodeMap, kindEntries, renderRules, joins: NO_JOINS });
-	const rs = emitRenderModule('rust', emittedTemplates({ or_union: slot('item') }), nodeMap, generatedIdTables, { joins: NO_JOINS }).nodeRs.contents;
+	const rs = await nodeRsText(emitRenderModule('rust', emittedTemplates({ or_union: slot('item') }), nodeMap, generatedIdTables, { joins: NO_JOINS }));
 	const fn = rs.slice(rs.indexOf('fn render_or_union<'));
 	return {
 		dropped: droppedTokens.flatMap(({ tokens, misplaced }) => [...tokens, ...(misplaced ?? []).map(({ token }) => token)]),
