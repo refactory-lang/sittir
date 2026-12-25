@@ -1200,16 +1200,16 @@ type WidenBranches<T, Scalars, Strings, Depth extends number[], NsMap, Visited e
 	:
 			| TagEachArm<T, Scalars, Strings, Depth, NsMap, Visited>
 			| (IsSingleType<T> extends true
-					? WithNodesOf<BareArmsHeld<T, Scalars, Strings, Depth, NsMap, Visited>, Nodes> | LooseOrConfigBag<T, Scalars, Strings, Depth, NsMap, Visited>
-					: ExceptBagsAndArrays<WithNodesOf<BareArmsHeld<T, Scalars, Strings, Depth, NsMap, Visited>, Nodes>>);
+					? WithNodesOf<BareArmsHeld<T, Scalars, Strings, Depth, NsMap, Visited, Nodes>, Nodes> | LooseOrConfigBag<T, Scalars, Strings, Depth, NsMap, Visited>
+					: ExceptBagsAndArrays<WithNodesOf<BareArmsHeld<T, Scalars, Strings, Depth, NsMap, Visited, Nodes>, Nodes>>);
 
 /** @internal — `V` with only those nodes and tagged bags whose kind is one of `Nodes` ({@link BareNodesAt}). */
 type WithNodesOf<V, Nodes> = unknown extends Nodes ? V : V extends { readonly $type: infer K } ? (K extends Nodes ? V : never) : V;
 
 /** @internal — the bare slots of the kinds in `T`, without the kinds `T` holds only in a narrower form. */
-type BareArmsHeld<T, Scalars, Strings, Depth extends number[], NsMap, Visited extends number[]> = [NarrowedKindsOf<T>] extends [never]
-	? BareArms<T, Scalars, Strings, Depth, NsMap, Visited>
-	: ExceptKinds<BareArms<T, Scalars, Strings, Depth, NsMap, Visited>, NarrowedKindsOf<T>>;
+type BareArmsHeld<T, Scalars, Strings, Depth extends number[], NsMap, Visited extends number[], Nodes> = [NarrowedKindsOf<T>] extends [never]
+	? BareArms<T, Scalars, Strings, Depth, NsMap, Visited, Nodes>
+	: ExceptKinds<BareArms<T, Scalars, Strings, Depth, NsMap, Visited, Nodes>, NarrowedKindsOf<T>>;
 
 /** @internal — `V` without the config bags that have no tag, and without the arrays. Among several kinds the resolver
  *  reads a bag by its tag alone, so one a neighbour's bare slot would take untagged never gets there; and it hands an
@@ -1255,15 +1255,20 @@ type ExceptKinds<V, Kinds> = Exclude<V, { readonly $type: Kinds }>;
 /** @internal — {@link ExceptKinds} for the input of a slot that holds a list: of each item, and of an item given alone. */
 type ExceptItemKinds<V, Kinds> = V extends readonly unknown[] ? { readonly [I in keyof V]: ExceptKinds<V[I], Kinds> } : ExceptKinds<V, Kinds>;
 
-/** @internal — {@link BareArm} for each member of a union. */
+/** @internal — {@link BareArm} for each member of a union, without the kind ids that only the member's own slot places
+ *  ({@link PlacedIdsAt}) and that are not among `Nodes`: a slot of several kinds puts such a word in none of them. */
 type BareArms<
 	T,
 	Scalars,
 	Strings,
 	Depth extends number[],
 	NsMap,
-	Visited extends number[]
-> = T extends unknown ? BareArm<T, Scalars, Strings, Depth, NsMap, Visited> : never;
+	Visited extends number[],
+	Nodes
+> = T extends unknown ? (unknown extends Nodes ? BareArm<T, Scalars, Strings, Depth, NsMap, Visited> : Exclude<BareArm<T, Scalars, Strings, Depth, NsMap, Visited>, Exclude<HeldPlacedIds<T, NsMap>, Nodes>>) : never;
+
+/** @internal — the kind ids placed in the slot a holder reaches bare through `T`. */
+type HeldPlacedIds<T, NsMap> = T extends { readonly $type: infer K extends keyof NsMap & number } ? (NsMap[K] extends { readonly HeldBare: infer Key } ? PlacedIdsAt<T, Key> : never) : never;
 
 /** @internal — the members of `T` that are a kind id stored bare: numeric
  *  and NOT carrying a `KindEnum` / `Bitflag` brand (those are numbers too,
