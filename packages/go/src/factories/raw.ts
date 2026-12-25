@@ -5,174 +5,410 @@ import { dispatched, recordBuilders } from '@sittir/common/utils';
 
 export * from './objects.js';
 
-const backend = (): typeof O => recordBuilders<typeof O>() ?? O;
+const records = recordBuilders<typeof O>;
 
-export const buildSourceFile = dispatched(() => backend().buildSourceFile);
-export const buildSourceFileText = dispatched(() => backend().buildSourceFileText);
-export const buildPackageClause = dispatched(() => backend().buildPackageClause);
-export const buildImportDeclaration = dispatched(() => backend().buildImportDeclaration);
-export const buildImportSpec = dispatched(() => backend().buildImportSpec);
+export const buildSourceFile = /* @__PURE__ */ dispatched(() => records()?.buildSourceFile ?? O.buildSourceFile);
+export const buildSourceFileText = /* @__PURE__ */ dispatched(
+	() => records()?.buildSourceFileText ?? O.buildSourceFileText
+);
+export const buildPackageClause = /* @__PURE__ */ dispatched(
+	() => records()?.buildPackageClause ?? O.buildPackageClause
+);
+export const buildImportDeclaration = /* @__PURE__ */ dispatched(
+	() => records()?.buildImportDeclaration ?? O.buildImportDeclaration
+);
+export const buildImportSpec = /* @__PURE__ */ dispatched(() => records()?.buildImportSpec ?? O.buildImportSpec);
 export const buildDot = O.buildDot;
 export const buildBlankIdentifier = O.buildBlankIdentifier;
-export const buildImportSpecList = dispatched(() => backend().buildImportSpecList);
-export const buildConstDeclaration = dispatched(() => backend().buildConstDeclaration);
-export const buildConstSpec = dispatched(() => backend().buildConstSpec);
-export const buildVarDeclaration = dispatched(() => backend().buildVarDeclaration);
-export const buildVarSpec = dispatched(() => backend().buildVarSpec);
-export const buildVarSpecList = dispatched(() => backend().buildVarSpecList);
-export const buildFunctionDeclaration = dispatched(() => backend().buildFunctionDeclaration);
-export const buildMethodDeclaration = dispatched(() => backend().buildMethodDeclaration);
-export const buildTypeParameterList = dispatched(() => backend().buildTypeParameterList);
-export const buildTypeParameterDeclaration = dispatched(() => backend().buildTypeParameterDeclaration);
-export const buildParameterList = dispatched(() => backend().buildParameterList);
-export const buildParameterDeclaration = dispatched(() => backend().buildParameterDeclaration);
-export const buildVariadicParameterDeclaration = dispatched(() => backend().buildVariadicParameterDeclaration);
-export const buildTypeAlias = dispatched(() => backend().buildTypeAlias);
-export const buildTypeDeclaration = dispatched(() => backend().buildTypeDeclaration);
-export const buildTypeSpec = dispatched(() => backend().buildTypeSpec);
-export const buildExpressionList = dispatched(() => backend().buildExpressionList);
-export const buildParenthesizedType = dispatched(() => backend().buildParenthesizedType);
-export const buildGenericType = dispatched(() => backend().buildGenericType);
-export const buildTypeArguments = dispatched(() => backend().buildTypeArguments);
-export const buildPointerType = dispatched(() => backend().buildPointerType);
-export const buildArrayType = dispatched(() => backend().buildArrayType);
-export const buildImplicitLengthArrayType = dispatched(() => backend().buildImplicitLengthArrayType);
-export const buildSliceType = dispatched(() => backend().buildSliceType);
-export const buildStructType = dispatched(() => backend().buildStructType);
-export const buildNegatedType = dispatched(() => backend().buildNegatedType);
-export const buildFieldDeclarationList = dispatched(() => backend().buildFieldDeclarationList);
-export const buildFieldDeclaration = dispatched(() => backend().buildFieldDeclaration);
-export const buildInterfaceType = dispatched(() => backend().buildInterfaceType);
-export const buildMethodElem = dispatched(() => backend().buildMethodElem);
-export const buildTypeElem = dispatched(() => backend().buildTypeElem);
-export const buildMapType = dispatched(() => backend().buildMapType);
-export const buildFunctionType = dispatched(() => backend().buildFunctionType);
-export const buildBlock = dispatched(() => backend().buildBlock);
-export const buildStatementList = dispatched(() => backend().buildStatementList);
+export const buildImportSpecList = /* @__PURE__ */ dispatched(
+	() => records()?.buildImportSpecList ?? O.buildImportSpecList
+);
+export const buildConstDeclaration = /* @__PURE__ */ dispatched(
+	() => records()?.buildConstDeclaration ?? O.buildConstDeclaration
+);
+export const buildConstSpec = /* @__PURE__ */ dispatched(() => records()?.buildConstSpec ?? O.buildConstSpec);
+export const buildVarDeclaration = /* @__PURE__ */ dispatched(
+	() => records()?.buildVarDeclaration ?? O.buildVarDeclaration
+);
+export const buildVarSpec = /* @__PURE__ */ dispatched(() => records()?.buildVarSpec ?? O.buildVarSpec);
+export const buildVarSpecList = /* @__PURE__ */ dispatched(() => records()?.buildVarSpecList ?? O.buildVarSpecList);
+export const buildFunctionDeclaration = /* @__PURE__ */ dispatched(
+	() => records()?.buildFunctionDeclaration ?? O.buildFunctionDeclaration
+);
+export const buildMethodDeclaration = /* @__PURE__ */ dispatched(
+	() => records()?.buildMethodDeclaration ?? O.buildMethodDeclaration
+);
+export const buildTypeParameterList = /* @__PURE__ */ dispatched(
+	() => records()?.buildTypeParameterList ?? O.buildTypeParameterList
+);
+export const buildTypeParameterDeclaration = /* @__PURE__ */ dispatched(
+	() => records()?.buildTypeParameterDeclaration ?? O.buildTypeParameterDeclaration
+);
+export const buildParameterList = /* @__PURE__ */ dispatched(
+	() => records()?.buildParameterList ?? O.buildParameterList
+);
+export const buildParameterDeclaration = /* @__PURE__ */ dispatched(
+	() => records()?.buildParameterDeclaration ?? O.buildParameterDeclaration
+);
+export const buildVariadicParameterDeclaration = /* @__PURE__ */ dispatched(
+	() => records()?.buildVariadicParameterDeclaration ?? O.buildVariadicParameterDeclaration
+);
+export const buildTypeAlias = /* @__PURE__ */ dispatched(() => records()?.buildTypeAlias ?? O.buildTypeAlias);
+export const buildTypeDeclaration = /* @__PURE__ */ dispatched(
+	() => records()?.buildTypeDeclaration ?? O.buildTypeDeclaration
+);
+export const buildTypeSpec = /* @__PURE__ */ dispatched(() => records()?.buildTypeSpec ?? O.buildTypeSpec);
+export const buildExpressionList = /* @__PURE__ */ dispatched(
+	() => records()?.buildExpressionList ?? O.buildExpressionList
+);
+export const buildParenthesizedType = /* @__PURE__ */ dispatched(
+	() => records()?.buildParenthesizedType ?? O.buildParenthesizedType
+);
+export const buildGenericType = /* @__PURE__ */ dispatched(() => records()?.buildGenericType ?? O.buildGenericType);
+export const buildTypeArguments = /* @__PURE__ */ dispatched(
+	() => records()?.buildTypeArguments ?? O.buildTypeArguments
+);
+export const buildPointerType = /* @__PURE__ */ dispatched(() => records()?.buildPointerType ?? O.buildPointerType);
+export const buildArrayType = /* @__PURE__ */ dispatched(() => records()?.buildArrayType ?? O.buildArrayType);
+export const buildImplicitLengthArrayType = /* @__PURE__ */ dispatched(
+	() => records()?.buildImplicitLengthArrayType ?? O.buildImplicitLengthArrayType
+);
+export const buildSliceType = /* @__PURE__ */ dispatched(() => records()?.buildSliceType ?? O.buildSliceType);
+export const buildStructType = /* @__PURE__ */ dispatched(() => records()?.buildStructType ?? O.buildStructType);
+export const buildNegatedType = /* @__PURE__ */ dispatched(() => records()?.buildNegatedType ?? O.buildNegatedType);
+export const buildFieldDeclarationList = /* @__PURE__ */ dispatched(
+	() => records()?.buildFieldDeclarationList ?? O.buildFieldDeclarationList
+);
+export const buildFieldDeclaration = /* @__PURE__ */ dispatched(
+	() => records()?.buildFieldDeclaration ?? O.buildFieldDeclaration
+);
+export const buildInterfaceType = /* @__PURE__ */ dispatched(
+	() => records()?.buildInterfaceType ?? O.buildInterfaceType
+);
+export const buildMethodElem = /* @__PURE__ */ dispatched(() => records()?.buildMethodElem ?? O.buildMethodElem);
+export const buildTypeElem = /* @__PURE__ */ dispatched(() => records()?.buildTypeElem ?? O.buildTypeElem);
+export const buildMapType = /* @__PURE__ */ dispatched(() => records()?.buildMapType ?? O.buildMapType);
+export const buildFunctionType = /* @__PURE__ */ dispatched(() => records()?.buildFunctionType ?? O.buildFunctionType);
+export const buildBlock = /* @__PURE__ */ dispatched(() => records()?.buildBlock ?? O.buildBlock);
+export const buildStatementList = /* @__PURE__ */ dispatched(
+	() => records()?.buildStatementList ?? O.buildStatementList
+);
 export const buildEmptyStatement = O.buildEmptyStatement;
-export const buildExpressionStatement = dispatched(() => backend().buildExpressionStatement);
-export const buildSendStatement = dispatched(() => backend().buildSendStatement);
-export const buildReceiveStatement = dispatched(() => backend().buildReceiveStatement);
-export const buildIncStatement = dispatched(() => backend().buildIncStatement);
-export const buildDecStatement = dispatched(() => backend().buildDecStatement);
-export const buildAssignmentStatement = dispatched(() => backend().buildAssignmentStatement);
-export const buildShortVarDeclaration = dispatched(() => backend().buildShortVarDeclaration);
-export const buildLabeledStatement = dispatched(() => backend().buildLabeledStatement);
-export const buildEmptyLabeledStatement = dispatched(() => backend().buildEmptyLabeledStatement);
+export const buildExpressionStatement = /* @__PURE__ */ dispatched(
+	() => records()?.buildExpressionStatement ?? O.buildExpressionStatement
+);
+export const buildSendStatement = /* @__PURE__ */ dispatched(
+	() => records()?.buildSendStatement ?? O.buildSendStatement
+);
+export const buildReceiveStatement = /* @__PURE__ */ dispatched(
+	() => records()?.buildReceiveStatement ?? O.buildReceiveStatement
+);
+export const buildIncStatement = /* @__PURE__ */ dispatched(() => records()?.buildIncStatement ?? O.buildIncStatement);
+export const buildDecStatement = /* @__PURE__ */ dispatched(() => records()?.buildDecStatement ?? O.buildDecStatement);
+export const buildAssignmentStatement = /* @__PURE__ */ dispatched(
+	() => records()?.buildAssignmentStatement ?? O.buildAssignmentStatement
+);
+export const buildShortVarDeclaration = /* @__PURE__ */ dispatched(
+	() => records()?.buildShortVarDeclaration ?? O.buildShortVarDeclaration
+);
+export const buildLabeledStatement = /* @__PURE__ */ dispatched(
+	() => records()?.buildLabeledStatement ?? O.buildLabeledStatement
+);
+export const buildEmptyLabeledStatement = /* @__PURE__ */ dispatched(
+	() => records()?.buildEmptyLabeledStatement ?? O.buildEmptyLabeledStatement
+);
 export const buildFallthroughStatement = O.buildFallthroughStatement;
-export const buildBreakStatement = dispatched(() => backend().buildBreakStatement);
-export const buildContinueStatement = dispatched(() => backend().buildContinueStatement);
-export const buildGotoStatement = dispatched(() => backend().buildGotoStatement);
-export const buildReturnStatement = dispatched(() => backend().buildReturnStatement);
-export const buildGoStatement = dispatched(() => backend().buildGoStatement);
-export const buildDeferStatement = dispatched(() => backend().buildDeferStatement);
-export const buildIfStatement = dispatched(() => backend().buildIfStatement);
-export const buildForStatement = dispatched(() => backend().buildForStatement);
-export const buildForClause = dispatched(() => backend().buildForClause);
-export const buildRangeClause = dispatched(() => backend().buildRangeClause);
-export const buildExpressionSwitchStatement = dispatched(() => backend().buildExpressionSwitchStatement);
-export const buildExpressionCase = dispatched(() => backend().buildExpressionCase);
-export const buildDefaultCase = dispatched(() => backend().buildDefaultCase);
-export const buildTypeSwitchStatement = dispatched(() => backend().buildTypeSwitchStatement);
-export const buildTypeCase = dispatched(() => backend().buildTypeCase);
-export const buildSelectStatement = dispatched(() => backend().buildSelectStatement);
-export const buildCommunicationCase = dispatched(() => backend().buildCommunicationCase);
-export const buildParenthesizedExpression = dispatched(() => backend().buildParenthesizedExpression);
-export const buildCallExpression = dispatched(() => backend().buildCallExpression);
-export const buildVariadicArgument = dispatched(() => backend().buildVariadicArgument);
-export const buildSpecialArgumentList = dispatched(() => backend().buildSpecialArgumentList);
-export const buildArgumentList = dispatched(() => backend().buildArgumentList);
-export const buildSelectorExpression = dispatched(() => backend().buildSelectorExpression);
-export const buildIndexExpression = dispatched(() => backend().buildIndexExpression);
-export const buildSliceExpression = dispatched(() => backend().buildSliceExpression);
-export const buildTypeAssertionExpression = dispatched(() => backend().buildTypeAssertionExpression);
-export const buildTypeConversionExpression = dispatched(() => backend().buildTypeConversionExpression);
-export const buildTypeInstantiationExpression = dispatched(() => backend().buildTypeInstantiationExpression);
-export const buildCompositeLiteral = dispatched(() => backend().buildCompositeLiteral);
-export const buildLiteralValue = dispatched(() => backend().buildLiteralValue);
-export const buildLiteralElement = dispatched(() => backend().buildLiteralElement);
-export const buildKeyedElement = dispatched(() => backend().buildKeyedElement);
-export const buildFuncLiteral = dispatched(() => backend().buildFuncLiteral);
-export const buildUnaryExpression = dispatched(() => backend().buildUnaryExpression);
-export const buildBinaryExpression = dispatched(() => backend().buildBinaryExpression);
-export const buildQualifiedType = dispatched(() => backend().buildQualifiedType);
-export const buildIdentifier = dispatched(() => backend().buildIdentifier);
-export const buildIdentifier_unguarded = dispatched(() => backend().buildIdentifier_unguarded);
-export const buildRawStringLiteral = dispatched(() => backend().buildRawStringLiteral);
-export const buildInterpretedStringLiteral = dispatched(() => backend().buildInterpretedStringLiteral);
+export const buildBreakStatement = /* @__PURE__ */ dispatched(
+	() => records()?.buildBreakStatement ?? O.buildBreakStatement
+);
+export const buildContinueStatement = /* @__PURE__ */ dispatched(
+	() => records()?.buildContinueStatement ?? O.buildContinueStatement
+);
+export const buildGotoStatement = /* @__PURE__ */ dispatched(
+	() => records()?.buildGotoStatement ?? O.buildGotoStatement
+);
+export const buildReturnStatement = /* @__PURE__ */ dispatched(
+	() => records()?.buildReturnStatement ?? O.buildReturnStatement
+);
+export const buildGoStatement = /* @__PURE__ */ dispatched(() => records()?.buildGoStatement ?? O.buildGoStatement);
+export const buildDeferStatement = /* @__PURE__ */ dispatched(
+	() => records()?.buildDeferStatement ?? O.buildDeferStatement
+);
+export const buildIfStatement = /* @__PURE__ */ dispatched(() => records()?.buildIfStatement ?? O.buildIfStatement);
+export const buildForStatement = /* @__PURE__ */ dispatched(() => records()?.buildForStatement ?? O.buildForStatement);
+export const buildForClause = /* @__PURE__ */ dispatched(() => records()?.buildForClause ?? O.buildForClause);
+export const buildRangeClause = /* @__PURE__ */ dispatched(() => records()?.buildRangeClause ?? O.buildRangeClause);
+export const buildExpressionSwitchStatement = /* @__PURE__ */ dispatched(
+	() => records()?.buildExpressionSwitchStatement ?? O.buildExpressionSwitchStatement
+);
+export const buildExpressionCase = /* @__PURE__ */ dispatched(
+	() => records()?.buildExpressionCase ?? O.buildExpressionCase
+);
+export const buildDefaultCase = /* @__PURE__ */ dispatched(() => records()?.buildDefaultCase ?? O.buildDefaultCase);
+export const buildTypeSwitchStatement = /* @__PURE__ */ dispatched(
+	() => records()?.buildTypeSwitchStatement ?? O.buildTypeSwitchStatement
+);
+export const buildTypeCase = /* @__PURE__ */ dispatched(() => records()?.buildTypeCase ?? O.buildTypeCase);
+export const buildSelectStatement = /* @__PURE__ */ dispatched(
+	() => records()?.buildSelectStatement ?? O.buildSelectStatement
+);
+export const buildCommunicationCase = /* @__PURE__ */ dispatched(
+	() => records()?.buildCommunicationCase ?? O.buildCommunicationCase
+);
+export const buildParenthesizedExpression = /* @__PURE__ */ dispatched(
+	() => records()?.buildParenthesizedExpression ?? O.buildParenthesizedExpression
+);
+export const buildCallExpression = /* @__PURE__ */ dispatched(
+	() => records()?.buildCallExpression ?? O.buildCallExpression
+);
+export const buildVariadicArgument = /* @__PURE__ */ dispatched(
+	() => records()?.buildVariadicArgument ?? O.buildVariadicArgument
+);
+export const buildSpecialArgumentList = /* @__PURE__ */ dispatched(
+	() => records()?.buildSpecialArgumentList ?? O.buildSpecialArgumentList
+);
+export const buildArgumentList = /* @__PURE__ */ dispatched(() => records()?.buildArgumentList ?? O.buildArgumentList);
+export const buildSelectorExpression = /* @__PURE__ */ dispatched(
+	() => records()?.buildSelectorExpression ?? O.buildSelectorExpression
+);
+export const buildIndexExpression = /* @__PURE__ */ dispatched(
+	() => records()?.buildIndexExpression ?? O.buildIndexExpression
+);
+export const buildSliceExpression = /* @__PURE__ */ dispatched(
+	() => records()?.buildSliceExpression ?? O.buildSliceExpression
+);
+export const buildTypeAssertionExpression = /* @__PURE__ */ dispatched(
+	() => records()?.buildTypeAssertionExpression ?? O.buildTypeAssertionExpression
+);
+export const buildTypeConversionExpression = /* @__PURE__ */ dispatched(
+	() => records()?.buildTypeConversionExpression ?? O.buildTypeConversionExpression
+);
+export const buildTypeInstantiationExpression = /* @__PURE__ */ dispatched(
+	() => records()?.buildTypeInstantiationExpression ?? O.buildTypeInstantiationExpression
+);
+export const buildCompositeLiteral = /* @__PURE__ */ dispatched(
+	() => records()?.buildCompositeLiteral ?? O.buildCompositeLiteral
+);
+export const buildLiteralValue = /* @__PURE__ */ dispatched(() => records()?.buildLiteralValue ?? O.buildLiteralValue);
+export const buildLiteralElement = /* @__PURE__ */ dispatched(
+	() => records()?.buildLiteralElement ?? O.buildLiteralElement
+);
+export const buildKeyedElement = /* @__PURE__ */ dispatched(() => records()?.buildKeyedElement ?? O.buildKeyedElement);
+export const buildFuncLiteral = /* @__PURE__ */ dispatched(() => records()?.buildFuncLiteral ?? O.buildFuncLiteral);
+export const buildUnaryExpression = /* @__PURE__ */ dispatched(
+	() => records()?.buildUnaryExpression ?? O.buildUnaryExpression
+);
+export const buildBinaryExpression = /* @__PURE__ */ dispatched(
+	() => records()?.buildBinaryExpression ?? O.buildBinaryExpression
+);
+export const buildQualifiedType = /* @__PURE__ */ dispatched(
+	() => records()?.buildQualifiedType ?? O.buildQualifiedType
+);
+export const buildIdentifier = /* @__PURE__ */ dispatched(() => records()?.buildIdentifier ?? O.buildIdentifier);
+export const buildIdentifier_unguarded = /* @__PURE__ */ dispatched(
+	() => records()?.buildIdentifier_unguarded ?? O.buildIdentifier_unguarded
+);
+export const buildRawStringLiteral = /* @__PURE__ */ dispatched(
+	() => records()?.buildRawStringLiteral ?? O.buildRawStringLiteral
+);
+export const buildInterpretedStringLiteral = /* @__PURE__ */ dispatched(
+	() => records()?.buildInterpretedStringLiteral ?? O.buildInterpretedStringLiteral
+);
 export const buildNil = O.buildNil;
 export const buildTrue = O.buildTrue;
 export const buildFalse = O.buildFalse;
 export const buildIota = O.buildIota;
-export const buildRawStringLiteralContent = dispatched(() => backend().buildRawStringLiteralContent);
-export const buildInterpretedStringLiteralContent = dispatched(() => backend().buildInterpretedStringLiteralContent);
-export const buildEscapeSequenceArm1 = dispatched(() => backend().buildEscapeSequenceArm1);
-export const buildEscapeSequenceArm2 = dispatched(() => backend().buildEscapeSequenceArm2);
-export const buildEscapeSequenceArm3 = dispatched(() => backend().buildEscapeSequenceArm3);
-export const buildEscapeSequenceArm4 = dispatched(() => backend().buildEscapeSequenceArm4);
-export const buildEscapeSequenceArm5 = dispatched(() => backend().buildEscapeSequenceArm5);
-export const buildIntLiteralArm1 = dispatched(() => backend().buildIntLiteralArm1);
+export const buildRawStringLiteralContent = /* @__PURE__ */ dispatched(
+	() => records()?.buildRawStringLiteralContent ?? O.buildRawStringLiteralContent
+);
+export const buildInterpretedStringLiteralContent = /* @__PURE__ */ dispatched(
+	() => records()?.buildInterpretedStringLiteralContent ?? O.buildInterpretedStringLiteralContent
+);
+export const buildEscapeSequenceArm1 = /* @__PURE__ */ dispatched(
+	() => records()?.buildEscapeSequenceArm1 ?? O.buildEscapeSequenceArm1
+);
+export const buildEscapeSequenceArm2 = /* @__PURE__ */ dispatched(
+	() => records()?.buildEscapeSequenceArm2 ?? O.buildEscapeSequenceArm2
+);
+export const buildEscapeSequenceArm3 = /* @__PURE__ */ dispatched(
+	() => records()?.buildEscapeSequenceArm3 ?? O.buildEscapeSequenceArm3
+);
+export const buildEscapeSequenceArm4 = /* @__PURE__ */ dispatched(
+	() => records()?.buildEscapeSequenceArm4 ?? O.buildEscapeSequenceArm4
+);
+export const buildEscapeSequenceArm5 = /* @__PURE__ */ dispatched(
+	() => records()?.buildEscapeSequenceArm5 ?? O.buildEscapeSequenceArm5
+);
+export const buildIntLiteralArm1 = /* @__PURE__ */ dispatched(
+	() => records()?.buildIntLiteralArm1 ?? O.buildIntLiteralArm1
+);
 export const buildIntLiteralArm2 = O.buildIntLiteralArm2;
-export const buildIntLiteralArm3 = dispatched(() => backend().buildIntLiteralArm3);
-export const buildIntLiteralArm4 = dispatched(() => backend().buildIntLiteralArm4);
-export const buildIntLiteralArm5 = dispatched(() => backend().buildIntLiteralArm5);
-export const buildFloatLiteralArm1 = dispatched(() => backend().buildFloatLiteralArm1);
-export const buildFloatLiteralArm2 = dispatched(() => backend().buildFloatLiteralArm2);
-export const buildFloatLiteralArm3 = dispatched(() => backend().buildFloatLiteralArm3);
-export const buildFloatLiteralArm4Arm1 = dispatched(() => backend().buildFloatLiteralArm4Arm1);
-export const buildFloatLiteralArm4Arm2 = dispatched(() => backend().buildFloatLiteralArm4Arm2);
-export const buildFloatLiteralArm4Arm3 = dispatched(() => backend().buildFloatLiteralArm4Arm3);
-export const buildImaginaryLiteralArm1 = dispatched(() => backend().buildImaginaryLiteralArm1);
-export const buildImaginaryLiteralArm2 = dispatched(() => backend().buildImaginaryLiteralArm2);
-export const buildImaginaryLiteralArm3 = dispatched(() => backend().buildImaginaryLiteralArm3);
-export const buildImaginaryLiteralArm4 = dispatched(() => backend().buildImaginaryLiteralArm4);
-export const buildImaginaryLiteralArm5 = dispatched(() => backend().buildImaginaryLiteralArm5);
-export const buildImaginaryLiteralArm6 = dispatched(() => backend().buildImaginaryLiteralArm6);
-export const buildImaginaryLiteralArm7 = dispatched(() => backend().buildImaginaryLiteralArm7);
-export const buildImaginaryLiteralArm8 = dispatched(() => backend().buildImaginaryLiteralArm8);
-export const buildImaginaryLiteralArm9Arm1 = dispatched(() => backend().buildImaginaryLiteralArm9Arm1);
-export const buildImaginaryLiteralArm9Arm2 = dispatched(() => backend().buildImaginaryLiteralArm9Arm2);
-export const buildImaginaryLiteralArm9Arm3 = dispatched(() => backend().buildImaginaryLiteralArm9Arm3);
-export const buildCommentArm1 = dispatched(() => backend().buildCommentArm1);
-export const buildCommentArm2 = dispatched(() => backend().buildCommentArm2);
-export const buildSourceFileArm1 = dispatched(() => backend().buildSourceFileArm1);
-export const buildSourceFileArm2 = dispatched(() => backend().buildSourceFileArm2);
-export const buildImportSpecs = dispatched(() => backend().buildImportSpecs);
-export const buildTypeParameterDeclarations = dispatched(() => backend().buildTypeParameterDeclarations);
-export const buildParameterListElements = dispatched(() => backend().buildParameterListElements);
-export const buildTypeDeclarationElements = dispatched(() => backend().buildTypeDeclarationElements);
-export const buildTypeElems = dispatched(() => backend().buildTypeElems);
-export const buildFieldDeclarations = dispatched(() => backend().buildFieldDeclarations);
-export const buildInterfaceElems = dispatched(() => backend().buildInterfaceElems);
-export const buildStatements = dispatched(() => backend().buildStatements);
-export const buildCallExpressionArm1 = dispatched(() => backend().buildCallExpressionArm1);
-export const buildCallExpressionArm2 = dispatched(() => backend().buildCallExpressionArm2);
-export const buildArgumentListElements = dispatched(() => backend().buildArgumentListElements);
-export const buildTypes = dispatched(() => backend().buildTypes);
-export const buildLiteralValueElements = dispatched(() => backend().buildLiteralValueElements);
-export const buildImportSpecListArm = dispatched(() => backend().buildImportSpecListArm);
-export const buildImportSpecListGroup = dispatched(() => backend().buildImportSpecListGroup);
-export const buildConstDeclarationArm = dispatched(() => backend().buildConstDeclarationArm);
-export const buildConstSpecGroup = dispatched(() => backend().buildConstSpecGroup);
-export const buildVarSpecArm = dispatched(() => backend().buildVarSpecArm);
-export const buildTypeDeclarationGroup = dispatched(() => backend().buildTypeDeclarationGroup);
-export const buildTypeDeclarationArm = dispatched(() => backend().buildTypeDeclarationArm);
-export const buildFieldDeclarationListGroup = dispatched(() => backend().buildFieldDeclarationListGroup);
-export const buildFieldDeclarationArm = dispatched(() => backend().buildFieldDeclarationArm);
-export const buildInterfaceTypeGroup = dispatched(() => backend().buildInterfaceTypeGroup);
-export const buildStatementListGroup = dispatched(() => backend().buildStatementListGroup);
-export const buildStatementListArm = dispatched(() => backend().buildStatementListArm);
-export const buildReceiveStatementGroup = dispatched(() => backend().buildReceiveStatementGroup);
-export const buildSpecialArgumentListGroup = dispatched(() => backend().buildSpecialArgumentListGroup);
-export const buildChannelTypeBidirectional = dispatched(() => backend().buildChannelTypeBidirectional);
-export const buildChannelTypeSendOnly = dispatched(() => backend().buildChannelTypeSendOnly);
-export const buildChannelTypeReceiveOnly = dispatched(() => backend().buildChannelTypeReceiveOnly);
-export const buildRuneLiteralPlain = dispatched(() => backend().buildRuneLiteralPlain);
-export const buildRuneLiteralEscapedHexByte = dispatched(() => backend().buildRuneLiteralEscapedHexByte);
-export const buildRuneLiteralEscapedOctalByte = dispatched(() => backend().buildRuneLiteralEscapedOctalByte);
-export const buildRuneLiteralEscapedLittleU = dispatched(() => backend().buildRuneLiteralEscapedLittleU);
-export const buildRuneLiteralEscapedBigU = dispatched(() => backend().buildRuneLiteralEscapedBigU);
-export const buildRuneLiteralEscapedChar = dispatched(() => backend().buildRuneLiteralEscapedChar);
+export const buildIntLiteralArm3 = /* @__PURE__ */ dispatched(
+	() => records()?.buildIntLiteralArm3 ?? O.buildIntLiteralArm3
+);
+export const buildIntLiteralArm4 = /* @__PURE__ */ dispatched(
+	() => records()?.buildIntLiteralArm4 ?? O.buildIntLiteralArm4
+);
+export const buildIntLiteralArm5 = /* @__PURE__ */ dispatched(
+	() => records()?.buildIntLiteralArm5 ?? O.buildIntLiteralArm5
+);
+export const buildFloatLiteralArm1 = /* @__PURE__ */ dispatched(
+	() => records()?.buildFloatLiteralArm1 ?? O.buildFloatLiteralArm1
+);
+export const buildFloatLiteralArm2 = /* @__PURE__ */ dispatched(
+	() => records()?.buildFloatLiteralArm2 ?? O.buildFloatLiteralArm2
+);
+export const buildFloatLiteralArm3 = /* @__PURE__ */ dispatched(
+	() => records()?.buildFloatLiteralArm3 ?? O.buildFloatLiteralArm3
+);
+export const buildFloatLiteralArm4Arm1 = /* @__PURE__ */ dispatched(
+	() => records()?.buildFloatLiteralArm4Arm1 ?? O.buildFloatLiteralArm4Arm1
+);
+export const buildFloatLiteralArm4Arm2 = /* @__PURE__ */ dispatched(
+	() => records()?.buildFloatLiteralArm4Arm2 ?? O.buildFloatLiteralArm4Arm2
+);
+export const buildFloatLiteralArm4Arm3 = /* @__PURE__ */ dispatched(
+	() => records()?.buildFloatLiteralArm4Arm3 ?? O.buildFloatLiteralArm4Arm3
+);
+export const buildImaginaryLiteralArm1 = /* @__PURE__ */ dispatched(
+	() => records()?.buildImaginaryLiteralArm1 ?? O.buildImaginaryLiteralArm1
+);
+export const buildImaginaryLiteralArm2 = /* @__PURE__ */ dispatched(
+	() => records()?.buildImaginaryLiteralArm2 ?? O.buildImaginaryLiteralArm2
+);
+export const buildImaginaryLiteralArm3 = /* @__PURE__ */ dispatched(
+	() => records()?.buildImaginaryLiteralArm3 ?? O.buildImaginaryLiteralArm3
+);
+export const buildImaginaryLiteralArm4 = /* @__PURE__ */ dispatched(
+	() => records()?.buildImaginaryLiteralArm4 ?? O.buildImaginaryLiteralArm4
+);
+export const buildImaginaryLiteralArm5 = /* @__PURE__ */ dispatched(
+	() => records()?.buildImaginaryLiteralArm5 ?? O.buildImaginaryLiteralArm5
+);
+export const buildImaginaryLiteralArm6 = /* @__PURE__ */ dispatched(
+	() => records()?.buildImaginaryLiteralArm6 ?? O.buildImaginaryLiteralArm6
+);
+export const buildImaginaryLiteralArm7 = /* @__PURE__ */ dispatched(
+	() => records()?.buildImaginaryLiteralArm7 ?? O.buildImaginaryLiteralArm7
+);
+export const buildImaginaryLiteralArm8 = /* @__PURE__ */ dispatched(
+	() => records()?.buildImaginaryLiteralArm8 ?? O.buildImaginaryLiteralArm8
+);
+export const buildImaginaryLiteralArm9Arm1 = /* @__PURE__ */ dispatched(
+	() => records()?.buildImaginaryLiteralArm9Arm1 ?? O.buildImaginaryLiteralArm9Arm1
+);
+export const buildImaginaryLiteralArm9Arm2 = /* @__PURE__ */ dispatched(
+	() => records()?.buildImaginaryLiteralArm9Arm2 ?? O.buildImaginaryLiteralArm9Arm2
+);
+export const buildImaginaryLiteralArm9Arm3 = /* @__PURE__ */ dispatched(
+	() => records()?.buildImaginaryLiteralArm9Arm3 ?? O.buildImaginaryLiteralArm9Arm3
+);
+export const buildCommentArm1 = /* @__PURE__ */ dispatched(() => records()?.buildCommentArm1 ?? O.buildCommentArm1);
+export const buildCommentArm2 = /* @__PURE__ */ dispatched(() => records()?.buildCommentArm2 ?? O.buildCommentArm2);
+export const buildSourceFileArm1 = /* @__PURE__ */ dispatched(
+	() => records()?.buildSourceFileArm1 ?? O.buildSourceFileArm1
+);
+export const buildSourceFileArm2 = /* @__PURE__ */ dispatched(
+	() => records()?.buildSourceFileArm2 ?? O.buildSourceFileArm2
+);
+export const buildImportSpecs = /* @__PURE__ */ dispatched(() => records()?.buildImportSpecs ?? O.buildImportSpecs);
+export const buildTypeParameterDeclarations = /* @__PURE__ */ dispatched(
+	() => records()?.buildTypeParameterDeclarations ?? O.buildTypeParameterDeclarations
+);
+export const buildParameterListElements = /* @__PURE__ */ dispatched(
+	() => records()?.buildParameterListElements ?? O.buildParameterListElements
+);
+export const buildTypeDeclarationElements = /* @__PURE__ */ dispatched(
+	() => records()?.buildTypeDeclarationElements ?? O.buildTypeDeclarationElements
+);
+export const buildTypeElems = /* @__PURE__ */ dispatched(() => records()?.buildTypeElems ?? O.buildTypeElems);
+export const buildFieldDeclarations = /* @__PURE__ */ dispatched(
+	() => records()?.buildFieldDeclarations ?? O.buildFieldDeclarations
+);
+export const buildInterfaceElems = /* @__PURE__ */ dispatched(
+	() => records()?.buildInterfaceElems ?? O.buildInterfaceElems
+);
+export const buildStatements = /* @__PURE__ */ dispatched(() => records()?.buildStatements ?? O.buildStatements);
+export const buildCallExpressionArm1 = /* @__PURE__ */ dispatched(
+	() => records()?.buildCallExpressionArm1 ?? O.buildCallExpressionArm1
+);
+export const buildCallExpressionArm2 = /* @__PURE__ */ dispatched(
+	() => records()?.buildCallExpressionArm2 ?? O.buildCallExpressionArm2
+);
+export const buildArgumentListElements = /* @__PURE__ */ dispatched(
+	() => records()?.buildArgumentListElements ?? O.buildArgumentListElements
+);
+export const buildTypes = /* @__PURE__ */ dispatched(() => records()?.buildTypes ?? O.buildTypes);
+export const buildLiteralValueElements = /* @__PURE__ */ dispatched(
+	() => records()?.buildLiteralValueElements ?? O.buildLiteralValueElements
+);
+export const buildImportSpecListArm = /* @__PURE__ */ dispatched(
+	() => records()?.buildImportSpecListArm ?? O.buildImportSpecListArm
+);
+export const buildImportSpecListGroup = /* @__PURE__ */ dispatched(
+	() => records()?.buildImportSpecListGroup ?? O.buildImportSpecListGroup
+);
+export const buildConstDeclarationArm = /* @__PURE__ */ dispatched(
+	() => records()?.buildConstDeclarationArm ?? O.buildConstDeclarationArm
+);
+export const buildConstSpecGroup = /* @__PURE__ */ dispatched(
+	() => records()?.buildConstSpecGroup ?? O.buildConstSpecGroup
+);
+export const buildVarSpecArm = /* @__PURE__ */ dispatched(() => records()?.buildVarSpecArm ?? O.buildVarSpecArm);
+export const buildTypeDeclarationGroup = /* @__PURE__ */ dispatched(
+	() => records()?.buildTypeDeclarationGroup ?? O.buildTypeDeclarationGroup
+);
+export const buildTypeDeclarationArm = /* @__PURE__ */ dispatched(
+	() => records()?.buildTypeDeclarationArm ?? O.buildTypeDeclarationArm
+);
+export const buildFieldDeclarationListGroup = /* @__PURE__ */ dispatched(
+	() => records()?.buildFieldDeclarationListGroup ?? O.buildFieldDeclarationListGroup
+);
+export const buildFieldDeclarationArm = /* @__PURE__ */ dispatched(
+	() => records()?.buildFieldDeclarationArm ?? O.buildFieldDeclarationArm
+);
+export const buildInterfaceTypeGroup = /* @__PURE__ */ dispatched(
+	() => records()?.buildInterfaceTypeGroup ?? O.buildInterfaceTypeGroup
+);
+export const buildStatementListGroup = /* @__PURE__ */ dispatched(
+	() => records()?.buildStatementListGroup ?? O.buildStatementListGroup
+);
+export const buildStatementListArm = /* @__PURE__ */ dispatched(
+	() => records()?.buildStatementListArm ?? O.buildStatementListArm
+);
+export const buildReceiveStatementGroup = /* @__PURE__ */ dispatched(
+	() => records()?.buildReceiveStatementGroup ?? O.buildReceiveStatementGroup
+);
+export const buildSpecialArgumentListGroup = /* @__PURE__ */ dispatched(
+	() => records()?.buildSpecialArgumentListGroup ?? O.buildSpecialArgumentListGroup
+);
+export const buildChannelTypeBidirectional = /* @__PURE__ */ dispatched(
+	() => records()?.buildChannelTypeBidirectional ?? O.buildChannelTypeBidirectional
+);
+export const buildChannelTypeSendOnly = /* @__PURE__ */ dispatched(
+	() => records()?.buildChannelTypeSendOnly ?? O.buildChannelTypeSendOnly
+);
+export const buildChannelTypeReceiveOnly = /* @__PURE__ */ dispatched(
+	() => records()?.buildChannelTypeReceiveOnly ?? O.buildChannelTypeReceiveOnly
+);
+export const buildRuneLiteralPlain = /* @__PURE__ */ dispatched(
+	() => records()?.buildRuneLiteralPlain ?? O.buildRuneLiteralPlain
+);
+export const buildRuneLiteralEscapedHexByte = /* @__PURE__ */ dispatched(
+	() => records()?.buildRuneLiteralEscapedHexByte ?? O.buildRuneLiteralEscapedHexByte
+);
+export const buildRuneLiteralEscapedOctalByte = /* @__PURE__ */ dispatched(
+	() => records()?.buildRuneLiteralEscapedOctalByte ?? O.buildRuneLiteralEscapedOctalByte
+);
+export const buildRuneLiteralEscapedLittleU = /* @__PURE__ */ dispatched(
+	() => records()?.buildRuneLiteralEscapedLittleU ?? O.buildRuneLiteralEscapedLittleU
+);
+export const buildRuneLiteralEscapedBigU = /* @__PURE__ */ dispatched(
+	() => records()?.buildRuneLiteralEscapedBigU ?? O.buildRuneLiteralEscapedBigU
+);
+export const buildRuneLiteralEscapedChar = /* @__PURE__ */ dispatched(
+	() => records()?.buildRuneLiteralEscapedChar ?? O.buildRuneLiteralEscapedChar
+);
 export const buildTight = O.buildTight;
 export const buildSpace = O.buildSpace;
 export const buildTab = O.buildTab;
@@ -181,7 +417,9 @@ export const buildBlankline = O.buildBlankline;
 export const buildDoubleBlankline = O.buildDoubleBlankline;
 export const buildIndent = O.buildIndent;
 export const buildDedent = O.buildDedent;
-export const buildTypeConstraint = dispatched(() => backend().buildTypeConstraint);
+export const buildTypeConstraint = /* @__PURE__ */ dispatched(
+	() => records()?.buildTypeConstraint ?? O.buildTypeConstraint
+);
 
 export const _factoryMap = {
 	source_file: buildSourceFile,

@@ -576,6 +576,8 @@ Nearly all of the text's time goes to `_resolveBareText`, which tries every text
 - [ ] **Step 3: The facts and the emitter,** as above.
 - [ ] **Step 4: Gate.** Step 1's record is equal, refusal texts aside. Then the recipe's step 8, the validation report row for row.
 - [ ] **Step 5: A bundle holds what it reaches,** in a commit of its own, tests first. In each grammar, a bundle of one strict builder and a bundle of one coercer hold no builder and no coercer the first one doesn't reach. For python today, minified: `buildGlobalStatement` alone is 334 kB, 268 of them `objects.ts`, and `coerceToGlobalStatement` alone is 517 kB, where all coercers together are 538 kB. `.claude/architecture.md` calls the IR namespaces tree-shakeable, which is true only from here on.
+  - **The builder half is done, in a PR of its own, ahead of the task.** Each `raw.ts` builder names its own object-storage function and its call is marked pure; `packages/tools/tests/builder-tree-shake.test.ts` holds it in every grammar. The builder constants (kind ids, one short line each) stay in a bundle, because reading a member of the kind-id enum isn't provably free of effects.
+  - **Open:** the coercer half, with `coerce.ts`'s import of the builders and `_fromOptioned`.
 - [ ] **Step 6: Measure, for the PR text.** Per grammar, the built module minified and gzipped, and step 5's two bundles. Loose builds in both storages against `master`, beside `master` against itself. If a grammar's module grows or a loose build is slower than two equal trees differ, the numbers go to sittir-brainstorm before the PR.
 
 ### Task 15: Wrap
