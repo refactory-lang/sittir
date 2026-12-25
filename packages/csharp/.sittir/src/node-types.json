@@ -3496,16 +3496,6 @@
           }
         ]
       },
-      "expression": {
-        "multiple": true,
-        "required": false,
-        "types": [
-          {
-            "type": "expression",
-            "named": true
-          }
-        ]
-      },
       "initializer": {
         "multiple": false,
         "required": false,

@@ -1,0 +1,489 @@
+# Builders
+
+What a builder takes, what a node gives back, and what neither lets you write.
+
+**Status:** approved by the user (2026-12-25). What isn't built is marked here and in its section.
+
+| section | state |
+| --- | --- |
+| [1. A builder never writes wrong code](#1-a-builder-never-writes-wrong-code) | the principle. Keys, slots and texts are checked today |
+| [2. What a builder is given](#2-what-a-builder-is-given) | built. Its text still stands in the [factory surface notes](../../factory-surface-issues.md#the-contract-loose--strict--six-coercions) |
+| [3. Groups sit on their parent](#3-groups-sit-on-their-parent) | built |
+| [4. Optional branches and arms](#4-optional-branches-and-arms) | built, except [a node's type knows its arm](#a-nodes-type-knows-its-arm) ([plan](../plans/2026-12-02-arm-shapes.md)) |
+| [5. A parent that is only a choice](#5-a-parent-that-is-only-a-choice) | built |
+| [6. Forms](#6-forms) | built, except Rust's `..=b` as an expression, which the grammar doesn't read yet |
+| [7. Reading through a wrapper](#7-reading-through-a-wrapper) | built |
+| [8. Where a node may stand: contexts](#8-where-a-node-may-stand-contexts) | not built. `wire()` accepts the `contexts` key, and nothing reads it |
+| [9. What one node may hold: exclusions](#9-what-one-node-may-hold-exclusions) | not built |
+| [10. The order of modifiers, and a build no arm admits](#10-the-order-of-modifiers-and-a-build-no-arm-admits) | built |
+| [11. Parentheses](#11-parentheses) | the user writes this section |
+
+## 1. A builder never writes wrong code
+
+Wrong code is text that the language's parser or compiler refuses, or that reads back as another tree than the one that was built.
+
+| who can see it | what happens |
+| --- | --- |
+| the types | the call doesn't compile |
+| only the values: a parsed node, a value of a wide type, untyped code | by default the builder writes what it was given. It looks for nothing and does no extra work |
+| an engine created with `verifyStructure: 'runtime'` | the builder throws, and names the kind, the slot and the value |
+
+The user decided this for every rule of the kind on 2026-12-25 ("Write it; 'runtime' throws"), after deciding it for keys a kind doesn't have (2026-11-29: "I just don't want to give up runtime performance for a redundant check") and for parentheses (2026-12-23).
+
+- **One check always runs.** A text is tested against the pattern of the leaf it becomes, because the text decides which leaf that is.
+- **Checks are code.** The generator writes a kind's checks as tests on kind ids and slots. No generated table is read at run time, and nothing is looked up by a name (the user, 2026-12-23 and 2026-12-25). The keys and slots that `'runtime'` checks today still come from a table, `hooks.structure`; the rules of sections 8 and 9 don't join it.
+- **A check that is off costs nothing.** No argument is made for it and no function is called.
+- **Reading refuses nothing and marks nothing.** The parser accepted the source, so the node is read. It doesn't say that it breaks a rule, nor whether it was parsed or built. Who wants to know builds it again under `'runtime'`, as the validators do.
+- **The grammar stays the language's.** No rule is repeated for a place, no arm is taken away for a combination, and the `contexts` and `exclusions` of a grammar never reach the parser. A form the language's productions exclude is the grammar's to refuse, and a form they admit but the compiler refuses is a builder's.
+- **One place per rule.** The loose and the portable builders call the strict ones, so each check stands in one builder. Their types show a rule wherever they know the kind.
+
+**A key a kind doesn't have.** The loose builders' types refuse it at any depth, also in a value held in a variable. What is nested too deep for the types to open is refused as too deep, not let through. The strict builders' types refuse the key in an object written at the call. In a config held in a variable they let it through, and by default the key is dropped. `'runtime'` names it: `function_declaration: undeclared config key 'nme'`.
+
+**A node of another language, or of none.** The types refuse it: a node's `$type` is a member of its language's own enum, and a plain number is refused as well.
+
+## 2. What a builder is given
+
+There are two surfaces. The strict one takes nodes: each child is built by its own builder. The loose one is the default, and takes texts, numbers, arrays and plain objects as well. A setter takes what its builder takes in that slot, on both.
+
+The rules for the loose surface are in the [factory surface notes](../../factory-surface-issues.md#the-contract-loose--strict--six-coercions): what a text, an array, a plain object and a node become, and which kind a lone node goes into. They move into this section when the change that lets setters take a lone node is on `master`. Until then that text is the authority.
+
+## 3. Groups sit on their parent
+
+A group is a hidden sequence that binds slots to each other: the `(e: T)` of a catch clause, an operator with its operand in a comparison, one of the headers of a `for`. The parser needs it as a rule. Who builds doesn't need to know it: a group's slots belong to the parent, and the types say which of them come together.
+
+**Which rules are groups is stamped, not guessed.** Each step that makes a group stamps `annotations.hoisted` on the rule it makes: a variant lift in `edits`, a `groups:` entry, enrich's clause hoist, and link's group lift. The stamp is the only form of the fact, and every reader takes it from the rule it holds. A hidden rule that no step of sittir made has no stamp and is an ordinary hidden rule. An author who wants it on the parent declares `group()` in `edits` (`'.'` is the rule itself). `flatten()` does the same for a visible wrapper at one reference.
+
+A group keeps its class, its shape and its builder, but has no name on the flat `ir`. The name of a group that enrich made (`_<parent>_group<n>`) shows up only in diagnostics.
+
+**Its place on the parent** is one of five, decided once in the model and written into `node-model.json5`, where the tools read it:
+
+| place | which group | how it is given |
+| --- | --- | --- |
+| arm | one arm of a choice in a single-valued slot | under the arm's name: `ir.exceptClause.exception.list({ exception: [a, b], body })` |
+| flatten | a group that stands at most once and is the slot's only kind | its keys are the parent's keys: `ir.catchClause({ parameter, type, body })` |
+| elements | a group in a list | an array of its configs: `ir.comparisonOperator({ left, comparators: [{ operators, primaryExpression }] })` |
+| tuple | a group whose own builder takes items | those items as one array: `ir.structPattern({ type, fields: [a, b] })` |
+| forwarded | a group that is all its parent holds | the parent takes the group's config |
+
+- **An arm's name** is its variant's name, or its kind without the parent's prefix. It mounts whatever else the parent chooses, so arms of two slots chain. An arm's builder takes the parent's config with the arm's keys in place of the slot. Where they can't stand there, because both have a key of that name or the arm stands inside another arm, the arm's config is given whole under the slot.
+- **A group whole, or its keys** (the user, 2026-11-21). A config gives a flattened group as a node under its slot, or gives its keys, or neither, on the strict and the loose surface alike. `catchClause({ body, catchClauseGroup: g, parameter })` is a type error.
+- **A flattened key that meets another key** of the parent takes the slot's name in front: the group's `left` in slot `binaryIn` is `binaryInLeft`.
+- **A list that enrich lifted** (`_arguments_elements`) is no group here. Its parent takes the items, or options and items, or the list node ([section 7](#7-reading-through-a-wrapper)).
+
+`sittir tool` counts the groups that no place reaches; the count is zero in every grammar.
+
+## 4. Optional branches and arms
+
+### An optional branch
+
+Slots that come together are typed together, with a group or without one (the user, 2026-11-21). A typescript float spells its exponent in one optional branch inside a token, where no group can stand. The builder's arguments are a union of tuples:
+
+```ts
+type Present = Base & { exponent: E; exponentSign?: S };
+type Absent = Base & { exponent?: never; exponentSign?: never };
+type BuildArgs =
+	| [config: Present, options?: { marker?: 'e' | 'E' }]
+	| [config: Present | Absent, options?: { marker?: never }];
+```
+
+`{ integer: 1, exponentSign: '+' }` and `{ integer: 1 }, { marker: 'E' }` are type errors. It is a union of tuples because `ArgsOf` and `Parameters` read only the last signature of an overload. The second tuple takes both shapes, so a config held in a variable still builds. A flag is not a slot and is outside this rule.
+
+### One config per arm
+
+A kind whose choice holds arms with different slots takes one config per arm (the user, 2026-11-22). Java's cast holds `types` and `value`, or its other arm:
+
+```ts
+type BuildArgs =
+	| [config: { types: Type[]; value: V; castExpressionArm?: never }]
+	| [config: { castExpressionArm: Arm; types?: never; value?: never }];
+```
+
+Mixing the arms is a type error, and so is an empty config, unless the choice has an empty arm. A slot every arm holds stands in each tuple. Arms that differ only in flags take one config.
+
+### `$has` tells the shapes apart
+
+`n.$has('exponent')` narrows a node to the shape with the branch, and its false side to the shape without (the user, 2026-11-22). It is one read of the node's own getter, the same in both storages. It narrows only for a name whose presence decides the shape: a slot the branch requires and has no default for, or a flattened group's slot or its one required key. For any other slot it answers a boolean.
+
+A node of such a kind is typed with the branch or without it (the user, 2026-11-21). Without it, its setters take only a slot the branch requires: `n.$with.exponent(2)` gives the node a branch, and `n.$with.exponentSign('+')` is a type error. With it, clearing a required slot clears the whole branch.
+
+### A setter crosses arms
+
+Setting a slot that only another arm holds gives that arm and clears the slots only the old arm held (the user, 2026-11-23): on the `= 1` of rust's `#[a = 1]`, `$with.arguments(x)` gives `(x)`. A slot every arm holds keeps its value. Clearing a slot its arm requires is a type error, unless the choice has an empty arm.
+
+This is not an [exclusion](#9-what-one-node-may-hold-exclusions). An arm says which slots a node has. An exclusion forbids two facts that the arm has room for, and there a setter clears nothing.
+
+### A node's type knows its arm
+
+*Not built.* A kind whose arms hold different slots types its node per arm, and `$has` narrows it to an arm (the user, 2026-12-02). A setter that would leave a slot the new arm needs unset, or keep a value the new arm doesn't admit, is missing from the type of the arm it would cross from. Moving a node to such an arm is a build. So go's `n.$with.names(['f'])` on the embedded field `*T` is a type error, and on a node that `n.$has('names')` narrows to the named arm it is offered.
+
+- **What `$has` narrows.** The arms that hold a slot, when each of them requires it. Its false side gives the other arms. An arm that no single slot tells apart is reached by several guards.
+- **What counts as set.** A slot the old arm requires. A slot it holds optionally may be unset, so the types can't show that the crossing is complete: go's `$with.capacity(k)` is missing on `a[i:j]`, and `a[i:j:k]` is a build.
+- **What the new arm admits.** A kept value is judged by its kind, as the new arm's own content of the slot names it. Spellings inside one kind are outside this rule.
+- **One source.** The builder's arguments, the node's shapes and the setters read one fact per arm that the compiler writes for the kind.
+
+## 5. A parent that is only a choice
+
+A kind whose rule is nothing but a choice of its variants is a supertype, and its variants are its subtypes. It has no node of its own, no `content` slot and no builder: the variant stands directly in the slot. `ir.<parent>` remains as the place of its variants' builders, `ir.withClause.bare(…)`, and its type is the union of them.
+
+- **Which parents.** Every arm is a `variant()` or an enrich lift that carries one, and is a kind of its own; the parent is no extra; and no rule uses its name as an alias's value. Any other parent keeps its node.
+- **Every variant is a kind,** in the parser and in sittir, also one over a single symbol or a single token. A variant the parser would never show (a hidden rule with no token of its own and at most one named child) is no variant, and its parent isn't only a choice.
+- **A copy of a variant under a name of its own** stands beside the variants: typescript's `constructor_declaration` is a subtype of the class body's methods. It has no variant name, and claims on the variant it copies don't reach it.
+- **Edits reach through it.** At such a parent, a choice position followed by `/k` is variant `k`, and any other position is that position in every variant. A position that a variant lacks is an error that names the variant.
+- **Guards.** Each route `ir.<kind>.<form>` has a guard `is.<kind>.<form>` beside it, made from the same fact. It is true for what the route builds and for a parsed node in that form, and false for a sibling. An arm that stores a token is no form but an enum value, and has no guard.
+
+**Arms told apart by kind** (the user, 2026-11-23). One `variant()` can take several arms: `'*'` names every arm that no other key names. A blank name with `default: true` is the variant `<parent>_default`, which `build.<parent>(…)` builds:
+
+```ts
+binary_expression: { 24: variant('in'), '*': variant('', { default: true }) },
+```
+
+`a + b` reads as `binary_expression_default` and `#x in y` as `binary_expression_in`. `is.binaryExpression` holds for both. A `conflicts` entry that names the parent means the default kind. Arms that take the same variant name are one kind, at the first arm's place: java's `x++` and `x--` are `postfix`, `++x` and `--x` are `prefix`. A variant name is refused on keys that aren't arms of one choice, and on `'*'` with another key. A blank name needs `default: true`, and is never taken by two keys.
+
+## 6. Forms
+
+A form is a builder of a kind with some of its token choices fixed. The grammar declares it with `refine()`; the parser and the tree don't change.
+
+```ts
+edits: {
+	member_expression: {
+		1: field('operator'),
+		'.': refine({ dot: { 'operator:': '.' }, optional: { 'operator:': '?.' } }, { default: 'dot' })
+	}
+}
+```
+
+| call | gives |
+| --- | --- |
+| `ir.memberExpression.optional({ object, property })` | `a?.b` |
+| `ir.memberExpression({ object, property })` | `a.b`: the default form |
+| `ir.memberExpression({ object, operator: '?.', property })` | `a?.b` |
+| `ir.memberExpression.optional({ object, operator: '.', property })` | a type error: the form fixes `operator` |
+
+- **What a form selects.** An arm by its text, or by its index: a string, or a kind whose text is always the same (`optional_chain`). An arm with content of its own can't be selected; that is `refine-config-invalid`.
+- **What a form fixes has no setter:** "the form 'defines'" (the user, 2026-11-15). Its builder returns the kind's node with each fixed slot narrowed to what the form sets (the user, 2026-12-23: "Yes, per form"). A read gives the kind.
+- **The default form.** `{ default: 'dot' }` names it. The bare builder then takes the config with the fixed slots or without them, all together; a loose call that gives only some of them is refused. A kind without a declared default needs them all. `T.X.Config` is the bare builder's config.
+- **A form is added beside the kind's other routes,** never instead of them. A form with the name of a route or of a place on the kind fails generation.
+- **A form that leaves one slot takes that slot's value,** as a kind with one slot does (the user, 2026-12-22): csharp's `prefixUnaryExpression.bang(x)`, typescript's `objectType.curly(a, b)`. The loose surface takes the config too, and a bare builder whose default leaves one slot takes the value, or the config with the fixed slot. This also holds for the forms named after a token.
+- **One name per form.** A token that a declared form fixes gets no second form named after the token (the user, 2026-12-22).
+- **An edited kind keeps its place in the rule order.** Naming a kind that a step made in `edits` moves no kind id.
+
+**Rust's ranges** (the user, 2026-12-22). Expressions and patterns are built the same way, and neither needs the operator. The names are the vocabulary's:
+
+| Rust | call, on `ir.rangeExpression` and on `ir.rangePattern` |
+| --- | --- |
+| `a..b` | `bounded({ start: a, end: b })`, the default, also `bounded.exclusive` |
+| `a..=b` | `bounded.inclusive({ start: a, end: b })` |
+| `a...b` | `bounded.legacy({ start: a, end: b })` |
+| `..b` | `upperBounded(b)`, the default, also `upperBounded.exclusive` |
+| `..=b` | `upperBounded.inclusive(b)` |
+| `a..` | `lowerBounded(a)` |
+| `..`, expressions only | `unbounded()` |
+
+`..=b` isn't in the expression grammar yet. The change that adds it also refines `range_expression_upper_bounded`, and binds `..=` to `expression.range.inclusive`.
+
+## 7. Reading through a wrapper
+
+Some kinds only hold another one between fixed tokens: `type_parameters` is `<`, a list, `>`. A slot that can hold only such a wrapper gives what is inside it: `fn.typeParameters()` is `[T, U]`, and `$with.typeParameters(T, U)` sets it.
+
+### The rule
+
+It holds wherever its three conditions do (the user, 2026-11-15: "The rule wherever it holds", "Hoist all that meet the rule"):
+
+1. the wrapper has one slot, and that slot holds nodes;
+2. every other child of the wrapper is a token it always spells, so it has no fact that the holder couldn't rebuild;
+3. the holder's slot admits only that wrapper.
+
+- **Tokens that count as always spelled:** a separator between the items; a zero-width token of the parser, such as python's indent; and an optional trailing separator. The last one is a fact, but it stays on the wrapper (the user, 2026-11-16: "Hoist; separator via the tree"), so `c[1,]` and `c[1]` both read `[1]`, and a set through the wrapper keeps the comma.
+- **Not when the wrapper's presence says something:** its slot may be empty and the holder's slot is optional, as in `new Foo` and `new Foo()`.
+- **Never a leaf.** Rust's `'a` would read as an identifier.
+- **It composes.** When the wrapper's slot admits only another wrapper, the read goes through both. It stops at a slot that admits more than one kind, and where a list of wrappers meets a wrapper that holds a list: regex's `a|b` and `ab` would read the same (the user, 2026-11-17: "The chain stops there").
+
+`sittir tool hoist-census` prints every slot the rule holds at, with its chain, and a test pins the counts: rust 107, typescript 113, python 66, regex 8, scm 3. The user approved the change to the surface in 2026-11 from that list.
+
+### One stamp
+
+The model decides the rule once per holder slot and stamps the slot with its chain, the wrapper kinds from the outside in. Getters, setters, builders, guards and the portable reader read the stamp. It is a view of the JavaScript side only (the user, 2026-11-15: "Here this has to be client side only"): the grammar, the tree, the kind ids and the crates don't change, and cursors and queries still meet the wrapper as a node.
+
+- **Get.** The slot's name stays. The read goes through each wrapper and returns the last one's content: a list when any step holds a list. A list whose wrapper is there with no items reads as `[]`; `undefined` means that the wrapper is absent (the user, 2026-11-18). A list that is never empty reads as a non-empty array.
+- **Set.** The setter takes what is inside, `$with.parameters(a, b)` or `$with.parameters([a, b])` (the user, 2026-12-17: "Both: items or one array"). One array is the list of items, never one item. When the wrapper is there, the setter replaces what it holds and leaves the wrapper with its own facts: `$with.parameters(a, b, c)` on `def f(a, b,):` gives `def f(a, b, c,):` (the user, 2026-11-15: "Set through the existing wrapper"). When it isn't, the setter builds it with its own builder.
+- **The wrapper itself is input too** (the user, 2026-11-18: "Input also admits the wrapper"). A builder and a setter take a wrapper of the chain whole, with what it holds.
+- **Build.** A builder takes what is inside, on both surfaces.
+- **To reach the wrapper,** go through the tree. No second getter returns it (the user, 2026-11-15).
+- **Two lists in one slot.** A slot that holds either of two lists that both build from items takes a node: regex's `pattern` can't know whether `(a, b)` is `a|b` or `ab`.
+- **What a form fixes** is never on a chain, since a chain runs only through node slots.
+- **The portable reader** stops at a wrapper that is a path of its own or that a binding matches inside: python's `else_clause` reads as `clause.else` (the user, 2026-11-18: "Portable reads the path").
+
+### Slots that read something else
+
+| slot | source | read | a setter |
+| --- | --- | --- | --- |
+| typescript's `parameters`, at functions and methods | `f()` | `undefined` | fills the parentheses; `undefined` empties them |
+| | `f(a, b)` | a list node whose `items()` are `[a, b]` | replaces what is in the parentheses |
+| | `f(this: T, a)` | the form with a receiver: `receiver()`, and the group with the rest | the same |
+| typescript's setter `set x(v) {}` | `(v)` or `(v,)` | `parameter()` is `v` | replaces `v` and keeps the comma (the user, 2026-12-08) |
+| rust's `parameters` | `f()`, `f(a: u8)`, `f(&self, a: u8)` | as typescript's | the same |
+| rust's `externModifier` at an extern block | `extern "C" {}` | the text `"C"` | replaces the ABI |
+| | `extern {}` | `undefined` | `undefined` removes the ABI and keeps `extern` |
+| typescript's `arguments` at a tagged call | `` tag`a${b}` `` | the parts of the template | replaces them inside the backticks |
+| typescript's `elements` at an import's attributes | `with { type: "json" }` | the properties | replaces them inside the braces |
+
+A receiver's group isn't read through: `(this: T,)` is a group with no items, so its presence is a fact. A template, an object or an `extern` at a slot that also admits other kinds stays a node.
+
+## 8. Where a node may stand: contexts
+
+*Not built.* `break` belongs in a loop, `return` in a function, `self` in an associated function. The parser accepts them anywhere, and the language's compiler refuses them. These are the early errors that the [census of what the parsers accept too much](../probes/2026-10-15-grammar-over-acceptance/README.md) left outside the grammars.
+
+A grammar declares its contexts as data for the builders: which kinds need a context, which slots provide it, and which slots nothing passes that still needs it. The compiler resolves the block once, after link, and stamps each kind and slot with what concerns it. The emitters read only the stamps. A name that doesn't resolve stops the generation, never a build.
+
+### The terms
+
+The contexts are names of the vocabulary, declared once in `packages/types/src/vocabulary/builder-contexts.ts` as an ordered tuple. `BuilderContext` is its element type. A grammar's block uses only these names, and one that needs a new name adds it to the vocabulary first.
+
+| term | needed by | provided by |
+| --- | --- | --- |
+| `Break` | `break` | a loop or a `switch` |
+| `Continue` | `continue` | a loop |
+| `Return` | `return` | a function body |
+| `Await` | `await`, and loops that await | an async function, or a file whose top level may await |
+| `Yield` | `yield` | a generator |
+| `NewTarget` | `new.target` | a function that is no arrow, or a class body |
+| `Abstract` | an abstract member | an abstract class's body |
+| `Visibility` | a visibility or accessibility modifier | the places where the language permits one |
+| `Receiver` | a receiver (`self`) | an impl or trait body |
+| `Variadic` | a C-variadic parameter (`...`) | an extern block, or a function pointer type |
+| `Nonlocal` | `nonlocal` | a function body |
+
+### The block
+
+`contexts` is a key of `wire()`'s config, a function of `$` with one entry per term. `wire()` checks its names and hands it to the compiler; the grammar that tree-sitter sees doesn't have it. Five of TypeScript's:
+
+```ts
+contexts: ($) => {
+	const loops = [$.for_statement, $.for_in_statement, $.while_statement, $.do_statement].map((kind) => slot(kind, 'body'));
+	const functions = [$.function_declaration, $.function_expression, $.generator_function_declaration, $.generator_function, $.method_definition_plain];
+	const bodies = functions.map((kind) => slot(kind, 'body'));
+	const arrow = slot($.arrow_function, 'body');
+	const classBodies = [slot($.class_body, 'members'), slot($.class_static_block, 'body')];
+	return {
+		Break: {
+			requiredBy: [$.break_statement],
+			providedAt: [...loops, slot($.switch_statement, 'body'), slot($.labeled_statement, 'body')],
+			boundedAt: [...bodies, arrow, ...classBodies]
+		},
+		Return: { requiredBy: [$.return_statement], providedAt: [...bodies, arrow], boundedAt: classBodies },
+		Await: {
+			requiredBy: [$.await_expression, when($.for_in_statement, 'async')],
+			providedAt: [...[...functions, $.arrow_function].map((kind) => slot(when(kind, 'async'), 'body')), slot($.program, 'statements')],
+			boundedAt: [...bodies, arrow, ...classBodies]
+		},
+		Yield: {
+			requiredBy: [$.yield_expression, $.yield_expression_delegate],
+			providedAt: [slot($.generator_function_declaration, 'body'), slot($.generator_function, 'body'), slot(when($.method_definition_plain, 'generator'), 'body')],
+			boundedAt: [...bodies, arrow, ...classBodies]
+		},
+		NewTarget: { requiredBy: [$.meta_property_new_target], providedAt: [...bodies, ...classBodies], boundedAt: [] }
+	};
+}
+```
+
+- **`requiredBy`** lists kinds. A node of the kind needs the term.
+- **`providedAt`** lists slots, `slot(kind, name)`. What stands there no longer needs the term.
+- **`boundedAt`** lists slots. A child that stands there and still needs the term is refused. A slot that provides a term provides it first, and the bound sees what is left. So an async function's body, in both lists for `Await`, lets `await` through, and a plain function's refuses it.
+- **A slot in no list** passes the need on. `new.target` passes through an arrow function, `yield` doesn't; that is why the lists are kept per term.
+- **The root bounds every term it doesn't provide,** without being listed.
+- **A fact of the node can decide.** `when(kind, ...atoms)` is the kind when all atoms hold on the node, with the atoms of [section 9](#atoms): `when($.function_declaration, 'async')`. No atom reads another node.
+
+A modifier is a flag of the node it modifies, never a kind of its own (the user, 2026-12-25: "The flag"). So nothing is split for the sake of a context: what was missing a kind reads a flag or an empty slot instead.
+
+| what decides | grammar | written as |
+| --- | --- | --- |
+| an async function, method or arrow | typescript, python, rust | `when(kind, 'async')` |
+| a generator method | typescript | `when($.method_definition_plain, 'generator')` |
+| `for await`; python's `async for` and `async with` | typescript, python | `when(kind, 'async')` |
+| an abstract field | typescript | `when(kind, 'abstract')` |
+| a `break` without a label | rust | `when($.break_expression, absent('label'))` |
+| the impl of a trait | rust | `slot(when($.impl_item, present('trait')), 'body')` |
+| the constructor, whose parameters may have an accessibility modifier | typescript | its kind, `constructor_declaration` |
+
+Each of these stops the generation:
+
+| code | when |
+| --- | --- |
+| `context-unknown-term` | a term the vocabulary doesn't declare |
+| `context-unknown-kind` | a kind the parser never gives |
+| `context-unknown-slot` | a slot the kind doesn't have |
+| `context-provided-and-bounded` | one slot provides and bounds one term, both without an atom |
+| `context-unrequired` | a term that no kind needs |
+
+An atom has the diagnostics of section 9.
+
+### When a rule can't be stated
+
+Where the grammar lacks the fact that would decide a rule, the block says less: a slot provides the term although it shouldn't always, or isn't listed as a bound. Then some wrong code goes through, but nothing valid is refused. Such a place is listed with its reason in the grammar's block. None is known today.
+
+Outside this rule by its nature: labels in scope (they depend on names), strict mode, duplicate names, and rules on a node's own combination ([section 9](#9-what-one-node-may-hold-exclusions)). TypeScript is always strict.
+
+**The gate.** The validators build every corpus tree again under `'runtime'`. A context refusal there is either an entry the language's compiler rejects for the same reason, or a mistake in the block. The [probe](../probes/2026-10-15-builder-contexts/README.md) ran the tables without atoms: 379 entries of three grammars, 16 refused, each rejected by its compiler for the context the table names.
+
+### In the types
+
+A builder that a needing kind can stand below is generic over its children. Its result says what it still needs, at any depth:
+
+```ts
+declare const ContextSet: unique symbol;
+export type Needs<N extends BuilderContext> = { readonly [ContextSet]?: N };
+export type NeedsOf<X> = X extends { readonly [ContextSet]?: infer N } ? Extract<N, BuilderContext> : never;
+type Bounded<B, Provided extends BuilderContext> =
+	[Exclude<NeedsOf<B>, Provided>] extends [never] ? unknown : Needs<Provided>;
+
+type When<C, Flag extends PropertyKey, Term> =
+	C extends { readonly [F in Flag]: false } ? never : Flag extends keyof C ? Term : never;
+
+declare function buildWhileStatement<const C extends T.WhileStatement.Config>(
+	config: C
+): T.WhileStatement.Bound & Needs<NeedsOf<C['condition']> | Exclude<NeedsOf<C['body']>, 'Break' | 'Continue'>>;
+
+declare function buildFunctionDeclaration<const C extends T.FunctionDeclaration.Config>(
+	config: C & { readonly body: Bounded<C['body'], 'Return' | 'NewTarget' | When<C, 'async', 'Await'>> }
+): T.FunctionDeclaration.Bound;
+```
+
+- **Only a type.** The node has no such member, and nothing is computed when it is built.
+- **What the types can't show, they let through,** also beneath a built node. A parsed node's type shows no need, so every place admits it. The same holds for the plain type a person writes (`const s: T.BreakStatement.Bound = ir.breakStatement()`, or a helper's parameter; the user, 2026-12-25), for a variable of a wider type (`const s: T.Statement`), for what a loose builder makes from plain objects, and for a flag that is only known to be a `boolean`. A need that shows beside such a node is still refused.
+- **A helper that wants to refuse says so** with the same marker: a parameter of the type `T.ExpressionStatement.Bound & Needs<never>` takes nothing that is known to need a context.
+- **A bound's refusal ends in the missing term:** `Type '"Break"' is not assignable to type '"Return"'`.
+- **A setter is a builder** of the same slot and refuses the same. The draft of a callback knows the slots of its node and refuses there too.
+- **A generic builder still refuses a key the kind doesn't have,** with the check the setters use today (`RefuseUndeclared`), since TypeScript's own check doesn't look at a generic argument.
+
+*Cost,* from the probe over TypeScript's real node types, which carried the needs on the same builders: about 20 µs of checking per builder call, against 3 to 10 today. A file with 500 calls gains 10 ms. The declarations grow by a type parameter for each slot that a needing kind can stand below, which is measured when the emitter exists.
+
+### Under `'runtime'`
+
+A builder with a bounding slot checks what stands there. The check is generated code: it goes down through what it was given with a `switch` on the kind id, takes a term away at a slot that provides it, and throws at a slot that bounds it:
+
+`function_declaration.body: 'Break' is not provided here (needed by break_statement at body.statements[0].consequence)`
+
+- It checks parsed and built nodes alike, since a node doesn't say which it is. So it also finds a stray `break` inside a parsed function that is put into another file.
+- `$with` and a list edit build the node again and are checked as a build. An `$update` is checked from the edited node up to the root of its tree.
+- The root's builder checks for all terms.
+
+### How the terms compose
+
+- A provider inside a bound (a loop in a function) provides first, and the bound sees the rest.
+- A bound inside a provider (a function in a loop) stops the outer provider: `while (c) { function f() { break; } }` is refused at `f`'s body, as ECMAScript wants.
+- What may stand in many places and is forbidden in a few uses the same three lists. TypeScript's accessibility modifiers are provided at each member's own slot and at the constructor's parameters, and bounded by the root, so a modifier on a function's parameter is refused. Rust's visibility is provided at a block's statements and at the root, and bounded in a trait's body, in an enum's variants, and in the impl of a trait.
+
+## 9. What one node may hold: exclusions
+
+*Not built.* Some facts of one node exclude each other: `static abstract` on a class field, an accessibility modifier on a private name (`private #x`), an optional parameter with an initializer (`a? = 1`), `const async fn`. Mostly the parser accepts them and the compiler refuses them. Sometimes the parser refuses them, but the kind still has a slot for each, so a builder could write them.
+
+A grammar declares them as data for the builders, like the contexts: a context says where a node may stand, an exclusion what it may hold. The compiler stamps each kind with its groups (`exclusionGroups`), and the emitters read only the stamps.
+
+- **The grammar stays free of them.** Each modifier is a flag of its own, the same in every arm of a kind, so a read finds one flag per modifier. The grammar never adds an exclusion. Where upstream already has one, through separate arms, it stays.
+- **An exclusion reads one node only.**
+- **An entry is kinds, groups of atoms and a reason.** A group forbids its atoms together. A group of one atom forbids that atom.
+
+### Atoms
+
+An atom is one fact of the node itself:
+
+| atom | written as | true when | examples |
+| --- | --- | --- | --- |
+| flag | `'static'` | the flag is set | `static`, `abstract`, `readonly`, `async` |
+| value | `is('accessibility_modifier', 'private')` | the slot holds this arm, or a list slot has it among its items | `private`; `?` and `!` |
+| kind | `is('name', $.private_property_identifier)` | the slot holds a node of this kind | a private name; a rest pattern |
+| present | `present('value')` | an optional slot is filled | an initializer |
+| absent | `absent('exception')` | an optional slot is empty, or a flag isn't set | python's `except*` without a type |
+
+A value is named by its text in the grammar's file and becomes a kind id when the grammar is compiled. No atom compares a text the builder was given. "A needs B" is the group `[A, absent(B)]`.
+
+### The block
+
+```ts
+exclusions: ($) => {
+	const fields = [$.public_field_definition_plain, $.public_field_definition_accessor];
+	const privateName = is('name', $.private_property_identifier);
+	return [
+		exclude(fields, [['static', 'abstract'], [is('accessibility_modifier', 'private'), 'abstract']], 'TS1243'),
+		exclude([...fields, $.method_definition_plain, $.method_definition_getter, $.method_definition_setter], [[present('accessibility_modifier'), privateName]], 'TS18010'),
+		exclude(fields, [['abstract', present('value')]], 'TS1267'),
+		exclude([$.method_definition_plain, $.method_signature_plain], [['readonly']], 'TS1024'),
+		exclude([$.optional_parameter], [[present('value')]], 'TS1015')
+	];
+}
+```
+
+The reason is the language's own: a TypeScript code, or rustc's or CPython's message. A group's label is its atoms and the reason, `static with abstract (TS1243)`, and the types and the refusal print the same label.
+
+Each of these stops the generation: `exclusion-unknown-kind`, `exclusion-unknown-slot`, `exclusion-not-a-flag` (a bare string that names no flag), `exclusion-unknown-value` (a value or kind the slot doesn't admit), `exclusion-not-optional` (`present` or `absent` on a required slot), `exclusion-one-slot` (two atoms of one single-valued slot, which never meet) and `exclusion-duplicate`.
+
+### What the grammars declare
+
+The [exclusions probe](../probes/2026-10-19-modifier-exclusions/README.md) built every combination of up to three facts at 32 places of three grammars and asked the languages' compilers. It found 54 groups on 12 TypeScript kinds, 2 in Rust and 1 in Python; its `results/` hold each row. It ran in October 2026, before typescript's index signatures became one kind, so the change that builds this runs it again, and for the other languages for the first time.
+
+| reason | groups |
+| --- | --- |
+| TS1243 | `private` with `abstract`, `declare` with `override`, `static` with `abstract` |
+| TS18010, TS18019 | an accessibility modifier, `abstract` or `declare` with a private name |
+| TS1255, TS1263, TS1267, TS1039 | a field's `!` with `abstract`, `declare`, `static` or an initializer; an initializer with `abstract` or `declare` |
+| TS1024 | `readonly` on a method |
+| TS1222, TS1131 | `*` on a method signature |
+| TS1070 | a modifier on a type's member |
+| TS1005, TS1015, TS1047, TS1048 | `this` with `?`; `?` with an initializer; `...` with `?` or an initializer |
+| TS1187, TS1317, TS2369 | a parameter property that is a rest or a pattern, or stands on a setter |
+| TS1131 | an index signature's sign without `readonly` |
+| rustc | `const` with `async` on a function; `ref` on a static |
+| CPython | `except*` without a type |
+
+A group that holds on one form of a kind is declared on every form that has the slots.
+
+### In the types
+
+The builder takes its config as a `const` type parameter, so a `true` stays `true`, and meets it with the check:
+
+```ts
+declare function buildPublicFieldDefinitionAccessor<const C extends T.PublicFieldDefinitionAccessor.Config>(
+	config: C & Excluding<C, T.PublicFieldDefinitionAccessor.Exclusions>
+): T.PublicFieldDefinitionAccessor.Bound;
+```
+
+`Excluding` is `unknown` when no group is broken. Otherwise it is a member that no call has, so the message names the group: `Property '$excluded' is missing in type '{ … static: true; abstract: true }' but required in type '{ readonly $excluded: "static with abstract (TS1243)"; }'`. An atom holds only when the member's type is exactly it. A wide member (`static: boolean`) proves nothing and is let through. The probe's `types.ts` has the encoding, with 11 refusals and 7 calls that pass.
+
+### Under `'runtime'`
+
+The kind's builder tests its groups in generated code and throws with the label: `public_field_definition_accessor: static with abstract (TS1243)`. The check that goes through a given node for its contexts tests the exclusions of each node it meets.
+
+### Setters
+
+A setter changes one slot, and nothing else is cleared for it (October 2026: "Nothing is cleared silently"). Its type doesn't know what the node already holds, so setting `abstract` on a static field compiles and, by default, is written. Under `'runtime'` the changed node is checked as a build. A callback, `$with((d) => { d.static = false; d.abstract = true; })`, changes several slots, and the result is checked once.
+
+### What belongs elsewhere
+
+- **The place decides, not the node:** the kind is valid at another place. That is a [context](#8-where-a-node-may-stand-contexts): modifiers on an object literal's method or an interface's, `const` on an interface's type parameter, a function's `const`, `async` and `unsafe` in a trait or an extern block.
+- **Nightly syntax,** such as Rust's `default` and `static` closures, is refused with a feature gate. That is no exclusion.
+- **A parser that refuses valid code** is repaired in the grammar. `abstract override` on a field is valid, and sittir's grammar accepts it. The field stays one kind with a flag per modifier (the user, 2026-11-23: "Keep one kind").
+- **A rule that needs types,** such as `override` without a base member, is outside every check here.
+
+## 10. The order of modifiers, and a build no arm admits
+
+**A build writes modifiers in the grammar's order.** They are a set: the order in which a caller gives them changes nothing (the user, 2026-12-05). So no order rule of a compiler can reach a built node.
+
+- Where a grammar accepts an order that its compiler refuses, its layer writes the rule as a sequence in the compiler's order, under `accepts-invalid-syntax`. Rust's functions take `default`, `const`, `async`, `unsafe` and `extern` so, each a slot of the function.
+- Where the language admits any order, each modifier once, the layer writes a permutation phrase, and a build follows the order in which the phrase lists its parts.
+- A typescript field's modifiers follow the order `tsc` itself writes: `declare`, access, `abstract` or `static`, `override`, `readonly` (the user, 2026-11-23: "I'm okay with it"). A rebuilt `readonly abstract x` is `abstract readonly x`.
+- A parsed node keeps no record of its source's order. The comparison of trees reads a kind's flags as a set, and still finds a changed set.
+- When a later arm of a choice is only the source's other order of an earlier arm's keywords, a build takes the earlier arm, and the choice isn't refused with `shared-slot-choice`.
+
+**A build that no arm admits is wrong code.** Where a choice's arms hold different slots, a slot that only some arms hold is optional in the merged kind. So a caller could leave out all of them: C#'s `recursive_pattern` needs a positional or a property clause, and `{}` would print nothing. The config's type has one member per arm ([section 4](#one-config-per-arm)), so the call doesn't compile, and `'runtime'` names the slots and what each arm needs. A choice that repeats is outside this rule, since each round may take another arm.
+
+## 11. Parentheses
+
+`a + b` as the left operand of `*` needs parentheses to read back as it was built. The user writes this section. Decided so far (the user, 2026-12-23):
+
+- The portable builders add the parentheses, in a build and in a set inside a transform.
+- The strict and the loose builders refuse the operand by type where the types know its operator, so a built node's type carries the operator it was given. Where they don't, the operand is written as it is, and `'runtime'` throws.
+- A type that can't stand bare in its place, such as a union in an array type, is refused and never wrapped.
+
+## 12. The portable surface
+
+The portable builders call the grammar's builders, so the same rules hold. Their types show a context or an exclusion where a call names one language's concrete kind. A call that stays generic over the language shows neither, as with any argument that depends on it. Where every atom of a group is a modifier that a path names, the builder's chain leaves the pair out: after `.static`, a typescript accessor field has no `.abstract` ([bindings spec, section 6](2026-09-13-bindings-and-vocabulary-design.md)).

@@ -171,7 +171,7 @@ An arm is admitted at a site when writing it there cannot change the tokens the 
 - **No whitespace at all** (the maintainer, 2026-11-26). A seam where any whitespace written would be read as content, or as an error, admits only tight: no space, no tab, no line break. Examples are a token that reads whitespace as content beside it (Java's string fragment after an interpolation's `}`, C#'s interpolated-string content, a template string's characters), and a position where any whitespace is a parse error, such as between C#'s `$` and the `"` that opens an interpolated string. The fact is derived once from the parser: the join-seams oracle renders a witness spaced and tight, parses both, and keeps its "inseparable" verdict and an error at the seam. It is then stamped on the site's arms (`RuleSpacingSite.arms`). Such a seam has no option key: a key whose every gap admits only tight leaves the options type, rather than staying with one value (the maintainer, 2026-11-27). It is never authored per grammar: typescript's authored tight edges (the closing backtick and `${` made immediate, `template_substitution`'s tight `after`) go, and typescript must render byte-identical without them. On the corpus count, no stable grammar writes such a seam with a space today. Java and C# do, which is the defect that found it.
   - **Evidence.** A verdict counts only where the tight text parses as built, with both neighbours adjacent at the seam. A space is read as content when, after the reparse, the inserted byte lies inside a token, whether it joined a neighbour or became a token of its own, as a regex pattern character does. It is padding when it lies between tokens.
   - **Tokens the scanner reads.** The lexing predicates model a token by its pattern. A token the external scanner reads has none, so to them it is unknown, and its `renderAs` body is used only to build instances. Seams and joins beside such a token are decided by the corpus alone: a space is inserted where tokens touch, and whitespace is removed where they are apart. A join the corpus doesn't hold, such as python's `f"{ {1} }"` (tight, `{{` is an escaped brace), is added as a local corpus entry.
-  - **Where the parser and the language's compiler disagree.** Any variance between tree-sitter and the language's standard compiler is a grammar patch, in either direction, and no upstream issue is filed (the maintainer, 2026-11-27: "A variance between tree-sitter and a language's standard compiler is always a grammar patch"). The grammar's layer patches or reauthors the rule, with its cause and witnesses, so the parser reads the code as the compiler does. Seams and joins are then derived from the patched parser. The render never works around a variance, and a variance is never left as an option. Three examples:
+  - **Where the parser and the language's compiler disagree,** the grammar is patched ([shared grammar rules](2026-12-25-grammar-rules-design.md#1-what-a-grammars-layer-is-for)), and seams and joins are derived from the patched parser. The render never works around such a difference. Three examples:
     - C#'s character literal: tree-sitter-c-sharp reads `'\n '` as `'\n'`, a form the compiler rejects.
     - Java's empty text block: tree-sitter-java reads `""""""` as a text block, and javac rejects it because a line terminator must follow the opening `"""`.
     - Rust's empty closure: tree-sitter-rust reads `return || 1` as `return` or `1`, where Rust reads a closure, and does the same after `yield`, after `..` and after a block-like expression statement. Writing every empty closure as `| |` to suit that parse is the kind of workaround this rules out.
@@ -540,7 +540,7 @@ This section folds in what was ruled on 2026-10-08, the writer change ruled the 
     - an inserted statement takes the pattern's gap;
     - an explicit option overrides a detected one;
     - a source gap that departs from the file's own pattern is evened out to the pattern (statement-list gaps are no longer stamped, question 18).
-- **Detection stays internal.** There is no public `inferOptions`. The public way in is `engine.styleFrom` (see [Detection](#detection)). The tree-inferred options work's inference walk and "indentation as one fact" are absorbed into this design. Its per-site table resolved at `prepare` is dropped, and so is its tree layer in the native resolution: a detected option reaches the engine as an ordinary option (see [Detection](#detection)).
+- **Detection stays internal.** There is no public `inferOptions`. The public ways in are `engine.styleFrom` and `adoptStyle: true` on a parse or a read (see [Detection](#detection)). The tree-inferred options work's inference walk and "indentation as one fact" are absorbed into this design. Its per-site table resolved at `prepare` is dropped, and so is its tree layer in the native resolution: a detected option reaches the engine as an ordinary option (see [Detection](#detection)).
 - **Where each detected option applies.**
   - The line ending and the indent unit apply to every render, a fragment included, and need no table.
     - The line ending is applied by a `LineEndings` write adapter at the end of the render (`docs/archive/superpowers/plans/2026-10-08-line-endings.md`, approved, executed after the typed reader's 1c-i).
@@ -697,7 +697,7 @@ Three findings for the design:
 
 ### Detection
 
-One native walk over a parsed tree, run when `styleFrom` is called. It returns its result to the client as an options object in the language's `render` options shape, and keeps nothing in the native option chain. Per statement list kind, it detects:
+One native walk over a parsed source, run by `engine.styleFrom` and by a parse or a read with `adoptStyle: true`: one detection behind both (the user, 2026-12-25). It returns its result to the client as an options object in the language's `render` options shape, and keeps nothing in the native option chain. Per statement list kind, it detects:
 
 - **Within-run gaps.** `(_)/after` is the dominant gap inside runs over all kinds. `(K)/after` is detected for a kind whose own dominant gap differs from it and that has at least as many votes as the smallest kind the corpora show a pattern for (question 20).
 - **Boundaries.** `(K)/run/after` is the dominant gap where a run of K ends; `(_)/run/after` is detected from the rest.
@@ -712,24 +712,23 @@ Precedence (ruled by the maintainer 2026-10-08) follows the acceptance that an e
 3. the detected options;
 4. the grammar's declared defaults.
 
-**Detected options are applied once, when `styleFrom` is called (ruled by the maintainer 2026-10-08).** `styleFrom` is the public entry; the detection behind it (`inferOptions`) stays internal. The native engine has no detected layer, and the client does no tracking.
+**Detected options are applied when the caller asks for them, and only then** (the user, 2026-10-08, and 2026-11-16 for a parse). The detection behind both calls (`inferOptions`) stays internal. The native engine has no detected layer, and the client does no tracking.
 
-- **When:** a call to `styleFrom` runs detection on the sources it is given. The client lays the keys `createEngine` was given over the detected options and hands the result to the native engine as its options, replacing what the engine held. That is the only point where detected options are applied.
-- **Parse runs no detection and changes no options.** Neither does rendering, editing or disposing a tree.
+- **When:** a call to `styleFrom` runs detection on the files it is given, and a parse or read with `adoptStyle: true` on its own source. The client lays the keys `createEngine` was given over the detected options and hands the result to the native engine as its options, replacing what the engine held. That is the only point where detected options are applied.
+- **Nothing else runs it or changes an option:** no parse without `adoptStyle`, no render, no edit.
 - **Renders** go through the native resolve as today: per-call options over the engine's options, then the grammar's defaults.
-- **Consequence:** nothing changes an engine's style unless `styleFrom` is called. A caller who wants a file's own style calls it once with that file, or its tree; until then, and for every engine that never calls it, the `createEngine` options and the grammar's defaults apply.
+- **Consequence:** a caller who wants a file's own style parses or reads it with `adoptStyle: true`. Until someone asks, the `createEngine` options and the grammar's defaults apply.
 - **What the native engine needs:** a way to replace its options after construction. Today they are resolved once in the constructor.
-- **Cost:** detection is paid only on a `styleFrom` call. Stage 4 measures it.
-- **The shape (ruled by the maintainer 2026-10-08): `engine.styleFrom(...sources)`**, the one entry point.
-  - **Sources:** `styleFrom(...sources: (Tree | SourcePath<G>)[])`. Each is a tree the engine parsed, or a file path.
-    - **Path type:** `SourcePath<G>` is `` `${string}.${FileType}` ``, built from the descriptor's `fileTypes`. For a grammar with no file types it is `never`, so `styleFrom` takes trees only; the type is the whole gate.
+- **Cost:** detection is paid only where it is asked for. Stage 4 measures it.
+- **The shape: `engine.styleFrom(...paths: SourcePath<G>[])`.** It takes the paths of files and nothing else (the user, 2026-12-25: "A tree is not a concept from an engine's pov anymore"). `adoptStyle: true` serves the one source at hand.
+    - **Path type:** `SourcePath<G>` is `` `${string}.${FileType}` ``, built from the descriptor's `fileTypes`. For a grammar with no file types it is `never`, so `styleFrom` takes nothing there; the type is the whole gate.
     - **Computed paths:** `engine.isSourcePath(p): p is SourcePath<G>` narrows paths from globs, `readdir` or a command line to the same type.
-  - **File I/O:** done by the client, not the native engine. `@sittir/common` reads each path with Node's `fs` (`readFile`), parses the text with the engine's own parser, and disposes those trees after detection, also when one fails. Trees the caller passed are left alone. Taking paths is what makes the call `async`.
+  - **File I/O:** done by the client, not the native engine. `@sittir/common` reads each path with Node's `fs` (`readFile`), parses the text with the engine's own parser, and releases what it parsed after detection, also when one file fails. Taking paths is what makes the call `async`.
   - **No run-time extension check.** An untyped caller who passes a file of another language gets a tree that parses with errors. Detection then finds few or no patterns, so most keys come back `defaulted`; nothing throws.
-  - **More than one source:** detection's raw votes are summed across sources before the fold, so the result is never a majority of per-file majorities.
+  - **More than one file:** detection's raw votes are summed across the files before the fold, so the result is never a majority of per-file majorities.
   - **Applying:** the `createEngine` keys win, and one native call replaces the engine's options.
   - **Return value:** the applied options, with each key marked `detected`, `defaulted`, or `set` where the `createEngine` options set it (ruled by the maintainer 2026-10-08). That is the record the tree-inferred options work said `styleFrom` reports.
-  - **What it retires:** the engine-less `styleFrom(language, ...paths)` and `rust.styleFrom(...paths)` that the tree-inferred options work ruled, and the source-text `styleFromSource` beside them. Source text is parsed with `engine.parse` and passed as a tree.
+  - **What it retires:** the engine-less `styleFrom(language, ...paths)` and `rust.styleFrom(...paths)` that the tree-inferred options work ruled, and the source-text `styleFromSource` beside them. Source text is parsed with `adoptStyle: true`.
 
 This reverses the render-options design, which put a tree layer above the engine's options in the native chain, and the reversal is ruled. An engine configured with `indent: '\t'` now renders a parsed four-space file with tabs; before, it followed the file. Nothing in the native chain or the table depends on a render naming its tree for options. The typed reader's `$_layout.at` names a node's tree for its own reasons (folding an untouched node to its source).
 

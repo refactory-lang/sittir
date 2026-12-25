@@ -1847,10 +1847,6 @@ Whether the alias produces a named node (`true`) or an anonymous one (`false`).
 
 The alias target name the content is re-labelled as.
 
-### `packages/model/src/rule.ts::AliasRule::relaxation`
-
-Optional marker set on aliases that the word-relaxation pass admits. Absent on every other alias.
-
 ### `packages/model/src/rule.ts::BlankRule::type`
 
 The `'BLANK'` tag, the only arm of the evaluate-phase blank rule, which matches the empty alternative.
