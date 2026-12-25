@@ -37,7 +37,7 @@ import { fromBareInput, transparentWrapperContentSlot } from '../compiler/model/
 import { registeredSlots } from '../compiler/model/shared.ts';
 import { classifyFactoryShape, resolveSingleFieldFactorySlot, lexedContentSlot, classifyFromEmission } from '../compiler/model/shared.ts';
 import { admitStatement, fieldElementType, heldArgumentsType, heldNodeCast, childElementType, foldBuiltType, kindEnumMemberDiscriminants, keywordArmTextMapExpr, separatedListSurface, spellingTypeOf, listOptionKeys, leadingOptionsSplit, spellingKeysOf, slotStorageCoercion, splicedEnvelopeKindExprs, storageCallExpr, wordMakerOf, wordSiteOf } from './factories.ts';
-import { hoistedListKind, holdsOwnKind } from '../compiler/model/held-lists.ts';
+import { hoistedListKind, holdsOwnKind, nestsInArray } from '../compiler/model/held-lists.ts';
 import { listSpreadTarget } from '../compiler/model/factories.ts';
 import { bareTextTables, keywordAliasContent, rankedTextChecks } from '../compiler/model/bare-text.ts';
 import { defaultFormOf, pinnedPropertiesOf } from '../compiler/model/refine-forms.ts';
@@ -588,10 +588,10 @@ function emitBranchFrom(
 			});
 		if (wrapperChainOfSlot(nodeMap, f) !== undefined) {
 			const listed = hoistedListKind(node, f, nodeMap);
-			const items =
-				listed === undefined
-					? undefined
-					: listed.wrappers.reduceRight((inner, wrapper) => `F.${wrapper.rawFactoryName}(${inner})`, `${listed.kind.fromFunctionName}(...(value as unknown as Parameters<typeof ${listed.kind.fromFunctionName}>))`);
+			const list = listed?.kind.fromFunctionName;
+			const givenWhole = listed !== undefined && nestsInArray(listed.kind, nodeMap) && !holdsOwnKind(listed.kind, nodeMap);
+			const given = givenWhole ? `value as unknown as Parameters<typeof ${list}>[0]` : `...(value as unknown as Parameters<typeof ${list}>)`;
+			const items = listed?.wrappers.reduceRight((inner, wrapper) => `F.${wrapper.rawFactoryName}(${inner})`, `${list}(${given})`);
 			const config = configType('Config');
 			resolvers.push(resolver(config, `${items === undefined ? body : `(Array.isArray(value) && value.length > 0 ? ${items} : ${body})`} as unknown as ${typeText(config)}`));
 			continue;

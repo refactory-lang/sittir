@@ -14310,7 +14310,7 @@ export interface FormalParametersElementsReceiver {
 		};
 		readonly $listSlots: {
 			readonly formalParametersElementsReceiverGroup: ListSlotHint<
-				T.FormalParametersElementsReceiverGroup.BuildArgs,
+				T.FormalParametersElementsReceiverGroup.BuildArgs | [readonly [Admit<T.FormalParametersElementsReceiverGroup>]],
 				true
 			>;
 		};
@@ -15596,6 +15596,8 @@ type _N39 = TSKindId.StatementBlock;
 type _N40 = TSKindId.Identifier | TSKindId.QualifiedIdentifier | TSKindId.GenericType;
 type _N41 =
 	| TSKindId.Identifier
+	| TSKindId.UnescapedDoubleStringFragment
+	| TSKindId.EscapeSequence
 	| TSKindId.PrivatePropertyIdentifier
 	| TSKindId.Undefined
 	| TSKindId.NumberHex
@@ -15807,6 +15809,8 @@ type _N48 =
 	| TSKindId.NonNullExpression;
 type _N49 =
 	| TSKindId.Identifier
+	| TSKindId.UnescapedDoubleStringFragment
+	| TSKindId.EscapeSequence
 	| TSKindId.PrivatePropertyIdentifier
 	| TSKindId.Undefined
 	| TSKindId.NumberHex

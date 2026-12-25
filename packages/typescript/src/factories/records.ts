@@ -33639,7 +33639,7 @@ function withFormalParametersElementsReceiver(node: object, setter: string, args
 									...placeEach(items, place58)
 								),
 							inner: TSKindId.FormalParametersElements,
-							alone: [TSKindId.FormalParametersElements]
+							alone: [TSKindId.FormalParametersElementsReceiverGroup, TSKindId.FormalParametersElements]
 						},
 						(value?: Admit<T.FormalParametersElementsReceiverGroup>) =>
 							buildFormalParametersElementsReceiver$set(node, 'formalParametersElementsReceiverGroup', {

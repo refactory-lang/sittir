@@ -30425,7 +30425,7 @@ function withParametersElementsReceiver(node: object, setter: string, args: read
 								wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: place67 }
 							},
 							inner: TSKindId.ParametersElements,
-							alone: [TSKindId.ParametersElements]
+							alone: [TSKindId.ParametersElementsReceiverGroup, TSKindId.ParametersElements]
 						},
 						(value?: Admit<T.ParametersElementsReceiverGroup>) =>
 							buildParametersElementsReceiver$set(node, 'parametersElementsReceiverGroup', {

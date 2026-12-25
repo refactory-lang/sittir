@@ -3022,6 +3022,8 @@ export function placeEnumBodyElement<T>(value: T): T {
 		case TSKindId.EnumBodyElementName:
 			return value;
 		case TSKindId.Identifier:
+		case TSKindId.UnescapedDoubleStringFragment:
+		case TSKindId.EscapeSequence:
 		case TSKindId.PrivatePropertyIdentifier:
 		case TSKindId.Undefined:
 		case TSKindId.NumberHex:
@@ -29887,7 +29889,7 @@ function buildFormalParametersElementsReceiver$with(node: Held, setter: string, 
 									...placeEach(items, place58)
 								),
 							inner: TSKindId.FormalParametersElements,
-							alone: [TSKindId.FormalParametersElements]
+							alone: [TSKindId.FormalParametersElementsReceiverGroup, TSKindId.FormalParametersElements]
 						},
 						(value?: Admit<T.FormalParametersElementsReceiverGroup>) =>
 							buildFormalParametersElementsReceiver({

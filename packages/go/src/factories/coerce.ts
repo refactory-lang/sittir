@@ -5314,13 +5314,13 @@ export function coerceToLiteralElement(input: T.LiteralElement.Loose): ReturnTyp
 
 export function resolveKeyedElement_key(value: T.KeyedElement.LooseConfig['key']): T.KeyedElement.Config['key'] {
 	return (Array.isArray(value) && value.length > 0
-		? F.buildLiteralElement(coerceToLiteralValue(...(value as unknown as Parameters<typeof coerceToLiteralValue>)))
+		? F.buildLiteralElement(coerceToLiteralValue(value as unknown as Parameters<typeof coerceToLiteralValue>[0]))
 		: _resolveOneBranch<T.LiteralElement>(value, 'literal_element')) as unknown as T.KeyedElement.Config['key'];
 }
 
 export function resolveKeyedElement_value(value: T.KeyedElement.LooseConfig['value']): T.KeyedElement.Config['value'] {
 	return (Array.isArray(value) && value.length > 0
-		? F.buildLiteralElement(coerceToLiteralValue(...(value as unknown as Parameters<typeof coerceToLiteralValue>)))
+		? F.buildLiteralElement(coerceToLiteralValue(value as unknown as Parameters<typeof coerceToLiteralValue>[0]))
 		: _resolveOneBranch<T.LiteralElement>(value, 'literal_element')) as unknown as T.KeyedElement.Config['value'];
 }
 

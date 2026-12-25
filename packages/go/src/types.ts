@@ -3357,6 +3357,7 @@ export interface IfStatement {
 	readonly __placedIds__?: {
 		readonly initializer: _N13;
 		readonly consequence: _N6;
+		readonly alternative: _N6;
 	};
 	readonly __refusedWords__?: {
 		readonly condition: _W0;
@@ -3370,7 +3371,7 @@ export interface IfStatement {
 			readonly initializer: PlacedHint<T.IfStatement.LooseConfig['initializer'], _N13, never>;
 			readonly condition: PlacedHint<T.IfStatement.LooseConfig['condition'], never, never>;
 			readonly consequence: PlacedHint<T.IfStatement.LooseConfig['consequence'], _N6, never>;
-			readonly alternative: PlacedHint<T.IfStatement.LooseConfig['alternative'], never, never>;
+			readonly alternative: PlacedHint<T.IfStatement.LooseConfig['alternative'], _N6, never>;
 		};
 	};
 	readonly initializer: () => SimpleStatement | undefined;
@@ -3510,10 +3511,11 @@ export interface ExpressionSwitchStatement {
 	readonly __bareNodes__?: {
 		readonly initializer: _N12;
 		readonly value: _N8;
-		readonly elements: _N15;
+		readonly elements: _N16;
 	};
 	readonly __placedIds__?: {
 		readonly initializer: _N13;
+		readonly elements: _N6;
 	};
 	readonly __refusedWords__?: {
 		readonly value: _W0;
@@ -3525,7 +3527,7 @@ export interface ExpressionSwitchStatement {
 		readonly $placed: {
 			readonly initializer: PlacedHint<T.ExpressionSwitchStatement.LooseConfig['initializer'], _N13, never>;
 			readonly value: PlacedHint<T.ExpressionSwitchStatement.LooseConfig['value'], never, never>;
-			readonly elements: PlacedHint<T.ExpressionSwitchStatement.LooseConfig['elements'], never, never>;
+			readonly elements: PlacedHint<T.ExpressionSwitchStatement.LooseConfig['elements'], _N6, _N6>;
 		};
 	};
 	readonly initializer: () => SimpleStatement | undefined;
@@ -3636,11 +3638,12 @@ export interface TypeSwitchStatement {
 		readonly initializer: _N12;
 		readonly alias: _N12;
 		readonly value: _N8;
-		readonly elements: _N15;
+		readonly elements: _N16;
 	};
 	readonly __placedIds__?: {
 		readonly initializer: _N13;
 		readonly alias: _N13;
+		readonly elements: _N6;
 	};
 	readonly __refusedWords__?: {
 		readonly value: _W0;
@@ -3658,7 +3661,7 @@ export interface TypeSwitchStatement {
 			readonly initializer: PlacedHint<T.TypeSwitchStatement.LooseConfig['initializer'], _N13, never>;
 			readonly alias: PlacedHint<T.TypeSwitchStatement.LooseConfig['alias'], _N13, _N13>;
 			readonly value: PlacedHint<T.TypeSwitchStatement.LooseConfig['value'], never, never>;
-			readonly elements: PlacedHint<T.TypeSwitchStatement.LooseConfig['elements'], never, never>;
+			readonly elements: PlacedHint<T.TypeSwitchStatement.LooseConfig['elements'], _N6, _N6>;
 		};
 		readonly $listSlots: {
 			readonly alias: ListSlotHint<T.ExpressionList.BuildArgs, true>;
@@ -3712,12 +3715,15 @@ export interface SelectStatement {
 		readonly _elements: 'elements';
 	};
 	readonly __bareNodes__?: {
-		readonly elements: _N15;
+		readonly elements: _N16;
+	};
+	readonly __placedIds__?: {
+		readonly elements: _N6;
 	};
 	readonly __slotHints__?: {
 		readonly elements: SlotHint<(T.CommunicationCase | T.DefaultCase)[], false, true>;
 		readonly $placed: {
-			readonly elements: PlacedHint<T.SelectStatement.LooseConfig['elements'], never, never>;
+			readonly elements: PlacedHint<T.SelectStatement.LooseConfig['elements'], _N6, _N6>;
 		};
 	};
 	readonly elements: () => readonly (CommunicationCase | DefaultCase)[];
@@ -3878,7 +3884,7 @@ export interface ArgumentList {
 			| ArgumentListElements;
 	};
 	readonly __bareNodes__?: {
-		readonly elements: _N16;
+		readonly elements: _N17;
 	};
 	readonly __placedIds__?: {
 		readonly elements: _N13;
@@ -4170,7 +4176,7 @@ export interface TypeInstantiationExpression {
 			readonly types: PlacedHint<T.TypeInstantiationExpression.LooseConfig['types'], never, never>;
 		};
 		readonly $listSlots: {
-			readonly types: ListSlotHint<T.Types.BuildArgs>;
+			readonly types: ListSlotHint<T.Types.BuildArgs | [readonly [Admit<T.Types>]]>;
 		};
 	};
 	readonly type: () => Type;
@@ -4204,7 +4210,7 @@ export interface CompositeLiteral {
 	};
 	readonly __bareNodes__?: {
 		readonly type: never;
-		readonly body: _N17;
+		readonly body: _N18;
 	};
 	readonly __placedIds__?: {
 		readonly body: _N13;
@@ -4259,7 +4265,7 @@ export interface LiteralValue {
 		readonly elements?: NonEmptyArray<LiteralElement | KeyedElement> | LiteralValueElements;
 	};
 	readonly __bareNodes__?: {
-		readonly elements: _N17;
+		readonly elements: _N18;
 	};
 	readonly __placedIds__?: {
 		readonly elements: _N13;
@@ -4301,7 +4307,7 @@ export interface LiteralElement {
 		readonly content: BareArray<LiteralValue, 'elements'>;
 	};
 	readonly __bareNodes__?: {
-		readonly content: _N18;
+		readonly content: _N19;
 	};
 	readonly __refusedWords__?: {
 		readonly content: _W0;
@@ -4339,8 +4345,8 @@ export interface KeyedElement {
 		readonly value: BareArray<LiteralValue, 'elements'>;
 	};
 	readonly __bareNodes__?: {
-		readonly key: _N17;
-		readonly value: _N17;
+		readonly key: _N18;
+		readonly value: _N18;
 	};
 	readonly __placedIds__?: {
 		readonly key: _N13;
@@ -4986,7 +4992,7 @@ export interface ImportSpecs {
 		readonly item: NonEmptyArray<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>;
 	};
 	readonly __bareNodes__?: {
-		readonly item: _N19;
+		readonly item: _N20;
 	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<
@@ -5187,7 +5193,7 @@ export interface CallExpressionArm1 {
 		readonly arguments: SpecialArgumentList;
 	};
 	readonly __bareNodes__?: {
-		readonly arguments: _N20;
+		readonly arguments: _N21;
 	};
 	readonly __refusedWords__?: {
 		readonly function: _W0;
@@ -5236,7 +5242,7 @@ export interface CallExpressionArm2 {
 	};
 	readonly __bareNodes__?: {
 		readonly function: _N8;
-		readonly arguments: _N16;
+		readonly arguments: _N17;
 	};
 	readonly __placedIds__?: {
 		readonly arguments: _N13;
@@ -5330,7 +5336,7 @@ export interface LiteralValueElements {
 		readonly _item: 'items';
 	};
 	readonly __bareNodes__?: {
-		readonly item: _N21;
+		readonly item: _N22;
 	};
 	readonly __placedIds__?: {
 		readonly item: _N13;
@@ -5369,7 +5375,7 @@ export interface ImportSpecListGroup {
 		readonly import_specs: NonEmptyArray<ImportSpec> | ImportSpecs;
 	};
 	readonly __bareNodes__?: {
-		readonly import_specs: _N22;
+		readonly import_specs: _N23;
 	};
 	readonly __slotHints__?: {
 		readonly importSpecs: SlotHint<NonNullable<T.ImportSpecListGroup.Config>['importSpecs']>;
@@ -5514,7 +5520,7 @@ export interface TypeDeclarationGroup {
 		readonly elements: NonEmptyArray<TypeSpec | TypeAlias> | TypeDeclarationElements;
 	};
 	readonly __bareNodes__?: {
-		readonly elements: _N23;
+		readonly elements: _N24;
 	};
 	readonly __slotHints__?: {
 		readonly elements: SlotHint<NonNullable<T.TypeDeclarationGroup.Config>['elements']>;
@@ -5644,7 +5650,7 @@ export interface InterfaceTypeGroup {
 		readonly interface_elems: NonEmptyArray<MethodElem | TypeElem> | InterfaceElems;
 	};
 	readonly __bareNodes__?: {
-		readonly interface_elems: _N24;
+		readonly interface_elems: _N25;
 	};
 	readonly __slotHints__?: {
 		readonly interfaceElems: SlotHint<NonNullable<T.InterfaceTypeGroup.Config>['interfaceElems']>;
@@ -5706,7 +5712,7 @@ export interface StatementListArm {
 			| Statements;
 	};
 	readonly __bareNodes__?: {
-		readonly statements: _N25;
+		readonly statements: _N10;
 	};
 	readonly __placedIds__?: {
 		readonly statements: _N6;
@@ -6010,7 +6016,13 @@ type _W1 =
 	| 'return'
 	| 'var'
 	| '_';
-type _N0 = TSKindId.Identifier | TSKindId.ImportSpec | TSKindId.ImportSpecList | TSKindId.ImportSpecListGroup;
+type _N0 =
+	| TSKindId.Identifier
+	| TSKindId.ImportSpec
+	| TSKindId.ImportSpecList
+	| TSKindId.RawStringLiteral
+	| TSKindId.InterpretedStringLiteral
+	| TSKindId.ImportSpecListGroup;
 type _N1 = TSKindId.RawStringLiteral | TSKindId.InterpretedStringLiteral | TSKindId.ImportSpecListGroup;
 type _N2 = TSKindId.RawStringLiteralContent;
 type _N3 =
@@ -6098,9 +6110,16 @@ type _N10 =
 	| TSKindId.RuneLiteralEscapedBigU
 	| TSKindId.RuneLiteralEscapedChar
 	| TSKindId.ConstDeclaration
+	| TSKindId.ConstSpec
 	| TSKindId.VarDeclaration
+	| TSKindId.VarSpec
+	| TSKindId.VarSpecList
+	| TSKindId.TypeAlias
 	| TSKindId.TypeDeclaration
+	| TSKindId.TypeSpec
+	| TSKindId.ExpressionList
 	| TSKindId.Block
+	| TSKindId.StatementList
 	| TSKindId.EmptyStatement
 	| TSKindId.ExpressionStatement
 	| TSKindId.SendStatement
@@ -6139,6 +6158,9 @@ type _N10 =
 	| TSKindId.Statements
 	| TSKindId.CallExpressionArm1
 	| TSKindId.CallExpressionArm2
+	| TSKindId.ConstDeclarationArm
+	| TSKindId.TypeDeclarationGroup
+	| TSKindId.TypeDeclarationArm
 	| TSKindId.StatementListArm;
 type _N11 =
 	| TSKindId.Identifier
@@ -6175,9 +6197,16 @@ type _N11 =
 	| TSKindId.RuneLiteralEscapedBigU
 	| TSKindId.RuneLiteralEscapedChar
 	| TSKindId.ConstDeclaration
+	| TSKindId.ConstSpec
 	| TSKindId.VarDeclaration
+	| TSKindId.VarSpec
+	| TSKindId.VarSpecList
+	| TSKindId.TypeAlias
 	| TSKindId.TypeDeclaration
+	| TSKindId.TypeSpec
+	| TSKindId.ExpressionList
 	| TSKindId.Block
+	| TSKindId.StatementList
 	| TSKindId.EmptyStatement
 	| TSKindId.ExpressionStatement
 	| TSKindId.SendStatement
@@ -6214,7 +6243,10 @@ type _N11 =
 	| TSKindId.InterpretedStringLiteral
 	| TSKindId.Statements
 	| TSKindId.CallExpressionArm1
-	| TSKindId.CallExpressionArm2;
+	| TSKindId.CallExpressionArm2
+	| TSKindId.ConstDeclarationArm
+	| TSKindId.TypeDeclarationGroup
+	| TSKindId.TypeDeclarationArm;
 type _N12 =
 	| TSKindId.Identifier
 	| TSKindId.Nil
@@ -6322,14 +6354,168 @@ type _N14 =
 	| TSKindId.BinaryExpression
 	| TSKindId.RawStringLiteral
 	| TSKindId.InterpretedStringLiteral
+	| TSKindId.Statements
 	| TSKindId.CallExpressionArm1
 	| TSKindId.CallExpressionArm2
 	| TSKindId.ConstDeclarationArm
 	| TSKindId.TypeDeclarationGroup
 	| TSKindId.TypeDeclarationArm
 	| TSKindId.StatementListArm;
-type _N15 = TSKindId.Identifier | TSKindId.StatementList | TSKindId.EmptyLabeledStatement | TSKindId.StatementListArm;
+type _N15 =
+	| TSKindId.Identifier
+	| TSKindId.Nil
+	| TSKindId.True
+	| TSKindId.False
+	| TSKindId.Iota
+	| TSKindId.IntLiteralArm1
+	| TSKindId.IntLiteralArm2
+	| TSKindId.IntLiteralArm3
+	| TSKindId.IntLiteralArm4
+	| TSKindId.IntLiteralArm5
+	| TSKindId.FloatLiteralArm1
+	| TSKindId.FloatLiteralArm2
+	| TSKindId.FloatLiteralArm3
+	| TSKindId.FloatLiteralArm4Arm1
+	| TSKindId.FloatLiteralArm4Arm2
+	| TSKindId.FloatLiteralArm4Arm3
+	| TSKindId.ImaginaryLiteralArm1
+	| TSKindId.ImaginaryLiteralArm2
+	| TSKindId.ImaginaryLiteralArm3
+	| TSKindId.ImaginaryLiteralArm4
+	| TSKindId.ImaginaryLiteralArm5
+	| TSKindId.ImaginaryLiteralArm6
+	| TSKindId.ImaginaryLiteralArm7
+	| TSKindId.ImaginaryLiteralArm8
+	| TSKindId.ImaginaryLiteralArm9Arm1
+	| TSKindId.ImaginaryLiteralArm9Arm2
+	| TSKindId.ImaginaryLiteralArm9Arm3
+	| TSKindId.RuneLiteralPlain
+	| TSKindId.RuneLiteralEscapedHexByte
+	| TSKindId.RuneLiteralEscapedOctalByte
+	| TSKindId.RuneLiteralEscapedLittleU
+	| TSKindId.RuneLiteralEscapedBigU
+	| TSKindId.RuneLiteralEscapedChar
+	| TSKindId.ConstDeclaration
+	| TSKindId.VarDeclaration
+	| TSKindId.TypeDeclaration
+	| TSKindId.StatementList
+	| TSKindId.EmptyStatement
+	| TSKindId.ExpressionStatement
+	| TSKindId.SendStatement
+	| TSKindId.IncStatement
+	| TSKindId.DecStatement
+	| TSKindId.AssignmentStatement
+	| TSKindId.ShortVarDeclaration
+	| TSKindId.LabeledStatement
+	| TSKindId.EmptyLabeledStatement
+	| TSKindId.FallthroughStatement
+	| TSKindId.BreakStatement
+	| TSKindId.ContinueStatement
+	| TSKindId.GotoStatement
+	| TSKindId.ReturnStatement
+	| TSKindId.GoStatement
+	| TSKindId.DeferStatement
+	| TSKindId.ForStatement
+	| TSKindId.ExpressionSwitchStatement
+	| TSKindId.TypeSwitchStatement
+	| TSKindId.SelectStatement
+	| TSKindId.ParenthesizedExpression
+	| TSKindId.CallExpression
+	| TSKindId.SelectorExpression
+	| TSKindId.IndexExpression
+	| TSKindId.SliceExpression
+	| TSKindId.TypeAssertionExpression
+	| TSKindId.TypeConversionExpression
+	| TSKindId.TypeInstantiationExpression
+	| TSKindId.CompositeLiteral
+	| TSKindId.FuncLiteral
+	| TSKindId.UnaryExpression
+	| TSKindId.BinaryExpression
+	| TSKindId.RawStringLiteral
+	| TSKindId.InterpretedStringLiteral
+	| TSKindId.Statements
+	| TSKindId.CallExpressionArm1
+	| TSKindId.CallExpressionArm2
+	| TSKindId.StatementListArm;
 type _N16 =
+	| TSKindId.Identifier
+	| TSKindId.Nil
+	| TSKindId.True
+	| TSKindId.False
+	| TSKindId.Iota
+	| TSKindId.IntLiteralArm1
+	| TSKindId.IntLiteralArm2
+	| TSKindId.IntLiteralArm3
+	| TSKindId.IntLiteralArm4
+	| TSKindId.IntLiteralArm5
+	| TSKindId.FloatLiteralArm1
+	| TSKindId.FloatLiteralArm2
+	| TSKindId.FloatLiteralArm3
+	| TSKindId.FloatLiteralArm4Arm1
+	| TSKindId.FloatLiteralArm4Arm2
+	| TSKindId.FloatLiteralArm4Arm3
+	| TSKindId.ImaginaryLiteralArm1
+	| TSKindId.ImaginaryLiteralArm2
+	| TSKindId.ImaginaryLiteralArm3
+	| TSKindId.ImaginaryLiteralArm4
+	| TSKindId.ImaginaryLiteralArm5
+	| TSKindId.ImaginaryLiteralArm6
+	| TSKindId.ImaginaryLiteralArm7
+	| TSKindId.ImaginaryLiteralArm8
+	| TSKindId.ImaginaryLiteralArm9Arm1
+	| TSKindId.ImaginaryLiteralArm9Arm2
+	| TSKindId.ImaginaryLiteralArm9Arm3
+	| TSKindId.RuneLiteralPlain
+	| TSKindId.RuneLiteralEscapedHexByte
+	| TSKindId.RuneLiteralEscapedOctalByte
+	| TSKindId.RuneLiteralEscapedLittleU
+	| TSKindId.RuneLiteralEscapedBigU
+	| TSKindId.RuneLiteralEscapedChar
+	| TSKindId.ConstDeclaration
+	| TSKindId.VarDeclaration
+	| TSKindId.TypeDeclaration
+	| TSKindId.Block
+	| TSKindId.StatementList
+	| TSKindId.EmptyStatement
+	| TSKindId.ExpressionStatement
+	| TSKindId.SendStatement
+	| TSKindId.IncStatement
+	| TSKindId.DecStatement
+	| TSKindId.AssignmentStatement
+	| TSKindId.ShortVarDeclaration
+	| TSKindId.LabeledStatement
+	| TSKindId.EmptyLabeledStatement
+	| TSKindId.FallthroughStatement
+	| TSKindId.BreakStatement
+	| TSKindId.ContinueStatement
+	| TSKindId.GotoStatement
+	| TSKindId.ReturnStatement
+	| TSKindId.GoStatement
+	| TSKindId.DeferStatement
+	| TSKindId.IfStatement
+	| TSKindId.ForStatement
+	| TSKindId.ExpressionSwitchStatement
+	| TSKindId.TypeSwitchStatement
+	| TSKindId.SelectStatement
+	| TSKindId.ParenthesizedExpression
+	| TSKindId.CallExpression
+	| TSKindId.SelectorExpression
+	| TSKindId.IndexExpression
+	| TSKindId.SliceExpression
+	| TSKindId.TypeAssertionExpression
+	| TSKindId.TypeConversionExpression
+	| TSKindId.TypeInstantiationExpression
+	| TSKindId.CompositeLiteral
+	| TSKindId.FuncLiteral
+	| TSKindId.UnaryExpression
+	| TSKindId.BinaryExpression
+	| TSKindId.RawStringLiteral
+	| TSKindId.InterpretedStringLiteral
+	| TSKindId.Statements
+	| TSKindId.CallExpressionArm1
+	| TSKindId.CallExpressionArm2
+	| TSKindId.StatementListArm;
+type _N17 =
 	| TSKindId.Identifier
 	| TSKindId.Nil
 	| TSKindId.True
@@ -6380,7 +6566,7 @@ type _N16 =
 	| TSKindId.InterpretedStringLiteral
 	| TSKindId.CallExpressionArm1
 	| TSKindId.CallExpressionArm2;
-type _N17 =
+type _N18 =
 	| TSKindId.Identifier
 	| TSKindId.Nil
 	| TSKindId.True
@@ -6434,14 +6620,14 @@ type _N17 =
 	| TSKindId.CallExpressionArm1
 	| TSKindId.CallExpressionArm2
 	| TSKindId.LiteralValueElements;
-type _N18 =
+type _N19 =
 	| TSKindId.LiteralElement
 	| TSKindId.KeyedElement
 	| TSKindId.CallExpressionArm1
 	| TSKindId.CallExpressionArm2
 	| TSKindId.LiteralValueElements;
-type _N19 = TSKindId.RawStringLiteralContent | TSKindId.RawStringLiteral | TSKindId.InterpretedStringLiteral;
-type _N20 =
+type _N20 = TSKindId.RawStringLiteralContent | TSKindId.RawStringLiteral | TSKindId.InterpretedStringLiteral;
+type _N21 =
 	| TSKindId.Identifier
 	| TSKindId.ParenthesizedType
 	| TSKindId.GenericType
@@ -6458,7 +6644,7 @@ type _N20 =
 	| TSKindId.ChannelTypeBidirectional
 	| TSKindId.ChannelTypeSendOnly
 	| TSKindId.ChannelTypeReceiveOnly;
-type _N21 =
+type _N22 =
 	| TSKindId.Identifier
 	| TSKindId.Nil
 	| TSKindId.True
@@ -6510,99 +6696,13 @@ type _N21 =
 	| TSKindId.CallExpressionArm1
 	| TSKindId.CallExpressionArm2
 	| TSKindId.LiteralValueElements;
-type _N22 =
+type _N23 =
 	| TSKindId.RawStringLiteralContent
 	| TSKindId.ImportSpec
 	| TSKindId.RawStringLiteral
 	| TSKindId.InterpretedStringLiteral;
-type _N23 = TSKindId.TypeAlias | TSKindId.TypeSpec;
-type _N24 = TSKindId.MethodElem | TSKindId.TypeElem;
-type _N25 =
-	| TSKindId.Identifier
-	| TSKindId.Nil
-	| TSKindId.True
-	| TSKindId.False
-	| TSKindId.Iota
-	| TSKindId.IntLiteralArm1
-	| TSKindId.IntLiteralArm2
-	| TSKindId.IntLiteralArm3
-	| TSKindId.IntLiteralArm4
-	| TSKindId.IntLiteralArm5
-	| TSKindId.FloatLiteralArm1
-	| TSKindId.FloatLiteralArm2
-	| TSKindId.FloatLiteralArm3
-	| TSKindId.FloatLiteralArm4Arm1
-	| TSKindId.FloatLiteralArm4Arm2
-	| TSKindId.FloatLiteralArm4Arm3
-	| TSKindId.ImaginaryLiteralArm1
-	| TSKindId.ImaginaryLiteralArm2
-	| TSKindId.ImaginaryLiteralArm3
-	| TSKindId.ImaginaryLiteralArm4
-	| TSKindId.ImaginaryLiteralArm5
-	| TSKindId.ImaginaryLiteralArm6
-	| TSKindId.ImaginaryLiteralArm7
-	| TSKindId.ImaginaryLiteralArm8
-	| TSKindId.ImaginaryLiteralArm9Arm1
-	| TSKindId.ImaginaryLiteralArm9Arm2
-	| TSKindId.ImaginaryLiteralArm9Arm3
-	| TSKindId.RuneLiteralPlain
-	| TSKindId.RuneLiteralEscapedHexByte
-	| TSKindId.RuneLiteralEscapedOctalByte
-	| TSKindId.RuneLiteralEscapedLittleU
-	| TSKindId.RuneLiteralEscapedBigU
-	| TSKindId.RuneLiteralEscapedChar
-	| TSKindId.ConstDeclaration
-	| TSKindId.ConstSpec
-	| TSKindId.VarDeclaration
-	| TSKindId.VarSpec
-	| TSKindId.VarSpecList
-	| TSKindId.TypeAlias
-	| TSKindId.TypeDeclaration
-	| TSKindId.TypeSpec
-	| TSKindId.ExpressionList
-	| TSKindId.Block
-	| TSKindId.StatementList
-	| TSKindId.EmptyStatement
-	| TSKindId.ExpressionStatement
-	| TSKindId.SendStatement
-	| TSKindId.IncStatement
-	| TSKindId.DecStatement
-	| TSKindId.AssignmentStatement
-	| TSKindId.ShortVarDeclaration
-	| TSKindId.LabeledStatement
-	| TSKindId.EmptyLabeledStatement
-	| TSKindId.FallthroughStatement
-	| TSKindId.BreakStatement
-	| TSKindId.ContinueStatement
-	| TSKindId.GotoStatement
-	| TSKindId.ReturnStatement
-	| TSKindId.GoStatement
-	| TSKindId.DeferStatement
-	| TSKindId.IfStatement
-	| TSKindId.ForStatement
-	| TSKindId.ExpressionSwitchStatement
-	| TSKindId.TypeSwitchStatement
-	| TSKindId.SelectStatement
-	| TSKindId.ParenthesizedExpression
-	| TSKindId.CallExpression
-	| TSKindId.SelectorExpression
-	| TSKindId.IndexExpression
-	| TSKindId.SliceExpression
-	| TSKindId.TypeAssertionExpression
-	| TSKindId.TypeConversionExpression
-	| TSKindId.TypeInstantiationExpression
-	| TSKindId.CompositeLiteral
-	| TSKindId.FuncLiteral
-	| TSKindId.UnaryExpression
-	| TSKindId.BinaryExpression
-	| TSKindId.RawStringLiteral
-	| TSKindId.InterpretedStringLiteral
-	| TSKindId.CallExpressionArm1
-	| TSKindId.CallExpressionArm2
-	| TSKindId.ConstDeclarationArm
-	| TSKindId.TypeDeclarationGroup
-	| TSKindId.TypeDeclarationArm
-	| TSKindId.StatementListArm;
+type _N24 = TSKindId.TypeAlias | TSKindId.TypeSpec;
+type _N25 = TSKindId.MethodElem | TSKindId.TypeElem;
 type _N26 = TSKindId.Semi | TSKindId.Null;
 // Leaf node types
 export type SourceFileText = Terminal<TSKindId.SourceFileText, string>;

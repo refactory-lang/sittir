@@ -1,9 +1,9 @@
 import type { NodeMap } from '../types.ts';
 import { isAuthoredCompound, storageNodeOf, type AssembledNode, type AssembledNonterminal } from './node-map.ts';
-import { classifyFactoryShape, classifyFromEmission } from './shared.ts';
+import { classifyFromEmission } from './shared.ts';
 import { coOptionalBranchOfNode, exclusiveArmsOfNode, constructorTargetKind, formArgumentsOf, listSpreadTarget } from './factories.ts';
 import type { KindEnumEntry } from './kind-discriminant.ts';
-import { emittedElementsSeats, flattenSeatsOf, tokenFormOf, tupleSeatOf, type FlattenSeat, type FlattenedSeat, type SubFactory } from './sub-factories.ts';
+import { configTupleSeatsOf, emittedElementsSeats, flattenSeatsOf, tokenFormOf, type FlattenSeat, type FlattenedSeat, type SubFactory } from './sub-factories.ts';
 import { declaredFormsOf, defaultSoleSlotOf, type BuilderForm } from './refine-forms.ts';
 import { armRoutesOf, type AliasWire, type FlattenedVariantParent } from './ir-surface.ts';
 
@@ -92,7 +92,7 @@ export function collectPolymorphWires(nodeMap: NodeMap, options: { silent?: bool
 		const forwarded = forwardedSeatsOf(node);
 		const branched = coOptionalBranchOfNode(node) !== undefined || exclusiveArmsOfNode(node) !== undefined;
 		const claimed = new Set(subs.map((sub) => sub.slot));
-		const tuples = classifyFactoryShape(node, nodeMap) === 'forwarded' ? [] : tupleSeatOf(node, nodeMap).filter((e) => isEmitted(e.group.kind) && !claimed.has(e.slot));
+		const tuples = configTupleSeatsOf(node, nodeMap).filter((e) => isEmitted(e.group.kind) && !claimed.has(e.slot));
 		const forms = declaredFormsOf(node, nodeMap);
 		const defaultSlot = defaultSoleSlotOf(node, nodeMap);
 		visiting.add(node.kind);

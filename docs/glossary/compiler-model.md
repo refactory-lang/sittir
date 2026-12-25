@@ -7049,6 +7049,10 @@ The `leaf` a nested entry records for an inner entry: the inner arm's own
 `leaf` when it is itself nested, its child when it is a direct node arm,
 nothing for a value arm.
 
+### `packages/codegen/src/compiler/model/sub-factories.ts::configTupleSeatsOf`
+
+The tuple seats (`tupleSeatOf`) that a config builder fills: an array given at such a slot is handed to the seated kind's builder as its arguments. A builder that forwards to its one child has none.
+
 ### `packages/codegen/src/compiler/model/sub-factories.ts::tupleSeatOf`
 
 The shape-4 seat. A singular slot whose one value is a hoisted kind whose OWN
@@ -8033,6 +8037,10 @@ The chosen kind's own slot places the node again, so both steps are asked here: 
 
 A word that a kind's slot holds as fixed text has no node, only a kind id (C#'s `cdecl` in `unmanaged [Cdecl]`, java's `default` label). At a slot that holds one kind, the words that kind takes (`wordsTakenBy`) are listed too, less the words the slot holds itself. A slot of several kinds takes no such word, as its builder doesn't.
 
+### `packages/codegen/src/compiler/model/from.ts::furtherItemsOf`
+
+The placements a slot of several kinds gains from the lists inside its kinds. A kind that already takes an item of its list at the slot takes every item of that list that no other kind of the slot can hold: python's `else` takes an `if` as it takes a call. A kind that takes only its own body there gains nothing, so an expression among a typescript class's members never becomes a `static { … }` block.
+
 ### `packages/codegen/src/compiler/model/from.ts::wordsHeldAt`
 
 The words a slot holds as fixed text, by the name of the kind each parses as.
@@ -8059,7 +8067,7 @@ The slot the items of an array given at `slot` go to: the slot itself where it r
 
 ### `packages/codegen/src/compiler/model/from.ts::kindsTakenAround`
 
-What a kind takes when it is the only one a slot holds: a list its items, any other kind the node its content slot takes, or one it takes without writing anything of its own.
+What a kind takes when it is the only one a slot holds: a list its items, any other kind the node its content slot takes, or one it takes without writing anything of its own. A form folded into its kind is a list where that kind is: java's `method_reference` holds `type_arguments` only in its non-empty form.
 
 ### `packages/codegen/src/compiler/model/from.ts::kindsTakenAlone`
 
@@ -8146,9 +8154,13 @@ the node's elements: the argument is resolved as the slot's value, and the call 
 config slots is not selected either: its argument is a config object, which a node is not.
 ```
 
+### `packages/codegen/src/compiler/model/held-lists.ts::nestsInArray`
+
+Whether a list node that is an array's only item is an item of the list the array builds, not that list itself. It is where the list can hold one of its own: directly (`holdsOwnKind`), or through an item kind that adds no text. Go's `{3}` goes into `{{3}}` through `literal_element`, which writes nothing; python's `{'a': 1}` could be held only as `{**{'a': 1}}`, so there the array stands for the list. A list that needs two items can't have the node as its only one.
+
 ### `packages/codegen/src/compiler/model/held-lists.ts::aloneInArray`
 
-The kinds whose node, alone in an array, stands for the list the array would build: `[<list>]` at a slot that holds the list is the list, not a list with a list in it. They are the list kind itself, and, going down, the list its one content slot holds. A kind that can hold one of its own is left out: in java, `body: [<Block>]` is a block in a block. `spread` says that the setter takes the items as its arguments, so that the kind given counts too; without it only the kinds under a kind built from its content do, because the kind itself is already taken whole.
+The kinds whose node, alone in an array, stands for the list the array would build: `[<list>]` at a slot that holds the list is the list, not a list with a list in it. They are the list kind itself, and, going down, the list its one content slot holds. A kind that can hold one of its own is left out (`nestsInArray`): in java, `body: [<Block>]` is a block in a block. `spread` says that the array holds the arguments of the kind's builder, which gives a node of its own kind back, so that the kind counts too. That is so where a setter takes the items as its arguments, and where a config builder hands the array on (`configTupleSeatsOf`). Without it only the kinds under a kind built from its content count.
 
 The builders follow the same rule through their coercers, so a setter and a builder read such an array alike.
 

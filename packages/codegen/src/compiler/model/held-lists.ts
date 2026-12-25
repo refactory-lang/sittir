@@ -1,7 +1,7 @@
 import type { NodeMap } from '../types.ts';
-import { AbstractAssembledCompound, AssembledList, concreteKindsOf, isMultiple, isRequired, storageNodeOf, type AssembledNode, type AssembledNonterminal } from './node-map.ts';
+import { AbstractAssembledCompound, AssembledList, concreteKindsOf, isMultiple, isRequired, slotMinimum, storageNodeOf, type AssembledNode, type AssembledNonterminal } from './node-map.ts';
 import { isListKind } from './bare-text.ts';
-import { arrayKindAt, placedSlotOf, wrapsChildren } from './from.ts';
+import { arrayKindAt, itemSlotAt, kindsTakenAlone, nodePlacementsAt, placedSlotOf, wrapsChildren } from './from.ts';
 import { classifyChildFactorySurface, classifyFactoryShape, factoryTakesSpreadChildren, forwardedTargetKind, soleSlotFacts } from './shared.ts';
 import { slotKindNames } from './slot-kinds.ts';
 import { wrapperChainFor } from './wrapper-chain.ts';
@@ -65,9 +65,18 @@ export function holdsOwnKind(node: AssembledNode | undefined, nodeMap: NodeMap):
 	});
 }
 
+export function nestsInArray(list: AssembledNode, nodeMap: NodeMap): boolean {
+	if (holdsOwnKind(list, nodeMap)) return true;
+	const content = placedSlotOf(list.kind, nodeMap);
+	const items = content === undefined ? undefined : itemSlotAt(content, nodeMap);
+	if (items === undefined || slotMinimum(items) === 2) return false;
+	const placed = nodePlacementsAt(items, nodeMap).find(({ kind }) => kind === list.kind);
+	return placed !== undefined && kindsTakenAlone(nodeMap).get(placed.taker)?.has(list.kind) === true;
+}
+
 export function aloneInArray(list: AssembledNode, nodeMap: NodeMap, spread = false, within: ReadonlySet<AssembledNode> = new Set()): readonly string[] {
 	if (within.has(list)) return [];
-	const own = holdsOwnKind(list, nodeMap) ? [] : [list.kind];
+	const own = nestsInArray(list, nodeMap) ? [] : [list.kind];
 	if (classifyChildFactorySurface(list, nodeMap) !== 'direct') return own;
 	const content = placedSlotOf(list.kind, nodeMap);
 	const inner = content === undefined || isMultiple(content) ? undefined : arrayKindAt(content, nodeMap);

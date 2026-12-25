@@ -667,6 +667,7 @@ export function place9<T>(value: T): T {
 		case TSKindId.FloatLeadingPoint:
 		case TSKindId.FloatScientific:
 		case TSKindId.Newline:
+		case TSKindId.SimpleStatements:
 		case TSKindId.ImportStatement:
 		case TSKindId.FutureImportStatement:
 		case TSKindId.ImportFromStatement:
@@ -682,11 +683,20 @@ export function place9<T>(value: T): T {
 		case TSKindId.PassStatement:
 		case TSKindId.BreakStatement:
 		case TSKindId.ContinueStatement:
+		case TSKindId.IfStatement:
+		case TSKindId.MatchStatement:
+		case TSKindId.ForStatement:
+		case TSKindId.WhileStatement:
+		case TSKindId.TryStatement:
+		case TSKindId.WithStatement:
+		case TSKindId.FunctionDefinition:
 		case TSKindId.ListSplat:
 		case TSKindId.GlobalStatement:
 		case TSKindId.NonlocalStatement:
 		case TSKindId.ExecStatement:
 		case TSKindId.TypeAliasStatement:
+		case TSKindId.ClassDefinition:
+		case TSKindId.DecoratedDefinition:
 		case TSKindId.Block:
 		case TSKindId.NotOperator:
 		case TSKindId.BooleanOperator:

@@ -9311,7 +9311,7 @@ export interface TupleStructPattern {
 			readonly arguments: PlacedHint<T.TupleStructPattern.LooseConfig['arguments'], _N44, _N44>;
 		};
 		readonly $listSlots: {
-			readonly arguments: ListSlotHint<T.Patterns.BuildArgs, true>;
+			readonly arguments: ListSlotHint<T.Patterns.BuildArgs | [readonly [Admit<T.Patterns>]], true>;
 		};
 	};
 	readonly type: () => Identifier | ScopedIdentifier | GenericTypeWithTurbofish;
@@ -9358,7 +9358,10 @@ export interface StructPattern {
 			readonly fields: PlacedHint<T.StructPattern.LooseConfig['fields'], _N46, _N46>;
 		};
 		readonly $listSlots: {
-			readonly fields: ListSlotHint<T.StructPatternElements.BuildArgs, true>;
+			readonly fields: ListSlotHint<
+				T.StructPatternElements.BuildArgs | [readonly [Admit<T.StructPatternElements>]],
+				true
+			>;
 		};
 	};
 	readonly type: () => Identifier | ScopedTypeIdentifierInExpressionPosition | GenericTypeWithTurbofish;
@@ -12602,7 +12605,7 @@ export interface MacroDefinitionParen {
 			readonly macroRules: PlacedHint<T.MacroDefinitionParen.LooseConfig['macroRules'], never, never>;
 		};
 		readonly $listSlots: {
-			readonly macroRules: ListSlotHint<T.MacroRules.BuildArgs, true>;
+			readonly macroRules: ListSlotHint<T.MacroRules.BuildArgs | [readonly [Admit<T.MacroRules>]], true>;
 		};
 	};
 	readonly name: () => Identifier;
@@ -12640,7 +12643,7 @@ export interface MacroDefinitionBracket {
 			readonly macroRules: PlacedHint<T.MacroDefinitionBracket.LooseConfig['macroRules'], never, never>;
 		};
 		readonly $listSlots: {
-			readonly macroRules: ListSlotHint<T.MacroRules.BuildArgs, true>;
+			readonly macroRules: ListSlotHint<T.MacroRules.BuildArgs | [readonly [Admit<T.MacroRules>]], true>;
 		};
 	};
 	readonly name: () => Identifier;
@@ -12678,7 +12681,7 @@ export interface MacroDefinitionBrace {
 			readonly macroRules: PlacedHint<T.MacroDefinitionBrace.LooseConfig['macroRules'], never, never>;
 		};
 		readonly $listSlots: {
-			readonly macroRules: ListSlotHint<T.MacroRules.BuildArgs, true>;
+			readonly macroRules: ListSlotHint<T.MacroRules.BuildArgs | [readonly [Admit<T.MacroRules>]], true>;
 		};
 	};
 	readonly name: () => Identifier;
@@ -14078,7 +14081,10 @@ export interface ParametersElementsReceiver {
 			false
 		>;
 		readonly $listSlots: {
-			readonly parametersElementsReceiverGroup: ListSlotHint<T.ParametersElementsReceiverGroup.BuildArgs, true>;
+			readonly parametersElementsReceiverGroup: ListSlotHint<
+				T.ParametersElementsReceiverGroup.BuildArgs | [readonly [Admit<T.ParametersElementsReceiverGroup>]],
+				true
+			>;
 		};
 	};
 	readonly receiver: () => AttributedParameterReceiver;

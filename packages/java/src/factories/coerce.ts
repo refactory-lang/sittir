@@ -3658,7 +3658,7 @@ export function resolveFieldAccess_object(value: T.FieldAccess.LooseConfig['obje
 					_S0,
 					'FieldAccess.object',
 					undefined,
-					RawBuilders.place7
+					RawBuilders.place8
 				)
 			),
 			[['super', TSKindId.Super] as const]
@@ -3878,7 +3878,7 @@ export function resolveMethodReference_content(
 					_S0,
 					'MethodReference.content',
 					_members0,
-					RawBuilders.place8
+					RawBuilders.place9
 				)
 			),
 			[['super', TSKindId.Super] as const]
@@ -4178,7 +4178,7 @@ export function resolveSwitchRule_content(value: T.SwitchRule.LooseConfig['conte
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.place13
+		RawBuilders.place14
 	);
 }
 
@@ -4357,7 +4357,7 @@ export function coerceToRecordPatternBody(
 			undefined,
 			undefined,
 			undefined,
-			RawBuilders.place15
+			RawBuilders.place16
 		) as unknown as Parameters<typeof F.buildRecordPatternBody>)
 	);
 }
@@ -4600,7 +4600,7 @@ export function resolveAssertStatement_content(
 				_S0,
 				'AssertStatement.content',
 				undefined,
-				RawBuilders.place16
+				RawBuilders.place17
 			)
 		),
 		[]
@@ -4630,7 +4630,7 @@ export function coerceToAssertStatement(input: T.AssertStatement.Loose): ReturnT
 						_S0,
 						'AssertStatement.content',
 						undefined,
-						RawBuilders.place16
+						RawBuilders.place17
 					)
 			),
 			[]
@@ -5572,7 +5572,7 @@ export function coerceToAnnotationArgumentList(
 					_S0,
 					'AnnotationArgumentList.contents',
 					undefined,
-					RawBuilders.place25
+					RawBuilders.place26
 				)
 			),
 			(item) => coerceMixedEnumStorage(item, [])
@@ -5599,7 +5599,7 @@ export function resolveElementValuePair_value(
 				_S0,
 				'ElementValuePair.value',
 				undefined,
-				RawBuilders.place26
+				RawBuilders.place27
 			)
 		),
 		[]
@@ -6843,7 +6843,7 @@ export function resolveExplicitConstructorInvocation_content(
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.place39
+		RawBuilders.place40
 	);
 }
 
@@ -7149,7 +7149,7 @@ export function resolveAnnotationTypeElementDeclaration_value(
 				_S0,
 				'AnnotationTypeElementDeclaration.value',
 				undefined,
-				RawBuilders.place26
+				RawBuilders.place27
 			)
 		),
 		[]
@@ -7410,7 +7410,7 @@ export function resolveVariableDeclarator_value(
 				_S0,
 				'VariableDeclarator.value',
 				undefined,
-				RawBuilders.place44
+				RawBuilders.place45
 			)
 		),
 		[]
@@ -8766,7 +8766,7 @@ export function coerceToElementValues(...input: T.ElementValues.LooseArgs): Retu
 							_S0,
 							'ElementValues.items',
 							undefined,
-							RawBuilders.place26
+							RawBuilders.place27
 						)
 					),
 					(item) => coerceMixedEnumStorage(item, [])
@@ -8983,7 +8983,7 @@ export function coerceToVariableInitializers(
 							_S0,
 							'VariableInitializers.items',
 							undefined,
-							RawBuilders.place44
+							RawBuilders.place45
 						)
 					),
 					(item) => coerceMixedEnumStorage(item, [])
@@ -9144,7 +9144,7 @@ export function resolveMethodInvocationArm_object(
 					_S0,
 					'MethodInvocationArm.object',
 					undefined,
-					RawBuilders.place7
+					RawBuilders.place8
 				)
 			),
 			[['super', TSKindId.Super] as const]
@@ -9247,7 +9247,7 @@ export function resolveSwitchLabelArm_contents(
 				_S0,
 				'SwitchLabelArm.contents',
 				undefined,
-				RawBuilders.place50
+				RawBuilders.place51
 			)
 		),
 		(item) => coerceMixedEnumStorage(item, [])
@@ -9637,7 +9637,7 @@ export function coerceToStringLiteralLine(
 			undefined,
 			undefined,
 			undefined,
-			RawBuilders.place52
+			RawBuilders.place53
 		) as unknown as Parameters<typeof F.buildStringLiteralLine>)
 	);
 }
@@ -9659,7 +9659,7 @@ export function resolveStringLiteralTextBlock_elements(
 		undefined,
 		undefined,
 		undefined,
-		RawBuilders.place53
+		RawBuilders.place54
 	);
 }
 
@@ -9774,7 +9774,7 @@ export function resolveUpdateExpressionPostfix_expression(
 				_S0,
 				'UpdateExpressionPostfix.expression',
 				undefined,
-				RawBuilders.place54
+				RawBuilders.place55
 			)
 		),
 		[]
