@@ -2,16 +2,7 @@ import type { NativeCrateEmitInput } from '../inputs/native-modules.ts';
 import { pinnedGapsOf } from './code.ts';
 import type { PinnedRustBuilders, PinnedRustKinds } from './engine.ts';
 import type { EmitBuilt } from './index.ts';
-
-const rustKit = (t: PinnedRustBuilders) => {
-	const path = (qualifier: string, name: string) => t.qualifiedIdentifier({ qualifier, name });
-	const path3 = (first: string, second: string, name: string) =>
-		t.qualifiedIdentifier({ qualifier: path(first, second), name });
-	const path4 = (first: string, second: string, third: string, name: string) =>
-		t.qualifiedIdentifier({ qualifier: path3(first, second, third), name });
-	const str = (content: string) => t.stringLiteral({ stringOpen: '"', elements: [content] });
-	return { path, path3, path4, str };
-};
+import { rustKit } from './rust-code.ts';
 
 export function emitBuildRs(
 	builders: PinnedRustBuilders,

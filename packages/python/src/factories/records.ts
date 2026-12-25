@@ -92,7 +92,6 @@ import {
 	_leafRe_buildFormatSpecifierText,
 	_leafRe_buildTypeConversion,
 	_leafRe_buildIdentifier,
-	_leafRe_buildIntegerDecimalImaginary,
 	_leafRe_buildIntegerDecimalPlain,
 	_leafRe_buildLineContinuationNewline,
 	_leafRe_buildStringFragment,
@@ -118,6 +117,8 @@ import {
 	_slotRe_buildIntegerLegacyOctalPlain_content,
 	_slotRe_buildIntegerDecimalLong_content,
 	_slotRe_buildIntegerDecimalLong_marker,
+	_slotRe_buildIntegerDecimalImaginary_content,
+	_slotRe_buildIntegerDecimalImaginary_marker,
 	_slotRe_buildFloatPoint_integer,
 	_slotRe_buildFloatPoint_fraction,
 	_slotRe_buildFloatPoint_marker,
@@ -15771,45 +15772,128 @@ function withIntegerDecimalLong(node: object, setter: string, args: readonly unk
 	throw new Error(`integer_decimal_long has no $with.${setter}`);
 }
 
-export function buildIntegerDecimalImaginary(text: string): LeafLiteral<T.IntegerDecimalImaginary.Bound['$type']> {
-	if (typeof text !== 'string')
-		throw new Error(`integer_decimal_imaginary: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`integer_decimal_imaginary: text must be non-empty`);
-	if (!_leafRe_buildIntegerDecimalImaginary.test(text))
-		throw new Error(`integer_decimal_imaginary: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(
-		TSKindId.IntegerDecimalImaginary as const,
-		text,
-		O.objectIntegerDecimalImaginary$view
-	) as unknown as LeafLiteral<T.IntegerDecimalImaginary.Bound['$type']>;
+export function buildIntegerDecimalImaginary<const N extends string | number | bigint>(
+	value: Admit<string | (N & NumericLiteral<N, true>)>,
+	options?: T.IntegerDecimalImaginary.Options
+): T.IntegerDecimalImaginary.Bound;
+export function buildIntegerDecimalImaginary(
+	value: Admit<string | number | bigint>,
+	options?: T.IntegerDecimalImaginary.Options
+): T.IntegerDecimalImaginary.Bound {
+	const _content = numberText(10, '', value);
+	if (typeof _content !== 'string')
+		throw new Error(`integer_decimal_imaginary.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildIntegerDecimalImaginary_content.test(_content))
+		throw new Error(`integer_decimal_imaginary.content: text does not match pattern: ${describeValue(_content)}`);
+	const _marker = options?.marker ?? 'j';
+	if (_marker !== undefined && typeof _marker !== 'string')
+		throw new Error(`integer_decimal_imaginary.marker: text must be a string: ${describeValue(_marker)}`);
+	if (_marker !== undefined && !_slotRe_buildIntegerDecimalImaginary_marker.test(_marker))
+		throw new Error(`integer_decimal_imaginary.marker: text does not match pattern: ${describeValue(_marker)}`);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'integer_decimal_imaginary', { content: _content, marker: _marker });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.IntegerDecimalImaginary as const, { _content, _marker });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.IntegerDecimalImaginary as const);
+		storeCell(arena, record, 2, _content);
+		storeCell(arena, record, 3, _marker);
+		const node = arena.view(record);
+		return node as unknown as T.IntegerDecimalImaginary.Bound;
+	});
 }
 
-function leafIntegerDecimalImaginary(
-	tree: TreeHandle,
-	textRef: BuiltText,
-	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
-	releaseCount: number
-): object {
-	const node = {
-		$type: TSKindId.IntegerDecimalImaginary as const,
-		$tree: tree,
-		$textRef: textRef,
-		$site: site,
-		$words: words,
-		[RELEASE_COUNT]: releaseCount,
-		$_layout: undefined,
-		$text: leafText,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
-	return node;
+function buildIntegerDecimalImaginary$patch(
+	source: object,
+	value: Admit<string | number | bigint>,
+	options?: T.IntegerDecimalImaginary.Options
+): T.IntegerDecimalImaginary.Bound {
+	const _content = numberText(10, '', value);
+	if (typeof _content !== 'string')
+		throw new Error(`integer_decimal_imaginary.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildIntegerDecimalImaginary_content.test(_content))
+		throw new Error(`integer_decimal_imaginary.content: text does not match pattern: ${describeValue(_content)}`);
+	const _marker = options?.marker ?? 'j';
+	if (_marker !== undefined && typeof _marker !== 'string')
+		throw new Error(`integer_decimal_imaginary.marker: text must be a string: ${describeValue(_marker)}`);
+	if (_marker !== undefined && !_slotRe_buildIntegerDecimalImaginary_marker.test(_marker))
+		throw new Error(`integer_decimal_imaginary.marker: text does not match pattern: ${describeValue(_marker)}`);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'integer_decimal_imaginary', { content: _content, marker: _marker });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.IntegerDecimalImaginary as const, { _content, _marker });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.IntegerDecimalImaginary as const);
+		patchCell(arena, record, 2, carriedSlot(source, 'content', _content));
+		patchCell(arena, record, 3, carriedSlot(source, 'marker', _marker));
+		const node = arena.view(record);
+		return node as unknown as T.IntegerDecimalImaginary.Bound;
+	});
+}
+function buildIntegerDecimalImaginary$set(
+	source: object,
+	...[slot, input]: ['content', Admit<string | number | bigint>] | ['marker', T.IntegerDecimalImaginary.Options]
+): T.IntegerDecimalImaginary.Bound {
+	if (!patchesByCopy(source)) {
+		const inputs = builtInputs(source);
+		switch (slot) {
+			case 'content':
+				return buildIntegerDecimalImaginary$patch(source, input, inputs.options as T.IntegerDecimalImaginary.Options);
+			case 'marker':
+				return buildIntegerDecimalImaginary$patch(source, inputs.config['content'] as Admit<string | number | bigint>, {
+					...(inputs.options as T.IntegerDecimalImaginary.Options),
+					...input
+				});
+		}
+	}
+	switch (slot) {
+		case 'content': {
+			const value = input;
+			const _content = numberText(10, '', value);
+			if (typeof _content !== 'string')
+				throw new Error(`integer_decimal_imaginary.content: text must be a string: ${describeValue(_content)}`);
+			if (!_slotRe_buildIntegerDecimalImaginary_content.test(_content))
+				throw new Error(`integer_decimal_imaginary.content: text does not match pattern: ${describeValue(_content)}`);
+			return setSlot(
+				source,
+				TSKindId.IntegerDecimalImaginary as const,
+				'integer_decimal_imaginary',
+				0,
+				'content',
+				_content
+			) as unknown as T.IntegerDecimalImaginary.Bound;
+		}
+		case 'marker': {
+			const options = input;
+			const _marker = options?.marker ?? 'j';
+			if (_marker !== undefined && typeof _marker !== 'string')
+				throw new Error(`integer_decimal_imaginary.marker: text must be a string: ${describeValue(_marker)}`);
+			if (_marker !== undefined && !_slotRe_buildIntegerDecimalImaginary_marker.test(_marker))
+				throw new Error(`integer_decimal_imaginary.marker: text does not match pattern: ${describeValue(_marker)}`);
+			return setSlot(
+				source,
+				TSKindId.IntegerDecimalImaginary as const,
+				'integer_decimal_imaginary',
+				1,
+				'marker',
+				_marker
+			) as unknown as T.IntegerDecimalImaginary.Bound;
+		}
+	}
+}
+function withIntegerDecimalImaginary(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (value: Admit<string | number | bigint>) =>
+				rebuilt(node, handle, () => buildIntegerDecimalImaginary$set(node, 'content', value))
+			);
+		case 'marker':
+			return applySetter(args, (spelling: 'j' | 'J') =>
+				rebuilt(node, handle, () => buildIntegerDecimalImaginary$set(node, 'marker', { marker: spelling }))
+			);
+	}
+	throw new Error(`integer_decimal_imaginary has no $with.${setter}`);
 }
 
 export function buildIntegerDecimalPlain<const N extends string | number | bigint>(
@@ -22228,7 +22312,7 @@ export type FluentKindMap = {
 	integer_legacy_octal_long: T.IntegerLegacyOctalLong.Bound;
 	integer_legacy_octal_plain: T.IntegerLegacyOctalPlain.Bound;
 	integer_decimal_long: T.IntegerDecimalLong.Bound;
-	integer_decimal_imaginary: T.IntegerDecimalImaginary;
+	integer_decimal_imaginary: T.IntegerDecimalImaginary.Bound;
 	integer_decimal_plain: T.IntegerDecimalPlain;
 	float_point: T.FloatPoint.Bound;
 	float_leading_point: T.FloatLeadingPoint.Bound;
@@ -22517,6 +22601,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		96: withIntegerLegacyOctalLong,
 		97: withIntegerLegacyOctalPlain,
 		98: withIntegerDecimalLong,
+		99: withIntegerDecimalImaginary,
 		101: withFloatPoint,
 		102: withFloatLeadingPoint,
 		103: withFloatScientific,
@@ -22701,6 +22786,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		96: 5,
 		97: 4,
 		98: 5,
+		99: 5,
 		101: 9,
 		102: 9,
 		103: 8,
@@ -22885,6 +22971,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		96: 2,
 		97: 2,
 		98: 2,
+		99: 2,
 		101: 2,
 		102: 2,
 		103: 2,
@@ -23093,6 +23180,10 @@ export const builtViews: BuiltViews = Object.freeze({
 		],
 		97: [[2, false, '_content']],
 		98: [
+			[2, false, '_content'],
+			[3, false, '_marker']
+		],
+		99: [
 			[2, false, '_content'],
 			[3, false, '_marker']
 		],
@@ -23608,7 +23699,6 @@ export const builtViews: BuiltViews = Object.freeze({
 		1: leafIdentifier,
 		65: leafFormatSpecifierText,
 		66: leafTypeConversion,
-		99: leafIntegerDecimalImaginary,
 		100: leafIntegerDecimalPlain,
 		111: leafLineContinuationNewline,
 		125: leafStringFragment,

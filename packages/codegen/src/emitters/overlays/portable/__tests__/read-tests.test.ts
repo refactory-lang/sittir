@@ -2,8 +2,9 @@ import { describe, expect, it } from 'vitest';
 import type { ModelSlot } from '@sittir/model/node-model-portable';
 import type { SlotSubject } from '@sittir/types';
 import { type GrammarInput, type ModelNode, readBindings, resolveRoutes } from '../../../../bindings/index.ts';
-import { refinedBy } from '../exact.ts';
 import { distinctReadEntries, readTestOf, tableReadEntries } from '../read-tests.ts';
+import { testedFormsOf } from '../tested-forms.ts';
+import { makeMinimalNodeMap } from '../../../../__tests__/helpers/node-map-fixtures.ts';
 import { EMPTY_VOCABULARY } from '../../../../__tests__/helpers/vocabulary.ts';
 
 const slot = (name: string, kinds: readonly string[], extra: Partial<ModelSlot> = {}): ModelSlot => ({
@@ -293,24 +294,24 @@ describe('tableReadEntries', () => {
 	});
 });
 
-describe('refinedBy', () => {
-	const takenAt = async (kind: string, refinement: string, step: { readonly slot: string; readonly anchor?: 'rest' }) => {
+describe('the form a refinement tests beyond its base path', () => {
+	const beyond = async (kind: string, refinement: string) => {
 		const entries = (await routesOf([`(${kind}) @declaration`, refinement].join('\n'))).readEntries.get(kind)!;
-		const base = entries.find((entry) => entry.vocab === 'declaration')!;
-		return refinedBy(MODEL, entries, base)([{ owner: kind, ...step }]);
+		const [base, refining] = [entries.find((entry) => entry.vocab === 'declaration')!, entries.find((entry) => entry.vocab !== 'declaration')!];
+		return testedFormsOf(MODEL, makeMinimalNodeMap([])).formBeyond(kind, base, refining);
 	};
 
-	it('takes from a base path the kinds a refinement tests for in a slot', async () => {
-		expect(await takenAt('param', '(param (self)) @declaration.receiver', { slot: 'element' })).toEqual(['self']);
+	it('is the slot it tests and the kinds it takes there', async () => {
+		expect(await beyond('param', '(param (self)) @declaration.receiver')).toEqual({ path: [{ owner: 'param', slot: 'element' }], kinds: ['self'] });
 	});
 
-	it('takes none where a refinement tests a kind below the slot, or a text, since the base path still reads the other nodes of that kind', async () => {
-		expect(await takenAt('params', '(params (param (self))) @declaration.receiver', { slot: 'items' })).toEqual([]);
-		expect(await takenAt('cmp', '(cmp (cmp_op operators: "==")) @declaration.equal', { slot: 'ops' })).toEqual([]);
+	it('is the deepest slot alone where it tests a kind further down, since the base path still reads the other nodes of the kinds on the way', async () => {
+		expect(await beyond('params', '(params (param (self))) @declaration.receiver')).toEqual({ path: [{ owner: 'params', slot: 'items' }, { owner: 'param', slot: 'element' }], kinds: ['self'] });
 	});
 
-	it('takes none for a refinement that only counts the values of a slot, since the base path still reads those kinds', async () => {
-		expect(await takenAt('params', '(params . (_) . (_) .) @declaration.pair', { slot: 'items', anchor: 'rest' })).toEqual([]);
+	it('is none where it tests a text or only counts values, since the base path still reads those kinds', async () => {
+		expect(await beyond('cmp', '(cmp (cmp_op operators: "==")) @declaration.equal')).toBeUndefined();
+		expect(await beyond('params', '(params . (_) . (_) .) @declaration.pair')).toBeUndefined();
 	});
 });
 

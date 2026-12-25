@@ -1,6 +1,6 @@
 # Per-call reformat and `styleFrom`
 
-Status: draft, parked by the maintainer (2026-11-05): not scheduled, not approved. Its `styleFrom` surface follows the maintainer's 2026-10-08 ruling.
+Status: approved as the goal (the user, 2026-12-25). Not built, and without a plan.
 
 ## Why
 
@@ -10,16 +10,17 @@ Status: draft, parked by the maintainer (2026-11-05): not scheduled, not approve
 
 The render-options design specified a per-call `reformat`, and it was never built. This design builds it and `styleFrom`. The default render's cost is handled separately and without changing its output: trivia is placed lazily, one layout owner at a time.
 
-## Decided by the maintainer (2026-11-05)
+## Decided by the user (2026-11-05, unless dated)
 
 - **The default render doesn't change.** Untouched nodes render as their source bytes. A gap a rebuilt parent writes comes from the options; what is kept from the source is its comments, their line breaks, and the blank lines between list items (`2026-11-15-parsed-comments-at-parse-design.md`).
 - **Reformat is per call:** `engine.render(node, { reformat: true })`.
   - It renders the whole node from the options: per-call options, then engine options, then the grammar's defaults.
-  - It drops stored layout deviations, preference choices (delimiters, separators, optional tokens such as a leading `|` or a trailing comma) and the tree's inferred layer.
+  - It drops stored layout deviations and preference choices (delimiters, separators, optional tokens such as a leading `|` or a trailing comma).
+  - It breaks a list that is too long, when a width is set (2026-12-25). Without `reformat`, a list nobody edited keeps its source text whatever the width.
   - It never changes a parsed node's kind or form, or any text no option site governs.
 - **Comments keep their line placement.** A comment on its own line stays on its own line, and an end-of-line comment stays trailing. That's one fact per comment.
 - **Blank lines are kept, collapsed to one.** A gap holding one or more blank lines renders exactly one, as formatters do. That's one fact per gap that holds a blank line.
-- **`styleFrom` is built with the surface already agreed,** which the maintainer ruled on 2026-10-08: `engine.styleFrom(...sources: (Tree | SourcePath<G>)[])`. It detects, applies the result as the engine's options (keys set in `createEngine` win), and returns the applied options with each key marked `detected`, `defaulted` or `set`. The layout-table spec's Detection section (`2026-10-02-layout-table-design.md`) is the one source of that surface, and this design adds nothing to it. The format batch, `engine.applyStyle(...paths)` and `engine.checkStyle(...paths)` (`2026-11-10-native-file-io-and-format-batch-design.md`), renders with the engine's options and mirrors the same surface.
+- **A style comes from files or from the source at hand:** `engine.styleFrom(...paths: SourcePath<G>[])` for files, `adoptStyle: true` on a parse or a read for one source, with one detection behind both (2026-12-25). `styleFrom` detects, applies the result as the engine's options (keys set in `createEngine` win), and returns the applied options with each key marked `detected`, `defaulted` or `set`. The layout-table spec's Detection section (`2026-10-02-layout-table-design.md`) is the one source of that surface, and this design adds nothing to it. The format batch, `engine.applyStyle(...paths)` and `engine.checkStyle(...paths)` (`2026-11-10-native-file-io-and-format-batch-design.md`), renders with the engine's options and mirrors the same surface.
 - **Nothing infers a tree's list spacing automatically.** A file's style reaches a render only through options.
 - **The comparison with a formatter** is measured on reformat.
 
@@ -31,7 +32,6 @@ The render-options design specified a per-call `reformat`, and it was never buil
 
 ## Non-goals
 
-- Breaking long lines to a width.
 - Changing the default render or its output.
 - Inferring a tree's own style automatically.
 - Changing built nodes, which already render from the options.

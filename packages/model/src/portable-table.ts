@@ -260,6 +260,13 @@ const tableSlots = (table: PortableBuildTable): readonly PortableSlotRoute[] => 
 	return out;
 };
 
+export type HoledSeat = readonly [holder: number, key: string];
+
+export const holeTakerOf = (holed: readonly HoledSeat[]): ((slot: PortableSlotRoute) => boolean) => {
+	const seats = new Set(holed.map(([holder, key]) => `${holder} ${key}`));
+	return (slot) => slot.seats.some((seat) => seats.has(`${seat.at[0]} ${seat.at[1]}`));
+};
+
 export const tableSeats = (table: PortableBuildTable): readonly PortableSeat[] => tableSlots(table).flatMap((slot) => slot.seats);
 
 export const containerSetModifiers = (table: PortableBuildTable): ReadonlyMap<number, ReadonlySet<string>> => {

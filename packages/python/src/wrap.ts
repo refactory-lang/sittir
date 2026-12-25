@@ -11170,6 +11170,68 @@ function wrapIntegerDecimalLong$with(node: Held, setter: string, args: readonly 
 	throw new Error(`integer_decimal_long has no $with.${setter}`);
 }
 
+export function wrapIntegerDecimalImaginary(
+	data: T.IntegerDecimalImaginary,
+	tree: TreeHandle
+): T.IntegerDecimalImaginary.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.IntegerDecimalImaginary as const,
+		$with: undefined as unknown as object,
+		content: O.objectIntegerDecimalImaginary$content,
+		marker: O.objectIntegerDecimalImaginary$marker,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapIntegerDecimalImaginary$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		content: O.objectIntegerDecimalImaginary$with$content,
+		marker: O.objectIntegerDecimalImaginary$with$marker,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.IntegerDecimalImaginary.Parsed;
+}
+function wrapIntegerDecimalImaginary$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.IntegerDecimalImaginary;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (v: NonNullable<T.IntegerDecimalImaginary['_content']>) =>
+				rebuilt(node, handle, () =>
+					wrapIntegerDecimalImaginary(
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.IntegerDecimalImaginary, 'content', v) },
+						tree
+					)
+				)
+			);
+		case 'marker':
+			return applySetter(args, (v: NonNullable<T.IntegerDecimalImaginary['_marker']>) =>
+				rebuilt(node, handle, () =>
+					wrapIntegerDecimalImaginary(
+						{ ...$edited(data), _marker: admitSlot(handle, TSKindId.IntegerDecimalImaginary, 'marker', v) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`integer_decimal_imaginary has no $with.${setter}`);
+}
+
 export function wrapFloatPoint(data: T.FloatPoint, tree: TreeHandle): T.FloatPoint.Parsed {
 	const handle = currentHandle();
 	const node = {
@@ -21421,6 +21483,40 @@ function viewIntegerDecimalLong(data: RecordPosition, tree: TreeHandle): T.Integ
 	return node as unknown as T.IntegerDecimalLong.Parsed;
 }
 
+function viewIntegerDecimalImaginary$content(this: RecordHandle) {
+	return viewSlot<string>(this, 2);
+}
+function viewIntegerDecimalImaginary$marker(this: RecordHandle) {
+	return viewSlot<'j' | 'J'>(this, 3);
+}
+function viewIntegerDecimalImaginary(data: RecordPosition, tree: TreeHandle): T.IntegerDecimalImaginary.Parsed {
+	const node = {
+		$type: TSKindId.IntegerDecimalImaginary as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		$verbatim: undefined as string | undefined,
+		content: viewIntegerDecimalImaginary$content,
+		marker: viewIntegerDecimalImaginary$marker,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { content: $with$content, marker: $with$marker, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	node.$verbatim = viewSlot<string | undefined>(node, 4);
+	return node as unknown as T.IntegerDecimalImaginary.Parsed;
+}
+
 function viewFloatPoint$integer(this: RecordHandle) {
 	return viewSlot<string>(this, 2);
 }
@@ -24117,6 +24213,8 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.IntegerLegacyOctalPlain]: (d, t) =>
 		wrapIntegerLegacyOctalPlain(d as unknown as T.IntegerLegacyOctalPlain, t),
 	[TSKindId.IntegerDecimalLong]: (d, t) => wrapIntegerDecimalLong(d as unknown as T.IntegerDecimalLong, t),
+	[TSKindId.IntegerDecimalImaginary]: (d, t) =>
+		wrapIntegerDecimalImaginary(d as unknown as T.IntegerDecimalImaginary, t),
 	[TSKindId.FloatPoint]: (d, t) => wrapFloatPoint(d as unknown as T.FloatPoint, t),
 	[TSKindId.FloatLeadingPoint]: (d, t) => wrapFloatLeadingPoint(d as unknown as T.FloatLeadingPoint, t),
 	[TSKindId.FloatScientific]: (d, t) => wrapFloatScientific(d as unknown as T.FloatScientific, t),
@@ -24186,7 +24284,6 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.FormatSpecifierText]: (d, t) => wrapLeaf(d, t),
 	[TSKindId.TypeConversion]: (d, t) => wrapLeaf(d, t),
 	[TSKindId.Identifier]: (d, t) => wrapLeaf(d, t),
-	[TSKindId.IntegerDecimalImaginary]: (d, t) => wrapLeaf(d, t),
 	[TSKindId.IntegerDecimalPlain]: (d, t) => wrapLeaf(d, t),
 	[TSKindId.LineContinuationNewline]: (d, t) => wrapInteriorLeaf(d, t),
 	[TSKindId.StringFragment]: (d, t) => wrapLeaf(d, t),
@@ -24332,6 +24429,7 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.IntegerLegacyOctalLong]: viewIntegerLegacyOctalLong,
 	[TSKindId.IntegerLegacyOctalPlain]: viewIntegerLegacyOctalPlain,
 	[TSKindId.IntegerDecimalLong]: viewIntegerDecimalLong,
+	[TSKindId.IntegerDecimalImaginary]: viewIntegerDecimalImaginary,
 	[TSKindId.FloatPoint]: viewFloatPoint,
 	[TSKindId.FloatLeadingPoint]: viewFloatLeadingPoint,
 	[TSKindId.FloatScientific]: viewFloatScientific,

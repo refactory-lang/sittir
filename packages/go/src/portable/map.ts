@@ -4642,7 +4642,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.collection.struct'>
 				| V.Read<GoMap, 'expression.function'>
 				| V.Read<GoMap, 'expression.instantiation'>
-				| V.Read<GoMap, 'expression.member'>
 				| V.Read<GoMap, 'expression.parenthesized'>
 				| V.Read<GoMap, 'expression.reference'>
 				| V.Read<GoMap, 'expression.slice'>
@@ -9309,7 +9308,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.binary.shift.left': 'left';
 				readonly 'expression.binary.shift.right': 'right';
 				readonly 'expression.call': 'call';
-				readonly 'expression.call.member': 'call.member';
+				readonly 'expression.call.member': 'member';
 				readonly 'expression.cast': 'cast';
 				readonly 'expression.cast.conversion': 'conversion';
 				readonly 'expression.collection.list': 'list';

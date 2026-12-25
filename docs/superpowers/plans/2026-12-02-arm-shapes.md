@@ -6,7 +6,7 @@
 - A kind whose choice holds arms with different slots types its node as a union over its arms, and `$has` narrows it to an arm.
 - A setter whose crossing would leave a slot the new arm needs unset, or keep a value the new arm doesn't admit, is absent from the type of the arm it would cross from. Moving the node to such an arm is a build.
 
-**Spec:** the group-seating spec (`docs/superpowers/specs/2026-09-08-group-seating-design.md`), the paragraph "A node's type knows its arm" and its four bullets (master `52913c726`):
+**Spec:** [builders](../specs/2026-12-25-builders-design.md#a-nodes-type-knows-its-arm), the paragraph "A node's type knows its arm" and its four bullets:
 - what `$has` narrows;
 - what counts as set;
 - what a new arm admits;

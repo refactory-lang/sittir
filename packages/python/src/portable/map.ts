@@ -201,7 +201,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatScientific.Parsed
 				| T.String.Parsed;
 			readonly pattern:
-				| V.Read<PythonMap, 'identifier.qualified'>
+				| V.Read<PythonMap, 'identifier.qualified', 'dotted_name'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.null'>
@@ -242,11 +242,11 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
 				| V.Read<PythonMap, 'pattern.expression.binary.logical.or'>
 				| V.Read<PythonMap, 'pattern.expression.call.construct'>
-				| V.Read<PythonMap, 'pattern.expression.collection.list'>
+				| V.Read<PythonMap, 'pattern.expression.collection.list', 'case_list_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.collection.map'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare'>
-				| V.Read<PythonMap, 'pattern.expression.parenthesized'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare', 'case_pattern_list'>
+				| V.Read<PythonMap, 'pattern.expression.parenthesized', 'case_parenthesized_pattern'>
 				| V.Text<PythonMap, 'pattern.wildcard'>
 				| '_'
 				| T.FloatLeadingPoint.Parsed
@@ -255,7 +255,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.String.Parsed;
 			readonly statements:
 				| V.Read<PythonMap, 'declaration.constant'>
-				| V.Read<PythonMap, 'declaration.function'>
+				| V.Read<PythonMap, 'declaration.function', 'function_definition'>
 				| V.Read<PythonMap, 'declaration.type.class'>
 				| V.Read<PythonMap, 'declaration.type.type_alias'>
 				| V.Read<PythonMap, 'declaration.variable'>
@@ -307,7 +307,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.collection.map'>
 				| V.Read<PythonMap, 'expression.collection.set'>
 				| V.Read<PythonMap, 'expression.collection.tuple'>
-				| V.Read<PythonMap, 'expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'expression.collection.tuple.bare', 'expression_statement_tuple'>
 				| V.Read<PythonMap, 'expression.comprehension.generator'>
 				| V.Read<PythonMap, 'expression.comprehension.list'>
 				| V.Read<PythonMap, 'expression.comprehension.map'>
@@ -478,7 +478,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.String.Parsed;
 			readonly statements:
 				| V.Read<PythonMap, 'declaration.constant'>
-				| V.Read<PythonMap, 'declaration.function'>
+				| V.Read<PythonMap, 'declaration.function', 'function_definition'>
 				| V.Read<PythonMap, 'declaration.type.class'>
 				| V.Read<PythonMap, 'declaration.type.type_alias'>
 				| V.Read<PythonMap, 'declaration.variable'>
@@ -530,7 +530,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.collection.map'>
 				| V.Read<PythonMap, 'expression.collection.set'>
 				| V.Read<PythonMap, 'expression.collection.tuple'>
-				| V.Read<PythonMap, 'expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'expression.collection.tuple.bare', 'expression_statement_tuple'>
 				| V.Read<PythonMap, 'expression.comprehension.generator'>
 				| V.Read<PythonMap, 'expression.comprehension.list'>
 				| V.Read<PythonMap, 'expression.comprehension.map'>
@@ -790,11 +790,11 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.member'>
 				| V.Read<PythonMap, 'expression.subscript'>
 				| V.Read<PythonMap, 'identifier'>
-				| V.Read<PythonMap, 'pattern.element.spread'>
-				| V.Read<PythonMap, 'pattern.expression.collection.list'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare'>
-				| V.Read<PythonMap, 'pattern.expression.parenthesized'>;
+				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.collection.list', 'list_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare', 'pattern_list'>
+				| V.Read<PythonMap, 'pattern.expression.parenthesized', 'parenthesized_pattern'>;
 			readonly $forms: V.Form<'target', never, {}, 'iterables'>;
 		};
 		readonly 'clause.comprehension.if': {
@@ -889,7 +889,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly $forms: V.Form<'condition'>;
 		};
 		readonly 'clause.import.relative': {
-			readonly module: V.Read<PythonMap, 'identifier.qualified'>;
+			readonly module: V.Read<PythonMap, 'identifier.qualified', 'dotted_name'>;
 			readonly $forms: V.Form<'level'>;
 		};
 		readonly 'clause.import.wildcard': {
@@ -950,7 +950,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'identifier'>
-				| V.Read<PythonMap, 'identifier.qualified'>
+				| V.Read<PythonMap, 'identifier.qualified', 'member_type'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -1032,7 +1032,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.collection.map'>
 				| V.Read<PythonMap, 'expression.collection.set'>
 				| V.Read<PythonMap, 'expression.collection.tuple'>
-				| V.Read<PythonMap, 'expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'expression.collection.tuple.bare', 'expression_list'>
 				| V.Read<PythonMap, 'expression.comprehension.generator'>
 				| V.Read<PythonMap, 'expression.comprehension.list'>
 				| V.Read<PythonMap, 'expression.comprehension.map'>
@@ -1083,7 +1083,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw'>
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare', 'pattern_list'>
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
@@ -1205,9 +1205,9 @@ export interface PythonMap extends V.GrammarMap {
 			readonly parameters:
 				| V.Read<PythonMap, 'declaration.parameter'>
 				| V.Read<PythonMap, 'identifier'>
-				| V.Read<PythonMap, 'pattern.element.spread'>
+				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
 				| V.Read<PythonMap, 'pattern.element.spread.map'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
 				| '*'
 				| '/';
 			readonly returnType:
@@ -1260,7 +1260,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'identifier'>
-				| V.Read<PythonMap, 'identifier.qualified'>
+				| V.Read<PythonMap, 'identifier.qualified', 'member_type'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -1306,7 +1306,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.String.Parsed;
 			readonly statements:
 				| V.Read<PythonMap, 'declaration.constant'>
-				| V.Read<PythonMap, 'declaration.function'>
+				| V.Read<PythonMap, 'declaration.function', 'function_definition'>
 				| V.Read<PythonMap, 'declaration.type.class'>
 				| V.Read<PythonMap, 'declaration.type.type_alias'>
 				| V.Read<PythonMap, 'declaration.variable'>
@@ -1358,7 +1358,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.collection.map'>
 				| V.Read<PythonMap, 'expression.collection.set'>
 				| V.Read<PythonMap, 'expression.collection.tuple'>
-				| V.Read<PythonMap, 'expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'expression.collection.tuple.bare', 'expression_statement_tuple'>
 				| V.Read<PythonMap, 'expression.comprehension.generator'>
 				| V.Read<PythonMap, 'expression.comprehension.list'>
 				| V.Read<PythonMap, 'expression.comprehension.map'>
@@ -1441,14 +1441,19 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'declaration.type_parameter.parameters'>
 				| V.Read<PythonMap, 'declaration.type_parameter.variadic'>;
 			readonly $forms: V.Form<'parameters', never, { readonly name: '__init__' }> | V.Form<'name' | 'parameters'>;
+			readonly $arms: {
+				readonly constructor_declaration: V.Form<'parameters', never, { readonly name: '__init__' }>;
+				readonly function_definition: V.Form<'parameters', never, { readonly name: V.Read<PythonMap, 'identifier'> }>;
+				readonly method_declaration: V.Form<'parameters', never, { readonly name: V.Read<PythonMap, 'identifier'> }>;
+			};
 		};
 		readonly 'declaration.import.namespace': {
-			readonly module: V.Read<PythonMap, 'identifier.qualified'>;
+			readonly module: V.Read<PythonMap, 'identifier.qualified', 'dotted_name'>;
 			readonly name: V.Read<PythonMap, 'identifier'>;
 			readonly $forms: V.Form<'module' | 'name'>;
 		};
 		readonly 'declaration.import.specifier': {
-			readonly export: V.Read<PythonMap, 'identifier.qualified'>;
+			readonly export: V.Read<PythonMap, 'identifier.qualified', 'dotted_name'>;
 			readonly name: V.Read<PythonMap, 'identifier'>;
 			readonly $forms: V.Form<'export' | 'name'>;
 		};
@@ -1563,7 +1568,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly name: V.Read<PythonMap, 'identifier'>;
 			readonly statements:
 				| V.Read<PythonMap, 'declaration.constant'>
-				| V.Read<PythonMap, 'declaration.function'>
+				| V.Read<PythonMap, 'declaration.function', 'function_definition'>
 				| V.Read<PythonMap, 'declaration.type.class'>
 				| V.Read<PythonMap, 'declaration.type.type_alias'>
 				| V.Read<PythonMap, 'declaration.variable'>
@@ -1615,7 +1620,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.collection.map'>
 				| V.Read<PythonMap, 'expression.collection.set'>
 				| V.Read<PythonMap, 'expression.collection.tuple'>
-				| V.Read<PythonMap, 'expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'expression.collection.tuple.bare', 'expression_statement_tuple'>
 				| V.Read<PythonMap, 'expression.comprehension.generator'>
 				| V.Read<PythonMap, 'expression.comprehension.list'>
 				| V.Read<PythonMap, 'expression.comprehension.map'>
@@ -1743,7 +1748,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'identifier'>
-				| V.Read<PythonMap, 'identifier.qualified'>
+				| V.Read<PythonMap, 'identifier.qualified', 'member_type'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -1905,9 +1910,9 @@ export interface PythonMap extends V.GrammarMap {
 			readonly parameter:
 				| V.Read<PythonMap, 'declaration.parameter'>
 				| V.Read<PythonMap, 'identifier'>
-				| V.Read<PythonMap, 'pattern.element.spread'>
+				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
 				| V.Read<PythonMap, 'pattern.element.spread.map'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
 				| '*'
 				| '/';
 			readonly returnType:
@@ -1960,7 +1965,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'identifier'>
-				| V.Read<PythonMap, 'identifier.qualified'>
+				| V.Read<PythonMap, 'identifier.qualified', 'member_type'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -2006,7 +2011,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.String.Parsed;
 			readonly statements:
 				| V.Read<PythonMap, 'declaration.constant'>
-				| V.Read<PythonMap, 'declaration.function'>
+				| V.Read<PythonMap, 'declaration.function', 'function_definition'>
 				| V.Read<PythonMap, 'declaration.type.class'>
 				| V.Read<PythonMap, 'declaration.type.type_alias'>
 				| V.Read<PythonMap, 'declaration.variable'>
@@ -2058,7 +2063,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.collection.map'>
 				| V.Read<PythonMap, 'expression.collection.set'>
 				| V.Read<PythonMap, 'expression.collection.tuple'>
-				| V.Read<PythonMap, 'expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'expression.collection.tuple.bare', 'expression_statement_tuple'>
 				| V.Read<PythonMap, 'expression.comprehension.generator'>
 				| V.Read<PythonMap, 'expression.comprehension.list'>
 				| V.Read<PythonMap, 'expression.comprehension.map'>
@@ -2253,9 +2258,9 @@ export interface PythonMap extends V.GrammarMap {
 			readonly parameters:
 				| V.Read<PythonMap, 'declaration.parameter'>
 				| V.Read<PythonMap, 'identifier'>
-				| V.Read<PythonMap, 'pattern.element.spread'>
+				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
 				| V.Read<PythonMap, 'pattern.element.spread.map'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
 				| '*'
 				| '/';
 			readonly returnType:
@@ -2308,7 +2313,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'identifier'>
-				| V.Read<PythonMap, 'identifier.qualified'>
+				| V.Read<PythonMap, 'identifier.qualified', 'member_type'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -2354,7 +2359,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.String.Parsed;
 			readonly statements:
 				| V.Read<PythonMap, 'declaration.constant'>
-				| V.Read<PythonMap, 'declaration.function'>
+				| V.Read<PythonMap, 'declaration.function', 'function_definition'>
 				| V.Read<PythonMap, 'declaration.type.class'>
 				| V.Read<PythonMap, 'declaration.type.type_alias'>
 				| V.Read<PythonMap, 'declaration.variable'>
@@ -2406,7 +2411,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.collection.map'>
 				| V.Read<PythonMap, 'expression.collection.set'>
 				| V.Read<PythonMap, 'expression.collection.tuple'>
-				| V.Read<PythonMap, 'expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'expression.collection.tuple.bare', 'expression_statement_tuple'>
 				| V.Read<PythonMap, 'expression.comprehension.generator'>
 				| V.Read<PythonMap, 'expression.comprehension.list'>
 				| V.Read<PythonMap, 'expression.comprehension.map'>
@@ -2602,9 +2607,9 @@ export interface PythonMap extends V.GrammarMap {
 			readonly parameters:
 				| V.Read<PythonMap, 'declaration.parameter'>
 				| V.Read<PythonMap, 'identifier'>
-				| V.Read<PythonMap, 'pattern.element.spread'>
+				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
 				| V.Read<PythonMap, 'pattern.element.spread.map'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
 				| '*'
 				| '/';
 			readonly returnType:
@@ -2657,7 +2662,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'identifier'>
-				| V.Read<PythonMap, 'identifier.qualified'>
+				| V.Read<PythonMap, 'identifier.qualified', 'member_type'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -2703,7 +2708,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.String.Parsed;
 			readonly statements:
 				| V.Read<PythonMap, 'declaration.constant'>
-				| V.Read<PythonMap, 'declaration.function'>
+				| V.Read<PythonMap, 'declaration.function', 'function_definition'>
 				| V.Read<PythonMap, 'declaration.type.class'>
 				| V.Read<PythonMap, 'declaration.type.type_alias'>
 				| V.Read<PythonMap, 'declaration.variable'>
@@ -2755,7 +2760,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.collection.map'>
 				| V.Read<PythonMap, 'expression.collection.set'>
 				| V.Read<PythonMap, 'expression.collection.tuple'>
-				| V.Read<PythonMap, 'expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'expression.collection.tuple.bare', 'expression_statement_tuple'>
 				| V.Read<PythonMap, 'expression.comprehension.generator'>
 				| V.Read<PythonMap, 'expression.comprehension.list'>
 				| V.Read<PythonMap, 'expression.comprehension.map'>
@@ -2951,9 +2956,9 @@ export interface PythonMap extends V.GrammarMap {
 			readonly parameters:
 				| V.Read<PythonMap, 'declaration.parameter'>
 				| V.Read<PythonMap, 'identifier'>
-				| V.Read<PythonMap, 'pattern.element.spread'>
+				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
 				| V.Read<PythonMap, 'pattern.element.spread.map'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
 				| '*'
 				| '/';
 			readonly returnType:
@@ -3006,7 +3011,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'identifier'>
-				| V.Read<PythonMap, 'identifier.qualified'>
+				| V.Read<PythonMap, 'identifier.qualified', 'member_type'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -3052,7 +3057,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.String.Parsed;
 			readonly statements:
 				| V.Read<PythonMap, 'declaration.constant'>
-				| V.Read<PythonMap, 'declaration.function'>
+				| V.Read<PythonMap, 'declaration.function', 'function_definition'>
 				| V.Read<PythonMap, 'declaration.type.class'>
 				| V.Read<PythonMap, 'declaration.type.type_alias'>
 				| V.Read<PythonMap, 'declaration.variable'>
@@ -3104,7 +3109,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.collection.map'>
 				| V.Read<PythonMap, 'expression.collection.set'>
 				| V.Read<PythonMap, 'expression.collection.tuple'>
-				| V.Read<PythonMap, 'expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'expression.collection.tuple.bare', 'expression_statement_tuple'>
 				| V.Read<PythonMap, 'expression.comprehension.generator'>
 				| V.Read<PythonMap, 'expression.comprehension.list'>
 				| V.Read<PythonMap, 'expression.comprehension.map'>
@@ -3299,9 +3304,9 @@ export interface PythonMap extends V.GrammarMap {
 			readonly parameters:
 				| V.Read<PythonMap, 'declaration.parameter'>
 				| V.Read<PythonMap, 'identifier'>
-				| V.Read<PythonMap, 'pattern.element.spread'>
+				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
 				| V.Read<PythonMap, 'pattern.element.spread.map'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
 				| '*'
 				| '/';
 			readonly returnType:
@@ -3354,7 +3359,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'identifier'>
-				| V.Read<PythonMap, 'identifier.qualified'>
+				| V.Read<PythonMap, 'identifier.qualified', 'member_type'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -3400,7 +3405,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.String.Parsed;
 			readonly statements:
 				| V.Read<PythonMap, 'declaration.constant'>
-				| V.Read<PythonMap, 'declaration.function'>
+				| V.Read<PythonMap, 'declaration.function', 'function_definition'>
 				| V.Read<PythonMap, 'declaration.type.class'>
 				| V.Read<PythonMap, 'declaration.type.type_alias'>
 				| V.Read<PythonMap, 'declaration.variable'>
@@ -3452,7 +3457,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.collection.map'>
 				| V.Read<PythonMap, 'expression.collection.set'>
 				| V.Read<PythonMap, 'expression.collection.tuple'>
-				| V.Read<PythonMap, 'expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'expression.collection.tuple.bare', 'expression_statement_tuple'>
 				| V.Read<PythonMap, 'expression.comprehension.generator'>
 				| V.Read<PythonMap, 'expression.comprehension.list'>
 				| V.Read<PythonMap, 'expression.comprehension.map'>
@@ -3648,9 +3653,9 @@ export interface PythonMap extends V.GrammarMap {
 			readonly parameters:
 				| V.Read<PythonMap, 'declaration.parameter'>
 				| V.Read<PythonMap, 'identifier'>
-				| V.Read<PythonMap, 'pattern.element.spread'>
+				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
 				| V.Read<PythonMap, 'pattern.element.spread.map'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
 				| '*'
 				| '/';
 			readonly returnType:
@@ -3703,7 +3708,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'identifier'>
-				| V.Read<PythonMap, 'identifier.qualified'>
+				| V.Read<PythonMap, 'identifier.qualified', 'member_type'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -3749,7 +3754,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.String.Parsed;
 			readonly statements:
 				| V.Read<PythonMap, 'declaration.constant'>
-				| V.Read<PythonMap, 'declaration.function'>
+				| V.Read<PythonMap, 'declaration.function', 'function_definition'>
 				| V.Read<PythonMap, 'declaration.type.class'>
 				| V.Read<PythonMap, 'declaration.type.type_alias'>
 				| V.Read<PythonMap, 'declaration.variable'>
@@ -3801,7 +3806,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.collection.map'>
 				| V.Read<PythonMap, 'expression.collection.set'>
 				| V.Read<PythonMap, 'expression.collection.tuple'>
-				| V.Read<PythonMap, 'expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'expression.collection.tuple.bare', 'expression_statement_tuple'>
 				| V.Read<PythonMap, 'expression.comprehension.generator'>
 				| V.Read<PythonMap, 'expression.comprehension.list'>
 				| V.Read<PythonMap, 'expression.comprehension.map'>
@@ -3976,9 +3981,9 @@ export interface PythonMap extends V.GrammarMap {
 				| T.String.Parsed;
 			readonly name:
 				| V.Read<PythonMap, 'identifier'>
-				| V.Read<PythonMap, 'pattern.element.spread'>
+				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
 				| V.Read<PythonMap, 'pattern.element.spread.map'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple'>;
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>;
 			readonly type:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -4029,7 +4034,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'identifier'>
-				| V.Read<PythonMap, 'identifier.qualified'>
+				| V.Read<PythonMap, 'identifier.qualified', 'member_type'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -4280,7 +4285,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.String.Parsed;
 			readonly members:
 				| V.Read<PythonMap, 'declaration.constant'>
-				| V.Read<PythonMap, 'declaration.function'>
+				| V.Read<PythonMap, 'declaration.function', 'constructor_declaration' | 'method_declaration'>
 				| V.Read<PythonMap, 'declaration.member.accessor.getter'>
 				| V.Read<PythonMap, 'declaration.member.accessor.setter'>
 				| V.Read<PythonMap, 'declaration.member.constructor'>
@@ -4339,7 +4344,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.collection.map'>
 				| V.Read<PythonMap, 'expression.collection.set'>
 				| V.Read<PythonMap, 'expression.collection.tuple'>
-				| V.Read<PythonMap, 'expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'expression.collection.tuple.bare', 'expression_statement_tuple'>
 				| V.Read<PythonMap, 'expression.comprehension.generator'>
 				| V.Read<PythonMap, 'expression.comprehension.list'>
 				| V.Read<PythonMap, 'expression.comprehension.map'>
@@ -4480,7 +4485,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'identifier'>
-				| V.Read<PythonMap, 'identifier.qualified'>
+				| V.Read<PythonMap, 'identifier.qualified', 'member_type'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -4577,7 +4582,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'identifier'>
-				| V.Read<PythonMap, 'identifier.qualified'>
+				| V.Read<PythonMap, 'identifier.qualified', 'member_type'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -4637,11 +4642,11 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.member'>
 				| V.Read<PythonMap, 'expression.subscript'>
 				| V.Read<PythonMap, 'identifier'>
-				| V.Read<PythonMap, 'pattern.element.spread'>
-				| V.Read<PythonMap, 'pattern.expression.collection.list'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare'>
-				| V.Read<PythonMap, 'pattern.expression.parenthesized'>;
+				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.collection.list', 'list_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare', 'pattern_list'>
+				| V.Read<PythonMap, 'pattern.expression.parenthesized', 'parenthesized_pattern'>;
 			readonly type:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -4692,7 +4697,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'identifier'>
-				| V.Read<PythonMap, 'identifier.qualified'>
+				| V.Read<PythonMap, 'identifier.qualified', 'member_type'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -4774,7 +4779,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.collection.map'>
 				| V.Read<PythonMap, 'expression.collection.set'>
 				| V.Read<PythonMap, 'expression.collection.tuple'>
-				| V.Read<PythonMap, 'expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'expression.collection.tuple.bare', 'expression_list'>
 				| V.Read<PythonMap, 'expression.comprehension.generator'>
 				| V.Read<PythonMap, 'expression.comprehension.list'>
 				| V.Read<PythonMap, 'expression.comprehension.map'>
@@ -4825,7 +4830,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw'>
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare', 'pattern_list'>
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
@@ -6351,11 +6356,11 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.member'>
 				| V.Read<PythonMap, 'expression.subscript'>
 				| V.Read<PythonMap, 'identifier'>
-				| V.Read<PythonMap, 'pattern.element.spread'>
-				| V.Read<PythonMap, 'pattern.expression.collection.list'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare'>
-				| V.Read<PythonMap, 'pattern.expression.parenthesized'>;
+				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.collection.list', 'list_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare', 'pattern_list'>
+				| V.Read<PythonMap, 'pattern.expression.parenthesized', 'parenthesized_pattern'>;
 			readonly right:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -6392,7 +6397,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.collection.map'>
 				| V.Read<PythonMap, 'expression.collection.set'>
 				| V.Read<PythonMap, 'expression.collection.tuple'>
-				| V.Read<PythonMap, 'expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'expression.collection.tuple.bare', 'expression_list'>
 				| V.Read<PythonMap, 'expression.comprehension.generator'>
 				| V.Read<PythonMap, 'expression.comprehension.list'>
 				| V.Read<PythonMap, 'expression.comprehension.map'>
@@ -6443,7 +6448,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw'>
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare', 'pattern_list'>
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
@@ -6454,11 +6459,11 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.member'>
 				| V.Read<PythonMap, 'expression.subscript'>
 				| V.Read<PythonMap, 'identifier'>
-				| V.Read<PythonMap, 'pattern.element.spread'>
-				| V.Read<PythonMap, 'pattern.expression.collection.list'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare'>
-				| V.Read<PythonMap, 'pattern.expression.parenthesized'>;
+				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.collection.list', 'list_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare', 'pattern_list'>
+				| V.Read<PythonMap, 'pattern.expression.parenthesized', 'parenthesized_pattern'>;
 			readonly right:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -6495,7 +6500,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.collection.map'>
 				| V.Read<PythonMap, 'expression.collection.set'>
 				| V.Read<PythonMap, 'expression.collection.tuple'>
-				| V.Read<PythonMap, 'expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'expression.collection.tuple.bare', 'expression_list'>
 				| V.Read<PythonMap, 'expression.comprehension.generator'>
 				| V.Read<PythonMap, 'expression.comprehension.list'>
 				| V.Read<PythonMap, 'expression.comprehension.map'>
@@ -6546,7 +6551,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw'>
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare', 'pattern_list'>
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
@@ -6558,11 +6563,11 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.member'>
 				| V.Read<PythonMap, 'expression.subscript'>
 				| V.Read<PythonMap, 'identifier'>
-				| V.Read<PythonMap, 'pattern.element.spread'>
-				| V.Read<PythonMap, 'pattern.expression.collection.list'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare'>
-				| V.Read<PythonMap, 'pattern.expression.parenthesized'>;
+				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.collection.list', 'list_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare', 'pattern_list'>
+				| V.Read<PythonMap, 'pattern.expression.parenthesized', 'parenthesized_pattern'>;
 			readonly right:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -6599,7 +6604,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.collection.map'>
 				| V.Read<PythonMap, 'expression.collection.set'>
 				| V.Read<PythonMap, 'expression.collection.tuple'>
-				| V.Read<PythonMap, 'expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'expression.collection.tuple.bare', 'expression_list'>
 				| V.Read<PythonMap, 'expression.comprehension.generator'>
 				| V.Read<PythonMap, 'expression.comprehension.list'>
 				| V.Read<PythonMap, 'expression.comprehension.map'>
@@ -6650,7 +6655,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw'>
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare', 'pattern_list'>
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
@@ -6662,11 +6667,11 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.member'>
 				| V.Read<PythonMap, 'expression.subscript'>
 				| V.Read<PythonMap, 'identifier'>
-				| V.Read<PythonMap, 'pattern.element.spread'>
-				| V.Read<PythonMap, 'pattern.expression.collection.list'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare'>
-				| V.Read<PythonMap, 'pattern.expression.parenthesized'>;
+				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.collection.list', 'list_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare', 'pattern_list'>
+				| V.Read<PythonMap, 'pattern.expression.parenthesized', 'parenthesized_pattern'>;
 			readonly right:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -6703,7 +6708,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.collection.map'>
 				| V.Read<PythonMap, 'expression.collection.set'>
 				| V.Read<PythonMap, 'expression.collection.tuple'>
-				| V.Read<PythonMap, 'expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'expression.collection.tuple.bare', 'expression_list'>
 				| V.Read<PythonMap, 'expression.comprehension.generator'>
 				| V.Read<PythonMap, 'expression.comprehension.list'>
 				| V.Read<PythonMap, 'expression.comprehension.map'>
@@ -6754,7 +6759,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw'>
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare', 'pattern_list'>
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
@@ -6766,11 +6771,11 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.member'>
 				| V.Read<PythonMap, 'expression.subscript'>
 				| V.Read<PythonMap, 'identifier'>
-				| V.Read<PythonMap, 'pattern.element.spread'>
-				| V.Read<PythonMap, 'pattern.expression.collection.list'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare'>
-				| V.Read<PythonMap, 'pattern.expression.parenthesized'>;
+				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.collection.list', 'list_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare', 'pattern_list'>
+				| V.Read<PythonMap, 'pattern.expression.parenthesized', 'parenthesized_pattern'>;
 			readonly right:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -6807,7 +6812,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.collection.map'>
 				| V.Read<PythonMap, 'expression.collection.set'>
 				| V.Read<PythonMap, 'expression.collection.tuple'>
-				| V.Read<PythonMap, 'expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'expression.collection.tuple.bare', 'expression_list'>
 				| V.Read<PythonMap, 'expression.comprehension.generator'>
 				| V.Read<PythonMap, 'expression.comprehension.list'>
 				| V.Read<PythonMap, 'expression.comprehension.map'>
@@ -6858,7 +6863,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw'>
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare', 'pattern_list'>
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
@@ -6870,11 +6875,11 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.member'>
 				| V.Read<PythonMap, 'expression.subscript'>
 				| V.Read<PythonMap, 'identifier'>
-				| V.Read<PythonMap, 'pattern.element.spread'>
-				| V.Read<PythonMap, 'pattern.expression.collection.list'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare'>
-				| V.Read<PythonMap, 'pattern.expression.parenthesized'>;
+				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.collection.list', 'list_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare', 'pattern_list'>
+				| V.Read<PythonMap, 'pattern.expression.parenthesized', 'parenthesized_pattern'>;
 			readonly right:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -6911,7 +6916,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.collection.map'>
 				| V.Read<PythonMap, 'expression.collection.set'>
 				| V.Read<PythonMap, 'expression.collection.tuple'>
-				| V.Read<PythonMap, 'expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'expression.collection.tuple.bare', 'expression_list'>
 				| V.Read<PythonMap, 'expression.comprehension.generator'>
 				| V.Read<PythonMap, 'expression.comprehension.list'>
 				| V.Read<PythonMap, 'expression.comprehension.map'>
@@ -6962,7 +6967,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw'>
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare', 'pattern_list'>
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
@@ -6974,11 +6979,11 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.member'>
 				| V.Read<PythonMap, 'expression.subscript'>
 				| V.Read<PythonMap, 'identifier'>
-				| V.Read<PythonMap, 'pattern.element.spread'>
-				| V.Read<PythonMap, 'pattern.expression.collection.list'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare'>
-				| V.Read<PythonMap, 'pattern.expression.parenthesized'>;
+				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.collection.list', 'list_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare', 'pattern_list'>
+				| V.Read<PythonMap, 'pattern.expression.parenthesized', 'parenthesized_pattern'>;
 			readonly right:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -7015,7 +7020,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.collection.map'>
 				| V.Read<PythonMap, 'expression.collection.set'>
 				| V.Read<PythonMap, 'expression.collection.tuple'>
-				| V.Read<PythonMap, 'expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'expression.collection.tuple.bare', 'expression_list'>
 				| V.Read<PythonMap, 'expression.comprehension.generator'>
 				| V.Read<PythonMap, 'expression.comprehension.list'>
 				| V.Read<PythonMap, 'expression.comprehension.map'>
@@ -7066,7 +7071,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw'>
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare', 'pattern_list'>
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
@@ -7078,11 +7083,11 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.member'>
 				| V.Read<PythonMap, 'expression.subscript'>
 				| V.Read<PythonMap, 'identifier'>
-				| V.Read<PythonMap, 'pattern.element.spread'>
-				| V.Read<PythonMap, 'pattern.expression.collection.list'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare'>
-				| V.Read<PythonMap, 'pattern.expression.parenthesized'>;
+				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.collection.list', 'list_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare', 'pattern_list'>
+				| V.Read<PythonMap, 'pattern.expression.parenthesized', 'parenthesized_pattern'>;
 			readonly right:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -7119,7 +7124,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.collection.map'>
 				| V.Read<PythonMap, 'expression.collection.set'>
 				| V.Read<PythonMap, 'expression.collection.tuple'>
-				| V.Read<PythonMap, 'expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'expression.collection.tuple.bare', 'expression_list'>
 				| V.Read<PythonMap, 'expression.comprehension.generator'>
 				| V.Read<PythonMap, 'expression.comprehension.list'>
 				| V.Read<PythonMap, 'expression.comprehension.map'>
@@ -7170,7 +7175,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw'>
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare', 'pattern_list'>
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
@@ -7182,11 +7187,11 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.member'>
 				| V.Read<PythonMap, 'expression.subscript'>
 				| V.Read<PythonMap, 'identifier'>
-				| V.Read<PythonMap, 'pattern.element.spread'>
-				| V.Read<PythonMap, 'pattern.expression.collection.list'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare'>
-				| V.Read<PythonMap, 'pattern.expression.parenthesized'>;
+				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.collection.list', 'list_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare', 'pattern_list'>
+				| V.Read<PythonMap, 'pattern.expression.parenthesized', 'parenthesized_pattern'>;
 			readonly right:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -7223,7 +7228,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.collection.map'>
 				| V.Read<PythonMap, 'expression.collection.set'>
 				| V.Read<PythonMap, 'expression.collection.tuple'>
-				| V.Read<PythonMap, 'expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'expression.collection.tuple.bare', 'expression_list'>
 				| V.Read<PythonMap, 'expression.comprehension.generator'>
 				| V.Read<PythonMap, 'expression.comprehension.list'>
 				| V.Read<PythonMap, 'expression.comprehension.map'>
@@ -7274,7 +7279,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw'>
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare', 'pattern_list'>
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
@@ -7286,11 +7291,11 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.member'>
 				| V.Read<PythonMap, 'expression.subscript'>
 				| V.Read<PythonMap, 'identifier'>
-				| V.Read<PythonMap, 'pattern.element.spread'>
-				| V.Read<PythonMap, 'pattern.expression.collection.list'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare'>
-				| V.Read<PythonMap, 'pattern.expression.parenthesized'>;
+				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.collection.list', 'list_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare', 'pattern_list'>
+				| V.Read<PythonMap, 'pattern.expression.parenthesized', 'parenthesized_pattern'>;
 			readonly right:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -7327,7 +7332,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.collection.map'>
 				| V.Read<PythonMap, 'expression.collection.set'>
 				| V.Read<PythonMap, 'expression.collection.tuple'>
-				| V.Read<PythonMap, 'expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'expression.collection.tuple.bare', 'expression_list'>
 				| V.Read<PythonMap, 'expression.comprehension.generator'>
 				| V.Read<PythonMap, 'expression.comprehension.list'>
 				| V.Read<PythonMap, 'expression.comprehension.map'>
@@ -7378,7 +7383,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw'>
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare', 'pattern_list'>
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
@@ -7390,11 +7395,11 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.member'>
 				| V.Read<PythonMap, 'expression.subscript'>
 				| V.Read<PythonMap, 'identifier'>
-				| V.Read<PythonMap, 'pattern.element.spread'>
-				| V.Read<PythonMap, 'pattern.expression.collection.list'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare'>
-				| V.Read<PythonMap, 'pattern.expression.parenthesized'>;
+				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.collection.list', 'list_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare', 'pattern_list'>
+				| V.Read<PythonMap, 'pattern.expression.parenthesized', 'parenthesized_pattern'>;
 			readonly right:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -7431,7 +7436,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.collection.map'>
 				| V.Read<PythonMap, 'expression.collection.set'>
 				| V.Read<PythonMap, 'expression.collection.tuple'>
-				| V.Read<PythonMap, 'expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'expression.collection.tuple.bare', 'expression_list'>
 				| V.Read<PythonMap, 'expression.comprehension.generator'>
 				| V.Read<PythonMap, 'expression.comprehension.list'>
 				| V.Read<PythonMap, 'expression.comprehension.map'>
@@ -7482,7 +7487,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw'>
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare', 'pattern_list'>
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
@@ -7494,11 +7499,11 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.member'>
 				| V.Read<PythonMap, 'expression.subscript'>
 				| V.Read<PythonMap, 'identifier'>
-				| V.Read<PythonMap, 'pattern.element.spread'>
-				| V.Read<PythonMap, 'pattern.expression.collection.list'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare'>
-				| V.Read<PythonMap, 'pattern.expression.parenthesized'>;
+				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.collection.list', 'list_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare', 'pattern_list'>
+				| V.Read<PythonMap, 'pattern.expression.parenthesized', 'parenthesized_pattern'>;
 			readonly right:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -7535,7 +7540,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.collection.map'>
 				| V.Read<PythonMap, 'expression.collection.set'>
 				| V.Read<PythonMap, 'expression.collection.tuple'>
-				| V.Read<PythonMap, 'expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'expression.collection.tuple.bare', 'expression_list'>
 				| V.Read<PythonMap, 'expression.comprehension.generator'>
 				| V.Read<PythonMap, 'expression.comprehension.list'>
 				| V.Read<PythonMap, 'expression.comprehension.map'>
@@ -7586,7 +7591,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw'>
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare', 'pattern_list'>
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
@@ -7598,11 +7603,11 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.member'>
 				| V.Read<PythonMap, 'expression.subscript'>
 				| V.Read<PythonMap, 'identifier'>
-				| V.Read<PythonMap, 'pattern.element.spread'>
-				| V.Read<PythonMap, 'pattern.expression.collection.list'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare'>
-				| V.Read<PythonMap, 'pattern.expression.parenthesized'>;
+				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.collection.list', 'list_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare', 'pattern_list'>
+				| V.Read<PythonMap, 'pattern.expression.parenthesized', 'parenthesized_pattern'>;
 			readonly right:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -7639,7 +7644,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.collection.map'>
 				| V.Read<PythonMap, 'expression.collection.set'>
 				| V.Read<PythonMap, 'expression.collection.tuple'>
-				| V.Read<PythonMap, 'expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'expression.collection.tuple.bare', 'expression_list'>
 				| V.Read<PythonMap, 'expression.comprehension.generator'>
 				| V.Read<PythonMap, 'expression.comprehension.list'>
 				| V.Read<PythonMap, 'expression.comprehension.map'>
@@ -7690,7 +7695,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw'>
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare', 'pattern_list'>
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
@@ -7702,11 +7707,11 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.member'>
 				| V.Read<PythonMap, 'expression.subscript'>
 				| V.Read<PythonMap, 'identifier'>
-				| V.Read<PythonMap, 'pattern.element.spread'>
-				| V.Read<PythonMap, 'pattern.expression.collection.list'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare'>
-				| V.Read<PythonMap, 'pattern.expression.parenthesized'>;
+				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.collection.list', 'list_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare', 'pattern_list'>
+				| V.Read<PythonMap, 'pattern.expression.parenthesized', 'parenthesized_pattern'>;
 			readonly right:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -7743,7 +7748,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.collection.map'>
 				| V.Read<PythonMap, 'expression.collection.set'>
 				| V.Read<PythonMap, 'expression.collection.tuple'>
-				| V.Read<PythonMap, 'expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'expression.collection.tuple.bare', 'expression_list'>
 				| V.Read<PythonMap, 'expression.comprehension.generator'>
 				| V.Read<PythonMap, 'expression.comprehension.list'>
 				| V.Read<PythonMap, 'expression.comprehension.map'>
@@ -7794,7 +7799,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw'>
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare', 'pattern_list'>
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
@@ -12712,7 +12717,7 @@ export interface PythonMap extends V.GrammarMap {
 						never,
 						never,
 						{
-							readonly elements: readonly (
+							readonly elements: (
 								| V.Read<PythonMap, 'element.spread'>
 								| V.Read<PythonMap, 'expression.assignment'>
 								| V.Read<PythonMap, 'expression.await'>
@@ -12809,7 +12814,7 @@ export interface PythonMap extends V.GrammarMap {
 						never,
 						never,
 						{
-							readonly elements: readonly (
+							readonly elements: (
 								| V.Read<PythonMap, 'element.spread'>
 								| V.Read<PythonMap, 'expression.assignment'>
 								| V.Read<PythonMap, 'expression.await'>
@@ -12903,6 +12908,300 @@ export interface PythonMap extends V.GrammarMap {
 						},
 						'elements'
 				  >;
+			readonly $arms: {
+				readonly expression_list: V.Form<
+					never,
+					never,
+					{
+						readonly elements: (
+							| V.Read<PythonMap, 'element.spread'>
+							| V.Read<PythonMap, 'expression.assignment'>
+							| V.Read<PythonMap, 'expression.await'>
+							| V.Read<PythonMap, 'expression.binary.arithmetic.add'>
+							| V.Read<PythonMap, 'expression.binary.arithmetic.divide'>
+							| V.Read<PythonMap, 'expression.binary.arithmetic.exponent'>
+							| V.Read<PythonMap, 'expression.binary.arithmetic.floor_divide'>
+							| V.Read<PythonMap, 'expression.binary.arithmetic.modulo'>
+							| V.Read<PythonMap, 'expression.binary.arithmetic.multiply'>
+							| V.Read<PythonMap, 'expression.binary.arithmetic.subtract'>
+							| V.Read<PythonMap, 'expression.binary.bitwise.and'>
+							| V.Read<PythonMap, 'expression.binary.bitwise.or'>
+							| V.Read<PythonMap, 'expression.binary.bitwise.xor'>
+							| V.Read<PythonMap, 'expression.binary.comparison.chain'>
+							| V.Read<PythonMap, 'expression.binary.comparison.equal'>
+							| V.Read<PythonMap, 'expression.binary.comparison.greater'>
+							| V.Read<PythonMap, 'expression.binary.comparison.greater_equal'>
+							| V.Read<PythonMap, 'expression.binary.comparison.less'>
+							| V.Read<PythonMap, 'expression.binary.comparison.less_equal'>
+							| V.Read<PythonMap, 'expression.binary.comparison.not_equal'>
+							| V.Read<PythonMap, 'expression.binary.comparison.not_equal.legacy'>
+							| V.Read<PythonMap, 'expression.binary.identity.is'>
+							| V.Read<PythonMap, 'expression.binary.identity.is_not'>
+							| V.Read<PythonMap, 'expression.binary.logical.and'>
+							| V.Read<PythonMap, 'expression.binary.logical.or'>
+							| V.Read<PythonMap, 'expression.binary.matrix_multiply'>
+							| V.Read<PythonMap, 'expression.binary.membership.in'>
+							| V.Read<PythonMap, 'expression.binary.membership.not_in'>
+							| V.Read<PythonMap, 'expression.binary.shift.left'>
+							| V.Read<PythonMap, 'expression.binary.shift.right'>
+							| V.Read<PythonMap, 'expression.call'>
+							| V.Read<PythonMap, 'expression.call.member'>
+							| V.Read<PythonMap, 'expression.collection.list'>
+							| V.Read<PythonMap, 'expression.collection.map'>
+							| V.Read<PythonMap, 'expression.collection.set'>
+							| V.Read<PythonMap, 'expression.collection.tuple'>
+							| V.Read<PythonMap, 'expression.comprehension.generator'>
+							| V.Read<PythonMap, 'expression.comprehension.list'>
+							| V.Read<PythonMap, 'expression.comprehension.map'>
+							| V.Read<PythonMap, 'expression.comprehension.set'>
+							| V.Read<PythonMap, 'expression.conditional'>
+							| V.Read<PythonMap, 'expression.lambda'>
+							| V.Read<PythonMap, 'expression.member'>
+							| V.Read<PythonMap, 'expression.parenthesized'>
+							| V.Read<PythonMap, 'expression.subscript'>
+							| V.Read<PythonMap, 'expression.unary.bitwise_not'>
+							| V.Read<PythonMap, 'expression.unary.negation'>
+							| V.Read<PythonMap, 'expression.unary.not'>
+							| V.Read<PythonMap, 'expression.unary.plus'>
+							| V.Read<PythonMap, 'identifier'>
+							| V.Read<PythonMap, 'literal.boolean.false'>
+							| V.Read<PythonMap, 'literal.boolean.true'>
+							| V.Read<PythonMap, 'literal.ellipsis'>
+							| V.Read<PythonMap, 'literal.null'>
+							| V.Read<PythonMap, 'literal.number.float'>
+							| V.Read<PythonMap, 'literal.number.float.leading_point'>
+							| V.Read<PythonMap, 'literal.number.float.scientific'>
+							| V.Read<PythonMap, 'literal.number.integer'>
+							| V.Read<PythonMap, 'literal.number.integer.big'>
+							| V.Read<PythonMap, 'literal.number.integer.big.binary'>
+							| V.Read<PythonMap, 'literal.number.integer.big.hex'>
+							| V.Read<PythonMap, 'literal.number.integer.big.octal'>
+							| V.Read<PythonMap, 'literal.number.integer.binary'>
+							| V.Read<PythonMap, 'literal.number.integer.hex'>
+							| V.Read<PythonMap, 'literal.number.integer.imaginary'>
+							| V.Read<PythonMap, 'literal.number.integer.octal'>
+							| V.Read<PythonMap, 'literal.string'>
+							| V.Read<PythonMap, 'literal.string.bytes'>
+							| V.Read<PythonMap, 'literal.string.bytes.multiline'>
+							| V.Read<PythonMap, 'literal.string.bytes.raw'>
+							| V.Read<PythonMap, 'literal.string.bytes.raw.multiline'>
+							| V.Read<PythonMap, 'literal.string.concatenated'>
+							| V.Read<PythonMap, 'literal.string.interpolated'>
+							| V.Read<PythonMap, 'literal.string.interpolated.deferred'>
+							| V.Read<PythonMap, 'literal.string.interpolated.deferred.multiline'>
+							| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw'>
+							| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
+							| V.Read<PythonMap, 'literal.string.interpolated.multiline'>
+							| V.Read<PythonMap, 'literal.string.interpolated.raw'>
+							| V.Read<PythonMap, 'literal.string.interpolated.raw.multiline'>
+							| V.Read<PythonMap, 'literal.string.multiline'>
+							| V.Read<PythonMap, 'literal.string.raw'>
+							| V.Read<PythonMap, 'literal.string.raw.multiline'>
+							| V.Read<PythonMap, 'literal.string.unicode'>
+							| T.FloatLeadingPoint.Parsed
+							| T.FloatPoint.Parsed
+							| T.FloatScientific.Parsed
+							| T.String.Parsed
+						)[];
+					},
+					'elements'
+				>;
+				readonly expression_statement_tuple: V.Form<
+					never,
+					never,
+					{
+						readonly elements: (
+							| V.Read<PythonMap, 'element.spread'>
+							| V.Read<PythonMap, 'expression.assignment'>
+							| V.Read<PythonMap, 'expression.await'>
+							| V.Read<PythonMap, 'expression.binary.arithmetic.add'>
+							| V.Read<PythonMap, 'expression.binary.arithmetic.divide'>
+							| V.Read<PythonMap, 'expression.binary.arithmetic.exponent'>
+							| V.Read<PythonMap, 'expression.binary.arithmetic.floor_divide'>
+							| V.Read<PythonMap, 'expression.binary.arithmetic.modulo'>
+							| V.Read<PythonMap, 'expression.binary.arithmetic.multiply'>
+							| V.Read<PythonMap, 'expression.binary.arithmetic.subtract'>
+							| V.Read<PythonMap, 'expression.binary.bitwise.and'>
+							| V.Read<PythonMap, 'expression.binary.bitwise.or'>
+							| V.Read<PythonMap, 'expression.binary.bitwise.xor'>
+							| V.Read<PythonMap, 'expression.binary.comparison.chain'>
+							| V.Read<PythonMap, 'expression.binary.comparison.equal'>
+							| V.Read<PythonMap, 'expression.binary.comparison.greater'>
+							| V.Read<PythonMap, 'expression.binary.comparison.greater_equal'>
+							| V.Read<PythonMap, 'expression.binary.comparison.less'>
+							| V.Read<PythonMap, 'expression.binary.comparison.less_equal'>
+							| V.Read<PythonMap, 'expression.binary.comparison.not_equal'>
+							| V.Read<PythonMap, 'expression.binary.comparison.not_equal.legacy'>
+							| V.Read<PythonMap, 'expression.binary.identity.is'>
+							| V.Read<PythonMap, 'expression.binary.identity.is_not'>
+							| V.Read<PythonMap, 'expression.binary.logical.and'>
+							| V.Read<PythonMap, 'expression.binary.logical.or'>
+							| V.Read<PythonMap, 'expression.binary.matrix_multiply'>
+							| V.Read<PythonMap, 'expression.binary.membership.in'>
+							| V.Read<PythonMap, 'expression.binary.membership.not_in'>
+							| V.Read<PythonMap, 'expression.binary.shift.left'>
+							| V.Read<PythonMap, 'expression.binary.shift.right'>
+							| V.Read<PythonMap, 'expression.call'>
+							| V.Read<PythonMap, 'expression.call.member'>
+							| V.Read<PythonMap, 'expression.collection.list'>
+							| V.Read<PythonMap, 'expression.collection.map'>
+							| V.Read<PythonMap, 'expression.collection.set'>
+							| V.Read<PythonMap, 'expression.collection.tuple'>
+							| V.Read<PythonMap, 'expression.comprehension.generator'>
+							| V.Read<PythonMap, 'expression.comprehension.list'>
+							| V.Read<PythonMap, 'expression.comprehension.map'>
+							| V.Read<PythonMap, 'expression.comprehension.set'>
+							| V.Read<PythonMap, 'expression.conditional'>
+							| V.Read<PythonMap, 'expression.lambda'>
+							| V.Read<PythonMap, 'expression.member'>
+							| V.Read<PythonMap, 'expression.parenthesized'>
+							| V.Read<PythonMap, 'expression.subscript'>
+							| V.Read<PythonMap, 'expression.unary.bitwise_not'>
+							| V.Read<PythonMap, 'expression.unary.negation'>
+							| V.Read<PythonMap, 'expression.unary.not'>
+							| V.Read<PythonMap, 'expression.unary.plus'>
+							| V.Read<PythonMap, 'identifier'>
+							| V.Read<PythonMap, 'literal.boolean.false'>
+							| V.Read<PythonMap, 'literal.boolean.true'>
+							| V.Read<PythonMap, 'literal.ellipsis'>
+							| V.Read<PythonMap, 'literal.null'>
+							| V.Read<PythonMap, 'literal.number.float'>
+							| V.Read<PythonMap, 'literal.number.float.leading_point'>
+							| V.Read<PythonMap, 'literal.number.float.scientific'>
+							| V.Read<PythonMap, 'literal.number.integer'>
+							| V.Read<PythonMap, 'literal.number.integer.big'>
+							| V.Read<PythonMap, 'literal.number.integer.big.binary'>
+							| V.Read<PythonMap, 'literal.number.integer.big.hex'>
+							| V.Read<PythonMap, 'literal.number.integer.big.octal'>
+							| V.Read<PythonMap, 'literal.number.integer.binary'>
+							| V.Read<PythonMap, 'literal.number.integer.hex'>
+							| V.Read<PythonMap, 'literal.number.integer.imaginary'>
+							| V.Read<PythonMap, 'literal.number.integer.octal'>
+							| V.Read<PythonMap, 'literal.string'>
+							| V.Read<PythonMap, 'literal.string.bytes'>
+							| V.Read<PythonMap, 'literal.string.bytes.multiline'>
+							| V.Read<PythonMap, 'literal.string.bytes.raw'>
+							| V.Read<PythonMap, 'literal.string.bytes.raw.multiline'>
+							| V.Read<PythonMap, 'literal.string.concatenated'>
+							| V.Read<PythonMap, 'literal.string.interpolated'>
+							| V.Read<PythonMap, 'literal.string.interpolated.deferred'>
+							| V.Read<PythonMap, 'literal.string.interpolated.deferred.multiline'>
+							| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw'>
+							| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
+							| V.Read<PythonMap, 'literal.string.interpolated.multiline'>
+							| V.Read<PythonMap, 'literal.string.interpolated.raw'>
+							| V.Read<PythonMap, 'literal.string.interpolated.raw.multiline'>
+							| V.Read<PythonMap, 'literal.string.multiline'>
+							| V.Read<PythonMap, 'literal.string.raw'>
+							| V.Read<PythonMap, 'literal.string.raw.multiline'>
+							| V.Read<PythonMap, 'literal.string.unicode'>
+							| T.FloatLeadingPoint.Parsed
+							| T.FloatPoint.Parsed
+							| T.FloatScientific.Parsed
+							| T.String.Parsed
+						)[];
+					},
+					'elements'
+				>;
+				readonly subscripts: V.Form<
+					never,
+					never,
+					{
+						readonly elements: (
+							| V.Read<PythonMap, 'element.spread'>
+							| V.Read<PythonMap, 'expression.assignment'>
+							| V.Read<PythonMap, 'expression.await'>
+							| V.Read<PythonMap, 'expression.binary.arithmetic.add'>
+							| V.Read<PythonMap, 'expression.binary.arithmetic.divide'>
+							| V.Read<PythonMap, 'expression.binary.arithmetic.exponent'>
+							| V.Read<PythonMap, 'expression.binary.arithmetic.floor_divide'>
+							| V.Read<PythonMap, 'expression.binary.arithmetic.modulo'>
+							| V.Read<PythonMap, 'expression.binary.arithmetic.multiply'>
+							| V.Read<PythonMap, 'expression.binary.arithmetic.subtract'>
+							| V.Read<PythonMap, 'expression.binary.bitwise.and'>
+							| V.Read<PythonMap, 'expression.binary.bitwise.or'>
+							| V.Read<PythonMap, 'expression.binary.bitwise.xor'>
+							| V.Read<PythonMap, 'expression.binary.comparison.chain'>
+							| V.Read<PythonMap, 'expression.binary.comparison.equal'>
+							| V.Read<PythonMap, 'expression.binary.comparison.greater'>
+							| V.Read<PythonMap, 'expression.binary.comparison.greater_equal'>
+							| V.Read<PythonMap, 'expression.binary.comparison.less'>
+							| V.Read<PythonMap, 'expression.binary.comparison.less_equal'>
+							| V.Read<PythonMap, 'expression.binary.comparison.not_equal'>
+							| V.Read<PythonMap, 'expression.binary.comparison.not_equal.legacy'>
+							| V.Read<PythonMap, 'expression.binary.identity.is'>
+							| V.Read<PythonMap, 'expression.binary.identity.is_not'>
+							| V.Read<PythonMap, 'expression.binary.logical.and'>
+							| V.Read<PythonMap, 'expression.binary.logical.or'>
+							| V.Read<PythonMap, 'expression.binary.matrix_multiply'>
+							| V.Read<PythonMap, 'expression.binary.membership.in'>
+							| V.Read<PythonMap, 'expression.binary.membership.not_in'>
+							| V.Read<PythonMap, 'expression.binary.shift.left'>
+							| V.Read<PythonMap, 'expression.binary.shift.right'>
+							| V.Read<PythonMap, 'expression.call'>
+							| V.Read<PythonMap, 'expression.call.member'>
+							| V.Read<PythonMap, 'expression.collection.list'>
+							| V.Read<PythonMap, 'expression.collection.map'>
+							| V.Read<PythonMap, 'expression.collection.set'>
+							| V.Read<PythonMap, 'expression.collection.tuple'>
+							| V.Read<PythonMap, 'expression.comprehension.generator'>
+							| V.Read<PythonMap, 'expression.comprehension.list'>
+							| V.Read<PythonMap, 'expression.comprehension.map'>
+							| V.Read<PythonMap, 'expression.comprehension.set'>
+							| V.Read<PythonMap, 'expression.conditional'>
+							| V.Read<PythonMap, 'expression.lambda'>
+							| V.Read<PythonMap, 'expression.member'>
+							| V.Read<PythonMap, 'expression.parenthesized'>
+							| V.Read<PythonMap, 'expression.slice'>
+							| V.Read<PythonMap, 'expression.subscript'>
+							| V.Read<PythonMap, 'expression.unary.bitwise_not'>
+							| V.Read<PythonMap, 'expression.unary.negation'>
+							| V.Read<PythonMap, 'expression.unary.not'>
+							| V.Read<PythonMap, 'expression.unary.plus'>
+							| V.Read<PythonMap, 'identifier'>
+							| V.Read<PythonMap, 'literal.boolean.false'>
+							| V.Read<PythonMap, 'literal.boolean.true'>
+							| V.Read<PythonMap, 'literal.ellipsis'>
+							| V.Read<PythonMap, 'literal.null'>
+							| V.Read<PythonMap, 'literal.number.float'>
+							| V.Read<PythonMap, 'literal.number.float.leading_point'>
+							| V.Read<PythonMap, 'literal.number.float.scientific'>
+							| V.Read<PythonMap, 'literal.number.integer'>
+							| V.Read<PythonMap, 'literal.number.integer.big'>
+							| V.Read<PythonMap, 'literal.number.integer.big.binary'>
+							| V.Read<PythonMap, 'literal.number.integer.big.hex'>
+							| V.Read<PythonMap, 'literal.number.integer.big.octal'>
+							| V.Read<PythonMap, 'literal.number.integer.binary'>
+							| V.Read<PythonMap, 'literal.number.integer.hex'>
+							| V.Read<PythonMap, 'literal.number.integer.imaginary'>
+							| V.Read<PythonMap, 'literal.number.integer.octal'>
+							| V.Read<PythonMap, 'literal.string'>
+							| V.Read<PythonMap, 'literal.string.bytes'>
+							| V.Read<PythonMap, 'literal.string.bytes.multiline'>
+							| V.Read<PythonMap, 'literal.string.bytes.raw'>
+							| V.Read<PythonMap, 'literal.string.bytes.raw.multiline'>
+							| V.Read<PythonMap, 'literal.string.concatenated'>
+							| V.Read<PythonMap, 'literal.string.interpolated'>
+							| V.Read<PythonMap, 'literal.string.interpolated.deferred'>
+							| V.Read<PythonMap, 'literal.string.interpolated.deferred.multiline'>
+							| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw'>
+							| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
+							| V.Read<PythonMap, 'literal.string.interpolated.multiline'>
+							| V.Read<PythonMap, 'literal.string.interpolated.raw'>
+							| V.Read<PythonMap, 'literal.string.interpolated.raw.multiline'>
+							| V.Read<PythonMap, 'literal.string.multiline'>
+							| V.Read<PythonMap, 'literal.string.raw'>
+							| V.Read<PythonMap, 'literal.string.raw.multiline'>
+							| V.Read<PythonMap, 'literal.string.unicode'>
+							| T.FloatLeadingPoint.Parsed
+							| T.FloatPoint.Parsed
+							| T.FloatScientific.Parsed
+							| T.String.Parsed
+						)[];
+					},
+					'elements'
+				>;
+			};
 		};
 		readonly 'expression.comprehension.generator': {
 			readonly body:
@@ -13493,7 +13792,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.collection.map'>
 				| V.Read<PythonMap, 'expression.collection.set'>
 				| V.Read<PythonMap, 'expression.collection.tuple'>
-				| V.Read<PythonMap, 'expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'expression.collection.tuple.bare', 'expression_list'>
 				| V.Read<PythonMap, 'expression.comprehension.generator'>
 				| V.Read<PythonMap, 'expression.comprehension.list'>
 				| V.Read<PythonMap, 'expression.comprehension.map'>
@@ -13544,7 +13843,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw'>
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare', 'pattern_list'>
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
@@ -13656,9 +13955,9 @@ export interface PythonMap extends V.GrammarMap {
 			readonly parameters:
 				| V.Read<PythonMap, 'declaration.parameter'>
 				| V.Read<PythonMap, 'identifier'>
-				| V.Read<PythonMap, 'pattern.element.spread'>
+				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
 				| V.Read<PythonMap, 'pattern.element.spread.map'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
 				| '*'
 				| '/';
 			readonly $forms: V.Form<
@@ -14227,7 +14526,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.collection.map'>
 				| V.Read<PythonMap, 'expression.collection.set'>
 				| V.Read<PythonMap, 'expression.collection.tuple'>
-				| V.Read<PythonMap, 'expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'expression.collection.tuple.bare', 'subscripts'>
 				| V.Read<PythonMap, 'expression.comprehension.generator'>
 				| V.Read<PythonMap, 'expression.comprehension.list'>
 				| V.Read<PythonMap, 'expression.comprehension.map'>
@@ -14772,7 +15071,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.collection.map'>
 				| V.Read<PythonMap, 'expression.collection.set'>
 				| V.Read<PythonMap, 'expression.collection.tuple'>
-				| V.Read<PythonMap, 'expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'expression.collection.tuple.bare', 'expression_list'>
 				| V.Read<PythonMap, 'expression.comprehension.generator'>
 				| V.Read<PythonMap, 'expression.comprehension.list'>
 				| V.Read<PythonMap, 'expression.comprehension.map'>
@@ -14920,7 +15219,7 @@ export interface PythonMap extends V.GrammarMap {
 		readonly file: {
 			readonly statements:
 				| V.Read<PythonMap, 'declaration.constant'>
-				| V.Read<PythonMap, 'declaration.function'>
+				| V.Read<PythonMap, 'declaration.function', 'function_definition'>
 				| V.Read<PythonMap, 'declaration.type.class'>
 				| V.Read<PythonMap, 'declaration.type.type_alias'>
 				| V.Read<PythonMap, 'declaration.variable'>
@@ -14972,7 +15271,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.collection.map'>
 				| V.Read<PythonMap, 'expression.collection.set'>
 				| V.Read<PythonMap, 'expression.collection.tuple'>
-				| V.Read<PythonMap, 'expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'expression.collection.tuple.bare', 'expression_statement_tuple'>
 				| V.Read<PythonMap, 'expression.comprehension.generator'>
 				| V.Read<PythonMap, 'expression.comprehension.list'>
 				| V.Read<PythonMap, 'expression.comprehension.map'>
@@ -15057,22 +15356,44 @@ export interface PythonMap extends V.GrammarMap {
 		readonly 'identifier.qualified': {
 			readonly name: V.Read<PythonMap, 'identifier'>;
 			readonly qualifier:
-				| V.Read<PythonMap, 'identifier.qualified'>
+				| V.Read<PythonMap, 'identifier.qualified', 'dotted_name' | 'member_type'>
 				| V.Read<PythonMap, 'type.expression.instantiation'>
 				| V.Read<PythonMap, 'type.expression.instantiation.nullable'>;
 			readonly $forms:
-				| V.Form<'name', never, { readonly qualifier?: V.Read<PythonMap, 'identifier.qualified'> }>
-				| V.Form<'name', never, { readonly qualifier: V.Read<PythonMap, 'identifier.qualified'> }>
+				| V.Form<'name', never, { readonly qualifier?: V.Read<PythonMap, 'identifier.qualified', 'dotted_name'> }>
+				| V.Form<'name', never, { readonly qualifier: V.Read<PythonMap, 'identifier.qualified', 'dotted_name'> }>
 				| V.Form<
 						'name',
 						never,
 						{
 							readonly qualifier:
-								| V.Read<PythonMap, 'identifier.qualified'>
+								| V.Read<PythonMap, 'identifier.qualified', 'member_type'>
 								| V.Read<PythonMap, 'type.expression.instantiation'>
 								| V.Read<PythonMap, 'type.expression.instantiation.nullable'>;
 						}
 				  >;
+			readonly $arms: {
+				readonly dotted_name$319: V.Form<
+					'name',
+					never,
+					{ readonly qualifier: V.Read<PythonMap, 'identifier.qualified', 'dotted_name'> }
+				>;
+				readonly dotted_name: V.Form<
+					'name',
+					never,
+					{ readonly qualifier?: V.Read<PythonMap, 'identifier.qualified', 'dotted_name'> }
+				>;
+				readonly member_type: V.Form<
+					'name',
+					never,
+					{
+						readonly qualifier:
+							| V.Read<PythonMap, 'identifier.qualified', 'member_type'>
+							| V.Read<PythonMap, 'type.expression.instantiation'>
+							| V.Read<PythonMap, 'type.expression.instantiation.nullable'>;
+					}
+				>;
+			};
 		};
 		readonly 'literal.number.float': {
 			readonly imaginary: string;
@@ -15245,7 +15566,7 @@ export interface PythonMap extends V.GrammarMap {
 		readonly 'pattern.declaration.variable': {
 			readonly name: V.Read<PythonMap, 'identifier'>;
 			readonly pattern:
-				| V.Read<PythonMap, 'identifier.qualified'>
+				| V.Read<PythonMap, 'identifier.qualified', 'dotted_name'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.null'>
@@ -15286,10 +15607,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
 				| V.Read<PythonMap, 'pattern.expression.binary.logical.or'>
 				| V.Read<PythonMap, 'pattern.expression.call.construct'>
-				| V.Read<PythonMap, 'pattern.expression.collection.list'>
+				| V.Read<PythonMap, 'pattern.expression.collection.list', 'case_list_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.collection.map'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple'>
-				| V.Read<PythonMap, 'pattern.expression.parenthesized'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.parenthesized', 'case_parenthesized_pattern'>
 				| V.Text<PythonMap, 'pattern.wildcard'>
 				| '_'
 				| T.FloatLeadingPoint.Parsed
@@ -15300,7 +15621,7 @@ export interface PythonMap extends V.GrammarMap {
 		};
 		readonly 'pattern.element.pair': {
 			readonly key:
-				| V.Read<PythonMap, 'identifier.qualified'>
+				| V.Read<PythonMap, 'identifier.qualified', 'dotted_name$319'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.null'>
@@ -15342,7 +15663,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatScientific.Parsed
 				| T.String.Parsed;
 			readonly value:
-				| V.Read<PythonMap, 'identifier.qualified'>
+				| V.Read<PythonMap, 'identifier.qualified', 'dotted_name'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.null'>
@@ -15383,10 +15704,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
 				| V.Read<PythonMap, 'pattern.expression.binary.logical.or'>
 				| V.Read<PythonMap, 'pattern.expression.call.construct'>
-				| V.Read<PythonMap, 'pattern.expression.collection.list'>
+				| V.Read<PythonMap, 'pattern.expression.collection.list', 'case_list_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.collection.map'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple'>
-				| V.Read<PythonMap, 'pattern.expression.parenthesized'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.parenthesized', 'case_parenthesized_pattern'>
 				| V.Text<PythonMap, 'pattern.wildcard'>
 				| '_'
 				| T.FloatLeadingPoint.Parsed
@@ -15402,6 +15723,19 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'identifier'>
 				| '_';
 			readonly $forms: V.Form<'pattern'>;
+			readonly $arms: {
+				readonly list_splat_pattern: V.Form<
+					never,
+					never,
+					{
+						readonly pattern:
+							| V.Read<PythonMap, 'expression.member'>
+							| V.Read<PythonMap, 'expression.subscript'>
+							| V.Read<PythonMap, 'identifier'>;
+					}
+				>;
+				readonly splat_pattern_list: V.Form<never, never, { readonly pattern: V.Read<PythonMap, 'identifier'> | '_' }>;
+			};
 		};
 		readonly 'pattern.element.spread.map': {
 			readonly pattern:
@@ -15409,11 +15743,14 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.subscript'>
 				| V.Read<PythonMap, 'identifier'>;
 			readonly $forms: V.Form<'pattern'>;
+			readonly $arms: {
+				readonly splat_pattern_dictionary: V.Form<never, never, { readonly pattern: V.Read<PythonMap, 'identifier'> }>;
+			};
 		};
 		readonly 'pattern.element.struct.field': {
 			readonly member: V.Read<PythonMap, 'identifier'>;
 			readonly pattern:
-				| V.Read<PythonMap, 'identifier.qualified'>
+				| V.Read<PythonMap, 'identifier.qualified', 'dotted_name'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.null'>
@@ -15452,10 +15789,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
 				| V.Read<PythonMap, 'pattern.expression.binary.logical.or'>
 				| V.Read<PythonMap, 'pattern.expression.call.construct'>
-				| V.Read<PythonMap, 'pattern.expression.collection.list'>
+				| V.Read<PythonMap, 'pattern.expression.collection.list', 'case_list_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.collection.map'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple'>
-				| V.Read<PythonMap, 'pattern.expression.parenthesized'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.parenthesized', 'case_parenthesized_pattern'>
 				| V.Text<PythonMap, 'pattern.wildcard'>
 				| '_'
 				| T.FloatLeadingPoint.Parsed
@@ -15570,7 +15907,7 @@ export interface PythonMap extends V.GrammarMap {
 		};
 		readonly 'pattern.expression.binary.logical.or': {
 			readonly patterns:
-				| V.Read<PythonMap, 'identifier.qualified'>
+				| V.Read<PythonMap, 'identifier.qualified', 'dotted_name'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.null'>
@@ -15609,10 +15946,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
 				| V.Read<PythonMap, 'pattern.expression.binary.logical.or'>
 				| V.Read<PythonMap, 'pattern.expression.call.construct'>
-				| V.Read<PythonMap, 'pattern.expression.collection.list'>
+				| V.Read<PythonMap, 'pattern.expression.collection.list', 'case_list_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.collection.map'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple'>
-				| V.Read<PythonMap, 'pattern.expression.parenthesized'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.parenthesized', 'case_parenthesized_pattern'>
 				| V.Text<PythonMap, 'pattern.wildcard'>
 				| '_'
 				| T.FloatLeadingPoint.Parsed
@@ -15623,7 +15960,7 @@ export interface PythonMap extends V.GrammarMap {
 		};
 		readonly 'pattern.expression.call.construct': {
 			readonly arguments:
-				| V.Read<PythonMap, 'identifier.qualified'>
+				| V.Read<PythonMap, 'identifier.qualified', 'dotted_name'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.null'>
@@ -15663,10 +16000,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
 				| V.Read<PythonMap, 'pattern.expression.binary.logical.or'>
 				| V.Read<PythonMap, 'pattern.expression.call.construct'>
-				| V.Read<PythonMap, 'pattern.expression.collection.list'>
+				| V.Read<PythonMap, 'pattern.expression.collection.list', 'case_list_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.collection.map'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple'>
-				| V.Read<PythonMap, 'pattern.expression.parenthesized'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.parenthesized', 'case_parenthesized_pattern'>
 				| V.Text<PythonMap, 'pattern.wildcard'>
 				| '_'
 				| T.FloatLeadingPoint.Parsed
@@ -15674,7 +16011,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatScientific.Parsed
 				| T.String.Parsed;
 			readonly fields: V.Read<PythonMap, 'pattern.element.struct.field'>;
-			readonly type: V.Read<PythonMap, 'identifier.qualified'>;
+			readonly type: V.Read<PythonMap, 'identifier.qualified', 'dotted_name'>;
 			readonly $forms: V.Form<'type'>;
 		};
 		readonly 'pattern.expression.collection.list': {
@@ -15682,7 +16019,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.member'>
 				| V.Read<PythonMap, 'expression.subscript'>
 				| V.Read<PythonMap, 'identifier'>
-				| V.Read<PythonMap, 'identifier.qualified'>
+				| V.Read<PythonMap, 'identifier.qualified', 'dotted_name'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.null'>
@@ -15739,14 +16076,14 @@ export interface PythonMap extends V.GrammarMap {
 						never,
 						never,
 						{
-							readonly elements?: readonly (
+							readonly elements?: (
 								| V.Read<PythonMap, 'expression.member'>
 								| V.Read<PythonMap, 'expression.subscript'>
 								| V.Read<PythonMap, 'identifier'>
-								| V.Read<PythonMap, 'pattern.element.spread'>
-								| V.Read<PythonMap, 'pattern.expression.collection.list'>
-								| V.Read<PythonMap, 'pattern.expression.collection.tuple'>
-								| V.Read<PythonMap, 'pattern.expression.parenthesized'>
+								| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
+								| V.Read<PythonMap, 'pattern.expression.collection.list', 'list_pattern'>
+								| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
+								| V.Read<PythonMap, 'pattern.expression.parenthesized', 'parenthesized_pattern'>
 							)[];
 						}
 				  >
@@ -15754,8 +16091,8 @@ export interface PythonMap extends V.GrammarMap {
 						never,
 						never,
 						{
-							readonly elements?: readonly (
-								| V.Read<PythonMap, 'identifier.qualified'>
+							readonly elements?: (
+								| V.Read<PythonMap, 'identifier.qualified', 'dotted_name'>
 								| V.Read<PythonMap, 'literal.boolean.false'>
 								| V.Read<PythonMap, 'literal.boolean.true'>
 								| V.Read<PythonMap, 'literal.null'>
@@ -15791,16 +16128,16 @@ export interface PythonMap extends V.GrammarMap {
 								| V.Read<PythonMap, 'literal.string.raw.multiline'>
 								| V.Read<PythonMap, 'literal.string.unicode'>
 								| V.Read<PythonMap, 'pattern.declaration.variable'>
-								| V.Read<PythonMap, 'pattern.element.spread'>
+								| V.Read<PythonMap, 'pattern.element.spread', 'splat_pattern_list'>
 								| V.Read<PythonMap, 'pattern.element.struct.field'>
 								| V.Read<PythonMap, 'pattern.expression.binary.arithmetic.add'>
 								| V.Read<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
 								| V.Read<PythonMap, 'pattern.expression.binary.logical.or'>
 								| V.Read<PythonMap, 'pattern.expression.call.construct'>
-								| V.Read<PythonMap, 'pattern.expression.collection.list'>
+								| V.Read<PythonMap, 'pattern.expression.collection.list', 'case_list_pattern'>
 								| V.Read<PythonMap, 'pattern.expression.collection.map'>
-								| V.Read<PythonMap, 'pattern.expression.collection.tuple'>
-								| V.Read<PythonMap, 'pattern.expression.parenthesized'>
+								| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern'>
+								| V.Read<PythonMap, 'pattern.expression.parenthesized', 'case_parenthesized_pattern'>
 								| V.Text<PythonMap, 'pattern.wildcard'>
 								| T.FloatLeadingPoint.Parsed
 								| T.FloatPoint.Parsed
@@ -15809,16 +16146,94 @@ export interface PythonMap extends V.GrammarMap {
 							)[];
 						}
 				  >;
+			readonly $arms: {
+				readonly case_list_pattern: V.Form<
+					never,
+					never,
+					{
+						readonly elements?: (
+							| V.Read<PythonMap, 'identifier.qualified', 'dotted_name'>
+							| V.Read<PythonMap, 'literal.boolean.false'>
+							| V.Read<PythonMap, 'literal.boolean.true'>
+							| V.Read<PythonMap, 'literal.null'>
+							| V.Read<PythonMap, 'literal.number.float'>
+							| V.Read<PythonMap, 'literal.number.float.leading_point'>
+							| V.Read<PythonMap, 'literal.number.float.scientific'>
+							| V.Read<PythonMap, 'literal.number.integer'>
+							| V.Read<PythonMap, 'literal.number.integer.big'>
+							| V.Read<PythonMap, 'literal.number.integer.big.binary'>
+							| V.Read<PythonMap, 'literal.number.integer.big.hex'>
+							| V.Read<PythonMap, 'literal.number.integer.big.octal'>
+							| V.Read<PythonMap, 'literal.number.integer.binary'>
+							| V.Read<PythonMap, 'literal.number.integer.hex'>
+							| V.Read<PythonMap, 'literal.number.integer.imaginary'>
+							| V.Read<PythonMap, 'literal.number.integer.octal'>
+							| V.Read<PythonMap, 'literal.number.negative'>
+							| V.Read<PythonMap, 'literal.string'>
+							| V.Read<PythonMap, 'literal.string.bytes'>
+							| V.Read<PythonMap, 'literal.string.bytes.multiline'>
+							| V.Read<PythonMap, 'literal.string.bytes.raw'>
+							| V.Read<PythonMap, 'literal.string.bytes.raw.multiline'>
+							| V.Read<PythonMap, 'literal.string.concatenated'>
+							| V.Read<PythonMap, 'literal.string.interpolated'>
+							| V.Read<PythonMap, 'literal.string.interpolated.deferred'>
+							| V.Read<PythonMap, 'literal.string.interpolated.deferred.multiline'>
+							| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw'>
+							| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
+							| V.Read<PythonMap, 'literal.string.interpolated.multiline'>
+							| V.Read<PythonMap, 'literal.string.interpolated.raw'>
+							| V.Read<PythonMap, 'literal.string.interpolated.raw.multiline'>
+							| V.Read<PythonMap, 'literal.string.multiline'>
+							| V.Read<PythonMap, 'literal.string.raw'>
+							| V.Read<PythonMap, 'literal.string.raw.multiline'>
+							| V.Read<PythonMap, 'literal.string.unicode'>
+							| V.Read<PythonMap, 'pattern.declaration.variable'>
+							| V.Read<PythonMap, 'pattern.element.spread', 'splat_pattern_list'>
+							| V.Read<PythonMap, 'pattern.element.struct.field'>
+							| V.Read<PythonMap, 'pattern.expression.binary.arithmetic.add'>
+							| V.Read<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
+							| V.Read<PythonMap, 'pattern.expression.binary.logical.or'>
+							| V.Read<PythonMap, 'pattern.expression.call.construct'>
+							| V.Read<PythonMap, 'pattern.expression.collection.list', 'case_list_pattern'>
+							| V.Read<PythonMap, 'pattern.expression.collection.map'>
+							| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern'>
+							| V.Read<PythonMap, 'pattern.expression.parenthesized', 'case_parenthesized_pattern'>
+							| V.Text<PythonMap, 'pattern.wildcard'>
+							| T.FloatLeadingPoint.Parsed
+							| T.FloatPoint.Parsed
+							| T.FloatScientific.Parsed
+							| T.String.Parsed
+						)[];
+					}
+				>;
+				readonly list_pattern: V.Form<
+					never,
+					never,
+					{
+						readonly elements?: (
+							| V.Read<PythonMap, 'expression.member'>
+							| V.Read<PythonMap, 'expression.subscript'>
+							| V.Read<PythonMap, 'identifier'>
+							| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
+							| V.Read<PythonMap, 'pattern.expression.collection.list', 'list_pattern'>
+							| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
+							| V.Read<PythonMap, 'pattern.expression.parenthesized', 'parenthesized_pattern'>
+						)[];
+					}
+				>;
+			};
 		};
 		readonly 'pattern.expression.collection.map': {
-			readonly elements: V.Read<PythonMap, 'pattern.element.pair'> | V.Read<PythonMap, 'pattern.element.spread.map'>;
+			readonly elements:
+				| V.Read<PythonMap, 'pattern.element.pair'>
+				| V.Read<PythonMap, 'pattern.element.spread.map', 'splat_pattern_dictionary'>;
 		};
 		readonly 'pattern.expression.collection.tuple': {
 			readonly elements:
 				| V.Read<PythonMap, 'expression.member'>
 				| V.Read<PythonMap, 'expression.subscript'>
 				| V.Read<PythonMap, 'identifier'>
-				| V.Read<PythonMap, 'identifier.qualified'>
+				| V.Read<PythonMap, 'identifier.qualified', 'dotted_name'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.null'>
@@ -15875,14 +16290,14 @@ export interface PythonMap extends V.GrammarMap {
 						never,
 						never,
 						{
-							readonly elements?: readonly (
+							readonly elements?: (
 								| V.Read<PythonMap, 'expression.member'>
 								| V.Read<PythonMap, 'expression.subscript'>
 								| V.Read<PythonMap, 'identifier'>
-								| V.Read<PythonMap, 'pattern.element.spread'>
-								| V.Read<PythonMap, 'pattern.expression.collection.list'>
-								| V.Read<PythonMap, 'pattern.expression.collection.tuple'>
-								| V.Read<PythonMap, 'pattern.expression.parenthesized'>
+								| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
+								| V.Read<PythonMap, 'pattern.expression.collection.list', 'list_pattern'>
+								| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
+								| V.Read<PythonMap, 'pattern.expression.parenthesized', 'parenthesized_pattern'>
 							)[];
 						}
 				  >
@@ -15890,8 +16305,8 @@ export interface PythonMap extends V.GrammarMap {
 						never,
 						never,
 						{
-							readonly elements?: readonly (
-								| V.Read<PythonMap, 'identifier.qualified'>
+							readonly elements?: (
+								| V.Read<PythonMap, 'identifier.qualified', 'dotted_name'>
 								| V.Read<PythonMap, 'literal.boolean.false'>
 								| V.Read<PythonMap, 'literal.boolean.true'>
 								| V.Read<PythonMap, 'literal.null'>
@@ -15927,16 +16342,16 @@ export interface PythonMap extends V.GrammarMap {
 								| V.Read<PythonMap, 'literal.string.raw.multiline'>
 								| V.Read<PythonMap, 'literal.string.unicode'>
 								| V.Read<PythonMap, 'pattern.declaration.variable'>
-								| V.Read<PythonMap, 'pattern.element.spread'>
+								| V.Read<PythonMap, 'pattern.element.spread', 'splat_pattern_list'>
 								| V.Read<PythonMap, 'pattern.element.struct.field'>
 								| V.Read<PythonMap, 'pattern.expression.binary.arithmetic.add'>
 								| V.Read<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
 								| V.Read<PythonMap, 'pattern.expression.binary.logical.or'>
 								| V.Read<PythonMap, 'pattern.expression.call.construct'>
-								| V.Read<PythonMap, 'pattern.expression.collection.list'>
+								| V.Read<PythonMap, 'pattern.expression.collection.list', 'case_list_pattern'>
 								| V.Read<PythonMap, 'pattern.expression.collection.map'>
-								| V.Read<PythonMap, 'pattern.expression.collection.tuple'>
-								| V.Read<PythonMap, 'pattern.expression.parenthesized'>
+								| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern'>
+								| V.Read<PythonMap, 'pattern.expression.parenthesized', 'case_parenthesized_pattern'>
 								| V.Text<PythonMap, 'pattern.wildcard'>
 								| T.FloatLeadingPoint.Parsed
 								| T.FloatPoint.Parsed
@@ -15945,13 +16360,89 @@ export interface PythonMap extends V.GrammarMap {
 							)[];
 						}
 				  >;
+			readonly $arms: {
+				readonly case_tuple_pattern: V.Form<
+					never,
+					never,
+					{
+						readonly elements?: (
+							| V.Read<PythonMap, 'identifier.qualified', 'dotted_name'>
+							| V.Read<PythonMap, 'literal.boolean.false'>
+							| V.Read<PythonMap, 'literal.boolean.true'>
+							| V.Read<PythonMap, 'literal.null'>
+							| V.Read<PythonMap, 'literal.number.float'>
+							| V.Read<PythonMap, 'literal.number.float.leading_point'>
+							| V.Read<PythonMap, 'literal.number.float.scientific'>
+							| V.Read<PythonMap, 'literal.number.integer'>
+							| V.Read<PythonMap, 'literal.number.integer.big'>
+							| V.Read<PythonMap, 'literal.number.integer.big.binary'>
+							| V.Read<PythonMap, 'literal.number.integer.big.hex'>
+							| V.Read<PythonMap, 'literal.number.integer.big.octal'>
+							| V.Read<PythonMap, 'literal.number.integer.binary'>
+							| V.Read<PythonMap, 'literal.number.integer.hex'>
+							| V.Read<PythonMap, 'literal.number.integer.imaginary'>
+							| V.Read<PythonMap, 'literal.number.integer.octal'>
+							| V.Read<PythonMap, 'literal.number.negative'>
+							| V.Read<PythonMap, 'literal.string'>
+							| V.Read<PythonMap, 'literal.string.bytes'>
+							| V.Read<PythonMap, 'literal.string.bytes.multiline'>
+							| V.Read<PythonMap, 'literal.string.bytes.raw'>
+							| V.Read<PythonMap, 'literal.string.bytes.raw.multiline'>
+							| V.Read<PythonMap, 'literal.string.concatenated'>
+							| V.Read<PythonMap, 'literal.string.interpolated'>
+							| V.Read<PythonMap, 'literal.string.interpolated.deferred'>
+							| V.Read<PythonMap, 'literal.string.interpolated.deferred.multiline'>
+							| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw'>
+							| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
+							| V.Read<PythonMap, 'literal.string.interpolated.multiline'>
+							| V.Read<PythonMap, 'literal.string.interpolated.raw'>
+							| V.Read<PythonMap, 'literal.string.interpolated.raw.multiline'>
+							| V.Read<PythonMap, 'literal.string.multiline'>
+							| V.Read<PythonMap, 'literal.string.raw'>
+							| V.Read<PythonMap, 'literal.string.raw.multiline'>
+							| V.Read<PythonMap, 'literal.string.unicode'>
+							| V.Read<PythonMap, 'pattern.declaration.variable'>
+							| V.Read<PythonMap, 'pattern.element.spread', 'splat_pattern_list'>
+							| V.Read<PythonMap, 'pattern.element.struct.field'>
+							| V.Read<PythonMap, 'pattern.expression.binary.arithmetic.add'>
+							| V.Read<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
+							| V.Read<PythonMap, 'pattern.expression.binary.logical.or'>
+							| V.Read<PythonMap, 'pattern.expression.call.construct'>
+							| V.Read<PythonMap, 'pattern.expression.collection.list', 'case_list_pattern'>
+							| V.Read<PythonMap, 'pattern.expression.collection.map'>
+							| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern'>
+							| V.Read<PythonMap, 'pattern.expression.parenthesized', 'case_parenthesized_pattern'>
+							| V.Text<PythonMap, 'pattern.wildcard'>
+							| T.FloatLeadingPoint.Parsed
+							| T.FloatPoint.Parsed
+							| T.FloatScientific.Parsed
+							| T.String.Parsed
+						)[];
+					}
+				>;
+				readonly tuple_pattern: V.Form<
+					never,
+					never,
+					{
+						readonly elements?: (
+							| V.Read<PythonMap, 'expression.member'>
+							| V.Read<PythonMap, 'expression.subscript'>
+							| V.Read<PythonMap, 'identifier'>
+							| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
+							| V.Read<PythonMap, 'pattern.expression.collection.list', 'list_pattern'>
+							| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
+							| V.Read<PythonMap, 'pattern.expression.parenthesized', 'parenthesized_pattern'>
+						)[];
+					}
+				>;
+			};
 		};
 		readonly 'pattern.expression.collection.tuple.bare': {
 			readonly elements:
 				| V.Read<PythonMap, 'expression.member'>
 				| V.Read<PythonMap, 'expression.subscript'>
 				| V.Read<PythonMap, 'identifier'>
-				| V.Read<PythonMap, 'identifier.qualified'>
+				| V.Read<PythonMap, 'identifier.qualified', 'dotted_name'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.null'>
@@ -16008,14 +16499,14 @@ export interface PythonMap extends V.GrammarMap {
 						never,
 						never,
 						{
-							readonly elements: readonly (
+							readonly elements: (
 								| V.Read<PythonMap, 'expression.member'>
 								| V.Read<PythonMap, 'expression.subscript'>
 								| V.Read<PythonMap, 'identifier'>
-								| V.Read<PythonMap, 'pattern.element.spread'>
-								| V.Read<PythonMap, 'pattern.expression.collection.list'>
-								| V.Read<PythonMap, 'pattern.expression.collection.tuple'>
-								| V.Read<PythonMap, 'pattern.expression.parenthesized'>
+								| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
+								| V.Read<PythonMap, 'pattern.expression.collection.list', 'list_pattern'>
+								| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
+								| V.Read<PythonMap, 'pattern.expression.parenthesized', 'parenthesized_pattern'>
 							)[];
 						},
 						'elements'
@@ -16024,8 +16515,8 @@ export interface PythonMap extends V.GrammarMap {
 						never,
 						never,
 						{
-							readonly elements: readonly (
-								| V.Read<PythonMap, 'identifier.qualified'>
+							readonly elements: (
+								| V.Read<PythonMap, 'identifier.qualified', 'dotted_name'>
 								| V.Read<PythonMap, 'literal.boolean.false'>
 								| V.Read<PythonMap, 'literal.boolean.true'>
 								| V.Read<PythonMap, 'literal.null'>
@@ -16061,16 +16552,16 @@ export interface PythonMap extends V.GrammarMap {
 								| V.Read<PythonMap, 'literal.string.raw.multiline'>
 								| V.Read<PythonMap, 'literal.string.unicode'>
 								| V.Read<PythonMap, 'pattern.declaration.variable'>
-								| V.Read<PythonMap, 'pattern.element.spread'>
+								| V.Read<PythonMap, 'pattern.element.spread', 'splat_pattern_list'>
 								| V.Read<PythonMap, 'pattern.element.struct.field'>
 								| V.Read<PythonMap, 'pattern.expression.binary.arithmetic.add'>
 								| V.Read<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
 								| V.Read<PythonMap, 'pattern.expression.binary.logical.or'>
 								| V.Read<PythonMap, 'pattern.expression.call.construct'>
-								| V.Read<PythonMap, 'pattern.expression.collection.list'>
+								| V.Read<PythonMap, 'pattern.expression.collection.list', 'case_list_pattern'>
 								| V.Read<PythonMap, 'pattern.expression.collection.map'>
-								| V.Read<PythonMap, 'pattern.expression.collection.tuple'>
-								| V.Read<PythonMap, 'pattern.expression.parenthesized'>
+								| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern'>
+								| V.Read<PythonMap, 'pattern.expression.parenthesized', 'case_parenthesized_pattern'>
 								| V.Text<PythonMap, 'pattern.wildcard'>
 								| T.FloatLeadingPoint.Parsed
 								| T.FloatPoint.Parsed
@@ -16080,13 +16571,91 @@ export interface PythonMap extends V.GrammarMap {
 						},
 						'elements'
 				  >;
+			readonly $arms: {
+				readonly case_pattern_list: V.Form<
+					never,
+					never,
+					{
+						readonly elements: (
+							| V.Read<PythonMap, 'identifier.qualified', 'dotted_name'>
+							| V.Read<PythonMap, 'literal.boolean.false'>
+							| V.Read<PythonMap, 'literal.boolean.true'>
+							| V.Read<PythonMap, 'literal.null'>
+							| V.Read<PythonMap, 'literal.number.float'>
+							| V.Read<PythonMap, 'literal.number.float.leading_point'>
+							| V.Read<PythonMap, 'literal.number.float.scientific'>
+							| V.Read<PythonMap, 'literal.number.integer'>
+							| V.Read<PythonMap, 'literal.number.integer.big'>
+							| V.Read<PythonMap, 'literal.number.integer.big.binary'>
+							| V.Read<PythonMap, 'literal.number.integer.big.hex'>
+							| V.Read<PythonMap, 'literal.number.integer.big.octal'>
+							| V.Read<PythonMap, 'literal.number.integer.binary'>
+							| V.Read<PythonMap, 'literal.number.integer.hex'>
+							| V.Read<PythonMap, 'literal.number.integer.imaginary'>
+							| V.Read<PythonMap, 'literal.number.integer.octal'>
+							| V.Read<PythonMap, 'literal.number.negative'>
+							| V.Read<PythonMap, 'literal.string'>
+							| V.Read<PythonMap, 'literal.string.bytes'>
+							| V.Read<PythonMap, 'literal.string.bytes.multiline'>
+							| V.Read<PythonMap, 'literal.string.bytes.raw'>
+							| V.Read<PythonMap, 'literal.string.bytes.raw.multiline'>
+							| V.Read<PythonMap, 'literal.string.concatenated'>
+							| V.Read<PythonMap, 'literal.string.interpolated'>
+							| V.Read<PythonMap, 'literal.string.interpolated.deferred'>
+							| V.Read<PythonMap, 'literal.string.interpolated.deferred.multiline'>
+							| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw'>
+							| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
+							| V.Read<PythonMap, 'literal.string.interpolated.multiline'>
+							| V.Read<PythonMap, 'literal.string.interpolated.raw'>
+							| V.Read<PythonMap, 'literal.string.interpolated.raw.multiline'>
+							| V.Read<PythonMap, 'literal.string.multiline'>
+							| V.Read<PythonMap, 'literal.string.raw'>
+							| V.Read<PythonMap, 'literal.string.raw.multiline'>
+							| V.Read<PythonMap, 'literal.string.unicode'>
+							| V.Read<PythonMap, 'pattern.declaration.variable'>
+							| V.Read<PythonMap, 'pattern.element.spread', 'splat_pattern_list'>
+							| V.Read<PythonMap, 'pattern.element.struct.field'>
+							| V.Read<PythonMap, 'pattern.expression.binary.arithmetic.add'>
+							| V.Read<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
+							| V.Read<PythonMap, 'pattern.expression.binary.logical.or'>
+							| V.Read<PythonMap, 'pattern.expression.call.construct'>
+							| V.Read<PythonMap, 'pattern.expression.collection.list', 'case_list_pattern'>
+							| V.Read<PythonMap, 'pattern.expression.collection.map'>
+							| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern'>
+							| V.Read<PythonMap, 'pattern.expression.parenthesized', 'case_parenthesized_pattern'>
+							| V.Text<PythonMap, 'pattern.wildcard'>
+							| T.FloatLeadingPoint.Parsed
+							| T.FloatPoint.Parsed
+							| T.FloatScientific.Parsed
+							| T.String.Parsed
+						)[];
+					},
+					'elements'
+				>;
+				readonly pattern_list: V.Form<
+					never,
+					never,
+					{
+						readonly elements: (
+							| V.Read<PythonMap, 'expression.member'>
+							| V.Read<PythonMap, 'expression.subscript'>
+							| V.Read<PythonMap, 'identifier'>
+							| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
+							| V.Read<PythonMap, 'pattern.expression.collection.list', 'list_pattern'>
+							| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
+							| V.Read<PythonMap, 'pattern.expression.parenthesized', 'parenthesized_pattern'>
+						)[];
+					},
+					'elements'
+				>;
+			};
 		};
 		readonly 'pattern.expression.parenthesized': {
 			readonly pattern:
 				| V.Read<PythonMap, 'expression.member'>
 				| V.Read<PythonMap, 'expression.subscript'>
 				| V.Read<PythonMap, 'identifier'>
-				| V.Read<PythonMap, 'identifier.qualified'>
+				| V.Read<PythonMap, 'identifier.qualified', 'dotted_name'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.null'>
@@ -16146,9 +16715,9 @@ export interface PythonMap extends V.GrammarMap {
 								| V.Read<PythonMap, 'expression.member'>
 								| V.Read<PythonMap, 'expression.subscript'>
 								| V.Read<PythonMap, 'identifier'>
-								| V.Read<PythonMap, 'pattern.expression.collection.list'>
-								| V.Read<PythonMap, 'pattern.expression.collection.tuple'>
-								| V.Read<PythonMap, 'pattern.expression.parenthesized'>;
+								| V.Read<PythonMap, 'pattern.expression.collection.list', 'list_pattern'>
+								| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
+								| V.Read<PythonMap, 'pattern.expression.parenthesized', 'parenthesized_pattern'>;
 						}
 				  >
 				| V.Form<
@@ -16156,7 +16725,7 @@ export interface PythonMap extends V.GrammarMap {
 						never,
 						{
 							readonly pattern:
-								| V.Read<PythonMap, 'identifier.qualified'>
+								| V.Read<PythonMap, 'identifier.qualified', 'dotted_name'>
 								| V.Read<PythonMap, 'literal.boolean.false'>
 								| V.Read<PythonMap, 'literal.boolean.true'>
 								| V.Read<PythonMap, 'literal.null'>
@@ -16197,10 +16766,10 @@ export interface PythonMap extends V.GrammarMap {
 								| V.Read<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
 								| V.Read<PythonMap, 'pattern.expression.binary.logical.or'>
 								| V.Read<PythonMap, 'pattern.expression.call.construct'>
-								| V.Read<PythonMap, 'pattern.expression.collection.list'>
+								| V.Read<PythonMap, 'pattern.expression.collection.list', 'case_list_pattern'>
 								| V.Read<PythonMap, 'pattern.expression.collection.map'>
-								| V.Read<PythonMap, 'pattern.expression.collection.tuple'>
-								| V.Read<PythonMap, 'pattern.expression.parenthesized'>
+								| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern'>
+								| V.Read<PythonMap, 'pattern.expression.parenthesized', 'case_parenthesized_pattern'>
 								| V.Text<PythonMap, 'pattern.wildcard'>
 								| T.FloatLeadingPoint.Parsed
 								| T.FloatPoint.Parsed
@@ -16208,6 +16777,78 @@ export interface PythonMap extends V.GrammarMap {
 								| T.String.Parsed;
 						}
 				  >;
+			readonly $arms: {
+				readonly case_parenthesized_pattern: V.Form<
+					never,
+					never,
+					{
+						readonly pattern:
+							| V.Read<PythonMap, 'identifier.qualified', 'dotted_name'>
+							| V.Read<PythonMap, 'literal.boolean.false'>
+							| V.Read<PythonMap, 'literal.boolean.true'>
+							| V.Read<PythonMap, 'literal.null'>
+							| V.Read<PythonMap, 'literal.number.float'>
+							| V.Read<PythonMap, 'literal.number.float.leading_point'>
+							| V.Read<PythonMap, 'literal.number.float.scientific'>
+							| V.Read<PythonMap, 'literal.number.integer'>
+							| V.Read<PythonMap, 'literal.number.integer.big'>
+							| V.Read<PythonMap, 'literal.number.integer.big.binary'>
+							| V.Read<PythonMap, 'literal.number.integer.big.hex'>
+							| V.Read<PythonMap, 'literal.number.integer.big.octal'>
+							| V.Read<PythonMap, 'literal.number.integer.binary'>
+							| V.Read<PythonMap, 'literal.number.integer.hex'>
+							| V.Read<PythonMap, 'literal.number.integer.imaginary'>
+							| V.Read<PythonMap, 'literal.number.integer.octal'>
+							| V.Read<PythonMap, 'literal.number.negative'>
+							| V.Read<PythonMap, 'literal.string'>
+							| V.Read<PythonMap, 'literal.string.bytes'>
+							| V.Read<PythonMap, 'literal.string.bytes.multiline'>
+							| V.Read<PythonMap, 'literal.string.bytes.raw'>
+							| V.Read<PythonMap, 'literal.string.bytes.raw.multiline'>
+							| V.Read<PythonMap, 'literal.string.concatenated'>
+							| V.Read<PythonMap, 'literal.string.interpolated'>
+							| V.Read<PythonMap, 'literal.string.interpolated.deferred'>
+							| V.Read<PythonMap, 'literal.string.interpolated.deferred.multiline'>
+							| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw'>
+							| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
+							| V.Read<PythonMap, 'literal.string.interpolated.multiline'>
+							| V.Read<PythonMap, 'literal.string.interpolated.raw'>
+							| V.Read<PythonMap, 'literal.string.interpolated.raw.multiline'>
+							| V.Read<PythonMap, 'literal.string.multiline'>
+							| V.Read<PythonMap, 'literal.string.raw'>
+							| V.Read<PythonMap, 'literal.string.raw.multiline'>
+							| V.Read<PythonMap, 'literal.string.unicode'>
+							| V.Read<PythonMap, 'pattern.declaration.variable'>
+							| V.Read<PythonMap, 'pattern.element.struct.field'>
+							| V.Read<PythonMap, 'pattern.expression.binary.arithmetic.add'>
+							| V.Read<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
+							| V.Read<PythonMap, 'pattern.expression.binary.logical.or'>
+							| V.Read<PythonMap, 'pattern.expression.call.construct'>
+							| V.Read<PythonMap, 'pattern.expression.collection.list', 'case_list_pattern'>
+							| V.Read<PythonMap, 'pattern.expression.collection.map'>
+							| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern'>
+							| V.Read<PythonMap, 'pattern.expression.parenthesized', 'case_parenthesized_pattern'>
+							| V.Text<PythonMap, 'pattern.wildcard'>
+							| T.FloatLeadingPoint.Parsed
+							| T.FloatPoint.Parsed
+							| T.FloatScientific.Parsed
+							| T.String.Parsed;
+					}
+				>;
+				readonly parenthesized_pattern: V.Form<
+					never,
+					never,
+					{
+						readonly pattern:
+							| V.Read<PythonMap, 'expression.member'>
+							| V.Read<PythonMap, 'expression.subscript'>
+							| V.Read<PythonMap, 'identifier'>
+							| V.Read<PythonMap, 'pattern.expression.collection.list', 'list_pattern'>
+							| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
+							| V.Read<PythonMap, 'pattern.expression.parenthesized', 'parenthesized_pattern'>;
+					}
+				>;
+			};
 		};
 		readonly 'pattern.wildcard': {
 			readonly $text: PortableTexts['pattern.wildcard'];
@@ -16453,7 +17094,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.collection.map'>
 				| V.Read<PythonMap, 'expression.collection.set'>
 				| V.Read<PythonMap, 'expression.collection.tuple'>
-				| V.Read<PythonMap, 'expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'expression.collection.tuple.bare', 'expression_statement_tuple'>
 				| V.Read<PythonMap, 'expression.comprehension.generator'>
 				| V.Read<PythonMap, 'expression.comprehension.list'>
 				| V.Read<PythonMap, 'expression.comprehension.map'>
@@ -16575,7 +17216,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.collection.map'>
 				| V.Read<PythonMap, 'expression.collection.set'>
 				| V.Read<PythonMap, 'expression.collection.tuple'>
-				| V.Read<PythonMap, 'expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'expression.collection.tuple.bare', 'expression_list'>
 				| V.Read<PythonMap, 'expression.comprehension.generator'>
 				| V.Read<PythonMap, 'expression.comprehension.list'>
 				| V.Read<PythonMap, 'expression.comprehension.map'>
@@ -16839,7 +17480,7 @@ export interface PythonMap extends V.GrammarMap {
 		readonly 'statement.if': {
 			readonly alternative:
 				| V.Read<PythonMap, 'declaration.constant'>
-				| V.Read<PythonMap, 'declaration.function'>
+				| V.Read<PythonMap, 'declaration.function', 'function_definition'>
 				| V.Read<PythonMap, 'declaration.type.class'>
 				| V.Read<PythonMap, 'declaration.type.type_alias'>
 				| V.Read<PythonMap, 'declaration.variable'>
@@ -16891,7 +17532,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.collection.map'>
 				| V.Read<PythonMap, 'expression.collection.set'>
 				| V.Read<PythonMap, 'expression.collection.tuple'>
-				| V.Read<PythonMap, 'expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'expression.collection.tuple.bare', 'expression_statement_tuple'>
 				| V.Read<PythonMap, 'expression.comprehension.generator'>
 				| V.Read<PythonMap, 'expression.comprehension.list'>
 				| V.Read<PythonMap, 'expression.comprehension.map'>
@@ -17059,7 +17700,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.String.Parsed;
 			readonly statements:
 				| V.Read<PythonMap, 'declaration.constant'>
-				| V.Read<PythonMap, 'declaration.function'>
+				| V.Read<PythonMap, 'declaration.function', 'function_definition'>
 				| V.Read<PythonMap, 'declaration.type.class'>
 				| V.Read<PythonMap, 'declaration.type.type_alias'>
 				| V.Read<PythonMap, 'declaration.variable'>
@@ -17111,7 +17752,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.collection.map'>
 				| V.Read<PythonMap, 'expression.collection.set'>
 				| V.Read<PythonMap, 'expression.collection.tuple'>
-				| V.Read<PythonMap, 'expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'expression.collection.tuple.bare', 'expression_statement_tuple'>
 				| V.Read<PythonMap, 'expression.comprehension.generator'>
 				| V.Read<PythonMap, 'expression.comprehension.list'>
 				| V.Read<PythonMap, 'expression.comprehension.map'>
@@ -17192,26 +17833,32 @@ export interface PythonMap extends V.GrammarMap {
 			readonly $forms: V.Form<'condition'>;
 		};
 		readonly 'statement.import': {
-			readonly names: V.Read<PythonMap, 'declaration.import.namespace'> | V.Read<PythonMap, 'identifier.qualified'>;
+			readonly names:
+				| V.Read<PythonMap, 'declaration.import.namespace'>
+				| V.Read<PythonMap, 'identifier.qualified', 'dotted_name'>;
 			readonly $forms: V.Form<never, never, {}, 'names'>;
 		};
 		readonly 'statement.import.from': {
-			readonly module: V.Read<PythonMap, 'clause.import.relative'> | V.Read<PythonMap, 'identifier.qualified'>;
+			readonly module:
+				| V.Read<PythonMap, 'clause.import.relative'>
+				| V.Read<PythonMap, 'identifier.qualified', 'dotted_name'>;
 			readonly names:
 				| V.Text<PythonMap, 'clause.import.wildcard'>
 				| V.Read<PythonMap, 'declaration.import.specifier'>
-				| V.Read<PythonMap, 'identifier.qualified'>
+				| V.Read<PythonMap, 'identifier.qualified', 'dotted_name'>
 				| '*';
 			readonly $forms: V.Form<'module', never, {}, 'names'>;
 		};
 		readonly 'statement.import.future': {
-			readonly names: V.Read<PythonMap, 'declaration.import.specifier'> | V.Read<PythonMap, 'identifier.qualified'>;
+			readonly names:
+				| V.Read<PythonMap, 'declaration.import.specifier'>
+				| V.Read<PythonMap, 'identifier.qualified', 'dotted_name'>;
 			readonly $forms: V.Form<never, never, {}, 'names'>;
 		};
 		readonly 'statement.loop.for_each': {
 			readonly alternative:
 				| V.Read<PythonMap, 'declaration.constant'>
-				| V.Read<PythonMap, 'declaration.function'>
+				| V.Read<PythonMap, 'declaration.function', 'function_definition'>
 				| V.Read<PythonMap, 'declaration.type.class'>
 				| V.Read<PythonMap, 'declaration.type.type_alias'>
 				| V.Read<PythonMap, 'declaration.variable'>
@@ -17263,7 +17910,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.collection.map'>
 				| V.Read<PythonMap, 'expression.collection.set'>
 				| V.Read<PythonMap, 'expression.collection.tuple'>
-				| V.Read<PythonMap, 'expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'expression.collection.tuple.bare', 'expression_statement_tuple'>
 				| V.Read<PythonMap, 'expression.comprehension.generator'>
 				| V.Read<PythonMap, 'expression.comprehension.list'>
 				| V.Read<PythonMap, 'expression.comprehension.map'>
@@ -17377,7 +18024,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.collection.map'>
 				| V.Read<PythonMap, 'expression.collection.set'>
 				| V.Read<PythonMap, 'expression.collection.tuple'>
-				| V.Read<PythonMap, 'expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'expression.collection.tuple.bare', 'expression_list'>
 				| V.Read<PythonMap, 'expression.comprehension.generator'>
 				| V.Read<PythonMap, 'expression.comprehension.list'>
 				| V.Read<PythonMap, 'expression.comprehension.map'>
@@ -17432,7 +18079,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.String.Parsed;
 			readonly statements:
 				| V.Read<PythonMap, 'declaration.constant'>
-				| V.Read<PythonMap, 'declaration.function'>
+				| V.Read<PythonMap, 'declaration.function', 'function_definition'>
 				| V.Read<PythonMap, 'declaration.type.class'>
 				| V.Read<PythonMap, 'declaration.type.type_alias'>
 				| V.Read<PythonMap, 'declaration.variable'>
@@ -17484,7 +18131,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.collection.map'>
 				| V.Read<PythonMap, 'expression.collection.set'>
 				| V.Read<PythonMap, 'expression.collection.tuple'>
-				| V.Read<PythonMap, 'expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'expression.collection.tuple.bare', 'expression_statement_tuple'>
 				| V.Read<PythonMap, 'expression.comprehension.generator'>
 				| V.Read<PythonMap, 'expression.comprehension.list'>
 				| V.Read<PythonMap, 'expression.comprehension.map'>
@@ -17566,17 +18213,17 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.member'>
 				| V.Read<PythonMap, 'expression.subscript'>
 				| V.Read<PythonMap, 'identifier'>
-				| V.Read<PythonMap, 'pattern.element.spread'>
-				| V.Read<PythonMap, 'pattern.expression.collection.list'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare'>
-				| V.Read<PythonMap, 'pattern.expression.parenthesized'>;
+				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.collection.list', 'list_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare', 'pattern_list'>
+				| V.Read<PythonMap, 'pattern.expression.parenthesized', 'parenthesized_pattern'>;
 			readonly $forms: V.Form<'iterable' | 'target'>;
 		};
 		readonly 'statement.loop.while': {
 			readonly alternative:
 				| V.Read<PythonMap, 'declaration.constant'>
-				| V.Read<PythonMap, 'declaration.function'>
+				| V.Read<PythonMap, 'declaration.function', 'function_definition'>
 				| V.Read<PythonMap, 'declaration.type.class'>
 				| V.Read<PythonMap, 'declaration.type.type_alias'>
 				| V.Read<PythonMap, 'declaration.variable'>
@@ -17628,7 +18275,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.collection.map'>
 				| V.Read<PythonMap, 'expression.collection.set'>
 				| V.Read<PythonMap, 'expression.collection.tuple'>
-				| V.Read<PythonMap, 'expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'expression.collection.tuple.bare', 'expression_statement_tuple'>
 				| V.Read<PythonMap, 'expression.comprehension.generator'>
 				| V.Read<PythonMap, 'expression.comprehension.list'>
 				| V.Read<PythonMap, 'expression.comprehension.map'>
@@ -17796,7 +18443,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.String.Parsed;
 			readonly statements:
 				| V.Read<PythonMap, 'declaration.constant'>
-				| V.Read<PythonMap, 'declaration.function'>
+				| V.Read<PythonMap, 'declaration.function', 'function_definition'>
 				| V.Read<PythonMap, 'declaration.type.class'>
 				| V.Read<PythonMap, 'declaration.type.type_alias'>
 				| V.Read<PythonMap, 'declaration.variable'>
@@ -17848,7 +18495,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.collection.map'>
 				| V.Read<PythonMap, 'expression.collection.set'>
 				| V.Read<PythonMap, 'expression.collection.tuple'>
-				| V.Read<PythonMap, 'expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'expression.collection.tuple.bare', 'expression_statement_tuple'>
 				| V.Read<PythonMap, 'expression.comprehension.generator'>
 				| V.Read<PythonMap, 'expression.comprehension.list'>
 				| V.Read<PythonMap, 'expression.comprehension.map'>
@@ -17966,7 +18613,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.collection.map'>
 				| V.Read<PythonMap, 'expression.collection.set'>
 				| V.Read<PythonMap, 'expression.collection.tuple'>
-				| V.Read<PythonMap, 'expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'expression.collection.tuple.bare', 'expression_list'>
 				| V.Read<PythonMap, 'expression.comprehension.generator'>
 				| V.Read<PythonMap, 'expression.comprehension.list'>
 				| V.Read<PythonMap, 'expression.comprehension.map'>
@@ -18208,7 +18855,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly resources: V.Read<PythonMap, 'element.resource'>;
 			readonly statements:
 				| V.Read<PythonMap, 'declaration.constant'>
-				| V.Read<PythonMap, 'declaration.function'>
+				| V.Read<PythonMap, 'declaration.function', 'function_definition'>
 				| V.Read<PythonMap, 'declaration.type.class'>
 				| V.Read<PythonMap, 'declaration.type.type_alias'>
 				| V.Read<PythonMap, 'declaration.variable'>
@@ -18260,7 +18907,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.collection.map'>
 				| V.Read<PythonMap, 'expression.collection.set'>
 				| V.Read<PythonMap, 'expression.collection.tuple'>
-				| V.Read<PythonMap, 'expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'expression.collection.tuple.bare', 'expression_statement_tuple'>
 				| V.Read<PythonMap, 'expression.comprehension.generator'>
 				| V.Read<PythonMap, 'expression.comprehension.list'>
 				| V.Read<PythonMap, 'expression.comprehension.map'>
@@ -18377,7 +19024,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.collection.map'>
 				| V.Read<PythonMap, 'expression.collection.set'>
 				| V.Read<PythonMap, 'expression.collection.tuple'>
-				| V.Read<PythonMap, 'expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'expression.collection.tuple.bare', 'expression_list'>
 				| V.Read<PythonMap, 'expression.comprehension.generator'>
 				| V.Read<PythonMap, 'expression.comprehension.list'>
 				| V.Read<PythonMap, 'expression.comprehension.map'>
@@ -18556,7 +19203,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.collection.map'>
 				| V.Read<PythonMap, 'expression.collection.set'>
 				| V.Read<PythonMap, 'expression.collection.tuple'>
-				| V.Read<PythonMap, 'expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'expression.collection.tuple.bare', 'expression_list'>
 				| V.Read<PythonMap, 'expression.comprehension.generator'>
 				| V.Read<PythonMap, 'expression.comprehension.list'>
 				| V.Read<PythonMap, 'expression.comprehension.map'>
@@ -18613,7 +19260,7 @@ export interface PythonMap extends V.GrammarMap {
 		readonly 'statement.try': {
 			readonly alternative:
 				| V.Read<PythonMap, 'declaration.constant'>
-				| V.Read<PythonMap, 'declaration.function'>
+				| V.Read<PythonMap, 'declaration.function', 'function_definition'>
 				| V.Read<PythonMap, 'declaration.type.class'>
 				| V.Read<PythonMap, 'declaration.type.type_alias'>
 				| V.Read<PythonMap, 'declaration.variable'>
@@ -18665,7 +19312,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.collection.map'>
 				| V.Read<PythonMap, 'expression.collection.set'>
 				| V.Read<PythonMap, 'expression.collection.tuple'>
-				| V.Read<PythonMap, 'expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'expression.collection.tuple.bare', 'expression_statement_tuple'>
 				| V.Read<PythonMap, 'expression.comprehension.generator'>
 				| V.Read<PythonMap, 'expression.comprehension.list'>
 				| V.Read<PythonMap, 'expression.comprehension.map'>
@@ -18745,7 +19392,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.String.Parsed;
 			readonly finalizer:
 				| V.Read<PythonMap, 'declaration.constant'>
-				| V.Read<PythonMap, 'declaration.function'>
+				| V.Read<PythonMap, 'declaration.function', 'function_definition'>
 				| V.Read<PythonMap, 'declaration.type.class'>
 				| V.Read<PythonMap, 'declaration.type.type_alias'>
 				| V.Read<PythonMap, 'declaration.variable'>
@@ -18797,7 +19444,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.collection.map'>
 				| V.Read<PythonMap, 'expression.collection.set'>
 				| V.Read<PythonMap, 'expression.collection.tuple'>
-				| V.Read<PythonMap, 'expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'expression.collection.tuple.bare', 'expression_statement_tuple'>
 				| V.Read<PythonMap, 'expression.comprehension.generator'>
 				| V.Read<PythonMap, 'expression.comprehension.list'>
 				| V.Read<PythonMap, 'expression.comprehension.map'>
@@ -18878,7 +19525,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly handlers: V.Read<PythonMap, 'clause.catch'>;
 			readonly statements:
 				| V.Read<PythonMap, 'declaration.constant'>
-				| V.Read<PythonMap, 'declaration.function'>
+				| V.Read<PythonMap, 'declaration.function', 'function_definition'>
 				| V.Read<PythonMap, 'declaration.type.class'>
 				| V.Read<PythonMap, 'declaration.type.type_alias'>
 				| V.Read<PythonMap, 'declaration.variable'>
@@ -18930,7 +19577,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.collection.map'>
 				| V.Read<PythonMap, 'expression.collection.set'>
 				| V.Read<PythonMap, 'expression.collection.tuple'>
-				| V.Read<PythonMap, 'expression.collection.tuple.bare'>
+				| V.Read<PythonMap, 'expression.collection.tuple.bare', 'expression_statement_tuple'>
 				| V.Read<PythonMap, 'expression.comprehension.generator'>
 				| V.Read<PythonMap, 'expression.comprehension.list'>
 				| V.Read<PythonMap, 'expression.comprehension.map'>
@@ -19060,7 +19707,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'identifier'>
-				| V.Read<PythonMap, 'identifier.qualified'>
+				| V.Read<PythonMap, 'identifier.qualified', 'member_type'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -19154,7 +19801,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'identifier'>
-				| V.Read<PythonMap, 'identifier.qualified'>
+				| V.Read<PythonMap, 'identifier.qualified', 'member_type'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -19233,7 +19880,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'identifier'>
-				| V.Read<PythonMap, 'identifier.qualified'>
+				| V.Read<PythonMap, 'identifier.qualified', 'member_type'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -19328,7 +19975,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'identifier'>
-				| V.Read<PythonMap, 'identifier.qualified'>
+				| V.Read<PythonMap, 'identifier.qualified', 'member_type'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -19425,7 +20072,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'identifier'>
-				| V.Read<PythonMap, 'identifier.qualified'>
+				| V.Read<PythonMap, 'identifier.qualified', 'member_type'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -19504,7 +20151,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'identifier'>
-				| V.Read<PythonMap, 'identifier.qualified'>
+				| V.Read<PythonMap, 'identifier.qualified', 'member_type'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -19563,7 +20210,7 @@ export interface PythonMap extends V.GrammarMap {
 		readonly 'literal.number.integer.big.octal': bigint;
 		readonly 'literal.number.integer.binary': number;
 		readonly 'literal.number.integer.hex': number;
-		readonly 'literal.number.integer.imaginary': string;
+		readonly 'literal.number.integer.imaginary': number;
 		readonly 'literal.number.integer.octal': number;
 		readonly 'literal.string.escape': string;
 		readonly 'literal.string.text': string;

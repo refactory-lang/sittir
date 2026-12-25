@@ -103,16 +103,16 @@ describe('the portable read', () => {
 		expect(roundTrip('a < b <= c')).toBe('a < b <= c\n');
 	});
 
-	it('reads a literal its seat would not build back from bare text as its path and text, and reads digit separators and exponent spellings by value', () => {
-		expect(firstOf('x = 1j')).toMatchObject({ value: { $path: 'literal.number.integer.imaginary', $value: '1j' } });
+	it('reads a literal its seat would not build back from a bare value as its path and value, and reads digit separators and exponent spellings by value', () => {
+		expect(firstOf('x = 1j')).toMatchObject({ value: { $path: 'literal.number.integer.imaginary', $value: 1 } });
 		expect(roundTrip('x = 1j')).toBe('x = 1j\n');
 		expect(roundTrip('x = 0B1_1')).toBe('x = 0b11\n');
 		expect(roundTrip('x = 1e-3')).toBe('x = 1e-3\n');
 	});
 
-	it('reads a literal inside a pattern whose slot holds only containers as its path and text, and builds it back', () => {
+	it('reads a literal inside a pattern whose slot holds only containers as its path and value, and builds it back', () => {
 		const source = 'match x:\n    case 3j as b1:\n        pass\n';
-		expect(firstOf(source)).toMatchObject({ arms: [{ pattern: { $path: 'pattern.declaration.variable', pattern: { $path: 'literal.number.integer.imaginary', $value: '3j' }, name: 'b1' } }] });
+		expect(firstOf(source)).toMatchObject({ arms: [{ pattern: { $path: 'pattern.declaration.variable', pattern: { $path: 'literal.number.integer.imaginary', $value: 3 }, name: 'b1' } }] });
 		expect(roundTrip(source)).toBe(source);
 	});
 

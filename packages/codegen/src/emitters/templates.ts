@@ -1533,9 +1533,6 @@ function emitChoice(rule: Extract<RenderRule, { type: 'CHOICE' }>, ctx: EmitCtx)
 	if (choiceFieldName !== undefined) {
 		throw noSlotError(rule, ctx);
 	}
-	if (rule.id === '__synthetic_exclusive_choice__') {
-		return concat(...rule.members.map((m) => emitRule(m, ctx)));
-	}
 	const partition = rule.id === undefined || ctx.ownerKind === undefined ? undefined : ctx.nodeMap.choicePartitions?.get(ctx.ownerKind)?.get(rule.id);
 	if (partition !== undefined) return emitPartitioned(rule, partition, ctx);
 	{

@@ -1,5 +1,5 @@
 import { GENERATED_HEADER_TEXT, asciiJson } from '../../util/generated-source.ts';
-import { refusedWordsOf } from '@sittir/model/portable-table';
+import { holeTakerOf, refusedWordsOf } from '@sittir/model/portable-table';
 import type { PortableBuildArm, PortableBuildPath, PortableBuildTable, PortableContainer, PortablePickTest, PortablePreset, PortableReadTexts, PortableSeat, PortableSlotRoute, PortableSlotStep, PortableSlotText, PortableSpelledFact, PortableTemplate, PortableValueBuild } from '@sittir/model/portable-table';
 import { Frame, buildText, containerSteps, descend, leavesOut, place, writeFlat, writeFrame, type FrameCode, type Given, type Part } from './portable-frames.ts';
 import { InternedUnions } from '../interned-unions.ts';
@@ -105,12 +105,13 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	const partOf = (route: PortableSlotRoute): string | undefined => route.seats.find((seat) => seat.part !== undefined)?.part;
 	const partedOf = (owner: string, name: string): readonly string[] =>
 		[...new Set((rowOf(owner)?.arms ?? []).flatMap((arm) => arm.slots.flatMap((route) => (route.name === name ? (partOf(route) ?? []) : []))))].sort();
-	const pathType = (path: string) => typeRef(uses('BuildInput'), input.map, t.literalType(str(path)));
-	const pathInputType = (path: string, tails: readonly string[] = []) =>
-		tails.length === 0
+	const armTypes = (arms: readonly string[]): readonly TypeNode[] => (arms.length === 0 ? [] : [union(arms.map((arm) => t.literalType(str(arm))))]);
+	const pathType = (path: string, arms: readonly string[] = []) => typeRef(uses('BuildInput'), input.map, t.literalType(str(path)), ...armTypes(arms));
+	const pathInputType = (path: string, tails: readonly string[] = [], arms: readonly string[] = []) =>
+		tails.length === 0 && arms.length === 0
 			? typeRef(uses('PathInput'), input.map, t.literalType(str(path)))
-			: typeRef(uses('PathInput'), input.map, t.literalType(str(path)), union(tails.map((tail) => t.literalType(str(tail)))));
-	const tailInputType = (path: string, tail: string) => typeRef(uses('TailInput'), input.map, t.literalType(str(path)), t.literalType(str(tail)));
+			: typeRef(uses('PathInput'), input.map, t.literalType(str(path)), tails.length === 0 ? neverType : union(tails.map((tail) => t.literalType(str(tail)))), ...armTypes(arms));
+	const tailInputType = (path: string, tail: string, arms: readonly string[] = []) => typeRef(uses('TailInput'), input.map, t.literalType(str(path)), t.literalType(str(tail)), ...armTypes(arms));
 	const tailsOfPath = new Map<string, Set<string>>();
 	for (const slots of Object.values(input.tails ?? {}))
 		for (const tails of Object.values(slots)) for (const [path, tail] of Object.entries(tails)) (tailsOfPath.get(path) ?? tailsOfPath.set(path, new Set()).get(path)!).add(tail);
@@ -445,8 +446,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		'noSpelling',
 		arrow('owner', stringType, block(raise(binary(binary(id('owner'), '+', str(' has no spelling ')), '+', call(dot(id('JSON'), 'stringify'), id('spelling'))))), neverType, [['spelling', union([stringType, undefinedType])]])
 	);
-	const holes = new Set(input.holes.map(([holder, key]) => `${holder} ${key}`));
-	const takesHoles = (slot: PortableSlotRoute): boolean => slot.seats.some((seat) => holes.has(`${seat.at[0]} ${seat.at[1]}`));
+	const takesHoles = holeTakerOf(input.holes);
 
 	const shapeOf = (builder: string) => table.builders[builder];
 	const rowOf = (path: string): PortableBuildPath | undefined => (Object.hasOwn(table.paths, path) ? table.paths[path] : undefined);
@@ -1214,6 +1214,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		const valueOf = (path: string): TypeNode => union([...new Set(valued.flatMap(([scalar, taker]) => (taker === path ? [scalar === 'integer' || scalar === 'float' ? 'number' : scalar] : [])))].map(scalarType));
 		const shared: TypeNode[] = [
 			...(exact.string || (texts && !free && exact.texts.length === 0) ? ([stringType] satisfies TypeNode[]) : []),
+			...(exact.holes === true ? [t.literalType(t.null)] : []),
 			...parted.map((held) => objectTypeOf([['$path', t.literalType(str(held))], ['$value', stringType]])),
 			...exact.texts.map((literal) => t.literalType(str(literal))),
 			...exact.paths.filter(textTyped).map((path) => typeRef(uses('Text'), input.map, t.literalType(str(path)))),
@@ -1221,9 +1222,10 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			...placed.flatMap((path) => {
 				const keys = holds.get(path);
 				const tail = keys === undefined ? undefined : tails[path];
+				const arms = exact.arms?.[path];
 				return [
-					...(keys === undefined ? [] : [narrowedInput(path === decided ? pathInputType(path) : pathType(path), keys, path)]),
-					...(keys === undefined || tail === undefined ? [] : [narrowedInput(tailInputType(path, tail), keys, path)]),
+					...(keys === undefined ? [] : [narrowedInput(path === decided ? pathInputType(path, [], arms) : pathType(path, arms), keys, path)]),
+					...(keys === undefined || tail === undefined ? [] : [narrowedInput(tailInputType(path, tail, arms), keys, path)]),
 					...(exact.narrowed.includes(path) ? [] : [nodesType(path)])
 				];
 			}),

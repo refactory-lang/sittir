@@ -8761,8 +8761,24 @@
             }
           },
           {
-            "type": "PATTERN",
-            "value": "[jJ]"
+            "type": "FIELD",
+            "name": "marker",
+            "content": {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": "j"
+                },
+                {
+                  "type": "STRING",
+                  "value": "J"
+                }
+              ]
+            },
+            "annotations": {
+              "fieldSource": "override"
+            }
           }
         ]
       },

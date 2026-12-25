@@ -37,6 +37,7 @@ describe('the slots of a kind on a scalar path, from the model', () => {
 			float_scientific: float(['integer', 'exponent_sign', 'exponent']),
 			integer_binary_long: integer(['radix_prefix', 'marker']),
 			integer_binary_plain: integer(['radix_prefix']),
+			integer_decimal_imaginary: integer(['marker']),
 			integer_decimal_long: integer(['marker']),
 			integer_hex_long: integer(['radix_prefix', 'marker']),
 			integer_hex_plain: integer(['radix_prefix']),

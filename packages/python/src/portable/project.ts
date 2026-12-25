@@ -2852,6 +2852,8 @@ const read_content = (node: any): any => {
 			return node.content();
 		case 98:
 			return node.content();
+		case 99:
+			return node.content();
 		case 104:
 			return node.content();
 		case 105:
@@ -8546,12 +8548,13 @@ const literal_number_integer_imaginary$99 = (
 	_held: any,
 	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
+	_mode: number,
 	_extra?: any
 ): any => {
-	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, true, 'literal.number.integer.imaginary', carried);
-	return spelledText(node, valueText(node, fixedText), mode, true, 'literal.number.integer.imaginary', carried);
+	const node_content = node.content();
+	const scalar = integerFrom(joinedText([valueText(node_content, fixedText)]), 10, '', false);
+	if (scalar === undefined) return kept(node, { reason: 'scalar' }, carried);
+	return { $path: 'literal.number.integer.imaginary', $value: scalar };
 };
 const literal_number_integer_octal$93 = (
 	node: any,

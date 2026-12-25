@@ -7419,8 +7419,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ return 0; }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return 0;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return 0;\n}\n"
   },
   {
     "expectedOutput": "{\n  return 0;\n}",
@@ -7449,8 +7449,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ return 0; }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return 0;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return 0;\n}\n"
   },
   {
     "expectedOutput": "{\n  return 0;\n}",
@@ -7479,8 +7479,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ return 0; }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return 0;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return 0;\n}\n"
   },
   {
     "expectedOutput": "{}",
@@ -7501,8 +7501,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{}",
@@ -7523,8 +7523,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{}",
@@ -7545,8 +7545,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{}",
@@ -7567,8 +7567,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{}",
@@ -7589,8 +7589,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "return 0;",
@@ -11143,8 +11143,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "[event: Obsolete] public event EventHandler OnG;",
@@ -11893,8 +11893,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{}",
@@ -11915,8 +11915,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "Theory<About, Life>",
@@ -21738,8 +21738,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{}",
@@ -21760,8 +21760,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{}",
@@ -21782,8 +21782,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{}",
@@ -21804,8 +21804,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{}",
@@ -21826,8 +21826,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{\n  return a;\n}",
@@ -21856,8 +21856,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ return a; }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return a;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return a;\n}\n"
   },
   {
     "expectedOutput": "{\n  a = value;\n}",
@@ -21894,8 +21894,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ a = value; }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  a = value;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  a = value;\n}\n"
   },
   {
     "expectedOutput": "{\n  return 1;\n}",
@@ -21924,8 +21924,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ return 1; }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return 1;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return 1;\n}\n"
   },
   {
     "expectedOutput": "{\n  return null;\n}",
@@ -21951,8 +21951,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    return null;\n  }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return null;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return null;\n}\n"
   },
   {
     "expectedOutput": "{\n  return a + b;\n}",
@@ -21989,8 +21989,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    return a + b;\n  }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return a + b;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return a + b;\n}\n"
   },
   {
     "expectedOutput": "{\n  return null;\n}",
@@ -22016,8 +22016,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    return null;\n  }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return null;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return null;\n}\n"
   },
   {
     "expectedOutput": "=> Name = name",
@@ -26558,8 +26558,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{}",
@@ -26580,8 +26580,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{}",
@@ -26602,8 +26602,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{\n    file v = null;\n    int file = file;\n\n    file();\n    m(file);\n\n    var x = file + 1;\n}",
@@ -26752,8 +26752,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    file v = null;\n    int file = file;\n\n    file();\n    m(file);\n\n    var x = file + 1;\n}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n    file v = null;\n    int file = file;\n\n    file();\n    m(file);\n\n    var x = file + 1;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n    file v = null;\n    int file = file;\n\n    file();\n    m(file);\n\n    var x = file + 1;\n}\n"
   },
   {
     "expectedOutput": "file v = null;",
@@ -29325,8 +29325,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{}",
@@ -29347,8 +29347,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{}",
@@ -29369,8 +29369,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{}",
@@ -29391,8 +29391,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{}",
@@ -29413,8 +29413,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{\n    scoped v = null;\n    scoped ref int v = null;\n    scoped ref scoped v = null;\n    int scoped = null;\n\n    scoped();\n    m(scoped);\n\n    var x = scoped + 1;\n    var l = scoped => null;\n    var l = (scoped i) => null;\n    var l = (scoped, i) => null;\n    var l = scoped(int i, int j) => null;\n}",
@@ -29796,8 +29796,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    scoped v = null;\n    scoped ref int v = null;\n    scoped ref scoped v = null;\n    int scoped = null;\n\n    scoped();\n    m(scoped);\n\n    var x = scoped + 1;\n    var l = scoped => null;\n    var l = (scoped i) => null;\n    var l = (scoped, i) => null;\n    var l = scoped (int i, int j) => null;\n}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n    scoped v = null;\n    scoped ref int v = null;\n    scoped ref scoped v = null;\n    int scoped = null;\n\n    scoped();\n    m(scoped);\n\n    var x = scoped + 1;\n    var l = scoped => null;\n    var l = (scoped i) => null;\n    var l = (scoped, i) => null;\n    var l = scoped(int i, int j) => null;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n    scoped v = null;\n    scoped ref int v = null;\n    scoped ref scoped v = null;\n    int scoped = null;\n\n    scoped();\n    m(scoped);\n\n    var x = scoped + 1;\n    var l = scoped => null;\n    var l = (scoped i) => null;\n    var l = (scoped, i) => null;\n    var l = scoped(int i, int j) => null;\n}\n"
   },
   {
     "expectedOutput": "scoped v = null;",
@@ -32572,8 +32572,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{}",
@@ -32594,8 +32594,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{}",
@@ -32616,8 +32616,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{\n    set v = null;\n    int set = set;\n\n    set();\n    m(set);\n\n    var x = set + 1;\n}",
@@ -32766,8 +32766,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    set v = null;\n    int set = set;\n\n    set();\n    m(set);\n\n    var x = set + 1;\n}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n    set v = null;\n    int set = set;\n\n    set();\n    m(set);\n\n    var x = set + 1;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n    set v = null;\n    int set = set;\n\n    set();\n    m(set);\n\n    var x = set + 1;\n}\n"
   },
   {
     "expectedOutput": "set v = null;",
@@ -34416,8 +34416,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{}",
@@ -34438,8 +34438,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{}",
@@ -34460,8 +34460,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{\n    var v = null;\n    int var = var;\n    var var = 1;\n\n    var();\n    m(var);\n\n    var x = var + 1;\n}",
@@ -34630,8 +34630,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    var v = null;\n    int var = var;\n    var var = 1;\n\n    var();\n    m(var);\n\n    var x = var + 1;\n}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n    var v = null;\n    int var = var;\n    var var = 1;\n\n    var();\n    m(var);\n\n    var x = var + 1;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n    var v = null;\n    int var = var;\n    var var = 1;\n\n    var();\n    m(var);\n\n    var x = var + 1;\n}\n"
   },
   {
     "expectedOutput": "var v = null;",
@@ -36415,8 +36415,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{}",
@@ -36437,8 +36437,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{}",
@@ -36459,8 +36459,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{\n    nameof v = null;\n    int nameof = nameof;\n\n    nameof();\n    nameof(a, b);\n    m(nameof);\n\n    var x = nameof + 1;\n}",
@@ -36638,8 +36638,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    nameof v = null;\n    int nameof = nameof;\n\n    nameof();\n    nameof(a, b);\n    m(nameof);\n\n    var x = nameof + 1;\n}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n    nameof v = null;\n    int nameof = nameof;\n\n    nameof();\n    nameof(a, b);\n    m(nameof);\n\n    var x = nameof + 1;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n    nameof v = null;\n    int nameof = nameof;\n\n    nameof();\n    nameof(a, b);\n    m(nameof);\n\n    var x = nameof + 1;\n}\n"
   },
   {
     "expectedOutput": "nameof v = null;",
@@ -43845,7 +43845,7 @@
                           {
                             "$type": 403,
                             "_left": {
-                              "$type": 615,
+                              "$type": 616,
                               "_arguments": {
                                 "$type": 517,
                                 "_delimiter": 0,
@@ -44252,7 +44252,7 @@
                       {
                         "$type": 403,
                         "_left": {
-                          "$type": 615,
+                          "$type": 616,
                           "_arguments": {
                             "$type": 517,
                             "_delimiter": 0,
@@ -44984,7 +44984,7 @@
     "input": {
       "$type": 403,
       "_left": {
-        "$type": 615,
+        "$type": 616,
         "_arguments": {
           "$type": 517,
           "_delimiter": 0,
@@ -45726,7 +45726,7 @@
                     {
                       "$type": 403,
                       "_left": {
-                        "$type": 615,
+                        "$type": 616,
                         "_arguments": {
                           "$type": 517,
                           "_delimiter": 0,
@@ -45810,7 +45810,7 @@
                   {
                     "$type": 403,
                     "_left": {
-                      "$type": 615,
+                      "$type": 616,
                       "_arguments": {
                         "$type": 517,
                         "_delimiter": 0,
@@ -45889,7 +45889,7 @@
               {
                 "$type": 403,
                 "_left": {
-                  "$type": 615,
+                  "$type": 616,
                   "_arguments": {
                     "$type": 517,
                     "_delimiter": 0,
@@ -45960,7 +45960,7 @@
             {
               "$type": 403,
               "_left": {
-                "$type": 615,
+                "$type": 616,
                 "_arguments": {
                   "$type": 517,
                   "_delimiter": 0,
@@ -46028,7 +46028,7 @@
           {
             "$type": 403,
             "_left": {
-              "$type": 615,
+              "$type": 616,
               "_arguments": {
                 "$type": 517,
                 "_delimiter": 0,
@@ -46089,7 +46089,7 @@
         {
           "$type": 403,
           "_left": {
-            "$type": 615,
+            "$type": 616,
             "_arguments": {
               "$type": 517,
               "_delimiter": 0,
@@ -46131,7 +46131,7 @@
     "expectedOutput": "[b]",
     "grammar": "csharp",
     "input": {
-      "$type": 615,
+      "$type": 616,
       "_arguments": {
         "$type": 517,
         "_delimiter": 0,
@@ -46745,8 +46745,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    var y = x ? \"foo\" : \"bar\";\n  }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  var y = x ? \"foo\" : \"bar\";\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  var y = x ? \"foo\" : \"bar\";\n}\n"
   },
   {
     "expectedOutput": "var y = x ? \"foo\" : \"bar\";",
@@ -47655,8 +47655,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    var b = x == y;\n    var i = 1 + 2;\n  }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  var b = x == y;\n  var i = 1 + 2;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  var b = x == y;\n  var i = 1 + 2;\n}\n"
   },
   {
     "expectedOutput": "var b = x == y;",
@@ -49095,8 +49095,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    ++x;\n    --y;\n  }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  ++x;\n  --y;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  ++x;\n  --y;\n}\n"
   },
   {
     "expectedOutput": "++x;",
@@ -49502,8 +49502,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  a = (B)c + (C)d;\n}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  a = (B)c + (C)d;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  a = (B)c + (C)d;\n}\n"
   },
   {
     "expectedOutput": "a = (B)c + (C)d;",
@@ -52562,8 +52562,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  var x = new {\n  };\n}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  var x = new {\n  };\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  var x = new {\n  };\n}\n"
   },
   {
     "edits": [],
@@ -52923,8 +52923,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  Friend friend = new(\"hi\");\n}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  Friend friend = new(\"hi\");\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  Friend friend = new(\"hi\");\n}\n"
   },
   {
     "expectedOutput": "Friend friend = new(\"hi\");",
@@ -53489,8 +53489,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  var x = new {\n    args\n  };\n}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  var x = new { args };\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  var x = new { args };\n}\n"
   },
   {
     "expectedOutput": "var x = new { args };",
@@ -54005,8 +54005,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  var x = new {\n    test = \"This\"\n  };\n}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  var x = new { test = \"This\" };\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  var x = new { test = \"This\" };\n}\n"
   },
   {
     "expectedOutput": "var x = new { test = \"This\" };",
@@ -54606,8 +54606,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  var three = checked(1 + 2);\n}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  var three = checked(1 + 2);\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  var three = checked(1 + 2);\n}\n"
   },
   {
     "expectedOutput": "var three = checked(1 + 2);",
@@ -55588,8 +55588,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  new C.D(1, \"hi\");\n  a = new E\n  {\n    Foo = bar,\n  };\n\n  b = new E(1);\n\n  c = new E(1) { };\n}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  new C.D(1, \"hi\");\n  a = new E { Foo = bar, };\n\n  b = new E(1);\n\n  c = new E(1) { };\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  new C.D(1, \"hi\");\n  a = new E { Foo = bar, };\n\n  b = new E(1);\n\n  c = new E(1) { };\n}\n"
   },
   {
     "expectedOutput": "new C.D(1, \"hi\");",
@@ -56899,8 +56899,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  var z = new C(a: 1, b: \"hi\");\n}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  var z = new C(a: 1, b: \"hi\");\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  var z = new C(a: 1, b: \"hi\");\n}\n"
   },
   {
     "expectedOutput": "var z = new C(a: 1, b: \"hi\");",
@@ -57687,8 +57687,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  z = A.B(a: 1, b: \"hi\");\n}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  z = A.B(a: 1, b: \"hi\");\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  z = A.B(a: 1, b: \"hi\");\n}\n"
   },
   {
     "expectedOutput": "z = A.B(a: 1, b: \"hi\");",
@@ -58420,8 +58420,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  resultNode = B(from: 1, into: \"hi\");\n}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  resultNode = B(from: 1, into: \"hi\");\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  resultNode = B(from: 1, into: \"hi\");\n}\n"
   },
   {
     "expectedOutput": "resultNode = B(from: 1, into: \"hi\");",
@@ -59107,8 +59107,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  var d = delegate(int a) {\n    return a;\n  };\n}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  var d = delegate (int a)\n  {\n    return a;\n  };\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  var d = delegate (int a)\n  {\n    return a;\n  };\n}\n"
   },
   {
     "expectedOutput": "{\n  return a;\n}",
@@ -59137,8 +59137,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    return a;\n  }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return a;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return a;\n}\n"
   },
   {
     "expectedOutput": "var d = delegate (int a)\n{\n  return a;\n};",
@@ -59806,8 +59806,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  var d = delegate(int _, int _) {\n    return a;\n  };\n}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  var d = delegate (int _, int _)\n  {\n    return a;\n  };\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  var d = delegate (int _, int _)\n  {\n    return a;\n  };\n}\n"
   },
   {
     "expectedOutput": "{\n  return a;\n}",
@@ -59836,8 +59836,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    return a;\n  }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return a;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return a;\n}\n"
   },
   {
     "expectedOutput": "var d = delegate (int _, int _)\n{\n  return a;\n};",
@@ -61129,8 +61129,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  var a = static delegate(int a) { return a; };\n  var b = async delegate(int a) { return a; };\n  var c = async static delegate(int a) { return a; };\n  var d = static async delegate(int a) { return a; };\n}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  var a = static delegate (int a)\n  {\n    return a;\n  };\n  var b = async delegate (int a)\n  {\n    return a;\n  };\n  var c = static async delegate (int a)\n  {\n    return a;\n  };\n  var d = static async delegate (int a)\n  {\n    return a;\n  };\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  var a = static delegate (int a)\n  {\n    return a;\n  };\n  var b = async delegate (int a)\n  {\n    return a;\n  };\n  var c = static async delegate (int a)\n  {\n    return a;\n  };\n  var d = static async delegate (int a)\n  {\n    return a;\n  };\n}\n"
   },
   {
     "expectedOutput": "{\n  return a;\n}",
@@ -61159,8 +61159,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ return a; }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return a;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return a;\n}\n"
   },
   {
     "expectedOutput": "{\n  return a;\n}",
@@ -61189,8 +61189,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ return a; }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return a;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return a;\n}\n"
   },
   {
     "expectedOutput": "{\n  return a;\n}",
@@ -61219,8 +61219,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ return a; }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return a;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return a;\n}\n"
   },
   {
     "expectedOutput": "{\n  return a;\n}",
@@ -61249,8 +61249,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ return a; }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return a;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return a;\n}\n"
   },
   {
     "expectedOutput": "var a = static delegate (int a)\n{\n  return a;\n};",
@@ -63302,8 +63302,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  var l = x => x + 1;\n  var l = (A a, B b) => { return a.c(b); };\n  var l = RetType (A a, B b) => { return 1; };\n}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  var l = x => x + 1;\n  var l = (A a, B b) =>\n  {\n    return a.c(b);\n  };\n  var l = RetType(A a, B b) =>\n  {\n    return 1;\n  };\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  var l = x => x + 1;\n  var l = (A a, B b) =>\n  {\n    return a.c(b);\n  };\n  var l = RetType(A a, B b) =>\n  {\n    return 1;\n  };\n}\n"
   },
   {
     "expectedOutput": "{\n  return a.c(b);\n}",
@@ -63355,8 +63355,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ return a.c(b); }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return a.c(b);\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return a.c(b);\n}\n"
   },
   {
     "expectedOutput": "{\n  return 1;\n}",
@@ -63385,8 +63385,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ return 1; }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return 1;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return 1;\n}\n"
   },
   {
     "expectedOutput": "var l = x => x + 1;",
@@ -64832,8 +64832,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    Do(async () => {});\n}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n    Do(async () =>\n    {});\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n    Do(async () =>\n    {});\n}\n"
   },
   {
     "expectedOutput": "{}",
@@ -64854,8 +64854,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "Do(async () =>\n{});",
@@ -65863,8 +65863,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  var lam = static x => x + 1;\n  var bda = async x => x + 1;\n  var syn = async static x => x + 1;\n  var txt = static async x => x + 1;\n}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  var lam = static x => x + 1;\n  var bda = async x => x + 1;\n  var syn = static async x => x + 1;\n  var txt = static async x => x + 1;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  var lam = static x => x + 1;\n  var bda = async x => x + 1;\n  var syn = static async x => x + 1;\n  var txt = static async x => x + 1;\n}\n"
   },
   {
     "expectedOutput": "var lam = static x => x + 1;",
@@ -67368,8 +67368,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  var lam = (_, _) => 0;\n  var bda = (int _, int _) => 0;\n}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  var lam = (_, _) => 0;\n  var bda = (int _, int _) => 0;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  var lam = (_, _) => 0;\n  var bda = (int _, int _) => 0;\n}\n"
   },
   {
     "expectedOutput": "var lam = (_, _) => 0;",
@@ -68749,8 +68749,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  b(c, in d, out e, ref f, out var g);\n}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  b(c, in d, out e, ref f, out var g);\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  b(c, in d, out e, ref f, out var g);\n}\n"
   },
   {
     "expectedOutput": "b(c, in d, out e, ref f, out var g);",
@@ -69428,8 +69428,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  b = (c, d: \"e\");\n}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  b = (c, d: \"e\");\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  b = (c, d: \"e\");\n}\n"
   },
   {
     "expectedOutput": "b = (c, d: \"e\");",
@@ -69996,8 +69996,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  var z = new [] { 1, 2, 3 };\n}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  var z = new[] { 1, 2, 3 };\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  var z = new[] { 1, 2, 3 };\n}\n"
   },
   {
     "expectedOutput": "var z = new[] { 1, 2, 3 };",
@@ -70763,8 +70763,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  var z = new [,] { { 1, 1 }, { 2, 2 }, { 3, 3 } };\n}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  var z = new[,] { { 1, 1 }, { 2, 2 }, { 3, 3 } };\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  var z = new[,] { { 1, 1 }, { 2, 2 }, { 3, 3 } };\n}\n"
   },
   {
     "expectedOutput": "var z = new[,] { { 1, 1 }, { 2, 2 }, { 3, 3 } };",
@@ -71805,8 +71805,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  var z = stackalloc [] { 1, 2, 3 };\n}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  var z = stackalloc [] { 1, 2, 3 };\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  var z = stackalloc [] { 1, 2, 3 };\n}\n"
   },
   {
     "expectedOutput": "var z = stackalloc [] { 1, 2, 3 };",
@@ -72440,8 +72440,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  var z = stackalloc int[] { 1, 2, 3 };\n}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  var z = stackalloc int[] { 1, 2, 3 };\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  var z = stackalloc int[] { 1, 2, 3 };\n}\n"
   },
   {
     "expectedOutput": "var z = stackalloc int[] { 1, 2, 3 };",
@@ -73479,8 +73479,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  var z = new int[3] { 1, 2, 3 };\n  var b = new byte[,] { { 1, 2 }, { 2, 3 } };\n}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  var z = new int[3] { 1, 2, 3 };\n  var b = new byte[,] { { 1, 2 }, { 2, 3 } };\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  var z = new int[3] { 1, 2, 3 };\n  var b = new byte[,] { { 1, 2 }, { 2, 3 } };\n}\n"
   },
   {
     "expectedOutput": "var z = new int[3] { 1, 2, 3 };",
@@ -75062,8 +75062,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  var z = new int[3,2] { { 1, 1 }, { 2, 2 }, { 3, 3 } };\n}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  var z = new int[3, 2] { { 1, 1 }, { 2, 2 }, { 3, 3 } };\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  var z = new int[3, 2] { { 1, 1 }, { 2, 2 }, { 3, 3 } };\n}\n"
   },
   {
     "expectedOutput": "var z = new int[3, 2] { { 1, 1 }, { 2, 2 }, { 3, 3 } };",
@@ -76282,8 +76282,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  var z = new (string b, string c)[3];\n}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  var z = new (string b, string c)[3];\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  var z = new (string b, string c)[3];\n}\n"
   },
   {
     "expectedOutput": "var z = new (string b, string c)[3];",
@@ -76959,8 +76959,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  var gp = __makeref(g);\n}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  var gp = __makeref(g);\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  var gp = __makeref(g);\n}\n"
   },
   {
     "expectedOutput": "var gp = __makeref(g);",
@@ -77443,8 +77443,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  a--;\n  a++;\n  var b=a!;\n}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  a--;\n  a++;\n  var b = a!;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  a--;\n  a++;\n  var b = a!;\n}\n"
   },
   {
     "expectedOutput": "a--;",
@@ -77949,8 +77949,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  var z = __reftype(g);\n}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  var z = __reftype(g);\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  var z = __reftype(g);\n}\n"
   },
   {
     "expectedOutput": "var z = __reftype(g);",
@@ -78345,8 +78345,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  var z = __refvalue(g, int);\n}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  var z = __refvalue(g, int);\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  var z = __refvalue(g, int);\n}\n"
   },
   {
     "expectedOutput": "var z = __refvalue(g, int);",
@@ -78729,8 +78729,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  var z = sizeof(int);\n}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  var z = sizeof(int);\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  var z = sizeof(int);\n}\n"
   },
   {
     "expectedOutput": "var z = sizeof(int);",
@@ -79265,8 +79265,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  var y = typeof(int);\n  var z = typeof(List<string>.Enumerator);\n}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  var y = typeof(int);\n  var z = typeof(List<string>.Enumerator);\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  var y = typeof(int);\n  var z = typeof(List<string>.Enumerator);\n}\n"
   },
   {
     "expectedOutput": "var y = typeof(int);",
@@ -80813,8 +80813,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  var r = operation switch {\n      1 => \"one\",\n      2 => \"two\",\n      _ => \"more\"\n  };\n\n  var t = obj.Parent.Parent switch {\n    A(S.G) { Parent: A { Parent: B baseProperty } } => baseProperty.Type,\n    _ => null,\n  };\n}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  var r = operation switch { 1 => \"one\", 2 => \"two\", _ => \"more\" };\n\n  var t = obj.Parent.Parent switch { A(S.G) { Parent : A { Parent : B baseProperty } } => baseProperty.Type, _ => null, };\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  var r = operation switch { 1 => \"one\", 2 => \"two\", _ => \"more\" };\n\n  var t = obj.Parent.Parent switch { A(S.G) { Parent : A { Parent : B baseProperty } } => baseProperty.Type, _ => null, };\n}\n"
   },
   {
     "expectedOutput": "var r = operation switch { 1 => \"one\", 2 => \"two\", _ => \"more\" };",
@@ -83713,8 +83713,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  var r = operation switch {\n      1 => \"one\",\n      2 => \"two\",\n      _ => \"more\",\n  };\n}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n    var r = operation switch { 1 => \"one\", 2 => \"two\", _ => \"more\", };\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n    var r = operation switch { 1 => \"one\", 2 => \"two\", _ => \"more\", };\n}\n"
   },
   {
     "expectedOutput": "var r = operation switch { 1 => \"one\", 2 => \"two\", _ => \"more\", };",
@@ -86872,8 +86872,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    await x;\n  }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  await x;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  await x;\n}\n"
   },
   {
     "expectedOutput": "await x;",
@@ -87354,8 +87354,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    x = x ?? throw y;\n  }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  x = x ?? throw y;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  x = x ?? throw y;\n}\n"
   },
   {
     "expectedOutput": "x = x ?? throw y;",
@@ -88541,8 +88541,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    var a = b[1..4];\n    var c = 1..^4;\n  }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  var a = b[1..4];\n  var c = 1..^4;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  var a = b[1..4];\n  var c = 1..^4;\n}\n"
   },
   {
     "expectedOutput": "var a = b[1..4];",
@@ -90078,8 +90078,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    var a = b[..4];\n    var c = ^1..;\n    var d = b[..];\n  }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  var a = b[..4];\n  var c = ^1..;\n  var d = b[..];\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  var a = b[..4];\n  var c = ^1..;\n  var d = b[..];\n}\n"
   },
   {
     "expectedOutput": "var a = b[..4];",
@@ -91292,8 +91292,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    x = (int) y;\n      }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  x = (int)y;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  x = (int)y;\n}\n"
   },
   {
     "expectedOutput": "x = (int)y;",
@@ -93271,7 +93271,7 @@
                           {
                             "$type": 403,
                             "_left": {
-                              "$type": 615,
+                              "$type": 616,
                               "_arguments": {
                                 "$type": 517,
                                 "_delimiter": 0,
@@ -93368,7 +93368,7 @@
                       {
                         "$type": 403,
                         "_left": {
-                          "$type": 615,
+                          "$type": 616,
                           "_arguments": {
                             "$type": 517,
                             "_delimiter": 0,
@@ -93461,7 +93461,7 @@
                     {
                       "$type": 403,
                       "_left": {
-                        "$type": 615,
+                        "$type": 616,
                         "_arguments": {
                           "$type": 517,
                           "_delimiter": 0,
@@ -93548,7 +93548,7 @@
                   {
                     "$type": 403,
                     "_left": {
-                      "$type": 615,
+                      "$type": 616,
                       "_arguments": {
                         "$type": 517,
                         "_delimiter": 0,
@@ -93630,7 +93630,7 @@
               {
                 "$type": 403,
                 "_left": {
-                  "$type": 615,
+                  "$type": 616,
                   "_arguments": {
                     "$type": 517,
                     "_delimiter": 0,
@@ -93704,7 +93704,7 @@
             {
               "$type": 403,
               "_left": {
-                "$type": 615,
+                "$type": 616,
                 "_arguments": {
                   "$type": 517,
                   "_delimiter": 0,
@@ -93832,7 +93832,7 @@
           {
             "$type": 403,
             "_left": {
-              "$type": 615,
+              "$type": 616,
               "_arguments": {
                 "$type": 517,
                 "_delimiter": 0,
@@ -93886,7 +93886,7 @@
         {
           "$type": 403,
           "_left": {
-            "$type": 615,
+            "$type": 616,
             "_arguments": {
               "$type": 517,
               "_delimiter": 0,
@@ -93935,7 +93935,7 @@
     "input": {
       "$type": 403,
       "_left": {
-        "$type": 615,
+        "$type": 616,
         "_arguments": {
           "$type": 517,
           "_delimiter": 0,
@@ -93980,7 +93980,7 @@
     "expectedOutput": "[\"a\"]",
     "grammar": "csharp",
     "input": {
-      "$type": 615,
+      "$type": 616,
       "_arguments": {
         "$type": 517,
         "_delimiter": 0,
@@ -94486,8 +94486,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  value.ToString();\n  double.IsInfinity(value);\n}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  value.ToString();\n  double.IsInfinity(value);\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  value.ToString();\n  double.IsInfinity(value);\n}\n"
   },
   {
     "expectedOutput": "value.ToString();",
@@ -95241,8 +95241,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  var x = string.Empty;\n  var z = B<int>.Something;\n}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  var x = string.Empty;\n  var z = B<int>.Something;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  var x = string.Empty;\n  var z = B<int>.Something;\n}\n"
   },
   {
     "expectedOutput": "var x = string.Empty;",
@@ -100427,8 +100427,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  DateTime.TryParse(dateString, out _);\n}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  DateTime.TryParse(dateString, out _);\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  DateTime.TryParse(dateString, out _);\n}\n"
   },
   {
     "expectedOutput": "DateTime.TryParse(dateString, out _);",
@@ -102262,8 +102262,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "\nvar x = name is (var a);\n",
@@ -111909,8 +111909,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "\nvar a = b ? c.A + d.A : e.A + f.A;\n",
@@ -113036,7 +113036,7 @@
                       "$type": 1
                     },
                     "_content": {
-                      "$type": 615,
+                      "$type": 616,
                       "_arguments": {
                         "$type": 517,
                         "_delimiter": 0,
@@ -113106,7 +113106,7 @@
                   "$type": 1
                 },
                 "_content": {
-                  "$type": 615,
+                  "$type": 616,
                   "_arguments": {
                     "$type": 517,
                     "_delimiter": 0,
@@ -113172,7 +113172,7 @@
                 "$type": 1
               },
               "_content": {
-                "$type": 615,
+                "$type": 616,
                 "_arguments": {
                   "$type": 517,
                   "_delimiter": 0,
@@ -113232,7 +113232,7 @@
               "$type": 1
             },
             "_content": {
-              "$type": 615,
+              "$type": 616,
               "_arguments": {
                 "$type": 517,
                 "_delimiter": 0,
@@ -113287,7 +113287,7 @@
           "$type": 1
         },
         "_content": {
-          "$type": 615,
+          "$type": 616,
           "_arguments": {
             "$type": 517,
             "_delimiter": 0,
@@ -113334,7 +113334,7 @@
         "$type": 1
       },
       "_content": {
-        "$type": 615,
+        "$type": 616,
         "_arguments": {
           "$type": 517,
           "_delimiter": 0,
@@ -113374,7 +113374,7 @@
     "expectedOutput": "[\"a\"]",
     "grammar": "csharp",
     "input": {
-      "$type": 615,
+      "$type": 616,
       "_arguments": {
         "$type": 517,
         "_delimiter": 0,
@@ -113771,8 +113771,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "\nif ((p as Person[])?[0]._Age != 1)\n{}\n",
@@ -113813,7 +113813,7 @@
                     }
                   },
                   "_content": {
-                    "$type": 615,
+                    "$type": 616,
                     "_arguments": {
                       "$type": 517,
                       "_delimiter": 0,
@@ -113899,7 +113899,7 @@
                 }
               },
               "_content": {
-                "$type": 615,
+                "$type": 616,
                 "_arguments": {
                   "$type": 517,
                   "_delimiter": 0,
@@ -113981,7 +113981,7 @@
               }
             },
             "_content": {
-              "$type": 615,
+              "$type": 616,
               "_arguments": {
                 "$type": 517,
                 "_delimiter": 0,
@@ -114060,7 +114060,7 @@
             }
           },
           "_content": {
-            "$type": 615,
+            "$type": 616,
             "_arguments": {
               "$type": 517,
               "_delimiter": 0,
@@ -114132,7 +114132,7 @@
           }
         },
         "_content": {
-          "$type": 615,
+          "$type": 616,
           "_arguments": {
             "$type": 517,
             "_delimiter": 0,
@@ -114196,7 +114196,7 @@
         }
       },
       "_content": {
-        "$type": 615,
+        "$type": 616,
         "_arguments": {
           "$type": 517,
           "_delimiter": 0,
@@ -114357,7 +114357,7 @@
     "expectedOutput": "[0]",
     "grammar": "csharp",
     "input": {
-      "$type": 615,
+      "$type": 616,
       "_arguments": {
         "$type": 517,
         "_delimiter": 0,
@@ -114462,8 +114462,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "\nvar a = b ?? c ?? d;\n",
@@ -119710,8 +119710,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  var newFriend = friend with { LastName = \"Edwards\" };\n}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  var newFriend = friend with { LastName = \"Edwards\" };\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  var newFriend = friend with { LastName = \"Edwards\" };\n}\n"
   },
   {
     "expectedOutput": "var newFriend = friend with { LastName = \"Edwards\" };",
@@ -120487,8 +120487,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  var friend = GetAFriend() with {\n      ForeName = RandomFirstName(),\n      LastName = RandomLastName()\n  };\n}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n    var friend = GetAFriend() with { ForeName = RandomFirstName(), LastName = RandomLastName() };\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n    var friend = GetAFriend() with { ForeName = RandomFirstName(), LastName = RandomLastName() };\n}\n"
   },
   {
     "expectedOutput": "var friend = GetAFriend() with { ForeName = RandomFirstName(), LastName = RandomLastName() };",
@@ -131004,8 +131004,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n        foreach (var id in (int[])[\n            Constants.Region.US,\n            Constants.Region.EU,\n            Constants.Region.AP,\n        ])\n        {\n            Invalidate(key, id);\n        }\n    }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n    foreach (var id in (int[])[Constants.Region.US, Constants.Region.EU, Constants.Region.AP,])\n    {\n        Invalidate(key, id);\n    }\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n    foreach (var id in (int[])[Constants.Region.US, Constants.Region.EU, Constants.Region.AP,])\n    {\n        Invalidate(key, id);\n    }\n}\n"
   },
   {
     "expectedOutput": "{\n    Invalidate(key, id);\n}",
@@ -131056,8 +131056,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n            Invalidate(key, id);\n        }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n    Invalidate(key, id);\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n    Invalidate(key, id);\n}\n"
   },
   {
     "expectedOutput": "foreach (var id in (int[])[Constants.Region.US, Constants.Region.EU, Constants.Region.AP,])\n{\n    Invalidate(key, id);\n}",
@@ -131218,8 +131218,8 @@
     "kind": "roundtrip",
     "pattern": "foreach_statement",
     "sourceIn": "foreach (var id in (int[])[\n            Constants.Region.US,\n            Constants.Region.EU,\n            Constants.Region.AP,\n        ])\n        {\n            Invalidate(key, id);\n        }",
-    "wrappedOffset": 19,
-    "wrappedText": "void m()\n{\n        foreach (var id in (int[])[Constants.Region.US, Constants.Region.EU, Constants.Region.AP,])\n        {\n            Invalidate(key, id);\n        }\n    }\n"
+    "wrappedOffset": 18,
+    "wrappedText": "for(;;) {\n        foreach (var id in (int[])[Constants.Region.US, Constants.Region.EU, Constants.Region.AP,])\n        {\n            Invalidate(key, id);\n        }\n    }\n"
   },
   {
     "expectedOutput": "var id",
@@ -131244,8 +131244,8 @@
     "kind": "roundtrip",
     "pattern": "foreach_statement_initializer_arm",
     "sourceIn": "var id",
-    "wrappedOffset": 27,
-    "wrappedText": "void m()\n{\n        foreach(var id in y)\n      z += x;\n    }\n"
+    "wrappedOffset": 26,
+    "wrappedText": "for(;;) {\n        foreach(var id in y)\n      z += x;\n    }\n"
   },
   {
     "expectedOutput": "(int[])[Constants.Region.US, Constants.Region.EU, Constants.Region.AP,]",
@@ -139224,8 +139224,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    Console.WriteLine(message);\n  }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  Console.WriteLine(message);\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  Console.WriteLine(message);\n}\n"
   },
   {
     "expectedOutput": "Console.WriteLine(message);",
@@ -141284,8 +141284,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n#line 2001 \"A Space\" // Comment\n#line hidden\n#line default\n#line (1, 1) - (1, 3) 1 \"a.cs\"\n#line (2, 1) - (2, 3) \"a.cs\"\n# line 2001 \"A Space\"\n#  line hidden\n#    line default\n  }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  #line 2001 \"A Space\" // Comment\n  #line hidden\n  #line default\n  #line (1, 1) - (1, 3) 1 \"a.cs\"\n  #line (2, 1) - (2, 3) \"a.cs\"\n  # line 2001 \"A Space\"\n  #  line hidden\n  #    line default\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  #line 2001 \"A Space\" // Comment\n  #line hidden\n  #line default\n  #line (1, 1) - (1, 3) 1 \"a.cs\"\n  #line (2, 1) - (2, 3) \"a.cs\"\n  # line 2001 \"A Space\"\n  #  line hidden\n  #    line default\n}\n"
   },
   {
     "expectedOutput": "\nclass Of1879\n{\n  void AMethod()\n  {\n    var s = @\"Only a string\n    #if NOPE\n\";\n    /* Only a comment\n    #if NOPE\n    */\n  }\n}\n",
@@ -141767,8 +141767,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    var s = @\"Only a string\n    #if NOPE\n\";\n    /* Only a comment\n    #if NOPE\n    */\n  }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  var s = @\"Only a string\n    #if NOPE\n\";\n  /* Only a comment\n    #if NOPE\n    */\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  var s = @\"Only a string\n    #if NOPE\n\";\n  /* Only a comment\n    #if NOPE\n    */\n}\n"
   },
   {
     "expectedOutput": "var s = @\"Only a string\n    #if NOPE\n\";",
@@ -163177,8 +163177,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    return 1;\n  }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return 1;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return 1;\n}\n"
   },
   {
     "expectedOutput": "{\n  return;\n}",
@@ -163203,8 +163203,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    return;\n  }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return;\n}\n"
   },
   {
     "expectedOutput": "{\n  while (true) break;\n  while (false) continue;\n}",
@@ -163236,8 +163236,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    while (true) break;\n    while (false) continue;\n  }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  while (true) break;\n  while (false) continue;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  while (true) break;\n  while (false) continue;\n}\n"
   },
   {
     "expectedOutput": "{\n  throw;\n  throw ex;\n}",
@@ -163269,8 +163269,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    throw;\n    throw ex;\n  }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  throw;\n  throw ex;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  throw;\n  throw ex;\n}\n"
   },
   {
     "expectedOutput": "{\n  do\n  {} while (true);\n}",
@@ -163300,8 +163300,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    do { } while (true);\n  }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  do\n  {} while (true);\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  do\n  {} while (true);\n}\n"
   },
   {
     "expectedOutput": "{}",
@@ -163322,8 +163322,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{\n  goto end;\n  end:\n  return;\n}",
@@ -163362,8 +163362,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    goto end;\n    end:\n      return;\n  }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  goto end;\n  end:\n  return;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  goto end;\n  end:\n  return;\n}\n"
   },
   {
     "expectedOutput": "{\n  if (true) return 1;\n  else return 0;\n}",
@@ -163403,8 +163403,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    if (true) return 1;\n    else return 0;\n  }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  if (true) return 1;\n  else return 0;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  if (true) return 1;\n  else return 0;\n}\n"
   },
   {
     "expectedOutput": "{\n  switch (1)\n  {\n    case 1:\n    case 2:\n    return 1;\n    default:\n    return 0;\n  }\n}",
@@ -163487,8 +163487,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    switch (1) {\n      case 1:\n      case 2:\n        return 1;\n      default:\n        return 0;\n    }\n  }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  switch (1)\n  {\n    case 1:\n    case 2:\n    return 1;\n    default:\n    return 0;\n  }\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  switch (1)\n  {\n    case 1:\n    case 2:\n    return 1;\n    default:\n    return 0;\n  }\n}\n"
   },
   {
     "expectedOutput": "{\n  (bool a, bool b) M2()\n  {\n    return (true, false);\n  }\n}",
@@ -163566,8 +163566,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    (bool a, bool b) M2() {\n      return (true, false);\n    }\n  }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  (bool a, bool b) M2()\n  {\n    return (true, false);\n  }\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  (bool a, bool b) M2()\n  {\n    return (true, false);\n  }\n}\n"
   },
   {
     "expectedOutput": "{\n  return (true, false);\n}",
@@ -163605,8 +163605,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n      return (true, false);\n    }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return (true, false);\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return (true, false);\n}\n"
   },
   {
     "expectedOutput": "return 1;",
@@ -163829,8 +163829,8 @@
     "kind": "roundtrip",
     "pattern": "while_statement",
     "sourceIn": "while (true) break;",
-    "wrappedOffset": 39,
-    "wrappedText": "void m()\n{\n    while (true) break;\n    while (true) break;\n  }\n"
+    "wrappedOffset": 38,
+    "wrappedText": "for(;;) {\n    while (true) break;\n    while (true) break;\n  }\n"
   },
   {
     "expectedOutput": "while (false) continue;",
@@ -163852,8 +163852,8 @@
     "kind": "roundtrip",
     "pattern": "while_statement",
     "sourceIn": "while (false) continue;",
-    "wrappedOffset": 39,
-    "wrappedText": "void m()\n{\n    while (true) break;\n    while (false) continue;\n  }\n"
+    "wrappedOffset": 38,
+    "wrappedText": "for(;;) {\n    while (true) break;\n    while (false) continue;\n  }\n"
   },
   {
     "expectedOutput": "throw;",
@@ -163873,8 +163873,8 @@
     "kind": "roundtrip",
     "pattern": "throw_statement",
     "sourceIn": "throw;",
-    "wrappedOffset": 26,
-    "wrappedText": "void m()\n{\n    throw;\n    throw;\n  }\n"
+    "wrappedOffset": 25,
+    "wrappedText": "for(;;) {\n    throw;\n    throw;\n  }\n"
   },
   {
     "expectedOutput": "throw ex;",
@@ -163898,8 +163898,8 @@
     "kind": "roundtrip",
     "pattern": "throw_statement",
     "sourceIn": "throw ex;",
-    "wrappedOffset": 26,
-    "wrappedText": "void m()\n{\n    throw;\n    throw ex;\n  }\n"
+    "wrappedOffset": 25,
+    "wrappedText": "for(;;) {\n    throw;\n    throw ex;\n  }\n"
   },
   {
     "expectedOutput": "do\n{} while (true);",
@@ -163924,8 +163924,8 @@
     "kind": "roundtrip",
     "pattern": "do_statement",
     "sourceIn": "do { } while (true);",
-    "wrappedOffset": 15,
-    "wrappedText": "void m()\n{\n    do\n    {} while (true);\n  }\n"
+    "wrappedOffset": 14,
+    "wrappedText": "for(;;) {\n    do\n    {} while (true);\n  }\n"
   },
   {
     "expectedOutput": "goto end;",
@@ -163949,8 +163949,8 @@
     "kind": "roundtrip",
     "pattern": "goto_statement",
     "sourceIn": "goto end;",
-    "wrappedOffset": 15,
-    "wrappedText": "void m()\n{\n    goto end;\n    end:\n      return;\n  }\n"
+    "wrappedOffset": 14,
+    "wrappedText": "for(;;) {\n    goto end;\n    end:\n      return;\n  }\n"
   },
   {
     "expectedOutput": "end:\nreturn;",
@@ -163977,8 +163977,8 @@
     "kind": "roundtrip",
     "pattern": "labeled_statement",
     "sourceIn": "end:\n      return;",
-    "wrappedOffset": 29,
-    "wrappedText": "void m()\n{\n    goto end;\n    end:\n    return;\n  }\n"
+    "wrappedOffset": 28,
+    "wrappedText": "for(;;) {\n    goto end;\n    end:\n    return;\n  }\n"
   },
   {
     "expectedOutput": "if (true) return 1;\nelse return 0;",
@@ -164092,8 +164092,8 @@
     "kind": "roundtrip",
     "pattern": "switch_statement_parenthesized",
     "sourceIn": "switch (1) {\n      case 1:\n      case 2:\n        return 1;\n      default:\n        return 0;\n    }",
-    "wrappedOffset": 15,
-    "wrappedText": "void m()\n{\n    switch (1)\n    {\n      case 1:\n      case 2:\n      return 1;\n      default:\n      return 0;\n    }\n  }\n"
+    "wrappedOffset": 14,
+    "wrappedText": "for(;;) {\n    switch (1)\n    {\n      case 1:\n      case 2:\n      return 1;\n      default:\n      return 0;\n    }\n  }\n"
   },
   {
     "expectedOutput": "{\n  case 1:\n  case 2:\n  return 1;\n  default:\n  return 0;\n}",
@@ -164164,8 +164164,8 @@
     "kind": "roundtrip",
     "pattern": "switch_body",
     "sourceIn": "{\n      case 1:\n      case 2:\n        return 1;\n      default:\n        return 0;\n    }",
-    "wrappedOffset": 26,
-    "wrappedText": "void m()\n{\n    switch (1) {\n  case 1:\n  case 2:\n  return 1;\n  default:\n  return 0;\n}\n  }\n"
+    "wrappedOffset": 25,
+    "wrappedText": "for(;;) {\n    switch (1) {\n  case 1:\n  case 2:\n  return 1;\n  default:\n  return 0;\n}\n  }\n"
   },
   {
     "expectedOutput": "case 1:",
@@ -164196,8 +164196,8 @@
     "kind": "roundtrip",
     "pattern": "switch_section",
     "sourceIn": "case 1:",
-    "wrappedOffset": 34,
-    "wrappedText": "void m()\n{\n    switch (1) {\n      case 1:\n  }\n  }\n"
+    "wrappedOffset": 33,
+    "wrappedText": "for(;;) {\n    switch (1) {\n      case 1:\n  }\n  }\n"
   },
   {
     "expectedOutput": "case 2:\nreturn 1;",
@@ -164236,8 +164236,8 @@
     "kind": "roundtrip",
     "pattern": "switch_section",
     "sourceIn": "case 2:\n        return 1;",
-    "wrappedOffset": 34,
-    "wrappedText": "void m()\n{\n    switch (1) {\n      case 2:\n      return 1;\n  }\n  }\n"
+    "wrappedOffset": 33,
+    "wrappedText": "for(;;) {\n    switch (1) {\n      case 2:\n      return 1;\n  }\n  }\n"
   },
   {
     "expectedOutput": "default:\nreturn 0;",
@@ -164267,8 +164267,8 @@
     "kind": "roundtrip",
     "pattern": "switch_section",
     "sourceIn": "default:\n        return 0;",
-    "wrappedOffset": 34,
-    "wrappedText": "void m()\n{\n    switch (1) {\n      default:\n      return 0;\n  }\n  }\n"
+    "wrappedOffset": 33,
+    "wrappedText": "for(;;) {\n    switch (1) {\n      default:\n      return 0;\n  }\n  }\n"
   },
   {
     "expectedOutput": "case 1",
@@ -164295,8 +164295,8 @@
     "kind": "roundtrip",
     "pattern": "switch_section_case",
     "sourceIn": "case 1",
-    "wrappedOffset": 34,
-    "wrappedText": "void m()\n{\n    switch (1) {\n      case 1:\n  }\n  }\n"
+    "wrappedOffset": 33,
+    "wrappedText": "for(;;) {\n    switch (1) {\n      case 1:\n  }\n  }\n"
   },
   {
     "expectedOutput": "case 2",
@@ -164323,8 +164323,8 @@
     "kind": "roundtrip",
     "pattern": "switch_section_case",
     "sourceIn": "case 2",
-    "wrappedOffset": 34,
-    "wrappedText": "void m()\n{\n    switch (1) {\n      case 2:\n  }\n  }\n"
+    "wrappedOffset": 33,
+    "wrappedText": "for(;;) {\n    switch (1) {\n      case 2:\n  }\n  }\n"
   },
   {
     "expectedOutput": "1",
@@ -165860,8 +165860,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  switch (a, a) {\n    case (1, 1):\n      return 1;\n    default:\n      return 0;\n  }\n\n  switch (A, B) {\n      case (_, _) when !c:\n        break;\n  }\n\n  switch (A) {\n      case {Length: 2} when !c:\n        break;\n  }\n\n  int i = 123;\n  switch (i)\n  {\n      case int when i < 5:\n          break;\n  }\n}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  switch (a, a)\n  {\n    case (1, 1):\n    return 1;\n    default:\n    return 0;\n  }\n\n  switch (A, B)\n  {\n    case (_, _) when !c:\n    break;\n  }\n\n  switch (A)\n  {\n    case { Length : 2 } when !c:\n    break;\n  }\n\n  int i = 123;\n  switch (i)\n  {\n    case int when i < 5:\n    break;\n  }\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  switch (a, a)\n  {\n    case (1, 1):\n    return 1;\n    default:\n    return 0;\n  }\n\n  switch (A, B)\n  {\n    case (_, _) when !c:\n    break;\n  }\n\n  switch (A)\n  {\n    case { Length : 2 } when !c:\n    break;\n  }\n\n  int i = 123;\n  switch (i)\n  {\n    case int when i < 5:\n    break;\n  }\n}\n"
   },
   {
     "expectedOutput": "switch (a, a)\n{\n  case (1, 1):\n  return 1;\n  default:\n  return 0;\n}",
@@ -165961,8 +165961,8 @@
     "kind": "roundtrip",
     "pattern": "switch_statement_tuple",
     "sourceIn": "switch (a, a) {\n    case (1, 1):\n      return 1;\n    default:\n      return 0;\n  }",
-    "wrappedOffset": 13,
-    "wrappedText": "void m()\n{\n  switch (a, a)\n  {\n    case (1, 1):\n    return 1;\n    default:\n    return 0;\n  }\n\n  switch (A, B) {\n      case (_, _) when !c:\n        break;\n  }\n\n  switch (A) {\n      case {Length: 2} when !c:\n        break;\n  }\n\n  int i = 123;\n  switch (i)\n  {\n      case int when i < 5:\n          break;\n  }\n}\n"
+    "wrappedOffset": 12,
+    "wrappedText": "for(;;) {\n  switch (a, a)\n  {\n    case (1, 1):\n    return 1;\n    default:\n    return 0;\n  }\n\n  switch (A, B) {\n      case (_, _) when !c:\n        break;\n  }\n\n  switch (A) {\n      case {Length: 2} when !c:\n        break;\n  }\n\n  int i = 123;\n  switch (i)\n  {\n      case int when i < 5:\n          break;\n  }\n}\n"
   },
   {
     "expectedOutput": "switch (A, B)\n{\n  case (_, _) when !c:\n  break;\n}",
@@ -166042,8 +166042,8 @@
     "kind": "roundtrip",
     "pattern": "switch_statement_tuple",
     "sourceIn": "switch (A, B) {\n      case (_, _) when !c:\n        break;\n  }",
-    "wrappedOffset": 13,
-    "wrappedText": "void m()\n{\n  switch (A, B)\n  {\n    case (_, _) when !c:\n    break;\n  }\n\n  switch (A, B) {\n      case (_, _) when !c:\n        break;\n  }\n\n  switch (A) {\n      case {Length: 2} when !c:\n        break;\n  }\n\n  int i = 123;\n  switch (i)\n  {\n      case int when i < 5:\n          break;\n  }\n}\n"
+    "wrappedOffset": 12,
+    "wrappedText": "for(;;) {\n  switch (A, B)\n  {\n    case (_, _) when !c:\n    break;\n  }\n\n  switch (A, B) {\n      case (_, _) when !c:\n        break;\n  }\n\n  switch (A) {\n      case {Length: 2} when !c:\n        break;\n  }\n\n  int i = 123;\n  switch (i)\n  {\n      case int when i < 5:\n          break;\n  }\n}\n"
   },
   {
     "expectedOutput": "(a, a)",
@@ -166295,8 +166295,8 @@
     "kind": "roundtrip",
     "pattern": "switch_body",
     "sourceIn": "{\n    case (1, 1):\n      return 1;\n    default:\n      return 0;\n  }",
-    "wrappedOffset": 26,
-    "wrappedText": "void m()\n{\n    switch (1) {\n  case (1, 1):\n  return 1;\n  default:\n  return 0;\n}\n  }\n"
+    "wrappedOffset": 25,
+    "wrappedText": "for(;;) {\n    switch (1) {\n  case (1, 1):\n  return 1;\n  default:\n  return 0;\n}\n  }\n"
   },
   {
     "expectedOutput": "{\n  case (_, _) when !c:\n  break;\n}",
@@ -166354,8 +166354,8 @@
     "kind": "roundtrip",
     "pattern": "switch_body",
     "sourceIn": "{\n      case (_, _) when !c:\n        break;\n  }",
-    "wrappedOffset": 26,
-    "wrappedText": "void m()\n{\n    switch (1) {\n  case (_, _) when !c:\n  break;\n}\n  }\n"
+    "wrappedOffset": 25,
+    "wrappedText": "for(;;) {\n    switch (1) {\n  case (_, _) when !c:\n  break;\n}\n  }\n"
   },
   {
     "expectedOutput": "{\n  case { Length : 2 } when !c:\n  break;\n}",
@@ -166426,8 +166426,8 @@
     "kind": "roundtrip",
     "pattern": "switch_body",
     "sourceIn": "{\n      case {Length: 2} when !c:\n        break;\n  }",
-    "wrappedOffset": 26,
-    "wrappedText": "void m()\n{\n    switch (1) {\n  case { Length : 2 } when !c:\n  break;\n}\n  }\n"
+    "wrappedOffset": 25,
+    "wrappedText": "for(;;) {\n    switch (1) {\n  case { Length : 2 } when !c:\n  break;\n}\n  }\n"
   },
   {
     "expectedOutput": "{\n  case int when i < 5:\n  break;\n}",
@@ -166477,8 +166477,8 @@
     "kind": "roundtrip",
     "pattern": "switch_body",
     "sourceIn": "{\n      case int when i < 5:\n          break;\n  }",
-    "wrappedOffset": 26,
-    "wrappedText": "void m()\n{\n    switch (1) {\n  case int when i < 5:\n  break;\n}\n  }\n"
+    "wrappedOffset": 25,
+    "wrappedText": "for(;;) {\n    switch (1) {\n  case int when i < 5:\n  break;\n}\n  }\n"
   },
   {
     "expectedOutput": "case (1, 1):\nreturn 1;",
@@ -166538,8 +166538,8 @@
     "kind": "roundtrip",
     "pattern": "switch_section",
     "sourceIn": "case (1, 1):\n      return 1;",
-    "wrappedOffset": 34,
-    "wrappedText": "void m()\n{\n    switch (1) {\n      case (1, 1):\n      return 1;\n  }\n  }\n"
+    "wrappedOffset": 33,
+    "wrappedText": "for(;;) {\n    switch (1) {\n      case (1, 1):\n      return 1;\n  }\n  }\n"
   },
   {
     "expectedOutput": "default:\nreturn 0;",
@@ -166569,8 +166569,8 @@
     "kind": "roundtrip",
     "pattern": "switch_section",
     "sourceIn": "default:\n      return 0;",
-    "wrappedOffset": 34,
-    "wrappedText": "void m()\n{\n    switch (1) {\n      default:\n      return 0;\n  }\n  }\n"
+    "wrappedOffset": 33,
+    "wrappedText": "for(;;) {\n    switch (1) {\n      default:\n      return 0;\n  }\n  }\n"
   },
   {
     "expectedOutput": "case (_, _) when !c:\nbreak;",
@@ -166623,8 +166623,8 @@
     "kind": "roundtrip",
     "pattern": "switch_section",
     "sourceIn": "case (_, _) when !c:\n        break;",
-    "wrappedOffset": 34,
-    "wrappedText": "void m()\n{\n    switch (1) {\n      case (_, _) when !c:\n      break;\n  }\n  }\n"
+    "wrappedOffset": 33,
+    "wrappedText": "for(;;) {\n    switch (1) {\n      case (_, _) when !c:\n      break;\n  }\n  }\n"
   },
   {
     "expectedOutput": "case { Length : 2 } when !c:\nbreak;",
@@ -166690,8 +166690,8 @@
     "kind": "roundtrip",
     "pattern": "switch_section",
     "sourceIn": "case {Length: 2} when !c:\n        break;",
-    "wrappedOffset": 34,
-    "wrappedText": "void m()\n{\n    switch (1) {\n      case { Length : 2 } when !c:\n      break;\n  }\n  }\n"
+    "wrappedOffset": 33,
+    "wrappedText": "for(;;) {\n    switch (1) {\n      case { Length : 2 } when !c:\n      break;\n  }\n  }\n"
   },
   {
     "expectedOutput": "case int when i < 5:\nbreak;",
@@ -166736,8 +166736,8 @@
     "kind": "roundtrip",
     "pattern": "switch_section",
     "sourceIn": "case int when i < 5:\n          break;",
-    "wrappedOffset": 34,
-    "wrappedText": "void m()\n{\n    switch (1) {\n      case int when i < 5:\n      break;\n  }\n  }\n"
+    "wrappedOffset": 33,
+    "wrappedText": "for(;;) {\n    switch (1) {\n      case int when i < 5:\n      break;\n  }\n  }\n"
   },
   {
     "expectedOutput": "case (1, 1)",
@@ -166785,8 +166785,8 @@
     "kind": "roundtrip",
     "pattern": "switch_section_case",
     "sourceIn": "case (1, 1)",
-    "wrappedOffset": 34,
-    "wrappedText": "void m()\n{\n    switch (1) {\n      case (1, 1):\n  }\n  }\n"
+    "wrappedOffset": 33,
+    "wrappedText": "for(;;) {\n    switch (1) {\n      case (1, 1):\n  }\n  }\n"
   },
   {
     "expectedOutput": "case (_, _) when !c",
@@ -166833,8 +166833,8 @@
     "kind": "roundtrip",
     "pattern": "switch_section_case",
     "sourceIn": "case (_, _) when !c",
-    "wrappedOffset": 34,
-    "wrappedText": "void m()\n{\n    switch (1) {\n      case (_, _) when !c:\n  }\n  }\n"
+    "wrappedOffset": 33,
+    "wrappedText": "for(;;) {\n    switch (1) {\n      case (_, _) when !c:\n  }\n  }\n"
   },
   {
     "expectedOutput": "case { Length : 2 } when !c",
@@ -166894,8 +166894,8 @@
     "kind": "roundtrip",
     "pattern": "switch_section_case",
     "sourceIn": "case {Length: 2} when !c",
-    "wrappedOffset": 34,
-    "wrappedText": "void m()\n{\n    switch (1) {\n      case { Length : 2 } when !c:\n  }\n  }\n"
+    "wrappedOffset": 33,
+    "wrappedText": "for(;;) {\n    switch (1) {\n      case { Length : 2 } when !c:\n  }\n  }\n"
   },
   {
     "expectedOutput": "case int when i < 5",
@@ -166934,8 +166934,8 @@
     "kind": "roundtrip",
     "pattern": "switch_section_case",
     "sourceIn": "case int when i < 5",
-    "wrappedOffset": 34,
-    "wrappedText": "void m()\n{\n    switch (1) {\n      case int when i < 5:\n  }\n  }\n"
+    "wrappedOffset": 33,
+    "wrappedText": "for(;;) {\n    switch (1) {\n      case int when i < 5:\n  }\n  }\n"
   },
   {
     "expectedOutput": "(1, 1)",
@@ -167424,8 +167424,8 @@
     "kind": "roundtrip",
     "pattern": "when_clause",
     "sourceIn": "when !c",
-    "wrappedOffset": 43,
-    "wrappedText": "void m()\n{\n    switch (1) {\n      case int when !c:\n  }\n  }\n"
+    "wrappedOffset": 42,
+    "wrappedText": "for(;;) {\n    switch (1) {\n      case int when !c:\n  }\n  }\n"
   },
   {
     "expectedOutput": "when !c",
@@ -167453,8 +167453,8 @@
     "kind": "roundtrip",
     "pattern": "when_clause",
     "sourceIn": "when !c",
-    "wrappedOffset": 43,
-    "wrappedText": "void m()\n{\n    switch (1) {\n      case int when !c:\n  }\n  }\n"
+    "wrappedOffset": 42,
+    "wrappedText": "for(;;) {\n    switch (1) {\n      case int when !c:\n  }\n  }\n"
   },
   {
     "expectedOutput": "when i < 5",
@@ -167486,8 +167486,8 @@
     "kind": "roundtrip",
     "pattern": "when_clause",
     "sourceIn": "when i < 5",
-    "wrappedOffset": 43,
-    "wrappedText": "void m()\n{\n    switch (1) {\n      case int when i < 5:\n  }\n  }\n"
+    "wrappedOffset": 42,
+    "wrappedText": "for(;;) {\n    switch (1) {\n      case int when i < 5:\n  }\n  }\n"
   },
   {
     "expectedOutput": "!c",
@@ -167617,8 +167617,8 @@
     "kind": "roundtrip",
     "pattern": "switch_statement_parenthesized",
     "sourceIn": "switch (A) {\n      case {Length: 2} when !c:\n        break;\n  }",
-    "wrappedOffset": 15,
-    "wrappedText": "void m()\n{\n    switch (A)\n    {\n      case { Length : 2 } when !c:\n      break;\n    }\n  }\n"
+    "wrappedOffset": 14,
+    "wrappedText": "for(;;) {\n    switch (A)\n    {\n      case { Length : 2 } when !c:\n      break;\n    }\n  }\n"
   },
   {
     "expectedOutput": "switch (i)\n{\n  case int when i < 5:\n  break;\n}",
@@ -167675,8 +167675,8 @@
     "kind": "roundtrip",
     "pattern": "switch_statement_parenthesized",
     "sourceIn": "switch (i)\n  {\n      case int when i < 5:\n          break;\n  }",
-    "wrappedOffset": 15,
-    "wrappedText": "void m()\n{\n    switch (i)\n    {\n      case int when i < 5:\n      break;\n    }\n  }\n"
+    "wrappedOffset": 14,
+    "wrappedText": "for(;;) {\n    switch (i)\n    {\n      case int when i < 5:\n      break;\n    }\n  }\n"
   },
   {
     "expectedOutput": "{ Length : 2 }",
@@ -169421,8 +169421,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    try {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex) {\n    }\n\n    try {\n    } catch (Exception ex) {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex) {\n    } catch (OtherException ex) {\n    }\n\n    try {\n    } catch (Exception ex) when (a == 1) {\n    }\n  }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  try\n  {}\n  finally\n  {}\n\n  try\n  {}\n  catch (Exception ex)\n  {}\n\n  try\n  {}\n  catch (Exception ex)\n  {}\n  finally\n  {}\n\n  try\n  {}\n  catch (Exception ex)\n  {}\n  catch (OtherException ex)\n  {}\n\n  try\n  {}\n  catch (Exception ex) when (a == 1)\n  {}\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  try\n  {}\n  finally\n  {}\n\n  try\n  {}\n  catch (Exception ex)\n  {}\n\n  try\n  {}\n  catch (Exception ex)\n  {}\n  finally\n  {}\n\n  try\n  {}\n  catch (Exception ex)\n  {}\n  catch (OtherException ex)\n  {}\n\n  try\n  {}\n  catch (Exception ex) when (a == 1)\n  {}\n}\n"
   },
   {
     "expectedOutput": "{}",
@@ -169443,8 +169443,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{}",
@@ -169465,8 +169465,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{}",
@@ -169487,8 +169487,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{}",
@@ -169509,8 +169509,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{}",
@@ -169531,8 +169531,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{}",
@@ -169553,8 +169553,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{}",
@@ -169575,8 +169575,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{}",
@@ -169597,8 +169597,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{}",
@@ -169619,8 +169619,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{}",
@@ -169641,8 +169641,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{}",
@@ -169663,8 +169663,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{}",
@@ -169685,8 +169685,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "try\n{}\nfinally\n{}",
@@ -169718,8 +169718,8 @@
     "kind": "roundtrip",
     "pattern": "try_statement",
     "sourceIn": "try {\n    } finally {\n    }",
-    "wrappedOffset": 156,
-    "wrappedText": "void m()\n{\n    try {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex) {\n    }\n\n    try {\n    } catch (Exception ex) {\n    } finally {\n    }\n\n    try\n    {}\n    finally\n    {}\n\n    try {\n    } catch (Exception ex) when (a == 1) {\n    }\n  }\n"
+    "wrappedOffset": 155,
+    "wrappedText": "for(;;) {\n    try {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex) {\n    }\n\n    try {\n    } catch (Exception ex) {\n    } finally {\n    }\n\n    try\n    {}\n    finally\n    {}\n\n    try {\n    } catch (Exception ex) when (a == 1) {\n    }\n  }\n"
   },
   {
     "expectedOutput": "try\n{}\ncatch (Exception ex)\n{}",
@@ -169765,8 +169765,8 @@
     "kind": "roundtrip",
     "pattern": "try_statement",
     "sourceIn": "try {\n    } catch (Exception ex) {\n    }",
-    "wrappedOffset": 156,
-    "wrappedText": "void m()\n{\n    try {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex) {\n    }\n\n    try {\n    } catch (Exception ex) {\n    } finally {\n    }\n\n    try\n    {}\n    catch (Exception ex)\n    {}\n\n    try {\n    } catch (Exception ex) when (a == 1) {\n    }\n  }\n"
+    "wrappedOffset": 155,
+    "wrappedText": "for(;;) {\n    try {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex) {\n    }\n\n    try {\n    } catch (Exception ex) {\n    } finally {\n    }\n\n    try\n    {}\n    catch (Exception ex)\n    {}\n\n    try {\n    } catch (Exception ex) when (a == 1) {\n    }\n  }\n"
   },
   {
     "expectedOutput": "try\n{}\ncatch (Exception ex)\n{}\nfinally\n{}",
@@ -169819,8 +169819,8 @@
     "kind": "roundtrip",
     "pattern": "try_statement",
     "sourceIn": "try {\n    } catch (Exception ex) {\n    } finally {\n    }",
-    "wrappedOffset": 156,
-    "wrappedText": "void m()\n{\n    try {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex) {\n    }\n\n    try {\n    } catch (Exception ex) {\n    } finally {\n    }\n\n    try\n    {}\n    catch (Exception ex)\n    {}\n    finally\n    {}\n\n    try {\n    } catch (Exception ex) when (a == 1) {\n    }\n  }\n"
+    "wrappedOffset": 155,
+    "wrappedText": "for(;;) {\n    try {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex) {\n    }\n\n    try {\n    } catch (Exception ex) {\n    } finally {\n    }\n\n    try\n    {}\n    catch (Exception ex)\n    {}\n    finally\n    {}\n\n    try {\n    } catch (Exception ex) when (a == 1) {\n    }\n  }\n"
   },
   {
     "expectedOutput": "try\n{}\ncatch (Exception ex)\n{}\ncatch (OtherException ex)\n{}",
@@ -169886,8 +169886,8 @@
     "kind": "roundtrip",
     "pattern": "try_statement",
     "sourceIn": "try {\n    } catch (Exception ex) {\n    } catch (OtherException ex) {\n    }",
-    "wrappedOffset": 156,
-    "wrappedText": "void m()\n{\n    try {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex) {\n    }\n\n    try {\n    } catch (Exception ex) {\n    } finally {\n    }\n\n    try\n    {}\n    catch (Exception ex)\n    {}\n    catch (OtherException ex)\n    {}\n\n    try {\n    } catch (Exception ex) when (a == 1) {\n    }\n  }\n"
+    "wrappedOffset": 155,
+    "wrappedText": "for(;;) {\n    try {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex) {\n    }\n\n    try {\n    } catch (Exception ex) {\n    } finally {\n    }\n\n    try\n    {}\n    catch (Exception ex)\n    {}\n    catch (OtherException ex)\n    {}\n\n    try {\n    } catch (Exception ex) when (a == 1) {\n    }\n  }\n"
   },
   {
     "expectedOutput": "try\n{}\ncatch (Exception ex) when (a == 1)\n{}",
@@ -169948,8 +169948,8 @@
     "kind": "roundtrip",
     "pattern": "try_statement",
     "sourceIn": "try {\n    } catch (Exception ex) when (a == 1) {\n    }",
-    "wrappedOffset": 156,
-    "wrappedText": "void m()\n{\n    try {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex) {\n    }\n\n    try {\n    } catch (Exception ex) {\n    } finally {\n    }\n\n    try\n    {}\n    catch (Exception ex) when (a == 1)\n    {}\n\n    try {\n    } catch (Exception ex) when (a == 1) {\n    }\n  }\n"
+    "wrappedOffset": 155,
+    "wrappedText": "for(;;) {\n    try {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex) {\n    }\n\n    try {\n    } catch (Exception ex) {\n    } finally {\n    }\n\n    try\n    {}\n    catch (Exception ex) when (a == 1)\n    {}\n\n    try {\n    } catch (Exception ex) when (a == 1) {\n    }\n  }\n"
   },
   {
     "expectedOutput": "finally\n{}",
@@ -169973,8 +169973,8 @@
     "kind": "roundtrip",
     "pattern": "finally_clause",
     "sourceIn": "finally {\n    }",
-    "wrappedOffset": 168,
-    "wrappedText": "void m()\n{\n    try {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex) {\n    }\n\n    try {\n    } catch (Exception ex) {\n    } finally {\n    }\n\n    try {\n    } finally\n{}\n\n    try {\n    } catch (Exception ex) when (a == 1) {\n    }\n  }\n"
+    "wrappedOffset": 167,
+    "wrappedText": "for(;;) {\n    try {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex) {\n    }\n\n    try {\n    } catch (Exception ex) {\n    } finally {\n    }\n\n    try {\n    } finally\n{}\n\n    try {\n    } catch (Exception ex) when (a == 1) {\n    }\n  }\n"
   },
   {
     "expectedOutput": "finally\n{}",
@@ -169998,8 +169998,8 @@
     "kind": "roundtrip",
     "pattern": "finally_clause",
     "sourceIn": "finally {\n    }",
-    "wrappedOffset": 168,
-    "wrappedText": "void m()\n{\n    try {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex) {\n    }\n\n    try {\n    } catch (Exception ex) {\n    } finally {\n    }\n\n    try {\n    } finally\n{}\n\n    try {\n    } catch (Exception ex) when (a == 1) {\n    }\n  }\n"
+    "wrappedOffset": 167,
+    "wrappedText": "for(;;) {\n    try {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex) {\n    }\n\n    try {\n    } catch (Exception ex) {\n    } finally {\n    }\n\n    try {\n    } finally\n{}\n\n    try {\n    } catch (Exception ex) when (a == 1) {\n    }\n  }\n"
   },
   {
     "expectedOutput": "catch (Exception ex)\n{}",
@@ -170036,8 +170036,8 @@
     "kind": "roundtrip",
     "pattern": "catch_clause",
     "sourceIn": "catch (Exception ex) {\n    }",
-    "wrappedOffset": 168,
-    "wrappedText": "void m()\n{\n    try {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex) {\n    }\n\n    try {\n    } catch (Exception ex) {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex)\n{}\n\n    try {\n    } catch (Exception ex) when (a == 1) {\n    }\n  }\n"
+    "wrappedOffset": 167,
+    "wrappedText": "for(;;) {\n    try {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex) {\n    }\n\n    try {\n    } catch (Exception ex) {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex)\n{}\n\n    try {\n    } catch (Exception ex) when (a == 1) {\n    }\n  }\n"
   },
   {
     "expectedOutput": "catch (Exception ex)\n{}",
@@ -170074,8 +170074,8 @@
     "kind": "roundtrip",
     "pattern": "catch_clause",
     "sourceIn": "catch (Exception ex) {\n    }",
-    "wrappedOffset": 168,
-    "wrappedText": "void m()\n{\n    try {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex) {\n    }\n\n    try {\n    } catch (Exception ex) {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex)\n{}\n\n    try {\n    } catch (Exception ex) when (a == 1) {\n    }\n  }\n"
+    "wrappedOffset": 167,
+    "wrappedText": "for(;;) {\n    try {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex) {\n    }\n\n    try {\n    } catch (Exception ex) {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex)\n{}\n\n    try {\n    } catch (Exception ex) when (a == 1) {\n    }\n  }\n"
   },
   {
     "expectedOutput": "catch (Exception ex)\n{}",
@@ -170112,8 +170112,8 @@
     "kind": "roundtrip",
     "pattern": "catch_clause",
     "sourceIn": "catch (Exception ex) {\n    }",
-    "wrappedOffset": 168,
-    "wrappedText": "void m()\n{\n    try {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex) {\n    }\n\n    try {\n    } catch (Exception ex) {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex)\n{}\n\n    try {\n    } catch (Exception ex) when (a == 1) {\n    }\n  }\n"
+    "wrappedOffset": 167,
+    "wrappedText": "for(;;) {\n    try {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex) {\n    }\n\n    try {\n    } catch (Exception ex) {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex)\n{}\n\n    try {\n    } catch (Exception ex) when (a == 1) {\n    }\n  }\n"
   },
   {
     "expectedOutput": "catch (OtherException ex)\n{}",
@@ -170150,8 +170150,8 @@
     "kind": "roundtrip",
     "pattern": "catch_clause",
     "sourceIn": "catch (OtherException ex) {\n    }",
-    "wrappedOffset": 168,
-    "wrappedText": "void m()\n{\n    try {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex) {\n    }\n\n    try {\n    } catch (Exception ex) {\n    } finally {\n    }\n\n    try {\n    } catch (OtherException ex)\n{}\n\n    try {\n    } catch (Exception ex) when (a == 1) {\n    }\n  }\n"
+    "wrappedOffset": 167,
+    "wrappedText": "for(;;) {\n    try {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex) {\n    }\n\n    try {\n    } catch (Exception ex) {\n    } finally {\n    }\n\n    try {\n    } catch (OtherException ex)\n{}\n\n    try {\n    } catch (Exception ex) when (a == 1) {\n    }\n  }\n"
   },
   {
     "expectedOutput": "catch (Exception ex) when (a == 1)\n{}",
@@ -170203,8 +170203,8 @@
     "kind": "roundtrip",
     "pattern": "catch_clause",
     "sourceIn": "catch (Exception ex) when (a == 1) {\n    }",
-    "wrappedOffset": 168,
-    "wrappedText": "void m()\n{\n    try {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex) {\n    }\n\n    try {\n    } catch (Exception ex) {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex) when (a == 1)\n{}\n\n    try {\n    } catch (Exception ex) when (a == 1) {\n    }\n  }\n"
+    "wrappedOffset": 167,
+    "wrappedText": "for(;;) {\n    try {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex) {\n    }\n\n    try {\n    } catch (Exception ex) {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex) when (a == 1)\n{}\n\n    try {\n    } catch (Exception ex) when (a == 1) {\n    }\n  }\n"
   },
   {
     "expectedOutput": "(Exception ex)",
@@ -170232,8 +170232,8 @@
     "kind": "roundtrip",
     "pattern": "catch_declaration",
     "sourceIn": "(Exception ex)",
-    "wrappedOffset": 174,
-    "wrappedText": "void m()\n{\n    try {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex) {\n    }\n\n    try {\n    } catch (Exception ex) {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex) {\n    }\n\n    try {\n    } catch (Exception ex) when (a == 1) {\n    }\n  }\n"
+    "wrappedOffset": 173,
+    "wrappedText": "for(;;) {\n    try {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex) {\n    }\n\n    try {\n    } catch (Exception ex) {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex) {\n    }\n\n    try {\n    } catch (Exception ex) when (a == 1) {\n    }\n  }\n"
   },
   {
     "expectedOutput": "(Exception ex)",
@@ -170261,8 +170261,8 @@
     "kind": "roundtrip",
     "pattern": "catch_declaration",
     "sourceIn": "(Exception ex)",
-    "wrappedOffset": 174,
-    "wrappedText": "void m()\n{\n    try {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex) {\n    }\n\n    try {\n    } catch (Exception ex) {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex) {\n    }\n\n    try {\n    } catch (Exception ex) when (a == 1) {\n    }\n  }\n"
+    "wrappedOffset": 173,
+    "wrappedText": "for(;;) {\n    try {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex) {\n    }\n\n    try {\n    } catch (Exception ex) {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex) {\n    }\n\n    try {\n    } catch (Exception ex) when (a == 1) {\n    }\n  }\n"
   },
   {
     "expectedOutput": "(Exception ex)",
@@ -170290,8 +170290,8 @@
     "kind": "roundtrip",
     "pattern": "catch_declaration",
     "sourceIn": "(Exception ex)",
-    "wrappedOffset": 174,
-    "wrappedText": "void m()\n{\n    try {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex) {\n    }\n\n    try {\n    } catch (Exception ex) {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex) {\n    }\n\n    try {\n    } catch (Exception ex) when (a == 1) {\n    }\n  }\n"
+    "wrappedOffset": 173,
+    "wrappedText": "for(;;) {\n    try {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex) {\n    }\n\n    try {\n    } catch (Exception ex) {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex) {\n    }\n\n    try {\n    } catch (Exception ex) when (a == 1) {\n    }\n  }\n"
   },
   {
     "expectedOutput": "(OtherException ex)",
@@ -170319,8 +170319,8 @@
     "kind": "roundtrip",
     "pattern": "catch_declaration",
     "sourceIn": "(OtherException ex)",
-    "wrappedOffset": 174,
-    "wrappedText": "void m()\n{\n    try {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex) {\n    }\n\n    try {\n    } catch (Exception ex) {\n    } finally {\n    }\n\n    try {\n    } catch (OtherException ex) {\n    }\n\n    try {\n    } catch (Exception ex) when (a == 1) {\n    }\n  }\n"
+    "wrappedOffset": 173,
+    "wrappedText": "for(;;) {\n    try {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex) {\n    }\n\n    try {\n    } catch (Exception ex) {\n    } finally {\n    }\n\n    try {\n    } catch (OtherException ex) {\n    }\n\n    try {\n    } catch (Exception ex) when (a == 1) {\n    }\n  }\n"
   },
   {
     "expectedOutput": "(Exception ex)",
@@ -170348,8 +170348,8 @@
     "kind": "roundtrip",
     "pattern": "catch_declaration",
     "sourceIn": "(Exception ex)",
-    "wrappedOffset": 174,
-    "wrappedText": "void m()\n{\n    try {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex) {\n    }\n\n    try {\n    } catch (Exception ex) {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex) {\n    }\n\n    try {\n    } catch (Exception ex) when (a == 1) {\n    }\n  }\n"
+    "wrappedOffset": 173,
+    "wrappedText": "for(;;) {\n    try {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex) {\n    }\n\n    try {\n    } catch (Exception ex) {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex) {\n    }\n\n    try {\n    } catch (Exception ex) when (a == 1) {\n    }\n  }\n"
   },
   {
     "expectedOutput": "when (a == 1)",
@@ -170381,8 +170381,8 @@
     "kind": "roundtrip",
     "pattern": "catch_filter_clause",
     "sourceIn": "when (a == 1)",
-    "wrappedOffset": 189,
-    "wrappedText": "void m()\n{\n    try {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex) {\n    }\n\n    try {\n    } catch (Exception ex) {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex) when (a == 1) {\n    }\n\n    try {\n    } catch (Exception ex) when (a == 1) {\n    }\n  }\n"
+    "wrappedOffset": 188,
+    "wrappedText": "for(;;) {\n    try {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex) {\n    }\n\n    try {\n    } catch (Exception ex) {\n    } finally {\n    }\n\n    try {\n    } catch (Exception ex) when (a == 1) {\n    }\n\n    try {\n    } catch (Exception ex) when (a == 1) {\n    }\n  }\n"
   },
   {
     "expectedOutput": "a == 1",
@@ -171086,8 +171086,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    checked {\n      return;\n    }\n\n    unchecked {\n      return;\n    }\n\n    lock (this) {\n      return;\n    }\n\n    yield return 1;\n    yield break;\n  }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  checked\n  {\n    return;\n  }\n\n  unchecked\n  {\n    return;\n  }\n\n  lock (this)\n  {\n    return;\n  }\n\n  yield return 1;\n  yield break;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  checked\n  {\n    return;\n  }\n\n  unchecked\n  {\n    return;\n  }\n\n  lock (this)\n  {\n    return;\n  }\n\n  yield return 1;\n  yield break;\n}\n"
   },
   {
     "expectedOutput": "{\n  return;\n}",
@@ -171112,8 +171112,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n      return;\n    }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return;\n}\n"
   },
   {
     "expectedOutput": "{\n  return;\n}",
@@ -171138,8 +171138,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n      return;\n    }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return;\n}\n"
   },
   {
     "expectedOutput": "{\n  return;\n}",
@@ -171164,8 +171164,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n      return;\n    }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return;\n}\n"
   },
   {
     "expectedOutput": "checked\n{\n  return;\n}",
@@ -171194,8 +171194,8 @@
     "kind": "roundtrip",
     "pattern": "checked_statement",
     "sourceIn": "checked {\n      return;\n    }",
-    "wrappedOffset": 50,
-    "wrappedText": "void m()\n{\n    checked {\n      return;\n    }\n\n    checked\n    {\n      return;\n    }\n\n    lock (this) {\n      return;\n    }\n\n    yield return 1;\n    yield break;\n  }\n"
+    "wrappedOffset": 49,
+    "wrappedText": "for(;;) {\n    checked {\n      return;\n    }\n\n    checked\n    {\n      return;\n    }\n\n    lock (this) {\n      return;\n    }\n\n    yield return 1;\n    yield break;\n  }\n"
   },
   {
     "expectedOutput": "unchecked\n{\n  return;\n}",
@@ -171224,8 +171224,8 @@
     "kind": "roundtrip",
     "pattern": "checked_statement",
     "sourceIn": "unchecked {\n      return;\n    }",
-    "wrappedOffset": 50,
-    "wrappedText": "void m()\n{\n    checked {\n      return;\n    }\n\n    unchecked\n    {\n      return;\n    }\n\n    lock (this) {\n      return;\n    }\n\n    yield return 1;\n    yield break;\n  }\n"
+    "wrappedOffset": 49,
+    "wrappedText": "for(;;) {\n    checked {\n      return;\n    }\n\n    unchecked\n    {\n      return;\n    }\n\n    lock (this) {\n      return;\n    }\n\n    yield return 1;\n    yield break;\n  }\n"
   },
   {
     "expectedOutput": "return;",
@@ -171317,8 +171317,8 @@
     "kind": "roundtrip",
     "pattern": "lock_statement",
     "sourceIn": "lock (this) {\n      return;\n    }",
-    "wrappedOffset": 87,
-    "wrappedText": "void m()\n{\n    checked {\n      return;\n    }\n\n    unchecked {\n      return;\n    }\n\n    lock (this)\n    {\n      return;\n    }\n\n    yield return 1;\n    yield break;\n  }\n"
+    "wrappedOffset": 86,
+    "wrappedText": "for(;;) {\n    checked {\n      return;\n    }\n\n    unchecked {\n      return;\n    }\n\n    lock (this)\n    {\n      return;\n    }\n\n    yield return 1;\n    yield break;\n  }\n"
   },
   {
     "expectedOutput": "yield return 1;",
@@ -171342,8 +171342,8 @@
     "kind": "roundtrip",
     "pattern": "yield_statement",
     "sourceIn": "yield return 1;",
-    "wrappedOffset": 126,
-    "wrappedText": "void m()\n{\n    checked {\n      return;\n    }\n\n    unchecked {\n      return;\n    }\n\n    lock (this) {\n      return;\n    }\n\n    yield return 1;\n    yield break;\n  }\n"
+    "wrappedOffset": 125,
+    "wrappedText": "for(;;) {\n    checked {\n      return;\n    }\n\n    unchecked {\n      return;\n    }\n\n    lock (this) {\n      return;\n    }\n\n    yield return 1;\n    yield break;\n  }\n"
   },
   {
     "expectedOutput": "yield break;",
@@ -171363,8 +171363,8 @@
     "kind": "roundtrip",
     "pattern": "yield_statement",
     "sourceIn": "yield break;",
-    "wrappedOffset": 126,
-    "wrappedText": "void m()\n{\n    checked {\n      return;\n    }\n\n    unchecked {\n      return;\n    }\n\n    lock (this) {\n      return;\n    }\n\n    yield break;\n    yield break;\n  }\n"
+    "wrappedOffset": 125,
+    "wrappedText": "for(;;) {\n    checked {\n      return;\n    }\n\n    unchecked {\n      return;\n    }\n\n    lock (this) {\n      return;\n    }\n\n    yield break;\n    yield break;\n  }\n"
   },
   {
     "expectedOutput": "\nclass A\n{\n  void Sample()\n  {\n    int a;\n    int a = 1, b = 2;\n    const int a = 1;\n    const int a = 1, b = 2;\n    ref var value = ref data[i];\n    var g = args[0].Length;\n\n    numbers ??= new List<int>();\n    b = obj ?? a == 0;\n\n    person = new Person(null!, null!);\n\n    MyClass myVar = MyFunction<MyOtherClass>(\"MyArg\");\n  }\n}\n",
@@ -173994,8 +173994,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    int a;\n    int a = 1, b = 2;\n    const int a = 1;\n    const int a = 1, b = 2;\n    ref var value = ref data[i];\n    var g = args[0].Length;\n\n    numbers ??= new List<int>();\n    b = obj ?? a == 0;\n\n    person = new Person(null!, null!);\n\n    MyClass myVar = MyFunction<MyOtherClass>(\"MyArg\");\n  }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  int a;\n  int a = 1, b = 2;\n  const int a = 1;\n  const int a = 1, b = 2;\n  ref var value = ref data[i];\n  var g = args[0].Length;\n\n  numbers ??= new List<int>();\n  b = obj ?? a == 0;\n\n  person = new Person(null!, null!);\n\n  MyClass myVar = MyFunction<MyOtherClass>(\"MyArg\");\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  int a;\n  int a = 1, b = 2;\n  const int a = 1;\n  const int a = 1, b = 2;\n  ref var value = ref data[i];\n  var g = args[0].Length;\n\n  numbers ??= new List<int>();\n  b = obj ?? a == 0;\n\n  person = new Person(null!, null!);\n\n  MyClass myVar = MyFunction<MyOtherClass>(\"MyArg\");\n}\n"
   },
   {
     "expectedOutput": "int a;",
@@ -177913,8 +177913,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    using (var a = b) {\n      return;\n    }\n\n    using (Stream a = File.OpenRead(\"a\"), b = new BinaryReader(a)) {\n      return;\n    }\n\n    using var a = new A();\n\n    using (Object a = b) {\n      return;\n    }\n\n    using (this) {\n      return;\n    }\n  }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  using (var a = b)\n  {\n    return;\n  }\n\n  using (Stream a = File.OpenRead(\"a\"), b = new BinaryReader(a))\n  {\n    return;\n  }\n\n  using var a = new A();\n\n  using (Object a = b)\n  {\n    return;\n  }\n\n  using (this)\n  {\n    return;\n  }\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  using (var a = b)\n  {\n    return;\n  }\n\n  using (Stream a = File.OpenRead(\"a\"), b = new BinaryReader(a))\n  {\n    return;\n  }\n\n  using var a = new A();\n\n  using (Object a = b)\n  {\n    return;\n  }\n\n  using (this)\n  {\n    return;\n  }\n}\n"
   },
   {
     "expectedOutput": "{\n  return;\n}",
@@ -177939,8 +177939,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n      return;\n    }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return;\n}\n"
   },
   {
     "expectedOutput": "{\n  return;\n}",
@@ -177965,8 +177965,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n      return;\n    }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return;\n}\n"
   },
   {
     "expectedOutput": "{\n  return;\n}",
@@ -177991,8 +177991,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n      return;\n    }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return;\n}\n"
   },
   {
     "expectedOutput": "{\n  return;\n}",
@@ -178017,8 +178017,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n      return;\n    }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return;\n}\n"
   },
   {
     "expectedOutput": "using (var a = b)\n{\n  return;\n}",
@@ -178064,8 +178064,8 @@
     "kind": "roundtrip",
     "pattern": "using_statement",
     "sourceIn": "using (var a = b) {\n      return;\n    }",
-    "wrappedOffset": 60,
-    "wrappedText": "void m()\n{\n    using (var a = b) {\n      return;\n    }\n\n    using (var a = b)\n    {\n      return;\n    }\n\n    using var a = new A();\n\n    using (Object a = b) {\n      return;\n    }\n\n    using (this) {\n      return;\n    }\n  }\n"
+    "wrappedOffset": 59,
+    "wrappedText": "for(;;) {\n    using (var a = b) {\n      return;\n    }\n\n    using (var a = b)\n    {\n      return;\n    }\n\n    using var a = new A();\n\n    using (Object a = b) {\n      return;\n    }\n\n    using (this) {\n      return;\n    }\n  }\n"
   },
   {
     "expectedOutput": "using (Stream a = File.OpenRead(\"a\"), b = new BinaryReader(a))\n{\n  return;\n}",
@@ -178168,8 +178168,8 @@
     "kind": "roundtrip",
     "pattern": "using_statement",
     "sourceIn": "using (Stream a = File.OpenRead(\"a\"), b = new BinaryReader(a)) {\n      return;\n    }",
-    "wrappedOffset": 60,
-    "wrappedText": "void m()\n{\n    using (var a = b) {\n      return;\n    }\n\n    using (Stream a = File.OpenRead(\"a\"), b = new BinaryReader(a))\n    {\n      return;\n    }\n\n    using var a = new A();\n\n    using (Object a = b) {\n      return;\n    }\n\n    using (this) {\n      return;\n    }\n  }\n"
+    "wrappedOffset": 59,
+    "wrappedText": "for(;;) {\n    using (var a = b) {\n      return;\n    }\n\n    using (Stream a = File.OpenRead(\"a\"), b = new BinaryReader(a))\n    {\n      return;\n    }\n\n    using var a = new A();\n\n    using (Object a = b) {\n      return;\n    }\n\n    using (this) {\n      return;\n    }\n  }\n"
   },
   {
     "expectedOutput": "using (Object a = b)\n{\n  return;\n}",
@@ -178218,8 +178218,8 @@
     "kind": "roundtrip",
     "pattern": "using_statement",
     "sourceIn": "using (Object a = b) {\n      return;\n    }",
-    "wrappedOffset": 60,
-    "wrappedText": "void m()\n{\n    using (var a = b) {\n      return;\n    }\n\n    using (Object a = b)\n    {\n      return;\n    }\n\n    using var a = new A();\n\n    using (Object a = b) {\n      return;\n    }\n\n    using (this) {\n      return;\n    }\n  }\n"
+    "wrappedOffset": 59,
+    "wrappedText": "for(;;) {\n    using (var a = b) {\n      return;\n    }\n\n    using (Object a = b)\n    {\n      return;\n    }\n\n    using var a = new A();\n\n    using (Object a = b) {\n      return;\n    }\n\n    using (this) {\n      return;\n    }\n  }\n"
   },
   {
     "expectedOutput": "using (this)\n{\n  return;\n}",
@@ -178249,8 +178249,8 @@
     "kind": "roundtrip",
     "pattern": "using_statement",
     "sourceIn": "using (this) {\n      return;\n    }",
-    "wrappedOffset": 60,
-    "wrappedText": "void m()\n{\n    using (var a = b) {\n      return;\n    }\n\n    using (this)\n    {\n      return;\n    }\n\n    using var a = new A();\n\n    using (Object a = b) {\n      return;\n    }\n\n    using (this) {\n      return;\n    }\n  }\n"
+    "wrappedOffset": 59,
+    "wrappedText": "for(;;) {\n    using (var a = b) {\n      return;\n    }\n\n    using (this)\n    {\n      return;\n    }\n\n    using var a = new A();\n\n    using (Object a = b) {\n      return;\n    }\n\n    using (this) {\n      return;\n    }\n  }\n"
   },
   {
     "expectedOutput": "var a = b",
@@ -178284,8 +178284,8 @@
     "kind": "roundtrip",
     "pattern": "using_variable_declaration",
     "sourceIn": "var a = b",
-    "wrappedOffset": 67,
-    "wrappedText": "void m()\n{\n    using (var a = b) {\n      return;\n    }\n\n    using (var a = b) {\n      return;\n    }\n\n    using var a = new A();\n\n    using (Object a = b) {\n      return;\n    }\n\n    using (this) {\n      return;\n    }\n  }\n"
+    "wrappedOffset": 66,
+    "wrappedText": "for(;;) {\n    using (var a = b) {\n      return;\n    }\n\n    using (var a = b) {\n      return;\n    }\n\n    using var a = new A();\n\n    using (Object a = b) {\n      return;\n    }\n\n    using (this) {\n      return;\n    }\n  }\n"
   },
   {
     "expectedOutput": "Stream a = File.OpenRead(\"a\"), b = new BinaryReader(a)",
@@ -178376,8 +178376,8 @@
     "kind": "roundtrip",
     "pattern": "using_variable_declaration",
     "sourceIn": "Stream a = File.OpenRead(\"a\"), b = new BinaryReader(a)",
-    "wrappedOffset": 67,
-    "wrappedText": "void m()\n{\n    using (var a = b) {\n      return;\n    }\n\n    using (Stream a = File.OpenRead(\"a\"), b = new BinaryReader(a)) {\n      return;\n    }\n\n    using var a = new A();\n\n    using (Object a = b) {\n      return;\n    }\n\n    using (this) {\n      return;\n    }\n  }\n"
+    "wrappedOffset": 66,
+    "wrappedText": "for(;;) {\n    using (var a = b) {\n      return;\n    }\n\n    using (Stream a = File.OpenRead(\"a\"), b = new BinaryReader(a)) {\n      return;\n    }\n\n    using var a = new A();\n\n    using (Object a = b) {\n      return;\n    }\n\n    using (this) {\n      return;\n    }\n  }\n"
   },
   {
     "expectedOutput": "Object a = b",
@@ -178414,8 +178414,8 @@
     "kind": "roundtrip",
     "pattern": "using_variable_declaration",
     "sourceIn": "Object a = b",
-    "wrappedOffset": 67,
-    "wrappedText": "void m()\n{\n    using (var a = b) {\n      return;\n    }\n\n    using (Object a = b) {\n      return;\n    }\n\n    using var a = new A();\n\n    using (Object a = b) {\n      return;\n    }\n\n    using (this) {\n      return;\n    }\n  }\n"
+    "wrappedOffset": 66,
+    "wrappedText": "for(;;) {\n    using (var a = b) {\n      return;\n    }\n\n    using (Object a = b) {\n      return;\n    }\n\n    using var a = new A();\n\n    using (Object a = b) {\n      return;\n    }\n\n    using (this) {\n      return;\n    }\n  }\n"
   },
   {
     "expectedOutput": "a = b",
@@ -178443,8 +178443,8 @@
     "kind": "roundtrip",
     "pattern": "using_variable_declarator",
     "sourceIn": "a = b",
-    "wrappedOffset": 71,
-    "wrappedText": "void m()\n{\n    using (var a = b) {\n      return;\n    }\n\n    using (var a = b) {\n      return;\n    }\n\n    using var a = new A();\n\n    using (Object a = b) {\n      return;\n    }\n\n    using (this) {\n      return;\n    }\n  }\n"
+    "wrappedOffset": 70,
+    "wrappedText": "for(;;) {\n    using (var a = b) {\n      return;\n    }\n\n    using (var a = b) {\n      return;\n    }\n\n    using var a = new A();\n\n    using (Object a = b) {\n      return;\n    }\n\n    using (this) {\n      return;\n    }\n  }\n"
   },
   {
     "expectedOutput": "a = File.OpenRead(\"a\")",
@@ -178500,8 +178500,8 @@
     "kind": "roundtrip",
     "pattern": "using_variable_declarator",
     "sourceIn": "a = File.OpenRead(\"a\")",
-    "wrappedOffset": 71,
-    "wrappedText": "void m()\n{\n    using (var a = b) {\n      return;\n    }\n\n    using (var a = File.OpenRead(\"a\")) {\n      return;\n    }\n\n    using var a = new A();\n\n    using (Object a = b) {\n      return;\n    }\n\n    using (this) {\n      return;\n    }\n  }\n"
+    "wrappedOffset": 70,
+    "wrappedText": "for(;;) {\n    using (var a = b) {\n      return;\n    }\n\n    using (var a = File.OpenRead(\"a\")) {\n      return;\n    }\n\n    using var a = new A();\n\n    using (Object a = b) {\n      return;\n    }\n\n    using (this) {\n      return;\n    }\n  }\n"
   },
   {
     "expectedOutput": "b = new BinaryReader(a)",
@@ -178544,8 +178544,8 @@
     "kind": "roundtrip",
     "pattern": "using_variable_declarator",
     "sourceIn": "b = new BinaryReader(a)",
-    "wrappedOffset": 71,
-    "wrappedText": "void m()\n{\n    using (var a = b) {\n      return;\n    }\n\n    using (var b = new BinaryReader(a)) {\n      return;\n    }\n\n    using var a = new A();\n\n    using (Object a = b) {\n      return;\n    }\n\n    using (this) {\n      return;\n    }\n  }\n"
+    "wrappedOffset": 70,
+    "wrappedText": "for(;;) {\n    using (var a = b) {\n      return;\n    }\n\n    using (var b = new BinaryReader(a)) {\n      return;\n    }\n\n    using var a = new A();\n\n    using (Object a = b) {\n      return;\n    }\n\n    using (this) {\n      return;\n    }\n  }\n"
   },
   {
     "expectedOutput": "a = b",
@@ -178573,8 +178573,8 @@
     "kind": "roundtrip",
     "pattern": "using_variable_declarator",
     "sourceIn": "a = b",
-    "wrappedOffset": 71,
-    "wrappedText": "void m()\n{\n    using (var a = b) {\n      return;\n    }\n\n    using (var a = b) {\n      return;\n    }\n\n    using var a = new A();\n\n    using (Object a = b) {\n      return;\n    }\n\n    using (this) {\n      return;\n    }\n  }\n"
+    "wrappedOffset": 70,
+    "wrappedText": "for(;;) {\n    using (var a = b) {\n      return;\n    }\n\n    using (var a = b) {\n      return;\n    }\n\n    using var a = new A();\n\n    using (Object a = b) {\n      return;\n    }\n\n    using (this) {\n      return;\n    }\n  }\n"
   },
   {
     "expectedOutput": "return;",
@@ -180577,8 +180577,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    foreach(int x in y)\n      z += x;\n\n    foreach(x in y)\n      z += x;\n\n    foreach(var (x, y) in z)\n      q += x;\n\n    for(int x = 0; x < 100; x++) {\n      z += x;\n    }\n\n    for(;;) {\n    }\n  }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  foreach (int x in y) z += x;\n\n  foreach (x in y) z += x;\n\n  foreach (var(x, y) in z) q += x;\n\n  for (int x = 0; x < 100; x++)\n  {\n    z += x;\n  }\n\n  for (;;)\n  {}\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  foreach (int x in y) z += x;\n\n  foreach (x in y) z += x;\n\n  foreach (var(x, y) in z) q += x;\n\n  for (int x = 0; x < 100; x++)\n  {\n    z += x;\n  }\n\n  for (;;)\n  {}\n}\n"
   },
   {
     "expectedOutput": "{\n  z += x;\n}",
@@ -180615,8 +180615,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n      z += x;\n    }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  z += x;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  z += x;\n}\n"
   },
   {
     "expectedOutput": "{}",
@@ -180637,8 +180637,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "foreach (int x in y) z += x;",
@@ -180686,8 +180686,8 @@
     "kind": "roundtrip",
     "pattern": "foreach_statement",
     "sourceIn": "foreach(int x in y)\n      z += x;",
-    "wrappedOffset": 19,
-    "wrappedText": "void m()\n{\n        foreach (int x in y) z += x;\n    }\n"
+    "wrappedOffset": 18,
+    "wrappedText": "for(;;) {\n        foreach (int x in y) z += x;\n    }\n"
   },
   {
     "expectedOutput": "foreach (x in y) z += x;",
@@ -180731,8 +180731,8 @@
     "kind": "roundtrip",
     "pattern": "foreach_statement",
     "sourceIn": "foreach(x in y)\n      z += x;",
-    "wrappedOffset": 19,
-    "wrappedText": "void m()\n{\n        foreach (x in y) z += x;\n    }\n"
+    "wrappedOffset": 18,
+    "wrappedText": "for(;;) {\n        foreach (x in y) z += x;\n    }\n"
   },
   {
     "expectedOutput": "foreach (var(x, y) in z) q += x;",
@@ -180789,8 +180789,8 @@
     "kind": "roundtrip",
     "pattern": "foreach_statement",
     "sourceIn": "foreach(var (x, y) in z)\n      q += x;",
-    "wrappedOffset": 19,
-    "wrappedText": "void m()\n{\n        foreach (var(x, y) in z) q += x;\n    }\n"
+    "wrappedOffset": 18,
+    "wrappedText": "for(;;) {\n        foreach (var(x, y) in z) q += x;\n    }\n"
   },
   {
     "expectedOutput": "int x",
@@ -180815,8 +180815,8 @@
     "kind": "roundtrip",
     "pattern": "foreach_statement_initializer_arm",
     "sourceIn": "int x",
-    "wrappedOffset": 27,
-    "wrappedText": "void m()\n{\n        foreach(int x in y)\n      z += x;\n    }\n"
+    "wrappedOffset": 26,
+    "wrappedText": "for(;;) {\n        foreach(int x in y)\n      z += x;\n    }\n"
   },
   {
     "expectedOutput": "var(x, y)",
@@ -180850,8 +180850,8 @@
     "kind": "roundtrip",
     "pattern": "foreach_statement_initializer_arm",
     "sourceIn": "var (x, y)",
-    "wrappedOffset": 27,
-    "wrappedText": "void m()\n{\n        foreach(var(x, y) in y)\n      z += x;\n    }\n"
+    "wrappedOffset": 26,
+    "wrappedText": "for(;;) {\n        foreach(var(x, y) in y)\n      z += x;\n    }\n"
   },
   {
     "expectedOutput": "z += x;",
@@ -181218,8 +181218,8 @@
     "kind": "roundtrip",
     "pattern": "for_statement",
     "sourceIn": "for(int x = 0; x < 100; x++) {\n      z += x;\n    }",
-    "wrappedOffset": 133,
-    "wrappedText": "void m()\n{\n    foreach(int x in y)\n      z += x;\n\n    foreach(x in y)\n      z += x;\n\n    foreach(var (x, y) in z)\n      q += x;\n\n    for (int x = 0; x < 100; x++)\n    {\n      z += x;\n    }\n\n    for(;;) {\n    }\n  }\n"
+    "wrappedOffset": 0,
+    "wrappedText": "for (int x = 0; x < 100; x++)\n{\n  z += x;\n}\n"
   },
   {
     "expectedOutput": "for (;;)\n{}",
@@ -181244,8 +181244,8 @@
     "kind": "roundtrip",
     "pattern": "for_statement",
     "sourceIn": "for(;;) {\n    }",
-    "wrappedOffset": 133,
-    "wrappedText": "void m()\n{\n    foreach(int x in y)\n      z += x;\n\n    foreach(x in y)\n      z += x;\n\n    foreach(var (x, y) in z)\n      q += x;\n\n    for (;;)\n    {}\n\n    for(;;) {\n    }\n  }\n"
+    "wrappedOffset": 0,
+    "wrappedText": "for (;;)\n{}\n"
   },
   {
     "expectedOutput": "int x = 0",
@@ -181284,8 +181284,8 @@
     "kind": "roundtrip",
     "pattern": "for_statement_conditions_initializer",
     "sourceIn": "int x = 0",
-    "wrappedOffset": 137,
-    "wrappedText": "void m()\n{\n    foreach(int x in y)\n      z += x;\n\n    foreach(x in y)\n      z += x;\n\n    foreach(var (x, y) in z)\n      q += x;\n\n    for(int x = 0; x < 100; x++) {\n      z += x;\n    }\n\n    for(;;) {\n    }\n  }\n"
+    "wrappedOffset": 5,
+    "wrappedText": "for (int x = 0; i < j; i++, j--) { }\n"
   },
   {
     "expectedOutput": "int x = 0",
@@ -181959,8 +181959,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    unsafe { x = y; }\n    fixed (double p = arr) { }\n  }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  unsafe\n  {\n    x = y;\n  }\n  fixed (double p = arr)\n  {}\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  unsafe\n  {\n    x = y;\n  }\n  fixed (double p = arr)\n  {}\n}\n"
   },
   {
     "expectedOutput": "{\n  x = y;\n}",
@@ -181997,8 +181997,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ x = y; }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  x = y;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  x = y;\n}\n"
   },
   {
     "expectedOutput": "{}",
@@ -182019,8 +182019,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "unsafe\n{\n  x = y;\n}",
@@ -182060,8 +182060,8 @@
     "kind": "roundtrip",
     "pattern": "unsafe_statement",
     "sourceIn": "unsafe { x = y; }",
-    "wrappedOffset": 15,
-    "wrappedText": "void m()\n{\n    unsafe\n    {\n      x = y;\n    }\n    fixed (double p = arr) { }\n  }\n"
+    "wrappedOffset": 14,
+    "wrappedText": "for(;;) {\n    unsafe\n    {\n      x = y;\n    }\n    fixed (double p = arr) { }\n  }\n"
   },
   {
     "expectedOutput": "x = y;",
@@ -182165,8 +182165,8 @@
     "kind": "roundtrip",
     "pattern": "fixed_statement",
     "sourceIn": "fixed (double p = arr) { }",
-    "wrappedOffset": 37,
-    "wrappedText": "void m()\n{\n    unsafe { x = y; }\n    fixed (double p = arr)\n    {}\n  }\n"
+    "wrappedOffset": 36,
+    "wrappedText": "for(;;) {\n    unsafe { x = y; }\n    fixed (double p = arr)\n    {}\n  }\n"
   },
   {
     "expectedOutput": "double p = arr",
@@ -183726,8 +183726,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    (var a, var b) = c;\n    var (a, b) = c;\n    (a, b, _) = c;\n    (_, b) = c;\n    var (a, _) = c;\n    var (a, (b, _)) = c;\n  }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  (var a, var b) = c;\n  var(a, b) = c;\n  (a, b, _) = c;\n  (_, b) = c;\n  var(a, _) = c;\n  var(a, (b, _)) = c;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  (var a, var b) = c;\n  var(a, b) = c;\n  (a, b, _) = c;\n  (_, b) = c;\n  var(a, _) = c;\n  var(a, (b, _)) = c;\n}\n"
   },
   {
     "expectedOutput": "(var a, var b) = c;",
@@ -185832,8 +185832,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  var var = \"\";\n  int partial = from;\n  A into = select;\n  R await = get;\n  T set = let + yield + group + add + alias + ascending + notnull + descending + equals;\n}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  var var = \"\";\n  int partial = from;\n  A into = select;\n  R await = get;\n  T set = let + yield + group + add + alias + ascending + notnull + descending + equals;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  var var = \"\";\n  int partial = from;\n  A into = select;\n  R await = get;\n  T set = let + yield + group + add + alias + ascending + notnull + descending + equals;\n}\n"
   },
   {
     "expectedOutput": "var var = \"\";",
@@ -187598,8 +187598,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  ref var r = ref (condition ? ref a: ref b);\n}",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  ref var r = ref (condition ? ref a : ref b);\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  ref var r = ref (condition ? ref a : ref b);\n}\n"
   },
   {
     "expectedOutput": "ref var r = ref (condition ? ref a : ref b);",
@@ -191071,8 +191071,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{}",
@@ -191093,8 +191093,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{}",
@@ -191115,8 +191115,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{}",
@@ -191137,8 +191137,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "struct A\n{\n  public event EventHandler<T> SomeEvent { add\n  {} remove\n  {} }\n}",
@@ -203509,8 +203509,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    return b;\n  }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return b;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return b;\n}\n"
   },
   {
     "expectedOutput": "{}",
@@ -203531,8 +203531,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{}",
@@ -203553,8 +203553,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{}",
@@ -203575,8 +203575,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{}",
@@ -203597,8 +203597,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{}",
@@ -203619,8 +203619,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{}",
@@ -203641,8 +203641,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{}",
@@ -203663,8 +203663,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{}",
@@ -203685,8 +203685,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{}",
@@ -203707,8 +203707,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{}",
@@ -203729,8 +203729,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{\n  return b;\n}",
@@ -203759,8 +203759,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    return b;\n  }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return b;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return b;\n}\n"
   },
   {
     "expectedOutput": "{}",
@@ -203781,8 +203781,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{\n  return b;\n}",
@@ -203811,8 +203811,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    return b;\n  }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return b;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return b;\n}\n"
   },
   {
     "expectedOutput": "{\n  scoped ref System.Span<int> i = ref p;\n  scoped System.Span<int> j = p;\n}",
@@ -203931,8 +203931,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n        scoped ref System.Span<int> i = ref p;\n        scoped System.Span<int> j = p;\n    }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  scoped ref System.Span<int> i = ref p;\n  scoped System.Span<int> j = p;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  scoped ref System.Span<int> i = ref p;\n  scoped System.Span<int> j = p;\n}\n"
   },
   {
     "expectedOutput": "return b;",
@@ -207081,8 +207081,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{}",
@@ -207103,8 +207103,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{}",
@@ -207125,8 +207125,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "{}",
@@ -207147,8 +207147,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   },
   {
     "expectedOutput": "Span<int>",
@@ -208444,8 +208444,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ return 0; }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return 0;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return 0;\n}\n"
   },
   {
     "expectedOutput": "{\n  return 0;\n}",
@@ -208474,8 +208474,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ return 0; }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return 0;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return 0;\n}\n"
   },
   {
     "expectedOutput": "{\n  return 0;\n}",
@@ -208504,8 +208504,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ return 0; }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return 0;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return 0;\n}\n"
   },
   {
     "expectedOutput": "return 0;",
@@ -209149,8 +209149,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ return true; }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return true;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return true;\n}\n"
   },
   {
     "expectedOutput": "{\n  return false;\n}",
@@ -209176,8 +209176,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ return false; }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return false;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return false;\n}\n"
   },
   {
     "expectedOutput": "return true;",
@@ -209843,8 +209843,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ return 0; }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return 0;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return 0;\n}\n"
   },
   {
     "expectedOutput": "{\n  return 0;\n}",
@@ -209873,8 +209873,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ return 0; }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return 0;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return 0;\n}\n"
   },
   {
     "expectedOutput": "return 0;",
@@ -213953,8 +213953,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ return a; }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return a;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return a;\n}\n"
   },
   {
     "expectedOutput": "{\n  return a;\n}",
@@ -213983,8 +213983,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ return a; }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return a;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return a;\n}\n"
   },
   {
     "expectedOutput": "{\n  return a;\n}",
@@ -214013,8 +214013,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ return a; }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return a;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return a;\n}\n"
   },
   {
     "expectedOutput": "{\n  return a;\n}",
@@ -214043,8 +214043,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ return a; }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return a;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return a;\n}\n"
   },
   {
     "expectedOutput": "{\n  return a;\n}",
@@ -214073,8 +214073,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ return a; }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return a;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return a;\n}\n"
   },
   {
     "expectedOutput": "{\n  return a;\n}",
@@ -214103,8 +214103,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ return a; }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return a;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return a;\n}\n"
   },
   {
     "expectedOutput": "{\n  return true;\n}",
@@ -214130,8 +214130,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ return true; }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return true;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return true;\n}\n"
   },
   {
     "expectedOutput": "{\n  return true;\n}",
@@ -214157,8 +214157,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ return true; }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return true;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return true;\n}\n"
   },
   {
     "expectedOutput": "return a;",
@@ -218404,8 +218404,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ return a == b; }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return a == b;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return a == b;\n}\n"
   },
   {
     "expectedOutput": "{\n  return a != b;\n}",
@@ -218442,8 +218442,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ return a != b; }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return a != b;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return a != b;\n}\n"
   },
   {
     "expectedOutput": "{\n  return a < b;\n}",
@@ -218480,8 +218480,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ return a < b; }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return a < b;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return a < b;\n}\n"
   },
   {
     "expectedOutput": "{\n  return a <= b;\n}",
@@ -218518,8 +218518,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ return a <= b; }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return a <= b;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return a <= b;\n}\n"
   },
   {
     "expectedOutput": "{\n  return a > b;\n}",
@@ -218556,8 +218556,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ return a > b; }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return a > b;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return a > b;\n}\n"
   },
   {
     "expectedOutput": "{\n  return a >= b;\n}",
@@ -218594,8 +218594,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ return a >= b; }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return a >= b;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return a >= b;\n}\n"
   },
   {
     "expectedOutput": "{\n  return a >= b;\n}",
@@ -218632,8 +218632,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ return a >= b; }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return a >= b;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return a >= b;\n}\n"
   },
   {
     "expectedOutput": "{\n  return a >= b;\n}",
@@ -218670,8 +218670,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ return a >= b; }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return a >= b;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return a >= b;\n}\n"
   },
   {
     "expectedOutput": "{\n  return a >= b;\n}",
@@ -218708,8 +218708,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ return a >= b; }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return a >= b;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return a >= b;\n}\n"
   },
   {
     "expectedOutput": "{\n  return a >= b;\n}",
@@ -218746,8 +218746,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ return a >= b; }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return a >= b;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return a >= b;\n}\n"
   },
   {
     "expectedOutput": "{\n  return a >= b;\n}",
@@ -218784,8 +218784,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ return a >= b; }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return a >= b;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return a >= b;\n}\n"
   },
   {
     "expectedOutput": "return a == b;",
@@ -221765,8 +221765,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ return a == b; }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return a == b;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return a == b;\n}\n"
   },
   {
     "expectedOutput": "{\n  return a != b;\n}",
@@ -221803,8 +221803,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ return a != b; }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return a != b;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return a != b;\n}\n"
   },
   {
     "expectedOutput": "{\n  return a < b;\n}",
@@ -221841,8 +221841,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ return a < b; }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return a < b;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return a < b;\n}\n"
   },
   {
     "expectedOutput": "{\n  return a <= b;\n}",
@@ -221879,8 +221879,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ return a <= b; }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return a <= b;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return a <= b;\n}\n"
   },
   {
     "expectedOutput": "{\n  return a > b;\n}",
@@ -221917,8 +221917,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ return a > b; }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return a > b;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return a > b;\n}\n"
   },
   {
     "expectedOutput": "{\n  return a >= b;\n}",
@@ -221955,8 +221955,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ return a >= b; }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return a >= b;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return a >= b;\n}\n"
   },
   {
     "expectedOutput": "return a == b;",
@@ -223250,8 +223250,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ return 1; }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return 1;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return 1;\n}\n"
   },
   {
     "expectedOutput": "return 1;",
@@ -231654,8 +231654,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ return 0xFF; }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return 0xFF;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return 0xFF;\n}\n"
   },
   {
     "expectedOutput": "{\n  x = value;\n}",
@@ -231692,8 +231692,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ x = value; }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  x = value;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  x = value;\n}\n"
   },
   {
     "expectedOutput": "{\n  return x;\n}",
@@ -231722,8 +231722,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ return x; }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return x;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return x;\n}\n"
   },
   {
     "expectedOutput": "{\n  x = value;\n}",
@@ -231760,8 +231760,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ x = value; }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  x = value;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  x = value;\n}\n"
   },
   {
     "expectedOutput": "{\n  x = value;\n}",
@@ -231798,8 +231798,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ x = value; }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  x = value;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  x = value;\n}\n"
   },
   {
     "expectedOutput": "{\n  return x;\n}",
@@ -231828,8 +231828,8 @@
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ return x; }",
-    "wrappedOffset": 9,
-    "wrappedText": "void m()\n{\n  return x;\n}\n"
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {\n  return x;\n}\n"
   },
   {
     "expectedOutput": "return 0xFF;",
@@ -232146,5 +232146,607 @@
     "sourceIn": "IFoo.",
     "wrappedOffset": 214,
     "wrappedText": "global using A;\nglobal using static A.B;\n\nusing A;\nusing B.C;\nusing global::E.F;\nusing G = H.I;\nusing static J.K;\n\nusing Point = (int x, int y);\n\nextern alias A;\n\nnamespace Foo {\n  using A;\n}\n\nnamespace A {\n  byte IFoo.Get { get; }\n}\n"
+  },
+  {
+    "expectedOutput": "\nfor (i = 0, j = 9; i < j; i++, j--)\n{}\nfor (;; a, b, c)\n{}\n",
+    "grammar": "csharp",
+    "input": {
+      "$errors": [],
+      "$type": 253,
+      "_top_level_items": [
+        {
+          "$type": 255,
+          "_statement": {
+            "$type": 356,
+            "_body": {
+              "$type": 316,
+              "_statements": []
+            },
+            "_condition": {
+              "$type": 404,
+              "_left": {
+                "$text": "i",
+                "$type": 1
+              },
+              "_operator": 49,
+              "_right": {
+                "$text": "j",
+                "$type": 1
+              }
+            },
+            "_initializer": {
+              "$type": 518,
+              "_content": [
+                {
+                  "$type": 403,
+                  "_left": {
+                    "$text": "i",
+                    "$type": 1
+                  },
+                  "_operator": 143,
+                  "_right": {
+                    "$text": "0",
+                    "$type": 197
+                  }
+                },
+                {
+                  "$type": 403,
+                  "_left": {
+                    "$text": "j",
+                    "$type": 1
+                  },
+                  "_operator": 143,
+                  "_right": {
+                    "$text": "9",
+                    "$type": 197
+                  }
+                }
+              ]
+            },
+            "_update": [
+              {
+                "$type": 405,
+                "_expression": {
+                  "$text": "i",
+                  "$type": 1
+                },
+                "_operator": 134
+              },
+              {
+                "$type": 405,
+                "_expression": {
+                  "$text": "j",
+                  "$type": 1
+                },
+                "_operator": 135
+              }
+            ]
+          }
+        },
+        {
+          "$type": 255,
+          "_statement": {
+            "$type": 356,
+            "_body": {
+              "$type": 316,
+              "_statements": []
+            },
+            "_update": [
+              {
+                "$text": "a",
+                "$type": 1
+              },
+              {
+                "$text": "b",
+                "$type": 1
+              },
+              {
+                "$text": "c",
+                "$type": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "compilation_unit",
+    "source": "\nfor (i = 0, j = 9; i < j; i++, j--) { }\nfor (;; a, b, c) { }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(compilation_unit top_level_items: (global_statement (for_statement initializer: (for_statement_conditions_initializer expression: (assignment_expression left: (identifier) right: (integer_literal_arm1)) expression: (assignment_expression left: (identifier) right: (integer_literal_arm1))) condition: (binary_expression left: (identifier) right: (identifier)) update: (postfix_unary_expression expression: (identifier)) update: (postfix_unary_expression expression: (identifier)) body: (block))) top_level_items: (global_statement (for_statement update: (identifier) update: (identifier) update: (identifier) body: (block))))",
+    "expectedSourceOut": "\nfor (i = 0, j = 9; i < j; i++, j--)\n{}\nfor (;; a, b, c)\n{}\n",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "compilation_unit",
+    "sourceIn": "\nfor (i = 0, j = 9; i < j; i++, j--) { }\nfor (;; a, b, c) { }\n",
+    "wrappedOffset": 0,
+    "wrappedText": "\nfor (i = 0, j = 9; i < j; i++, j--)\n{}\nfor (;; a, b, c)\n{}\n"
+  },
+  {
+    "expectedOutput": "for (i = 0, j = 9; i < j; i++, j--)\n{}",
+    "grammar": "csharp",
+    "input": {
+      "$type": 255,
+      "_statement": {
+        "$type": 356,
+        "_body": {
+          "$type": 316,
+          "_statements": []
+        },
+        "_condition": {
+          "$type": 404,
+          "_left": {
+            "$text": "i",
+            "$type": 1
+          },
+          "_operator": 49,
+          "_right": {
+            "$text": "j",
+            "$type": 1
+          }
+        },
+        "_initializer": {
+          "$type": 518,
+          "_content": [
+            {
+              "$type": 403,
+              "_left": {
+                "$text": "i",
+                "$type": 1
+              },
+              "_operator": 143,
+              "_right": {
+                "$text": "0",
+                "$type": 197
+              }
+            },
+            {
+              "$type": 403,
+              "_left": {
+                "$text": "j",
+                "$type": 1
+              },
+              "_operator": 143,
+              "_right": {
+                "$text": "9",
+                "$type": 197
+              }
+            }
+          ]
+        },
+        "_update": [
+          {
+            "$type": 405,
+            "_expression": {
+              "$text": "i",
+              "$type": 1
+            },
+            "_operator": 134
+          },
+          {
+            "$type": 405,
+            "_expression": {
+              "$text": "j",
+              "$type": 1
+            },
+            "_operator": 135
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "global_statement",
+    "source": "\nfor (i = 0, j = 9; i < j; i++, j--) { }\nfor (;; a, b, c) { }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(global_statement (for_statement initializer: (for_statement_conditions_initializer expression: (assignment_expression left: (identifier) right: (integer_literal_arm1)) expression: (assignment_expression left: (identifier) right: (integer_literal_arm1))) condition: (binary_expression left: (identifier) right: (identifier)) update: (postfix_unary_expression expression: (identifier)) update: (postfix_unary_expression expression: (identifier)) body: (block)))",
+    "expectedSourceOut": "for (i = 0, j = 9; i < j; i++, j--)\n{}",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "global_statement",
+    "sourceIn": "for (i = 0, j = 9; i < j; i++, j--) { }",
+    "wrappedOffset": 0,
+    "wrappedText": "for (i = 0, j = 9; i < j; i++, j--)\n{}\n"
+  },
+  {
+    "expectedOutput": "for (;; a, b, c)\n{}",
+    "grammar": "csharp",
+    "input": {
+      "$type": 255,
+      "_statement": {
+        "$type": 356,
+        "_body": {
+          "$type": 316,
+          "_statements": []
+        },
+        "_update": [
+          {
+            "$text": "a",
+            "$type": 1
+          },
+          {
+            "$text": "b",
+            "$type": 1
+          },
+          {
+            "$text": "c",
+            "$type": 1
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "global_statement",
+    "source": "\nfor (i = 0, j = 9; i < j; i++, j--) { }\nfor (;; a, b, c) { }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(global_statement (for_statement update: (identifier) update: (identifier) update: (identifier) body: (block)))",
+    "expectedSourceOut": "for (;; a, b, c)\n{}",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "global_statement",
+    "sourceIn": "for (;; a, b, c) { }",
+    "wrappedOffset": 0,
+    "wrappedText": "for (;; a, b, c)\n{}\n"
+  },
+  {
+    "expectedOutput": "for (i = 0, j = 9; i < j; i++, j--)\n{}",
+    "grammar": "csharp",
+    "input": {
+      "$type": 356,
+      "_body": {
+        "$type": 316,
+        "_statements": []
+      },
+      "_condition": {
+        "$type": 404,
+        "_left": {
+          "$text": "i",
+          "$type": 1
+        },
+        "_operator": 49,
+        "_right": {
+          "$text": "j",
+          "$type": 1
+        }
+      },
+      "_initializer": {
+        "$type": 518,
+        "_content": [
+          {
+            "$type": 403,
+            "_left": {
+              "$text": "i",
+              "$type": 1
+            },
+            "_operator": 143,
+            "_right": {
+              "$text": "0",
+              "$type": 197
+            }
+          },
+          {
+            "$type": 403,
+            "_left": {
+              "$text": "j",
+              "$type": 1
+            },
+            "_operator": 143,
+            "_right": {
+              "$text": "9",
+              "$type": 197
+            }
+          }
+        ]
+      },
+      "_update": [
+        {
+          "$type": 405,
+          "_expression": {
+            "$text": "i",
+            "$type": 1
+          },
+          "_operator": 134
+        },
+        {
+          "$type": 405,
+          "_expression": {
+            "$text": "j",
+            "$type": 1
+          },
+          "_operator": 135
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "for_statement",
+    "source": "\nfor (i = 0, j = 9; i < j; i++, j--) { }\nfor (;; a, b, c) { }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(for_statement initializer: (for_statement_conditions_initializer expression: (assignment_expression left: (identifier) right: (integer_literal_arm1)) expression: (assignment_expression left: (identifier) right: (integer_literal_arm1))) condition: (binary_expression left: (identifier) right: (identifier)) update: (postfix_unary_expression expression: (identifier)) update: (postfix_unary_expression expression: (identifier)) body: (block))",
+    "expectedSourceOut": "for (i = 0, j = 9; i < j; i++, j--)\n{}",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "for_statement",
+    "sourceIn": "for (i = 0, j = 9; i < j; i++, j--) { }",
+    "wrappedOffset": 0,
+    "wrappedText": "for (i = 0, j = 9; i < j; i++, j--)\n{}\n"
+  },
+  {
+    "expectedOutput": "for (;; a, b, c)\n{}",
+    "grammar": "csharp",
+    "input": {
+      "$type": 356,
+      "_body": {
+        "$type": 316,
+        "_statements": []
+      },
+      "_update": [
+        {
+          "$text": "a",
+          "$type": 1
+        },
+        {
+          "$text": "b",
+          "$type": 1
+        },
+        {
+          "$text": "c",
+          "$type": 1
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "for_statement",
+    "source": "\nfor (i = 0, j = 9; i < j; i++, j--) { }\nfor (;; a, b, c) { }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(for_statement update: (identifier) update: (identifier) update: (identifier) body: (block))",
+    "expectedSourceOut": "for (;; a, b, c)\n{}",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "for_statement",
+    "sourceIn": "for (;; a, b, c) { }",
+    "wrappedOffset": 0,
+    "wrappedText": "for (;; a, b, c)\n{}\n"
+  },
+  {
+    "expectedOutput": "i = 0, j = 9",
+    "grammar": "csharp",
+    "input": {
+      "$type": 518,
+      "_content": [
+        {
+          "$type": 403,
+          "_left": {
+            "$text": "i",
+            "$type": 1
+          },
+          "_operator": 143,
+          "_right": {
+            "$text": "0",
+            "$type": 197
+          }
+        },
+        {
+          "$type": 403,
+          "_left": {
+            "$text": "j",
+            "$type": 1
+          },
+          "_operator": 143,
+          "_right": {
+            "$text": "9",
+            "$type": 197
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "for_statement_conditions_initializer",
+    "source": "\nfor (i = 0, j = 9; i < j; i++, j--) { }\nfor (;; a, b, c) { }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(for_statement_conditions_initializer expression: (assignment_expression left: (identifier) right: (integer_literal_arm1)) expression: (assignment_expression left: (identifier) right: (integer_literal_arm1)))",
+    "expectedSourceOut": "i = 0, j = 9",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "for_statement_conditions_initializer",
+    "sourceIn": "i = 0, j = 9",
+    "wrappedOffset": 5,
+    "wrappedText": "for (i = 0, j = 9; i < j; i++, j--) { }\n"
+  },
+  {
+    "expectedOutput": "i = 0",
+    "grammar": "csharp",
+    "input": {
+      "$type": 403,
+      "_left": {
+        "$text": "i",
+        "$type": 1
+      },
+      "_operator": 143,
+      "_right": {
+        "$text": "0",
+        "$type": 197
+      }
+    },
+    "kind": "render",
+    "pattern": "assignment_expression",
+    "source": "\nfor (i = 0, j = 9; i < j; i++, j--) { }\nfor (;; a, b, c) { }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(assignment_expression left: (identifier) right: (integer_literal_arm1))",
+    "expectedSourceOut": "i = 0",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "assignment_expression",
+    "sourceIn": "i = 0",
+    "wrappedOffset": 0,
+    "wrappedText": "i = 0;\n"
+  },
+  {
+    "expectedOutput": "j = 9",
+    "grammar": "csharp",
+    "input": {
+      "$type": 403,
+      "_left": {
+        "$text": "j",
+        "$type": 1
+      },
+      "_operator": 143,
+      "_right": {
+        "$text": "9",
+        "$type": 197
+      }
+    },
+    "kind": "render",
+    "pattern": "assignment_expression",
+    "source": "\nfor (i = 0, j = 9; i < j; i++, j--) { }\nfor (;; a, b, c) { }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(assignment_expression left: (identifier) right: (integer_literal_arm1))",
+    "expectedSourceOut": "j = 9",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "assignment_expression",
+    "sourceIn": "j = 9",
+    "wrappedOffset": 0,
+    "wrappedText": "j = 9;\n"
+  },
+  {
+    "expectedOutput": "i < j",
+    "grammar": "csharp",
+    "input": {
+      "$type": 404,
+      "_left": {
+        "$text": "i",
+        "$type": 1
+      },
+      "_operator": 49,
+      "_right": {
+        "$text": "j",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "binary_expression",
+    "source": "\nfor (i = 0, j = 9; i < j; i++, j--) { }\nfor (;; a, b, c) { }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(binary_expression left: (identifier) right: (identifier))",
+    "expectedSourceOut": "i < j",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "binary_expression",
+    "sourceIn": "i < j",
+    "wrappedOffset": 4,
+    "wrappedText": "if (i < j) { }\n"
+  },
+  {
+    "expectedOutput": "i++",
+    "grammar": "csharp",
+    "input": {
+      "$type": 405,
+      "_expression": {
+        "$text": "i",
+        "$type": 1
+      },
+      "_operator": 134
+    },
+    "kind": "render",
+    "pattern": "postfix_unary_expression",
+    "source": "\nfor (i = 0, j = 9; i < j; i++, j--) { }\nfor (;; a, b, c) { }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(postfix_unary_expression expression: (identifier))",
+    "expectedSourceOut": "i++",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "postfix_unary_expression",
+    "sourceIn": "i++",
+    "wrappedOffset": 0,
+    "wrappedText": "i++;\n"
+  },
+  {
+    "expectedOutput": "j--",
+    "grammar": "csharp",
+    "input": {
+      "$type": 405,
+      "_expression": {
+        "$text": "j",
+        "$type": 1
+      },
+      "_operator": 135
+    },
+    "kind": "render",
+    "pattern": "postfix_unary_expression",
+    "source": "\nfor (i = 0, j = 9; i < j; i++, j--) { }\nfor (;; a, b, c) { }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(postfix_unary_expression expression: (identifier))",
+    "expectedSourceOut": "j--",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "postfix_unary_expression",
+    "sourceIn": "j--",
+    "wrappedOffset": 0,
+    "wrappedText": "j--;\n"
+  },
+  {
+    "expectedOutput": "{}",
+    "grammar": "csharp",
+    "input": {
+      "$type": 316,
+      "_statements": []
+    },
+    "kind": "render",
+    "pattern": "block",
+    "source": "\nfor (i = 0, j = 9; i < j; i++, j--) { }\nfor (;; a, b, c) { }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(block)",
+    "expectedSourceOut": "{}",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "block",
+    "sourceIn": "{ }",
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
+  },
+  {
+    "expectedOutput": "{}",
+    "grammar": "csharp",
+    "input": {
+      "$type": 316,
+      "_statements": []
+    },
+    "kind": "render",
+    "pattern": "block",
+    "source": "\nfor (i = 0, j = 9; i < j; i++, j--) { }\nfor (;; a, b, c) { }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(block)",
+    "expectedSourceOut": "{}",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "block",
+    "sourceIn": "{ }",
+    "wrappedOffset": 8,
+    "wrappedText": "for(;;) {}\n"
   }
 ]

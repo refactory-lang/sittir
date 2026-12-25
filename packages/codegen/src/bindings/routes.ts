@@ -329,7 +329,7 @@ export function heldStepsDown(model: SlotModel, holder: string | undefined, down
 	return { held, kind: holder };
 }
 
-const heldPath = (held: readonly HeldStep[], anchor: Anchor | null): SlotStep[] =>
+export const heldPath = (held: readonly HeldStep[], anchor: Anchor | null): SlotStep[] =>
 	held.map((step, i) => stepOf(step.holder, step.slot.name, i === held.length - 1 ? anchor : null));
 
 export type SlotNames = ReadonlyMap<string, string | null>;
@@ -952,7 +952,7 @@ export interface Guaranteed {
 	readonly told: (path: readonly SlotStep[]) => boolean;
 }
 
-const pathKey = (path: readonly SlotStep[]): string => path.map((step) => `${step.owner} ${step.slot} ${step.anchor ?? ''}`).join(' > ');
+export const pathKey = (path: readonly SlotStep[]): string => path.map((step) => `${step.owner} ${step.slot} ${step.anchor ?? ''}`).join(' > ');
 
 export function guaranteedBy(
 	model: SlotModel,

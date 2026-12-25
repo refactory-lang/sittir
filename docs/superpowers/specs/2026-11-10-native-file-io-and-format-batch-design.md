@@ -24,7 +24,7 @@ Status: approved by the maintainer (2026-11-10). Plan: `docs/superpowers/plans/2
 - **A thorough cleanup,** so that nothing crosses the native boundary where it doesn't have to.
 - **`root.$save(path)` is a wrapper over `engine.write`.**
 - **`Pending` carries the path only, and `diff()` is the one way to the text.**
-- **The batch mirrors the format inference, `engine.styleFrom(...sources)`:**
+- **The batch mirrors the format inference, `engine.styleFrom(...paths)`:**
   - `engine.applyStyle(...paths)` formats files in place, and `engine.checkStyle(...paths)` reports which would change.
   - Format options are just the render options, so the batch renders with the engine's own and takes no options of its own.
   - The thread count is a `createEngine` option, `threads`.
@@ -150,14 +150,14 @@ This contract also applies when the storage behind a TextRef changes. A reader a
 
 `engine.applyStyle(...paths)` formats each file in place. `engine.checkStyle(...paths)` reports which files would change and writes nothing, as `oxfmt --write` and `--check` do. Both return `Promise<readonly StyleResult[]>`, in argument order.
 
-They mirror `engine.styleFrom(...sources)`:
+They mirror `engine.styleFrom(...paths)`:
 - **Paths are typed `SourcePath<G>`,** which is `` `${string}.${FileType}` `` over the language's file types, and `never` for a language with none. The type is the whole gate: there's no run-time extension check. `engine.isSourcePath(p)` narrows a string.
 - **Format options are just the render options.** The batch renders with the engine's own render options, and an engine created with other options formats with those. Line endings come from those options too: under the default `'\n'`, a CRLF file is rewritten with LF and reported changed.
 
 For each file, all natively:
 1. read it;
 2. parse it, with tree-sitter's tree freed inside the parse;
-3. render with the engine's render options, over the tree's own layer as any render of it does;
+3. render with the engine's render options, as any render does;
 4. compare with the source;
 5. in `applyStyle`, write it through the native writer when it changed;
 6. release the parse.
@@ -202,5 +202,5 @@ What it guarantees:
 6. `$save` exists only on nodes of the grammar's root kind.
 7. `parse` returns an object, query plans go by handle, and a guard lists every remaining crossing.
 8. `Project` is out of scope.
-9. `SourcePath<G>` and `isSourcePath` are built here, with the batch, as the `styleFrom` design has them. `styleFrom` itself stays parked.
+9. `SourcePath<G>` and `isSourcePath` are built here, with the batch, as the `styleFrom` design has them. `styleFrom` itself isn't part of this design.
 10. With the build hook gone, master's refusals while a build runs stay: the two at entry (`engine.scope()`, and `render(fn)` or `create`), and their exit twin (a scope's close). Each has a test whose input is a getter. There's no replay guard, and a rollback step stays only where a plain call reaches it. The JSDoc says an input accessor that changes engine state during a build is unsupported.
