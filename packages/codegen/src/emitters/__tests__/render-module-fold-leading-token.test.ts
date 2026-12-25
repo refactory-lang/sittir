@@ -9,6 +9,7 @@ import { computeNodeSCC } from '../../compiler/scc.ts';
 import { emitRenderModule } from '../render-module.ts';
 import { runTemplateEmitter, stampStaticSpacing } from '../templates.ts';
 import { emittedTemplates } from './support/emitted-templates.ts';
+import { listViewOf } from './render-functions.ts';
 
 const listOf = (item: string): string => `seq(field('item', $.${item}), repeat1(seq('|', field('item', $.${item}))))`;
 const barredOf = (item: string, closing = ''): string => `seq('|', field('item', $.${item}), repeat(seq('|', field('item', $.${item})))${closing})`;
@@ -37,11 +38,10 @@ async function emitted(merged: readonly string[]) {
 		stampStaticSpacing(nodeMap, 'demo', spaced, kindEntries, NO_JOINS)
 	).seamed;
 	const { droppedTokens } = runTemplateEmitter({ grammar: 'demo', nodeMap, kindEntries, renderRules, joins: NO_JOINS });
-	const rs = emitRenderModule('rust', emittedTemplates({ or_union: slot('item') }), nodeMap, generatedIdTables, { joins: NO_JOINS }).nodeRs.contents;
-	const fn = rs.slice(rs.indexOf('fn render_or_union<'));
+	const parts = emitRenderModule('rust', emittedTemplates({ or_union: slot('item') }), nodeMap, generatedIdTables, { joins: NO_JOINS });
 	return {
 		dropped: droppedTokens.flatMap(({ tokens, misplaced }) => [...tokens, ...(misplaced ?? []).map(({ token }) => token)]),
-		listView: fn.slice(fn.indexOf('let item = ListView {'), fn.indexOf('    };'))
+		leading: listViewOf(parts, 'render_or_union').leading
 	};
 }
 
@@ -50,10 +50,8 @@ describe('a fold whose forms differ by a leading token', () => {
 		['the list form', BY_LIST],
 		['the leading-token form', BY_PREFIX]
 	])('writes the token before one item always, and before more where the node carries it, displayed as %s, and drops no token', async (_, merged) => {
-		const { dropped, listView } = await emitted(merged);
-		expect(listView).toContain(
-			'leading: if ::sittir_core::view::SlotItems::count(&node.item()) == 1 { ::sittir_core::view::Leading::OpensItems } else { ::sittir_core::view::Leading::OpensItems.if_asked(node.delimiter()) },'
-		);
+		const { dropped, leading } = await emitted(merged);
+		expect(leading).toEqual({ mode: 'optional', opensItems: true });
 		expect(dropped).not.toContain('|');
 	});
 

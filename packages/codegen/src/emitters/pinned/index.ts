@@ -17,7 +17,9 @@ import { emitPortableProjection } from './portable-project.ts';
 import { emitRefusedWords } from './refused-words.ts';
 import { emitBuildRs, emitLibRs } from './native-crate.ts';
 import { emitRenderOptions } from './render-options.ts';
-import { emitRenderMod } from './native-modules.ts';
+import { emitHashTs, emitRecords } from './render-module-files.ts';
+import { emitHashRs, emitRenderMod } from './native-modules.ts';
+import { emitNodeRs } from './render-node.ts';
 import { emitFieldIds, emitKindIds } from './id-tables.ts';
 import { emitGrammarShape } from './grammar-shape.ts';
 
@@ -67,15 +69,22 @@ export const EMITTERS: { readonly [M in EmitModule]: PinnedEmitter<M> } = {
 	'src/render/mod.rs': emitRenderMod,
 	'build.rs': emitBuildRs,
 	'src/lib.rs': emitLibRs,
-	'src/render/options.rs': emitRenderOptions
+	'src/render/options.rs': emitRenderOptions,
+	'src/render/hash.rs': emitHashRs,
+	'src/render/node.rs': emitNodeRs,
+	'src/hash.ts': emitHashTs,
+	'src/records.ts': emitRecords
 };
+
+const WIDTHS: { readonly [M in EmitModule]?: number } = { 'src/render/node.rs': 240 };
 
 export async function emitInProcess<M extends EmitModule>(request: EmitRequest<M>): Promise<EmitOutput> {
 	const pinned = await loadPinnedBuild();
 	const { module } = request;
+	const render = { layout: { width: WIDTHS[module] } };
 	using engine = module.endsWith('.rs')
-		? await pinned.common.createEngine(pinned.rust.default)
-		: await pinned.common.createEngine(pinned.typescript.default);
+		? await pinned.common.createEngine(pinned.rust.default, { render })
+		: await pinned.common.createEngine(pinned.typescript.default, { render });
 	const emitter: PinnedEmitter<M> = EMITTERS[module];
 	try {
 		const { root, diagnostics } = emitter(

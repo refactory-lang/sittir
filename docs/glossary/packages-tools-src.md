@@ -712,3 +712,15 @@ One gap for each published subpath that nothing forwards.
 ### `packages/tools/src/read-stdin.ts::readStdin`
 
 All of standard input, or of the stream given, read to its end as UTF-8 text. It takes a stream that hands over bytes and one that already decodes them.
+
+### `packages/tools/src/rust-source.ts::readRust`
+
+Parses Rust source with sittir's own rust engine and hands the file's items to a reader, while the engine is alive. Tools that read sittir's Rust go through it, so a change in layout changes nothing they see. The engine's packages and addon must be built.
+
+### `packages/tools/src/rust-source.ts::RustSourceEngine`
+
+The rust engine `readRust` parses with.
+
+### `packages/tools/src/rust-source.ts::RustStatement`
+
+A top-level item of a parsed Rust file.

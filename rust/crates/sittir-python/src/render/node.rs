@@ -20,7 +20,7 @@ use super::options;
 use super::{field_ids as field, kind_ids as kind};
 use ::sittir_core::VerbatimNode;
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = AnyNodeRecord)]
 pub enum AnyNode {
     #[kind(kind::MODULE)]
@@ -1866,8 +1866,7 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
     }
 }
 
-
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, codec_only)]
 pub enum TriviaNode {
     #[kind(kind::COMMENT)]
@@ -2042,8 +2041,7 @@ impl ::sittir_core::trivia::TriviaSeam for TriviaNode {
 
 pub type NodeLayout = ::sittir_core::layout::NodeLayout<TriviaNode>;
 
-
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = StatementNodeRecord)]
 pub enum StatementNode {
     #[kind(kind::_SIMPLE_STATEMENTS, kind::SIMPLE_STATEMENTS)]
@@ -2181,7 +2179,7 @@ impl ::sittir_core::render::Render for StatementNodeRecord<'_> {
 
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = SimpleStatementNodeRecord)]
 pub enum SimpleStatementNode {
     #[kind(kind::FUTURE_IMPORT_STATEMENT)]
@@ -2371,7 +2369,7 @@ impl ::sittir_core::render::Render for SimpleStatementNodeRecord<'_> {
 
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = CompoundStatementNodeRecord)]
 pub enum CompoundStatementNode {
     #[kind(kind::IF_STATEMENT)]
@@ -2516,7 +2514,7 @@ impl ::sittir_core::render::Render for CompoundStatementNodeRecord<'_> {
 
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = WithClauseNodeRecord)]
 pub enum WithClauseNode {
     #[kind(kind::WITH_CLAUSE_BARE)]
@@ -2591,7 +2589,7 @@ impl ::sittir_core::render::Render for WithClauseNodeRecord<'_> {
 
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = SuiteNodeRecord)]
 pub enum SuiteNode {
     #[kind(kind::SUITE_INLINE)]
@@ -2674,7 +2672,7 @@ impl ::sittir_core::render::Render for SuiteNodeRecord<'_> {
 
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = ParameterNodeRecord)]
 pub enum ParameterNode {
     #[kind(kind::IDENTIFIER)]
@@ -2815,7 +2813,7 @@ impl ::sittir_core::render::Render for ParameterNodeRecord<'_> {
 
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = PatternNodeRecord)]
 pub enum PatternNode {
     #[kind(kind::IDENTIFIER)]
@@ -2938,7 +2936,7 @@ impl ::sittir_core::render::Render for PatternNodeRecord<'_> {
 
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = ExpressionNodeRecord)]
 pub enum ExpressionNode {
     #[kind(kind::COMPARISON_OPERATOR)]
@@ -3061,7 +3059,7 @@ impl ::sittir_core::render::Render for ExpressionNodeRecord<'_> {
 
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = PrimaryExpressionNodeRecord)]
 pub enum PrimaryExpressionNode {
     #[kind(kind::AWAIT)]
@@ -3354,7 +3352,7 @@ impl ::sittir_core::render::Render for PrimaryExpressionNodeRecord<'_> {
 
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = IntegerNodeRecord)]
 pub enum IntegerNode {
     #[kind(kind::INTEGER_HEX_LONG, kind::INTEGER_HEX_PLAIN, kind::INTEGER_HEX)]
@@ -3472,7 +3470,7 @@ impl ::sittir_core::render::Render for IntegerNodeRecord<'_> {
 
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = FloatNodeRecord)]
 pub enum FloatNode {
     #[kind(kind::FLOAT_POINT)]
@@ -3563,7 +3561,7 @@ impl ::sittir_core::render::Render for FloatNodeRecord<'_> {
 
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = TypeParamNodeRecord)]
 pub enum TypeParamNode {
     #[kind(kind::TYPE_PARAM_TYPE_VAR)]
@@ -3646,7 +3644,7 @@ impl ::sittir_core::render::Render for TypeParamNodeRecord<'_> {
 
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = IntegerHexNodeRecord)]
 pub enum IntegerHexNode {
     #[kind(kind::INTEGER_HEX_LONG)]
@@ -3728,7 +3726,7 @@ impl ::sittir_core::render::Render for IntegerHexNodeRecord<'_> {
 
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = IntegerOctalNodeRecord)]
 pub enum IntegerOctalNode {
     #[kind(kind::INTEGER_OCTAL_LONG)]
@@ -3810,7 +3808,7 @@ impl ::sittir_core::render::Render for IntegerOctalNodeRecord<'_> {
 
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = IntegerBinaryNodeRecord)]
 pub enum IntegerBinaryNode {
     #[kind(kind::INTEGER_BINARY_LONG)]
@@ -3892,7 +3890,7 @@ impl ::sittir_core::render::Render for IntegerBinaryNodeRecord<'_> {
 
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = IntegerLegacyOctalNodeRecord)]
 pub enum IntegerLegacyOctalNode {
     #[kind(kind::INTEGER_LEGACY_OCTAL_LONG)]
@@ -3974,7 +3972,7 @@ impl ::sittir_core::render::Render for IntegerLegacyOctalNodeRecord<'_> {
 
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = IntegerDecimalNodeRecord)]
 pub enum IntegerDecimalNode {
     #[kind(kind::INTEGER_DECIMAL_LONG)]
@@ -4074,7 +4072,7 @@ impl ::sittir_core::render::Render for IntegerDecimalNodeRecord<'_> {
 
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = PatternWithoutSplatNodeRecord)]
 pub enum PatternWithoutSplatNode {
     #[kind(kind::IDENTIFIER)]
@@ -4189,7 +4187,7 @@ impl ::sittir_core::render::Render for PatternWithoutSplatNodeRecord<'_> {
 
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = ExpressionWithoutNamedNodeRecord)]
 pub enum ExpressionWithoutNamedNode {
     #[kind(kind::COMPARISON_OPERATOR)]
@@ -4312,7 +4310,7 @@ impl ::sittir_core::render::Render for ExpressionWithoutNamedNodeRecord<'_> {
 
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = CompoundStatementClassDefinitionNodeRecord)]
 pub enum CompoundStatementClassDefinitionNode {
     #[kind(kind::IF_STATEMENT)]
@@ -4466,7 +4464,7 @@ impl ::sittir_core::render::Render for CompoundStatementClassDefinitionNodeRecor
 
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = StatementClassDefinitionNodeRecord)]
 pub enum StatementClassDefinitionNode {
     #[kind(kind::_SIMPLE_STATEMENTS, kind::SIMPLE_STATEMENTS)]
@@ -4611,7 +4609,7 @@ impl ::sittir_core::render::Render for StatementClassDefinitionNodeRecord<'_> {
 
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = SuiteClassDefinitionNodeRecord)]
 pub enum SuiteClassDefinitionNode {
     #[kind(kind::SUITE_INLINE)]
@@ -4694,8 +4692,7 @@ impl ::sittir_core::render::Render for SuiteClassDefinitionNodeRecord<'_> {
 
 }
 
-
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = FutureImportStatementContentNodeSlotRecord)]
 pub enum FutureImportStatementContentNodeSlot {
     #[kind(kind::_IMPORT_LIST)]
@@ -4775,7 +4772,7 @@ impl ::sittir_core::render::Render for FutureImportStatementContentNodeSlotRecor
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = ImportFromStatementModuleNodeSlotRecord)]
 pub enum ImportFromStatementModuleNodeSlot {
     #[kind(kind::RELATIVE_IMPORT)]
@@ -4855,7 +4852,7 @@ impl ::sittir_core::render::Render for ImportFromStatementModuleNodeSlotRecord<'
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = ImportFromStatementContentNodeSlotRecord)]
 pub enum ImportFromStatementContentNodeSlot {
     #[kind(kind::_IMPORT_LIST)]
@@ -4945,7 +4942,7 @@ impl ::sittir_core::render::Render for ImportFromStatementContentNodeSlotRecord<
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = ImportListNameNodeSlotRecord)]
 pub enum ImportListNameNodeSlot {
     #[kind(display(kind::DOTTED_NAME))]
@@ -5025,7 +5022,7 @@ impl ::sittir_core::render::Render for ImportListNameNodeSlotRecord<'_> {
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = PrintStatementContentNodeSlotRecord)]
 pub enum PrintStatementContentNodeSlot {
     #[kind(kind::PRINT_STATEMENT_CHEVRON)]
@@ -5105,7 +5102,7 @@ impl ::sittir_core::render::Render for PrintStatementContentNodeSlotRecord<'_> {
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = ExpressionStatementContentNodeSlotRecord)]
 pub enum ExpressionStatementContentNodeSlot {
     #[kind(kind::COMPARISON_OPERATOR)]
@@ -5659,7 +5656,7 @@ impl ::sittir_core::render::Render for ExpressionStatementContentNodeSlotRecord<
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = ReturnStatementExpressionsNodeSlotRecord)]
 pub enum ReturnStatementExpressionsNodeSlot {
     #[kind(kind::COMPARISON_OPERATOR)]
@@ -6163,7 +6160,7 @@ impl ::sittir_core::render::Render for ReturnStatementExpressionsNodeSlotRecord<
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = IfStatementAlternativeNodeSlotRecord)]
 pub enum IfStatementAlternativeNodeSlot {
     #[kind(kind::ELIF_CLAUSE)]
@@ -6243,7 +6240,7 @@ impl ::sittir_core::render::Render for IfStatementAlternativeNodeSlotRecord<'_> 
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = CaseClausePatternNodeSlotRecord)]
 pub enum CaseClausePatternNodeSlot {
     #[kind(kind::CASE_PATTERN)]
@@ -6323,7 +6320,7 @@ impl ::sittir_core::render::Render for CaseClausePatternNodeSlotRecord<'_> {
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = ForStatementTargetNodeSlotRecord)]
 pub enum ForStatementTargetNodeSlot {
     #[kind(kind::IDENTIFIER)]
@@ -6473,7 +6470,7 @@ impl ::sittir_core::render::Render for ForStatementTargetNodeSlotRecord<'_> {
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = ExecStatementCodeNodeSlotRecord)]
 pub enum ExecStatementCodeNodeSlot {
     #[kind(kind::STRING)]
@@ -6563,7 +6560,7 @@ impl ::sittir_core::render::Render for ExecStatementCodeNodeSlotRecord<'_> {
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = ParenthesizedListSplatExpressionNodeSlotRecord)]
 pub enum ParenthesizedListSplatExpressionNodeSlot {
     #[kind(kind::PARENTHESIZED_LIST_SPLAT)]
@@ -6643,7 +6640,7 @@ impl ::sittir_core::render::Render for ParenthesizedListSplatExpressionNodeSlotR
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = DecoratedDefinitionDefinitionNodeSlotRecord)]
 pub enum DecoratedDefinitionDefinitionNodeSlot {
     #[kind(kind::CLASS_DEFINITION)]
@@ -6723,7 +6720,7 @@ impl ::sittir_core::render::Render for DecoratedDefinitionDefinitionNodeSlotReco
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = ExpressionListElementsNodeSlotRecord)]
 pub enum ExpressionListElementsNodeSlot {
     #[kind(kind::COMPARISON_OPERATOR)]
@@ -7227,7 +7224,7 @@ impl ::sittir_core::render::Render for ExpressionListElementsNodeSlotRecord<'_> 
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = CasePatternContentNodeSlotRecord)]
 pub enum CasePatternContentNodeSlot {
     #[kind(kind::_CASE_AS_PATTERN)]
@@ -7317,7 +7314,7 @@ impl ::sittir_core::render::Render for CasePatternContentNodeSlotRecord<'_> {
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = SimplePatternContentNodeSlotRecord)]
 pub enum SimplePatternContentNodeSlot {
     #[kind(kind::CLASS_PATTERN)]
@@ -7681,7 +7678,7 @@ impl ::sittir_core::render::Render for SimplePatternContentNodeSlotRecord<'_> {
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = KeyValuePatternKeyNodeSlotRecord)]
 pub enum KeyValuePatternKeyNodeSlot {
     #[kind(kind::STRING)]
@@ -7974,7 +7971,7 @@ impl ::sittir_core::render::Render for KeyValuePatternKeyNodeSlotRecord<'_> {
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = ComplexPatternRealNodeSlotRecord)]
 pub enum ComplexPatternRealNodeSlot {
     #[kind(kind::INTEGER_HEX_LONG)]
@@ -8184,7 +8181,7 @@ impl ::sittir_core::render::Render for ComplexPatternRealNodeSlotRecord<'_> {
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum ComplexPatternOperatorNodeSlot {
     #[kind(kind::PLUS)]
@@ -8226,7 +8223,7 @@ impl ::sittir_core::render::Render for ComplexPatternOperatorNodeSlot {
     }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = DefaultParameterNameNodeSlotRecord)]
 pub enum DefaultParameterNameNodeSlot {
     #[kind(kind::IDENTIFIER)]
@@ -8316,7 +8313,7 @@ impl ::sittir_core::render::Render for DefaultParameterNameNodeSlotRecord<'_> {
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum BooleanOperatorOperatorNodeSlot {
     #[kind(kind::AND_KEYWORD)]
@@ -8358,7 +8355,7 @@ impl ::sittir_core::render::Render for BooleanOperatorOperatorNodeSlot {
     }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum BinaryOperatorOperatorNodeSlot {
     #[kind(kind::PLUS)]
@@ -8455,7 +8452,7 @@ impl ::sittir_core::render::Render for BinaryOperatorOperatorNodeSlot {
     }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum UnaryOperatorOperatorNodeSlot {
     #[kind(kind::PLUS)]
@@ -8502,7 +8499,7 @@ impl ::sittir_core::render::Render for UnaryOperatorOperatorNodeSlot {
     }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum AugmentedAssignmentOperatorNodeSlot {
     #[kind(kind::PLUS_EQ)]
@@ -8599,7 +8596,7 @@ impl ::sittir_core::render::Render for AugmentedAssignmentOperatorNodeSlot {
     }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = AugmentedAssignmentRightNodeSlotRecord)]
 pub enum AugmentedAssignmentRightNodeSlot {
     #[kind(kind::COMPARISON_OPERATOR)]
@@ -9123,7 +9120,7 @@ impl ::sittir_core::render::Render for AugmentedAssignmentRightNodeSlotRecord<'_
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = YieldContentNodeSlotRecord)]
 pub enum YieldContentNodeSlot {
     #[kind(kind::_YIELD_FROM_CLAUSE)]
@@ -9637,7 +9634,7 @@ impl ::sittir_core::render::Render for YieldContentNodeSlotRecord<'_> {
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = CallArgumentsNodeSlotRecord)]
 pub enum CallArgumentsNodeSlot {
     #[kind(kind::GENERATOR_EXPRESSION)]
@@ -9717,7 +9714,7 @@ impl ::sittir_core::render::Render for CallArgumentsNodeSlotRecord<'_> {
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = TypedParameterNameNodeSlotRecord)]
 pub enum TypedParameterNameNodeSlot {
     #[kind(kind::IDENTIFIER)]
@@ -9817,7 +9814,7 @@ impl ::sittir_core::render::Render for TypedParameterNameNodeSlotRecord<'_> {
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = TypeContentNodeSlotRecord)]
 pub enum TypeContentNodeSlot {
     #[kind(kind::COMPARISON_OPERATOR)]
@@ -10361,7 +10358,7 @@ impl ::sittir_core::render::Render for TypeContentNodeSlotRecord<'_> {
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = SplatTypeTypeNodeSlotRecord)]
 pub enum SplatTypeTypeNodeSlot {
     #[kind(kind::AWAIT)]
@@ -10815,7 +10812,7 @@ impl ::sittir_core::render::Render for SplatTypeTypeNodeSlotRecord<'_> {
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = MemberTypeQualifierNodeSlotRecord)]
 pub enum MemberTypeQualifierNodeSlot {
     #[kind(kind::GENERIC_TYPE)]
@@ -10895,7 +10892,7 @@ impl ::sittir_core::render::Render for MemberTypeQualifierNodeSlotRecord<'_> {
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = DictionaryComprehensionBodyNodeSlotRecord)]
 pub enum DictionaryComprehensionBodyNodeSlot {
     #[kind(kind::PAIR)]
@@ -10975,7 +10972,7 @@ impl ::sittir_core::render::Render for DictionaryComprehensionBodyNodeSlotRecord
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = ParenthesizedExpressionExpressionNodeSlotRecord)]
 pub enum ParenthesizedExpressionExpressionNodeSlot {
     #[kind(kind::COMPARISON_OPERATOR)]
@@ -11479,7 +11476,7 @@ impl ::sittir_core::render::Render for ParenthesizedExpressionExpressionNodeSlot
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = CollectionElementsItemNodeSlotRecord)]
 pub enum CollectionElementsItemNodeSlot {
     #[kind(kind::COMPARISON_OPERATOR)]
@@ -12003,7 +12000,7 @@ impl ::sittir_core::render::Render for CollectionElementsItemNodeSlotRecord<'_> 
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = ForInClauseIterablesNodeSlotRecord)]
 pub enum ForInClauseIterablesNodeSlot {
     #[kind(kind::COMPARISON_OPERATOR)]
@@ -12497,7 +12494,7 @@ impl ::sittir_core::render::Render for ForInClauseIterablesNodeSlotRecord<'_> {
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum ForInClauseTrailingCommaNodeSlot {
     #[kind(kind::COMMA)]
@@ -12539,7 +12536,7 @@ impl ::sittir_core::render::Render for ForInClauseTrailingCommaNodeSlot {
     }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = StringContentNodeSlotRecord)]
 pub enum StringContentNodeSlot {
     #[kind(kind::INTERPOLATION)]
@@ -12619,7 +12616,7 @@ impl ::sittir_core::render::Render for StringContentNodeSlotRecord<'_> {
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = StringContentElementsNodeSlotRecord)]
 pub enum StringContentElementsNodeSlot {
     #[kind(kind::ESCAPE_INTERPOLATION)]
@@ -12789,7 +12786,7 @@ impl ::sittir_core::render::Render for StringContentElementsNodeSlotRecord<'_> {
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = FormatSpecifierElementsNodeSlotRecord)]
 pub enum FormatSpecifierElementsNodeSlot {
     #[kind(kind::FORMAT_SPECIFIER_TEXT)]
@@ -12879,7 +12876,7 @@ impl ::sittir_core::render::Render for FormatSpecifierElementsNodeSlotRecord<'_>
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = ArgumentListElementsItemNodeSlotRecord)]
 pub enum ArgumentListElementsItemNodeSlot {
     #[kind(kind::COMPARISON_OPERATOR)]
@@ -13413,7 +13410,7 @@ impl ::sittir_core::render::Render for ArgumentListElementsItemNodeSlotRecord<'_
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = ListPatternCasePatternsItemNodeSlotRecord)]
 pub enum ListPatternCasePatternsItemNodeSlot {
     #[kind(kind::CASE_PATTERN)]
@@ -13493,7 +13490,7 @@ impl ::sittir_core::render::Render for ListPatternCasePatternsItemNodeSlotRecord
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = DictPatternElementsItemNodeSlotRecord)]
 pub enum DictPatternElementsItemNodeSlot {
     #[kind(kind::_KEY_VALUE_PATTERN)]
@@ -13573,7 +13570,7 @@ impl ::sittir_core::render::Render for DictPatternElementsItemNodeSlotRecord<'_>
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = SubscriptsElementsNodeSlotRecord)]
 pub enum SubscriptsElementsNodeSlot {
     #[kind(kind::COMPARISON_OPERATOR)]
@@ -14087,7 +14084,7 @@ impl ::sittir_core::render::Render for SubscriptsElementsNodeSlotRecord<'_> {
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = ComprehensionClausesContentNodeSlotRecord)]
 pub enum ComprehensionClausesContentNodeSlot {
     #[kind(kind::FOR_IN_CLAUSE)]
@@ -14167,7 +14164,7 @@ impl ::sittir_core::render::Render for ComprehensionClausesContentNodeSlotRecord
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = ExceptClauseExceptionContentNodeSlotRecord)]
 pub enum ExceptClauseExceptionContentNodeSlot {
     #[kind(kind::EXCEPT_CLAUSE_EXCEPTION_NAMED)]
@@ -14247,7 +14244,7 @@ impl ::sittir_core::render::Render for ExceptClauseExceptionContentNodeSlotRecor
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = AssignmentUntypedValueNodeSlotRecord)]
 pub enum AssignmentUntypedValueNodeSlot {
     #[kind(kind::COMPARISON_OPERATOR)]
@@ -14801,7 +14798,7 @@ impl ::sittir_core::render::Render for AssignmentUntypedValueNodeSlotRecord<'_> 
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum ComparisonOperatorComparatorOperatorsNodeSlot {
     #[kind(kind::LT)]
@@ -14888,7 +14885,7 @@ impl ::sittir_core::render::Render for ComparisonOperatorComparatorOperatorsNode
     }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = NamesNameNodeSlotRecord)]
 pub enum NamesNameNodeSlot {
     #[kind(display(kind::DOTTED_NAME))]
@@ -14968,7 +14965,7 @@ impl ::sittir_core::render::Render for NamesNameNodeSlotRecord<'_> {
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = DecoratedDefinitionClassDeclarationDefinitionNodeSlotRecord)]
 pub enum DecoratedDefinitionClassDeclarationDefinitionNodeSlot {
     #[kind(kind::CLASS_DEFINITION)]
@@ -15058,7 +15055,7 @@ impl ::sittir_core::render::Render for DecoratedDefinitionClassDeclarationDefini
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = BareTuplePatternElementsNodeSlotRecord)]
 pub enum BareTuplePatternElementsNodeSlot {
     #[kind(kind::IDENTIFIER)]
@@ -15208,7 +15205,7 @@ impl ::sittir_core::render::Render for BareTuplePatternElementsNodeSlotRecord<'_
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = SpreadPatternPatternNodeSlotRecord)]
 pub enum SpreadPatternPatternNodeSlot {
     #[kind(kind::IDENTIFIER)]
@@ -15318,7 +15315,7 @@ impl ::sittir_core::render::Render for SpreadPatternPatternNodeSlotRecord<'_> {
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = MapSpreadPatternPatternNodeSlotRecord)]
 pub enum MapSpreadPatternPatternNodeSlot {
     #[kind(kind::IDENTIFIER)]
@@ -15418,9 +15415,8 @@ impl ::sittir_core::render::Render for MapSpreadPatternPatternNodeSlotRecord<'_>
 }
 }
 
-
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::MODULE, words = 3, order = [statements], edges = ([slot(statements)], [slot(statements)]), fields = ModuleFields, prepare = ModulePrepare, view = ModuleNodeRecord, prepare_fn = prepare_module)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::MODULE, words = 3, order = [statements], edges =([slot(statements)], [slot(statements)]), fields = ModuleFields, prepare = ModulePrepare, view = ModuleNodeRecord, prepare_fn = prepare_module)]
 pub struct ModuleNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -15505,8 +15501,8 @@ fn prepare_module<N: ModulePrepare + ?Sized>(node: &mut N, overlay: &mut N::Over
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::_SIMPLE_STATEMENTS, min_depth = 2, layout = [kind::_NEWLINE], words = 3, order = [statements], edges = ([slot(statements)], [token(kind::_NEWLINE)]), fields = SimpleStatementsFields, prepare = SimpleStatementsPrepare, view = SimpleStatementsNodeRecord, prepare_fn = prepare_simple_statements)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::_SIMPLE_STATEMENTS, min_depth = 2, layout = [kind::_NEWLINE], words = 3, order = [statements], edges =([slot(statements)], [token(kind::_NEWLINE)]), fields = SimpleStatementsFields, prepare = SimpleStatementsPrepare, view = SimpleStatementsNodeRecord, prepare_fn = prepare_simple_statements)]
 pub struct SimpleStatementsNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -15580,8 +15576,8 @@ fn prepare_simple_statements<N: SimpleStatementsPrepare + ?Sized>(node: &mut N, 
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::IMPORT_STATEMENT, min_depth = 2, layout = [kind::IMPORT_KEYWORD], words = 3, order = [names], edges = ([token(kind::IMPORT_KEYWORD)], [slot(names)]), fields = ImportStatementFields, prepare = ImportStatementPrepare, view = ImportStatementNodeRecord, prepare_fn = prepare_import_statement)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::IMPORT_STATEMENT, min_depth = 2, layout = [kind::IMPORT_KEYWORD], words = 3, order = [names], edges =([token(kind::IMPORT_KEYWORD)], [slot(names)]), fields = ImportStatementFields, prepare = ImportStatementPrepare, view = ImportStatementNodeRecord, prepare_fn = prepare_import_statement)]
 pub struct ImportStatementNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -15655,8 +15651,8 @@ fn prepare_import_statement<N: ImportStatementPrepare + ?Sized>(node: &mut N, ov
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::IMPORT_PREFIX, layout = [kind::DOT], words = 3, order = [dot], edges = ([guarded(dot, kind::DOT)], [guarded(dot, kind::DOT)]), fields = ImportPrefixFields, prepare = ImportPrefixPrepare, view = ImportPrefixNodeRecord, prepare_fn = prepare_import_prefix)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::IMPORT_PREFIX, layout = [kind::DOT], words = 3, order = [dot], edges =([guarded(dot, kind::DOT)], [guarded(dot, kind::DOT)]), fields = ImportPrefixFields, prepare = ImportPrefixPrepare, view = ImportPrefixNodeRecord, prepare_fn = prepare_import_prefix)]
 pub struct ImportPrefixNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -15726,8 +15722,8 @@ fn prepare_import_prefix<N: ImportPrefixPrepare + ?Sized>(node: &mut N, overlay:
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::RELATIVE_IMPORT, words = 4, order = [level, module], edges = ([slot(level)], [slot(module), slot(level)]), fields = RelativeImportFields, prepare = RelativeImportPrepare, view = RelativeImportNodeRecord, prepare_fn = prepare_relative_import)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::RELATIVE_IMPORT, words = 4, order = [level, module], edges =([slot(level)], [slot(module), slot(level)]), fields = RelativeImportFields, prepare = RelativeImportPrepare, view = RelativeImportNodeRecord, prepare_fn = prepare_relative_import)]
 pub struct RelativeImportNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -15805,8 +15801,8 @@ fn prepare_relative_import<N: RelativeImportPrepare + ?Sized>(node: &mut N, over
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::FUTURE_IMPORT_STATEMENT, layout = [kind::FROM_KEYWORD, kind::__FUTURE_U_KEYWORD, kind::IMPORT_KEYWORD], words = 3, order = [content], edges = ([token(kind::FROM_KEYWORD)], [slot(content)]), fields = FutureImportStatementFields, prepare = FutureImportStatementPrepare, view = FutureImportStatementNodeRecord, prepare_fn = prepare_future_import_statement)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::FUTURE_IMPORT_STATEMENT, layout = [kind::FROM_KEYWORD, kind::__FUTURE_U_KEYWORD, kind::IMPORT_KEYWORD], words = 3, order = [content], edges =([token(kind::FROM_KEYWORD)], [slot(content)]), fields = FutureImportStatementFields, prepare = FutureImportStatementPrepare, view = FutureImportStatementNodeRecord, prepare_fn = prepare_future_import_statement)]
 pub struct FutureImportStatementNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -15880,8 +15876,8 @@ fn prepare_future_import_statement<N: FutureImportStatementPrepare + ?Sized>(nod
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::IMPORT_FROM_STATEMENT, layout = [kind::FROM_KEYWORD, kind::IMPORT_KEYWORD], words = 4, order = [module, content], edges = ([token(kind::FROM_KEYWORD)], [slot(content)]), fields = ImportFromStatementFields, prepare = ImportFromStatementPrepare, view = ImportFromStatementNodeRecord, prepare_fn = prepare_import_from_statement)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::IMPORT_FROM_STATEMENT, layout = [kind::FROM_KEYWORD, kind::IMPORT_KEYWORD], words = 4, order = [module, content], edges =([token(kind::FROM_KEYWORD)], [slot(content)]), fields = ImportFromStatementFields, prepare = ImportFromStatementPrepare, view = ImportFromStatementNodeRecord, prepare_fn = prepare_import_from_statement)]
 pub struct ImportFromStatementNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -15959,8 +15955,8 @@ fn prepare_import_from_statement<N: ImportFromStatementPrepare + ?Sized>(node: &
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::_IMPORT_LIST, item = name, words = 3, order = [name], edges = ([slot(name)], [slot(name)]), fields = ImportListFields, prepare = ImportListPrepare, view = ImportListNodeRecord, prepare_fn = prepare_import_list)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::_IMPORT_LIST, item = name, words = 3, order = [name], edges =([slot(name)], [slot(name)]), fields = ImportListFields, prepare = ImportListPrepare, view = ImportListNodeRecord, prepare_fn = prepare_import_list)]
 pub struct ImportListNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -16046,8 +16042,8 @@ fn prepare_import_list<N: ImportListPrepare + ?Sized>(node: &mut N, overlay: &mu
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::ALIASED_IMPORT, layout = [kind::AS_KEYWORD], words = 4, order = [export, name], edges = ([slot(export)], [slot(name)]), fields = AliasedImportFields, prepare = AliasedImportPrepare, view = AliasedImportNodeRecord, prepare_fn = prepare_aliased_import)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::ALIASED_IMPORT, layout = [kind::AS_KEYWORD], words = 4, order = [export, name], edges =([slot(export)], [slot(name)]), fields = AliasedImportFields, prepare = AliasedImportPrepare, view = AliasedImportNodeRecord, prepare_fn = prepare_aliased_import)]
 pub struct AliasedImportNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -16125,7 +16121,7 @@ fn prepare_aliased_import<N: AliasedImportPrepare + ?Sized>(node: &mut N, overla
     Ok(())
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum WildcardImportNode {
     #[kind(kind::WILDCARD_IMPORT)]
@@ -16156,8 +16152,8 @@ impl ::sittir_core::render::Render for WildcardImportNode {
     }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::PRINT_STATEMENT, words = 3, order = [content], edges = ([slot(content)], [slot(content)]), fields = PrintStatementFields, prepare = PrintStatementPrepare, view = PrintStatementNodeRecord, prepare_fn = prepare_print_statement, seat_through = content)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::PRINT_STATEMENT, words = 3, order = [content], edges =([slot(content)], [slot(content)]), fields = PrintStatementFields, prepare = PrintStatementPrepare, view = PrintStatementNodeRecord, prepare_fn = prepare_print_statement, seat_through = content)]
 pub struct PrintStatementNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -16230,8 +16226,8 @@ fn prepare_print_statement<N: PrintStatementPrepare + ?Sized>(node: &mut N, over
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::CHEVRON, layout = [kind::GT_GT], words = 3, order = [expression], edges = ([token(kind::GT_GT)], [slot(expression)]), fields = ChevronFields, prepare = ChevronPrepare, view = ChevronNodeRecord, prepare_fn = prepare_chevron)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::CHEVRON, layout = [kind::GT_GT], words = 3, order = [expression], edges =([token(kind::GT_GT)], [slot(expression)]), fields = ChevronFields, prepare = ChevronPrepare, view = ChevronNodeRecord, prepare_fn = prepare_chevron)]
 pub struct ChevronNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -16305,8 +16301,8 @@ fn prepare_chevron<N: ChevronPrepare + ?Sized>(node: &mut N, overlay: &mut N::Ov
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::ASSERT_STATEMENT, layout = [kind::ASSERT_KEYWORD, kind::COMMA], words = 4, order = [condition, message], edges = ([token(kind::ASSERT_KEYWORD)], [slot(message), slot(condition)]), fields = AssertStatementFields, prepare = AssertStatementPrepare, view = AssertStatementNodeRecord, prepare_fn = prepare_assert_statement)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::ASSERT_STATEMENT, layout = [kind::ASSERT_KEYWORD, kind::COMMA], words = 4, order = [condition, message], edges =([token(kind::ASSERT_KEYWORD)], [slot(message), slot(condition)]), fields = AssertStatementFields, prepare = AssertStatementPrepare, view = AssertStatementNodeRecord, prepare_fn = prepare_assert_statement)]
 pub struct AssertStatementNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -16384,8 +16380,8 @@ fn prepare_assert_statement<N: AssertStatementPrepare + ?Sized>(node: &mut N, ov
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::EXPRESSION_STATEMENT, words = 3, order = [content], edges = ([slot(content)], [slot(content)]), fields = ExpressionStatementFields, prepare = ExpressionStatementPrepare, view = ExpressionStatementNodeRecord, prepare_fn = prepare_expression_statement, seat_through = content)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::EXPRESSION_STATEMENT, words = 3, order = [content], edges =([slot(content)], [slot(content)]), fields = ExpressionStatementFields, prepare = ExpressionStatementPrepare, view = ExpressionStatementNodeRecord, prepare_fn = prepare_expression_statement, seat_through = content)]
 pub struct ExpressionStatementNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -16458,8 +16454,8 @@ fn prepare_expression_statement<N: ExpressionStatementPrepare + ?Sized>(node: &m
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::NAMED_EXPRESSION, layout = [kind::COLON_EQ], words = 4, order = [left, right], edges = ([slot(left)], [slot(right)]), fields = NamedExpressionFields, prepare = NamedExpressionPrepare, view = NamedExpressionNodeRecord, prepare_fn = prepare_named_expression)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::NAMED_EXPRESSION, layout = [kind::COLON_EQ], words = 4, order = [left, right], edges =([slot(left)], [slot(right)]), fields = NamedExpressionFields, prepare = NamedExpressionPrepare, view = NamedExpressionNodeRecord, prepare_fn = prepare_named_expression)]
 pub struct NamedExpressionNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -16537,7 +16533,7 @@ fn prepare_named_expression<N: NamedExpressionPrepare + ?Sized>(node: &mut N, ov
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(kind = kind::_NAMED_EXPRESSION_LHS, words = 3, fields = NamedExpressionLhsFields, prepare = NamedExpressionLhsPrepare, view = NamedExpressionLhsNodeRecord, prepare_fn = prepare_named_expression_lhs)]
 pub struct NamedExpressionLhsNode {
     #[wire(key = "$_layout")]
@@ -16611,8 +16607,8 @@ fn prepare_named_expression_lhs<N: NamedExpressionLhsPrepare + ?Sized>(node: &mu
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::RETURN_STATEMENT, layout = [kind::RETURN_KEYWORD], words = 3, order = [expressions], edges = ([token(kind::RETURN_KEYWORD)], [slot(expressions), token(kind::RETURN_KEYWORD)]), fields = ReturnStatementFields, prepare = ReturnStatementPrepare, view = ReturnStatementNodeRecord, prepare_fn = prepare_return_statement, seat_through = expressions)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::RETURN_STATEMENT, layout = [kind::RETURN_KEYWORD], words = 3, order = [expressions], edges =([token(kind::RETURN_KEYWORD)], [slot(expressions), token(kind::RETURN_KEYWORD)]), fields = ReturnStatementFields, prepare = ReturnStatementPrepare, view = ReturnStatementNodeRecord, prepare_fn = prepare_return_statement, seat_through = expressions)]
 pub struct ReturnStatementNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -16686,8 +16682,8 @@ fn prepare_return_statement<N: ReturnStatementPrepare + ?Sized>(node: &mut N, ov
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::DELETE_STATEMENT, layout = [kind::DEL_KEYWORD], words = 3, order = [expressions], edges = ([token(kind::DEL_KEYWORD)], [slot(expressions)]), fields = DeleteStatementFields, prepare = DeleteStatementPrepare, view = DeleteStatementNodeRecord, prepare_fn = prepare_delete_statement, seat_through = expressions)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::DELETE_STATEMENT, layout = [kind::DEL_KEYWORD], words = 3, order = [expressions], edges =([token(kind::DEL_KEYWORD)], [slot(expressions)]), fields = DeleteStatementFields, prepare = DeleteStatementPrepare, view = DeleteStatementNodeRecord, prepare_fn = prepare_delete_statement, seat_through = expressions)]
 pub struct DeleteStatementNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -16761,8 +16757,8 @@ fn prepare_delete_statement<N: DeleteStatementPrepare + ?Sized>(node: &mut N, ov
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::RAISE_STATEMENT, layout = [kind::RAISE_KEYWORD, kind::FROM_KEYWORD], words = 4, order = [expressions, cause], edges = ([token(kind::RAISE_KEYWORD)], [slot(cause), slot(expressions), token(kind::RAISE_KEYWORD)]), fields = RaiseStatementFields, prepare = RaiseStatementPrepare, view = RaiseStatementNodeRecord, prepare_fn = prepare_raise_statement)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::RAISE_STATEMENT, layout = [kind::RAISE_KEYWORD, kind::FROM_KEYWORD], words = 4, order = [expressions, cause], edges =([token(kind::RAISE_KEYWORD)], [slot(cause), slot(expressions), token(kind::RAISE_KEYWORD)]), fields = RaiseStatementFields, prepare = RaiseStatementPrepare, view = RaiseStatementNodeRecord, prepare_fn = prepare_raise_statement)]
 pub struct RaiseStatementNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -16840,7 +16836,7 @@ fn prepare_raise_statement<N: RaiseStatementPrepare + ?Sized>(node: &mut N, over
     Ok(())
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum PassStatementNode {
     #[kind(kind::PASS_STATEMENT)]
@@ -16891,7 +16887,7 @@ impl ::sittir_core::render::Render for PassStatementNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum BreakStatementNode {
     #[kind(kind::BREAK_STATEMENT)]
@@ -16942,7 +16938,7 @@ impl ::sittir_core::render::Render for BreakStatementNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum ContinueStatementNode {
     #[kind(kind::CONTINUE_STATEMENT)]
@@ -16993,8 +16989,8 @@ impl ::sittir_core::render::Render for ContinueStatementNode {
     }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::IF_STATEMENT, layout = [kind::IF_KEYWORD, kind::COLON], words = 5, order = [condition, consequence, alternative], edges = ([token(kind::IF_KEYWORD)], [slot(alternative), slot(consequence)]), fields = IfStatementFields, prepare = IfStatementPrepare, view = IfStatementNodeRecord, prepare_fn = prepare_if_statement)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::IF_STATEMENT, layout = [kind::IF_KEYWORD, kind::COLON], words = 5, order = [condition, consequence, alternative], edges =([token(kind::IF_KEYWORD)], [slot(alternative), slot(consequence)]), fields = IfStatementFields, prepare = IfStatementPrepare, view = IfStatementNodeRecord, prepare_fn = prepare_if_statement)]
 pub struct IfStatementNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -17076,8 +17072,8 @@ fn prepare_if_statement<N: IfStatementPrepare + ?Sized>(node: &mut N, overlay: &
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::ELIF_CLAUSE, layout = [kind::ELIF_KEYWORD, kind::COLON], words = 5, order = [condition, consequence, alternative], edges = ([token(kind::ELIF_KEYWORD)], [slot(alternative), slot(consequence)]), fields = ElifClauseFields, prepare = ElifClausePrepare, view = ElifClauseNodeRecord, prepare_fn = prepare_elif_clause)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::ELIF_CLAUSE, layout = [kind::ELIF_KEYWORD, kind::COLON], words = 5, order = [condition, consequence, alternative], edges =([token(kind::ELIF_KEYWORD)], [slot(alternative), slot(consequence)]), fields = ElifClauseFields, prepare = ElifClausePrepare, view = ElifClauseNodeRecord, prepare_fn = prepare_elif_clause)]
 pub struct ElifClauseNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -17159,8 +17155,8 @@ fn prepare_elif_clause<N: ElifClausePrepare + ?Sized>(node: &mut N, overlay: &mu
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::ELSE_CLAUSE, layout = [kind::ELSE_KEYWORD, kind::COLON], words = 3, order = [body], edges = ([token(kind::ELSE_KEYWORD)], [slot(body)]), fields = ElseClauseFields, prepare = ElseClausePrepare, view = ElseClauseNodeRecord, prepare_fn = prepare_else_clause)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::ELSE_CLAUSE, layout = [kind::ELSE_KEYWORD, kind::COLON], words = 3, order = [body], edges =([token(kind::ELSE_KEYWORD)], [slot(body)]), fields = ElseClauseFields, prepare = ElseClausePrepare, view = ElseClauseNodeRecord, prepare_fn = prepare_else_clause)]
 pub struct ElseClauseNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -17234,8 +17230,8 @@ fn prepare_else_clause<N: ElseClausePrepare + ?Sized>(node: &mut N, overlay: &mu
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::MATCH_STATEMENT, layout = [kind::MATCH_KEYWORD, kind::COLON], words = 4, order = [subject, body], edges = ([token(kind::MATCH_KEYWORD)], [slot(body)]), fields = MatchStatementFields, prepare = MatchStatementPrepare, view = MatchStatementNodeRecord, prepare_fn = prepare_match_statement)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::MATCH_STATEMENT, layout = [kind::MATCH_KEYWORD, kind::COLON], words = 4, order = [subject, body], edges =([token(kind::MATCH_KEYWORD)], [slot(body)]), fields = MatchStatementFields, prepare = MatchStatementPrepare, view = MatchStatementNodeRecord, prepare_fn = prepare_match_statement)]
 pub struct MatchStatementNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -17313,8 +17309,8 @@ fn prepare_match_statement<N: MatchStatementPrepare + ?Sized>(node: &mut N, over
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::_MATCH_BLOCK, layout = [kind::_INDENT, kind::_DEDENT], words = 3, order = [alternative], edges = ([token(kind::_INDENT)], [token(kind::_DEDENT)]), fields = MatchBlockFields, prepare = MatchBlockPrepare, view = MatchBlockNodeRecord, prepare_fn = prepare_match_block)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::_MATCH_BLOCK, layout = [kind::_INDENT, kind::_DEDENT], words = 3, order = [alternative], edges =([token(kind::_INDENT)], [token(kind::_DEDENT)]), fields = MatchBlockFields, prepare = MatchBlockPrepare, view = MatchBlockNodeRecord, prepare_fn = prepare_match_block)]
 pub struct MatchBlockNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -17393,8 +17389,8 @@ fn prepare_match_block<N: MatchBlockPrepare + ?Sized>(node: &mut N, overlay: &mu
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::CASE_CLAUSE, layout = [kind::CASE_KEYWORD, kind::COLON], words = 5, order = [pattern, guard, body], edges = ([token(kind::CASE_KEYWORD)], [slot(body)]), fields = CaseClauseFields, prepare = CaseClausePrepare, view = CaseClauseNodeRecord, prepare_fn = prepare_case_clause)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::CASE_CLAUSE, layout = [kind::CASE_KEYWORD, kind::COLON], words = 5, order = [pattern, guard, body], edges =([token(kind::CASE_KEYWORD)], [slot(body)]), fields = CaseClauseFields, prepare = CaseClausePrepare, view = CaseClauseNodeRecord, prepare_fn = prepare_case_clause)]
 pub struct CaseClauseNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -17476,8 +17472,8 @@ fn prepare_case_clause<N: CaseClausePrepare + ?Sized>(node: &mut N, overlay: &mu
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::FOR_STATEMENT, layout = [kind::FOR_KEYWORD, kind::IN_KEYWORD, kind::COLON], words = 7, order = [async_, target, iterable, body, alternative], edges = ([slot(async_), token(kind::FOR_KEYWORD)], [slot(alternative), slot(body)]), fields = ForStatementFields, prepare = ForStatementPrepare, view = ForStatementNodeRecord, prepare_fn = prepare_for_statement)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::FOR_STATEMENT, layout = [kind::FOR_KEYWORD, kind::IN_KEYWORD, kind::COLON], words = 7, order = [async_, target, iterable, body, alternative], edges =([slot(async_), token(kind::FOR_KEYWORD)], [slot(alternative), slot(body)]), fields = ForStatementFields, prepare = ForStatementPrepare, view = ForStatementNodeRecord, prepare_fn = prepare_for_statement)]
 pub struct ForStatementNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -17566,8 +17562,8 @@ fn prepare_for_statement<N: ForStatementPrepare + ?Sized>(node: &mut N, overlay:
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::WHILE_STATEMENT, layout = [kind::WHILE_KEYWORD, kind::COLON], words = 5, order = [condition, body, alternative], edges = ([token(kind::WHILE_KEYWORD)], [slot(alternative), slot(body)]), fields = WhileStatementFields, prepare = WhileStatementPrepare, view = WhileStatementNodeRecord, prepare_fn = prepare_while_statement)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::WHILE_STATEMENT, layout = [kind::WHILE_KEYWORD, kind::COLON], words = 5, order = [condition, body, alternative], edges =([token(kind::WHILE_KEYWORD)], [slot(alternative), slot(body)]), fields = WhileStatementFields, prepare = WhileStatementPrepare, view = WhileStatementNodeRecord, prepare_fn = prepare_while_statement)]
 pub struct WhileStatementNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -17649,8 +17645,8 @@ fn prepare_while_statement<N: WhileStatementPrepare + ?Sized>(node: &mut N, over
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::TRY_STATEMENT, layout = [kind::TRY_KEYWORD, kind::COLON], words = 6, order = [body, handlers, else_clause, finally_clause], edges = ([token(kind::TRY_KEYWORD)], [slot(finally_clause), slot(else_clause), slot(handlers), slot(body)]), fields = TryStatementFields, prepare = TryStatementPrepare, view = TryStatementNodeRecord, prepare_fn = prepare_try_statement)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::TRY_STATEMENT, layout = [kind::TRY_KEYWORD, kind::COLON], words = 6, order = [body, handlers, else_clause, finally_clause], edges =([token(kind::TRY_KEYWORD)], [slot(finally_clause), slot(else_clause), slot(handlers), slot(body)]), fields = TryStatementFields, prepare = TryStatementPrepare, view = TryStatementNodeRecord, prepare_fn = prepare_try_statement)]
 pub struct TryStatementNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -17741,8 +17737,8 @@ fn prepare_try_statement<N: TryStatementPrepare + ?Sized>(node: &mut N, overlay:
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::EXCEPT_CLAUSE, layout = [kind::EXCEPT_KEYWORD, kind::COLON], words = 5, order = [group, exception, body], edges = ([token(kind::EXCEPT_KEYWORD)], [slot(body)]), fields = ExceptClauseFields, prepare = ExceptClausePrepare, view = ExceptClauseNodeRecord, prepare_fn = prepare_except_clause)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::EXCEPT_CLAUSE, layout = [kind::EXCEPT_KEYWORD, kind::COLON], words = 5, order = [group, exception, body], edges =([token(kind::EXCEPT_KEYWORD)], [slot(body)]), fields = ExceptClauseFields, prepare = ExceptClausePrepare, view = ExceptClauseNodeRecord, prepare_fn = prepare_except_clause)]
 pub struct ExceptClauseNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -17823,8 +17819,8 @@ fn prepare_except_clause<N: ExceptClausePrepare + ?Sized>(node: &mut N, overlay:
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::FINALLY_CLAUSE, layout = [kind::FINALLY_KEYWORD, kind::COLON], words = 3, order = [body], edges = ([token(kind::FINALLY_KEYWORD)], [slot(body)]), fields = FinallyClauseFields, prepare = FinallyClausePrepare, view = FinallyClauseNodeRecord, prepare_fn = prepare_finally_clause)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::FINALLY_CLAUSE, layout = [kind::FINALLY_KEYWORD, kind::COLON], words = 3, order = [body], edges =([token(kind::FINALLY_KEYWORD)], [slot(body)]), fields = FinallyClauseFields, prepare = FinallyClausePrepare, view = FinallyClauseNodeRecord, prepare_fn = prepare_finally_clause)]
 pub struct FinallyClauseNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -17898,8 +17894,8 @@ fn prepare_finally_clause<N: FinallyClausePrepare + ?Sized>(node: &mut N, overla
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::WITH_STATEMENT, layout = [kind::WITH_KEYWORD, kind::COLON], words = 5, order = [async_, resources, body], edges = ([slot(async_), token(kind::WITH_KEYWORD)], [slot(body)]), fields = WithStatementFields, prepare = WithStatementPrepare, view = WithStatementNodeRecord, prepare_fn = prepare_with_statement)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::WITH_STATEMENT, layout = [kind::WITH_KEYWORD, kind::COLON], words = 5, order = [async_, resources, body], edges =([slot(async_), token(kind::WITH_KEYWORD)], [slot(body)]), fields = WithStatementFields, prepare = WithStatementPrepare, view = WithStatementNodeRecord, prepare_fn = prepare_with_statement)]
 pub struct WithStatementNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -17980,8 +17976,8 @@ fn prepare_with_statement<N: WithStatementPrepare + ?Sized>(node: &mut N, overla
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::WITH_ITEM, words = 3, order = [value], edges = ([slot(value)], [slot(value)]), fields = WithItemFields, prepare = WithItemPrepare, view = WithItemNodeRecord, prepare_fn = prepare_with_item)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::WITH_ITEM, words = 3, order = [value], edges =([slot(value)], [slot(value)]), fields = WithItemFields, prepare = WithItemPrepare, view = WithItemNodeRecord, prepare_fn = prepare_with_item)]
 pub struct WithItemNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -18054,8 +18050,8 @@ fn prepare_with_item<N: WithItemPrepare + ?Sized>(node: &mut N, overlay: &mut N:
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::FUNCTION_DEFINITION, displays = [kind::_METHOD_DECLARATION], layout = [kind::DEF_KEYWORD, kind::DASH_GT, kind::COLON], words = 8, order = [async_, name, type_parameters, parameters, return_type, body], edges = ([slot(async_), token(kind::DEF_KEYWORD)], [slot(body)]), fields = FunctionDefinitionFields, prepare = FunctionDefinitionPrepare, view = FunctionDefinitionNodeRecord, prepare_fn = prepare_function_definition)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::FUNCTION_DEFINITION, displays = [kind::_METHOD_DECLARATION], layout = [kind::DEF_KEYWORD, kind::DASH_GT, kind::COLON], words = 8, order = [async_, name, type_parameters, parameters, return_type, body], edges =([slot(async_), token(kind::DEF_KEYWORD)], [slot(body)]), fields = FunctionDefinitionFields, prepare = FunctionDefinitionPrepare, view = FunctionDefinitionNodeRecord, prepare_fn = prepare_function_definition)]
 pub struct FunctionDefinitionNode {
     #[wire(key = "$type")]
     pub kind: KindId,
@@ -18150,8 +18146,8 @@ fn prepare_function_definition<N: FunctionDefinitionPrepare + ?Sized>(node: &mut
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::PARAMETERS, min_depth = 2, layout = [kind::LPAREN, kind::RPAREN], words = 3, order = [elements], edges = ([token(kind::LPAREN)], [token(kind::RPAREN)]), fields = ParametersFields, prepare = ParametersPrepare, view = ParametersNodeRecord, prepare_fn = prepare_parameters)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::PARAMETERS, min_depth = 2, layout = [kind::LPAREN, kind::RPAREN], words = 3, order = [elements], edges =([token(kind::LPAREN)], [token(kind::RPAREN)]), fields = ParametersFields, prepare = ParametersPrepare, view = ParametersNodeRecord, prepare_fn = prepare_parameters)]
 pub struct ParametersNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -18225,8 +18221,8 @@ fn prepare_parameters<N: ParametersPrepare + ?Sized>(node: &mut N, overlay: &mut
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::LAMBDA_PARAMETERS, min_depth = 2, words = 3, order = [parameters_elements], edges = ([slot(parameters_elements)], [slot(parameters_elements)]), fields = LambdaParametersFields, prepare = LambdaParametersPrepare, view = LambdaParametersNodeRecord, prepare_fn = prepare_lambda_parameters)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::LAMBDA_PARAMETERS, min_depth = 2, words = 3, order = [parameters_elements], edges =([slot(parameters_elements)], [slot(parameters_elements)]), fields = LambdaParametersFields, prepare = LambdaParametersPrepare, view = LambdaParametersNodeRecord, prepare_fn = prepare_lambda_parameters)]
 pub struct LambdaParametersNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -18299,8 +18295,8 @@ fn prepare_lambda_parameters<N: LambdaParametersPrepare + ?Sized>(node: &mut N, 
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::LIST_SPLAT, layout = [kind::STAR | kind::STAR2], words = 3, order = [expression], edges = ([token(kind::STAR)], [slot(expression)]), fields = ListSplatFields, prepare = ListSplatPrepare, view = ListSplatNodeRecord, prepare_fn = prepare_list_splat)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::LIST_SPLAT, layout = [kind::STAR | kind::STAR2], words = 3, order = [expression], edges =([token(kind::STAR)], [slot(expression)]), fields = ListSplatFields, prepare = ListSplatPrepare, view = ListSplatNodeRecord, prepare_fn = prepare_list_splat)]
 pub struct ListSplatNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -18374,8 +18370,8 @@ fn prepare_list_splat<N: ListSplatPrepare + ?Sized>(node: &mut N, overlay: &mut 
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::DICTIONARY_SPLAT, layout = [kind::STAR_STAR], words = 3, order = [expression], edges = ([token(kind::STAR_STAR)], [slot(expression)]), fields = DictionarySplatFields, prepare = DictionarySplatPrepare, view = DictionarySplatNodeRecord, prepare_fn = prepare_dictionary_splat)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::DICTIONARY_SPLAT, layout = [kind::STAR_STAR], words = 3, order = [expression], edges =([token(kind::STAR_STAR)], [slot(expression)]), fields = DictionarySplatFields, prepare = DictionarySplatPrepare, view = DictionarySplatNodeRecord, prepare_fn = prepare_dictionary_splat)]
 pub struct DictionarySplatNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -18449,8 +18445,8 @@ fn prepare_dictionary_splat<N: DictionarySplatPrepare + ?Sized>(node: &mut N, ov
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::GLOBAL_STATEMENT, layout = [kind::GLOBAL_KEYWORD], words = 3, order = [names], edges = ([token(kind::GLOBAL_KEYWORD)], [slot(names)]), fields = GlobalStatementFields, prepare = GlobalStatementPrepare, view = GlobalStatementNodeRecord, prepare_fn = prepare_global_statement)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::GLOBAL_STATEMENT, layout = [kind::GLOBAL_KEYWORD], words = 3, order = [names], edges =([token(kind::GLOBAL_KEYWORD)], [slot(names)]), fields = GlobalStatementFields, prepare = GlobalStatementPrepare, view = GlobalStatementNodeRecord, prepare_fn = prepare_global_statement)]
 pub struct GlobalStatementNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -18531,8 +18527,8 @@ fn prepare_global_statement<N: GlobalStatementPrepare + ?Sized>(node: &mut N, ov
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::NONLOCAL_STATEMENT, layout = [kind::NONLOCAL_KEYWORD], words = 3, order = [names], edges = ([token(kind::NONLOCAL_KEYWORD)], [slot(names)]), fields = NonlocalStatementFields, prepare = NonlocalStatementPrepare, view = NonlocalStatementNodeRecord, prepare_fn = prepare_nonlocal_statement)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::NONLOCAL_STATEMENT, layout = [kind::NONLOCAL_KEYWORD], words = 3, order = [names], edges =([token(kind::NONLOCAL_KEYWORD)], [slot(names)]), fields = NonlocalStatementFields, prepare = NonlocalStatementPrepare, view = NonlocalStatementNodeRecord, prepare_fn = prepare_nonlocal_statement)]
 pub struct NonlocalStatementNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -18613,8 +18609,8 @@ fn prepare_nonlocal_statement<N: NonlocalStatementPrepare + ?Sized>(node: &mut N
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::EXEC_STATEMENT, layout = [kind::EXEC_KEYWORD, kind::IN_KEYWORD, kind::COMMA], words = 5, order = [code, globals, locals], edges = ([token(kind::EXEC_KEYWORD)], [slot(locals), slot(globals), slot(code)]), fields = ExecStatementFields, prepare = ExecStatementPrepare, view = ExecStatementNodeRecord, prepare_fn = prepare_exec_statement)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::EXEC_STATEMENT, layout = [kind::EXEC_KEYWORD, kind::IN_KEYWORD, kind::COMMA], words = 5, order = [code, globals, locals], edges =([token(kind::EXEC_KEYWORD)], [slot(locals), slot(globals), slot(code)]), fields = ExecStatementFields, prepare = ExecStatementPrepare, view = ExecStatementNodeRecord, prepare_fn = prepare_exec_statement)]
 pub struct ExecStatementNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -18696,8 +18692,8 @@ fn prepare_exec_statement<N: ExecStatementPrepare + ?Sized>(node: &mut N, overla
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::TYPE_ALIAS_STATEMENT, layout = [kind::TYPE_KEYWORD, kind::EQ], words = 5, order = [name, type_parameters, value], edges = ([token(kind::TYPE_KEYWORD)], [slot(value)]), fields = TypeAliasStatementFields, prepare = TypeAliasStatementPrepare, view = TypeAliasStatementNodeRecord, prepare_fn = prepare_type_alias_statement)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::TYPE_ALIAS_STATEMENT, layout = [kind::TYPE_KEYWORD, kind::EQ], words = 5, order = [name, type_parameters, value], edges =([token(kind::TYPE_KEYWORD)], [slot(value)]), fields = TypeAliasStatementFields, prepare = TypeAliasStatementPrepare, view = TypeAliasStatementNodeRecord, prepare_fn = prepare_type_alias_statement)]
 pub struct TypeAliasStatementNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -18779,8 +18775,8 @@ fn prepare_type_alias_statement<N: TypeAliasStatementPrepare + ?Sized>(node: &mu
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::CLASS_DEFINITION, layout = [kind::CLASS_KEYWORD, kind::COLON], words = 6, order = [name, type_parameters, bases, body], edges = ([token(kind::CLASS_KEYWORD)], [slot(body)]), fields = ClassDefinitionFields, prepare = ClassDefinitionPrepare, view = ClassDefinitionNodeRecord, prepare_fn = prepare_class_definition)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::CLASS_DEFINITION, layout = [kind::CLASS_KEYWORD, kind::COLON], words = 6, order = [name, type_parameters, bases, body], edges =([token(kind::CLASS_KEYWORD)], [slot(body)]), fields = ClassDefinitionFields, prepare = ClassDefinitionPrepare, view = ClassDefinitionNodeRecord, prepare_fn = prepare_class_definition)]
 pub struct ClassDefinitionNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -18866,8 +18862,8 @@ fn prepare_class_definition<N: ClassDefinitionPrepare + ?Sized>(node: &mut N, ov
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::TYPE_PARAMETER, min_depth = 2, layout = [kind::LBRACK, kind::RBRACK], words = 3, order = [types], edges = ([token(kind::LBRACK)], [token(kind::RBRACK)]), fields = TypeParameterFields, prepare = TypeParameterPrepare, view = TypeParameterNodeRecord, prepare_fn = prepare_type_parameter)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::TYPE_PARAMETER, min_depth = 2, layout = [kind::LBRACK, kind::RBRACK], words = 3, order = [types], edges =([token(kind::LBRACK)], [token(kind::RBRACK)]), fields = TypeParameterFields, prepare = TypeParameterPrepare, view = TypeParameterNodeRecord, prepare_fn = prepare_type_parameter)]
 pub struct TypeParameterNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -18941,8 +18937,8 @@ fn prepare_type_parameter<N: TypeParameterPrepare + ?Sized>(node: &mut N, overla
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::PARENTHESIZED_LIST_SPLAT, layout = [kind::LPAREN, kind::RPAREN], words = 3, order = [expression], edges = ([token(kind::LPAREN)], [token(kind::RPAREN)]), fields = ParenthesizedListSplatFields, prepare = ParenthesizedListSplatPrepare, view = ParenthesizedListSplatNodeRecord, prepare_fn = prepare_parenthesized_list_splat)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::PARENTHESIZED_LIST_SPLAT, layout = [kind::LPAREN, kind::RPAREN], words = 3, order = [expression], edges =([token(kind::LPAREN)], [token(kind::RPAREN)]), fields = ParenthesizedListSplatFields, prepare = ParenthesizedListSplatPrepare, view = ParenthesizedListSplatNodeRecord, prepare_fn = prepare_parenthesized_list_splat)]
 pub struct ParenthesizedListSplatNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -19016,8 +19012,8 @@ fn prepare_parenthesized_list_splat<N: ParenthesizedListSplatPrepare + ?Sized>(n
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::ARGUMENT_LIST, min_depth = 2, layout = [kind::LPAREN, kind::RPAREN], words = 3, order = [arguments], edges = ([token(kind::LPAREN)], [token(kind::RPAREN)]), fields = ArgumentListFields, prepare = ArgumentListPrepare, view = ArgumentListNodeRecord, prepare_fn = prepare_argument_list)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::ARGUMENT_LIST, min_depth = 2, layout = [kind::LPAREN, kind::RPAREN], words = 3, order = [arguments], edges =([token(kind::LPAREN)], [token(kind::RPAREN)]), fields = ArgumentListFields, prepare = ArgumentListPrepare, view = ArgumentListNodeRecord, prepare_fn = prepare_argument_list)]
 pub struct ArgumentListNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -19091,8 +19087,8 @@ fn prepare_argument_list<N: ArgumentListPrepare + ?Sized>(node: &mut N, overlay:
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::DECORATED_DEFINITION, words = 4, order = [decorator, definition], edges = ([slot(decorator)], [slot(definition)]), fields = DecoratedDefinitionFields, prepare = DecoratedDefinitionPrepare, view = DecoratedDefinitionNodeRecord, prepare_fn = prepare_decorated_definition)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::DECORATED_DEFINITION, words = 4, order = [decorator, definition], edges =([slot(decorator)], [slot(definition)]), fields = DecoratedDefinitionFields, prepare = DecoratedDefinitionPrepare, view = DecoratedDefinitionNodeRecord, prepare_fn = prepare_decorated_definition)]
 pub struct DecoratedDefinitionNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -19175,8 +19171,8 @@ fn prepare_decorated_definition<N: DecoratedDefinitionPrepare + ?Sized>(node: &m
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::DECORATOR, layout = [kind::AT, kind::_NEWLINE], words = 3, order = [expression], edges = ([token(kind::AT)], [token(kind::_NEWLINE)]), fields = DecoratorFields, prepare = DecoratorPrepare, view = DecoratorNodeRecord, prepare_fn = prepare_decorator)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::DECORATOR, layout = [kind::AT, kind::_NEWLINE], words = 3, order = [expression], edges =([token(kind::AT)], [token(kind::_NEWLINE)]), fields = DecoratorFields, prepare = DecoratorPrepare, view = DecoratorNodeRecord, prepare_fn = prepare_decorator)]
 pub struct DecoratorNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -19250,8 +19246,8 @@ fn prepare_decorator<N: DecoratorPrepare + ?Sized>(node: &mut N, overlay: &mut N
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::BLOCK, layout = [kind::_DEDENT], words = 3, order = [statements], edges = ([slot(statements), token(kind::_DEDENT)], [token(kind::_DEDENT)]), fields = BlockFields, prepare = BlockPrepare, view = BlockNodeRecord, prepare_fn = prepare_block)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::BLOCK, layout = [kind::_DEDENT], words = 3, order = [statements], edges =([slot(statements), token(kind::_DEDENT)], [token(kind::_DEDENT)]), fields = BlockFields, prepare = BlockPrepare, view = BlockNodeRecord, prepare_fn = prepare_block)]
 pub struct BlockNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -19330,8 +19326,8 @@ fn prepare_block<N: BlockPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overla
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::EXPRESSION_LIST, item = elements, words = 3, order = [elements], edges = ([slot(elements)], [slot(elements)]), fields = ExpressionListFields, prepare = ExpressionListPrepare, view = ExpressionListNodeRecord, prepare_fn = prepare_expression_list)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::EXPRESSION_LIST, item = elements, words = 3, order = [elements], edges =([slot(elements)], [slot(elements)]), fields = ExpressionListFields, prepare = ExpressionListPrepare, view = ExpressionListNodeRecord, prepare_fn = prepare_expression_list)]
 pub struct ExpressionListNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -19417,8 +19413,8 @@ fn prepare_expression_list<N: ExpressionListPrepare + ?Sized>(node: &mut N, over
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::DOTTED_NAME, stamp = kind::decided_kind, words = 4, order = [qualifier, name], edges = ([slot(qualifier), slot(name)], [slot(name)]), fields = DottedNameFields, prepare = DottedNamePrepare, view = DottedNameNodeRecord, prepare_fn = prepare_dotted_name)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::DOTTED_NAME, stamp = kind::decided_kind, words = 4, order = [qualifier, name], edges =([slot(qualifier), slot(name)], [slot(name)]), fields = DottedNameFields, prepare = DottedNamePrepare, view = DottedNameNodeRecord, prepare_fn = prepare_dotted_name)]
 pub struct DottedNameNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -19496,8 +19492,8 @@ fn prepare_dotted_name<N: DottedNamePrepare + ?Sized>(node: &mut N, overlay: &mu
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::CASE_PATTERN, words = 3, order = [content], edges = ([slot(content)], [slot(content)]), fields = CasePatternFields, prepare = CasePatternPrepare, view = CasePatternNodeRecord, prepare_fn = prepare_case_pattern, seat_through = content)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::CASE_PATTERN, words = 3, order = [content], edges =([slot(content)], [slot(content)]), fields = CasePatternFields, prepare = CasePatternPrepare, view = CasePatternNodeRecord, prepare_fn = prepare_case_pattern, seat_through = content)]
 pub struct CasePatternNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -19570,8 +19566,8 @@ fn prepare_case_pattern<N: CasePatternPrepare + ?Sized>(node: &mut N, overlay: &
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::_SIMPLE_PATTERN, words = 3, order = [content], edges = ([slot(content)], [slot(content)]), fields = SimplePatternFields, prepare = SimplePatternPrepare, view = SimplePatternNodeRecord, prepare_fn = prepare_simple_pattern)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::_SIMPLE_PATTERN, words = 3, order = [content], edges =([slot(content)], [slot(content)]), fields = SimplePatternFields, prepare = SimplePatternPrepare, view = SimplePatternNodeRecord, prepare_fn = prepare_simple_pattern)]
 pub struct SimplePatternNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -19644,8 +19640,8 @@ fn prepare_simple_pattern<N: SimplePatternPrepare + ?Sized>(node: &mut N, overla
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::_CASE_AS_PATTERN, layout = [kind::AS_KEYWORD], words = 4, order = [case_pattern, identifier], edges = ([slot(case_pattern)], [slot(identifier)]), fields = CaseAsPatternFields, prepare = CaseAsPatternPrepare, view = CaseAsPatternNodeRecord, prepare_fn = prepare_case_as_pattern)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::_CASE_AS_PATTERN, layout = [kind::AS_KEYWORD], words = 4, order = [case_pattern, identifier], edges =([slot(case_pattern)], [slot(identifier)]), fields = CaseAsPatternFields, prepare = CaseAsPatternPrepare, view = CaseAsPatternNodeRecord, prepare_fn = prepare_case_as_pattern)]
 pub struct CaseAsPatternNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -19723,8 +19719,8 @@ fn prepare_case_as_pattern<N: CaseAsPatternPrepare + ?Sized>(node: &mut N, overl
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::UNION_PATTERN, words = 3, order = [patterns], edges = ([slot(patterns)], [slot(patterns)]), fields = UnionPatternFields, prepare = UnionPatternPrepare, view = UnionPatternNodeRecord, prepare_fn = prepare_union_pattern)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::UNION_PATTERN, words = 3, order = [patterns], edges =([slot(patterns)], [slot(patterns)]), fields = UnionPatternFields, prepare = UnionPatternPrepare, view = UnionPatternNodeRecord, prepare_fn = prepare_union_pattern)]
 pub struct UnionPatternNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -19805,8 +19801,8 @@ fn prepare_union_pattern<N: UnionPatternPrepare + ?Sized>(node: &mut N, overlay:
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::DICT_PATTERN, min_depth = 2, layout = [kind::LBRACE, kind::RBRACE], words = 3, order = [elements], edges = ([token(kind::LBRACE)], [token(kind::RBRACE)]), fields = DictPatternFields, prepare = DictPatternPrepare, view = DictPatternNodeRecord, prepare_fn = prepare_dict_pattern)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::DICT_PATTERN, min_depth = 2, layout = [kind::LBRACE, kind::RBRACE], words = 3, order = [elements], edges =([token(kind::LBRACE)], [token(kind::RBRACE)]), fields = DictPatternFields, prepare = DictPatternPrepare, view = DictPatternNodeRecord, prepare_fn = prepare_dict_pattern)]
 pub struct DictPatternNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -19880,8 +19876,8 @@ fn prepare_dict_pattern<N: DictPatternPrepare + ?Sized>(node: &mut N, overlay: &
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::_KEY_VALUE_PATTERN, layout = [kind::COLON], words = 4, order = [key, value], edges = ([slot(key)], [slot(value)]), fields = KeyValuePatternFields, prepare = KeyValuePatternPrepare, view = KeyValuePatternNodeRecord, prepare_fn = prepare_key_value_pattern)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::_KEY_VALUE_PATTERN, layout = [kind::COLON], words = 4, order = [key, value], edges =([slot(key)], [slot(value)]), fields = KeyValuePatternFields, prepare = KeyValuePatternPrepare, view = KeyValuePatternNodeRecord, prepare_fn = prepare_key_value_pattern)]
 pub struct KeyValuePatternNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -19959,8 +19955,8 @@ fn prepare_key_value_pattern<N: KeyValuePatternPrepare + ?Sized>(node: &mut N, o
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::KEYWORD_PATTERN, layout = [kind::EQ], words = 4, order = [member, pattern], edges = ([slot(member)], [slot(pattern)]), fields = KeywordPatternFields, prepare = KeywordPatternPrepare, view = KeywordPatternNodeRecord, prepare_fn = prepare_keyword_pattern)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::KEYWORD_PATTERN, layout = [kind::EQ], words = 4, order = [member, pattern], edges =([slot(member)], [slot(pattern)]), fields = KeywordPatternFields, prepare = KeywordPatternPrepare, view = KeywordPatternNodeRecord, prepare_fn = prepare_keyword_pattern)]
 pub struct KeywordPatternNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -20038,8 +20034,8 @@ fn prepare_keyword_pattern<N: KeywordPatternPrepare + ?Sized>(node: &mut N, over
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::CLASS_PATTERN, layout = [kind::LPAREN, kind::RPAREN], words = 4, order = [type_, arguments], edges = ([slot(type_)], [token(kind::RPAREN)]), fields = ClassPatternFields, prepare = ClassPatternPrepare, view = ClassPatternNodeRecord, prepare_fn = prepare_class_pattern)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::CLASS_PATTERN, layout = [kind::LPAREN, kind::RPAREN], words = 4, order = [type_, arguments], edges =([slot(type_)], [token(kind::RPAREN)]), fields = ClassPatternFields, prepare = ClassPatternPrepare, view = ClassPatternNodeRecord, prepare_fn = prepare_class_pattern)]
 pub struct ClassPatternNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -20117,8 +20113,8 @@ fn prepare_class_pattern<N: ClassPatternPrepare + ?Sized>(node: &mut N, overlay:
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::COMPLEX_PATTERN, words = 6, order = [negative, real, operator, imaginary], edges = ([slot(negative), slot(real)], [slot(imaginary)]), fields = ComplexPatternFields, prepare = ComplexPatternPrepare, view = ComplexPatternNodeRecord, prepare_fn = prepare_complex_pattern)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::COMPLEX_PATTERN, words = 6, order = [negative, real, operator, imaginary], edges =([slot(negative), slot(real)], [slot(imaginary)]), fields = ComplexPatternFields, prepare = ComplexPatternPrepare, view = ComplexPatternNodeRecord, prepare_fn = prepare_complex_pattern)]
 pub struct ComplexPatternNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -20203,8 +20199,8 @@ fn prepare_complex_pattern<N: ComplexPatternPrepare + ?Sized>(node: &mut N, over
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::_PARAMETERS_ELEMENTS, item = item, words = 3, order = [item], edges = ([slot(item)], [slot(item)]), fields = ParametersElementsFields, prepare = ParametersElementsPrepare, view = ParametersElementsNodeRecord, prepare_fn = prepare_parameters_elements)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::_PARAMETERS_ELEMENTS, item = item, words = 3, order = [item], edges =([slot(item)], [slot(item)]), fields = ParametersElementsFields, prepare = ParametersElementsPrepare, view = ParametersElementsNodeRecord, prepare_fn = prepare_parameters_elements)]
 pub struct ParametersElementsNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -20290,8 +20286,8 @@ fn prepare_parameters_elements<N: ParametersElementsPrepare + ?Sized>(node: &mut
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::_PATTERNS, item = item, words = 3, order = [item], edges = ([slot(item)], [slot(item)]), fields = PatternsFields, prepare = PatternsPrepare, view = PatternsNodeRecord, prepare_fn = prepare_patterns)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::_PATTERNS, item = item, words = 3, order = [item], edges =([slot(item)], [slot(item)]), fields = PatternsFields, prepare = PatternsPrepare, view = PatternsNodeRecord, prepare_fn = prepare_patterns)]
 pub struct PatternsNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -20377,8 +20373,8 @@ fn prepare_patterns<N: PatternsPrepare + ?Sized>(node: &mut N, overlay: &mut N::
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::TUPLE_PATTERN, min_depth = 2, layout = [kind::LPAREN, kind::RPAREN], words = 3, order = [elements], edges = ([token(kind::LPAREN)], [token(kind::RPAREN)]), fields = TuplePatternFields, prepare = TuplePatternPrepare, view = TuplePatternNodeRecord, prepare_fn = prepare_tuple_pattern)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::TUPLE_PATTERN, min_depth = 2, layout = [kind::LPAREN, kind::RPAREN], words = 3, order = [elements], edges =([token(kind::LPAREN)], [token(kind::RPAREN)]), fields = TuplePatternFields, prepare = TuplePatternPrepare, view = TuplePatternNodeRecord, prepare_fn = prepare_tuple_pattern)]
 pub struct TuplePatternNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -20452,8 +20448,8 @@ fn prepare_tuple_pattern<N: TuplePatternPrepare + ?Sized>(node: &mut N, overlay:
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::LIST_PATTERN, min_depth = 2, layout = [kind::LBRACK, kind::RBRACK], words = 3, order = [elements], edges = ([token(kind::LBRACK)], [token(kind::RBRACK)]), fields = ListPatternFields, prepare = ListPatternPrepare, view = ListPatternNodeRecord, prepare_fn = prepare_list_pattern)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::LIST_PATTERN, min_depth = 2, layout = [kind::LBRACK, kind::RBRACK], words = 3, order = [elements], edges =([token(kind::LBRACK)], [token(kind::RBRACK)]), fields = ListPatternFields, prepare = ListPatternPrepare, view = ListPatternNodeRecord, prepare_fn = prepare_list_pattern)]
 pub struct ListPatternNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -20527,8 +20523,8 @@ fn prepare_list_pattern<N: ListPatternPrepare + ?Sized>(node: &mut N, overlay: &
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::DEFAULT_PARAMETER, layout = [kind::EQ], words = 4, order = [name, default], edges = ([slot(name)], [slot(default)]), fields = DefaultParameterFields, prepare = DefaultParameterPrepare, view = DefaultParameterNodeRecord, prepare_fn = prepare_default_parameter)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::DEFAULT_PARAMETER, layout = [kind::EQ], words = 4, order = [name, default], edges =([slot(name)], [slot(default)]), fields = DefaultParameterFields, prepare = DefaultParameterPrepare, view = DefaultParameterNodeRecord, prepare_fn = prepare_default_parameter)]
 pub struct DefaultParameterNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -20606,8 +20602,8 @@ fn prepare_default_parameter<N: DefaultParameterPrepare + ?Sized>(node: &mut N, 
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::TYPED_DEFAULT_PARAMETER, layout = [kind::COLON, kind::EQ], words = 5, order = [name, type_, default], edges = ([slot(name)], [slot(default)]), fields = TypedDefaultParameterFields, prepare = TypedDefaultParameterPrepare, view = TypedDefaultParameterNodeRecord, prepare_fn = prepare_typed_default_parameter)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::TYPED_DEFAULT_PARAMETER, layout = [kind::COLON, kind::EQ], words = 5, order = [name, type_, default], edges =([slot(name)], [slot(default)]), fields = TypedDefaultParameterFields, prepare = TypedDefaultParameterPrepare, view = TypedDefaultParameterNodeRecord, prepare_fn = prepare_typed_default_parameter)]
 pub struct TypedDefaultParameterNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -20689,8 +20685,8 @@ fn prepare_typed_default_parameter<N: TypedDefaultParameterPrepare + ?Sized>(nod
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::AS_PATTERN, layout = [kind::AS_KEYWORD], words = 4, order = [expression, alias], edges = ([slot(expression)], [slot(alias)]), fields = AsPatternFields, prepare = AsPatternPrepare, view = AsPatternNodeRecord, prepare_fn = prepare_as_pattern)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::AS_PATTERN, layout = [kind::AS_KEYWORD], words = 4, order = [expression, alias], edges =([slot(expression)], [slot(alias)]), fields = AsPatternFields, prepare = AsPatternPrepare, view = AsPatternNodeRecord, prepare_fn = prepare_as_pattern)]
 pub struct AsPatternNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -20768,8 +20764,8 @@ fn prepare_as_pattern<N: AsPatternPrepare + ?Sized>(node: &mut N, overlay: &mut 
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::NOT_OPERATOR, layout = [kind::NOT_KEYWORD], words = 3, order = [argument], edges = ([token(kind::NOT_KEYWORD)], [slot(argument)]), fields = NotOperatorFields, prepare = NotOperatorPrepare, view = NotOperatorNodeRecord, prepare_fn = prepare_not_operator)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::NOT_OPERATOR, layout = [kind::NOT_KEYWORD], words = 3, order = [argument], edges =([token(kind::NOT_KEYWORD)], [slot(argument)]), fields = NotOperatorFields, prepare = NotOperatorPrepare, view = NotOperatorNodeRecord, prepare_fn = prepare_not_operator)]
 pub struct NotOperatorNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -20843,8 +20839,8 @@ fn prepare_not_operator<N: NotOperatorPrepare + ?Sized>(node: &mut N, overlay: &
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::BOOLEAN_OPERATOR, words = 5, order = [left, operator, right], edges = ([slot(left)], [slot(right)]), fields = BooleanOperatorFields, prepare = BooleanOperatorPrepare, view = BooleanOperatorNodeRecord, prepare_fn = prepare_boolean_operator)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::BOOLEAN_OPERATOR, words = 5, order = [left, operator, right], edges =([slot(left)], [slot(right)]), fields = BooleanOperatorFields, prepare = BooleanOperatorPrepare, view = BooleanOperatorNodeRecord, prepare_fn = prepare_boolean_operator)]
 pub struct BooleanOperatorNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -20926,8 +20922,8 @@ fn prepare_boolean_operator<N: BooleanOperatorPrepare + ?Sized>(node: &mut N, ov
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::BINARY_OPERATOR, words = 5, order = [left, operator, right], edges = ([slot(left)], [slot(right)]), fields = BinaryOperatorFields, prepare = BinaryOperatorPrepare, view = BinaryOperatorNodeRecord, prepare_fn = prepare_binary_operator)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::BINARY_OPERATOR, words = 5, order = [left, operator, right], edges =([slot(left)], [slot(right)]), fields = BinaryOperatorFields, prepare = BinaryOperatorPrepare, view = BinaryOperatorNodeRecord, prepare_fn = prepare_binary_operator)]
 pub struct BinaryOperatorNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -21009,8 +21005,8 @@ fn prepare_binary_operator<N: BinaryOperatorPrepare + ?Sized>(node: &mut N, over
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::UNARY_OPERATOR, words = 4, order = [operator, argument], edges = ([slot(operator)], [slot(argument)]), fields = UnaryOperatorFields, prepare = UnaryOperatorPrepare, view = UnaryOperatorNodeRecord, prepare_fn = prepare_unary_operator)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::UNARY_OPERATOR, words = 4, order = [operator, argument], edges =([slot(operator)], [slot(argument)]), fields = UnaryOperatorFields, prepare = UnaryOperatorPrepare, view = UnaryOperatorNodeRecord, prepare_fn = prepare_unary_operator)]
 pub struct UnaryOperatorNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -21088,8 +21084,8 @@ fn prepare_unary_operator<N: UnaryOperatorPrepare + ?Sized>(node: &mut N, overla
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::COMPARISON_OPERATOR, words = 4, order = [left, comparators], edges = ([slot(left)], [slot(comparators)]), fields = ComparisonOperatorFields, prepare = ComparisonOperatorPrepare, view = ComparisonOperatorNodeRecord, prepare_fn = prepare_comparison_operator)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::COMPARISON_OPERATOR, words = 4, order = [left, comparators], edges =([slot(left)], [slot(comparators)]), fields = ComparisonOperatorFields, prepare = ComparisonOperatorPrepare, view = ComparisonOperatorNodeRecord, prepare_fn = prepare_comparison_operator)]
 pub struct ComparisonOperatorNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -21172,8 +21168,8 @@ fn prepare_comparison_operator<N: ComparisonOperatorPrepare + ?Sized>(node: &mut
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::AUGMENTED_ASSIGNMENT, words = 5, order = [left, operator, right], edges = ([slot(left)], [slot(right)]), fields = AugmentedAssignmentFields, prepare = AugmentedAssignmentPrepare, view = AugmentedAssignmentNodeRecord, prepare_fn = prepare_augmented_assignment)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::AUGMENTED_ASSIGNMENT, words = 5, order = [left, operator, right], edges =([slot(left)], [slot(right)]), fields = AugmentedAssignmentFields, prepare = AugmentedAssignmentPrepare, view = AugmentedAssignmentNodeRecord, prepare_fn = prepare_augmented_assignment)]
 pub struct AugmentedAssignmentNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -21255,8 +21251,8 @@ fn prepare_augmented_assignment<N: AugmentedAssignmentPrepare + ?Sized>(node: &m
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::YIELD, layout = [kind::YIELD_KEYWORD], words = 3, order = [content], edges = ([token(kind::YIELD_KEYWORD)], [slot(content), token(kind::YIELD_KEYWORD)]), fields = YieldFields, prepare = YieldPrepare, view = YieldNodeRecord, prepare_fn = prepare_yield, seat_through = content)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::YIELD, layout = [kind::YIELD_KEYWORD], words = 3, order = [content], edges =([token(kind::YIELD_KEYWORD)], [slot(content), token(kind::YIELD_KEYWORD)]), fields = YieldFields, prepare = YieldPrepare, view = YieldNodeRecord, prepare_fn = prepare_yield, seat_through = content)]
 pub struct YieldNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -21330,8 +21326,8 @@ fn prepare_yield<N: YieldPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overla
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::ATTRIBUTE, layout = [kind::DOT], words = 4, order = [object, property], edges = ([slot(object)], [slot(property)]), fields = AttributeFields, prepare = AttributePrepare, view = AttributeNodeRecord, prepare_fn = prepare_attribute)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::ATTRIBUTE, layout = [kind::DOT], words = 4, order = [object, property], edges =([slot(object)], [slot(property)]), fields = AttributeFields, prepare = AttributePrepare, view = AttributeNodeRecord, prepare_fn = prepare_attribute)]
 pub struct AttributeNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -21409,8 +21405,8 @@ fn prepare_attribute<N: AttributePrepare + ?Sized>(node: &mut N, overlay: &mut N
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::SUBSCRIPT, layout = [kind::LBRACK, kind::RBRACK], words = 4, order = [object, index], edges = ([slot(object)], [token(kind::RBRACK)]), fields = SubscriptFields, prepare = SubscriptPrepare, view = SubscriptNodeRecord, prepare_fn = prepare_subscript)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::SUBSCRIPT, layout = [kind::LBRACK, kind::RBRACK], words = 4, order = [object, index], edges =([slot(object)], [token(kind::RBRACK)]), fields = SubscriptFields, prepare = SubscriptPrepare, view = SubscriptNodeRecord, prepare_fn = prepare_subscript)]
 pub struct SubscriptNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -21488,8 +21484,8 @@ fn prepare_subscript<N: SubscriptPrepare + ?Sized>(node: &mut N, overlay: &mut N
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::SLICE, layout = [kind::COLON], words = 5, order = [start, stop, step], edges = ([slot(start), token(kind::COLON)], [slot(step), slot(stop), token(kind::COLON)]), fields = SliceFields, prepare = SlicePrepare, view = SliceNodeRecord, prepare_fn = prepare_slice)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::SLICE, layout = [kind::COLON], words = 5, order = [start, stop, step], edges =([slot(start), token(kind::COLON)], [slot(step), slot(stop), token(kind::COLON)]), fields = SliceFields, prepare = SlicePrepare, view = SliceNodeRecord, prepare_fn = prepare_slice)]
 pub struct SliceNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -21571,7 +21567,7 @@ fn prepare_slice<N: SlicePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overla
     Ok(())
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum EllipsisNode {
     #[kind(kind::ELLIPSIS)]
@@ -21622,8 +21618,8 @@ impl ::sittir_core::render::Render for EllipsisNode {
     }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::CALL, words = 4, order = [callee, arguments], edges = ([slot(callee)], [slot(arguments)]), fields = CallFields, prepare = CallPrepare, view = CallNodeRecord, prepare_fn = prepare_call)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::CALL, words = 4, order = [callee, arguments], edges =([slot(callee)], [slot(arguments)]), fields = CallFields, prepare = CallPrepare, view = CallNodeRecord, prepare_fn = prepare_call)]
 pub struct CallNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -21701,8 +21697,8 @@ fn prepare_call<N: CallPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay,
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::TYPED_PARAMETER, layout = [kind::COLON], words = 4, order = [name, type_], edges = ([slot(name)], [slot(type_)]), fields = TypedParameterFields, prepare = TypedParameterPrepare, view = TypedParameterNodeRecord, prepare_fn = prepare_typed_parameter)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::TYPED_PARAMETER, layout = [kind::COLON], words = 4, order = [name, type_], edges =([slot(name)], [slot(type_)]), fields = TypedParameterFields, prepare = TypedParameterPrepare, view = TypedParameterNodeRecord, prepare_fn = prepare_typed_parameter)]
 pub struct TypedParameterNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -21780,8 +21776,8 @@ fn prepare_typed_parameter<N: TypedParameterPrepare + ?Sized>(node: &mut N, over
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::TYPE, words = 3, order = [content], edges = ([slot(content)], [slot(content)]), fields = TypeFields, prepare = TypePrepare, view = TypeNodeRecord, prepare_fn = prepare_type, seat_through = content)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::TYPE, words = 3, order = [content], edges =([slot(content)], [slot(content)]), fields = TypeFields, prepare = TypePrepare, view = TypeNodeRecord, prepare_fn = prepare_type, seat_through = content)]
 pub struct TypeNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -21854,8 +21850,8 @@ fn prepare_type<N: TypePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay,
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::SPLAT_TYPE, layout = [kind::STAR | kind::STAR2], words = 3, order = [type_], edges = ([token(kind::STAR)], [slot(type_)]), fields = SplatTypeFields, prepare = SplatTypePrepare, view = SplatTypeNodeRecord, prepare_fn = prepare_splat_type)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::SPLAT_TYPE, layout = [kind::STAR | kind::STAR2], words = 3, order = [type_], edges =([token(kind::STAR)], [slot(type_)]), fields = SplatTypeFields, prepare = SplatTypePrepare, view = SplatTypeNodeRecord, prepare_fn = prepare_splat_type)]
 pub struct SplatTypeNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -21929,8 +21925,8 @@ fn prepare_splat_type<N: SplatTypePrepare + ?Sized>(node: &mut N, overlay: &mut 
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::GENERIC_TYPE, words = 4, order = [type_, type_parameter], edges = ([slot(type_)], [slot(type_parameter)]), fields = GenericTypeFields, prepare = GenericTypePrepare, view = GenericTypeNodeRecord, prepare_fn = prepare_generic_type)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::GENERIC_TYPE, words = 4, order = [type_, type_parameter], edges =([slot(type_)], [slot(type_parameter)]), fields = GenericTypeFields, prepare = GenericTypePrepare, view = GenericTypeNodeRecord, prepare_fn = prepare_generic_type)]
 pub struct GenericTypeNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -22008,8 +22004,8 @@ fn prepare_generic_type<N: GenericTypePrepare + ?Sized>(node: &mut N, overlay: &
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::UNION_TYPE, words = 3, order = [types], edges = ([slot(types)], [slot(types)]), fields = UnionTypeFields, prepare = UnionTypePrepare, view = UnionTypeNodeRecord, prepare_fn = prepare_union_type)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::UNION_TYPE, words = 3, order = [types], edges =([slot(types)], [slot(types)]), fields = UnionTypeFields, prepare = UnionTypePrepare, view = UnionTypeNodeRecord, prepare_fn = prepare_union_type)]
 pub struct UnionTypeNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -22090,8 +22086,8 @@ fn prepare_union_type<N: UnionTypePrepare + ?Sized>(node: &mut N, overlay: &mut 
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::CONSTRAINED_TYPE, layout = [kind::COLON], words = 4, order = [base_type, constraint], edges = ([slot(base_type)], [slot(constraint)]), fields = ConstrainedTypeFields, prepare = ConstrainedTypePrepare, view = ConstrainedTypeNodeRecord, prepare_fn = prepare_constrained_type)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::CONSTRAINED_TYPE, layout = [kind::COLON], words = 4, order = [base_type, constraint], edges =([slot(base_type)], [slot(constraint)]), fields = ConstrainedTypeFields, prepare = ConstrainedTypePrepare, view = ConstrainedTypeNodeRecord, prepare_fn = prepare_constrained_type)]
 pub struct ConstrainedTypeNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -22169,8 +22165,8 @@ fn prepare_constrained_type<N: ConstrainedTypePrepare + ?Sized>(node: &mut N, ov
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::MEMBER_TYPE, layout = [kind::DOT], words = 4, order = [qualifier, name], edges = ([slot(qualifier)], [slot(name)]), fields = MemberTypeFields, prepare = MemberTypePrepare, view = MemberTypeNodeRecord, prepare_fn = prepare_member_type)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::MEMBER_TYPE, layout = [kind::DOT], words = 4, order = [qualifier, name], edges =([slot(qualifier)], [slot(name)]), fields = MemberTypeFields, prepare = MemberTypePrepare, view = MemberTypeNodeRecord, prepare_fn = prepare_member_type)]
 pub struct MemberTypeNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -22248,8 +22244,8 @@ fn prepare_member_type<N: MemberTypePrepare + ?Sized>(node: &mut N, overlay: &mu
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::KEYWORD_ARGUMENT, layout = [kind::EQ], words = 4, order = [parameter, value], edges = ([slot(parameter)], [slot(value)]), fields = KeywordArgumentFields, prepare = KeywordArgumentPrepare, view = KeywordArgumentNodeRecord, prepare_fn = prepare_keyword_argument)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::KEYWORD_ARGUMENT, layout = [kind::EQ], words = 4, order = [parameter, value], edges =([slot(parameter)], [slot(value)]), fields = KeywordArgumentFields, prepare = KeywordArgumentPrepare, view = KeywordArgumentNodeRecord, prepare_fn = prepare_keyword_argument)]
 pub struct KeywordArgumentNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -22327,8 +22323,8 @@ fn prepare_keyword_argument<N: KeywordArgumentPrepare + ?Sized>(node: &mut N, ov
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::LIST, min_depth = 2, layout = [kind::LBRACK, kind::RBRACK], words = 3, order = [elements], edges = ([token(kind::LBRACK)], [token(kind::RBRACK)]), fields = ListFields, prepare = ListPrepare, view = ListNodeRecord, prepare_fn = prepare_list)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::LIST, min_depth = 2, layout = [kind::LBRACK, kind::RBRACK], words = 3, order = [elements], edges =([token(kind::LBRACK)], [token(kind::RBRACK)]), fields = ListFields, prepare = ListPrepare, view = ListNodeRecord, prepare_fn = prepare_list)]
 pub struct ListNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -22402,8 +22398,8 @@ fn prepare_list<N: ListPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay,
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::SET, min_depth = 2, layout = [kind::LBRACE, kind::RBRACE], words = 3, order = [elements], edges = ([token(kind::LBRACE)], [token(kind::RBRACE)]), fields = SetFields, prepare = SetPrepare, view = SetNodeRecord, prepare_fn = prepare_set)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::SET, min_depth = 2, layout = [kind::LBRACE, kind::RBRACE], words = 3, order = [elements], edges =([token(kind::LBRACE)], [token(kind::RBRACE)]), fields = SetFields, prepare = SetPrepare, view = SetNodeRecord, prepare_fn = prepare_set)]
 pub struct SetNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -22477,8 +22473,8 @@ fn prepare_set<N: SetPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, c
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::TUPLE, min_depth = 2, layout = [kind::LPAREN, kind::RPAREN], words = 3, order = [elements], edges = ([token(kind::LPAREN)], [token(kind::RPAREN)]), fields = TupleFields, prepare = TuplePrepare, view = TupleNodeRecord, prepare_fn = prepare_tuple)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::TUPLE, min_depth = 2, layout = [kind::LPAREN, kind::RPAREN], words = 3, order = [elements], edges =([token(kind::LPAREN)], [token(kind::RPAREN)]), fields = TupleFields, prepare = TuplePrepare, view = TupleNodeRecord, prepare_fn = prepare_tuple)]
 pub struct TupleNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -22552,8 +22548,8 @@ fn prepare_tuple<N: TuplePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overla
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::DICTIONARY, min_depth = 2, layout = [kind::LBRACE, kind::RBRACE], words = 3, order = [elements], edges = ([token(kind::LBRACE)], [token(kind::RBRACE)]), fields = DictionaryFields, prepare = DictionaryPrepare, view = DictionaryNodeRecord, prepare_fn = prepare_dictionary)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::DICTIONARY, min_depth = 2, layout = [kind::LBRACE, kind::RBRACE], words = 3, order = [elements], edges =([token(kind::LBRACE)], [token(kind::RBRACE)]), fields = DictionaryFields, prepare = DictionaryPrepare, view = DictionaryNodeRecord, prepare_fn = prepare_dictionary)]
 pub struct DictionaryNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -22627,8 +22623,8 @@ fn prepare_dictionary<N: DictionaryPrepare + ?Sized>(node: &mut N, overlay: &mut
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::PAIR, layout = [kind::COLON], words = 4, order = [key, value], edges = ([slot(key)], [slot(value)]), fields = PairFields, prepare = PairPrepare, view = PairNodeRecord, prepare_fn = prepare_pair)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::PAIR, layout = [kind::COLON], words = 4, order = [key, value], edges =([slot(key)], [slot(value)]), fields = PairFields, prepare = PairPrepare, view = PairNodeRecord, prepare_fn = prepare_pair)]
 pub struct PairNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -22706,8 +22702,8 @@ fn prepare_pair<N: PairPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay,
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::LIST_COMPREHENSION, layout = [kind::LBRACK, kind::RBRACK], words = 4, order = [body, clauses], edges = ([token(kind::LBRACK)], [token(kind::RBRACK)]), fields = ListComprehensionFields, prepare = ListComprehensionPrepare, view = ListComprehensionNodeRecord, prepare_fn = prepare_list_comprehension)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::LIST_COMPREHENSION, layout = [kind::LBRACK, kind::RBRACK], words = 4, order = [body, clauses], edges =([token(kind::LBRACK)], [token(kind::RBRACK)]), fields = ListComprehensionFields, prepare = ListComprehensionPrepare, view = ListComprehensionNodeRecord, prepare_fn = prepare_list_comprehension)]
 pub struct ListComprehensionNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -22785,8 +22781,8 @@ fn prepare_list_comprehension<N: ListComprehensionPrepare + ?Sized>(node: &mut N
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::DICTIONARY_COMPREHENSION, layout = [kind::LBRACE, kind::RBRACE], words = 4, order = [body, clauses], edges = ([token(kind::LBRACE)], [token(kind::RBRACE)]), fields = DictionaryComprehensionFields, prepare = DictionaryComprehensionPrepare, view = DictionaryComprehensionNodeRecord, prepare_fn = prepare_dictionary_comprehension)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::DICTIONARY_COMPREHENSION, layout = [kind::LBRACE, kind::RBRACE], words = 4, order = [body, clauses], edges =([token(kind::LBRACE)], [token(kind::RBRACE)]), fields = DictionaryComprehensionFields, prepare = DictionaryComprehensionPrepare, view = DictionaryComprehensionNodeRecord, prepare_fn = prepare_dictionary_comprehension)]
 pub struct DictionaryComprehensionNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -22864,8 +22860,8 @@ fn prepare_dictionary_comprehension<N: DictionaryComprehensionPrepare + ?Sized>(
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::SET_COMPREHENSION, layout = [kind::LBRACE, kind::RBRACE], words = 4, order = [body, clauses], edges = ([token(kind::LBRACE)], [token(kind::RBRACE)]), fields = SetComprehensionFields, prepare = SetComprehensionPrepare, view = SetComprehensionNodeRecord, prepare_fn = prepare_set_comprehension)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::SET_COMPREHENSION, layout = [kind::LBRACE, kind::RBRACE], words = 4, order = [body, clauses], edges =([token(kind::LBRACE)], [token(kind::RBRACE)]), fields = SetComprehensionFields, prepare = SetComprehensionPrepare, view = SetComprehensionNodeRecord, prepare_fn = prepare_set_comprehension)]
 pub struct SetComprehensionNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -22943,8 +22939,8 @@ fn prepare_set_comprehension<N: SetComprehensionPrepare + ?Sized>(node: &mut N, 
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::GENERATOR_EXPRESSION, layout = [kind::LPAREN, kind::RPAREN], words = 4, order = [body, clauses], edges = ([token(kind::LPAREN)], [token(kind::RPAREN)]), fields = GeneratorExpressionFields, prepare = GeneratorExpressionPrepare, view = GeneratorExpressionNodeRecord, prepare_fn = prepare_generator_expression)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::GENERATOR_EXPRESSION, layout = [kind::LPAREN, kind::RPAREN], words = 4, order = [body, clauses], edges =([token(kind::LPAREN)], [token(kind::RPAREN)]), fields = GeneratorExpressionFields, prepare = GeneratorExpressionPrepare, view = GeneratorExpressionNodeRecord, prepare_fn = prepare_generator_expression)]
 pub struct GeneratorExpressionNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -23022,8 +23018,8 @@ fn prepare_generator_expression<N: GeneratorExpressionPrepare + ?Sized>(node: &m
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::PARENTHESIZED_EXPRESSION, layout = [kind::LPAREN, kind::RPAREN], words = 3, order = [expression], edges = ([token(kind::LPAREN)], [token(kind::RPAREN)]), fields = ParenthesizedExpressionFields, prepare = ParenthesizedExpressionPrepare, view = ParenthesizedExpressionNodeRecord, prepare_fn = prepare_parenthesized_expression)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::PARENTHESIZED_EXPRESSION, layout = [kind::LPAREN, kind::RPAREN], words = 3, order = [expression], edges =([token(kind::LPAREN)], [token(kind::RPAREN)]), fields = ParenthesizedExpressionFields, prepare = ParenthesizedExpressionPrepare, view = ParenthesizedExpressionNodeRecord, prepare_fn = prepare_parenthesized_expression)]
 pub struct ParenthesizedExpressionNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -23097,8 +23093,8 @@ fn prepare_parenthesized_expression<N: ParenthesizedExpressionPrepare + ?Sized>(
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::_COLLECTION_ELEMENTS, item = item, words = 3, order = [item], edges = ([slot(item)], [slot(item)]), fields = CollectionElementsFields, prepare = CollectionElementsPrepare, view = CollectionElementsNodeRecord, prepare_fn = prepare_collection_elements)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::_COLLECTION_ELEMENTS, item = item, words = 3, order = [item], edges =([slot(item)], [slot(item)]), fields = CollectionElementsFields, prepare = CollectionElementsPrepare, view = CollectionElementsNodeRecord, prepare_fn = prepare_collection_elements)]
 pub struct CollectionElementsNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -23184,8 +23180,8 @@ fn prepare_collection_elements<N: CollectionElementsPrepare + ?Sized>(node: &mut
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::FOR_IN_CLAUSE, layout = [kind::FOR_KEYWORD, kind::IN_KEYWORD], words = 6, order = [async_, target, iterables, trailing_comma], edges = ([slot(async_), token(kind::FOR_KEYWORD)], [slot(trailing_comma), slot(iterables)]), fields = ForInClauseFields, prepare = ForInClausePrepare, view = ForInClauseNodeRecord, prepare_fn = prepare_for_in_clause)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::FOR_IN_CLAUSE, layout = [kind::FOR_KEYWORD, kind::IN_KEYWORD], words = 6, order = [async_, target, iterables, trailing_comma], edges =([slot(async_), token(kind::FOR_KEYWORD)], [slot(trailing_comma), slot(iterables)]), fields = ForInClauseFields, prepare = ForInClausePrepare, view = ForInClauseNodeRecord, prepare_fn = prepare_for_in_clause)]
 pub struct ForInClauseNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -23279,8 +23275,8 @@ fn prepare_for_in_clause<N: ForInClausePrepare + ?Sized>(node: &mut N, overlay: 
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::IF_CLAUSE, layout = [kind::IF_KEYWORD], words = 3, order = [condition], edges = ([token(kind::IF_KEYWORD)], [slot(condition)]), fields = IfClauseFields, prepare = IfClausePrepare, view = IfClauseNodeRecord, prepare_fn = prepare_if_clause)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::IF_CLAUSE, layout = [kind::IF_KEYWORD], words = 3, order = [condition], edges =([token(kind::IF_KEYWORD)], [slot(condition)]), fields = IfClauseFields, prepare = IfClausePrepare, view = IfClauseNodeRecord, prepare_fn = prepare_if_clause)]
 pub struct IfClauseNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -23354,8 +23350,8 @@ fn prepare_if_clause<N: IfClausePrepare + ?Sized>(node: &mut N, overlay: &mut N:
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::CONDITIONAL_EXPRESSION, layout = [kind::IF_KEYWORD, kind::ELSE_KEYWORD], words = 5, order = [consequence, condition, alternative], edges = ([slot(consequence)], [slot(alternative)]), fields = ConditionalExpressionFields, prepare = ConditionalExpressionPrepare, view = ConditionalExpressionNodeRecord, prepare_fn = prepare_conditional_expression)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::CONDITIONAL_EXPRESSION, layout = [kind::IF_KEYWORD, kind::ELSE_KEYWORD], words = 5, order = [consequence, condition, alternative], edges =([slot(consequence)], [slot(alternative)]), fields = ConditionalExpressionFields, prepare = ConditionalExpressionPrepare, view = ConditionalExpressionNodeRecord, prepare_fn = prepare_conditional_expression)]
 pub struct ConditionalExpressionNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -23437,8 +23433,8 @@ fn prepare_conditional_expression<N: ConditionalExpressionPrepare + ?Sized>(node
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::CONCATENATED_STRING, words = 3, order = [string], edges = ([slot(string)], [slot(string)]), fields = ConcatenatedStringFields, prepare = ConcatenatedStringPrepare, view = ConcatenatedStringNodeRecord, prepare_fn = prepare_concatenated_string)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::CONCATENATED_STRING, words = 3, order = [string], edges =([slot(string)], [slot(string)]), fields = ConcatenatedStringFields, prepare = ConcatenatedStringPrepare, view = ConcatenatedStringNodeRecord, prepare_fn = prepare_concatenated_string)]
 pub struct ConcatenatedStringNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -23517,8 +23513,8 @@ fn prepare_concatenated_string<N: ConcatenatedStringPrepare + ?Sized>(node: &mut
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::STRING, words = 5, order = [string_start, content, string_end], edges = ([slot(string_start)], [slot(string_end)]), fields = StringFields, prepare = StringPrepare, view = StringNodeRecord, prepare_fn = prepare_string)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::STRING, words = 5, order = [string_start, content, string_end], edges =([slot(string_start)], [slot(string_end)]), fields = StringFields, prepare = StringPrepare, view = StringNodeRecord, prepare_fn = prepare_string)]
 pub struct StringNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -23602,8 +23598,8 @@ fn prepare_string<N: StringPrepare + ?Sized>(node: &mut N, overlay: &mut N::Over
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::STRING_CONTENT, words = 3, order = [elements], edges = ([slot(elements)], [slot(elements)]), fields = StringContentFields, prepare = StringContentPrepare, view = StringContentNodeRecord, prepare_fn = prepare_string_content)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::STRING_CONTENT, words = 3, order = [elements], edges =([slot(elements)], [slot(elements)]), fields = StringContentFields, prepare = StringContentPrepare, view = StringContentNodeRecord, prepare_fn = prepare_string_content)]
 pub struct StringContentNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -23677,8 +23673,8 @@ fn prepare_string_content<N: StringContentPrepare + ?Sized>(node: &mut N, overla
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::INTERPOLATION, displays = [kind::_FORMAT_EXPRESSION], layout = [kind::LBRACE, kind::RBRACE], words = 6, order = [expression, debug, conversion, format_spec], edges = ([token(kind::LBRACE)], [token(kind::RBRACE)]), fields = InterpolationFields, prepare = InterpolationPrepare, view = InterpolationNodeRecord, prepare_fn = prepare_interpolation)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::INTERPOLATION, displays = [kind::_FORMAT_EXPRESSION], layout = [kind::LBRACE, kind::RBRACE], words = 6, order = [expression, debug, conversion, format_spec], edges =([token(kind::LBRACE)], [token(kind::RBRACE)]), fields = InterpolationFields, prepare = InterpolationPrepare, view = InterpolationNodeRecord, prepare_fn = prepare_interpolation)]
 pub struct InterpolationNode {
     #[wire(key = "$type")]
     pub kind: KindId,
@@ -23764,7 +23760,7 @@ fn prepare_interpolation<N: InterpolationPrepare + ?Sized>(node: &mut N, overlay
     Ok(())
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum NotEscapeSequenceNode {
     #[kind(kind::_NOT_ESCAPE_SEQUENCE)]
@@ -23795,8 +23791,8 @@ impl ::sittir_core::render::Render for NotEscapeSequenceNode {
     }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::FORMAT_SPECIFIER, layout = [kind::COLON], words = 3, order = [elements], edges = ([token(kind::COLON)], [slot(elements), token(kind::COLON)]), fields = FormatSpecifierFields, prepare = FormatSpecifierPrepare, view = FormatSpecifierNodeRecord, prepare_fn = prepare_format_specifier)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::FORMAT_SPECIFIER, layout = [kind::COLON], words = 3, order = [elements], edges =([token(kind::COLON)], [slot(elements), token(kind::COLON)]), fields = FormatSpecifierFields, prepare = FormatSpecifierPrepare, view = FormatSpecifierNodeRecord, prepare_fn = prepare_format_specifier)]
 pub struct FormatSpecifierNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -23871,7 +23867,7 @@ fn prepare_format_specifier<N: FormatSpecifierPrepare + ?Sized>(node: &mut N, ov
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(kind = kind::FORMAT_SPECIFIER_TEXT, text, words = 2, fields = FormatSpecifierTextFields, prepare = FormatSpecifierTextPrepare, view = FormatSpecifierTextNodeRecord, prepare_fn = prepare_format_specifier_text)]
 pub struct FormatSpecifierTextNode {
     #[wire(key = "$_layout")]
@@ -23942,7 +23938,7 @@ fn prepare_format_specifier_text<N: FormatSpecifierTextPrepare + ?Sized>(node: &
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(kind = kind::TYPE_CONVERSION, text, words = 2, fields = TypeConversionFields, prepare = TypeConversionPrepare, view = TypeConversionNodeRecord, prepare_fn = prepare_type_conversion)]
 pub struct TypeConversionNode {
     #[wire(key = "$_layout")]
@@ -24013,7 +24009,7 @@ fn prepare_type_conversion<N: TypeConversionPrepare + ?Sized>(node: &mut N, over
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(kind = kind::IDENTIFIER, stamp = kind::decided_kind, text, words = 2, fields = IdentifierFields, prepare = IdentifierPrepare, view = IdentifierNodeRecord, prepare_fn = prepare_identifier)]
 pub struct IdentifierNode {
     #[wire(key = "$_layout")]
@@ -24084,7 +24080,7 @@ fn prepare_identifier<N: IdentifierPrepare + ?Sized>(node: &mut N, overlay: &mut
     Ok(())
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum TrueNode {
     #[kind(kind::TRUE)]
@@ -24135,7 +24131,7 @@ impl ::sittir_core::render::Render for TrueNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum FalseNode {
     #[kind(kind::FALSE)]
@@ -24186,7 +24182,7 @@ impl ::sittir_core::render::Render for FalseNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum NoneNode {
     #[kind(kind::NONE)]
@@ -24237,8 +24233,8 @@ impl ::sittir_core::render::Render for NoneNode {
     }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::AWAIT, layout = [kind::AWAIT_KEYWORD], words = 3, order = [expression], edges = ([token(kind::AWAIT_KEYWORD)], [slot(expression)]), fields = AwaitFields, prepare = AwaitPrepare, view = AwaitNodeRecord, prepare_fn = prepare_await)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::AWAIT, layout = [kind::AWAIT_KEYWORD], words = 3, order = [expression], edges =([token(kind::AWAIT_KEYWORD)], [slot(expression)]), fields = AwaitFields, prepare = AwaitPrepare, view = AwaitNodeRecord, prepare_fn = prepare_await)]
 pub struct AwaitNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -24312,8 +24308,8 @@ fn prepare_await<N: AwaitPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overla
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::COMMENT, interior = "^#(?<content>(?:[^\\x0A]*))$", affixes = ("#", ""), scanned, words = 4, fields = CommentFields, prepare = CommentPrepare, view = CommentNodeRecord, prepare_fn = prepare_comment)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::COMMENT, interior = "^#(?<content>(?:[^\\x0A]*))$", affixes =("#", ""), scanned, words = 4, fields = CommentFields, prepare = CommentPrepare, view = CommentNodeRecord, prepare_fn = prepare_comment)]
 pub struct CommentNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -24386,7 +24382,7 @@ fn prepare_comment<N: CommentPrepare + ?Sized>(node: &mut N, overlay: &mut N::Ov
     Ok(())
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum PositionalSeparatorNode {
     #[kind(kind::POSITIONAL_SEPARATOR)]
@@ -24437,7 +24433,7 @@ impl ::sittir_core::render::Render for PositionalSeparatorNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum KeywordSeparatorNode {
     #[kind(kind::KEYWORD_SEPARATOR)]
@@ -24488,8 +24484,8 @@ impl ::sittir_core::render::Render for KeywordSeparatorNode {
     }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::SIMPLE_STATEMENTS_ELEMENTS, item = item, words = 3, order = [item], edges = ([slot(item)], [slot(item)]), fields = SimpleStatementsElementsFields, prepare = SimpleStatementsElementsPrepare, view = SimpleStatementsElementsNodeRecord, prepare_fn = prepare_simple_statements_elements)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::SIMPLE_STATEMENTS_ELEMENTS, item = item, words = 3, order = [item], edges =([slot(item)], [slot(item)]), fields = SimpleStatementsElementsFields, prepare = SimpleStatementsElementsPrepare, view = SimpleStatementsElementsNodeRecord, prepare_fn = prepare_simple_statements_elements)]
 pub struct SimpleStatementsElementsNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -24575,8 +24571,8 @@ fn prepare_simple_statements_elements<N: SimpleStatementsElementsPrepare + ?Size
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::WITH_CLAUSE_WITH_ITEMS, item = item, words = 3, order = [item], edges = ([slot(item)], [slot(item)]), fields = WithClauseWithItemsFields, prepare = WithClauseWithItemsPrepare, view = WithClauseWithItemsNodeRecord, prepare_fn = prepare_with_clause_with_items)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::WITH_CLAUSE_WITH_ITEMS, item = item, words = 3, order = [item], edges =([slot(item)], [slot(item)]), fields = WithClauseWithItemsFields, prepare = WithClauseWithItemsPrepare, view = WithClauseWithItemsNodeRecord, prepare_fn = prepare_with_clause_with_items)]
 pub struct WithClauseWithItemsNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -24661,8 +24657,8 @@ fn prepare_with_clause_with_items<N: WithClauseWithItemsPrepare + ?Sized>(node: 
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::TYPES, item = item, words = 3, order = [item], edges = ([slot(item)], [slot(item)]), fields = TypesFields, prepare = TypesPrepare, view = TypesNodeRecord, prepare_fn = prepare_types)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::TYPES, item = item, words = 3, order = [item], edges =([slot(item)], [slot(item)]), fields = TypesFields, prepare = TypesPrepare, view = TypesNodeRecord, prepare_fn = prepare_types)]
 pub struct TypesNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -24748,8 +24744,8 @@ fn prepare_types<N: TypesPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overla
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::ARGUMENT_LIST_ELEMENTS, item = item, words = 3, order = [item], edges = ([slot(item)], [slot(item)]), fields = ArgumentListElementsFields, prepare = ArgumentListElementsPrepare, view = ArgumentListElementsNodeRecord, prepare_fn = prepare_argument_list_elements)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::ARGUMENT_LIST_ELEMENTS, item = item, words = 3, order = [item], edges =([slot(item)], [slot(item)]), fields = ArgumentListElementsFields, prepare = ArgumentListElementsPrepare, view = ArgumentListElementsNodeRecord, prepare_fn = prepare_argument_list_elements)]
 pub struct ArgumentListElementsNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -24835,8 +24831,8 @@ fn prepare_argument_list_elements<N: ArgumentListElementsPrepare + ?Sized>(node:
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::LIST_PATTERN_CASE_PATTERNS, item = item, words = 3, order = [item], edges = ([slot(item)], [slot(item)]), fields = ListPatternCasePatternsFields, prepare = ListPatternCasePatternsPrepare, view = ListPatternCasePatternsNodeRecord, prepare_fn = prepare_list_pattern_case_patterns)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::LIST_PATTERN_CASE_PATTERNS, item = item, words = 3, order = [item], edges =([slot(item)], [slot(item)]), fields = ListPatternCasePatternsFields, prepare = ListPatternCasePatternsPrepare, view = ListPatternCasePatternsNodeRecord, prepare_fn = prepare_list_pattern_case_patterns)]
 pub struct ListPatternCasePatternsNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -24922,8 +24918,8 @@ fn prepare_list_pattern_case_patterns<N: ListPatternCasePatternsPrepare + ?Sized
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::DICT_PATTERN_ELEMENTS, item = item, words = 3, order = [item], edges = ([slot(item)], [slot(item)]), fields = DictPatternElementsFields, prepare = DictPatternElementsPrepare, view = DictPatternElementsNodeRecord, prepare_fn = prepare_dict_pattern_elements)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::DICT_PATTERN_ELEMENTS, item = item, words = 3, order = [item], edges =([slot(item)], [slot(item)]), fields = DictPatternElementsFields, prepare = DictPatternElementsPrepare, view = DictPatternElementsNodeRecord, prepare_fn = prepare_dict_pattern_elements)]
 pub struct DictPatternElementsNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -25009,8 +25005,8 @@ fn prepare_dict_pattern_elements<N: DictPatternElementsPrepare + ?Sized>(node: &
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::SUBSCRIPTS, item = elements, words = 3, order = [elements], edges = ([slot(elements)], [slot(elements)]), fields = SubscriptsFields, prepare = SubscriptsPrepare, view = SubscriptsNodeRecord, prepare_fn = prepare_subscripts)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::SUBSCRIPTS, item = elements, words = 3, order = [elements], edges =([slot(elements)], [slot(elements)]), fields = SubscriptsFields, prepare = SubscriptsPrepare, view = SubscriptsNodeRecord, prepare_fn = prepare_subscripts)]
 pub struct SubscriptsNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -25096,8 +25092,8 @@ fn prepare_subscripts<N: SubscriptsPrepare + ?Sized>(node: &mut N, overlay: &mut
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::DICTIONARY_ELEMENTS, item = item, words = 3, order = [item], edges = ([slot(item)], [slot(item)]), fields = DictionaryElementsFields, prepare = DictionaryElementsPrepare, view = DictionaryElementsNodeRecord, prepare_fn = prepare_dictionary_elements)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::DICTIONARY_ELEMENTS, item = item, words = 3, order = [item], edges =([slot(item)], [slot(item)]), fields = DictionaryElementsFields, prepare = DictionaryElementsPrepare, view = DictionaryElementsNodeRecord, prepare_fn = prepare_dictionary_elements)]
 pub struct DictionaryElementsNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -25183,8 +25179,8 @@ fn prepare_dictionary_elements<N: DictionaryElementsPrepare + ?Sized>(node: &mut
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::SLICE_GROUP, layout = [kind::COLON], words = 3, order = [expression], edges = ([token(kind::COLON)], [slot(expression), token(kind::COLON)]), fields = SliceGroupFields, prepare = SliceGroupPrepare, view = SliceGroupNodeRecord, prepare_fn = prepare_slice_group)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::SLICE_GROUP, layout = [kind::COLON], words = 3, order = [expression], edges =([token(kind::COLON)], [slot(expression), token(kind::COLON)]), fields = SliceGroupFields, prepare = SliceGroupPrepare, view = SliceGroupNodeRecord, prepare_fn = prepare_slice_group)]
 pub struct SliceGroupNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -25258,8 +25254,8 @@ fn prepare_slice_group<N: SliceGroupPrepare + ?Sized>(node: &mut N, overlay: &mu
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::TYPE_PARAMS, min_depth = 2, layout = [kind::LBRACK, kind::RBRACK], words = 3, order = [items], edges = ([token(kind::LBRACK)], [token(kind::RBRACK)]), fields = TypeParamsFields, prepare = TypeParamsPrepare, view = TypeParamsNodeRecord, prepare_fn = prepare_type_params)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::TYPE_PARAMS, min_depth = 2, layout = [kind::LBRACK, kind::RBRACK], words = 3, order = [items], edges =([token(kind::LBRACK)], [token(kind::RBRACK)]), fields = TypeParamsFields, prepare = TypeParamsPrepare, view = TypeParamsNodeRecord, prepare_fn = prepare_type_params)]
 pub struct TypeParamsNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -25333,8 +25329,8 @@ fn prepare_type_params<N: TypeParamsPrepare + ?Sized>(node: &mut N, overlay: &mu
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::TYPE_PARAMS_ITEMS, item = item, words = 3, order = [item], edges = ([slot(item)], [slot(item)]), fields = TypeParamsItemsFields, prepare = TypeParamsItemsPrepare, view = TypeParamsItemsNodeRecord, prepare_fn = prepare_type_params_items)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::TYPE_PARAMS_ITEMS, item = item, words = 3, order = [item], edges =([slot(item)], [slot(item)]), fields = TypeParamsItemsFields, prepare = TypeParamsItemsPrepare, view = TypeParamsItemsNodeRecord, prepare_fn = prepare_type_params_items)]
 pub struct TypeParamsItemsNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -25420,8 +25416,8 @@ fn prepare_type_params_items<N: TypeParamsItemsPrepare + ?Sized>(node: &mut N, o
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::_TUPLE_PATTERN_ELEMENTS, item = item, words = 3, order = [item], edges = ([slot(item)], [slot(item)]), fields = TuplePatternElementsFields, prepare = TuplePatternElementsPrepare, view = TuplePatternElementsNodeRecord, prepare_fn = prepare_tuple_pattern_elements)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::_TUPLE_PATTERN_ELEMENTS, item = item, words = 3, order = [item], edges =([slot(item)], [slot(item)]), fields = TuplePatternElementsFields, prepare = TuplePatternElementsPrepare, view = TuplePatternElementsNodeRecord, prepare_fn = prepare_tuple_pattern_elements)]
 pub struct TuplePatternElementsNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -25507,8 +25503,8 @@ fn prepare_tuple_pattern_elements<N: TuplePatternElementsPrepare + ?Sized>(node:
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::_TUPLE_ELEMENTS, item = item, words = 3, order = [item], edges = ([slot(item)], [slot(item)]), fields = TupleElementsFields, prepare = TupleElementsPrepare, view = TupleElementsNodeRecord, prepare_fn = prepare_tuple_elements)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::_TUPLE_ELEMENTS, item = item, words = 3, order = [item], edges =([slot(item)], [slot(item)]), fields = TupleElementsFields, prepare = TupleElementsPrepare, view = TupleElementsNodeRecord, prepare_fn = prepare_tuple_elements)]
 pub struct TupleElementsNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -25594,8 +25590,8 @@ fn prepare_tuple_elements<N: TupleElementsPrepare + ?Sized>(node: &mut N, overla
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::CASE_TUPLE_PATTERN_ELEMENTS, item = item, words = 3, order = [item], edges = ([slot(item)], [slot(item)]), fields = CaseTuplePatternElementsFields, prepare = CaseTuplePatternElementsPrepare, view = CaseTuplePatternElementsNodeRecord, prepare_fn = prepare_case_tuple_pattern_elements)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::CASE_TUPLE_PATTERN_ELEMENTS, item = item, words = 3, order = [item], edges =([slot(item)], [slot(item)]), fields = CaseTuplePatternElementsFields, prepare = CaseTuplePatternElementsPrepare, view = CaseTuplePatternElementsNodeRecord, prepare_fn = prepare_case_tuple_pattern_elements)]
 pub struct CaseTuplePatternElementsNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -25681,8 +25677,8 @@ fn prepare_case_tuple_pattern_elements<N: CaseTuplePatternElementsPrepare + ?Siz
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::_PRINT_ARGUMENTS, item = item, words = 3, order = [item], edges = ([slot(item)], [slot(item)]), fields = PrintArgumentsFields, prepare = PrintArgumentsPrepare, view = PrintArgumentsNodeRecord, prepare_fn = prepare_print_arguments)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::_PRINT_ARGUMENTS, item = item, words = 3, order = [item], edges =([slot(item)], [slot(item)]), fields = PrintArgumentsFields, prepare = PrintArgumentsPrepare, view = PrintArgumentsNodeRecord, prepare_fn = prepare_print_arguments)]
 pub struct PrintArgumentsNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -25768,8 +25764,8 @@ fn prepare_print_arguments<N: PrintArgumentsPrepare + ?Sized>(node: &mut N, over
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::_PRINT_CHEVRON_ARGUMENTS, item = item, words = 3, order = [item], edges = ([slot(item)], [slot(item)]), fields = PrintChevronArgumentsFields, prepare = PrintChevronArgumentsPrepare, view = PrintChevronArgumentsNodeRecord, prepare_fn = prepare_print_chevron_arguments)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::_PRINT_CHEVRON_ARGUMENTS, item = item, words = 3, order = [item], edges =([slot(item)], [slot(item)]), fields = PrintChevronArgumentsFields, prepare = PrintChevronArgumentsPrepare, view = PrintChevronArgumentsNodeRecord, prepare_fn = prepare_print_chevron_arguments)]
 pub struct PrintChevronArgumentsNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -25855,8 +25851,8 @@ fn prepare_print_chevron_arguments<N: PrintChevronArgumentsPrepare + ?Sized>(nod
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::PRINT_STATEMENT_CHEVRON, layout = [kind::PRINT_KEYWORD], words = 4, order = [chevron, arguments], edges = ([token(kind::PRINT_KEYWORD)], [slot(arguments), slot(chevron)]), fields = PrintStatementChevronFields, prepare = PrintStatementChevronPrepare, view = PrintStatementChevronNodeRecord, prepare_fn = prepare_print_statement_chevron)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::PRINT_STATEMENT_CHEVRON, layout = [kind::PRINT_KEYWORD], words = 4, order = [chevron, arguments], edges =([token(kind::PRINT_KEYWORD)], [slot(arguments), slot(chevron)]), fields = PrintStatementChevronFields, prepare = PrintStatementChevronPrepare, view = PrintStatementChevronNodeRecord, prepare_fn = prepare_print_statement_chevron)]
 pub struct PrintStatementChevronNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -25934,8 +25930,8 @@ fn prepare_print_statement_chevron<N: PrintStatementChevronPrepare + ?Sized>(nod
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::PRINT_STATEMENT_PLAIN, min_depth = 2, layout = [kind::PRINT_KEYWORD], words = 3, order = [arguments], edges = ([token(kind::PRINT_KEYWORD)], [slot(arguments)]), fields = PrintStatementPlainFields, prepare = PrintStatementPlainPrepare, view = PrintStatementPlainNodeRecord, prepare_fn = prepare_print_statement_plain)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::PRINT_STATEMENT_PLAIN, min_depth = 2, layout = [kind::PRINT_KEYWORD], words = 3, order = [arguments], edges =([token(kind::PRINT_KEYWORD)], [slot(arguments)]), fields = PrintStatementPlainFields, prepare = PrintStatementPlainPrepare, view = PrintStatementPlainNodeRecord, prepare_fn = prepare_print_statement_plain)]
 pub struct PrintStatementPlainNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -26009,7 +26005,7 @@ fn prepare_print_statement_plain<N: PrintStatementPlainPrepare + ?Sized>(node: &
     Ok(())
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum WildcardPatternNode {
     #[kind(kind::_WILDCARD_PATTERN)]
@@ -26060,8 +26056,8 @@ impl ::sittir_core::render::Render for WildcardPatternNode {
     }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::CLASS_PATTERN_ARGUMENTS, item = item, words = 3, order = [item], edges = ([slot(item)], [slot(item)]), fields = ClassPatternArgumentsFields, prepare = ClassPatternArgumentsPrepare, view = ClassPatternArgumentsNodeRecord, prepare_fn = prepare_class_pattern_arguments)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::CLASS_PATTERN_ARGUMENTS, item = item, words = 3, order = [item], edges =([slot(item)], [slot(item)]), fields = ClassPatternArgumentsFields, prepare = ClassPatternArgumentsPrepare, view = ClassPatternArgumentsNodeRecord, prepare_fn = prepare_class_pattern_arguments)]
 pub struct ClassPatternArgumentsNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -26147,8 +26143,8 @@ fn prepare_class_pattern_arguments<N: ClassPatternArgumentsPrepare + ?Sized>(nod
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::COMPREHENSION_CLAUSES, words = 3, order = [content], edges = ([slot(content)], [slot(content)]), fields = ComprehensionClausesFields, prepare = ComprehensionClausesPrepare, view = ComprehensionClausesNodeRecord, prepare_fn = prepare_comprehension_clauses)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::COMPREHENSION_CLAUSES, words = 3, order = [content], edges =([slot(content)], [slot(content)]), fields = ComprehensionClausesFields, prepare = ComprehensionClausesPrepare, view = ComprehensionClausesNodeRecord, prepare_fn = prepare_comprehension_clauses)]
 pub struct ComprehensionClausesNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -26227,7 +26223,7 @@ fn prepare_comprehension_clauses<N: ComprehensionClausesPrepare + ?Sized>(node: 
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(kind = kind::INTEGER_HEX_LONG, interior = "^(?<radix_prefix>0x|0X)(?<content>(?:_?[A-Fa-f0-9])+)(?<marker>L|l)$", words = 6, fields = IntegerHexLongFields, prepare = IntegerHexLongPrepare, view = IntegerHexLongNodeRecord, prepare_fn = prepare_integer_hex_long)]
 pub struct IntegerHexLongNode {
     #[wire(key = "$_layout")]
@@ -26307,7 +26303,7 @@ fn prepare_integer_hex_long<N: IntegerHexLongPrepare + ?Sized>(node: &mut N, ove
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(kind = kind::INTEGER_HEX_PLAIN, interior = "^(?<radix_prefix>0x|0X)(?<content>(?:_?[A-Fa-f0-9])+)$", words = 5, fields = IntegerHexPlainFields, prepare = IntegerHexPlainPrepare, view = IntegerHexPlainNodeRecord, prepare_fn = prepare_integer_hex_plain)]
 pub struct IntegerHexPlainNode {
     #[wire(key = "$_layout")]
@@ -26384,7 +26380,7 @@ fn prepare_integer_hex_plain<N: IntegerHexPlainPrepare + ?Sized>(node: &mut N, o
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(kind = kind::INTEGER_OCTAL_LONG, interior = "^(?<radix_prefix>0o|0O)(?<content>(?:_?[0-7])+)(?<marker>L|l)$", words = 6, fields = IntegerOctalLongFields, prepare = IntegerOctalLongPrepare, view = IntegerOctalLongNodeRecord, prepare_fn = prepare_integer_octal_long)]
 pub struct IntegerOctalLongNode {
     #[wire(key = "$_layout")]
@@ -26464,7 +26460,7 @@ fn prepare_integer_octal_long<N: IntegerOctalLongPrepare + ?Sized>(node: &mut N,
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(kind = kind::INTEGER_OCTAL_PLAIN, interior = "^(?<radix_prefix>0o|0O)(?<content>(?:_?[0-7])+)$", words = 5, fields = IntegerOctalPlainFields, prepare = IntegerOctalPlainPrepare, view = IntegerOctalPlainNodeRecord, prepare_fn = prepare_integer_octal_plain)]
 pub struct IntegerOctalPlainNode {
     #[wire(key = "$_layout")]
@@ -26541,7 +26537,7 @@ fn prepare_integer_octal_plain<N: IntegerOctalPlainPrepare + ?Sized>(node: &mut 
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(kind = kind::INTEGER_BINARY_LONG, interior = "^(?<radix_prefix>0b|0B)(?<content>(?:_?[0-1])+)(?<marker>L|l)$", words = 6, fields = IntegerBinaryLongFields, prepare = IntegerBinaryLongPrepare, view = IntegerBinaryLongNodeRecord, prepare_fn = prepare_integer_binary_long)]
 pub struct IntegerBinaryLongNode {
     #[wire(key = "$_layout")]
@@ -26621,7 +26617,7 @@ fn prepare_integer_binary_long<N: IntegerBinaryLongPrepare + ?Sized>(node: &mut 
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(kind = kind::INTEGER_BINARY_PLAIN, interior = "^(?<radix_prefix>0b|0B)(?<content>(?:_?[0-1])+)$", words = 5, fields = IntegerBinaryPlainFields, prepare = IntegerBinaryPlainPrepare, view = IntegerBinaryPlainNodeRecord, prepare_fn = prepare_integer_binary_plain)]
 pub struct IntegerBinaryPlainNode {
     #[wire(key = "$_layout")]
@@ -26698,7 +26694,7 @@ fn prepare_integer_binary_plain<N: IntegerBinaryPlainPrepare + ?Sized>(node: &mu
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(kind = kind::INTEGER_LEGACY_OCTAL_LONG, interior = "^0(?<content>(?:0*[1-7][0-7]*))(?<marker>L|l)$", words = 5, fields = IntegerLegacyOctalLongFields, prepare = IntegerLegacyOctalLongPrepare, view = IntegerLegacyOctalLongNodeRecord, prepare_fn = prepare_integer_legacy_octal_long)]
 pub struct IntegerLegacyOctalLongNode {
     #[wire(key = "$_layout")]
@@ -26775,8 +26771,8 @@ fn prepare_integer_legacy_octal_long<N: IntegerLegacyOctalLongPrepare + ?Sized>(
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::INTEGER_LEGACY_OCTAL_PLAIN, interior = "^0(?<content>(?:0*[1-7][0-7]*))$", affixes = ("0", ""), words = 4, fields = IntegerLegacyOctalPlainFields, prepare = IntegerLegacyOctalPlainPrepare, view = IntegerLegacyOctalPlainNodeRecord, prepare_fn = prepare_integer_legacy_octal_plain)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::INTEGER_LEGACY_OCTAL_PLAIN, interior = "^0(?<content>(?:0*[1-7][0-7]*))$", affixes =("0", ""), words = 4, fields = IntegerLegacyOctalPlainFields, prepare = IntegerLegacyOctalPlainPrepare, view = IntegerLegacyOctalPlainNodeRecord, prepare_fn = prepare_integer_legacy_octal_plain)]
 pub struct IntegerLegacyOctalPlainNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -26849,7 +26845,7 @@ fn prepare_integer_legacy_octal_plain<N: IntegerLegacyOctalPlainPrepare + ?Sized
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(kind = kind::INTEGER_DECIMAL_LONG, interior = "^(?<content>[0-9](?:_?[0-9])*_?)(?<marker>L|l)$", words = 5, fields = IntegerDecimalLongFields, prepare = IntegerDecimalLongPrepare, view = IntegerDecimalLongNodeRecord, prepare_fn = prepare_integer_decimal_long)]
 pub struct IntegerDecimalLongNode {
     #[wire(key = "$_layout")]
@@ -26926,7 +26922,7 @@ fn prepare_integer_decimal_long<N: IntegerDecimalLongPrepare + ?Sized>(node: &mu
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(kind = kind::INTEGER_DECIMAL_IMAGINARY, interior = "^(?<content>[0-9](?:_?[0-9])*_?)(?<marker>j|J)$", words = 5, fields = IntegerDecimalImaginaryFields, prepare = IntegerDecimalImaginaryPrepare, view = IntegerDecimalImaginaryNodeRecord, prepare_fn = prepare_integer_decimal_imaginary)]
 pub struct IntegerDecimalImaginaryNode {
     #[wire(key = "$_layout")]
@@ -27003,7 +26999,7 @@ fn prepare_integer_decimal_imaginary<N: IntegerDecimalImaginaryPrepare + ?Sized>
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(kind = kind::INTEGER_DECIMAL_PLAIN, text, words = 2, fields = IntegerDecimalPlainFields, prepare = IntegerDecimalPlainPrepare, view = IntegerDecimalPlainNodeRecord, prepare_fn = prepare_integer_decimal_plain)]
 pub struct IntegerDecimalPlainNode {
     #[wire(key = "$_layout")]
@@ -27074,7 +27070,7 @@ fn prepare_integer_decimal_plain<N: IntegerDecimalPlainPrepare + ?Sized>(node: &
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(kind = kind::FLOAT_POINT, interior = "^(?<integer>[0-9](?:_?[0-9])*_?)\\.(?<fraction>[0-9](?:_?[0-9])*_?)?(?:(?<marker>e|E)?(?<exponent_sign>-|\\+)?(?<exponent>[0-9](?:_?[0-9])*_?)?)?(?<imaginary>(?:[jJ]))?$", words = 9, fields = FloatPointFields, prepare = FloatPointPrepare, view = FloatPointNodeRecord, prepare_fn = prepare_float_point)]
 pub struct FloatPointNode {
     #[wire(key = "$_layout")]
@@ -27163,7 +27159,7 @@ fn prepare_float_point<N: FloatPointPrepare + ?Sized>(node: &mut N, overlay: &mu
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(kind = kind::FLOAT_LEADING_POINT, interior = "^(?<integer>[0-9](?:_?[0-9])*_?)?\\.(?<fraction>[0-9](?:_?[0-9])*_?)(?:(?<marker>e|E)?(?<exponent_sign>-|\\+)?(?<exponent>[0-9](?:_?[0-9])*_?)?)?(?<imaginary>(?:[jJ]))?$", words = 9, fields = FloatLeadingPointFields, prepare = FloatLeadingPointPrepare, view = FloatLeadingPointNodeRecord, prepare_fn = prepare_float_leading_point)]
 pub struct FloatLeadingPointNode {
     #[wire(key = "$_layout")]
@@ -27252,7 +27248,7 @@ fn prepare_float_leading_point<N: FloatLeadingPointPrepare + ?Sized>(node: &mut 
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(kind = kind::FLOAT_SCIENTIFIC, interior = "^(?<integer>[0-9](?:_?[0-9])*_?)(?<marker>e|E)(?<exponent_sign>-|\\+)?(?<exponent>[0-9](?:_?[0-9])*_?)(?<imaginary>(?:[jJ]))?$", words = 8, fields = FloatScientificFields, prepare = FloatScientificPrepare, view = FloatScientificNodeRecord, prepare_fn = prepare_float_scientific)]
 pub struct FloatScientificNode {
     #[wire(key = "$_layout")]
@@ -27338,8 +27334,8 @@ fn prepare_float_scientific<N: FloatScientificPrepare + ?Sized>(node: &mut N, ov
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::ESCAPE_SEQUENCE_UNICODE_FIXED, interior = "^\\\\(?<content>(?:u[a-fA-F0-9]{4}))$", affixes = ("\\", ""), words = 4, fields = EscapeSequenceUnicodeFixedFields, prepare = EscapeSequenceUnicodeFixedPrepare, view = EscapeSequenceUnicodeFixedNodeRecord, prepare_fn = prepare_escape_sequence_unicode_fixed)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::ESCAPE_SEQUENCE_UNICODE_FIXED, interior = "^\\\\(?<content>(?:u[a-fA-F0-9]{4}))$", affixes =("\\", ""), words = 4, fields = EscapeSequenceUnicodeFixedFields, prepare = EscapeSequenceUnicodeFixedPrepare, view = EscapeSequenceUnicodeFixedNodeRecord, prepare_fn = prepare_escape_sequence_unicode_fixed)]
 pub struct EscapeSequenceUnicodeFixedNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -27412,8 +27408,8 @@ fn prepare_escape_sequence_unicode_fixed<N: EscapeSequenceUnicodeFixedPrepare + 
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::ESCAPE_SEQUENCE_UNICODE_WIDE, interior = "^\\\\(?<content>(?:U[a-fA-F0-9]{8}))$", affixes = ("\\", ""), words = 4, fields = EscapeSequenceUnicodeWideFields, prepare = EscapeSequenceUnicodeWidePrepare, view = EscapeSequenceUnicodeWideNodeRecord, prepare_fn = prepare_escape_sequence_unicode_wide)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::ESCAPE_SEQUENCE_UNICODE_WIDE, interior = "^\\\\(?<content>(?:U[a-fA-F0-9]{8}))$", affixes =("\\", ""), words = 4, fields = EscapeSequenceUnicodeWideFields, prepare = EscapeSequenceUnicodeWidePrepare, view = EscapeSequenceUnicodeWideNodeRecord, prepare_fn = prepare_escape_sequence_unicode_wide)]
 pub struct EscapeSequenceUnicodeWideNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -27486,8 +27482,8 @@ fn prepare_escape_sequence_unicode_wide<N: EscapeSequenceUnicodeWidePrepare + ?S
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::ESCAPE_SEQUENCE_HEX, interior = "^\\\\(?<content>(?:x[a-fA-F0-9]{2}))$", affixes = ("\\", ""), words = 4, fields = EscapeSequenceHexFields, prepare = EscapeSequenceHexPrepare, view = EscapeSequenceHexNodeRecord, prepare_fn = prepare_escape_sequence_hex)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::ESCAPE_SEQUENCE_HEX, interior = "^\\\\(?<content>(?:x[a-fA-F0-9]{2}))$", affixes =("\\", ""), words = 4, fields = EscapeSequenceHexFields, prepare = EscapeSequenceHexPrepare, view = EscapeSequenceHexNodeRecord, prepare_fn = prepare_escape_sequence_hex)]
 pub struct EscapeSequenceHexNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -27560,8 +27556,8 @@ fn prepare_escape_sequence_hex<N: EscapeSequenceHexPrepare + ?Sized>(node: &mut 
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::ESCAPE_SEQUENCE_OCTAL, interior = "^\\\\(?<content>(?:[0-9]{1,3}))$", affixes = ("\\", ""), words = 4, fields = EscapeSequenceOctalFields, prepare = EscapeSequenceOctalPrepare, view = EscapeSequenceOctalNodeRecord, prepare_fn = prepare_escape_sequence_octal)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::ESCAPE_SEQUENCE_OCTAL, interior = "^\\\\(?<content>(?:[0-9]{1,3}))$", affixes =("\\", ""), words = 4, fields = EscapeSequenceOctalFields, prepare = EscapeSequenceOctalPrepare, view = EscapeSequenceOctalNodeRecord, prepare_fn = prepare_escape_sequence_octal)]
 pub struct EscapeSequenceOctalNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -27634,8 +27630,8 @@ fn prepare_escape_sequence_octal<N: EscapeSequenceOctalPrepare + ?Sized>(node: &
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::ESCAPE_SEQUENCE_LINE_BREAK, interior = "^\\\\(?<content>(?:\\r?\\n))$", affixes = ("\\", ""), words = 4, fields = EscapeSequenceLineBreakFields, prepare = EscapeSequenceLineBreakPrepare, view = EscapeSequenceLineBreakNodeRecord, prepare_fn = prepare_escape_sequence_line_break)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::ESCAPE_SEQUENCE_LINE_BREAK, interior = "^\\\\(?<content>(?:\\r?\\n))$", affixes =("\\", ""), words = 4, fields = EscapeSequenceLineBreakFields, prepare = EscapeSequenceLineBreakPrepare, view = EscapeSequenceLineBreakNodeRecord, prepare_fn = prepare_escape_sequence_line_break)]
 pub struct EscapeSequenceLineBreakNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -27708,8 +27704,8 @@ fn prepare_escape_sequence_line_break<N: EscapeSequenceLineBreakPrepare + ?Sized
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::ESCAPE_SEQUENCE_SIMPLE, interior = "^\\\\(?<content>(?:['\"abfrntv\\\\]))$", affixes = ("\\", ""), words = 4, fields = EscapeSequenceSimpleFields, prepare = EscapeSequenceSimplePrepare, view = EscapeSequenceSimpleNodeRecord, prepare_fn = prepare_escape_sequence_simple)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::ESCAPE_SEQUENCE_SIMPLE, interior = "^\\\\(?<content>(?:['\"abfrntv\\\\]))$", affixes =("\\", ""), words = 4, fields = EscapeSequenceSimpleFields, prepare = EscapeSequenceSimplePrepare, view = EscapeSequenceSimpleNodeRecord, prepare_fn = prepare_escape_sequence_simple)]
 pub struct EscapeSequenceSimpleNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -27782,8 +27778,8 @@ fn prepare_escape_sequence_simple<N: EscapeSequenceSimplePrepare + ?Sized>(node:
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::ESCAPE_SEQUENCE_NAMED, interior = "^\\\\(?<content>(?:N\\{[^}]+\\}))$", affixes = ("\\", ""), words = 4, fields = EscapeSequenceNamedFields, prepare = EscapeSequenceNamedPrepare, view = EscapeSequenceNamedNodeRecord, prepare_fn = prepare_escape_sequence_named)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::ESCAPE_SEQUENCE_NAMED, interior = "^\\\\(?<content>(?:N\\{[^}]+\\}))$", affixes =("\\", ""), words = 4, fields = EscapeSequenceNamedFields, prepare = EscapeSequenceNamedPrepare, view = EscapeSequenceNamedNodeRecord, prepare_fn = prepare_escape_sequence_named)]
 pub struct EscapeSequenceNamedNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -27856,7 +27852,7 @@ fn prepare_escape_sequence_named<N: EscapeSequenceNamedPrepare + ?Sized>(node: &
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(kind = kind::LINE_CONTINUATION_NEWLINE, text, words = 2, fields = LineContinuationNewlineFields, prepare = LineContinuationNewlinePrepare, view = LineContinuationNewlineNodeRecord, prepare_fn = prepare_line_continuation_newline)]
 pub struct LineContinuationNewlineNode {
     #[wire(key = "$_layout")]
@@ -27927,7 +27923,7 @@ fn prepare_line_continuation_newline<N: LineContinuationNewlinePrepare + ?Sized>
     Ok(())
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum LineContinuationNulNode {
     #[kind(kind::LINE_CONTINUATION_NUL)]
@@ -27958,8 +27954,8 @@ impl ::sittir_core::render::Render for LineContinuationNulNode {
     }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::SIMPLE_PATTERN_NEGATIVE, layout = [kind::DASH], words = 3, order = [value], edges = ([token(kind::DASH)], [slot(value)]), fields = SimplePatternNegativeFields, prepare = SimplePatternNegativePrepare, view = SimplePatternNegativeNodeRecord, prepare_fn = prepare_simple_pattern_negative)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::SIMPLE_PATTERN_NEGATIVE, layout = [kind::DASH], words = 3, order = [value], edges =([token(kind::DASH)], [slot(value)]), fields = SimplePatternNegativeFields, prepare = SimplePatternNegativePrepare, view = SimplePatternNegativeNodeRecord, prepare_fn = prepare_simple_pattern_negative)]
 pub struct SimplePatternNegativeNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -28033,8 +28029,8 @@ fn prepare_simple_pattern_negative<N: SimplePatternNegativePrepare + ?Sized>(nod
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::EXCEPT_CLAUSE_EXCEPTION_NAMED, layout = [kind::AS_KEYWORD], words = 4, order = [value, alias], edges = ([slot(value)], [slot(alias), slot(value)]), fields = ExceptClauseExceptionNamedFields, prepare = ExceptClauseExceptionNamedPrepare, view = ExceptClauseExceptionNamedNodeRecord, prepare_fn = prepare_except_clause_exception_named)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::EXCEPT_CLAUSE_EXCEPTION_NAMED, layout = [kind::AS_KEYWORD], words = 4, order = [value, alias], edges =([slot(value)], [slot(alias), slot(value)]), fields = ExceptClauseExceptionNamedFields, prepare = ExceptClauseExceptionNamedPrepare, view = ExceptClauseExceptionNamedNodeRecord, prepare_fn = prepare_except_clause_exception_named)]
 pub struct ExceptClauseExceptionNamedNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -28112,8 +28108,8 @@ fn prepare_except_clause_exception_named<N: ExceptClauseExceptionNamedPrepare + 
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::EXCEPT_CLAUSE_EXCEPTION_LIST, words = 3, order = [value], edges = ([slot(value)], [slot(value)]), fields = ExceptClauseExceptionListFields, prepare = ExceptClauseExceptionListPrepare, view = ExceptClauseExceptionListNodeRecord, prepare_fn = prepare_except_clause_exception_list)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::EXCEPT_CLAUSE_EXCEPTION_LIST, words = 3, order = [value], edges =([slot(value)], [slot(value)]), fields = ExceptClauseExceptionListFields, prepare = ExceptClauseExceptionListPrepare, view = ExceptClauseExceptionListNodeRecord, prepare_fn = prepare_except_clause_exception_list)]
 pub struct ExceptClauseExceptionListNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -28194,8 +28190,8 @@ fn prepare_except_clause_exception_list<N: ExceptClauseExceptionListPrepare + ?S
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::EXCEPT_CLAUSE_EXCEPTION, words = 3, order = [content], edges = ([slot(content)], [slot(content)]), fields = ExceptClauseExceptionFields, prepare = ExceptClauseExceptionPrepare, view = ExceptClauseExceptionNodeRecord, prepare_fn = prepare_except_clause_exception)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::EXCEPT_CLAUSE_EXCEPTION, words = 3, order = [content], edges =([slot(content)], [slot(content)]), fields = ExceptClauseExceptionFields, prepare = ExceptClauseExceptionPrepare, view = ExceptClauseExceptionNodeRecord, prepare_fn = prepare_except_clause_exception)]
 pub struct ExceptClauseExceptionNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -28268,8 +28264,8 @@ fn prepare_except_clause_exception<N: ExceptClauseExceptionPrepare + ?Sized>(nod
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::_PARENTHESIZED_IMPORT_LIST, min_depth = 2, layout = [kind::LPAREN, kind::RPAREN], words = 3, order = [import_list], edges = ([token(kind::LPAREN)], [token(kind::RPAREN)]), fields = ParenthesizedImportListFields, prepare = ParenthesizedImportListPrepare, view = ParenthesizedImportListNodeRecord, prepare_fn = prepare_parenthesized_import_list)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::_PARENTHESIZED_IMPORT_LIST, min_depth = 2, layout = [kind::LPAREN, kind::RPAREN], words = 3, order = [import_list], edges =([token(kind::LPAREN)], [token(kind::RPAREN)]), fields = ParenthesizedImportListFields, prepare = ParenthesizedImportListPrepare, view = ParenthesizedImportListNodeRecord, prepare_fn = prepare_parenthesized_import_list)]
 pub struct ParenthesizedImportListNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -28343,8 +28339,8 @@ fn prepare_parenthesized_import_list<N: ParenthesizedImportListPrepare + ?Sized>
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::ASSIGNMENT_UNTYPED, layout = [kind::EQ], words = 4, order = [name, value], edges = ([slot(name)], [slot(value)]), fields = AssignmentUntypedFields, prepare = AssignmentUntypedPrepare, view = AssignmentUntypedNodeRecord, prepare_fn = prepare_assignment_untyped)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::ASSIGNMENT_UNTYPED, layout = [kind::EQ], words = 4, order = [name, value], edges =([slot(name)], [slot(value)]), fields = AssignmentUntypedFields, prepare = AssignmentUntypedPrepare, view = AssignmentUntypedNodeRecord, prepare_fn = prepare_assignment_untyped)]
 pub struct AssignmentUntypedNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -28422,8 +28418,8 @@ fn prepare_assignment_untyped<N: AssignmentUntypedPrepare + ?Sized>(node: &mut N
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::ASSIGNMENT_UNINITIALIZED, layout = [kind::COLON], words = 4, order = [name, type_], edges = ([slot(name)], [slot(type_)]), fields = AssignmentUninitializedFields, prepare = AssignmentUninitializedPrepare, view = AssignmentUninitializedNodeRecord, prepare_fn = prepare_assignment_uninitialized)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::ASSIGNMENT_UNINITIALIZED, layout = [kind::COLON], words = 4, order = [name, type_], edges =([slot(name)], [slot(type_)]), fields = AssignmentUninitializedFields, prepare = AssignmentUninitializedPrepare, view = AssignmentUninitializedNodeRecord, prepare_fn = prepare_assignment_uninitialized)]
 pub struct AssignmentUninitializedNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -28501,8 +28497,8 @@ fn prepare_assignment_uninitialized<N: AssignmentUninitializedPrepare + ?Sized>(
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::ASSIGNMENT_TYPED, layout = [kind::COLON, kind::EQ], words = 5, order = [name, type_, value], edges = ([slot(name)], [slot(value)]), fields = AssignmentTypedFields, prepare = AssignmentTypedPrepare, view = AssignmentTypedNodeRecord, prepare_fn = prepare_assignment_typed)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::ASSIGNMENT_TYPED, layout = [kind::COLON, kind::EQ], words = 5, order = [name, type_, value], edges =([slot(name)], [slot(value)]), fields = AssignmentTypedFields, prepare = AssignmentTypedPrepare, view = AssignmentTypedNodeRecord, prepare_fn = prepare_assignment_typed)]
 pub struct AssignmentTypedNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -28584,8 +28580,8 @@ fn prepare_assignment_typed<N: AssignmentTypedPrepare + ?Sized>(node: &mut N, ov
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::EXPRESSION_STATEMENT_TUPLE, item = elements, words = 3, order = [elements], edges = ([slot(elements)], [slot(elements)]), fields = ExpressionStatementTupleFields, prepare = ExpressionStatementTuplePrepare, view = ExpressionStatementTupleNodeRecord, prepare_fn = prepare_expression_statement_tuple)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::EXPRESSION_STATEMENT_TUPLE, item = elements, words = 3, order = [elements], edges =([slot(elements)], [slot(elements)]), fields = ExpressionStatementTupleFields, prepare = ExpressionStatementTuplePrepare, view = ExpressionStatementTupleNodeRecord, prepare_fn = prepare_expression_statement_tuple)]
 pub struct ExpressionStatementTupleNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -28671,8 +28667,8 @@ fn prepare_expression_statement_tuple<N: ExpressionStatementTuplePrepare + ?Size
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::WITH_CLAUSE_BARE, item = item, words = 3, order = [item], edges = ([slot(item)], [slot(item)]), fields = WithClauseBareFields, prepare = WithClauseBarePrepare, view = WithClauseBareNodeRecord, prepare_fn = prepare_with_clause_bare)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::WITH_CLAUSE_BARE, item = item, words = 3, order = [item], edges =([slot(item)], [slot(item)]), fields = WithClauseBareFields, prepare = WithClauseBarePrepare, view = WithClauseBareNodeRecord, prepare_fn = prepare_with_clause_bare)]
 pub struct WithClauseBareNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -28757,8 +28753,8 @@ fn prepare_with_clause_bare<N: WithClauseBarePrepare + ?Sized>(node: &mut N, ove
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::WITH_CLAUSE_PARENTHESIZED, min_depth = 2, layout = [kind::LPAREN, kind::RPAREN], words = 3, order = [with_items], edges = ([token(kind::LPAREN)], [token(kind::RPAREN)]), fields = WithClauseParenthesizedFields, prepare = WithClauseParenthesizedPrepare, view = WithClauseParenthesizedNodeRecord, prepare_fn = prepare_with_clause_parenthesized)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::WITH_CLAUSE_PARENTHESIZED, min_depth = 2, layout = [kind::LPAREN, kind::RPAREN], words = 3, order = [with_items], edges =([token(kind::LPAREN)], [token(kind::RPAREN)]), fields = WithClauseParenthesizedFields, prepare = WithClauseParenthesizedPrepare, view = WithClauseParenthesizedNodeRecord, prepare_fn = prepare_with_clause_parenthesized)]
 pub struct WithClauseParenthesizedNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -28832,8 +28828,8 @@ fn prepare_with_clause_parenthesized<N: WithClauseParenthesizedPrepare + ?Sized>
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::SUITE_INLINE, min_depth = 2, layout = [kind::_NEWLINE], words = 3, order = [statements], edges = ([slot(statements)], [token(kind::_NEWLINE)]), fields = SuiteInlineFields, prepare = SuiteInlinePrepare, view = SuiteInlineNodeRecord, prepare_fn = prepare_suite_inline)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::SUITE_INLINE, min_depth = 2, layout = [kind::_NEWLINE], words = 3, order = [statements], edges =([slot(statements)], [token(kind::_NEWLINE)]), fields = SuiteInlineFields, prepare = SuiteInlinePrepare, view = SuiteInlineNodeRecord, prepare_fn = prepare_suite_inline)]
 pub struct SuiteInlineNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -28907,8 +28903,8 @@ fn prepare_suite_inline<N: SuiteInlinePrepare + ?Sized>(node: &mut N, overlay: &
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::SUITE_BLOCK, layout = [kind::_INDENT], words = 3, order = [block], edges = ([token(kind::_INDENT)], [slot(block)]), fields = SuiteBlockFields, prepare = SuiteBlockPrepare, view = SuiteBlockNodeRecord, prepare_fn = prepare_suite_block)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::SUITE_BLOCK, layout = [kind::_INDENT], words = 3, order = [block], edges =([token(kind::_INDENT)], [slot(block)]), fields = SuiteBlockFields, prepare = SuiteBlockPrepare, view = SuiteBlockNodeRecord, prepare_fn = prepare_suite_block)]
 pub struct SuiteBlockNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -28982,8 +28978,8 @@ fn prepare_suite_block<N: SuiteBlockPrepare + ?Sized>(node: &mut N, overlay: &mu
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::SUITE_EMPTY, words = 3, order = [newline], edges = ([slot(newline)], [slot(newline)]), fields = SuiteEmptyFields, prepare = SuiteEmptyPrepare, view = SuiteEmptyNodeRecord, prepare_fn = prepare_suite_empty)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::SUITE_EMPTY, words = 3, order = [newline], edges =([slot(newline)], [slot(newline)]), fields = SuiteEmptyFields, prepare = SuiteEmptyPrepare, view = SuiteEmptyNodeRecord, prepare_fn = prepare_suite_empty)]
 pub struct SuiteEmptyNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -29056,8 +29052,8 @@ fn prepare_suite_empty<N: SuiteEmptyPrepare + ?Sized>(node: &mut N, overlay: &mu
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::_NAMESPACE_IMPORT_DECLARATION, layout = [kind::AS_KEYWORD], words = 4, order = [module, name], edges = ([slot(module)], [slot(name)]), fields = NamespaceImportDeclarationFields, prepare = NamespaceImportDeclarationPrepare, view = NamespaceImportDeclarationNodeRecord, prepare_fn = prepare_namespace_import_declaration)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::_NAMESPACE_IMPORT_DECLARATION, layout = [kind::AS_KEYWORD], words = 4, order = [module, name], edges =([slot(module)], [slot(name)]), fields = NamespaceImportDeclarationFields, prepare = NamespaceImportDeclarationPrepare, view = NamespaceImportDeclarationNodeRecord, prepare_fn = prepare_namespace_import_declaration)]
 pub struct NamespaceImportDeclarationNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -29135,8 +29131,8 @@ fn prepare_namespace_import_declaration<N: NamespaceImportDeclarationPrepare + ?
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::_COMPARISON_OPERATOR_COMPARATOR, words = 4, order = [operators, primary_expression], edges = ([slot(operators)], [slot(primary_expression)]), fields = ComparisonOperatorComparatorFields, prepare = ComparisonOperatorComparatorPrepare, view = ComparisonOperatorComparatorNodeRecord, prepare_fn = prepare_comparison_operator_comparator)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::_COMPARISON_OPERATOR_COMPARATOR, words = 4, order = [operators, primary_expression], edges =([slot(operators)], [slot(primary_expression)]), fields = ComparisonOperatorComparatorFields, prepare = ComparisonOperatorComparatorPrepare, view = ComparisonOperatorComparatorNodeRecord, prepare_fn = prepare_comparison_operator_comparator)]
 pub struct ComparisonOperatorComparatorNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -29214,8 +29210,8 @@ fn prepare_comparison_operator_comparator<N: ComparisonOperatorComparatorPrepare
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::_YIELD_FROM_CLAUSE, layout = [kind::FROM_KEYWORD], words = 3, order = [expression], edges = ([token(kind::FROM_KEYWORD)], [slot(expression)]), fields = YieldFromClauseFields, prepare = YieldFromClausePrepare, view = YieldFromClauseNodeRecord, prepare_fn = prepare_yield_from_clause)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::_YIELD_FROM_CLAUSE, layout = [kind::FROM_KEYWORD], words = 3, order = [expression], edges =([token(kind::FROM_KEYWORD)], [slot(expression)]), fields = YieldFromClauseFields, prepare = YieldFromClausePrepare, view = YieldFromClauseNodeRecord, prepare_fn = prepare_yield_from_clause)]
 pub struct YieldFromClauseNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -29289,8 +29285,8 @@ fn prepare_yield_from_clause<N: YieldFromClausePrepare + ?Sized>(node: &mut N, o
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::CASE_LIST_PATTERN, min_depth = 2, layout = [kind::LBRACK, kind::RBRACK], words = 3, order = [elements], edges = ([token(kind::LBRACK)], [token(kind::RBRACK)]), fields = CaseListPatternFields, prepare = CaseListPatternPrepare, view = CaseListPatternNodeRecord, prepare_fn = prepare_case_list_pattern)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::CASE_LIST_PATTERN, min_depth = 2, layout = [kind::LBRACK, kind::RBRACK], words = 3, order = [elements], edges =([token(kind::LBRACK)], [token(kind::RBRACK)]), fields = CaseListPatternFields, prepare = CaseListPatternPrepare, view = CaseListPatternNodeRecord, prepare_fn = prepare_case_list_pattern)]
 pub struct CaseListPatternNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -29364,8 +29360,8 @@ fn prepare_case_list_pattern<N: CaseListPatternPrepare + ?Sized>(node: &mut N, o
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::CASE_TUPLE_PATTERN, min_depth = 2, layout = [kind::LPAREN, kind::RPAREN], words = 3, order = [elements], edges = ([token(kind::LPAREN)], [token(kind::RPAREN)]), fields = CaseTuplePatternFields, prepare = CaseTuplePatternPrepare, view = CaseTuplePatternNodeRecord, prepare_fn = prepare_case_tuple_pattern)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::CASE_TUPLE_PATTERN, min_depth = 2, layout = [kind::LPAREN, kind::RPAREN], words = 3, order = [elements], edges =([token(kind::LPAREN)], [token(kind::RPAREN)]), fields = CaseTuplePatternFields, prepare = CaseTuplePatternPrepare, view = CaseTuplePatternNodeRecord, prepare_fn = prepare_case_tuple_pattern)]
 pub struct CaseTuplePatternNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -29439,8 +29435,8 @@ fn prepare_case_tuple_pattern<N: CaseTuplePatternPrepare + ?Sized>(node: &mut N,
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::CASE_PARENTHESIZED_PATTERN, layout = [kind::LPAREN, kind::RPAREN], words = 3, order = [pattern], edges = ([token(kind::LPAREN)], [token(kind::RPAREN)]), fields = CaseParenthesizedPatternFields, prepare = CaseParenthesizedPatternPrepare, view = CaseParenthesizedPatternNodeRecord, prepare_fn = prepare_case_parenthesized_pattern)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::CASE_PARENTHESIZED_PATTERN, layout = [kind::LPAREN, kind::RPAREN], words = 3, order = [pattern], edges =([token(kind::LPAREN)], [token(kind::RPAREN)]), fields = CaseParenthesizedPatternFields, prepare = CaseParenthesizedPatternPrepare, view = CaseParenthesizedPatternNodeRecord, prepare_fn = prepare_case_parenthesized_pattern)]
 pub struct CaseParenthesizedPatternNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -29514,8 +29510,8 @@ fn prepare_case_parenthesized_pattern<N: CaseParenthesizedPatternPrepare + ?Size
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::TYPE_PARAM_TYPE_VAR, layout = [kind::COLON], words = 4, order = [name, bounds], edges = ([slot(name)], [slot(bounds), slot(name)]), fields = TypeParamTypeVarFields, prepare = TypeParamTypeVarPrepare, view = TypeParamTypeVarNodeRecord, prepare_fn = prepare_type_param_type_var)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::TYPE_PARAM_TYPE_VAR, layout = [kind::COLON], words = 4, order = [name, bounds], edges =([slot(name)], [slot(bounds), slot(name)]), fields = TypeParamTypeVarFields, prepare = TypeParamTypeVarPrepare, view = TypeParamTypeVarNodeRecord, prepare_fn = prepare_type_param_type_var)]
 pub struct TypeParamTypeVarNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -29593,8 +29589,8 @@ fn prepare_type_param_type_var<N: TypeParamTypeVarPrepare + ?Sized>(node: &mut N
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::TYPE_PARAM_TYPE_VAR_TUPLE, layout = [kind::STAR | kind::STAR2], words = 3, order = [name], edges = ([token(kind::STAR)], [slot(name)]), fields = TypeParamTypeVarTupleFields, prepare = TypeParamTypeVarTuplePrepare, view = TypeParamTypeVarTupleNodeRecord, prepare_fn = prepare_type_param_type_var_tuple)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::TYPE_PARAM_TYPE_VAR_TUPLE, layout = [kind::STAR | kind::STAR2], words = 3, order = [name], edges =([token(kind::STAR)], [slot(name)]), fields = TypeParamTypeVarTupleFields, prepare = TypeParamTypeVarTuplePrepare, view = TypeParamTypeVarTupleNodeRecord, prepare_fn = prepare_type_param_type_var_tuple)]
 pub struct TypeParamTypeVarTupleNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -29668,8 +29664,8 @@ fn prepare_type_param_type_var_tuple<N: TypeParamTypeVarTuplePrepare + ?Sized>(n
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::TYPE_PARAM_PARAM_SPEC, layout = [kind::STAR_STAR], words = 3, order = [name], edges = ([token(kind::STAR_STAR)], [slot(name)]), fields = TypeParamParamSpecFields, prepare = TypeParamParamSpecPrepare, view = TypeParamParamSpecNodeRecord, prepare_fn = prepare_type_param_param_spec)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::TYPE_PARAM_PARAM_SPEC, layout = [kind::STAR_STAR], words = 3, order = [name], edges =([token(kind::STAR_STAR)], [slot(name)]), fields = TypeParamParamSpecFields, prepare = TypeParamParamSpecPrepare, view = TypeParamParamSpecNodeRecord, prepare_fn = prepare_type_param_param_spec)]
 pub struct TypeParamParamSpecNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -29743,8 +29739,8 @@ fn prepare_type_param_param_spec<N: TypeParamParamSpecPrepare + ?Sized>(node: &m
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::PARENTHESIZED_PATTERN, layout = [kind::LPAREN, kind::RPAREN], words = 3, order = [pattern], edges = ([token(kind::LPAREN)], [token(kind::RPAREN)]), fields = ParenthesizedPatternFields, prepare = ParenthesizedPatternPrepare, view = ParenthesizedPatternNodeRecord, prepare_fn = prepare_parenthesized_pattern)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::PARENTHESIZED_PATTERN, layout = [kind::LPAREN, kind::RPAREN], words = 3, order = [pattern], edges =([token(kind::LPAREN)], [token(kind::RPAREN)]), fields = ParenthesizedPatternFields, prepare = ParenthesizedPatternPrepare, view = ParenthesizedPatternNodeRecord, prepare_fn = prepare_parenthesized_pattern)]
 pub struct ParenthesizedPatternNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -29818,8 +29814,8 @@ fn prepare_parenthesized_pattern<N: ParenthesizedPatternPrepare + ?Sized>(node: 
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::_NAMES, item = name, words = 3, order = [name], edges = ([slot(name)], [slot(name)]), fields = NamesFields, prepare = NamesPrepare, view = NamesNodeRecord, prepare_fn = prepare_names)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::_NAMES, item = name, words = 3, order = [name], edges =([slot(name)], [slot(name)]), fields = NamesFields, prepare = NamesPrepare, view = NamesNodeRecord, prepare_fn = prepare_names)]
 pub struct NamesNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -29905,7 +29901,7 @@ fn prepare_names<N: NamesPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overla
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(kind = kind::STRING_START, interior = "^(?<prefix>rb|rB|Rb|RB|br|bR|Br|BR|rf|rF|Rf|RF|fr|fR|Fr|FR|rt|rT|Rt|RT|tr|tR|Tr|TR|ur|uR|Ur|UR|r|R|b|B|f|F|t|T|u|U)?(?<quote>\"\"\"|'''|\"|'|`)$", words = 5, fields = StringStartFields, prepare = StringStartPrepare, view = StringStartNodeRecord, prepare_fn = prepare_string_start, facet = quote)]
 pub struct StringStartNode {
     #[wire(key = "$_layout")]
@@ -30003,7 +29999,7 @@ impl ::sittir_core::delimiters::DelimiterToken for StringStartNodeRecord<'_> {
 
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(kind = kind::_STRING_FRAGMENT, text, words = 2, fields = StringFragmentFields, prepare = StringFragmentPrepare, view = StringFragmentNodeRecord, prepare_fn = prepare_string_fragment)]
 pub struct StringFragmentNode {
     #[wire(key = "$_layout")]
@@ -30074,7 +30070,7 @@ fn prepare_string_fragment<N: StringFragmentPrepare + ?Sized>(node: &mut N, over
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(kind = kind::ESCAPE_INTERPOLATION, text, words = 2, fields = EscapeInterpolationFields, prepare = EscapeInterpolationPrepare, view = EscapeInterpolationNodeRecord, prepare_fn = prepare_escape_interpolation)]
 pub struct EscapeInterpolationNode {
     #[wire(key = "$_layout")]
@@ -30145,7 +30141,7 @@ fn prepare_escape_interpolation<N: EscapeInterpolationPrepare + ?Sized>(node: &m
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(kind = kind::STRING_END, interior = "^(?<content>(?:(?:\\\\[\\x09-\\x0D\\x20\\x00-\\x08\\x0E-\\x1F\\x21-\\u{10FFFF}]\\r?\\n?)*))(?<quote>\"\"\"|'''|\"|'|`)$", words = 5, fields = StringEndFields, prepare = StringEndPrepare, view = StringEndNodeRecord, prepare_fn = prepare_string_end, facet = quote)]
 pub struct StringEndNode {
     #[wire(key = "$_layout")]
@@ -30243,7 +30239,7 @@ impl ::sittir_core::delimiters::DelimiterToken for StringEndNodeRecord<'_> {
 
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum IndentNode {
     #[kind(kind::_INDENT)]
@@ -30274,7 +30270,7 @@ impl ::sittir_core::render::Render for IndentNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum DedentNode {
     #[kind(kind::_DEDENT)]
@@ -30305,7 +30301,7 @@ impl ::sittir_core::render::Render for DedentNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum TightNode {
     #[kind(kind::_TIGHT)]
@@ -30336,7 +30332,7 @@ impl ::sittir_core::render::Render for TightNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum SpaceNode {
     #[kind(kind::_SPACE)]
@@ -30367,7 +30363,7 @@ impl ::sittir_core::render::Render for SpaceNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum TabNode {
     #[kind(kind::_TAB)]
@@ -30398,7 +30394,7 @@ impl ::sittir_core::render::Render for TabNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum NewlineNode {
     #[kind(kind::_NEWLINE)]
@@ -30429,7 +30425,7 @@ impl ::sittir_core::render::Render for NewlineNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum BlanklineNode {
     #[kind(kind::_BLANKLINE)]
@@ -30460,7 +30456,7 @@ impl ::sittir_core::render::Render for BlanklineNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum DoubleBlanklineNode {
     #[kind(kind::_DOUBLE_BLANKLINE)]
@@ -30491,8 +30487,8 @@ impl ::sittir_core::render::Render for DoubleBlanklineNode {
     }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::_CONSTRUCTOR_DECLARATION, layout = [kind::DEF_KEYWORD, kind::__INIT_U_KEYWORD, kind::DASH_GT, kind::COLON], words = 7, order = [async_, type_parameters, parameters, return_type, body], edges = ([slot(async_), token(kind::DEF_KEYWORD)], [slot(body)]), fields = ConstructorDeclarationFields, prepare = ConstructorDeclarationPrepare, view = ConstructorDeclarationNodeRecord, prepare_fn = prepare_constructor_declaration)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::_CONSTRUCTOR_DECLARATION, layout = [kind::DEF_KEYWORD, kind::__INIT_U_KEYWORD, kind::DASH_GT, kind::COLON], words = 7, order = [async_, type_parameters, parameters, return_type, body], edges =([slot(async_), token(kind::DEF_KEYWORD)], [slot(body)]), fields = ConstructorDeclarationFields, prepare = ConstructorDeclarationPrepare, view = ConstructorDeclarationNodeRecord, prepare_fn = prepare_constructor_declaration)]
 pub struct ConstructorDeclarationNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -30581,8 +30577,8 @@ fn prepare_constructor_declaration<N: ConstructorDeclarationPrepare + ?Sized>(no
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::_BLOCK_CLASS_DECLARATION, layout = [kind::_DEDENT], words = 3, order = [statements], edges = ([slot(statements), token(kind::_DEDENT)], [token(kind::_DEDENT)]), fields = BlockClassDeclarationFields, prepare = BlockClassDeclarationPrepare, view = BlockClassDeclarationNodeRecord, prepare_fn = prepare_block_class_declaration)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::_BLOCK_CLASS_DECLARATION, layout = [kind::_DEDENT], words = 3, order = [statements], edges =([slot(statements), token(kind::_DEDENT)], [token(kind::_DEDENT)]), fields = BlockClassDeclarationFields, prepare = BlockClassDeclarationPrepare, view = BlockClassDeclarationNodeRecord, prepare_fn = prepare_block_class_declaration)]
 pub struct BlockClassDeclarationNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -30661,8 +30657,8 @@ fn prepare_block_class_declaration<N: BlockClassDeclarationPrepare + ?Sized>(nod
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::_SUITE_BLOCK_CLASS_DECLARATION, layout = [kind::_INDENT], words = 3, order = [block_class_declaration], edges = ([token(kind::_INDENT)], [slot(block_class_declaration)]), fields = SuiteBlockClassDeclarationFields, prepare = SuiteBlockClassDeclarationPrepare, view = SuiteBlockClassDeclarationNodeRecord, prepare_fn = prepare_suite_block_class_declaration)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::_SUITE_BLOCK_CLASS_DECLARATION, layout = [kind::_INDENT], words = 3, order = [block_class_declaration], edges =([token(kind::_INDENT)], [slot(block_class_declaration)]), fields = SuiteBlockClassDeclarationFields, prepare = SuiteBlockClassDeclarationPrepare, view = SuiteBlockClassDeclarationNodeRecord, prepare_fn = prepare_suite_block_class_declaration)]
 pub struct SuiteBlockClassDeclarationNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -30736,8 +30732,8 @@ fn prepare_suite_block_class_declaration<N: SuiteBlockClassDeclarationPrepare + 
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::_DECORATED_DEFINITION_CLASS_DECLARATION, words = 4, order = [decorator, definition], edges = ([slot(decorator)], [slot(definition)]), fields = DecoratedDefinitionClassDeclarationFields, prepare = DecoratedDefinitionClassDeclarationPrepare, view = DecoratedDefinitionClassDeclarationNodeRecord, prepare_fn = prepare_decorated_definition_class_declaration)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::_DECORATED_DEFINITION_CLASS_DECLARATION, words = 4, order = [decorator, definition], edges =([slot(decorator)], [slot(definition)]), fields = DecoratedDefinitionClassDeclarationFields, prepare = DecoratedDefinitionClassDeclarationPrepare, view = DecoratedDefinitionClassDeclarationNodeRecord, prepare_fn = prepare_decorated_definition_class_declaration)]
 pub struct DecoratedDefinitionClassDeclarationNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -30820,8 +30816,8 @@ fn prepare_decorated_definition_class_declaration<N: DecoratedDefinitionClassDec
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::BARE_TUPLE_PATTERN, stamp = kind::decided_kind, item = elements, words = 3, order = [elements], edges = ([slot(elements)], [slot(elements)]), fields = BareTuplePatternFields, prepare = BareTuplePatternPrepare, view = BareTuplePatternNodeRecord, prepare_fn = prepare_bare_tuple_pattern)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::BARE_TUPLE_PATTERN, stamp = kind::decided_kind, item = elements, words = 3, order = [elements], edges =([slot(elements)], [slot(elements)]), fields = BareTuplePatternFields, prepare = BareTuplePatternPrepare, view = BareTuplePatternNodeRecord, prepare_fn = prepare_bare_tuple_pattern)]
 pub struct BareTuplePatternNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -30907,8 +30903,8 @@ fn prepare_bare_tuple_pattern<N: BareTuplePatternPrepare + ?Sized>(node: &mut N,
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::SPREAD_PATTERN, stamp = kind::decided_kind, layout = [kind::STAR | kind::STAR2], words = 3, order = [pattern], edges = ([token(kind::STAR)], [slot(pattern)]), fields = SpreadPatternFields, prepare = SpreadPatternPrepare, view = SpreadPatternNodeRecord, prepare_fn = prepare_spread_pattern)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::SPREAD_PATTERN, stamp = kind::decided_kind, layout = [kind::STAR | kind::STAR2], words = 3, order = [pattern], edges =([token(kind::STAR)], [slot(pattern)]), fields = SpreadPatternFields, prepare = SpreadPatternPrepare, view = SpreadPatternNodeRecord, prepare_fn = prepare_spread_pattern)]
 pub struct SpreadPatternNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -30982,8 +30978,8 @@ fn prepare_spread_pattern<N: SpreadPatternPrepare + ?Sized>(node: &mut N, overla
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::MAP_SPREAD_PATTERN, stamp = kind::decided_kind, layout = [kind::STAR_STAR], words = 3, order = [pattern], edges = ([token(kind::STAR_STAR)], [slot(pattern)]), fields = MapSpreadPatternFields, prepare = MapSpreadPatternPrepare, view = MapSpreadPatternNodeRecord, prepare_fn = prepare_map_spread_pattern)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::MAP_SPREAD_PATTERN, stamp = kind::decided_kind, layout = [kind::STAR_STAR], words = 3, order = [pattern], edges =([token(kind::STAR_STAR)], [slot(pattern)]), fields = MapSpreadPatternFields, prepare = MapSpreadPatternPrepare, view = MapSpreadPatternNodeRecord, prepare_fn = prepare_map_spread_pattern)]
 pub struct MapSpreadPatternNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -31057,7 +31053,7 @@ fn prepare_map_spread_pattern<N: MapSpreadPatternPrepare + ?Sized>(node: &mut N,
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(kind = kind::_AS_PATTERN_TARGET, display, content = content, words = 3, fields = AsPatternTargetFields, prepare = AsPatternTargetPrepare, view = AsPatternTargetNodeRecord, prepare_fn = prepare_as_pattern_target)]
 pub struct AsPatternTargetNode {
     #[wire(key = "$_layout")]
@@ -31131,8 +31127,8 @@ fn prepare_as_pattern_target<N: AsPatternTargetPrepare + ?Sized>(node: &mut N, o
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::LAMBDA_EXPRESSION, stamp = kind::decided_kind, layout = [kind::LAMBDA_KEYWORD, kind::COLON], words = 4, order = [parameters, body], edges = ([token(kind::LAMBDA_KEYWORD)], [slot(body)]), fields = LambdaExpressionFields, prepare = LambdaExpressionPrepare, view = LambdaExpressionNodeRecord, prepare_fn = prepare_lambda_expression)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::LAMBDA_EXPRESSION, stamp = kind::decided_kind, layout = [kind::LAMBDA_KEYWORD, kind::COLON], words = 4, order = [parameters, body], edges =([token(kind::LAMBDA_KEYWORD)], [slot(body)]), fields = LambdaExpressionFields, prepare = LambdaExpressionPrepare, view = LambdaExpressionNodeRecord, prepare_fn = prepare_lambda_expression)]
 pub struct LambdaExpressionNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -31210,7 +31206,7 @@ fn prepare_lambda_expression<N: LambdaExpressionPrepare + ?Sized>(node: &mut N, 
     Ok(())
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum ImportKeywordNode {
     #[kind(kind::IMPORT_KEYWORD)]
@@ -31241,7 +31237,7 @@ impl ::sittir_core::render::Render for ImportKeywordNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum DotNode {
     #[kind(kind::DOT)]
@@ -31272,7 +31268,7 @@ impl ::sittir_core::render::Render for DotNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum FromKeywordNode {
     #[kind(kind::FROM_KEYWORD)]
@@ -31303,7 +31299,7 @@ impl ::sittir_core::render::Render for FromKeywordNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum FutureUKeywordNode {
     #[kind(kind::__FUTURE_U_KEYWORD)]
@@ -31334,7 +31330,7 @@ impl ::sittir_core::render::Render for FutureUKeywordNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum AsKeywordNode {
     #[kind(kind::AS_KEYWORD)]
@@ -31365,7 +31361,7 @@ impl ::sittir_core::render::Render for AsKeywordNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum StarNode {
     #[kind(kind::STAR)]
@@ -31396,7 +31392,7 @@ impl ::sittir_core::render::Render for StarNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum GtGtNode {
     #[kind(kind::GT_GT)]
@@ -31427,7 +31423,7 @@ impl ::sittir_core::render::Render for GtGtNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum AssertKeywordNode {
     #[kind(kind::ASSERT_KEYWORD)]
@@ -31458,7 +31454,7 @@ impl ::sittir_core::render::Render for AssertKeywordNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum CommaNode {
     #[kind(kind::COMMA)]
@@ -31489,7 +31485,7 @@ impl ::sittir_core::render::Render for CommaNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum ColonEqNode {
     #[kind(kind::COLON_EQ)]
@@ -31520,7 +31516,7 @@ impl ::sittir_core::render::Render for ColonEqNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum ReturnKeywordNode {
     #[kind(kind::RETURN_KEYWORD)]
@@ -31551,7 +31547,7 @@ impl ::sittir_core::render::Render for ReturnKeywordNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum DelKeywordNode {
     #[kind(kind::DEL_KEYWORD)]
@@ -31582,7 +31578,7 @@ impl ::sittir_core::render::Render for DelKeywordNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum RaiseKeywordNode {
     #[kind(kind::RAISE_KEYWORD)]
@@ -31613,7 +31609,7 @@ impl ::sittir_core::render::Render for RaiseKeywordNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum PassKeywordNode {
     #[kind(kind::PASS_KEYWORD)]
@@ -31644,7 +31640,7 @@ impl ::sittir_core::render::Render for PassKeywordNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum BreakKeywordNode {
     #[kind(kind::BREAK_KEYWORD)]
@@ -31675,7 +31671,7 @@ impl ::sittir_core::render::Render for BreakKeywordNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum ContinueKeywordNode {
     #[kind(kind::CONTINUE_KEYWORD)]
@@ -31706,7 +31702,7 @@ impl ::sittir_core::render::Render for ContinueKeywordNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum IfKeywordNode {
     #[kind(kind::IF_KEYWORD)]
@@ -31737,7 +31733,7 @@ impl ::sittir_core::render::Render for IfKeywordNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum ColonNode {
     #[kind(kind::COLON)]
@@ -31768,7 +31764,7 @@ impl ::sittir_core::render::Render for ColonNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum ElifKeywordNode {
     #[kind(kind::ELIF_KEYWORD)]
@@ -31799,7 +31795,7 @@ impl ::sittir_core::render::Render for ElifKeywordNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum ElseKeywordNode {
     #[kind(kind::ELSE_KEYWORD)]
@@ -31830,7 +31826,7 @@ impl ::sittir_core::render::Render for ElseKeywordNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum MatchKeywordNode {
     #[kind(kind::MATCH_KEYWORD)]
@@ -31861,7 +31857,7 @@ impl ::sittir_core::render::Render for MatchKeywordNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum CaseKeywordNode {
     #[kind(kind::CASE_KEYWORD)]
@@ -31892,7 +31888,7 @@ impl ::sittir_core::render::Render for CaseKeywordNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum AsyncKeywordNode {
     #[kind(kind::ASYNC_KEYWORD)]
@@ -31923,7 +31919,7 @@ impl ::sittir_core::render::Render for AsyncKeywordNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum ForKeywordNode {
     #[kind(kind::FOR_KEYWORD)]
@@ -31954,7 +31950,7 @@ impl ::sittir_core::render::Render for ForKeywordNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum InKeywordNode {
     #[kind(kind::IN_KEYWORD)]
@@ -31985,7 +31981,7 @@ impl ::sittir_core::render::Render for InKeywordNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum WhileKeywordNode {
     #[kind(kind::WHILE_KEYWORD)]
@@ -32016,7 +32012,7 @@ impl ::sittir_core::render::Render for WhileKeywordNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum TryKeywordNode {
     #[kind(kind::TRY_KEYWORD)]
@@ -32047,7 +32043,7 @@ impl ::sittir_core::render::Render for TryKeywordNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum ExceptKeywordNode {
     #[kind(kind::EXCEPT_KEYWORD)]
@@ -32078,7 +32074,7 @@ impl ::sittir_core::render::Render for ExceptKeywordNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum FinallyKeywordNode {
     #[kind(kind::FINALLY_KEYWORD)]
@@ -32109,7 +32105,7 @@ impl ::sittir_core::render::Render for FinallyKeywordNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum WithKeywordNode {
     #[kind(kind::WITH_KEYWORD)]
@@ -32140,7 +32136,7 @@ impl ::sittir_core::render::Render for WithKeywordNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum DefKeywordNode {
     #[kind(kind::DEF_KEYWORD)]
@@ -32171,7 +32167,7 @@ impl ::sittir_core::render::Render for DefKeywordNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum DashGtNode {
     #[kind(kind::DASH_GT)]
@@ -32202,7 +32198,7 @@ impl ::sittir_core::render::Render for DashGtNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum LparenNode {
     #[kind(kind::LPAREN)]
@@ -32233,7 +32229,7 @@ impl ::sittir_core::render::Render for LparenNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum RparenNode {
     #[kind(kind::RPAREN)]
@@ -32264,7 +32260,7 @@ impl ::sittir_core::render::Render for RparenNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum StarStarNode {
     #[kind(kind::STAR_STAR)]
@@ -32295,7 +32291,7 @@ impl ::sittir_core::render::Render for StarStarNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum GlobalKeywordNode {
     #[kind(kind::GLOBAL_KEYWORD)]
@@ -32326,7 +32322,7 @@ impl ::sittir_core::render::Render for GlobalKeywordNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum NonlocalKeywordNode {
     #[kind(kind::NONLOCAL_KEYWORD)]
@@ -32357,7 +32353,7 @@ impl ::sittir_core::render::Render for NonlocalKeywordNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum ExecKeywordNode {
     #[kind(kind::EXEC_KEYWORD)]
@@ -32388,7 +32384,7 @@ impl ::sittir_core::render::Render for ExecKeywordNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum TypeKeywordNode {
     #[kind(kind::TYPE_KEYWORD)]
@@ -32419,7 +32415,7 @@ impl ::sittir_core::render::Render for TypeKeywordNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum EqNode {
     #[kind(kind::EQ)]
@@ -32450,7 +32446,7 @@ impl ::sittir_core::render::Render for EqNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum ClassKeywordNode {
     #[kind(kind::CLASS_KEYWORD)]
@@ -32481,7 +32477,7 @@ impl ::sittir_core::render::Render for ClassKeywordNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum LbrackNode {
     #[kind(kind::LBRACK)]
@@ -32512,7 +32508,7 @@ impl ::sittir_core::render::Render for LbrackNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum RbrackNode {
     #[kind(kind::RBRACK)]
@@ -32543,7 +32539,7 @@ impl ::sittir_core::render::Render for RbrackNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum AtNode {
     #[kind(kind::AT)]
@@ -32574,7 +32570,7 @@ impl ::sittir_core::render::Render for AtNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum LbraceNode {
     #[kind(kind::LBRACE)]
@@ -32605,7 +32601,7 @@ impl ::sittir_core::render::Render for LbraceNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum RbraceNode {
     #[kind(kind::RBRACE)]
@@ -32636,7 +32632,7 @@ impl ::sittir_core::render::Render for RbraceNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum DashNode {
     #[kind(kind::DASH)]
@@ -32667,7 +32663,7 @@ impl ::sittir_core::render::Render for DashNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum PlusNode {
     #[kind(kind::PLUS)]
@@ -32698,7 +32694,7 @@ impl ::sittir_core::render::Render for PlusNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum NotKeywordNode {
     #[kind(kind::NOT_KEYWORD)]
@@ -32729,7 +32725,7 @@ impl ::sittir_core::render::Render for NotKeywordNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum AndKeywordNode {
     #[kind(kind::AND_KEYWORD)]
@@ -32760,7 +32756,7 @@ impl ::sittir_core::render::Render for AndKeywordNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum OrKeywordNode {
     #[kind(kind::OR_KEYWORD)]
@@ -32791,7 +32787,7 @@ impl ::sittir_core::render::Render for OrKeywordNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum SlashNode {
     #[kind(kind::SLASH)]
@@ -32822,7 +32818,7 @@ impl ::sittir_core::render::Render for SlashNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum PercentNode {
     #[kind(kind::PERCENT)]
@@ -32853,7 +32849,7 @@ impl ::sittir_core::render::Render for PercentNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum SlashSlashNode {
     #[kind(kind::SLASH_SLASH)]
@@ -32884,7 +32880,7 @@ impl ::sittir_core::render::Render for SlashSlashNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum PipeNode {
     #[kind(kind::PIPE)]
@@ -32915,7 +32911,7 @@ impl ::sittir_core::render::Render for PipeNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum AmpNode {
     #[kind(kind::AMP)]
@@ -32946,7 +32942,7 @@ impl ::sittir_core::render::Render for AmpNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum CaretNode {
     #[kind(kind::CARET)]
@@ -32977,7 +32973,7 @@ impl ::sittir_core::render::Render for CaretNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum LtLtNode {
     #[kind(kind::LT_LT)]
@@ -33008,7 +33004,7 @@ impl ::sittir_core::render::Render for LtLtNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum TildeNode {
     #[kind(kind::TILDE)]
@@ -33039,7 +33035,7 @@ impl ::sittir_core::render::Render for TildeNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum LambdaKeywordNode {
     #[kind(kind::LAMBDA_KEYWORD)]
@@ -33070,7 +33066,7 @@ impl ::sittir_core::render::Render for LambdaKeywordNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum PlusEqNode {
     #[kind(kind::PLUS_EQ)]
@@ -33101,7 +33097,7 @@ impl ::sittir_core::render::Render for PlusEqNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum DashEqNode {
     #[kind(kind::DASH_EQ)]
@@ -33132,7 +33128,7 @@ impl ::sittir_core::render::Render for DashEqNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum StarEqNode {
     #[kind(kind::STAR_EQ)]
@@ -33163,7 +33159,7 @@ impl ::sittir_core::render::Render for StarEqNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum SlashEqNode {
     #[kind(kind::SLASH_EQ)]
@@ -33194,7 +33190,7 @@ impl ::sittir_core::render::Render for SlashEqNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum AtEqNode {
     #[kind(kind::AT_EQ)]
@@ -33225,7 +33221,7 @@ impl ::sittir_core::render::Render for AtEqNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum SlashSlashEqNode {
     #[kind(kind::SLASH_SLASH_EQ)]
@@ -33256,7 +33252,7 @@ impl ::sittir_core::render::Render for SlashSlashEqNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum PercentEqNode {
     #[kind(kind::PERCENT_EQ)]
@@ -33287,7 +33283,7 @@ impl ::sittir_core::render::Render for PercentEqNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum StarStarEqNode {
     #[kind(kind::STAR_STAR_EQ)]
@@ -33318,7 +33314,7 @@ impl ::sittir_core::render::Render for StarStarEqNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum GtGtEqNode {
     #[kind(kind::GT_GT_EQ)]
@@ -33349,7 +33345,7 @@ impl ::sittir_core::render::Render for GtGtEqNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum LtLtEqNode {
     #[kind(kind::LT_LT_EQ)]
@@ -33380,7 +33376,7 @@ impl ::sittir_core::render::Render for LtLtEqNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum AmpEqNode {
     #[kind(kind::AMP_EQ)]
@@ -33411,7 +33407,7 @@ impl ::sittir_core::render::Render for AmpEqNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum CaretEqNode {
     #[kind(kind::CARET_EQ)]
@@ -33442,7 +33438,7 @@ impl ::sittir_core::render::Render for CaretEqNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum PipeEqNode {
     #[kind(kind::PIPE_EQ)]
@@ -33473,7 +33469,7 @@ impl ::sittir_core::render::Render for PipeEqNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum YieldKeywordNode {
     #[kind(kind::YIELD_KEYWORD)]
@@ -33504,7 +33500,7 @@ impl ::sittir_core::render::Render for YieldKeywordNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum BslashNode {
     #[kind(kind::BSLASH)]
@@ -33535,7 +33531,7 @@ impl ::sittir_core::render::Render for BslashNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum AwaitKeywordNode {
     #[kind(kind::AWAIT_KEYWORD)]
@@ -33566,7 +33562,7 @@ impl ::sittir_core::render::Render for AwaitKeywordNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum PrintKeywordNode {
     #[kind(kind::PRINT_KEYWORD)]
@@ -33597,7 +33593,7 @@ impl ::sittir_core::render::Render for PrintKeywordNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum UnderscoreNode {
     #[kind(kind::UNDERSCORE)]
@@ -33628,7 +33624,7 @@ impl ::sittir_core::render::Render for UnderscoreNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum LtNode {
     #[kind(kind::LT)]
@@ -33659,7 +33655,7 @@ impl ::sittir_core::render::Render for LtNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum LtEqNode {
     #[kind(kind::LT_EQ)]
@@ -33690,7 +33686,7 @@ impl ::sittir_core::render::Render for LtEqNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum EqEqNode {
     #[kind(kind::EQ_EQ)]
@@ -33721,7 +33717,7 @@ impl ::sittir_core::render::Render for EqEqNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum BangEqNode {
     #[kind(kind::BANG_EQ)]
@@ -33752,7 +33748,7 @@ impl ::sittir_core::render::Render for BangEqNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum GtEqNode {
     #[kind(kind::GT_EQ)]
@@ -33783,7 +33779,7 @@ impl ::sittir_core::render::Render for GtEqNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum GtNode {
     #[kind(kind::GT)]
@@ -33814,7 +33810,7 @@ impl ::sittir_core::render::Render for GtNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum LtGtNode {
     #[kind(kind::LT_GT)]
@@ -33845,7 +33841,7 @@ impl ::sittir_core::render::Render for LtGtNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum NotInNode {
     #[kind(kind::_NOT_IN)]
@@ -33876,7 +33872,7 @@ impl ::sittir_core::render::Render for NotInNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum IsKeywordNode {
     #[kind(kind::IS_KEYWORD)]
@@ -33907,7 +33903,7 @@ impl ::sittir_core::render::Render for IsKeywordNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum IsNotNode {
     #[kind(kind::_IS_NOT)]
@@ -33938,7 +33934,7 @@ impl ::sittir_core::render::Render for IsNotNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum InitUKeywordNode {
     #[kind(kind::__INIT_U_KEYWORD)]
@@ -36020,8 +36016,6 @@ impl ::sittir_core::prepare::SeatTarget for AnyNode {
     }
 }
 
-
-
 fn render_module<N: ModuleFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let statements = ListView {
         items: node.statements(),
@@ -36106,7 +36100,9 @@ fn render_import_from_statement<N: ImportFromStatementFields + ?Sized>(node: &N,
     w.site_at(options::SITE_IMPORT_FROM_STATEMENT_IMPORT_KEYWORD_BEFORE);
     w.text("import")?;
     w.site_at(options::SITE_IMPORT_FROM_STATEMENT_IMPORT_KEYWORD_AFTER);
-    if content.kind_in(&*w, &[::sittir_core::types::KindId(8), ::sittir_core::types::KindId(143)]) { w.site_at(options::SITE_IMPORT_FROM_STATEMENT_STAR_BEFORE); }
+    if content.kind_in(&*w, &[::sittir_core::types::KindId(8), ::sittir_core::types::KindId(143)]) {
+        w.site_at(options::SITE_IMPORT_FROM_STATEMENT_STAR_BEFORE);
+    }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_content", ::sittir_core::types::ItemIndex(0), w, |w| content.render(w))?;
     w.edge(::sittir_core::types::KindId(140), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -36758,7 +36754,11 @@ fn render_expression_list<N: ExpressionListFields + ?Sized>(node: &N, w: &mut dy
         before: SeparatorSpacing { stamped: node.elements_separator_space_before(), site: Some(options::SITE_EXPRESSION_LIST_ELEMENTS_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.elements_separator_space_after(), site: Some(options::SITE_EXPRESSION_LIST_ELEMENTS_SEPARATOR_SPACE_AFTER) },
         leading: ::sittir_core::view::Leading::No,
-        trailing: if ::sittir_core::view::SlotItems::count(&node.elements()) == 1 { ::sittir_core::view::Trailing::Always } else { ::sittir_core::view::Trailing::of(node.delimiter()) },
+        trailing: if ::sittir_core::view::SlotItems::count(&node.elements()) == 1 {
+            ::sittir_core::view::Trailing::Always
+        } else {
+            ::sittir_core::view::Trailing::of(node.delimiter())
+        },
         head: None,
         tail: None,
         units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_elements"),
@@ -37047,9 +37047,15 @@ fn render_unary_operator<N: UnaryOperatorFields + ?Sized>(node: &N, w: &mut dyn 
     let argument = node.argument();
     let operator = node.operator();
     w.edge(::sittir_core::types::KindId(214), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
-    if operator.kind_in(&*w, &[::sittir_core::types::KindId(48)]) { w.site_at(options::SITE_UNARY_OPERATOR_PLUS_BEFORE); }
-    if operator.kind_in(&*w, &[::sittir_core::types::KindId(49)]) { w.site_at(options::SITE_UNARY_OPERATOR_DASH_BEFORE); }
-    if operator.kind_in(&*w, &[::sittir_core::types::KindId(59)]) { w.site_at(options::SITE_UNARY_OPERATOR_TILDE_BEFORE); }
+    if operator.kind_in(&*w, &[::sittir_core::types::KindId(48)]) {
+        w.site_at(options::SITE_UNARY_OPERATOR_PLUS_BEFORE);
+    }
+    if operator.kind_in(&*w, &[::sittir_core::types::KindId(49)]) {
+        w.site_at(options::SITE_UNARY_OPERATOR_DASH_BEFORE);
+    }
+    if operator.kind_in(&*w, &[::sittir_core::types::KindId(59)]) {
+        w.site_at(options::SITE_UNARY_OPERATOR_TILDE_BEFORE);
+    }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_operator", ::sittir_core::types::ItemIndex(0), w, |w| operator.render(w))?;
     w.site_at(options::SITE_UNARY_OPERATOR_OPERATOR_AFTER);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_argument", ::sittir_core::types::ItemIndex(0), w, |w| argument.render(w))?;
@@ -37432,7 +37438,9 @@ fn render_for_in_clause<N: ForInClauseFields + ?Sized>(node: &N, w: &mut dyn ::s
     w.text("in")?;
     w.site_at(options::SITE_FOR_IN_CLAUSE_IN_KEYWORD_AFTER);
     iterables.render(w)?;
-    if trailing_comma.kind_in(&*w, &[::sittir_core::types::KindId(6)]) { w.site_at(options::SITE_FOR_IN_CLAUSE_COMMA_BEFORE); }
+    if trailing_comma.kind_in(&*w, &[::sittir_core::types::KindId(6)]) {
+        w.site_at(options::SITE_FOR_IN_CLAUSE_COMMA_BEFORE);
+    }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_trailing_comma", ::sittir_core::types::ItemIndex(0), w, |w| trailing_comma.render(w))?;
     w.edge(::sittir_core::types::KindId(248), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -37801,7 +37809,11 @@ fn render_tuple_pattern_elements<N: TuplePatternElementsFields + ?Sized>(node: &
         before: SeparatorSpacing { stamped: node.item_separator_space_before(), site: Some(options::SITE_TUPLE_PATTERN_ELEMENTS_ITEM_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.item_separator_space_after(), site: Some(options::SITE_TUPLE_PATTERN_ELEMENTS_ITEM_SEPARATOR_SPACE_AFTER) },
         leading: ::sittir_core::view::Leading::No,
-        trailing: if ::sittir_core::view::SlotItems::count(&node.item()) == 1 { ::sittir_core::view::Trailing::Always } else { ::sittir_core::view::Trailing::of(node.delimiter()) },
+        trailing: if ::sittir_core::view::SlotItems::count(&node.item()) == 1 {
+            ::sittir_core::view::Trailing::Always
+        } else {
+            ::sittir_core::view::Trailing::of(node.delimiter())
+        },
         head: None,
         tail: None,
         units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_item"),
@@ -37819,7 +37831,11 @@ fn render_tuple_elements<N: TupleElementsFields + ?Sized>(node: &N, w: &mut dyn 
         before: SeparatorSpacing { stamped: node.item_separator_space_before(), site: Some(options::SITE_TUPLE_ELEMENTS_ITEM_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.item_separator_space_after(), site: Some(options::SITE_TUPLE_ELEMENTS_ITEM_SEPARATOR_SPACE_AFTER) },
         leading: ::sittir_core::view::Leading::No,
-        trailing: if ::sittir_core::view::SlotItems::count(&node.item()) == 1 { ::sittir_core::view::Trailing::Always } else { ::sittir_core::view::Trailing::of(node.delimiter()) },
+        trailing: if ::sittir_core::view::SlotItems::count(&node.item()) == 1 {
+            ::sittir_core::view::Trailing::Always
+        } else {
+            ::sittir_core::view::Trailing::of(node.delimiter())
+        },
         head: None,
         tail: None,
         units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_item"),
@@ -37837,7 +37853,11 @@ fn render_case_tuple_pattern_elements<N: CaseTuplePatternElementsFields + ?Sized
         before: SeparatorSpacing { stamped: node.item_separator_space_before(), site: Some(options::SITE_CASE_TUPLE_PATTERN_ELEMENTS_ITEM_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.item_separator_space_after(), site: Some(options::SITE_CASE_TUPLE_PATTERN_ELEMENTS_ITEM_SEPARATOR_SPACE_AFTER) },
         leading: ::sittir_core::view::Leading::No,
-        trailing: if ::sittir_core::view::SlotItems::count(&node.item()) == 1 { ::sittir_core::view::Trailing::Always } else { ::sittir_core::view::Trailing::of(node.delimiter()) },
+        trailing: if ::sittir_core::view::SlotItems::count(&node.item()) == 1 {
+            ::sittir_core::view::Trailing::Always
+        } else {
+            ::sittir_core::view::Trailing::of(node.delimiter())
+        },
         head: None,
         tail: None,
         units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_item"),
@@ -38396,17 +38416,39 @@ fn render_comparison_operator_comparator<N: ComparisonOperatorComparatorFields +
     let operators = node.operators();
     let primary_expression = node.primary_expression();
     w.edge(::sittir_core::types::KindId(312), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
-    if operators.kind_in(&*w, &[::sittir_core::types::KindId(113)]) { w.site_at(options::SITE_COMPARISON_OPERATOR_COMPARATOR_LT_BEFORE); }
-    if operators.kind_in(&*w, &[::sittir_core::types::KindId(114)]) { w.site_at(options::SITE_COMPARISON_OPERATOR_COMPARATOR_LT_EQ_BEFORE); }
-    if operators.kind_in(&*w, &[::sittir_core::types::KindId(115)]) { w.site_at(options::SITE_COMPARISON_OPERATOR_COMPARATOR_EQ_EQ_BEFORE); }
-    if operators.kind_in(&*w, &[::sittir_core::types::KindId(116)]) { w.site_at(options::SITE_COMPARISON_OPERATOR_COMPARATOR_BANG_EQ_BEFORE); }
-    if operators.kind_in(&*w, &[::sittir_core::types::KindId(117)]) { w.site_at(options::SITE_COMPARISON_OPERATOR_COMPARATOR_GT_EQ_BEFORE); }
-    if operators.kind_in(&*w, &[::sittir_core::types::KindId(118)]) { w.site_at(options::SITE_COMPARISON_OPERATOR_COMPARATOR_GT_BEFORE); }
-    if operators.kind_in(&*w, &[::sittir_core::types::KindId(119)]) { w.site_at(options::SITE_COMPARISON_OPERATOR_COMPARATOR_LT_GT_BEFORE); }
-    if operators.kind_in(&*w, &[::sittir_core::types::KindId(25)]) { w.site_at(options::SITE_COMPARISON_OPERATOR_COMPARATOR_IN_KEYWORD_BEFORE); }
-    if operators.kind_in(&*w, &[::sittir_core::types::KindId(215)]) { w.site_at(options::SITE_COMPARISON_OPERATOR_COMPARATOR_NOT_IN_BEFORE); }
-    if operators.kind_in(&*w, &[::sittir_core::types::KindId(60)]) { w.site_at(options::SITE_COMPARISON_OPERATOR_COMPARATOR_IS_KEYWORD_BEFORE); }
-    if operators.kind_in(&*w, &[::sittir_core::types::KindId(216)]) { w.site_at(options::SITE_COMPARISON_OPERATOR_COMPARATOR_IS_NOT_BEFORE); }
+    if operators.kind_in(&*w, &[::sittir_core::types::KindId(113)]) {
+        w.site_at(options::SITE_COMPARISON_OPERATOR_COMPARATOR_LT_BEFORE);
+    }
+    if operators.kind_in(&*w, &[::sittir_core::types::KindId(114)]) {
+        w.site_at(options::SITE_COMPARISON_OPERATOR_COMPARATOR_LT_EQ_BEFORE);
+    }
+    if operators.kind_in(&*w, &[::sittir_core::types::KindId(115)]) {
+        w.site_at(options::SITE_COMPARISON_OPERATOR_COMPARATOR_EQ_EQ_BEFORE);
+    }
+    if operators.kind_in(&*w, &[::sittir_core::types::KindId(116)]) {
+        w.site_at(options::SITE_COMPARISON_OPERATOR_COMPARATOR_BANG_EQ_BEFORE);
+    }
+    if operators.kind_in(&*w, &[::sittir_core::types::KindId(117)]) {
+        w.site_at(options::SITE_COMPARISON_OPERATOR_COMPARATOR_GT_EQ_BEFORE);
+    }
+    if operators.kind_in(&*w, &[::sittir_core::types::KindId(118)]) {
+        w.site_at(options::SITE_COMPARISON_OPERATOR_COMPARATOR_GT_BEFORE);
+    }
+    if operators.kind_in(&*w, &[::sittir_core::types::KindId(119)]) {
+        w.site_at(options::SITE_COMPARISON_OPERATOR_COMPARATOR_LT_GT_BEFORE);
+    }
+    if operators.kind_in(&*w, &[::sittir_core::types::KindId(25)]) {
+        w.site_at(options::SITE_COMPARISON_OPERATOR_COMPARATOR_IN_KEYWORD_BEFORE);
+    }
+    if operators.kind_in(&*w, &[::sittir_core::types::KindId(215)]) {
+        w.site_at(options::SITE_COMPARISON_OPERATOR_COMPARATOR_NOT_IN_BEFORE);
+    }
+    if operators.kind_in(&*w, &[::sittir_core::types::KindId(60)]) {
+        w.site_at(options::SITE_COMPARISON_OPERATOR_COMPARATOR_IS_KEYWORD_BEFORE);
+    }
+    if operators.kind_in(&*w, &[::sittir_core::types::KindId(216)]) {
+        w.site_at(options::SITE_COMPARISON_OPERATOR_COMPARATOR_IS_NOT_BEFORE);
+    }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_operators", ::sittir_core::types::ItemIndex(0), w, |w| operators.render(w))?;
     if operators.kind_in(&*w, &[::sittir_core::types::KindId(25), ::sittir_core::types::KindId(60)]) {
         w.seam(::sittir_core::layout_kinds::LayoutKinds::SEPARATING);
@@ -38659,7 +38701,11 @@ fn render_bare_tuple_pattern<N: BareTuplePatternFields + ?Sized>(node: &N, w: &m
         before: SeparatorSpacing { stamped: node.elements_separator_space_before(), site: Some(options::SITE_BARE_TUPLE_PATTERN_ELEMENTS_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.elements_separator_space_after(), site: Some(options::SITE_BARE_TUPLE_PATTERN_ELEMENTS_SEPARATOR_SPACE_AFTER) },
         leading: ::sittir_core::view::Leading::No,
-        trailing: if ::sittir_core::view::SlotItems::count(&node.elements()) == 1 { ::sittir_core::view::Trailing::Always } else { ::sittir_core::view::Trailing::of(node.delimiter()) },
+        trailing: if ::sittir_core::view::SlotItems::count(&node.elements()) == 1 {
+            ::sittir_core::view::Trailing::Always
+        } else {
+            ::sittir_core::view::Trailing::of(node.delimiter())
+        },
         head: None,
         tail: None,
         units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_elements"),
@@ -38731,7 +38777,10 @@ fn render_ellipsis(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_co
 }
 
 fn render_not_escape_sequence(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    NodeLayout::render(None, Some(::sittir_core::types::KindId(257)), ::sittir_core::layout::TriviaRole::Owner, w, |w| { w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT); w.text("\\") })
+    NodeLayout::render(None, Some(::sittir_core::types::KindId(257)), ::sittir_core::layout::TriviaRole::Owner, w, |w| {
+        w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
+        w.text("\\")
+    })
 }
 
 fn render_true(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
@@ -38766,38 +38815,63 @@ fn render_indent(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core
     if w.standalone_depth(::sittir_core::types::KindId(122)) {
         return Ok(());
     }
-    NodeLayout::render(None, Some(::sittir_core::types::KindId(122)), ::sittir_core::layout::TriviaRole::Owner, w, |w| { w.indent(); w.seam(::sittir_core::layout_kinds::LayoutKinds::from_bits(120)); Ok::<(), ::sittir_core::render::RenderError>(()) })
+    NodeLayout::render(None, Some(::sittir_core::types::KindId(122)), ::sittir_core::layout::TriviaRole::Owner, w, |w| {
+        w.indent();
+        w.seam(::sittir_core::layout_kinds::LayoutKinds::from_bits(120));
+        Ok::<(), ::sittir_core::render::RenderError>(())
+    })
 }
 
 fn render_dedent(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     if w.standalone_depth(::sittir_core::types::KindId(123)) {
         return Ok(());
     }
-    NodeLayout::render(None, Some(::sittir_core::types::KindId(123)), ::sittir_core::layout::TriviaRole::Owner, w, |w| { w.dedent(::sittir_core::layout_kinds::LayoutKinds::NEWLINE); Ok::<(), ::sittir_core::render::RenderError>(()) })
+    NodeLayout::render(None, Some(::sittir_core::types::KindId(123)), ::sittir_core::layout::TriviaRole::Owner, w, |w| {
+        w.dedent(::sittir_core::layout_kinds::LayoutKinds::NEWLINE);
+        Ok::<(), ::sittir_core::render::RenderError>(())
+    })
 }
 
 fn render_tight(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    NodeLayout::render(None, Some(::sittir_core::types::KindId(128)), ::sittir_core::layout::TriviaRole::Owner, w, |w| { w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT); Ok::<(), ::sittir_core::render::RenderError>(()) })
+    NodeLayout::render(None, Some(::sittir_core::types::KindId(128)), ::sittir_core::layout::TriviaRole::Owner, w, |w| {
+        w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
+        Ok::<(), ::sittir_core::render::RenderError>(())
+    })
 }
 
 fn render_space(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    NodeLayout::render(None, Some(::sittir_core::types::KindId(129)), ::sittir_core::layout::TriviaRole::Owner, w, |w| { w.seam(::sittir_core::layout_kinds::LayoutKinds::SPACE); Ok::<(), ::sittir_core::render::RenderError>(()) })
+    NodeLayout::render(None, Some(::sittir_core::types::KindId(129)), ::sittir_core::layout::TriviaRole::Owner, w, |w| {
+        w.seam(::sittir_core::layout_kinds::LayoutKinds::SPACE);
+        Ok::<(), ::sittir_core::render::RenderError>(())
+    })
 }
 
 fn render_tab(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    NodeLayout::render(None, Some(::sittir_core::types::KindId(130)), ::sittir_core::layout::TriviaRole::Owner, w, |w| { w.seam(::sittir_core::layout_kinds::LayoutKinds::TAB); Ok::<(), ::sittir_core::render::RenderError>(()) })
+    NodeLayout::render(None, Some(::sittir_core::types::KindId(130)), ::sittir_core::layout::TriviaRole::Owner, w, |w| {
+        w.seam(::sittir_core::layout_kinds::LayoutKinds::TAB);
+        Ok::<(), ::sittir_core::render::RenderError>(())
+    })
 }
 
 fn render_newline(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    NodeLayout::render(None, Some(::sittir_core::types::KindId(121)), ::sittir_core::layout::TriviaRole::Owner, w, |w| { w.seam(::sittir_core::layout_kinds::LayoutKinds::NEWLINE); Ok::<(), ::sittir_core::render::RenderError>(()) })
+    NodeLayout::render(None, Some(::sittir_core::types::KindId(121)), ::sittir_core::layout::TriviaRole::Owner, w, |w| {
+        w.seam(::sittir_core::layout_kinds::LayoutKinds::NEWLINE);
+        Ok::<(), ::sittir_core::render::RenderError>(())
+    })
 }
 
 fn render_blankline(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    NodeLayout::render(None, Some(::sittir_core::types::KindId(131)), ::sittir_core::layout::TriviaRole::Owner, w, |w| { w.seam(::sittir_core::layout_kinds::LayoutKinds::BLANKLINE); Ok::<(), ::sittir_core::render::RenderError>(()) })
+    NodeLayout::render(None, Some(::sittir_core::types::KindId(131)), ::sittir_core::layout::TriviaRole::Owner, w, |w| {
+        w.seam(::sittir_core::layout_kinds::LayoutKinds::BLANKLINE);
+        Ok::<(), ::sittir_core::render::RenderError>(())
+    })
 }
 
 fn render_double_blankline(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    NodeLayout::render(None, Some(::sittir_core::types::KindId(132)), ::sittir_core::layout::TriviaRole::Owner, w, |w| { w.seam(::sittir_core::layout_kinds::LayoutKinds::DOUBLE_BLANKLINE); Ok::<(), ::sittir_core::render::RenderError>(()) })
+    NodeLayout::render(None, Some(::sittir_core::types::KindId(132)), ::sittir_core::layout::TriviaRole::Owner, w, |w| {
+        w.seam(::sittir_core::layout_kinds::LayoutKinds::DOUBLE_BLANKLINE);
+        Ok::<(), ::sittir_core::render::RenderError>(())
+    })
 }
 
 fn render_import_keyword(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
@@ -41117,14 +41191,14 @@ pub fn render_node_parts(
 const _: () = assert!(::core::mem::size_of::<AliasedImportNode>() <= 256, "AliasedImportNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ArgumentListElementsNode>() <= 256, "ArgumentListElementsNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ArgumentListNode>() <= 256, "ArgumentListNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<AsPatternNode>() > 256, "AsPatternNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
+const _: () = assert!(::core::mem::size_of::<AsPatternNode>()> 256, "AsPatternNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<AsPatternTargetNode>() <= 256, "AsPatternTargetNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<AssertStatementNode>() > 256, "AssertStatementNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
-const _: () = assert!(::core::mem::size_of::<AssignmentTypedNode>() > 256, "AssignmentTypedNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
+const _: () = assert!(::core::mem::size_of::<AssertStatementNode>()> 256, "AssertStatementNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
+const _: () = assert!(::core::mem::size_of::<AssignmentTypedNode>()> 256, "AssignmentTypedNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<AssignmentUninitializedNode>() <= 256, "AssignmentUninitializedNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<AssignmentUntypedNode>() <= 256, "AssignmentUntypedNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<AttributeNode>() <= 256, "AttributeNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<AugmentedAssignmentNode>() > 256, "AugmentedAssignmentNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
+const _: () = assert!(::core::mem::size_of::<AugmentedAssignmentNode>()> 256, "AugmentedAssignmentNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<AwaitNode>() <= 256, "AwaitNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<BareTuplePatternNode>() <= 256, "BareTuplePatternNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<BinaryOperatorNode>() <= 256, "BinaryOperatorNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -41133,7 +41207,7 @@ const _: () = assert!(::core::mem::size_of::<BlockNode>() <= 256, "BlockNode is 
 const _: () = assert!(::core::mem::size_of::<BooleanOperatorNode>() <= 256, "BooleanOperatorNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<CallNode>() <= 256, "CallNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<CaseAsPatternNode>() <= 256, "CaseAsPatternNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<CaseClauseNode>() > 256, "CaseClauseNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
+const _: () = assert!(::core::mem::size_of::<CaseClauseNode>()> 256, "CaseClauseNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<CaseListPatternNode>() <= 256, "CaseListPatternNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<CaseParenthesizedPatternNode>() <= 256, "CaseParenthesizedPatternNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<CasePatternNode>() <= 256, "CasePatternNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -41147,18 +41221,18 @@ const _: () = assert!(::core::mem::size_of::<CollectionElementsNode>() <= 256, "
 const _: () = assert!(::core::mem::size_of::<CommentNode>() <= 256, "CommentNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ComparisonOperatorComparatorNode>() <= 256, "ComparisonOperatorComparatorNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ComparisonOperatorNode>() <= 256, "ComparisonOperatorNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<ComplexPatternNode>() > 256, "ComplexPatternNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
+const _: () = assert!(::core::mem::size_of::<ComplexPatternNode>()> 256, "ComplexPatternNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<CompoundStatementClassDefinitionNode>() <= 256, "CompoundStatementClassDefinitionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<CompoundStatementNode>() <= 256, "CompoundStatementNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ComprehensionClausesNode>() <= 256, "ComprehensionClausesNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ConcatenatedStringNode>() <= 256, "ConcatenatedStringNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ConditionalExpressionNode>() <= 256, "ConditionalExpressionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ConstrainedTypeNode>() <= 256, "ConstrainedTypeNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<ConstructorDeclarationNode>() > 256, "ConstructorDeclarationNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
-const _: () = assert!(::core::mem::size_of::<DecoratedDefinitionClassDeclarationNode>() > 256, "DecoratedDefinitionClassDeclarationNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
-const _: () = assert!(::core::mem::size_of::<DecoratedDefinitionNode>() > 256, "DecoratedDefinitionNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
+const _: () = assert!(::core::mem::size_of::<ConstructorDeclarationNode>()> 256, "ConstructorDeclarationNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
+const _: () = assert!(::core::mem::size_of::<DecoratedDefinitionClassDeclarationNode>()> 256, "DecoratedDefinitionClassDeclarationNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
+const _: () = assert!(::core::mem::size_of::<DecoratedDefinitionNode>()> 256, "DecoratedDefinitionNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<DecoratorNode>() <= 256, "DecoratorNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<DefaultParameterNode>() > 256, "DefaultParameterNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
+const _: () = assert!(::core::mem::size_of::<DefaultParameterNode>()> 256, "DefaultParameterNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<DeleteStatementNode>() <= 256, "DeleteStatementNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<DictPatternElementsNode>() <= 256, "DictPatternElementsNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<DictPatternNode>() <= 256, "DictPatternNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -41167,7 +41241,7 @@ const _: () = assert!(::core::mem::size_of::<DictionaryElementsNode>() <= 256, "
 const _: () = assert!(::core::mem::size_of::<DictionaryNode>() <= 256, "DictionaryNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<DictionarySplatNode>() <= 256, "DictionarySplatNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<DottedNameNode>() <= 256, "DottedNameNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<ElifClauseNode>() > 256, "ElifClauseNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
+const _: () = assert!(::core::mem::size_of::<ElifClauseNode>()> 256, "ElifClauseNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<ElseClauseNode>() <= 256, "ElseClauseNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<EscapeInterpolationNode>() <= 256, "EscapeInterpolationNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<EscapeSequenceHexNode>() <= 256, "EscapeSequenceHexNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -41178,10 +41252,10 @@ const _: () = assert!(::core::mem::size_of::<EscapeSequenceSimpleNode>() <= 256,
 const _: () = assert!(::core::mem::size_of::<EscapeSequenceUnicodeFixedNode>() <= 256, "EscapeSequenceUnicodeFixedNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<EscapeSequenceUnicodeWideNode>() <= 256, "EscapeSequenceUnicodeWideNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ExceptClauseExceptionListNode>() <= 256, "ExceptClauseExceptionListNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<ExceptClauseExceptionNamedNode>() > 256, "ExceptClauseExceptionNamedNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
+const _: () = assert!(::core::mem::size_of::<ExceptClauseExceptionNamedNode>()> 256, "ExceptClauseExceptionNamedNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<ExceptClauseExceptionNode>() <= 256, "ExceptClauseExceptionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ExceptClauseNode>() <= 256, "ExceptClauseNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<ExecStatementNode>() > 256, "ExecStatementNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
+const _: () = assert!(::core::mem::size_of::<ExecStatementNode>()> 256, "ExecStatementNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<ExpressionListNode>() <= 256, "ExpressionListNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ExpressionStatementNode>() <= 256, "ExpressionStatementNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ExpressionStatementTupleNode>() <= 256, "ExpressionStatementTupleNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -41191,17 +41265,17 @@ const _: () = assert!(::core::mem::size_of::<FloatNode>() <= 256, "FloatNode is 
 const _: () = assert!(::core::mem::size_of::<FloatPointNode>() <= 256, "FloatPointNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<FloatScientificNode>() <= 256, "FloatScientificNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ForInClauseNode>() <= 256, "ForInClauseNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<ForStatementNode>() > 256, "ForStatementNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
+const _: () = assert!(::core::mem::size_of::<ForStatementNode>()> 256, "ForStatementNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<FormatSpecifierNode>() <= 256, "FormatSpecifierNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<FormatSpecifierTextNode>() <= 256, "FormatSpecifierTextNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<FunctionDefinitionNode>() > 256, "FunctionDefinitionNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
+const _: () = assert!(::core::mem::size_of::<FunctionDefinitionNode>()> 256, "FunctionDefinitionNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<FutureImportStatementNode>() <= 256, "FutureImportStatementNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<GeneratorExpressionNode>() <= 256, "GeneratorExpressionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<GenericTypeNode>() <= 256, "GenericTypeNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<GlobalStatementNode>() <= 256, "GlobalStatementNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<IdentifierNode>() <= 256, "IdentifierNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<IfClauseNode>() <= 256, "IfClauseNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<IfStatementNode>() > 256, "IfStatementNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
+const _: () = assert!(::core::mem::size_of::<IfStatementNode>()> 256, "IfStatementNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<ImportFromStatementNode>() <= 256, "ImportFromStatementNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ImportListNode>() <= 256, "ImportListNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ImportPrefixNode>() <= 256, "ImportPrefixNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -41223,8 +41297,8 @@ const _: () = assert!(::core::mem::size_of::<IntegerNode>() <= 256, "IntegerNode
 const _: () = assert!(::core::mem::size_of::<IntegerOctalLongNode>() <= 256, "IntegerOctalLongNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<IntegerOctalNode>() <= 256, "IntegerOctalNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<IntegerOctalPlainNode>() <= 256, "IntegerOctalPlainNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<InterpolationNode>() > 256, "InterpolationNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
-const _: () = assert!(::core::mem::size_of::<KeyValuePatternNode>() > 256, "KeyValuePatternNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
+const _: () = assert!(::core::mem::size_of::<InterpolationNode>()> 256, "InterpolationNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
+const _: () = assert!(::core::mem::size_of::<KeyValuePatternNode>()> 256, "KeyValuePatternNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<KeywordArgumentNode>() <= 256, "KeywordArgumentNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<KeywordPatternNode>() <= 256, "KeywordPatternNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<LambdaExpressionNode>() <= 256, "LambdaExpressionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -41237,7 +41311,7 @@ const _: () = assert!(::core::mem::size_of::<ListPatternNode>() <= 256, "ListPat
 const _: () = assert!(::core::mem::size_of::<ListSplatNode>() <= 256, "ListSplatNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<MapSpreadPatternNode>() <= 256, "MapSpreadPatternNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<MatchBlockNode>() <= 256, "MatchBlockNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<MatchStatementNode>() > 256, "MatchStatementNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
+const _: () = assert!(::core::mem::size_of::<MatchStatementNode>()> 256, "MatchStatementNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<MemberTypeNode>() <= 256, "MemberTypeNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ModuleNode>() <= 256, "ModuleNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<NamedExpressionLhsNode>() <= 256, "NamedExpressionLhsNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -41257,10 +41331,10 @@ const _: () = assert!(::core::mem::size_of::<PatternsNode>() <= 256, "PatternsNo
 const _: () = assert!(::core::mem::size_of::<PrimaryExpressionNode>() <= 256, "PrimaryExpressionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<PrintArgumentsNode>() <= 256, "PrintArgumentsNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<PrintChevronArgumentsNode>() <= 256, "PrintChevronArgumentsNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<PrintStatementChevronNode>() > 256, "PrintStatementChevronNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
+const _: () = assert!(::core::mem::size_of::<PrintStatementChevronNode>()> 256, "PrintStatementChevronNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<PrintStatementNode>() <= 256, "PrintStatementNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<PrintStatementPlainNode>() <= 256, "PrintStatementPlainNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<RaiseStatementNode>() > 256, "RaiseStatementNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
+const _: () = assert!(::core::mem::size_of::<RaiseStatementNode>()> 256, "RaiseStatementNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<RelativeImportNode>() <= 256, "RelativeImportNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ReturnStatementNode>() <= 256, "ReturnStatementNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<SetComprehensionNode>() <= 256, "SetComprehensionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -41270,7 +41344,7 @@ const _: () = assert!(::core::mem::size_of::<SimplePatternNode>() <= 256, "Simpl
 const _: () = assert!(::core::mem::size_of::<SimpleStatementsElementsNode>() <= 256, "SimpleStatementsElementsNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<SimpleStatementsNode>() <= 256, "SimpleStatementsNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<SliceGroupNode>() <= 256, "SliceGroupNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<SliceNode>() > 256, "SliceNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
+const _: () = assert!(::core::mem::size_of::<SliceNode>()> 256, "SliceNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<SplatTypeNode>() <= 256, "SplatTypeNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<SpreadPatternNode>() <= 256, "SpreadPatternNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<StringContentNode>() <= 256, "StringContentNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -41284,7 +41358,7 @@ const _: () = assert!(::core::mem::size_of::<SuiteBlockClassDeclarationNode>() <
 const _: () = assert!(::core::mem::size_of::<SuiteBlockNode>() <= 256, "SuiteBlockNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<SuiteEmptyNode>() <= 256, "SuiteEmptyNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<SuiteInlineNode>() <= 256, "SuiteInlineNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<TryStatementNode>() > 256, "TryStatementNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
+const _: () = assert!(::core::mem::size_of::<TryStatementNode>()> 256, "TryStatementNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<TupleElementsNode>() <= 256, "TupleElementsNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<TupleNode>() <= 256, "TupleNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<TuplePatternElementsNode>() <= 256, "TuplePatternElementsNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -41298,13 +41372,13 @@ const _: () = assert!(::core::mem::size_of::<TypeParamTypeVarTupleNode>() <= 256
 const _: () = assert!(::core::mem::size_of::<TypeParameterNode>() <= 256, "TypeParameterNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<TypeParamsItemsNode>() <= 256, "TypeParamsItemsNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<TypeParamsNode>() <= 256, "TypeParamsNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<TypedDefaultParameterNode>() > 256, "TypedDefaultParameterNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
+const _: () = assert!(::core::mem::size_of::<TypedDefaultParameterNode>()> 256, "TypedDefaultParameterNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<TypedParameterNode>() <= 256, "TypedParameterNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<TypesNode>() <= 256, "TypesNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<UnaryOperatorNode>() <= 256, "UnaryOperatorNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<UnionPatternNode>() <= 256, "UnionPatternNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<UnionTypeNode>() <= 256, "UnionTypeNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<WhileStatementNode>() > 256, "WhileStatementNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
+const _: () = assert!(::core::mem::size_of::<WhileStatementNode>()> 256, "WhileStatementNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<WithClauseBareNode>() <= 256, "WithClauseBareNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<WithClauseParenthesizedNode>() <= 256, "WithClauseParenthesizedNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<WithClauseWithItemsNode>() <= 256, "WithClauseWithItemsNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -41314,6 +41388,7 @@ const _: () = assert!(::core::mem::size_of::<YieldFromClauseNode>() <= 256, "Yie
 const _: () = assert!(::core::mem::size_of::<YieldNode>() <= 256, "YieldNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 
 ::sittir_core::grammar_nodes!(TriviaNode; AnyNode, StatementNode, SimpleStatementNode, CompoundStatementNode, WithClauseNode, SuiteNode, ParameterNode, PatternNode, ExpressionNode, PrimaryExpressionNode, IntegerNode, FloatNode, TypeParamNode, IntegerHexNode, IntegerOctalNode, IntegerBinaryNode, IntegerLegacyOctalNode, IntegerDecimalNode, PatternWithoutSplatNode, ExpressionWithoutNamedNode, CompoundStatementClassDefinitionNode, StatementClassDefinitionNode, SuiteClassDefinitionNode, FutureImportStatementContentNodeSlot, ImportFromStatementModuleNodeSlot, ImportFromStatementContentNodeSlot, ImportListNameNodeSlot, PrintStatementContentNodeSlot, ExpressionStatementContentNodeSlot, ReturnStatementExpressionsNodeSlot, IfStatementAlternativeNodeSlot, CaseClausePatternNodeSlot, ForStatementTargetNodeSlot, ExecStatementCodeNodeSlot, ParenthesizedListSplatExpressionNodeSlot, DecoratedDefinitionDefinitionNodeSlot, ExpressionListElementsNodeSlot, CasePatternContentNodeSlot, SimplePatternContentNodeSlot, KeyValuePatternKeyNodeSlot, ComplexPatternRealNodeSlot, ComplexPatternOperatorNodeSlot, DefaultParameterNameNodeSlot, BooleanOperatorOperatorNodeSlot, BinaryOperatorOperatorNodeSlot, UnaryOperatorOperatorNodeSlot, AugmentedAssignmentOperatorNodeSlot, AugmentedAssignmentRightNodeSlot, YieldContentNodeSlot, CallArgumentsNodeSlot, TypedParameterNameNodeSlot, TypeContentNodeSlot, SplatTypeTypeNodeSlot, MemberTypeQualifierNodeSlot, DictionaryComprehensionBodyNodeSlot, ParenthesizedExpressionExpressionNodeSlot, CollectionElementsItemNodeSlot, ForInClauseIterablesNodeSlot, ForInClauseTrailingCommaNodeSlot, StringContentNodeSlot, StringContentElementsNodeSlot, FormatSpecifierElementsNodeSlot, ArgumentListElementsItemNodeSlot, ListPatternCasePatternsItemNodeSlot, DictPatternElementsItemNodeSlot, SubscriptsElementsNodeSlot, ComprehensionClausesContentNodeSlot, ExceptClauseExceptionContentNodeSlot, AssignmentUntypedValueNodeSlot, ComparisonOperatorComparatorOperatorsNodeSlot, NamesNameNodeSlot, DecoratedDefinitionClassDeclarationDefinitionNodeSlot, BareTuplePatternElementsNodeSlot, SpreadPatternPatternNodeSlot, MapSpreadPatternPatternNodeSlot, ModuleNode, SimpleStatementsNode, ImportStatementNode, ImportPrefixNode, RelativeImportNode, FutureImportStatementNode, ImportFromStatementNode, ImportListNode, AliasedImportNode, WildcardImportNode, PrintStatementNode, ChevronNode, AssertStatementNode, ExpressionStatementNode, NamedExpressionNode, NamedExpressionLhsNode, ReturnStatementNode, DeleteStatementNode, RaiseStatementNode, PassStatementNode, BreakStatementNode, ContinueStatementNode, IfStatementNode, ElifClauseNode, ElseClauseNode, MatchStatementNode, MatchBlockNode, CaseClauseNode, ForStatementNode, WhileStatementNode, TryStatementNode, ExceptClauseNode, FinallyClauseNode, WithStatementNode, WithItemNode, FunctionDefinitionNode, ParametersNode, LambdaParametersNode, ListSplatNode, DictionarySplatNode, GlobalStatementNode, NonlocalStatementNode, ExecStatementNode, TypeAliasStatementNode, ClassDefinitionNode, TypeParameterNode, ParenthesizedListSplatNode, ArgumentListNode, DecoratedDefinitionNode, DecoratorNode, BlockNode, ExpressionListNode, DottedNameNode, CasePatternNode, SimplePatternNode, CaseAsPatternNode, UnionPatternNode, DictPatternNode, KeyValuePatternNode, KeywordPatternNode, ClassPatternNode, ComplexPatternNode, ParametersElementsNode, PatternsNode, TuplePatternNode, ListPatternNode, DefaultParameterNode, TypedDefaultParameterNode, AsPatternNode, NotOperatorNode, BooleanOperatorNode, BinaryOperatorNode, UnaryOperatorNode, ComparisonOperatorNode, AugmentedAssignmentNode, YieldNode, AttributeNode, SubscriptNode, SliceNode, EllipsisNode, CallNode, TypedParameterNode, TypeNode, SplatTypeNode, GenericTypeNode, UnionTypeNode, ConstrainedTypeNode, MemberTypeNode, KeywordArgumentNode, ListNode, SetNode, TupleNode, DictionaryNode, PairNode, ListComprehensionNode, DictionaryComprehensionNode, SetComprehensionNode, GeneratorExpressionNode, ParenthesizedExpressionNode, CollectionElementsNode, ForInClauseNode, IfClauseNode, ConditionalExpressionNode, ConcatenatedStringNode, StringNode, StringContentNode, InterpolationNode, NotEscapeSequenceNode, FormatSpecifierNode, FormatSpecifierTextNode, TypeConversionNode, IdentifierNode, TrueNode, FalseNode, NoneNode, AwaitNode, CommentNode, PositionalSeparatorNode, KeywordSeparatorNode, SimpleStatementsElementsNode, WithClauseWithItemsNode, TypesNode, ArgumentListElementsNode, ListPatternCasePatternsNode, DictPatternElementsNode, SubscriptsNode, DictionaryElementsNode, SliceGroupNode, TypeParamsNode, TypeParamsItemsNode, TuplePatternElementsNode, TupleElementsNode, CaseTuplePatternElementsNode, PrintArgumentsNode, PrintChevronArgumentsNode, PrintStatementChevronNode, PrintStatementPlainNode, WildcardPatternNode, ClassPatternArgumentsNode, ComprehensionClausesNode, IntegerHexLongNode, IntegerHexPlainNode, IntegerOctalLongNode, IntegerOctalPlainNode, IntegerBinaryLongNode, IntegerBinaryPlainNode, IntegerLegacyOctalLongNode, IntegerLegacyOctalPlainNode, IntegerDecimalLongNode, IntegerDecimalImaginaryNode, IntegerDecimalPlainNode, FloatPointNode, FloatLeadingPointNode, FloatScientificNode, EscapeSequenceUnicodeFixedNode, EscapeSequenceUnicodeWideNode, EscapeSequenceHexNode, EscapeSequenceOctalNode, EscapeSequenceLineBreakNode, EscapeSequenceSimpleNode, EscapeSequenceNamedNode, LineContinuationNewlineNode, LineContinuationNulNode, SimplePatternNegativeNode, ExceptClauseExceptionNamedNode, ExceptClauseExceptionListNode, ExceptClauseExceptionNode, ParenthesizedImportListNode, AssignmentUntypedNode, AssignmentUninitializedNode, AssignmentTypedNode, ExpressionStatementTupleNode, WithClauseBareNode, WithClauseParenthesizedNode, SuiteInlineNode, SuiteBlockNode, SuiteEmptyNode, NamespaceImportDeclarationNode, ComparisonOperatorComparatorNode, YieldFromClauseNode, CaseListPatternNode, CaseTuplePatternNode, CaseParenthesizedPatternNode, TypeParamTypeVarNode, TypeParamTypeVarTupleNode, TypeParamParamSpecNode, ParenthesizedPatternNode, NamesNode, StringStartNode, StringFragmentNode, EscapeInterpolationNode, StringEndNode, IndentNode, DedentNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, ConstructorDeclarationNode, BlockClassDeclarationNode, SuiteBlockClassDeclarationNode, DecoratedDefinitionClassDeclarationNode, BareTuplePatternNode, SpreadPatternNode, MapSpreadPatternNode, AsPatternTargetNode, LambdaExpressionNode, ImportKeywordNode, DotNode, FromKeywordNode, FutureUKeywordNode, AsKeywordNode, StarNode, GtGtNode, AssertKeywordNode, CommaNode, ColonEqNode, ReturnKeywordNode, DelKeywordNode, RaiseKeywordNode, PassKeywordNode, BreakKeywordNode, ContinueKeywordNode, IfKeywordNode, ColonNode, ElifKeywordNode, ElseKeywordNode, MatchKeywordNode, CaseKeywordNode, AsyncKeywordNode, ForKeywordNode, InKeywordNode, WhileKeywordNode, TryKeywordNode, ExceptKeywordNode, FinallyKeywordNode, WithKeywordNode, DefKeywordNode, DashGtNode, LparenNode, RparenNode, StarStarNode, GlobalKeywordNode, NonlocalKeywordNode, ExecKeywordNode, TypeKeywordNode, EqNode, ClassKeywordNode, LbrackNode, RbrackNode, AtNode, LbraceNode, RbraceNode, DashNode, PlusNode, NotKeywordNode, AndKeywordNode, OrKeywordNode, SlashNode, PercentNode, SlashSlashNode, PipeNode, AmpNode, CaretNode, LtLtNode, TildeNode, LambdaKeywordNode, PlusEqNode, DashEqNode, StarEqNode, SlashEqNode, AtEqNode, SlashSlashEqNode, PercentEqNode, StarStarEqNode, GtGtEqNode, LtLtEqNode, AmpEqNode, CaretEqNode, PipeEqNode, YieldKeywordNode, BslashNode, AwaitKeywordNode, PrintKeywordNode, UnderscoreNode, LtNode, LtEqNode, EqEqNode, BangEqNode, GtEqNode, GtNode, LtGtNode, NotInNode, IsKeywordNode, IsNotNode, InitUKeywordNode, TriviaNode);
+
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AliasedImportNode>() == 152, "AliasedImportNode is not the 152 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]

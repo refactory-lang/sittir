@@ -46,10 +46,18 @@ describe.each(STORAGES)('a decorator that states a fact is that fact, in %s', (n
 
 	it.each([
 		[classOf('@property', 'def x(a):', '    return 1'), 'declaration.function', ['a']],
-		[classOf('@property', 'def x(self, b):', '    return 1'), 'declaration.member.method', ['b']]
+		[classOf('@property', 'def x(self, b):', '    return 1'), 'declaration.member.method', ['b']],
+		[classOf('@property', 'def x(self, /):', '    return 1'), 'declaration.member.method', ['/']],
+		[classOf('@property', 'def x(*, self):', '    return 1'), 'declaration.function', ['*', 'self']]
 	])('reads %j, whose parameters are not a lone self, as a %s that keeps them and its decorator', (source, path, parameters) => {
 		const member = memberOf(source);
 		expect(member).toMatchObject({ $path: path, parameters, decorators: ['property'] });
+		expect(String(runtime.engine.render(runtime.build(runtime.read(runtime.engine.parse(source)) as never) as never))).toBe(source);
+	});
+
+	it('reads a classmethod whose cls is keyword-only as a function, and builds its parameters back', () => {
+		const source = classOf('@classmethod', 'def f(*, cls):', '    pass');
+		expect(memberOf(source)).toMatchObject({ $path: 'declaration.function', parameters: ['*', 'cls'], decorators: ['classmethod'] });
 		expect(String(runtime.engine.render(runtime.build(runtime.read(runtime.engine.parse(source)) as never) as never))).toBe(source);
 	});
 

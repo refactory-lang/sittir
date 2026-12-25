@@ -9,6 +9,7 @@ import { makeNodeMapWith, withGeneratedIdTables } from '../../__tests__/helpers/
 import { emitRenderModule } from '../render-module.ts';
 import { gate, slot } from '@sittir/model/render-body';
 import { emittedTemplates } from './support/emitted-templates.ts';
+import { nodeRsText } from './node-rs-text.ts';
 
 /** A parent whose template names `value` optionally, a field only its hidden helper `_holder` holds. */
 function helperSlotNodeMap() {
@@ -29,12 +30,13 @@ function helperSlotNodeMap() {
 }
 
 describe("a slot read through a hidden helper's field", () => {
-	it('is recorded with its kind, slot and helper, and the body binds the slot absent', () => {
+	it('is recorded with its kind, slot and helper, and the body binds the slot absent', async () => {
 		const { nodeMap, generatedIdTables } = helperSlotNodeMap();
 		const emitted = emitRenderModule('rust', emittedTemplates({ holder_parent: gate('value', slot('value')) }), nodeMap, generatedIdTables, { joins: NO_JOINS });
+		const nodeRs = await nodeRsText(emitted);
 		expect(emitted.helperSlotReads).toEqual([{ kind: 'holder_parent', slot: 'value', helper: 'holder' }]);
-		const from = emitted.nodeRs.contents.indexOf('fn render_holder_parent<');
-		const body = emitted.nodeRs.contents.slice(from, emitted.nodeRs.contents.indexOf('\n}\n', from));
+		const from = nodeRs.indexOf('fn render_holder_parent<');
+		const body = nodeRs.slice(from, nodeRs.indexOf('\n}\n', from));
 		expect(body).toContain('let value = View::new(None::<&str>, "{}");');
 	});
 

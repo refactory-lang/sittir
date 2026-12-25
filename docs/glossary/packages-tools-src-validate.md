@@ -2065,3 +2065,11 @@ The places where a grammar map does not fit the vocabulary: each `fitsNoDefault`
 ### `packages/tools/src/portable/misfits.ts::portableMisfits`
 
 A grammar's misfits (`misfitsOf`) under its package tsconfig, read from its committed portable map without regenerating. The misfit ratchet (`packages/tools/tests/portable-misfit-ratchet.test.ts`) holds each count exactly at its ceiling in `portable-misfits.ceiling.json` beside it: a rise fails, and a fall asks for the ceiling to be lowered. Every grammar with a portable map has a ceiling.
+
+### `packages/tools/src/validate/encode-stack.ts::heightKinds`
+
+The structs of `node.rs` with a field stamped `#[height]`, read with sittir's rust engine. A file with none is refused.
+
+### `packages/tools/src/validate/encode-stack.ts::codecBounds`
+
+`RECURSION_LIMIT` and `ENCODE_STACK_BUDGET` as `codec.rs` declares them, read with sittir's rust engine. A missing one is refused.

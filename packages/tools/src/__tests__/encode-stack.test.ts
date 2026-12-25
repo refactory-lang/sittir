@@ -1051,18 +1051,24 @@ describe('PE images', () => {
 });
 
 describe('codec bounds', () => {
-	it('reads the limit and the budget as codec.rs declares them', () => {
+	it('reads the limit and the budget as codec.rs declares them', async () => {
 		expect(
-			codecBounds('pub const ENCODE_STACK_BUDGET: usize = 64 * 1024;\n\npub const RECURSION_LIMIT: u16 = 24;\n')
+			await codecBounds('pub const ENCODE_STACK_BUDGET: usize = 64 * 1024;\n\npub const RECURSION_LIMIT: u16 = 24;\n')
 		).toEqual({ limit: 24, budget: 65_536 });
-		const bounds = codecBounds(readFileSync(join(REPO_ROOT, 'rust/crates/sittir-core/src/codec.rs'), 'utf8'));
+		const bounds = await codecBounds(readFileSync(join(REPO_ROOT, 'rust/crates/sittir-core/src/codec.rs'), 'utf8'));
 		expect(bounds.limit).toBeGreaterThan(0);
 		expect(bounds.budget).toBeGreaterThan(0);
 	});
 
-	it('reads the structs node.rs stamps a height on', () => {
-		expect([
-			...heightKinds('pub struct A {\n    #[height]\n    height: u16,\n}\npub struct B {\n    pub x: u8,\n}\n')
-		]).toEqual(['A']);
+	it('fails on a codec.rs that declares no bound', async () => {
+		await expect(codecBounds('pub const RECURSION_LIMIT: u16 = 24;\n')).rejects.toThrow(/declares no ENCODE_STACK_BUDGET/);
+	});
+
+	it('reads the structs node.rs stamps a height on, however its lines break', async () => {
+		expect([...(await heightKinds('pub struct A { #[height] height: u16, }\npub struct B {\n    pub x: u8,\n}\n'))]).toEqual(['A']);
+	});
+
+	it('fails on a node.rs with no stamped height', async () => {
+		await expect(heightKinds('pub struct B { pub x: u8, }')).rejects.toThrow(/no struct with a height/);
 	});
 });
