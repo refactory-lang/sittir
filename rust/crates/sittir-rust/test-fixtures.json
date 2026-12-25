@@ -147397,6 +147397,10 @@
     "grammar": "rust",
     "input": {
       "$_layout": {
+        "changed": {
+          "leading": true,
+          "trailing": true
+        },
         "trivia": {
           "inner": [
             {
@@ -147467,6 +147471,10 @@
     "grammar": "rust",
     "input": {
       "$_layout": {
+        "changed": {
+          "leading": true,
+          "trailing": true
+        },
         "trivia": {
           "inner": [
             {
@@ -147543,6 +147551,10 @@
     "grammar": "rust",
     "input": {
       "$_layout": {
+        "changed": {
+          "leading": true,
+          "trailing": true
+        },
         "trivia": {
           "inner": [
             {
@@ -147601,6 +147613,10 @@
     "grammar": "rust",
     "input": {
       "$_layout": {
+        "changed": {
+          "leading": true,
+          "trailing": true
+        },
         "trivia": {
           "inner": [
             {
@@ -147685,6 +147701,10 @@
     "grammar": "rust",
     "input": {
       "$_layout": {
+        "changed": {
+          "leading": true,
+          "trailing": true
+        },
         "trivia": {
           "inner": [
             {
@@ -147762,6 +147782,10 @@
     "grammar": "rust",
     "input": {
       "$_layout": {
+        "changed": {
+          "leading": true,
+          "trailing": true
+        },
         "trivia": {
           "inner": [
             {
@@ -147941,6 +147965,10 @@
     "grammar": "rust",
     "input": {
       "$_layout": {
+        "changed": {
+          "leading": true,
+          "trailing": true
+        },
         "trivia": {
           "inner": [
             {

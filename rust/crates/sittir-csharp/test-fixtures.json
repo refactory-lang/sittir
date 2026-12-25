@@ -141174,6 +141174,10 @@
     "grammar": "csharp",
     "input": {
       "$_layout": {
+        "changed": {
+          "leading": true,
+          "trailing": true
+        },
         "trivia": {
           "inner": [
             {

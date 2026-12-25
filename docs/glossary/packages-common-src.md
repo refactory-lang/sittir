@@ -298,7 +298,11 @@ Iterates a view. It splits the plan, runs the early steps over entries (a kind, 
 
 ### `packages/common/src/query.ts::slotEntries`
 
-The entries of a slot source. A slot's items are already read with their node, so the early steps run over them in memory, and `where` runs as one native call per kind.
+The entries of a slot source (`viewedItems`). A slot's items are already read with their node, so the early steps run over them in memory, and `where` runs as one native call per kind.
+
+### `packages/common/src/query.ts::viewedItems`
+
+What a view of a slot goes over: the items the slot's accessor returns, and for a slot that counts a repeated keyword the keyword's kind id as many times as it is written. The accessor's count itself is no item: `ofType` would take it for a kind id. The presence of a keyword that can't be repeated stays the one item `true` or `false`.
 
 ### `packages/common/src/query.ts::walkEntries`
 
@@ -370,7 +374,7 @@ What a `where` callback receives: a Proxy whose members are the accessors of a k
 
 ### `packages/common/src/query.ts::slotsOf`
 
-A kind's query slots by accessor, each its subject (its number keyed by the kind) and the keyword its row names (`undefined` for a text slot), read once per table and kind.
+A kind's query slots by accessor, each its subject (its number keyed by the kind), the keyword its row names (`undefined` for a text slot) and that keyword's kind id, read once per table and kind.
 
 ### `packages/common/src/query.ts::everyAccessor`
 
@@ -410,7 +414,7 @@ An accessor's member in the check a `where` runs before its view's kinds are kno
 
 ### `packages/common/src/query.ts::presenceRef`
 
-The member of a slot that holds a keyword's presence. `eq(true)` records a presence leaf over the slot, and `eq(false)` its negation, so the leaf carries no boolean. A text, and `match`, are refused with a message naming `eq(true)` and `eq(false)`, never compiled to a text leaf that would match the keyword's spelling.
+The member of a slot that holds a keyword's presence. `eq(true)` records a `present` leaf over the slot and `eq(false)` an `absent` one, so the leaf carries no boolean. The two are not each other's negation: on a node without the slot both fail, and only `eq(true).not()` holds. A text, and `match`, are refused with a message naming `eq(true)` and `eq(false)`, never compiled to a text leaf that would match the keyword's spelling.
 
 ### `packages/common/src/query-pattern.ts::patternRefusal`
 

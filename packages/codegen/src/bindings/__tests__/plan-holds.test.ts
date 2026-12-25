@@ -36,6 +36,14 @@ describe('holds', () => {
 		expect(holds({ op: 'not', of: { op: 'present', ...ASYNC } }, subjects)).toBe(true);
 	});
 
+	it('holds an absence leaf when a reached node has the slot and it holds nothing', () => {
+		const empty = (subject: SlotSubject): boolean => subject.slots[DEF] === 1;
+		expect(holds({ op: 'absent', ...ASYNC }, { texts, empty })).toBe(true);
+		expect(holds({ op: 'absent', ...NAME }, { texts, empty })).toBe(false);
+		expect(holds({ op: 'not', of: { op: 'absent', ...NAME } }, { texts, empty })).toBe(true);
+		expect(() => holds({ op: 'absent', ...ASYNC }, subjects)).toThrow(/absent/);
+	});
+
 	it('refuses an `is` plan when the caller reads no node types', () => {
 		expect(() => holds({ op: 'is', types: [1], ...NAME }, subjects)).toThrow(/is/);
 	});

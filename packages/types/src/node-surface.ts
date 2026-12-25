@@ -4,7 +4,7 @@ import type { NonEmptyArray, NonEmptyArgs, RefuseNumeric, TwoOrMoreArray, TwoOrM
 import type { KeysOfUnion } from 'type-fest';
 import type { IsExactly, ItemOfRead, NarrowedKeys, ReadAt } from './type-utils.ts';
 import type { BranchHint, BranchNames, BranchOf, ClearedBy, FlatHint, FlatKeyNames, FlatOf, FlatSeatSlots, HintsOf, IntersectionOf, IsBroadNumber, ListSlotHint, ListSlotsOf, ListViewHint, ListViewOf, ModifiersHintOf, Remap, SlotConfig, SlotHintsOf, SlotInput, SlotModifiersHintOf, SlotOptional, SlotRest } from './slot-hints.ts';
-export type { BranchHint, FlatHint, ListSlotHint, ListViewHint, ListViewOf, ModifiersHintOf, Remap, SlotHint, SlotHintsOf, SlotModifiersHintOf } from './slot-hints.ts';
+export type { BranchHint, CountedHintOf, FlatHint, ListSlotHint, ListViewHint, ListViewOf, ModifiersHintOf, Remap, SlotHint, SlotHintsOf, SlotModifiersHintOf } from './slot-hints.ts';
 
 /** The member a parsed object holds its `TreeToken` under. Type-only: no value of it is exported. */
 export declare const TreeMember: unique symbol;

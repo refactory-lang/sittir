@@ -2169,12 +2169,9 @@
               "up": 0,
               "via": [],
               "plan": {
-                "op": "not",
-                "of": {
-                  "op": "present",
-                  "slots": {
-                    "145": 4
-                  }
+                "op": "absent",
+                "slots": {
+                  "145": 4
                 }
               }
             }

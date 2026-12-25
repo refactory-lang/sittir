@@ -1,5 +1,5 @@
 import type { IsBooleanKeyword } from './keyword-presence.ts';
-import type { ModifiersHintOf, NarrowTo, SlotModifiersHintOf, SlotHint, SlotHintsOf } from './node-surface.ts';
+import type { CountedHintOf, ModifiersHintOf, NarrowTo, SlotModifiersHintOf, SlotHint, SlotHintsOf } from './node-surface.ts';
 import type { PortableKind, PortableNamespace } from './portable.ts';
 import type { QueryPlan, QuerySlotEntry, QuerySubject, SelfText, SlotSubject } from './query-plan.ts';
 
@@ -99,10 +99,11 @@ export interface SlotRef<F extends string = never> {
 	is(flag: F): Cond;
 }
 
-/** One boolean slot of a `where` recorder: the slot holds a keyword's presence. */
+/** One keyword slot of a `where` recorder: the slot holds a keyword's presence, once or repeated. */
 export interface PresenceRef {
 	/**
-	 * Holds when the keyword is present (`true`) or absent (`false`).
+	 * Holds when the keyword is present (`true`), or when the node has the slot and the keyword is absent (`false`). On a node
+	 * without the slot neither holds, and `eq(true).not()` does.
 	 *
 	 * @throws When `present` is not a boolean.
 	 */
@@ -115,13 +116,15 @@ type HintsOrNone<N> = N extends unknown ? ([SlotHintsOf<N>] extends [never] ? {}
 export type SlotNameOf<N> = keyof HintsOrNone<N> & string;
 
 type SlotRefOf<N, S> = N extends unknown
-	? S extends keyof SlotHintsOf<N>
-		? SlotHintsOf<N>[S] extends SlotHint<infer I, boolean, boolean, unknown>
-			? IsBooleanKeyword<NonNullable<I>> extends true
-				? PresenceRef
+	? S extends keyof CountedHintOf<N>
+		? PresenceRef
+		: S extends keyof SlotHintsOf<N>
+			? SlotHintsOf<N>[S] extends SlotHint<infer I, boolean, boolean, unknown>
+				? IsBooleanKeyword<NonNullable<I>> extends true
+					? PresenceRef
+					: SlotRef<SlotModifierNameOf<N, S>>
 				: SlotRef<SlotModifierNameOf<N, S>>
-			: SlotRef<SlotModifierNameOf<N, S>>
-		: never
+			: never
 	: never;
 
 type SlotModifierNameOf<N, S> = S extends keyof SlotModifiersHintOf<N> ? SlotModifiersHintOf<N>[S] & string : never;
@@ -223,10 +226,11 @@ export interface View<T, Ids = {}, Members = {}> extends Iterable<T> {
 }
 
 type ItemsOf<R> = R extends { readonly $type: unknown } ? R : R extends readonly (infer E)[] ? E : R;
-type SlotItem<N, K> = N[K & keyof N] extends () => infer R ? ItemsOf<Exclude<R, undefined>> : never;
+type SlotItem<N, K> = K extends keyof CountedHintOf<N> ? CountedHintOf<N>[K] : N[K & keyof N] extends () => infer R ? ItemsOf<Exclude<R, undefined>> : never;
 
 /**
- * A parsed node's query facet: a lazy view per slot, over the items the slot's accessor returns,
+ * A parsed node's query facet: a lazy view per slot, over the items the slot's accessor returns, or for a repeated keyword
+ * its keywords one by one, each by its kind id where the accessor returns their count,
  * and the views of the node's structural children and descendants. `ByParsed` maps each kind id of
  * the grammar to its parsed node type, `Ids` each vocabulary path to the kind ids the grammar reads there and `Members` each
  * supertype and enum kind id to its members (see {@link View}), and `Units` names the kind ids a keyword leaf reads as, which a

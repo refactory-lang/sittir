@@ -13,7 +13,7 @@ import { nodeSlotNumbers } from './render-module.ts';
 import { EmitCollector, emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import { layoutTriviaKindIds, namedUnitKindIds, rebuildWrapperKindIds } from './wrap.ts';
 import { compareOrdinal } from '../util/ordinal.ts';
-import { keywordPresenceStorage } from '../compiler/model/field-storage.ts';
+import { keywordPresenceKind, keywordPresenceStorage } from '../compiler/model/field-storage.ts';
 
 export interface EmitClientUtilsConfig extends InnerSideCtx {
 	grammar: string;
@@ -68,6 +68,13 @@ export function querySlotRows(nodeMap: NodeMap): ReadonlyMap<number, readonly Qu
 				if (number === undefined) throw new Error(`client-utils: ${node.kind}'s slot ${slot.name} has no field in its node, so a query cannot number it`);
 				const keyword = keywordPresenceStorage(slot, nodeMap);
 				const keywordKind = keyword?.via === 'kindId' ? keyword.kindId : undefined;
+				if (keywordKind === undefined && keywordPresenceKind(slot, nodeMap) === 'count')
+					throw emitShapeFailure({
+						code: 'counted-keyword-without-kind',
+						ownerKind: node.kind,
+						slotName: slot.name,
+						message: `${node.kind}'s slot ${slot.name} repeats ${JSON.stringify(keyword?.text)}, which has no kind id, so a query cannot give its keywords one by one`
+					});
 				const storageKey = storageKeyOf(slot.storageName);
 				const spellings = spelledReadOf(slot)?.spellings;
 				return {

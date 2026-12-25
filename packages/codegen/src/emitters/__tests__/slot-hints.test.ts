@@ -16,6 +16,10 @@ describe('__slotHints__', () => {
 		expect(fn).toContain("readonly parameters: SlotHint<NonNullable<T.FunctionItem.Config>['parameters']>;");
 		expect(fn).toContain("readonly visibilityModifier: SlotHint<NonNullable<T.FunctionItem.Config>['visibilityModifier'], true>;");
 	});
+	it('a slot that counts a repeated keyword stamps the kind of the keyword', () => {
+		expect(interfaceBlock(typesOf('python'), 'ImportPrefix').replace(/\s+/g, ' ')).toContain('readonly $counted: { readonly dots: TSKindId.Dot; };');
+		expect(interfaceBlock(rustTypes(), 'FunctionItem')).not.toContain('$counted');
+	});
 	it('a slot set with rest arguments stamps its rest type and says so', () => {
 		expect(interfaceBlock(rustTypes(), 'TupleTypeElements')).toMatch(
 			/readonly items: SlotHint<\s*NonEmptyArray<[^;]*>,\s*false,\s*true\s*>;/

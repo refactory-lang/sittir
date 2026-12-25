@@ -46,6 +46,15 @@ describe.each(Object.entries(engines))("C#'s unbound type argument list holds it
 		expect(tokens(rendered(engine, held.$with.commas(2)))).toBe('</*c*/,,>');
 	});
 
+	it.each([
+		['var t = typeof(D<>);', 0],
+		['var t = typeof(D<,>);', 1],
+		['var t = typeof(D<,,>);', 2]
+	])('views %s as %i commas, each by its kind id', (source, commas) => {
+		const [list] = engine.parse(source).$query().$descendants.ofType(engine.kinds.TypeArgumentListUnbound);
+		expect([...list!.$query().commas]).toEqual(Array(commas).fill(engine.kinds.Comma));
+	});
+
 	it('builds a count and refuses a negative one, naming the slot', () => {
 		const build = engine.build as unknown as Record<string, (config?: unknown) => unknown>;
 		expect(tokens(rendered(engine, build.typeArgumentListUnbound!({ commas: 2 })))).toBe('<,,>');
