@@ -13,7 +13,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-09-emitters-on-pinned-builders-design.md` (approved by the user, 2026-12-09).
 
-**Status:** Task 1 done (2026-12-10): its census is in Task 1 notes, and it added Task 22b. Task 22 is out: the vocabulary generator isn't migrated (the user, 2026-12-10, "Leave it out"). Task 5 done: the `emit` mode, with the portable build as its first module. Task 6 done: the four small modules. Task 7 done: the three engine modules. Task 8 done: the consts and options modules. Task 9 done: the type guards. Task 10 done: the three type modules are built from emit inputs through the pinned builders, with text only at the factory-sourced fields that Task 10 names. Task 11 done: the client utils module. Task 16 done: the node tests. Task 21 done: the grammar shapes. The other tasks from 2 on keep their own checkboxes. Executor: sittir-implement, one task per PR unless a task says otherwise. They start once the model package plan's Part 2 merges (the user, 2026-12-11: "After model Part 2"), with that plan's Part 3 fitted in between them. Each PR ticks its task and this line.
+**Status:** Task 1 done (2026-12-10): its census is in Task 1 notes, and it added Task 22b. Task 22 is out: the vocabulary generator isn't migrated (the user, 2026-12-10, "Leave it out"). Task 5 done: the `emit` mode, with the portable build as its first module. Task 6 done: the four small modules. Task 7 done: the three engine modules. Task 8 done: the consts and options modules. Task 9 done: the type guards. Task 10 done: the three type modules are built from emit inputs through the pinned builders, with text only at the factory-sourced fields that Task 10 names. Task 11 done: the client utils module. Task 16 done: the node tests. Task 21 done: the grammar shapes. The other tasks from 2 on keep their own checkboxes. Executor: sittir-implement, one task per PR unless a task says otherwise. They start once the model package plan's Part 2 merges (the user, 2026-12-11: "After model Part 2"), with that plan's Part 3 fitted in between them. Each PR ticks its task and this line. Task 18 done: the five small Rust modules.
 
 ## Global Constraints
 
@@ -601,6 +601,8 @@ The recipe, for:
 Review Focus 5: a grammar without bindings requests no portable emit, and its portable files are removed as `run-codegen.ts` removes them today. A test runs `generate()` for such a grammar and asserts no `emit` request names a portable module.
 
 ### Task 18: Small Rust modules
+
+**Status:** done, in its PR. `field_ids.rs` and `mod.rs` are byte-identical; `kind_ids.rs`, `build.rs` and `src/lib.rs` hold the same tokens and comments, with the renderer's layout. In `src/lib.rs` the blank lines inside `records_codec!{…}` are lost with its line breaks (Task 4, Step 4), `#![recursion_limit= "256"]` is issue 1532, and a parameterless closure is written `| |`. No native build ran locally: the tokens match, so CI compiles the crates.
 
 The recipe, on `@sittir/rust`'s pinned builders, for:
 - `src/render/kind_ids.rs` (`emitters/kind-id-rust.ts`);

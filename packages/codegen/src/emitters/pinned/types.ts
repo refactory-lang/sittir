@@ -1,3 +1,4 @@
+import { Delimiter } from '@sittir/model/delimiter';
 import type { BuilderNamespaceItem, EnumItem, ConstantItem, ExportFromItem, ExportStarItem, ExportTypesItem, FunctionItem, ImportItem, ImportSpecifierInput, InterfaceItem, NamespaceImportItem, KindNameReaderItem, LookupTableItem, NamespaceItem, NamespaceMember, SignatureInput, SignatureParameter, TypeAliasItem, TypeParameter, TypesEmitInput, TypesItem } from '../inputs/types.ts';
 import type { KindRefInput } from '../inputs/guards.ts';
 import { codeKit, pinnedGapsOf, stringOf, type B } from './code.ts';
@@ -77,7 +78,7 @@ export function emitTypes(builders: B, input: TypesEmitInput, pin: string, kinds
 	};
 	const enumeration = (item: EnumItem) => {
 		const [first, ...rest] = item.members.map((member) => t.enumAssignment({ name: member.name, value: stringOf(t, member.value) }));
-		return t.exportStatementDefaultDeclaration({ content: t.enumDeclaration({ name: item.name, body: first === undefined ? t.enumBody() : t.enumBody(t.enumBodyElements({ delimiter: 0 }, first, ...rest)) }) });
+		return t.exportStatementDefaultDeclaration({ content: t.enumDeclaration({ name: item.name, body: first === undefined ? t.enumBody() : t.enumBody(t.enumBodyElements({ delimiter: Delimiter.None }, first, ...rest)) }) });
 	};
 	const { id, dot, num, str, ret, doc, typeRef, header, imported, typeImported, specifier, typeSpecifier, renamed } = codeKit(t, kinds);
 	type Trivia = { readonly $trivia: { leading(...comments: (ReturnType<B['comment']['line']> | ReturnType<typeof doc>)[]): unknown } };

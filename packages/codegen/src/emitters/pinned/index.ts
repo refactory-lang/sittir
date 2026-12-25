@@ -15,6 +15,9 @@ import { emitPortableBuild } from './portable-build.ts';
 import { emitConfig, emitDescriptor, emitIndex, emitReparseHosts } from './small-modules.ts';
 import { emitPortableProjection } from './portable-project.ts';
 import { emitRefusedWords } from './refused-words.ts';
+import { emitBuildRs, emitLibRs } from './native-crate.ts';
+import { emitRenderMod } from './native-modules.ts';
+import { emitFieldIds, emitKindIds } from './id-tables.ts';
 import { emitGrammarShape } from './grammar-shape.ts';
 
 export interface EmitBuilt {
@@ -51,7 +54,12 @@ export const EMITTERS: { readonly [M in EmitModule]: PinnedEmitter<M> } = {
 	'src/factories/strict.ts': emitTypes,
 	'src/ir.ts': emitTypes,
 	'src/ir-strict.ts': emitTypes,
-	'grammar-shape.ts': emitGrammarShape
+	'grammar-shape.ts': emitGrammarShape,
+	'src/render/field_ids.rs': emitFieldIds,
+	'src/render/kind_ids.rs': emitKindIds,
+	'src/render/mod.rs': emitRenderMod,
+	'build.rs': emitBuildRs,
+	'src/lib.rs': emitLibRs
 };
 
 export async function emitInProcess<M extends EmitModule>(request: EmitRequest<M>): Promise<EmitOutput> {

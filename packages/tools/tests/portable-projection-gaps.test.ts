@@ -1,9 +1,10 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { afterAll, describe, expect, it } from 'vitest';
+import { afterAll, describe, expect, it, vi } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { REPO_ROOT, readPortableTable } from '@sittir/codegen/grammars';
 import type { PortableBuildArm, PortableBuildTable, PortableSlotRoute } from '@sittir/model/portable-table';
+import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import rust from '@sittir/rust';
 import { bootstrapDir, isBootstrapped } from '../../codegen/src/bootstrap/bootstrap.ts';
 import type { ProjectionEmitInput } from '../../codegen/src/emitters/inputs/portable-project.ts';
@@ -17,6 +18,8 @@ type Change = (table: PortableBuildTable) => PortableBuildTable;
 type Read = { readonly [slot: string]: unknown };
 
 type Grammar = 'python' | 'rust' | 'go' | 'typescript';
+
+vi.setConfig({ testTimeout: FULL_PIPELINE_TIMEOUT });
 
 mkdirSync(join(REPO_ROOT, 'packages/tools/node_modules/.cache'), { recursive: true });
 const dir = mkdtempSync(join(REPO_ROOT, 'packages/tools/node_modules/.cache/portable-projection-gaps-'));

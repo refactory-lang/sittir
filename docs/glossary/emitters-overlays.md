@@ -553,7 +553,7 @@ The types the emitters write: a type identifier given as its name, any of the pi
 
 ### `packages/codegen/src/emitters/pinned/code.ts::UnionArm`
 
-A type a union or an intersection takes as one member. The pinned `or_type_expression` holds no union of its own, so `codeKit`'s `union` spreads the members of a union it is handed before it builds.
+A type a union or an intersection takes as one member. The pinned `or_type_expression` holds no union of its own, so `codeKit`'s `union` spreads the members of a union it is handed before it builds, and `intersection` does the same with an intersection.
 
 ### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionEntry`
 
