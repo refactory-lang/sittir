@@ -6,6 +6,12 @@
  *   list [column]            every entry in the board's order, or one column's
  *   mine <owner>             an owner's entries, column by column
  *   show <entry>             one entry with its text
+ *   query [--status C] [--owner O] [--text T] [--plan P] [--before YYYY-MM-DD] [--oldest] [--format text|markdown|json]
+ *                            the open entries that match, each with its age, owner, and the links to its
+ *                            issue or PR, its spec or plan, the PR that closes it, and what it names
+ *                            a note counts from the date of its spec or plan
+ *   overview [--format text|markdown]
+ *                            how much is open, by the month it was opened in, by owner, and by spec or plan
  *   add (--issue N | --pr N | --title T --body B) --status C --owner O [--waits W] [--spec URL] [--top | --after <entry>]
  *   set <entry> [--status C] [--owner O] [--waits W] [--spec URL] [--title T] [--body B]
  *   move <entry> (--top | --after <entry>)
@@ -36,6 +42,8 @@ interface Entry {
 	readonly url?: string;
 	readonly body?: string;
 	readonly draft?: string;
+	readonly opened: string;
+	readonly closedBy: readonly string[];
 	readonly values: Partial<Record<FieldKey, string>>;
 }
 
@@ -68,7 +76,7 @@ function project(): { id: string; fields: Field[] } {
 interface RawItem {
 	readonly id: string;
 	readonly fieldValues: { readonly nodes: readonly { readonly name?: string; readonly text?: string; readonly field?: { readonly name?: string } }[] };
-	readonly content: { readonly id?: string; readonly number?: number; readonly title: string; readonly state?: string; readonly url?: string; readonly body?: string } | null;
+	readonly content: { readonly id?: string; readonly number?: number; readonly title: string; readonly state?: string; readonly url?: string; readonly body?: string; readonly createdAt: string; readonly closedByPullRequestsReferences?: { readonly nodes: readonly { readonly url: string }[] } } | null;
 }
 
 interface Page {
@@ -81,7 +89,7 @@ const pageAfter = (after: string | null): Page =>
 		`query($org:String!,$number:Int!,$after:String){ organization(login:$org){ projectV2(number:$number){ items(first:100,after:$after){ pageInfo{ hasNextPage endCursor }
 			nodes{ id
 				fieldValues(first:20){ nodes{ ... on ProjectV2ItemFieldSingleSelectValue{ name field{ ... on ProjectV2SingleSelectField{ name } } } ... on ProjectV2ItemFieldTextValue{ text field{ ... on ProjectV2Field{ name } } } } }
-				content{ ... on Issue{ number title state url } ... on PullRequest{ number title state url } ... on DraftIssue{ id title body } } } } } } }`,
+				content{ ... on Issue{ number title state url createdAt closedByPullRequestsReferences(first:10){ nodes{ url } } } ... on PullRequest{ number title state url createdAt } ... on DraftIssue{ id title body createdAt } } } } } } }`,
 		{ org: ORGANIZATION, number: PROJECT, after }
 	).organization.projectV2.items;
 
@@ -96,7 +104,7 @@ function entries(): Entry[] {
 				const value = fieldValues.nodes.find((node) => node.field?.name === FIELDS[key]);
 				if (value !== undefined) values[key] = value.name ?? value.text;
 			}
-			found.push({ id, number: content.number, title: content.title, state: content.state, url: content.url, body: content.body, draft: content.id, values });
+			found.push({ id, number: content.number, title: content.title, state: content.state, url: content.url, body: content.body, draft: content.id, opened: (content.number === undefined ? /\/(\d{4}-\d{2}-\d{2})-[^/]*$/.exec(values.spec ?? '')?.[1] : undefined) ?? content.createdAt.slice(0, 10), closedBy: content.closedByPullRequestsReferences?.nodes.map((pull) => pull.url) ?? [], values });
 		}
 		if (!page.pageInfo.hasNextPage) return found;
 		after = page.pageInfo.endCursor;
@@ -124,6 +132,59 @@ function print(all: readonly Entry[], columns: readonly string[], withOwner: boo
 		const held = all.filter((entry) => (entry.values.status ?? 'No column') === column);
 		if (held.length > 0) console.log(`${column} (${held.length})\n${held.map((entry) => `  ${line(entry, withOwner)}`).join('\n')}\n`);
 	}
+}
+
+const today = (): number => Date.parse(new Date().toISOString().slice(0, 10));
+const ageInDays = (entry: Entry): number => (today() - Date.parse(entry.opened)) / 86_400_000;
+const isOpen = (entry: Entry): boolean => entry.values.status !== 'Done';
+const documentOf = (entry: Entry): string | undefined => entry.values.spec?.replace(/#.*$/, '').split('/').at(-1)?.replace(/\.md$/, '');
+
+function namedIn(entry: Entry): string[] {
+	const text = `${entry.values.waits ?? ''}\n${entry.body ?? ''}`;
+	const named = [...text.matchAll(/(?:\b(?:issues?|PRs?|pull)[\s/]+|#)(\d{2,})((?:(?:,| and|, and) \d{2,})*)/gi)].flatMap(([, first, rest]) => [first!, ...(rest!.match(/\d+/g) ?? [])]);
+	return [...new Set(named.map(Number))].filter((number) => number !== entry.number).map((number) => `https://github.com/${ORGANIZATION}/${REPOSITORY}/issues/${number}`);
+}
+
+function linksOf(entry: Entry): [string, string][] {
+	const own: [string, string][] = entry.url === undefined ? [] : [[entry.url.includes('/pull/') ? 'PR' : 'issue', entry.url]];
+	const document: [string, string][] = entry.values.spec === undefined ? [] : [[/\/specs\//.test(entry.values.spec) ? 'spec' : /\/plans\//.test(entry.values.spec) ? 'plan' : 'document', entry.values.spec]];
+	const closing = entry.closedBy.map((url): [string, string] => ['PR', url]);
+	return [...own, ...document, ...closing, ...namedIn(entry).filter((url) => !entry.closedBy.some((pull) => pull.endsWith(`/${url.split('/').at(-1)}`))).map((url): [string, string] => ['names', url])];
+}
+
+const cell = (text: string): string => text.replaceAll('|', '\\|').replaceAll('\n', ' ');
+const linkText = ([kind, url]: [string, string]): string => (kind === 'spec' || kind === 'plan' || kind === 'document' ? kind : `${kind === 'names' ? '' : `${kind} `}${url.split('/').at(-1)}`);
+
+function printTable(head: readonly string[], rows: readonly (readonly (string | number)[])[], markdown: boolean): void {
+	const texts = [head, ...rows].map((row) => row.map(String));
+	if (markdown) {
+		console.log(texts.map((row) => `| ${row.map(cell).join(' | ')} |`).toSpliced(1, 0, `|${'---|'.repeat(head.length)}`).join('\n') + '\n');
+		return;
+	}
+	const widths = head.map((_, column) => Math.max(...texts.map((row) => row[column]!.length)));
+	console.log(texts.map((row) => row.map((text, column) => text.padEnd(widths[column]!)).join('  ').trimEnd()).join('\n') + '\n');
+}
+
+function printQuery(found: readonly Entry[], format: string): void {
+	if (format === 'json') {
+		console.log(JSON.stringify(found.map((entry) => ({ title: entry.title, status: entry.values.status, owner: entry.values.owner, opened: entry.opened, days: ageInDays(entry), waitsFor: entry.values.waits, links: linksOf(entry).map(([kind, url]) => ({ kind, url })) })), null, 2));
+		return;
+	}
+	if (format === 'markdown')
+		printTable(['Opened', 'Column', 'Owner', 'What', 'Links', 'Waits for'], found.map((entry) => [entry.opened, entry.values.status ?? '', entry.values.owner ?? '', entry.title, linksOf(entry).map((link) => `[${linkText(link)}](${link[1]})`).join(', '), entry.values.waits ?? '']), true);
+	else for (const entry of found) console.log([`${entry.opened} (${ageInDays(entry)} days)  ${entry.values.status}  ${entry.values.owner}  ${entry.title}`, ...linksOf(entry).map(([kind, url]) => `    ${kind.padEnd(9)} ${url}`), ...(entry.values.waits ? [`    waits for ${entry.values.waits}`] : [])].join('\n'));
+	if (format === 'text') console.log(`\n${found.length} entries`);
+}
+
+function printOverview(open: readonly Entry[], columns: readonly string[], markdown: boolean): void {
+	const count = (first: string, groupOf: (entry: Entry) => string, order: (a: [string, Entry[]], b: [string, Entry[]]) => number): void => {
+		const groups = [...Map.groupBy(open, groupOf)].toSorted(order);
+		const row = (name: string, held: readonly Entry[]): (string | number)[] => [name, ...columns.map((column) => held.filter((entry) => entry.values.status === column).length || ''), held.length];
+		printTable([first, ...columns, 'Open'], [...groups.map(([name, held]) => row(name, held)), row('all', open)], markdown);
+	};
+	count('Opened', (entry) => entry.opened.slice(0, 7), ([a], [b]) => a.localeCompare(b));
+	count('Owner', (entry) => entry.values.owner ?? 'no owner', ([, a], [, b]) => b.length - a.length);
+	count('Spec or plan', (entry) => documentOf(entry) ?? 'none: stands by itself', ([, a], [, b]) => b.length - a.length);
 }
 
 function oneOf(field: Field, value: string): string {
@@ -161,7 +222,12 @@ const { positionals, values: options } = parseArgs({
 		waits: { type: 'string' },
 		spec: { type: 'string' },
 		top: { type: 'boolean' },
-		after: { type: 'string' }
+		after: { type: 'string' },
+		text: { type: 'string' },
+		plan: { type: 'string' },
+		before: { type: 'string' },
+		oldest: { type: 'boolean' },
+		format: { type: 'string', default: 'text' }
 	}
 });
 const [command, name] = positionals;
@@ -182,6 +248,29 @@ switch (command) {
 	case 'show': {
 		const entry = entryNamed(name, entries());
 		console.log([label(entry), ...(Object.keys(FIELDS) as FieldKey[]).flatMap((key) => (entry.values[key] ? [`${FIELDS[key]}: ${entry.values[key]}`] : [])), ...(entry.url ? [entry.url] : []), ...(entry.body ? ['', entry.body] : [])].join('\n'));
+		break;
+	}
+	case 'query': {
+		const { status, owner, text, plan, before, format } = options;
+		if (!['text', 'markdown', 'json'].includes(format)) fail(`--format is text, markdown or json. Got '${format}'.`);
+		if (before !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(before)) fail(`--before takes a day such as 2026-11-01. Got '${before}'.`);
+		if (status !== undefined) oneOf(project().fields.find((field) => field.name === FIELDS.status)!, status);
+		const holds = (whole: string | undefined, part: string | undefined): boolean => part === undefined || (whole ?? '').toLowerCase().includes(part.toLowerCase());
+		const found = entries().filter(
+			(entry) =>
+				(status === undefined ? isOpen(entry) : entry.values.status?.toLowerCase() === status.toLowerCase()) &&
+				(owner === undefined || entry.values.owner === owner) &&
+				holds(`${entry.number ?? ''} ${entry.title}\n${entry.body ?? ''}\n${entry.values.waits ?? ''}`, text) &&
+				holds(entry.values.spec, plan) &&
+				(before === undefined || entry.opened < before)
+		);
+		printQuery(options.oldest === true ? found.toSorted((a, b) => a.opened.localeCompare(b.opened)) : found, format);
+		break;
+	}
+	case 'overview': {
+		if (!['text', 'markdown'].includes(options.format)) fail(`--format is text or markdown. Got '${options.format}'.`);
+		const all = entries().filter(isOpen);
+		printOverview(all, ['Needs you', 'In progress', 'Next', 'Waiting', 'Later'], options.format === 'markdown');
 		break;
 	}
 	case 'add': {
@@ -223,5 +312,5 @@ switch (command) {
 		break;
 	}
 	default:
-		fail('Commands: list [column], mine <owner>, show <entry>, add …, set <entry> …, move <entry> …. The head of this file says what each takes.');
+		fail('Commands: list [column], mine <owner>, show <entry>, query …, overview, add …, set <entry> …, move <entry> …. The head of this file says what each takes.');
 }
