@@ -533,7 +533,7 @@ interface ListViewWrapper {
 interface ElementConfig {
 	readonly keys?: readonly string[];
 	readonly make: (config: never) => unknown;
-	readonly wrapper?: { readonly kind: number; readonly content: string };
+	readonly wrapper?: { readonly kind: number; readonly content: string; readonly place?: (item: unknown) => unknown };
 }
 
 interface ListSlotSpec {
@@ -547,6 +547,10 @@ interface ListSlotSpec {
 	readonly element?: ElementConfig;
 	readonly forms?: readonly number[];
 	readonly units?: readonly number[];
+	readonly arrays?: true;
+	readonly place?: (value: unknown) => unknown;
+	readonly inner?: number;
+	readonly alone?: readonly number[];
 }
 
 type Members = Record<string, (...args: unknown[]) => unknown>;
@@ -709,7 +713,7 @@ export function toElement(item: unknown, element: ElementConfig): unknown {
 	const make = element.make as (config: unknown) => unknown;
 	if (element.keys !== undefined && isGroupConfig(item, element.keys)) return make(item);
 	const wrapper = element.wrapper;
-	return wrapper === undefined || isNodeOfKind(item, wrapper.kind) ? item : make({ [wrapper.content]: item });
+	return wrapper === undefined || isNodeOfKind(item, wrapper.kind) ? item : make({ [wrapper.content]: wrapper.place === undefined ? item : wrapper.place(item) });
 }
 
 const convertElements = (args: readonly unknown[], element: ElementConfig | undefined): readonly unknown[] => {
@@ -730,7 +734,7 @@ export function listSlotWith(
 	set: (...args: never[]) => unknown
 ): unknown {
 	const run = set as (...args: unknown[]) => unknown;
-	return (args.length === 0 && spec.optional) || leavesOut(args, spec) ? run() : run(listSlotValue(args, spec, node, spec.slot));
+	return (args.length === 0 && (spec.optional || spec.arrays === true)) || leavesOut(args, spec) ? run() : run(listSlotValue(args, spec, node, spec.slot));
 }
 
 const isEmptyArray = (args: readonly unknown[]): boolean => args.length === 1 && Array.isArray(args[0]) && args[0].length === 0;
@@ -744,16 +748,24 @@ function isWholeListSlotValue(value: unknown, spec: Omit<ListSlotSpec, 'slot'>):
 	return type === spec.kind || spec.forms?.includes(type as number) === true;
 }
 
-function listSlotValue(args: readonly unknown[], spec: Omit<ListSlotSpec, 'slot'>, holder?: object, slot?: string): unknown {
+const takenAlone = (args: readonly unknown[], kinds: readonly number[]): readonly unknown[] => {
+	const items = args.length === 1 ? args[0] : undefined;
+	return Array.isArray(items) && items.length === 1 && kinds.some((kind) => isNodeOfKind(items[0], kind)) ? items : args;
+};
+
+function listSlotValue(given: readonly unknown[], spec: Omit<ListSlotSpec, 'slot'>, holder?: object, slot?: string): unknown {
 	const make = spec.make as (...args: unknown[]) => unknown;
+	const args = spec.alone === undefined ? given : takenAlone(given, spec.alone);
 	if (args.length === 0) return make();
-	const whole = args.length === 1 && isWholeListSlotValue(args[0], spec);
+	const whole = args.length === 1 && (spec.arrays === true ? !Array.isArray(args[0]) : isWholeListSlotValue(args[0], spec));
+	if (args.length === 1 && spec.inner !== undefined && isNodeOfKind(args[0], spec.inner)) return args[0];
+	const placed = spec.place === undefined || whole || args.length > 1 ? undefined : spec.place(args[0]);
+	if (isNodeValue(placed) && placed !== args[0] && placed.$type !== spec.kind) return placed;
 	if (whole && !(spec.nests === true && couldHold(holder, args[0]))) return args[0];
 	const held = holder === undefined ? undefined : readSlot(holder, slot!);
 	const list = isNodeOfKind(held, spec.kind) ? (held as object) : undefined;
 	if (whole && (list === undefined || !givesItem(readSlot(list, spec.items), args[0], arenaOf(list)))) return args[0];
-	const items = restItems(args);
-	return list === undefined ? make(...convertElements(items, spec.element)) : settersOf(list)![spec.items]!(...items);
+	return list === undefined ? make(...convertElements(restItems(args), spec.element)) : settersOf(list)![spec.items]!(...args);
 }
 
 function givesItem(content: unknown, item: unknown, arena: Arena | undefined): boolean {
@@ -807,14 +819,16 @@ export function groupField(group: object | undefined, field: string): unknown {
 /**
  * A seated key's `$with` setter. Through a present group it writes the group's own field; with no
  * value it leaves the group absent; with a value it builds an absent group from that field alone
- * when no other field is required, and refuses otherwise.
+ * when no other field is required, and refuses otherwise. `given` turns the arguments into what the
+ * group's builder takes, where that isn't the argument itself.
  */
 export function seatWith(
 	spec: GroupSeatSpec,
 	keyName: string,
 	args: readonly unknown[],
 	set: (...args: never[]) => unknown,
-	readGroup: () => object | undefined
+	readGroup: () => object | undefined,
+	given?: (args: readonly unknown[]) => unknown
 ): unknown {
 	const seat = set as (...args: unknown[]) => unknown;
 	const key = spec.keys.find((candidate) => candidate.name === keyName)!;
@@ -832,7 +846,7 @@ export function seatWith(
 			`$with.${key.name} cannot build the absent '${spec.slot}' group without its required ${missing.join(', ')}; set ${missing.length === 1 ? 'it' : 'them'} first, or pass the whole group to $with.${spec.slot}`
 		);
 	}
-	return seat(make({ [fieldName]: value }));
+	return seat(make({ [fieldName]: given === undefined ? value : given(args) }));
 }
 
 export function isNode(v: unknown): v is AnyUntypedNode {
@@ -869,6 +883,10 @@ export function isNodeValue(v: unknown): v is AnyUntypedNode | NodeCoordinate {
 
 export function isNodeOfKind(v: unknown, kind: number): boolean {
 	return (v as { readonly $type?: unknown } | null | undefined)?.$type === kind && isNodeValue(v);
+}
+
+export function nodeOfKind(v: unknown, kind: number): unknown {
+	return isNodeOfKind(v, kind) ? v : undefined;
 }
 
 /** `node` with each defined option set through its `$with` setter; throws when the node has no setter for one. */
@@ -1006,18 +1024,22 @@ export function hoistedWith(
 	storage: string,
 	slot: string,
 	optional: boolean,
+	multiple: boolean,
 	list: Omit<ListSlotSpec, 'slot'> | undefined,
 	handle: EngineHandle | undefined,
 	args: readonly unknown[],
 	apply: (args: readonly unknown[]) => unknown,
 	place: ((value: unknown) => unknown) | undefined = undefined,
 	wrap: ((args: readonly never[]) => readonly unknown[]) | undefined = undefined,
-	kind: number | undefined = undefined,
+	whole: readonly number[] = [],
+	alone: readonly number[] = [],
 	inner: ((args: readonly never[]) => readonly unknown[]) | undefined = undefined,
 	nests = false
 ): unknown {
+	const given = takenAlone(args, alone);
+	const items = multiple ? restItems(given) : given;
 	try {
-		return hoistedWithUnchecked(node, accessor, storage, slot, optional, list, handle, list !== undefined && leavesOut(args, list) ? [] : args, apply, place, wrap, kind, inner, nests);
+		return hoistedWithUnchecked(node, accessor, storage, slot, optional, list, handle, list !== undefined && leavesOut(items, list) ? [] : items, apply, place, wrap, items === given ? whole : [], inner, nests);
 	} catch (error) {
 		throw new TypeError(`$with.${accessor} takes the items of the slot, its list node or a wrapper on its chain; this value was refused: ${(error as Error).message}`, { cause: error });
 	}
@@ -1035,14 +1057,14 @@ function hoistedWithUnchecked(
 	apply: (args: readonly unknown[]) => unknown,
 	place: ((value: unknown) => unknown) | undefined,
 	wrap: ((args: readonly never[]) => readonly unknown[]) | undefined,
-	kind: number | undefined,
+	whole: readonly number[],
 	inner: ((args: readonly never[]) => readonly unknown[]) | undefined,
 	nests: boolean
 ): unknown {
 	const clears = optional && (given.length === 0 || (given.length === 1 && given[0] === undefined));
 	if (!clears) handle?.admitHoisted?.((node as { readonly $type: number }).$type, accessor, given);
 	const put = place ?? ((value: unknown) => apply([value]));
-	const isWhole = (values: readonly unknown[]): boolean => values.length === 1 && kind !== undefined && isNodeOfKind(values[0], kind);
+	const isWhole = (values: readonly unknown[]): boolean => values.length === 1 && whole.some((kind) => isNodeOfKind(values[0], kind));
 	if (isWhole(given) && !(nests && couldHold(node, given[0]))) return put(given[0]);
 	const existing = clears ? undefined : storedSlotRead(node, accessor, storage, false);
 	const wrapper = existing == null || Array.isArray(existing) ? undefined : (existing as object);

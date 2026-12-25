@@ -17,6 +17,30 @@ export const slotsOf = (node: Node): readonly (readonly [key: string, value: unk
 		return value === undefined ? [] : [[key, value] as const];
 	});
 
+const slotOf = (node: unknown, slot: string): unknown => (isNode(node) && typeof node[slot] === 'function' ? (node[slot] as () => unknown)() : undefined);
+
+const sameValue = (one: unknown, other: unknown): boolean =>
+	Array.isArray(one) && Array.isArray(other)
+		? one.length === other.length && one.every((item, index) => sameValue(item, other[index]))
+		: one !== undefined && (one === other || (isNode(one) && isNode(other) && one.$type === other.$type && String(one) === String(other)));
+
+/** The slots of `filled` to name in one config with the slot `key`. A config names a group or the keys inside it, so a group that holds `key` is left out, and so is each key inside a group that stays. */
+export function slotsBeside(filled: readonly (readonly [key: string, value: unknown])[], key: string): readonly (readonly [key: string, value: unknown])[] {
+	const holds = (group: unknown, name: string, value: unknown): boolean => sameValue(slotOf(group, name), value);
+	const own = filled.find(([name]) => name === key)?.[1];
+	const kept = filled.filter(([name, value]) => name === key || !holds(value, key, own));
+	return kept.filter(([name, value]) => name === key || !kept.some(([group, held]) => group !== name && holds(held, name, value)));
+}
+
+/** The items of the list `value` holds, itself or through kinds with one filled slot each. */
+export function itemsWithin(value: unknown): readonly Node[] | undefined {
+	if (!isNode(value)) return undefined;
+	const slots = slotsOf(value);
+	if (slots.length !== 1) return undefined;
+	const [[, held]] = slots as readonly [readonly [string, unknown]];
+	return Array.isArray(held) ? (held.length > 0 && held.every(isNode) ? held : undefined) : itemsWithin(held);
+}
+
 /** What `print` writes, without its spacing, or the error it throws. */
 export function outcomeOf(print: () => unknown): string {
 	try {
@@ -40,6 +64,8 @@ const HEAD = [
 	"import { createEngine } from '@sittir/common';",
 	'type Item<V> = V extends readonly unknown[] ? { [I in keyof V]: NonNullable<V[I]> } : NonNullable<V>;',
 	'type Slot<N, K extends keyof N> = N[K] extends (...args: never[]) => infer R ? Item<NonNullable<R>> : never;',
+	'type Taken<V, S> = V extends S ? V : never;',
+	'type At<C, K extends PropertyKey> = C extends unknown ? (K extends keyof C ? C[K] : never) : never;',
 	"const { build, kinds } = await createEngine(lang, { verifyStructure: 'runtime' });"
 ];
 

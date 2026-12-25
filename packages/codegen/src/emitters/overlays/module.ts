@@ -89,7 +89,7 @@ export function objectOf(members: readonly Member[]): Ref {
 	return { value: objectValue(values, true), type: allOf(types), usesBuilders, refs };
 }
 
-export function withMembers(callable: Ref | undefined, owned: boolean, members: readonly Member[]): Ref {
+export function withMembers(callable: Ref | undefined, owned: boolean, members: readonly Member[], formNode?: ValueExpression): Ref {
 	if (callable !== undefined && members.length === 0) return callable;
 	const object = objectOf(members);
 	const tree = {
@@ -98,7 +98,7 @@ export function withMembers(callable: Ref | undefined, owned: boolean, members: 
 	};
 	const freeze = (value: ValueExpression): ValueExpression => callValue(memberValue(OBJECT, 'freeze'), value);
 	if (callable === undefined) return { value: freeze(object.value), type: object.type, usesBuilders: object.usesBuilders, refs: object.refs, ...tree };
-	const target = owned ? callable.value : callValue(nameValue('delegate'), callable.value);
+	const target = owned ? callable.value : formNode === undefined ? callValue(nameValue('delegate'), callable.value) : callValue(nameValue('choiceBuilder'), callable.value, nameValue(LOOSE_PARAM), formNode);
 	return {
 		value: freeze(callValue(memberValue(OBJECT, 'assign'), target, object.value)),
 		type: allOf([callable.type, object.type]),

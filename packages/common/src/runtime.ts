@@ -173,6 +173,10 @@ export function delegate<F extends (...args: never[]) => unknown>(builder: F): N
 	return ((...args: never[]) => builder(...args)) as F;
 }
 
+export function choiceBuilder<F extends (...args: never[]) => unknown>(builder: F, loose: boolean, formNode: (input: unknown) => unknown): NoInfer<F> {
+	return loose ? (((...args: never[]) => (args.length === 1 ? formNode(args[0]) : undefined) ?? builder(...args)) as F) : delegate(builder);
+}
+
 export function withEmptyForm<Empty, F extends (...args: never[]) => unknown>(builder: F): EmptyForm<Empty, F> {
 	return builder as EmptyForm<Empty, F>;
 }

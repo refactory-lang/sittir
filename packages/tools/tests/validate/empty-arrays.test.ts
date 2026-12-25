@@ -1,7 +1,19 @@
 import { createEngine } from '@sittir/common';
 import { describe, expect, it } from 'vitest';
 import { loadCorpusEntries } from '../../src/validate/common.ts';
-import { calleeOf, GRAMMARS, isNode, outcomeOf, refusals, slotsOf, typedSlot, type Builder, type Call, type Node, type Root } from './typed-calls.ts';
+import { calleeOf, GRAMMARS, isNode, itemsWithin, outcomeOf, refusals, slotsOf, typedSlot, type Builder, type Call, type Node, type Root } from './typed-calls.ts';
+
+const kindAt = (node: unknown, key: string): unknown => ((node as Record<string, () => unknown>)[key]!() as { readonly $type?: unknown } | undefined)?.$type;
+
+function freshList(build: Builder, given: Readonly<Record<string, unknown>>, key: string): unknown {
+	const items = itemsWithin(given[key]) ?? [];
+	try {
+		const fresh = build({ ...given, [key]: items });
+		return kindAt(fresh, key) === (given[key] as { readonly $type?: unknown }).$type ? fresh : build(given);
+	} catch {
+		return build(given);
+	}
+}
 
 describe.each(GRAMMARS)('an empty array (%s)', (grammar) => {
 	it('is taken by a setter where a builder takes it, and builds the same', async () => {
@@ -25,7 +37,7 @@ describe.each(GRAMMARS)('an empty array (%s)', (grammar) => {
 					const beside = slots.flatMap(([other]) => (other === key ? [] : [typedSlot(name, other)]));
 					cases.set(what, [
 						{ what, text: `build.${calleeOf(name)}({ ${[...beside, `${key}: []`].join(', ')} });`, build: () => build({ ...given, [key]: [] }) },
-						{ what, text: `(null as never as T.${name}.Bound).$with.${key}([]);`, build: () => ((build(given) as Node).$with![key] as Builder)([]) },
+						{ what, text: `(null as never as T.${name}.Bound).$with.${key}([]);`, build: () => ((freshList(build, given, key) as Node).$with![key] as Builder)([]) },
 						{ what, text: `(null as never as T.${name}.Bound).$with.${key}([null as never]);`, build: () => undefined }
 					]);
 				}

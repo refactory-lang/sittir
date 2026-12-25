@@ -18,7 +18,7 @@ import { kindDiscriminantExpr, kindDiscriminantType, kindIdRef } from '../kind-d
 import type { TypeExpression } from '../inputs/type-expression.ts';
 import type { ValueExpression } from '../inputs/value-expression.ts';
 import { genericType, printTypeExpression, replaceTypeIdentifiers, typeIdentifier, typeofType, verbatimType } from '../type-expression.ts';
-import { referencedValueNames, callValue, dottedValue, memberValue, nameValue, objectValue, printValueExpression, valueOfKindType, verbatimValue } from '../value-expression.ts';
+import { referencedValueNames, arrowValue, callValue, dottedValue, memberValue, nameValue, nullishValue, objectValue, printValueExpression, valueOfKindType, verbatimValue } from '../value-expression.ts';
 import {
 	armConfigKeys,
 	claimantOf,
@@ -31,7 +31,7 @@ import {
 	type SubFactory
 } from '../../compiler/model/sub-factories.ts';
 import { localRef, LOOSE_PARAM, memberAt, moduleRef, refsOf, routesType, keyedRef, withMembers, type BuilderSurface, type Member, type Ref } from './module.ts';
-import { bundleKeyedNodes, flattenedVariantParents, hasOneSurface, isHoistedCompound, isNamespaceArm } from '../../compiler/model/ir-surface.ts';
+import { bundleKeyedNodes, flattenedVariantParents, hasOneSurface, isHoistedCompound, isNamespaceArm, otherFormsOf } from '../../compiler/model/ir-surface.ts';
 import { compareOrdinal } from '../../util/ordinal.ts';
 import { resolveFieldStorageInfo } from '../../compiler/model/field-storage.ts';
 import { emittedArmPath, nestingArmOf, type CoerceEmitted, type ForwardedSeats, type PolymorphWireSet, type PolymorphWires } from '../../compiler/model/polymorphs.ts';
@@ -663,7 +663,7 @@ function shape(
 				`export const ${m} = <${PF}, ${CF}${generic}>(parent: PF, child: CF) =>`,
 				`	(${config}: OmitEach<ArgsOf<PF>[0], '${k}'>, options?: OptionsArg<PF>): ${type} => _s<${type}>(parent)({ ...config, ${k}: ${CALL_C}() } as never, options as never);`
 			],
-			paramFor: (p) => refusingConfig(`OmitEach<ArgsOf<${p}>[0], '${k}'>`, p, loose, config === 'config?')
+			paramFor: (p) => refusingConfig(`OmitEach<ConfigObject<ArgsOf<${p}>[0]>, '${k}'>`, p, loose, config === 'config?')
 		};
 	}
 	if (call === 'keyed') {
@@ -738,7 +738,7 @@ function flattenShape(
 		method: [
 			`export const ${m} = <${PF}, ${CF}>(parent: PF, child: CF) =>`,
 			`	(config?: unknown, ${OPTS}): ReturnType<PF> => {`,
-			`		if (config === undefined) return ${CALL_PO('config')};`,
+			`		if (config === undefined || isNodeValue(config)) return ${CALL_PO('config')};`,
 			`		const rest: Record<string, unknown> = {};`,
 			`		const inner: Record<string, unknown> = {};`,
 			`		let seated = false;`,
@@ -764,6 +764,7 @@ function alwaysFlattenShape(k: string, keys: readonly FlattenKey[], m: string, d
 		method: [
 			`export const ${m} = <${PF}, ${CF}>(parent: PF, child: CF) =>`,
 			`	(config?: unknown, ${OPTS}): ReturnType<PF> => {`,
+			`		if (isNodeValue(config)) return ${CALL_PO('config')};`,
 			`		const keys: Record<string, string> = ${asciiJson(keyOf)};`,
 			`		const rest: Record<string, unknown> = {};`,
 			`		const inner: Record<string, unknown> = {};`,
@@ -1027,7 +1028,7 @@ export function pinnedReads(pins: readonly SlotPin[], nodeMap: NodeMap, kindEntr
 
 function formParams({ given, pins, optional }: ReadForm, parentType: string, childType: string | undefined, loose: LooseRefusal, words: TypeExpression | undefined): RefusingParams {
 	const config = withoutPins(`ArgsOf<${parentType}>[0]`, pins);
-	if (given.shape === 'config') return refusingConfig(config, parentType, loose, optional);
+	if (given.shape === 'config') return refusingConfig(pins.length === 0 ? config : withoutPins(`ConfigObject<ArgsOf<${parentType}>[0]>`, pins), parentType, loose, optional);
 	const key = asciiJson(given.slot.propertyName);
 	if (given.shape === 'spread') return refusingParam('items', `FormItems<${config}, ${key}>`, { rest: true, loose });
 	const value = `FormValue<${config}, ${key}>`;
@@ -1353,7 +1354,11 @@ export function emitPolymorphsOverlay(
 			}
 			if (!isBlankVariantName(route.name)) members.push({ key: name, ref: (target as VariantRoute).value });
 		}
-		const entryRef = withMembers(fallback?.callable, false, members);
+		const [form, ...forms] = otherFormsOf(parent, nodeMap).map((other) =>
+			callValue(nameValue('nodeOfKind'), nameValue('input'), valueOfKindType(kindDiscriminantType(other.kind, nodeMap, wires.kindEntries)))
+		);
+		const formNode = form === undefined ? undefined : arrowValue([{ name: 'input', type: 'unknown' }], forms.reduce(nullishValue, form));
+		const entryRef = withMembers(fallback?.callable, false, members, formNode);
 		locals.set(parent.key, entryRef);
 		const entry = declOf(parent.key, entryRef);
 		chunks.push({ kind: parent.node.kind, name: parent.key, combinators: [], decls: [], entry, seated: { loose: [], strict: [] }, seatedRefs: { loose: [], strict: [] }, uses });

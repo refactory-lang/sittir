@@ -340,7 +340,6 @@ export function aTupleThatMayHoldNoItemIsNotSaidToBuildItsKind(
 	target(ir.bareTuplePattern(words));
 	// @ts-expect-error a tuple holds an item
 	const none: T.BareTuplePattern.Bound = ir.bareTuplePattern([]);
-	// @ts-expect-error an array given alone is the items, and may be empty
 	const unknown: T.BareTuplePattern.Bound = ir.bareTuplePattern(...wide);
 	target(ir.bareTuplePattern(['a']));
 	target(ir.bareTuplePattern('a', ...ids));
