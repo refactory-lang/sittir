@@ -45,35 +45,6 @@ One `[naming]` line per automatic type-name rename, for the gen log.
 
 Persists a diagnostics array to JSON, as `formatGrammarDiagnostics` and `formatCompilerDiagnostics` format one for stderr. It takes any `Diagnostic` and writes the array as-is, so `gen` can record an emit halt's blocking diagnostics beside the compile records. A later report merges the file into the unified validation report.
 
-### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::diagnoseContentAliasInjectivity`
-
-```text
-/**
- * §D-2c — content-alias injectivity check (the ONLY consumer of the
- * diagnostic-only `contentAliasedTo`/`contentAliasedFrom` maps). Folded in from
- * the former compiler/diagnose-content-alias-injectivity.ts — its sole caller is
- * `collectGrammarDiagnosticsForGrammar` above.
- *
- * `contentAliasedTo` maps a hidden body kind `_x` to the visible twin(s)
- * minted from it. Fan-OUT (`_x → [a, b]`, one body reused by several twins) is
- * LEGITIMATE reuse — no diagnostic. The illegal shape is fan-IN: a single
- * visible twin minted from two DISTINCT hidden bodies (`_a → twin`, `_b →
- * twin`). That would silently drop one body in `mintContentAliasKinds`
- * (`if (!(value in rules))`), so the minted kind's slots/template would depend
- * on mint ORDER — non-deterministic. We flag it as an error mirroring the
- * parse-kind non-injective collision check.
- *
- * The maps are EMPTY on every grammar today (no enrich `alias($._name,$.name)`
- * nodes exist), so this returns `[]` — it guards a FUTURE violation.
- */
-```
-
-#### body
-
-```text
-// Invert to twin → distinct hidden bodies.
-```
-
 ### `packages/codegen/src/compiler/diagnostics/slot-grouping.ts::diagnoseSlotGrouping`
 
 Reports the `content-collision` shape over the simplified rule map: a kind
@@ -472,8 +443,7 @@ throw; the hydrate-time unresolved reference in `assemble.ts::hydrateValues` is 
 ### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::evaluateRecords`
 
 The records answerable from the evaluated grammar alone, before link: the prediction records, `eof-in-token` and `eof-not-last`, the
-`expect-diagnostics-invalid` entries, evaluate's own events (`body-pattern-zero-match`,
-`desugar-divergence-*`), `empty-choice` (`emptyChoiceRecords`), `flagged-pattern` (`flaggedPatternRecords`), and the diagnostics recorded while the grammar was evaluated (`RawGrammar.layerDiagnostics`), each dropped when it names an orphaned synthetic group (`RawGrammar.orphanedSyntheticGroups`).
+`expect-diagnostics-invalid` entries, evaluate's own events (`body-pattern-zero-match`), `empty-choice` (`emptyChoiceRecords`), `flagged-pattern` (`flaggedPatternRecords`), and the diagnostics recorded while the grammar was evaluated (`RawGrammar.layerDiagnostics`), each dropped when it names an orphaned synthetic group (`RawGrammar.orphanedSyntheticGroups`).
 
 ### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::diagnoseStage`
 
