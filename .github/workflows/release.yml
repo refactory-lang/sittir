@@ -47,6 +47,10 @@ env:
   CARGO_NET_RETRY: "10"
   CARGO_HTTP_MULTIPLEXING: "false"
 
+# `version` and `publish` name what they write themselves.
+permissions:
+  contents: read
+
 jobs:
   version:
     name: Version, or plan the publish
@@ -64,7 +68,7 @@ jobs:
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v6
         with:
-          node-version: 24.x
+          node-version: 26.x
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - name: Open or update the version PR
@@ -135,7 +139,7 @@ jobs:
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v6
         with:
-          node-version: 24.x
+          node-version: 26.x
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - name: Install Rust toolchain (pinned, ${{ matrix.target }})
@@ -195,7 +199,7 @@ jobs:
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v6
         with:
-          node-version: 24.x
+          node-version: 26.x
           cache: pnpm
           registry-url: "https://registry.npmjs.org"
       - name: Install npm v11 (OIDC trusted publishing)

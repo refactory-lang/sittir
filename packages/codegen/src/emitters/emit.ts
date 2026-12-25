@@ -10,7 +10,7 @@ import type { Rule as EvaluatedRule } from '@sittir/model/rule';
 import type { NodeMap } from '../compiler/types.ts';
 import { collectGeneratedKindEntries, type GeneratedIdTables } from '../dsl/symbol-table.ts';
 import type { EmittedTemplates } from './templates.ts';
-import type { RenderModuleBundle } from './render-module.ts';
+import type { RenderModuleDraft } from './render-module.ts';
 import type { GrammarName } from '@sittir/model/grammars';
 
 import { FactoryEmitter } from './factories.ts';
@@ -81,7 +81,7 @@ export interface EmitAllResult {
 	templates: EmittedTemplates;
 	utils: UtilsEmitInput;
 	reparseHosts?: ReparseHostsEmitInput;
-	renderModule?: RenderModuleBundle;
+	renderModule?: RenderModuleDraft;
 	rootTreeTypeName?: string;
 	kindEntries: readonly KindEnumEntry[];
 }

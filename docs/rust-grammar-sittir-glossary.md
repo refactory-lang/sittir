@@ -116,33 +116,33 @@ clause as the default arm.
 				// visibility_modifier — two variants at two nesting depths,
 				// both addressed from the top-level rule (arm 0, a bare
 				// `crate`, is already its own kind and takes no variant):
-				//   - `1/1/0/1/3` in_path
-				//                     → `visibility_modifier_in_path`
+				//   - `1/1/0/1/3` path
+				//                     → `visibility_modifier_public_scope_path`
 				//     (inside the pub arm's `seq('(', choice(self, super,
 				//     crate, seq('in', _path)), ')')` — the `seq('in', _path)`
 				//     branch). Without this split the inner choice is
 				//     heterogeneous and the shape classifier throws
 				//     `'seq-member-optional-wrapping-choice-needs-variant-or-merge'`.
-				//   - `1` pub         → `visibility_modifier_pub`
+				//   - `1` public      → `visibility_modifier_public`
 				//
 				// Order matters: variant patches apply in iteration order, and
-				// once `'1'` aliases arm 1 into `_visibility_modifier_pub`, the
+				// once `'1'` aliases arm 1 into `_visibility_modifier_public`, the
 				// deeper `'1/1/0/1/3'` path can no longer descend into it.
 				// Same convention the range_pattern entry above uses — put the
 				// deepest paths first.
 ```
 
-### `_visibility_modifier_pub` (`packages/rust/grammar.sittir.ts:228`)
+### `_visibility_modifier_public` (`packages/rust/grammar.sittir.ts:228`)
 
 ```text
 				// visibility_modifier — lift the inner optional(seq('(', choice, ')'))
-				// into a synthesized hidden kind (_visibility_modifier_pub_parens) so
+				// into a synthesized hidden kind (_visibility_modifier_public_scope) so
 				// the polymorph variant's render template naturally references the
 				// group via the children slot. Closes bug #3 (`pub()` → `pub`).
-				// See: docs/superpowers/specs/2026-05-15-024-assembled-group-synthesis-design.md
+				// See: docs/archive/superpowers/specs/2026-05-15-024-assembled-group-synthesis-design.md
 ```
 
-### `in_path` (`packages/rust/grammar.sittir.ts:237`)
+### `path` (`packages/rust/grammar.sittir.ts:237`)
 
 ```text
 				// visibility_modifier_group1's choice is
@@ -493,7 +493,7 @@ a bare list is what most callers mean by an array expression).
 
 ```text
 				// function_type: top-level seq is
-				//   [for_lifetimes, prec(call, seq(choice(trait, fn_form), parameters)),
+				//   [for_lifetimes, prec(call, seq(choice(trait, pointer), parameters)),
 				//    optional(->return_type)]
 				// The choice at position 1 inner-seq[0] chooses between trait form
 				// (bare type with field('trait', ...)) and fn form (seq with
@@ -734,9 +734,10 @@ comma is the list's optional one, so a one-element `(T)` renders without it.
 ### `foreign_mod_item` (`packages/rust/grammar.sittir.ts:799`)
 
 ```text
-				// foreign_mod_item: choice at pos 2 between ';' (bare extern
-				// decl) and field('body', declaration_list) (block extern).
-				// Variant-adopt so each arm owns its own template.
+				// foreign_mod_item: upstream's choice at pos 2 also takes a `;`.
+				// The Rust Reference's ExternBlock requires its braces and
+				// rustc refuses `extern "C";`, so only
+				// field('body', declaration_list) stays.
 ```
 
 ### `match_arm` (`packages/rust/grammar.sittir.ts:807`)
@@ -890,7 +891,7 @@ STRING — see `function_modifiers` / `visibility_modifier`.
 				// three are declared with variant() through the optional (`1/0/0`,
 				// `1/0/1`, `1/0/2`), so they hoist whole-arm with the absent case
 				// (`& x`) as `reference_expression_bare`: the parent flattens into a
-				// supertype of raw_const / raw_mut / mut / bare. `&` is a bare literal,
+				// supertype of raw / raw_mutable / mutable / bare. `&` is a bare literal,
 				// not a field (fielding it forced `_kw_reference` LR routing).
 ```
 

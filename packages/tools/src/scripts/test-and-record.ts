@@ -14,11 +14,7 @@
  * entry, corrupting the regression diff for anyone recording afterward.
  * Only an unfiltered, whole-suite run is a meaningful history entry.
  * `--coverage` is the one exception: it instruments the same whole-suite
- * run rather than filtering it, so CI passes it here (`pnpm run test --
- * --coverage`) to get coverage AND a recorded history entry from a single
- * vitest invocation instead of running the full suite twice.
- * `--merge-reports` is the other: it assembles the whole suite from the
- * shards' blob reports, so CI's sharded run records one entry for all of them.
+ * run rather than filtering it.
  *
  * Exits with vitest's own exit code, not a code derived from the recording
  * step — `pnpm test`'s pass/fail signal (CI, a human running it locally)
@@ -48,8 +44,7 @@ const result = spawnSync('pnpm', ['exec', 'vitest', 'run', ...extraArgs], {
 	stdio: 'inherit'
 });
 
-const WHOLE_SUITE_FLAGS = new Set(['--coverage', '--merge-reports']);
-const isFilteredRun = extraArgs.some((arg) => !WHOLE_SUITE_FLAGS.has(arg));
+const isFilteredRun = extraArgs.some((arg) => arg !== '--coverage');
 if (isFilteredRun) {
 	process.exit(result.status ?? 1);
 }

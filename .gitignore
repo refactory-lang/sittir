@@ -58,6 +58,7 @@ packages/*/.sittir/*
 !packages/*/.sittir/resolutions.json
 !packages/*/.sittir/node-model.json5
 !packages/*/.sittir/node-model-portable.json5
+!packages/*/.sittir/portable-build-table.json
 !packages/*/.sittir/parser.wasm
 !packages/*/.sittir/parser.json
 !packages/*/.sittir/join-seams.json
@@ -89,6 +90,7 @@ packages/*/native/*.node
 packages/*/native/*.dylib
 packages/*/native/*.so
 packages/*/native/*.dll
+rust/crates/*/*.node
 # The per-platform packages napi makes for a release (`sittir-<lang>-<platform>`).
 packages/*/npm/
 .claude/worktrees/
@@ -106,10 +108,6 @@ packages/common/src/**/*.js
 packages/common/src/**/*.js.map
 packages/common/src/**/*.d.ts
 packages/common/src/**/*.d.ts.map
-packages/legacy-core/src/**/*.js
-packages/legacy-core/src/**/*.js.map
-packages/legacy-core/src/**/*.d.ts
-packages/legacy-core/src/**/*.d.ts.map
 packages/types/src/**/*.js
 packages/types/src/**/*.js.map
 packages/types/src/**/*.d.ts

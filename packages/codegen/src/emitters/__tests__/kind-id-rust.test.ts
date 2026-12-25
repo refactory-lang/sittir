@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { evaluate } from '../../dsl/evaluate.ts';
 import { collectGeneratedKindEntries, predictedIdTablesOf } from '../../dsl/symbol-table.ts';
 import { NO_FILE_TYPES } from '@sittir/model/upstream-file-types';
-import { emitKindIdRust, relaxedWordTokenIds } from '../kind-id-rust.ts';
+import { kindIdsEmitInput, relaxedWordTokenIds } from '../kind-id-rust.ts';
 import { collectKindEntries } from '../../compiler/model/kind-discriminant.ts';
 import { relaxedKeywordsOf } from '../../compiler/model/reserved-wordsets.ts';
 import { compileGrammar } from '../../compiler/compile.ts';
@@ -21,7 +21,7 @@ async function emittedKindIds(grammar: GrammarName) {
 		if (id === undefined) throw new Error(`no kind entry for ${kind}`);
 		return id;
 	};
-	return { source: emitKindIdRust({ grammar, nodeMap, generatedIdTables }), idOf, nodeMap };
+	return { input: kindIdsEmitInput({ grammar, nodeMap, generatedIdTables }), idOf, nodeMap };
 }
 
 describe('facts the wrap layer owns', () => {
@@ -56,15 +56,6 @@ describe('facts the wrap layer owns', () => {
 		FULL_PIPELINE_TIMEOUT
 	);
 
-	it('emits no slot-separator or anonymous-children table for the reader', async () => {
-		for (const grammar of ['python', 'typescript', 'rust'] as const) {
-			const { source } = await emittedKindIds(grammar);
-			expect(source).not.toContain('SLOT_SEPARATORS');
-			expect(source).not.toContain('is_slot_separator');
-			expect(source).not.toContain('keeps_anonymous_children');
-		}
-	}, FULL_PIPELINE_TIMEOUT);
-
 	it('reads a rule whose pattern matches one string as a literal kind with that text', async () => {
 		const dir = mkdtempSync(join(tmpdir(), 'sittir-literal-pattern-'));
 		const entry = join(dir, 'grammar.js');
@@ -78,11 +69,10 @@ describe('facts the wrap layer owns', () => {
 	});
 
 	it(
-		'writes a kind name that holds a control character as a Rust escape',
+		'names a kind whose text is a control character by that character',
 		async () => {
-			const { source } = await emittedKindIds('go');
-			expect(source).toContain('=> "\\u{0}",');
-			expect(source).not.toContain('"\\u0000"');
+			const { input } = await emittedKindIds('go');
+			expect(input.names.map(({ shown }) => shown)).toContain('\u0000');
 		},
 		FULL_PIPELINE_TIMEOUT
 	);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { PortableSlotRoute, PortableSlotStep } from '@sittir/types';
+import type { PortableSlotRoute, PortableSlotStep } from '@sittir/model/portable-table';
 import { unreadListItems } from '../build.ts';
 
 const route = (name: string, steps: readonly PortableSlotStep[]): PortableSlotRoute => ({ name, steps, multiple: false, seats: [] });

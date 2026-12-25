@@ -25,8 +25,11 @@ describe.each(engines)('an array where a suite goes ($nodeStorage storage)', ({ 
 		expect(String(made)).toBe('class A:\n    return a\n');
 	});
 
-	it('is refused as text, as it was', () => {
-		expect(() => build.whileStatement({ condition: 'x', body: 'break' as never })).toThrow('picks no arm');
+	it('takes a text that is one leaf of a statement, and refuses any other text', () => {
+		const loop = build.whileStatement({ condition: 'x', body: 'break' });
+		expect(loop.body().$type).toBe(kinds.SuiteInline);
+		expect(String(loop)).toBe('while x: break\n');
+		expect(() => build.whileStatement({ condition: 'x', body: 'f()' })).toThrow('picks no arm');
 	});
 });
 

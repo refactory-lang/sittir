@@ -320,7 +320,7 @@ describe.each([
 	['arena', arenas]
 ] as const)('equality by address (%s storage)', (storage, rs) => {
 	const parse = () => rs.parse(SOURCE, { depth: 1 });
-	const statement = () => rs.build.expressionStatement.withSemi(rs.build.awaitExpression(rs.build.identifier('futures')));
+	const statement = () => rs.build.expressionStatement.terminated(rs.build.awaitExpression(rs.build.identifier('futures')));
 
 	it('a query result and an accessor read of one node are $equals, not necessarily ===', () => {
 		const root = parse();

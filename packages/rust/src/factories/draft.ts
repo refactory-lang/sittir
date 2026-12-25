@@ -29,7 +29,7 @@ export const buildEmptyStatement: TSKindId.EmptyStatement = TSKindId.EmptyStatem
 
 export function buildExpressionStatement(
 	value: Admit<
-		| T.ExpressionStatementWithSemi
+		| T.ExpressionStatementTerminated
 		| T.UnsafeBlock
 		| T.AsyncBlock
 		| T.GenBlock
@@ -239,6 +239,19 @@ function _buildInnerAttributeItem(value: Admit<T.Attribute>): T.InnerAttributeIt
 export function buildAttribute(config: T.Attribute.Config): T.Attribute.Bound {
 	const { _path, _input } = D.buildAttribute$data(config);
 	return stageNode(TSKindId.Attribute as const, { _path, _input }) as unknown as T.Attribute.Bound;
+}
+
+export function buildForeignModItem(config: Partial<T.ForeignModItem.Config> = {}): T.ForeignModItem.Bound {
+	const { _unsafe, _extern_modifier, _body } = D.buildForeignModItem$data(
+		config,
+		buildExternModifier,
+		buildDeclarationList
+	);
+	return stageNode(TSKindId.ForeignModItem as const, {
+		_unsafe,
+		_extern_modifier,
+		_body
+	}) as unknown as T.ForeignModItem.Bound;
 }
 
 export function buildDeclarationList(...args: unknown[]): T.DeclarationList.Bound {
@@ -617,7 +630,7 @@ export function buildAssociatedType(config: T.AssociatedType.Config): T.Associat
 export function buildTraitBounds(...args: unknown[]): T.TraitBounds.Bound {
 	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as NonEmptyArgs<
 		Admit<
-			| Exclude<T.Type, T.BoundedType | T.FunctionTypeFnForm>
+			| Exclude<T.Type, T.BoundedType | T.FunctionTypePointer>
 			| T.Lifetime
 			| T.HigherRankedTraitBound
 			| T.RemovedTraitBound
@@ -640,7 +653,7 @@ export function buildHigherRankedTraitBound(config: T.HigherRankedTraitBound.Con
 }
 
 export function buildRemovedTraitBound(
-	value: Admit<Exclude<T.Type, T.BoundedType | T.FunctionTypeFnForm>>
+	value: Admit<Exclude<T.Type, T.BoundedType | T.FunctionTypePointer>>
 ): T.RemovedTraitBound.Bound {
 	const { _type } = D.buildRemovedTraitBound$data(value);
 	return stageNode(TSKindId.RemovedTraitBound as const, { _type }) as unknown as T.RemovedTraitBound.Bound;
@@ -842,7 +855,7 @@ function _buildExternModifier(value?: Admit<T.StringLiteral>): T.ExternModifier.
 }
 
 export function buildVisibilityModifier(
-	value: Admit<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPub>
+	value: Admit<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPublic>
 ): T.VisibilityModifier.Bound {
 	const { _content } = D.buildVisibilityModifier$data(value);
 	return stageNode(TSKindId.VisibilityModifier as const, { _content }) as unknown as T.VisibilityModifier.Bound;
@@ -2164,7 +2177,7 @@ export function buildDynamicTypeElements(...args: unknown[]): T.DynamicTypeEleme
 			| T.Identifier
 			| T.ScopedTypeIdentifier
 			| T.GenericType
-			| T.FunctionTypeTraitForm
+			| T.FunctionTypeTrait
 			| T.ParenthesizedTraitBound
 		>
 	>;
@@ -2182,7 +2195,7 @@ export function buildAbstractTypeElements(...args: unknown[]): T.AbstractTypeEle
 			| T.Identifier
 			| T.ScopedTypeIdentifier
 			| T.GenericType
-			| T.FunctionTypeTraitForm
+			| T.FunctionTypeTrait
 			| T.ParenthesizedTraitBound
 		>
 	>;
@@ -2200,7 +2213,7 @@ export function buildBoundedTypeElements(...args: unknown[]): T.BoundedTypeEleme
 			| T.Identifier
 			| T.ScopedTypeIdentifier
 			| T.GenericType
-			| T.FunctionTypeTraitForm
+			| T.FunctionTypeTrait
 			| T.ParenthesizedTraitBound
 		>
 	>;
@@ -2455,25 +2468,25 @@ export function buildClosureExpressionExpr(config: T.ClosureExpressionExpr.Confi
 	}) as unknown as T.ClosureExpressionExpr.Bound;
 }
 
-export function buildReferenceExpressionRawConst(value: Admit<T.Expression>): T.ReferenceExpressionRawConst.Bound {
-	const { _argument } = D.buildReferenceExpressionRawConst$data(value);
-	return stageNode(TSKindId.ReferenceExpressionRawConst as const, {
+export function buildReferenceExpressionRaw(value: Admit<T.Expression>): T.ReferenceExpressionRaw.Bound {
+	const { _argument } = D.buildReferenceExpressionRaw$data(value);
+	return stageNode(TSKindId.ReferenceExpressionRaw as const, {
 		_argument
-	}) as unknown as T.ReferenceExpressionRawConst.Bound;
+	}) as unknown as T.ReferenceExpressionRaw.Bound;
 }
 
-export function buildReferenceExpressionRawMut(value: Admit<T.Expression>): T.ReferenceExpressionRawMut.Bound {
-	const { _argument } = D.buildReferenceExpressionRawMut$data(value);
-	return stageNode(TSKindId.ReferenceExpressionRawMut as const, {
+export function buildReferenceExpressionRawMutable(value: Admit<T.Expression>): T.ReferenceExpressionRawMutable.Bound {
+	const { _argument } = D.buildReferenceExpressionRawMutable$data(value);
+	return stageNode(TSKindId.ReferenceExpressionRawMutable as const, {
 		_argument
-	}) as unknown as T.ReferenceExpressionRawMut.Bound;
+	}) as unknown as T.ReferenceExpressionRawMutable.Bound;
 }
 
-export function buildReferenceExpressionMut(value: Admit<T.Expression>): T.ReferenceExpressionMut.Bound {
-	const { _argument } = D.buildReferenceExpressionMut$data(value);
-	return stageNode(TSKindId.ReferenceExpressionMut as const, {
+export function buildReferenceExpressionMutable(value: Admit<T.Expression>): T.ReferenceExpressionMutable.Bound {
+	const { _argument } = D.buildReferenceExpressionMutable$data(value);
+	return stageNode(TSKindId.ReferenceExpressionMutable as const, {
 		_argument
-	}) as unknown as T.ReferenceExpressionMut.Bound;
+	}) as unknown as T.ReferenceExpressionMutable.Bound;
 }
 
 export function buildReferenceExpressionBare(value: Admit<T.Expression>): T.ReferenceExpressionBare.Bound {
@@ -2497,36 +2510,36 @@ export function buildImplItemNegativeClause(
 	return stageNode(TSKindId.ImplItemNegativeClause as const, { _trait }) as unknown as T.ImplItemNegativeClause.Bound;
 }
 
-export function buildVisibilityModifierPubScopeInPath(
+export function buildVisibilityModifierPublicScopePath(
 	value: Admit<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier>
-): T.VisibilityModifierPubScopeInPath.Bound {
-	const { _path } = D.buildVisibilityModifierPubScopeInPath$data(value);
-	return stageNode(TSKindId.VisibilityModifierPubScopeInPath as const, {
+): T.VisibilityModifierPublicScopePath.Bound {
+	const { _path } = D.buildVisibilityModifierPublicScopePath$data(value);
+	return stageNode(TSKindId.VisibilityModifierPublicScopePath as const, {
 		_path
-	}) as unknown as T.VisibilityModifierPubScopeInPath.Bound;
+	}) as unknown as T.VisibilityModifierPublicScopePath.Bound;
 }
 
-export function buildVisibilityModifierPubScope(
-	value: Admit<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.VisibilityModifierPubScopeInPath>
-): T.VisibilityModifierPubScope.Bound {
-	const { _content } = D.buildVisibilityModifierPubScope$data(value);
-	return stageNode(TSKindId.VisibilityModifierPubScope as const, {
+export function buildVisibilityModifierPublicScope(
+	value: Admit<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.VisibilityModifierPublicScopePath>
+): T.VisibilityModifierPublicScope.Bound {
+	const { _content } = D.buildVisibilityModifierPublicScope$data(value);
+	return stageNode(TSKindId.VisibilityModifierPublicScope as const, {
 		_content
-	}) as unknown as T.VisibilityModifierPubScope.Bound;
+	}) as unknown as T.VisibilityModifierPublicScope.Bound;
 }
 
-export function buildVisibilityModifierPub(...args: unknown[]) {
+export function buildVisibilityModifierPublic(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildVisibilityModifierPub(args[0] as Parameters<typeof _buildVisibilityModifierPub>[0]);
+		return _buildVisibilityModifierPublic(args[0] as Parameters<typeof _buildVisibilityModifierPublic>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.VisibilityModifierPubScope as const);
+		(args[0] as { $type?: unknown }).$type === (TSKindId.VisibilityModifierPublicScope as const);
 	const builtSelf =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.VisibilityModifierPub as const);
+		(args[0] as { $type?: unknown }).$type === (TSKindId.VisibilityModifierPublic as const);
 	if (
 		(built || builtSelf) &&
 		typeof args[1] === 'object' &&
@@ -2534,47 +2547,51 @@ export function buildVisibilityModifierPub(...args: unknown[]) {
 		(args[1] as { $type?: unknown }).$type === undefined
 	) {
 		throw new TypeError(
-			'VisibilityModifierPub: a built node carries its own options; pass them when the node is built'
+			'VisibilityModifierPublic: a built node carries its own options; pass them when the node is built'
 		);
 	}
 	return built && args[1] === undefined
-		? _buildVisibilityModifierPub(args[0] as Parameters<typeof _buildVisibilityModifierPub>[0])
-		: _buildVisibilityModifierPub(
-				(buildVisibilityModifierPubScope as (...a: unknown[]) => unknown)(...args) as Parameters<
-					typeof _buildVisibilityModifierPub
+		? _buildVisibilityModifierPublic(args[0] as Parameters<typeof _buildVisibilityModifierPublic>[0])
+		: _buildVisibilityModifierPublic(
+				(buildVisibilityModifierPublicScope as (...a: unknown[]) => unknown)(...args) as Parameters<
+					typeof _buildVisibilityModifierPublic
 				>[0]
 			);
 }
-function _buildVisibilityModifierPub(value?: Admit<T.VisibilityModifierPubScope>): T.VisibilityModifierPub.Bound {
-	const { _visibility_modifier_pub_scope } = D.buildVisibilityModifierPub$data(value);
-	return stageNode(TSKindId.VisibilityModifierPub as const, {
-		_visibility_modifier_pub_scope
-	}) as unknown as T.VisibilityModifierPub.Bound;
+function _buildVisibilityModifierPublic(
+	value?: Admit<T.VisibilityModifierPublicScope>
+): T.VisibilityModifierPublic.Bound {
+	const { _visibility_modifier_public_scope } = D.buildVisibilityModifierPublic$data(value);
+	return stageNode(TSKindId.VisibilityModifierPublic as const, {
+		_visibility_modifier_public_scope
+	}) as unknown as T.VisibilityModifierPublic.Bound;
 }
 
-export function buildFunctionTypeTraitForm(config: T.FunctionTypeTraitForm.Config): T.FunctionTypeTraitForm.Bound {
-	const { _trait, _parameters, _return_type } = D.buildFunctionTypeTraitForm$data(config, buildParameters);
-	return stageNode(TSKindId.FunctionTypeTraitForm as const, {
+export function buildFunctionTypeTrait(config: T.FunctionTypeTrait.Config): T.FunctionTypeTrait.Bound {
+	const { _trait, _parameters, _return_type } = D.buildFunctionTypeTrait$data(config, buildParameters);
+	return stageNode(TSKindId.FunctionTypeTrait as const, {
 		_trait,
 		_parameters,
 		_return_type
-	}) as unknown as T.FunctionTypeTraitForm.Bound;
+	}) as unknown as T.FunctionTypeTrait.Bound;
 }
 
-export function buildFunctionTypeFnForm(config: Partial<T.FunctionTypeFnForm.Config> = {}): T.FunctionTypeFnForm.Bound {
-	const { _type_parameters, _unsafe, _extern, _parameters, _return_type } = D.buildFunctionTypeFnForm$data(
+export function buildFunctionTypePointer(
+	config: Partial<T.FunctionTypePointer.Config> = {}
+): T.FunctionTypePointer.Bound {
+	const { _type_parameters, _unsafe, _extern, _parameters, _return_type } = D.buildFunctionTypePointer$data(
 		config,
 		buildTypeParameters,
 		buildTypeParametersElements,
 		buildParameters
 	);
-	return stageNode(TSKindId.FunctionTypeFnForm as const, {
+	return stageNode(TSKindId.FunctionTypePointer as const, {
 		_type_parameters,
 		_unsafe,
 		_extern,
 		_parameters,
 		_return_type
-	}) as unknown as T.FunctionTypeFnForm.Bound;
+	}) as unknown as T.FunctionTypePointer.Bound;
 }
 
 export function buildWherePredicateLifetime(config: T.WherePredicateLifetime.Config): T.WherePredicateLifetime.Bound {
@@ -2622,14 +2639,14 @@ export function buildModItemInline(config: T.ModItemInline.Config): T.ModItemInl
 	}) as unknown as T.ModItemInline.Bound;
 }
 
-export function buildPointerTypeConst(value: Admit<T.Type>): T.PointerTypeConst.Bound {
-	const { _type } = D.buildPointerTypeConst$data(value);
-	return stageNode(TSKindId.PointerTypeConst as const, { _type }) as unknown as T.PointerTypeConst.Bound;
+export function buildPointerTypeImmutable(value: Admit<T.Type>): T.PointerTypeImmutable.Bound {
+	const { _type } = D.buildPointerTypeImmutable$data(value);
+	return stageNode(TSKindId.PointerTypeImmutable as const, { _type }) as unknown as T.PointerTypeImmutable.Bound;
 }
 
-export function buildPointerTypeMut(value: Admit<T.Type>): T.PointerTypeMut.Bound {
-	const { _type } = D.buildPointerTypeMut$data(value);
-	return stageNode(TSKindId.PointerTypeMut as const, { _type }) as unknown as T.PointerTypeMut.Bound;
+export function buildPointerTypeMutable(value: Admit<T.Type>): T.PointerTypeMutable.Bound {
+	const { _type } = D.buildPointerTypeMutable$data(value);
+	return stageNode(TSKindId.PointerTypeMutable as const, { _type }) as unknown as T.PointerTypeMutable.Bound;
 }
 
 export function buildRangeExpressionBounded(
@@ -2663,50 +2680,25 @@ export function buildRangeExpressionUnbounded(): T.RangeExpressionUnbounded.Boun
 	return stageNode(TSKindId.RangeExpressionUnbounded as const, {}) as unknown as T.RangeExpressionUnbounded.Bound;
 }
 
-export function buildExpressionStatementWithSemi(value: Admit<T.Expression>): T.ExpressionStatementWithSemi.Bound {
-	const { _expression } = D.buildExpressionStatementWithSemi$data(value);
-	return stageNode(TSKindId.ExpressionStatementWithSemi as const, {
+export function buildExpressionStatementTerminated(value: Admit<T.Expression>): T.ExpressionStatementTerminated.Bound {
+	const { _expression } = D.buildExpressionStatementTerminated$data(value);
+	return stageNode(TSKindId.ExpressionStatementTerminated as const, {
 		_expression
-	}) as unknown as T.ExpressionStatementWithSemi.Bound;
+	}) as unknown as T.ExpressionStatementTerminated.Bound;
 }
 
-export function buildForeignModItemSemi(config: Partial<T.ForeignModItemSemi.Config> = {}): T.ForeignModItemSemi.Bound {
-	const { _unsafe, _extern_modifier } = D.buildForeignModItemSemi$data(config, buildExternModifier);
-	return stageNode(TSKindId.ForeignModItemSemi as const, {
-		_unsafe,
-		_extern_modifier
-	}) as unknown as T.ForeignModItemSemi.Bound;
-}
-
-export function buildForeignModItemBody(config: Partial<T.ForeignModItemBody.Config> = {}): T.ForeignModItemBody.Bound {
-	const { _unsafe, _extern_modifier, _body } = D.buildForeignModItemBody$data(
-		config,
-		buildExternModifier,
-		buildDeclarationList
-	);
-	return stageNode(TSKindId.ForeignModItemBody as const, {
-		_unsafe,
-		_extern_modifier,
-		_body
-	}) as unknown as T.ForeignModItemBody.Bound;
-}
-
-export function buildMatchArmWithComma(config: T.MatchArmWithComma.Config): T.MatchArmWithComma.Bound {
-	const { _attributes, _match, _body } = D.buildMatchArmWithComma$data(config);
-	return stageNode(TSKindId.MatchArmWithComma as const, {
+export function buildMatchArmExpression(config: T.MatchArmExpression.Config): T.MatchArmExpression.Bound {
+	const { _attributes, _match, _body } = D.buildMatchArmExpression$data(config);
+	return stageNode(TSKindId.MatchArmExpression as const, {
 		_attributes,
 		_match,
 		_body
-	}) as unknown as T.MatchArmWithComma.Bound;
+	}) as unknown as T.MatchArmExpression.Bound;
 }
 
-export function buildMatchArmBlockEnding(config: T.MatchArmBlockEnding.Config): T.MatchArmBlockEnding.Bound {
-	const { _attributes, _match, _body } = D.buildMatchArmBlockEnding$data(config);
-	return stageNode(TSKindId.MatchArmBlockEnding as const, {
-		_attributes,
-		_match,
-		_body
-	}) as unknown as T.MatchArmBlockEnding.Bound;
+export function buildMatchArmBlock(config: T.MatchArmBlock.Config): T.MatchArmBlock.Bound {
+	const { _attributes, _match, _body } = D.buildMatchArmBlock$data(config);
+	return stageNode(TSKindId.MatchArmBlock as const, { _attributes, _match, _body }) as unknown as T.MatchArmBlock.Bound;
 }
 
 export function buildLineCommentExtraSlashes(text: string): LeafLiteral<T.LineCommentExtraSlashes.Bound['$type']> {
@@ -2853,8 +2845,8 @@ export function buildRangePatternLowerBounded(
 	}) as unknown as T.RangePatternLowerBounded.Bound;
 }
 
-export function buildStructItemBrace(config: T.StructItemBrace.Config): T.StructItemBrace.Bound {
-	const { _visibility_modifier, _name, _type_parameters, _where_clause, _body } = D.buildStructItemBrace$data(
+export function buildStructItemNamed(config: T.StructItemNamed.Config): T.StructItemNamed.Bound {
+	const { _visibility_modifier, _name, _type_parameters, _where_clause, _body } = D.buildStructItemNamed$data(
 		config,
 		buildVisibilityModifier,
 		buildTypeParameters,
@@ -2862,13 +2854,13 @@ export function buildStructItemBrace(config: T.StructItemBrace.Config): T.Struct
 		buildFieldDeclarationList,
 		buildFieldDeclarationListElements
 	);
-	return stageNode(TSKindId.StructItemBrace as const, {
+	return stageNode(TSKindId.StructItemNamed as const, {
 		_visibility_modifier,
 		_name,
 		_type_parameters,
 		_where_clause,
 		_body
-	}) as unknown as T.StructItemBrace.Bound;
+	}) as unknown as T.StructItemNamed.Bound;
 }
 
 export function buildStructItemTuple(config: T.StructItemTuple.Config): T.StructItemTuple.Bound {
@@ -2962,7 +2954,7 @@ export function buildMatchBlockArms(...args: unknown[]): T.MatchBlockArms.Bound 
 }
 
 export function buildParenthesizedTraitBound(
-	value: Admit<T.Identifier | T.ScopedTypeIdentifier | T.GenericType | T.FunctionTypeTraitForm | T.BoundedType>
+	value: Admit<T.Identifier | T.ScopedTypeIdentifier | T.GenericType | T.FunctionTypeTrait | T.BoundedType>
 ): T.ParenthesizedTraitBound.Bound {
 	const { _type } = D.buildParenthesizedTraitBound$data(value);
 	return stageNode(TSKindId.ParenthesizedTraitBound as const, { _type }) as unknown as T.ParenthesizedTraitBound.Bound;
@@ -3592,6 +3584,18 @@ export const draftKinds: DraftKinds = {
 	[TSKindId.Attribute]: {
 		build: (slots) => R.buildAttribute({ path: slots._path, input: slots._input } as never),
 		units: ['path']
+	},
+	[TSKindId.ForeignModItem]: {
+		build: (slots) =>
+			R.buildForeignModItem({
+				unsafe: slots._unsafe,
+				externModifier: slots._extern_modifier,
+				body: slots._body
+			} as never),
+		properties: {
+			externModifier: { via: [[TSKindId.ExternModifier, 'abi']] },
+			body: { via: [[TSKindId.DeclarationList, 'declarations']] }
+		}
 	},
 	[TSKindId.DeclarationList]: {
 		build: (slots) =>
@@ -4680,16 +4684,16 @@ export const draftKinds: DraftKinds = {
 		units: ['body'],
 		properties: { parameters: { via: [[TSKindId.ClosureParameters, 'parameters']] } }
 	},
-	[TSKindId.ReferenceExpressionRawConst]: {
-		build: (slots) => R.buildReferenceExpressionRawConst(slots._argument as never),
+	[TSKindId.ReferenceExpressionRaw]: {
+		build: (slots) => R.buildReferenceExpressionRaw(slots._argument as never),
 		units: ['argument']
 	},
-	[TSKindId.ReferenceExpressionRawMut]: {
-		build: (slots) => R.buildReferenceExpressionRawMut(slots._argument as never),
+	[TSKindId.ReferenceExpressionRawMutable]: {
+		build: (slots) => R.buildReferenceExpressionRawMutable(slots._argument as never),
 		units: ['argument']
 	},
-	[TSKindId.ReferenceExpressionMut]: {
-		build: (slots) => R.buildReferenceExpressionMut(slots._argument as never),
+	[TSKindId.ReferenceExpressionMutable]: {
+		build: (slots) => R.buildReferenceExpressionMutable(slots._argument as never),
 		units: ['argument']
 	},
 	[TSKindId.ReferenceExpressionBare]: {
@@ -4698,21 +4702,21 @@ export const draftKinds: DraftKinds = {
 	},
 	[TSKindId.ImplItemPositiveClause]: { build: (slots) => R.buildImplItemPositiveClause(slots._trait as never) },
 	[TSKindId.ImplItemNegativeClause]: { build: (slots) => R.buildImplItemNegativeClause(slots._trait as never) },
-	[TSKindId.VisibilityModifierPubScopeInPath]: {
-		build: (slots) => R.buildVisibilityModifierPubScopeInPath(slots._path as never),
+	[TSKindId.VisibilityModifierPublicScopePath]: {
+		build: (slots) => R.buildVisibilityModifierPublicScopePath(slots._path as never),
 		units: ['path']
 	},
-	[TSKindId.VisibilityModifierPubScope]: {
-		build: (slots) => R.buildVisibilityModifierPubScope(slots._content as never),
+	[TSKindId.VisibilityModifierPublicScope]: {
+		build: (slots) => R.buildVisibilityModifierPublicScope(slots._content as never),
 		units: ['content']
 	},
-	[TSKindId.VisibilityModifierPub]: {
-		build: (slots) => R.buildVisibilityModifierPub(slots._visibility_modifier_pub_scope as never),
-		properties: { visibilityModifierPubScope: { via: [[TSKindId.VisibilityModifierPubScope, 'content']] } }
+	[TSKindId.VisibilityModifierPublic]: {
+		build: (slots) => R.buildVisibilityModifierPublic(slots._visibility_modifier_public_scope as never),
+		properties: { visibilityModifierPublicScope: { via: [[TSKindId.VisibilityModifierPublicScope, 'content']] } }
 	},
-	[TSKindId.FunctionTypeTraitForm]: {
+	[TSKindId.FunctionTypeTrait]: {
 		build: (slots) =>
-			R.buildFunctionTypeTraitForm({
+			R.buildFunctionTypeTrait({
 				trait: slots._trait,
 				parameters: slots._parameters,
 				returnType: slots._return_type
@@ -4720,9 +4724,9 @@ export const draftKinds: DraftKinds = {
 		units: ['returnType'],
 		properties: { parameters: { via: [[TSKindId.Parameters, 'elements']] } }
 	},
-	[TSKindId.FunctionTypeFnForm]: {
+	[TSKindId.FunctionTypePointer]: {
 		build: (slots) =>
-			R.buildFunctionTypeFnForm({
+			R.buildFunctionTypePointer({
 				typeParameters: slots._type_parameters,
 				unsafe: slots._unsafe,
 				extern: slots._extern,
@@ -4781,8 +4785,11 @@ export const draftKinds: DraftKinds = {
 		},
 		name: (text) => wordAt(text, R.buildIdentifier as (text: string) => unknown, refusedWords0, 'ModItemInline.name')
 	},
-	[TSKindId.PointerTypeConst]: { build: (slots) => R.buildPointerTypeConst(slots._type as never), units: ['type'] },
-	[TSKindId.PointerTypeMut]: { build: (slots) => R.buildPointerTypeMut(slots._type as never), units: ['type'] },
+	[TSKindId.PointerTypeImmutable]: {
+		build: (slots) => R.buildPointerTypeImmutable(slots._type as never),
+		units: ['type']
+	},
+	[TSKindId.PointerTypeMutable]: { build: (slots) => R.buildPointerTypeMutable(slots._type as never), units: ['type'] },
 	[TSKindId.RangeExpressionBounded]: {
 		build: (slots) =>
 			R.buildRangeExpressionBounded({ start: slots._start, operator: slots._operator, end: slots._end } as never),
@@ -4797,30 +4804,13 @@ export const draftKinds: DraftKinds = {
 		units: ['end']
 	},
 	[TSKindId.RangeExpressionUnbounded]: { build: () => R.buildRangeExpressionUnbounded() },
-	[TSKindId.ExpressionStatementWithSemi]: {
-		build: (slots) => R.buildExpressionStatementWithSemi(slots._expression as never),
+	[TSKindId.ExpressionStatementTerminated]: {
+		build: (slots) => R.buildExpressionStatementTerminated(slots._expression as never),
 		units: ['expression']
 	},
-	[TSKindId.ForeignModItemSemi]: {
+	[TSKindId.MatchArmExpression]: {
 		build: (slots) =>
-			R.buildForeignModItemSemi({ unsafe: slots._unsafe, externModifier: slots._extern_modifier } as never),
-		properties: { externModifier: { via: [[TSKindId.ExternModifier, 'abi']] } }
-	},
-	[TSKindId.ForeignModItemBody]: {
-		build: (slots) =>
-			R.buildForeignModItemBody({
-				unsafe: slots._unsafe,
-				externModifier: slots._extern_modifier,
-				body: slots._body
-			} as never),
-		properties: {
-			externModifier: { via: [[TSKindId.ExternModifier, 'abi']] },
-			body: { via: [[TSKindId.DeclarationList, 'declarations']] }
-		}
-	},
-	[TSKindId.MatchArmWithComma]: {
-		build: (slots) =>
-			R.buildMatchArmWithComma({ attributes: slots._attributes, match: slots._match, body: slots._body } as never),
+			R.buildMatchArmExpression({ attributes: slots._attributes, match: slots._match, body: slots._body } as never),
 		many: ['attributes'],
 		units: ['body'],
 		properties: {
@@ -4828,9 +4818,9 @@ export const draftKinds: DraftKinds = {
 			condition: { group: 'match', via: [[TSKindId.MatchPattern, 'condition']] }
 		}
 	},
-	[TSKindId.MatchArmBlockEnding]: {
+	[TSKindId.MatchArmBlock]: {
 		build: (slots) =>
-			R.buildMatchArmBlockEnding({ attributes: slots._attributes, match: slots._match, body: slots._body } as never),
+			R.buildMatchArmBlock({ attributes: slots._attributes, match: slots._match, body: slots._body } as never),
 		many: ['attributes'],
 		properties: {
 			pattern: { group: 'match', via: [[TSKindId.MatchPattern, 'pattern']] },
@@ -4914,9 +4904,9 @@ export const draftKinds: DraftKinds = {
 		build: (slots) => R.buildRangePatternLowerBounded(slots._start as never),
 		units: ['start']
 	},
-	[TSKindId.StructItemBrace]: {
+	[TSKindId.StructItemNamed]: {
 		build: (slots) =>
-			R.buildStructItemBrace({
+			R.buildStructItemNamed({
 				visibilityModifier: slots._visibility_modifier,
 				name: slots._name,
 				typeParameters: slots._type_parameters,
@@ -4939,7 +4929,7 @@ export const draftKinds: DraftKinds = {
 				]
 			}
 		},
-		name: (text) => wordAt(text, R.buildIdentifier as (text: string) => unknown, refusedWords0, 'StructItemBrace.name')
+		name: (text) => wordAt(text, R.buildIdentifier as (text: string) => unknown, refusedWords0, 'StructItemNamed.name')
 	},
 	[TSKindId.StructItemTuple]: {
 		build: (slots) =>

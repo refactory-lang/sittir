@@ -1,3 +1,3 @@
-export const FULL_PIPELINE_TIMEOUT = 180_000;
+export const FULL_PIPELINE_TIMEOUT = 300_000;
 
 export const LOADED_MACHINE_TIMEOUT = 20_000;

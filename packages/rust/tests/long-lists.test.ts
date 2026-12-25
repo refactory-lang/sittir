@@ -22,19 +22,19 @@ describe.each(['arena', 'object'] as const)('a list longer than an arena chunk, 
 		{ items: 3 * CHUNK_WORDS + 1, run: 'is several chunks long' }
 	])('built of $items items, whose run $run, renders and reads back every item', async ({ items }) => {
 		const rs = await engine;
-		const statements = Array.from({ length: items }, (_, at) => rs.build.expressionStatement.withSemi(rs.build.identifier(`x${at}`)));
+		const statements = Array.from({ length: items }, (_, at) => rs.build.expressionStatement.terminated(rs.build.identifier(`x${at}`)));
 		const root = rs.build.sourceFile({ statements });
 		expect(rs.render(root).toString()).toBe(textOf(items));
 		const read = root.statements();
 		expect(read.length).toBe(items);
 		expect([read[0], read[items - 1]].map((statement) => rs.render(statement!).toString())).toEqual(['x0;', `x${items - 1};`]);
-		const longer = root.$with.statements(...read, rs.build.expressionStatement.withSemi(rs.build.identifier('tail')));
+		const longer = root.$with.statements(...read, rs.build.expressionStatement.terminated(rs.build.identifier('tail')));
 		expect(rs.render(longer).toString()).toBe(`${textOf(items)}tail;\n`);
 	});
 
 	it.each([LONG_RUN_WORDS, CHUNK_WORDS - 1, CHUNK_WORDS, 3 * CHUNK_WORDS + 1])('built of %i items is whole in the copy an edit of its holder makes, which a later update of the original leaves alone', async (items) => {
 		const { build, render } = await engine;
-		const call = (name: string) => build.expressionStatement.withSemi(build.callExpression({ function: build.identifier(name), arguments: build.arguments(build.identifier('x')) }));
+		const call = (name: string) => build.expressionStatement.terminated(build.callExpression({ function: build.identifier(name), arguments: build.arguments(build.identifier('x')) }));
 		const fn = build.functionItem({ name: 'f', parameters: [], body: build.block({ statements: Array.from({ length: items }, (_, at) => call(`g${at}`)) }) });
 		const copy = fn.$with.name(build.identifier('h'));
 		const text = `fn h() {\n${Array.from({ length: items }, (_, at) => `    g${at}(x);\n`).join('')}}`;
@@ -53,7 +53,7 @@ describe.each(['arena', 'object'] as const)('a list longer than an arena chunk, 
 		expect(read.length).toBe(items);
 		expect([read[0], read[items - 1]].map((statement) => rs.render(statement!).toString())).toEqual(['x0;', `x${items - 1};`]);
 		expect(rs.render(rs.build.sourceFile({ statements: [...read] })).toString()).toBe(text);
-		expect(rs.render(root.$with.statements(...read, rs.build.expressionStatement.withSemi(rs.build.identifier('tail')))).toString()).toBe(`${text}tail;\n`);
+		expect(rs.render(root.$with.statements(...read, rs.build.expressionStatement.terminated(rs.build.identifier('tail')))).toString()).toBe(`${text}tail;\n`);
 	});
 });
 

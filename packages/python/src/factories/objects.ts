@@ -80,7 +80,6 @@ import {
 	_leafRe_buildFormatSpecifierText,
 	_leafRe_buildTypeConversion,
 	_leafRe_buildIdentifier,
-	_leafRe_buildIntegerDecimalImaginary,
 	_leafRe_buildIntegerDecimalPlain,
 	_leafRe_buildLineContinuationNewline,
 	_leafRe_buildStringFragment,
@@ -106,6 +105,8 @@ import {
 	_slotRe_buildIntegerLegacyOctalPlain_content,
 	_slotRe_buildIntegerDecimalLong_content,
 	_slotRe_buildIntegerDecimalLong_marker,
+	_slotRe_buildIntegerDecimalImaginary_content,
+	_slotRe_buildIntegerDecimalImaginary_marker,
 	_slotRe_buildFloatPoint_integer,
 	_slotRe_buildFloatPoint_fraction,
 	_slotRe_buildFloatPoint_marker,
@@ -142,7 +143,6 @@ export {
 	_leafRe_buildFormatSpecifierText,
 	_leafRe_buildTypeConversion,
 	_leafRe_buildIdentifier,
-	_leafRe_buildIntegerDecimalImaginary,
 	_leafRe_buildIntegerDecimalPlain,
 	_leafRe_buildLineContinuationNewline,
 	_leafRe_buildStringFragment,
@@ -168,6 +168,8 @@ export {
 	_slotRe_buildIntegerLegacyOctalPlain_content,
 	_slotRe_buildIntegerDecimalLong_content,
 	_slotRe_buildIntegerDecimalLong_marker,
+	_slotRe_buildIntegerDecimalImaginary_content,
+	_slotRe_buildIntegerDecimalImaginary_marker,
 	_slotRe_buildFloatPoint_integer,
 	_slotRe_buildFloatPoint_fraction,
 	_slotRe_buildFloatPoint_marker,
@@ -10571,11 +10573,64 @@ function objectIntegerDecimalLong$view(
 	return node;
 }
 
-export function buildIntegerDecimalImaginary(text: string): LeafLiteral<T.IntegerDecimalImaginary.Bound['$type']> {
-	return leafLiteral(
-		TSKindId.IntegerDecimalImaginary as const,
-		D.buildIntegerDecimalImaginary$text(text)
-	) as unknown as LeafLiteral<T.IntegerDecimalImaginary.Bound['$type']>;
+export function buildIntegerDecimalImaginary<const N extends string | number | bigint>(
+	value: Admit<string | (N & NumericLiteral<N, true>)>,
+	options?: T.IntegerDecimalImaginary.Options
+): T.IntegerDecimalImaginary.Bound;
+export function buildIntegerDecimalImaginary(
+	value: Admit<string | number | bigint>,
+	options?: T.IntegerDecimalImaginary.Options
+): T.IntegerDecimalImaginary.Bound {
+	const { _content, _marker } = D.buildIntegerDecimalImaginary$data(value, options);
+	const handle = currentHandle();
+	const start = startOf(handle);
+	return objectIntegerDecimalImaginary$view(
+		{
+			$type: TSKindId.IntegerDecimalImaginary as const,
+			_content: placeSlot(handle, 'integer_decimal_imaginary', 'content', start, '_content', _content),
+			_marker: placeSlot(handle, 'integer_decimal_imaginary', 'marker', start, '_marker', _marker),
+			$_layout: undefined,
+			[SOURCE]: Source.Factory
+		},
+		handle,
+		start
+	) as unknown as T.IntegerDecimalImaginary.Bound;
+}
+
+function objectIntegerDecimalImaginary$content(this: Held): unknown {
+	return objectSlot(this, '_content', viewNode);
+}
+function objectIntegerDecimalImaginary$marker(this: Held): unknown {
+	return objectSlot(this, '_marker', viewNode);
+}
+function objectIntegerDecimalImaginary$view(
+	data: NodeData,
+	handle: EngineHandle | undefined,
+	route: ObjectLink | null
+): object {
+	const node = {
+		$type: TSKindId.IntegerDecimalImaginary as const,
+		$link: route,
+		$verbatim: data.$verbatim,
+		$with: undefined as unknown as object,
+		content: objectIntegerDecimalImaginary$content,
+		marker: objectIntegerDecimalImaginary$marker,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[INPUT]: data,
+		[Symbol.dispose]: objectDispose
+	};
+	(node as { [SELF]?: object })[SELF] = node;
+	node.$with = { content: $with$content, marker: $with$marker, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	if (data.$_layout?.at !== undefined) showPosition(node);
+	return node;
 }
 
 export function buildIntegerDecimalPlain<const N extends string | number | bigint>(
@@ -11354,53 +11409,53 @@ function objectSimplePatternNegative$view(
 	return node;
 }
 
-export function buildExceptClauseExceptionAs<
-	ValueSlot extends T.ExceptClauseExceptionAs.Config['value'],
-	AliasSlot extends T.ExceptClauseExceptionAs.Config['alias']
+export function buildExceptClauseExceptionNamed<
+	ValueSlot extends T.ExceptClauseExceptionNamed.Config['value'],
+	AliasSlot extends T.ExceptClauseExceptionNamed.Config['alias']
 >(
 	config: RefusingConfig<
-		T.ExceptClauseExceptionAs.Config,
+		T.ExceptClauseExceptionNamed.Config,
 		{ value: ValueSlot; alias: AliasSlot },
-		T.ExceptClauseExceptionAs
+		T.ExceptClauseExceptionNamed
 	>
-): T.ExceptClauseExceptionAs.Bound;
-export function buildExceptClauseExceptionAs(
-	config: T.ExceptClauseExceptionAs.Config
-): T.ExceptClauseExceptionAs.Bound {
-	currentHandle()?.admit?.(TSKindId.ExceptClauseExceptionAs, [config]);
-	const { _value, _alias } = D.buildExceptClauseExceptionAs$data(config);
+): T.ExceptClauseExceptionNamed.Bound;
+export function buildExceptClauseExceptionNamed(
+	config: T.ExceptClauseExceptionNamed.Config
+): T.ExceptClauseExceptionNamed.Bound {
+	currentHandle()?.admit?.(TSKindId.ExceptClauseExceptionNamed, [config]);
+	const { _value, _alias } = D.buildExceptClauseExceptionNamed$data(config);
 	const handle = currentHandle();
 	const start = startOf(handle);
-	return objectExceptClauseExceptionAs$view(
+	return objectExceptClauseExceptionNamed$view(
 		{
-			$type: TSKindId.ExceptClauseExceptionAs as const,
-			_value: placeSlot(handle, 'except_clause_exception_as', 'value', start, '_value', _value),
-			_alias: placeSlot(handle, 'except_clause_exception_as', 'alias', start, '_alias', _alias),
+			$type: TSKindId.ExceptClauseExceptionNamed as const,
+			_value: placeSlot(handle, 'except_clause_exception_named', 'value', start, '_value', _value),
+			_alias: placeSlot(handle, 'except_clause_exception_named', 'alias', start, '_alias', _alias),
 			$_layout: undefined,
 			[SOURCE]: Source.Factory
 		},
 		handle,
 		start
-	) as unknown as T.ExceptClauseExceptionAs.Bound;
+	) as unknown as T.ExceptClauseExceptionNamed.Bound;
 }
 
-function objectExceptClauseExceptionAs$value(this: Held): unknown {
+function objectExceptClauseExceptionNamed$value(this: Held): unknown {
 	return objectSlot(this, '_value', viewNode);
 }
-function objectExceptClauseExceptionAs$alias(this: Held): unknown {
+function objectExceptClauseExceptionNamed$alias(this: Held): unknown {
 	return objectSlot(this, '_alias', viewNode);
 }
-function objectExceptClauseExceptionAs$view(
+function objectExceptClauseExceptionNamed$view(
 	data: NodeData,
 	handle: EngineHandle | undefined,
 	route: ObjectLink | null
 ): object {
 	const node = {
-		$type: TSKindId.ExceptClauseExceptionAs as const,
+		$type: TSKindId.ExceptClauseExceptionNamed as const,
 		$link: route,
 		$with: undefined as unknown as object,
-		value: objectExceptClauseExceptionAs$value,
-		alias: objectExceptClauseExceptionAs$alias,
+		value: objectExceptClauseExceptionNamed$value,
+		alias: objectExceptClauseExceptionNamed$alias,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -11474,11 +11529,11 @@ function objectExceptClauseExceptionList$view(
 	return node;
 }
 
-export function buildExceptClauseException<V extends Admit<T.ExceptClauseExceptionAs | T.ExceptClauseExceptionList>>(
+export function buildExceptClauseException<V extends Admit<T.ExceptClauseExceptionNamed | T.ExceptClauseExceptionList>>(
 	value: V & RefuseUndeclared<V>
 ): T.ExceptClauseException.Bound;
 export function buildExceptClauseException(
-	value: Admit<T.ExceptClauseExceptionAs | T.ExceptClauseExceptionList>
+	value: Admit<T.ExceptClauseExceptionNamed | T.ExceptClauseExceptionList>
 ): T.ExceptClauseException.Bound {
 	const { _content } = D.buildExceptClauseException$data(value);
 	const handle = currentHandle();
@@ -11657,43 +11712,47 @@ function objectParenthesizedImportList$view(
 	return node;
 }
 
-export function buildAssignmentEq<
-	NameSlot extends T.AssignmentEq.Config['name'],
-	ValueSlot extends T.AssignmentEq.Config['value']
+export function buildAssignmentUntyped<
+	NameSlot extends T.AssignmentUntyped.Config['name'],
+	ValueSlot extends T.AssignmentUntyped.Config['value']
 >(
-	config: RefusingConfig<T.AssignmentEq.Config, { name: NameSlot; value: ValueSlot }, T.AssignmentEq>
-): T.AssignmentEq.Bound;
-export function buildAssignmentEq(config: T.AssignmentEq.Config): T.AssignmentEq.Bound {
-	currentHandle()?.admit?.(TSKindId.AssignmentEq, [config]);
-	const { _name, _value } = D.buildAssignmentEq$data(config);
+	config: RefusingConfig<T.AssignmentUntyped.Config, { name: NameSlot; value: ValueSlot }, T.AssignmentUntyped>
+): T.AssignmentUntyped.Bound;
+export function buildAssignmentUntyped(config: T.AssignmentUntyped.Config): T.AssignmentUntyped.Bound {
+	currentHandle()?.admit?.(TSKindId.AssignmentUntyped, [config]);
+	const { _name, _value } = D.buildAssignmentUntyped$data(config);
 	const handle = currentHandle();
 	const start = startOf(handle);
-	return objectAssignmentEq$view(
+	return objectAssignmentUntyped$view(
 		{
-			$type: TSKindId.AssignmentEq as const,
-			_name: placeSlot(handle, 'assignment_eq', 'name', start, '_name', _name),
-			_value: placeSlot(handle, 'assignment_eq', 'value', start, '_value', _value),
+			$type: TSKindId.AssignmentUntyped as const,
+			_name: placeSlot(handle, 'assignment_untyped', 'name', start, '_name', _name),
+			_value: placeSlot(handle, 'assignment_untyped', 'value', start, '_value', _value),
 			$_layout: undefined,
 			[SOURCE]: Source.Factory
 		},
 		handle,
 		start
-	) as unknown as T.AssignmentEq.Bound;
+	) as unknown as T.AssignmentUntyped.Bound;
 }
 
-function objectAssignmentEq$name(this: Held): unknown {
+function objectAssignmentUntyped$name(this: Held): unknown {
 	return objectSlot(this, '_name', viewNode);
 }
-function objectAssignmentEq$value(this: Held): unknown {
+function objectAssignmentUntyped$value(this: Held): unknown {
 	return objectSlot(this, '_value', viewNode);
 }
-function objectAssignmentEq$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
+function objectAssignmentUntyped$view(
+	data: NodeData,
+	handle: EngineHandle | undefined,
+	route: ObjectLink | null
+): object {
 	const node = {
-		$type: TSKindId.AssignmentEq as const,
+		$type: TSKindId.AssignmentUntyped as const,
 		$link: route,
 		$with: undefined as unknown as object,
-		name: objectAssignmentEq$name,
-		value: objectAssignmentEq$value,
+		name: objectAssignmentUntyped$name,
+		value: objectAssignmentUntyped$value,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -11712,44 +11771,56 @@ function objectAssignmentEq$view(data: NodeData, handle: EngineHandle | undefine
 	return node;
 }
 
-export function buildAssignmentType<
-	NameSlot extends T.AssignmentType.Config['name'],
-	TypeSlot extends T.AssignmentType.Config['type']
+export function buildAssignmentUninitialized<
+	NameSlot extends T.AssignmentUninitialized.Config['name'],
+	TypeSlot extends T.AssignmentUninitialized.Config['type']
 >(
-	config: RefusingConfig<T.AssignmentType.Config, { name: NameSlot; type: TypeSlot }, T.AssignmentType>
-): T.AssignmentType.Bound;
-export function buildAssignmentType(config: T.AssignmentType.Config): T.AssignmentType.Bound {
-	currentHandle()?.admit?.(TSKindId.AssignmentType, [config]);
-	const { _name, _type } = D.buildAssignmentType$data(config, buildType);
+	config: RefusingConfig<
+		T.AssignmentUninitialized.Config,
+		{ name: NameSlot; type: TypeSlot },
+		T.AssignmentUninitialized
+	>
+): T.AssignmentUninitialized.Bound;
+export function buildAssignmentUninitialized(
+	config: T.AssignmentUninitialized.Config
+): T.AssignmentUninitialized.Bound {
+	currentHandle()?.admit?.(TSKindId.AssignmentUninitialized, [config]);
+	const { _name, _type } = D.buildAssignmentUninitialized$data(config, buildType);
 	const handle = currentHandle();
 	const start = startOf(handle);
-	return objectAssignmentType$view(
+	return objectAssignmentUninitialized$view(
 		{
-			$type: TSKindId.AssignmentType as const,
-			_name: placeSlot(handle, 'assignment_type', 'name', start, '_name', _name),
-			_type: placeSlot(handle, 'assignment_type', 'type', start, '_type', _type),
+			$type: TSKindId.AssignmentUninitialized as const,
+			_name: placeSlot(handle, 'assignment_uninitialized', 'name', start, '_name', _name),
+			_type: placeSlot(handle, 'assignment_uninitialized', 'type', start, '_type', _type),
 			$_layout: undefined,
 			[SOURCE]: Source.Factory
 		},
 		handle,
 		start
-	) as unknown as T.AssignmentType.Bound;
+	) as unknown as T.AssignmentUninitialized.Bound;
 }
 
-function objectAssignmentType$name(this: Held): unknown {
+function objectAssignmentUninitialized$name(this: Held): unknown {
 	return objectSlot(this, '_name', viewNode);
 }
-const objectAssignmentType$type$hops: readonly HoistHop[] = [objectHop('content', '_content', false, viewNode)];
-function objectAssignmentType$type(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_type', viewNode), objectAssignmentType$type$hops, false);
+const objectAssignmentUninitialized$type$hops: readonly HoistHop[] = [
+	objectHop('content', '_content', false, viewNode)
+];
+function objectAssignmentUninitialized$type(this: Held): unknown {
+	return hoistRead(objectSlot(this, '_type', viewNode), objectAssignmentUninitialized$type$hops, false);
 }
-function objectAssignmentType$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
+function objectAssignmentUninitialized$view(
+	data: NodeData,
+	handle: EngineHandle | undefined,
+	route: ObjectLink | null
+): object {
 	const node = {
-		$type: TSKindId.AssignmentType as const,
+		$type: TSKindId.AssignmentUninitialized as const,
 		$link: route,
 		$with: undefined as unknown as object,
-		name: objectAssignmentType$name,
-		type: objectAssignmentType$type,
+		name: objectAssignmentUninitialized$name,
+		type: objectAssignmentUninitialized$type,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -12076,26 +12147,26 @@ function objectWithClauseBare$view(
 	return node;
 }
 
-export function buildWithClauseParen<V extends Admit<T.WithClauseWithItems>>(
+export function buildWithClauseParenthesized<V extends Admit<T.WithClauseWithItems>>(
 	value: V & RefuseUndeclared<V>
-): ReturnType<typeof _buildWithClauseParen>;
-export function buildWithClauseParen<A extends NonEmptyArgs<Admit<T.WithItem>>>(
+): ReturnType<typeof _buildWithClauseParenthesized>;
+export function buildWithClauseParenthesized<A extends NonEmptyArgs<Admit<T.WithItem>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
-): ReturnType<typeof _buildWithClauseParen>;
-export function buildWithClauseParen<A extends NonEmptyArgs<Admit<T.WithItem>>>(
+): ReturnType<typeof _buildWithClauseParenthesized>;
+export function buildWithClauseParenthesized<A extends NonEmptyArgs<Admit<T.WithItem>>>(
 	...elements: A & RefuseUndeclared<A>
-): ReturnType<typeof _buildWithClauseParen>;
-export function buildWithClauseParen<V extends ListItems<NonEmptyArgs<Admit<T.WithItem>>>>(
+): ReturnType<typeof _buildWithClauseParenthesized>;
+export function buildWithClauseParenthesized<V extends ListItems<NonEmptyArgs<Admit<T.WithItem>>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	elements: V & RefuseUndeclared<V>
-): ReturnType<typeof _buildWithClauseParen>;
-export function buildWithClauseParen<V extends ListItems<NonEmptyArgs<Admit<T.WithItem>>>>(
+): ReturnType<typeof _buildWithClauseParenthesized>;
+export function buildWithClauseParenthesized<V extends ListItems<NonEmptyArgs<Admit<T.WithItem>>>>(
 	elements: V & RefuseUndeclared<V>
-): ReturnType<typeof _buildWithClauseParen>;
-export function buildWithClauseParen(...args: unknown[]) {
+): ReturnType<typeof _buildWithClauseParenthesized>;
+export function buildWithClauseParenthesized(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildWithClauseParen(args[0] as Parameters<typeof _buildWithClauseParen>[0]);
+		return _buildWithClauseParenthesized(args[0] as Parameters<typeof _buildWithClauseParenthesized>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -12104,51 +12175,53 @@ export function buildWithClauseParen(...args: unknown[]) {
 	const builtSelf =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.WithClauseParen as const);
+		(args[0] as { $type?: unknown }).$type === (TSKindId.WithClauseParenthesized as const);
 	if (
 		(built || builtSelf) &&
 		typeof args[1] === 'object' &&
 		args[1] !== null &&
 		(args[1] as { $type?: unknown }).$type === undefined
 	) {
-		throw new TypeError('WithClauseParen: a built node carries its own options; pass them when the node is built');
+		throw new TypeError(
+			'WithClauseParenthesized: a built node carries its own options; pass them when the node is built'
+		);
 	}
 	return built && args[1] === undefined
-		? _buildWithClauseParen(args[0] as Parameters<typeof _buildWithClauseParen>[0])
-		: _buildWithClauseParen(
+		? _buildWithClauseParenthesized(args[0] as Parameters<typeof _buildWithClauseParenthesized>[0])
+		: _buildWithClauseParenthesized(
 				(buildWithClauseWithItems as (...a: unknown[]) => unknown)(...args) as Parameters<
-					typeof _buildWithClauseParen
+					typeof _buildWithClauseParenthesized
 				>[0]
 			);
 }
-function _buildWithClauseParen(value: Admit<T.WithClauseWithItems>): T.WithClauseParen.Bound {
-	const { _with_items } = D.buildWithClauseParen$data(value);
+function _buildWithClauseParenthesized(value: Admit<T.WithClauseWithItems>): T.WithClauseParenthesized.Bound {
+	const { _with_items } = D.buildWithClauseParenthesized$data(value);
 	const handle = currentHandle();
 	const start = startOf(handle);
-	return objectWithClauseParen$view(
+	return objectWithClauseParenthesized$view(
 		{
-			$type: TSKindId.WithClauseParen as const,
-			_with_items: placeSlot(handle, 'with_clause_paren', 'withItems', start, '_with_items', _with_items),
+			$type: TSKindId.WithClauseParenthesized as const,
+			_with_items: placeSlot(handle, 'with_clause_parenthesized', 'withItems', start, '_with_items', _with_items),
 			$_layout: undefined,
 			[SOURCE]: Source.Factory
 		},
 		handle,
 		start,
 		_with_items
-	) as unknown as T.WithClauseParen.Bound;
+	) as unknown as T.WithClauseParenthesized.Bound;
 }
 
-const objectWithClauseParen$withItems$hops: readonly HoistHop[] = [
+const objectWithClauseParenthesized$withItems$hops: readonly HoistHop[] = [
 	objectHop('items', '_item', true, viewNode),
 	objectHop('value', '_value', false, viewNode)
 ];
-function objectWithClauseParen$withItems(this: Held): unknown {
-	return hoistRead(objectList(this, '_with_items', viewNode), objectWithClauseParen$withItems$hops, true);
+function objectWithClauseParenthesized$withItems(this: Held): unknown {
+	return hoistRead(objectList(this, '_with_items', viewNode), objectWithClauseParenthesized$withItems$hops, true);
 }
-function objectWithClauseParen$listRead(this: { readonly withItems: () => unknown }): readonly unknown[] {
+function objectWithClauseParenthesized$listRead(this: { readonly withItems: () => unknown }): readonly unknown[] {
 	return listItems(ownerElements(this.withItems(), 'items'), undefined);
 }
-function objectWithClauseParen$view(
+function objectWithClauseParenthesized$view(
 	data: NodeData,
 	handle: EngineHandle | undefined,
 	route: ObjectLink | null,
@@ -12156,10 +12229,10 @@ function objectWithClauseParen$view(
 ): object {
 	const list = ownedList(data._with_items);
 	const node = {
-		$type: TSKindId.WithClauseParen as const,
+		$type: TSKindId.WithClauseParenthesized as const,
 		$link: route,
 		$with: undefined as unknown as object,
-		withItems: objectWithClauseParen$withItems,
+		withItems: objectWithClauseParenthesized$withItems,
 		length: listLength(list, '_item'),
 		at: LIST_METHODS.at,
 		concat: LIST_METHODS.concat,
@@ -12207,7 +12280,7 @@ function objectWithClauseParen$view(
 	node.$with = { withItems: $with$withItems, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
-	holdOwnedItems(node, '_with_items', '_item', list, viewNode, given, objectWithClauseParen$listRead);
+	holdOwnedItems(node, '_with_items', '_item', list, viewNode, given, objectWithClauseParenthesized$listRead);
 	return node;
 }
 
@@ -14596,7 +14669,7 @@ export type FluentKindMap = {
 	integer_legacy_octal_long: T.IntegerLegacyOctalLong.Bound;
 	integer_legacy_octal_plain: T.IntegerLegacyOctalPlain.Bound;
 	integer_decimal_long: T.IntegerDecimalLong.Bound;
-	integer_decimal_imaginary: T.IntegerDecimalImaginary;
+	integer_decimal_imaginary: T.IntegerDecimalImaginary.Bound;
 	integer_decimal_plain: T.IntegerDecimalPlain;
 	float_point: T.FloatPoint.Bound;
 	float_leading_point: T.FloatLeadingPoint.Bound;
@@ -14610,16 +14683,16 @@ export type FluentKindMap = {
 	escape_sequence_named: T.EscapeSequenceNamed.Bound;
 	line_continuation_newline: T.LineContinuationNewline;
 	simple_pattern_negative: T.SimplePatternNegative.Bound;
-	except_clause_exception_as: T.ExceptClauseExceptionAs.Bound;
+	except_clause_exception_named: T.ExceptClauseExceptionNamed.Bound;
 	except_clause_exception_list: T.ExceptClauseExceptionList.Bound;
 	except_clause_exception: T.ExceptClauseException.Bound;
 	parenthesized_import_list: T.ParenthesizedImportList.Bound;
-	assignment_eq: T.AssignmentEq.Bound;
-	assignment_type: T.AssignmentType.Bound;
+	assignment_untyped: T.AssignmentUntyped.Bound;
+	assignment_uninitialized: T.AssignmentUninitialized.Bound;
 	assignment_typed: T.AssignmentTyped.Bound;
 	expression_statement_tuple: T.ExpressionStatementTuple.Bound;
 	with_clause_bare: T.WithClauseBare.Bound;
-	with_clause_paren: T.WithClauseParen.Bound;
+	with_clause_parenthesized: T.WithClauseParenthesized.Bound;
 	suite_inline: T.SuiteInline.Bound;
 	suite_block: T.SuiteBlock.Bound;
 	suite_empty: T.SuiteEmpty.Bound;
@@ -14823,16 +14896,16 @@ export const _factoryMap = {
 	escape_sequence_named: buildEscapeSequenceNamed,
 	line_continuation_newline: buildLineContinuationNewline,
 	simple_pattern_negative: buildSimplePatternNegative,
-	except_clause_exception_as: buildExceptClauseExceptionAs,
+	except_clause_exception_named: buildExceptClauseExceptionNamed,
 	except_clause_exception_list: buildExceptClauseExceptionList,
 	except_clause_exception: buildExceptClauseException,
 	parenthesized_import_list: buildParenthesizedImportList,
-	assignment_eq: buildAssignmentEq,
-	assignment_type: buildAssignmentType,
+	assignment_untyped: buildAssignmentUntyped,
+	assignment_uninitialized: buildAssignmentUninitialized,
 	assignment_typed: buildAssignmentTyped,
 	expression_statement_tuple: buildExpressionStatementTuple,
 	with_clause_bare: buildWithClauseBare,
-	with_clause_paren: buildWithClauseParen,
+	with_clause_parenthesized: buildWithClauseParenthesized,
 	suite_inline: buildSuiteInline,
 	suite_block: buildSuiteBlock,
 	suite_empty: buildSuiteEmpty,
@@ -15453,6 +15526,8 @@ export function viewNode(
 			return objectIntegerLegacyOctalPlain$view(data, handle, route);
 		case 98 /* IntegerDecimalLong */:
 			return objectIntegerDecimalLong$view(data, handle, route);
+		case 99 /* IntegerDecimalImaginary */:
+			return objectIntegerDecimalImaginary$view(data, handle, route);
 		case 101 /* FloatPoint */:
 			return objectFloatPoint$view(data, handle, route);
 		case 102 /* FloatLeadingPoint */:
@@ -15475,26 +15550,26 @@ export function viewNode(
 			return objectEscapeSequenceNamed$view(data, handle, route);
 		case 295 /* SimplePatternNegative */:
 			return objectSimplePatternNegative$view(data, handle, route);
-		case 296 /* ExceptClauseExceptionAs */:
-			return objectExceptClauseExceptionAs$view(data, handle, route);
+		case 296 /* ExceptClauseExceptionNamed */:
+			return objectExceptClauseExceptionNamed$view(data, handle, route);
 		case 297 /* ExceptClauseExceptionList */:
 			return objectExceptClauseExceptionList$view(data, handle, route);
 		case 298 /* ExceptClauseException */:
 			return objectExceptClauseException$view(data, handle, route);
 		case 299 /* ParenthesizedImportList */:
 			return objectParenthesizedImportList$view(data, handle, route, given);
-		case 302 /* AssignmentEq */:
-			return objectAssignmentEq$view(data, handle, route);
-		case 303 /* AssignmentType */:
-			return objectAssignmentType$view(data, handle, route);
+		case 302 /* AssignmentUntyped */:
+			return objectAssignmentUntyped$view(data, handle, route);
+		case 303 /* AssignmentUninitialized */:
+			return objectAssignmentUninitialized$view(data, handle, route);
 		case 304 /* AssignmentTyped */:
 			return objectAssignmentTyped$view(data, handle, route);
 		case 305 /* ExpressionStatementTuple */:
 			return objectExpressionStatementTuple$view(data, handle, route, given);
 		case 306 /* WithClauseBare */:
 			return objectWithClauseBare$view(data, handle, route, given);
-		case 307 /* WithClauseParen */:
-			return objectWithClauseParen$view(data, handle, route, given);
+		case 307 /* WithClauseParenthesized */:
+			return objectWithClauseParenthesized$view(data, handle, route, given);
 		case 308 /* SuiteInline */:
 			return objectSuiteInline$view(data, handle, route, given);
 		case 309 /* SuiteBlock */:
@@ -15556,7 +15631,6 @@ export function viewNode(
 		case 65 /* FormatSpecifierText */:
 		case 66 /* TypeConversion */:
 		case 1 /* Identifier */:
-		case 99 /* IntegerDecimalImaginary */:
 		case 100 /* IntegerDecimalPlain */:
 		case 125 /* StringFragment */:
 		case 126 /* EscapeInterpolation */:

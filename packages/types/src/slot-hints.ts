@@ -8,8 +8,9 @@ export interface ListViewHint<Element, Options extends object> {
 	readonly element: Element;
 	readonly options: Options;
 }
-export interface ListSlotHint<Args extends readonly unknown[]> {
+export interface ListSlotHint<Args extends readonly unknown[], Cleared extends boolean = false> {
 	readonly args: Args;
+	readonly cleared: Cleared;
 }
 export interface FlatHint<
 	Slot extends string,

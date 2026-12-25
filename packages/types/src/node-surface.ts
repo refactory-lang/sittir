@@ -96,7 +96,7 @@ type NarrowedReads<R, K extends keyof R, ByKindId> = { readonly [P in K]: R[P] e
 type MembersOf<S, K extends PropertyKey> = S extends { readonly [P in K]: infer M } ? M : {};
 type NarrowedSetters<S, R, Reads> = {
 	readonly [P in keyof SlotHintsOf<S> & keyof MembersOf<S, '$with'>]: (SlotRest<S, P> extends true ? NarrowedItemsSetter<S, R, Reads, P> : NarrowedValueSetter<S, R, Reads, P>) &
-		(P extends keyof ListSlotsOf<S> ? (ListSlotsOf<S>[P] extends ListSlotHint<infer Args> ? NarrowedRowSetter<S, R, Reads, P, Args> : unknown) : unknown);
+		(P extends keyof ListSlotsOf<S> ? (ListSlotsOf<S>[P] extends ListSlotHint<infer Args, infer Cleared> ? ClearingSetter<Cleared, SetNarrowed<S, R, Reads, P, undefined>> & NarrowedRowSetter<S, R, Reads, P, Args> : unknown) : unknown);
 };
 type NarrowedValueSetter<S, R, Reads, P extends keyof SlotHintsOf<S>> = (<V extends Admit<SlotInput<S, P>>>(value: V & RefuseUndeclared<V, RefusedWordsAt<S, P, ReadAt<Reads, P>>>) => SetNarrowed<S, R, Reads, P, V>) &
 	(SlotOptional<S, P> extends true ? () => SetNarrowed<S, R, Reads, P, undefined> : unknown);
@@ -570,7 +570,9 @@ type WalkDepth = 20;
 
 type Step<Path extends string, Key extends string> = Path extends '' ? Key : `${Path}.${Key}`;
 
-type ConfigShapes<V, Declared> = V extends { readonly $type: infer Id } ? Tagged<Configs<Declared>, Id> : Configs<Declared>;
+type ConfigShapes<V, Declared> = V extends { readonly $type: infer Id } ? Tagged<Configs<Declared>, Id> : Untagged<Configs<Declared>>;
+
+type Untagged<C> = C extends { readonly $type: unknown } ? never : C;
 
 type Configs<D> = D extends readonly unknown[] | ((...args: never[]) => unknown) | NodeMarker | string | number | bigint | boolean
 	? never
@@ -611,7 +613,8 @@ type ItemOf<D, I> = D extends readonly unknown[] ? (I extends keyof D ? D[I] : D
  * function that admits a node is generic over the value and takes `value: V & RefuseUndeclared<V>`. A node of the slot's
  * language keeps its kind, and a node of another language is refused by its own enum. Given the parameter's declared
  * input, a key that no declared config at that place names is refused too, at any depth: TypeScript's own
- * excess-property check does not reach a generic parameter. Given a declared input, a negative number or bigint literal
+ * excess-property check does not reach a generic parameter. A config that needs its `$type` counts only for a value that
+ * has one, so a value without it is held to the keys of the configs that may leave it out. Given a declared input, a negative number or bigint literal
  * is refused too, at any depth, unless `Signed`: a numeric literal a builder writes carries no sign. A value nested
  * deeper than the check reads is refused as too deep to check rather than admitted unread. A value typed `any` proves
  * nothing, so it is admitted.
@@ -817,14 +820,16 @@ export type ListOptions<O> = O & { readonly $type?: never };
  */
 export type ListItems<A extends readonly unknown[]> = Readonly<A> & { readonly $type?: never };
 
+type ClearingSetter<Cleared, Result> = Cleared extends true ? (items: readonly []) => Result : unknown;
+
 type ItemsSetter<Self, Of, K extends keyof SlotHintsOf<Of>, Args extends readonly unknown[], ByBound, Reflect extends boolean> = <const A extends Args>(
 	...args: RefusingInput<A, Args>
 ) => SetResult<Self, K, SlotInput<Of, K>, ByBound, Reflect>;
 
 type SlotSetterOf<Self, Of, K extends keyof SlotHintsOf<Of>, ByBound, Reflect extends boolean> =
 	K extends keyof ListSlotsOf<Of>
-		? ListSlotsOf<Of>[K] extends ListSlotHint<infer Args>
-			? ValueSetter<Self, Of, K, ByBound, Reflect> & ItemsSetter<Self, Of, K, Args, ByBound, Reflect>
+		? ListSlotsOf<Of>[K] extends ListSlotHint<infer Args, infer Cleared>
+			? ValueSetter<Self, Of, K, ByBound, Reflect> & ClearingSetter<Cleared, SetResult<Self, K, undefined, ByBound, Reflect>> & ItemsSetter<Self, Of, K, Args, ByBound, Reflect>
 			: ValueSetter<Self, Of, K, ByBound, Reflect>
 		: ValueSetter<Self, Of, K, ByBound, Reflect>;
 

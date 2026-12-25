@@ -99,7 +99,10 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the engine modules through the
 			"import { comment } from './factories/coerce.js';\n",
 			'build: (text: string) => buildBlockComment(text as `/*${string}/`, false)',
 			'rootKinds: Object.freeze([1, 2]),',
-			'portableBuild: () => import(',
+			"build: () => import('./portable/build.js').then((m) => m.portableBuild),",
+			"project: () => import('./portable/project.js').then((m) => m.project)",
+			'readonly map: RustMap;',
+			'readonly build: typeof portableBuild;',
 			'querySlotModifiers\n'
 		])
 			expect(text).toContain(line);

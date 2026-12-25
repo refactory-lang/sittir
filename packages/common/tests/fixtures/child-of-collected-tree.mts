@@ -20,7 +20,7 @@ const SOURCE = 'fn a() {\n    one;\n    two;\n}\n';
 const engine: any = await rust.createEngine({ nodeStorage: 'object' });
 const { build } = engine;
 
-const statement = (name: string): any => build.expressionStatement.withSemi(build.identifier(name));
+const statement = (name: string): any => build.expressionStatement.terminated(build.identifier(name));
 const edited = (): any => engine.parse(SOURCE).statements()[0].$with.name(build.identifier('b'));
 const trees: Readonly<Record<string, () => { readonly root: any; readonly child: any }>> = {
 	built: () => {
@@ -37,7 +37,7 @@ const trees: Readonly<Record<string, () => { readonly root: any; readonly child:
 	}
 };
 
-const change = (child: any): void => updateDraft(child, (draft: any, builders: any) => void draft.statements.push(builders.expressionStatement.withSemi(builders.identifier('three'))));
+const change = (child: any): void => updateDraft(child, (draft: any, builders: any) => void draft.statements.push(builders.expressionStatement.terminated(builders.identifier('three'))));
 const refusal = (child: any): string => {
 	try {
 		change(child);

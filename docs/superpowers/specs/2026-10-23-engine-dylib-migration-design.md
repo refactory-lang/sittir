@@ -1,6 +1,6 @@
 # The shared engine library: migration
 
-**Status**: Approved shape (A). The migration starts once `feat/records` is stable and on master. It's planned in two parts. The shared library (`docs/superpowers/plans/2026-11-06-engine-dylib-library.md`) comes first, then tree holders and coordinates that carry their tree. Those two sections were amended on 2026-11-06 against what `feat/records` shipped:
+**Status**: The shared library is built and on master since November 2026. The second part, Tree holders and A coordinate carries its tree, isn't: for object storage it waits for the rendered-text switch (`docs/superpowers/plans/2026-11-06-trees-as-objects.md`), and arena storage no longer needs it, since no tree outlives its parse. Those two sections were amended on 2026-11-06:
 - napi was already at `napi10`;
 - lazy trivia's tree-owned sides took their writes through the live-tree table;
 - an arena link record carries its tree in one word, so the maintainer chose an arena-held slot over a pointer per link;

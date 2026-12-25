@@ -6,14 +6,14 @@ import { assertBunFloor, ensureWasmToolchain, grammarRuntime, grammarRuntimeViol
 
 describe('grammarRuntimeViolation', () => {
 	it('reads its floors from the codegen package engines', () => {
-		expect(grammarRuntimeViolation('node', 'v24.11.9')).toContain('>=24.12.0');
+		expect(grammarRuntimeViolation('node', 'v25.9.0')).toContain('>=26.0.0');
 		expect(grammarRuntimeViolation('bun', '1.4.5')).toBe('tree-sitter runs grammar.sittir.ts with the `bun` on PATH, which is 1.4.5; sittir needs bun >=1.5.0');
 		expect(grammarRuntimeViolation('bun', '1.5.0')).toBeUndefined();
 	});
 
 	it('knows a runtime named by its path, and has no floor for one it does not know', () => {
-		expect(grammarRuntimeViolation('/opt/old/node', 'v20.0.0', '>=24.12.0')).toBe(
-			'tree-sitter runs grammar.sittir.ts with /opt/old/node, which is v20.0.0; stripping its TypeScript types needs node >=24.12.0'
+		expect(grammarRuntimeViolation('/opt/old/node', 'v20.0.0', '>=26.0.0')).toBe(
+			'tree-sitter runs grammar.sittir.ts with /opt/old/node, which is v20.0.0; sittir needs node >=26.0.0'
 		);
 		expect(grammarRuntimeViolation('deno', '1.0.0')).toBeUndefined();
 	});
@@ -31,14 +31,14 @@ describe('grammarRuntimeViolation', () => {
 		);
 	});
 
-	it.each(['v20.19.0', 'v22.20.0', 'v24.0.0', 'v24.11.9'])('refuses %s below 24.12', (version) => {
-		expect(grammarRuntimeViolation('node', version, '>=24.12.0')).toBe(
-			`tree-sitter runs grammar.sittir.ts with the \`node\` on PATH, which is ${version}; stripping its TypeScript types needs node >=24.12.0`
+	it.each(['v20.19.0', 'v22.20.0', 'v24.12.0', 'v25.9.9'])('refuses %s below 26', (version) => {
+		expect(grammarRuntimeViolation('node', version, '>=26.0.0')).toBe(
+			`tree-sitter runs grammar.sittir.ts with the \`node\` on PATH, which is ${version}; sittir needs node >=26.0.0`
 		);
 	});
 
-	it.each(['v24.12.0', 'v24.22.2', 'v26.10.0'])('accepts %s', (version) => {
-		expect(grammarRuntimeViolation('node', version, '>=24.12.0')).toBeUndefined();
+	it.each(['v26.0.0', 'v26.15.1', 'v27.0.0'])('accepts %s', (version) => {
+		expect(grammarRuntimeViolation('node', version, '>=26.0.0')).toBeUndefined();
 	});
 });
 
@@ -52,7 +52,7 @@ describe('assertBunFloor', () => {
 	});
 
 	it('asks nothing of a process on Node', () => {
-		expect(() => assertBunFloor(({ node: '24.12.0' } as NodeJS.ProcessVersions).bun)).not.toThrow();
+		expect(() => assertBunFloor(({ node: '26.0.0' } as NodeJS.ProcessVersions).bun)).not.toThrow();
 	});
 });
 

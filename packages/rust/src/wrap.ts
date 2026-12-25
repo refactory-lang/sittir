@@ -104,7 +104,7 @@ function viewSourceFile(data: RecordPosition, tree: TreeHandle): T.SourceFile.Pa
 
 function viewExpressionStatement$content(this: RecordHandle) {
 	return viewSlot<
-		| T.ExpressionStatementWithSemi
+		| T.ExpressionStatementTerminated
 		| T.UnsafeBlock
 		| T.AsyncBlock
 		| T.GenBlock
@@ -513,6 +513,68 @@ function viewAttribute(data: RecordPosition, tree: TreeHandle): T.Attribute.Pars
 	return node as unknown as T.Attribute.Parsed;
 }
 
+function viewForeignModItem$unsafe(this: RecordHandle) {
+	return recordFlag(this, 2, 0);
+}
+function viewForeignModItem$externModifier(this: RecordHandle) {
+	return hoistRead(
+		viewSlot<T.ExternModifier>(this, 3),
+		[
+			function (this: RecordHandle) {
+				return viewSlot<T.StringLiteral | undefined>(this, 2);
+			}
+		],
+		false
+	);
+}
+function viewForeignModItem$body(this: RecordHandle) {
+	return hoistRead(
+		viewSlot<T.DeclarationList>(this, 4),
+		[
+			function (this: RecordHandle) {
+				return viewSlots<T.DeclarationStatement>(this, 2, true);
+			}
+		],
+		true
+	);
+}
+function viewForeignModItem$externModifier$native(this: RecordHandle) {
+	return viewSlot<T.ExternModifier>(this, 3);
+}
+function viewForeignModItem$body$native(this: RecordHandle) {
+	return viewSlot<T.DeclarationList>(this, 4);
+}
+function viewForeignModItem(data: RecordPosition, tree: TreeHandle): T.ForeignModItem.Parsed {
+	const node = {
+		$type: TSKindId.ForeignModItem as const,
+		$tree: tree,
+		$at: data.$at,
+		$link: data.$link,
+		$cellWord: data.$cellWord,
+		$item: data.$item,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		unsafe: viewForeignModItem$unsafe,
+		externModifier: viewForeignModItem$externModifier,
+		body: viewForeignModItem$body,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	(node as { [SELF]?: object })[SELF] = node;
+	node.$with = { unsafe: O.$with$unsafe, externModifier: O.$with$externModifier, body: O.$with$body, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	return node as unknown as T.ForeignModItem.Parsed;
+}
+
 function viewDeclarationList$declarations(this: RecordHandle) {
 	return viewSlots<T.DeclarationStatement>(this, 2, true);
 }
@@ -550,7 +612,7 @@ function viewUnionItem$visibilityModifier(this: RecordHandle) {
 		viewSlot<T.VisibilityModifier | undefined>(this, 2),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPub>(this, 2);
+				return viewSlot<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPublic>(this, 2);
 			}
 		],
 		false
@@ -622,7 +684,7 @@ function viewEnumItem$visibilityModifier(this: RecordHandle) {
 		viewSlot<T.VisibilityModifier | undefined>(this, 2),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPub>(this, 2);
+				return viewSlot<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPublic>(this, 2);
 			}
 		],
 		false
@@ -777,7 +839,7 @@ function viewEnumVariant$visibilityModifier(this: RecordHandle) {
 		viewSlot<T.VisibilityModifier | undefined>(this, 2),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPub>(this, 2);
+				return viewSlot<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPublic>(this, 2);
 			}
 		],
 		false
@@ -921,7 +983,7 @@ function viewFieldDeclaration$visibilityModifier(this: RecordHandle) {
 		viewSlot<T.VisibilityModifier | undefined>(this, 2),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPub>(this, 2);
+				return viewSlot<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPublic>(this, 2);
 			}
 		],
 		false
@@ -1063,7 +1125,7 @@ function viewExternCrateDeclaration$visibilityModifier(this: RecordHandle) {
 		viewSlot<T.VisibilityModifier | undefined>(this, 2),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPub>(this, 2);
+				return viewSlot<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPublic>(this, 2);
 			}
 		],
 		false
@@ -1119,7 +1181,7 @@ function viewConstItem$visibilityModifier(this: RecordHandle) {
 		viewSlot<T.VisibilityModifier | undefined>(this, 2),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPub>(this, 2);
+				return viewSlot<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPublic>(this, 2);
 			}
 		],
 		false
@@ -1180,7 +1242,7 @@ function viewStaticItem$visibilityModifier(this: RecordHandle) {
 		viewSlot<T.VisibilityModifier | undefined>(this, 3),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPub>(this, 2);
+				return viewSlot<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPublic>(this, 2);
 			}
 		],
 		false
@@ -1251,7 +1313,7 @@ function viewTypeItem$visibilityModifier(this: RecordHandle) {
 		viewSlot<T.VisibilityModifier | undefined>(this, 2),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPub>(this, 2);
+				return viewSlot<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPublic>(this, 2);
 			}
 		],
 		false
@@ -1325,7 +1387,7 @@ function viewFunctionItem$visibilityModifier(this: RecordHandle) {
 		viewSlot<T.VisibilityModifier | undefined>(this, 3),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPub>(this, 2);
+				return viewSlot<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPublic>(this, 2);
 			}
 		],
 		false
@@ -1440,7 +1502,7 @@ function viewFunctionSignatureItem$visibilityModifier(this: RecordHandle) {
 		viewSlot<T.VisibilityModifier | undefined>(this, 3),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPub>(this, 2);
+				return viewSlot<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPublic>(this, 2);
 			}
 		],
 		false
@@ -1698,7 +1760,7 @@ function viewTraitItem$visibilityModifier(this: RecordHandle) {
 		viewSlot<T.VisibilityModifier | undefined>(this, 3),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPub>(this, 2);
+				return viewSlot<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPublic>(this, 2);
 			}
 		],
 		false
@@ -1719,7 +1781,7 @@ function viewTraitItem$bounds(this: RecordHandle) {
 		[
 			function (this: RecordHandle) {
 				return viewSlots<
-					| Exclude<T.Type, T.BoundedType | T.FunctionTypeFnForm>
+					| Exclude<T.Type, T.BoundedType | T.FunctionTypePointer>
 					| T.Lifetime
 					| T.HigherRankedTraitBound
 					| T.RemovedTraitBound
@@ -1815,7 +1877,7 @@ function viewAssociatedType$bounds(this: RecordHandle) {
 		[
 			function (this: RecordHandle) {
 				return viewSlots<
-					| Exclude<T.Type, T.BoundedType | T.FunctionTypeFnForm>
+					| Exclude<T.Type, T.BoundedType | T.FunctionTypePointer>
 					| T.Lifetime
 					| T.HigherRankedTraitBound
 					| T.RemovedTraitBound
@@ -1874,7 +1936,7 @@ function viewAssociatedType(data: RecordPosition, tree: TreeHandle): T.Associate
 
 function viewTraitBounds$bounds(this: RecordHandle) {
 	return viewSlots<
-		Exclude<T.Type, T.BoundedType | T.FunctionTypeFnForm> | T.Lifetime | T.HigherRankedTraitBound | T.RemovedTraitBound
+		Exclude<T.Type, T.BoundedType | T.FunctionTypePointer> | T.Lifetime | T.HigherRankedTraitBound | T.RemovedTraitBound
 	>(this, 2, true);
 }
 function viewTraitBounds(data: RecordPosition, tree: TreeHandle): T.TraitBounds.Parsed {
@@ -1910,7 +1972,7 @@ function viewHigherRankedTraitBound$typeParameters(this: RecordHandle) {
 	return hoistRead(viewSlot<T.TypeParameters>(this, 2), [listElementsHop('elements', 'items')], true);
 }
 function viewHigherRankedTraitBound$type(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.ScopedTypeIdentifier | T.GenericType | T.FunctionTypeTraitForm>(this, 3);
+	return viewSlot<T.Identifier | T.ScopedTypeIdentifier | T.GenericType | T.FunctionTypeTrait>(this, 3);
 }
 function viewHigherRankedTraitBound$typeParameters$native(this: RecordHandle) {
 	return viewSlot<T.TypeParameters>(this, 2);
@@ -1946,7 +2008,7 @@ function viewHigherRankedTraitBound(data: RecordPosition, tree: TreeHandle): T.H
 }
 
 function viewRemovedTraitBound$type(this: RecordHandle) {
-	return viewSlot<Exclude<T.Type, T.BoundedType | T.FunctionTypeFnForm>>(this, 2);
+	return viewSlot<Exclude<T.Type, T.BoundedType | T.FunctionTypePointer>>(this, 2);
 }
 function viewRemovedTraitBound(data: RecordPosition, tree: TreeHandle): T.RemovedTraitBound.Parsed {
 	const node = {
@@ -2105,7 +2167,7 @@ function viewTypeParameter$bounds(this: RecordHandle) {
 		[
 			function (this: RecordHandle) {
 				return viewSlots<
-					| Exclude<T.Type, T.BoundedType | T.FunctionTypeFnForm>
+					| Exclude<T.Type, T.BoundedType | T.FunctionTypePointer>
 					| T.Lifetime
 					| T.HigherRankedTraitBound
 					| T.RemovedTraitBound
@@ -2161,7 +2223,7 @@ function viewLifetimeParameter$bounds(this: RecordHandle) {
 		[
 			function (this: RecordHandle) {
 				return viewSlots<
-					| Exclude<T.Type, T.BoundedType | T.FunctionTypeFnForm>
+					| Exclude<T.Type, T.BoundedType | T.FunctionTypePointer>
 					| T.Lifetime
 					| T.HigherRankedTraitBound
 					| T.RemovedTraitBound
@@ -2264,7 +2326,7 @@ function viewUseDeclaration$visibilityModifier(this: RecordHandle) {
 		viewSlot<T.VisibilityModifier | undefined>(this, 2),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPub>(this, 2);
+				return viewSlot<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPublic>(this, 2);
 			}
 		],
 		false
@@ -2686,7 +2748,7 @@ function viewExternModifier(data: RecordPosition, tree: TreeHandle): T.ExternMod
 }
 
 function viewVisibilityModifier$content(this: RecordHandle) {
-	return viewSlot<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPub>(this, 2);
+	return viewSlot<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPublic>(this, 2);
 }
 function viewVisibilityModifier(data: RecordPosition, tree: TreeHandle): T.VisibilityModifier.Parsed {
 	const node = {
@@ -2721,7 +2783,7 @@ function viewBracketedType$type(this: RecordHandle) {
 	return viewSlot<T.Type>(this, 2);
 }
 function viewBracketedType$trait(this: RecordHandle) {
-	return viewSlot<Exclude<T.Type, T.BoundedType | T.FunctionTypeFnForm> | undefined>(this, 3);
+	return viewSlot<Exclude<T.Type, T.BoundedType | T.FunctionTypePointer> | undefined>(this, 3);
 }
 function viewBracketedType(data: RecordPosition, tree: TreeHandle): T.BracketedType.Parsed {
 	const node = {
@@ -3025,7 +3087,7 @@ function viewBoundedType$elements(this: RecordHandle) {
 					| T.Identifier
 					| T.ScopedTypeIdentifier
 					| T.GenericType
-					| T.FunctionTypeTraitForm
+					| T.FunctionTypeTrait
 					| T.ParenthesizedTraitBound
 				>(this, 2, true);
 			}
@@ -3319,7 +3381,7 @@ function viewAbstractType$elements(this: RecordHandle) {
 					| T.Identifier
 					| T.ScopedTypeIdentifier
 					| T.GenericType
-					| T.FunctionTypeTraitForm
+					| T.FunctionTypeTrait
 					| T.ParenthesizedTraitBound
 				>(this, 2, true);
 			}
@@ -3372,7 +3434,7 @@ function viewDynamicType$elements(this: RecordHandle) {
 					| T.Identifier
 					| T.ScopedTypeIdentifier
 					| T.GenericType
-					| T.FunctionTypeTraitForm
+					| T.FunctionTypeTrait
 					| T.ParenthesizedTraitBound
 				>(this, 2, true);
 			}
@@ -6945,7 +7007,7 @@ function viewDynamicTypeElements$items(this: RecordHandle) {
 		| T.Identifier
 		| T.ScopedTypeIdentifier
 		| T.GenericType
-		| T.FunctionTypeTraitForm
+		| T.FunctionTypeTrait
 		| T.ParenthesizedTraitBound
 	>(this, 2, true);
 }
@@ -6987,7 +7049,7 @@ function viewAbstractTypeElements$items(this: RecordHandle) {
 		| T.Identifier
 		| T.ScopedTypeIdentifier
 		| T.GenericType
-		| T.FunctionTypeTraitForm
+		| T.FunctionTypeTrait
 		| T.ParenthesizedTraitBound
 	>(this, 2, true);
 }
@@ -7029,7 +7091,7 @@ function viewBoundedTypeElements$items(this: RecordHandle) {
 		| T.Identifier
 		| T.ScopedTypeIdentifier
 		| T.GenericType
-		| T.FunctionTypeTraitForm
+		| T.FunctionTypeTrait
 		| T.ParenthesizedTraitBound
 	>(this, 2, true);
 }
@@ -8104,12 +8166,12 @@ function viewClosureExpressionExpr(data: RecordPosition, tree: TreeHandle): T.Cl
 	return node as unknown as T.ClosureExpressionExpr.Parsed;
 }
 
-function viewReferenceExpressionRawConst$argument(this: RecordHandle) {
+function viewReferenceExpressionRaw$argument(this: RecordHandle) {
 	return viewSlot<T.Expression>(this, 2);
 }
-function viewReferenceExpressionRawConst(data: RecordPosition, tree: TreeHandle): T.ReferenceExpressionRawConst.Parsed {
+function viewReferenceExpressionRaw(data: RecordPosition, tree: TreeHandle): T.ReferenceExpressionRaw.Parsed {
 	const node = {
-		$type: TSKindId.ReferenceExpressionRawConst as const,
+		$type: TSKindId.ReferenceExpressionRaw as const,
 		$tree: tree,
 		$at: data.$at,
 		$link: data.$link,
@@ -8118,7 +8180,7 @@ function viewReferenceExpressionRawConst(data: RecordPosition, tree: TreeHandle)
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		argument: viewReferenceExpressionRawConst$argument,
+		argument: viewReferenceExpressionRaw$argument,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -8133,15 +8195,18 @@ function viewReferenceExpressionRawConst(data: RecordPosition, tree: TreeHandle)
 	(node as { [SELF]?: object })[SELF] = node;
 	node.$with = { argument: O.$with$argument, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.ReferenceExpressionRawConst.Parsed;
+	return node as unknown as T.ReferenceExpressionRaw.Parsed;
 }
 
-function viewReferenceExpressionRawMut$argument(this: RecordHandle) {
+function viewReferenceExpressionRawMutable$argument(this: RecordHandle) {
 	return viewSlot<T.Expression>(this, 2);
 }
-function viewReferenceExpressionRawMut(data: RecordPosition, tree: TreeHandle): T.ReferenceExpressionRawMut.Parsed {
+function viewReferenceExpressionRawMutable(
+	data: RecordPosition,
+	tree: TreeHandle
+): T.ReferenceExpressionRawMutable.Parsed {
 	const node = {
-		$type: TSKindId.ReferenceExpressionRawMut as const,
+		$type: TSKindId.ReferenceExpressionRawMutable as const,
 		$tree: tree,
 		$at: data.$at,
 		$link: data.$link,
@@ -8150,7 +8215,7 @@ function viewReferenceExpressionRawMut(data: RecordPosition, tree: TreeHandle): 
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		argument: viewReferenceExpressionRawMut$argument,
+		argument: viewReferenceExpressionRawMutable$argument,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -8165,15 +8230,15 @@ function viewReferenceExpressionRawMut(data: RecordPosition, tree: TreeHandle): 
 	(node as { [SELF]?: object })[SELF] = node;
 	node.$with = { argument: O.$with$argument, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.ReferenceExpressionRawMut.Parsed;
+	return node as unknown as T.ReferenceExpressionRawMutable.Parsed;
 }
 
-function viewReferenceExpressionMut$argument(this: RecordHandle) {
+function viewReferenceExpressionMutable$argument(this: RecordHandle) {
 	return viewSlot<T.Expression>(this, 2);
 }
-function viewReferenceExpressionMut(data: RecordPosition, tree: TreeHandle): T.ReferenceExpressionMut.Parsed {
+function viewReferenceExpressionMutable(data: RecordPosition, tree: TreeHandle): T.ReferenceExpressionMutable.Parsed {
 	const node = {
-		$type: TSKindId.ReferenceExpressionMut as const,
+		$type: TSKindId.ReferenceExpressionMutable as const,
 		$tree: tree,
 		$at: data.$at,
 		$link: data.$link,
@@ -8182,7 +8247,7 @@ function viewReferenceExpressionMut(data: RecordPosition, tree: TreeHandle): T.R
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		argument: viewReferenceExpressionMut$argument,
+		argument: viewReferenceExpressionMutable$argument,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -8197,7 +8262,7 @@ function viewReferenceExpressionMut(data: RecordPosition, tree: TreeHandle): T.R
 	(node as { [SELF]?: object })[SELF] = node;
 	node.$with = { argument: O.$with$argument, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.ReferenceExpressionMut.Parsed;
+	return node as unknown as T.ReferenceExpressionMutable.Parsed;
 }
 
 function viewReferenceExpressionBare$argument(this: RecordHandle) {
@@ -8296,15 +8361,15 @@ function viewImplItemNegativeClause(data: RecordPosition, tree: TreeHandle): T.I
 	return node as unknown as T.ImplItemNegativeClause.Parsed;
 }
 
-function viewVisibilityModifierPubScopeInPath$path(this: RecordHandle) {
+function viewVisibilityModifierPublicScopePath$path(this: RecordHandle) {
 	return viewSlot<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier>(this, 2);
 }
-function viewVisibilityModifierPubScopeInPath(
+function viewVisibilityModifierPublicScopePath(
 	data: RecordPosition,
 	tree: TreeHandle
-): T.VisibilityModifierPubScopeInPath.Parsed {
+): T.VisibilityModifierPublicScopePath.Parsed {
 	const node = {
-		$type: TSKindId.VisibilityModifierPubScopeInPath as const,
+		$type: TSKindId.VisibilityModifierPublicScopePath as const,
 		$tree: tree,
 		$at: data.$at,
 		$link: data.$link,
@@ -8313,7 +8378,7 @@ function viewVisibilityModifierPubScopeInPath(
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		path: viewVisibilityModifierPubScopeInPath$path,
+		path: viewVisibilityModifierPublicScopePath$path,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -8328,15 +8393,18 @@ function viewVisibilityModifierPubScopeInPath(
 	(node as { [SELF]?: object })[SELF] = node;
 	node.$with = { path: O.$with$path, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.VisibilityModifierPubScopeInPath.Parsed;
+	return node as unknown as T.VisibilityModifierPublicScopePath.Parsed;
 }
 
-function viewVisibilityModifierPubScope$content(this: RecordHandle) {
-	return viewSlot<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.VisibilityModifierPubScopeInPath>(this, 2);
+function viewVisibilityModifierPublicScope$content(this: RecordHandle) {
+	return viewSlot<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.VisibilityModifierPublicScopePath>(this, 2);
 }
-function viewVisibilityModifierPubScope(data: RecordPosition, tree: TreeHandle): T.VisibilityModifierPubScope.Parsed {
+function viewVisibilityModifierPublicScope(
+	data: RecordPosition,
+	tree: TreeHandle
+): T.VisibilityModifierPublicScope.Parsed {
 	const node = {
-		$type: TSKindId.VisibilityModifierPubScope as const,
+		$type: TSKindId.VisibilityModifierPublicScope as const,
 		$tree: tree,
 		$at: data.$at,
 		$link: data.$link,
@@ -8345,7 +8413,7 @@ function viewVisibilityModifierPubScope(data: RecordPosition, tree: TreeHandle):
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		content: viewVisibilityModifierPubScope$content,
+		content: viewVisibilityModifierPublicScope$content,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -8360,15 +8428,15 @@ function viewVisibilityModifierPubScope(data: RecordPosition, tree: TreeHandle):
 	(node as { [SELF]?: object })[SELF] = node;
 	node.$with = { content: O.$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.VisibilityModifierPubScope.Parsed;
+	return node as unknown as T.VisibilityModifierPublicScope.Parsed;
 }
 
-function viewVisibilityModifierPub$visibilityModifierPubScope(this: RecordHandle) {
+function viewVisibilityModifierPublic$visibilityModifierPublicScope(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.VisibilityModifierPubScope | undefined>(this, 2),
+		viewSlot<T.VisibilityModifierPublicScope | undefined>(this, 2),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.VisibilityModifierPubScopeInPath>(
+				return viewSlot<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.VisibilityModifierPublicScopePath>(
 					this,
 					2
 				);
@@ -8377,12 +8445,12 @@ function viewVisibilityModifierPub$visibilityModifierPubScope(this: RecordHandle
 		false
 	);
 }
-function viewVisibilityModifierPub$visibilityModifierPubScope$native(this: RecordHandle) {
-	return viewSlot<T.VisibilityModifierPubScope | undefined>(this, 2);
+function viewVisibilityModifierPublic$visibilityModifierPublicScope$native(this: RecordHandle) {
+	return viewSlot<T.VisibilityModifierPublicScope | undefined>(this, 2);
 }
-function viewVisibilityModifierPub(data: RecordPosition, tree: TreeHandle): T.VisibilityModifierPub.Parsed {
+function viewVisibilityModifierPublic(data: RecordPosition, tree: TreeHandle): T.VisibilityModifierPublic.Parsed {
 	const node = {
-		$type: TSKindId.VisibilityModifierPub as const,
+		$type: TSKindId.VisibilityModifierPublic as const,
 		$tree: tree,
 		$at: data.$at,
 		$link: data.$link,
@@ -8391,7 +8459,7 @@ function viewVisibilityModifierPub(data: RecordPosition, tree: TreeHandle): T.Vi
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		visibilityModifierPubScope: viewVisibilityModifierPub$visibilityModifierPubScope,
+		visibilityModifierPublicScope: viewVisibilityModifierPublic$visibilityModifierPublicScope,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -8404,15 +8472,15 @@ function viewVisibilityModifierPub(data: RecordPosition, tree: TreeHandle): T.Vi
 		[Symbol.dispose]: handleDispose
 	};
 	(node as { [SELF]?: object })[SELF] = node;
-	node.$with = { visibilityModifierPubScope: O.$with$visibilityModifierPubScope, [RECEIVER]: node };
+	node.$with = { visibilityModifierPublicScope: O.$with$visibilityModifierPublicScope, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.VisibilityModifierPub.Parsed;
+	return node as unknown as T.VisibilityModifierPublic.Parsed;
 }
 
-function viewFunctionTypeTraitForm$trait(this: RecordHandle) {
+function viewFunctionTypeTrait$trait(this: RecordHandle) {
 	return viewSlot<T.Identifier | T.ScopedTypeIdentifier>(this, 2);
 }
-function viewFunctionTypeTraitForm$parameters(this: RecordHandle) {
+function viewFunctionTypeTrait$parameters(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.Parameters>(this, 3),
 		[
@@ -8423,15 +8491,15 @@ function viewFunctionTypeTraitForm$parameters(this: RecordHandle) {
 		true
 	);
 }
-function viewFunctionTypeTraitForm$returnType(this: RecordHandle) {
+function viewFunctionTypeTrait$returnType(this: RecordHandle) {
 	return viewSlot<T.Type | undefined>(this, 4);
 }
-function viewFunctionTypeTraitForm$parameters$native(this: RecordHandle) {
+function viewFunctionTypeTrait$parameters$native(this: RecordHandle) {
 	return viewSlot<T.Parameters>(this, 3);
 }
-function viewFunctionTypeTraitForm(data: RecordPosition, tree: TreeHandle): T.FunctionTypeTraitForm.Parsed {
+function viewFunctionTypeTrait(data: RecordPosition, tree: TreeHandle): T.FunctionTypeTrait.Parsed {
 	const node = {
-		$type: TSKindId.FunctionTypeTraitForm as const,
+		$type: TSKindId.FunctionTypeTrait as const,
 		$tree: tree,
 		$at: data.$at,
 		$link: data.$link,
@@ -8440,9 +8508,9 @@ function viewFunctionTypeTraitForm(data: RecordPosition, tree: TreeHandle): T.Fu
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		trait: viewFunctionTypeTraitForm$trait,
-		parameters: viewFunctionTypeTraitForm$parameters,
-		returnType: viewFunctionTypeTraitForm$returnType,
+		trait: viewFunctionTypeTrait$trait,
+		parameters: viewFunctionTypeTrait$parameters,
+		returnType: viewFunctionTypeTrait$returnType,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -8462,19 +8530,19 @@ function viewFunctionTypeTraitForm(data: RecordPosition, tree: TreeHandle): T.Fu
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.FunctionTypeTraitForm.Parsed;
+	return node as unknown as T.FunctionTypeTrait.Parsed;
 }
 
-function viewFunctionTypeFnForm$typeParameters(this: RecordHandle) {
+function viewFunctionTypePointer$typeParameters(this: RecordHandle) {
 	return hoistRead(viewSlot<T.TypeParameters | undefined>(this, 3), [listElementsHop('elements', 'items')], true);
 }
-function viewFunctionTypeFnForm$unsafe(this: RecordHandle) {
+function viewFunctionTypePointer$unsafe(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
-function viewFunctionTypeFnForm$extern(this: RecordHandle) {
+function viewFunctionTypePointer$extern(this: RecordHandle) {
 	return viewSlot<T.ExternModifier | undefined>(this, 4);
 }
-function viewFunctionTypeFnForm$parameters(this: RecordHandle) {
+function viewFunctionTypePointer$parameters(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.Parameters>(this, 5),
 		[
@@ -8485,18 +8553,18 @@ function viewFunctionTypeFnForm$parameters(this: RecordHandle) {
 		true
 	);
 }
-function viewFunctionTypeFnForm$returnType(this: RecordHandle) {
+function viewFunctionTypePointer$returnType(this: RecordHandle) {
 	return viewSlot<T.Type | undefined>(this, 6);
 }
-function viewFunctionTypeFnForm$typeParameters$native(this: RecordHandle) {
+function viewFunctionTypePointer$typeParameters$native(this: RecordHandle) {
 	return viewSlot<T.TypeParameters | undefined>(this, 3);
 }
-function viewFunctionTypeFnForm$parameters$native(this: RecordHandle) {
+function viewFunctionTypePointer$parameters$native(this: RecordHandle) {
 	return viewSlot<T.Parameters>(this, 5);
 }
-function viewFunctionTypeFnForm(data: RecordPosition, tree: TreeHandle): T.FunctionTypeFnForm.Parsed {
+function viewFunctionTypePointer(data: RecordPosition, tree: TreeHandle): T.FunctionTypePointer.Parsed {
 	const node = {
-		$type: TSKindId.FunctionTypeFnForm as const,
+		$type: TSKindId.FunctionTypePointer as const,
 		$tree: tree,
 		$at: data.$at,
 		$link: data.$link,
@@ -8505,11 +8573,11 @@ function viewFunctionTypeFnForm(data: RecordPosition, tree: TreeHandle): T.Funct
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		typeParameters: viewFunctionTypeFnForm$typeParameters,
-		unsafe: viewFunctionTypeFnForm$unsafe,
-		extern: viewFunctionTypeFnForm$extern,
-		parameters: viewFunctionTypeFnForm$parameters,
-		returnType: viewFunctionTypeFnForm$returnType,
+		typeParameters: viewFunctionTypePointer$typeParameters,
+		unsafe: viewFunctionTypePointer$unsafe,
+		extern: viewFunctionTypePointer$extern,
+		parameters: viewFunctionTypePointer$parameters,
+		returnType: viewFunctionTypePointer$returnType,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -8531,7 +8599,7 @@ function viewFunctionTypeFnForm(data: RecordPosition, tree: TreeHandle): T.Funct
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.FunctionTypeFnForm.Parsed;
+	return node as unknown as T.FunctionTypePointer.Parsed;
 }
 
 function viewWherePredicateLifetime$bounded(this: RecordHandle) {
@@ -8543,7 +8611,7 @@ function viewWherePredicateLifetime$bounds(this: RecordHandle) {
 		[
 			function (this: RecordHandle) {
 				return viewSlots<
-					| Exclude<T.Type, T.BoundedType | T.FunctionTypeFnForm>
+					| Exclude<T.Type, T.BoundedType | T.FunctionTypePointer>
 					| T.Lifetime
 					| T.HigherRankedTraitBound
 					| T.RemovedTraitBound
@@ -8598,7 +8666,7 @@ function viewWherePredicateTypeBound$bounds(this: RecordHandle) {
 		[
 			function (this: RecordHandle) {
 				return viewSlots<
-					| Exclude<T.Type, T.BoundedType | T.FunctionTypeFnForm>
+					| Exclude<T.Type, T.BoundedType | T.FunctionTypePointer>
 					| T.Lifetime
 					| T.HigherRankedTraitBound
 					| T.RemovedTraitBound
@@ -8655,7 +8723,7 @@ function viewModItemExternal$visibilityModifier(this: RecordHandle) {
 		viewSlot<T.VisibilityModifier | undefined>(this, 2),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPub>(this, 2);
+				return viewSlot<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPublic>(this, 2);
 			}
 		],
 		false
@@ -8702,7 +8770,7 @@ function viewModItemInline$visibilityModifier(this: RecordHandle) {
 		viewSlot<T.VisibilityModifier | undefined>(this, 2),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPub>(this, 2);
+				return viewSlot<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPublic>(this, 2);
 			}
 		],
 		false
@@ -8764,12 +8832,12 @@ function viewModItemInline(data: RecordPosition, tree: TreeHandle): T.ModItemInl
 	return node as unknown as T.ModItemInline.Parsed;
 }
 
-function viewPointerTypeConst$type(this: RecordHandle) {
+function viewPointerTypeImmutable$type(this: RecordHandle) {
 	return viewSlot<T.Type>(this, 2);
 }
-function viewPointerTypeConst(data: RecordPosition, tree: TreeHandle): T.PointerTypeConst.Parsed {
+function viewPointerTypeImmutable(data: RecordPosition, tree: TreeHandle): T.PointerTypeImmutable.Parsed {
 	const node = {
-		$type: TSKindId.PointerTypeConst as const,
+		$type: TSKindId.PointerTypeImmutable as const,
 		$tree: tree,
 		$at: data.$at,
 		$link: data.$link,
@@ -8778,7 +8846,7 @@ function viewPointerTypeConst(data: RecordPosition, tree: TreeHandle): T.Pointer
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		type: viewPointerTypeConst$type,
+		type: viewPointerTypeImmutable$type,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -8793,15 +8861,15 @@ function viewPointerTypeConst(data: RecordPosition, tree: TreeHandle): T.Pointer
 	(node as { [SELF]?: object })[SELF] = node;
 	node.$with = { type: O.$with$type, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.PointerTypeConst.Parsed;
+	return node as unknown as T.PointerTypeImmutable.Parsed;
 }
 
-function viewPointerTypeMut$type(this: RecordHandle) {
+function viewPointerTypeMutable$type(this: RecordHandle) {
 	return viewSlot<T.Type>(this, 2);
 }
-function viewPointerTypeMut(data: RecordPosition, tree: TreeHandle): T.PointerTypeMut.Parsed {
+function viewPointerTypeMutable(data: RecordPosition, tree: TreeHandle): T.PointerTypeMutable.Parsed {
 	const node = {
-		$type: TSKindId.PointerTypeMut as const,
+		$type: TSKindId.PointerTypeMutable as const,
 		$tree: tree,
 		$at: data.$at,
 		$link: data.$link,
@@ -8810,7 +8878,7 @@ function viewPointerTypeMut(data: RecordPosition, tree: TreeHandle): T.PointerTy
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		type: viewPointerTypeMut$type,
+		type: viewPointerTypeMutable$type,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -8825,7 +8893,7 @@ function viewPointerTypeMut(data: RecordPosition, tree: TreeHandle): T.PointerTy
 	(node as { [SELF]?: object })[SELF] = node;
 	node.$with = { type: O.$with$type, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.PointerTypeMut.Parsed;
+	return node as unknown as T.PointerTypeMutable.Parsed;
 }
 
 function viewRangeExpressionBounded$start(this: RecordHandle) {
@@ -8960,12 +9028,15 @@ function viewRangeExpressionUnbounded(data: RecordPosition, tree: TreeHandle): T
 	return node as unknown as T.RangeExpressionUnbounded.Parsed;
 }
 
-function viewExpressionStatementWithSemi$expression(this: RecordHandle) {
+function viewExpressionStatementTerminated$expression(this: RecordHandle) {
 	return viewSlot<T.Expression>(this, 2);
 }
-function viewExpressionStatementWithSemi(data: RecordPosition, tree: TreeHandle): T.ExpressionStatementWithSemi.Parsed {
+function viewExpressionStatementTerminated(
+	data: RecordPosition,
+	tree: TreeHandle
+): T.ExpressionStatementTerminated.Parsed {
 	const node = {
-		$type: TSKindId.ExpressionStatementWithSemi as const,
+		$type: TSKindId.ExpressionStatementTerminated as const,
 		$tree: tree,
 		$at: data.$at,
 		$link: data.$link,
@@ -8974,7 +9045,7 @@ function viewExpressionStatementWithSemi(data: RecordPosition, tree: TreeHandle)
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		expression: viewExpressionStatementWithSemi$expression,
+		expression: viewExpressionStatementTerminated$expression,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -8989,136 +9060,27 @@ function viewExpressionStatementWithSemi(data: RecordPosition, tree: TreeHandle)
 	(node as { [SELF]?: object })[SELF] = node;
 	node.$with = { expression: O.$with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.ExpressionStatementWithSemi.Parsed;
+	return node as unknown as T.ExpressionStatementTerminated.Parsed;
 }
 
-function viewForeignModItemSemi$unsafe(this: RecordHandle) {
-	return recordFlag(this, 2, 0);
-}
-function viewForeignModItemSemi$externModifier(this: RecordHandle) {
-	return hoistRead(
-		viewSlot<T.ExternModifier>(this, 3),
-		[
-			function (this: RecordHandle) {
-				return viewSlot<T.StringLiteral | undefined>(this, 2);
-			}
-		],
-		false
-	);
-}
-function viewForeignModItemSemi$externModifier$native(this: RecordHandle) {
-	return viewSlot<T.ExternModifier>(this, 3);
-}
-function viewForeignModItemSemi(data: RecordPosition, tree: TreeHandle): T.ForeignModItemSemi.Parsed {
-	const node = {
-		$type: TSKindId.ForeignModItemSemi as const,
-		$tree: tree,
-		$at: data.$at,
-		$link: data.$link,
-		$cellWord: data.$cellWord,
-		$item: data.$item,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		unsafe: viewForeignModItemSemi$unsafe,
-		externModifier: viewForeignModItemSemi$externModifier,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	(node as { [SELF]?: object })[SELF] = node;
-	node.$with = { unsafe: O.$with$unsafe, externModifier: O.$with$externModifier, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.ForeignModItemSemi.Parsed;
-}
-
-function viewForeignModItemBody$unsafe(this: RecordHandle) {
-	return recordFlag(this, 2, 0);
-}
-function viewForeignModItemBody$externModifier(this: RecordHandle) {
-	return hoistRead(
-		viewSlot<T.ExternModifier>(this, 3),
-		[
-			function (this: RecordHandle) {
-				return viewSlot<T.StringLiteral | undefined>(this, 2);
-			}
-		],
-		false
-	);
-}
-function viewForeignModItemBody$body(this: RecordHandle) {
-	return hoistRead(
-		viewSlot<T.DeclarationList>(this, 4),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.DeclarationStatement>(this, 2, true);
-			}
-		],
-		true
-	);
-}
-function viewForeignModItemBody$externModifier$native(this: RecordHandle) {
-	return viewSlot<T.ExternModifier>(this, 3);
-}
-function viewForeignModItemBody$body$native(this: RecordHandle) {
-	return viewSlot<T.DeclarationList>(this, 4);
-}
-function viewForeignModItemBody(data: RecordPosition, tree: TreeHandle): T.ForeignModItemBody.Parsed {
-	const node = {
-		$type: TSKindId.ForeignModItemBody as const,
-		$tree: tree,
-		$at: data.$at,
-		$link: data.$link,
-		$cellWord: data.$cellWord,
-		$item: data.$item,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		unsafe: viewForeignModItemBody$unsafe,
-		externModifier: viewForeignModItemBody$externModifier,
-		body: viewForeignModItemBody$body,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	(node as { [SELF]?: object })[SELF] = node;
-	node.$with = { unsafe: O.$with$unsafe, externModifier: O.$with$externModifier, body: O.$with$body, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.ForeignModItemBody.Parsed;
-}
-
-function viewMatchArmWithComma$attributes(this: RecordHandle) {
+function viewMatchArmExpression$attributes(this: RecordHandle) {
 	return viewSlots<T.AttributeItem | T.InnerAttributeItem>(this, 2, true);
 }
-function viewMatchArmWithComma$match(this: RecordHandle) {
+function viewMatchArmExpression$match(this: RecordHandle) {
 	return viewSlot<T.MatchPattern>(this, 3);
 }
-function viewMatchArmWithComma$body(this: RecordHandle) {
+function viewMatchArmExpression$body(this: RecordHandle) {
 	return viewSlot<T.Expression>(this, 4);
 }
-function viewMatchArmWithComma$pattern(this: RecordHandle) {
+function viewMatchArmExpression$pattern(this: RecordHandle) {
 	return groupField(viewSlot<T.MatchPattern | undefined>(this, 3), 'pattern');
 }
-function viewMatchArmWithComma$condition(this: RecordHandle) {
+function viewMatchArmExpression$condition(this: RecordHandle) {
 	return groupField(viewSlot<T.MatchPattern | undefined>(this, 3), 'condition');
 }
-function viewMatchArmWithComma(data: RecordPosition, tree: TreeHandle): T.MatchArmWithComma.Parsed {
+function viewMatchArmExpression(data: RecordPosition, tree: TreeHandle): T.MatchArmExpression.Parsed {
 	const node = {
-		$type: TSKindId.MatchArmWithComma as const,
+		$type: TSKindId.MatchArmExpression as const,
 		$tree: tree,
 		$at: data.$at,
 		$link: data.$link,
@@ -9127,11 +9089,11 @@ function viewMatchArmWithComma(data: RecordPosition, tree: TreeHandle): T.MatchA
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		attributes: viewMatchArmWithComma$attributes,
-		match: viewMatchArmWithComma$match,
-		body: viewMatchArmWithComma$body,
-		pattern: undefined as typeof viewMatchArmWithComma$pattern | undefined,
-		condition: undefined as typeof viewMatchArmWithComma$condition | undefined,
+		attributes: viewMatchArmExpression$attributes,
+		match: viewMatchArmExpression$match,
+		body: viewMatchArmExpression$body,
+		pattern: undefined as typeof viewMatchArmExpression$pattern | undefined,
+		condition: undefined as typeof viewMatchArmExpression$condition | undefined,
 		$with: undefined as unknown as object,
 		$has: hasSlot,
 		$render: handleRender,
@@ -9154,18 +9116,18 @@ function viewMatchArmWithComma(data: RecordPosition, tree: TreeHandle): T.MatchA
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.pattern = recordPresent(node, 3) ? viewMatchArmWithComma$pattern : undefined;
-	node.condition = recordPresent(node, 3) ? viewMatchArmWithComma$condition : undefined;
-	return node as unknown as T.MatchArmWithComma.Parsed;
+	node.pattern = recordPresent(node, 3) ? viewMatchArmExpression$pattern : undefined;
+	node.condition = recordPresent(node, 3) ? viewMatchArmExpression$condition : undefined;
+	return node as unknown as T.MatchArmExpression.Parsed;
 }
 
-function viewMatchArmBlockEnding$attributes(this: RecordHandle) {
+function viewMatchArmBlock$attributes(this: RecordHandle) {
 	return viewSlots<T.AttributeItem | T.InnerAttributeItem>(this, 2, true);
 }
-function viewMatchArmBlockEnding$match(this: RecordHandle) {
+function viewMatchArmBlock$match(this: RecordHandle) {
 	return viewSlot<T.MatchPattern>(this, 3);
 }
-function viewMatchArmBlockEnding$body(this: RecordHandle) {
+function viewMatchArmBlock$body(this: RecordHandle) {
 	return viewSlot<
 		| T.UnsafeBlock
 		| T.AsyncBlock
@@ -9180,15 +9142,15 @@ function viewMatchArmBlockEnding$body(this: RecordHandle) {
 		| T.ConstBlock
 	>(this, 4);
 }
-function viewMatchArmBlockEnding$pattern(this: RecordHandle) {
+function viewMatchArmBlock$pattern(this: RecordHandle) {
 	return groupField(viewSlot<T.MatchPattern | undefined>(this, 3), 'pattern');
 }
-function viewMatchArmBlockEnding$condition(this: RecordHandle) {
+function viewMatchArmBlock$condition(this: RecordHandle) {
 	return groupField(viewSlot<T.MatchPattern | undefined>(this, 3), 'condition');
 }
-function viewMatchArmBlockEnding(data: RecordPosition, tree: TreeHandle): T.MatchArmBlockEnding.Parsed {
+function viewMatchArmBlock(data: RecordPosition, tree: TreeHandle): T.MatchArmBlock.Parsed {
 	const node = {
-		$type: TSKindId.MatchArmBlockEnding as const,
+		$type: TSKindId.MatchArmBlock as const,
 		$tree: tree,
 		$at: data.$at,
 		$link: data.$link,
@@ -9197,11 +9159,11 @@ function viewMatchArmBlockEnding(data: RecordPosition, tree: TreeHandle): T.Matc
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		attributes: viewMatchArmBlockEnding$attributes,
-		match: viewMatchArmBlockEnding$match,
-		body: viewMatchArmBlockEnding$body,
-		pattern: undefined as typeof viewMatchArmBlockEnding$pattern | undefined,
-		condition: undefined as typeof viewMatchArmBlockEnding$condition | undefined,
+		attributes: viewMatchArmBlock$attributes,
+		match: viewMatchArmBlock$match,
+		body: viewMatchArmBlock$body,
+		pattern: undefined as typeof viewMatchArmBlock$pattern | undefined,
+		condition: undefined as typeof viewMatchArmBlock$condition | undefined,
 		$with: undefined as unknown as object,
 		$has: hasSlot,
 		$render: handleRender,
@@ -9224,9 +9186,9 @@ function viewMatchArmBlockEnding(data: RecordPosition, tree: TreeHandle): T.Matc
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.pattern = recordPresent(node, 3) ? viewMatchArmBlockEnding$pattern : undefined;
-	node.condition = recordPresent(node, 3) ? viewMatchArmBlockEnding$condition : undefined;
-	return node as unknown as T.MatchArmBlockEnding.Parsed;
+	node.pattern = recordPresent(node, 3) ? viewMatchArmBlock$pattern : undefined;
+	node.condition = recordPresent(node, 3) ? viewMatchArmBlock$condition : undefined;
+	return node as unknown as T.MatchArmBlock.Parsed;
 }
 
 function viewLineCommentDocOuter$doc(this: RecordHandle) {
@@ -9768,41 +9730,41 @@ function viewRangePatternLowerBounded(data: RecordPosition, tree: TreeHandle): T
 	return node as unknown as T.RangePatternLowerBounded.Parsed;
 }
 
-function viewStructItemBrace$visibilityModifier(this: RecordHandle) {
+function viewStructItemNamed$visibilityModifier(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.VisibilityModifier | undefined>(this, 2),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPub>(this, 2);
+				return viewSlot<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPublic>(this, 2);
 			}
 		],
 		false
 	);
 }
-function viewStructItemBrace$name(this: RecordHandle) {
+function viewStructItemNamed$name(this: RecordHandle) {
 	return viewSlot<T.Identifier>(this, 3);
 }
-function viewStructItemBrace$typeParameters(this: RecordHandle) {
+function viewStructItemNamed$typeParameters(this: RecordHandle) {
 	return hoistRead(viewSlot<T.TypeParameters | undefined>(this, 4), [listElementsHop('elements', 'items')], true);
 }
-function viewStructItemBrace$whereClause(this: RecordHandle) {
+function viewStructItemNamed$whereClause(this: RecordHandle) {
 	return viewSlot<T.WhereClause | undefined>(this, 5);
 }
-function viewStructItemBrace$body(this: RecordHandle) {
+function viewStructItemNamed$body(this: RecordHandle) {
 	return hoistRead(viewSlot<T.FieldDeclarationList>(this, 6), [listElementsHop('elements', 'items')], true);
 }
-function viewStructItemBrace$visibilityModifier$native(this: RecordHandle) {
+function viewStructItemNamed$visibilityModifier$native(this: RecordHandle) {
 	return viewSlot<T.VisibilityModifier | undefined>(this, 2);
 }
-function viewStructItemBrace$typeParameters$native(this: RecordHandle) {
+function viewStructItemNamed$typeParameters$native(this: RecordHandle) {
 	return viewSlot<T.TypeParameters | undefined>(this, 4);
 }
-function viewStructItemBrace$body$native(this: RecordHandle) {
+function viewStructItemNamed$body$native(this: RecordHandle) {
 	return viewSlot<T.FieldDeclarationList>(this, 6);
 }
-function viewStructItemBrace(data: RecordPosition, tree: TreeHandle): T.StructItemBrace.Parsed {
+function viewStructItemNamed(data: RecordPosition, tree: TreeHandle): T.StructItemNamed.Parsed {
 	const node = {
-		$type: TSKindId.StructItemBrace as const,
+		$type: TSKindId.StructItemNamed as const,
 		$tree: tree,
 		$at: data.$at,
 		$link: data.$link,
@@ -9811,11 +9773,11 @@ function viewStructItemBrace(data: RecordPosition, tree: TreeHandle): T.StructIt
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		visibilityModifier: viewStructItemBrace$visibilityModifier,
-		name: viewStructItemBrace$name,
-		typeParameters: viewStructItemBrace$typeParameters,
-		whereClause: viewStructItemBrace$whereClause,
-		body: viewStructItemBrace$body,
+		visibilityModifier: viewStructItemNamed$visibilityModifier,
+		name: viewStructItemNamed$name,
+		typeParameters: viewStructItemNamed$typeParameters,
+		whereClause: viewStructItemNamed$whereClause,
+		body: viewStructItemNamed$body,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -9837,7 +9799,7 @@ function viewStructItemBrace(data: RecordPosition, tree: TreeHandle): T.StructIt
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.StructItemBrace.Parsed;
+	return node as unknown as T.StructItemNamed.Parsed;
 }
 
 function viewStructItemTuple$visibilityModifier(this: RecordHandle) {
@@ -9845,7 +9807,7 @@ function viewStructItemTuple$visibilityModifier(this: RecordHandle) {
 		viewSlot<T.VisibilityModifier | undefined>(this, 2),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPub>(this, 2);
+				return viewSlot<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPublic>(this, 2);
 			}
 		],
 		false
@@ -9917,7 +9879,7 @@ function viewStructItemUnit$visibilityModifier(this: RecordHandle) {
 		viewSlot<T.VisibilityModifier | undefined>(this, 2),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPub>(this, 2);
+				return viewSlot<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPublic>(this, 2);
 			}
 		],
 		false
@@ -10175,7 +10137,7 @@ function viewAttributedOrderedField$visibilityModifier(this: RecordHandle) {
 		viewSlot<T.VisibilityModifier | undefined>(this, 3),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPub>(this, 2);
+				return viewSlot<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPublic>(this, 2);
 			}
 		],
 		false
@@ -10235,7 +10197,7 @@ function viewTypeArgument$traitBounds(this: RecordHandle) {
 		[
 			function (this: RecordHandle) {
 				return viewSlots<
-					| Exclude<T.Type, T.BoundedType | T.FunctionTypeFnForm>
+					| Exclude<T.Type, T.BoundedType | T.FunctionTypePointer>
 					| T.Lifetime
 					| T.HigherRankedTraitBound
 					| T.RemovedTraitBound
@@ -10311,10 +10273,7 @@ function viewMatchBlockArms(data: RecordPosition, tree: TreeHandle): T.MatchBloc
 }
 
 function viewParenthesizedTraitBound$type(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.ScopedTypeIdentifier | T.GenericType | T.FunctionTypeTraitForm | T.BoundedType>(
-		this,
-		2
-	);
+	return viewSlot<T.Identifier | T.ScopedTypeIdentifier | T.GenericType | T.FunctionTypeTrait | T.BoundedType>(this, 2);
 }
 function viewParenthesizedTraitBound(data: RecordPosition, tree: TreeHandle): T.ParenthesizedTraitBound.Parsed {
 	const node = {
@@ -11358,7 +11317,7 @@ function viewMethodDeclaration$visibilityModifier(this: RecordHandle) {
 		viewSlot<T.VisibilityModifier | undefined>(this, 3),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPub>(this, 2);
+				return viewSlot<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPublic>(this, 2);
 			}
 		],
 		false
@@ -11473,7 +11432,7 @@ function viewSignatureMethodDeclaration$visibilityModifier(this: RecordHandle) {
 		viewSlot<T.VisibilityModifier | undefined>(this, 3),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPub>(this, 2);
+				return viewSlot<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPublic>(this, 2);
 			}
 		],
 		false
@@ -11610,6 +11569,8 @@ function viewRecord(data: RecordPosition, tree: TreeHandle): object | undefined 
 			return viewInnerAttributeItem(data, tree);
 		case 192 /* Attribute */:
 			return viewAttribute(data, tree);
+		case 194 /* ForeignModItem */:
+			return viewForeignModItem(data, tree);
 		case 195 /* DeclarationList */:
 			return viewDeclarationList(data, tree);
 		case 197 /* UnionItem */:
@@ -11910,28 +11871,28 @@ function viewRecord(data: RecordPosition, tree: TreeHandle): object | undefined 
 			return viewClosureExpressionBlock(data, tree);
 		case 376 /* ClosureExpressionExpr */:
 			return viewClosureExpressionExpr(data, tree);
-		case 377 /* ReferenceExpressionRawConst */:
-			return viewReferenceExpressionRawConst(data, tree);
-		case 378 /* ReferenceExpressionRawMut */:
-			return viewReferenceExpressionRawMut(data, tree);
-		case 379 /* ReferenceExpressionMut */:
-			return viewReferenceExpressionMut(data, tree);
+		case 377 /* ReferenceExpressionRaw */:
+			return viewReferenceExpressionRaw(data, tree);
+		case 378 /* ReferenceExpressionRawMutable */:
+			return viewReferenceExpressionRawMutable(data, tree);
+		case 379 /* ReferenceExpressionMutable */:
+			return viewReferenceExpressionMutable(data, tree);
 		case 380 /* ReferenceExpressionBare */:
 			return viewReferenceExpressionBare(data, tree);
 		case 381 /* ImplItemPositiveClause */:
 			return viewImplItemPositiveClause(data, tree);
 		case 382 /* ImplItemNegativeClause */:
 			return viewImplItemNegativeClause(data, tree);
-		case 383 /* VisibilityModifierPubScopeInPath */:
-			return viewVisibilityModifierPubScopeInPath(data, tree);
-		case 384 /* VisibilityModifierPubScope */:
-			return viewVisibilityModifierPubScope(data, tree);
-		case 385 /* VisibilityModifierPub */:
-			return viewVisibilityModifierPub(data, tree);
-		case 386 /* FunctionTypeTraitForm */:
-			return viewFunctionTypeTraitForm(data, tree);
-		case 387 /* FunctionTypeFnForm */:
-			return viewFunctionTypeFnForm(data, tree);
+		case 383 /* VisibilityModifierPublicScopePath */:
+			return viewVisibilityModifierPublicScopePath(data, tree);
+		case 384 /* VisibilityModifierPublicScope */:
+			return viewVisibilityModifierPublicScope(data, tree);
+		case 385 /* VisibilityModifierPublic */:
+			return viewVisibilityModifierPublic(data, tree);
+		case 386 /* FunctionTypeTrait */:
+			return viewFunctionTypeTrait(data, tree);
+		case 387 /* FunctionTypePointer */:
+			return viewFunctionTypePointer(data, tree);
 		case 388 /* WherePredicateLifetime */:
 			return viewWherePredicateLifetime(data, tree);
 		case 389 /* WherePredicateTypeBound */:
@@ -11940,10 +11901,10 @@ function viewRecord(data: RecordPosition, tree: TreeHandle): object | undefined 
 			return viewModItemExternal(data, tree);
 		case 391 /* ModItemInline */:
 			return viewModItemInline(data, tree);
-		case 392 /* PointerTypeConst */:
-			return viewPointerTypeConst(data, tree);
-		case 393 /* PointerTypeMut */:
-			return viewPointerTypeMut(data, tree);
+		case 392 /* PointerTypeImmutable */:
+			return viewPointerTypeImmutable(data, tree);
+		case 393 /* PointerTypeMutable */:
+			return viewPointerTypeMutable(data, tree);
 		case 395 /* RangeExpressionBounded */:
 			return viewRangeExpressionBounded(data, tree);
 		case 396 /* RangeExpressionLowerBounded */:
@@ -11952,109 +11913,105 @@ function viewRecord(data: RecordPosition, tree: TreeHandle): object | undefined 
 			return viewRangeExpressionUpperBounded(data, tree);
 		case 398 /* RangeExpressionUnbounded */:
 			return viewRangeExpressionUnbounded(data, tree);
-		case 399 /* ExpressionStatementWithSemi */:
-			return viewExpressionStatementWithSemi(data, tree);
-		case 400 /* ForeignModItemSemi */:
-			return viewForeignModItemSemi(data, tree);
-		case 401 /* ForeignModItemBody */:
-			return viewForeignModItemBody(data, tree);
-		case 402 /* MatchArmWithComma */:
-			return viewMatchArmWithComma(data, tree);
-		case 403 /* MatchArmBlockEnding */:
-			return viewMatchArmBlockEnding(data, tree);
-		case 405 /* LineCommentDocOuter */:
+		case 399 /* ExpressionStatementTerminated */:
+			return viewExpressionStatementTerminated(data, tree);
+		case 400 /* MatchArmExpression */:
+			return viewMatchArmExpression(data, tree);
+		case 401 /* MatchArmBlock */:
+			return viewMatchArmBlock(data, tree);
+		case 403 /* LineCommentDocOuter */:
 			return viewLineCommentDocOuter(data, tree);
-		case 406 /* LineCommentDocInner */:
+		case 404 /* LineCommentDocInner */:
 			return viewLineCommentDocInner(data, tree);
-		case 407 /* BlockCommentDocOuter */:
+		case 405 /* BlockCommentDocOuter */:
 			return viewBlockCommentDocOuter(data, tree);
-		case 408 /* BlockCommentDocInner */:
+		case 406 /* BlockCommentDocInner */:
 			return viewBlockCommentDocInner(data, tree);
-		case 416 /* DelimTokenTreeParen */:
+		case 414 /* DelimTokenTreeParen */:
 			return viewDelimTokenTreeParen(data, tree);
-		case 417 /* DelimTokenTreeBracket */:
+		case 415 /* DelimTokenTreeBracket */:
 			return viewDelimTokenTreeBracket(data, tree);
-		case 418 /* DelimTokenTreeBrace */:
+		case 416 /* DelimTokenTreeBrace */:
 			return viewDelimTokenTreeBrace(data, tree);
-		case 419 /* FieldPatternShorthand */:
+		case 417 /* FieldPatternShorthand */:
 			return viewFieldPatternShorthand(data, tree);
-		case 420 /* FieldPatternNamed */:
+		case 418 /* FieldPatternNamed */:
 			return viewFieldPatternNamed(data, tree);
-		case 421 /* MacroDefinitionParen */:
+		case 419 /* MacroDefinitionParen */:
 			return viewMacroDefinitionParen(data, tree);
-		case 422 /* MacroDefinitionBracket */:
+		case 420 /* MacroDefinitionBracket */:
 			return viewMacroDefinitionBracket(data, tree);
-		case 423 /* MacroDefinitionBrace */:
+		case 421 /* MacroDefinitionBrace */:
 			return viewMacroDefinitionBrace(data, tree);
-		case 424 /* RangePatternUpperBounded */:
+		case 422 /* RangePatternUpperBounded */:
 			return viewRangePatternUpperBounded(data, tree);
-		case 425 /* RangePatternBounded */:
+		case 423 /* RangePatternBounded */:
 			return viewRangePatternBounded(data, tree);
-		case 426 /* RangePatternLowerBounded */:
+		case 424 /* RangePatternLowerBounded */:
 			return viewRangePatternLowerBounded(data, tree);
-		case 427 /* StructItemBrace */:
-			return viewStructItemBrace(data, tree);
-		case 428 /* StructItemTuple */:
+		case 425 /* StructItemNamed */:
+			return viewStructItemNamed(data, tree);
+		case 426 /* StructItemTuple */:
 			return viewStructItemTuple(data, tree);
-		case 429 /* StructItemUnit */:
+		case 427 /* StructItemUnit */:
 			return viewStructItemUnit(data, tree);
-		case 430 /* AttributedFieldDeclaration */:
+		case 428 /* AttributedFieldDeclaration */:
 			return viewAttributedFieldDeclaration(data, tree);
-		case 431 /* AttributedEnumVariant */:
+		case 429 /* AttributedEnumVariant */:
 			return viewAttributedEnumVariant(data, tree);
-		case 432 /* AttributedParameter */:
+		case 430 /* AttributedParameter */:
 			return viewAttributedParameter(data, tree);
-		case 433 /* Argument */:
+		case 431 /* Argument */:
 			return viewArgument(data, tree);
-		case 434 /* AttributedOrderedField */:
+		case 432 /* AttributedOrderedField */:
 			return viewAttributedOrderedField(data, tree);
-		case 435 /* TypeArgument */:
+		case 433 /* TypeArgument */:
 			return viewTypeArgument(data, tree);
-		case 436 /* MatchBlockArms */:
+		case 434 /* MatchBlockArms */:
 			return viewMatchBlockArms(data, tree);
-		case 437 /* ParenthesizedTraitBound */:
+		case 435 /* ParenthesizedTraitBound */:
 			return viewParenthesizedTraitBound(data, tree);
-		case 441 /* ParenthesizedPattern */:
+		case 439 /* ParenthesizedPattern */:
 			return viewParenthesizedPattern(data, tree);
-		case 443 /* OrPatternList */:
+		case 441 /* OrPatternList */:
 			return viewOrPatternList(data, tree);
-		case 444 /* OrPatternPrefix */:
+		case 442 /* OrPatternPrefix */:
 			return viewOrPatternPrefix(data, tree);
-		case 445 /* TuplePatternElements */:
+		case 443 /* TuplePatternElements */:
 			return viewTuplePatternElements(data, tree);
-		case 446 /* ArrayExpressionRepeat */:
+		case 444 /* ArrayExpressionRepeat */:
 			return viewArrayExpressionRepeat(data, tree);
-		case 447 /* ArrayExpressionList */:
+		case 445 /* ArrayExpressionList */:
 			return viewArrayExpressionList(data, tree);
-		case 448 /* AttributedTypeParameter */:
+		case 446 /* AttributedTypeParameter */:
 			return viewAttributedTypeParameter(data, tree);
 		case 159 /* RawStringLiteralStart */:
 			return viewRawStringLiteralStart(data, tree);
 		case 161 /* RawStringLiteralEnd */:
 			return viewRawStringLiteralEnd(data, tree);
-		case 449 /* TraitInterfaceDeclarationBody */:
+		case 447 /* TraitInterfaceDeclarationBody */:
 			return viewTraitInterfaceDeclarationBody(data, tree);
-		case 450 /* ExtensionDeclarationBody */:
+		case 448 /* ExtensionDeclarationBody */:
 			return viewExtensionDeclarationBody(data, tree);
-		case 451 /* ReceiverParameterDeclaration */:
+		case 449 /* ReceiverParameterDeclaration */:
 			return viewReceiverParameterDeclaration(data, tree);
-		case 452 /* AttributedParameterReceiver */:
+		case 450 /* AttributedParameterReceiver */:
 			return viewAttributedParameterReceiver(data, tree);
-		case 453 /* ParametersElementsReceiver */:
+		case 451 /* ParametersElementsReceiver */:
 			return viewParametersElementsReceiver(data, tree);
-		case 454 /* ParametersElementsReceiverGroup */:
+		case 452 /* ParametersElementsReceiverGroup */:
 			return viewParametersElementsReceiverGroup(data, tree);
-		case 410 /* ParenTokenTreeMacro */:
+		case 408 /* ParenTokenTreeMacro */:
 			return viewParenTokenTreeMacro(data, tree);
-		case 413 /* ParenTokenTreeMacro */:
+		case 411 /* ParenTokenTreeMacro */:
 			return viewParenTokenTreeMacro(data, tree);
-		case 411 /* BracketTokenTreeMacro */:
+		case 409 /* BracketTokenTreeMacro */:
 			return viewBracketTokenTreeMacro(data, tree);
-		case 414 /* BracketTokenTreeMacro */:
+		case 412 /* BracketTokenTreeMacro */:
 			return viewBracketTokenTreeMacro(data, tree);
-		case 412 /* BraceTokenTreeMacro */:
+		case 410 /* BraceTokenTreeMacro */:
 			return viewBraceTokenTreeMacro(data, tree);
-		case 415 /* BraceTokenTreeMacro */:
+		case 413 /* BraceTokenTreeMacro */:
 			return viewBraceTokenTreeMacro(data, tree);
 		case 260 /* QualifiedIdentifier */:
 			return viewQualifiedIdentifier(data, tree);
@@ -12062,23 +12019,31 @@ function viewRecord(data: RecordPosition, tree: TreeHandle): object | undefined 
 			return viewQualifiedIdentifier(data, tree);
 		case 261 /* QualifiedIdentifier */:
 			return viewQualifiedIdentifier(data, tree);
-		case 493 /* MacroType */:
+		case 491 /* MacroType */:
 			return viewMacroType(data, tree);
-		case 488 /* ClosureParameter */:
+		case 486 /* ClosureParameter */:
 			return viewClosureParameter(data, tree);
-		case 489 /* ConstPattern */:
+		case 487 /* ConstPattern */:
 			return viewConstPattern(data, tree);
-		case 492 /* MacroPattern */:
+		case 490 /* MacroPattern */:
 			return viewMacroPattern(data, tree);
-		case 494 /* MethodDeclaration */:
+		case 492 /* MethodDeclaration */:
 			return viewMethodDeclaration(data, tree);
-		case 496 /* SignatureMethodDeclaration */:
+		case 494 /* SignatureMethodDeclaration */:
 			return viewSignatureMethodDeclaration(data, tree);
 	}
 	return undefined;
 }
 
 export const nativeSlots: NativeSlots = Object.freeze({
+	[TSKindId.ForeignModItem]: Object.freeze({
+		externModifier(this: object) {
+			return viewForeignModItem$externModifier$native.call(this as RecordHandle);
+		},
+		body(this: object) {
+			return viewForeignModItem$body$native.call(this as RecordHandle);
+		}
+	}),
 	[TSKindId.UnionItem]: Object.freeze({
 		visibilityModifier(this: object) {
 			return viewUnionItem$visibilityModifier$native.call(this as RecordHandle);
@@ -12381,22 +12346,22 @@ export const nativeSlots: NativeSlots = Object.freeze({
 			return viewClosureExpressionExpr$parameters$native.call(this as RecordHandle);
 		}
 	}),
-	[TSKindId.VisibilityModifierPub]: Object.freeze({
-		visibilityModifierPubScope(this: object) {
-			return viewVisibilityModifierPub$visibilityModifierPubScope$native.call(this as RecordHandle);
+	[TSKindId.VisibilityModifierPublic]: Object.freeze({
+		visibilityModifierPublicScope(this: object) {
+			return viewVisibilityModifierPublic$visibilityModifierPublicScope$native.call(this as RecordHandle);
 		}
 	}),
-	[TSKindId.FunctionTypeTraitForm]: Object.freeze({
+	[TSKindId.FunctionTypeTrait]: Object.freeze({
 		parameters(this: object) {
-			return viewFunctionTypeTraitForm$parameters$native.call(this as RecordHandle);
+			return viewFunctionTypeTrait$parameters$native.call(this as RecordHandle);
 		}
 	}),
-	[TSKindId.FunctionTypeFnForm]: Object.freeze({
+	[TSKindId.FunctionTypePointer]: Object.freeze({
 		typeParameters(this: object) {
-			return viewFunctionTypeFnForm$typeParameters$native.call(this as RecordHandle);
+			return viewFunctionTypePointer$typeParameters$native.call(this as RecordHandle);
 		},
 		parameters(this: object) {
-			return viewFunctionTypeFnForm$parameters$native.call(this as RecordHandle);
+			return viewFunctionTypePointer$parameters$native.call(this as RecordHandle);
 		}
 	}),
 	[TSKindId.WherePredicateLifetime]: Object.freeze({
@@ -12425,19 +12390,6 @@ export const nativeSlots: NativeSlots = Object.freeze({
 			return viewModItemInline$body$native.call(this as RecordHandle);
 		}
 	}),
-	[TSKindId.ForeignModItemSemi]: Object.freeze({
-		externModifier(this: object) {
-			return viewForeignModItemSemi$externModifier$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.ForeignModItemBody]: Object.freeze({
-		externModifier(this: object) {
-			return viewForeignModItemBody$externModifier$native.call(this as RecordHandle);
-		},
-		body(this: object) {
-			return viewForeignModItemBody$body$native.call(this as RecordHandle);
-		}
-	}),
 	[TSKindId.MacroDefinitionParen]: Object.freeze({
 		macroRules(this: object) {
 			return viewMacroDefinitionParen$macroRules$native.call(this as RecordHandle);
@@ -12453,15 +12405,15 @@ export const nativeSlots: NativeSlots = Object.freeze({
 			return viewMacroDefinitionBrace$macroRules$native.call(this as RecordHandle);
 		}
 	}),
-	[TSKindId.StructItemBrace]: Object.freeze({
+	[TSKindId.StructItemNamed]: Object.freeze({
 		visibilityModifier(this: object) {
-			return viewStructItemBrace$visibilityModifier$native.call(this as RecordHandle);
+			return viewStructItemNamed$visibilityModifier$native.call(this as RecordHandle);
 		},
 		typeParameters(this: object) {
-			return viewStructItemBrace$typeParameters$native.call(this as RecordHandle);
+			return viewStructItemNamed$typeParameters$native.call(this as RecordHandle);
 		},
 		body(this: object) {
-			return viewStructItemBrace$body$native.call(this as RecordHandle);
+			return viewStructItemNamed$body$native.call(this as RecordHandle);
 		}
 	}),
 	[TSKindId.StructItemTuple]: Object.freeze({

@@ -11,7 +11,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly binaryIntegerLiteral: Builders['buildBinaryIntegerLiteral'];
 	readonly stringInterpolation: Builders['buildStringInterpolation'];
 	readonly multilineStringLiteralArm1: Overlay.Routes<Builders>['multilineStringLiteralArm1'];
-	readonly castExpression: Overlay.Routes<Builders>['castExpression'];
+	readonly castExpression: Builders['buildCastExpression'];
 	readonly assignmentExpression: Builders['buildAssignmentExpression'];
 	readonly binaryExpression: Builders['buildBinaryExpression'];
 	readonly instanceofExpression: Builders['buildInstanceofExpression'];
@@ -207,13 +207,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			arm4: multilineStringLiteralArm1$arm4,
 			arm5: multilineStringLiteralArm1$arm5
 		} as const)
-	);
-	const castExpression$arm: Overlay.Routes<Builders>['castExpression$arm'] = K.castExpression$arm(
-		$at('castExpression$seated'),
-		$at('buildCastExpressionArm')
-	);
-	const castExpression: Overlay.Routes<Builders>['castExpression'] = Object.freeze(
-		Object.assign(delegate($at('castExpression$seated')), { arm: castExpression$arm } as const)
 	);
 	const arrayCreationExpression$arm1: Overlay.Routes<Builders>['arrayCreationExpression$arm1'] =
 		K.arrayCreationExpression$arm1($at('buildArrayCreationExpression'), $at('buildArrayCreationExpressionArm1'));
@@ -712,7 +705,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	);
 	const assertStatement$cast: Overlay.Routes<Builders>['assertStatement$cast'] = K.assertStatement$cast(
 		F.buildAssertStatement,
-		castExpression
+		$at('buildCastExpression')
 	);
 	const assertStatement$switch: Overlay.Routes<Builders>['assertStatement$switch'] = K.assertStatement$switch(
 		F.buildAssertStatement,
@@ -744,10 +737,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		K.assertStatement$primary$arrayCreation(F.buildAssertStatement, primaryExpression.arrayCreation);
 	const assertStatement$primary$template: Overlay.Routes<Builders>['assertStatement$primary$template'] =
 		K.assertStatement$primary$template(F.buildAssertStatement, primaryExpression.template);
-	const assertStatement$cast$arm: Overlay.Routes<Builders>['assertStatement$cast$arm'] = K.assertStatement$cast$arm(
-		F.buildAssertStatement,
-		castExpression.arm
-	);
 	const assertStatement: Overlay.Routes<Builders>['assertStatement'] = Object.freeze(
 		Object.assign(delegate($at('buildAssertStatement')), {
 			arm: assertStatement$arm,
@@ -777,33 +766,35 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 				template: assertStatement$primary$template
 			} as const),
 			unary: assertStatement$unary,
-			cast: Object.freeze(Object.assign(assertStatement$cast, { arm: assertStatement$cast$arm } as const)),
+			cast: assertStatement$cast,
 			switch: assertStatement$switch
 		} as const)
 	);
-	const statement: Overlay.Routes<Builders>['statement'] = Object.freeze({
-		declaration: declaration,
-		expression: $at('buildExpressionStatement'),
-		labeled: $at('buildLabeledStatement'),
-		if: $at('buildIfStatement'),
-		while: $at('buildWhileStatement'),
-		for: forStatement,
-		enhancedFor: $at('buildEnhancedForStatement'),
-		block: $at('buildBlock'),
-		semi: TSKindId.Semi,
-		assert: assertStatement,
-		do: $at('buildDoStatement'),
-		break: $at('buildBreakStatement'),
-		continue: $at('buildContinueStatement'),
-		return: $at('buildReturnStatement'),
-		yield: $at('buildYieldStatement'),
-		switch: $at('buildSwitchExpression'),
-		synchronized: $at('buildSynchronizedStatement'),
-		localVariable: $at('buildLocalVariableDeclaration'),
-		throw: $at('buildThrowStatement'),
-		try: tryStatement,
-		tryWithResources: $at('buildTryWithResourcesStatement')
-	} as const);
+	const statement: Overlay.Routes<Builders>['statement'] = Object.freeze(
+		Object.assign(delegate($at('buildExpressionStatement')), {
+			declaration: declaration,
+			expression: $at('buildExpressionStatement'),
+			labeled: $at('buildLabeledStatement'),
+			if: $at('buildIfStatement'),
+			while: $at('buildWhileStatement'),
+			for: forStatement,
+			enhancedFor: $at('buildEnhancedForStatement'),
+			block: $at('buildBlock'),
+			semi: TSKindId.Semi,
+			assert: assertStatement,
+			do: $at('buildDoStatement'),
+			break: $at('buildBreakStatement'),
+			continue: $at('buildContinueStatement'),
+			return: $at('buildReturnStatement'),
+			yield: $at('buildYieldStatement'),
+			switch: $at('buildSwitchExpression'),
+			synchronized: $at('buildSynchronizedStatement'),
+			localVariable: $at('buildLocalVariableDeclaration'),
+			throw: $at('buildThrowStatement'),
+			try: tryStatement,
+			tryWithResources: $at('buildTryWithResourcesStatement')
+		} as const)
+	);
 	const expression: Overlay.Routes<Builders>['expression'] = Object.freeze({
 		assignment: $at('buildAssignmentExpression'),
 		binary: $at('buildBinaryExpression'),
@@ -813,7 +804,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		update: updateExpression,
 		primary: primaryExpression,
 		unary: $at('buildUnaryExpression'),
-		cast: castExpression,
+		cast: $at('buildCastExpression'),
 		switch: $at('buildSwitchExpression')
 	} as const);
 	return Object.freeze({
@@ -822,7 +813,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		binaryIntegerLiteral: $at('buildBinaryIntegerLiteral'),
 		stringInterpolation: $at('buildStringInterpolation'),
 		multilineStringLiteralArm1: multilineStringLiteralArm1,
-		castExpression: castExpression,
+		castExpression: $at('buildCastExpression'),
 		assignmentExpression: $at('buildAssignmentExpression'),
 		binaryExpression: $at('buildBinaryExpression'),
 		instanceofExpression: $at('buildInstanceofExpression'),

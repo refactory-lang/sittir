@@ -37,7 +37,7 @@ import {
 } from '@sittir/common/utils';
 import type { NodeData, Received, RecordHandle, RecordPosition, TreeHandle } from '@sittir/common/utils';
 import type { ParsedRoot } from '@sittir/common/engine';
-import type { AnyUntypedNode as _UntypedNode, NativeSlots } from '@sittir/types';
+import type { AnyUntypedNode as _UntypedNode, NativeSlots, NonEmptyArray } from '@sittir/types';
 import { TSKindId } from './kinds.js';
 import type { EmptyProgram } from './types.js';
 import type * as T from './types-internal.js';
@@ -314,10 +314,14 @@ function viewCastExpression$types(this: RecordHandle) {
 	return viewSlots<T.Type>(this, 2, true);
 }
 function viewCastExpression$value(this: RecordHandle) {
-	return viewSlot<T.PrimaryExpression | T.LambdaExpression | undefined>(this, 3);
-}
-function viewCastExpression$castExpressionArm(this: RecordHandle) {
-	return viewSlot<T.CastExpressionArm | undefined>(this, 4);
+	return viewSlot<
+		| T.PrimaryExpression
+		| T.UnaryExpression
+		| T.UpdateExpression
+		| T.CastExpression
+		| T.SwitchExpression
+		| T.LambdaExpression
+	>(this, 3);
 }
 function viewCastExpression(data: RecordPosition, tree: TreeHandle): T.CastExpression.Parsed {
 	const node = {
@@ -332,7 +336,6 @@ function viewCastExpression(data: RecordPosition, tree: TreeHandle): T.CastExpre
 		$_layout: data.$_layout,
 		types: viewCastExpression$types,
 		value: viewCastExpression$value,
-		castExpressionArm: viewCastExpression$castExpressionArm,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -345,12 +348,7 @@ function viewCastExpression(data: RecordPosition, tree: TreeHandle): T.CastExpre
 		[Symbol.dispose]: handleDispose
 	};
 	(node as { [SELF]?: object })[SELF] = node;
-	node.$with = {
-		types: O.$with$types,
-		value: O.$with$value,
-		castExpressionArm: O.$with$castExpressionArm,
-		[RECEIVER]: node
-	};
+	node.$with = { types: O.$with$types, value: O.$with$value, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.CastExpression.Parsed;
 }
@@ -793,7 +791,9 @@ function viewObjectCreationExpression(data: RecordPosition, tree: TreeHandle): T
 }
 
 function viewUnqualifiedObjectCreationExpression$typeArguments(this: RecordHandle) {
-	return viewSlot<T.TypeArguments | undefined>(this, 2);
+	return viewSlot<
+		{ readonly $type: TSKindId.TypeArguments; readonly elements: () => NonEmptyArray<T.Type | T.Wildcard> } | undefined
+	>(this, 2);
 }
 function viewUnqualifiedObjectCreationExpression$annotations(this: RecordHandle) {
 	return viewSlots<T.MarkerAnnotation | T.Annotation>(this, 3, true);
@@ -1045,7 +1045,9 @@ function viewMethodReference$content(this: RecordHandle) {
 	return viewSlot<T.Type | T.PrimaryExpression | TSKindId.Super | T.QualifiedSuper>(this, 2);
 }
 function viewMethodReference$typeArguments(this: RecordHandle) {
-	return viewSlot<T.TypeArguments | undefined>(this, 3);
+	return viewSlot<
+		{ readonly $type: TSKindId.TypeArguments; readonly elements: () => NonEmptyArray<T.Type | T.Wildcard> } | undefined
+	>(this, 3);
 }
 function viewMethodReference$method(this: RecordHandle) {
 	return viewSlot<TSKindId.NewKeyword | T.Identifier>(this, 4);
@@ -6037,7 +6039,9 @@ function viewEnumConstants(data: RecordPosition, tree: TreeHandle): T.EnumConsta
 }
 
 function viewExplicitConstructorInvocationArm1$typeArguments(this: RecordHandle) {
-	return viewSlot<T.TypeArguments | undefined>(this, 2);
+	return viewSlot<
+		{ readonly $type: TSKindId.TypeArguments; readonly elements: () => NonEmptyArray<T.Type | T.Wildcard> } | undefined
+	>(this, 2);
 }
 function viewExplicitConstructorInvocationArm1$constructor_(this: RecordHandle) {
 	return childSlot(this, 3);
@@ -6079,7 +6083,9 @@ function viewExplicitConstructorInvocationArm2$object(this: RecordHandle) {
 	return viewSlot<T.PrimaryExpression>(this, 2);
 }
 function viewExplicitConstructorInvocationArm2$typeArguments(this: RecordHandle) {
-	return viewSlot<T.TypeArguments | undefined>(this, 3);
+	return viewSlot<
+		{ readonly $type: TSKindId.TypeArguments; readonly elements: () => NonEmptyArray<T.Type | T.Wildcard> } | undefined
+	>(this, 3);
 }
 function viewExplicitConstructorInvocationArm2(
 	data: RecordPosition,
@@ -6184,47 +6190,13 @@ function viewVariableInitializers(data: RecordPosition, tree: TreeHandle): T.Var
 	return node as unknown as T.VariableInitializers.Parsed;
 }
 
-function viewCastExpressionArm$type(this: RecordHandle) {
-	return viewSlot<T.Type>(this, 2);
-}
-function viewCastExpressionArm$value(this: RecordHandle) {
-	return viewSlot<T.Expression>(this, 3);
-}
-function viewCastExpressionArm(data: RecordPosition, tree: TreeHandle): T.CastExpressionArm.Parsed {
-	const node = {
-		$type: TSKindId.CastExpressionArm as const,
-		$tree: tree,
-		$at: data.$at,
-		$link: data.$link,
-		$cellWord: data.$cellWord,
-		$item: data.$item,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		type: viewCastExpressionArm$type,
-		value: viewCastExpressionArm$value,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	(node as { [SELF]?: object })[SELF] = node;
-	node.$with = { type: O.$with$type, value: O.$with$value, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.CastExpressionArm.Parsed;
-}
-
 function viewObjectCreationExpressionArm$primaryExpression(this: RecordHandle) {
 	return viewSlot<T.PrimaryExpression>(this, 2);
 }
 function viewObjectCreationExpressionArm$typeArguments(this: RecordHandle) {
-	return viewSlot<T.TypeArguments | undefined>(this, 3);
+	return viewSlot<
+		{ readonly $type: TSKindId.TypeArguments; readonly elements: () => NonEmptyArray<T.Type | T.Wildcard> } | undefined
+	>(this, 3);
 }
 function viewObjectCreationExpressionArm$annotations(this: RecordHandle) {
 	return viewSlots<T.MarkerAnnotation | T.Annotation>(this, 4, true);
@@ -6295,7 +6267,9 @@ function viewMethodInvocationArm$object(this: RecordHandle) {
 	return viewSlot<T.PrimaryExpression | TSKindId.Super | T.QualifiedSuper>(this, 2);
 }
 function viewMethodInvocationArm$typeArguments(this: RecordHandle) {
-	return viewSlot<T.TypeArguments | undefined>(this, 3);
+	return viewSlot<
+		{ readonly $type: TSKindId.TypeArguments; readonly elements: () => NonEmptyArray<T.Type | T.Wildcard> } | undefined
+	>(this, 3);
 }
 function viewMethodInvocationArm$property(this: RecordHandle) {
 	return viewSlot<T.Identifier>(this, 4);
@@ -6892,7 +6866,7 @@ function viewTryStatementFinally(data: RecordPosition, tree: TreeHandle): T.TryS
 }
 
 function viewUpdateExpressionPostfix$expression(this: RecordHandle) {
-	return viewSlot<T.Expression>(this, 2);
+	return viewSlot<T.PrimaryExpression | T.UpdateExpressionPostfix>(this, 2);
 }
 function viewUpdateExpressionPostfix$operator(this: RecordHandle) {
 	return childSlot(this, 3);
@@ -7030,6 +7004,8 @@ function viewRecord(data: RecordPosition, tree: TreeHandle): object | undefined 
 		case 194 /* MethodReference */:
 			return viewMethodReference(data, tree);
 		case 195 /* TypeArguments */:
+			return viewTypeArguments(data, tree);
+		case 335 /* TypeArguments */:
 			return viewTypeArguments(data, tree);
 		case 196 /* Wildcard */:
 			return viewWildcard(data, tree);
@@ -7255,43 +7231,41 @@ function viewRecord(data: RecordPosition, tree: TreeHandle): object | undefined 
 			return viewExplicitConstructorInvocationArm2(data, tree);
 		case 316 /* VariableInitializers */:
 			return viewVariableInitializers(data, tree);
-		case 317 /* CastExpressionArm */:
-			return viewCastExpressionArm(data, tree);
-		case 318 /* ObjectCreationExpressionArm */:
+		case 317 /* ObjectCreationExpressionArm */:
 			return viewObjectCreationExpressionArm(data, tree);
-		case 319 /* MethodInvocationArm */:
+		case 318 /* MethodInvocationArm */:
 			return viewMethodInvocationArm(data, tree);
-		case 320 /* WildcardBoundsArm */:
+		case 319 /* WildcardBoundsArm */:
 			return viewWildcardBoundsArm(data, tree);
-		case 321 /* SwitchLabelArm */:
+		case 320 /* SwitchLabelArm */:
 			return viewSwitchLabelArm(data, tree);
-		case 322 /* RecordPatternComponentArm */:
+		case 321 /* RecordPatternComponentArm */:
 			return viewRecordPatternComponentArm(data, tree);
-		case 323 /* AssertStatementArm */:
+		case 322 /* AssertStatementArm */:
 			return viewAssertStatementArm(data, tree);
-		case 324 /* ResourceArm */:
+		case 323 /* ResourceArm */:
 			return viewResourceArm(data, tree);
-		case 325 /* ForStatementArm */:
+		case 324 /* ForStatementArm */:
 			return viewForStatementArm(data, tree);
-		case 326 /* QualifiedSuper */:
+		case 325 /* QualifiedSuper */:
 			return viewQualifiedSuper(data, tree);
-		case 327 /* QualifiedThis */:
+		case 326 /* QualifiedThis */:
 			return viewQualifiedThis(data, tree);
-		case 328 /* FormalParametersReceiver */:
+		case 327 /* FormalParametersReceiver */:
 			return viewFormalParametersReceiver(data, tree);
-		case 329 /* FormalParametersList */:
+		case 328 /* FormalParametersList */:
 			return viewFormalParametersList(data, tree);
-		case 330 /* StringLiteralLine */:
+		case 329 /* StringLiteralLine */:
 			return viewStringLiteralLine(data, tree);
-		case 331 /* StringLiteralTextBlock */:
+		case 330 /* StringLiteralTextBlock */:
 			return viewStringLiteralTextBlock(data, tree);
-		case 332 /* TryStatementCatches */:
+		case 331 /* TryStatementCatches */:
 			return viewTryStatementCatches(data, tree);
-		case 333 /* TryStatementFinally */:
+		case 332 /* TryStatementFinally */:
 			return viewTryStatementFinally(data, tree);
-		case 334 /* UpdateExpressionPostfix */:
+		case 333 /* UpdateExpressionPostfix */:
 			return viewUpdateExpressionPostfix(data, tree);
-		case 335 /* UpdateExpressionPrefix */:
+		case 334 /* UpdateExpressionPrefix */:
 			return viewUpdateExpressionPrefix(data, tree);
 	}
 	return undefined;

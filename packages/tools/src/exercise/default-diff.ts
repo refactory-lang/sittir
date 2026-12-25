@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createEngine } from '@sittir/common';
+import type { Expression, StructExpression } from '@sittir/rust';
 import { isFactoryNode } from '@sittir/common/utils';
 import { emitFactorySourceText } from '../emit/factory-source.ts';
 import { languageByName } from '../languages.ts';
@@ -153,31 +154,38 @@ export function differences(
 	return { list, gaps, mismatches };
 }
 
-const BRANCH = /AddressNode::Branch \{ key: "(\w+)", path: "(?:[^"\\]|\\.)*", children: &\[$/;
-const LEAF = /AddressNode::(?:Spacing|Delimiter) \{ key: "(\w+)", sites: &\[(.*)\] \},?$/;
-const SITE_PATH = /path: "((?:[^"\\]|\\.)*)"/g;
+const optionsRsOf = (grammar: string): string => readFileSync(join(REPO_ROOT, 'rust', 'crates', `sittir-${grammar}`, 'src', 'render', 'options.rs'), 'utf8');
 
-export function sitesOf(grammar: string): Site[] {
-	const file = join(REPO_ROOT, 'rust', 'crates', `sittir-${grammar}`, 'src', 'render', 'options.rs');
-	const sites: Site[] = [];
-	const stack: string[] = [];
-	for (const raw of readFileSync(file, 'utf8').split('\n')) {
-		const line = raw.trim();
-		const branch = BRANCH.exec(line);
-		if (branch !== null) {
-			stack.push(branch[1]!);
-			continue;
-		}
-		if (/^\] \},?$/.test(line)) {
-			stack.pop();
-			continue;
-		}
-		const leaf = LEAF.exec(line);
-		if (leaf === null || stack.length === 0) continue;
-		const paths = [...leaf[2]!.matchAll(SITE_PATH)].map((match) => JSON.parse(`"${match[1]!}"`) as string);
-		if (paths.length > 0) sites.push({ keys: [...stack, leaf[1]!], paths });
-	}
-	return sites;
+export async function sitesOf(grammar: string, optionsRs: string = optionsRsOf(grammar)): Promise<Site[]> {
+	using rust = await createEngine(await languageByName('rust'));
+	const { kinds } = rust;
+
+	const stringOf = (value: Expression.Parsed): string => {
+		if (typeof value !== 'object' || value.$type !== kinds.StringLiteral) throw new Error(`default-diff: an address field of the ${grammar} options is no string`);
+		return JSON.parse(`"${[...value.elements()].map((element) => String(element)).join('')}"`) as string;
+	};
+	const structsOf = (value: Expression.Parsed): readonly StructExpression.Parsed[] => {
+		if (typeof value !== 'object' || value.$type !== kinds.ReferenceExpressionBare) throw new Error(`default-diff: an address list of the ${grammar} options is no slice`);
+		const array = value.argument();
+		if (typeof array !== 'object' || array.$type !== kinds.ArrayExpressionList) throw new Error(`default-diff: an address list of the ${grammar} options is no array`);
+		return [...array].filter((element) => typeof element === 'object' && element.$type === kinds.StructExpression);
+	};
+	const fieldsOf = (node: StructExpression.Parsed): ReadonlyMap<string, Expression.Parsed> =>
+		new Map([...node.body()].flatMap((field) => (typeof field === 'object' && field.$type === kinds.FieldInitializer ? [[String(field.name()), field.value()] as const] : [])));
+	const sitesBeneath = (node: StructExpression.Parsed, keys: readonly string[]): Site[] => {
+		const fields = fieldsOf(node);
+		const here = [...keys, stringOf(fields.get('key')!)];
+		const children = fields.get('children');
+		if (children !== undefined) return structsOf(children).flatMap((child) => sitesBeneath(child, here));
+		return [{ keys: here, paths: structsOf(fields.get('sites')!).map((site) => stringOf(fieldsOf(site).get('path')!)) }];
+	};
+
+	const sites = [...rust.parse(optionsRs).statements()].flatMap((statement) => {
+		if (typeof statement !== 'object' || statement.$type !== kinds.StaticItem || String(statement.name()) !== 'ADDRESSES') return [];
+		return structsOf(statement.value()!).flatMap((node) => sitesBeneath(node, []));
+	});
+	if (sites.length === 0) throw new Error(`default-diff: the ${grammar} options have no address`);
+	return sites.filter(({ paths }) => paths.length > 0);
 }
 
 export function optionsOf(site: Site, arm: number): Record<string, unknown> {
@@ -246,7 +254,7 @@ export async function defaultDiff(grammar: string, source: string, options: Defa
 		if (options.attribute !== false && baseIndices.size > 0) {
 			const wanted = new Set(base.list.filter((d) => !d.indentOnly).map((d) => d.sourceClass));
 			const seen = new Set<string>();
-			for (const site of sitesOf(grammar)) {
+			for (const site of await sitesOf(grammar)) {
 				for (const arm of ATTRIBUTION_ARMS) {
 					if (!wanted.has(arm)) continue;
 					const key = `${site.keys.join('.')}=${arm}`;

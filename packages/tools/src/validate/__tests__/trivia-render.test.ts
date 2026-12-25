@@ -180,7 +180,7 @@ describe('depth is one fact per position', () => {
 
 	it('opens one depth for a struct body whose template and list flank both open one', async () => {
 		const item = firstOf(rust.parse(`${struct}\n`).statements());
-		if (typeof item === 'number' || !rust.is.structItem(item) || item.$type !== rust.kinds.StructItemBrace) throw new Error('expected a struct item with a body');
+		if (typeof item === 'number' || !rust.is.structItem(item) || item.$type !== rust.kinds.StructItemNamed) throw new Error('expected a struct item with a body');
 		expect(await copy('rust', item)).toBe(struct);
 		const body = item.$query().$descendants.ofType(rust.kinds.FieldDeclarationList).at(0)!;
 		const edited = body.$with.elements(body.elements()!);
@@ -233,7 +233,7 @@ describe('depth is one fact per position', () => {
 		if (statement === undefined || typeof statement === 'number' || !rust.is.expressionStatement(statement)) throw new Error('expected an expression statement');
 		if (next === undefined) throw new Error('expected a second statement');
 		const wrapper = statement.content();
-		if (wrapper.$type !== rust.kinds.ExpressionStatementWithSemi) throw new Error('expected an expression with its semicolon');
+		if (wrapper.$type !== rust.kinds.ExpressionStatementTerminated) throw new Error('expected an expression with its semicolon');
 		const call = wrapper.expression();
 		if (typeof call === 'number' || !rust.is.callExpression(call)) throw new Error('expected a call');
 		const args = call.$query().$descendants.ofType(rust.kinds.Arguments).at(0)!;

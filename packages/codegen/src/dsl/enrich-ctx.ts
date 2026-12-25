@@ -79,6 +79,7 @@ interface EnrichCtxFields extends EnrichCtxInit {
 	readonly kwRules: Record<string, Rule>;
 	readonly clauseGroupRules: Record<string, Rule>;
 	readonly clauseDedupeMap: Record<string, string>;
+	readonly heldClauseDedupeMap: Record<string, string>;
 	readonly groupDedupeMap: Record<string, string>;
 	readonly ruleOrigins: Map<string, EnrichRuleOrigin>;
 	readonly isTextToken: (name: string) => boolean;
@@ -101,6 +102,7 @@ export class EnrichCtx implements EnrichCtxFields {
 	readonly kwRules: Record<string, Rule>;
 	readonly clauseGroupRules: Record<string, Rule>;
 	readonly clauseDedupeMap: Record<string, string>;
+	readonly heldClauseDedupeMap: Record<string, string>;
 	readonly groupDedupeMap: Record<string, string>;
 	readonly ruleOrigins: Map<string, EnrichRuleOrigin>;
 	readonly priorOrigins: ReadonlyMap<string, EnrichRuleOrigin>;
@@ -123,6 +125,7 @@ export class EnrichCtx implements EnrichCtxFields {
 		this.kwRules = fields.kwRules;
 		this.clauseGroupRules = fields.clauseGroupRules;
 		this.clauseDedupeMap = fields.clauseDedupeMap;
+		this.heldClauseDedupeMap = fields.heldClauseDedupeMap;
 		this.groupDedupeMap = fields.groupDedupeMap;
 		this.ruleOrigins = fields.ruleOrigins;
 		this.priorOrigins = fields.priorOrigins;
@@ -139,6 +142,7 @@ export class EnrichCtx implements EnrichCtxFields {
 			kwRules: {},
 			clauseGroupRules: {},
 			clauseDedupeMap: {},
+			heldClauseDedupeMap: {},
 			groupDedupeMap: {},
 			ruleOrigins: new Map(init.priorOrigins),
 			isTextToken: (name) => init.priorOrigins.get(name)?.kind === 'text',
@@ -153,6 +157,10 @@ export class EnrichCtx implements EnrichCtxFields {
 
 	withHoist(hoist: ClauseHoistState): EnrichCtx {
 		return new EnrichCtx({ ...this, hoist });
+	}
+
+	insideField(): EnrichCtx {
+		return new EnrichCtx({ ...this, clauseDedupeMap: this.heldClauseDedupeMap });
 	}
 
 	withSupertypes(names: Iterable<string>): EnrichCtx {

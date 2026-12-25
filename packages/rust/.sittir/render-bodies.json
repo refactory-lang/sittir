@@ -786,7 +786,11 @@
 		},
 		{
 			"kind": "slot",
-			"name": "operator"
+			"name": "operator",
+			"join": {
+				"previous": true,
+				"next": true
+			}
 		},
 		{
 			"kind": "seam",
@@ -2372,10 +2376,10 @@
 			"name": "content"
 		}
 	],
-	"expression_statement_with_semi": [
+	"expression_statement_terminated": [
 		{
 			"kind": "seam",
-			"field": "expression_statement_with_semi_before"
+			"field": "expression_statement_terminated_before"
 		},
 		{
 			"kind": "slot",
@@ -2391,7 +2395,7 @@
 		},
 		{
 			"kind": "seam",
-			"field": "expression_statement_with_semi_after"
+			"field": "expression_statement_terminated_after"
 		}
 	],
 	"extension_declaration_body": [
@@ -2983,10 +2987,10 @@
 			"field": "for_expression_after"
 		}
 	],
-	"foreign_mod_item_body": [
+	"foreign_mod_item": [
 		{
 			"kind": "seam",
-			"field": "foreign_mod_item_body_before"
+			"field": "foreign_mod_item_before"
 		},
 		{
 			"kind": "if",
@@ -3016,47 +3020,7 @@
 		},
 		{
 			"kind": "seam",
-			"field": "foreign_mod_item_body_after"
-		}
-	],
-	"foreign_mod_item_semi": [
-		{
-			"kind": "seam",
-			"field": "foreign_mod_item_semi_before"
-		},
-		{
-			"kind": "if",
-			"arms": [
-				{
-					"test": "unsafe",
-					"body": [
-						{
-							"kind": "slot",
-							"name": "unsafe"
-						},
-						{
-							"kind": "seam",
-							"field": "unsafe_after"
-						}
-					]
-				}
-			]
-		},
-		{
-			"kind": "slot",
-			"name": "extern_modifier"
-		},
-		{
-			"kind": "seam",
-			"field": "semi_before"
-		},
-		{
-			"kind": "text",
-			"text": ";"
-		},
-		{
-			"kind": "seam",
-			"field": "foreign_mod_item_semi_after"
+			"field": "foreign_mod_item_after"
 		}
 	],
 	"function_item": [
@@ -3491,10 +3455,10 @@
 			"field": "function_signature_item_after"
 		}
 	],
-	"function_type_fn_form": [
+	"function_type_pointer": [
 		{
 			"kind": "seam",
-			"field": "function_type_fn_form_before"
+			"field": "function_type_pointer_before"
 		},
 		{
 			"kind": "if",
@@ -3618,13 +3582,13 @@
 		},
 		{
 			"kind": "seam",
-			"field": "function_type_fn_form_after"
+			"field": "function_type_pointer_after"
 		}
 	],
-	"function_type_trait_form": [
+	"function_type_trait": [
 		{
 			"kind": "seam",
-			"field": "function_type_trait_form_before"
+			"field": "function_type_trait_before"
 		},
 		{
 			"kind": "slot",
@@ -3672,7 +3636,7 @@
 		},
 		{
 			"kind": "seam",
-			"field": "function_type_trait_form_after"
+			"field": "function_type_trait_after"
 		}
 	],
 	"gen_block": [
@@ -4999,10 +4963,10 @@
 			"field": "macro_invocation_after"
 		}
 	],
-	"match_arm_block_ending": [
+	"match_arm_block": [
 		{
 			"kind": "seam",
-			"field": "match_arm_block_ending_before"
+			"field": "match_arm_block_before"
 		},
 		{
 			"kind": "slot",
@@ -5038,13 +5002,13 @@
 		},
 		{
 			"kind": "seam",
-			"field": "match_arm_block_ending_after"
+			"field": "match_arm_block_after"
 		}
 	],
-	"match_arm_with_comma": [
+	"match_arm_expression": [
 		{
 			"kind": "seam",
-			"field": "match_arm_with_comma_before"
+			"field": "match_arm_expression_before"
 		},
 		{
 			"kind": "slot",
@@ -5088,7 +5052,7 @@
 		},
 		{
 			"kind": "seam",
-			"field": "match_arm_with_comma_after"
+			"field": "match_arm_expression_after"
 		}
 	],
 	"match_block": [
@@ -6109,10 +6073,10 @@
 			"field": "patterns_after"
 		}
 	],
-	"pointer_type_const": [
+	"pointer_type_immutable": [
 		{
 			"kind": "seam",
-			"field": "pointer_type_const_before"
+			"field": "pointer_type_immutable_before"
 		},
 		{
 			"kind": "text",
@@ -6140,13 +6104,13 @@
 		},
 		{
 			"kind": "seam",
-			"field": "pointer_type_const_after"
+			"field": "pointer_type_immutable_after"
 		}
 	],
-	"pointer_type_mut": [
+	"pointer_type_mutable": [
 		{
 			"kind": "seam",
-			"field": "pointer_type_mut_before"
+			"field": "pointer_type_mutable_before"
 		},
 		{
 			"kind": "text",
@@ -6174,7 +6138,7 @@
 		},
 		{
 			"kind": "seam",
-			"field": "pointer_type_mut_after"
+			"field": "pointer_type_mutable_after"
 		}
 	],
 	"qualified_identifier": [
@@ -6631,10 +6595,10 @@
 			"field": "reference_expression_bare_after"
 		}
 	],
-	"reference_expression_mut": [
+	"reference_expression_mutable": [
 		{
 			"kind": "seam",
-			"field": "reference_expression_mut_before"
+			"field": "reference_expression_mutable_before"
 		},
 		{
 			"kind": "text",
@@ -6662,13 +6626,13 @@
 		},
 		{
 			"kind": "seam",
-			"field": "reference_expression_mut_after"
+			"field": "reference_expression_mutable_after"
 		}
 	],
-	"reference_expression_raw_const": [
+	"reference_expression_raw": [
 		{
 			"kind": "seam",
-			"field": "reference_expression_raw_const_before"
+			"field": "reference_expression_raw_before"
 		},
 		{
 			"kind": "text",
@@ -6708,13 +6672,13 @@
 		},
 		{
 			"kind": "seam",
-			"field": "reference_expression_raw_const_after"
+			"field": "reference_expression_raw_after"
 		}
 	],
-	"reference_expression_raw_mut": [
+	"reference_expression_raw_mutable": [
 		{
 			"kind": "seam",
-			"field": "reference_expression_raw_mut_before"
+			"field": "reference_expression_raw_mutable_before"
 		},
 		{
 			"kind": "text",
@@ -6754,7 +6718,7 @@
 		},
 		{
 			"kind": "seam",
-			"field": "reference_expression_raw_mut_after"
+			"field": "reference_expression_raw_mutable_after"
 		}
 	],
 	"reference_pattern": [
@@ -7580,10 +7544,10 @@
 			"field": "struct_expression_after"
 		}
 	],
-	"struct_item_brace": [
+	"struct_item_named": [
 		{
 			"kind": "seam",
-			"field": "struct_item_brace_before"
+			"field": "struct_item_named_before"
 		},
 		{
 			"kind": "if",
@@ -7649,7 +7613,7 @@
 		},
 		{
 			"kind": "seam",
-			"field": "struct_item_brace_after"
+			"field": "struct_item_named_after"
 		}
 	],
 	"struct_item_tuple": [
@@ -9262,10 +9226,10 @@
 			"name": "content"
 		}
 	],
-	"visibility_modifier_pub": [
+	"visibility_modifier_public": [
 		{
 			"kind": "seam",
-			"field": "visibility_modifier_pub_before"
+			"field": "visibility_modifier_public_before"
 		},
 		{
 			"kind": "text",
@@ -9279,11 +9243,11 @@
 			"kind": "if",
 			"arms": [
 				{
-					"test": "visibility_modifier_pub_scope",
+					"test": "visibility_modifier_public_scope",
 					"body": [
 						{
 							"kind": "slot",
-							"name": "visibility_modifier_pub_scope"
+							"name": "visibility_modifier_public_scope"
 						}
 					]
 				}
@@ -9291,13 +9255,13 @@
 		},
 		{
 			"kind": "seam",
-			"field": "visibility_modifier_pub_after"
+			"field": "visibility_modifier_public_after"
 		}
 	],
-	"visibility_modifier_pub_scope": [
+	"visibility_modifier_public_scope": [
 		{
 			"kind": "seam",
-			"field": "visibility_modifier_pub_scope_before"
+			"field": "visibility_modifier_public_scope_before"
 		},
 		{
 			"kind": "text",
@@ -9321,13 +9285,13 @@
 		},
 		{
 			"kind": "seam",
-			"field": "visibility_modifier_pub_scope_after"
+			"field": "visibility_modifier_public_scope_after"
 		}
 	],
-	"visibility_modifier_pub_scope_in_path": [
+	"visibility_modifier_public_scope_path": [
 		{
 			"kind": "seam",
-			"field": "visibility_modifier_pub_scope_in_path_before"
+			"field": "visibility_modifier_public_scope_path_before"
 		},
 		{
 			"kind": "text",
@@ -9343,7 +9307,7 @@
 		},
 		{
 			"kind": "seam",
-			"field": "visibility_modifier_pub_scope_in_path_after"
+			"field": "visibility_modifier_public_scope_path_after"
 		}
 	],
 	"where_clause": [

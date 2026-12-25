@@ -3,10 +3,10 @@ import type { PinnedKinds } from './engine.ts';
 import { codeKit, pinnedGapsOf, type Annotated, type B, type Built, type Expression } from './code.ts';
 import type { EmitBuilt } from './index.ts';
 
-export function emitRenderEngine(builders: B, input: RenderEngineEmitInput, pin: string): EmitBuilt {
+export function emitRenderEngine(builders: B, input: RenderEngineEmitInput, pin: string, kinds: PinnedKinds): EmitBuilt {
 	const t = pinnedGapsOf(builders, pin);
 	const { id, dot, call, str, block, ret, typeRef, header, doc, specifier, typeSpecifier, imported, values, types } =
-		codeKit(t);
+		codeKit(t, kinds);
 	const { grammar, rootTypeName } = input;
 	const rootType = `${rootTypeName}Root`;
 	const engineType = typeRef('SittirEngine', rootType, 'Options', 'IndentChar');
@@ -18,7 +18,7 @@ export function emitRenderEngine(builders: B, input: RenderEngineEmitInput, pin:
 				const: true,
 				name: 'I',
 				constraint: t.constraint.extends('string'),
-				default: t.defaultType('string')
+				default: t.defaultType(kinds.StringKeyword)
 			})
 		),
 		parameters: t.formalParameters(
@@ -28,7 +28,7 @@ export function emitRenderEngine(builders: B, input: RenderEngineEmitInput, pin:
 					type: t.typeAnnotation(
 						typeRef(
 							'NativeEngineOptions',
-							t.intersectionType({ left: 'Options', right: typeRef('IndentOption', 'I', 'IndentChar') })
+							t.andTypeExpression('Options', typeRef('IndentOption', 'I', 'IndentChar'))
 						)
 					)
 				})
@@ -42,7 +42,7 @@ export function emitRenderEngine(builders: B, input: RenderEngineEmitInput, pin:
 					t.variableDeclaratorPlain({
 						name: 'result',
 						value: t.callExpressionCall({
-							function: id('createNativeEngine'),
+							callee: id('createNativeEngine'),
 							typeArguments: t.typeArguments(rootType, 'Options', 'IndentChar'),
 							arguments: t.arguments(
 								t.object(
@@ -65,7 +65,7 @@ export function emitRenderEngine(builders: B, input: RenderEngineEmitInput, pin:
 				consequence: block(
 					t.throwStatement(
 						t.newExpression({
-							function: 'Error',
+							callee: 'Error',
 							arguments: t.arguments(
 								t.templateString(
 									'native engine unavailable (no JS-engine fallback): ',
@@ -158,7 +158,7 @@ export function emitBackend(builders: B, input: BackendEmitInput, pin: string, k
 		literal,
 		member,
 		freeze
-	} = codeKit(t);
+	} = codeKit(t, kinds);
 	const { grammar, loader, binaryName, platformPackage, renderNodeAbi } = input;
 	const nil = t.null;
 	const literals = (...texts: string[]) => union(texts.map(literal));
@@ -195,7 +195,7 @@ export function emitBackend(builders: B, input: BackendEmitInput, pin: string, k
 	const not = (value: Expression) => t.unaryExpression({ operator: '!', argument: value });
 	const isForced = (value: string) => binary(id('forced'), '===', str(value));
 	const thrown = (message: Expression) =>
-		t.throwStatement(t.newExpression({ function: 'Error', arguments: t.arguments(message) }));
+		t.throwStatement(t.newExpression({ callee: 'Error', arguments: t.arguments(message) }));
 	const jsStatus = (...args: Expression[]) => call(id('createJsStatus'), ...args);
 	const nativeFailure = (forcedMessage: Expression, reason: Expression, ...more: Expression[]) => [
 		when(isForced('native'), block(thrown(forcedMessage))),
@@ -244,19 +244,13 @@ export function emitBackend(builders: B, input: BackendEmitInput, pin: string, k
 			exported(
 				alias(
 					'NativeBackendStatus',
-					t.intersectionType({
-						left: t.genericType({ name: 'NativeBackendStatusLike', typeArguments: t.typeArguments('NativeModule') }),
-						right: t.objectType.curly({ members: [member('hashMatch', t.literalType(t.true))] })
-					})
+					t.andTypeExpression(t.genericType({ type: 'NativeBackendStatusLike', typeArguments: t.typeArguments('NativeModule') }), t.objectType.curly({ members: [member('hashMatch', t.literalType(t.true))] }))
 				)
 			),
 			exported(
 				alias(
 					'JsBackendStatus',
-					t.intersectionType({
-						left: 'JsBackendStatusLike',
-						right: t.objectType.curly({ members: [member('reason', 'string')] })
-					})
+					t.andTypeExpression('JsBackendStatusLike', t.objectType.curly({ members: [member('reason', 'string')] }))
 				)
 			),
 			exported(alias('BackendStatus', union(['NativeBackendStatus', 'JsBackendStatus']))).$trivia.leading(
@@ -276,7 +270,7 @@ export function emitBackend(builders: B, input: BackendEmitInput, pin: string, k
 								parameters: t.formalParameters(
 									t.formalParametersElements(param('source', 'string'), param('pattern', 'string'))
 								),
-								returnType: t.typeAnnotation('string')
+								returnType: t.typeAnnotation(kinds.StringKeyword)
 							})
 						]
 					})
@@ -294,7 +288,7 @@ export function emitBackend(builders: B, input: BackendEmitInput, pin: string, k
 				t.interfaceDeclaration({
 					name: 'NativeModule',
 					extendsTypeClause: t.extendsTypeClause(
-						t.genericType({ name: 'NativeModuleLike', typeArguments: t.typeArguments('unknown', 'NativeEngine') })
+						t.genericType({ type: 'NativeModuleLike', typeArguments: t.typeArguments(kinds.UnknownKeyword, 'NativeEngine') })
 					),
 					body: t.interfaceBody.curly({
 						members: [
@@ -312,7 +306,7 @@ export function emitBackend(builders: B, input: BackendEmitInput, pin: string, k
 																t.propertySignature({
 																	optional: true,
 																	name: 'options',
-																	type: t.typeAnnotation('object')
+																	type: t.typeAnnotation(kinds.ObjectKeyword)
 																})
 															]
 														})
@@ -350,7 +344,7 @@ export function emitBackend(builders: B, input: BackendEmitInput, pin: string, k
 				call(
 					id('fileURLToPath'),
 					t.newExpression({
-						function: 'URL',
+						callee: 'URL',
 						arguments: t.arguments(str(`../native/${loader}`), dot(t.metaProperty.importMeta, 'url'))
 					})
 				)
@@ -444,7 +438,7 @@ export function emitBackend(builders: B, input: BackendEmitInput, pin: string, k
 				[],
 				union([
 					'NativeModule',
-					t.objectType.curly({ members: [t.propertySignature({ name: 'reason', type: t.typeAnnotation('string') })] })
+					t.objectType.curly({ members: [t.propertySignature({ name: 'reason', type: t.typeAnnotation(kinds.StringKeyword) })] })
 				]),
 				caught(
 					[
@@ -520,22 +514,22 @@ export function emitBackend(builders: B, input: BackendEmitInput, pin: string, k
 				),
 				t.lexicalDeclaration({
 					kind: 'let',
-					declarators: [t.variableDeclaratorPlain({ name: 'hashMatch', type: t.typeAnnotation('boolean') })]
+					declarators: [t.variableDeclaratorPlain({ name: 'hashMatch', type: t.typeAnnotation(kinds.BooleanKeyword) })]
 				}),
 				t.lexicalDeclaration({
 					kind: 'let',
-					declarators: [t.variableDeclaratorPlain({ name: 'nativeHash', type: t.typeAnnotation('string') })]
+					declarators: [t.variableDeclaratorPlain({ name: 'nativeHash', type: t.typeAnnotation(kinds.StringKeyword) })]
 				}),
 				t.lexicalDeclaration({
 					kind: 'let',
-					declarators: [t.variableDeclaratorPlain({ name: 'nativeRenderNodeAbi', type: t.typeAnnotation('number') })]
+					declarators: [t.variableDeclaratorPlain({ name: 'nativeRenderNodeAbi', type: t.typeAnnotation(kinds.NumberKeyword) })]
 				}),
 				caught(
 					[
 						variable(
 							'const',
 							'engine',
-							t.newExpression({ function: dot(id('loaded'), 'SittirEngine'), arguments: t.arguments() })
+							t.newExpression({ callee: dot(id('loaded'), 'SittirEngine'), arguments: t.arguments() })
 						),
 						set('nativeHash', dot(id('engine'), 'renderModuleHash')),
 						set('nativeRenderNodeAbi', dot(id('engine'), 'nativeRenderNodeAbi')),
@@ -643,9 +637,10 @@ export function emitBackend(builders: B, input: BackendEmitInput, pin: string, k
 	return { root, diagnostics: [] };
 }
 
-export function emitApi(builders: B, input: ApiEmitInput, pin: string): EmitBuilt {
+export function emitApi(builders: B, input: ApiEmitInput, pin: string, kinds: PinnedKinds): EmitBuilt {
 	const t = pinnedGapsOf(builders, pin);
 	const {
+		objectOf,
 		id,
 		dot,
 		call,
@@ -664,7 +659,7 @@ export function emitApi(builders: B, input: ApiEmitInput, pin: string): EmitBuil
 		member,
 		lambda,
 		freeze
-	} = codeKit(t);
+	} = codeKit(t, kinds);
 	const {
 		grammar,
 		api,
@@ -683,7 +678,7 @@ export function emitApi(builders: B, input: ApiEmitInput, pin: string): EmitBuil
 	const withPortable = (name: string, type: string): Annotated =>
 		portable === undefined
 			? typeQuery(name)
-			: t.intersectionType({ left: typeQuery(name), right: record(member('portable', type)) });
+			: t.andTypeExpression(typeQuery(name), record(member('portable', type)));
 	const loaded = (source: string, property: Expression) =>
 		call(dot(call(t.import, str(source)), 'then'), lambda(['m'], property));
 	const pair = (key: string, value: Expression) => t.pair({ key, value });
@@ -699,7 +694,7 @@ export function emitApi(builders: B, input: ApiEmitInput, pin: string): EmitBuil
 		return names.length === 0 ? [] : [values(`./factories/${module}.js`, ...names)];
 	});
 	const affixed = ({ open, close }: { readonly open: string; readonly close: string }) =>
-		t.templateLiteralType(open, t.templateType('string'), ...(close === '' ? [] : [close]));
+		t.templateLiteralType(open, t.templateType(kinds.StringKeyword), ...(close === '' ? [] : [close]));
 	const spelled = spelledTrivia.map((form) =>
 		t.object(
 			pair('open', str(form.open)),
@@ -743,7 +738,7 @@ export function emitApi(builders: B, input: ApiEmitInput, pin: string): EmitBuil
 					'is',
 					portable === undefined
 						? typeQuery('is')
-						: t.intersectionType({ left: typeQuery('is'), right: record(member('portable', 'PortableIs')) })
+						: t.andTypeExpression(typeQuery('is'), record(member('portable', 'PortableIs')))
 				),
 				member('kinds', withPortable('TSKindId', 'PortableKinds')),
 				member('types', typeRef('KindTypes', 'TypeKeyOf', 'NamespaceMap')),
@@ -753,11 +748,21 @@ export function emitApi(builders: B, input: ApiEmitInput, pin: string): EmitBuil
 				member('kindId', 'TSKindId'),
 				member(
 					'options',
-					t.intersectionType({ left: 'Options', right: typeRef('IndentOption', 'string', 'IndentChar') })
+					t.andTypeExpression('Options', typeRef('IndentOption', 'string', 'IndentChar'))
 				),
 				member('indentChar', 'IndentChar'),
-				member('empty', t.lookupType({ type: typeMap, indexType: literal('empty') })),
-				...bound.map(() => member('portable', record(member('kinds', 'PortableKinds'), member('is', 'PortableIs'))))
+				member('empty', t.lookupType({ objectType: typeMap, indexType: literal('empty') })),
+				...bound.map(({ map }) =>
+					member(
+						'portable',
+						record(
+							member('map', map.name),
+							member('kinds', 'PortableKinds'),
+							member('is', 'PortableIs'),
+							member('build', typeQuery('portableBuild'))
+						)
+					)
+				)
 			]
 		})
 	});
@@ -768,8 +773,8 @@ export function emitApi(builders: B, input: ApiEmitInput, pin: string): EmitBuil
 		pair(
 			'namespaces',
 			freeze(
-				t.object(
-					...builderModes.map(({ mode, module }) =>
+				objectOf(
+					builderModes.map(({ mode, module }) =>
 						pair(mode, lambda([], loaded(`./${module}.js`, dot(id('m'), 'ir'))))
 					)
 				)
@@ -789,7 +794,7 @@ export function emitApi(builders: B, input: ApiEmitInput, pin: string): EmitBuil
 			lambda(
 				['options'],
 				t.callExpressionCall({
-					function: id('nativeLanguageEngine'),
+					callee: id('nativeLanguageEngine'),
 					typeArguments: t.typeArguments(api, 'IndentChar'),
 					arguments: t.arguments(call(id('createRenderEngine'), id('options')))
 				})
@@ -803,7 +808,7 @@ export function emitApi(builders: B, input: ApiEmitInput, pin: string): EmitBuil
 					id('wrapNode'),
 					t.asExpression({
 						expression: id('root'),
-						type: t.intersectionType({ left: `${rootTypeName}Root`, right: 'ParsedRoot' })
+						type: t.andTypeExpression(`${rootTypeName}Root`, 'ParsedRoot')
 					}),
 					t.asExpression({ expression: id('tree'), type: 'TreeHandle' })
 				)
@@ -817,9 +822,17 @@ export function emitApi(builders: B, input: ApiEmitInput, pin: string): EmitBuil
 			)
 		),
 		pair('view', id('viewNode')),
-		...bound.flatMap(({ table }) => [
+		...bound.flatMap(({ build, project }) => [
 			pair('portable', id('rows')),
-			pair('portableBuild', lambda([], loaded(table, dot(id('m'), 'build')))),
+			pair(
+				'portableModules',
+				freeze(
+					t.object(
+						pair('build', lambda([], loaded(build, dot(id('m'), 'portableBuild')))),
+						pair('project', lambda([], loaded(project, dot(id('m'), 'project'))))
+					)
+				)
+			),
 			'queryModifiers',
 			'querySlotModifiers'
 		])
@@ -831,7 +844,7 @@ export function emitApi(builders: B, input: ApiEmitInput, pin: string): EmitBuil
 			imported('@sittir/common/engine', specifier('nativeLanguageEngine'), typeSpecifier('ParsedRoot')),
 			...modeImports,
 			imported('./is.js', specifier('isMember'), specifier('membersOf'), typeSpecifier('is')),
-			...bound.map(({ surface }) =>
+			...bound.flatMap(({ surface, build, map }) => [
 				imported(
 					surface,
 					specifier('rows'),
@@ -839,8 +852,10 @@ export function emitApi(builders: B, input: ApiEmitInput, pin: string): EmitBuil
 					specifier('querySlotModifiers'),
 					typeSpecifier('PortableIs'),
 					typeSpecifier('PortableKinds')
-				)
-			),
+				),
+				types(build, 'portableBuild'),
+				types(map.module, map.name)
+			]),
 			types('./kinds.js', 'TSKindId'),
 			types('./types.js', 'FixedTextKindId', 'TypeKeyOf', 'NamespaceMap', nodeType, typeMap),
 			types('./options.js', 'IndentChar', 'Options'),
@@ -865,7 +880,7 @@ export function emitApi(builders: B, input: ApiEmitInput, pin: string): EmitBuil
 							name: 'hooks',
 							type: t.typeAnnotation(hooksType()),
 							value: t.callExpressionCall({
-								function: dot(id('Object'), 'freeze'),
+								callee: dot(id('Object'), 'freeze'),
 								typeArguments: t.typeArguments(hooksType()),
 								arguments: t.arguments(hooks)
 							})

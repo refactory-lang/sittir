@@ -1476,14 +1476,14 @@ export function buildSwitchBody$data(children: Admit<T.SwitchSection[]>): Pick<T
 
 export function buildSwitchSection$data(
 	config: T.SwitchSection.Config
-): Pick<T.SwitchSection, '_switch_section_arm2' | '_statements'> {
-	const _switch_section_arm2 = kindIdStorage<NonNullable<T.SwitchSection['_switch_section_arm2']>>(
-		config.switchSectionArm2
+): Pick<T.SwitchSection, '_switch_section_case' | '_statements'> {
+	const _switch_section_case = kindIdStorage<NonNullable<T.SwitchSection['_switch_section_case']>>(
+		config.switchSectionCase
 	);
 	const _statements = listStorage<NonNullable<T.SwitchSection['_statements']>>(config.statements ?? [], kindIdStorage);
-	return { _switch_section_arm2, _statements } as unknown as Pick<
+	return { _switch_section_case, _statements } as unknown as Pick<
 		T.SwitchSection,
-		'_switch_section_arm2' | '_statements'
+		'_switch_section_case' | '_statements'
 	>;
 }
 
@@ -1720,66 +1720,9 @@ export function buildParenthesizedPatternWithDesignation$data(
 	>;
 }
 
-export function buildConstantPattern$data(
-	value: Admit<
-		| T.BinaryExpression
-		| T.DefaultExpression
-		| T.InterpolatedStringExpression
-		| T.ParenthesizedExpression
-		| T.PostfixUnaryExpression
-		| T.PrefixUnaryExpression
-		| T.SizeofExpression
-		| T.TupleExpression
-		| T.TypeofExpression
-		| T.MemberAccessExpression
-		| T.NameInvocationPattern
-		| T.ComplexInvocationExpression
-		| T.CastExpression
-		| T.Identifier
-		| T.GenericName
-		| T.Literal
-	>
-): Pick<T.ConstantPattern, '_content'> {
-	const _content = kindIdStorage<NonNullable<T.ConstantPattern['_content']>>(value);
-	return { _content } as unknown as Pick<T.ConstantPattern, '_content'>;
-}
-
-export function buildNameInvocationPattern$data(
-	config: T.NameInvocationPattern.Config,
-	buildArgumentList: (...args: any[]) => Admit<T.ArgumentList>
-): Pick<T.NameInvocationPattern, '_function' | '_arguments'> {
-	const _function = config.function;
-	const _arguments = orDefault(
-		wrapHoisted(
-			config.arguments,
-			(v: readonly never[]) =>
-				v.length === 0
-					? buildArgumentList()
-					: (buildArgumentList as unknown as (...items: never[]) => never)(...(v as never[])),
-			TSKindId.ArgumentList
-		),
-		() => buildArgumentList()
-	);
-	return { _function, _arguments } as unknown as Pick<T.NameInvocationPattern, '_function' | '_arguments'>;
-}
-
-export function buildComplexInvocationExpression$data(
-	config: T.ComplexInvocationExpression.Config,
-	buildArgumentList: (...args: any[]) => Admit<T.ArgumentList>
-): Pick<T.ComplexInvocationExpression, '_function' | '_arguments'> {
-	const _function = config.function;
-	const _arguments = orDefault(
-		wrapHoisted(
-			config.arguments,
-			(v: readonly never[]) =>
-				v.length === 0
-					? buildArgumentList()
-					: (buildArgumentList as unknown as (...items: never[]) => never)(...(v as never[])),
-			TSKindId.ArgumentList
-		),
-		() => buildArgumentList()
-	);
-	return { _function, _arguments } as unknown as Pick<T.ComplexInvocationExpression, '_function' | '_arguments'>;
+export function buildConstantPattern$data(value: Admit<T.Expression>): Pick<T.ConstantPattern, '_expression'> {
+	const _expression = kindIdStorage<NonNullable<T.ConstantPattern['_expression']>>(value);
+	return { _expression } as unknown as Pick<T.ConstantPattern, '_expression'>;
 }
 
 export function buildParenthesizedPattern$data(value: Admit<T.Pattern>): Pick<T.ParenthesizedPattern, '_pattern'> {
@@ -1950,10 +1893,45 @@ export function buildPrefixUnaryExpression$data(
 }
 
 export function buildPointerIndirectionExpression$data(
-	value: Admit<T.LvalueExpression>
-): Pick<T.PointerIndirectionExpression, '_lvalue_expression'> {
-	const _lvalue_expression = kindIdStorage<NonNullable<T.PointerIndirectionExpression['_lvalue_expression']>>(value);
-	return { _lvalue_expression } as unknown as Pick<T.PointerIndirectionExpression, '_lvalue_expression'>;
+	value: Admit<
+		| TSKindId.BaseKeyword
+		| TSKindId.ThisKeyword
+		| T.Identifier
+		| T.GenericName
+		| T.Literal
+		| T.InterpolatedStringExpression
+		| T.ParenthesizedExpression
+		| T.ParenthesizedLvalueExpression
+		| T.TupleExpression
+		| T.MemberAccessExpression
+		| T.ConditionalAccessExpression
+		| T.InvocationExpression
+		| T.ElementAccessExpression
+		| T.PostfixUnaryExpression
+		| T.ObjectCreationExpression
+		| T.ImplicitObjectCreationExpression
+		| T.AnonymousObjectCreationExpression
+		| T.ArrayCreationExpression
+		| T.ImplicitArrayCreationExpression
+		| T.StackallocExpression
+		| T.ImplicitStackallocExpression
+		| T.CollectionExpression
+		| T.AnonymousMethodExpression
+		| T.CheckedExpression
+		| T.DefaultExpression
+		| T.SizeofExpression
+		| T.TypeofExpression
+		| T.MakerefExpression
+		| T.ReftypeExpression
+		| T.RefvalueExpression
+		| T.PrefixUnaryExpression
+		| T.CastExpression
+		| T.AwaitExpression
+		| T.PointerIndirectionExpression
+	>
+): Pick<T.PointerIndirectionExpression, '_expression'> {
+	const _expression = kindIdStorage<NonNullable<T.PointerIndirectionExpression['_expression']>>(value);
+	return { _expression } as unknown as Pick<T.PointerIndirectionExpression, '_expression'>;
 }
 
 export function buildQueryExpression$data(
@@ -3268,27 +3246,11 @@ export function buildForStatementConditionsInitializer$data(
 	return { _content } as unknown as Pick<T.ForStatementConditionsInitializer, '_content'>;
 }
 
-export function buildSwitchSectionArm1$data(
-	config: T.SwitchSectionArm1.Config,
-	buildWhenClause: (...args: any[]) => Admit<T.WhenClause>
-): Pick<T.SwitchSectionArm1, '_pattern' | '_when_clause'> {
-	const _pattern = kindIdStorage<NonNullable<T.SwitchSectionArm1['_pattern']>>(config.pattern);
-	const _when_clause = wrapHoisted(config.whenClause, (v: never) => buildWhenClause(v), TSKindId.WhenClause);
-	return { _pattern, _when_clause } as unknown as Pick<T.SwitchSectionArm1, '_pattern' | '_when_clause'>;
-}
-
-export function buildSwitchSectionArm2$data(
-	value: Admit<T.Expression | T.SwitchSectionArm1>
-): Pick<T.SwitchSectionArm2, '_content'> {
-	const _content = kindIdStorage<NonNullable<T.SwitchSectionArm2['_content']>>(value);
-	return { _content } as unknown as Pick<T.SwitchSectionArm2, '_content'>;
-}
-
 export function buildListPatternElements$data(
-	elements: NonEmptyArray<Admit<T.Pattern | TSKindId.DotDot>>,
+	elements: NonEmptyArray<Admit<T.Pattern | T.SlicePattern | TSKindId.DotDot>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): Pick<T.ListPatternElements, '_item' | '_delimiter'> {
-	const _item = rejectBareText(elements, 'ListPatternElements.items', 'a built Pattern');
+	const _item = rejectBareText(elements, 'ListPatternElements.items', 'a built Pattern / SlicePattern');
 	const _delimiter = options.delimiter;
 	return { _item, _delimiter } as unknown as Pick<T.ListPatternElements, '_item' | '_delimiter'>;
 }
@@ -3492,6 +3454,11 @@ export function buildAnonymousObjectMemberDeclaratorArm$data(
 	return { _name, _value } as unknown as Pick<T.AnonymousObjectMemberDeclaratorArm, '_name' | '_value'>;
 }
 
+export function buildSlicePattern$data(value: Admit<T.Pattern>): Pick<T.SlicePattern, '_pattern'> {
+	const _pattern = kindIdStorage<NonNullable<T.SlicePattern['_pattern']>>(value);
+	return { _pattern } as unknown as Pick<T.SlicePattern, '_pattern'>;
+}
+
 export function buildOrdering$data(config: ConfigOf<T.Ordering>): Pick<T.Ordering, '_expression' | '_direction'> {
 	const _expression = kindIdStorage<NonNullable<T.Ordering['_expression']>>(config.expression);
 	const _direction = kindIdStorage<NonNullable<T.Ordering['_direction']>>(config.direction);
@@ -3680,6 +3647,15 @@ export function buildUsingDirectiveAlias$data(
 	const _name = config.name;
 	const _type = kindIdStorage<NonNullable<T.UsingDirectiveAlias['_type']>>(config.type);
 	return { _name, _type } as unknown as Pick<T.UsingDirectiveAlias, '_name' | '_type'>;
+}
+
+export function buildSwitchSectionCase$data(
+	config: T.SwitchSectionCase.Config,
+	buildWhenClause: (...args: any[]) => Admit<T.WhenClause>
+): Pick<T.SwitchSectionCase, '_pattern' | '_when_clause'> {
+	const _pattern = kindIdStorage<NonNullable<T.SwitchSectionCase['_pattern']>>(config.pattern);
+	const _when_clause = wrapHoisted(config.whenClause, (v: never) => buildWhenClause(v), TSKindId.WhenClause);
+	return { _pattern, _when_clause } as unknown as Pick<T.SwitchSectionCase, '_pattern' | '_when_clause'>;
 }
 
 export function buildInterpolationRegularStart$text(text: string): string {

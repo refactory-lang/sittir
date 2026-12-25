@@ -50,7 +50,7 @@ using rs = await rust.createEngine();
 using strict = await rust.createEngine({ api: 'strict' });
 
 const fn = strict.build.statement.function({
-  visibilityModifier: strict.build.visibilityModifier.pub(),
+  visibilityModifier: strict.build.visibilityModifier.public(),
   name: strict.build.identifier('main'),
   parameters: undefined,
   body: strict.build.block()
@@ -273,15 +273,18 @@ Render runs the generated per-kind render bodies in the native engine. An
 edited node writes its own children through those bodies and renders every
 untouched child from the bytes it was read from. Layout that the language
 leaves open (indentation, spacing, line breaks) comes from render options.
-A parsed tree's own preferences are inferred from its source, so edits match
-the file around them.
+Parsed with `adoptStyle: true`, a file's own indentation and line breaks become
+the engine's options, so edits match the file around them.
 
-#### Portable preview
+#### Portable engine
 
-`rust.createEngine({ api: 'portable' })` returns an engine over the
-cross-language vocabulary. It provides vocabulary kinds and guards over the
-same parsed nodes, mapped through each grammar's bindings overlay. Portable
-reading and building are planned.
+`python.createEngine({ api: 'portable' })` returns an engine over the
+cross-language vocabulary, mapped through each grammar's bindings overlay. It
+parses source into plain structures named by vocabulary path, the same shapes
+in every language, and has one build function per path. A node the vocabulary
+has no path for stays in its slot as the node itself. Python, Rust and
+TypeScript build what they read. Java and Go read as much, and build only some
+of their paths so far.
 
 ## Development
 

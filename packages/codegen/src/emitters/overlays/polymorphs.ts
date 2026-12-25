@@ -1,19 +1,20 @@
 import { asciiJson } from '../../util/generated-source.ts';
 import { isBlankVariantName } from '@sittir/model/variant';
-import type { PortableMountCall } from '@sittir/types';
+import type { PortableMountCall } from '@sittir/model/portable-table';
 import { emitShapeFailure } from '../../compiler/diagnostics/emit-diagnostics.ts';
 import type { NodeMap } from '../../compiler/types.ts';
 import type { InnerSideCtx } from '../../compiler/model/trivia.ts';
-import { AbstractAssembledCompound, AssembledEnum, AssembledList, AssembledSupertype, delimiterPreferenceOf, isKindIdStored, isNodeRef, isRequired, separatorRequired, slotFilledWhenOmitted, storageKindOfRef, storageNodeOf, type AssembledNode } from '../../compiler/model/node-map.ts';
+import { AbstractAssembledCompound, AssembledEnum, AssembledList, AssembledSupertype, delimiterPreferenceOf, isKindIdStored, isNodeRef, isRequired, separatorRequired, slotFilledWhenOmitted, storageKindOfRef, storageNodeOf, type AssembledNode, type AssembledNonterminal } from '../../compiler/model/node-map.ts';
+import { pascalCase } from '../../compiler/model/casing.ts';
 import type { KindEnumEntry } from '../../compiler/model/kind-discriminant.ts';
 import { coercerShadow, leadingOptionsOf, functionTypeOf, plainParams, refusingParam, seatDeclaration, withTrailingParam, type LeadingOptions, type LooseRefusal, type Parameter, type RefusingParams } from '../shared.ts';
 import { quoteKey } from '../../util/identifier-shape.ts';
 import { classifyFactoryShape, ownTextLeaf, registeredSlots, resolveDirectFactorySlot } from '../../compiler/model/shared.ts';
 import { looseRefusal, numericSeatRefusal } from '../interior.ts';
-import { foldBuiltType, foldSlotsOf, heldArgumentsType, leadingOptionsSplit, listHasOptions, omitRegistered, rowTuple, valueKindIdExpr, valueStorageExpr, type ArgumentRow, type BuiltTypeSurface, type FoldInput } from '../factories.ts';
+import { foldBuiltType, foldSlotsOf, heldArgumentsType, leadingOptionsSplit, listHasOptions, omitRegistered, rowTuple, valueKindEntry, valueKindIdExpr, valueStorageExpr, type ArgumentRow, type BuiltTypeSurface, type FoldInput } from '../factories.ts';
 import { coOptionalBranchOfNode, formArgumentsOf, type FormArguments } from '../../compiler/model/factories.ts';
 import { defaultFormOf, pinnedPropertiesOf, type BuilderForm, type SlotPin } from '../../compiler/model/refine-forms.ts';
-import { kindDiscriminantExpr, kindDiscriminantType } from '../kind-discriminant.ts';
+import { kindDiscriminantExpr, kindDiscriminantType, kindIdRef } from '../kind-discriminant.ts';
 import type { TypeExpression } from '../inputs/type-expression.ts';
 import type { ValueExpression } from '../inputs/value-expression.ts';
 import { genericType, printTypeExpression, replaceTypeIdentifiers, typeIdentifier, typeofType, verbatimType } from '../type-expression.ts';
@@ -160,14 +161,23 @@ interface OverlayChunk {
 	readonly uses: ReadonlySet<string>;
 }
 
-function inDependencyOrder(chunks: readonly OverlayChunk[]): OverlayChunk[] {
+export function inDependencyOrder<C extends { readonly kind: string; readonly uses: ReadonlySet<string> }>(chunks: readonly C[]): C[] {
 	const provided = new Set(chunks.map((chunk) => chunk.kind));
 	const placed = new Set<string>();
 	const pending = [...chunks];
-	const ordered: OverlayChunk[] = [];
+	const ordered: C[] = [];
 	while (pending.length > 0) {
 		const ready = pending.findIndex((chunk) => [...chunk.uses].every((kind) => kind === chunk.kind || !provided.has(kind) || placed.has(kind)));
-		const [next] = pending.splice(ready === -1 ? 0 : ready, 1);
+		if (ready === -1) {
+			const waiting = pending.map((chunk) => chunk.kind);
+			throw emitShapeFailure({
+				code: 'overlay-dependency-cycle',
+				ownerKind: waiting[0]!,
+				message: `the build overlay has no order: each of '${waiting.join("', '")}' reads the wiring of another of them before it is declared`,
+				details: { kinds: waiting }
+			});
+		}
+		const [next] = pending.splice(ready, 1);
 		placed.add(next!.kind);
 		ordered.push(next!);
 	}
@@ -824,7 +834,7 @@ function tupleShape(k: string, m: string, optional: boolean): SeatShape {
 			`	return (config?: unknown, ${OPTS}): ReturnType<PF> => {`,
 			`		if (config === undefined) return ${CALL_PO('config')};`,
 			`		const seat = _o(config)[${asciiJson(k)}];`,
-			`		if (!Array.isArray(seat)) return ${CALL_PO('config')};`,
+			`		if (!Array.isArray(seat) || seat.length === 0) return ${CALL_PO('config')};`,
 			`		return ${CALL_PO(`{ ..._o(config), ${k}: ${CALL_C}(...seat) }`)};`,
 			`	};`,
 			`};`
@@ -1006,10 +1016,13 @@ function formRowOf(node: AssembledNode, { given, optional }: ReadForm, config: s
 	return given.shape !== 'forwarded' ? own : `${own} | ${printTypeExpression(heldArgumentsType(given.slot, given.target, surface, nodeMap, kindEntries))}`;
 }
 
-export function formRowsOf(node: AssembledNode, form: BuilderForm, configType: string, wires: PolymorphWires): Pick<BuiltTypeSurface, 'buildArgs' | 'looseArgs'> {
-	const read = readFormOf(node, form, [], wires);
-	const loose = withoutPins(`T.${node.typeName}.${read.given.shape === 'config' ? 'Loose' : 'LooseConfig'}`, read.pins);
-	return { buildArgs: formRowOf(node, read, configType, undefined, 'BuildArgs', wires), looseArgs: formRowOf(node, read, loose, loose, 'LooseArgs', wires) };
+export const formTypeName = (form: Pick<BuilderForm, 'name'>): string => pascalCase(form.name);
+
+export function pinnedReads(pins: readonly SlotPin[], nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly { readonly slot: AssembledNonterminal; readonly entry: KindEnumEntry }[] {
+	return pins.flatMap(({ slot, storage }) => {
+		const entry = valueKindEntry(storage, resolveFieldStorageInfo(slot, nodeMap), kindEntries);
+		return entry === undefined ? [] : [{ slot, entry }];
+	});
 }
 
 function formParams({ given, pins, optional }: ReadForm, parentType: string, childType: string | undefined, loose: LooseRefusal, words: TypeExpression | undefined): RefusingParams {
@@ -1083,12 +1096,7 @@ function foldTypeHolding(node: AssembledNode, known: Extract<FoldInput, { readon
 }
 
 function foldTypeOfPins(node: AssembledNode, pins: readonly SlotPin[], wires: PolymorphWires): string | undefined {
-	const { nodeMap, kindEntries } = wires;
-	const reads = pins.flatMap(({ slot, storage }) => {
-		const param = valueKindIdExpr(storage, resolveFieldStorageInfo(slot, nodeMap), kindEntries);
-		return param === undefined ? [] : [{ slot, param }];
-	});
-	return foldTypeHolding(node, reads, wires);
+	return foldTypeHolding(node, pinnedReads(pins, wires.nodeMap, wires.kindEntries).map(({ slot, entry }) => ({ slot, param: kindIdRef(entry) })), wires);
 }
 
 function emitForm(parent: AssembledNode, parentKey: string, form: BuilderForm, wires: PolymorphWires, refs: FlavorRefs, built: string | undefined): SubEmission {
@@ -1212,7 +1220,7 @@ export function emitPolymorphsOverlay(
 		}
 		const seated = wireSet.branched === true ? composeBranch(wireSet, wires, config, out) : composeSeats(seats, wireSet, wires, config, out);
 		const presetOn = seats.length > 0 || wireSet.branched === true ? seated?.refs : undefined;
-		const forms = (wireSet.forms ?? []).map((form) => ({ key: form.name, ...emitForm(wireSet.node, wireSet.parentKey, form, wires, presetOn ?? parentRefs(wireSet.node, wires.coerceEmitted), foldTypeOfPins(wireSet.node, form.pins, wires)) }));
+		const forms = (wireSet.forms ?? []).map((form) => ({ key: form.name, ...emitForm(wireSet.node, wireSet.parentKey, form, wires, presetOn ?? parentRefs(wireSet.node, wires.coerceEmitted), foldTypeOfPins(wireSet.node, form.pins, wires) ?? `T.${wireSet.node.typeName}.${formTypeName(form)}.Bound`) }));
 		if (seated !== undefined) for (const seat of seats) if (seat.child.set !== undefined) uses.add(seat.child.set);
 		const formEntries = forms.map((emission): Member => {
 			out.combinators.push(...emission.method);

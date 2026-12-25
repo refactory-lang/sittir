@@ -223,7 +223,11 @@ export function buildElseClause(
 }
 
 export function buildIfStatement(config: T.IfStatement.Config): T.IfStatement.Bound {
-	const { _condition, _consequence, _alternative } = D.buildIfStatement$data(config, buildElseClause);
+	const { _condition, _consequence, _alternative } = D.buildIfStatement$data(
+		config,
+		buildParenthesizedExpression,
+		buildElseClause
+	);
 	return stageNode(TSKindId.IfStatement as const, {
 		_condition,
 		_consequence,
@@ -232,7 +236,7 @@ export function buildIfStatement(config: T.IfStatement.Config): T.IfStatement.Bo
 }
 
 export function buildSwitchStatement(config: T.SwitchStatement.Config): T.SwitchStatement.Bound {
-	const { _value, _body } = D.buildSwitchStatement$data(config, buildSwitchBody);
+	const { _value, _body } = D.buildSwitchStatement$data(config, buildParenthesizedExpression, buildSwitchBody);
 	return stageNode(TSKindId.SwitchStatement as const, { _value, _body }) as unknown as T.SwitchStatement.Bound;
 }
 
@@ -258,12 +262,12 @@ export function buildForInStatement(config: T.ForInStatement.Config): T.ForInSta
 }
 
 export function buildWhileStatement(config: T.WhileStatement.Config): T.WhileStatement.Bound {
-	const { _condition, _body } = D.buildWhileStatement$data(config);
+	const { _condition, _body } = D.buildWhileStatement$data(config, buildParenthesizedExpression);
 	return stageNode(TSKindId.WhileStatement as const, { _condition, _body }) as unknown as T.WhileStatement.Bound;
 }
 
 export function buildDoStatement(config: T.DoStatement.Config, options?: T.DoStatement.Options): T.DoStatement.Bound {
-	const { _body, _condition, _terminator } = D.buildDoStatement$data(config, options);
+	const { _body, _condition, _terminator } = D.buildDoStatement$data(config, options, buildParenthesizedExpression);
 	return stageNode(TSKindId.DoStatement as const, { _body, _condition, _terminator }) as unknown as T.DoStatement.Bound;
 }
 
@@ -273,7 +277,7 @@ export function buildTryStatement(config: Partial<T.TryStatement.Config> = {}): 
 }
 
 export function buildWithStatement(config: T.WithStatement.Config): T.WithStatement.Bound {
-	const { _object, _body } = D.buildWithStatement$data(config);
+	const { _object, _body } = D.buildWithStatement$data(config, buildParenthesizedExpression);
 	return stageNode(TSKindId.WithStatement as const, { _object, _body }) as unknown as T.WithStatement.Bound;
 }
 
@@ -392,6 +396,15 @@ export function buildFinallyClause(...args: unknown[]) {
 function _buildFinallyClause(value?: Admit<T.StatementBlock>): T.FinallyClause.Bound {
 	const { _body } = D.buildFinallyClause$data(value);
 	return stageNode(TSKindId.FinallyClause as const, { _body }) as unknown as T.FinallyClause.Bound;
+}
+
+export function buildParenthesizedExpression(
+	value: Admit<T.Expression | T.SequenceExpression>
+): T.ParenthesizedExpression.Bound {
+	const { _expression } = D.buildParenthesizedExpression$data(value);
+	return stageNode(TSKindId.ParenthesizedExpression as const, {
+		_expression
+	}) as unknown as T.ParenthesizedExpression.Bound;
 }
 
 export function buildYieldExpression(value?: Admit<T.YieldExpressionDelegate | T.Expression>): T.YieldExpression.Bound {
@@ -823,7 +836,7 @@ export function buildArguments(...args: unknown[]): T.Arguments.Bound {
 }
 
 export function buildDecorator(
-	value: Admit<T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression>
+	value: Admit<T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.ParenthesizedExpression>
 ): T.Decorator.Bound {
 	const { _expression } = D.buildDecorator$data(value);
 	return stageNode(TSKindId.Decorator as const, { _expression }) as unknown as T.Decorator.Bound;
@@ -928,7 +941,9 @@ export function buildComputedPropertyName(value: Admit<T.Expression>): T.Compute
 	return stageNode(TSKindId.ComputedPropertyName as const, { _expression }) as unknown as T.ComputedPropertyName.Bound;
 }
 
-export function buildNonNullExpression(value: Admit<T.Expression>): T.NonNullExpression.Bound {
+export function buildNonNullExpression(
+	value: Admit<T.PrimaryExpression | T.NewExpression | T.InstantiationExpression>
+): T.NonNullExpression.Bound {
 	const { _expression } = D.buildNonNullExpression$data(value);
 	return stageNode(TSKindId.NonNullExpression as const, { _expression }) as unknown as T.NonNullExpression.Bound;
 }
@@ -952,15 +967,6 @@ export function buildFunctionSignature(
 		_return_type,
 		_terminator
 	}) as unknown as T.FunctionSignature.Bound;
-}
-
-export function buildDecoratorParenthesizedExpression(
-	value: Admit<T.Expression | T.SequenceExpression>
-): T.DecoratorParenthesizedExpression.Bound {
-	const { _expression } = D.buildDecoratorParenthesizedExpression$data(value);
-	return stageNode(TSKindId.DecoratorParenthesizedExpression as const, {
-		_expression
-	}) as unknown as T.DecoratorParenthesizedExpression.Bound;
 }
 
 export function buildTypeAssertion(config: T.TypeAssertion.Config): T.TypeAssertion.Bound {
@@ -2199,14 +2205,12 @@ function _buildAmbientDeclarationGlobal(value?: Admit<T.StatementBlock>): T.Ambi
 	}) as unknown as T.AmbientDeclarationGlobal.Bound;
 }
 
-export function buildImportStatementClauseFrom(
-	config: T.ImportStatementClauseFrom.Config
-): T.ImportStatementClauseFrom.Bound {
-	const { _import_clause, _source } = D.buildImportStatementClauseFrom$data(config, buildImportClause);
-	return stageNode(TSKindId.ImportStatementClauseFrom as const, {
+export function buildImportStatementClause(config: T.ImportStatementClause.Config): T.ImportStatementClause.Bound {
+	const { _import_clause, _source } = D.buildImportStatementClause$data(config, buildImportClause);
+	return stageNode(TSKindId.ImportStatementClause as const, {
 		_import_clause,
 		_source
-	}) as unknown as T.ImportStatementClauseFrom.Bound;
+	}) as unknown as T.ImportStatementClause.Bound;
 }
 
 export function buildYieldExpressionDelegate(value: Admit<T.Expression>): T.YieldExpressionDelegate.Bound {
@@ -2226,75 +2230,24 @@ export function buildImportSpecifierName(config: T.ImportSpecifierName.Config): 
 	}) as unknown as T.ImportSpecifierName.Bound;
 }
 
-export function buildImportSpecifierAs(config: T.ImportSpecifierAs.Config): T.ImportSpecifierAs.Bound {
-	const { _type_only, _export, _name } = D.buildImportSpecifierAs$data(config);
-	return stageNode(TSKindId.ImportSpecifierAs as const, {
+export function buildImportSpecifierRenamed(config: T.ImportSpecifierRenamed.Config): T.ImportSpecifierRenamed.Bound {
+	const { _type_only, _export, _name } = D.buildImportSpecifierRenamed$data(config);
+	return stageNode(TSKindId.ImportSpecifierRenamed as const, {
 		_type_only,
 		_export,
 		_name
-	}) as unknown as T.ImportSpecifierAs.Bound;
+	}) as unknown as T.ImportSpecifierRenamed.Bound;
 }
 
-export function buildParenthesizedExpressionTyped(
-	config: T.ParenthesizedExpressionTyped.Config
-): T.ParenthesizedExpressionTyped.Bound {
-	const { _expression, _type } = D.buildParenthesizedExpressionTyped$data(config, buildTypeAnnotation);
-	return stageNode(TSKindId.ParenthesizedExpressionTyped as const, {
-		_expression,
-		_type
-	}) as unknown as T.ParenthesizedExpressionTyped.Bound;
-}
-
-export function buildParenthesizedExpressionSequence(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildParenthesizedExpressionSequence(
-			args[0] as Parameters<typeof _buildParenthesizedExpressionSequence>[0]
-		);
-	}
-	const built =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.SequenceExpression as const);
-	const builtSelf =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.ParenthesizedExpressionSequence as const);
-	if (
-		(built || builtSelf) &&
-		typeof args[1] === 'object' &&
-		args[1] !== null &&
-		(args[1] as { $type?: unknown }).$type === undefined
-	) {
-		throw new TypeError(
-			'ParenthesizedExpressionSequence: a built node carries its own options; pass them when the node is built'
-		);
-	}
-	return built && args[1] === undefined
-		? _buildParenthesizedExpressionSequence(args[0] as Parameters<typeof _buildParenthesizedExpressionSequence>[0])
-		: _buildParenthesizedExpressionSequence(
-				(buildSequenceExpression as (...a: unknown[]) => unknown)(...args) as Parameters<
-					typeof _buildParenthesizedExpressionSequence
-				>[0]
-			);
-}
-function _buildParenthesizedExpressionSequence(
-	value: Admit<T.SequenceExpression>
-): T.ParenthesizedExpressionSequence.Bound {
-	const { _sequence_expression } = D.buildParenthesizedExpressionSequence$data(value);
-	return stageNode(TSKindId.ParenthesizedExpressionSequence as const, {
-		_sequence_expression
-	}) as unknown as T.ParenthesizedExpressionSequence.Bound;
-}
-
-export function buildExportStatementEqualsExport(
+export function buildExportStatementAssignment(
 	value: Admit<T.Expression>,
-	options?: T.ExportStatementEqualsExport.Options
-): T.ExportStatementEqualsExport.Bound {
-	const { _value, _terminator } = D.buildExportStatementEqualsExport$data(value, options);
-	return stageNode(TSKindId.ExportStatementEqualsExport as const, {
+	options?: T.ExportStatementAssignment.Options
+): T.ExportStatementAssignment.Bound {
+	const { _value, _terminator } = D.buildExportStatementAssignment$data(value, options);
+	return stageNode(TSKindId.ExportStatementAssignment as const, {
 		_value,
 		_terminator
-	}) as unknown as T.ExportStatementEqualsExport.Bound;
+	}) as unknown as T.ExportStatementAssignment.Bound;
 }
 
 export function buildExportStatementNamespaceExport(
@@ -2433,40 +2386,38 @@ export function buildExportStatementDefaultDeclaration(
 	}) as unknown as T.ExportStatementDefaultDeclaration.Bound;
 }
 
-export function buildExportStatementDefaultFromStarFrom(
-	value: Admit<T.String>
-): T.ExportStatementDefaultFromStarFrom.Bound {
-	const { _source } = D.buildExportStatementDefaultFromStarFrom$data(value);
-	return stageNode(TSKindId.ExportStatementDefaultFromStarFrom as const, {
+export function buildExportStatementDefaultFromAll(value: Admit<T.String>): T.ExportStatementDefaultFromAll.Bound {
+	const { _source } = D.buildExportStatementDefaultFromAll$data(value);
+	return stageNode(TSKindId.ExportStatementDefaultFromAll as const, {
 		_source
-	}) as unknown as T.ExportStatementDefaultFromStarFrom.Bound;
+	}) as unknown as T.ExportStatementDefaultFromAll.Bound;
 }
 
-export function buildExportStatementDefaultFromNsFrom(
-	config: T.ExportStatementDefaultFromNsFrom.Config
-): T.ExportStatementDefaultFromNsFrom.Bound {
-	const { _namespace_export, _source } = D.buildExportStatementDefaultFromNsFrom$data(config);
-	return stageNode(TSKindId.ExportStatementDefaultFromNsFrom as const, {
+export function buildExportStatementDefaultFromNamespace(
+	config: T.ExportStatementDefaultFromNamespace.Config
+): T.ExportStatementDefaultFromNamespace.Bound {
+	const { _namespace_export, _source } = D.buildExportStatementDefaultFromNamespace$data(config);
+	return stageNode(TSKindId.ExportStatementDefaultFromNamespace as const, {
 		_namespace_export,
 		_source
-	}) as unknown as T.ExportStatementDefaultFromNsFrom.Bound;
+	}) as unknown as T.ExportStatementDefaultFromNamespace.Bound;
 }
 
-export function buildExportStatementDefaultFromClauseFrom(
-	config: Partial<T.ExportStatementDefaultFromClauseFrom.Config> = {}
-): T.ExportStatementDefaultFromClauseFrom.Bound {
-	const { _export_clause, _source } = D.buildExportStatementDefaultFromClauseFrom$data(
+export function buildExportStatementDefaultFromNamed(
+	config: Partial<T.ExportStatementDefaultFromNamed.Config> = {}
+): T.ExportStatementDefaultFromNamed.Bound {
+	const { _export_clause, _source } = D.buildExportStatementDefaultFromNamed$data(
 		config,
 		buildExportClause,
 		buildExportSpecifiers
 	);
-	return stageNode(TSKindId.ExportStatementDefaultFromClauseFrom as const, {
+	return stageNode(TSKindId.ExportStatementDefaultFromNamed as const, {
 		_export_clause,
 		_source
-	}) as unknown as T.ExportStatementDefaultFromClauseFrom.Bound;
+	}) as unknown as T.ExportStatementDefaultFromNamed.Bound;
 }
 
-export function buildExportStatementDefaultDeclarationDefaultKw(
+export function buildExportStatementDefaultDeclarationDefault(
 	value: Admit<
 		| Exclude<
 				T.Declaration,
@@ -2480,24 +2431,24 @@ export function buildExportStatementDefaultDeclarationDefaultKw(
 				| T.UsingDeclaration
 				| T.VariableDeclaration
 		  >
-		| T.ExportStatementDefaultDeclarationDefaultKwValue
+		| T.ExportStatementDefaultDeclarationDefaultValue
 	>
-): T.ExportStatementDefaultDeclarationDefaultKw.Bound {
-	const { _content } = D.buildExportStatementDefaultDeclarationDefaultKw$data(value);
-	return stageNode(TSKindId.ExportStatementDefaultDeclarationDefaultKw as const, {
+): T.ExportStatementDefaultDeclarationDefault.Bound {
+	const { _content } = D.buildExportStatementDefaultDeclarationDefault$data(value);
+	return stageNode(TSKindId.ExportStatementDefaultDeclarationDefault as const, {
 		_content
-	}) as unknown as T.ExportStatementDefaultDeclarationDefaultKw.Bound;
+	}) as unknown as T.ExportStatementDefaultDeclarationDefault.Bound;
 }
 
-export function buildExportStatementDefaultDeclarationDefaultKwValue(
+export function buildExportStatementDefaultDeclarationDefaultValue(
 	value: Admit<T.Expression>,
-	options?: T.ExportStatementDefaultDeclarationDefaultKwValue.Options
-): T.ExportStatementDefaultDeclarationDefaultKwValue.Bound {
-	const { _value, _automatic_semicolon } = D.buildExportStatementDefaultDeclarationDefaultKwValue$data(value, options);
-	return stageNode(TSKindId.ExportStatementDefaultDeclarationDefaultKwValue as const, {
+	options?: T.ExportStatementDefaultDeclarationDefaultValue.Options
+): T.ExportStatementDefaultDeclarationDefaultValue.Bound {
+	const { _value, _automatic_semicolon } = D.buildExportStatementDefaultDeclarationDefaultValue$data(value, options);
+	return stageNode(TSKindId.ExportStatementDefaultDeclarationDefaultValue as const, {
 		_value,
 		_automatic_semicolon
-	}) as unknown as T.ExportStatementDefaultDeclarationDefaultKwValue.Bound;
+	}) as unknown as T.ExportStatementDefaultDeclarationDefaultValue.Bound;
 }
 
 export function buildVariableDeclaratorPlain(
@@ -2525,9 +2476,9 @@ export const buildMetaPropertyNewTarget: TSKindId.MetaPropertyNewTarget = TSKind
 
 export const buildMetaPropertyImportMeta: TSKindId.MetaPropertyImportMeta = TSKindId.MetaPropertyImportMeta;
 
-export function buildForDeclarationVarKind(...args: unknown[]) {
+export function buildForDeclarationFunctionScoped(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildForDeclarationVarKind(args[0] as Parameters<typeof _buildForDeclarationVarKind>[0]);
+		return _buildForDeclarationFunctionScoped(args[0] as Parameters<typeof _buildForDeclarationFunctionScoped>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -2536,7 +2487,7 @@ export function buildForDeclarationVarKind(...args: unknown[]) {
 	const builtSelf =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.ForDeclarationVarKind as const);
+		(args[0] as { $type?: unknown }).$type === (TSKindId.ForDeclarationFunctionScoped as const);
 	if (
 		(built || builtSelf) &&
 		typeof args[1] === 'object' &&
@@ -2544,74 +2495,76 @@ export function buildForDeclarationVarKind(...args: unknown[]) {
 		(args[1] as { $type?: unknown }).$type === undefined
 	) {
 		throw new TypeError(
-			'ForDeclarationVarKind: a built node carries its own options; pass them when the node is built'
+			'ForDeclarationFunctionScoped: a built node carries its own options; pass them when the node is built'
 		);
 	}
 	return built && args[1] === undefined
-		? _buildForDeclarationVarKind(args[0] as Parameters<typeof _buildForDeclarationVarKind>[0])
-		: _buildForDeclarationVarKind(
-				(buildForBinding as (...a: unknown[]) => unknown)(...args) as Parameters<typeof _buildForDeclarationVarKind>[0]
+		? _buildForDeclarationFunctionScoped(args[0] as Parameters<typeof _buildForDeclarationFunctionScoped>[0])
+		: _buildForDeclarationFunctionScoped(
+				(buildForBinding as (...a: unknown[]) => unknown)(...args) as Parameters<
+					typeof _buildForDeclarationFunctionScoped
+				>[0]
 			);
 }
-function _buildForDeclarationVarKind(value: Admit<T.ForBinding>): T.ForDeclarationVarKind.Bound {
-	const { _declarators } = D.buildForDeclarationVarKind$data(value);
-	return stageNode(TSKindId.ForDeclarationVarKind as const, {
+function _buildForDeclarationFunctionScoped(value: Admit<T.ForBinding>): T.ForDeclarationFunctionScoped.Bound {
+	const { _declarators } = D.buildForDeclarationFunctionScoped$data(value);
+	return stageNode(TSKindId.ForDeclarationFunctionScoped as const, {
 		_declarators
-	}) as unknown as T.ForDeclarationVarKind.Bound;
+	}) as unknown as T.ForDeclarationFunctionScoped.Bound;
 }
 
-export function buildForDeclarationLetConstKind(
-	config: T.ForDeclarationLetConstKind.Config,
-	options?: T.ForDeclarationLetConstKind.Options
-): T.ForDeclarationLetConstKind.Bound {
-	const { _kind, _declarators, _terminator } = D.buildForDeclarationLetConstKind$data(config, options, buildForBinding);
-	return stageNode(TSKindId.ForDeclarationLetConstKind as const, {
+export function buildForDeclarationBlockScoped(
+	config: T.ForDeclarationBlockScoped.Config,
+	options?: T.ForDeclarationBlockScoped.Options
+): T.ForDeclarationBlockScoped.Bound {
+	const { _kind, _declarators, _terminator } = D.buildForDeclarationBlockScoped$data(config, options, buildForBinding);
+	return stageNode(TSKindId.ForDeclarationBlockScoped as const, {
 		_kind,
 		_declarators,
 		_terminator
-	}) as unknown as T.ForDeclarationLetConstKind.Bound;
+	}) as unknown as T.ForDeclarationBlockScoped.Bound;
 }
 
-export function buildForDeclarationUsingKind(
-	config: T.ForDeclarationUsingKind.Config,
-	options?: T.ForDeclarationUsingKind.Options
-): T.ForDeclarationUsingKind.Bound {
-	const { _async, _declarators, _terminator } = D.buildForDeclarationUsingKind$data(config, options, buildForBinding);
-	return stageNode(TSKindId.ForDeclarationUsingKind as const, {
+export function buildForDeclarationDisposable(
+	config: T.ForDeclarationDisposable.Config,
+	options?: T.ForDeclarationDisposable.Options
+): T.ForDeclarationDisposable.Bound {
+	const { _async, _declarators, _terminator } = D.buildForDeclarationDisposable$data(config, options, buildForBinding);
+	return stageNode(TSKindId.ForDeclarationDisposable as const, {
 		_async,
 		_declarators,
 		_terminator
-	}) as unknown as T.ForDeclarationUsingKind.Bound;
+	}) as unknown as T.ForDeclarationDisposable.Bound;
 }
 
-export function buildForInitializerLetConstKind(
-	config: T.ForInitializerLetConstKind.Config
-): T.ForInitializerLetConstKind.Bound {
-	const { _kind, _declarators } = D.buildForInitializerLetConstKind$data(config);
-	return stageNode(TSKindId.ForInitializerLetConstKind as const, {
+export function buildForInitializerBlockScoped(
+	config: T.ForInitializerBlockScoped.Config
+): T.ForInitializerBlockScoped.Bound {
+	const { _kind, _declarators } = D.buildForInitializerBlockScoped$data(config);
+	return stageNode(TSKindId.ForInitializerBlockScoped as const, {
 		_kind,
 		_declarators
-	}) as unknown as T.ForInitializerLetConstKind.Bound;
+	}) as unknown as T.ForInitializerBlockScoped.Bound;
 }
 
-export function buildForInitializerVarKind(...args: unknown[]): T.ForInitializerVarKind.Bound {
+export function buildForInitializerFunctionScoped(...args: unknown[]): T.ForInitializerFunctionScoped.Bound {
 	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as NonEmptyArgs<
 		Admit<T.VariableDeclarator>
 	>;
-	const { _declarators } = D.buildForInitializerVarKind$data(children);
-	return stageNode(TSKindId.ForInitializerVarKind as const, {
+	const { _declarators } = D.buildForInitializerFunctionScoped$data(children);
+	return stageNode(TSKindId.ForInitializerFunctionScoped as const, {
 		_declarators
-	}) as unknown as T.ForInitializerVarKind.Bound;
+	}) as unknown as T.ForInitializerFunctionScoped.Bound;
 }
 
-export function buildForInitializerUsingKind(
-	config: T.ForInitializerUsingKind.Config
-): T.ForInitializerUsingKind.Bound {
-	const { _async, _declarators } = D.buildForInitializerUsingKind$data(config);
-	return stageNode(TSKindId.ForInitializerUsingKind as const, {
+export function buildForInitializerDisposable(
+	config: T.ForInitializerDisposable.Config
+): T.ForInitializerDisposable.Bound {
+	const { _async, _declarators } = D.buildForInitializerDisposable$data(config);
+	return stageNode(TSKindId.ForInitializerDisposable as const, {
 		_async,
 		_declarators
-	}) as unknown as T.ForInitializerUsingKind.Bound;
+	}) as unknown as T.ForInitializerDisposable.Bound;
 }
 
 export function buildSetterParameters(...args: unknown[]) {
@@ -3358,11 +3311,17 @@ export const draftKinds: DraftKinds = {
 				consequence: slots._consequence,
 				alternative: slots._alternative
 			} as never),
-		properties: { alternative: { via: [[TSKindId.ElseClause, 'body']] } }
+		properties: {
+			condition: { via: [[TSKindId.ParenthesizedExpression, 'expression']] },
+			alternative: { via: [[TSKindId.ElseClause, 'body']] }
+		}
 	},
 	[TSKindId.SwitchStatement]: {
 		build: (slots) => R.buildSwitchStatement({ value: slots._value, body: slots._body } as never),
-		properties: { body: { via: [[TSKindId.SwitchBody, 'cases']] } }
+		properties: {
+			value: { via: [[TSKindId.ParenthesizedExpression, 'expression']] },
+			body: { via: [[TSKindId.SwitchBody, 'cases']] }
+		}
 	},
 	[TSKindId.ForStatement]: {
 		build: (slots) =>
@@ -3393,7 +3352,8 @@ export const draftKinds: DraftKinds = {
 	},
 	[TSKindId.WhileStatement]: {
 		build: (slots) => R.buildWhileStatement({ condition: slots._condition, body: slots._body } as never),
-		units: ['body']
+		units: ['body'],
+		properties: { condition: { via: [[TSKindId.ParenthesizedExpression, 'expression']] } }
 	},
 	[TSKindId.DoStatement]: {
 		build: (slots, options) =>
@@ -3401,7 +3361,8 @@ export const draftKinds: DraftKinds = {
 				{ body: slots._body, condition: slots._condition } as never,
 				{ terminator: slots._terminator, ...options } as never
 			),
-		units: ['body']
+		units: ['body'],
+		properties: { condition: { via: [[TSKindId.ParenthesizedExpression, 'expression']] } }
 	},
 	[TSKindId.TryStatement]: {
 		build: (slots) =>
@@ -3410,7 +3371,8 @@ export const draftKinds: DraftKinds = {
 	},
 	[TSKindId.WithStatement]: {
 		build: (slots) => R.buildWithStatement({ object: slots._object, body: slots._body } as never),
-		units: ['body']
+		units: ['body'],
+		properties: { object: { via: [[TSKindId.ParenthesizedExpression, 'expression']] } }
 	},
 	[TSKindId.BreakStatement]: {
 		build: (slots, options) =>
@@ -3467,6 +3429,11 @@ export const draftKinds: DraftKinds = {
 	[TSKindId.FinallyClause]: {
 		build: (slots) => R.buildFinallyClause(slots._body as never),
 		properties: { body: { list: TSKindId.StatementBlock } }
+	},
+	[TSKindId.ParenthesizedExpression]: {
+		build: (slots) => R.buildParenthesizedExpression(slots._expression as never),
+		units: ['expression'],
+		properties: { expression: { list: TSKindId.SequenceExpression } }
 	},
 	[TSKindId.YieldExpression]: {
 		build: (slots) => R.buildYieldExpression(slots._expression as never),
@@ -3828,11 +3795,6 @@ export const draftKinds: DraftKinds = {
 		},
 		name: (text) =>
 			wordAt(text, R.buildIdentifier as (text: string) => unknown, refusedWords1, 'FunctionSignature.name')
-	},
-	[TSKindId.DecoratorParenthesizedExpression]: {
-		build: (slots) => R.buildDecoratorParenthesizedExpression(slots._expression as never),
-		units: ['expression'],
-		properties: { expression: { list: TSKindId.SequenceExpression } }
 	},
 	[TSKindId.TypeAssertion]: {
 		build: (slots) => R.buildTypeAssertion({ type: slots._type, expression: slots._expression } as never),
@@ -4527,9 +4489,9 @@ export const draftKinds: DraftKinds = {
 		build: (slots) => R.buildAmbientDeclarationGlobal(slots._body as never),
 		properties: { body: { list: TSKindId.StatementBlock } }
 	},
-	[TSKindId.ImportStatementClauseFrom]: {
+	[TSKindId.ImportStatementClause]: {
 		build: (slots) =>
-			R.buildImportStatementClauseFrom({ importClause: slots._import_clause, source: slots._source } as never),
+			R.buildImportStatementClause({ importClause: slots._import_clause, source: slots._source } as never),
 		properties: { importClause: { via: [[TSKindId.ImportClause, 'content']] } }
 	},
 	[TSKindId.YieldExpressionDelegate]: {
@@ -4541,26 +4503,16 @@ export const draftKinds: DraftKinds = {
 		name: (text) =>
 			wordAt(text, R.buildIdentifier as (text: string) => unknown, refusedWords1, 'ImportSpecifierName.name')
 	},
-	[TSKindId.ImportSpecifierAs]: {
+	[TSKindId.ImportSpecifierRenamed]: {
 		build: (slots) =>
-			R.buildImportSpecifierAs({ typeOnly: slots._type_only, export: slots._export, name: slots._name } as never),
+			R.buildImportSpecifierRenamed({ typeOnly: slots._type_only, export: slots._export, name: slots._name } as never),
 		units: ['export'],
 		name: (text) =>
-			wordAt(text, R.buildIdentifier as (text: string) => unknown, refusedWords1, 'ImportSpecifierAs.name')
+			wordAt(text, R.buildIdentifier as (text: string) => unknown, refusedWords1, 'ImportSpecifierRenamed.name')
 	},
-	[TSKindId.ParenthesizedExpressionTyped]: {
-		build: (slots) =>
-			R.buildParenthesizedExpressionTyped({ expression: slots._expression, type: slots._type } as never),
-		units: ['expression'],
-		properties: { type: { via: [[TSKindId.TypeAnnotation, 'type']] } }
-	},
-	[TSKindId.ParenthesizedExpressionSequence]: {
-		build: (slots) => R.buildParenthesizedExpressionSequence(slots._sequence_expression as never),
-		properties: { sequenceExpression: { via: [[TSKindId.SequenceExpression, 'expressions']] } }
-	},
-	[TSKindId.ExportStatementEqualsExport]: {
+	[TSKindId.ExportStatementAssignment]: {
 		build: (slots, options) =>
-			R.buildExportStatementEqualsExport(slots._value as never, { terminator: slots._terminator, ...options } as never),
+			R.buildExportStatementAssignment(slots._value as never, { terminator: slots._terminator, ...options } as never),
 		units: ['value']
 	},
 	[TSKindId.ExportStatementNamespaceExport]: {
@@ -4665,22 +4617,19 @@ export const draftKinds: DraftKinds = {
 		many: ['attributes'],
 		properties: { attributes: { each: [[TSKindId.Decorator, 'expression']] } }
 	},
-	[TSKindId.ExportStatementDefaultFromStarFrom]: {
-		build: (slots) => R.buildExportStatementDefaultFromStarFrom(slots._source as never)
+	[TSKindId.ExportStatementDefaultFromAll]: {
+		build: (slots) => R.buildExportStatementDefaultFromAll(slots._source as never)
 	},
-	[TSKindId.ExportStatementDefaultFromNsFrom]: {
+	[TSKindId.ExportStatementDefaultFromNamespace]: {
 		build: (slots) =>
-			R.buildExportStatementDefaultFromNsFrom({
+			R.buildExportStatementDefaultFromNamespace({
 				namespaceExport: slots._namespace_export,
 				source: slots._source
 			} as never)
 	},
-	[TSKindId.ExportStatementDefaultFromClauseFrom]: {
+	[TSKindId.ExportStatementDefaultFromNamed]: {
 		build: (slots) =>
-			R.buildExportStatementDefaultFromClauseFrom({
-				exportClause: slots._export_clause,
-				source: slots._source
-			} as never),
+			R.buildExportStatementDefaultFromNamed({ exportClause: slots._export_clause, source: slots._source } as never),
 		properties: {
 			exportClause: {
 				via: [
@@ -4690,12 +4639,12 @@ export const draftKinds: DraftKinds = {
 			}
 		}
 	},
-	[TSKindId.ExportStatementDefaultDeclarationDefaultKw]: {
-		build: (slots) => R.buildExportStatementDefaultDeclarationDefaultKw(slots._content as never)
+	[TSKindId.ExportStatementDefaultDeclarationDefault]: {
+		build: (slots) => R.buildExportStatementDefaultDeclarationDefault(slots._content as never)
 	},
-	[TSKindId.ExportStatementDefaultDeclarationDefaultKwValue]: {
+	[TSKindId.ExportStatementDefaultDeclarationDefaultValue]: {
 		build: (slots, options) =>
-			R.buildExportStatementDefaultDeclarationDefaultKwValue(
+			R.buildExportStatementDefaultDeclarationDefaultValue(
 				slots._value as never,
 				{ automaticSemicolon: slots._automatic_semicolon, ...options } as never
 			),
@@ -4715,40 +4664,40 @@ export const draftKinds: DraftKinds = {
 		name: (text) =>
 			wordAt(text, R.buildIdentifier as (text: string) => unknown, refusedWords1, 'VariableDeclaratorDefinite.name')
 	},
-	[TSKindId.ForDeclarationVarKind]: {
-		build: (slots) => R.buildForDeclarationVarKind(slots._declarators as never),
+	[TSKindId.ForDeclarationFunctionScoped]: {
+		build: (slots) => R.buildForDeclarationFunctionScoped(slots._declarators as never),
 		properties: { declarators: { via: [[TSKindId.ForBinding, 'name']] } }
 	},
-	[TSKindId.ForDeclarationLetConstKind]: {
+	[TSKindId.ForDeclarationBlockScoped]: {
 		build: (slots, options) =>
-			R.buildForDeclarationLetConstKind(
+			R.buildForDeclarationBlockScoped(
 				{ kind: slots._kind, declarators: slots._declarators } as never,
 				{ terminator: slots._terminator, ...options } as never
 			),
 		properties: { declarators: { via: [[TSKindId.ForBinding, 'name']] } }
 	},
-	[TSKindId.ForDeclarationUsingKind]: {
+	[TSKindId.ForDeclarationDisposable]: {
 		build: (slots, options) =>
-			R.buildForDeclarationUsingKind(
+			R.buildForDeclarationDisposable(
 				{ async: slots._async, declarators: slots._declarators } as never,
 				{ terminator: slots._terminator, ...options } as never
 			),
 		properties: { declarators: { via: [[TSKindId.ForBinding, 'name']] } }
 	},
-	[TSKindId.ForInitializerLetConstKind]: {
-		build: (slots) =>
-			R.buildForInitializerLetConstKind({ kind: slots._kind, declarators: slots._declarators } as never),
+	[TSKindId.ForInitializerBlockScoped]: {
+		build: (slots) => R.buildForInitializerBlockScoped({ kind: slots._kind, declarators: slots._declarators } as never),
 		many: ['declarators']
 	},
-	[TSKindId.ForInitializerVarKind]: {
+	[TSKindId.ForInitializerFunctionScoped]: {
 		build: (slots) =>
-			R.buildForInitializerVarKind(
-				...((slots._declarators ?? []) as unknown as Parameters<typeof R.buildForInitializerVarKind>)
+			R.buildForInitializerFunctionScoped(
+				...((slots._declarators ?? []) as unknown as Parameters<typeof R.buildForInitializerFunctionScoped>)
 			),
 		many: ['declarators']
 	},
-	[TSKindId.ForInitializerUsingKind]: {
-		build: (slots) => R.buildForInitializerUsingKind({ async: slots._async, declarators: slots._declarators } as never),
+	[TSKindId.ForInitializerDisposable]: {
+		build: (slots) =>
+			R.buildForInitializerDisposable({ async: slots._async, declarators: slots._declarators } as never),
 		many: ['declarators']
 	},
 	[TSKindId.SetterParameters]: {

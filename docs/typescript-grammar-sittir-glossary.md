@@ -98,14 +98,14 @@ polymorph helpers need to appear explicitly.
 				// Body (unchanged from the 3-entry cascade this replaces):
 				//   `choice(
 				//     seq('export', choice(         // path 0 — from_arm
-				//       seq('*', _from_clause),                    // 0/1/0 — star_from
-				//       seq(namespace_export, _from_clause),       // 0/1/1 — ns_from
-				//       seq(export_clause, _from_clause),          // 0/1/2 — clause_from
+				//       seq('*', _from_clause),                    // 0/1/0 — all
+				//       seq(namespace_export, _from_clause),       // 0/1/1 — namespace
+				//       seq(export_clause, _from_clause),          // 0/1/2 — named
 				//       export_clause,                             // 0/1/3 — left unlabeled
 				//     ), _semicolon),
 				//     seq(repeat(field('decorator',…)), 'export', choice(  // path 1 — decl_arm
 				//       field('declaration', declaration),
-				//       seq('default', choice(                     // 1/2/1 — default_kw
+				//       seq('default', choice(                     // 1/2/1 — default
 				//         field('declaration', declaration),
 				//         seq(field('value', expression), _semicolon),  // 1/2/1/1/1 — value
 				//       )),
@@ -781,7 +781,7 @@ takes one patch per set.
 				// the `field('declaration', $.declaration)` arm of the two
 				// declaration-or-value choices with the bare `$.declaration`
 				// symbol (a literal rule object). Each choice is one union slot:
-				// its other arm is a lifted group (`default_kw`, then `value`), so
+				// its other arm is a lifted group (`default`, then `value`), so
 				// the slot spans two kinds and is stored as `content`. With the
 				// field in place the parser reported the declaration under the
 				// label `declaration` while storage held it in `content`, and the
@@ -994,20 +994,11 @@ The `portable-kind-unclaimed` floor: the kinds a route seats that no claim or co
 
 ```text
 				// object_type_content — a single visible rule whose separator is
-				// itself a nonterminal `choice(',', ';')`. Under the separator-as-
-				// slot model (docs/superpowers/specs/2026-07-12-separator-as-slot-
-				// design.md), a rule-shaped separator's per-instance kind is
-				// captured on the wire (`_separator_kind`) and resynthesized at
-				// render time from a compile-time KindId→literal match — so one
-				// shared rule can correctly preserve either delimiter, unlike the
-				// old comma/semi split this replaces (which needed two rules only
-				// because the previous model could store just one compile-time-
-				// constant separator string per rule). This also lets a genuinely
-				// mixed-delimiter instance (`{ a, b; c }`, legal upstream) parse
-				// and round-trip instead of hitting an ERROR node, though a mixed
-				// instance's per-gap delimiter choice isn't individually preserved
-				// (`_separator_kind` assumes a uniform separator — out of scope,
-				// see the design doc).
+				// itself a `choice(',', ';')`. The reader stamps the list's
+				// separator from the source, and the list's `separator` option
+				// names the one it is written with, so one rule holds both
+				// spellings, and an instance that mixes them (`{ a, b; c }`, legal
+				// upstream) parses as one list.
 ```
 
 ### `interface_body` — no override possible (`packages/typescript/grammar.sittir.ts`)

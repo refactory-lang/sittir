@@ -65,7 +65,7 @@ import {
 import type * as TS from 'web-tree-sitter';
 import type { DisplayFamilies } from './display-families.ts';
 
-import type { AnyUntypedNode, CreateEngineOptions, Engine, EngineDiagnostics, LanguageAPI, NativeLanguageEngine, NodeLayout, NodeStorage, NodeTrivia, ParseOptions, NodeCoordinate, QuerySlotEntry, QuerySlots, TriviaEntry } from '@sittir/types';
+import type { AnyUntypedNode, CreateEngineOptions, Engine, EngineDiagnostics, Language, LanguageAPI, NativeLanguageEngine, NodeLayout, NodeStorage, NodeTrivia, ParseOptions, PortableEngine, PortableLanguageAPI, NodeCoordinate, QuerySlotEntry, QuerySlots, TriviaEntry } from '@sittir/types';
 import type { TriviaSides } from '@sittir/common';
 import type { TreeHandle } from '@sittir/common/utils';
 import { invoke, load } from '../codegen-surface.ts';
@@ -78,8 +78,8 @@ import {
 } from '../grammar-internals.ts';
 import { resolvedModelNodes } from '@sittir/codegen/bindings';
 import type { NodeModelRecord } from '@sittir/model/node-model';
-import { REPO_ROOT, assertGrammar, grammarPackage, grammarPackageDir, isGrammar, nodeModelPath, sittirDirOf } from '@sittir/codegen/grammars';
-import { NODE_MODEL_FILE, PORTABLE_TABLE_FILE } from '@sittir/model/grammars';
+import { REPO_ROOT, assertGrammar, grammarPackage, grammarPackageDir, isGrammar, nodeModelPath, readPortableTable, sittirDirOf } from '@sittir/codegen/grammars';
+import { NODE_MODEL_FILE } from '@sittir/model/grammars';
 import type { CodegenSurface, ParserLanguage, FactorySlotMeta } from '../codegen-surface.ts';
 import type { PolymorphVariantMap, FactoryShape, DelimiterFacetRole } from '@sittir/model/node-model-members';
 import { slotKindsOf } from '@sittir/model/node-model-read';
@@ -224,6 +224,11 @@ export async function storageEngineOf(grammar: string, nodeStorage: NodeStorage)
 
 export async function createStrictNativeEngine(grammar: string): Promise<Engine<LanguageAPI, 'strict'>> {
 	return releaseEngine(grammar, await createEngine(await languageByName(grammar), { api: 'strict', verifyStructure: 'runtime', nodeStorage: validationNodeStorage, render: validationRender }));
+}
+
+export async function createPortableNativeEngine(grammar: string): Promise<PortableEngine<PortableLanguageAPI>> {
+	const language = (await languageByName(grammar)) as Language<PortableLanguageAPI>;
+	return createEngine(language, { api: 'portable', verifyStructure: 'runtime', nodeStorage: validationNodeStorage, render: validationRender });
 }
 
 export async function disposeNativeEngines(): Promise<void> {
@@ -599,7 +604,7 @@ export interface DelimiterSpelling {
 export async function loadDelimiterSpellings(grammar: string): Promise<Readonly<Record<string, DelimiterSpelling>>> {
 	const { delimiterFacets } = await loadNodeModel(grammar);
 	const interiors = (await requireGrammarModule(grammar, 'consts.ts')).TOKEN_INTERIORS as Readonly<Record<string, TokenInterior>>;
-	const table = (await importGrammarModule(grammar, PORTABLE_TABLE_FILE))?.build;
+	const table = readPortableTable(grammar);
 	const kindIdFromName = await loadKindIdFromName(grammar);
 	const spelled = (kind: string, facets: Readonly<Record<string, DelimiterFacet>>): Readonly<Record<string, DelimiterFacet>> => {
 		const token = table?.delimiters?.[kindIdFromName(kind)];

@@ -3,7 +3,7 @@
 import sittir from './grammar.sittir.ts';
 import { alias, copy, edit, enrich, field, merge, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "36020f84c2d9107c0aea5a7ee9ff1f25ac814239e10ee4c29757dec5607312ef";
+export const hash = "04cdbc1a9eee481d2a13cd3fcd7b861de7a24991c04425b7cb2fc92764b4370d";
 
 export const renames = {
 	module: "file",
@@ -13,7 +13,7 @@ export const renames = {
 	type_param_type_var: "type_parameter_declaration",
 	type_param_type_var_tuple: "variadic_type_parameter_declaration",
 	type_param_param_spec: "parameters_type_parameter_declaration",
-	assignment_eq: "variable_declaration",
+	assignment_untyped: "variable_declaration",
 	type_alias_statement: "type_alias_declaration",
 	for_statement: "for_each_loop_statement",
 	while_statement: "while_loop_statement",
@@ -97,9 +97,9 @@ export default grammar(
 			_simple_statements: { "0": field("statements") },
 			_type_param_optional1: { "1": field("bounds") },
 			aliased_import: { "0": field("export"), "2": field("name") },
-			assignment_eq: { "0": field("name"), "1/1": field("value") },
-			assignment_type: { "0": field("name") },
 			assignment_typed: { "0": field("name"), "1/3": field("value") },
+			assignment_uninitialized: { "0": field("name") },
+			assignment_untyped: { "0": field("name"), "1/1": field("value") },
 			attribute: { "2": field("property") },
 			call: { "0": field("callee") },
 			case_pattern_list: { "0/0": field("elements"), "1/0/0": field("elements"), "2/0": field("elements") },

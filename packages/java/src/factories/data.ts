@@ -263,16 +263,10 @@ export function buildEscapeSequenceText$data(input: string, affix: boolean): Pic
 	return { _content } as unknown as Pick<T.EscapeSequenceText, '_content'>;
 }
 
-export function buildCastExpression$data(
-	config: Partial<T.CastExpression.Config>
-): Pick<T.CastExpression, '_type' | '_value' | '_cast_expression_arm'> {
-	const _type = listStorage<NonNullable<T.CastExpression['_type']>>(config.types ?? [], kindIdStorage);
+export function buildCastExpression$data(config: T.CastExpression.Config): Pick<T.CastExpression, '_type' | '_value'> {
+	const _type = listStorage<NonNullable<T.CastExpression['_type']>>(config.types, kindIdStorage);
 	const _value = kindIdStorage<NonNullable<T.CastExpression['_value']>>(config.value);
-	const _cast_expression_arm = config.castExpressionArm;
-	return { _type, _value, _cast_expression_arm } as unknown as Pick<
-		T.CastExpression,
-		'_type' | '_value' | '_cast_expression_arm'
-	>;
+	return { _type, _value } as unknown as Pick<T.CastExpression, '_type' | '_value'>;
 }
 
 export function buildAssignmentExpression$data(
@@ -2105,14 +2099,6 @@ export function buildVariableInitializers$data(
 	const _item = rejectBareText(elements, 'VariableInitializers.items', 'a built Expression / ArrayInitializer');
 	const _delimiter = options.delimiter;
 	return { _item, _delimiter } as unknown as Pick<T.VariableInitializers, '_item' | '_delimiter'>;
-}
-
-export function buildCastExpressionArm$data(
-	config: T.CastExpressionArm.Config
-): Pick<T.CastExpressionArm, '_type' | '_value'> {
-	const _type = kindIdStorage<NonNullable<T.CastExpressionArm['_type']>>(config.type);
-	const _value = kindIdStorage<NonNullable<T.CastExpressionArm['_value']>>(config.value);
-	return { _type, _value } as unknown as Pick<T.CastExpressionArm, '_type' | '_value'>;
 }
 
 export function buildObjectCreationExpressionArm$data(

@@ -43,7 +43,7 @@ describe('examples/01 construct nodes', () => {
 	});
 	it('nested strict construction renders greet with its parameter', () => {
 		const text = nestedGreetFunction().$render();
-		// `visibilityModifier.pub.scope.inPath` renders the whole pub(...) chain.
+		// `visibilityModifier.public.scope.path` renders the whole pub(...) chain.
 		expect(text).toContain('pub(in crate::x)');
 		expect(text).toContain('greet');
 		expect(text).toContain('name');
@@ -179,21 +179,21 @@ describe('namespaced constructors reach the arm kinds', () => {
 		expect(rs.build.lineComment.regular(' hi').$render()).toBe('// hi\n');
 	});
 	it('builds a semicolon-terminated expression statement', () => {
-		expect(rs.build.expressionStatement.withSemi(rs.build.identifier('x')).$render()).toBe('x;');
+		expect(rs.build.expressionStatement.terminated(rs.build.identifier('x')).$render()).toBe('x;');
 	});
 	// A variant minted inside another variant's rule is spelled inside it: the
 	// caller types each authored form name, under the arm that reaches it.
 	it('reaches an in-path visibility modifier under the arm it nests in', () => {
 		const path = rsStrict.build.qualifiedIdentifier({ qualifier: rsStrict.build.crate, name: rsStrict.build.identifier('x') });
-		expect(rsStrict.build.visibilityModifier.pub.scope.inPath(path).$render()).toBe('pub(in crate::x)');
-		expect(rsStrict.build.visibilityModifier.pub.scope.self().$render()).toBe('pub(self)');
+		expect(rsStrict.build.visibilityModifier.public.scope.path(path).$render()).toBe('pub(in crate::x)');
+		expect(rsStrict.build.visibilityModifier.public.scope.self().$render()).toBe('pub(self)');
 	});
 	// `crate` names both `visibility_modifier`'s own arm and the arm under
 	// `pub.scope`; each sits under the arm that reaches it, so neither claims
 	// the other's name.
 	it('keeps a direct arm and a nested arm of the same name apart', () => {
 		expect(rs.build.visibilityModifier.crate().$render()).toBe('crate');
-		expect(rs.build.visibilityModifier.pub.scope.crate().$render()).toBe('pub(crate)');
+		expect(rs.build.visibilityModifier.public.scope.crate().$render()).toBe('pub(crate)');
 	});
 });
 

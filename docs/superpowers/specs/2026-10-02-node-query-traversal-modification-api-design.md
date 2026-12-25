@@ -1,6 +1,6 @@
 # Node Access, Query, Traversal and Modification API
 
-**Query revision approved 2026-12-22.** This updates the October 2 design. The [evaluation contract](2026-10-08-one-query-evaluator.md) defines execution and parity. The [native query plan](../plans/2026-12-22-native-queries.md) tracks delivery after the TextRef switch. The examples show the target API.
+**Query revision approved 2026-12-22.** This updates the October 2 design. The [evaluation contract](2026-10-08-one-query-evaluator.md) defines execution and parity. The [native query plan](../plans/2026-12-22-native-queries.md) tracks delivery, most of it after the TextRef switch. The examples show the target API.
 
 The [TextRef design](2026-12-16-textref-rendered-text-design.md) governs ownership, live reads, model slots and editing. It retires the old `$edit` facet and draft commit lifecycle. The edit material in sections 3.3–3.5 and 8–11, and the corresponding rulings, laws and tests, remains historical. The December 23 amendment below adds project sources, project conditions and batched iteration. The query layer owns batching and the four structural operations. It uses the existing synchronous root editor after the TextRef switch.
 
@@ -277,7 +277,7 @@ Only node kinds exposing `$text()` accept these tests. Every member of a union m
 | TypeScript private name | `#p` | `where(n => n.content.eq('p'))` |
 | Rust lifetime | `'a` | `where(n => n.name.eq('a'))` |
 
-Neither `where('p')` nor `where('#p')` is valid on the private name above. A slot test such as `p.name.eq('x')` uses the selected slot's text contract. No comparison strips delimiters, decodes a literal, folds case or normalizes Unicode. A boolean keyword slot takes `eq(true)` or `eq(false)` and has no `match`. Numbers and booleans are invalid as standalone `where` operands. Patterns allow no flags or `u`, with ECMAScript Unicode semantics in either case. Keep `p.is` and `p.slot.is` flag tests, including their context restrictions. Expose only shared slots, flags and compatible operations over a union.
+Neither `where('p')` nor `where('#p')` is valid on the private name above. A slot test such as `p.name.eq('x')` uses the selected slot's text contract. No comparison strips delimiters, decodes a literal, folds case or normalizes Unicode. A boolean keyword slot takes `eq(true)` or `eq(false)` and has no `match`. Numbers and booleans are invalid as standalone `where` operands. Patterns allow no flags or `u`, with ECMAScript Unicode semantics in either case, and hold no look-around, back-references or inline flags ([evaluation contract](2026-10-08-one-query-evaluator.md#4-what-changes-in-meaning)). Keep `p.is` and `p.slot.is` flag tests, including their context restrictions. Expose only shared slots, flags and compatible operations over a union.
 
 ### 7.2 Nested conditions
 

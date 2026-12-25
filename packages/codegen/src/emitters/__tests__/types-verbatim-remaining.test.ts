@@ -20,8 +20,6 @@ const SURFACE_MAIN_TYPE_SITES = [
 	'extends[1] BoundSurface/BoundOf#0',
 	'extends[1] Parsed/ParsedOf#0',
 	'extends[1] ParsedSurface/ParsedOf#0',
-	'extends[2] Bound/BoundOf#0',
-	'extends[2] Parsed/ParsedOf#0',
 	'namespace[1] Bound/FlatShapesOf#1',
 	'namespace[1] Parsed/FlatShapesOf#1',
 	'namespace[1] Bound/BranchShapesOf#1',
@@ -30,7 +28,7 @@ const SURFACE_MAIN_TYPE_SITES = [
 
 const SURFACE_MEMBER_TEXT_SITES = ['member text[1] of Bound', 'member text[1] of Parsed'];
 
-const SURFACE_ARGUMENT_ROW_SITES = ['namespace[1] BuildArgs/alias', 'namespace[1] LooseArgs/alias', 'namespace[2] BuildArgs/alias', 'namespace[2] LooseArgs/alias'];
+const SURFACE_ARGUMENT_ROW_SITES = ['namespace[1] BuildArgs/alias', 'namespace[1] LooseArgs/alias'];
 
 const SPELLING_MEMBER_SITES = ['namespace[1] Options/alias'];
 

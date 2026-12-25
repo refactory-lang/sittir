@@ -74,9 +74,9 @@
       "members": [
         {
           "type": "SYMBOL",
-          "name": "expression_statement_with_semi",
+          "name": "expression_statement_terminated",
           "annotations": {
-            "variant": "with_semi",
+            "variant": "terminated",
             "variantOf": "expression_statement"
           }
         },
@@ -1082,22 +1082,47 @@
       ]
     },
     "foreign_mod_item": {
-      "type": "CHOICE",
+      "type": "SEQ",
       "members": [
         {
-          "type": "SYMBOL",
-          "name": "foreign_mod_item_semi",
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "unsafe",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_kw_unsafe"
+              },
+              "annotations": {
+                "fieldSource": "enriched"
+              }
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "FIELD",
+          "name": "extern_modifier",
+          "content": {
+            "type": "SYMBOL",
+            "name": "extern_modifier"
+          },
           "annotations": {
-            "variant": "semi",
-            "variantOf": "foreign_mod_item"
+            "fieldSource": "enriched"
           }
         },
         {
-          "type": "SYMBOL",
-          "name": "foreign_mod_item_body",
+          "type": "FIELD",
+          "name": "body",
+          "content": {
+            "type": "SYMBOL",
+            "name": "declaration_list"
+          },
           "annotations": {
-            "variant": "body",
-            "variantOf": "foreign_mod_item"
+            "fieldSource": "override"
           }
         }
       ]
@@ -1134,9 +1159,9 @@
       "members": [
         {
           "type": "SYMBOL",
-          "name": "struct_item_brace",
+          "name": "struct_item_named",
           "annotations": {
-            "variant": "brace",
+            "variant": "named",
             "variantOf": "struct_item"
           }
         },
@@ -2819,7 +2844,7 @@
               },
               {
                 "type": "SYMBOL",
-                "name": "function_type_trait_form"
+                "name": "function_type_trait"
               }
             ]
           }
@@ -3554,10 +3579,10 @@
         },
         {
           "type": "SYMBOL",
-          "name": "visibility_modifier_pub",
+          "name": "visibility_modifier_public",
           "annotations": {
             "symbolSource": "group-lift",
-            "variant": "pub",
+            "variant": "public",
             "variantOf": "visibility_modifier"
           }
         }
@@ -3903,17 +3928,17 @@
       "members": [
         {
           "type": "SYMBOL",
-          "name": "function_type_trait_form",
+          "name": "function_type_trait",
           "annotations": {
-            "variant": "trait_form",
+            "variant": "trait",
             "variantOf": "function_type"
           }
         },
         {
           "type": "SYMBOL",
-          "name": "function_type_fn_form",
+          "name": "function_type_pointer",
           "annotations": {
-            "variant": "fn_form",
+            "variant": "pointer",
             "variantOf": "function_type"
           }
         }
@@ -4326,17 +4351,17 @@
       "members": [
         {
           "type": "SYMBOL",
-          "name": "pointer_type_const",
+          "name": "pointer_type_immutable",
           "annotations": {
-            "variant": "const",
+            "variant": "immutable",
             "variantOf": "pointer_type"
           }
         },
         {
           "type": "SYMBOL",
-          "name": "pointer_type_mut",
+          "name": "pointer_type_mutable",
           "annotations": {
-            "variant": "mut",
+            "variant": "mutable",
             "variantOf": "pointer_type"
           }
         }
@@ -5445,25 +5470,25 @@
       "members": [
         {
           "type": "SYMBOL",
-          "name": "reference_expression_raw_const",
+          "name": "reference_expression_raw",
           "annotations": {
-            "variant": "raw_const",
+            "variant": "raw",
             "variantOf": "reference_expression"
           }
         },
         {
           "type": "SYMBOL",
-          "name": "reference_expression_raw_mut",
+          "name": "reference_expression_raw_mutable",
           "annotations": {
-            "variant": "raw_mut",
+            "variant": "raw_mutable",
             "variantOf": "reference_expression"
           }
         },
         {
           "type": "SYMBOL",
-          "name": "reference_expression_mut",
+          "name": "reference_expression_mutable",
           "annotations": {
-            "variant": "mut",
+            "variant": "mutable",
             "variantOf": "reference_expression"
           }
         },
@@ -6811,17 +6836,17 @@
       "members": [
         {
           "type": "SYMBOL",
-          "name": "match_arm_with_comma",
+          "name": "match_arm_expression",
           "annotations": {
-            "variant": "with_comma",
+            "variant": "expression",
             "variantOf": "match_arm"
           }
         },
         {
           "type": "SYMBOL",
-          "name": "match_arm_block_ending",
+          "name": "match_arm_block",
           "annotations": {
-            "variant": "block_ending",
+            "variant": "block",
             "variantOf": "match_arm"
           }
         }
@@ -10490,9 +10515,9 @@
           },
           {
             "type": "SYMBOL",
-            "name": "function_type_trait_form",
+            "name": "function_type_trait",
             "annotations": {
-              "variant": "function_type_trait_form",
+              "variant": "function_type_trait",
               "variantOf": "_trait_object_bound",
               "definedBy": "enrich"
             }
@@ -10789,7 +10814,7 @@
         }
       ]
     },
-    "_function_type_fn_form_optional1": {
+    "_function_type_pointer_optional1": {
       "type": "SEQ",
       "members": [
         {
@@ -12663,7 +12688,7 @@
         }
       }
     },
-    "reference_expression_raw_const": {
+    "reference_expression_raw": {
       "type": "PREC",
       "value": 12,
       "content": {
@@ -12710,7 +12735,7 @@
         }
       }
     },
-    "reference_expression_raw_mut": {
+    "reference_expression_raw_mutable": {
       "type": "PREC",
       "value": 12,
       "content": {
@@ -12764,7 +12789,7 @@
         }
       }
     },
-    "reference_expression_mut": {
+    "reference_expression_mutable": {
       "type": "PREC",
       "value": 12,
       "content": {
@@ -12919,7 +12944,7 @@
       "type": "STRING",
       "value": "in"
     },
-    "visibility_modifier_pub_scope_in_path": {
+    "visibility_modifier_public_scope_path": {
       "type": "SEQ",
       "members": [
         {
@@ -12942,7 +12967,7 @@
         "hoisted": true
       }
     },
-    "visibility_modifier_pub_scope": {
+    "visibility_modifier_public_scope": {
       "type": "SEQ",
       "members": [
         {
@@ -12959,7 +12984,7 @@
                 "name": "self",
                 "annotations": {
                   "variant": "self",
-                  "variantOf": "visibility_modifier_pub_scope",
+                  "variantOf": "visibility_modifier_public_scope",
                   "definedBy": "enrich"
                 }
               },
@@ -12971,7 +12996,7 @@
               "name": "super",
               "annotations": {
                 "variant": "super",
-                "variantOf": "visibility_modifier_pub_scope",
+                "variantOf": "visibility_modifier_public_scope",
                 "definedBy": "enrich"
               }
             },
@@ -12980,16 +13005,16 @@
               "name": "crate",
               "annotations": {
                 "variant": "crate",
-                "variantOf": "visibility_modifier_pub_scope",
+                "variantOf": "visibility_modifier_public_scope",
                 "definedBy": "enrich"
               }
             },
             {
               "type": "SYMBOL",
-              "name": "visibility_modifier_pub_scope_in_path",
+              "name": "visibility_modifier_public_scope_path",
               "annotations": {
-                "variant": "in_path",
-                "variantOf": "visibility_modifier_pub_scope"
+                "variant": "path",
+                "variantOf": "visibility_modifier_public_scope"
               }
             }
           ]
@@ -13003,7 +13028,7 @@
         "hoisted": true
       }
     },
-    "visibility_modifier_pub": {
+    "visibility_modifier_public": {
       "type": "SEQ",
       "members": [
         {
@@ -13015,11 +13040,11 @@
           "members": [
             {
               "type": "SYMBOL",
-              "name": "visibility_modifier_pub_scope",
+              "name": "visibility_modifier_public_scope",
               "annotations": {
                 "symbolSource": "group-lift",
                 "variant": "scope",
-                "variantOf": "visibility_modifier_pub"
+                "variantOf": "visibility_modifier_public"
               }
             },
             {
@@ -13032,7 +13057,7 @@
         "hoisted": true
       }
     },
-    "function_type_trait_form": {
+    "function_type_trait": {
       "type": "SEQ",
       "members": [
         {
@@ -13097,7 +13122,7 @@
         "hoisted": true
       }
     },
-    "function_type_fn_form": {
+    "function_type_pointer": {
       "type": "SEQ",
       "members": [
         {
@@ -13105,7 +13130,7 @@
           "members": [
             {
               "type": "SYMBOL",
-              "name": "_function_type_fn_form_optional1"
+              "name": "_function_type_pointer_optional1"
             },
             {
               "type": "BLANK"
@@ -13243,7 +13268,7 @@
               "value": 1,
               "content": {
                 "type": "SYMBOL",
-                "name": "_function_type_fn_form_optional1"
+                "name": "_function_type_pointer_optional1"
               }
             },
             {
@@ -13373,7 +13398,7 @@
         "hoisted": true
       }
     },
-    "pointer_type_const": {
+    "pointer_type_immutable": {
       "type": "SEQ",
       "members": [
         {
@@ -13401,7 +13426,7 @@
         "hoisted": true
       }
     },
-    "pointer_type_mut": {
+    "pointer_type_mutable": {
       "type": "SEQ",
       "members": [
         {
@@ -13577,7 +13602,7 @@
       "type": "STRING",
       "value": "&"
     },
-    "expression_statement_with_semi": {
+    "expression_statement_terminated": {
       "type": "SEQ",
       "members": [
         {
@@ -13600,103 +13625,7 @@
         "hoisted": true
       }
     },
-    "foreign_mod_item_semi": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "FIELD",
-              "name": "unsafe",
-              "content": {
-                "type": "SYMBOL",
-                "name": "_kw_unsafe"
-              },
-              "annotations": {
-                "fieldSource": "enriched"
-              }
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
-        },
-        {
-          "type": "FIELD",
-          "name": "extern_modifier",
-          "content": {
-            "type": "SYMBOL",
-            "name": "extern_modifier"
-          },
-          "annotations": {
-            "fieldSource": "enriched"
-          }
-        },
-        {
-          "type": "STRING",
-          "value": ";",
-          "annotations": {
-            "variantOf": "foreign_mod_item",
-            "definedBy": "enrich"
-          }
-        }
-      ],
-      "annotations": {
-        "hoisted": true
-      }
-    },
-    "foreign_mod_item_body": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "FIELD",
-              "name": "unsafe",
-              "content": {
-                "type": "SYMBOL",
-                "name": "_kw_unsafe"
-              },
-              "annotations": {
-                "fieldSource": "enriched"
-              }
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
-        },
-        {
-          "type": "FIELD",
-          "name": "extern_modifier",
-          "content": {
-            "type": "SYMBOL",
-            "name": "extern_modifier"
-          },
-          "annotations": {
-            "fieldSource": "enriched"
-          }
-        },
-        {
-          "type": "FIELD",
-          "name": "body",
-          "content": {
-            "type": "SYMBOL",
-            "name": "declaration_list"
-          },
-          "annotations": {
-            "variantOf": "foreign_mod_item",
-            "definedBy": "enrich"
-          }
-        }
-      ],
-      "annotations": {
-        "hoisted": true
-      }
-    },
-    "match_arm_with_comma": {
+    "match_arm_expression": {
       "type": "PREC_RIGHT",
       "value": 0,
       "content": {
@@ -13771,7 +13700,7 @@
         }
       }
     },
-    "match_arm_block_ending": {
+    "match_arm_block": {
       "type": "PREC_RIGHT",
       "value": 0,
       "content": {
@@ -14876,7 +14805,7 @@
         "hoisted": true
       }
     },
-    "struct_item_brace": {
+    "struct_item_named": {
       "type": "SEQ",
       "members": [
         {
@@ -15399,7 +15328,7 @@
               },
               {
                 "type": "SYMBOL",
-                "name": "function_type_trait_form"
+                "name": "function_type_trait"
               },
               {
                 "type": "SYMBOL",
@@ -15499,9 +15428,9 @@
         },
         {
           "type": "SYMBOL",
-          "name": "function_type_trait_form",
+          "name": "function_type_trait",
           "annotations": {
-            "variant": "trait_form",
+            "variant": "trait",
             "variantOf": "function_type"
           }
         },
@@ -17458,11 +17387,11 @@
       "_parenthesized_type_trait_object_bound"
     ],
     [
-      "function_type_fn_form"
+      "function_type_pointer"
     ],
     [
       "higher_ranked_trait_bound",
-      "_function_type_fn_form_optional1"
+      "_function_type_pointer_optional1"
     ],
     [
       "parameters",
@@ -17482,7 +17411,7 @@
       "scoped_type_identifier"
     ],
     [
-      "visibility_modifier_pub"
+      "visibility_modifier_public"
     ]
   ],
   "precedences": [],
@@ -17624,7 +17553,6 @@
     "closure_expression",
     "mod_item",
     "pointer_type",
-    "foreign_mod_item",
     "match_arm",
     "token_tree_pattern",
     "token_tree",

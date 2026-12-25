@@ -81,7 +81,7 @@ editRust<LetDeclaration>((draft, build) => {
 	if (value.$type === rust.kinds.TrueKeyword) draft.value = rust.kinds.FalseKeyword;
 	if (value.$type === rust.kinds.UnitExpression) value.$trivia.with({ leading: ['/* nothing */'] });
 	draft.value = build.callExpression({ function: 'f', arguments: [value, build.identifier('x'), rust.kinds.TrueKeyword] });
-	draft.value = build.block({ statements: [build.expressionStatement.withSemi(value)] });
+	draft.value = build.block({ statements: [build.expressionStatement.terminated(value)] });
 });
 
 editRust<CallExpression>((draft, build) => {
@@ -170,7 +170,7 @@ engine.render(part);
 
 editRust<FunctionItem>((draft) => {
 	for (const statement of draft.body.statements) {
-		if (engine.is.expressionStatement.withSemi(statement)) statement.$type satisfies typeof rust.kinds.ExpressionStatement;
+		if (engine.is.expressionStatement.terminated(statement)) statement.$type satisfies typeof rust.kinds.ExpressionStatement;
 		if (engine.is.letDeclaration(statement)) statement.type = undefined;
 	}
 });

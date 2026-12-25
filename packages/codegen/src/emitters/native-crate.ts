@@ -2,6 +2,7 @@ import { asciiJson } from '../util/generated-source.ts';
 import { grammarDisplayName } from '../grammars.ts';
 import { BUN_ENGINES, NATIVE_NAPI_CONFIG, NATIVE_TARGETS, NODE_ENGINES, nativeBinaryName, nativePlatformPackage, type GrammarName } from '@sittir/model/grammars';
 import { NATIVE_PROFILE_FLAGS, type NativeProfile } from '@sittir/model/native-binary-freshness';
+import type { NativeCrateEmitInput } from './inputs/native-modules.ts';
 import { TRIVIA_NODE } from './render-module.ts';
 
 export const NATIVE_RENDER_NODE_ABI = 27;
@@ -15,6 +16,14 @@ const json = (value: unknown): string => `${asciiJson(value, '\t')}\n`;
 
 const buildNative = (grammar: GrammarName, profile: NativeProfile): string =>
 	['tsx ../../../scripts/build-native.mts', grammar, ...NATIVE_PROFILE_FLAGS[profile]].join(' ');
+
+export const nativeCrateInput = (name: GrammarName, parserName: string): NativeCrateEmitInput => ({
+	name,
+	parserName,
+	displayName: grammarDisplayName(name),
+	renderNodeAbi: NATIVE_RENDER_NODE_ABI,
+	triviaType: TRIVIA_NODE
+});
 
 export function nativeCrateFiles(name: GrammarName, parserName: string = name): NativeCrateFile[] {
 	const v = { name, parserName, Name: grammarDisplayName(name) };
@@ -56,101 +65,6 @@ workspace = true
 `
 		},
 		{
-			path: 'build.rs',
-			contents: `fn main() {
-    napi_build::setup();
-
-    // The addon finds the engine and std libraries shipped in its own folder.
-    match std::env::var("CARGO_CFG_TARGET_OS").as_deref() {
-        Ok("macos") => println!("cargo:rustc-cdylib-link-arg=-Wl,-rpath,@loader_path"),
-        Ok("linux") => {
-            println!("cargo:rustc-cdylib-link-arg=-Wl,-rpath,$ORIGIN");
-            println!("cargo:rustc-cdylib-link-arg=-Wl,--enable-new-dtags");
-        }
-        _ => {}
-    }
-
-    let crate_dir = std::path::PathBuf::from(
-        std::env::var_os("CARGO_MANIFEST_DIR").expect("CARGO_MANIFEST_DIR"),
-    );
-    let grammar_src = crate_dir.join("../../../packages/${v.name}/.sittir/src");
-
-    let mut build = cc::Build::new();
-    build
-        .std("c11")
-        .include(&grammar_src)
-        .flag_if_supported("-Wno-unused-value")
-        .flag_if_supported("-Wno-unused-parameter");
-
-    if std::env::var("CARGO_CFG_TARGET_ENV").as_deref() == Ok("msvc") {
-        build.flag("-utf-8");
-    }
-    allocate_through_runtime(&mut build);
-
-    let parser_path = grammar_src.join("parser.c");
-    build.file(&parser_path);
-    println!("cargo:rerun-if-changed={}", parser_path.display());
-
-    let mut watched = std::collections::HashSet::new();
-    let scanner_path = grammar_src.join("scanner.c");
-    if scanner_path.exists() {
-        build.file(&scanner_path);
-        rerun_if_changed_with_includes(&scanner_path, &mut watched);
-    }
-
-    let cpp_scanner_path = grammar_src.join("scanner.cc");
-    if cpp_scanner_path.exists() {
-        let mut cpp = cc::Build::new();
-        cpp.cpp(true).include(&grammar_src).file(&cpp_scanner_path);
-        allocate_through_runtime(&mut cpp);
-        cpp.compile("sittir-tree-sitter-${v.name}-scanner");
-        rerun_if_changed_with_includes(&cpp_scanner_path, &mut watched);
-    }
-
-    build.compile("sittir-tree-sitter-${v.name}");
-}
-
-/// A scanner allocates through the tree-sitter runtime's allocator slots,
-/// which the engine library exports and names to this build. MSVC reaches
-/// data in another DLL only through its import slot.
-fn allocate_through_runtime(build: &mut cc::Build) {
-    build.define("TREE_SITTER_REUSE_ALLOCATOR", None);
-    if std::env::var("CARGO_CFG_TARGET_ENV").as_deref() == Ok("msvc") {
-        let slots = std::env::var("DEP_SITTIR_ENGINE_ALLOCATOR_SLOTS").expect("the engine names its allocator slots");
-        for slot in slots.split(',') {
-            build.define(slot, format!("(*__imp_{slot})").as_str());
-        }
-    }
-}
-
-/// Rebuild when a scanner source, or any file it quotes in an \`#include\`,
-/// changes: a scanner may share a header outside the generated sources.
-fn rerun_if_changed_with_includes(
-    path: &std::path::Path,
-    watched: &mut std::collections::HashSet<std::path::PathBuf>,
-) {
-    if !watched.insert(path.to_path_buf()) {
-        return;
-    }
-    println!("cargo:rerun-if-changed={}", path.display());
-    let source = std::fs::read_to_string(path).expect("scanner source");
-    let dir = path.parent().expect("scanner directory");
-    for line in source.lines() {
-        let Some(rest) = line.trim_start().strip_prefix("#include \\"") else {
-            continue;
-        };
-        let Some(include) = rest.split('"').next() else {
-            continue;
-        };
-        let header = dir.join(include);
-        if header.exists() {
-            rerun_if_changed_with_includes(&header, watched);
-        }
-    }
-}
-`
-		},
-		{
 			path: 'package.json',
 			contents: json({
 				name: `sittir-${v.name}`,
@@ -182,169 +96,5 @@ fn rerun_if_changed_with_includes(
 				targets: [...NATIVE_TARGETS]
 			})
 		},
-		{
-			path: 'src/lib.rs',
-			contents: `//! Thin N-API binding for the ${v.Name} grammar.
-
-// Every node slot position wraps its value in \`SlotValue\`, which adds a
-// layer to an already deeply nested generated type graph. Auto-trait
-// resolution (\`Unpin\` on the innermost \`Vec\`) exceeds the default limit on
-// the larger grammars.
-#![recursion_limit = "256"]
-
-pub mod render;
-
-use sittir_core::tree_sitter;
-use tree_sitter_language::LanguageFn;
-
-unsafe extern "C" {
-    fn tree_sitter_${v.parserName}() -> *const ();
-}
-
-/// The generated \`.sittir\` ${v.Name} parser.
-// SAFETY: \`tree_sitter_${v.parserName}\` is the generated parser's entry point, compiled
-// and linked by build.rs; it returns the parser's static \`TSLanguage\`, which is
-// the pointer \`LanguageFn::from_raw\` expects.
-pub const LANGUAGE: LanguageFn = unsafe { LanguageFn::from_raw(tree_sitter_${v.parserName}) };
-
-#[must_use]
-pub fn language() -> tree_sitter::Language {
-    LANGUAGE.into()
-}
-
-use sittir_core::engine::EngineGrammar;
-
-use render::{AnyNode, RENDER_MODULE_HASH};
-
-#[cfg(feature = "napi-bindings")]
-use render::RenderRoot;
-
-#[cfg(feature = "napi-bindings")]
-const NATIVE_RENDER_NODE_ABI: u32 = ${NATIVE_RENDER_NODE_ABI};
-
-#[derive(Clone, Copy, Default)]
-pub struct ${v.Name}Grammar;
-
-impl EngineGrammar for ${v.Name}Grammar {
-    fn configure_parser(self, parser: &mut tree_sitter::Parser) -> std::result::Result<(), String> {
-        let language = crate::language();
-        parser
-            .set_language(&language)
-            .map_err(|e| format!("failed to set parser language: {e}"))
-    }
-
-    fn render_module_hash(self) -> &'static str {
-        RENDER_MODULE_HASH
-    }
-
-    fn kind_name(kind: sittir_core::types::KindId) -> &'static str {
-        render::kind_ids::kind_name_from_id(kind)
-    }
-
-    fn decided_kind(self) -> fn(sittir_core::types::KindId, sittir_core::types::KindId) -> sittir_core::types::KindId {
-        render::kind_ids::decided_kind
-    }
-
-    type Trivia = render::node::${TRIVIA_NODE};
-
-    const WHITESPACE: &'static sittir_core::render::WhitespaceTable = &render::options::WHITESPACE;
-    const LAYOUT_KINDS: &'static [sittir_core::types::KindId] = render::options::LAYOUT_KINDS;
-
-    fn surface_kinds(self) -> sittir_core::trivia_table::SurfaceKinds {
-        render::kind_ids::SURFACE_KINDS
-    }
-
-    fn option_tables(self) -> &'static sittir_core::options::OptionTables {
-        &<render::options::Sites as sittir_core::options::OptionSites>::TABLES
-    }
-
-    fn slot_routes(self, nodes: &mut dyn sittir_core::nodes::Nodes<'_>, at: &sittir_core::nodes::Kid) -> Option<sittir_core::read::Routed> {
-        <AnyNode as sittir_core::read::ReadNode>::routes(nodes, at)
-    }
-
-    fn router(self, grammar: sittir_core::types::KindId, display: sittir_core::types::KindId) -> Option<sittir_core::read::Router> {
-        <AnyNode as sittir_core::read::ReadNode>::router(grammar, display)
-    }
-
-    fn admits(self, grammar: sittir_core::types::KindId, display: sittir_core::types::KindId) -> bool {
-        <AnyNode as sittir_core::read::ReadNode>::admits(grammar, display)
-    }
-
-    fn render_read_node(self, at: sittir_core::slot::NodeIdOrCoordinate<'_>, ctx: &sittir_core::prepare::RenderContext<'_>, w: &mut dyn sittir_core::render::RenderSink) -> sittir_core::render::RenderResult {
-        sittir_core::prepare::render_read_node::<AnyNode>(at, ctx, w)
-    }
-
-    fn unit_id(self, nodes: &mut dyn sittir_core::nodes::Nodes<'_>, at: &sittir_core::nodes::Kid) -> Option<sittir_core::types::KindId> {
-        <AnyNode as sittir_core::read::ReadNode>::unit_id(nodes, at)
-    }
-
-    fn delimiter(self, nodes: &mut dyn sittir_core::nodes::Nodes<'_>, at: &sittir_core::nodes::Kid) -> Option<sittir_core::types::Delimiter> {
-        nodes.stored_delimiter(at).unwrap_or_else(|| <AnyNode as sittir_core::read::ReadNode>::delimiter(nodes, at))
-    }
-
-    sittir_core::records_codec! {
-        fn shape(kind: sittir_core::types::KindId) -> Option<sittir_core::arena::RecordShape> {
-            <AnyNode as sittir_core::arena::RecordCells>::shape(kind)
-        }
-
-        fn named_kind(kind: sittir_core::types::KindId) -> bool {
-            sittir_core::read::kind_is_named(&crate::language(), kind)
-        }
-    }
-}
-
-sittir_core::records_codec! {
-    impl sittir_core::arena::RecordGrammar for ${v.Name}Grammar {
-        fn render_record(
-            self,
-            root: sittir_core::arena::CellAt,
-            reads: Option<&dyn sittir_core::arena::ArenaRead>,
-            built: &dyn sittir_core::arena::ArenaRead,
-            store: &sittir_core::trivia_store::TriviaStore<Self::Trivia>,
-            ctx: &sittir_core::prepare::RenderContext<'_>,
-        ) -> std::result::Result<Vec<u8>, sittir_core::render::RenderError> {
-            render::node::render_record(root, reads, built, store, ctx)
-        }
-
-        fn render_entry(
-            self,
-            root: sittir_core::arena::CellAt,
-            reads: Option<&dyn sittir_core::arena::ArenaRead>,
-            built: &dyn sittir_core::arena::ArenaRead,
-            store: &sittir_core::trivia_store::TriviaStore<Self::Trivia>,
-            ctx: &sittir_core::prepare::RenderContext<'_>,
-            w: &mut dyn sittir_core::render::RenderSink,
-        ) -> sittir_core::render::RenderResult {
-            render::node::render_entry_record(root, reads, built, store, ctx, w)
-        }
-
-        fn render_source(
-            self,
-            at: sittir_core::slot::NodeIdOrCoordinate<'_>,
-            ctx: &sittir_core::prepare::RenderContext<'_>,
-        ) -> std::result::Result<Vec<u8>, sittir_core::render::RenderError> {
-            render::node::render_source_root(at, ctx)
-        }
-
-        fn slot_key(kind: sittir_core::types::KindId, word: u32, item: u32) -> Option<(&'static str, u32)> {
-            <AnyNode as sittir_core::arena::PrepareRecord<Self::Trivia>>::slot_key(kind, word, item)
-        }
-    }
-}
-
-// The engine class itself (parse, read, render, edits, and the live-tree
-// table) is defined once in \`sittir_core::napi_engine\`.
-#[cfg(feature = "napi-bindings")]
-sittir_core::napi_engine!(
-    ${v.Name}Grammar,
-    RenderRoot,
-    AnyNode,
-    render::options::Options,
-    render::render_node_parts,
-    NATIVE_RENDER_NODE_ABI,
-    render::options::defaults
-);
-`
-		}
 	];
 }

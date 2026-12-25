@@ -481,8 +481,8 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 			['Parameter.name', 'a built PatternNoTopAlt', (d, b) => d.parameters.push(b.parameter({ name: 'x y', type: b.identifier('X') }))],
 			['Parameter.type', 'a built Type', (d, b) => d.parameters.push(b.parameter({ name: b.identifier('x'), type: 'X' }))],
 			['Parameters.elements', 'a built ParametersElements / ParametersElementsReceiver', (d, b) => (d.parameters = [b.parameters('x')])],
-			['Argument.expression', 'a built Expression', (d, b) => (d.body.statements[0] = b.expressionStatement.withSemi(b.callExpression({ function: d.name, arguments: ['x'] })))],
-			['BinaryExpression.operator', 'a kind id', (d, b) => d.body.statements.push(b.expressionStatement.withSemi(b.binaryExpression({ left: b.identifier('x'), operator: '+', right: b.identifier('y') })))],
+			['Argument.expression', 'a built Expression', (d, b) => (d.body.statements[0] = b.expressionStatement.terminated(b.callExpression({ function: d.name, arguments: ['x'] })))],
+			['BinaryExpression.operator', 'a kind id', (d, b) => d.body.statements.push(b.expressionStatement.terminated(b.binaryExpression({ left: b.identifier('x'), operator: '+', right: b.identifier('y') })))],
 			['LetDeclaration.mutable', 'a boolean', (d, b) => d.body.statements.push(b.letDeclaration({ pattern: b.identifier('x'), mutable: 'mut' }))]
 		];
 
@@ -494,7 +494,7 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 			const edited = edit(strictFn(), (d, b) => {
 				d.name = 'renamed';
 				d.parameters.push(b.parameter({ name: b.identifier('x'), type: rust.kinds.U8Keyword }), b.parameter({ name: b.identifier('y'), type: b.identifier('Y') }));
-				d.body.statements.push(b.expressionStatement.withSemi(b.callExpression({ function: d.name, arguments: b.arguments(b.integerLiteral.decimal({ content: '12', suffix: 'u8' })) })));
+				d.body.statements.push(b.expressionStatement.terminated(b.callExpression({ function: d.name, arguments: b.arguments(b.integerLiteral.decimal({ content: '12', suffix: 'u8' })) })));
 			});
 			expect(String(strictRust.render(edited)).replace(/\s+/g, ' ')).toBe('fn renamed(a: i32, x: u8, y: Y) { g(1); renamed(12u8); }');
 		});
@@ -529,10 +529,10 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 		it('answers a guard that reads a slot from what the part holds now', () => {
 			asked((d, b) => {
 				const { statements } = d.body;
-				const withSemi = () => [(engine as any).is, is].map((guards) => statements.map((statement: unknown) => guards.expressionStatement.withSemi(statement)));
-				expect(withSemi()).toEqual([[true, false], [true, false]]);
-				statements[1] = b.expressionStatement.withSemi(b.identifier('z'));
-				expect(withSemi()).toEqual([[true, true], [true, true]]);
+				const terminated = () => [(engine as any).is, is].map((guards) => statements.map((statement: unknown) => guards.expressionStatement.terminated(statement)));
+				expect(terminated()).toEqual([[true, false], [true, false]]);
+				statements[1] = b.expressionStatement.terminated(b.identifier('z'));
+				expect(terminated()).toEqual([[true, true], [true, true]]);
 			});
 		});
 

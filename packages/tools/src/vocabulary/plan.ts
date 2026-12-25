@@ -105,6 +105,11 @@ export function plan(source: VocabularySource): Plan {
 			notes.push(`${kind.feature.name} adds ${kind.path} under ${parent.path}, which ${parent.feature.name} adds, and does not extend it`);
 		}
 	}
+	for (const kind of kinds.values()) {
+		const value = kind.refines === undefined ? undefined : kinds.get(kind.refines);
+		if (value?.feature !== undefined && !extending(kind.feature, value.feature, features))
+			issues.push(`${kind.path} is refined by ${value.path}, which ${value.feature.name} adds, and ${owner(kind.feature)} does not extend it`);
+	}
 	for (const feature of features.values()) {
 		for (const stub of feature.stubs) {
 			if (isKind(stub) || stub.target !== undefined || stub.shared === true) continue;
@@ -114,8 +119,8 @@ export function plan(source: VocabularySource): Plan {
 		}
 	}
 
-	const owned = ownership(declarations, features, issues);
 	const lines = new Map([...kinds.keys()].map((path) => [path, lineageOf(path, (at) => kinds.get(at))]));
+	const owned = ownership(declarations, kinds, lines, features, issues);
 	for (const kind of kinds.values()) kinds.set(kind.path, { ...kind, restated: restatedAt(kind.path, lines, declarations) });
 	const flags = new Map([...kinds.keys()].map((path) => [path, flagsOf(path, lines, declarations, owned)] as const));
 	const flagsAt = flagsAtOf(kinds, flags);
@@ -256,6 +261,8 @@ function checkedFeatures(source: VocabularySource, issues: string[]): Map<string
 
 function ownership(
 	declarations: ReadonlyMap<string, ReadonlyMap<string, readonly Declaration[]>>,
+	kinds: ReadonlyMap<string, Kind>,
+	lines: ReadonlyMap<string, readonly string[]>,
 	features: ReadonlyMap<string, Feature>,
 	issues: string[]
 ): Map<string, Map<string, Owned>> {
@@ -278,6 +285,12 @@ function ownership(
 				slots.set(name, { feature: first.by, slot: first.slot });
 				owned.set(path, slots);
 			}
+			if (first.gated && !first.slot.optional)
+				for (const [at, line] of lines) {
+					const adding = kinds.get(at)?.feature;
+					if (line.includes(path) && !extending(adding, first.by, features))
+						issues.push(`${at}.${name}: required by ${first.by.name}${at === path ? '' : ` at ${path}`}, and ${owner(adding)} adds the kind without extending it`);
+				}
 			for (const d of list) {
 				if (d === first) continue;
 				const restates = d.gated && !d.slot.optional && first.slot.optional && d.slot.type === first.slot.type;

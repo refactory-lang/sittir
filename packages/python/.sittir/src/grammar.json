@@ -1555,10 +1555,10 @@
         },
         {
           "type": "SYMBOL",
-          "name": "with_clause_paren",
+          "name": "with_clause_parenthesized",
           "annotations": {
             "symbolSource": "group-lift",
-            "variant": "paren",
+            "variant": "parenthesized",
             "variantOf": "with_clause"
           }
         }
@@ -4584,17 +4584,17 @@
       "members": [
         {
           "type": "SYMBOL",
-          "name": "assignment_eq",
+          "name": "assignment_untyped",
           "annotations": {
-            "variant": "eq",
+            "variant": "untyped",
             "variantOf": "assignment"
           }
         },
         {
           "type": "SYMBOL",
-          "name": "assignment_type",
+          "name": "assignment_uninitialized",
           "annotations": {
-            "variant": "type",
+            "variant": "uninitialized",
             "variantOf": "assignment"
           }
         },
@@ -8761,8 +8761,24 @@
             }
           },
           {
-            "type": "PATTERN",
-            "value": "[jJ]"
+            "type": "FIELD",
+            "name": "marker",
+            "content": {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": "j"
+                },
+                {
+                  "type": "STRING",
+                  "value": "J"
+                }
+              ]
+            },
+            "annotations": {
+              "fieldSource": "override"
+            }
           }
         ]
       },
@@ -9489,7 +9505,7 @@
         }
       }
     },
-    "except_clause_exception_as": {
+    "except_clause_exception_named": {
       "type": "SEQ",
       "members": [
         {
@@ -9561,9 +9577,9 @@
       "members": [
         {
           "type": "SYMBOL",
-          "name": "except_clause_exception_as",
+          "name": "except_clause_exception_named",
           "annotations": {
-            "variant": "as",
+            "variant": "named",
             "variantOf": "except_clause_exception"
           }
         },
@@ -9675,7 +9691,7 @@
         "hoisted": true
       }
     },
-    "assignment_eq": {
+    "assignment_untyped": {
       "type": "SEQ",
       "members": [
         {
@@ -9727,7 +9743,7 @@
         "hoisted": true
       }
     },
-    "assignment_type": {
+    "assignment_uninitialized": {
       "type": "SEQ",
       "members": [
         {
@@ -9947,7 +9963,7 @@
         "hoisted": true
       }
     },
-    "with_clause_paren": {
+    "with_clause_parenthesized": {
       "type": "SEQ",
       "members": [
         {
@@ -11238,7 +11254,7 @@
       "union_type"
     ],
     [
-      "except_clause_exception_as",
+      "except_clause_exception_named",
       "except_clause_exception_list"
     ],
     [

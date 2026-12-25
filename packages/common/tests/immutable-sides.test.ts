@@ -117,8 +117,8 @@ describe.each(['object', 'arena'] as const)('the comments of an edited node in %
 	});
 
 	const filled = byBoth(
-		(node) => node.$with.statements((engine.build as any).expressionStatement.withSemi(g())),
-		(draft) => void draft.statements.push((engine.build as any).expressionStatement.withSemi(g()))
+		(node) => node.$with.statements((engine.build as any).expressionStatement.terminated(g())),
+		(draft) => void draft.statements.push((engine.build as any).expressionStatement.terminated(g()))
 	);
 
 	it.each(filled)('refuse %s that would leave one inside it beside a child', (_, fill) => {
@@ -183,7 +183,7 @@ describe('a comment of a read that is placed on another node or carried by an ed
 		return [comment, content, doc].map((node) => (node === undefined ? undefined : [node.$type, String(node), node.$text?.()]));
 	};
 	const placed = (engine: any, comment: unknown): any => {
-		const host = engine.build.expressionStatement.withSemi(engine.build.identifier('y'));
+		const host = engine.build.expressionStatement.terminated(engine.build.identifier('y'));
 		host.$trivia.leading(comment);
 		return host;
 	};

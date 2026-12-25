@@ -330,15 +330,15 @@
     "named": true,
     "subtypes": [
       {
-        "type": "for_initializer_let_const_kind",
+        "type": "for_initializer_block_scoped",
         "named": true
       },
       {
-        "type": "for_initializer_using_kind",
+        "type": "for_initializer_disposable",
         "named": true
       },
       {
-        "type": "for_initializer_var_kind",
+        "type": "for_initializer_function_scoped",
         "named": true
       }
     ]
@@ -746,11 +746,11 @@
     "named": true,
     "subtypes": [
       {
-        "type": "export_statement_default",
+        "type": "export_statement_assignment",
         "named": true
       },
       {
-        "type": "export_statement_equals_export",
+        "type": "export_statement_default",
         "named": true
       },
       {
@@ -777,6 +777,10 @@
     "type": "expression",
     "named": true,
     "subtypes": [
+      {
+        "type": "arrow_function",
+        "named": true
+      },
       {
         "type": "as_expression",
         "named": true
@@ -840,15 +844,15 @@
     "named": true,
     "subtypes": [
       {
-        "type": "for_declaration_let_const_kind",
+        "type": "for_declaration_block_scoped",
         "named": true
       },
       {
-        "type": "for_declaration_using_kind",
+        "type": "for_declaration_disposable",
         "named": true
       },
       {
-        "type": "for_declaration_var_kind",
+        "type": "for_declaration_function_scoped",
         "named": true
       }
     ]
@@ -872,11 +876,11 @@
     "named": true,
     "subtypes": [
       {
-        "type": "import_specifier_as",
+        "type": "import_specifier_name",
         "named": true
       },
       {
-        "type": "import_specifier_name",
+        "type": "import_specifier_renamed",
         "named": true
       }
     ]
@@ -1006,20 +1010,6 @@
     ]
   },
   {
-    "type": "parenthesized_expression",
-    "named": true,
-    "subtypes": [
-      {
-        "type": "parenthesized_expression_sequence",
-        "named": true
-      },
-      {
-        "type": "parenthesized_expression_typed",
-        "named": true
-      }
-    ]
-  },
-  {
     "type": "pattern",
     "named": true,
     "subtypes": [
@@ -1039,10 +1029,6 @@
     "subtypes": [
       {
         "type": "array",
-        "named": true
-      },
-      {
-        "type": "arrow_function",
         "named": true
       },
       {
@@ -2425,11 +2411,15 @@
         "required": true,
         "types": [
           {
-            "type": "expression",
+            "type": "import",
             "named": true
           },
           {
-            "type": "import",
+            "type": "new_expression",
+            "named": true
+          },
+          {
+            "type": "primary_expression",
             "named": true
           }
         ]
@@ -3230,11 +3220,11 @@
             "named": true
           },
           {
-            "type": "decorator_parenthesized_expression",
+            "type": "identifier",
             "named": true
           },
           {
-            "type": "identifier",
+            "type": "parenthesized_expression",
             "named": true
           },
           {
@@ -3279,26 +3269,6 @@
         "types": [
           {
             "type": "type_arguments",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
-    "type": "decorator_parenthesized_expression",
-    "named": true,
-    "fields": {
-      "expression": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "expression",
-            "named": true
-          },
-          {
-            "type": "sequence_expression",
             "named": true
           }
         ]
@@ -3618,6 +3588,36 @@
     }
   },
   {
+    "type": "export_statement_assignment",
+    "named": true,
+    "fields": {
+      "terminator": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": ";",
+            "named": false
+          },
+          {
+            "type": "automatic_semicolon",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "expression",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "export_statement_default_declaration",
     "named": true,
     "fields": {
@@ -3641,14 +3641,14 @@
           "named": true
         },
         {
-          "type": "export_statement_default_declaration_default_kw",
+          "type": "export_statement_default_declaration_default",
           "named": true
         }
       ]
     }
   },
   {
-    "type": "export_statement_default_declaration_default_kw",
+    "type": "export_statement_default_declaration_default",
     "named": true,
     "fields": {},
     "children": {
@@ -3660,14 +3660,14 @@
           "named": true
         },
         {
-          "type": "export_statement_default_declaration_default_kw_value",
+          "type": "export_statement_default_declaration_default_value",
           "named": true
         }
       ]
     }
   },
   {
-    "type": "export_statement_default_declaration_default_kw_value",
+    "type": "export_statement_default_declaration_default_value",
     "named": true,
     "fields": {
       "value": {
@@ -3726,22 +3726,38 @@
       "required": true,
       "types": [
         {
-          "type": "export_statement_default_from_clause_from",
+          "type": "export_statement_default_from_all",
           "named": true
         },
         {
-          "type": "export_statement_default_from_ns_from",
+          "type": "export_statement_default_from_named",
           "named": true
         },
         {
-          "type": "export_statement_default_from_star_from",
+          "type": "export_statement_default_from_namespace",
           "named": true
         }
       ]
     }
   },
   {
-    "type": "export_statement_default_from_clause_from",
+    "type": "export_statement_default_from_all",
+    "named": true,
+    "fields": {
+      "source": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "export_statement_default_from_named",
     "named": true,
     "fields": {
       "source": {
@@ -3767,7 +3783,7 @@
     }
   },
   {
-    "type": "export_statement_default_from_ns_from",
+    "type": "export_statement_default_from_namespace",
     "named": true,
     "fields": {
       "source": {
@@ -3790,52 +3806,6 @@
           "named": true
         }
       ]
-    }
-  },
-  {
-    "type": "export_statement_default_from_star_from",
-    "named": true,
-    "fields": {
-      "source": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "string",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
-    "type": "export_statement_equals_export",
-    "named": true,
-    "fields": {
-      "terminator": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": ";",
-            "named": false
-          },
-          {
-            "type": "automatic_semicolon",
-            "named": true
-          }
-        ]
-      },
-      "value": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "expression",
-            "named": true
-          }
-        ]
-      }
     }
   },
   {
@@ -4014,7 +3984,7 @@
     }
   },
   {
-    "type": "for_declaration_let_const_kind",
+    "type": "for_declaration_block_scoped",
     "named": true,
     "fields": {
       "declarators": {
@@ -4054,7 +4024,7 @@
     }
   },
   {
-    "type": "for_declaration_using_kind",
+    "type": "for_declaration_disposable",
     "named": true,
     "fields": {
       "async": {
@@ -4100,7 +4070,7 @@
     }
   },
   {
-    "type": "for_declaration_var_kind",
+    "type": "for_declaration_function_scoped",
     "named": true,
     "fields": {
       "declarators": {
@@ -4198,7 +4168,7 @@
     }
   },
   {
-    "type": "for_initializer_let_const_kind",
+    "type": "for_initializer_block_scoped",
     "named": true,
     "fields": {
       "declarators": {
@@ -4228,7 +4198,7 @@
     }
   },
   {
-    "type": "for_initializer_using_kind",
+    "type": "for_initializer_disposable",
     "named": true,
     "fields": {
       "async": {
@@ -4264,7 +4234,7 @@
     }
   },
   {
-    "type": "for_initializer_var_kind",
+    "type": "for_initializer_function_scoped",
     "named": true,
     "fields": {
       "declarators": {
@@ -5172,27 +5142,9 @@
     }
   },
   {
-    "type": "import_specifier_as",
+    "type": "import_specifier_name",
     "named": true,
     "fields": {
-      "export": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "default",
-            "named": false
-          },
-          {
-            "type": "identifier",
-            "named": true
-          },
-          {
-            "type": "string",
-            "named": true
-          }
-        ]
-      },
       "name": {
         "multiple": false,
         "required": true,
@@ -5216,9 +5168,27 @@
     }
   },
   {
-    "type": "import_specifier_name",
+    "type": "import_specifier_renamed",
     "named": true,
     "fields": {
+      "export": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "default",
+            "named": false
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      },
       "name": {
         "multiple": false,
         "required": true,
@@ -5276,7 +5246,7 @@
         "required": true,
         "types": [
           {
-            "type": "import_statement_clause_from",
+            "type": "import_statement_clause",
             "named": true
           },
           {
@@ -5312,7 +5282,7 @@
     }
   },
   {
-    "type": "import_statement_clause_from",
+    "type": "import_statement_clause",
     "named": true,
     "fields": {
       "source": {
@@ -5518,7 +5488,11 @@
         "required": true,
         "types": [
           {
-            "type": "expression",
+            "type": "new_expression",
+            "named": true
+          },
+          {
+            "type": "primary_expression",
             "named": true
           }
         ]
@@ -6024,11 +5998,15 @@
         "required": true,
         "types": [
           {
-            "type": "expression",
+            "type": "import",
             "named": true
           },
           {
-            "type": "import",
+            "type": "new_expression",
+            "named": true
+          },
+          {
+            "type": "primary_expression",
             "named": true
           }
         ]
@@ -6850,6 +6828,10 @@
         "required": true,
         "types": [
           {
+            "type": "new_expression",
+            "named": true
+          },
+          {
             "type": "primary_expression",
             "named": true
           }
@@ -6876,7 +6858,15 @@
         "required": true,
         "types": [
           {
-            "type": "expression",
+            "type": "instantiation_expression",
+            "named": true
+          },
+          {
+            "type": "new_expression",
+            "named": true
+          },
+          {
+            "type": "primary_expression",
             "named": true
           }
         ]
@@ -7364,22 +7354,7 @@
     }
   },
   {
-    "type": "parenthesized_expression_sequence",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "sequence_expression",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "parenthesized_expression_typed",
+    "type": "parenthesized_expression",
     "named": true,
     "fields": {
       "expression": {
@@ -7389,15 +7364,9 @@
           {
             "type": "expression",
             "named": true
-          }
-        ]
-      },
-      "type": {
-        "multiple": false,
-        "required": false,
-        "types": [
+          },
           {
-            "type": "type_annotation",
+            "type": "sequence_expression",
             "named": true
           }
         ]
@@ -8404,7 +8373,11 @@
         "required": true,
         "types": [
           {
-            "type": "expression",
+            "type": "new_expression",
+            "named": true
+          },
+          {
+            "type": "primary_expression",
             "named": true
           }
         ]

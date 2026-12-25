@@ -5,7 +5,7 @@ const ts = await typescript.createEngine({ api: 'strict' });
 
 export function rebuildFormatGenerated() {
 	return ts.build.program({
-		statements: [ts.build.importStatement.clauseFrom({
+		statements: [ts.build.importStatement.clause({
 			typeOnly: true,
 			importClause: ts.build.importClause(ts.build.namedImports(ts.build.importSpecifierName({
 				name: ts.build.identifier("FormatRecord"),
@@ -67,12 +67,10 @@ export function rebuildFormatGenerated() {
 					value: ts.build.identifier("format"),
 				})],
 			}), ts.build.ifStatement({
-				condition: ts.build.parenthesizedExpressionTyped({
-					expression: ts.build.unaryExpression({
-						operator: ts.kinds.Bang,
-						argument: ts.build.identifier("boundary"),
-					}),
-				}),
+				condition: ts.build.parenthesizedExpression(ts.build.unaryExpression({
+					operator: ts.kinds.Bang,
+					argument: ts.build.identifier("boundary"),
+				})),
 				consequence: ts.build.returnStatement(ts.build.identifier("s")),
 			}), ts.build.lexicalDeclaration({
 				kind: ts.kinds.ConstKeyword,
@@ -124,24 +122,22 @@ export function rebuildFormatGenerated() {
 					value: ts.build.identifier("format"),
 				})],
 			}), ts.build.ifStatement({
-				condition: ts.build.parenthesizedExpressionTyped({
-					expression: ts.build.binaryExpressionDefault({
-						left: ts.build.unaryExpression({
-							operator: ts.kinds.Bang,
-							argument: ts.build.identifier("trivia"),
-						}),
-						operator: ts.kinds.PipePipe,
-						right: ts.build.binaryExpressionDefault({
-							left: ts.build.memberExpression({
-								object: ts.build.identifier("trivia"),
-								operator: ts.kinds.Dot,
-								property: ts.build.identifier("length"),
-							}),
-							operator: ts.kinds.EqEqEq,
-							right: ts.build.number.decimal("0"),
-						}),
+				condition: ts.build.parenthesizedExpression(ts.build.binaryExpressionDefault({
+					left: ts.build.unaryExpression({
+						operator: ts.kinds.Bang,
+						argument: ts.build.identifier("trivia"),
 					}),
-				}),
+					operator: ts.kinds.PipePipe,
+					right: ts.build.binaryExpressionDefault({
+						left: ts.build.memberExpression({
+							object: ts.build.identifier("trivia"),
+							operator: ts.kinds.Dot,
+							property: ts.build.identifier("length"),
+						}),
+						operator: ts.kinds.EqEqEq,
+						right: ts.build.number.decimal("0"),
+					}),
+				})),
 				consequence: ts.build.returnStatement(ts.build.identifier("s")),
 			}), ts.build.lexicalDeclaration({
 				kind: ts.kinds.ConstKeyword,
@@ -184,7 +180,7 @@ export function rebuildFormatGenerated() {
 					value: ts.build.identifier("s"),
 				})],
 			}), ts.build.forInStatement({
-				target: ts.build.forDeclarationLetConstKind({
+				target: ts.build.forDeclarationBlockScoped({
 					kind: ts.kinds.ConstKeyword,
 					declarators: ts.build.forBinding(ts.build.identifier("item")),
 				}),
@@ -295,27 +291,23 @@ export function rebuildFormatGenerated() {
 							}), ts.build.identifier("editStart"), ts.build.identifier("delta")),
 						}),
 					})],
-				}), ts.build.returnStatement(ts.build.object(ts.build.spreadElement(ts.build.identifier("format")), ts.build.spreadElement(ts.build.parenthesizedExpressionTyped({
-					expression: ts.build.binaryExpressionDefault({
-						left: ts.build.binaryExpressionDefault({
-							left: ts.build.identifier("trivia"),
-							operator: ts.kinds.BangEqEq,
-							right: ts.kinds.Undefined,
-						}),
-						operator: ts.kinds.AmpAmp,
-						right: ts.build.object(ts.build.identifier("trivia")),
+				}), ts.build.returnStatement(ts.build.object(ts.build.spreadElement(ts.build.identifier("format")), ts.build.spreadElement(ts.build.parenthesizedExpression(ts.build.binaryExpressionDefault({
+					left: ts.build.binaryExpressionDefault({
+						left: ts.build.identifier("trivia"),
+						operator: ts.kinds.BangEqEq,
+						right: ts.kinds.Undefined,
 					}),
-				})), ts.build.spreadElement(ts.build.parenthesizedExpressionTyped({
-					expression: ts.build.binaryExpressionDefault({
-						left: ts.build.binaryExpressionDefault({
-							left: ts.build.identifier("kinds"),
-							operator: ts.kinds.BangEqEq,
-							right: ts.kinds.Undefined,
-						}),
-						operator: ts.kinds.AmpAmp,
-						right: ts.build.object(ts.build.identifier("kinds")),
+					operator: ts.kinds.AmpAmp,
+					right: ts.build.object(ts.build.identifier("trivia")),
+				}))), ts.build.spreadElement(ts.build.parenthesizedExpression(ts.build.binaryExpressionDefault({
+					left: ts.build.binaryExpressionDefault({
+						left: ts.build.identifier("kinds"),
+						operator: ts.kinds.BangEqEq,
+						right: ts.kinds.Undefined,
 					}),
-				}))))),
+					operator: ts.kinds.AmpAmp,
+					right: ts.build.object(ts.build.identifier("kinds")),
+				})))))),
 			}, {
 				terminator: ts.kinds.AutomaticSemicolon,
 			}),
@@ -335,12 +327,10 @@ export function rebuildFormatGenerated() {
 			body: ts.build.statementBlock({
 				terminator: ts.kinds.AutomaticSemicolon,
 			}, ts.build.ifStatement({
-				condition: ts.build.parenthesizedExpressionTyped({
-					expression: ts.build.unaryExpression({
-						operator: ts.kinds.Bang,
-						argument: ts.build.identifier("trivia"),
-					}),
-				}),
+				condition: ts.build.parenthesizedExpression(ts.build.unaryExpression({
+					operator: ts.kinds.Bang,
+					argument: ts.build.identifier("trivia"),
+				})),
 				consequence: ts.build.returnStatement(ts.kinds.Undefined),
 			}), ts.build.returnStatement(ts.build.callExpressionCall({
 				callee: ts.build.memberExpression({
@@ -355,17 +345,15 @@ export function rebuildFormatGenerated() {
 						}))),
 					}),
 					body: ts.build.statementBlock(ts.build.ifStatement({
-						condition: ts.build.parenthesizedExpressionTyped({
-							expression: ts.build.binaryExpressionDefault({
-								left: ts.build.memberExpression({
-									object: ts.build.identifier("item"),
-									operator: ts.kinds.Dot,
-									property: ts.build.identifier("offset"),
-								}),
-								operator: ts.kinds.Lt,
-								right: ts.build.identifier("editStart"),
+						condition: ts.build.parenthesizedExpression(ts.build.binaryExpressionDefault({
+							left: ts.build.memberExpression({
+								object: ts.build.identifier("item"),
+								operator: ts.kinds.Dot,
+								property: ts.build.identifier("offset"),
 							}),
-						}),
+							operator: ts.kinds.Lt,
+							right: ts.build.identifier("editStart"),
+						})),
 						consequence: ts.build.returnStatement(ts.build.identifier("item")),
 					}), ts.build.lexicalDeclaration({
 						kind: ts.kinds.ConstKeyword,
@@ -418,12 +406,10 @@ export function rebuildFormatGenerated() {
 			body: ts.build.statementBlock({
 				terminator: ts.kinds.AutomaticSemicolon,
 			}, ts.build.ifStatement({
-				condition: ts.build.parenthesizedExpressionTyped({
-					expression: ts.build.unaryExpression({
-						operator: ts.kinds.Bang,
-						argument: ts.build.identifier("kinds"),
-					}),
-				}),
+				condition: ts.build.parenthesizedExpression(ts.build.unaryExpression({
+					operator: ts.kinds.Bang,
+					argument: ts.build.identifier("kinds"),
+				})),
 				consequence: ts.build.returnStatement(ts.kinds.Undefined),
 			}), ts.build.lexicalDeclaration({
 				kind: ts.kinds.ConstKeyword,
@@ -436,7 +422,7 @@ export function rebuildFormatGenerated() {
 					value: ts.build.object(),
 				})],
 			}), ts.build.forInStatement({
-				target: ts.build.forDeclarationLetConstKind({
+				target: ts.build.forDeclarationBlockScoped({
 					kind: ts.kinds.ConstKeyword,
 					declarators: ts.build.forBinding(ts.build.arrayPattern(ts.build.lhsExpression(ts.build.identifier("key")), ts.build.lhsExpression(ts.build.identifier("sub")))),
 				}),

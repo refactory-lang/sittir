@@ -19,7 +19,7 @@ describe('verifyStructure', () => {
 	});
 
 	it("refuses a loose build that leaves a required slot empty, in 'runtime' mode at the call", () => {
-		const assign = verifying.build.assignment.eq as unknown as (config: unknown) => unknown;
+		const assign = verifying.build.assignment.untyped as unknown as (config: unknown) => unknown;
 		expect(() => assign({})).toThrow(/Missing required slot 'name' on \w*assignment\w*/);
 	});
 

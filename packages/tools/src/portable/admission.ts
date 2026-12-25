@@ -1,11 +1,10 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import ts from 'typescript6';
-import { REPO_ROOT } from '@sittir/codegen/grammars';
-import { PORTABLE_MAP_FILE } from '@sittir/model/grammars';
-import { bindingGrammars } from '@sittir/codegen/bindings';
-import { grammarMapName, rawGroupOf, type ExactSet } from '@sittir/codegen';
-import { portableTypedPath, writeTypedModule } from './conformance.ts';
+import { REPO_ROOT, grammarPackageDir, sittirDirOf } from '@sittir/codegen/grammars';
+import { PORTABLE_MAP_FILE, type GrammarName } from '@sittir/model/grammars';
+import { VOCABULARY_DIR, bindingGrammars, readVocabulary } from '@sittir/codegen/bindings';
+import { generate, grammarMapName, rawGroupOf, type ExactSet, type PortableMapOutput } from '@sittir/codegen';
 
 export interface AdmissionSlot {
 	readonly grammar: string;
@@ -39,8 +38,6 @@ export const excessOf = (admitted: ReadonlySet<string>, exact: Pick<ExactSet, 'k
 	return [...admitted].filter((kind) => !held.has(kind)).sort();
 };
 
-export const VOCABULARY_DIR = join(REPO_ROOT, 'packages/types/src/vocabulary');
-
 const COMPILER_OPTIONS: ts.CompilerOptions = {
 	strict: true,
 	noEmit: true,
@@ -51,14 +48,24 @@ const COMPILER_OPTIONS: ts.CompilerOptions = {
 	skipLibCheck: true
 };
 
-function typeAliases(file: string, map: string, aliases: readonly string[]): ReadonlyMap<number, Set<string>> {
-	const census = join(file, '..', '__slots.ts');
+export const generatedMap = async (grammar: string): Promise<PortableMapOutput | undefined> =>
+	(await generate({ grammar, outputDir: join(grammarPackageDir(grammar as GrammarName), 'src') })).portableMap;
+
+function typeAliases(grammar: string, mapSource: string, aliases: readonly string[]): ReadonlyMap<number, Set<string>> {
+	const dir = grammarPackageDir(grammar as GrammarName);
+	const map = grammarMapName(grammar);
+	const mapFile = join(dir, 'src', PORTABLE_MAP_FILE);
+	const census = join(sittirDirOf({ dir }), '__slots.ts');
 	const text = `import type * as V from '../../types/src/vocabulary/index.ts';\nimport type { ${map} } from '../src/${PORTABLE_MAP_FILE}';\n${aliases.map((alias, i) => `export type A${i} = ${alias};`).join('\n')}\n`;
 	const host = ts.createCompilerHost(COMPILER_OPTIONS);
 	const getSourceFile = host.getSourceFile.bind(host);
 	const fileExists = host.fileExists.bind(host);
-	host.getSourceFile = (at, version) => (at === census ? ts.createSourceFile(at, text, version) : getSourceFile(at, version));
-	host.fileExists = (at) => at === census || fileExists(at);
+	const written = new Map([
+		[census, text],
+		[mapFile, mapSource]
+	]);
+	host.getSourceFile = (at, version) => (written.has(at) ? ts.createSourceFile(at, written.get(at)!, version) : getSourceFile(at, version));
+	host.fileExists = (at) => written.has(at) || fileExists(at);
 	const program = ts.createProgram([census], COMPILER_OPTIONS, host);
 	const checker = program.getTypeChecker();
 	const out = new Map<number, Set<string>>();
@@ -105,36 +112,25 @@ function kindsOf(checker: ts.TypeChecker, type: ts.Type, out: Set<string>): Set<
 	return out;
 }
 
-const nameOf = (name: ts.PropertyName, source: ts.SourceFile): string => (ts.isStringLiteral(name) ? name.text : name.getText(source));
-
 export async function portableAdmission(grammars: readonly string[] = bindingGrammars()): Promise<AdmissionReport> {
 	const slots: AdmissionSlot[] = [];
 	const raw: AdmissionRaw[] = [];
 	const unformed: AdmissionUnformed[] = [];
+	const { kinds: vocabulary } = await readVocabulary(VOCABULARY_DIR);
 	for (const grammar of grammars) {
-		const typed = await writeTypedModule(grammar);
-		if (typed === undefined) continue;
-		const file = portableTypedPath(grammar);
+		const generated = await generatedMap(grammar);
+		if (generated === undefined) continue;
 		const map = grammarMapName(grammar);
-		const program = ts.createProgram([file], COMPILER_OPTIONS);
-		const source = program.getSourceFile(file)!;
-		const qnames = new Map<string, string>();
-		const view = new RegExp(`^ViewForm<V\\.([\\w.]+)<${map}>>`);
-		for (const statement of source.statements)
-			if (ts.isInterfaceDeclaration(statement) && statement.name.text === 'VocabViews')
-				for (const member of statement.members) {
-					const qname = ts.isPropertySignature(member) ? view.exec(member.type?.getText(source) ?? '')?.[1] : undefined;
-					if (ts.isPropertySignature(member) && qname !== undefined) qnames.set(nameOf(member.name, source), qname);
-				}
-		const pairs = [...typed.exact].flatMap(([path, at]) => (qnames.has(path) ? [...at].map(([slot, set]) => ({ path, slot, set })) : []));
-		const admittedBy = typeAliases(file, map, pairs.map(({ path, slot }) => `V.${qnames.get(path)!}<${map}>['${slot}']`));
+		const viewed = new Set(generated.reads.viewed);
+		const pairs = [...generated.exact].flatMap(([path, at]) => (viewed.has(path) ? [...at].map(([slot, set]) => ({ path, slot, set })) : []));
+		const admittedBy = typeAliases(grammar, generated.source, pairs.map(({ path, slot }) => `V.${vocabulary.get(path)!.name}<${map}>['${slot}']`));
 		pairs.forEach(({ path, slot, set }, i) => {
 			const excess = excessOf(admittedBy.get(i) ?? new Set(), set);
 			if (excess.length > 0) slots.push({ grammar, path, slot, excess });
 		});
 		const perSlot = { kind: 0, value: 0 };
 		const kinds = { kind: new Set<string>(), value: new Set<string>() };
-		for (const [, at] of typed.exact)
+		for (const [, at] of generated.exact)
 			for (const [, set] of at)
 				for (const arm of set.raw) {
 					const group = rawGroupOf(arm.reasons);
@@ -142,7 +138,7 @@ export async function portableAdmission(grammars: readonly string[] = bindingGra
 					kinds[group].add(arm.kind);
 				}
 		raw.push({ grammar, kind: kinds.kind.size, value: kinds.value.size, perSlot });
-		for (const test of typed.unformed) unformed.push({ grammar, ...test });
+		for (const test of generated.unformed) unformed.push({ grammar, ...test });
 	}
 	return { untyped: untypedSlots(), slots, raw, unformed };
 }

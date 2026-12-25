@@ -14,7 +14,7 @@ const placedIn = (engine: typeof rs, name: string) => engine.build.functionItem(
 // A hidden class is V8's: no other engine has one to keep.
 describe.skipIf(!onV8)('a built object node keeps the layout of its kind', () => {
 	it('when trivia is written on it', () => {
-		const statement = () => rs.build.expressionStatement.withSemi(rs.build.identifier('x'));
+		const statement = () => rs.build.expressionStatement.terminated(rs.build.identifier('x'));
 		const commented = statement();
 		commented.$trivia.leading(rs.build.lineComment(' c'));
 		expect(haveSameMap(statement(), commented)).toBe(true);
@@ -35,7 +35,7 @@ describe.skipIf(!onV8)('a built arena leaf keeps the layout of its kind', async 
 
 	it('when it is placed', () => {
 		const placed = ra.build.identifier('x');
-		ra.build.expressionStatement.withSemi(placed);
+		ra.build.expressionStatement.terminated(placed);
 		expect(haveSameMap(ra.build.identifier('y'), placed)).toBe(true);
 	});
 

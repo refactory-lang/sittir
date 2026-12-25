@@ -4,7 +4,7 @@
 // layer to an already deeply nested generated type graph. Auto-trait
 // resolution (`Unpin` on the innermost `Vec`) exceeds the default limit on
 // the larger grammars.
-#![recursion_limit = "256"]
+#![recursion_limit= "256"]
 
 pub mod render;
 
@@ -19,7 +19,9 @@ unsafe extern "C" {
 // SAFETY: `tree_sitter_go` is the generated parser's entry point, compiled
 // and linked by build.rs; it returns the parser's static `TSLanguage`, which is
 // the pointer `LanguageFn::from_raw` expects.
-pub const LANGUAGE: LanguageFn = unsafe { LanguageFn::from_raw(tree_sitter_go) };
+pub const LANGUAGE: LanguageFn = unsafe {
+    LanguageFn::from_raw(tree_sitter_go)
+};
 
 #[must_use]
 pub fn language() -> tree_sitter::Language {
@@ -42,9 +44,7 @@ pub struct GoGrammar;
 impl EngineGrammar for GoGrammar {
     fn configure_parser(self, parser: &mut tree_sitter::Parser) -> std::result::Result<(), String> {
         let language = crate::language();
-        parser
-            .set_language(&language)
-            .map_err(|e| format!("failed to set parser language: {e}"))
+        parser.set_language(&language).map_err(|e| format!("failed to set parser language: {e}"))
     }
 
     fn render_module_hash(self) -> &'static str {
@@ -93,68 +93,15 @@ impl EngineGrammar for GoGrammar {
     }
 
     fn delimiter(self, nodes: &mut dyn sittir_core::nodes::Nodes<'_>, at: &sittir_core::nodes::Kid) -> Option<sittir_core::types::Delimiter> {
-        nodes.stored_delimiter(at).unwrap_or_else(|| <AnyNode as sittir_core::read::ReadNode>::delimiter(nodes, at))
+        nodes.stored_delimiter(at).unwrap_or_else(| | <AnyNode as sittir_core::read::ReadNode>::delimiter(nodes, at))
     }
 
-    sittir_core::records_codec! {
-        fn shape(kind: sittir_core::types::KindId) -> Option<sittir_core::arena::RecordShape> {
-            <AnyNode as sittir_core::arena::RecordCells>::shape(kind)
-        }
-
-        fn named_kind(kind: sittir_core::types::KindId) -> bool {
-            sittir_core::read::kind_is_named(&crate::language(), kind)
-        }
-    }
+    sittir_core::records_codec!{fn shape(kind: sittir_core::types::KindId) -> Option<sittir_core::arena::RecordShape> {<AnyNode as sittir_core::arena::RecordCells>::shape(kind)} fn named_kind(kind: sittir_core::types::KindId) -> bool {sittir_core::read::kind_is_named(&crate::language(), kind)}}
 }
 
-sittir_core::records_codec! {
-    impl sittir_core::arena::RecordGrammar for GoGrammar {
-        fn render_record(
-            self,
-            root: sittir_core::arena::CellAt,
-            reads: Option<&dyn sittir_core::arena::ArenaRead>,
-            built: &dyn sittir_core::arena::ArenaRead,
-            store: &sittir_core::trivia_store::TriviaStore<Self::Trivia>,
-            ctx: &sittir_core::prepare::RenderContext<'_>,
-        ) -> std::result::Result<Vec<u8>, sittir_core::render::RenderError> {
-            render::node::render_record(root, reads, built, store, ctx)
-        }
-
-        fn render_entry(
-            self,
-            root: sittir_core::arena::CellAt,
-            reads: Option<&dyn sittir_core::arena::ArenaRead>,
-            built: &dyn sittir_core::arena::ArenaRead,
-            store: &sittir_core::trivia_store::TriviaStore<Self::Trivia>,
-            ctx: &sittir_core::prepare::RenderContext<'_>,
-            w: &mut dyn sittir_core::render::RenderSink,
-        ) -> sittir_core::render::RenderResult {
-            render::node::render_entry_record(root, reads, built, store, ctx, w)
-        }
-
-        fn render_source(
-            self,
-            at: sittir_core::slot::NodeIdOrCoordinate<'_>,
-            ctx: &sittir_core::prepare::RenderContext<'_>,
-        ) -> std::result::Result<Vec<u8>, sittir_core::render::RenderError> {
-            render::node::render_source_root(at, ctx)
-        }
-
-        fn slot_key(kind: sittir_core::types::KindId, word: u32, item: u32) -> Option<(&'static str, u32)> {
-            <AnyNode as sittir_core::arena::PrepareRecord<Self::Trivia>>::slot_key(kind, word, item)
-        }
-    }
-}
+sittir_core::records_codec!{impl sittir_core::arena::RecordGrammar for GoGrammar {fn render_record(self, root: sittir_core::arena::CellAt, reads: Option<&dyn sittir_core::arena::ArenaRead>, built: &dyn sittir_core::arena::ArenaRead, store: &sittir_core::trivia_store::TriviaStore<Self::Trivia>, ctx: &sittir_core::prepare::RenderContext<'_>,) -> std::result::Result<Vec<u8>, sittir_core::render::RenderError> {render::node::render_record(root, reads, built, store, ctx)} fn render_entry(self, root: sittir_core::arena::CellAt, reads: Option<&dyn sittir_core::arena::ArenaRead>, built: &dyn sittir_core::arena::ArenaRead, store: &sittir_core::trivia_store::TriviaStore<Self::Trivia>, ctx: &sittir_core::prepare::RenderContext<'_>, w: &mut dyn sittir_core::render::RenderSink,) -> sittir_core::render::RenderResult {render::node::render_entry_record(root, reads, built, store, ctx, w)} fn render_source(self, at: sittir_core::slot::NodeIdOrCoordinate<'_>, ctx: &sittir_core::prepare::RenderContext<'_>,) -> std::result::Result<Vec<u8>, sittir_core::render::RenderError> {render::node::render_source_root(at, ctx)} fn slot_key(kind: sittir_core::types::KindId, word: u32, item: u32) -> Option<(&'static str, u32)> {<AnyNode as sittir_core::arena::PrepareRecord<Self::Trivia >>::slot_key(kind, word, item)}}}
 
 // The engine class itself (parse, read, render, edits, and the live-tree
 // table) is defined once in `sittir_core::napi_engine`.
 #[cfg(feature = "napi-bindings")]
-sittir_core::napi_engine!(
-    GoGrammar,
-    RenderRoot,
-    AnyNode,
-    render::options::Options,
-    render::render_node_parts,
-    NATIVE_RENDER_NODE_ABI,
-    render::options::defaults
-);
+sittir_core::napi_engine!(GoGrammar, RenderRoot, AnyNode, render::options::Options, render::render_node_parts, NATIVE_RENDER_NODE_ABI, render::options::defaults);

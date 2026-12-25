@@ -119,7 +119,7 @@ function holdsOnlyNodes(slot: AssembledNonterminal): boolean {
 	return slot.values.length > 0 && slot.values.every(isNodeRef);
 }
 
-function onlyNodeKind(slot: AssembledNonterminal): string | undefined {
+export function onlyNodeKind(slot: AssembledNonterminal): string | undefined {
 	if (!holdsOnlyNodes(slot)) return undefined;
 	const kinds = kindsOf(slot);
 	return kinds.length === 1 ? kinds[0] : undefined;
@@ -155,7 +155,7 @@ function holdsList(slot: AssembledNonterminal): boolean {
 	return slot.values.some((value) => isRepeatedMultiplicity(value.multiplicity));
 }
 
-function canBeEmpty(slot: AssembledNonterminal): boolean {
+export function canBeEmpty(slot: AssembledNonterminal): boolean {
 	return !isRequired(slot) || (holdsList(slot) && !isNonEmpty(slot));
 }
 
@@ -168,6 +168,10 @@ export function heldSlotsOf(holder: AssembledNonterminal, inner: AssembledNonter
 export function heldSlotOf(holder: AssembledNonterminal, inner: AssembledNonterminal, nodeMap: NodeMap): AssembledNonterminal {
 	const [first, ...others] = heldSlotsOf(holder, inner, nodeMap);
 	return others.length === 0 ? first! : first!.with({ values: dedupeValues([first!, ...others].flatMap((slot) => slot.values)) });
+}
+
+export function needsMoreWhenHeld(kind: AssembledNode, holder: AssembledNonterminal, nodeMap: NodeMap): boolean {
+	return storageNodeOf(kind).slots.some((slot) => canBeEmpty(slot) && !canBeEmpty(heldSlotOf(holder, slot, nodeMap)));
 }
 
 export function chainHeldBy(nodeMap: NodeMap, chain: WrapperChain, slot: AssembledNonterminal): WrapperChain {

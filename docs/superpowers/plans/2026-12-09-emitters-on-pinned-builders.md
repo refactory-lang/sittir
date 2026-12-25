@@ -13,7 +13,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-09-emitters-on-pinned-builders-design.md` (approved by the user, 2026-12-09).
 
-**Status:** Task 1 done (2026-12-10): its census is in Task 1 notes, and it added Task 22b. Task 22 is out: the vocabulary generator isn't migrated (the user, 2026-12-10, "Leave it out"). Task 5 done: the `emit` mode, with the portable build as its first module. Task 6 done: the four small modules. Task 7 done: the three engine modules. Task 8 done: the consts and options modules. Task 9 done: the type guards. Task 10 done: the three type modules are built from emit inputs through the pinned builders, with text only at the factory-sourced fields that Task 10 names. Task 11 done: the client utils module. Task 16 done: the node tests. Task 21 done: the grammar shapes. The other tasks from 2 on keep their own checkboxes. Executor: sittir-implement, one task per PR unless a task says otherwise. They start once the model package plan's Part 2 merges (the user, 2026-12-11: "After model Part 2"), with that plan's Part 3 fitted in between them. Each PR ticks its task and this line.
+**Status:** Task 1 done (2026-12-10): its census is in Task 1 notes, and it added Task 22b. Task 22 is out: the vocabulary generator isn't migrated (the user, 2026-12-10, "Leave it out"). Task 5 done: the `emit` mode, with the portable build as its first module. Task 6 done: the four small modules. Task 7 done: the three engine modules. Task 8 done: the consts and options modules. Task 9 done: the type guards. Task 10 done: the three type modules are built from emit inputs through the pinned builders, with text only at the factory-sourced fields that Task 10 names. Task 11 done: the client utils module. Task 16 done: the node tests. Task 21 done: the grammar shapes. The other tasks from 2 on keep their own checkboxes. Executor: sittir-implement, one task per PR unless a task says otherwise. They start once the model package plan's Part 2 merges (the user, 2026-12-11: "After model Part 2"), with that plan's Part 3 fitted in between them. Each PR ticks its task and this line. Task 18 done: the five small Rust modules. Task 19 done: the render options.
 
 ## Global Constraints
 
@@ -32,7 +32,7 @@
 **Emit inputs**
 - Emit inputs are plain data: strings, numbers, booleans, arrays and plain objects.
 - They never hold the source text of a construct: a type, an expression or a statement.
-- Their modules take shared types from `@sittir/model` and from the files `EMITTER_INPUTS` lists (`packages/codegen/src/bootstrap/pinned-types.ts`), such as `@sittir/types/portable-build`. The pinned type check reads those from the workspace, as it reads codegen's own files (model package spec, "The end state"). It reads every other `@sittir/*` type from the pinned build, so an input takes one only for a value the emitter writes out as it comes, as it does a `StructureRow`.
+- Their modules take shared types from `@sittir/model` and from the files `EMITTER_INPUTS` lists (`packages/codegen/src/bootstrap/pinned-types.ts`), such as `@sittir/types/query-plan`. The pinned type check reads those from the workspace, as it reads codegen's own files (model package spec, "The end state"). It reads every other `@sittir/*` type from the pinned build, so an input takes one only for a value the emitter writes out as it comes, as it does a `StructureRow`.
 
 **Gaps**
 - A construct the pinned builders can't express is `emit-pinned-gap`. It halts generation. A layout of today's text that no render option of the pinned renderer reproduces is a layout gap, which the census finds (Task 4).
@@ -242,7 +242,7 @@ Its own PR, gated as a pin bump.
   - `SITTIR_REGEN_FORCE=1 pnpm run regen:all` leaves `git status --porcelain -- packages rust` empty.
 - [x] **Step 5: Commit and PR.** `build(bootstrap): the pin moves to master and holds @sittir/rust`. Removing the old pin's tree under `scratchpad/bootstrap/` is the user's call. Say so in the PR body.
 
-**Status:** done, in its PR. The pin is 7a088b4923bada884603e9a60a7b281b460d28fc. Its generated surface reads a list slot as its items and renames some kinds and slots, so the pinned vocabulary and facts readers and the portable emitter follow it in this change; a forced regeneration leaves every generated file unchanged.
+**Status:** done. Since 2026-12-24 the pin is dd69e2f711dfdda6a68bfef5cc9d9000666ad659, which has the first vocabulary PR; the emitters use its builder, form and slot names, and the cast at `genericTypesIn` is gone. The first pin was 7a088b4923bada884603e9a60a7b281b460d28fc. Its tree under `scratchpad/bootstrap/` stays until every open branch has merged the new pin, and removing it is the user's call. The first pin's generated surface reads a list slot as its items and renames some kinds and slots, so the pinned vocabulary and facts readers and the portable emitter follow it in this change; a forced regeneration leaves every generated file unchanged.
 
 ### Task 3: Census of pinned gaps
 
@@ -324,8 +324,8 @@ Scoped by Task 3's report: sittir-brainstorm adds one step per gap class here wh
 - **Width and run defaults, after the layout PR** (2026-12-13). The layout PR's census found no width and no run default that lower `differing`: rust has 2,475 differing items with no width, 4,008 at 120, 4,403 at 100 and 5,043 at 80; typescript has 2,495 with none and 2,811 at 100. Its rust references are the emitters' own unwrapped output, and it compares one top-level item at a time. So emitters pass no width yet. A step here first bumps the census's pin to references a width can be judged against: today the pin can't take a width without losing whole files. Then rust's width is chosen starting from rustfmt's `max_width` (100), and run defaults against a comparison of whole modules. Not checked: whether width 100 output is closer to rustfmt than output with no width.
 - **Layout options and token-tree content** (the user, 2026-12-13). The layout the census can't reproduce with existing sites gets render options from one design written from today's model (`specs/2026-12-13-built-layout-options-design.md`, approved 2026-12-13), for built output only ("Fresh design from today's code"; "Let's not worry about reformat. Or layout deviations"): run options and width for lists, while typescript object types take the one-line sites (Step 5). A macro body's whitespace is content, not layout ("Content, like string text"; `specs/2026-10-09-trivia-table-design.md` § 1): the emitter states it inline among a token tree's tokens, from its template, only where it differs from the seam default, in the form sittir-design gives it (the user, 2026-12-13: "built in-line with the other tokens"). A module whose census needs one of these waits until the pinned renderer has it.
 - Two rebuilds stay, one per build they check (the user, 2026-12-14: "Drop the step"). The typed walker (`bindings/pinned-rebuild.ts`) rebuilds typescript and rust through the pinned build, for the census. The wrapped-tree dispatch in `packages/tools/src/validate/common.ts` rebuilds through the workspace's factories in every grammar, for the factory-storage validator, `exercise` and `emit-factory-source`.
-- A builder form that leaves one slot takes that slot's value directly (the user's rule; refine-forms spec, "A form that leaves one slot"). The pin bump that takes it also migrates the emitters' calls to those forms.
-- After the last fix, one pin bump as in Task 2, without the package-list change. The bump that takes the vocabulary tooling PR's item 25 also removes the pinned emitter's cast at `genericTypesIn`, which stands until the pin's types carry item 25.
+- A builder form that leaves one slot takes that slot's value directly (the user's rule; [builders](../specs/2026-12-25-builders-design.md#6-forms)). The pin bump that takes it also migrates the emitters' calls to those forms.
+- After the last fix, one pin bump as in Task 2, without the package-list change.
 - A gap whose upstream fix the user rules out is recorded here, and its module stays out of the migration until it is ruled on.
 
 - [x] **Step 1: Rule each "no builder" kind.** Every one is the walker's: the pinned `build` has no entry for an arm kind, and the parent's builder resolves an arm from a bag tagged with its kind id (`{ $type: <kind id>, ...slots }`), so `bindings/pinned-rebuild.ts` hands the parent that bag, or the kind's text when it has no slots, and a builder whose only slot is text takes that text. No builder goes upstream. Refused items fall from 50,248 to 1,803 and equal items rise from 20,218 to 47,933 (see Task 4 notes).
@@ -533,7 +533,7 @@ May split into two PRs (objects and records, then raw) if the diff passes review
 - **What it does.** A `switch` on the kind id serves a node, a stored kind id and a `$type` config, and each `case` calls the coercer or builder directly. The slot's fixed texts and patterns are tried in today's order, one `if` each. Refused members are `case`s. A slot with one kind calls that kind's coercer directly.
 - **Kind names stand in error text only.** The keys an error calls stray come from a destructuring of the config, not from a list of keys.
 - **Numbers and booleans** go through one function per module, which calls the literal builders directly.
-- **Refused words** become one function per distinct list, a `switch` on the text that returns the reason, in a module the package doesn't export (`src/refused-words.ts`). The portable builders import the same functions: today `src/portable/build.ts` holds the same words in objects of its own (`slotWords…`) and passes them to `admittedWord` and `admittedStructure`. Whichever comes first writes the module, this task or the removal of the portable build table.
+- **Refused words** become one function per distinct list, a `switch` on the text that returns the reason, in a module the package doesn't export (`src/refused-words.ts`). The portable builders import the same functions: the removal of the portable build table wrote the module, for the words `src/portable/build.ts` refuses, and this task adds the lists only the loose builders have.
 - **No new export,** here or in `@sittir/common`.
 - **A bundle holds what it reaches.** Today it holds everything, for three reasons, and only the first is a table. `_fromOptioned` is built by a call at the top level, which a bundler must keep, with every coercer it names. `coerce.ts` holds the whole of `raw.ts` in one constant (`const F = RawBuilders as PlainBuilders<…>`), so it keeps every builder. And each builder in `raw.ts` is picked from the whole storage module (`backend().buildModule`), inside a top-level call. So `coerce.ts` calls the builders through its import, each `raw.ts` builder names its own object-storage function, and its top-level call is marked `/* @__PURE__ */`.
 
@@ -586,7 +586,7 @@ The recipe, for `src/wrap.ts` (`emitters/wrap.ts`, `node-members.ts`, `node-proj
 The recipe, for `tests/nodes.test.ts` (`emitters/test.ts::emitTests`).
 - **Facts from text, replaced:** each test block's emit input carries `knownFailure?: string`.
 - When it is set, the emitter writes the `// known-failing:` comment and `describe.skip`. The line rewrite is deleted.
-- **Drop the wrapper at the bump that brings the fix.** `pinned/tests.ts` wraps the destructured `build` parameter in `t.lhsExpression(…)`: the parameter builder refuses a bare object pattern at render.
+- **Drop the wrapper at the bump that brings the fix.** `pinned/tests.ts` wraps the destructured `build` parameter in `t.lhsExpression(…)`: the parameter builder refuses a bare object pattern at render. `master` places it since 2026-12-24, so with a pin that has that change the form is `t.requiredParameter({ name: t.objectPattern(t.pairPattern({ key: 'build', value: 'ir' })) })`.
 
 **Status:** done, in its PR. The eight generated test files are byte-identical.
 
@@ -601,6 +601,8 @@ The recipe, for:
 Review Focus 5: a grammar without bindings requests no portable emit, and its portable files are removed as `run-codegen.ts` removes them today. A test runs `generate()` for such a grammar and asserts no `emit` request names a portable module.
 
 ### Task 18: Small Rust modules
+
+**Status:** done, in its PR. `field_ids.rs` and `mod.rs` are byte-identical; `kind_ids.rs`, `build.rs` and `src/lib.rs` hold the same tokens and comments, with the renderer's layout. In `src/lib.rs` the blank lines inside `records_codec!{…}` are lost with its line breaks (Task 4, Step 4), `#![recursion_limit= "256"]` is issue 1532, and a parameterless closure is written `| |`. No native build ran locally: the tokens match, so CI compiles the crates.
 
 The recipe, on `@sittir/rust`'s pinned builders, for:
 - `src/render/kind_ids.rs` (`emitters/kind-id-rust.ts`);
@@ -624,6 +626,8 @@ Each spelling test compares tokens, comments, inner attributes and blank lines. 
 The first Rust emitter adds rust's red case in `emitters/pinned/__tests__/rust-builders.test-d.ts`: a misspelled slot in an `@sittir/rust` builder call is a type error under `pnpm run type-check:pinned-types`.
 
 ### Task 19: Render options
+
+**Status:** done, in its PR. The eight `options.rs` files hold the same tokens and comments, with long tables on one line; `hash.rs` and `hash.ts` change with them. The bundle hash for `options.rs` is now taken in `generate.ts` after the builders write it. Token trees inside `assert_eq!` are written `spacing [i]` and `| site |`. No native build ran locally.
 
 The recipe, for `src/render/options.rs` (`emitters/render-options-rs.ts`).
 

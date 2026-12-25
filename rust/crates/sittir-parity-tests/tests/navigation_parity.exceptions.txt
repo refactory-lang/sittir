@@ -1076,6 +1076,7 @@ python 52dfc5e00241012e #0: python: _simple_statements in a module: the node say
 python 2328651804d29eb0 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 22e4a118049937d8 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python cce1e0dde75adcea #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
+python 07eb5407b4af14ee #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 21b4d24ccab086b5 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 081e1607b4da052d #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python bc2a0d5c50948afb #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
@@ -2428,10 +2429,10 @@ typescript d04f810b719c3729 #0: typescript: _lhs_expression in a assignment_expr
 typescript 934f58720c719396 #0: typescript: _lhs_expression in a assignment_expression: the node says field=left named=true, its slot _left says field=left named=false
 typescript e8eefda3a8efe2b0 #0: typescript: _lhs_expression in a assignment_expression: the node says field=left named=true, its slot _left says field=left named=false
 typescript bdfb88180f9df231 #0: typescript: _lhs_expression in a assignment_expression: the node says field=left named=true, its slot _left says field=left named=false
-typescript 4595476ed42c887b #0: typescript: _lhs_expression in a assignment_expression: the node says field=left named=true, its slot _left says field=left named=false
+typescript 6afba0ab13027199 #0: typescript: _lhs_expression in a assignment_expression: the node says field=left named=true, its slot _left says field=left named=false
 typescript 8f6d5952eaad38dd #0: typescript: _lhs_expression in a assignment_expression: the node says field=left named=true, its slot _left says field=left named=false
 typescript 6407ade4c457aed2 #0: typescript: _lhs_expression in a assignment_expression: the node says field=left named=true, its slot _left says field=left named=false
-typescript 0573c2ac34f8db33 #0: typescript: _lhs_expression in a assignment_expression: the node says field=left named=true, its slot _left says field=left named=false
+typescript 8ccdedbb08f366fa #0: typescript: _lhs_expression in a assignment_expression: the node says field=left named=true, its slot _left says field=left named=false
 typescript 279680aba9636e7d #0: typescript: _lhs_expression in a required_parameter: the node says field=name named=true, its slot _name says field=name named=false
 typescript 279680aba9636e7d #1: typescript: _lhs_expression in a required_parameter: the node says field=name named=true, its slot _name says field=name named=false
 typescript fdb544b4f5dda121 #0: typescript: _lhs_expression in a assignment_expression: the node says field=left named=true, its slot _left says field=left named=false

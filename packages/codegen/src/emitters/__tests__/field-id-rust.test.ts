@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { emitFieldIdRust, fieldConstName } from '../field-id-rust.ts';
+import { fieldConstName, fieldIdsEmitInput } from '../field-id-rust.ts';
 
-describe('emitFieldIdRust', () => {
-	it('emits one FieldId constant per parser field, in id order', () => {
+describe('the field id table', () => {
+	it('lists one constant per parser field, in id order', () => {
 		const tables = {
 			sourceArtifact: 'parser.c',
 			parser: null,
@@ -14,18 +14,14 @@ describe('emitFieldIdRust', () => {
 				['body', { id: 2 }]
 			])
 		};
-		expect(emitFieldIdRust('rust', tables)).toBe(
-			[
-				'// @generated from packages/rust/.sittir/src/parser.c - do not hand-edit.',
-				'',
-				'use ::sittir_core::types::FieldId;',
-				'',
-				'pub const NAME: FieldId = FieldId(1);',
-				'pub const BODY: FieldId = FieldId(2);',
-				'pub const RETURN_TYPE: FieldId = FieldId(3);',
-				''
-			].join('\n')
-		);
+		expect(fieldIdsEmitInput('rust', tables)).toEqual({
+			grammar: 'rust',
+			fields: [
+				{ name: 'NAME', id: 1 },
+				{ name: 'BODY', id: 2 },
+				{ name: 'RETURN_TYPE', id: 3 }
+			]
+		});
 	});
 
 	it('names a field constant by the field name in upper case', () => {

@@ -34,7 +34,7 @@ describe.each(['arena', 'object'] as const)('a hoisted slot admits its items, it
 		using opened = await open();
 		const { e } = opened;
 			const { build } = e;
-			expect(String(e.render(build.statement.function({ visibilityModifier: build.visibilityModifier.pub(), name: 'f', parameters: [], body: {} })))).toBe(
+			expect(String(e.render(build.statement.function({ visibilityModifier: build.visibilityModifier.public(), name: 'f', parameters: [], body: {} })))).toBe(
 				'pub fn f() {}'
 			);
 			expect(String(e.render(build.statement.function({ visibilityModifier: build.crateVisibilityModifier, name: 'f', parameters: [], body: {} })))).toBe(

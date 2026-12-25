@@ -2,7 +2,7 @@
 
 Typed factories, guards, kind ids, a reader and a native renderer for Rust, generated from the tree-sitter-rust grammar by `@sittir/codegen`. The package exports the language descriptor and its types; everything you call is reached through an engine.
 
-A [portable vocabulary preview](../../docs/use-cases-and-examples.md#portable-preview), selected with `api: 'portable'`, exposes shared vocabulary kinds and guards over this language's nodes. Construction, parsing, queries, and rendering use the grammar-specific engine shown below.
+A [portable engine](../common/README.md#the-portable-engine), selected with `api: 'portable'`, parses this language into structures of a cross-language vocabulary and builds nodes from them. Queries and edits use the grammar-specific engine shown below.
 
 ## Installation
 
@@ -42,7 +42,7 @@ import rust from '@sittir/rust';
 using strict = await rust.createEngine({ api: 'strict' });
 
 const fn = strict.build.statement.function({
-	visibilityModifier: strict.build.visibilityModifier.pub(),
+	visibilityModifier: strict.build.visibilityModifier.public(),
 	name: strict.build.identifier('main'),
 	parameters: undefined,
 	body: strict.build.block()

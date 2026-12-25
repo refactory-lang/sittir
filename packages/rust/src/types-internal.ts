@@ -57,7 +57,7 @@ import type {
 	CapturedPattern,
 	ReferencePattern,
 	Metavariable,
-	FunctionTypeTraitForm,
+	FunctionTypeTrait,
 	ParenthesizedTraitBound,
 	ParenthesizedPattern,
 	ParenTokenTreeMacro,
@@ -162,7 +162,7 @@ export type TraitObjectBound =
 	| Identifier
 	| ScopedTypeIdentifier
 	| GenericType
-	| FunctionTypeTraitForm
+	| FunctionTypeTrait
 	| ParenthesizedTraitBound;
 
 export type PatternWithoutRest =
@@ -332,19 +332,19 @@ export interface FoldFacts {
 		readonly [TSKindId.ParenTokenTreeMacro]: {
 			readonly tokens: {
 				readonly texts: {};
-				readonly leaf: never;
+				readonly leaf: NonSpecialToken;
 			};
 		};
 		readonly [TSKindId.BracketTokenTreeMacro]: {
 			readonly tokens: {
 				readonly texts: {};
-				readonly leaf: never;
+				readonly leaf: NonSpecialToken;
 			};
 		};
 		readonly [TSKindId.BraceTokenTreeMacro]: {
 			readonly tokens: {
 				readonly texts: {};
-				readonly leaf: never;
+				readonly leaf: NonSpecialToken;
 			};
 		};
 		readonly [TSKindId.QualifiedIdentifier]: {
@@ -395,8 +395,7 @@ export interface SubBuilderRowKind {
 	'declarationStatement.empty': TSKindId.EmptyStatement;
 	'declarationStatement.enum': TSKindId.EnumItem;
 	'declarationStatement.externCrate': TSKindId.ExternCrateDeclaration;
-	'declarationStatement.foreignMod.body': TSKindId.ForeignModItemBody;
-	'declarationStatement.foreignMod.semi': TSKindId.ForeignModItemSemi;
+	'declarationStatement.foreignMod': TSKindId.ForeignModItem;
 	'declarationStatement.function': TSKindId.FunctionItem;
 	'declarationStatement.functionSignature': TSKindId.FunctionSignatureItem;
 	'declarationStatement.impl': TSKindId.ImplItem;
@@ -410,7 +409,7 @@ export interface SubBuilderRowKind {
 	'declarationStatement.mod.external': TSKindId.ModItemExternal;
 	'declarationStatement.mod.inline': TSKindId.ModItemInline;
 	'declarationStatement.static': TSKindId.StaticItem;
-	'declarationStatement.struct.brace': TSKindId.StructItemBrace;
+	'declarationStatement.struct.named': TSKindId.StructItemNamed;
 	'declarationStatement.struct.tuple': TSKindId.StructItemTuple;
 	'declarationStatement.struct.unit': TSKindId.StructItemUnit;
 	'declarationStatement.trait': TSKindId.TraitItem;
@@ -428,10 +427,8 @@ export interface SubBuilderRowKind {
 	'escapeSequence.unicodeFixed': TSKindId.EscapeSequenceUnicodeFixed;
 	'fieldPattern.named': TSKindId.FieldPatternNamed;
 	'fieldPattern.shorthand': TSKindId.FieldPatternShorthand;
-	'foreignModItem.body': TSKindId.ForeignModItemBody;
-	'foreignModItem.semi': TSKindId.ForeignModItemSemi;
-	'functionType.fnForm': TSKindId.FunctionTypeFnForm;
-	'functionType.traitForm': TSKindId.FunctionTypeTraitForm;
+	'functionType.pointer': TSKindId.FunctionTypePointer;
+	'functionType.trait': TSKindId.FunctionTypeTrait;
 	integerLiteral: TSKindId.IntegerLiteralDecimal;
 	'integerLiteral.binary': TSKindId.IntegerLiteralBinary;
 	'integerLiteral.decimal': TSKindId.IntegerLiteralDecimal;
@@ -441,14 +438,14 @@ export interface SubBuilderRowKind {
 	'macroDefinition.brace': TSKindId.MacroDefinitionBrace;
 	'macroDefinition.bracket': TSKindId.MacroDefinitionBracket;
 	'macroDefinition.paren': TSKindId.MacroDefinitionParen;
-	'matchArm.blockEnding': TSKindId.MatchArmBlockEnding;
-	'matchArm.withComma': TSKindId.MatchArmWithComma;
+	'matchArm.block': TSKindId.MatchArmBlock;
+	'matchArm.expression': TSKindId.MatchArmExpression;
 	'modItem.external': TSKindId.ModItemExternal;
 	'modItem.inline': TSKindId.ModItemInline;
 	'orPattern.list': TSKindId.OrPatternList;
 	'orPattern.prefix': TSKindId.OrPatternPrefix;
-	'pointerType.const': TSKindId.PointerTypeConst;
-	'pointerType.mut': TSKindId.PointerTypeMut;
+	'pointerType.immutable': TSKindId.PointerTypeImmutable;
+	'pointerType.mutable': TSKindId.PointerTypeMutable;
 	'rangeExpression.bounded': TSKindId.RangeExpressionBounded;
 	'rangeExpression.lowerBounded': TSKindId.RangeExpressionLowerBounded;
 	'rangeExpression.unbounded': TSKindId.RangeExpressionUnbounded;
@@ -457,10 +454,10 @@ export interface SubBuilderRowKind {
 	'rangePattern.lowerBounded': TSKindId.RangePatternLowerBounded;
 	'rangePattern.upperBounded': TSKindId.RangePatternUpperBounded;
 	'referenceExpression.bare': TSKindId.ReferenceExpressionBare;
-	'referenceExpression.mut': TSKindId.ReferenceExpressionMut;
-	'referenceExpression.rawConst': TSKindId.ReferenceExpressionRawConst;
-	'referenceExpression.rawMut': TSKindId.ReferenceExpressionRawMut;
-	'structItem.brace': TSKindId.StructItemBrace;
+	'referenceExpression.mutable': TSKindId.ReferenceExpressionMutable;
+	'referenceExpression.raw': TSKindId.ReferenceExpressionRaw;
+	'referenceExpression.rawMutable': TSKindId.ReferenceExpressionRawMutable;
+	'structItem.named': TSKindId.StructItemNamed;
 	'structItem.tuple': TSKindId.StructItemTuple;
 	'structItem.unit': TSKindId.StructItemUnit;
 	tokenTree: TSKindId.ParenTokenTreeMacro;

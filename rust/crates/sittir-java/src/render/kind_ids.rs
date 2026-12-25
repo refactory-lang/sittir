@@ -324,25 +324,25 @@ pub const ENUM_CONSTANTS: KindId = KindId(313);
 pub const EXPLICIT_CONSTRUCTOR_INVOCATION_ARM1: KindId = KindId(314);
 pub const EXPLICIT_CONSTRUCTOR_INVOCATION_ARM2: KindId = KindId(315);
 pub const VARIABLE_INITIALIZERS: KindId = KindId(316);
-pub const CAST_EXPRESSION_ARM: KindId = KindId(317);
-pub const OBJECT_CREATION_EXPRESSION_ARM: KindId = KindId(318);
-pub const METHOD_INVOCATION_ARM: KindId = KindId(319);
-pub const WILDCARD_BOUNDS_ARM: KindId = KindId(320);
-pub const SWITCH_LABEL_ARM: KindId = KindId(321);
-pub const RECORD_PATTERN_COMPONENT_ARM: KindId = KindId(322);
-pub const ASSERT_STATEMENT_ARM: KindId = KindId(323);
-pub const RESOURCE_ARM: KindId = KindId(324);
-pub const FOR_STATEMENT_ARM: KindId = KindId(325);
-pub const QUALIFIED_SUPER: KindId = KindId(326);
-pub const QUALIFIED_THIS: KindId = KindId(327);
-pub const FORMAL_PARAMETERS_RECEIVER: KindId = KindId(328);
-pub const FORMAL_PARAMETERS_LIST: KindId = KindId(329);
-pub const STRING_LITERAL_LINE: KindId = KindId(330);
-pub const STRING_LITERAL_TEXT_BLOCK: KindId = KindId(331);
-pub const TRY_STATEMENT_CATCHES: KindId = KindId(332);
-pub const TRY_STATEMENT_FINALLY: KindId = KindId(333);
-pub const UPDATE_EXPRESSION_POSTFIX: KindId = KindId(334);
-pub const UPDATE_EXPRESSION_PREFIX: KindId = KindId(335);
+pub const OBJECT_CREATION_EXPRESSION_ARM: KindId = KindId(317);
+pub const METHOD_INVOCATION_ARM: KindId = KindId(318);
+pub const WILDCARD_BOUNDS_ARM: KindId = KindId(319);
+pub const SWITCH_LABEL_ARM: KindId = KindId(320);
+pub const RECORD_PATTERN_COMPONENT_ARM: KindId = KindId(321);
+pub const ASSERT_STATEMENT_ARM: KindId = KindId(322);
+pub const RESOURCE_ARM: KindId = KindId(323);
+pub const FOR_STATEMENT_ARM: KindId = KindId(324);
+pub const QUALIFIED_SUPER: KindId = KindId(325);
+pub const QUALIFIED_THIS: KindId = KindId(326);
+pub const FORMAL_PARAMETERS_RECEIVER: KindId = KindId(327);
+pub const FORMAL_PARAMETERS_LIST: KindId = KindId(328);
+pub const STRING_LITERAL_LINE: KindId = KindId(329);
+pub const STRING_LITERAL_TEXT_BLOCK: KindId = KindId(330);
+pub const TRY_STATEMENT_CATCHES: KindId = KindId(331);
+pub const TRY_STATEMENT_FINALLY: KindId = KindId(332);
+pub const UPDATE_EXPRESSION_POSTFIX: KindId = KindId(333);
+pub const UPDATE_EXPRESSION_PREFIX: KindId = KindId(334);
+pub const _NON_EMPTY_TYPE_ARGUMENTS: KindId = KindId(335);
 pub const PROGRAM_REPEAT1: KindId = KindId(336);
 pub const _STRING_LITERAL_REPEAT1: KindId = KindId(337);
 pub const _MULTILINE_STRING_LITERAL_REPEAT1: KindId = KindId(338);
@@ -386,16 +386,7 @@ pub const UNQUALIFIED_OBJECT_CREATION_EXPRESSION: KindId = KindId(373);
 const _: () = assert!(ERROR.get() == KindId::ERROR.get());
 
 /// The surface kinds: list kinds, whose items the surface exposes in their place, the wrappers a list seats around each element, which expose the element in their place, unit kinds, which it exposes as a kind id, the extras that are layout members, which it assigns as layout, the depth members a layout run's excess indentation reads as, the kinds a row holds that have an inner side, their own template's or that of the kind they show as, and whether the grammar has trivia that isn't whitespace.
-pub const SURFACE_KINDS: ::sittir_core::trivia_table::SurfaceKinds = ::sittir_core::trivia_table::SurfaceKinds {
-    lists: &[KindId(311), KindId(312), KindId(313), KindId(316)],
-    wrappers: &[],
-    units: &[KindId(5), KindId(6), KindId(8), KindId(9), KindId(13), KindId(14), KindId(16), KindId(17), KindId(18), KindId(19), KindId(20), KindId(21), KindId(22), KindId(23), KindId(24), KindId(25), KindId(26), KindId(27), KindId(28), KindId(29), KindId(30), KindId(31), KindId(32), KindId(33), KindId(34), KindId(35), KindId(36), KindId(37), KindId(38), KindId(39), KindId(40), KindId(41), KindId(42), KindId(43), KindId(44), KindId(45), KindId(46), KindId(47), KindId(48), KindId(49), KindId(50), KindId(51), KindId(52), KindId(53), KindId(54), KindId(55), KindId(56), KindId(57), KindId(58), KindId(59), KindId(60), KindId(61), KindId(62), KindId(63), KindId(64), KindId(65), KindId(66), KindId(67), KindId(68), KindId(69), KindId(70), KindId(71), KindId(72), KindId(73), KindId(74), KindId(75), KindId(76), KindId(77), KindId(78), KindId(79), KindId(80), KindId(81), KindId(82), KindId(83), KindId(84), KindId(85), KindId(86), KindId(87), KindId(88), KindId(89), KindId(90), KindId(91), KindId(92), KindId(93), KindId(94), KindId(95), KindId(96), KindId(97), KindId(98), KindId(99), KindId(100), KindId(101), KindId(102), KindId(103), KindId(104), KindId(105), KindId(106), KindId(107), KindId(108), KindId(109), KindId(110), KindId(111), KindId(112), KindId(113), KindId(114), KindId(115), KindId(116), KindId(119), KindId(135), KindId(136), KindId(137), KindId(138), KindId(139), KindId(140), KindId(141), KindId(142), KindId(143), KindId(144), KindId(145), KindId(146), KindId(149), KindId(150), KindId(151), KindId(152), KindId(153), KindId(154), KindId(155), KindId(156), KindId(157), KindId(158)],
-    layout: &[],
-    indent: KindId(157),
-    dedent: KindId(158),
-    inner: &[KindId(159), KindId(193), KindId(195), KindId(207), KindId(211), KindId(216), KindId(217), KindId(218), KindId(240), KindId(243), KindId(255), KindId(267), KindId(271), KindId(277), KindId(282), KindId(287), KindId(329)],
-    named_extras: true,
-};
+pub const SURFACE_KINDS: ::sittir_core::trivia_table::SurfaceKinds = ::sittir_core::trivia_table::SurfaceKinds { lists: &[KindId(311), KindId(312), KindId(313), KindId(316)], wrappers: &[], units: &[KindId(5), KindId(6), KindId(8), KindId(9), KindId(13), KindId(14), KindId(16), KindId(17), KindId(18), KindId(19), KindId(20), KindId(21), KindId(22), KindId(23), KindId(24), KindId(25), KindId(26), KindId(27), KindId(28), KindId(29), KindId(30), KindId(31), KindId(32), KindId(33), KindId(34), KindId(35), KindId(36), KindId(37), KindId(38), KindId(39), KindId(40), KindId(41), KindId(42), KindId(43), KindId(44), KindId(45), KindId(46), KindId(47), KindId(48), KindId(49), KindId(50), KindId(51), KindId(52), KindId(53), KindId(54), KindId(55), KindId(56), KindId(57), KindId(58), KindId(59), KindId(60), KindId(61), KindId(62), KindId(63), KindId(64), KindId(65), KindId(66), KindId(67), KindId(68), KindId(69), KindId(70), KindId(71), KindId(72), KindId(73), KindId(74), KindId(75), KindId(76), KindId(77), KindId(78), KindId(79), KindId(80), KindId(81), KindId(82), KindId(83), KindId(84), KindId(85), KindId(86), KindId(87), KindId(88), KindId(89), KindId(90), KindId(91), KindId(92), KindId(93), KindId(94), KindId(95), KindId(96), KindId(97), KindId(98), KindId(99), KindId(100), KindId(101), KindId(102), KindId(103), KindId(104), KindId(105), KindId(106), KindId(107), KindId(108), KindId(109), KindId(110), KindId(111), KindId(112), KindId(113), KindId(114), KindId(115), KindId(116), KindId(119), KindId(135), KindId(136), KindId(137), KindId(138), KindId(139), KindId(140), KindId(141), KindId(142), KindId(143), KindId(144), KindId(145), KindId(146), KindId(149), KindId(150), KindId(151), KindId(152), KindId(153), KindId(154), KindId(155), KindId(156), KindId(157), KindId(158)], layout: &[], indent: KindId(157), dedent: KindId(158), inner: &[KindId(159), KindId(193), KindId(195), KindId(207), KindId(211), KindId(216), KindId(217), KindId(218), KindId(240), KindId(243), KindId(255), KindId(267), KindId(271), KindId(277), KindId(282), KindId(287), KindId(328)], named_extras: true, };
 
 /// The grammar's root kinds: a render whose root is one of them is a document.
 pub const ROOT_KINDS: &[KindId] = &[KindId(159)];
@@ -404,6 +395,7 @@ pub const ROOT_KINDS: &[KindId] = &[KindId(159)];
 #[must_use]
 pub fn decided_kind(grammar: KindId, display: KindId) -> KindId {
     match (grammar.0, display.0) {
+        (_, 195) => display,
         (76 | 85 | 93 | 99 | 113 | 114, 1) => display,
         _ => grammar,
     }
@@ -731,25 +723,25 @@ pub fn kind_name_from_id(id: KindId) -> &'static str {
         314 => "explicit_constructor_invocation_arm1", // "explicit_constructor_invocation_arm1"
         315 => "explicit_constructor_invocation_arm2", // "explicit_constructor_invocation_arm2"
         316 => "variable_initializers", // "variable_initializers"
-        317 => "cast_expression_arm", // "cast_expression_arm"
-        318 => "object_creation_expression_arm", // "object_creation_expression_arm"
-        319 => "method_invocation_arm", // "method_invocation_arm"
-        320 => "wildcard_bounds_arm", // "wildcard_bounds_arm"
-        321 => "switch_label_arm", // "switch_label_arm"
-        322 => "record_pattern_component_arm", // "record_pattern_component_arm"
-        323 => "assert_statement_arm", // "assert_statement_arm"
-        324 => "resource_arm", // "resource_arm"
-        325 => "for_statement_arm", // "for_statement_arm"
-        326 => "qualified_super", // "qualified_super"
-        327 => "qualified_this", // "qualified_this"
-        328 => "formal_parameters_receiver", // "formal_parameters_receiver"
-        329 => "formal_parameters_list", // "formal_parameters_list"
-        330 => "string_literal_line", // "string_literal_line"
-        331 => "string_literal_text_block", // "string_literal_text_block"
-        332 => "try_statement_catches", // "try_statement_catches"
-        333 => "try_statement_finally", // "try_statement_finally"
-        334 => "update_expression_postfix", // "update_expression_postfix"
-        335 => "update_expression_prefix", // "update_expression_prefix"
+        317 => "object_creation_expression_arm", // "object_creation_expression_arm"
+        318 => "method_invocation_arm", // "method_invocation_arm"
+        319 => "wildcard_bounds_arm", // "wildcard_bounds_arm"
+        320 => "switch_label_arm", // "switch_label_arm"
+        321 => "record_pattern_component_arm", // "record_pattern_component_arm"
+        322 => "assert_statement_arm", // "assert_statement_arm"
+        323 => "resource_arm", // "resource_arm"
+        324 => "for_statement_arm", // "for_statement_arm"
+        325 => "qualified_super", // "qualified_super"
+        326 => "qualified_this", // "qualified_this"
+        327 => "formal_parameters_receiver", // "formal_parameters_receiver"
+        328 => "formal_parameters_list", // "formal_parameters_list"
+        329 => "string_literal_line", // "string_literal_line"
+        330 => "string_literal_text_block", // "string_literal_text_block"
+        331 => "try_statement_catches", // "try_statement_catches"
+        332 => "try_statement_finally", // "try_statement_finally"
+        333 => "update_expression_postfix", // "update_expression_postfix"
+        334 => "update_expression_prefix", // "update_expression_prefix"
+        335 => "type_arguments", // "_non_empty_type_arguments"
         336 => "program_repeat1", // "program_repeat1"
         337 => "_string_literal_repeat1", // "_string_literal_repeat1"
         338 => "_multiline_string_literal_repeat1", // "_multiline_string_literal_repeat1"

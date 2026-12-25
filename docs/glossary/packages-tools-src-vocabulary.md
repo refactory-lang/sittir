@@ -25,6 +25,7 @@ The planner. It works in five parts.
 - a parent that is not a kind;
 - a parent that is not a level above the kind (a prefix of its path);
 - a value the kind is refined by that is not a kind, such as a level's `Any`, which would leave the value's members off the kind;
+- a value the kind is refined by that another feature adds, unless the kind's own feature extends that one. A language could compose the kind's feature alone, and the kind would then be refined by a value the language has no node for, which leaves it impossible to write;
 - a path segment that the path before it declares as a flag (`flagSegments`);
 - two unrelated features that declare one flag, at the kind and at a kind beneath it (`flagOwners`);
 - a base kind under a kind a feature adds.
@@ -56,7 +57,8 @@ At each kind, collects each member's declarations: the kind's own (from the base
 
 These are issues:
 - two optional gated declarations, meaning two features own the member;
-- several required declarations and no optional one.
+- several required declarations and no optional one;
+- a required owner on a kind another feature adds, or on a kind above one, unless the feature that adds the kind extends the owner's. A language may compose the kind's feature alone, and the member would then be required with a type no value has (`Missing`), which leaves the kind impossible to write.
 
 Every other declaration must restate the owner: required, gated, with the same printed type as the owner's optional declaration, and from a feature that extends the owner's feature. This is how a feature that needs a member requires it. Each restating feature is recorded against the kind in `restated`.
 
@@ -160,7 +162,7 @@ The file in the vocabulary folder that lists the restated members known not to f
 
 ### `packages/tools/src/vocabulary/write.ts::RESTATED_TEST`
 
-The name of each grammar's restated-member test in its package's `tests` folder. It ends in `.test-d.ts` without `.portable`, so the package's own type-check covers it rather than the portable conformance run.
+The name of each grammar's restated-member test in its package's `tests` folder. It ends in `.test-d.ts`, so the package's own type-check covers it.
 
 ### `packages/tools/src/vocabulary/index.ts::generate`
 

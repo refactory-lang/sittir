@@ -6,6 +6,8 @@ import type { ir as looseIr } from './ir.js';
 import type { ir as strictIr } from './ir-strict.js';
 import { isMember, membersOf, type is } from './is.js';
 import { rows, queryModifiers, querySlotModifiers, type PortableIs, type PortableKinds } from './portable/index.js';
+import type { portableBuild } from './portable/build.js';
+import type { JavaMap } from './portable/map.js';
 import type { TSKindId } from './kinds.js';
 import type { FixedTextKindId, TypeKeyOf, NamespaceMap, JavaNode, JavaTypeMap } from './types.js';
 import type { IndentChar, Options } from './options.js';
@@ -35,8 +37,10 @@ export interface JavaAPI extends LanguageAPI {
 	readonly indentChar: IndentChar;
 	readonly empty: JavaTypeMap['empty'];
 	readonly portable: {
+		readonly map: JavaMap;
 		readonly kinds: PortableKinds;
 		readonly is: PortableIs;
+		readonly build: typeof portableBuild;
 	};
 }
 
@@ -61,7 +65,10 @@ export const hooks: LanguageHooks<JavaAPI> = Object.freeze<LanguageHooks<JavaAPI
 	hydrate: (node, tree) => hydrate(node, tree as TreeHandle),
 	view: viewNode,
 	portable: rows,
-	portableBuild: () => import('./portable/table.js').then((m) => m.build),
+	portableModules: Object.freeze({
+		build: () => import('./portable/build.js').then((m) => m.portableBuild),
+		project: () => import('./portable/project.js').then((m) => m.project)
+	}),
 	queryModifiers,
 	querySlotModifiers
 });

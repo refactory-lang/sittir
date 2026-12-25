@@ -14,6 +14,7 @@ import type {
 	NumericLiteral,
 	RefuseUndeclared,
 	RefusingConfig,
+	FoldBuilt,
 	WidenSlots,
 	RefusedWordsAt
 } from '@sittir/types';
@@ -602,18 +603,13 @@ export const buildNullLiteral: TSKindId.NullLiteral = TSKindId.NullLiteral;
 
 export function buildCastExpression<
 	TypesSlot extends T.CastExpression.Config['types'],
-	ValueSlot extends T.CastExpression.Config['value'],
-	CastExpressionArmSlot extends T.CastExpression.Config['castExpressionArm']
+	ValueSlot extends T.CastExpression.Config['value']
 >(
-	config?: RefusingConfig<
-		Partial<T.CastExpression.Config>,
-		{ types: TypesSlot; value: ValueSlot; castExpressionArm: CastExpressionArmSlot },
-		T.CastExpression
-	>
+	config: RefusingConfig<T.CastExpression.Config, { types: TypesSlot; value: ValueSlot }, T.CastExpression>
 ): T.CastExpression.Bound;
-export function buildCastExpression(config: Partial<T.CastExpression.Config> = {}): T.CastExpression.Bound {
+export function buildCastExpression(config: T.CastExpression.Config): T.CastExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.CastExpression, [config]);
-	const { _type, _value, _cast_expression_arm } = D.buildCastExpression$data(config);
+	const { _type, _value } = D.buildCastExpression$data(config);
 	const handle = currentHandle();
 	const start = startOf(handle);
 	return objectCastExpression$view(
@@ -621,14 +617,6 @@ export function buildCastExpression(config: Partial<T.CastExpression.Config> = {
 			$type: TSKindId.CastExpression as const,
 			_type: placeSlot(handle, 'cast_expression', 'types', start, '_type', _type),
 			_value: placeSlot(handle, 'cast_expression', 'value', start, '_value', _value),
-			_cast_expression_arm: placeSlot(
-				handle,
-				'cast_expression',
-				'castExpressionArm',
-				start,
-				'_cast_expression_arm',
-				_cast_expression_arm
-			),
 			$_layout: undefined,
 			[SOURCE]: Source.Factory
 		},
@@ -643,9 +631,6 @@ function objectCastExpression$types(this: Held): unknown {
 function objectCastExpression$value(this: Held): unknown {
 	return objectSlot(this, '_value', viewNode);
 }
-function objectCastExpression$castExpressionArm(this: Held): unknown {
-	return objectSlot(this, '_cast_expression_arm', viewNode);
-}
 function objectCastExpression$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.CastExpression as const,
@@ -653,7 +638,6 @@ function objectCastExpression$view(data: NodeData, handle: EngineHandle | undefi
 		$with: undefined as unknown as object,
 		types: objectCastExpression$types,
 		value: objectCastExpression$value,
-		castExpressionArm: objectCastExpression$castExpressionArm,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -666,7 +650,7 @@ function objectCastExpression$view(data: NodeData, handle: EngineHandle | undefi
 		[Symbol.dispose]: objectDispose
 	};
 	(node as { [SELF]?: object })[SELF] = node;
-	node.$with = { types: $with$types, value: $with$value, castExpressionArm: $with$castExpressionArm, [RECEIVER]: node };
+	node.$with = { types: $with$types, value: $with$value, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
@@ -1894,10 +1878,10 @@ function objectMethodReference$view(
 export function buildTypeArguments(): T.EmptyTypeArguments;
 export function buildTypeArguments<A extends Admit<(T.Type | T.Wildcard)[]>>(
 	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.TypeArguments, 'elements'>>
-): T.TypeArguments.Bound;
+): FoldBuilt<{ readonly elements: A }, TSKindId.TypeArguments, T.FoldFacts>;
 export function buildTypeArguments<V extends ListItems<Admit<(T.Type | T.Wildcard)[]>>>(
 	children: V & RefuseUndeclared<V, RefusedWordsAt<T.TypeArguments, 'elements'>>
-): T.TypeArguments.Bound;
+): FoldBuilt<{ readonly elements: V }, TSKindId.TypeArguments, T.FoldFacts>;
 export function buildTypeArguments(...args: unknown[]): T.TypeArguments.Bound {
 	const children = restItems(args) as unknown as Admit<(T.Type | T.Wildcard)[]>;
 	currentHandle()?.admit?.(TSKindId.TypeArguments, children);
@@ -10170,65 +10154,6 @@ function objectVariableInitializers$view(
 	return node;
 }
 
-export function buildCastExpressionArm<
-	TypeSlot extends T.CastExpressionArm.Config['type'],
-	ValueSlot extends T.CastExpressionArm.Config['value']
->(
-	config: RefusingConfig<T.CastExpressionArm.Config, { type: TypeSlot; value: ValueSlot }, T.CastExpressionArm>
-): T.CastExpressionArm.Bound;
-export function buildCastExpressionArm(config: T.CastExpressionArm.Config): T.CastExpressionArm.Bound {
-	currentHandle()?.admit?.(TSKindId.CastExpressionArm, [config]);
-	const { _type, _value } = D.buildCastExpressionArm$data(config);
-	const handle = currentHandle();
-	const start = startOf(handle);
-	return objectCastExpressionArm$view(
-		{
-			$type: TSKindId.CastExpressionArm as const,
-			_type: placeSlot(handle, 'cast_expression_arm', 'type', start, '_type', _type),
-			_value: placeSlot(handle, 'cast_expression_arm', 'value', start, '_value', _value),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
-		},
-		handle,
-		start
-	) as unknown as T.CastExpressionArm.Bound;
-}
-
-function objectCastExpressionArm$type(this: Held): unknown {
-	return objectSlot(this, '_type', viewNode);
-}
-function objectCastExpressionArm$value(this: Held): unknown {
-	return objectSlot(this, '_value', viewNode);
-}
-function objectCastExpressionArm$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
-	const node = {
-		$type: TSKindId.CastExpressionArm as const,
-		$link: route,
-		$with: undefined as unknown as object,
-		type: objectCastExpressionArm$type,
-		value: objectCastExpressionArm$value,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[INPUT]: data,
-		[Symbol.dispose]: objectDispose
-	};
-	(node as { [SELF]?: object })[SELF] = node;
-	node.$with = { type: $with$type, value: $with$value, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	if (data.$_layout?.at !== undefined) showPosition(node);
-	return node;
-}
-
 export function buildObjectCreationExpressionArm<
 	PrimaryExpressionSlot extends T.ObjectCreationExpressionArm.Config['primaryExpression'],
 	TypeArgumentsSlot extends T.ObjectCreationExpressionArm.Config['typeArguments'],
@@ -11647,7 +11572,6 @@ export type FluentKindMap = {
 	explicit_constructor_invocation_arm1: T.ExplicitConstructorInvocationArm1.Bound;
 	explicit_constructor_invocation_arm2: T.ExplicitConstructorInvocationArm2.Bound;
 	variable_initializers: T.VariableInitializers.Bound;
-	cast_expression_arm: T.CastExpressionArm.Bound;
 	object_creation_expression_arm: T.ObjectCreationExpressionArm.Bound;
 	method_invocation_arm: T.MethodInvocationArm.Bound;
 	wildcard_bounds_arm: T.WildcardBoundsArm.Bound;
@@ -11835,7 +11759,6 @@ export const _factoryMap = {
 	explicit_constructor_invocation_arm1: buildExplicitConstructorInvocationArm1,
 	explicit_constructor_invocation_arm2: buildExplicitConstructorInvocationArm2,
 	variable_initializers: buildVariableInitializers,
-	cast_expression_arm: buildCastExpressionArm,
 	object_creation_expression_arm: buildObjectCreationExpressionArm,
 	method_invocation_arm: buildMethodInvocationArm,
 	wildcard_bounds_arm: buildWildcardBoundsArm,
@@ -11889,9 +11812,6 @@ export function $with$body(this: WithMembers, ...args: unknown[]): unknown {
 }
 export function $with$bounds(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'bounds', args);
-}
-export function $with$castExpressionArm(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'castExpressionArm', args);
 }
 export function $with$catchClauses(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'catchClauses', args);
@@ -12226,6 +12146,7 @@ export function viewNode(
 		case 194 /* MethodReference */:
 			return objectMethodReference$view(data, handle, route);
 		case 195 /* TypeArguments */:
+		case 335 /* TypeArguments */:
 			return objectTypeArguments$view(data, handle, route);
 		case 196 /* Wildcard */:
 			return objectWildcard$view(data, handle, route);
@@ -12451,43 +12372,41 @@ export function viewNode(
 			return objectExplicitConstructorInvocationArm2$view(data, handle, route);
 		case 316 /* VariableInitializers */:
 			return objectVariableInitializers$view(data, handle, route, given);
-		case 317 /* CastExpressionArm */:
-			return objectCastExpressionArm$view(data, handle, route);
-		case 318 /* ObjectCreationExpressionArm */:
+		case 317 /* ObjectCreationExpressionArm */:
 			return objectObjectCreationExpressionArm$view(data, handle, route);
-		case 319 /* MethodInvocationArm */:
+		case 318 /* MethodInvocationArm */:
 			return objectMethodInvocationArm$view(data, handle, route);
-		case 320 /* WildcardBoundsArm */:
+		case 319 /* WildcardBoundsArm */:
 			return objectWildcardBoundsArm$view(data, handle, route);
-		case 321 /* SwitchLabelArm */:
+		case 320 /* SwitchLabelArm */:
 			return objectSwitchLabelArm$view(data, handle, route);
-		case 322 /* RecordPatternComponentArm */:
+		case 321 /* RecordPatternComponentArm */:
 			return objectRecordPatternComponentArm$view(data, handle, route);
-		case 323 /* AssertStatementArm */:
+		case 322 /* AssertStatementArm */:
 			return objectAssertStatementArm$view(data, handle, route);
-		case 324 /* ResourceArm */:
+		case 323 /* ResourceArm */:
 			return objectResourceArm$view(data, handle, route);
-		case 325 /* ForStatementArm */:
+		case 324 /* ForStatementArm */:
 			return objectForStatementArm$view(data, handle, route);
-		case 326 /* QualifiedSuper */:
+		case 325 /* QualifiedSuper */:
 			return objectQualifiedSuper$view(data, handle, route);
-		case 327 /* QualifiedThis */:
+		case 326 /* QualifiedThis */:
 			return objectQualifiedThis$view(data, handle, route);
-		case 328 /* FormalParametersReceiver */:
+		case 327 /* FormalParametersReceiver */:
 			return objectFormalParametersReceiver$view(data, handle, route);
-		case 329 /* FormalParametersList */:
+		case 328 /* FormalParametersList */:
 			return objectFormalParametersList$view(data, handle, route);
-		case 330 /* StringLiteralLine */:
+		case 329 /* StringLiteralLine */:
 			return objectStringLiteralLine$view(data, handle, route);
-		case 331 /* StringLiteralTextBlock */:
+		case 330 /* StringLiteralTextBlock */:
 			return objectStringLiteralTextBlock$view(data, handle, route);
-		case 332 /* TryStatementCatches */:
+		case 331 /* TryStatementCatches */:
 			return objectTryStatementCatches$view(data, handle, route);
-		case 333 /* TryStatementFinally */:
+		case 332 /* TryStatementFinally */:
 			return objectTryStatementFinally$view(data, handle, route);
-		case 334 /* UpdateExpressionPostfix */:
+		case 333 /* UpdateExpressionPostfix */:
 			return objectUpdateExpressionPostfix$view(data, handle, route);
-		case 335 /* UpdateExpressionPrefix */:
+		case 334 /* UpdateExpressionPrefix */:
 			return objectUpdateExpressionPrefix$view(data, handle, route);
 		case 2 /* HexIntegerLiteral */:
 		case 10 /* StringFragment */:

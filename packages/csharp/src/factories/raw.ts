@@ -108,8 +108,6 @@ export const buildParenthesizedPatternWithDesignation = dispatched(
 	() => backend().buildParenthesizedPatternWithDesignation
 );
 export const buildConstantPattern = dispatched(() => backend().buildConstantPattern);
-export const buildNameInvocationPattern = dispatched(() => backend().buildNameInvocationPattern);
-export const buildComplexInvocationExpression = dispatched(() => backend().buildComplexInvocationExpression);
 export const buildDiscard = O.buildDiscard;
 export const buildParenthesizedPattern = dispatched(() => backend().buildParenthesizedPattern);
 export const buildVarPattern = dispatched(() => backend().buildVarPattern);
@@ -256,8 +254,6 @@ export const buildArguments = dispatched(() => backend().buildArguments);
 export const buildForStatementConditionsInitializer = dispatched(
 	() => backend().buildForStatementConditionsInitializer
 );
-export const buildSwitchSectionArm1 = dispatched(() => backend().buildSwitchSectionArm1);
-export const buildSwitchSectionArm2 = dispatched(() => backend().buildSwitchSectionArm2);
 export const buildListPatternElements = dispatched(() => backend().buildListPatternElements);
 export const buildSubpatterns = dispatched(() => backend().buildSubpatterns);
 export const buildSwitchExpressionArms = dispatched(() => backend().buildSwitchExpressionArms);
@@ -278,6 +274,7 @@ export const buildQueryBodyGroup = dispatched(() => backend().buildQueryBodyGrou
 export const buildAnonymousObjectMemberDeclaratorArm = dispatched(
 	() => backend().buildAnonymousObjectMemberDeclaratorArm
 );
+export const buildSlicePattern = dispatched(() => backend().buildSlicePattern);
 export const buildRefReadonly = O.buildRefReadonly;
 export const buildOrdering = dispatched(() => backend().buildOrdering);
 export const buildSwitchStatementParenthesized = dispatched(() => backend().buildSwitchStatementParenthesized);
@@ -296,6 +293,7 @@ export const buildTypeArgumentListBound = dispatched(() => backend().buildTypeAr
 export const buildRecordBaseNames = dispatched(() => backend().buildRecordBaseNames);
 export const buildRecordBasePrimaryConstructor = dispatched(() => backend().buildRecordBasePrimaryConstructor);
 export const buildUsingDirectiveAlias = dispatched(() => backend().buildUsingDirectiveAlias);
+export const buildSwitchSectionCase = dispatched(() => backend().buildSwitchSectionCase);
 export const buildInterpolationRegularStart = dispatched(() => backend().buildInterpolationRegularStart);
 export const buildInterpolationVerbatimStart = dispatched(() => backend().buildInterpolationVerbatimStart);
 export const buildInterpolationRawStart = dispatched(() => backend().buildInterpolationRawStart);
@@ -417,8 +415,6 @@ export const _factoryMap = {
 	local_function_statement: buildLocalFunctionStatement,
 	parenthesized_pattern_with_designation: buildParenthesizedPatternWithDesignation,
 	constant_pattern: buildConstantPattern,
-	name_invocation_pattern: buildNameInvocationPattern,
-	complex_invocation_expression: buildComplexInvocationExpression,
 	discard: buildDiscard,
 	parenthesized_pattern: buildParenthesizedPattern,
 	var_pattern: buildVarPattern,
@@ -554,8 +550,6 @@ export const _factoryMap = {
 	enum_member_declaration_list_elements: buildEnumMemberDeclarationListElements,
 	arguments: buildArguments,
 	for_statement_conditions_initializer: buildForStatementConditionsInitializer,
-	switch_section_arm1: buildSwitchSectionArm1,
-	switch_section_arm2: buildSwitchSectionArm2,
 	list_pattern_elements: buildListPatternElements,
 	subpatterns: buildSubpatterns,
 	switch_expression_arms: buildSwitchExpressionArms,
@@ -574,6 +568,7 @@ export const _factoryMap = {
 	subpattern_arm: buildSubpatternArm,
 	query_body_group: buildQueryBodyGroup,
 	anonymous_object_member_declarator_arm: buildAnonymousObjectMemberDeclaratorArm,
+	slice_pattern: buildSlicePattern,
 	ref_readonly: buildRefReadonly,
 	ordering: buildOrdering,
 	switch_statement_parenthesized: buildSwitchStatementParenthesized,
@@ -592,6 +587,7 @@ export const _factoryMap = {
 	record_base_names: buildRecordBaseNames,
 	record_base_primary_constructor: buildRecordBasePrimaryConstructor,
 	using_directive_alias: buildUsingDirectiveAlias,
+	switch_section_case: buildSwitchSectionCase,
 	interpolation_regular_start: buildInterpolationRegularStart,
 	interpolation_verbatim_start: buildInterpolationVerbatimStart,
 	interpolation_raw_start: buildInterpolationRawStart,

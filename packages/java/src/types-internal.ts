@@ -4,8 +4,11 @@ import type {
 	Annotation,
 	ElementValueArrayInitializer,
 	MethodDeclaration,
+	Identifier,
 	Expression,
 	Statement,
+	BoundByKindId,
+	LeafScalarMap,
 	TSKindId
 } from './types.js';
 export type * from './types.js';
@@ -25,6 +28,28 @@ export namespace _Annotation {
 
 export namespace ElementValue {
 	export type Kind = '_element_value';
+}
+
+export interface FoldFacts {
+	readonly nodes: BoundByKindId;
+	readonly scalars: LeafScalarMap;
+	readonly slots: {
+		readonly [TSKindId.TypeArguments]: {
+			readonly elements: {
+				readonly texts: {
+					readonly byte: TSKindId.ByteKeyword;
+					readonly short: TSKindId.ShortKeyword;
+					readonly int: TSKindId.IntKeyword;
+					readonly long: TSKindId.LongKeyword;
+					readonly char: TSKindId.CharKeyword;
+					readonly float: TSKindId.FloatKeyword;
+					readonly double: TSKindId.DoubleKeyword;
+					readonly boolean: TSKindId.BooleanType;
+				};
+				readonly leaf: Identifier;
+			};
+		};
+	};
 }
 
 export interface SubBuilderRowKind {
@@ -180,6 +205,7 @@ export interface SubBuilderRowKind {
 	'primaryExpression.qualifiedThis': TSKindId.QualifiedThis;
 	'primaryExpression.template': TSKindId.TemplateExpression;
 	'primaryExpression.this': TSKindId.This;
+	statement: TSKindId.ExpressionStatement;
 	'statement.assert': TSKindId.AssertStatement;
 	'statement.block': TSKindId.Block;
 	'statement.break': TSKindId.BreakStatement;

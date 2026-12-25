@@ -323,32 +323,21 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.EscapeSequenceText;
 	};
-	readonly castExpression: {
-		<
-			T extends
-				| {
-						readonly $type: number;
-				  }
-				| number
-		>(
-			v: T
-		): v is Extract<
-			T,
-			{
-				readonly $type: number;
-			}
-		> & {
-			readonly $type: TSKindId.CastExpression;
-		};
-		arm<
-			T extends {
-				readonly $type: number;
-			}
-		>(
-			v: T
-		): v is T & {
-			readonly $type: TSKindId.CastExpression;
-		};
+	castExpression<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.CastExpression;
 	};
 	assignmentExpression<
 		T extends
@@ -2839,22 +2828,6 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.VariableInitializers;
 	};
-	castExpressionArm<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.CastExpressionArm;
-	};
 	objectCreationExpressionArm<
 		T extends
 			| {
@@ -3630,32 +3603,21 @@ export interface IsGuards {
 		> & {
 			readonly $type: TSKindId.UnaryExpression;
 		};
-		readonly cast: {
-			<
-				T extends
-					| {
-							readonly $type: number;
-					  }
-					| number
-			>(
-				v: T
-			): v is Extract<
-				T,
-				{
-					readonly $type: number;
-				}
-			> & {
-				readonly $type: TSKindId.CastExpression;
-			};
-			arm<
-				T extends {
-					readonly $type: number;
-				}
-			>(
-				v: T
-			): v is T & {
-				readonly $type: TSKindId.CastExpression;
-			};
+		cast<
+			T extends
+				| {
+						readonly $type: number;
+				  }
+				| number
+		>(
+			v: T
+		): v is Extract<
+			T,
+			{
+				readonly $type: number;
+			}
+		> & {
+			readonly $type: TSKindId.CastExpression;
 		};
 		switch<
 			T extends
@@ -4971,33 +4933,33 @@ export interface IsGuards {
 }
 
 const _supertype_literal_ids = new Set<number>([
-	120, 121, 2, 3, 4, 122, 123, 124, 125, 126, 127, 128, 129, 5, 6, 7, 330, 331, 16
+	120, 121, 2, 3, 4, 122, 123, 124, 125, 126, 127, 128, 129, 5, 6, 7, 329, 330, 16
 ]);
 const _supertype_decimalIntegerLiteral_ids = new Set<number>([120, 121]);
 const _supertype_decimalFloatingPointLiteral_ids = new Set<number>([122, 123, 124, 125, 126, 127]);
 const _supertype_hexFloatingPointLiteral_ids = new Set<number>([128, 129]);
-const _supertype_stringLiteral_ids = new Set<number>([330, 331]);
+const _supertype_stringLiteral_ids = new Set<number>([329, 330]);
 const _supertype_escapeSequence_ids = new Set<number>([130, 131, 132, 133, 134]);
 const _supertype_expression_ids = new Set<number>([
-	174, 175, 176, 177, 179, 334, 335, 120, 121, 2, 3, 4, 122, 123, 124, 125, 126, 127, 128, 129, 5, 6, 7, 330, 331, 16,
-	186, 115, 327, 1, 185, 187, 189, 191, 192, 194, 183, 190, 180, 173, 199
+	174, 175, 176, 177, 179, 333, 334, 120, 121, 2, 3, 4, 122, 123, 124, 125, 126, 127, 128, 129, 5, 6, 7, 329, 330, 16,
+	186, 115, 326, 1, 185, 187, 189, 191, 192, 194, 183, 190, 180, 173, 199
 ]);
-const _supertype_updateExpression_ids = new Set<number>([334, 335]);
+const _supertype_updateExpression_ids = new Set<number>([333, 334]);
 const _supertype_primaryExpression_ids = new Set<number>([
-	120, 121, 2, 3, 4, 122, 123, 124, 125, 126, 127, 128, 129, 5, 6, 7, 330, 331, 16, 186, 115, 327, 1, 185, 187, 189,
+	120, 121, 2, 3, 4, 122, 123, 124, 125, 126, 127, 128, 129, 5, 6, 7, 329, 330, 16, 186, 115, 326, 1, 185, 187, 189,
 	191, 192, 194, 183, 190
 ]);
 const _supertype_statement_ids = new Set<number>([
 	242, 251, 252, 258, 275, 280, 276, 254, 212, 213, 230, 231, 232, 233, 211, 69, 214, 215, 216, 217, 218, 219, 199, 220,
-	303, 221, 332, 333, 227
+	303, 221, 331, 332, 227
 ]);
-const _supertype_tryStatement_ids = new Set<number>([332, 333]);
+const _supertype_tryStatement_ids = new Set<number>([331, 332]);
 const _supertype_declaration_ids = new Set<number>([242, 251, 252, 258, 275, 280, 276, 254]);
 const _supertype_moduleDirective_ids = new Set<number>([245, 247, 248, 249, 250]);
 const _supertype_type_ids = new Set<number>([102, 103, 104, 105, 106, 107, 108, 109, 1, 291, 292, 293, 290]);
 const _supertype_unannotatedType_ids = new Set<number>([102, 103, 104, 105, 106, 107, 108, 109, 1, 291, 292, 293]);
 const _supertype_simpleType_ids = new Set<number>([102, 103, 104, 105, 106, 107, 108, 109, 1, 291, 292]);
-const _supertype_formalParameters_ids = new Set<number>([328, 329]);
+const _supertype_formalParameters_ids = new Set<number>([327, 328]);
 const _supertype_decimalFloatingPointLiteralArm3_ids = new Set<number>([124, 125]);
 const _supertype_decimalFloatingPointLiteralArm4_ids = new Set<number>([126, 127]);
 const _supertype_layout_ids = new Set<number>([151, 152, 153, 154, 155, 156, 157, 158]);
@@ -5102,7 +5064,6 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_LambdaExpression_guard = _g(TSKindId.LambdaExpression);
 	const _kind_TernaryExpression_guard = _g(TSKindId.TernaryExpression);
 	const _kind_UnaryExpression_guard = _g(TSKindId.UnaryExpression);
-	const _kind_CastExpressionArm_guard = _g(TSKindId.CastExpressionArm);
 	const _kind_CastExpression_guard = _g(TSKindId.CastExpression);
 	const _kind_SwitchExpression_guard = _g(TSKindId.SwitchExpression);
 	const _kind_UpdateExpressionPostfix_guard = _g(TSKindId.UpdateExpressionPostfix);
@@ -5257,9 +5218,6 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_FloatingPointType_guard = _mg(TSKindId.FloatingPointType);
 	const _kind_BooleanType_guard = _mg(TSKindId.BooleanType);
 	const _kind_TextBlockWhiteSpace_guard = _g(TSKindId.TextBlockWhiteSpace);
-	const _form_CastExpression_guard = _vg(_g(TSKindId.CastExpression), {
-		arm: _at(_kind_CastExpression_guard, 'castExpressionArm', _kind_CastExpressionArm_guard)
-	});
 	const _form_ClassLiteral_guard = _vg(_g(TSKindId.ClassLiteral), {
 		voidType: _at(_kind_ClassLiteral_guard, 'content', _kind_VoidType_guard)
 	});
@@ -5480,7 +5438,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		update: _supertype_updateExpression_guard,
 		primary: _supertype_primaryExpression_guard,
 		unary: _kind_UnaryExpression_guard,
-		cast: _form_CastExpression_guard,
+		cast: _kind_CastExpression_guard,
 		switch: _kind_SwitchExpression_guard
 	});
 	return Object.freeze({
@@ -5491,7 +5449,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		stringInterpolation: _kind_StringInterpolation_guard,
 		multilineStringLiteralArm1: _kind_MultilineStringLiteralArm1_guard,
 		escapeSequenceText: _kind_EscapeSequenceText_guard,
-		castExpression: _form_CastExpression_guard,
+		castExpression: _kind_CastExpression_guard,
 		assignmentExpression: _kind_AssignmentExpression_guard,
 		binaryExpression: _kind_BinaryExpression_guard,
 		instanceofExpression: _kind_InstanceofExpression_guard,
@@ -5624,7 +5582,6 @@ export function guardsWith(test: KindTest): IsGuards {
 		explicitConstructorInvocationArm1: _kind_ExplicitConstructorInvocationArm1_guard,
 		explicitConstructorInvocationArm2: _kind_ExplicitConstructorInvocationArm2_guard,
 		variableInitializers: _kind_VariableInitializers_guard,
-		castExpressionArm: _kind_CastExpressionArm_guard,
 		objectCreationExpressionArm: _kind_ObjectCreationExpressionArm_guard,
 		methodInvocationArm: _kind_MethodInvocationArm_guard,
 		wildcardBoundsArm: _kind_WildcardBoundsArm_guard,

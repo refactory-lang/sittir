@@ -1,13 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { portableRuntime, scopeBuilders } from '@sittir/common/engine';
-import { sharedEngine } from '@sittir/common/testing';
+import { portableOn, sharedEngine } from '@sittir/common/testing';
 import language from '../src/index.ts';
-import { portableBuild } from '../src/portable/build.ts';
 
 const engine = await sharedEngine(() => createEngine(language, { api: 'strict' }));
-const runtime = await portableRuntime(engine);
-const generated = scopeBuilders(engine, portableBuild) as unknown as { readonly clause: { readonly import: { readonly relative: (input: never) => unknown } } };
+const runtime = await portableOn(engine);
 const build = engine.build as unknown as Record<string, (config?: unknown) => unknown>;
 
 const relativeIn = (source: string): unknown => {
@@ -30,12 +27,9 @@ describe("a relative import's level is the count of its prefix's dots", () => {
 		expect(String(engine.render(build.relativeImport!({ level: build.importPrefix!({ dots: 2 }) }) as never))).toBe('..');
 	});
 
-	it.each([
-		['the interpreter', (structure: unknown) => runtime.build(structure as never)],
-		['the generated builder', (structure: unknown) => generated.clause.import.relative(structure as never)]
-	])('%s builds a portable level from a number and refuses zero or text', (_, portable) => {
-		expect(String(engine.render(portable({ $path: 'clause.import.relative', level: 3 }) as never))).toBe('...');
-		expect(() => portable({ $path: 'clause.import.relative', level: 0 })).toThrow();
-		expect(() => portable({ $path: 'clause.import.relative', level: '..' })).toThrow();
+	it('builds a portable level from a number and refuses zero or text', () => {
+		expect(String(engine.render(runtime.build({ $path: 'clause.import.relative', level: 3 }) as never))).toBe('...');
+		expect(() => runtime.build({ $path: 'clause.import.relative', level: 0 })).toThrow();
+		expect(() => runtime.build({ $path: 'clause.import.relative', level: '..' })).toThrow();
 	});
 });

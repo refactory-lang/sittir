@@ -69,7 +69,7 @@ import {
 	buildFieldDeclarationListElements,
 	buildFieldInitializerList,
 	buildFieldInitializerListElements,
-	buildFunctionTypeTraitForm,
+	buildFunctionTypeTrait,
 	buildMacroRules,
 	buildMatchBlock,
 	buildMatchBlockArms,
@@ -99,7 +99,7 @@ import {
 	buildUseList,
 	buildUseWildcardGroup,
 	buildVisibilityModifier,
-	buildVisibilityModifierPubScope,
+	buildVisibilityModifierPublicScope,
 	buildWhereClause,
 	buildWherePredicates
 } from './raw.js';
@@ -200,7 +200,7 @@ function withSourceFile(node: object, setter: string, args: readonly unknown[]):
 function buildExpressionStatement$patch(
 	source: object,
 	value: Admit<
-		| T.ExpressionStatementWithSemi
+		| T.ExpressionStatementTerminated
 		| T.UnsafeBlock
 		| T.AsyncBlock
 		| T.GenBlock
@@ -229,7 +229,7 @@ function withExpressionStatement(node: object, setter: string, args: readonly un
 				args,
 				(
 					value: Admit<
-						| T.ExpressionStatementWithSemi
+						| T.ExpressionStatementTerminated
 						| T.UnsafeBlock
 						| T.AsyncBlock
 						| T.GenBlock
@@ -883,6 +883,165 @@ function withAttribute(node: object, setter: string, args: readonly unknown[]): 
 			);
 	}
 	throw new Error(`attribute has no $with.${setter}`);
+}
+
+function buildForeignModItem$patch(
+	source: object,
+	config: Partial<T.ForeignModItem.Config> = {}
+): T.ForeignModItem.Bound {
+	currentHandle()?.admit?.(TSKindId.ForeignModItem, [config]);
+	const { _unsafe, _extern_modifier, _body } = D.buildForeignModItem$data(
+		config,
+		buildExternModifier,
+		buildDeclarationList
+	);
+	const handle = currentHandle();
+	if (handle !== undefined)
+		admitChildren(handle, 'foreign_mod_item', { unsafe: _unsafe, externModifier: _extern_modifier, body: _body });
+	handle?.verifyStored?.(TSKindId.ForeignModItem as const, { _unsafe, _extern_modifier, _body });
+	const node = setSlots(source, TSKindId.ForeignModItem as const, [
+		{ at: 0, key: '_unsafe', value: _unsafe },
+		{ at: 1, key: '_extern_modifier', value: _extern_modifier },
+		{ at: 2, key: '_body', value: _body }
+	]);
+	return node as unknown as T.ForeignModItem.Bound;
+}
+function buildForeignModItem$set(
+	source: object,
+	...[slot, input]:
+		| ['unsafe', Partial<T.ForeignModItem.Config>]
+		| ['externModifier', Partial<T.ForeignModItem.Config>]
+		| ['body', Partial<T.ForeignModItem.Config>]
+): T.ForeignModItem.Bound {
+	if (!patchesByCopy(source)) {
+		const inputs = builtInputs(source);
+		switch (slot) {
+			case 'unsafe':
+			case 'externModifier':
+			case 'body':
+				return buildForeignModItem$patch(source, { ...(inputs.config as T.ForeignModItem.Config), ...input });
+		}
+	}
+	switch (slot) {
+		case 'unsafe': {
+			const config = input;
+			const _unsafe = strictBooleanStorage(config.unsafe);
+			return setSlot(
+				source,
+				TSKindId.ForeignModItem as const,
+				'foreign_mod_item',
+				0,
+				'unsafe',
+				'_unsafe',
+				_unsafe
+			) as unknown as T.ForeignModItem.Bound;
+		}
+		case 'externModifier': {
+			const config = input;
+			const _extern_modifier = orDefault(
+				wrapHoisted(config.externModifier, (v: never) => buildExternModifier(v), TSKindId.ExternModifier),
+				() => buildExternModifier()
+			);
+			return setSlot(
+				source,
+				TSKindId.ForeignModItem as const,
+				'foreign_mod_item',
+				1,
+				'externModifier',
+				'_extern_modifier',
+				_extern_modifier
+			) as unknown as T.ForeignModItem.Bound;
+		}
+		case 'body': {
+			const config = input;
+			const _body = orDefault(
+				wrapHoisted(
+					config.body,
+					(v: readonly never[]) =>
+						v.length === 0
+							? buildDeclarationList()
+							: (buildDeclarationList as unknown as (...items: never[]) => never)(...(v as never[])),
+					TSKindId.DeclarationList
+				),
+				() => buildDeclarationList()
+			);
+			return setSlot(
+				source,
+				TSKindId.ForeignModItem as const,
+				'foreign_mod_item',
+				2,
+				'body',
+				'_body',
+				_body
+			) as unknown as T.ForeignModItem.Bound;
+		}
+	}
+}
+function withForeignModItem(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'unsafe':
+			return applySetter(args, (value?: Admit<NonNullable<T.ForeignModItem.Config>['unsafe']>) =>
+				rebuilt(node, handle, () => buildForeignModItem$set(node, 'unsafe', { unsafe: value }))
+			);
+		case 'externModifier':
+			return hoistedWith(
+				node,
+				'externModifier',
+				'_extern_modifier',
+				'abi',
+				false,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (value: Admit<NonNullable<T.ForeignModItem.Config>['externModifier']>) =>
+						rebuilt(node, handle, () => buildForeignModItem$set(node, 'externModifier', { externModifier: value }))
+					),
+				undefined,
+				(args: readonly never[]) =>
+					args.map((v) => wrapHoisted(v, (v: never) => buildExternModifier(v), TSKindId.ExternModifier)),
+				TSKindId.ExternModifier
+			);
+		case 'body':
+			return hoistedWith(
+				node,
+				'body',
+				'_body',
+				'declarations',
+				false,
+				undefined,
+				handle,
+				restItems(args),
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'body',
+									kind: TSKindId.DeclarationList as const,
+									items: 'declarations',
+									optional: false,
+									make: buildDeclarationList
+								},
+								(value: Admit<NonNullable<T.ForeignModItem.Config>['body']>) =>
+									buildForeignModItem$set(node, 'body', { body: value })
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? buildDeclarationList()
+							: (buildDeclarationList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
+				TSKindId.DeclarationList
+			);
+	}
+	throw new Error(`foreign_mod_item has no $with.${setter}`);
 }
 
 function buildDeclarationList$patch(source: object, ...args: unknown[]): T.DeclarationList.Bound {
@@ -3030,6 +3189,7 @@ function withFunctionItem(node: object, setter: string, args: readonly unknown[]
 					kind: TSKindId.ParametersElements as const,
 					items: 'items',
 					optional: false,
+					empty: () => buildParameters(),
 					make: buildParametersElements,
 					element: {
 						keys: ['attributeItem', 'content'],
@@ -3460,6 +3620,7 @@ function withFunctionSignatureItem(node: object, setter: string, args: readonly 
 					kind: TSKindId.ParametersElements as const,
 					items: 'items',
 					optional: false,
+					empty: () => buildParameters(),
 					make: buildParametersElements,
 					element: {
 						keys: ['attributeItem', 'content'],
@@ -4443,7 +4604,7 @@ function withAssociatedType(node: object, setter: string, args: readonly unknown
 function buildTraitBounds$patch(source: object, ...args: unknown[]): T.TraitBounds.Bound {
 	const children = restItems(args) as unknown as NonEmptyArgs<
 		Admit<
-			| Exclude<T.Type, T.BoundedType | T.FunctionTypeFnForm>
+			| Exclude<T.Type, T.BoundedType | T.FunctionTypePointer>
 			| T.Lifetime
 			| T.HigherRankedTraitBound
 			| T.RemovedTraitBound
@@ -4466,7 +4627,7 @@ function withTraitBounds(node: object, setter: string, args: readonly unknown[])
 				(
 					...vs: NonEmptyArgs<
 						Admit<
-							| Exclude<T.Type, T.BoundedType | T.FunctionTypeFnForm>
+							| Exclude<T.Type, T.BoundedType | T.FunctionTypePointer>
 							| T.Lifetime
 							| T.HigherRankedTraitBound
 							| T.RemovedTraitBound
@@ -4603,7 +4764,7 @@ function withHigherRankedTraitBound(node: object, setter: string, args: readonly
 		case 'type':
 			return applySetter(
 				args,
-				(value: Admit<T.Identifier | T.ScopedTypeIdentifier | T.GenericType | T.FunctionTypeTraitForm>) =>
+				(value: Admit<T.Identifier | T.ScopedTypeIdentifier | T.GenericType | T.FunctionTypeTrait>) =>
 					rebuilt(node, handle, () => buildHigherRankedTraitBound$set(node, 'type', { type: value }))
 			);
 	}
@@ -4612,7 +4773,7 @@ function withHigherRankedTraitBound(node: object, setter: string, args: readonly
 
 function buildRemovedTraitBound$patch(
 	source: object,
-	value: Admit<Exclude<T.Type, T.BoundedType | T.FunctionTypeFnForm>>
+	value: Admit<Exclude<T.Type, T.BoundedType | T.FunctionTypePointer>>
 ): T.RemovedTraitBound.Bound {
 	const { _type } = D.buildRemovedTraitBound$data(value);
 	const handle = currentHandle();
@@ -4625,7 +4786,7 @@ function withRemovedTraitBound(node: object, setter: string, args: readonly unkn
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'type':
-			return applySetter(args, (value: Admit<NonNullable<Exclude<T.Type, T.BoundedType | T.FunctionTypeFnForm>>>) =>
+			return applySetter(args, (value: Admit<NonNullable<Exclude<T.Type, T.BoundedType | T.FunctionTypePointer>>>) =>
 				rebuilt(node, handle, () => buildRemovedTraitBound$patch(node, value))
 			);
 	}
@@ -5827,7 +5988,7 @@ function withExternModifier(node: object, setter: string, args: readonly unknown
 
 function buildVisibilityModifier$patch(
 	source: object,
-	value: Admit<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPub>
+	value: Admit<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPublic>
 ): T.VisibilityModifier.Bound {
 	const { _content } = D.buildVisibilityModifier$data(value);
 	const handle = currentHandle();
@@ -5842,7 +6003,7 @@ function withVisibilityModifier(node: object, setter: string, args: readonly unk
 		case 'content':
 			return applySetter(
 				args,
-				(value: Admit<NonNullable<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPub>>) =>
+				(value: Admit<NonNullable<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPublic>>) =>
 					rebuilt(node, handle, () => buildVisibilityModifier$patch(node, value))
 			);
 	}
@@ -6463,7 +6624,7 @@ function withBoundedType(node: object, setter: string, args: readonly unknown[])
 									items: 'items',
 									optional: false,
 									make: buildBoundedTypeElements,
-									element: { keys: ['trait', 'parameters', 'returnType'], make: buildFunctionTypeTraitForm }
+									element: { keys: ['trait', 'parameters', 'returnType'], make: buildFunctionTypeTrait }
 								},
 								(value: Admit<NonNullable<T.BoundedTypeElements>>) => _buildBoundedType$patch(node, value)
 							)
@@ -6871,7 +7032,7 @@ function withAbstractType(node: object, setter: string, args: readonly unknown[]
 									items: 'items',
 									optional: false,
 									make: buildAbstractTypeElements,
-									element: { keys: ['trait', 'parameters', 'returnType'], make: buildFunctionTypeTraitForm }
+									element: { keys: ['trait', 'parameters', 'returnType'], make: buildFunctionTypeTrait }
 								},
 								(value: Admit<NonNullable<T.AbstractTypeElements>>) => _buildAbstractType$patch(node, value)
 							)
@@ -6921,7 +7082,7 @@ function withDynamicType(node: object, setter: string, args: readonly unknown[])
 									items: 'items',
 									optional: false,
 									make: buildDynamicTypeElements,
-									element: { keys: ['trait', 'parameters', 'returnType'], make: buildFunctionTypeTraitForm }
+									element: { keys: ['trait', 'parameters', 'returnType'], make: buildFunctionTypeTrait }
 								},
 								(value: Admit<NonNullable<T.DynamicTypeElements>>) => _buildDynamicType$patch(node, value)
 							)
@@ -8508,7 +8669,13 @@ function withMatchExpression(node: object, setter: string, args: readonly unknow
 				'_body',
 				'matchBlockArms',
 				false,
-				{ kind: TSKindId.MatchBlockArms as const, items: 'arms', optional: false, make: buildMatchBlockArms },
+				{
+					kind: TSKindId.MatchBlockArms as const,
+					items: 'arms',
+					optional: false,
+					empty: () => buildMatchBlock(),
+					make: buildMatchBlockArms
+				},
 				handle,
 				restItems(args),
 				(args) =>
@@ -12559,7 +12726,7 @@ function buildDynamicTypeElements$patch(source: object, ...args: unknown[]): T.D
 			| T.Identifier
 			| T.ScopedTypeIdentifier
 			| T.GenericType
-			| T.FunctionTypeTraitForm
+			| T.FunctionTypeTrait
 			| T.ParenthesizedTraitBound
 		>
 	>;
@@ -12580,7 +12747,7 @@ function withDynamicTypeElements(node: object, setter: string, args: readonly un
 					elementsWith(
 						node,
 						args,
-						{ slot: 'items', keys: ['trait', 'parameters', 'returnType'], make: buildFunctionTypeTraitForm },
+						{ slot: 'items', keys: ['trait', 'parameters', 'returnType'], make: buildFunctionTypeTrait },
 						(
 							...vs: NonEmptyArgs<
 								Admit<
@@ -12591,7 +12758,7 @@ function withDynamicTypeElements(node: object, setter: string, args: readonly un
 									| T.Identifier
 									| T.ScopedTypeIdentifier
 									| T.GenericType
-									| T.FunctionTypeTraitForm
+									| T.FunctionTypeTrait
 									| T.ParenthesizedTraitBound
 								>
 							>
@@ -12613,7 +12780,7 @@ function buildAbstractTypeElements$patch(source: object, ...args: unknown[]): T.
 			| T.Identifier
 			| T.ScopedTypeIdentifier
 			| T.GenericType
-			| T.FunctionTypeTraitForm
+			| T.FunctionTypeTrait
 			| T.ParenthesizedTraitBound
 		>
 	>;
@@ -12634,7 +12801,7 @@ function withAbstractTypeElements(node: object, setter: string, args: readonly u
 					elementsWith(
 						node,
 						args,
-						{ slot: 'items', keys: ['trait', 'parameters', 'returnType'], make: buildFunctionTypeTraitForm },
+						{ slot: 'items', keys: ['trait', 'parameters', 'returnType'], make: buildFunctionTypeTrait },
 						(
 							...vs: NonEmptyArgs<
 								Admit<
@@ -12645,7 +12812,7 @@ function withAbstractTypeElements(node: object, setter: string, args: readonly u
 									| T.Identifier
 									| T.ScopedTypeIdentifier
 									| T.GenericType
-									| T.FunctionTypeTraitForm
+									| T.FunctionTypeTrait
 									| T.ParenthesizedTraitBound
 								>
 							>
@@ -12667,7 +12834,7 @@ function buildBoundedTypeElements$patch(source: object, ...args: unknown[]): T.B
 			| T.Identifier
 			| T.ScopedTypeIdentifier
 			| T.GenericType
-			| T.FunctionTypeTraitForm
+			| T.FunctionTypeTrait
 			| T.ParenthesizedTraitBound
 		>
 	>;
@@ -12688,7 +12855,7 @@ function withBoundedTypeElements(node: object, setter: string, args: readonly un
 					elementsWith(
 						node,
 						args,
-						{ slot: 'items', keys: ['trait', 'parameters', 'returnType'], make: buildFunctionTypeTraitForm },
+						{ slot: 'items', keys: ['trait', 'parameters', 'returnType'], make: buildFunctionTypeTrait },
 						(
 							...vs: NonEmptyArgs<
 								Admit<
@@ -12699,7 +12866,7 @@ function withBoundedTypeElements(node: object, setter: string, args: readonly un
 									| T.Identifier
 									| T.ScopedTypeIdentifier
 									| T.GenericType
-									| T.FunctionTypeTraitForm
+									| T.FunctionTypeTrait
 									| T.ParenthesizedTraitBound
 								>
 							>
@@ -14459,73 +14626,73 @@ function withClosureExpressionExpr(node: object, setter: string, args: readonly 
 	throw new Error(`closure_expression_expr has no $with.${setter}`);
 }
 
-function buildReferenceExpressionRawConst$patch(
-	source: object,
-	value: Admit<T.Expression>
-): T.ReferenceExpressionRawConst.Bound {
-	const { _argument } = D.buildReferenceExpressionRawConst$data(value);
+function buildReferenceExpressionRaw$patch(source: object, value: Admit<T.Expression>): T.ReferenceExpressionRaw.Bound {
+	const { _argument } = D.buildReferenceExpressionRaw$data(value);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'reference_expression_raw_const', { argument: _argument });
-	handle?.verifyStored?.(TSKindId.ReferenceExpressionRawConst as const, { _argument });
-	const node = setSlots(source, TSKindId.ReferenceExpressionRawConst as const, [
+	if (handle !== undefined) admitChildren(handle, 'reference_expression_raw', { argument: _argument });
+	handle?.verifyStored?.(TSKindId.ReferenceExpressionRaw as const, { _argument });
+	const node = setSlots(source, TSKindId.ReferenceExpressionRaw as const, [
 		{ at: 0, key: '_argument', value: _argument }
 	]);
-	return node as unknown as T.ReferenceExpressionRawConst.Bound;
+	return node as unknown as T.ReferenceExpressionRaw.Bound;
 }
-function withReferenceExpressionRawConst(node: object, setter: string, args: readonly unknown[]): unknown {
+function withReferenceExpressionRaw(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'argument':
 			return applySetter(args, (value: Admit<NonNullable<T.Expression>>) =>
-				rebuilt(node, handle, () => buildReferenceExpressionRawConst$patch(node, value))
+				rebuilt(node, handle, () => buildReferenceExpressionRaw$patch(node, value))
 			);
 	}
-	throw new Error(`reference_expression_raw_const has no $with.${setter}`);
+	throw new Error(`reference_expression_raw has no $with.${setter}`);
 }
 
-function buildReferenceExpressionRawMut$patch(
+function buildReferenceExpressionRawMutable$patch(
 	source: object,
 	value: Admit<T.Expression>
-): T.ReferenceExpressionRawMut.Bound {
-	const { _argument } = D.buildReferenceExpressionRawMut$data(value);
+): T.ReferenceExpressionRawMutable.Bound {
+	const { _argument } = D.buildReferenceExpressionRawMutable$data(value);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'reference_expression_raw_mut', { argument: _argument });
-	handle?.verifyStored?.(TSKindId.ReferenceExpressionRawMut as const, { _argument });
-	const node = setSlots(source, TSKindId.ReferenceExpressionRawMut as const, [
+	if (handle !== undefined) admitChildren(handle, 'reference_expression_raw_mutable', { argument: _argument });
+	handle?.verifyStored?.(TSKindId.ReferenceExpressionRawMutable as const, { _argument });
+	const node = setSlots(source, TSKindId.ReferenceExpressionRawMutable as const, [
 		{ at: 0, key: '_argument', value: _argument }
 	]);
-	return node as unknown as T.ReferenceExpressionRawMut.Bound;
+	return node as unknown as T.ReferenceExpressionRawMutable.Bound;
 }
-function withReferenceExpressionRawMut(node: object, setter: string, args: readonly unknown[]): unknown {
+function withReferenceExpressionRawMutable(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'argument':
 			return applySetter(args, (value: Admit<NonNullable<T.Expression>>) =>
-				rebuilt(node, handle, () => buildReferenceExpressionRawMut$patch(node, value))
+				rebuilt(node, handle, () => buildReferenceExpressionRawMutable$patch(node, value))
 			);
 	}
-	throw new Error(`reference_expression_raw_mut has no $with.${setter}`);
+	throw new Error(`reference_expression_raw_mutable has no $with.${setter}`);
 }
 
-function buildReferenceExpressionMut$patch(source: object, value: Admit<T.Expression>): T.ReferenceExpressionMut.Bound {
-	const { _argument } = D.buildReferenceExpressionMut$data(value);
+function buildReferenceExpressionMutable$patch(
+	source: object,
+	value: Admit<T.Expression>
+): T.ReferenceExpressionMutable.Bound {
+	const { _argument } = D.buildReferenceExpressionMutable$data(value);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'reference_expression_mut', { argument: _argument });
-	handle?.verifyStored?.(TSKindId.ReferenceExpressionMut as const, { _argument });
-	const node = setSlots(source, TSKindId.ReferenceExpressionMut as const, [
+	if (handle !== undefined) admitChildren(handle, 'reference_expression_mutable', { argument: _argument });
+	handle?.verifyStored?.(TSKindId.ReferenceExpressionMutable as const, { _argument });
+	const node = setSlots(source, TSKindId.ReferenceExpressionMutable as const, [
 		{ at: 0, key: '_argument', value: _argument }
 	]);
-	return node as unknown as T.ReferenceExpressionMut.Bound;
+	return node as unknown as T.ReferenceExpressionMutable.Bound;
 }
-function withReferenceExpressionMut(node: object, setter: string, args: readonly unknown[]): unknown {
+function withReferenceExpressionMutable(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'argument':
 			return applySetter(args, (value: Admit<NonNullable<T.Expression>>) =>
-				rebuilt(node, handle, () => buildReferenceExpressionMut$patch(node, value))
+				rebuilt(node, handle, () => buildReferenceExpressionMutable$patch(node, value))
 			);
 	}
-	throw new Error(`reference_expression_mut has no $with.${setter}`);
+	throw new Error(`reference_expression_mutable has no $with.${setter}`);
 }
 
 function buildReferenceExpressionBare$patch(
@@ -14596,20 +14763,20 @@ function withImplItemNegativeClause(node: object, setter: string, args: readonly
 	throw new Error(`impl_item_negative_clause has no $with.${setter}`);
 }
 
-function buildVisibilityModifierPubScopeInPath$patch(
+function buildVisibilityModifierPublicScopePath$patch(
 	source: object,
 	value: Admit<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier>
-): T.VisibilityModifierPubScopeInPath.Bound {
-	const { _path } = D.buildVisibilityModifierPubScopeInPath$data(value);
+): T.VisibilityModifierPublicScopePath.Bound {
+	const { _path } = D.buildVisibilityModifierPublicScopePath$data(value);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'visibility_modifier_pub_scope_in_path', { path: _path });
-	handle?.verifyStored?.(TSKindId.VisibilityModifierPubScopeInPath as const, { _path });
-	const node = setSlots(source, TSKindId.VisibilityModifierPubScopeInPath as const, [
+	if (handle !== undefined) admitChildren(handle, 'visibility_modifier_public_scope_path', { path: _path });
+	handle?.verifyStored?.(TSKindId.VisibilityModifierPublicScopePath as const, { _path });
+	const node = setSlots(source, TSKindId.VisibilityModifierPublicScopePath as const, [
 		{ at: 0, key: '_path', value: _path }
 	]);
-	return node as unknown as T.VisibilityModifierPubScopeInPath.Bound;
+	return node as unknown as T.VisibilityModifierPublicScopePath.Bound;
 }
-function withVisibilityModifierPubScopeInPath(node: object, setter: string, args: readonly unknown[]): unknown {
+function withVisibilityModifierPublicScopePath(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'path':
@@ -14619,26 +14786,26 @@ function withVisibilityModifierPubScopeInPath(node: object, setter: string, args
 					value: Admit<
 						NonNullable<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier>
 					>
-				) => rebuilt(node, handle, () => buildVisibilityModifierPubScopeInPath$patch(node, value))
+				) => rebuilt(node, handle, () => buildVisibilityModifierPublicScopePath$patch(node, value))
 			);
 	}
-	throw new Error(`visibility_modifier_pub_scope_in_path has no $with.${setter}`);
+	throw new Error(`visibility_modifier_public_scope_path has no $with.${setter}`);
 }
 
-function buildVisibilityModifierPubScope$patch(
+function buildVisibilityModifierPublicScope$patch(
 	source: object,
-	value: Admit<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.VisibilityModifierPubScopeInPath>
-): T.VisibilityModifierPubScope.Bound {
-	const { _content } = D.buildVisibilityModifierPubScope$data(value);
+	value: Admit<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.VisibilityModifierPublicScopePath>
+): T.VisibilityModifierPublicScope.Bound {
+	const { _content } = D.buildVisibilityModifierPublicScope$data(value);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'visibility_modifier_pub_scope', { content: _content });
-	handle?.verifyStored?.(TSKindId.VisibilityModifierPubScope as const, { _content });
-	const node = setSlots(source, TSKindId.VisibilityModifierPubScope as const, [
+	if (handle !== undefined) admitChildren(handle, 'visibility_modifier_public_scope', { content: _content });
+	handle?.verifyStored?.(TSKindId.VisibilityModifierPublicScope as const, { _content });
+	const node = setSlots(source, TSKindId.VisibilityModifierPublicScope as const, [
 		{ at: 0, key: '_content', value: _content }
 	]);
-	return node as unknown as T.VisibilityModifierPubScope.Bound;
+	return node as unknown as T.VisibilityModifierPublicScope.Bound;
 }
-function withVisibilityModifierPubScope(node: object, setter: string, args: readonly unknown[]): unknown {
+function withVisibilityModifierPublicScope(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
@@ -14646,94 +14813,86 @@ function withVisibilityModifierPubScope(node: object, setter: string, args: read
 				args,
 				(
 					value: Admit<
-						NonNullable<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.VisibilityModifierPubScopeInPath>
+						NonNullable<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.VisibilityModifierPublicScopePath>
 					>
-				) => rebuilt(node, handle, () => buildVisibilityModifierPubScope$patch(node, value))
+				) => rebuilt(node, handle, () => buildVisibilityModifierPublicScope$patch(node, value))
 			);
 	}
-	throw new Error(`visibility_modifier_pub_scope has no $with.${setter}`);
+	throw new Error(`visibility_modifier_public_scope has no $with.${setter}`);
 }
 
-function _buildVisibilityModifierPub$patch(
+function _buildVisibilityModifierPublic$patch(
 	source: object,
-	value?: Admit<T.VisibilityModifierPubScope>
-): T.VisibilityModifierPub.Bound {
-	const { _visibility_modifier_pub_scope } = D.buildVisibilityModifierPub$data(value);
+	value?: Admit<T.VisibilityModifierPublicScope>
+): T.VisibilityModifierPublic.Bound {
+	const { _visibility_modifier_public_scope } = D.buildVisibilityModifierPublic$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'visibility_modifier_pub', { visibilityModifierPubScope: _visibility_modifier_pub_scope });
-	handle?.verifyStored?.(TSKindId.VisibilityModifierPub as const, { _visibility_modifier_pub_scope });
-	const node = setSlots(source, TSKindId.VisibilityModifierPub as const, [
-		{ at: 0, key: '_visibility_modifier_pub_scope', value: _visibility_modifier_pub_scope }
+		admitChildren(handle, 'visibility_modifier_public', {
+			visibilityModifierPublicScope: _visibility_modifier_public_scope
+		});
+	handle?.verifyStored?.(TSKindId.VisibilityModifierPublic as const, { _visibility_modifier_public_scope });
+	const node = setSlots(source, TSKindId.VisibilityModifierPublic as const, [
+		{ at: 0, key: '_visibility_modifier_public_scope', value: _visibility_modifier_public_scope }
 	]);
-	return node as unknown as T.VisibilityModifierPub.Bound;
+	return node as unknown as T.VisibilityModifierPublic.Bound;
 }
-function withVisibilityModifierPub(node: object, setter: string, args: readonly unknown[]): unknown {
+function withVisibilityModifierPublic(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'visibilityModifierPubScope':
+		case 'visibilityModifierPublicScope':
 			return hoistedWith(
 				node,
-				'visibilityModifierPubScope',
-				'_visibility_modifier_pub_scope',
+				'visibilityModifierPublicScope',
+				'_visibility_modifier_public_scope',
 				'content',
 				true,
 				undefined,
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value?: Admit<NonNullable<T.VisibilityModifierPubScope>>) =>
-						rebuilt(node, handle, () => _buildVisibilityModifierPub$patch(node, value))
+					applySetter(args, (value?: Admit<NonNullable<T.VisibilityModifierPublicScope>>) =>
+						rebuilt(node, handle, () => _buildVisibilityModifierPublic$patch(node, value))
 					),
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) =>
-						wrapHoisted(v, (v: never) => buildVisibilityModifierPubScope(v), TSKindId.VisibilityModifierPubScope)
+						wrapHoisted(v, (v: never) => buildVisibilityModifierPublicScope(v), TSKindId.VisibilityModifierPublicScope)
 					),
-				TSKindId.VisibilityModifierPubScope
+				TSKindId.VisibilityModifierPublicScope
 			);
 	}
-	throw new Error(`visibility_modifier_pub has no $with.${setter}`);
+	throw new Error(`visibility_modifier_public has no $with.${setter}`);
 }
 
-function buildFunctionTypeTraitForm$patch(
-	source: object,
-	config: T.FunctionTypeTraitForm.Config
-): T.FunctionTypeTraitForm.Bound {
-	currentHandle()?.admit?.(TSKindId.FunctionTypeTraitForm, [config]);
-	const { _trait, _parameters, _return_type } = D.buildFunctionTypeTraitForm$data(config, buildParameters);
+function buildFunctionTypeTrait$patch(source: object, config: T.FunctionTypeTrait.Config): T.FunctionTypeTrait.Bound {
+	currentHandle()?.admit?.(TSKindId.FunctionTypeTrait, [config]);
+	const { _trait, _parameters, _return_type } = D.buildFunctionTypeTrait$data(config, buildParameters);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'function_type_trait_form', {
-			trait: _trait,
-			parameters: _parameters,
-			returnType: _return_type
-		});
-	handle?.verifyStored?.(TSKindId.FunctionTypeTraitForm as const, { _trait, _parameters, _return_type });
-	const node = setSlots(source, TSKindId.FunctionTypeTraitForm as const, [
+		admitChildren(handle, 'function_type_trait', { trait: _trait, parameters: _parameters, returnType: _return_type });
+	handle?.verifyStored?.(TSKindId.FunctionTypeTrait as const, { _trait, _parameters, _return_type });
+	const node = setSlots(source, TSKindId.FunctionTypeTrait as const, [
 		{ at: 0, key: '_trait', value: _trait },
 		{ at: 1, key: '_parameters', value: _parameters },
 		{ at: 2, key: '_return_type', value: _return_type }
 	]);
-	return node as unknown as T.FunctionTypeTraitForm.Bound;
+	return node as unknown as T.FunctionTypeTrait.Bound;
 }
-function buildFunctionTypeTraitForm$set(
+function buildFunctionTypeTrait$set(
 	source: object,
 	...[slot, input]:
-		| ['trait', Partial<T.FunctionTypeTraitForm.Config>]
-		| ['parameters', Partial<T.FunctionTypeTraitForm.Config>]
-		| ['returnType', Partial<T.FunctionTypeTraitForm.Config>]
-): T.FunctionTypeTraitForm.Bound {
+		| ['trait', Partial<T.FunctionTypeTrait.Config>]
+		| ['parameters', Partial<T.FunctionTypeTrait.Config>]
+		| ['returnType', Partial<T.FunctionTypeTrait.Config>]
+): T.FunctionTypeTrait.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'trait':
 			case 'parameters':
 			case 'returnType':
-				return buildFunctionTypeTraitForm$patch(source, {
-					...(inputs.config as T.FunctionTypeTraitForm.Config),
-					...input
-				});
+				return buildFunctionTypeTrait$patch(source, { ...(inputs.config as T.FunctionTypeTrait.Config), ...input });
 		}
 	}
 	switch (slot) {
@@ -14742,13 +14901,13 @@ function buildFunctionTypeTraitForm$set(
 			const _trait = config.trait;
 			return setSlot(
 				source,
-				TSKindId.FunctionTypeTraitForm as const,
-				'function_type_trait_form',
+				TSKindId.FunctionTypeTrait as const,
+				'function_type_trait',
 				0,
 				'trait',
 				'_trait',
 				_trait
-			) as unknown as T.FunctionTypeTraitForm.Bound;
+			) as unknown as T.FunctionTypeTrait.Bound;
 		}
 		case 'parameters': {
 			const config = input;
@@ -14758,35 +14917,35 @@ function buildFunctionTypeTraitForm$set(
 			);
 			return setSlot(
 				source,
-				TSKindId.FunctionTypeTraitForm as const,
-				'function_type_trait_form',
+				TSKindId.FunctionTypeTrait as const,
+				'function_type_trait',
 				1,
 				'parameters',
 				'_parameters',
 				_parameters
-			) as unknown as T.FunctionTypeTraitForm.Bound;
+			) as unknown as T.FunctionTypeTrait.Bound;
 		}
 		case 'returnType': {
 			const config = input;
-			const _return_type = kindIdStorage<NonNullable<T.FunctionTypeTraitForm['_return_type']>>(config.returnType);
+			const _return_type = kindIdStorage<NonNullable<T.FunctionTypeTrait['_return_type']>>(config.returnType);
 			return setSlot(
 				source,
-				TSKindId.FunctionTypeTraitForm as const,
-				'function_type_trait_form',
+				TSKindId.FunctionTypeTrait as const,
+				'function_type_trait',
 				2,
 				'returnType',
 				'_return_type',
 				_return_type
-			) as unknown as T.FunctionTypeTraitForm.Bound;
+			) as unknown as T.FunctionTypeTrait.Bound;
 		}
 	}
 }
-function withFunctionTypeTraitForm(node: object, setter: string, args: readonly unknown[]): unknown {
+function withFunctionTypeTrait(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'trait':
 			return applySetter(args, (value: Admit<T.Identifier | T.ScopedTypeIdentifier>) =>
-				rebuilt(node, handle, () => buildFunctionTypeTraitForm$set(node, 'trait', { trait: value }))
+				rebuilt(node, handle, () => buildFunctionTypeTrait$set(node, 'trait', { trait: value }))
 			);
 		case 'parameters':
 			return hoistedWith(
@@ -14799,6 +14958,7 @@ function withFunctionTypeTraitForm(node: object, setter: string, args: readonly 
 					kind: TSKindId.ParametersElements as const,
 					items: 'items',
 					optional: false,
+					empty: () => buildParameters(),
 					make: buildParametersElements,
 					element: {
 						keys: ['attributeItem', 'content'],
@@ -14811,38 +14971,38 @@ function withFunctionTypeTraitForm(node: object, setter: string, args: readonly 
 				args,
 				(args) =>
 					args.length === 0
-						? applySetter(args, (value: Admit<NonNullable<T.FunctionTypeTraitForm.Config>['parameters']>) =>
-								rebuilt(node, handle, () => buildFunctionTypeTraitForm$set(node, 'parameters', { parameters: value }))
+						? applySetter(args, (value: Admit<NonNullable<T.FunctionTypeTrait.Config>['parameters']>) =>
+								rebuilt(node, handle, () => buildFunctionTypeTrait$set(node, 'parameters', { parameters: value }))
 							)
 						: applySetter(args, (list: never) =>
 								rebuilt(node, handle, () =>
-									((value: Admit<NonNullable<T.FunctionTypeTraitForm.Config>['parameters']>) =>
-										buildFunctionTypeTraitForm$set(node, 'parameters', { parameters: value }))(
+									((value: Admit<NonNullable<T.FunctionTypeTrait.Config>['parameters']>) =>
+										buildFunctionTypeTrait$set(node, 'parameters', { parameters: value }))(
 										(list === undefined ? undefined : buildParameters(list)) as never
 									)
 								)
 							),
 				(value) =>
-					applySetter([value], (value: Admit<NonNullable<T.FunctionTypeTraitForm.Config>['parameters']>) =>
-						rebuilt(node, handle, () => buildFunctionTypeTraitForm$set(node, 'parameters', { parameters: value }))
+					applySetter([value], (value: Admit<NonNullable<T.FunctionTypeTrait.Config>['parameters']>) =>
+						rebuilt(node, handle, () => buildFunctionTypeTrait$set(node, 'parameters', { parameters: value }))
 					),
 				undefined,
 				TSKindId.Parameters
 			);
 		case 'returnType':
-			return applySetter(args, (value?: Admit<NonNullable<T.FunctionTypeTraitForm.Config>['returnType']>) =>
-				rebuilt(node, handle, () => buildFunctionTypeTraitForm$set(node, 'returnType', { returnType: value }))
+			return applySetter(args, (value?: Admit<NonNullable<T.FunctionTypeTrait.Config>['returnType']>) =>
+				rebuilt(node, handle, () => buildFunctionTypeTrait$set(node, 'returnType', { returnType: value }))
 			);
 	}
-	throw new Error(`function_type_trait_form has no $with.${setter}`);
+	throw new Error(`function_type_trait has no $with.${setter}`);
 }
 
-function buildFunctionTypeFnForm$patch(
+function buildFunctionTypePointer$patch(
 	source: object,
-	config: Partial<T.FunctionTypeFnForm.Config> = {}
-): T.FunctionTypeFnForm.Bound {
-	currentHandle()?.admit?.(TSKindId.FunctionTypeFnForm, [config]);
-	const { _type_parameters, _unsafe, _extern, _parameters, _return_type } = D.buildFunctionTypeFnForm$data(
+	config: Partial<T.FunctionTypePointer.Config> = {}
+): T.FunctionTypePointer.Bound {
+	currentHandle()?.admit?.(TSKindId.FunctionTypePointer, [config]);
+	const { _type_parameters, _unsafe, _extern, _parameters, _return_type } = D.buildFunctionTypePointer$data(
 		config,
 		buildTypeParameters,
 		buildTypeParametersElements,
@@ -14850,38 +15010,38 @@ function buildFunctionTypeFnForm$patch(
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'function_type_fn_form', {
+		admitChildren(handle, 'function_type_pointer', {
 			typeParameters: _type_parameters,
 			unsafe: _unsafe,
 			extern: _extern,
 			parameters: _parameters,
 			returnType: _return_type
 		});
-	handle?.verifyStored?.(TSKindId.FunctionTypeFnForm as const, {
+	handle?.verifyStored?.(TSKindId.FunctionTypePointer as const, {
 		_type_parameters,
 		_unsafe,
 		_extern,
 		_parameters,
 		_return_type
 	});
-	const node = setSlots(source, TSKindId.FunctionTypeFnForm as const, [
+	const node = setSlots(source, TSKindId.FunctionTypePointer as const, [
 		{ at: 0, key: '_type_parameters', value: _type_parameters },
 		{ at: 1, key: '_unsafe', value: _unsafe },
 		{ at: 2, key: '_extern', value: _extern },
 		{ at: 3, key: '_parameters', value: _parameters },
 		{ at: 4, key: '_return_type', value: _return_type }
 	]);
-	return node as unknown as T.FunctionTypeFnForm.Bound;
+	return node as unknown as T.FunctionTypePointer.Bound;
 }
-function buildFunctionTypeFnForm$set(
+function buildFunctionTypePointer$set(
 	source: object,
 	...[slot, input]:
-		| ['typeParameters', Partial<T.FunctionTypeFnForm.Config>]
-		| ['unsafe', Partial<T.FunctionTypeFnForm.Config>]
-		| ['extern', Partial<T.FunctionTypeFnForm.Config>]
-		| ['parameters', Partial<T.FunctionTypeFnForm.Config>]
-		| ['returnType', Partial<T.FunctionTypeFnForm.Config>]
-): T.FunctionTypeFnForm.Bound {
+		| ['typeParameters', Partial<T.FunctionTypePointer.Config>]
+		| ['unsafe', Partial<T.FunctionTypePointer.Config>]
+		| ['extern', Partial<T.FunctionTypePointer.Config>]
+		| ['parameters', Partial<T.FunctionTypePointer.Config>]
+		| ['returnType', Partial<T.FunctionTypePointer.Config>]
+): T.FunctionTypePointer.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
@@ -14890,7 +15050,7 @@ function buildFunctionTypeFnForm$set(
 			case 'extern':
 			case 'parameters':
 			case 'returnType':
-				return buildFunctionTypeFnForm$patch(source, { ...(inputs.config as T.FunctionTypeFnForm.Config), ...input });
+				return buildFunctionTypePointer$patch(source, { ...(inputs.config as T.FunctionTypePointer.Config), ...input });
 		}
 	}
 	switch (slot) {
@@ -14910,39 +15070,39 @@ function buildFunctionTypeFnForm$set(
 			);
 			return setSlot(
 				source,
-				TSKindId.FunctionTypeFnForm as const,
-				'function_type_fn_form',
+				TSKindId.FunctionTypePointer as const,
+				'function_type_pointer',
 				0,
 				'typeParameters',
 				'_type_parameters',
 				_type_parameters
-			) as unknown as T.FunctionTypeFnForm.Bound;
+			) as unknown as T.FunctionTypePointer.Bound;
 		}
 		case 'unsafe': {
 			const config = input;
 			const _unsafe = strictBooleanStorage(config.unsafe);
 			return setSlot(
 				source,
-				TSKindId.FunctionTypeFnForm as const,
-				'function_type_fn_form',
+				TSKindId.FunctionTypePointer as const,
+				'function_type_pointer',
 				1,
 				'unsafe',
 				'_unsafe',
 				_unsafe
-			) as unknown as T.FunctionTypeFnForm.Bound;
+			) as unknown as T.FunctionTypePointer.Bound;
 		}
 		case 'extern': {
 			const config = input;
 			const _extern = config.extern;
 			return setSlot(
 				source,
-				TSKindId.FunctionTypeFnForm as const,
-				'function_type_fn_form',
+				TSKindId.FunctionTypePointer as const,
+				'function_type_pointer',
 				2,
 				'extern',
 				'_extern',
 				_extern
-			) as unknown as T.FunctionTypeFnForm.Bound;
+			) as unknown as T.FunctionTypePointer.Bound;
 		}
 		case 'parameters': {
 			const config = input;
@@ -14952,30 +15112,30 @@ function buildFunctionTypeFnForm$set(
 			);
 			return setSlot(
 				source,
-				TSKindId.FunctionTypeFnForm as const,
-				'function_type_fn_form',
+				TSKindId.FunctionTypePointer as const,
+				'function_type_pointer',
 				3,
 				'parameters',
 				'_parameters',
 				_parameters
-			) as unknown as T.FunctionTypeFnForm.Bound;
+			) as unknown as T.FunctionTypePointer.Bound;
 		}
 		case 'returnType': {
 			const config = input;
-			const _return_type = kindIdStorage<NonNullable<T.FunctionTypeFnForm['_return_type']>>(config.returnType);
+			const _return_type = kindIdStorage<NonNullable<T.FunctionTypePointer['_return_type']>>(config.returnType);
 			return setSlot(
 				source,
-				TSKindId.FunctionTypeFnForm as const,
-				'function_type_fn_form',
+				TSKindId.FunctionTypePointer as const,
+				'function_type_pointer',
 				4,
 				'returnType',
 				'_return_type',
 				_return_type
-			) as unknown as T.FunctionTypeFnForm.Bound;
+			) as unknown as T.FunctionTypePointer.Bound;
 		}
 	}
 }
-function withFunctionTypeFnForm(node: object, setter: string, args: readonly unknown[]): unknown {
+function withFunctionTypePointer(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'typeParameters':
@@ -15006,8 +15166,8 @@ function withFunctionTypeFnForm(node: object, setter: string, args: readonly unk
 										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content' }
 									}
 								},
-								(value?: Admit<NonNullable<T.FunctionTypeFnForm.Config>['typeParameters']>) =>
-									buildFunctionTypeFnForm$set(node, 'typeParameters', { typeParameters: value })
+								(value?: Admit<NonNullable<T.FunctionTypePointer.Config>['typeParameters']>) =>
+									buildFunctionTypePointer$set(node, 'typeParameters', { typeParameters: value })
 							)
 						)
 					),
@@ -15025,12 +15185,12 @@ function withFunctionTypeFnForm(node: object, setter: string, args: readonly unk
 				TSKindId.TypeParameters
 			);
 		case 'unsafe':
-			return applySetter(args, (value?: Admit<NonNullable<T.FunctionTypeFnForm.Config>['unsafe']>) =>
-				rebuilt(node, handle, () => buildFunctionTypeFnForm$set(node, 'unsafe', { unsafe: value }))
+			return applySetter(args, (value?: Admit<NonNullable<T.FunctionTypePointer.Config>['unsafe']>) =>
+				rebuilt(node, handle, () => buildFunctionTypePointer$set(node, 'unsafe', { unsafe: value }))
 			);
 		case 'extern':
 			return applySetter(args, (value?: Admit<T.ExternModifier>) =>
-				rebuilt(node, handle, () => buildFunctionTypeFnForm$set(node, 'extern', { extern: value }))
+				rebuilt(node, handle, () => buildFunctionTypePointer$set(node, 'extern', { extern: value }))
 			);
 		case 'parameters':
 			return hoistedWith(
@@ -15043,6 +15203,7 @@ function withFunctionTypeFnForm(node: object, setter: string, args: readonly unk
 					kind: TSKindId.ParametersElements as const,
 					items: 'items',
 					optional: false,
+					empty: () => buildParameters(),
 					make: buildParametersElements,
 					element: {
 						keys: ['attributeItem', 'content'],
@@ -15055,30 +15216,30 @@ function withFunctionTypeFnForm(node: object, setter: string, args: readonly unk
 				args,
 				(args) =>
 					args.length === 0
-						? applySetter(args, (value: Admit<NonNullable<T.FunctionTypeFnForm.Config>['parameters']>) =>
-								rebuilt(node, handle, () => buildFunctionTypeFnForm$set(node, 'parameters', { parameters: value }))
+						? applySetter(args, (value: Admit<NonNullable<T.FunctionTypePointer.Config>['parameters']>) =>
+								rebuilt(node, handle, () => buildFunctionTypePointer$set(node, 'parameters', { parameters: value }))
 							)
 						: applySetter(args, (list: never) =>
 								rebuilt(node, handle, () =>
-									((value: Admit<NonNullable<T.FunctionTypeFnForm.Config>['parameters']>) =>
-										buildFunctionTypeFnForm$set(node, 'parameters', { parameters: value }))(
+									((value: Admit<NonNullable<T.FunctionTypePointer.Config>['parameters']>) =>
+										buildFunctionTypePointer$set(node, 'parameters', { parameters: value }))(
 										(list === undefined ? undefined : buildParameters(list)) as never
 									)
 								)
 							),
 				(value) =>
-					applySetter([value], (value: Admit<NonNullable<T.FunctionTypeFnForm.Config>['parameters']>) =>
-						rebuilt(node, handle, () => buildFunctionTypeFnForm$set(node, 'parameters', { parameters: value }))
+					applySetter([value], (value: Admit<NonNullable<T.FunctionTypePointer.Config>['parameters']>) =>
+						rebuilt(node, handle, () => buildFunctionTypePointer$set(node, 'parameters', { parameters: value }))
 					),
 				undefined,
 				TSKindId.Parameters
 			);
 		case 'returnType':
-			return applySetter(args, (value?: Admit<NonNullable<T.FunctionTypeFnForm.Config>['returnType']>) =>
-				rebuilt(node, handle, () => buildFunctionTypeFnForm$set(node, 'returnType', { returnType: value }))
+			return applySetter(args, (value?: Admit<NonNullable<T.FunctionTypePointer.Config>['returnType']>) =>
+				rebuilt(node, handle, () => buildFunctionTypePointer$set(node, 'returnType', { returnType: value }))
 			);
 	}
-	throw new Error(`function_type_fn_form has no $with.${setter}`);
+	throw new Error(`function_type_pointer has no $with.${setter}`);
 }
 
 function buildWherePredicateLifetime$patch(
@@ -15639,42 +15800,42 @@ function withModItemInline(node: object, setter: string, args: readonly unknown[
 	throw new Error(`mod_item_inline has no $with.${setter}`);
 }
 
-function buildPointerTypeConst$patch(source: object, value: Admit<T.Type>): T.PointerTypeConst.Bound {
-	const { _type } = D.buildPointerTypeConst$data(value);
+function buildPointerTypeImmutable$patch(source: object, value: Admit<T.Type>): T.PointerTypeImmutable.Bound {
+	const { _type } = D.buildPointerTypeImmutable$data(value);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'pointer_type_const', { type: _type });
-	handle?.verifyStored?.(TSKindId.PointerTypeConst as const, { _type });
-	const node = setSlots(source, TSKindId.PointerTypeConst as const, [{ at: 0, key: '_type', value: _type }]);
-	return node as unknown as T.PointerTypeConst.Bound;
+	if (handle !== undefined) admitChildren(handle, 'pointer_type_immutable', { type: _type });
+	handle?.verifyStored?.(TSKindId.PointerTypeImmutable as const, { _type });
+	const node = setSlots(source, TSKindId.PointerTypeImmutable as const, [{ at: 0, key: '_type', value: _type }]);
+	return node as unknown as T.PointerTypeImmutable.Bound;
 }
-function withPointerTypeConst(node: object, setter: string, args: readonly unknown[]): unknown {
+function withPointerTypeImmutable(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'type':
 			return applySetter(args, (value: Admit<NonNullable<T.Type>>) =>
-				rebuilt(node, handle, () => buildPointerTypeConst$patch(node, value))
+				rebuilt(node, handle, () => buildPointerTypeImmutable$patch(node, value))
 			);
 	}
-	throw new Error(`pointer_type_const has no $with.${setter}`);
+	throw new Error(`pointer_type_immutable has no $with.${setter}`);
 }
 
-function buildPointerTypeMut$patch(source: object, value: Admit<T.Type>): T.PointerTypeMut.Bound {
-	const { _type } = D.buildPointerTypeMut$data(value);
+function buildPointerTypeMutable$patch(source: object, value: Admit<T.Type>): T.PointerTypeMutable.Bound {
+	const { _type } = D.buildPointerTypeMutable$data(value);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'pointer_type_mut', { type: _type });
-	handle?.verifyStored?.(TSKindId.PointerTypeMut as const, { _type });
-	const node = setSlots(source, TSKindId.PointerTypeMut as const, [{ at: 0, key: '_type', value: _type }]);
-	return node as unknown as T.PointerTypeMut.Bound;
+	if (handle !== undefined) admitChildren(handle, 'pointer_type_mutable', { type: _type });
+	handle?.verifyStored?.(TSKindId.PointerTypeMutable as const, { _type });
+	const node = setSlots(source, TSKindId.PointerTypeMutable as const, [{ at: 0, key: '_type', value: _type }]);
+	return node as unknown as T.PointerTypeMutable.Bound;
 }
-function withPointerTypeMut(node: object, setter: string, args: readonly unknown[]): unknown {
+function withPointerTypeMutable(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'type':
 			return applySetter(args, (value: Admit<NonNullable<T.Type>>) =>
-				rebuilt(node, handle, () => buildPointerTypeMut$patch(node, value))
+				rebuilt(node, handle, () => buildPointerTypeMutable$patch(node, value))
 			);
 	}
-	throw new Error(`pointer_type_mut has no $with.${setter}`);
+	throw new Error(`pointer_type_mutable has no $with.${setter}`);
 }
 
 function buildRangeExpressionBounded$patch(
@@ -15807,368 +15968,120 @@ function withRangeExpressionUnbounded(_node: object, setter: string, _args: read
 	throw new Error(`range_expression_unbounded has no $with.${setter}`);
 }
 
-function buildExpressionStatementWithSemi$patch(
+function buildExpressionStatementTerminated$patch(
 	source: object,
 	value: Admit<T.Expression>
-): T.ExpressionStatementWithSemi.Bound {
-	const { _expression } = D.buildExpressionStatementWithSemi$data(value);
+): T.ExpressionStatementTerminated.Bound {
+	const { _expression } = D.buildExpressionStatementTerminated$data(value);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'expression_statement_with_semi', { expression: _expression });
-	handle?.verifyStored?.(TSKindId.ExpressionStatementWithSemi as const, { _expression });
-	const node = setSlots(source, TSKindId.ExpressionStatementWithSemi as const, [
+	if (handle !== undefined) admitChildren(handle, 'expression_statement_terminated', { expression: _expression });
+	handle?.verifyStored?.(TSKindId.ExpressionStatementTerminated as const, { _expression });
+	const node = setSlots(source, TSKindId.ExpressionStatementTerminated as const, [
 		{ at: 0, key: '_expression', value: _expression }
 	]);
-	return node as unknown as T.ExpressionStatementWithSemi.Bound;
+	return node as unknown as T.ExpressionStatementTerminated.Bound;
 }
-function withExpressionStatementWithSemi(node: object, setter: string, args: readonly unknown[]): unknown {
+function withExpressionStatementTerminated(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'expression':
 			return applySetter(args, (value: Admit<NonNullable<T.Expression>>) =>
-				rebuilt(node, handle, () => buildExpressionStatementWithSemi$patch(node, value))
+				rebuilt(node, handle, () => buildExpressionStatementTerminated$patch(node, value))
 			);
 	}
-	throw new Error(`expression_statement_with_semi has no $with.${setter}`);
+	throw new Error(`expression_statement_terminated has no $with.${setter}`);
 }
 
-function buildForeignModItemSemi$patch(
+function buildMatchArmExpression$patch(
 	source: object,
-	config: Partial<T.ForeignModItemSemi.Config> = {}
-): T.ForeignModItemSemi.Bound {
-	currentHandle()?.admit?.(TSKindId.ForeignModItemSemi, [config]);
-	const { _unsafe, _extern_modifier } = D.buildForeignModItemSemi$data(config, buildExternModifier);
+	config: T.MatchArmExpression.Config
+): T.MatchArmExpression.Bound {
+	currentHandle()?.admit?.(TSKindId.MatchArmExpression, [config]);
+	const { _attributes, _match, _body } = D.buildMatchArmExpression$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'foreign_mod_item_semi', { unsafe: _unsafe, externModifier: _extern_modifier });
-	handle?.verifyStored?.(TSKindId.ForeignModItemSemi as const, { _unsafe, _extern_modifier });
-	const node = setSlots(source, TSKindId.ForeignModItemSemi as const, [
-		{ at: 0, key: '_unsafe', value: _unsafe },
-		{ at: 1, key: '_extern_modifier', value: _extern_modifier }
-	]);
-	return node as unknown as T.ForeignModItemSemi.Bound;
-}
-function buildForeignModItemSemi$set(
-	source: object,
-	...[slot, input]:
-		| ['unsafe', Partial<T.ForeignModItemSemi.Config>]
-		| ['externModifier', Partial<T.ForeignModItemSemi.Config>]
-): T.ForeignModItemSemi.Bound {
-	if (!patchesByCopy(source)) {
-		const inputs = builtInputs(source);
-		switch (slot) {
-			case 'unsafe':
-			case 'externModifier':
-				return buildForeignModItemSemi$patch(source, { ...(inputs.config as T.ForeignModItemSemi.Config), ...input });
-		}
-	}
-	switch (slot) {
-		case 'unsafe': {
-			const config = input;
-			const _unsafe = strictBooleanStorage(config.unsafe);
-			return setSlot(
-				source,
-				TSKindId.ForeignModItemSemi as const,
-				'foreign_mod_item_semi',
-				0,
-				'unsafe',
-				'_unsafe',
-				_unsafe
-			) as unknown as T.ForeignModItemSemi.Bound;
-		}
-		case 'externModifier': {
-			const config = input;
-			const _extern_modifier = orDefault(
-				wrapHoisted(config.externModifier, (v: never) => buildExternModifier(v), TSKindId.ExternModifier),
-				() => buildExternModifier()
-			);
-			return setSlot(
-				source,
-				TSKindId.ForeignModItemSemi as const,
-				'foreign_mod_item_semi',
-				1,
-				'externModifier',
-				'_extern_modifier',
-				_extern_modifier
-			) as unknown as T.ForeignModItemSemi.Bound;
-		}
-	}
-}
-function withForeignModItemSemi(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'unsafe':
-			return applySetter(args, (value?: Admit<NonNullable<T.ForeignModItemSemi.Config>['unsafe']>) =>
-				rebuilt(node, handle, () => buildForeignModItemSemi$set(node, 'unsafe', { unsafe: value }))
-			);
-		case 'externModifier':
-			return hoistedWith(
-				node,
-				'externModifier',
-				'_extern_modifier',
-				'abi',
-				false,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.ForeignModItemSemi.Config>['externModifier']>) =>
-						rebuilt(node, handle, () => buildForeignModItemSemi$set(node, 'externModifier', { externModifier: value }))
-					),
-				undefined,
-				(args: readonly never[]) =>
-					args.map((v) => wrapHoisted(v, (v: never) => buildExternModifier(v), TSKindId.ExternModifier)),
-				TSKindId.ExternModifier
-			);
-	}
-	throw new Error(`foreign_mod_item_semi has no $with.${setter}`);
-}
-
-function buildForeignModItemBody$patch(
-	source: object,
-	config: Partial<T.ForeignModItemBody.Config> = {}
-): T.ForeignModItemBody.Bound {
-	currentHandle()?.admit?.(TSKindId.ForeignModItemBody, [config]);
-	const { _unsafe, _extern_modifier, _body } = D.buildForeignModItemBody$data(
-		config,
-		buildExternModifier,
-		buildDeclarationList
-	);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'foreign_mod_item_body', { unsafe: _unsafe, externModifier: _extern_modifier, body: _body });
-	handle?.verifyStored?.(TSKindId.ForeignModItemBody as const, { _unsafe, _extern_modifier, _body });
-	const node = setSlots(source, TSKindId.ForeignModItemBody as const, [
-		{ at: 0, key: '_unsafe', value: _unsafe },
-		{ at: 1, key: '_extern_modifier', value: _extern_modifier },
-		{ at: 2, key: '_body', value: _body }
-	]);
-	return node as unknown as T.ForeignModItemBody.Bound;
-}
-function buildForeignModItemBody$set(
-	source: object,
-	...[slot, input]:
-		| ['unsafe', Partial<T.ForeignModItemBody.Config>]
-		| ['externModifier', Partial<T.ForeignModItemBody.Config>]
-		| ['body', Partial<T.ForeignModItemBody.Config>]
-): T.ForeignModItemBody.Bound {
-	if (!patchesByCopy(source)) {
-		const inputs = builtInputs(source);
-		switch (slot) {
-			case 'unsafe':
-			case 'externModifier':
-			case 'body':
-				return buildForeignModItemBody$patch(source, { ...(inputs.config as T.ForeignModItemBody.Config), ...input });
-		}
-	}
-	switch (slot) {
-		case 'unsafe': {
-			const config = input;
-			const _unsafe = strictBooleanStorage(config.unsafe);
-			return setSlot(
-				source,
-				TSKindId.ForeignModItemBody as const,
-				'foreign_mod_item_body',
-				0,
-				'unsafe',
-				'_unsafe',
-				_unsafe
-			) as unknown as T.ForeignModItemBody.Bound;
-		}
-		case 'externModifier': {
-			const config = input;
-			const _extern_modifier = orDefault(
-				wrapHoisted(config.externModifier, (v: never) => buildExternModifier(v), TSKindId.ExternModifier),
-				() => buildExternModifier()
-			);
-			return setSlot(
-				source,
-				TSKindId.ForeignModItemBody as const,
-				'foreign_mod_item_body',
-				1,
-				'externModifier',
-				'_extern_modifier',
-				_extern_modifier
-			) as unknown as T.ForeignModItemBody.Bound;
-		}
-		case 'body': {
-			const config = input;
-			const _body = orDefault(
-				wrapHoisted(
-					config.body,
-					(v: readonly never[]) =>
-						v.length === 0
-							? buildDeclarationList()
-							: (buildDeclarationList as unknown as (...items: never[]) => never)(...(v as never[])),
-					TSKindId.DeclarationList
-				),
-				() => buildDeclarationList()
-			);
-			return setSlot(
-				source,
-				TSKindId.ForeignModItemBody as const,
-				'foreign_mod_item_body',
-				2,
-				'body',
-				'_body',
-				_body
-			) as unknown as T.ForeignModItemBody.Bound;
-		}
-	}
-}
-function withForeignModItemBody(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'unsafe':
-			return applySetter(args, (value?: Admit<NonNullable<T.ForeignModItemBody.Config>['unsafe']>) =>
-				rebuilt(node, handle, () => buildForeignModItemBody$set(node, 'unsafe', { unsafe: value }))
-			);
-		case 'externModifier':
-			return hoistedWith(
-				node,
-				'externModifier',
-				'_extern_modifier',
-				'abi',
-				false,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.ForeignModItemBody.Config>['externModifier']>) =>
-						rebuilt(node, handle, () => buildForeignModItemBody$set(node, 'externModifier', { externModifier: value }))
-					),
-				undefined,
-				(args: readonly never[]) =>
-					args.map((v) => wrapHoisted(v, (v: never) => buildExternModifier(v), TSKindId.ExternModifier)),
-				TSKindId.ExternModifier
-			);
-		case 'body':
-			return hoistedWith(
-				node,
-				'body',
-				'_body',
-				'declarations',
-				false,
-				undefined,
-				handle,
-				restItems(args),
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								node,
-								args,
-								{
-									slot: 'body',
-									kind: TSKindId.DeclarationList as const,
-									items: 'declarations',
-									optional: false,
-									make: buildDeclarationList
-								},
-								(value: Admit<NonNullable<T.ForeignModItemBody.Config>['body']>) =>
-									buildForeignModItemBody$set(node, 'body', { body: value })
-							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						v.length === 0
-							? buildDeclarationList()
-							: (buildDeclarationList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
-				],
-				TSKindId.DeclarationList
-			);
-	}
-	throw new Error(`foreign_mod_item_body has no $with.${setter}`);
-}
-
-function buildMatchArmWithComma$patch(source: object, config: T.MatchArmWithComma.Config): T.MatchArmWithComma.Bound {
-	currentHandle()?.admit?.(TSKindId.MatchArmWithComma, [config]);
-	const { _attributes, _match, _body } = D.buildMatchArmWithComma$data(config);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'match_arm_with_comma', { attributes: _attributes, match: _match, body: _body });
-	handle?.verifyStored?.(TSKindId.MatchArmWithComma as const, { _attributes, _match, _body });
-	const node = setSlots(source, TSKindId.MatchArmWithComma as const, [
+		admitChildren(handle, 'match_arm_expression', { attributes: _attributes, match: _match, body: _body });
+	handle?.verifyStored?.(TSKindId.MatchArmExpression as const, { _attributes, _match, _body });
+	const node = setSlots(source, TSKindId.MatchArmExpression as const, [
 		{ at: 0, key: '_attributes', value: _attributes },
 		{ at: 1, key: '_match', value: _match },
 		{ at: 2, key: '_body', value: _body }
 	]);
-	return node as unknown as T.MatchArmWithComma.Bound;
+	return node as unknown as T.MatchArmExpression.Bound;
 }
-function buildMatchArmWithComma$set(
+function buildMatchArmExpression$set(
 	source: object,
 	...[slot, input]:
-		| ['attributes', Partial<T.MatchArmWithComma.Config>]
-		| ['match', Partial<T.MatchArmWithComma.Config>]
-		| ['body', Partial<T.MatchArmWithComma.Config>]
-): T.MatchArmWithComma.Bound {
+		| ['attributes', Partial<T.MatchArmExpression.Config>]
+		| ['match', Partial<T.MatchArmExpression.Config>]
+		| ['body', Partial<T.MatchArmExpression.Config>]
+): T.MatchArmExpression.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'attributes':
 			case 'match':
 			case 'body':
-				return buildMatchArmWithComma$patch(source, { ...(inputs.config as T.MatchArmWithComma.Config), ...input });
+				return buildMatchArmExpression$patch(source, { ...(inputs.config as T.MatchArmExpression.Config), ...input });
 		}
 	}
 	switch (slot) {
 		case 'attributes': {
 			const config = input;
-			const _attributes = listStorage<NonNullable<T.MatchArmWithComma['_attributes']>>(config.attributes ?? []);
+			const _attributes = listStorage<NonNullable<T.MatchArmExpression['_attributes']>>(config.attributes ?? []);
 			return setSlot(
 				source,
-				TSKindId.MatchArmWithComma as const,
-				'match_arm_with_comma',
+				TSKindId.MatchArmExpression as const,
+				'match_arm_expression',
 				0,
 				'attributes',
 				'_attributes',
 				_attributes
-			) as unknown as T.MatchArmWithComma.Bound;
+			) as unknown as T.MatchArmExpression.Bound;
 		}
 		case 'match': {
 			const config = input;
 			const _match = config.match;
 			return setSlot(
 				source,
-				TSKindId.MatchArmWithComma as const,
-				'match_arm_with_comma',
+				TSKindId.MatchArmExpression as const,
+				'match_arm_expression',
 				1,
 				'match',
 				'_match',
 				_match
-			) as unknown as T.MatchArmWithComma.Bound;
+			) as unknown as T.MatchArmExpression.Bound;
 		}
 		case 'body': {
 			const config = input;
-			const _body = kindIdStorage<NonNullable<T.MatchArmWithComma['_body']>>(config.body);
+			const _body = kindIdStorage<NonNullable<T.MatchArmExpression['_body']>>(config.body);
 			return setSlot(
 				source,
-				TSKindId.MatchArmWithComma as const,
-				'match_arm_with_comma',
+				TSKindId.MatchArmExpression as const,
+				'match_arm_expression',
 				2,
 				'body',
 				'_body',
 				_body
-			) as unknown as T.MatchArmWithComma.Bound;
+			) as unknown as T.MatchArmExpression.Bound;
 		}
 	}
 }
-function withMatchArmWithComma(node: object, setter: string, args: readonly unknown[]): unknown {
+function withMatchArmExpression(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	const readGroup_match = () => builtInputs(node).config['match'] as object | undefined;
 	switch (setter) {
 		case 'attributes':
 			return applySetter(args, (...values: Admit<(T.AttributeItem | T.InnerAttributeItem)[]>) =>
-				rebuilt(node, handle, () => buildMatchArmWithComma$set(node, 'attributes', { attributes: restItems(values) }))
+				rebuilt(node, handle, () => buildMatchArmExpression$set(node, 'attributes', { attributes: restItems(values) }))
 			);
 		case 'match':
 			return applySetter(args, (value: Admit<T.MatchPattern>) =>
-				rebuilt(node, handle, () => buildMatchArmWithComma$set(node, 'match', { match: value }))
+				rebuilt(node, handle, () => buildMatchArmExpression$set(node, 'match', { match: value }))
 			);
 		case 'body':
-			return applySetter(args, (value: Admit<NonNullable<T.MatchArmWithComma.Config>['body']>) =>
-				rebuilt(node, handle, () => buildMatchArmWithComma$set(node, 'body', { body: value }))
+			return applySetter(args, (value: Admit<NonNullable<T.MatchArmExpression.Config>['body']>) =>
+				rebuilt(node, handle, () => buildMatchArmExpression$set(node, 'body', { body: value }))
 			);
 		case 'pattern':
 			return applySetter(args, (...args: unknown[]) =>
@@ -16185,7 +16098,7 @@ function withMatchArmWithComma(node: object, setter: string, args: readonly unkn
 						},
 						'pattern',
 						args,
-						(value: Admit<T.MatchPattern>) => buildMatchArmWithComma$set(node, 'match', { match: value }),
+						(value: Admit<T.MatchPattern>) => buildMatchArmExpression$set(node, 'match', { match: value }),
 						() => readGroup_match.call(node)
 					)
 				)
@@ -16205,101 +16118,98 @@ function withMatchArmWithComma(node: object, setter: string, args: readonly unkn
 						},
 						'condition',
 						args,
-						(value: Admit<T.MatchPattern>) => buildMatchArmWithComma$set(node, 'match', { match: value }),
+						(value: Admit<T.MatchPattern>) => buildMatchArmExpression$set(node, 'match', { match: value }),
 						() => readGroup_match.call(node)
 					)
 				)
 			);
 	}
-	throw new Error(`match_arm_with_comma has no $with.${setter}`);
+	throw new Error(`match_arm_expression has no $with.${setter}`);
 }
 
-function buildMatchArmBlockEnding$patch(
-	source: object,
-	config: T.MatchArmBlockEnding.Config
-): T.MatchArmBlockEnding.Bound {
-	currentHandle()?.admit?.(TSKindId.MatchArmBlockEnding, [config]);
-	const { _attributes, _match, _body } = D.buildMatchArmBlockEnding$data(config);
+function buildMatchArmBlock$patch(source: object, config: T.MatchArmBlock.Config): T.MatchArmBlock.Bound {
+	currentHandle()?.admit?.(TSKindId.MatchArmBlock, [config]);
+	const { _attributes, _match, _body } = D.buildMatchArmBlock$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'match_arm_block_ending', { attributes: _attributes, match: _match, body: _body });
-	handle?.verifyStored?.(TSKindId.MatchArmBlockEnding as const, { _attributes, _match, _body });
-	const node = setSlots(source, TSKindId.MatchArmBlockEnding as const, [
+		admitChildren(handle, 'match_arm_block', { attributes: _attributes, match: _match, body: _body });
+	handle?.verifyStored?.(TSKindId.MatchArmBlock as const, { _attributes, _match, _body });
+	const node = setSlots(source, TSKindId.MatchArmBlock as const, [
 		{ at: 0, key: '_attributes', value: _attributes },
 		{ at: 1, key: '_match', value: _match },
 		{ at: 2, key: '_body', value: _body }
 	]);
-	return node as unknown as T.MatchArmBlockEnding.Bound;
+	return node as unknown as T.MatchArmBlock.Bound;
 }
-function buildMatchArmBlockEnding$set(
+function buildMatchArmBlock$set(
 	source: object,
 	...[slot, input]:
-		| ['attributes', Partial<T.MatchArmBlockEnding.Config>]
-		| ['match', Partial<T.MatchArmBlockEnding.Config>]
-		| ['body', Partial<T.MatchArmBlockEnding.Config>]
-): T.MatchArmBlockEnding.Bound {
+		| ['attributes', Partial<T.MatchArmBlock.Config>]
+		| ['match', Partial<T.MatchArmBlock.Config>]
+		| ['body', Partial<T.MatchArmBlock.Config>]
+): T.MatchArmBlock.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'attributes':
 			case 'match':
 			case 'body':
-				return buildMatchArmBlockEnding$patch(source, { ...(inputs.config as T.MatchArmBlockEnding.Config), ...input });
+				return buildMatchArmBlock$patch(source, { ...(inputs.config as T.MatchArmBlock.Config), ...input });
 		}
 	}
 	switch (slot) {
 		case 'attributes': {
 			const config = input;
-			const _attributes = listStorage<NonNullable<T.MatchArmBlockEnding['_attributes']>>(config.attributes ?? []);
+			const _attributes = listStorage<NonNullable<T.MatchArmBlock['_attributes']>>(config.attributes ?? []);
 			return setSlot(
 				source,
-				TSKindId.MatchArmBlockEnding as const,
-				'match_arm_block_ending',
+				TSKindId.MatchArmBlock as const,
+				'match_arm_block',
 				0,
 				'attributes',
 				'_attributes',
 				_attributes
-			) as unknown as T.MatchArmBlockEnding.Bound;
+			) as unknown as T.MatchArmBlock.Bound;
 		}
 		case 'match': {
 			const config = input;
 			const _match = config.match;
 			return setSlot(
 				source,
-				TSKindId.MatchArmBlockEnding as const,
-				'match_arm_block_ending',
+				TSKindId.MatchArmBlock as const,
+				'match_arm_block',
 				1,
 				'match',
 				'_match',
 				_match
-			) as unknown as T.MatchArmBlockEnding.Bound;
+			) as unknown as T.MatchArmBlock.Bound;
 		}
 		case 'body': {
 			const config = input;
 			const _body = config.body;
 			return setSlot(
 				source,
-				TSKindId.MatchArmBlockEnding as const,
-				'match_arm_block_ending',
+				TSKindId.MatchArmBlock as const,
+				'match_arm_block',
 				2,
 				'body',
 				'_body',
 				_body
-			) as unknown as T.MatchArmBlockEnding.Bound;
+			) as unknown as T.MatchArmBlock.Bound;
 		}
 	}
 }
-function withMatchArmBlockEnding(node: object, setter: string, args: readonly unknown[]): unknown {
+function withMatchArmBlock(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	const readGroup_match = () => builtInputs(node).config['match'] as object | undefined;
 	switch (setter) {
 		case 'attributes':
 			return applySetter(args, (...values: Admit<(T.AttributeItem | T.InnerAttributeItem)[]>) =>
-				rebuilt(node, handle, () => buildMatchArmBlockEnding$set(node, 'attributes', { attributes: restItems(values) }))
+				rebuilt(node, handle, () => buildMatchArmBlock$set(node, 'attributes', { attributes: restItems(values) }))
 			);
 		case 'match':
 			return applySetter(args, (value: Admit<T.MatchPattern>) =>
-				rebuilt(node, handle, () => buildMatchArmBlockEnding$set(node, 'match', { match: value }))
+				rebuilt(node, handle, () => buildMatchArmBlock$set(node, 'match', { match: value }))
 			);
 		case 'body':
 			return applySetter(
@@ -16318,7 +16228,7 @@ function withMatchArmBlockEnding(node: object, setter: string, args: readonly un
 						| T.ForExpression
 						| T.ConstBlock
 					>
-				) => rebuilt(node, handle, () => buildMatchArmBlockEnding$set(node, 'body', { body: value }))
+				) => rebuilt(node, handle, () => buildMatchArmBlock$set(node, 'body', { body: value }))
 			);
 		case 'pattern':
 			return applySetter(args, (...args: unknown[]) =>
@@ -16335,7 +16245,7 @@ function withMatchArmBlockEnding(node: object, setter: string, args: readonly un
 						},
 						'pattern',
 						args,
-						(value: Admit<T.MatchPattern>) => buildMatchArmBlockEnding$set(node, 'match', { match: value }),
+						(value: Admit<T.MatchPattern>) => buildMatchArmBlock$set(node, 'match', { match: value }),
 						() => readGroup_match.call(node)
 					)
 				)
@@ -16355,13 +16265,13 @@ function withMatchArmBlockEnding(node: object, setter: string, args: readonly un
 						},
 						'condition',
 						args,
-						(value: Admit<T.MatchPattern>) => buildMatchArmBlockEnding$set(node, 'match', { match: value }),
+						(value: Admit<T.MatchPattern>) => buildMatchArmBlock$set(node, 'match', { match: value }),
 						() => readGroup_match.call(node)
 					)
 				)
 			);
 	}
-	throw new Error(`match_arm_block_ending has no $with.${setter}`);
+	throw new Error(`match_arm_block has no $with.${setter}`);
 }
 
 function buildLineCommentDocOuter$patch(source: object, value: Admit<T.DocComment>): T.LineCommentDocOuter.Bound {
@@ -17243,9 +17153,9 @@ function withRangePatternLowerBounded(node: object, setter: string, args: readon
 	throw new Error(`range_pattern_lower_bounded has no $with.${setter}`);
 }
 
-function buildStructItemBrace$patch(source: object, config: T.StructItemBrace.Config): T.StructItemBrace.Bound {
-	currentHandle()?.admit?.(TSKindId.StructItemBrace, [config]);
-	const { _visibility_modifier, _name, _type_parameters, _where_clause, _body } = D.buildStructItemBrace$data(
+function buildStructItemNamed$patch(source: object, config: T.StructItemNamed.Config): T.StructItemNamed.Bound {
+	currentHandle()?.admit?.(TSKindId.StructItemNamed, [config]);
+	const { _visibility_modifier, _name, _type_parameters, _where_clause, _body } = D.buildStructItemNamed$data(
 		config,
 		buildVisibilityModifier,
 		buildTypeParameters,
@@ -17255,38 +17165,38 @@ function buildStructItemBrace$patch(source: object, config: T.StructItemBrace.Co
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'struct_item_brace', {
+		admitChildren(handle, 'struct_item_named', {
 			visibilityModifier: _visibility_modifier,
 			name: _name,
 			typeParameters: _type_parameters,
 			whereClause: _where_clause,
 			body: _body
 		});
-	handle?.verifyStored?.(TSKindId.StructItemBrace as const, {
+	handle?.verifyStored?.(TSKindId.StructItemNamed as const, {
 		_visibility_modifier,
 		_name,
 		_type_parameters,
 		_where_clause,
 		_body
 	});
-	const node = setSlots(source, TSKindId.StructItemBrace as const, [
+	const node = setSlots(source, TSKindId.StructItemNamed as const, [
 		{ at: 0, key: '_visibility_modifier', value: _visibility_modifier },
 		{ at: 1, key: '_name', value: _name },
 		{ at: 2, key: '_type_parameters', value: _type_parameters },
 		{ at: 3, key: '_where_clause', value: _where_clause },
 		{ at: 4, key: '_body', value: _body }
 	]);
-	return node as unknown as T.StructItemBrace.Bound;
+	return node as unknown as T.StructItemNamed.Bound;
 }
-function buildStructItemBrace$set(
+function buildStructItemNamed$set(
 	source: object,
 	...[slot, input]:
-		| ['visibilityModifier', Partial<T.StructItemBrace.Config>]
-		| ['name', Partial<T.StructItemBrace.Config>]
-		| ['typeParameters', Partial<T.StructItemBrace.Config>]
-		| ['whereClause', Partial<T.StructItemBrace.Config>]
-		| ['body', Partial<T.StructItemBrace.Config>]
-): T.StructItemBrace.Bound {
+		| ['visibilityModifier', Partial<T.StructItemNamed.Config>]
+		| ['name', Partial<T.StructItemNamed.Config>]
+		| ['typeParameters', Partial<T.StructItemNamed.Config>]
+		| ['whereClause', Partial<T.StructItemNamed.Config>]
+		| ['body', Partial<T.StructItemNamed.Config>]
+): T.StructItemNamed.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
@@ -17295,7 +17205,7 @@ function buildStructItemBrace$set(
 			case 'typeParameters':
 			case 'whereClause':
 			case 'body':
-				return buildStructItemBrace$patch(source, { ...(inputs.config as T.StructItemBrace.Config), ...input });
+				return buildStructItemNamed$patch(source, { ...(inputs.config as T.StructItemNamed.Config), ...input });
 		}
 	}
 	switch (slot) {
@@ -17308,26 +17218,26 @@ function buildStructItemBrace$set(
 			);
 			return setSlot(
 				source,
-				TSKindId.StructItemBrace as const,
-				'struct_item_brace',
+				TSKindId.StructItemNamed as const,
+				'struct_item_named',
 				0,
 				'visibilityModifier',
 				'_visibility_modifier',
 				_visibility_modifier
-			) as unknown as T.StructItemBrace.Bound;
+			) as unknown as T.StructItemNamed.Bound;
 		}
 		case 'name': {
 			const config = input;
 			const _name = config.name;
 			return setSlot(
 				source,
-				TSKindId.StructItemBrace as const,
-				'struct_item_brace',
+				TSKindId.StructItemNamed as const,
+				'struct_item_named',
 				1,
 				'name',
 				'_name',
 				_name
-			) as unknown as T.StructItemBrace.Bound;
+			) as unknown as T.StructItemNamed.Bound;
 		}
 		case 'typeParameters': {
 			const config = input;
@@ -17345,26 +17255,26 @@ function buildStructItemBrace$set(
 			);
 			return setSlot(
 				source,
-				TSKindId.StructItemBrace as const,
-				'struct_item_brace',
+				TSKindId.StructItemNamed as const,
+				'struct_item_named',
 				2,
 				'typeParameters',
 				'_type_parameters',
 				_type_parameters
-			) as unknown as T.StructItemBrace.Bound;
+			) as unknown as T.StructItemNamed.Bound;
 		}
 		case 'whereClause': {
 			const config = input;
 			const _where_clause = config.whereClause;
 			return setSlot(
 				source,
-				TSKindId.StructItemBrace as const,
-				'struct_item_brace',
+				TSKindId.StructItemNamed as const,
+				'struct_item_named',
 				3,
 				'whereClause',
 				'_where_clause',
 				_where_clause
-			) as unknown as T.StructItemBrace.Bound;
+			) as unknown as T.StructItemNamed.Bound;
 		}
 		case 'body': {
 			const config = input;
@@ -17385,17 +17295,17 @@ function buildStructItemBrace$set(
 			);
 			return setSlot(
 				source,
-				TSKindId.StructItemBrace as const,
-				'struct_item_brace',
+				TSKindId.StructItemNamed as const,
+				'struct_item_named',
 				4,
 				'body',
 				'_body',
 				_body
-			) as unknown as T.StructItemBrace.Bound;
+			) as unknown as T.StructItemNamed.Bound;
 		}
 	}
 }
-function withStructItemBrace(node: object, setter: string, args: readonly unknown[]): unknown {
+function withStructItemNamed(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'visibilityModifier':
@@ -17409,9 +17319,9 @@ function withStructItemBrace(node: object, setter: string, args: readonly unknow
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value?: Admit<NonNullable<T.StructItemBrace.Config>['visibilityModifier']>) =>
+					applySetter(args, (value?: Admit<NonNullable<T.StructItemNamed.Config>['visibilityModifier']>) =>
 						rebuilt(node, handle, () =>
-							buildStructItemBrace$set(node, 'visibilityModifier', { visibilityModifier: value })
+							buildStructItemNamed$set(node, 'visibilityModifier', { visibilityModifier: value })
 						)
 					),
 				undefined,
@@ -17421,7 +17331,7 @@ function withStructItemBrace(node: object, setter: string, args: readonly unknow
 			);
 		case 'name':
 			return applySetter(args, (value: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildStructItemBrace$set(node, 'name', { name: value }))
+				rebuilt(node, handle, () => buildStructItemNamed$set(node, 'name', { name: value }))
 			);
 		case 'typeParameters':
 			return hoistedWith(
@@ -17451,8 +17361,8 @@ function withStructItemBrace(node: object, setter: string, args: readonly unknow
 										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content' }
 									}
 								},
-								(value?: Admit<NonNullable<T.StructItemBrace.Config>['typeParameters']>) =>
-									buildStructItemBrace$set(node, 'typeParameters', { typeParameters: value })
+								(value?: Admit<NonNullable<T.StructItemNamed.Config>['typeParameters']>) =>
+									buildStructItemNamed$set(node, 'typeParameters', { typeParameters: value })
 							)
 						)
 					),
@@ -17482,7 +17392,7 @@ function withStructItemBrace(node: object, setter: string, args: readonly unknow
 							optional: true,
 							make: buildWhereClause
 						},
-						(value?: Admit<T.WhereClause>) => buildStructItemBrace$set(node, 'whereClause', { whereClause: value })
+						(value?: Admit<T.WhereClause>) => buildStructItemNamed$set(node, 'whereClause', { whereClause: value })
 					)
 				)
 			);
@@ -17514,8 +17424,8 @@ function withStructItemBrace(node: object, setter: string, args: readonly unknow
 										wrapper: { kind: TSKindId.AttributedFieldDeclaration, content: 'fieldDeclaration' }
 									}
 								},
-								(value: Admit<NonNullable<T.StructItemBrace.Config>['body']>) =>
-									buildStructItemBrace$set(node, 'body', { body: value })
+								(value: Admit<NonNullable<T.StructItemNamed.Config>['body']>) =>
+									buildStructItemNamed$set(node, 'body', { body: value })
 							)
 						)
 					),
@@ -17533,7 +17443,7 @@ function withStructItemBrace(node: object, setter: string, args: readonly unknow
 				TSKindId.FieldDeclarationList
 			);
 	}
-	throw new Error(`struct_item_brace has no $with.${setter}`);
+	throw new Error(`struct_item_named has no $with.${setter}`);
 }
 
 function buildStructItemTuple$patch(source: object, config: T.StructItemTuple.Config): T.StructItemTuple.Bound {
@@ -18692,7 +18602,7 @@ function withMatchBlockArms(node: object, setter: string, args: readonly unknown
 
 function buildParenthesizedTraitBound$patch(
 	source: object,
-	value: Admit<T.Identifier | T.ScopedTypeIdentifier | T.GenericType | T.FunctionTypeTraitForm | T.BoundedType>
+	value: Admit<T.Identifier | T.ScopedTypeIdentifier | T.GenericType | T.FunctionTypeTrait | T.BoundedType>
 ): T.ParenthesizedTraitBound.Bound {
 	const { _type } = D.buildParenthesizedTraitBound$data(value);
 	const handle = currentHandle();
@@ -18707,9 +18617,8 @@ function withParenthesizedTraitBound(node: object, setter: string, args: readonl
 		case 'type':
 			return applySetter(
 				args,
-				(
-					value: Admit<T.Identifier | T.ScopedTypeIdentifier | T.GenericType | T.FunctionTypeTraitForm | T.BoundedType>
-				) => rebuilt(node, handle, () => buildParenthesizedTraitBound$patch(node, value))
+				(value: Admit<T.Identifier | T.ScopedTypeIdentifier | T.GenericType | T.FunctionTypeTrait | T.BoundedType>) =>
+					rebuilt(node, handle, () => buildParenthesizedTraitBound$patch(node, value))
 			);
 	}
 	throw new Error(`parenthesized_trait_bound has no $with.${setter}`);
@@ -20534,6 +20443,7 @@ function withMethodDeclaration(node: object, setter: string, args: readonly unkn
 					kind: TSKindId.ParametersElements as const,
 					items: 'items',
 					optional: false,
+					empty: () => buildParameters(),
 					make: buildParametersElements,
 					element: {
 						keys: ['attributeItem', 'content'],
@@ -20964,6 +20874,7 @@ function withSignatureMethodDeclaration(node: object, setter: string, args: read
 					kind: TSKindId.ParametersElements as const,
 					items: 'items',
 					optional: false,
+					empty: () => buildParameters(),
 					make: buildParametersElements,
 					element: {
 						keys: ['attributeItem', 'content'],
@@ -21079,6 +20990,8 @@ export function withNode(node: object, setter: string, args: readonly unknown[])
 			return withInnerAttributeItem(node, setter, args);
 		case 192 /* Attribute */:
 			return withAttribute(node, setter, args);
+		case 194 /* ForeignModItem */:
+			return withForeignModItem(node, setter, args);
 		case 195 /* DeclarationList */:
 			return withDeclarationList(node, setter, args);
 		case 197 /* UnionItem */:
@@ -21351,28 +21264,28 @@ export function withNode(node: object, setter: string, args: readonly unknown[])
 			return withClosureExpressionBlock(node, setter, args);
 		case 376 /* ClosureExpressionExpr */:
 			return withClosureExpressionExpr(node, setter, args);
-		case 377 /* ReferenceExpressionRawConst */:
-			return withReferenceExpressionRawConst(node, setter, args);
-		case 378 /* ReferenceExpressionRawMut */:
-			return withReferenceExpressionRawMut(node, setter, args);
-		case 379 /* ReferenceExpressionMut */:
-			return withReferenceExpressionMut(node, setter, args);
+		case 377 /* ReferenceExpressionRaw */:
+			return withReferenceExpressionRaw(node, setter, args);
+		case 378 /* ReferenceExpressionRawMutable */:
+			return withReferenceExpressionRawMutable(node, setter, args);
+		case 379 /* ReferenceExpressionMutable */:
+			return withReferenceExpressionMutable(node, setter, args);
 		case 380 /* ReferenceExpressionBare */:
 			return withReferenceExpressionBare(node, setter, args);
 		case 381 /* ImplItemPositiveClause */:
 			return withImplItemPositiveClause(node, setter, args);
 		case 382 /* ImplItemNegativeClause */:
 			return withImplItemNegativeClause(node, setter, args);
-		case 383 /* VisibilityModifierPubScopeInPath */:
-			return withVisibilityModifierPubScopeInPath(node, setter, args);
-		case 384 /* VisibilityModifierPubScope */:
-			return withVisibilityModifierPubScope(node, setter, args);
-		case 385 /* VisibilityModifierPub */:
-			return withVisibilityModifierPub(node, setter, args);
-		case 386 /* FunctionTypeTraitForm */:
-			return withFunctionTypeTraitForm(node, setter, args);
-		case 387 /* FunctionTypeFnForm */:
-			return withFunctionTypeFnForm(node, setter, args);
+		case 383 /* VisibilityModifierPublicScopePath */:
+			return withVisibilityModifierPublicScopePath(node, setter, args);
+		case 384 /* VisibilityModifierPublicScope */:
+			return withVisibilityModifierPublicScope(node, setter, args);
+		case 385 /* VisibilityModifierPublic */:
+			return withVisibilityModifierPublic(node, setter, args);
+		case 386 /* FunctionTypeTrait */:
+			return withFunctionTypeTrait(node, setter, args);
+		case 387 /* FunctionTypePointer */:
+			return withFunctionTypePointer(node, setter, args);
 		case 388 /* WherePredicateLifetime */:
 			return withWherePredicateLifetime(node, setter, args);
 		case 389 /* WherePredicateTypeBound */:
@@ -21381,10 +21294,10 @@ export function withNode(node: object, setter: string, args: readonly unknown[])
 			return withModItemExternal(node, setter, args);
 		case 391 /* ModItemInline */:
 			return withModItemInline(node, setter, args);
-		case 392 /* PointerTypeConst */:
-			return withPointerTypeConst(node, setter, args);
-		case 393 /* PointerTypeMut */:
-			return withPointerTypeMut(node, setter, args);
+		case 392 /* PointerTypeImmutable */:
+			return withPointerTypeImmutable(node, setter, args);
+		case 393 /* PointerTypeMutable */:
+			return withPointerTypeMutable(node, setter, args);
 		case 395 /* RangeExpressionBounded */:
 			return withRangeExpressionBounded(node, setter, args);
 		case 396 /* RangeExpressionLowerBounded */:
@@ -21393,111 +21306,107 @@ export function withNode(node: object, setter: string, args: readonly unknown[])
 			return withRangeExpressionUpperBounded(node, setter, args);
 		case 398 /* RangeExpressionUnbounded */:
 			return withRangeExpressionUnbounded(node, setter, args);
-		case 399 /* ExpressionStatementWithSemi */:
-			return withExpressionStatementWithSemi(node, setter, args);
-		case 400 /* ForeignModItemSemi */:
-			return withForeignModItemSemi(node, setter, args);
-		case 401 /* ForeignModItemBody */:
-			return withForeignModItemBody(node, setter, args);
-		case 402 /* MatchArmWithComma */:
-			return withMatchArmWithComma(node, setter, args);
-		case 403 /* MatchArmBlockEnding */:
-			return withMatchArmBlockEnding(node, setter, args);
-		case 405 /* LineCommentDocOuter */:
+		case 399 /* ExpressionStatementTerminated */:
+			return withExpressionStatementTerminated(node, setter, args);
+		case 400 /* MatchArmExpression */:
+			return withMatchArmExpression(node, setter, args);
+		case 401 /* MatchArmBlock */:
+			return withMatchArmBlock(node, setter, args);
+		case 403 /* LineCommentDocOuter */:
 			return withLineCommentDocOuter(node, setter, args);
-		case 406 /* LineCommentDocInner */:
+		case 404 /* LineCommentDocInner */:
 			return withLineCommentDocInner(node, setter, args);
-		case 407 /* BlockCommentDocOuter */:
+		case 405 /* BlockCommentDocOuter */:
 			return withBlockCommentDocOuter(node, setter, args);
-		case 408 /* BlockCommentDocInner */:
+		case 406 /* BlockCommentDocInner */:
 			return withBlockCommentDocInner(node, setter, args);
-		case 410 /* ParenTokenTreeMacro */:
+		case 408 /* ParenTokenTreeMacro */:
 			return withParenTokenTreeMacro(node, setter, args);
-		case 411 /* BracketTokenTreeMacro */:
+		case 409 /* BracketTokenTreeMacro */:
 			return withBracketTokenTreeMacro(node, setter, args);
-		case 412 /* BraceTokenTreeMacro */:
+		case 410 /* BraceTokenTreeMacro */:
 			return withBraceTokenTreeMacro(node, setter, args);
-		case 416 /* DelimTokenTreeParen */:
+		case 414 /* DelimTokenTreeParen */:
 			return withDelimTokenTreeParen(node, setter, args);
-		case 417 /* DelimTokenTreeBracket */:
+		case 415 /* DelimTokenTreeBracket */:
 			return withDelimTokenTreeBracket(node, setter, args);
-		case 418 /* DelimTokenTreeBrace */:
+		case 416 /* DelimTokenTreeBrace */:
 			return withDelimTokenTreeBrace(node, setter, args);
-		case 419 /* FieldPatternShorthand */:
+		case 417 /* FieldPatternShorthand */:
 			return withFieldPatternShorthand(node, setter, args);
-		case 420 /* FieldPatternNamed */:
+		case 418 /* FieldPatternNamed */:
 			return withFieldPatternNamed(node, setter, args);
-		case 421 /* MacroDefinitionParen */:
+		case 419 /* MacroDefinitionParen */:
 			return withMacroDefinitionParen(node, setter, args);
-		case 422 /* MacroDefinitionBracket */:
+		case 420 /* MacroDefinitionBracket */:
 			return withMacroDefinitionBracket(node, setter, args);
-		case 423 /* MacroDefinitionBrace */:
+		case 421 /* MacroDefinitionBrace */:
 			return withMacroDefinitionBrace(node, setter, args);
-		case 424 /* RangePatternUpperBounded */:
+		case 422 /* RangePatternUpperBounded */:
 			return withRangePatternUpperBounded(node, setter, args);
-		case 425 /* RangePatternBounded */:
+		case 423 /* RangePatternBounded */:
 			return withRangePatternBounded(node, setter, args);
-		case 426 /* RangePatternLowerBounded */:
+		case 424 /* RangePatternLowerBounded */:
 			return withRangePatternLowerBounded(node, setter, args);
-		case 427 /* StructItemBrace */:
-			return withStructItemBrace(node, setter, args);
-		case 428 /* StructItemTuple */:
+		case 425 /* StructItemNamed */:
+			return withStructItemNamed(node, setter, args);
+		case 426 /* StructItemTuple */:
 			return withStructItemTuple(node, setter, args);
-		case 429 /* StructItemUnit */:
+		case 427 /* StructItemUnit */:
 			return withStructItemUnit(node, setter, args);
-		case 430 /* AttributedFieldDeclaration */:
+		case 428 /* AttributedFieldDeclaration */:
 			return withAttributedFieldDeclaration(node, setter, args);
-		case 431 /* AttributedEnumVariant */:
+		case 429 /* AttributedEnumVariant */:
 			return withAttributedEnumVariant(node, setter, args);
-		case 432 /* AttributedParameter */:
+		case 430 /* AttributedParameter */:
 			return withAttributedParameter(node, setter, args);
-		case 433 /* Argument */:
+		case 431 /* Argument */:
 			return withArgument(node, setter, args);
-		case 434 /* AttributedOrderedField */:
+		case 432 /* AttributedOrderedField */:
 			return withAttributedOrderedField(node, setter, args);
-		case 435 /* TypeArgument */:
+		case 433 /* TypeArgument */:
 			return withTypeArgument(node, setter, args);
-		case 436 /* MatchBlockArms */:
+		case 434 /* MatchBlockArms */:
 			return withMatchBlockArms(node, setter, args);
-		case 437 /* ParenthesizedTraitBound */:
+		case 435 /* ParenthesizedTraitBound */:
 			return withParenthesizedTraitBound(node, setter, args);
-		case 441 /* ParenthesizedPattern */:
+		case 439 /* ParenthesizedPattern */:
 			return withParenthesizedPattern(node, setter, args);
-		case 443 /* OrPatternList */:
+		case 441 /* OrPatternList */:
 			return withOrPatternList(node, setter, args);
-		case 444 /* OrPatternPrefix */:
+		case 442 /* OrPatternPrefix */:
 			return withOrPatternPrefix(node, setter, args);
-		case 445 /* TuplePatternElements */:
+		case 443 /* TuplePatternElements */:
 			return withTuplePatternElements(node, setter, args);
-		case 446 /* ArrayExpressionRepeat */:
+		case 444 /* ArrayExpressionRepeat */:
 			return withArrayExpressionRepeat(node, setter, args);
-		case 447 /* ArrayExpressionList */:
+		case 445 /* ArrayExpressionList */:
 			return withArrayExpressionList(node, setter, args);
-		case 448 /* AttributedTypeParameter */:
+		case 446 /* AttributedTypeParameter */:
 			return withAttributedTypeParameter(node, setter, args);
-		case 449 /* TraitInterfaceDeclarationBody */:
+		case 447 /* TraitInterfaceDeclarationBody */:
 			return withTraitInterfaceDeclarationBody(node, setter, args);
-		case 450 /* ExtensionDeclarationBody */:
+		case 448 /* ExtensionDeclarationBody */:
 			return withExtensionDeclarationBody(node, setter, args);
-		case 451 /* ReceiverParameterDeclaration */:
+		case 449 /* ReceiverParameterDeclaration */:
 			return withReceiverParameterDeclaration(node, setter, args);
-		case 452 /* AttributedParameterReceiver */:
+		case 450 /* AttributedParameterReceiver */:
 			return withAttributedParameterReceiver(node, setter, args);
-		case 453 /* ParametersElementsReceiver */:
+		case 451 /* ParametersElementsReceiver */:
 			return withParametersElementsReceiver(node, setter, args);
-		case 454 /* ParametersElementsReceiverGroup */:
+		case 452 /* ParametersElementsReceiverGroup */:
 			return withParametersElementsReceiverGroup(node, setter, args);
-		case 488 /* ClosureParameter */:
+		case 486 /* ClosureParameter */:
 			return withClosureParameter(node, setter, args);
-		case 489 /* ConstPattern */:
+		case 487 /* ConstPattern */:
 			return withConstPattern(node, setter, args);
-		case 492 /* MacroPattern */:
+		case 490 /* MacroPattern */:
 			return withMacroPattern(node, setter, args);
-		case 493 /* MacroType */:
+		case 491 /* MacroType */:
 			return withMacroType(node, setter, args);
-		case 494 /* MethodDeclaration */:
+		case 492 /* MethodDeclaration */:
 			return withMethodDeclaration(node, setter, args);
-		case 496 /* SignatureMethodDeclaration */:
+		case 494 /* SignatureMethodDeclaration */:
 			return withSignatureMethodDeclaration(node, setter, args);
 	}
 	throw new Error(`no builder writes kind ${kind}, so a node of that kind has no $with`);

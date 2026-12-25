@@ -645,7 +645,7 @@ describe.each(['object', 'arena'] as const)('a root built for a create or a rend
 
 	it.each(['create', 'render'] as const)('a node a throwing %s callback placed into what it built stays as it was', async (verb) => {
 		const engine = await engineOf();
-		const outer = engine.build.expressionStatement.withSemi(engine.build.identifier('a'));
+		const outer = engine.build.expressionStatement.terminated(engine.build.identifier('a'));
 		const start = live(engine);
 		expect(failing(verb, engine, (build) => build.sourceFile({ statements: [outer] } as never))).toThrow('callback failed');
 		expect(live(engine)).toBe(start);
@@ -654,7 +654,7 @@ describe.each(['object', 'arena'] as const)('a root built for a create or a rend
 
 	it.each(['create', 'render'] as const)('a %s callback that throws after disposing a nested render keeps its own error and holds nothing', async (verb) => {
 		const engine = await engineOf();
-		const outer = engine.build.expressionStatement.withSemi(engine.build.identifier('a'));
+		const outer = engine.build.expressionStatement.terminated(engine.build.identifier('a'));
 		const start = live(engine);
 		const call = failing(verb, engine, (build) => {
 			engine.render((inner) => inner.sourceFile({ statements: [outer] } as never))[Symbol.dispose]();

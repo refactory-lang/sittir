@@ -29,9 +29,9 @@ export interface PortableIds {
 	declaration:
 		| 319
 		| TSKindId.AliasedImport
-		| TSKindId.AssignmentEq
-		| TSKindId.AssignmentType
 		| TSKindId.AssignmentTyped
+		| TSKindId.AssignmentUninitialized
+		| TSKindId.AssignmentUntyped
 		| TSKindId.ClassDefinition
 		| TSKindId.ConstructorDeclaration
 		| TSKindId.DefaultParameter
@@ -51,15 +51,15 @@ export interface PortableIds {
 		| TSKindId.TypeParamTypeVarTuple
 		| TSKindId.TypedDefaultParameter
 		| TSKindId.TypedParameter;
-	'declaration.constant': TSKindId.AssignmentEq | TSKindId.AssignmentType | TSKindId.AssignmentTyped;
+	'declaration.constant': TSKindId.AssignmentTyped | TSKindId.AssignmentUninitialized | TSKindId.AssignmentUntyped;
 	'declaration.function': TSKindId.ConstructorDeclaration | TSKindId.FunctionDefinition | TSKindId.MethodDeclaration;
 	'declaration.import': TSKindId.AliasedImport | TSKindId.NamespaceImportDeclaration;
 	'declaration.import.namespace': TSKindId.NamespaceImportDeclaration;
 	'declaration.import.specifier': TSKindId.AliasedImport;
 	'declaration.member':
-		| TSKindId.AssignmentEq
-		| TSKindId.AssignmentType
 		| TSKindId.AssignmentTyped
+		| TSKindId.AssignmentUninitialized
+		| TSKindId.AssignmentUntyped
 		| TSKindId.ClassDefinition
 		| TSKindId.ConstructorDeclaration
 		| TSKindId.MethodDeclaration
@@ -67,7 +67,10 @@ export interface PortableIds {
 	'declaration.member.accessor': TSKindId.MethodDeclaration;
 	'declaration.member.accessor.getter': TSKindId.MethodDeclaration;
 	'declaration.member.accessor.setter': TSKindId.MethodDeclaration;
-	'declaration.member.constant': TSKindId.AssignmentEq | TSKindId.AssignmentType | TSKindId.AssignmentTyped;
+	'declaration.member.constant':
+		| TSKindId.AssignmentTyped
+		| TSKindId.AssignmentUninitialized
+		| TSKindId.AssignmentUntyped;
 	'declaration.member.constructor': TSKindId.ConstructorDeclaration | TSKindId.MethodDeclaration;
 	'declaration.member.method': TSKindId.MethodDeclaration;
 	'declaration.member.method.class': TSKindId.MethodDeclaration;
@@ -101,7 +104,7 @@ export interface PortableIds {
 		| TSKindId.TypeParamTypeVarTuple;
 	'declaration.type_parameter.parameters': TSKindId.TypeParamParamSpec;
 	'declaration.type_parameter.variadic': TSKindId.TypeParamTypeVarTuple;
-	'declaration.variable': TSKindId.AssignmentEq | TSKindId.AssignmentType | TSKindId.AssignmentTyped;
+	'declaration.variable': TSKindId.AssignmentTyped | TSKindId.AssignmentUninitialized | TSKindId.AssignmentUntyped;
 	element:
 		| TSKindId.ComparisonOperatorComparator
 		| TSKindId.DictionarySplat
@@ -603,9 +606,9 @@ export interface PortableIds {
 		| 319
 		| TSKindId.AliasedImport
 		| TSKindId.AssertStatement
-		| TSKindId.AssignmentEq
-		| TSKindId.AssignmentType
 		| TSKindId.AssignmentTyped
+		| TSKindId.AssignmentUninitialized
+		| TSKindId.AssignmentUntyped
 		| TSKindId.Attribute
 		| TSKindId.AugmentedAssignment
 		| TSKindId.Await
@@ -719,9 +722,9 @@ export interface PortableIds {
 	'statement.declaration':
 		| 319
 		| TSKindId.AliasedImport
-		| TSKindId.AssignmentEq
-		| TSKindId.AssignmentType
 		| TSKindId.AssignmentTyped
+		| TSKindId.AssignmentUninitialized
+		| TSKindId.AssignmentUntyped
 		| TSKindId.ClassDefinition
 		| TSKindId.ConstructorDeclaration
 		| TSKindId.DefaultParameter
@@ -3542,9 +3545,9 @@ const table: PortableTable = {
 			ids: [
 				319,
 				TSKindId.AliasedImport,
-				TSKindId.AssignmentEq,
-				TSKindId.AssignmentType,
 				TSKindId.AssignmentTyped,
+				TSKindId.AssignmentUninitialized,
+				TSKindId.AssignmentUntyped,
 				TSKindId.ClassDefinition,
 				TSKindId.ConstructorDeclaration,
 				TSKindId.DefaultParameter,
@@ -3569,7 +3572,7 @@ const table: PortableTable = {
 			targets: ['declaration.constant', 'declaration.type', 'identifier', 'pattern.element.spread']
 		},
 		'declaration.constant': {
-			ids: [TSKindId.AssignmentEq, TSKindId.AssignmentType, TSKindId.AssignmentTyped],
+			ids: [TSKindId.AssignmentTyped, TSKindId.AssignmentUninitialized, TSKindId.AssignmentUntyped],
 			exact: false
 		},
 		'declaration.function': {
@@ -3581,9 +3584,9 @@ const table: PortableTable = {
 		'declaration.import.specifier': { ids: [TSKindId.AliasedImport], exact: true },
 		'declaration.member': {
 			ids: [
-				TSKindId.AssignmentEq,
-				TSKindId.AssignmentType,
 				TSKindId.AssignmentTyped,
+				TSKindId.AssignmentUninitialized,
+				TSKindId.AssignmentUntyped,
 				TSKindId.ClassDefinition,
 				TSKindId.ConstructorDeclaration,
 				TSKindId.MethodDeclaration,
@@ -3596,7 +3599,7 @@ const table: PortableTable = {
 		'declaration.member.accessor.getter': { ids: [TSKindId.MethodDeclaration], exact: false },
 		'declaration.member.accessor.setter': { ids: [TSKindId.MethodDeclaration], exact: false },
 		'declaration.member.constant': {
-			ids: [TSKindId.AssignmentEq, TSKindId.AssignmentType, TSKindId.AssignmentTyped],
+			ids: [TSKindId.AssignmentTyped, TSKindId.AssignmentUninitialized, TSKindId.AssignmentUntyped],
 			exact: false,
 			targets: ['declaration.constant']
 		},
@@ -3655,7 +3658,7 @@ const table: PortableTable = {
 		'declaration.type_parameter.parameters': { ids: [TSKindId.TypeParamParamSpec], exact: true },
 		'declaration.type_parameter.variadic': { ids: [TSKindId.TypeParamTypeVarTuple], exact: true },
 		'declaration.variable': {
-			ids: [TSKindId.AssignmentEq, TSKindId.AssignmentType, TSKindId.AssignmentTyped],
+			ids: [TSKindId.AssignmentTyped, TSKindId.AssignmentUninitialized, TSKindId.AssignmentUntyped],
 			exact: false
 		},
 		element: {
@@ -4262,9 +4265,9 @@ const table: PortableTable = {
 				319,
 				TSKindId.AliasedImport,
 				TSKindId.AssertStatement,
-				TSKindId.AssignmentEq,
-				TSKindId.AssignmentType,
 				TSKindId.AssignmentTyped,
+				TSKindId.AssignmentUninitialized,
+				TSKindId.AssignmentUntyped,
 				TSKindId.Attribute,
 				TSKindId.AugmentedAssignment,
 				TSKindId.Await,
@@ -4394,9 +4397,9 @@ const table: PortableTable = {
 			ids: [
 				319,
 				TSKindId.AliasedImport,
-				TSKindId.AssignmentEq,
-				TSKindId.AssignmentType,
 				TSKindId.AssignmentTyped,
+				TSKindId.AssignmentUninitialized,
+				TSKindId.AssignmentUntyped,
 				TSKindId.ClassDefinition,
 				TSKindId.ConstructorDeclaration,
 				TSKindId.DefaultParameter,
@@ -4612,18 +4615,18 @@ const table: PortableTable = {
 		[319]: [{ path: 'identifier.qualified', within: [], test: [] }],
 		[TSKindId.AliasedImport]: [{ path: 'declaration.import.specifier', within: [], test: [] }],
 		[TSKindId.AssertStatement]: [{ path: 'statement.assert', within: [], test: [] }],
-		[TSKindId.AssignmentEq]: [
+		[TSKindId.AssignmentTyped]: [
 			{
 				path: 'declaration.constant',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'match', pattern: '^[A-Z][A-Z_0-9]*$', slots: { '302': 0 } } },
-					{ up: 0, via: [], plan: { op: 'is', types: [1], slots: { '302': 0 } } }
+					{ up: 0, via: [], plan: { op: 'match', pattern: '^[A-Z][A-Z_0-9]*$', slots: { '304': 0 } } },
+					{ up: 0, via: [], plan: { op: 'is', types: [1], slots: { '304': 0 } } }
 				]
 			},
 			{ path: 'declaration.variable', within: [], test: [] }
 		],
-		[TSKindId.AssignmentType]: [
+		[TSKindId.AssignmentUninitialized]: [
 			{
 				path: 'declaration.constant',
 				within: [],
@@ -4635,13 +4638,13 @@ const table: PortableTable = {
 			},
 			{ path: 'declaration.variable', within: [], test: [] }
 		],
-		[TSKindId.AssignmentTyped]: [
+		[TSKindId.AssignmentUntyped]: [
 			{
 				path: 'declaration.constant',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'match', pattern: '^[A-Z][A-Z_0-9]*$', slots: { '304': 0 } } },
-					{ up: 0, via: [], plan: { op: 'is', types: [1], slots: { '304': 0 } } }
+					{ up: 0, via: [], plan: { op: 'match', pattern: '^[A-Z][A-Z_0-9]*$', slots: { '302': 0 } } },
+					{ up: 0, via: [], plan: { op: 'is', types: [1], slots: { '302': 0 } } }
 				]
 			},
 			{ path: 'declaration.variable', within: [], test: [] }
@@ -6261,16 +6264,16 @@ declare module '../types.js' {
 	interface ComprehensionClauses {
 		readonly __slotModifiers__?: { readonly contents: 'async' | 'trailingComma' };
 	}
-	interface ExceptClauseExceptionAs {
+	interface ExceptClauseExceptionNamed {
 		readonly __slotModifiers__?: { readonly value: 'privateName'; readonly alias: 'privateName' };
 	}
 	interface ExceptClauseExceptionList {
 		readonly __slotModifiers__?: { readonly values: 'privateName' };
 	}
-	interface AssignmentEq {
+	interface AssignmentUntyped {
 		readonly __slotModifiers__?: { readonly name: 'privateName'; readonly value: 'privateName' | 'trailingComma' };
 	}
-	interface AssignmentType {
+	interface AssignmentUninitialized {
 		readonly __slotModifiers__?: { readonly name: 'privateName' };
 	}
 	interface AssignmentTyped {

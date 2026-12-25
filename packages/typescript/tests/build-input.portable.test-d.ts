@@ -42,10 +42,18 @@ export const integerReturned: Returned = 1;
 export const floatReturned: Returned = 1.5;
 export const bigintReturned: Returned = 10n;
 
+type ListElement = NonNullable<V.Read<TypeScriptMap, 'expression.collection.list'>['elements']>[number];
+
+export const listHole: ListElement = null;
+export const listWithHole: V.BuildInput<TypeScriptMap, 'expression.collection.list'>['elements'] = [null, 'a'];
+// @ts-expect-error a call's arguments have no holes
+export const argumentHole: V.BuildInput<TypeScriptMap, 'expression.call'>['arguments'] = [null, 'a'];
+
 type CaseStatements = V.BuildInput<TypeScriptMap, 'clause.case.switch'>['statements'];
 type CaseStatementRead = NonNullable<V.Read<TypeScriptMap, 'clause.case.switch'>['statements']>[number];
 
-declare const variableRead: V.Read<TypeScriptMap, 'declaration.variable'>;
+declare const variableRead: V.Read<TypeScriptMap, 'declaration.variable', 'using_declaration'>;
+declare const declaratorRead: V.Read<TypeScriptMap, 'declaration.variable', 'variable_declarator_plain'>;
 declare const constantRead: V.Read<TypeScriptMap, 'declaration.variable.constant'>;
 export const variablePath: [Extract<V.Read<TypeScriptMap, 'declaration.variable'>, { readonly $path: 'declaration.variable' }>] extends [never] ? false : true = true;
 export const caseConstant: CaseStatements = [constantRead];
@@ -53,6 +61,8 @@ export const caseConstant: CaseStatements = [constantRead];
 export const caseVariable: CaseStatements = [variableRead];
 export const caseReadsNoVariable: [Extract<CaseStatementRead, { readonly $path: 'declaration.variable' }>] extends [never] ? true : false = true;
 export const blockVariable: V.BuildInput<TypeScriptMap, 'statement.block'>['statements'] = [variableRead];
+// @ts-expect-error a block holds a declaration, never one of its declarators alone
+export const blockDeclarator: V.BuildInput<TypeScriptMap, 'statement.block'>['statements'] = [declaratorRead];
 export const blockReadsVariable: [Extract<NonNullable<V.Read<TypeScriptMap, 'statement.block'>['statements']>[number], { readonly $path: 'declaration.variable' }>] extends [never] ? false : true = true;
 
 export const bodilessModule: V.Read<TypeScriptMap, 'declaration.module.external'> = { $path: 'declaration.module.external', name: 'm' };

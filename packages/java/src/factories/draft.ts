@@ -96,13 +96,9 @@ export function buildEscapeSequenceText(input: string, affix: boolean = true): T
 
 export const buildNullLiteral: TSKindId.NullLiteral = TSKindId.NullLiteral;
 
-export function buildCastExpression(config: Partial<T.CastExpression.Config> = {}): T.CastExpression.Bound {
-	const { _type, _value, _cast_expression_arm } = D.buildCastExpression$data(config);
-	return stageNode(TSKindId.CastExpression as const, {
-		_type,
-		_value,
-		_cast_expression_arm
-	}) as unknown as T.CastExpression.Bound;
+export function buildCastExpression(config: T.CastExpression.Config): T.CastExpression.Bound {
+	const { _type, _value } = D.buildCastExpression$data(config);
+	return stageNode(TSKindId.CastExpression as const, { _type, _value }) as unknown as T.CastExpression.Bound;
 }
 
 export function buildAssignmentExpression(config: T.AssignmentExpression.Config): T.AssignmentExpression.Bound {
@@ -1575,11 +1571,6 @@ function _buildVariableInitializers(
 	}) as unknown as T.VariableInitializers.Bound;
 }
 
-export function buildCastExpressionArm(config: T.CastExpressionArm.Config): T.CastExpressionArm.Bound {
-	const { _type, _value } = D.buildCastExpressionArm$data(config);
-	return stageNode(TSKindId.CastExpressionArm as const, { _type, _value }) as unknown as T.CastExpressionArm.Bound;
-}
-
 export function buildObjectCreationExpressionArm(
 	config: T.ObjectCreationExpressionArm.Config
 ): T.ObjectCreationExpressionArm.Bound {
@@ -1929,15 +1920,9 @@ export const draftKinds: DraftKinds = {
 		texts: ['content']
 	},
 	[TSKindId.CastExpression]: {
-		build: (slots) =>
-			R.buildCastExpression({
-				types: slots._type,
-				value: slots._value,
-				castExpressionArm: slots._cast_expression_arm
-			} as never),
+		build: (slots) => R.buildCastExpression({ types: slots._type, value: slots._value } as never),
 		many: ['types'],
-		units: ['types', 'value'],
-		crosses: { types: ['castExpressionArm'], value: ['castExpressionArm'], castExpressionArm: ['types', 'value'] }
+		units: ['types', 'value']
 	},
 	[TSKindId.AssignmentExpression]: {
 		build: (slots) =>
@@ -2908,10 +2893,6 @@ export const draftKinds: DraftKinds = {
 		units: ['items'],
 		settings: [['delimiter', '_delimiter']],
 		list: { items: 'items' }
-	},
-	[TSKindId.CastExpressionArm]: {
-		build: (slots) => R.buildCastExpressionArm({ type: slots._type, value: slots._value } as never),
-		units: ['type', 'value']
 	},
 	[TSKindId.ObjectCreationExpressionArm]: {
 		build: (slots) =>

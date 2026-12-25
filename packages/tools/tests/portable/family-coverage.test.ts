@@ -1,7 +1,8 @@
+import type { PortableBuildTable } from '@sittir/model/portable-table';
 import { readFileSync } from 'node:fs';
 import type { PortableNodeModel } from '@sittir/model/node-model-portable';
 import { describe, expect, it } from 'vitest';
-import type { PortableBuildTable, PortableCondition } from '@sittir/types';
+import type { PortableCondition } from '@sittir/types';
 import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { resolveRoutes, type ReadEntry } from '../../../codegen/src/bindings/routes.ts';
 import { compileGrammar } from '../../../codegen/src/compiler/compile.ts';
@@ -13,10 +14,12 @@ import { grammarPackage, nodeModelPath } from '../../../codegen/src/grammars.ts'
 import { PORTABLE_NODE_MODEL_FILE } from '@sittir/model/grammars';
 import { familyCoverageOf } from '../../../codegen/src/emitters/overlays/portable/covered.ts';
 import { distinctReadEntries } from '../../../codegen/src/emitters/overlays/portable/read-tests.ts';
-import { build as pythonTable } from '../../../python/src/portable/table.ts';
-import { build as rustTable } from '../../../rust/src/portable/table.ts';
-import { build as typescriptTable } from '../../../typescript/src/portable/table.ts';
 import { loadInputs } from '../../src/inventory/index.ts';
+import { readPortableTable } from '@sittir/codegen/grammars';
+
+const pythonTable = readPortableTable('python')!;
+const rustTable = readPortableTable('rust')!;
+const typescriptTable = readPortableTable('typescript')!;
 
 type Grammar = 'python' | 'rust' | 'typescript';
 
@@ -51,8 +54,8 @@ const FAMILIES: Readonly<Record<Grammar, readonly (readonly [kind: string, path:
 	typescript: [
 		['augmented_assignment_expression', 'expression.assignment.compound', 15, 15],
 		['binary_expression_default', 'expression.binary', 24, 24],
-		['for_declaration_let_const_kind', 'declaration.variable', 2, 2],
-		['for_initializer_let_const_kind', 'declaration.variable', 2, 2],
+		['for_declaration_block_scoped', 'declaration.variable', 2, 2],
+		['for_initializer_block_scoped', 'declaration.variable', 2, 2],
 		['lexical_declaration', 'declaration.variable', 2, 2],
 		['unary_expression', 'expression.unary', 7, 7],
 		['update_expression_postfix', 'expression.update', 2, 2],

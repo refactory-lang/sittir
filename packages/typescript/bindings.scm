@@ -145,13 +145,13 @@
 (using_declaration) @declaration.variable
 (using_declaration "using" @disposable)
 (using_declaration await: _ @async)
-(for_initializer_let_const_kind) @declaration.variable
-(for_initializer_let_const_kind kind: "const") @declaration.variable.constant
-(for_initializer_let_const_kind kind: "let") @declaration.variable.reassignable
-(for_initializer_var_kind) @declaration.variable.reassignable.function_scoped
-(for_initializer_using_kind) @declaration.variable
-(for_initializer_using_kind "using" @disposable)
-(for_initializer_using_kind await: _ @async)
+(for_initializer_block_scoped) @declaration.variable
+(for_initializer_block_scoped kind: "const") @declaration.variable.constant
+(for_initializer_block_scoped kind: "let") @declaration.variable.reassignable
+(for_initializer_function_scoped) @declaration.variable.reassignable.function_scoped
+(for_initializer_disposable) @declaration.variable
+(for_initializer_disposable "using" @disposable)
+(for_initializer_disposable await: _ @async)
 (variable_declarator_plain) @declaration.variable
 (variable_declarator_definite) @declaration.variable
 (variable_declarator_definite "!" @definite)
@@ -244,16 +244,16 @@
 ((for_in_statement operator: "in") @statement.loop.for_each.enumerate)
 (for_in_statement left: (_) @target)
 (for_in_statement right: (_) @iterable)
-(for_declaration_var_kind) @declaration.variable.reassignable.function_scoped
-(for_declaration_let_const_kind) @declaration.variable
-(for_declaration_let_const_kind kind: "const") @declaration.variable.constant
-(for_declaration_let_const_kind kind: "let") @declaration.variable.reassignable
-(for_declaration_using_kind) @declaration.variable
-(for_declaration_using_kind "using" @disposable)
-(for_declaration_using_kind await: _ @async)
-(for_declaration_var_kind (for_binding) @declarators)
-(for_declaration_let_const_kind (for_binding) @declarators)
-(for_declaration_using_kind (for_binding) @declarators)
+(for_declaration_function_scoped) @declaration.variable.reassignable.function_scoped
+(for_declaration_block_scoped) @declaration.variable
+(for_declaration_block_scoped kind: "const") @declaration.variable.constant
+(for_declaration_block_scoped kind: "let") @declaration.variable.reassignable
+(for_declaration_disposable) @declaration.variable
+(for_declaration_disposable "using" @disposable)
+(for_declaration_disposable await: _ @async)
+(for_declaration_function_scoped (for_binding) @declarators)
+(for_declaration_block_scoped (for_binding) @declarators)
+(for_declaration_disposable (for_binding) @declarators)
 (for_binding) @declaration.variable
 (for_binding name: [(array_pattern) (object_pattern)]) @declaration.variable.pattern
 (while_statement) @statement.loop.while
@@ -274,22 +274,22 @@
 (import_statement) @statement.import
 (import_statement type_keyword: "type" @typeOnly)
 (import_statement import_attribute: (_) @attributes)
-(import_statement module_specifier: (import_statement_clause_from source: (_) @module))
-(import_statement module_specifier: (import_statement_clause_from (import_clause) @importClause))
+(import_statement module_specifier: (import_statement_clause source: (_) @module))
+(import_statement module_specifier: (import_statement_clause (import_clause) @importClause))
 (import_statement module_specifier: (string) @module)
 (export_statement) @statement.export
-(export_statement_default_declaration (export_statement_default_declaration_default_kw)) @statement.export.default
-(export_statement_default_from (export_statement_default_from_star_from)) @statement.export.all
+(export_statement_default_declaration (export_statement_default_declaration_default)) @statement.export.default
+(export_statement_default_from (export_statement_default_from_all)) @statement.export.all
 (export_statement_default_declaration (_declaration_without_using) @declaration)
-(export_statement_default_declaration (export_statement_default_declaration_default_kw (_declaration_after_default) @declaration))
-(export_statement_default_declaration (export_statement_default_declaration_default_kw (export_statement_default_declaration_default_kw_value value: (_) @value)))
-(export_statement_equals_export expression: (_) @value)
+(export_statement_default_declaration (export_statement_default_declaration_default (_declaration_after_default) @declaration))
+(export_statement_default_declaration (export_statement_default_declaration_default (export_statement_default_declaration_default_value value: (_) @value)))
+(export_statement_assignment expression: (_) @value)
 (export_statement_default_from type: _ @typeOnly)
-(export_statement_default_from (export_statement_default_from_clause_from (export_clause) @exportClause))
-(export_statement_default_from (export_statement_default_from_ns_from (namespace_export) @exportClause))
-(export_statement_default_from (export_statement_default_from_clause_from source: (_) @module))
-(export_statement_default_from (export_statement_default_from_ns_from source: (_) @module))
-(export_statement_default_from (export_statement_default_from_star_from source: (_) @module))
+(export_statement_default_from (export_statement_default_from_named (export_clause) @exportClause))
+(export_statement_default_from (export_statement_default_from_namespace (namespace_export) @exportClause))
+(export_statement_default_from (export_statement_default_from_named source: (_) @module))
+(export_statement_default_from (export_statement_default_from_namespace source: (_) @module))
+(export_statement_default_from (export_statement_default_from_all source: (_) @module))
 (expression_statement expression: (_) @element)
 (break_statement) @statement.break
 (continue_statement) @statement.continue
@@ -326,10 +326,10 @@
 (import_clause (import_clause_default_import (import_clause_group (_) @specifiers)))
 (namespace_import) @declaration.import.namespace
 (import_specifier) @declaration.import.specifier
-(import_specifier_as name: (_) @export)
-(import_specifier_as alias: (_) @name)
+(import_specifier_renamed name: (_) @export)
+(import_specifier_renamed alias: (_) @name)
 (import_specifier_name type_keyword: "type" @typeOnly)
-(import_specifier_as type_keyword: "type" @typeOnly)
+(import_specifier_renamed type_keyword: "type" @typeOnly)
 (import_attribute "with") @clause.import.attributes
 (import_attribute "assert") @clause.import.attributes.legacy
 (import_attribute (import_attribute_elements item: (_) @elements))
@@ -603,7 +603,7 @@
 (decorator expression: (decorator_call_expression function: (_) @path))
 (decorator expression: (decorator_call_expression type_arguments: (_) @typeArguments))
 (decorator expression: (decorator_call_expression arguments: (arguments (_) @arguments)))
-(decorator expression: (decorator_parenthesized_expression expression: (_) @expression))
+(decorator expression: (parenthesized_expression expression: (_) @expression))
 (abstract_class_declaration decorator: (_) @attributes)
 (class decorator: (_) @attributes)
 (class_declaration decorator: (_) @attributes)

@@ -224,6 +224,9 @@ const _TEXT_KINDS_BY_RANK: readonly string[] = [
 	'rune_literal_escaped_char'
 ];
 const _ENVELOPE_TEXT_LEAVES: Record<string, readonly string[] | undefined> = {};
+const _isTextOf = (entry: _LeafEntry, v: string): boolean =>
+	entry.values !== undefined ? entry.values.includes(v) : entry.pattern?.test(v) === true;
+
 function _resolveBareText(
 	v: string,
 	kinds: readonly string[],
@@ -238,7 +241,7 @@ function _resolveBareText(
 			: kinds.find((k) => _ENVELOPE_TEXT_LEAVES[k]?.includes(kind) === true && _isFromKind(k));
 		if (!direct && envelope === undefined) continue;
 		const entry = _leafRegistry[kind]!;
-		if (!(entry.values !== undefined ? entry.values.includes(v) : entry.pattern?.test(v) === true)) continue;
+		if (!_isTextOf(entry, v)) continue;
 		if (envelope !== undefined && _isFromKind(envelope)) return _resolveByKind(envelope, v);
 		return refused === undefined || entry.word === undefined
 			? entry.factory(v)
@@ -251,12 +254,19 @@ function _isFromKind(k: string): k is keyof _FromMap {
 	return k in _fromMap;
 }
 
+const _buildsFrom = (kind: string): boolean => _isFromKind(kind) || kind in _fromOptioned;
+
 function _fromOfTag(tag: unknown, candidates: readonly string[]): string {
 	const name = typeof tag === 'number' ? KIND_NAMES.get(tag) : undefined;
 	if (
 		name !== undefined &&
-		(_isFromKind(name) || name in _fromOptioned) &&
-		candidates.some((c) => c === name || _BARE_ACCEPTS[c]?.has(tag as number))
+		_buildsFrom(name) &&
+		candidates.some(
+			(c) =>
+				c === name ||
+				_BARE_ACCEPTS[c]?.has(tag as number) ||
+				(candidates.length === 1 ? _takesBare(c, name) : _takesAlone(c, name))
+		)
 	)
 		return name;
 	throw new Error(`the $type tag ${JSON.stringify(tag)} is not a kind id of [${candidates.join(', ')}]`);
@@ -291,8 +301,9 @@ function _isConfigBag(v: unknown): v is Record<string, unknown> {
 	return typeof v === 'object' && v !== null && !Array.isArray(v) && !isNodeValue(v);
 }
 
-function _untagged(kind: string, rest: _LooseFieldInput): _LooseFieldInput {
-	if (!_isConfigBag(rest) || !('$type' in rest)) return rest;
+function _builderInput(kind: string, rest: _LooseFieldInput): _LooseFieldInput {
+	if (!_isConfigBag(rest)) return _asContent(kind, rest);
+	if (!('$type' in rest)) return rest;
 	const { $type: _tag, ...slots } = rest;
 	for (const key of _slotKeys[kind] ?? []) if (!Object.hasOwn(slots, key) && key in rest) slots[key] = rest[key];
 	return slots;
@@ -302,26 +313,26 @@ function _buildWithOptions(kind: string, rest: _LooseFieldInput, options: object
 	const optioned = _fromOptioned[kind];
 	if (optioned === undefined)
 		throw new TypeError(`${kind} takes no options: ${Object.keys(_defined(options)).join(', ')}`);
-	return optioned(_untagged(kind, rest), options);
+	return optioned(_builderInput(kind, rest), options);
 }
 
-function _resolveByKind<K extends keyof _FromMap>(
-	kind: K,
+function _resolveByKind(
+	kind: keyof _FromMap,
 	rest: _LooseFieldInput,
 	options?: object,
 	refused?: ReadonlyMap<string, string>,
 	where?: string
-): ReturnType<_FromMap[K]> {
+): AnyUntypedNode | number {
 	const config = typeof rest === 'object' && rest !== null && !Array.isArray(rest) && !isNodeValue(rest);
 	const text = kind in _leafRegistry && config ? (rest as { text?: unknown }).text : undefined;
-	if (typeof text === 'string') return _buildGuardedText(text, kind, refused, where) as ReturnType<_FromMap[K]>;
+	if (typeof text === 'string') return _buildGuardedText(text, kind, refused, where) as AnyUntypedNode | number;
 	if (options !== undefined && (kind in _fromOptioned || Object.keys(_defined(options)).length > 0))
-		return _buildWithOptions(kind, rest, options) as ReturnType<_FromMap[K]>;
-	const fn = _fromMap[kind] as (rest: _LooseFieldInput) => ReturnType<_FromMap[K]>;
-	if (!(kind in _leafRegistry) || !config) return fn(_untagged(kind, rest));
+		return _buildWithOptions(kind, rest, options) as AnyUntypedNode | number;
+	const fn = _fromMap[kind] as (rest: _LooseFieldInput) => AnyUntypedNode | number;
+	if (!(kind in _leafRegistry) || !config) return fn(_builderInput(kind, rest));
 	if (_SLOTLESS_TEXT_KINDS.has(kind) || 'text' in (rest as object))
 		throw new Error(`the ${kind} tag takes its text: { $type: <kind id>, text: "\u2026" }`);
-	return fn(_untagged(kind, rest));
+	return fn(_builderInput(kind, rest));
 }
 
 function _keywordOf(v: _LooseFieldInput, keywords: readonly (readonly [string, number])[]): number | undefined {
@@ -543,7 +554,7 @@ function _isUnfitList(
 	const name = KIND_NAMES.get(kindId);
 	return (
 		altKinds?.includes(kindId) !== true &&
-		!branchKinds.some((kind) => kind === name || _BARE_ACCEPTS[kind]?.has(kindId) === true)
+		!branchKinds.some((kind) => kind === name || _takesAlone(kind, name) || _BARE_ACCEPTS[kind]?.has(kindId) === true)
 	);
 }
 
@@ -553,6 +564,370 @@ function _itemsOf(
 	altKinds?: readonly (string | number)[]
 ): readonly _LooseFieldInput[] {
 	return _isItems(v) || _isUnfitList(v, branchKinds, altKinds) ? v : [v];
+}
+
+function _takesAlone(holder: string, kind: string | undefined): boolean {
+	switch (holder) {
+		case 'import_spec':
+			switch (kind) {
+				case 'interpreted_string_literal':
+				case 'raw_string_literal':
+					return true;
+			}
+			return false;
+		case 'parameter_declaration':
+		case 'var_spec_arm':
+		case 'special_argument_list_group':
+			switch (kind) {
+				case 'array_type':
+				case 'channel_type_bidirectional':
+				case 'channel_type_receive_only':
+				case 'channel_type_send_only':
+				case 'function_type':
+				case 'generic_type':
+				case 'identifier':
+				case 'interface_type':
+				case 'map_type':
+				case 'negated_type':
+				case 'parenthesized_type':
+				case 'pointer_type':
+				case 'qualified_type':
+				case 'slice_type':
+				case 'struct_type':
+					return true;
+			}
+			return false;
+		case 'expression_statement':
+		case 'receive_statement':
+			switch (kind) {
+				case 'binary_expression':
+				case 'call_expression':
+				case 'call_expression_arm1':
+				case 'call_expression_arm2':
+				case 'composite_literal':
+				case 'false':
+				case 'float_literal_arm1':
+				case 'float_literal_arm2':
+				case 'float_literal_arm3':
+				case 'float_literal_arm4_arm1':
+				case 'float_literal_arm4_arm2':
+				case 'float_literal_arm4_arm3':
+				case 'func_literal':
+				case 'identifier':
+				case 'imaginary_literal_arm1':
+				case 'imaginary_literal_arm2':
+				case 'imaginary_literal_arm3':
+				case 'imaginary_literal_arm4':
+				case 'imaginary_literal_arm5':
+				case 'imaginary_literal_arm6':
+				case 'imaginary_literal_arm7':
+				case 'imaginary_literal_arm8':
+				case 'imaginary_literal_arm9_arm1':
+				case 'imaginary_literal_arm9_arm2':
+				case 'imaginary_literal_arm9_arm3':
+				case 'index_expression':
+				case 'int_literal_arm1':
+				case 'int_literal_arm2':
+				case 'int_literal_arm3':
+				case 'int_literal_arm4':
+				case 'int_literal_arm5':
+				case 'interpreted_string_literal':
+				case 'iota':
+				case 'nil':
+				case 'parenthesized_expression':
+				case 'raw_string_literal':
+				case 'rune_literal_escaped_big_u':
+				case 'rune_literal_escaped_char':
+				case 'rune_literal_escaped_hex_byte':
+				case 'rune_literal_escaped_little_u':
+				case 'rune_literal_escaped_octal_byte':
+				case 'rune_literal_plain':
+				case 'selector_expression':
+				case 'slice_expression':
+				case 'true':
+				case 'type_assertion_expression':
+				case 'type_conversion_expression':
+				case 'type_instantiation_expression':
+				case 'unary_expression':
+					return true;
+			}
+			return false;
+		case 'call_expression':
+			switch (kind) {
+				case 'call_expression_arm1':
+				case 'call_expression_arm2':
+					return true;
+			}
+			return false;
+		case 'literal_element':
+			switch (kind) {
+				case 'binary_expression':
+				case 'call_expression':
+				case 'call_expression_arm1':
+				case 'call_expression_arm2':
+				case 'composite_literal':
+				case 'false':
+				case 'float_literal_arm1':
+				case 'float_literal_arm2':
+				case 'float_literal_arm3':
+				case 'float_literal_arm4_arm1':
+				case 'float_literal_arm4_arm2':
+				case 'float_literal_arm4_arm3':
+				case 'func_literal':
+				case 'identifier':
+				case 'imaginary_literal_arm1':
+				case 'imaginary_literal_arm2':
+				case 'imaginary_literal_arm3':
+				case 'imaginary_literal_arm4':
+				case 'imaginary_literal_arm5':
+				case 'imaginary_literal_arm6':
+				case 'imaginary_literal_arm7':
+				case 'imaginary_literal_arm8':
+				case 'imaginary_literal_arm9_arm1':
+				case 'imaginary_literal_arm9_arm2':
+				case 'imaginary_literal_arm9_arm3':
+				case 'index_expression':
+				case 'int_literal_arm1':
+				case 'int_literal_arm2':
+				case 'int_literal_arm3':
+				case 'int_literal_arm4':
+				case 'int_literal_arm5':
+				case 'interpreted_string_literal':
+				case 'iota':
+				case 'literal_value':
+				case 'nil':
+				case 'parenthesized_expression':
+				case 'raw_string_literal':
+				case 'rune_literal_escaped_big_u':
+				case 'rune_literal_escaped_char':
+				case 'rune_literal_escaped_hex_byte':
+				case 'rune_literal_escaped_little_u':
+				case 'rune_literal_escaped_octal_byte':
+				case 'rune_literal_plain':
+				case 'selector_expression':
+				case 'slice_expression':
+				case 'true':
+				case 'type_assertion_expression':
+				case 'type_conversion_expression':
+				case 'type_instantiation_expression':
+				case 'unary_expression':
+					return true;
+			}
+			return false;
+		case 'import_spec_list_group':
+			switch (kind) {
+				case 'import_spec':
+				case 'import_specs':
+				case 'interpreted_string_literal':
+				case 'raw_string_literal':
+					return true;
+			}
+			return false;
+		case 'type_declaration_group':
+			switch (kind) {
+				case 'type_alias':
+				case 'type_declaration_elements':
+				case 'type_spec':
+					return true;
+			}
+			return false;
+		case 'field_declaration_list_group':
+			switch (kind) {
+				case 'field_declaration':
+				case 'field_declarations':
+					return true;
+			}
+			return false;
+		case 'interface_type_group':
+			switch (kind) {
+				case 'interface_elems':
+				case 'method_elem':
+				case 'type_elem':
+					return true;
+			}
+			return false;
+		case 'statement_list_group':
+			switch (kind) {
+				case 'source_file_text':
+					return true;
+			}
+			return false;
+		case 'statement_list_arm':
+			switch (kind) {
+				case 'assignment_statement':
+				case 'binary_expression':
+				case 'block':
+				case 'break_statement':
+				case 'call_expression':
+				case 'call_expression_arm1':
+				case 'call_expression_arm2':
+				case 'composite_literal':
+				case 'const_declaration':
+				case 'continue_statement':
+				case 'dec_statement':
+				case 'defer_statement':
+				case 'empty_statement':
+				case 'expression_statement':
+				case 'expression_switch_statement':
+				case 'fallthrough_statement':
+				case 'false':
+				case 'float_literal_arm1':
+				case 'float_literal_arm2':
+				case 'float_literal_arm3':
+				case 'float_literal_arm4_arm1':
+				case 'float_literal_arm4_arm2':
+				case 'float_literal_arm4_arm3':
+				case 'for_statement':
+				case 'func_literal':
+				case 'go_statement':
+				case 'goto_statement':
+				case 'identifier':
+				case 'if_statement':
+				case 'imaginary_literal_arm1':
+				case 'imaginary_literal_arm2':
+				case 'imaginary_literal_arm3':
+				case 'imaginary_literal_arm4':
+				case 'imaginary_literal_arm5':
+				case 'imaginary_literal_arm6':
+				case 'imaginary_literal_arm7':
+				case 'imaginary_literal_arm8':
+				case 'imaginary_literal_arm9_arm1':
+				case 'imaginary_literal_arm9_arm2':
+				case 'imaginary_literal_arm9_arm3':
+				case 'inc_statement':
+				case 'index_expression':
+				case 'int_literal_arm1':
+				case 'int_literal_arm2':
+				case 'int_literal_arm3':
+				case 'int_literal_arm4':
+				case 'int_literal_arm5':
+				case 'interpreted_string_literal':
+				case 'iota':
+				case 'labeled_statement':
+				case 'nil':
+				case 'parenthesized_expression':
+				case 'raw_string_literal':
+				case 'return_statement':
+				case 'rune_literal_escaped_big_u':
+				case 'rune_literal_escaped_char':
+				case 'rune_literal_escaped_hex_byte':
+				case 'rune_literal_escaped_little_u':
+				case 'rune_literal_escaped_octal_byte':
+				case 'rune_literal_plain':
+				case 'select_statement':
+				case 'selector_expression':
+				case 'send_statement':
+				case 'short_var_declaration':
+				case 'slice_expression':
+				case 'statements':
+				case 'true':
+				case 'type_assertion_expression':
+				case 'type_conversion_expression':
+				case 'type_declaration':
+				case 'type_instantiation_expression':
+				case 'type_switch_statement':
+				case 'unary_expression':
+				case 'var_declaration':
+					return true;
+			}
+			return false;
+		default:
+			return false;
+	}
+}
+
+function _takesBare(holder: string, kind: string | undefined): boolean {
+	switch (holder) {
+		case 'import_spec':
+			switch (kind) {
+				case 'raw_string_literal_content':
+					return true;
+			}
+			return _takesAlone(holder, kind);
+		default:
+			return _takesAlone(holder, kind);
+	}
+}
+
+function _takesByDefault(_holder: string, _kind: string | undefined): boolean {
+	return false;
+}
+
+function _asContent(holder: string, v: _LooseFieldInput): _LooseFieldInput {
+	if (v === undefined || v === null || Array.isArray(v)) return v;
+	switch (holder) {
+		case 'import_spec':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { module: v };
+		case 'parameter_declaration':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { type: v };
+		case 'receive_statement':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { right: v };
+		case 'import_spec_list_group':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { importSpecs: v };
+		case 'var_spec_arm':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { type: v };
+		case 'type_declaration_group':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { elements: v };
+		case 'field_declaration_list_group':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { fieldDeclarations: v };
+		case 'interface_type_group':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { interfaceElems: v };
+		case 'statement_list_group':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { sourceFileText: v };
+		case 'statement_list_arm':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { statements: v };
+		case 'special_argument_list_group':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { type: v };
+		default:
+			return v;
+	}
+}
+
+function _armOfText(
+	v: string,
+	leafKinds: readonly string[],
+	branchKinds: readonly string[],
+	defaultArm: string | undefined
+): string | undefined {
+	if (leafKinds.includes('identifier')) return undefined;
+	for (const kind of _TEXT_KINDS_BY_RANK) {
+		const arms = branchKinds.filter((b) => _takesAlone(b, kind));
+		const byDefault = defaultArm !== undefined && _takesByDefault(defaultArm, kind);
+		if ((arms.length === 0 && !byDefault) || !_isTextOf(_leafRegistry[kind]!, v)) continue;
+		return arms.length === 1 ? arms[0] : byDefault ? defaultArm : undefined;
+	}
+	return undefined;
+}
+
+function _placeKind(
+	v: unknown,
+	kindId: number,
+	leafKinds: readonly string[],
+	branchKinds: readonly string[],
+	defaultArm: string | undefined
+): unknown {
+	const kindName = KIND_NAMES.get(kindId);
+	if (
+		kindName !== undefined &&
+		(leafKinds.includes(kindName) ||
+			branchKinds.includes(kindName) ||
+			(_ENUMS_OF_MEMBER[kindId] ?? []).some((e) => leafKinds.includes(e)))
+	)
+		return v;
+	const alone = branchKinds.filter((b) => _takesAlone(b, kindName));
+	const arms = alone.length > 0 ? alone : branchKinds.filter((b) => _BARE_ACCEPTS[b]?.has(kindId) === true);
+	const arm =
+		arms.length <= 1
+			? arms[0]
+			: (arms.find((b) => _KEYWORD_BRANCH_BY_KIND_ID[kindId] === b) ??
+				(defaultArm !== undefined && _takesByDefault(defaultArm, kindName) ? defaultArm : undefined));
+	if (arm !== undefined && _buildsFrom(arm)) return _resolveByName(arm, v as _LooseFieldInput);
+	if (arms.length > 1 && !isNodeValue(v)) {
+		throw new Error(
+			`_resolveOne: a bare ${kindName ?? kindId} fits more than one arm: [${arms.join(', ')}]; name the arm explicitly`
+		);
+	}
+	return undefined;
 }
 
 function _resolveOne<T>(
@@ -567,29 +942,17 @@ function _resolveOne<T>(
 	if (v === undefined || v === null) return v as Admit<T>;
 	const kindId = isNodeValue(v) ? v.$type : typeof v === 'number' && _KIND_ID_STORED.has(v) ? v : undefined;
 	if (typeof kindId === 'number') {
-		const kindName = KIND_NAMES.get(kindId);
-		if (
-			kindName !== undefined &&
-			(leafKinds.includes(kindName) ||
-				branchKinds.includes(kindName) ||
-				(_ENUMS_OF_MEMBER[kindId] ?? []).some((e) => leafKinds.includes(e)))
-		)
-			return v as Admit<T>;
-		const arms = branchKinds.filter((b) => _BARE_ACCEPTS[b]?.has(kindId) === true);
-		const arm = arms.length <= 1 ? arms[0] : arms.find((b) => _KEYWORD_BRANCH_BY_KIND_ID[kindId] === b);
-		if (arm !== undefined && _isFromKind(arm)) return _resolveByKind(arm, v) as Admit<T>;
-		if (arms.length === 0 && Array.isArray(v))
-			return _resolveOne<T>([...v], leafKinds, branchKinds, defaultArm, refused, where);
+		const placed = _placeKind(v, kindId, leafKinds, branchKinds, defaultArm);
+		if (placed !== undefined) return placed as Admit<T>;
+		if (_isUnfitList(v, branchKinds))
+			return _resolveOne<T>([...v], leafKinds, branchKinds, defaultArm, refused, where, members);
 		if (isNodeValue(v)) return v as Admit<T>;
-		if (arms.length > 1) {
-			throw new Error(
-				`_resolveOne: a bare ${kindName ?? kindId} fits more than one arm: [${arms.join(', ')}]; name the arm explicitly`
-			);
-		}
 	}
 	if (typeof v === 'boolean' || typeof v === 'number' || typeof v === 'bigint') {
 		const scalar = _resolveScalar(v);
-		if (scalar !== undefined) return scalar as Admit<T>;
+		if (scalar !== undefined)
+			return (_placeKind(scalar, isNodeValue(scalar) ? scalar.$type : scalar, leafKinds, branchKinds, defaultArm) ??
+				scalar) as Admit<T>;
 	}
 	if (typeof v === 'string') {
 		const leaf = _resolveBareText(v, [...leafKinds, ...branchKinds], refused, where, members);
@@ -633,11 +996,13 @@ function _resolveOne<T>(
 				? candidates[0]
 				: defaultArm !== undefined && candidates.includes(defaultArm)
 					? defaultArm
-					: undefined;
+					: typeof v === 'string'
+						? _armOfText(v, leafKinds, branchKinds, defaultArm)
+						: undefined;
 		if (target !== undefined && Array.isArray(v) && target in _wrapKindIds) {
 			return _wrapArray(target, v) as Admit<T>;
 		}
-		if (target !== undefined && _isFromKind(target)) return _resolveByKind(target, v) as Admit<T>;
+		if (target !== undefined && _buildsFrom(target)) return _resolveByName(target, v) as Admit<T>;
 		if (typeof v === 'string' && candidates.length > 0) {
 			_refuseMember(v, members, where);
 			throw new Error(
@@ -943,89 +1308,89 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 	const items = children.length === 1 && isNodeValue(children[0]) ? children : [children];
 	switch (kind) {
 		case 'package_clause':
-			return F.buildPackageClause(children[0] as Parameters<typeof F.buildPackageClause>[0]);
+			return (coerceToPackageClause as (child: unknown) => unknown)(children[0]);
 		case 'import_declaration':
-			return F.buildImportDeclaration(children[0] as Parameters<typeof F.buildImportDeclaration>[0]);
+			return (coerceToImportDeclaration as (child: unknown) => unknown)(children[0]);
 		case 'import_spec_list':
-			return F.buildImportSpecList(children[0] as Parameters<typeof F.buildImportSpecList>[0]);
+			return (coerceToImportSpecList as (child: unknown) => unknown)(children[0]);
 		case 'const_declaration':
-			return F.buildConstDeclaration(children[0] as Parameters<typeof F.buildConstDeclaration>[0]);
+			return (coerceToConstDeclaration as (child: unknown) => unknown)(children[0]);
 		case 'var_declaration':
-			return F.buildVarDeclaration(children[0] as Parameters<typeof F.buildVarDeclaration>[0]);
+			return (coerceToVarDeclaration as (child: unknown) => unknown)(children[0]);
 		case 'var_spec_list':
 			return (coerceToVarSpecList as (...args: readonly unknown[]) => unknown)(...items);
 		case 'type_parameter_list':
-			return F.buildTypeParameterList(children[0] as Parameters<typeof F.buildTypeParameterList>[0]);
+			return (coerceToTypeParameterList as (child: unknown) => unknown)(children[0]);
 		case 'parameter_list':
-			return F.buildParameterList(children[0] as Parameters<typeof F.buildParameterList>[0]);
+			return (coerceToParameterList as (child: unknown) => unknown)(children[0]);
 		case 'type_declaration':
-			return F.buildTypeDeclaration(children[0] as Parameters<typeof F.buildTypeDeclaration>[0]);
+			return (coerceToTypeDeclaration as (child: unknown) => unknown)(children[0]);
 		case 'expression_list':
 			return (coerceToExpressionList as (...args: readonly unknown[]) => unknown)(...items);
 		case 'parenthesized_type':
-			return F.buildParenthesizedType(children[0] as Parameters<typeof F.buildParenthesizedType>[0]);
+			return (coerceToParenthesizedType as (child: unknown) => unknown)(children[0]);
 		case 'type_arguments':
-			return F.buildTypeArguments(children[0] as Parameters<typeof F.buildTypeArguments>[0]);
+			return (coerceToTypeArguments as (child: unknown) => unknown)(children[0]);
 		case 'pointer_type':
-			return F.buildPointerType(children[0] as Parameters<typeof F.buildPointerType>[0]);
+			return (coerceToPointerType as (child: unknown) => unknown)(children[0]);
 		case 'implicit_length_array_type':
-			return F.buildImplicitLengthArrayType(children[0] as Parameters<typeof F.buildImplicitLengthArrayType>[0]);
+			return (coerceToImplicitLengthArrayType as (child: unknown) => unknown)(children[0]);
 		case 'slice_type':
-			return F.buildSliceType(children[0] as Parameters<typeof F.buildSliceType>[0]);
+			return (coerceToSliceType as (child: unknown) => unknown)(children[0]);
 		case 'struct_type':
-			return F.buildStructType(children[0] as Parameters<typeof F.buildStructType>[0]);
+			return (coerceToStructType as (child: unknown) => unknown)(children[0]);
 		case 'negated_type':
-			return F.buildNegatedType(children[0] as Parameters<typeof F.buildNegatedType>[0]);
+			return (coerceToNegatedType as (child: unknown) => unknown)(children[0]);
 		case 'field_declaration_list':
-			return F.buildFieldDeclarationList(children[0] as Parameters<typeof F.buildFieldDeclarationList>[0]);
+			return (coerceToFieldDeclarationList as (child: unknown) => unknown)(children[0]);
 		case 'interface_type':
-			return F.buildInterfaceType(children[0] as Parameters<typeof F.buildInterfaceType>[0]);
+			return (coerceToInterfaceType as (child: unknown) => unknown)(children[0]);
 		case 'type_elem':
 			return (coerceToTypeElem as (...args: readonly unknown[]) => unknown)(...items);
 		case 'block':
-			return F.buildBlock(children[0] as Parameters<typeof F.buildBlock>[0]);
+			return (coerceToBlock as (child: unknown) => unknown)(children[0]);
 		case 'statement_list':
-			return F.buildStatementList(children[0] as Parameters<typeof F.buildStatementList>[0]);
+			return (coerceToStatementList as (child: unknown) => unknown)(children[0]);
 		case 'expression_statement':
-			return F.buildExpressionStatement(children[0] as Parameters<typeof F.buildExpressionStatement>[0]);
+			return (coerceToExpressionStatement as (child: unknown) => unknown)(children[0]);
 		case 'inc_statement':
-			return F.buildIncStatement(children[0] as Parameters<typeof F.buildIncStatement>[0]);
+			return (coerceToIncStatement as (child: unknown) => unknown)(children[0]);
 		case 'dec_statement':
-			return F.buildDecStatement(children[0] as Parameters<typeof F.buildDecStatement>[0]);
+			return (coerceToDecStatement as (child: unknown) => unknown)(children[0]);
 		case 'empty_labeled_statement':
-			return F.buildEmptyLabeledStatement(children[0] as Parameters<typeof F.buildEmptyLabeledStatement>[0]);
+			return (coerceToEmptyLabeledStatement as (child: unknown) => unknown)(children[0]);
 		case 'break_statement':
-			return F.buildBreakStatement(children[0] as Parameters<typeof F.buildBreakStatement>[0]);
+			return (coerceToBreakStatement as (child: unknown) => unknown)(children[0]);
 		case 'continue_statement':
-			return F.buildContinueStatement(children[0] as Parameters<typeof F.buildContinueStatement>[0]);
+			return (coerceToContinueStatement as (child: unknown) => unknown)(children[0]);
 		case 'goto_statement':
-			return F.buildGotoStatement(children[0] as Parameters<typeof F.buildGotoStatement>[0]);
+			return (coerceToGotoStatement as (child: unknown) => unknown)(children[0]);
 		case 'return_statement':
-			return F.buildReturnStatement(children[0] as Parameters<typeof F.buildReturnStatement>[0]);
+			return (coerceToReturnStatement as (child: unknown) => unknown)(children[0]);
 		case 'go_statement':
-			return F.buildGoStatement(children[0] as Parameters<typeof F.buildGoStatement>[0]);
+			return (coerceToGoStatement as (child: unknown) => unknown)(children[0]);
 		case 'defer_statement':
-			return F.buildDeferStatement(children[0] as Parameters<typeof F.buildDeferStatement>[0]);
+			return (coerceToDeferStatement as (child: unknown) => unknown)(children[0]);
 		case 'default_case':
-			return F.buildDefaultCase(children[0] as Parameters<typeof F.buildDefaultCase>[0]);
+			return (coerceToDefaultCase as (child: unknown) => unknown)(children[0]);
 		case 'select_statement':
 			return (coerceToSelectStatement as (...args: readonly unknown[]) => unknown)(...items);
 		case 'parenthesized_expression':
-			return F.buildParenthesizedExpression(children[0] as Parameters<typeof F.buildParenthesizedExpression>[0]);
+			return (coerceToParenthesizedExpression as (child: unknown) => unknown)(children[0]);
 		case 'call_expression':
-			return F.buildCallExpression(children[0] as Parameters<typeof F.buildCallExpression>[0]);
+			return (coerceToCallExpression as (child: unknown) => unknown)(children[0]);
 		case 'variadic_argument':
-			return F.buildVariadicArgument(children[0] as Parameters<typeof F.buildVariadicArgument>[0]);
+			return (coerceToVariadicArgument as (child: unknown) => unknown)(children[0]);
 		case 'special_argument_list':
-			return F.buildSpecialArgumentList(children[0] as Parameters<typeof F.buildSpecialArgumentList>[0]);
+			return (coerceToSpecialArgumentList as (child: unknown) => unknown)(children[0]);
 		case 'argument_list':
-			return F.buildArgumentList(children[0] as Parameters<typeof F.buildArgumentList>[0]);
+			return (coerceToArgumentList as (child: unknown) => unknown)(children[0]);
 		case 'literal_value':
-			return F.buildLiteralValue(children[0] as Parameters<typeof F.buildLiteralValue>[0]);
+			return (coerceToLiteralValue as (child: unknown) => unknown)(children[0]);
 		case 'literal_element':
-			return F.buildLiteralElement(children[0] as Parameters<typeof F.buildLiteralElement>[0]);
+			return (coerceToLiteralElement as (child: unknown) => unknown)(children[0]);
 		case 'raw_string_literal':
-			return F.buildRawStringLiteral(children[0] as Parameters<typeof F.buildRawStringLiteral>[0]);
+			return (coerceToRawStringLiteral as (child: unknown) => unknown)(children[0]);
 		case 'interpreted_string_literal':
 			return (coerceToInterpretedStringLiteral as (...args: readonly unknown[]) => unknown)(...items);
 		case 'import_specs':
@@ -1053,15 +1418,15 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 		case 'const_declaration_arm':
 			return (coerceToConstDeclarationArm as (...args: readonly unknown[]) => unknown)(...items);
 		case 'type_declaration_arm':
-			return F.buildTypeDeclarationArm(children[0] as Parameters<typeof F.buildTypeDeclarationArm>[0]);
+			return (coerceToTypeDeclarationArm as (child: unknown) => unknown)(children[0]);
 		case 'field_declaration_arm':
-			return F.buildFieldDeclarationArm(children[0] as Parameters<typeof F.buildFieldDeclarationArm>[0]);
+			return (coerceToFieldDeclarationArm as (child: unknown) => unknown)(children[0]);
 		case 'channel_type_bidirectional':
-			return F.buildChannelTypeBidirectional(children[0] as Parameters<typeof F.buildChannelTypeBidirectional>[0]);
+			return (coerceToChannelTypeBidirectional as (child: unknown) => unknown)(children[0]);
 		case 'channel_type_send_only':
-			return F.buildChannelTypeSendOnly(children[0] as Parameters<typeof F.buildChannelTypeSendOnly>[0]);
+			return (coerceToChannelTypeSendOnly as (child: unknown) => unknown)(children[0]);
 		case 'channel_type_receive_only':
-			return F.buildChannelTypeReceiveOnly(children[0] as Parameters<typeof F.buildChannelTypeReceiveOnly>[0]);
+			return (coerceToChannelTypeReceiveOnly as (child: unknown) => unknown)(children[0]);
 		case 'type_constraint':
 			return (coerceToTypeConstraint as (...args: readonly unknown[]) => unknown)(...items);
 		default:
@@ -1083,32 +1448,39 @@ function _resolveOneBranch<T>(
 	v: _LooseFieldInput,
 	kind: string,
 	altKinds?: readonly (string | number)[],
-	optionalSlot?: boolean,
+	emptyIsAbsent?: boolean,
 	options?: object
 ): Admit<T> {
 	if (v === undefined || v === null) return v as Admit<T>;
-	if (optionalSlot === true && Array.isArray(v) && v.length === 0 && !isNodeValue(v)) return undefined as Admit<T>;
+	if (emptyIsAbsent === true && Array.isArray(v) && v.length === 0 && !isNodeValue(v)) return undefined as Admit<T>;
 	const tagged = _splitTag(v);
 	if (tagged !== undefined) {
 		const kn = _fromOfTag(tagged.tag, [kind, ...(_wrapItemKinds[kind] ?? [])]);
-		if (kn !== kind && kind in _wrapKindIds)
+		if (kn !== kind && (kind in _wrapKindIds || _takesBare(kind, kn)))
 			return _resolveOneBranch<T>(_resolveByName(kn, tagged.rest, options) as _LooseFieldInput, kind, altKinds);
 	}
 	if (isNodeValue(v)) {
 		if (Array.isArray(v) && _isUnfitList(v, [kind], altKinds))
-			return _resolveOneBranch<T>([...v], kind, altKinds, optionalSlot, options);
+			return _resolveOneBranch<T>([...v], kind, altKinds, emptyIsAbsent, options);
 		const wrapId = _wrapKindIds[kind];
 		if (wrapId !== undefined && v.$type !== wrapId) {
 			if (altKinds !== undefined && altKinds.some((k) => k === v.$type)) return v as Admit<T>;
 			return _wrapWithChildren(kind, [v]) as Admit<T>;
 		}
+		if (
+			wrapId === undefined &&
+			_buildsFrom(kind) &&
+			_takesBare(kind, KIND_NAMES.get(v.$type)) &&
+			altKinds?.some((k) => k === v.$type) !== true
+		)
+			return _resolveByName(kind, v, options) as Admit<T>;
 		return v as Admit<T>;
 	}
 	if (Array.isArray(v) && kind in _wrapKindIds) {
 		return _wrapArray(kind, v) as Admit<T>;
 	}
-	if ((typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean') && _isFromKind(kind)) {
-		return _resolveByKind(kind, v, options) as Admit<T>;
+	if ((typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean') && _buildsFrom(kind)) {
+		return _resolveByName(kind, v, options) as Admit<T>;
 	}
 	if (typeof v === 'object' && !Array.isArray(v)) {
 		const tagged = _splitTag(v);
@@ -1352,8 +1724,22 @@ const _K22: readonly string[] = ['type_case', 'default_case'];
 const _K23: readonly string[] = ['communication_case', 'default_case'];
 const _K24: readonly string[] = ['send_statement', 'receive_statement'];
 const _K25: readonly string[] = ['call_expression_arm1', 'call_expression_arm2'];
-const _K26: readonly string[] = ['trailingComma'];
-const _K27: readonly string[] = [
+const _K26: readonly string[] = [
+	'generic_type',
+	'qualified_type',
+	'struct_type',
+	'interface_type',
+	'array_type',
+	'slice_type',
+	'map_type',
+	'channel_type_bidirectional',
+	'channel_type_send_only',
+	'function_type',
+	'negated_type',
+	'parenthesized_type'
+];
+const _K27: readonly string[] = ['trailingComma'];
+const _K28: readonly string[] = [
 	'map_type',
 	'slice_type',
 	'array_type',
@@ -1362,7 +1748,7 @@ const _K27: readonly string[] = [
 	'generic_type',
 	'qualified_type'
 ];
-const _K28: readonly string[] = [
+const _K29: readonly string[] = [
 	'unary_expression',
 	'binary_expression',
 	'selector_expression',
@@ -1401,11 +1787,11 @@ const _K28: readonly string[] = [
 	'parenthesized_expression',
 	'literal_value'
 ];
-const _K29: readonly string[] = ['interpreted_string_literal_content'];
-const _K30: readonly string[] = ['parameter_declaration', 'variadic_parameter_declaration'];
-const _K31: readonly string[] = ['type_spec', 'type_alias'];
-const _K32: readonly string[] = ['method_elem', 'type_elem'];
-const _K33: readonly string[] = [
+const _K30: readonly string[] = ['interpreted_string_literal_content'];
+const _K31: readonly string[] = ['parameter_declaration', 'variadic_parameter_declaration'];
+const _K32: readonly string[] = ['type_spec', 'type_alias'];
+const _K33: readonly string[] = ['method_elem', 'type_elem'];
+const _K34: readonly string[] = [
 	'unary_expression',
 	'binary_expression',
 	'selector_expression',
@@ -1444,8 +1830,8 @@ const _K33: readonly string[] = [
 	'parenthesized_expression',
 	'variadic_argument'
 ];
-const _K34: readonly string[] = ['literal_element', 'keyed_element'];
-const _K35: readonly string[] = ['pointer_type', 'qualified_type', 'generic_type'];
+const _K35: readonly string[] = ['literal_element', 'keyed_element'];
+const _K36: readonly string[] = ['pointer_type', 'qualified_type', 'generic_type'];
 const _S0: ReadonlyMap<string, string> = new Map([
 	['break', 'is a reserved word'],
 	['default', 'is a reserved word'],
@@ -3838,7 +4224,9 @@ export function coerceToSpecialArgumentList(
 	return F.buildSpecialArgumentList(
 		_child === undefined
 			? undefined
-			: _resolveByKind('special_argument_list_group', _child as _LooseFieldInput, options[0])
+			: (_resolveByKind('special_argument_list_group', _child as _LooseFieldInput, options[0]) as ReturnType<
+					_FromMap['special_argument_list_group']
+				>)
 	);
 }
 
@@ -4052,7 +4440,21 @@ export function coerceToTypeAssertionExpression(
 export function resolveTypeConversionExpression_type(
 	value: T.TypeConversionExpression.LooseConfig['type']
 ): Admit<T.TypeConversionExpression['_type']> {
-	return _resolveOne<T.Type>(value, _K9, _K11, undefined, _S0, 'TypeConversionExpression.type');
+	return _resolveOne<
+		| T.Identifier
+		| T.GenericType
+		| T.QualifiedType
+		| T.StructType
+		| T.InterfaceType
+		| T.ArrayType
+		| T.SliceType
+		| T.MapType
+		| T.ChannelTypeBidirectional
+		| T.ChannelTypeSendOnly
+		| T.FunctionType
+		| T.NegatedType
+		| T.ParenthesizedType
+	>(value, _K9, _K26, undefined, _S0, 'TypeConversionExpression.type');
 }
 
 export function resolveTypeConversionExpression_operand(
@@ -4140,7 +4542,7 @@ export function resolveCompositeLiteral_type(
 		| T.Identifier
 		| T.GenericType
 		| T.QualifiedType
-	>(value, _K9, _K27, undefined, _S0, 'CompositeLiteral.type');
+	>(value, _K9, _K28, undefined, _S0, 'CompositeLiteral.type');
 }
 
 export function resolveCompositeLiteral_body(
@@ -4217,7 +4619,7 @@ export function resolveLiteralElement_content(
 ): Admit<T.LiteralElement['_content']> {
 	return coerceMixedEnumStorage(
 		_resolveKindEnum(value, [], () =>
-			_resolveOne<T.Expression | T.LiteralValue>(value, _K13, _K28, 'literal_value', _S0, 'LiteralElement.content')
+			_resolveOne<T.Expression | T.LiteralValue>(value, _K13, _K29, 'literal_value', _S0, 'LiteralElement.content')
 		),
 		[]
 	);
@@ -4240,7 +4642,7 @@ export function coerceToLiteralElement(input: T.LiteralElement.Loose): ReturnTyp
 					_resolveOne<T.Expression | T.LiteralValue>(
 						configFieldOr(input, 'content', () => input, TSKindId.LiteralElement),
 						_K13,
-						_K28,
+						_K29,
 						'literal_value',
 						_S0,
 						'LiteralElement.content'
@@ -4552,7 +4954,7 @@ export function coerceToInterpretedStringLiteral(
 	return F.buildInterpretedStringLiteral(
 		...(_resolveMany<T.InterpretedStringLiteralContent | T.EscapeSequence>(
 			_elems,
-			_K29,
+			_K30,
 			_super_escape_sequence,
 			'escape_sequence_arm1'
 		) as unknown as Parameters<typeof F.buildInterpretedStringLiteral>)
@@ -5609,7 +6011,7 @@ export function coerceToParameterListElements(
 		...(_listElements(
 			_elems,
 			undefined,
-			(els) => _resolveMany<T.ParameterDeclaration | T.VariadicParameterDeclaration>(els, _K0, _K30),
+			(els) => _resolveMany<T.ParameterDeclaration | T.VariadicParameterDeclaration>(els, _K0, _K31),
 			['parameter_declaration', 'variadic_parameter_declaration']
 		) as unknown as NonEmptyArray<Admit<T.ParameterDeclaration | T.VariadicParameterDeclaration>>)
 	);
@@ -5644,7 +6046,7 @@ export function coerceToTypeDeclarationElements(
 	const _elems = restItems(_rest);
 	return (F.buildTypeDeclarationElements as (...args: unknown[]) => ReturnType<typeof F.buildTypeDeclarationElements>)(
 		options,
-		...(_listElements(_elems, undefined, (els) => _resolveMany<T.TypeSpec | T.TypeAlias>(els, _K0, _K31), [
+		...(_listElements(_elems, undefined, (els) => _resolveMany<T.TypeSpec | T.TypeAlias>(els, _K0, _K32), [
 			'type_spec',
 			'type_alias'
 		]) as unknown as NonEmptyArray<Admit<T.TypeSpec | T.TypeAlias>>)
@@ -5740,7 +6142,7 @@ export function coerceToInterfaceElems(...input: T.InterfaceElems.LooseArgs): Re
 	const _elems = restItems(_rest);
 	return (F.buildInterfaceElems as (...args: unknown[]) => ReturnType<typeof F.buildInterfaceElems>)(
 		options,
-		...(_listElements(_elems, undefined, (els) => _resolveMany<T.MethodElem | T.TypeElem>(els, _K0, _K32), [
+		...(_listElements(_elems, undefined, (els) => _resolveMany<T.MethodElem | T.TypeElem>(els, _K0, _K33), [
 			'method_elem',
 			'type_elem'
 		]) as unknown as NonEmptyArray<Admit<T.MethodElem | T.TypeElem>>)
@@ -5928,7 +6330,7 @@ export function coerceToArgumentListElements(
 						_resolveMany<T.Expression | T.VariadicArgument>(
 							_v,
 							_K13,
-							_K33,
+							_K34,
 							undefined,
 							_S0,
 							'ArgumentListElements.items'
@@ -6062,7 +6464,7 @@ export function coerceToLiteralValueElements(
 	const _elems = restItems(_rest);
 	return (F.buildLiteralValueElements as (...args: unknown[]) => ReturnType<typeof F.buildLiteralValueElements>)(
 		options,
-		...(_listElements(_elems, undefined, (els) => _resolveMany<T.LiteralElement | T.KeyedElement>(els, _K0, _K34), [
+		...(_listElements(_elems, undefined, (els) => _resolveMany<T.LiteralElement | T.KeyedElement>(els, _K0, _K35), [
 			'literal_element',
 			'keyed_element'
 		]) as unknown as NonEmptyArray<Admit<T.LiteralElement | T.KeyedElement>>)
@@ -6312,7 +6714,7 @@ export function resolveFieldDeclarationArm_type(
 		| T.Identifier
 		| T.QualifiedType
 		| T.GenericType
-	>(value, _K9, _K35, undefined, _S0, 'FieldDeclarationArm.type');
+	>(value, _K9, _K36, undefined, _S0, 'FieldDeclarationArm.type');
 }
 
 export function coerceToFieldDeclarationArm<const I extends T.FieldDeclarationArm.Loose>(
@@ -6335,7 +6737,7 @@ export function coerceToFieldDeclarationArm(
 		>(
 			configFieldOr(input, 'type', () => input, TSKindId.FieldDeclarationArm),
 			_K9,
-			_K35,
+			_K36,
 			undefined,
 			_S0,
 			'FieldDeclarationArm.type'

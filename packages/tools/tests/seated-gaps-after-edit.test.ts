@@ -219,7 +219,7 @@ describe('a rebuilt list takes the options\' layout, keeping its trailing delimi
 		expect(parameters.$with.elements(rust.build.parametersElements(a, c, b)).$render()).toBe('(a: u8,\n\nc: u16, b: i8,)');
 	});
 
-	it('keeps the trailing delimiter beside an edited last parameter', () => {
+	it('keeps the trailing delimiter beside an edited last parameter, and takes that of a list given in its place', () => {
 		const item = rust.parse('fn f(\n    a: u8,\n    b: i8,\n) {}\n').statements()[0];
 		if (item === undefined || typeof item === 'number' || !rust.is.functionItem(item)) throw new Error('expected a function item');
 		const parameters = item.$query().$descendants.ofType(rust.kinds.Parameters).at(0)!;
@@ -231,6 +231,7 @@ describe('a rebuilt list takes the options\' layout, keeping its trailing delimi
 		if (a === undefined || typeof a === 'number' || !rust.is.parameter(a)) throw new Error('expected a parameter');
 		if (b === undefined || typeof b === 'number' || !rust.is.parameter(b)) throw new Error('expected a parameter');
 		const edited = b.$with.type(a.type());
-		expect(parameters.$with.elements(rust.build.parametersElements(a, edited)).$render()).toBe('(a: u8, b: u8,)');
+		expect(parameters.$with.elements(list.$with.items(a, edited)).$render()).toBe('(a: u8, b: u8,)');
+		expect(parameters.$with.elements(rust.build.parametersElements(a, edited)).$render()).toBe('(a: u8, b: u8)');
 	});
 });

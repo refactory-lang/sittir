@@ -1,4 +1,5 @@
-# Construct x language matrix for the portable features proposal. One row per vocabulary kind (K) or member (M).
+# Construct x language matrix of the portable features. One row per vocabulary kind (K) or member (M).
+# The paper rules agree with the measured claims on 92% of rows for Go and 94% for C.
 # Cells: H has, L lacks, D different shape (the language spells the construct on another node).
 # Measured from bindings claims through derive(): p r t (the stable grammars) and go c (probe bindings on probe/feature-scrub).
 #   A measured cell is H when the grammar claims the path (or routes the member); otherwise the paper judgment says L or D.

@@ -5,9 +5,9 @@ import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { readFileSync } from 'node:fs';
 import { compileGrammar } from '../../compiler/compile.ts';
 import { allGrammars, grammarPackage } from '../../grammars.ts';
-import { listOptionKeys, listSlotHints, listViewHint, listViewPlanOf } from '../factories.ts';
+import { heldArgumentsText, listOptionKeys, listSlotHints, listViewHint, listViewPlanOf } from '../factories.ts';
 
-const compact = (text: string): string => text.replace(/\s+/g, '').replace(/<\|/g, '<');
+const compact = (text: string): string => text.replace(/\s+/g, '').replace(/<[|(]/g, '<').replace(/\)>/g, '>');
 
 const keysOf = (text: string): string[] => [...text.matchAll(/\b(separator|delimiter)\??:/g)].map((m) => m[1]!).sort();
 
@@ -83,20 +83,20 @@ describe('every kind that reads as a list is stamped, wired and typed from one f
 		it(`${grammar}: every slot that holds a list is stamped with its held kind's builder arguments and wired to its builder`, () => {
 			const nodeMap = nodeMaps[grammar]!;
 			const types = typeSources(grammar);
-			const parents = [...nodeMap.nodes.values()].filter((node) => listSlotHints(node, nodeMap).length > 0);
+			const parents = [...nodeMap.nodes.values()].filter((node) => listSlotHints(node, { nodeMap }).length > 0);
 			if (['rust', 'python', 'typescript'].includes(grammar)) expect(parents.length).toBeGreaterThan(0);
 			for (const node of parents) {
 				const block = compact(interfaceBlock(types, node.typeName));
-				for (const hint of listSlotHints(node, nodeMap)) {
+				for (const hint of listSlotHints(node, { nodeMap })) {
 					expect(compact(types), `${hint.kind.typeName} builder arguments`).toContain(`exportnamespace${hint.kind.typeName}{`);
-					expect(block, `${node.kind}.${hint.slot}`).toContain(`readonly${hint.slot}:ListSlotHint<T.${hint.kind.typeName}.BuildArgs${hint.empty ? '|[]' : ''}>;`);
+					expect(block, `${node.kind}.${hint.slot}`).toContain(`readonly${hint.slot}:ListSlotHint<${compact(heldArgumentsText(hint.holder, hint.kind, 'BuildArgs', nodeMap, kindEntriesOf[grammar]!))}${{ refused: '', cleared: ',true', kept: '|[readonly[]]', emptied: '|[]|[readonly[]]' }[hint.empty]}>;`);
 				}
 			}
 			const stamped = [...types.matchAll(/readonly \$listSlots: \{/g)];
 			expect(stamped).toHaveLength(parents.length);
 			const setters = read(grammar, 'factories/setters.ts');
-			const wired = [...setters.matchAll(/kind: TSKindId\.(\w+) as const,\s*items: '(\w+)',\s*(?:nests: true,\s*)?optional: (?:true|false),\s*make:/g)];
-			expect(wired).toHaveLength(parents.reduce((total, node) => total + listSlotHints(node, nodeMap).length, 0));
+			const wired = [...setters.matchAll(/kind: TSKindId\.(\w+) as const,\s*items: '(\w+)',\s*(?:nests: true,\s*)?optional: (?:true|false),\s*(?:empty: \(\) => [\w.()]+,\s*)?make:/g)];
+			expect(wired).toHaveLength(parents.reduce((total, node) => total + listSlotHints(node, { nodeMap }).length, 0));
 			for (const [, kind, items] of wired) expect(functionsOf(setters, new RegExp(`^function with${kind}\\(`)).join(''), `${kind}.${items} takes the list's items`).toContain(`case '${items}':`);
 		});
 	}

@@ -1,9 +1,9 @@
 {
 	"parser": {
-		"source": "0302777e006020c1a9034f0e29a52192dd985bdfd5ccadd06d6dfa812b5ba6c4",
-		"wasm": "475e217b3f48e335523dac7880668d86d260f0c2ab0334dfc333b39f5af480ce"
+		"source": "d4c14cc8185167f5757b8a8e66afe0b9d792de32a540e4d61e8df2a279ff27ae",
+		"wasm": "2dbdf0d4e1f535dfb15ac52454270d958a0c4a3fab515970bbaea2a65491b3c7"
 	},
-	"inputs": "761750b60d86c70e11179b72bbf1270ed7044d01ace15022bc8fd0e5cf040982",
+	"inputs": "2c83cb8c0b4d20b6d4dffa15bc208244516b2ea740ffda6bc95a78954399e4d3",
 	"seams": [
 		{"seam":"_argument_list_optional1:members.0","next":"proven"},
 		{"seam":"_argument_list_optional1:members.1/content/members.1","next":"proven"},
@@ -51,7 +51,8 @@
 		{"seam":"binary_expression:members.9/members.2","previous":"proven","next":"proven"},
 		{"seam":"block:members.1","next":"proven"},
 		{"seam":"block:members.1/content","next":"proven"},
-		{"seam":"cast_expression_arm:members.3","next":"proven"},
+		{"seam":"cast_expression:members.3","next":"proven"},
+		{"seam":"cast_expression:members.3/members.1","next":"proven"},
 		{"seam":"constructor_body:members.2","next":"proven"},
 		{"seam":"constructor_body:members.2/content","next":"proven"},
 		{"seam":"dimensions_expr:members.2","next":"proven"},
@@ -91,7 +92,9 @@
 		{"seam":"ternary_expression:members.2","next":"proven"},
 		{"seam":"ternary_expression:members.4","next":"proven"},
 		{"seam":"throw_statement:members.1","next":"proven"},
+		{"seam":"unary_expression:members.0/members.0","next":"proven"},
 		{"seam":"unary_expression:members.0/members.1","previous":"proven","next":"proven"},
+		{"seam":"unary_expression:members.1/members.0","next":"proven"},
 		{"seam":"unary_expression:members.1/members.1","previous":"proven","next":"proven"},
 		{"seam":"unary_expression:members.2/members.1","next":"proven"},
 		{"seam":"unary_expression:members.3/members.1","next":"proven"},

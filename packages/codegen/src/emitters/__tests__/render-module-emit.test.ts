@@ -1,3 +1,5 @@
+import { rustLayoutKinds } from '../../compiler/model/layout-kinds.ts';
+import type { RenderOptionsEmitInput } from '../inputs/render-options.ts';
 /**
  * render-module-emit.test.ts — unit tests for Phase 1 typed node emission.
  *
@@ -106,8 +108,8 @@ let _rustTemplatesRs: string | undefined;
 let _typescriptNodeRs: string | undefined;
 /** The rust kind entries the cached emit was produced from. */
 let _rustKindEntries: ReturnType<typeof collectKindEntries> | undefined;
-/** The `options.rs` each cached emit produced beside its nodes, by grammar. */
-const _optionsRs = new Map<string, string>();
+/** The `options.rs` input each cached emit produced beside its nodes, by grammar. */
+const _optionsInput = new Map<string, RenderOptionsEmitInput>();
 
 const _models = new Map<string, ReturnType<typeof buildModel>>();
 
@@ -135,23 +137,13 @@ async function getNodeRsForGrammar(grammar: 'rust' | 'typescript' | 'scm' | 'pyt
 		generatedIdTables,
 		{ ...grammarRenderInputs(grammar, { renderRules, renderAs: raw.renderAs, options: raw.options, joins }), envelopePins: undefined }
 	);
-	_optionsRs.set(grammar, emit.optionsRs.contents);
+	_optionsInput.set(grammar, emit.optionsInput);
 	return emit.nodeRs.contents;
 }
 
-function kindFlagTable(optionsRs: string): number[] {
-	const table = /pub static KIND_FLAGS: &\[KindFlags\] = &\[([^\]]*)\];/.exec(optionsRs)![1]!;
-	return [...table.matchAll(/KindFlags\((\d+)\)/g)].map(([, bits]) => Number(bits));
-}
-
-async function getRustOptionsRs(): Promise<string> {
+async function getRustOptions(): Promise<RenderOptionsEmitInput> {
 	await getRustTemplatesRs();
-	return _optionsRs.get('rust')!;
-}
-
-async function getTypescriptOptionsRs(): Promise<string> {
-	await getTypescriptNodeRs();
-	return _optionsRs.get('typescript')!;
+	return _optionsInput.get('rust')!;
 }
 
 async function getRustTemplatesRs(): Promise<string> {
@@ -581,9 +573,9 @@ describe('the typed sink replaces the mark-based Display path', () => {
 	});
 
 	it('writes nothing for a depth token alone from its own render, and tests no other node', async () => {
-		const [nodeRs, optionsRs] = await Promise.all([getRustTemplatesRs(), getRustOptionsRs()]);
-		const ids = ['INDENT_KIND', 'DEDENT_KIND'].map((name) => optionsRs.match(new RegExp(`pub const ${name}: KindId = KindId\\((\\d+)\\);`))?.[1]);
-		expect(ids.every((id) => id !== undefined && id !== '0')).toBe(true);
+		const [nodeRs, options] = await Promise.all([getRustTemplatesRs(), getRustOptions()]);
+		const ids = [options.indentId, options.dedentId];
+		expect(ids.every((id) => id !== 0)).toBe(true);
 		for (const id of ids) {
 			expect(nodeRs).toMatch(
 				new RegExp(
@@ -605,29 +597,18 @@ describe('the typed sink replaces the mark-based Display path', () => {
 	});
 
 	it('seats a wrapper through a SeatPath: its unfielded content, or the child its field tags', async () => {
-		const optionsRs = await getRustOptionsRs();
-		const table = optionsRs.slice(optionsRs.indexOf('pub static SEAT_WRAPPERS: &[Option<SeatPath>] = &['));
-		const cells = table
-			.slice(table.indexOf('\n') + 1, table.indexOf('];'))
-			.split(',')
-			.map((c) => c.trim())
-			.filter(Boolean);
-		expect(cells).toContain('Some(SeatPath::Content)');
-		expect(cells.some((c) => /^Some\(SeatPath::Field\(FieldId\([1-9]\d*\)\)\)$/.test(c))).toBe(true);
-		expect(cells.every((c) => c === 'None' || c === 'Some(SeatPath::Content)' || /^Some\(SeatPath::Field\(FieldId\([1-9]\d*\)\)\)$/.test(c))).toBe(true);
+		const { seatWrappers } = await getRustOptions();
+		const cells = seatWrappers.filter((cell) => cell !== null);
+		expect(cells.some((cell) => cell.via === 'content')).toBe(true);
+		expect(cells.some((cell) => cell.via === 'field' && cell.field > 0)).toBe(true);
+		expect(cells.every((cell) => cell.via === 'content' || cell.field > 0)).toBe(true);
 	});
 
 	it('fills seated sibling gaps through one dense per-slot kind table and a core call; no per-list match block', async () => {
 		const nodeRs = await getRustTemplatesRs();
-		const optionsRs = await getRustOptionsRs();
-		const table = optionsRs.slice(optionsRs.indexOf('pub static SEATS_SOURCE_FILE_STATEMENTS: &[Option<SiteId>] = &['));
-		const cells = table
-			.slice(table.indexOf('\n') + 1, table.indexOf('];'))
-			.split(',')
-			.map((c) => c.trim())
-			.filter(Boolean);
-		expect(cells.filter((c) => c !== 'None').length).toBeGreaterThan(0);
-		expect(cells.every((c) => c === 'None' || /^Some\(SiteId\(\d+\)\)$/.test(c))).toBe(true);
+		const { seatTables } = await getRustOptions();
+		const cells = seatTables.find((table) => table.name === 'SEATS_SOURCE_FILE_STATEMENTS')!.cells;
+		expect(cells.filter((cell) => cell !== null).length).toBeGreaterThan(0);
 		expect(prepareBody(nodeRs, 'SourceFile')).toContain(
 			'::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.statements, overlay, options::SEATS_SOURCE_FILE_STATEMENTS, ctx);'
 		);
@@ -1156,11 +1137,9 @@ describe('a token that writes a seam in place of text', () => {
 		const { kindEntries } = await modelFor('typescript');
 		const seam = extractFnBody(await getTypescriptNodeRs(), 'render_automatic_semicolon').match(/w\.seam\(([^)]+)\)/)?.[1];
 		expect(seam).toBeDefined();
-		const options = await getTypescriptOptionsRs();
-		const table = options.slice(options.indexOf('pub static TOKEN_SEAMS: &[Option<::sittir_core::layout_kinds::LayoutKinds>] = &['));
-		const cells = table.slice(table.indexOf('= &[') + 4, table.indexOf('];')).split(',').map((cell) => cell.trim()).filter((cell) => cell !== '');
-		expect(cells[findKindEntry(kindEntries, 'automatic_semicolon')!.id]).toBe(`Some(${seam})`);
-		expect(options).toContain('token_seams: TOKEN_SEAMS,');
+		await getTypescriptNodeRs();
+		const stamped = _optionsInput.get('typescript')!.tokenSeams[findKindEntry(kindEntries, 'automatic_semicolon')!.id!];
+		expect(stamped === null || stamped === undefined ? undefined : rustLayoutKinds(stamped)).toBe(seam);
 	});
 });
 
@@ -1225,7 +1204,7 @@ describe('the kind flag table', () => {
 	it('flags a kind holding its own text under every id its read admits it by', async () => {
 		const OWN_TEXT = 8;
 		await getNodeRsForGrammar('regex');
-		const flags = kindFlagTable(_optionsRs.get('regex')!);
+		const flags = _optionsInput.get('regex')!.kindFlags;
 		const { kindEntries } = await modelFor('regex');
 		const ownText = (kind: string) => ((flags[kindEntries.find((entry) => entry.kind === kind)!.id!] ?? 0) & OWN_TEXT) !== 0;
 		expect(['unicode_property', '_unicode_property_name', 'control_escape', 'pattern'].filter(ownText)).toEqual(['unicode_property', '_unicode_property_name', 'control_escape']);

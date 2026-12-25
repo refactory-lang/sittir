@@ -73,7 +73,7 @@ describe.each(storages)("a callback's builders, in %s storage", (nodeStorage) =>
 	it('allocate nothing in the arena and leave no engine in scope', () => {
 		const { build } = draftOf(engine);
 		const before = engine.diagnostics.arenaMemory?.();
-		build.functionItem({ name: 'f', parameters: [build.parameter({ name: 'a', type: 'A' })], body: build.block({ statements: [build.expressionStatement.withSemi('x')] }) });
+		build.functionItem({ name: 'f', parameters: [build.parameter({ name: 'a', type: 'A' })], body: build.block({ statements: [build.expressionStatement.terminated('x')] }) });
 		expect(engine.diagnostics.arenaMemory?.()).toEqual(before);
 		expect(currentHandle()).toBeUndefined();
 	});

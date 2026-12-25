@@ -34,7 +34,7 @@ Each stage starts with a census, sent to brainstorm before any code: the sites t
 
 ## Stage 2: the grammar bindings reach the parser
 
-Ruled: everything in the grammar bindings except kind renames reaches the parser (field renames, wraps, splits, merges and aliases, patches). Replaced for kind renames (the maintainer, 2026-11-20: "Kind renames reach the parser"): every derived kind rename reaches the parser too, so a kind has its converged name at every level; see the grammar rule library spec. Kind renames stay out, so low-level kind names stay upstream's and the portable layer maps them. Claims resolve through field renames as they do through kind renames. A merge is one kind with one builder, and needs the kinds' templates to agree (the maintainer, 2026-11-30); see "A fold is one kind with one builder" in the portable generated builders spec.
+Ruled: everything in the grammar bindings except kind renames reaches the parser (field renames, wraps, splits, merges and aliases, patches). Replaced for kind renames (the maintainer, 2026-11-20: "Kind renames reach the parser"): every derived kind rename reaches the parser too, so a kind has its converged name at every level; see [shared grammar rules](../specs/2026-12-25-grammar-rules-design.md#4-kind-renames-reach-the-parser). Claims resolve through field renames as they do through kind renames. A merge is one kind with one builder, and needs the kinds' templates to agree (the maintainer, 2026-11-30); see "A fold is one kind with one builder" in the portable generated builders spec.
 
 A derived kind rename whose target is an existing kind or display name is a merge, not a rename: typescript's `private_property_identifier` → `property_identifier` targets the display kind an alias already names, and applying it would fold privateness (a flag fact) into the plain kind. Whatever applies kind renames refuses or reports such an entry under the merge rules and the shape guard (`sameShapeAs`), and never applies it as a plain rename.
 
@@ -95,7 +95,7 @@ The aliases retire the interim placed claim that reads any decorated function in
   - **Typescript's `never`, and rust's `true` and `false`.** These are already keyword tokens in their rules, so they split with no promotion.
   - **Python's `__init__`**, on the class-body method alias above.
   - **Out of scope:** every `#match?` claim (comment shapes, dunders, constants, string prefixes, rust's prelude type names), and python's `staticmethod` and `classmethod` flags.
-- **The builder contexts depend on it.** A member modifier is permitted in the constructor's parameters and in no other function's. Until the split lands, the `Visibility` table provides at every method's parameters (builder contexts spec, §11).
+- **The builder contexts depend on it.** A member modifier is permitted in the constructor's parameters and in no other function's. Typescript's constructor is a kind of its own, `constructor_declaration`, so the `Visibility` term is provided at its parameters alone ([builders](../specs/2026-12-25-builders-design.md#the-block)).
 - **Census:** each split's STATE and `parser.c` deltas, and the parse states where each literal becomes a keyword.
 - **Gate:**
   - Every valid corpus tree parses the same, apart from the split kinds.
@@ -152,10 +152,10 @@ The runtime bindings are what the portable engine runs, generated per grammar fr
 - `build`, `is` and `kinds` per vocabulary path, keyed by `$type`;
 - the pick: per path, a table codegen derives from the routes (which members are present, the kinds of their values, and the flags stated), emitted into the rows. A pick the table cannot decide is a codegen diagnostic. A form told apart only by a spelling (delimiters, quotes) is picked by the render options, the grammar's default when none are given;
 - the builder-chain steps and their guards: an `is` guard per segment carries the segment's read test and its flag bits;
-- no exclusions: the steps ship unnarrowed. Exclusions are each grammar's authored `exclusions:` block, never derived from its rule ([builder exclusions](../specs/2026-10-19-builder-exclusions-design.md)). When that primitive lands, the step types read its `exclusionGroups` stamps, and the runtime check is the grammar builder's own `excludedBy`, which the portable build reaches by building through the grammar's builders;
+- no exclusions: the steps ship unnarrowed. Exclusions are each grammar's authored `exclusions:` block, never derived from its rule ([builders](../specs/2026-12-25-builders-design.md#9-what-one-node-may-hold-exclusions)). When they are built, the step types read the `exclusionGroups` stamps, and the check under `'runtime'` is the grammar builder's own, which the portable build reaches by building through it;
 - the flags runtime object, `Flags`, which `bindings-inventory --write` writes into `packages/common/src/portable/flags.ts`, beside the vocabulary path list, so `@sittir/types` stays type-only. It is never emitted here; its member names are spelled through `tsname`, so the two agree by construction.
 
-- **Tasks:** `docs/superpowers/plans/2026-10-27-runtime-bindings.md`, five PRs.
+- **Tasks:** `docs/archive/superpowers/plans/2026-10-27-runtime-bindings.md`, five PRs.
 - **Census:** taken (`docs/superpowers/probes/2026-10-25-runtime-bindings-census/`): per grammar, the build, `is` and `kinds` entries and the flags each guard tests, compared with the routes.
 - **Gate:** the vocabulary-typed module's type-check ratchet (per-grammar error count) only falls, every generated guard agrees with the routes' read tests on the existing `is` tests, and the portable round-trip lane's row is recorded as its baseline.
 

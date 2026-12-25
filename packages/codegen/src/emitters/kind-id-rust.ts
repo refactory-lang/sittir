@@ -1,7 +1,6 @@
-import { rustStringLiteral } from '../util/string-literal.ts';
 import type { NodeMap } from '../compiler/types.ts';
-import { parserTablesHeader } from '../util/generated-source.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
+import type { KindIdsEmitInput } from './inputs/id-tables.ts';
 import { errorKindEntry, findKindEntryForLiteral } from './kind-discriminant.ts';
 import { collectKindEntries, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import { toScreamingSnakeCase } from '../compiler/model/casing.ts';
@@ -109,94 +108,36 @@ export function decidedKindOf(nodeMap: NodeMap, ctx: DecidedKindCtx): DecidedKin
 	};
 }
 
-function idPattern(ids: readonly number[]): string {
-	const runs: [number, number][] = [];
-	for (const id of ids) {
-		const run = runs.at(-1);
-		if (run !== undefined && id === run[1] + 1) run[1] = id;
-		else runs.push([id, id]);
-	}
-	return runs.flatMap(([from, to]) => (to - from > 1 ? [`${from}..=${to}`] : from === to ? [`${from}`] : [`${from}`, `${to}`])).join(' | ');
-}
-
-export function emitKindIdRust(config: EmitKindIdRustConfig): string {
+export function kindIdsEmitInput(config: EmitKindIdRustConfig): KindIdsEmitInput {
 	const { grammar, nodeMap, generatedIdTables } = config;
 	const entries = collectKindEntries(nodeMap, generatedIdTables);
-
-	const lines: string[] = [
-		parserTablesHeader(grammar),
-		`// Per-kind numeric ID constants matching the TS-side \`TSKindId\` enum.`,
-		`//`,
-		`// IDs come from \`enum ts_symbol_identifiers\` in parser.c (KindID`,
-		`// runtime migration design, 2026-04-30). Use these constants when`,
-		`// matching on \`KindId\` values; the inner u16 is the parser.c-derived`,
-		`// symbol id.`,
-		``,
-		`use ::sittir_core::types::KindId;`,
-		``
-	];
-
-	const constants = kindConstants(entries);
-	for (const { name, id } of constants) lines.push(`pub const ${name}: KindId = KindId(${id});`);
-	refuseKindsPastUnitCell(constants);
-	lines.push('');
-	const errorEntry = errorKindEntry(entries, `kind_ids.rs for ${grammar}`);
-	lines.push(`const _: () = assert!(${kindConstName(errorEntry)}.get() == KindId::ERROR.get());`);
-	lines.push('');
-	lines.push(`/// The surface kinds: list kinds, whose items the surface exposes in their place, the wrappers a list seats around each element, which expose the element in their place, unit kinds, which it exposes as a kind id, the extras that are layout members, which it assigns as layout, the depth members a layout run's excess indentation reads as, the kinds a row holds that have an inner side, their own template's or that of the kind they show as, and whether the grammar has trivia that isn't whitespace.`);
-	lines.push(`pub const SURFACE_KINDS: ::sittir_core::trivia_table::SurfaceKinds = ::sittir_core::trivia_table::SurfaceKinds {`);
-	const kindIds = (ids: readonly number[]): string => ids.map((id) => `KindId(${id})`).join(', ');
-	lines.push(`    lists: &[${kindIds(listKindIds(nodeMap))}],`);
-	lines.push(`    wrappers: &[${kindIds(elementWrapperKindIds(nodeMap))}],`);
-	lines.push(`    units: &[${kindIds(unitKindIds(nodeMap))}],`);
-	lines.push(`    layout: &[${kindIds(layoutMemberKindIds(nodeMap))}],`);
+	const kinds = kindConstants(entries);
+	refuseKindsPastUnitCell(kinds);
 	const members = depthMembersOf(nodeMap);
 	const [indent, dedent] = [members.indent, members.dedent].map((kind) => (kind === undefined ? 0 : (findEntryForKindName(entries, kind)?.id ?? 0)));
-	lines.push(`    indent: KindId(${indent}),`, `    dedent: KindId(${dedent}),`);
 	const decided = decidedKindOf(nodeMap, { entries, folds: generatedIdTables.folds });
 	const regions = innerRegions(config);
 	const shownInside = entries.flatMap(({ id, parseId }) => (parseId !== undefined && regions.has(parseId) ? [decided.of(id, parseId)] : []));
-	lines.push(`    inner: &[${kindIds(ascending([...regions.keys(), ...shownInside]))}],`);
-	lines.push(`    named_extras: ${namedExtras(nodeMap)},`);
-	lines.push(`};`);
-	lines.push('');
-	lines.push(`/// The grammar's root kinds: a render whose root is one of them is a document.`);
-	lines.push(`pub const ROOT_KINDS: &[KindId] = &[${kindIds(rootKindIds(nodeMap))}];`);
-
-	const { claimed, folded } = decided;
-	lines.push('');
-	lines.push(`/// The kind a node with this grammar id and display id stamps: the display id where the grammar claims the node by it, or where the node is a token the display id folds (a keyword relaxed into its word rule among them), the grammar id everywhere else (\`ReadCtx::decided_kind\`).`);
-	lines.push(`#[must_use]`);
-	if (claimed.length === 0 && folded.length === 0) {
-		lines.push(`pub fn decided_kind(grammar: KindId, _display: KindId) -> KindId {`);
-		lines.push(`    grammar`);
-	} else {
-		lines.push(`pub fn decided_kind(grammar: KindId, display: KindId) -> KindId {`);
-		lines.push(`    match (grammar.0, display.0) {`);
-		if (claimed.length > 0) lines.push(`        (_, ${idPattern(claimed)}) => display,`);
-		for (const { display, grammarIds } of folded) lines.push(`        (${idPattern(grammarIds)}, ${display}) => display,`);
-		lines.push(`        _ => grammar,`);
-		lines.push(`    }`);
-	}
-	lines.push(`}`);
-	lines.push('');
-	lines.push(`/// Map a \`KindId\` back to its grammar kind string for diagnostics.`);
-	lines.push(`/// Returns \`"<unknown>"\` for ids not in this grammar's symbol table.`);
-	lines.push(`#[must_use]`);
-	lines.push(`pub fn kind_name_from_id(id: KindId) -> &'static str {`);
-	lines.push(`    match id.0 {`);
-	for (const entry of entries) {
-		const displayStr = treeNameOf(entry);
-		lines.push(`        ${entry.id} => ${rustStringLiteral(displayStr)}, // ${rustStringLiteral(entry.kind)}`);
-		if (entry.parseId !== undefined && entry.parseId !== entry.id && entry.parseName !== undefined) {
-			lines.push(`        ${entry.parseId} => ${rustStringLiteral(entry.parseName)}, // ${rustStringLiteral(entry.kind)}`);
-		}
-	}
-	lines.push(`        _ => "<unknown>",`);
-	lines.push(`    }`);
-	lines.push(`}`);
-
-	lines.push('');
-
-	return lines.join('\n');
+	return {
+		grammar,
+		kinds,
+		errorConstant: kindConstName(errorKindEntry(entries, `kind_ids.rs for ${grammar}`)),
+		surface: {
+			lists: listKindIds(nodeMap),
+			wrappers: elementWrapperKindIds(nodeMap),
+			units: unitKindIds(nodeMap),
+			layout: layoutMemberKindIds(nodeMap),
+			indent: indent!,
+			dedent: dedent!,
+			inner: ascending([...regions.keys(), ...shownInside]),
+			namedExtras: namedExtras(nodeMap)
+		},
+		roots: rootKindIds(nodeMap),
+		claimed: decided.claimed,
+		folded: decided.folded,
+		names: entries.flatMap((entry) => [
+			{ id: entry.id, shown: treeNameOf(entry), kind: entry.kind },
+			...(entry.parseId !== undefined && entry.parseId !== entry.id && entry.parseName !== undefined ? [{ id: entry.parseId, shown: entry.parseName, kind: entry.kind }] : [])
+		])
+	};
 }

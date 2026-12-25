@@ -212,7 +212,7 @@ export const buildEmptyStatement: TSKindId.EmptyStatement = TSKindId.EmptyStatem
 
 export function buildExpressionStatement<
 	V extends Admit<
-		| T.ExpressionStatementWithSemi
+		| T.ExpressionStatementTerminated
 		| T.UnsafeBlock
 		| T.AsyncBlock
 		| T.GenBlock
@@ -228,7 +228,7 @@ export function buildExpressionStatement<
 >(value: V & RefuseUndeclared<V>): T.ExpressionStatement.Bound;
 export function buildExpressionStatement(
 	value: Admit<
-		| T.ExpressionStatementWithSemi
+		| T.ExpressionStatementTerminated
 		| T.UnsafeBlock
 		| T.AsyncBlock
 		| T.GenBlock
@@ -956,6 +956,81 @@ function objectAttribute$view(data: NodeData, handle: EngineHandle | undefined, 
 	};
 	(node as { [SELF]?: object })[SELF] = node;
 	node.$with = { path: $with$path, input: $with$input, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	if (data.$_layout?.at !== undefined) showPosition(node);
+	return node;
+}
+
+export function buildForeignModItem<
+	ExternModifierSlot extends T.ForeignModItem.Config['externModifier'],
+	BodySlot extends T.ForeignModItem.Config['body']
+>(
+	config?: RefusingConfig<Partial<T.ForeignModItem.Config>, { externModifier: ExternModifierSlot; body: BodySlot }>
+): T.ForeignModItem.Bound;
+export function buildForeignModItem(config: Partial<T.ForeignModItem.Config> = {}): T.ForeignModItem.Bound {
+	currentHandle()?.admit?.(TSKindId.ForeignModItem, [config]);
+	const { _unsafe, _extern_modifier, _body } = D.buildForeignModItem$data(
+		config,
+		buildExternModifier,
+		buildDeclarationList
+	);
+	const handle = currentHandle();
+	const start = startOf(handle);
+	return objectForeignModItem$view(
+		{
+			$type: TSKindId.ForeignModItem as const,
+			_unsafe,
+			_extern_modifier: placeSlot(
+				handle,
+				'foreign_mod_item',
+				'externModifier',
+				start,
+				'_extern_modifier',
+				_extern_modifier
+			),
+			_body: placeSlot(handle, 'foreign_mod_item', 'body', start, '_body', _body),
+			$_layout: undefined,
+			[SOURCE]: Source.Factory
+		},
+		handle,
+		start
+	) as unknown as T.ForeignModItem.Bound;
+}
+
+function objectForeignModItem$unsafe(this: Held): unknown {
+	return this[INPUT]._unsafe;
+}
+const objectForeignModItem$externModifier$hops: readonly HoistHop[] = [objectHop('abi', '_abi', false, viewNode)];
+function objectForeignModItem$externModifier(this: Held): unknown {
+	return hoistRead(objectSlot(this, '_extern_modifier', viewNode), objectForeignModItem$externModifier$hops, false);
+}
+const objectForeignModItem$body$hops: readonly HoistHop[] = [
+	objectHop('declarations', '_declarations', true, viewNode)
+];
+function objectForeignModItem$body(this: Held): unknown {
+	return hoistRead(objectSlot(this, '_body', viewNode), objectForeignModItem$body$hops, true);
+}
+function objectForeignModItem$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
+	const node = {
+		$type: TSKindId.ForeignModItem as const,
+		$link: route,
+		$with: undefined as unknown as object,
+		unsafe: objectForeignModItem$unsafe,
+		externModifier: objectForeignModItem$externModifier,
+		body: objectForeignModItem$body,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[INPUT]: data,
+		[Symbol.dispose]: objectDispose
+	};
+	(node as { [SELF]?: object })[SELF] = node;
+	node.$with = { unsafe: $with$unsafe, externModifier: $with$externModifier, body: $with$body, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
@@ -3035,7 +3110,7 @@ function objectAssociatedType$view(data: NodeData, handle: EngineHandle | undefi
 export function buildTraitBounds<
 	A extends NonEmptyArgs<
 		Admit<
-			| Exclude<T.Type, T.BoundedType | T.FunctionTypeFnForm>
+			| Exclude<T.Type, T.BoundedType | T.FunctionTypePointer>
 			| T.Lifetime
 			| T.HigherRankedTraitBound
 			| T.RemovedTraitBound
@@ -3046,7 +3121,7 @@ export function buildTraitBounds<
 	V extends ListItems<
 		NonEmptyArgs<
 			Admit<
-				| Exclude<T.Type, T.BoundedType | T.FunctionTypeFnForm>
+				| Exclude<T.Type, T.BoundedType | T.FunctionTypePointer>
 				| T.Lifetime
 				| T.HigherRankedTraitBound
 				| T.RemovedTraitBound
@@ -3057,7 +3132,7 @@ export function buildTraitBounds<
 export function buildTraitBounds(...args: unknown[]): T.TraitBounds.Bound {
 	const children = restItems(args) as unknown as NonEmptyArgs<
 		Admit<
-			| Exclude<T.Type, T.BoundedType | T.FunctionTypeFnForm>
+			| Exclude<T.Type, T.BoundedType | T.FunctionTypePointer>
 			| T.Lifetime
 			| T.HigherRankedTraitBound
 			| T.RemovedTraitBound
@@ -3185,11 +3260,11 @@ function objectHigherRankedTraitBound$view(
 	return node;
 }
 
-export function buildRemovedTraitBound<V extends Admit<Exclude<T.Type, T.BoundedType | T.FunctionTypeFnForm>>>(
+export function buildRemovedTraitBound<V extends Admit<Exclude<T.Type, T.BoundedType | T.FunctionTypePointer>>>(
 	value: V & RefuseUndeclared<V, RefusedWordsAt<T.RemovedTraitBound, 'type'>>
 ): T.RemovedTraitBound.Bound;
 export function buildRemovedTraitBound(
-	value: Admit<Exclude<T.Type, T.BoundedType | T.FunctionTypeFnForm>>
+	value: Admit<Exclude<T.Type, T.BoundedType | T.FunctionTypePointer>>
 ): T.RemovedTraitBound.Bound {
 	const { _type } = D.buildRemovedTraitBound$data(value);
 	const handle = currentHandle();
@@ -4404,11 +4479,11 @@ function objectExternModifier$view(data: NodeData, handle: EngineHandle | undefi
 	return node;
 }
 
-export function buildVisibilityModifier<V extends Admit<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPub>>(
+export function buildVisibilityModifier<V extends Admit<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPublic>>(
 	value: V & RefuseUndeclared<V>
 ): T.VisibilityModifier.Bound;
 export function buildVisibilityModifier(
-	value: Admit<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPub>
+	value: Admit<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPublic>
 ): T.VisibilityModifier.Bound {
 	const { _content } = D.buildVisibilityModifier$data(value);
 	const handle = currentHandle();
@@ -4966,7 +5041,7 @@ export function buildBoundedType<
 			| T.Identifier
 			| T.ScopedTypeIdentifier
 			| T.GenericType
-			| T.FunctionTypeTraitForm
+			| T.FunctionTypeTrait
 			| T.ParenthesizedTraitBound
 		>
 	>
@@ -4984,7 +5059,7 @@ export function buildBoundedType<
 				| T.Identifier
 				| T.ScopedTypeIdentifier
 				| T.GenericType
-				| T.FunctionTypeTraitForm
+				| T.FunctionTypeTrait
 				| T.ParenthesizedTraitBound
 			>
 		>
@@ -5485,7 +5560,7 @@ export function buildAbstractType<
 			| T.Identifier
 			| T.ScopedTypeIdentifier
 			| T.GenericType
-			| T.FunctionTypeTraitForm
+			| T.FunctionTypeTrait
 			| T.ParenthesizedTraitBound
 		>
 	>
@@ -5503,7 +5578,7 @@ export function buildAbstractType<
 				| T.Identifier
 				| T.ScopedTypeIdentifier
 				| T.GenericType
-				| T.FunctionTypeTraitForm
+				| T.FunctionTypeTrait
 				| T.ParenthesizedTraitBound
 			>
 		>
@@ -5594,7 +5669,7 @@ export function buildDynamicType<
 			| T.Identifier
 			| T.ScopedTypeIdentifier
 			| T.GenericType
-			| T.FunctionTypeTraitForm
+			| T.FunctionTypeTrait
 			| T.ParenthesizedTraitBound
 		>
 	>
@@ -5612,7 +5687,7 @@ export function buildDynamicType<
 				| T.Identifier
 				| T.ScopedTypeIdentifier
 				| T.GenericType
-				| T.FunctionTypeTraitForm
+				| T.FunctionTypeTrait
 				| T.ParenthesizedTraitBound
 			>
 		>
@@ -11584,7 +11659,7 @@ export function buildDynamicTypeElements<
 			| T.Identifier
 			| T.ScopedTypeIdentifier
 			| T.GenericType
-			| T.FunctionTypeTraitForm
+			| T.FunctionTypeTrait
 			| T.ParenthesizedTraitBound
 		>
 	>
@@ -11600,7 +11675,7 @@ export function buildDynamicTypeElements<
 				| T.Identifier
 				| T.ScopedTypeIdentifier
 				| T.GenericType
-				| T.FunctionTypeTraitForm
+				| T.FunctionTypeTrait
 				| T.ParenthesizedTraitBound
 			>
 		>
@@ -11616,7 +11691,7 @@ export function buildDynamicTypeElements(...args: unknown[]): T.DynamicTypeEleme
 			| T.Identifier
 			| T.ScopedTypeIdentifier
 			| T.GenericType
-			| T.FunctionTypeTraitForm
+			| T.FunctionTypeTrait
 			| T.ParenthesizedTraitBound
 		>
 	>;
@@ -11677,7 +11752,7 @@ export function buildAbstractTypeElements<
 			| T.Identifier
 			| T.ScopedTypeIdentifier
 			| T.GenericType
-			| T.FunctionTypeTraitForm
+			| T.FunctionTypeTrait
 			| T.ParenthesizedTraitBound
 		>
 	>
@@ -11693,7 +11768,7 @@ export function buildAbstractTypeElements<
 				| T.Identifier
 				| T.ScopedTypeIdentifier
 				| T.GenericType
-				| T.FunctionTypeTraitForm
+				| T.FunctionTypeTrait
 				| T.ParenthesizedTraitBound
 			>
 		>
@@ -11709,7 +11784,7 @@ export function buildAbstractTypeElements(...args: unknown[]): T.AbstractTypeEle
 			| T.Identifier
 			| T.ScopedTypeIdentifier
 			| T.GenericType
-			| T.FunctionTypeTraitForm
+			| T.FunctionTypeTrait
 			| T.ParenthesizedTraitBound
 		>
 	>;
@@ -11770,7 +11845,7 @@ export function buildBoundedTypeElements<
 			| T.Identifier
 			| T.ScopedTypeIdentifier
 			| T.GenericType
-			| T.FunctionTypeTraitForm
+			| T.FunctionTypeTrait
 			| T.ParenthesizedTraitBound
 		>
 	>
@@ -11786,7 +11861,7 @@ export function buildBoundedTypeElements<
 				| T.Identifier
 				| T.ScopedTypeIdentifier
 				| T.GenericType
-				| T.FunctionTypeTraitForm
+				| T.FunctionTypeTrait
 				| T.ParenthesizedTraitBound
 			>
 		>
@@ -11802,7 +11877,7 @@ export function buildBoundedTypeElements(...args: unknown[]): T.BoundedTypeEleme
 			| T.Identifier
 			| T.ScopedTypeIdentifier
 			| T.GenericType
-			| T.FunctionTypeTraitForm
+			| T.FunctionTypeTrait
 			| T.ParenthesizedTraitBound
 		>
 	>;
@@ -13417,38 +13492,38 @@ function objectClosureExpressionExpr$view(
 	return node;
 }
 
-export function buildReferenceExpressionRawConst<V extends Admit<T.Expression>>(
-	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ReferenceExpressionRawConst, 'argument'>>
-): T.ReferenceExpressionRawConst.Bound;
-export function buildReferenceExpressionRawConst(value: Admit<T.Expression>): T.ReferenceExpressionRawConst.Bound {
-	const { _argument } = D.buildReferenceExpressionRawConst$data(value);
+export function buildReferenceExpressionRaw<V extends Admit<T.Expression>>(
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ReferenceExpressionRaw, 'argument'>>
+): T.ReferenceExpressionRaw.Bound;
+export function buildReferenceExpressionRaw(value: Admit<T.Expression>): T.ReferenceExpressionRaw.Bound {
+	const { _argument } = D.buildReferenceExpressionRaw$data(value);
 	const handle = currentHandle();
 	const start = startOf(handle);
-	return objectReferenceExpressionRawConst$view(
+	return objectReferenceExpressionRaw$view(
 		{
-			$type: TSKindId.ReferenceExpressionRawConst as const,
-			_argument: placeSlot(handle, 'reference_expression_raw_const', 'argument', start, '_argument', _argument),
+			$type: TSKindId.ReferenceExpressionRaw as const,
+			_argument: placeSlot(handle, 'reference_expression_raw', 'argument', start, '_argument', _argument),
 			$_layout: undefined,
 			[SOURCE]: Source.Factory
 		},
 		handle,
 		start
-	) as unknown as T.ReferenceExpressionRawConst.Bound;
+	) as unknown as T.ReferenceExpressionRaw.Bound;
 }
 
-function objectReferenceExpressionRawConst$argument(this: Held): unknown {
+function objectReferenceExpressionRaw$argument(this: Held): unknown {
 	return objectSlot(this, '_argument', viewNode);
 }
-function objectReferenceExpressionRawConst$view(
+function objectReferenceExpressionRaw$view(
 	data: NodeData,
 	handle: EngineHandle | undefined,
 	route: ObjectLink | null
 ): object {
 	const node = {
-		$type: TSKindId.ReferenceExpressionRawConst as const,
+		$type: TSKindId.ReferenceExpressionRaw as const,
 		$link: route,
 		$with: undefined as unknown as object,
-		argument: objectReferenceExpressionRawConst$argument,
+		argument: objectReferenceExpressionRaw$argument,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -13467,38 +13542,38 @@ function objectReferenceExpressionRawConst$view(
 	return node;
 }
 
-export function buildReferenceExpressionRawMut<V extends Admit<T.Expression>>(
-	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ReferenceExpressionRawMut, 'argument'>>
-): T.ReferenceExpressionRawMut.Bound;
-export function buildReferenceExpressionRawMut(value: Admit<T.Expression>): T.ReferenceExpressionRawMut.Bound {
-	const { _argument } = D.buildReferenceExpressionRawMut$data(value);
+export function buildReferenceExpressionRawMutable<V extends Admit<T.Expression>>(
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ReferenceExpressionRawMutable, 'argument'>>
+): T.ReferenceExpressionRawMutable.Bound;
+export function buildReferenceExpressionRawMutable(value: Admit<T.Expression>): T.ReferenceExpressionRawMutable.Bound {
+	const { _argument } = D.buildReferenceExpressionRawMutable$data(value);
 	const handle = currentHandle();
 	const start = startOf(handle);
-	return objectReferenceExpressionRawMut$view(
+	return objectReferenceExpressionRawMutable$view(
 		{
-			$type: TSKindId.ReferenceExpressionRawMut as const,
-			_argument: placeSlot(handle, 'reference_expression_raw_mut', 'argument', start, '_argument', _argument),
+			$type: TSKindId.ReferenceExpressionRawMutable as const,
+			_argument: placeSlot(handle, 'reference_expression_raw_mutable', 'argument', start, '_argument', _argument),
 			$_layout: undefined,
 			[SOURCE]: Source.Factory
 		},
 		handle,
 		start
-	) as unknown as T.ReferenceExpressionRawMut.Bound;
+	) as unknown as T.ReferenceExpressionRawMutable.Bound;
 }
 
-function objectReferenceExpressionRawMut$argument(this: Held): unknown {
+function objectReferenceExpressionRawMutable$argument(this: Held): unknown {
 	return objectSlot(this, '_argument', viewNode);
 }
-function objectReferenceExpressionRawMut$view(
+function objectReferenceExpressionRawMutable$view(
 	data: NodeData,
 	handle: EngineHandle | undefined,
 	route: ObjectLink | null
 ): object {
 	const node = {
-		$type: TSKindId.ReferenceExpressionRawMut as const,
+		$type: TSKindId.ReferenceExpressionRawMutable as const,
 		$link: route,
 		$with: undefined as unknown as object,
-		argument: objectReferenceExpressionRawMut$argument,
+		argument: objectReferenceExpressionRawMutable$argument,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -13517,38 +13592,38 @@ function objectReferenceExpressionRawMut$view(
 	return node;
 }
 
-export function buildReferenceExpressionMut<V extends Admit<T.Expression>>(
-	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ReferenceExpressionMut, 'argument'>>
-): T.ReferenceExpressionMut.Bound;
-export function buildReferenceExpressionMut(value: Admit<T.Expression>): T.ReferenceExpressionMut.Bound {
-	const { _argument } = D.buildReferenceExpressionMut$data(value);
+export function buildReferenceExpressionMutable<V extends Admit<T.Expression>>(
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ReferenceExpressionMutable, 'argument'>>
+): T.ReferenceExpressionMutable.Bound;
+export function buildReferenceExpressionMutable(value: Admit<T.Expression>): T.ReferenceExpressionMutable.Bound {
+	const { _argument } = D.buildReferenceExpressionMutable$data(value);
 	const handle = currentHandle();
 	const start = startOf(handle);
-	return objectReferenceExpressionMut$view(
+	return objectReferenceExpressionMutable$view(
 		{
-			$type: TSKindId.ReferenceExpressionMut as const,
-			_argument: placeSlot(handle, 'reference_expression_mut', 'argument', start, '_argument', _argument),
+			$type: TSKindId.ReferenceExpressionMutable as const,
+			_argument: placeSlot(handle, 'reference_expression_mutable', 'argument', start, '_argument', _argument),
 			$_layout: undefined,
 			[SOURCE]: Source.Factory
 		},
 		handle,
 		start
-	) as unknown as T.ReferenceExpressionMut.Bound;
+	) as unknown as T.ReferenceExpressionMutable.Bound;
 }
 
-function objectReferenceExpressionMut$argument(this: Held): unknown {
+function objectReferenceExpressionMutable$argument(this: Held): unknown {
 	return objectSlot(this, '_argument', viewNode);
 }
-function objectReferenceExpressionMut$view(
+function objectReferenceExpressionMutable$view(
 	data: NodeData,
 	handle: EngineHandle | undefined,
 	route: ObjectLink | null
 ): object {
 	const node = {
-		$type: TSKindId.ReferenceExpressionMut as const,
+		$type: TSKindId.ReferenceExpressionMutable as const,
 		$link: route,
 		$with: undefined as unknown as object,
-		argument: objectReferenceExpressionMut$argument,
+		argument: objectReferenceExpressionMutable$argument,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -13721,42 +13796,42 @@ function objectImplItemNegativeClause$view(
 	return node;
 }
 
-export function buildVisibilityModifierPubScopeInPath<
+export function buildVisibilityModifierPublicScopePath<
 	V extends Admit<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier>
 >(
-	value: V & RefuseUndeclared<V, RefusedWordsAt<T.VisibilityModifierPubScopeInPath, 'path'>>
-): T.VisibilityModifierPubScopeInPath.Bound;
-export function buildVisibilityModifierPubScopeInPath(
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.VisibilityModifierPublicScopePath, 'path'>>
+): T.VisibilityModifierPublicScopePath.Bound;
+export function buildVisibilityModifierPublicScopePath(
 	value: Admit<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier>
-): T.VisibilityModifierPubScopeInPath.Bound {
-	const { _path } = D.buildVisibilityModifierPubScopeInPath$data(value);
+): T.VisibilityModifierPublicScopePath.Bound {
+	const { _path } = D.buildVisibilityModifierPublicScopePath$data(value);
 	const handle = currentHandle();
 	const start = startOf(handle);
-	return objectVisibilityModifierPubScopeInPath$view(
+	return objectVisibilityModifierPublicScopePath$view(
 		{
-			$type: TSKindId.VisibilityModifierPubScopeInPath as const,
-			_path: placeSlot(handle, 'visibility_modifier_pub_scope_in_path', 'path', start, '_path', _path),
+			$type: TSKindId.VisibilityModifierPublicScopePath as const,
+			_path: placeSlot(handle, 'visibility_modifier_public_scope_path', 'path', start, '_path', _path),
 			$_layout: undefined,
 			[SOURCE]: Source.Factory
 		},
 		handle,
 		start
-	) as unknown as T.VisibilityModifierPubScopeInPath.Bound;
+	) as unknown as T.VisibilityModifierPublicScopePath.Bound;
 }
 
-function objectVisibilityModifierPubScopeInPath$path(this: Held): unknown {
+function objectVisibilityModifierPublicScopePath$path(this: Held): unknown {
 	return objectSlot(this, '_path', viewNode);
 }
-function objectVisibilityModifierPubScopeInPath$view(
+function objectVisibilityModifierPublicScopePath$view(
 	data: NodeData,
 	handle: EngineHandle | undefined,
 	route: ObjectLink | null
 ): object {
 	const node = {
-		$type: TSKindId.VisibilityModifierPubScopeInPath as const,
+		$type: TSKindId.VisibilityModifierPublicScopePath as const,
 		$link: route,
 		$with: undefined as unknown as object,
-		path: objectVisibilityModifierPubScopeInPath$path,
+		path: objectVisibilityModifierPublicScopePath$path,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -13775,40 +13850,40 @@ function objectVisibilityModifierPubScopeInPath$view(
 	return node;
 }
 
-export function buildVisibilityModifierPubScope<
-	V extends Admit<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.VisibilityModifierPubScopeInPath>
->(value: V & RefuseUndeclared<V>): T.VisibilityModifierPubScope.Bound;
-export function buildVisibilityModifierPubScope(
-	value: Admit<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.VisibilityModifierPubScopeInPath>
-): T.VisibilityModifierPubScope.Bound {
-	const { _content } = D.buildVisibilityModifierPubScope$data(value);
+export function buildVisibilityModifierPublicScope<
+	V extends Admit<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.VisibilityModifierPublicScopePath>
+>(value: V & RefuseUndeclared<V>): T.VisibilityModifierPublicScope.Bound;
+export function buildVisibilityModifierPublicScope(
+	value: Admit<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.VisibilityModifierPublicScopePath>
+): T.VisibilityModifierPublicScope.Bound {
+	const { _content } = D.buildVisibilityModifierPublicScope$data(value);
 	const handle = currentHandle();
 	const start = startOf(handle);
-	return objectVisibilityModifierPubScope$view(
+	return objectVisibilityModifierPublicScope$view(
 		{
-			$type: TSKindId.VisibilityModifierPubScope as const,
-			_content: placeSlot(handle, 'visibility_modifier_pub_scope', 'content', start, '_content', _content),
+			$type: TSKindId.VisibilityModifierPublicScope as const,
+			_content: placeSlot(handle, 'visibility_modifier_public_scope', 'content', start, '_content', _content),
 			$_layout: undefined,
 			[SOURCE]: Source.Factory
 		},
 		handle,
 		start
-	) as unknown as T.VisibilityModifierPubScope.Bound;
+	) as unknown as T.VisibilityModifierPublicScope.Bound;
 }
 
-function objectVisibilityModifierPubScope$content(this: Held): unknown {
+function objectVisibilityModifierPublicScope$content(this: Held): unknown {
 	return objectSlot(this, '_content', viewNode);
 }
-function objectVisibilityModifierPubScope$view(
+function objectVisibilityModifierPublicScope$view(
 	data: NodeData,
 	handle: EngineHandle | undefined,
 	route: ObjectLink | null
 ): object {
 	const node = {
-		$type: TSKindId.VisibilityModifierPubScope as const,
+		$type: TSKindId.VisibilityModifierPublicScope as const,
 		$link: route,
 		$with: undefined as unknown as object,
-		content: objectVisibilityModifierPubScope$content,
+		content: objectVisibilityModifierPublicScope$content,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -13827,24 +13902,24 @@ function objectVisibilityModifierPubScope$view(
 	return node;
 }
 
-export function buildVisibilityModifierPub<V extends Admit<T.VisibilityModifierPubScope>>(
+export function buildVisibilityModifierPublic<V extends Admit<T.VisibilityModifierPublicScope>>(
 	...value: [value?: V] & RefuseUndeclared<V>
-): ReturnType<typeof _buildVisibilityModifierPub>;
-export function buildVisibilityModifierPub<
-	V extends Admit<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.VisibilityModifierPubScopeInPath>
->(value: V & RefuseUndeclared<V>): ReturnType<typeof _buildVisibilityModifierPub>;
-export function buildVisibilityModifierPub(...args: unknown[]) {
+): ReturnType<typeof _buildVisibilityModifierPublic>;
+export function buildVisibilityModifierPublic<
+	V extends Admit<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.VisibilityModifierPublicScopePath>
+>(value: V & RefuseUndeclared<V>): ReturnType<typeof _buildVisibilityModifierPublic>;
+export function buildVisibilityModifierPublic(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildVisibilityModifierPub(args[0] as Parameters<typeof _buildVisibilityModifierPub>[0]);
+		return _buildVisibilityModifierPublic(args[0] as Parameters<typeof _buildVisibilityModifierPublic>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.VisibilityModifierPubScope as const);
+		(args[0] as { $type?: unknown }).$type === (TSKindId.VisibilityModifierPublicScope as const);
 	const builtSelf =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.VisibilityModifierPub as const);
+		(args[0] as { $type?: unknown }).$type === (TSKindId.VisibilityModifierPublic as const);
 	if (
 		(built || builtSelf) &&
 		typeof args[1] === 'object' &&
@@ -13852,60 +13927,62 @@ export function buildVisibilityModifierPub(...args: unknown[]) {
 		(args[1] as { $type?: unknown }).$type === undefined
 	) {
 		throw new TypeError(
-			'VisibilityModifierPub: a built node carries its own options; pass them when the node is built'
+			'VisibilityModifierPublic: a built node carries its own options; pass them when the node is built'
 		);
 	}
 	return built && args[1] === undefined
-		? _buildVisibilityModifierPub(args[0] as Parameters<typeof _buildVisibilityModifierPub>[0])
-		: _buildVisibilityModifierPub(
-				(buildVisibilityModifierPubScope as (...a: unknown[]) => unknown)(...args) as Parameters<
-					typeof _buildVisibilityModifierPub
+		? _buildVisibilityModifierPublic(args[0] as Parameters<typeof _buildVisibilityModifierPublic>[0])
+		: _buildVisibilityModifierPublic(
+				(buildVisibilityModifierPublicScope as (...a: unknown[]) => unknown)(...args) as Parameters<
+					typeof _buildVisibilityModifierPublic
 				>[0]
 			);
 }
-function _buildVisibilityModifierPub(value?: Admit<T.VisibilityModifierPubScope>): T.VisibilityModifierPub.Bound {
-	const { _visibility_modifier_pub_scope } = D.buildVisibilityModifierPub$data(value);
+function _buildVisibilityModifierPublic(
+	value?: Admit<T.VisibilityModifierPublicScope>
+): T.VisibilityModifierPublic.Bound {
+	const { _visibility_modifier_public_scope } = D.buildVisibilityModifierPublic$data(value);
 	const handle = currentHandle();
 	const start = startOf(handle);
-	return objectVisibilityModifierPub$view(
+	return objectVisibilityModifierPublic$view(
 		{
-			$type: TSKindId.VisibilityModifierPub as const,
-			_visibility_modifier_pub_scope: placeSlot(
+			$type: TSKindId.VisibilityModifierPublic as const,
+			_visibility_modifier_public_scope: placeSlot(
 				handle,
-				'visibility_modifier_pub',
-				'visibilityModifierPubScope',
+				'visibility_modifier_public',
+				'visibilityModifierPublicScope',
 				start,
-				'_visibility_modifier_pub_scope',
-				_visibility_modifier_pub_scope
+				'_visibility_modifier_public_scope',
+				_visibility_modifier_public_scope
 			),
 			$_layout: undefined,
 			[SOURCE]: Source.Factory
 		},
 		handle,
 		start
-	) as unknown as T.VisibilityModifierPub.Bound;
+	) as unknown as T.VisibilityModifierPublic.Bound;
 }
 
-const objectVisibilityModifierPub$visibilityModifierPubScope$hops: readonly HoistHop[] = [
+const objectVisibilityModifierPublic$visibilityModifierPublicScope$hops: readonly HoistHop[] = [
 	objectHop('content', '_content', false, viewNode)
 ];
-function objectVisibilityModifierPub$visibilityModifierPubScope(this: Held): unknown {
+function objectVisibilityModifierPublic$visibilityModifierPublicScope(this: Held): unknown {
 	return hoistRead(
-		objectSlot(this, '_visibility_modifier_pub_scope', viewNode),
-		objectVisibilityModifierPub$visibilityModifierPubScope$hops,
+		objectSlot(this, '_visibility_modifier_public_scope', viewNode),
+		objectVisibilityModifierPublic$visibilityModifierPublicScope$hops,
 		false
 	);
 }
-function objectVisibilityModifierPub$view(
+function objectVisibilityModifierPublic$view(
 	data: NodeData,
 	handle: EngineHandle | undefined,
 	route: ObjectLink | null
 ): object {
 	const node = {
-		$type: TSKindId.VisibilityModifierPub as const,
+		$type: TSKindId.VisibilityModifierPublic as const,
 		$link: route,
 		$with: undefined as unknown as object,
-		visibilityModifierPubScope: objectVisibilityModifierPub$visibilityModifierPubScope,
+		visibilityModifierPublicScope: objectVisibilityModifierPublic$visibilityModifierPublicScope,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -13918,66 +13995,66 @@ function objectVisibilityModifierPub$view(
 		[Symbol.dispose]: objectDispose
 	};
 	(node as { [SELF]?: object })[SELF] = node;
-	node.$with = { visibilityModifierPubScope: $with$visibilityModifierPubScope, [RECEIVER]: node };
+	node.$with = { visibilityModifierPublicScope: $with$visibilityModifierPublicScope, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
 
-export function buildFunctionTypeTraitForm<
-	TraitSlot extends T.FunctionTypeTraitForm.Config['trait'],
-	ParametersSlot extends T.FunctionTypeTraitForm.Config['parameters'],
-	ReturnTypeSlot extends T.FunctionTypeTraitForm.Config['returnType']
+export function buildFunctionTypeTrait<
+	TraitSlot extends T.FunctionTypeTrait.Config['trait'],
+	ParametersSlot extends T.FunctionTypeTrait.Config['parameters'],
+	ReturnTypeSlot extends T.FunctionTypeTrait.Config['returnType']
 >(
 	config: RefusingConfig<
-		T.FunctionTypeTraitForm.Config,
+		T.FunctionTypeTrait.Config,
 		{ trait: TraitSlot; parameters: ParametersSlot; returnType: ReturnTypeSlot },
-		T.FunctionTypeTraitForm
+		T.FunctionTypeTrait
 	>
-): T.FunctionTypeTraitForm.Bound;
-export function buildFunctionTypeTraitForm(config: T.FunctionTypeTraitForm.Config): T.FunctionTypeTraitForm.Bound {
-	currentHandle()?.admit?.(TSKindId.FunctionTypeTraitForm, [config]);
-	const { _trait, _parameters, _return_type } = D.buildFunctionTypeTraitForm$data(config, buildParameters);
+): T.FunctionTypeTrait.Bound;
+export function buildFunctionTypeTrait(config: T.FunctionTypeTrait.Config): T.FunctionTypeTrait.Bound {
+	currentHandle()?.admit?.(TSKindId.FunctionTypeTrait, [config]);
+	const { _trait, _parameters, _return_type } = D.buildFunctionTypeTrait$data(config, buildParameters);
 	const handle = currentHandle();
 	const start = startOf(handle);
-	return objectFunctionTypeTraitForm$view(
+	return objectFunctionTypeTrait$view(
 		{
-			$type: TSKindId.FunctionTypeTraitForm as const,
-			_trait: placeSlot(handle, 'function_type_trait_form', 'trait', start, '_trait', _trait),
-			_parameters: placeSlot(handle, 'function_type_trait_form', 'parameters', start, '_parameters', _parameters),
-			_return_type: placeSlot(handle, 'function_type_trait_form', 'returnType', start, '_return_type', _return_type),
+			$type: TSKindId.FunctionTypeTrait as const,
+			_trait: placeSlot(handle, 'function_type_trait', 'trait', start, '_trait', _trait),
+			_parameters: placeSlot(handle, 'function_type_trait', 'parameters', start, '_parameters', _parameters),
+			_return_type: placeSlot(handle, 'function_type_trait', 'returnType', start, '_return_type', _return_type),
 			$_layout: undefined,
 			[SOURCE]: Source.Factory
 		},
 		handle,
 		start
-	) as unknown as T.FunctionTypeTraitForm.Bound;
+	) as unknown as T.FunctionTypeTrait.Bound;
 }
 
-function objectFunctionTypeTraitForm$trait(this: Held): unknown {
+function objectFunctionTypeTrait$trait(this: Held): unknown {
 	return objectSlot(this, '_trait', viewNode);
 }
-const objectFunctionTypeTraitForm$parameters$hops: readonly HoistHop[] = [
+const objectFunctionTypeTrait$parameters$hops: readonly HoistHop[] = [
 	objectHop('elements', '_elements', false, viewNode)
 ];
-function objectFunctionTypeTraitForm$parameters(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_parameters', viewNode), objectFunctionTypeTraitForm$parameters$hops, true);
+function objectFunctionTypeTrait$parameters(this: Held): unknown {
+	return hoistRead(objectSlot(this, '_parameters', viewNode), objectFunctionTypeTrait$parameters$hops, true);
 }
-function objectFunctionTypeTraitForm$returnType(this: Held): unknown {
+function objectFunctionTypeTrait$returnType(this: Held): unknown {
 	return objectSlot(this, '_return_type', viewNode);
 }
-function objectFunctionTypeTraitForm$view(
+function objectFunctionTypeTrait$view(
 	data: NodeData,
 	handle: EngineHandle | undefined,
 	route: ObjectLink | null
 ): object {
 	const node = {
-		$type: TSKindId.FunctionTypeTraitForm as const,
+		$type: TSKindId.FunctionTypeTrait as const,
 		$link: route,
 		$with: undefined as unknown as object,
-		trait: objectFunctionTypeTraitForm$trait,
-		parameters: objectFunctionTypeTraitForm$parameters,
-		returnType: objectFunctionTypeTraitForm$returnType,
+		trait: objectFunctionTypeTrait$trait,
+		parameters: objectFunctionTypeTrait$parameters,
+		returnType: objectFunctionTypeTrait$returnType,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -13996,21 +14073,23 @@ function objectFunctionTypeTraitForm$view(
 	return node;
 }
 
-export function buildFunctionTypeFnForm<
-	TypeParametersSlot extends T.FunctionTypeFnForm.Config['typeParameters'],
-	ExternSlot extends T.FunctionTypeFnForm.Config['extern'],
-	ParametersSlot extends T.FunctionTypeFnForm.Config['parameters'],
-	ReturnTypeSlot extends T.FunctionTypeFnForm.Config['returnType']
+export function buildFunctionTypePointer<
+	TypeParametersSlot extends T.FunctionTypePointer.Config['typeParameters'],
+	ExternSlot extends T.FunctionTypePointer.Config['extern'],
+	ParametersSlot extends T.FunctionTypePointer.Config['parameters'],
+	ReturnTypeSlot extends T.FunctionTypePointer.Config['returnType']
 >(
 	config?: RefusingConfig<
-		Partial<T.FunctionTypeFnForm.Config>,
+		Partial<T.FunctionTypePointer.Config>,
 		{ typeParameters: TypeParametersSlot; extern: ExternSlot; parameters: ParametersSlot; returnType: ReturnTypeSlot },
-		T.FunctionTypeFnForm
+		T.FunctionTypePointer
 	>
-): T.FunctionTypeFnForm.Bound;
-export function buildFunctionTypeFnForm(config: Partial<T.FunctionTypeFnForm.Config> = {}): T.FunctionTypeFnForm.Bound {
-	currentHandle()?.admit?.(TSKindId.FunctionTypeFnForm, [config]);
-	const { _type_parameters, _unsafe, _extern, _parameters, _return_type } = D.buildFunctionTypeFnForm$data(
+): T.FunctionTypePointer.Bound;
+export function buildFunctionTypePointer(
+	config: Partial<T.FunctionTypePointer.Config> = {}
+): T.FunctionTypePointer.Bound {
+	currentHandle()?.admit?.(TSKindId.FunctionTypePointer, [config]);
+	const { _type_parameters, _unsafe, _extern, _parameters, _return_type } = D.buildFunctionTypePointer$data(
 		config,
 		buildTypeParameters,
 		buildTypeParametersElements,
@@ -14018,62 +14097,62 @@ export function buildFunctionTypeFnForm(config: Partial<T.FunctionTypeFnForm.Con
 	);
 	const handle = currentHandle();
 	const start = startOf(handle);
-	return objectFunctionTypeFnForm$view(
+	return objectFunctionTypePointer$view(
 		{
-			$type: TSKindId.FunctionTypeFnForm as const,
+			$type: TSKindId.FunctionTypePointer as const,
 			_type_parameters: placeSlot(
 				handle,
-				'function_type_fn_form',
+				'function_type_pointer',
 				'typeParameters',
 				start,
 				'_type_parameters',
 				_type_parameters
 			),
 			_unsafe,
-			_extern: placeSlot(handle, 'function_type_fn_form', 'extern', start, '_extern', _extern),
-			_parameters: placeSlot(handle, 'function_type_fn_form', 'parameters', start, '_parameters', _parameters),
-			_return_type: placeSlot(handle, 'function_type_fn_form', 'returnType', start, '_return_type', _return_type),
+			_extern: placeSlot(handle, 'function_type_pointer', 'extern', start, '_extern', _extern),
+			_parameters: placeSlot(handle, 'function_type_pointer', 'parameters', start, '_parameters', _parameters),
+			_return_type: placeSlot(handle, 'function_type_pointer', 'returnType', start, '_return_type', _return_type),
 			$_layout: undefined,
 			[SOURCE]: Source.Factory
 		},
 		handle,
 		start
-	) as unknown as T.FunctionTypeFnForm.Bound;
+	) as unknown as T.FunctionTypePointer.Bound;
 }
 
-const objectFunctionTypeFnForm$typeParameters$hops: readonly HoistHop[] = [listElementsHop('elements', 'items')];
-function objectFunctionTypeFnForm$typeParameters(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_type_parameters', viewNode), objectFunctionTypeFnForm$typeParameters$hops, true);
+const objectFunctionTypePointer$typeParameters$hops: readonly HoistHop[] = [listElementsHop('elements', 'items')];
+function objectFunctionTypePointer$typeParameters(this: Held): unknown {
+	return hoistRead(objectSlot(this, '_type_parameters', viewNode), objectFunctionTypePointer$typeParameters$hops, true);
 }
-function objectFunctionTypeFnForm$unsafe(this: Held): unknown {
+function objectFunctionTypePointer$unsafe(this: Held): unknown {
 	return this[INPUT]._unsafe;
 }
-function objectFunctionTypeFnForm$extern(this: Held): unknown {
+function objectFunctionTypePointer$extern(this: Held): unknown {
 	return objectSlot(this, '_extern', viewNode);
 }
-const objectFunctionTypeFnForm$parameters$hops: readonly HoistHop[] = [
+const objectFunctionTypePointer$parameters$hops: readonly HoistHop[] = [
 	objectHop('elements', '_elements', false, viewNode)
 ];
-function objectFunctionTypeFnForm$parameters(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_parameters', viewNode), objectFunctionTypeFnForm$parameters$hops, true);
+function objectFunctionTypePointer$parameters(this: Held): unknown {
+	return hoistRead(objectSlot(this, '_parameters', viewNode), objectFunctionTypePointer$parameters$hops, true);
 }
-function objectFunctionTypeFnForm$returnType(this: Held): unknown {
+function objectFunctionTypePointer$returnType(this: Held): unknown {
 	return objectSlot(this, '_return_type', viewNode);
 }
-function objectFunctionTypeFnForm$view(
+function objectFunctionTypePointer$view(
 	data: NodeData,
 	handle: EngineHandle | undefined,
 	route: ObjectLink | null
 ): object {
 	const node = {
-		$type: TSKindId.FunctionTypeFnForm as const,
+		$type: TSKindId.FunctionTypePointer as const,
 		$link: route,
 		$with: undefined as unknown as object,
-		typeParameters: objectFunctionTypeFnForm$typeParameters,
-		unsafe: objectFunctionTypeFnForm$unsafe,
-		extern: objectFunctionTypeFnForm$extern,
-		parameters: objectFunctionTypeFnForm$parameters,
-		returnType: objectFunctionTypeFnForm$returnType,
+		typeParameters: objectFunctionTypePointer$typeParameters,
+		unsafe: objectFunctionTypePointer$unsafe,
+		extern: objectFunctionTypePointer$extern,
+		parameters: objectFunctionTypePointer$parameters,
+		returnType: objectFunctionTypePointer$returnType,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -14409,38 +14488,38 @@ function objectModItemInline$view(data: NodeData, handle: EngineHandle | undefin
 	return node;
 }
 
-export function buildPointerTypeConst<V extends Admit<T.Type>>(
-	value: V & RefuseUndeclared<V, RefusedWordsAt<T.PointerTypeConst, 'type'>>
-): T.PointerTypeConst.Bound;
-export function buildPointerTypeConst(value: Admit<T.Type>): T.PointerTypeConst.Bound {
-	const { _type } = D.buildPointerTypeConst$data(value);
+export function buildPointerTypeImmutable<V extends Admit<T.Type>>(
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.PointerTypeImmutable, 'type'>>
+): T.PointerTypeImmutable.Bound;
+export function buildPointerTypeImmutable(value: Admit<T.Type>): T.PointerTypeImmutable.Bound {
+	const { _type } = D.buildPointerTypeImmutable$data(value);
 	const handle = currentHandle();
 	const start = startOf(handle);
-	return objectPointerTypeConst$view(
+	return objectPointerTypeImmutable$view(
 		{
-			$type: TSKindId.PointerTypeConst as const,
-			_type: placeSlot(handle, 'pointer_type_const', 'type', start, '_type', _type),
+			$type: TSKindId.PointerTypeImmutable as const,
+			_type: placeSlot(handle, 'pointer_type_immutable', 'type', start, '_type', _type),
 			$_layout: undefined,
 			[SOURCE]: Source.Factory
 		},
 		handle,
 		start
-	) as unknown as T.PointerTypeConst.Bound;
+	) as unknown as T.PointerTypeImmutable.Bound;
 }
 
-function objectPointerTypeConst$type(this: Held): unknown {
+function objectPointerTypeImmutable$type(this: Held): unknown {
 	return objectSlot(this, '_type', viewNode);
 }
-function objectPointerTypeConst$view(
+function objectPointerTypeImmutable$view(
 	data: NodeData,
 	handle: EngineHandle | undefined,
 	route: ObjectLink | null
 ): object {
 	const node = {
-		$type: TSKindId.PointerTypeConst as const,
+		$type: TSKindId.PointerTypeImmutable as const,
 		$link: route,
 		$with: undefined as unknown as object,
-		type: objectPointerTypeConst$type,
+		type: objectPointerTypeImmutable$type,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -14459,34 +14538,38 @@ function objectPointerTypeConst$view(
 	return node;
 }
 
-export function buildPointerTypeMut<V extends Admit<T.Type>>(
-	value: V & RefuseUndeclared<V, RefusedWordsAt<T.PointerTypeMut, 'type'>>
-): T.PointerTypeMut.Bound;
-export function buildPointerTypeMut(value: Admit<T.Type>): T.PointerTypeMut.Bound {
-	const { _type } = D.buildPointerTypeMut$data(value);
+export function buildPointerTypeMutable<V extends Admit<T.Type>>(
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.PointerTypeMutable, 'type'>>
+): T.PointerTypeMutable.Bound;
+export function buildPointerTypeMutable(value: Admit<T.Type>): T.PointerTypeMutable.Bound {
+	const { _type } = D.buildPointerTypeMutable$data(value);
 	const handle = currentHandle();
 	const start = startOf(handle);
-	return objectPointerTypeMut$view(
+	return objectPointerTypeMutable$view(
 		{
-			$type: TSKindId.PointerTypeMut as const,
-			_type: placeSlot(handle, 'pointer_type_mut', 'type', start, '_type', _type),
+			$type: TSKindId.PointerTypeMutable as const,
+			_type: placeSlot(handle, 'pointer_type_mutable', 'type', start, '_type', _type),
 			$_layout: undefined,
 			[SOURCE]: Source.Factory
 		},
 		handle,
 		start
-	) as unknown as T.PointerTypeMut.Bound;
+	) as unknown as T.PointerTypeMutable.Bound;
 }
 
-function objectPointerTypeMut$type(this: Held): unknown {
+function objectPointerTypeMutable$type(this: Held): unknown {
 	return objectSlot(this, '_type', viewNode);
 }
-function objectPointerTypeMut$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
+function objectPointerTypeMutable$view(
+	data: NodeData,
+	handle: EngineHandle | undefined,
+	route: ObjectLink | null
+): object {
 	const node = {
-		$type: TSKindId.PointerTypeMut as const,
+		$type: TSKindId.PointerTypeMutable as const,
 		$link: route,
 		$with: undefined as unknown as object,
-		type: objectPointerTypeMut$type,
+		type: objectPointerTypeMutable$type,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -14715,38 +14798,45 @@ function objectRangeExpressionUnbounded$view(
 	return node;
 }
 
-export function buildExpressionStatementWithSemi<V extends Admit<T.Expression>>(
-	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ExpressionStatementWithSemi, 'expression'>>
-): T.ExpressionStatementWithSemi.Bound;
-export function buildExpressionStatementWithSemi(value: Admit<T.Expression>): T.ExpressionStatementWithSemi.Bound {
-	const { _expression } = D.buildExpressionStatementWithSemi$data(value);
+export function buildExpressionStatementTerminated<V extends Admit<T.Expression>>(
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ExpressionStatementTerminated, 'expression'>>
+): T.ExpressionStatementTerminated.Bound;
+export function buildExpressionStatementTerminated(value: Admit<T.Expression>): T.ExpressionStatementTerminated.Bound {
+	const { _expression } = D.buildExpressionStatementTerminated$data(value);
 	const handle = currentHandle();
 	const start = startOf(handle);
-	return objectExpressionStatementWithSemi$view(
+	return objectExpressionStatementTerminated$view(
 		{
-			$type: TSKindId.ExpressionStatementWithSemi as const,
-			_expression: placeSlot(handle, 'expression_statement_with_semi', 'expression', start, '_expression', _expression),
+			$type: TSKindId.ExpressionStatementTerminated as const,
+			_expression: placeSlot(
+				handle,
+				'expression_statement_terminated',
+				'expression',
+				start,
+				'_expression',
+				_expression
+			),
 			$_layout: undefined,
 			[SOURCE]: Source.Factory
 		},
 		handle,
 		start
-	) as unknown as T.ExpressionStatementWithSemi.Bound;
+	) as unknown as T.ExpressionStatementTerminated.Bound;
 }
 
-function objectExpressionStatementWithSemi$expression(this: Held): unknown {
+function objectExpressionStatementTerminated$expression(this: Held): unknown {
 	return objectSlot(this, '_expression', viewNode);
 }
-function objectExpressionStatementWithSemi$view(
+function objectExpressionStatementTerminated$view(
 	data: NodeData,
 	handle: EngineHandle | undefined,
 	route: ObjectLink | null
 ): object {
 	const node = {
-		$type: TSKindId.ExpressionStatementWithSemi as const,
+		$type: TSKindId.ExpressionStatementTerminated as const,
 		$link: route,
 		$with: undefined as unknown as object,
-		expression: objectExpressionStatementWithSemi$expression,
+		expression: objectExpressionStatementTerminated$expression,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -14765,208 +14855,65 @@ function objectExpressionStatementWithSemi$view(
 	return node;
 }
 
-export function buildForeignModItemSemi<ExternModifierSlot extends T.ForeignModItemSemi.Config['externModifier']>(
-	config?: RefusingConfig<Partial<T.ForeignModItemSemi.Config>, { externModifier: ExternModifierSlot }>
-): T.ForeignModItemSemi.Bound;
-export function buildForeignModItemSemi(config: Partial<T.ForeignModItemSemi.Config> = {}): T.ForeignModItemSemi.Bound {
-	currentHandle()?.admit?.(TSKindId.ForeignModItemSemi, [config]);
-	const { _unsafe, _extern_modifier } = D.buildForeignModItemSemi$data(config, buildExternModifier);
-	const handle = currentHandle();
-	const start = startOf(handle);
-	return objectForeignModItemSemi$view(
-		{
-			$type: TSKindId.ForeignModItemSemi as const,
-			_unsafe,
-			_extern_modifier: placeSlot(
-				handle,
-				'foreign_mod_item_semi',
-				'externModifier',
-				start,
-				'_extern_modifier',
-				_extern_modifier
-			),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
-		},
-		handle,
-		start
-	) as unknown as T.ForeignModItemSemi.Bound;
-}
-
-function objectForeignModItemSemi$unsafe(this: Held): unknown {
-	return this[INPUT]._unsafe;
-}
-const objectForeignModItemSemi$externModifier$hops: readonly HoistHop[] = [objectHop('abi', '_abi', false, viewNode)];
-function objectForeignModItemSemi$externModifier(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_extern_modifier', viewNode), objectForeignModItemSemi$externModifier$hops, false);
-}
-function objectForeignModItemSemi$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
-	const node = {
-		$type: TSKindId.ForeignModItemSemi as const,
-		$link: route,
-		$with: undefined as unknown as object,
-		unsafe: objectForeignModItemSemi$unsafe,
-		externModifier: objectForeignModItemSemi$externModifier,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[INPUT]: data,
-		[Symbol.dispose]: objectDispose
-	};
-	(node as { [SELF]?: object })[SELF] = node;
-	node.$with = { unsafe: $with$unsafe, externModifier: $with$externModifier, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	if (data.$_layout?.at !== undefined) showPosition(node);
-	return node;
-}
-
-export function buildForeignModItemBody<
-	ExternModifierSlot extends T.ForeignModItemBody.Config['externModifier'],
-	BodySlot extends T.ForeignModItemBody.Config['body']
->(
-	config?: RefusingConfig<Partial<T.ForeignModItemBody.Config>, { externModifier: ExternModifierSlot; body: BodySlot }>
-): T.ForeignModItemBody.Bound;
-export function buildForeignModItemBody(config: Partial<T.ForeignModItemBody.Config> = {}): T.ForeignModItemBody.Bound {
-	currentHandle()?.admit?.(TSKindId.ForeignModItemBody, [config]);
-	const { _unsafe, _extern_modifier, _body } = D.buildForeignModItemBody$data(
-		config,
-		buildExternModifier,
-		buildDeclarationList
-	);
-	const handle = currentHandle();
-	const start = startOf(handle);
-	return objectForeignModItemBody$view(
-		{
-			$type: TSKindId.ForeignModItemBody as const,
-			_unsafe,
-			_extern_modifier: placeSlot(
-				handle,
-				'foreign_mod_item_body',
-				'externModifier',
-				start,
-				'_extern_modifier',
-				_extern_modifier
-			),
-			_body: placeSlot(handle, 'foreign_mod_item_body', 'body', start, '_body', _body),
-			$_layout: undefined,
-			[SOURCE]: Source.Factory
-		},
-		handle,
-		start
-	) as unknown as T.ForeignModItemBody.Bound;
-}
-
-function objectForeignModItemBody$unsafe(this: Held): unknown {
-	return this[INPUT]._unsafe;
-}
-const objectForeignModItemBody$externModifier$hops: readonly HoistHop[] = [objectHop('abi', '_abi', false, viewNode)];
-function objectForeignModItemBody$externModifier(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_extern_modifier', viewNode), objectForeignModItemBody$externModifier$hops, false);
-}
-const objectForeignModItemBody$body$hops: readonly HoistHop[] = [
-	objectHop('declarations', '_declarations', true, viewNode)
-];
-function objectForeignModItemBody$body(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_body', viewNode), objectForeignModItemBody$body$hops, true);
-}
-function objectForeignModItemBody$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
-	const node = {
-		$type: TSKindId.ForeignModItemBody as const,
-		$link: route,
-		$with: undefined as unknown as object,
-		unsafe: objectForeignModItemBody$unsafe,
-		externModifier: objectForeignModItemBody$externModifier,
-		body: objectForeignModItemBody$body,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[INPUT]: data,
-		[Symbol.dispose]: objectDispose
-	};
-	(node as { [SELF]?: object })[SELF] = node;
-	node.$with = { unsafe: $with$unsafe, externModifier: $with$externModifier, body: $with$body, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	if (data.$_layout?.at !== undefined) showPosition(node);
-	return node;
-}
-
-export function buildMatchArmWithComma<
-	AttributesSlot extends T.MatchArmWithComma.Config['attributes'],
-	MatchSlot extends T.MatchArmWithComma.Config['match'],
-	BodySlot extends T.MatchArmWithComma.Config['body']
+export function buildMatchArmExpression<
+	AttributesSlot extends T.MatchArmExpression.Config['attributes'],
+	MatchSlot extends T.MatchArmExpression.Config['match'],
+	BodySlot extends T.MatchArmExpression.Config['body']
 >(
 	config: RefusingConfig<
-		T.MatchArmWithComma.Config,
+		T.MatchArmExpression.Config,
 		{ attributes: AttributesSlot; match: MatchSlot; body: BodySlot },
-		T.MatchArmWithComma
+		T.MatchArmExpression
 	>
-): T.MatchArmWithComma.Bound;
-export function buildMatchArmWithComma(config: T.MatchArmWithComma.Config): T.MatchArmWithComma.Bound {
-	currentHandle()?.admit?.(TSKindId.MatchArmWithComma, [config]);
-	const { _attributes, _match, _body } = D.buildMatchArmWithComma$data(config);
+): T.MatchArmExpression.Bound;
+export function buildMatchArmExpression(config: T.MatchArmExpression.Config): T.MatchArmExpression.Bound {
+	currentHandle()?.admit?.(TSKindId.MatchArmExpression, [config]);
+	const { _attributes, _match, _body } = D.buildMatchArmExpression$data(config);
 	const handle = currentHandle();
 	const start = startOf(handle);
-	return objectMatchArmWithComma$view(
+	return objectMatchArmExpression$view(
 		{
-			$type: TSKindId.MatchArmWithComma as const,
-			_attributes: placeSlot(handle, 'match_arm_with_comma', 'attributes', start, '_attributes', _attributes),
-			_match: placeSlot(handle, 'match_arm_with_comma', 'match', start, '_match', _match),
-			_body: placeSlot(handle, 'match_arm_with_comma', 'body', start, '_body', _body),
+			$type: TSKindId.MatchArmExpression as const,
+			_attributes: placeSlot(handle, 'match_arm_expression', 'attributes', start, '_attributes', _attributes),
+			_match: placeSlot(handle, 'match_arm_expression', 'match', start, '_match', _match),
+			_body: placeSlot(handle, 'match_arm_expression', 'body', start, '_body', _body),
 			$_layout: undefined,
 			[SOURCE]: Source.Factory
 		},
 		handle,
 		start
-	) as unknown as T.MatchArmWithComma.Bound;
+	) as unknown as T.MatchArmExpression.Bound;
 }
 
-function objectMatchArmWithComma$attributes(this: Held): unknown {
+function objectMatchArmExpression$attributes(this: Held): unknown {
 	return objectSlots(this, '_attributes', viewNode);
 }
-function objectMatchArmWithComma$match(this: Held): unknown {
+function objectMatchArmExpression$match(this: Held): unknown {
 	return objectSlot(this, '_match', viewNode);
 }
-function objectMatchArmWithComma$body(this: Held): unknown {
+function objectMatchArmExpression$body(this: Held): unknown {
 	return objectSlot(this, '_body', viewNode);
 }
-function objectMatchArmWithComma$pattern(this: Held): unknown {
+function objectMatchArmExpression$pattern(this: Held): unknown {
 	return groupField(objectSlot(this, '_match', viewNode) as object | undefined, 'pattern');
 }
-function objectMatchArmWithComma$condition(this: Held): unknown {
+function objectMatchArmExpression$condition(this: Held): unknown {
 	return groupField(objectSlot(this, '_match', viewNode) as object | undefined, 'condition');
 }
-function objectMatchArmWithComma$view(
+function objectMatchArmExpression$view(
 	data: NodeData,
 	handle: EngineHandle | undefined,
 	route: ObjectLink | null
 ): object {
 	const node = {
-		$type: TSKindId.MatchArmWithComma as const,
+		$type: TSKindId.MatchArmExpression as const,
 		$link: route,
 		$with: undefined as unknown as object,
-		attributes: objectMatchArmWithComma$attributes,
-		match: objectMatchArmWithComma$match,
-		body: objectMatchArmWithComma$body,
-		pattern: data._match === undefined ? undefined : objectMatchArmWithComma$pattern,
-		condition: data._match === undefined ? undefined : objectMatchArmWithComma$condition,
+		attributes: objectMatchArmExpression$attributes,
+		match: objectMatchArmExpression$match,
+		body: objectMatchArmExpression$body,
+		pattern: data._match === undefined ? undefined : objectMatchArmExpression$pattern,
+		condition: data._match === undefined ? undefined : objectMatchArmExpression$condition,
 		$has: hasSlot,
 		$render: objectRender,
 		toString: handleToString,
@@ -14993,61 +14940,57 @@ function objectMatchArmWithComma$view(
 	return node;
 }
 
-export function buildMatchArmBlockEnding<
-	AttributesSlot extends T.MatchArmBlockEnding.Config['attributes'],
-	MatchSlot extends T.MatchArmBlockEnding.Config['match'],
-	BodySlot extends T.MatchArmBlockEnding.Config['body']
+export function buildMatchArmBlock<
+	AttributesSlot extends T.MatchArmBlock.Config['attributes'],
+	MatchSlot extends T.MatchArmBlock.Config['match'],
+	BodySlot extends T.MatchArmBlock.Config['body']
 >(
-	config: RefusingConfig<T.MatchArmBlockEnding.Config, { attributes: AttributesSlot; match: MatchSlot; body: BodySlot }>
-): T.MatchArmBlockEnding.Bound;
-export function buildMatchArmBlockEnding(config: T.MatchArmBlockEnding.Config): T.MatchArmBlockEnding.Bound {
-	currentHandle()?.admit?.(TSKindId.MatchArmBlockEnding, [config]);
-	const { _attributes, _match, _body } = D.buildMatchArmBlockEnding$data(config);
+	config: RefusingConfig<T.MatchArmBlock.Config, { attributes: AttributesSlot; match: MatchSlot; body: BodySlot }>
+): T.MatchArmBlock.Bound;
+export function buildMatchArmBlock(config: T.MatchArmBlock.Config): T.MatchArmBlock.Bound {
+	currentHandle()?.admit?.(TSKindId.MatchArmBlock, [config]);
+	const { _attributes, _match, _body } = D.buildMatchArmBlock$data(config);
 	const handle = currentHandle();
 	const start = startOf(handle);
-	return objectMatchArmBlockEnding$view(
+	return objectMatchArmBlock$view(
 		{
-			$type: TSKindId.MatchArmBlockEnding as const,
-			_attributes: placeSlot(handle, 'match_arm_block_ending', 'attributes', start, '_attributes', _attributes),
-			_match: placeSlot(handle, 'match_arm_block_ending', 'match', start, '_match', _match),
-			_body: placeSlot(handle, 'match_arm_block_ending', 'body', start, '_body', _body),
+			$type: TSKindId.MatchArmBlock as const,
+			_attributes: placeSlot(handle, 'match_arm_block', 'attributes', start, '_attributes', _attributes),
+			_match: placeSlot(handle, 'match_arm_block', 'match', start, '_match', _match),
+			_body: placeSlot(handle, 'match_arm_block', 'body', start, '_body', _body),
 			$_layout: undefined,
 			[SOURCE]: Source.Factory
 		},
 		handle,
 		start
-	) as unknown as T.MatchArmBlockEnding.Bound;
+	) as unknown as T.MatchArmBlock.Bound;
 }
 
-function objectMatchArmBlockEnding$attributes(this: Held): unknown {
+function objectMatchArmBlock$attributes(this: Held): unknown {
 	return objectSlots(this, '_attributes', viewNode);
 }
-function objectMatchArmBlockEnding$match(this: Held): unknown {
+function objectMatchArmBlock$match(this: Held): unknown {
 	return objectSlot(this, '_match', viewNode);
 }
-function objectMatchArmBlockEnding$body(this: Held): unknown {
+function objectMatchArmBlock$body(this: Held): unknown {
 	return objectSlot(this, '_body', viewNode);
 }
-function objectMatchArmBlockEnding$pattern(this: Held): unknown {
+function objectMatchArmBlock$pattern(this: Held): unknown {
 	return groupField(objectSlot(this, '_match', viewNode) as object | undefined, 'pattern');
 }
-function objectMatchArmBlockEnding$condition(this: Held): unknown {
+function objectMatchArmBlock$condition(this: Held): unknown {
 	return groupField(objectSlot(this, '_match', viewNode) as object | undefined, 'condition');
 }
-function objectMatchArmBlockEnding$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+function objectMatchArmBlock$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	const node = {
-		$type: TSKindId.MatchArmBlockEnding as const,
+		$type: TSKindId.MatchArmBlock as const,
 		$link: route,
 		$with: undefined as unknown as object,
-		attributes: objectMatchArmBlockEnding$attributes,
-		match: objectMatchArmBlockEnding$match,
-		body: objectMatchArmBlockEnding$body,
-		pattern: data._match === undefined ? undefined : objectMatchArmBlockEnding$pattern,
-		condition: data._match === undefined ? undefined : objectMatchArmBlockEnding$condition,
+		attributes: objectMatchArmBlock$attributes,
+		match: objectMatchArmBlock$match,
+		body: objectMatchArmBlock$body,
+		pattern: data._match === undefined ? undefined : objectMatchArmBlock$pattern,
+		condition: data._match === undefined ? undefined : objectMatchArmBlock$condition,
 		$has: hasSlot,
 		$render: objectRender,
 		toString: handleToString,
@@ -15979,15 +15922,15 @@ function objectRangePatternLowerBounded$view(
 	return node;
 }
 
-export function buildStructItemBrace<
-	VisibilityModifierSlot extends T.StructItemBrace.Config['visibilityModifier'],
-	NameSlot extends T.StructItemBrace.Config['name'],
-	TypeParametersSlot extends T.StructItemBrace.Config['typeParameters'],
-	WhereClauseSlot extends T.StructItemBrace.Config['whereClause'],
-	BodySlot extends T.StructItemBrace.Config['body']
+export function buildStructItemNamed<
+	VisibilityModifierSlot extends T.StructItemNamed.Config['visibilityModifier'],
+	NameSlot extends T.StructItemNamed.Config['name'],
+	TypeParametersSlot extends T.StructItemNamed.Config['typeParameters'],
+	WhereClauseSlot extends T.StructItemNamed.Config['whereClause'],
+	BodySlot extends T.StructItemNamed.Config['body']
 >(
 	config: RefusingConfig<
-		T.StructItemBrace.Config,
+		T.StructItemNamed.Config,
 		{
 			visibilityModifier: VisibilityModifierSlot;
 			name: NameSlot;
@@ -15995,12 +15938,12 @@ export function buildStructItemBrace<
 			whereClause: WhereClauseSlot;
 			body: BodySlot;
 		},
-		T.StructItemBrace
+		T.StructItemNamed
 	>
-): T.StructItemBrace.Bound;
-export function buildStructItemBrace(config: T.StructItemBrace.Config): T.StructItemBrace.Bound {
-	currentHandle()?.admit?.(TSKindId.StructItemBrace, [config]);
-	const { _visibility_modifier, _name, _type_parameters, _where_clause, _body } = D.buildStructItemBrace$data(
+): T.StructItemNamed.Bound;
+export function buildStructItemNamed(config: T.StructItemNamed.Config): T.StructItemNamed.Bound {
+	currentHandle()?.admit?.(TSKindId.StructItemNamed, [config]);
+	const { _visibility_modifier, _name, _type_parameters, _where_clause, _body } = D.buildStructItemNamed$data(
 		config,
 		buildVisibilityModifier,
 		buildTypeParameters,
@@ -16010,74 +15953,74 @@ export function buildStructItemBrace(config: T.StructItemBrace.Config): T.Struct
 	);
 	const handle = currentHandle();
 	const start = startOf(handle);
-	return objectStructItemBrace$view(
+	return objectStructItemNamed$view(
 		{
-			$type: TSKindId.StructItemBrace as const,
+			$type: TSKindId.StructItemNamed as const,
 			_visibility_modifier: placeSlot(
 				handle,
-				'struct_item_brace',
+				'struct_item_named',
 				'visibilityModifier',
 				start,
 				'_visibility_modifier',
 				_visibility_modifier
 			),
-			_name: placeSlot(handle, 'struct_item_brace', 'name', start, '_name', _name),
+			_name: placeSlot(handle, 'struct_item_named', 'name', start, '_name', _name),
 			_type_parameters: placeSlot(
 				handle,
-				'struct_item_brace',
+				'struct_item_named',
 				'typeParameters',
 				start,
 				'_type_parameters',
 				_type_parameters
 			),
-			_where_clause: placeSlot(handle, 'struct_item_brace', 'whereClause', start, '_where_clause', _where_clause),
-			_body: placeSlot(handle, 'struct_item_brace', 'body', start, '_body', _body),
+			_where_clause: placeSlot(handle, 'struct_item_named', 'whereClause', start, '_where_clause', _where_clause),
+			_body: placeSlot(handle, 'struct_item_named', 'body', start, '_body', _body),
 			$_layout: undefined,
 			[SOURCE]: Source.Factory
 		},
 		handle,
 		start
-	) as unknown as T.StructItemBrace.Bound;
+	) as unknown as T.StructItemNamed.Bound;
 }
 
-const objectStructItemBrace$visibilityModifier$hops: readonly HoistHop[] = [
+const objectStructItemNamed$visibilityModifier$hops: readonly HoistHop[] = [
 	objectHop('content', '_content', false, viewNode)
 ];
-function objectStructItemBrace$visibilityModifier(this: Held): unknown {
+function objectStructItemNamed$visibilityModifier(this: Held): unknown {
 	return hoistRead(
 		objectSlot(this, '_visibility_modifier', viewNode),
-		objectStructItemBrace$visibilityModifier$hops,
+		objectStructItemNamed$visibilityModifier$hops,
 		false
 	);
 }
-function objectStructItemBrace$name(this: Held): unknown {
+function objectStructItemNamed$name(this: Held): unknown {
 	return objectSlot(this, '_name', viewNode);
 }
-const objectStructItemBrace$typeParameters$hops: readonly HoistHop[] = [listElementsHop('elements', 'items')];
-function objectStructItemBrace$typeParameters(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_type_parameters', viewNode), objectStructItemBrace$typeParameters$hops, true);
+const objectStructItemNamed$typeParameters$hops: readonly HoistHop[] = [listElementsHop('elements', 'items')];
+function objectStructItemNamed$typeParameters(this: Held): unknown {
+	return hoistRead(objectSlot(this, '_type_parameters', viewNode), objectStructItemNamed$typeParameters$hops, true);
 }
-function objectStructItemBrace$whereClause(this: Held): unknown {
+function objectStructItemNamed$whereClause(this: Held): unknown {
 	return objectSlot(this, '_where_clause', viewNode);
 }
-const objectStructItemBrace$body$hops: readonly HoistHop[] = [listElementsHop('elements', 'items')];
-function objectStructItemBrace$body(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_body', viewNode), objectStructItemBrace$body$hops, true);
+const objectStructItemNamed$body$hops: readonly HoistHop[] = [listElementsHop('elements', 'items')];
+function objectStructItemNamed$body(this: Held): unknown {
+	return hoistRead(objectSlot(this, '_body', viewNode), objectStructItemNamed$body$hops, true);
 }
-function objectStructItemBrace$view(
+function objectStructItemNamed$view(
 	data: NodeData,
 	handle: EngineHandle | undefined,
 	route: ObjectLink | null
 ): object {
 	const node = {
-		$type: TSKindId.StructItemBrace as const,
+		$type: TSKindId.StructItemNamed as const,
 		$link: route,
 		$with: undefined as unknown as object,
-		visibilityModifier: objectStructItemBrace$visibilityModifier,
-		name: objectStructItemBrace$name,
-		typeParameters: objectStructItemBrace$typeParameters,
-		whereClause: objectStructItemBrace$whereClause,
-		body: objectStructItemBrace$body,
+		visibilityModifier: objectStructItemNamed$visibilityModifier,
+		name: objectStructItemNamed$name,
+		typeParameters: objectStructItemNamed$typeParameters,
+		whereClause: objectStructItemNamed$whereClause,
+		body: objectStructItemNamed$body,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -16832,10 +16775,10 @@ function objectMatchBlockArms$view(data: NodeData, handle: EngineHandle | undefi
 }
 
 export function buildParenthesizedTraitBound<
-	V extends Admit<T.Identifier | T.ScopedTypeIdentifier | T.GenericType | T.FunctionTypeTraitForm | T.BoundedType>
+	V extends Admit<T.Identifier | T.ScopedTypeIdentifier | T.GenericType | T.FunctionTypeTrait | T.BoundedType>
 >(value: V & RefuseUndeclared<V, RefusedWordsAt<T.ParenthesizedTraitBound, 'type'>>): T.ParenthesizedTraitBound.Bound;
 export function buildParenthesizedTraitBound(
-	value: Admit<T.Identifier | T.ScopedTypeIdentifier | T.GenericType | T.FunctionTypeTraitForm | T.BoundedType>
+	value: Admit<T.Identifier | T.ScopedTypeIdentifier | T.GenericType | T.FunctionTypeTrait | T.BoundedType>
 ): T.ParenthesizedTraitBound.Bound {
 	const { _type } = D.buildParenthesizedTraitBound$data(value);
 	const handle = currentHandle();
@@ -19126,6 +19069,7 @@ export type FluentKindMap = {
 	attribute_item: T.AttributeItem.Bound;
 	inner_attribute_item: T.InnerAttributeItem.Bound;
 	attribute: T.Attribute.Bound;
+	foreign_mod_item: T.ForeignModItem.Bound;
 	declaration_list: T.DeclarationList.Bound;
 	union_item: T.UnionItem.Bound;
 	enum_item: T.EnumItem.Bound;
@@ -19289,32 +19233,30 @@ export type FluentKindMap = {
 	attribute_input: T.AttributeInput.Bound;
 	closure_expression_block: T.ClosureExpressionBlock.Bound;
 	closure_expression_expr: T.ClosureExpressionExpr.Bound;
-	reference_expression_raw_const: T.ReferenceExpressionRawConst.Bound;
-	reference_expression_raw_mut: T.ReferenceExpressionRawMut.Bound;
-	reference_expression_mut: T.ReferenceExpressionMut.Bound;
+	reference_expression_raw: T.ReferenceExpressionRaw.Bound;
+	reference_expression_raw_mutable: T.ReferenceExpressionRawMutable.Bound;
+	reference_expression_mutable: T.ReferenceExpressionMutable.Bound;
 	reference_expression_bare: T.ReferenceExpressionBare.Bound;
 	impl_item_positive_clause: T.ImplItemPositiveClause.Bound;
 	impl_item_negative_clause: T.ImplItemNegativeClause.Bound;
-	visibility_modifier_pub_scope_in_path: T.VisibilityModifierPubScopeInPath.Bound;
-	visibility_modifier_pub_scope: T.VisibilityModifierPubScope.Bound;
-	visibility_modifier_pub: T.VisibilityModifierPub.Bound;
-	function_type_trait_form: T.FunctionTypeTraitForm.Bound;
-	function_type_fn_form: T.FunctionTypeFnForm.Bound;
+	visibility_modifier_public_scope_path: T.VisibilityModifierPublicScopePath.Bound;
+	visibility_modifier_public_scope: T.VisibilityModifierPublicScope.Bound;
+	visibility_modifier_public: T.VisibilityModifierPublic.Bound;
+	function_type_trait: T.FunctionTypeTrait.Bound;
+	function_type_pointer: T.FunctionTypePointer.Bound;
 	where_predicate_lifetime: T.WherePredicateLifetime.Bound;
 	where_predicate_type_bound: T.WherePredicateTypeBound.Bound;
 	mod_item_external: T.ModItemExternal.Bound;
 	mod_item_inline: T.ModItemInline.Bound;
-	pointer_type_const: T.PointerTypeConst.Bound;
-	pointer_type_mut: T.PointerTypeMut.Bound;
+	pointer_type_immutable: T.PointerTypeImmutable.Bound;
+	pointer_type_mutable: T.PointerTypeMutable.Bound;
 	range_expression_bounded: T.RangeExpressionBounded.Bound;
 	range_expression_lower_bounded: T.RangeExpressionLowerBounded.Bound;
 	range_expression_upper_bounded: T.RangeExpressionUpperBounded.Bound;
 	range_expression_unbounded: T.RangeExpressionUnbounded.Bound;
-	expression_statement_with_semi: T.ExpressionStatementWithSemi.Bound;
-	foreign_mod_item_semi: T.ForeignModItemSemi.Bound;
-	foreign_mod_item_body: T.ForeignModItemBody.Bound;
-	match_arm_with_comma: T.MatchArmWithComma.Bound;
-	match_arm_block_ending: T.MatchArmBlockEnding.Bound;
+	expression_statement_terminated: T.ExpressionStatementTerminated.Bound;
+	match_arm_expression: T.MatchArmExpression.Bound;
+	match_arm_block: T.MatchArmBlock.Bound;
 	line_comment_extra_slashes: T.LineCommentExtraSlashes;
 	line_comment_doc_outer: T.LineCommentDocOuter.Bound;
 	line_comment_doc_inner: T.LineCommentDocInner.Bound;
@@ -19333,7 +19275,7 @@ export type FluentKindMap = {
 	range_pattern_upper_bounded: T.RangePatternUpperBounded.Bound;
 	range_pattern_bounded: T.RangePatternBounded.Bound;
 	range_pattern_lower_bounded: T.RangePatternLowerBounded.Bound;
-	struct_item_brace: T.StructItemBrace.Bound;
+	struct_item_named: T.StructItemNamed.Bound;
 	struct_item_tuple: T.StructItemTuple.Bound;
 	struct_item_unit: T.StructItemUnit.Bound;
 	attributed_field_declaration: T.AttributedFieldDeclaration.Bound;
@@ -19403,6 +19345,7 @@ export const _factoryMap = {
 	attribute_item: buildAttributeItem,
 	inner_attribute_item: buildInnerAttributeItem,
 	attribute: buildAttribute,
+	foreign_mod_item: buildForeignModItem,
 	declaration_list: buildDeclarationList,
 	union_item: buildUnionItem,
 	enum_item: buildEnumItem,
@@ -19566,32 +19509,30 @@ export const _factoryMap = {
 	attribute_input: buildAttributeInput,
 	closure_expression_block: buildClosureExpressionBlock,
 	closure_expression_expr: buildClosureExpressionExpr,
-	reference_expression_raw_const: buildReferenceExpressionRawConst,
-	reference_expression_raw_mut: buildReferenceExpressionRawMut,
-	reference_expression_mut: buildReferenceExpressionMut,
+	reference_expression_raw: buildReferenceExpressionRaw,
+	reference_expression_raw_mutable: buildReferenceExpressionRawMutable,
+	reference_expression_mutable: buildReferenceExpressionMutable,
 	reference_expression_bare: buildReferenceExpressionBare,
 	impl_item_positive_clause: buildImplItemPositiveClause,
 	impl_item_negative_clause: buildImplItemNegativeClause,
-	visibility_modifier_pub_scope_in_path: buildVisibilityModifierPubScopeInPath,
-	visibility_modifier_pub_scope: buildVisibilityModifierPubScope,
-	visibility_modifier_pub: buildVisibilityModifierPub,
-	function_type_trait_form: buildFunctionTypeTraitForm,
-	function_type_fn_form: buildFunctionTypeFnForm,
+	visibility_modifier_public_scope_path: buildVisibilityModifierPublicScopePath,
+	visibility_modifier_public_scope: buildVisibilityModifierPublicScope,
+	visibility_modifier_public: buildVisibilityModifierPublic,
+	function_type_trait: buildFunctionTypeTrait,
+	function_type_pointer: buildFunctionTypePointer,
 	where_predicate_lifetime: buildWherePredicateLifetime,
 	where_predicate_type_bound: buildWherePredicateTypeBound,
 	mod_item_external: buildModItemExternal,
 	mod_item_inline: buildModItemInline,
-	pointer_type_const: buildPointerTypeConst,
-	pointer_type_mut: buildPointerTypeMut,
+	pointer_type_immutable: buildPointerTypeImmutable,
+	pointer_type_mutable: buildPointerTypeMutable,
 	range_expression_bounded: buildRangeExpressionBounded,
 	range_expression_lower_bounded: buildRangeExpressionLowerBounded,
 	range_expression_upper_bounded: buildRangeExpressionUpperBounded,
 	range_expression_unbounded: buildRangeExpressionUnbounded,
-	expression_statement_with_semi: buildExpressionStatementWithSemi,
-	foreign_mod_item_semi: buildForeignModItemSemi,
-	foreign_mod_item_body: buildForeignModItemBody,
-	match_arm_with_comma: buildMatchArmWithComma,
-	match_arm_block_ending: buildMatchArmBlockEnding,
+	expression_statement_terminated: buildExpressionStatementTerminated,
+	match_arm_expression: buildMatchArmExpression,
+	match_arm_block: buildMatchArmBlock,
 	line_comment_extra_slashes: buildLineCommentExtraSlashes,
 	line_comment_doc_outer: buildLineCommentDocOuter,
 	line_comment_doc_inner: buildLineCommentDocInner,
@@ -19610,7 +19551,7 @@ export const _factoryMap = {
 	range_pattern_upper_bounded: buildRangePatternUpperBounded,
 	range_pattern_bounded: buildRangePatternBounded,
 	range_pattern_lower_bounded: buildRangePatternLowerBounded,
-	struct_item_brace: buildStructItemBrace,
+	struct_item_named: buildStructItemNamed,
 	struct_item_tuple: buildStructItemTuple,
 	struct_item_unit: buildStructItemUnit,
 	attributed_field_declaration: buildAttributedFieldDeclaration,
@@ -19971,8 +19912,8 @@ export function $with$value(this: WithMembers, ...args: unknown[]): unknown {
 export function $with$visibilityModifier(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'visibilityModifier', args);
 }
-export function $with$visibilityModifierPubScope(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'visibilityModifierPubScope', args);
+export function $with$visibilityModifierPublicScope(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'visibilityModifierPublicScope', args);
 }
 export function $with$whereClause(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'whereClause', args);
@@ -20008,6 +19949,8 @@ export function viewNode(
 			return objectInnerAttributeItem$view(data, handle, route);
 		case 192 /* Attribute */:
 			return objectAttribute$view(data, handle, route);
+		case 194 /* ForeignModItem */:
+			return objectForeignModItem$view(data, handle, route);
 		case 195 /* DeclarationList */:
 			return objectDeclarationList$view(data, handle, route);
 		case 197 /* UnionItem */:
@@ -20308,28 +20251,28 @@ export function viewNode(
 			return objectClosureExpressionBlock$view(data, handle, route);
 		case 376 /* ClosureExpressionExpr */:
 			return objectClosureExpressionExpr$view(data, handle, route);
-		case 377 /* ReferenceExpressionRawConst */:
-			return objectReferenceExpressionRawConst$view(data, handle, route);
-		case 378 /* ReferenceExpressionRawMut */:
-			return objectReferenceExpressionRawMut$view(data, handle, route);
-		case 379 /* ReferenceExpressionMut */:
-			return objectReferenceExpressionMut$view(data, handle, route);
+		case 377 /* ReferenceExpressionRaw */:
+			return objectReferenceExpressionRaw$view(data, handle, route);
+		case 378 /* ReferenceExpressionRawMutable */:
+			return objectReferenceExpressionRawMutable$view(data, handle, route);
+		case 379 /* ReferenceExpressionMutable */:
+			return objectReferenceExpressionMutable$view(data, handle, route);
 		case 380 /* ReferenceExpressionBare */:
 			return objectReferenceExpressionBare$view(data, handle, route);
 		case 381 /* ImplItemPositiveClause */:
 			return objectImplItemPositiveClause$view(data, handle, route);
 		case 382 /* ImplItemNegativeClause */:
 			return objectImplItemNegativeClause$view(data, handle, route);
-		case 383 /* VisibilityModifierPubScopeInPath */:
-			return objectVisibilityModifierPubScopeInPath$view(data, handle, route);
-		case 384 /* VisibilityModifierPubScope */:
-			return objectVisibilityModifierPubScope$view(data, handle, route);
-		case 385 /* VisibilityModifierPub */:
-			return objectVisibilityModifierPub$view(data, handle, route);
-		case 386 /* FunctionTypeTraitForm */:
-			return objectFunctionTypeTraitForm$view(data, handle, route);
-		case 387 /* FunctionTypeFnForm */:
-			return objectFunctionTypeFnForm$view(data, handle, route);
+		case 383 /* VisibilityModifierPublicScopePath */:
+			return objectVisibilityModifierPublicScopePath$view(data, handle, route);
+		case 384 /* VisibilityModifierPublicScope */:
+			return objectVisibilityModifierPublicScope$view(data, handle, route);
+		case 385 /* VisibilityModifierPublic */:
+			return objectVisibilityModifierPublic$view(data, handle, route);
+		case 386 /* FunctionTypeTrait */:
+			return objectFunctionTypeTrait$view(data, handle, route);
+		case 387 /* FunctionTypePointer */:
+			return objectFunctionTypePointer$view(data, handle, route);
 		case 388 /* WherePredicateLifetime */:
 			return objectWherePredicateLifetime$view(data, handle, route);
 		case 389 /* WherePredicateTypeBound */:
@@ -20338,10 +20281,10 @@ export function viewNode(
 			return objectModItemExternal$view(data, handle, route);
 		case 391 /* ModItemInline */:
 			return objectModItemInline$view(data, handle, route);
-		case 392 /* PointerTypeConst */:
-			return objectPointerTypeConst$view(data, handle, route);
-		case 393 /* PointerTypeMut */:
-			return objectPointerTypeMut$view(data, handle, route);
+		case 392 /* PointerTypeImmutable */:
+			return objectPointerTypeImmutable$view(data, handle, route);
+		case 393 /* PointerTypeMutable */:
+			return objectPointerTypeMutable$view(data, handle, route);
 		case 395 /* RangeExpressionBounded */:
 			return objectRangeExpressionBounded$view(data, handle, route);
 		case 396 /* RangeExpressionLowerBounded */:
@@ -20350,122 +20293,118 @@ export function viewNode(
 			return objectRangeExpressionUpperBounded$view(data, handle, route);
 		case 398 /* RangeExpressionUnbounded */:
 			return objectRangeExpressionUnbounded$view(data, handle, route);
-		case 399 /* ExpressionStatementWithSemi */:
-			return objectExpressionStatementWithSemi$view(data, handle, route);
-		case 400 /* ForeignModItemSemi */:
-			return objectForeignModItemSemi$view(data, handle, route);
-		case 401 /* ForeignModItemBody */:
-			return objectForeignModItemBody$view(data, handle, route);
-		case 402 /* MatchArmWithComma */:
-			return objectMatchArmWithComma$view(data, handle, route);
-		case 403 /* MatchArmBlockEnding */:
-			return objectMatchArmBlockEnding$view(data, handle, route);
-		case 405 /* LineCommentDocOuter */:
+		case 399 /* ExpressionStatementTerminated */:
+			return objectExpressionStatementTerminated$view(data, handle, route);
+		case 400 /* MatchArmExpression */:
+			return objectMatchArmExpression$view(data, handle, route);
+		case 401 /* MatchArmBlock */:
+			return objectMatchArmBlock$view(data, handle, route);
+		case 403 /* LineCommentDocOuter */:
 			return objectLineCommentDocOuter$view(data, handle, route);
-		case 406 /* LineCommentDocInner */:
+		case 404 /* LineCommentDocInner */:
 			return objectLineCommentDocInner$view(data, handle, route);
-		case 407 /* BlockCommentDocOuter */:
+		case 405 /* BlockCommentDocOuter */:
 			return objectBlockCommentDocOuter$view(data, handle, route);
-		case 408 /* BlockCommentDocInner */:
+		case 406 /* BlockCommentDocInner */:
 			return objectBlockCommentDocInner$view(data, handle, route);
-		case 416 /* DelimTokenTreeParen */:
+		case 414 /* DelimTokenTreeParen */:
 			return objectDelimTokenTreeParen$view(data, handle, route);
-		case 417 /* DelimTokenTreeBracket */:
+		case 415 /* DelimTokenTreeBracket */:
 			return objectDelimTokenTreeBracket$view(data, handle, route);
-		case 418 /* DelimTokenTreeBrace */:
+		case 416 /* DelimTokenTreeBrace */:
 			return objectDelimTokenTreeBrace$view(data, handle, route);
-		case 419 /* FieldPatternShorthand */:
+		case 417 /* FieldPatternShorthand */:
 			return objectFieldPatternShorthand$view(data, handle, route);
-		case 420 /* FieldPatternNamed */:
+		case 418 /* FieldPatternNamed */:
 			return objectFieldPatternNamed$view(data, handle, route);
-		case 421 /* MacroDefinitionParen */:
+		case 419 /* MacroDefinitionParen */:
 			return objectMacroDefinitionParen$view(data, handle, route);
-		case 422 /* MacroDefinitionBracket */:
+		case 420 /* MacroDefinitionBracket */:
 			return objectMacroDefinitionBracket$view(data, handle, route);
-		case 423 /* MacroDefinitionBrace */:
+		case 421 /* MacroDefinitionBrace */:
 			return objectMacroDefinitionBrace$view(data, handle, route);
-		case 424 /* RangePatternUpperBounded */:
+		case 422 /* RangePatternUpperBounded */:
 			return objectRangePatternUpperBounded$view(data, handle, route);
-		case 425 /* RangePatternBounded */:
+		case 423 /* RangePatternBounded */:
 			return objectRangePatternBounded$view(data, handle, route);
-		case 426 /* RangePatternLowerBounded */:
+		case 424 /* RangePatternLowerBounded */:
 			return objectRangePatternLowerBounded$view(data, handle, route);
-		case 427 /* StructItemBrace */:
-			return objectStructItemBrace$view(data, handle, route);
-		case 428 /* StructItemTuple */:
+		case 425 /* StructItemNamed */:
+			return objectStructItemNamed$view(data, handle, route);
+		case 426 /* StructItemTuple */:
 			return objectStructItemTuple$view(data, handle, route);
-		case 429 /* StructItemUnit */:
+		case 427 /* StructItemUnit */:
 			return objectStructItemUnit$view(data, handle, route);
-		case 430 /* AttributedFieldDeclaration */:
+		case 428 /* AttributedFieldDeclaration */:
 			return objectAttributedFieldDeclaration$view(data, handle, route);
-		case 431 /* AttributedEnumVariant */:
+		case 429 /* AttributedEnumVariant */:
 			return objectAttributedEnumVariant$view(data, handle, route);
-		case 432 /* AttributedParameter */:
+		case 430 /* AttributedParameter */:
 			return objectAttributedParameter$view(data, handle, route);
-		case 433 /* Argument */:
+		case 431 /* Argument */:
 			return objectArgument$view(data, handle, route);
-		case 434 /* AttributedOrderedField */:
+		case 432 /* AttributedOrderedField */:
 			return objectAttributedOrderedField$view(data, handle, route);
-		case 435 /* TypeArgument */:
+		case 433 /* TypeArgument */:
 			return objectTypeArgument$view(data, handle, route);
-		case 436 /* MatchBlockArms */:
+		case 434 /* MatchBlockArms */:
 			return objectMatchBlockArms$view(data, handle, route);
-		case 437 /* ParenthesizedTraitBound */:
+		case 435 /* ParenthesizedTraitBound */:
 			return objectParenthesizedTraitBound$view(data, handle, route);
-		case 441 /* ParenthesizedPattern */:
+		case 439 /* ParenthesizedPattern */:
 			return objectParenthesizedPattern$view(data, handle, route);
-		case 443 /* OrPatternList */:
+		case 441 /* OrPatternList */:
 			return objectOrPatternList$view(data, handle, route);
-		case 444 /* OrPatternPrefix */:
+		case 442 /* OrPatternPrefix */:
 			return objectOrPatternPrefix$view(data, handle, route);
-		case 445 /* TuplePatternElements */:
+		case 443 /* TuplePatternElements */:
 			return objectTuplePatternElements$view(data, handle, route, given);
-		case 446 /* ArrayExpressionRepeat */:
+		case 444 /* ArrayExpressionRepeat */:
 			return objectArrayExpressionRepeat$view(data, handle, route);
-		case 447 /* ArrayExpressionList */:
+		case 445 /* ArrayExpressionList */:
 			return objectArrayExpressionList$view(data, handle, route, given);
-		case 448 /* AttributedTypeParameter */:
+		case 446 /* AttributedTypeParameter */:
 			return objectAttributedTypeParameter$view(data, handle, route);
 		case 159 /* RawStringLiteralStart */:
 			return objectRawStringLiteralStart$view(data, handle, route);
 		case 161 /* RawStringLiteralEnd */:
 			return objectRawStringLiteralEnd$view(data, handle, route);
-		case 449 /* TraitInterfaceDeclarationBody */:
+		case 447 /* TraitInterfaceDeclarationBody */:
 			return objectTraitInterfaceDeclarationBody$view(data, handle, route);
-		case 450 /* ExtensionDeclarationBody */:
+		case 448 /* ExtensionDeclarationBody */:
 			return objectExtensionDeclarationBody$view(data, handle, route);
-		case 451 /* ReceiverParameterDeclaration */:
+		case 449 /* ReceiverParameterDeclaration */:
 			return objectReceiverParameterDeclaration$view(data, handle, route);
-		case 452 /* AttributedParameterReceiver */:
+		case 450 /* AttributedParameterReceiver */:
 			return objectAttributedParameterReceiver$view(data, handle, route);
-		case 453 /* ParametersElementsReceiver */:
+		case 451 /* ParametersElementsReceiver */:
 			return objectParametersElementsReceiver$view(data, handle, route);
-		case 454 /* ParametersElementsReceiverGroup */:
+		case 452 /* ParametersElementsReceiverGroup */:
 			return objectParametersElementsReceiverGroup$view(data, handle, route, given);
-		case 410 /* ParenTokenTreeMacro */:
-		case 413 /* ParenTokenTreeMacro */:
+		case 408 /* ParenTokenTreeMacro */:
+		case 411 /* ParenTokenTreeMacro */:
 			return objectParenTokenTreeMacro$view(data, handle, route);
-		case 411 /* BracketTokenTreeMacro */:
-		case 414 /* BracketTokenTreeMacro */:
+		case 409 /* BracketTokenTreeMacro */:
+		case 412 /* BracketTokenTreeMacro */:
 			return objectBracketTokenTreeMacro$view(data, handle, route);
-		case 412 /* BraceTokenTreeMacro */:
-		case 415 /* BraceTokenTreeMacro */:
+		case 410 /* BraceTokenTreeMacro */:
+		case 413 /* BraceTokenTreeMacro */:
 			return objectBraceTokenTreeMacro$view(data, handle, route);
 		case 260 /* QualifiedIdentifier */:
 		case 262 /* QualifiedIdentifier */:
 		case 261 /* QualifiedIdentifier */:
 			return objectQualifiedIdentifier$view(data, handle, route);
-		case 493 /* MacroType */:
+		case 491 /* MacroType */:
 			return objectMacroType$view(data, handle, route);
-		case 488 /* ClosureParameter */:
+		case 486 /* ClosureParameter */:
 			return objectClosureParameter$view(data, handle, route);
-		case 489 /* ConstPattern */:
+		case 487 /* ConstPattern */:
 			return objectConstPattern$view(data, handle, route);
-		case 492 /* MacroPattern */:
+		case 490 /* MacroPattern */:
 			return objectMacroPattern$view(data, handle, route);
-		case 494 /* MethodDeclaration */:
+		case 492 /* MethodDeclaration */:
 			return objectMethodDeclaration$view(data, handle, route);
-		case 496 /* SignatureMethodDeclaration */:
+		case 494 /* SignatureMethodDeclaration */:
 			return objectSignatureMethodDeclaration$view(data, handle, route);
 		case 11 /* TokenRepetitionPatternText */:
 		case 117 /* StringOpen */:
@@ -20475,9 +20414,9 @@ export function viewNode(
 		case 157 /* StringContent */:
 		case 160 /* RawStringLiteralContent */:
 			return leafView(data, handle, route);
-		case 404 /* LineCommentExtraSlashes */:
+		case 402 /* LineCommentExtraSlashes */:
 		case 155 /* LineCommentRegular */:
-		case 409 /* BlockCommentRegular */:
+		case 407 /* BlockCommentRegular */:
 		case 166 /* DocComment */:
 		case 165 /* BlockCommentContent */:
 			return interiorLeafView(data, handle, route);

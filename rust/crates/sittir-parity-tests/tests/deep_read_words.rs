@@ -120,13 +120,13 @@ const SCM: &str = r#"; a comment
 #[test]
 fn the_rust_fixture_tree_reads_to_the_same_words() {
     let words = deep_read::<_, sittir_rust::render::AnyNode>(sittir_rust::RustGrammar, sittir_rust::render::options::defaults(), &probe_input("engine.rs"));
-    assert_eq!(words, ArenaWords { chunks: 8, words: 29655, hash: 4_710_105_813_294_945_846 });
+    assert_eq!(words, ArenaWords { chunks: 8, words: 29655, hash: 12_142_869_111_892_216_568 });
 }
 
 #[test]
 fn the_typescript_fixture_tree_reads_to_the_same_words() {
     let words = deep_read::<_, sittir_typescript::render::AnyNode>(sittir_typescript::TypeScriptGrammar, sittir_typescript::render::options::defaults(), &probe_input("create-engine.ts"));
-    assert_eq!(words, ArenaWords { chunks: 6, words: 15795, hash: 3_283_614_480_576_080_282 });
+    assert_eq!(words, ArenaWords { chunks: 6, words: 15770, hash: 14_202_795_518_039_803_884 });
 }
 
 #[test]

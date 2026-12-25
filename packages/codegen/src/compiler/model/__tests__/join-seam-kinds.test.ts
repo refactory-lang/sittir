@@ -39,6 +39,13 @@ describe('the kinds whose last token can join what is written after them', () =>
 		expect(file?.seams).toContainEqual({ seam: 'interpolation:members.0', next: 'proven' });
 	});
 
+	it("marks a rule's own first token only where every place the rule can stand needs the space: java's minus, not rust's `&`, which joins after `return` and not after `=`", () => {
+		const nextOf = (grammar: string, member: string) => readJoinSeams(sittirDirOf(grammarPackage(grammar)))?.seams.find(({ seam }) => seam === member)?.next;
+		expect(nextOf('java', 'unary_expression:members.1/members.0')).toBe('proven');
+		expect(nextOf('rust', 'reference_expression_bare:members.0')).toBeUndefined();
+		expect(nextOf('rust', 'return_expression:members.0/members.1')).toBe('proven');
+	});
+
 	it('rust: a range pattern open on the right ends in a `..` that joins a following `=`', () => {
 		const kinds = kindsJoiningNext('rust');
 		for (const kind of ['range_pattern_lower_bounded', 'dot_dot']) expect(kinds.has(kind), kind).toBe(true);

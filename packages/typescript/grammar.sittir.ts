@@ -366,9 +366,17 @@ const DECORATOR_CALL_NAME_WITNESSES = [
 	{ text: '@a.b(x) class C {}\n', form: [{ symbol: 'nested_identifier' }, { symbol: 'arguments' }], kind: 'nested_identifier', read: 'member_expression' }
 ] as const;
 const DECORATOR_PARENTHESIZED_WITNESSES = [
-	{ text: '@(a[0]) class C {}\n', form: ['(', { symbol: 'subscript_expression' }, ')'], kind: 'decorator_parenthesized_expression' },
-	{ text: '@(a ?? b) class C {}\n', form: ['(', { symbol: 'binary_expression' }, ')'], kind: 'decorator_parenthesized_expression' },
-	{ text: 'class C extends B {\n  @(super.decorate) m() {}\n}\n', form: ['(', { symbol: 'member_expression' }, ')'], kind: 'decorator_parenthesized_expression' }
+	{ text: '@(a[0]) class C {}\n', form: ['@', { symbol: 'parenthesized_expression' }], kind: 'decorator' },
+	{ text: '@(a ?? b) class C {}\n', form: ['@', { symbol: 'parenthesized_expression' }], kind: 'decorator' },
+	{ text: 'class C extends B {\n  @(super.decorate) m() {}\n}\n', form: ['@', { symbol: 'parenthesized_expression' }], kind: 'decorator' }
+] as const;
+const FLOW_CAST_WITNESSES = [
+	{
+		text: '(x: any);\n',
+		form: ['(', { symbol: 'expression' }, { symbol: 'type_annotation' }, ')'],
+		kind: 'parenthesized_expression',
+		production: "TypeScript ParenthesizedExpression: `(x: T)` is Flow's cast, which TypeScript writes `x as T` (tsc TS1005)"
+	}
 ] as const;
 const KEYOF_OPERAND_WITNESSES = [
 	{ text: 'type A = keyof readonly B[];\n', form: ['keyof', { symbol: 'readonly_type' }], kind: 'index_type_query' },
@@ -422,6 +430,38 @@ const typeQueryObject = ($: Readonly<Record<string, SymbolRule<string>>>) =>
 		alias($._type_query_subscript_expression, $.type_query_subscript_expression),
 		alias($._type_query_member_expression, $.type_query_member_expression)
 	);
+
+const operand = { symbol: 'expression' } as const;
+const typeArguments = { symbol: 'type_arguments' } as const;
+
+const ASSERTION_MISREADS = {
+	as: [
+		{ text: 'x = a ?? b as T;\n', form: [operand, 'as', { symbol: 'type' }], kind: 'as_expression', nodeText: 'b as T' },
+		{ text: 'async () => { x = await a as T; };\n', form: [operand, 'as', { symbol: 'type' }], kind: 'await_expression', nodeText: 'await a' }
+	],
+	satisfies: [{ text: 'x = a ?? b satisfies T;\n', form: [operand, 'satisfies', { symbol: 'type' }], kind: 'satisfies_expression', nodeText: 'b satisfies T' }]
+} as const;
+
+const NON_NULL_MISREAD = [{ text: 'x = a - b!;\n', form: [operand, '!'], kind: 'non_null_expression', nodeText: 'b!' }] as const;
+const GENERIC_CALL_MISREAD = [{ text: 'x = !f<T>();\n', form: [operand, typeArguments, { symbol: 'arguments' }], kind: 'unary_expression', nodeText: '!f<T>()' }] as const;
+const INSTANTIATION_MISREAD = [{ text: 'x = !f<T>;\n', form: [operand, typeArguments], kind: 'instantiation_expression', nodeText: 'f<T>' }] as const;
+const QUALIFIED_ASSERTION_MISREAD = [{ text: 'x = a as T.A.B;\n', form: [operand, '.', { symbol: 'property_identifier' }], kind: 'as_expression', nodeText: 'a as T.A.B' }] as const;
+const INDEXED_ASSERTION_MISREAD = [{ text: 'x = a as const[0];\n', form: [operand, '[', operand, ']'], kind: 'as_expression', nodeText: 'a as const[0]' }] as const;
+const ARROW_CONSTRUCTED = [
+	{ text: 'x = new () => a;\n', form: ['new', { symbol: 'arrow_function' }], kind: 'new_expression', production: 'ECMAScript NewExpression: `new` NewExpression, and an arrow function is an AssignmentExpression' }
+] as const;
+const NEW_OF_NEW_MISREAD = [{ text: 'x = new new A()()();\n', form: ['new', { symbol: 'primary_expression' }], kind: 'new_expression', nodeText: 'new new A()()' }] as const;
+const NEW_COMPARED = [{ text: 'x = new A < c && d;\n', form: [{ symbol: 'new_expression' }, '<', operand], kind: 'binary_expression' }] as const;
+const AWAIT_CALL_MISREAD = [{ text: 'await (f)(x);\n', form: ['await', operand], kind: 'await_expression', nodeText: 'await (f)(x)' }] as const;
+const ASSERTED_UPDATE_MISREAD = [{ text: 'x = <T>a++;\n', form: ['<', { symbol: 'type' }, '>', operand], kind: 'type_assertion', nodeText: '<T>a++' }] as const;
+const LABEL_MISREAD = [{ text: 'x = () => { k: 1 };\n', form: [{ symbol: 'identifier' }, ':', { symbol: 'statement' }], kind: 'labeled_statement', nodeText: 'k: 1' }] as const;
+
+const isOther = (name: string) => (member: GrammarRule) => !(member.type === 'SYMBOL' && member.name === name);
+const leftHandSide = ($: Readonly<Record<string, SymbolRule<string>>>, ...more: readonly SymbolRule<string>[]) => choice($.primary_expression, $.new_expression, ...more);
+
+const levelName = (entry: PrecedenceEntry | string): string | undefined => (typeof entry === 'string' ? entry : entry.type === 'STRING' ? entry.value : undefined);
+const withOrderedAssertions = (level: readonly (PrecedenceEntry | string)[]): (PrecedenceEntry | string)[] =>
+	level.flatMap((entry) => (typeof entry !== 'string' && rankedRule(entry) === 'await_expression' ? [] : [levelName(entry) === 'binary' ? 'binary_relation' : entry]));
 
 const rankedRule = (entry: PrecedenceEntry): string | undefined => (entry.type === 'SYMBOL' ? entry.name : undefined);
 
@@ -520,6 +560,7 @@ export default grammar(enrich(base), wire({
 		variable_declarator_definite: { '"!"/before': preference('tight') },
 		optional_tuple_parameter: { '"?"/before': preference('tight') },
 		optional_type: { '"?"/before': preference('tight') },
+		non_null_expression: { '"!"/before': preference('tight') },
 
 		_: {
 			...sharedPunctuation,
@@ -534,10 +575,6 @@ export default grammar(enrich(base), wire({
 			'"<"/before': preference('tight'),
 			'"<"/after': preference('tight'),
 			'">"/before': preference('tight'),
-			'"++"/before': preference('tight'),
-			'"++"/after': preference('tight'),
-			'"--"/before': preference('tight'),
-			'"--"/after': preference('tight'),
 			'"?."/before': preference('tight'),
 			'"?."/after': preference('tight'),
 			'"..."/after': preference('tight'),
@@ -573,8 +610,8 @@ export default grammar(enrich(base), wire({
 		public_field_definition_accessor_definite: { ...decoratorsOnLines(), '"!"/before': preference('tight') },
 		function_declaration: { 'terminator:': preference('blank') },
 		generator_function_declaration: { 'terminator:': preference('blank'), '"*"/before': preference('tight') },
-		for_declaration_let_const_kind: { 'terminator:': preference('blank') },
-		for_declaration_using_kind: { 'terminator:': preference('blank') },
+		for_declaration_block_scoped: { 'terminator:': preference('blank') },
+		for_declaration_disposable: { 'terminator:': preference('blank') },
 		class_body_member_method: { ...decoratorsOnLines(), 'terminator:': preference('blank') },
 		class_body_member_method_sig: { 'terminator:': preference('function_signature_automatic_semicolon') },
 		constraint: { 'operator:': preference('extends') },
@@ -752,7 +789,7 @@ export default grammar(enrich(base), wire({
 		},
 
 		import_statement: [
-			{ '2/0': variant('clause_from') },
+			{ '2/0': variant('clause') },
 			{
 				1: field('type_keyword'),
 				2: field('module_specifier'),
@@ -816,6 +853,8 @@ export default grammar(enrich(base), wire({
 		yield_expression: [{ '1/0': variant('delegate') }, { 1: field('expression') }],
 		_type_query_subscript_expression: [{ '1/0': alias('optional_chain_marker') }, { '1/0': field('optional_chain') }],
 
+		statement: { '(expression_statement)': arm.default },
+
 		expression_statement: {
 			0: field('expression'),
 			1: field('terminator')
@@ -862,14 +901,9 @@ export default grammar(enrich(base), wire({
 			'0/0': field('type_keyword')
 		},
 
-		import_specifier: [{ '0/0': field('type_keyword') }, { '1/0': variant('name'), '1/1': variant('as') }],
+		import_specifier: [{ '0/0': field('type_keyword') }, { '1/0': variant('name'), '1/1': variant('renamed') }],
 
 		_parameter_name: { '2/0': field('override') },
-
-		parenthesized_expression: {
-			'1/0': variant('typed'),
-			'1/1': variant('sequence')
-		},
 
 		// export_statement: variant() adoption on all three branches.
 		// Path 0 is the JS-inherited `previous` (export default,
@@ -896,7 +930,7 @@ export default grammar(enrich(base), wire({
 		// opportunity but not a blocking bug.
 		export_statement: {
 			0: variant('default'),
-			1: variant('equals_export'),
+			1: variant('assignment'),
 			2: variant('namespace_export')
 		},
 
@@ -935,13 +969,13 @@ export default grammar(enrich(base), wire({
 		export_statement_default: {
 			0: variant('from'),
 			'0/1': field('type'),
-			'0/2/0': variant('star_from'),
-			'0/2/1': variant('ns_from'),
-			'0/2/2': variant('clause_from'),
+			'0/2/0': variant('all'),
+			'0/2/1': variant('namespace'),
+			'0/2/2': variant('named'),
 			'0/3': field('terminator'),
 			1: variant('declaration'),
 			'1/2/0': { type: 'SYMBOL', name: '_declaration_without_using' },
-			'1/2/1': variant('default_kw'),
+			'1/2/1': variant('default'),
 			'1/2/1/1/0': { type: 'SYMBOL', name: '_declaration_after_default' },
 			'1/2/1/1/1': variant('value')
 		},
@@ -956,12 +990,12 @@ export default grammar(enrich(base), wire({
 		array_type: { 0: field('element') },
 		type_parameter: { 3: field('default') },
 		export_statement_namespace_export: { 3: field('name'), 4: field('terminator') },
-		export_statement_equals_export: { 3: field('terminator') },
+		export_statement_assignment: { 3: field('terminator') },
 
 
-		for_declaration: { 0: variant('var_kind'), 1: variant('let_const_kind'), 2: variant('using_kind') },
+		for_declaration: { 0: variant('function_scoped'), 1: variant('block_scoped'), 2: variant('disposable') },
 
-		_for_initializer: { 0: variant('let_const_kind'), 1: variant('var_kind'), 2: variant('using_kind') },
+		_for_initializer: { 0: variant('block_scoped'), 1: variant('function_scoped'), 2: variant('disposable') },
 		union_type: { 0: variant('list', { default: true }), 1: variant('prefix') },
 		intersection_type: { 0: variant('list', { default: true }), 1: variant('prefix') }
 	},
@@ -972,10 +1006,12 @@ export default grammar(enrich(base), wire({
 				level.some((entry) => rankedRule(entry) === 'union_type')
 					? [...level.flatMap((entry) => typeLevels($, entry)), ...typeLayers($)]
 					: level.flatMap((entry) => (rankedRule(entry) === 'type' ? typeLayers($) : [entry]))
-			),
+			)
+			.map(withOrderedAssertions),
+		['member', 'template_call', 'type_arguments', 'new_callee', 'instantiation'],
 		[$.union_type_prefix, $.union_type_list],
 		[$.intersection_type_prefix, $.intersection_type_list],
-		[$.for_initializer_let_const_kind, $.primary_expression]
+		[$.for_initializer_block_scoped, $.primary_expression]
 	],
 	extras: ($, previous) => [...(previous ?? [])],
 	reserved: {
@@ -1027,8 +1063,15 @@ export default grammar(enrich(base), wire({
 		template_literal_type: reauthored('rejects-valid-syntax', TEMPLATE_LITERAL_TYPE_ESCAPE_WITNESSES, ($) =>
 			seq('`', field('elements', repeat(choice(alias($._template_chars, $.string_fragment), $.escape_sequence, $.template_type))), '`')
 		),
-		primary_expression: reauthored('rejects-valid-syntax', USING_IDENTIFIER_WITNESSES, ($, original) =>
-			choice(choice(...original.members[0].members, alias('using', $.identifier)), ...original.members.slice(1))
+		primary_expression: reauthored(
+			[
+				['rejects-valid-syntax', USING_IDENTIFIER_WITNESSES],
+				['accepts-invalid-syntax', ARROW_CONSTRUCTED]
+			],
+			($, original) => {
+				const [first, ...rest] = original.members;
+				return choice(choice(...first.members.filter(isOther('arrow_function')), alias('using', $.identifier)), ...rest);
+			}
 		),
 		_lhs_expression: reauthored('rejects-valid-syntax', USING_IDENTIFIER_WITNESSES, ($, original) =>
 			choice(choice(...original.members[0].members, alias('using', $.identifier)), ...original.members.slice(1))
@@ -1061,7 +1104,50 @@ export default grammar(enrich(base), wire({
 		while_statement: reauthored('accepts-invalid-syntax', WHILE_BODY_WITNESSES, ($, original) => edit(original, { '2/body:': $._single_statement })),
 		do_statement: reauthored('accepts-invalid-syntax', DO_BODY_WITNESSES, ($, original) => edit(original, { '1/body:': $._single_statement })),
 		with_statement: reauthored('accepts-invalid-syntax', WITH_BODY_WITNESSES, ($, original) => edit(original, { '2/body:': $._single_statement })),
-		labeled_statement: reauthored('accepts-invalid-syntax', LABELLED_WITNESSES, ($, original) => edit(original, { '2/body:': $._statement_without_declaration })),
+		labeled_statement: reauthored(
+			[
+				['accepts-invalid-syntax', LABELLED_WITNESSES],
+				['misreads-valid-syntax', LABEL_MISREAD]
+			],
+			($, original) => prec.dynamic(1, edit(original.content, { '2/body:': $._statement_without_declaration }))
+		),
+		as_expression: reauthored('misreads-valid-syntax', ASSERTION_MISREADS.as, (_$, original) => prec.left('binary_relation', original.content)),
+		satisfies_expression: reauthored('misreads-valid-syntax', ASSERTION_MISREADS.satisfies, (_$, original) => prec.left('binary_relation', original.content)),
+		await_expression: reauthored('misreads-valid-syntax', AWAIT_CALL_MISREAD, (_$, original) => prec.dynamic(1, original)),
+		non_null_expression: reauthored('misreads-valid-syntax', NON_NULL_MISREAD, ($, original) =>
+			prec.left('member', edit(original.content, { 'expression:': leftHandSide($, $.instantiation_expression) }))
+		),
+		instantiation_expression: reauthored('misreads-valid-syntax', INSTANTIATION_MISREAD, ($, original) =>
+			prec('instantiation', prec.dynamic(-1, edit(original.content, { 'expression:': leftHandSide($) })))
+		),
+		call_expression: reauthored('misreads-valid-syntax', GENERIC_CALL_MISREAD, ($, original) =>
+			choice(
+				prec(
+					'call',
+					seq(
+						prec('instantiation', seq(field('function', leftHandSide($, $.import)), field('type_arguments', optional(prec.dynamic(1, $.type_arguments))))),
+						field('arguments', $.arguments)
+					)
+				),
+				...original.members.slice(1)
+			)
+		),
+		new_expression: reauthored(
+			[
+				['misreads-valid-syntax', NEW_OF_NEW_MISREAD],
+				['rejects-valid-syntax', NEW_COMPARED]
+			],
+			($) =>
+				prec.right(
+					'new_callee',
+					seq(
+						'new',
+						prec('type_arguments', seq(field('constructor', leftHandSide($)), field('type_arguments', optional(prec.dynamic(2, $.type_arguments))))),
+						field('arguments', optional(prec('new', $.arguments)))
+					)
+				)
+		),
+		subscript_expression: reauthored('misreads-valid-syntax', INDEXED_ASSERTION_MISREAD, ($, original) => edit(original, { 'object:': leftHandSide($) })),
 		_single_statement: vocabulary(($) => singleStatement($, '_single_statement')),
 		_if_consequence: vocabulary(($) => singleStatement($, '_if_consequence', match('empty_statement'))),
 		_single_statement_declaration: vocabulary(() =>
@@ -1079,7 +1165,7 @@ export default grammar(enrich(base), wire({
 			);
 		}),
 		expression: reauthored('accepts-invalid-syntax', NAMESPACE_EXPRESSION_WITNESSES, ($, original) =>
-			choice(...original.members.filter((member: GrammarRule) => !(member.type === 'SYMBOL' && member.name === 'internal_module')))
+			choice(...original.members.filter(isOther('internal_module')), $.arrow_function)
 		),
 		import_statement: reauthored('accepts-invalid-syntax', [...FLOW_TYPEOF_IMPORT_WITNESSES, ...IMPORT_REQUIRE_ATTRIBUTES_WITNESSES], ($, original) =>
 			edit(original, { '1/0': 'type', 'module_specifier:': narrow.except(match('import_require_clause')) })
@@ -1262,22 +1348,31 @@ export default grammar(enrich(base), wire({
 			})
 		),
 		member_expression: reauthored(
-			'rejects-valid-syntax',
 			[
-				{
-					text: 'a?.for;',
-					form: [{ symbol: 'expression' }, { symbol: 'optional_chain' }, 'for'],
-					kind: 'member_expression'
-				}
+				[
+					'rejects-valid-syntax',
+					[
+						{
+							text: 'a?.for;',
+							form: [{ symbol: 'expression' }, { symbol: 'optional_chain' }, 'for'],
+							kind: 'member_expression'
+						}
+					]
+				],
+				['misreads-valid-syntax', QUALIFIED_ASSERTION_MISREAD]
 			],
-			($, original) => edit(original, { 'property:': choice($.private_property_identifier, $._identifier_name) })
+			($, original) => edit(original, { 'object:': leftHandSide($, $.import), 'property:': choice($.private_property_identifier, $._identifier_name) })
 		),
 
-		decorator: reauthored('misreads-valid-syntax', DECORATOR_NAME_WITNESSES, ($) =>
-			seq('@', choice($.identifier, $.nested_identifier, $.decorator_call_expression, $.decorator_parenthesized_expression))
+		decorator: reauthored(
+			[
+				['misreads-valid-syntax', DECORATOR_NAME_WITNESSES],
+				['rejects-valid-syntax', DECORATOR_PARENTHESIZED_WITNESSES]
+			],
+			($) => seq('@', choice($.identifier, $.nested_identifier, $.decorator_call_expression, $.parenthesized_expression))
 		),
 		decorator_call_expression: reauthored('misreads-valid-syntax', DECORATOR_CALL_NAME_WITNESSES, ($, original) => edit(original, { 'function:': choice($.identifier, $.nested_identifier) })),
-		decorator_parenthesized_expression: reauthored('rejects-valid-syntax', DECORATOR_PARENTHESIZED_WITNESSES, ($) => seq('(', field('expression', $._expressions), ')')),
+		parenthesized_expression: reauthored('accepts-invalid-syntax', FLOW_CAST_WITNESSES, ($) => seq('(', field('expression', $._expressions), ')')),
 
 		lexical_declaration: reauthored('misreads-valid-syntax', LET_LINE_BREAK_WITNESSES, ($, original) => edit(original, { 0: (_$: unknown, kind: GrammarRule) => seq(kind, optional($._after_let)) })),
 
@@ -1292,7 +1387,13 @@ export default grammar(enrich(base), wire({
 			($, original) => edit(original, { 1: optional(field('properties', $.object_pattern_properties)) })
 		),
 		object_assignment_pattern: reauthored('accepts-invalid-syntax', OBJECT_ASSIGNMENT_PATTERN_WITNESSES, (_$, original) => withoutExportAndNewArms(original)),
-		type_assertion: reauthored('accepts-invalid-syntax', TYPE_ASSERTION_WITNESSES, ($, original) => replace(original, '0', seq('<', field('type', $.type), '>'))),
+		type_assertion: reauthored(
+			[
+				['accepts-invalid-syntax', TYPE_ASSERTION_WITNESSES],
+				['misreads-valid-syntax', ASSERTED_UPDATE_MISREAD]
+			],
+			($, original) => prec.left('unary_void', replace(original.content, '0', seq('<', field('type', $.type), '>')))
+		),
 
 		export_statement: reauthored(
 			[
@@ -1406,7 +1507,6 @@ export default grammar(enrich(base), wire({
 			index_signature: 'type _T = { $r }',
 			interface_body: 'interface _I $r',
 			decorator_call_expression: '@$r\nclass _W {}',
-			decorator_parenthesized_expression: '@$r\nclass _W {}',
 			rest_pattern: 'const [$r] = [];',
 			lhs_expression: '($r = null);'
 		}

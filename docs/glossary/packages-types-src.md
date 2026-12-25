@@ -118,6 +118,14 @@ A language descriptor: the light default export of a grammar package. `load()` i
 
 It carries `fileTypes`, the file types the grammar declares upstream (an empty list when it declares none), stamped by the generator from the model.
 
+### `packages/types/src/engine-api.ts::PortableLanguage`
+
+The descriptor of a language with bindings. The second overload sits here and not on `Language`, so a language with no bindings refuses `api: 'portable'` as a type error and not when the engine is made. The generated descriptor states both overloads and narrows on `api`, since an arrow can't satisfy an overloaded type.
+
+### `packages/types/src/engine-api.ts::PortableLanguage::createEngine`
+
+The language's own way to make an engine, with the portable one beside the default and strict ones.
+
 ### `packages/types/src/engine-api.ts::NativeEngineOptions`
 
 The options a language's native engine is created with: the render options under `options`, and the engine's `nodeStorage`. It is the native boundary's shape only; `createEngine` maps its own `render` option onto `options`.
@@ -266,7 +274,7 @@ Marks a kind that reads as a list, a separated list or a list owner: the type it
 
 ### `packages/types/src/slot-hints.ts::ListSlotHint`
 
-Marks a slot that holds a list, carrying the arguments of the kind its setter builds (`Args`, that kind's `BuildArgs`). Stamped per slot under the reserved `$listSlots` key of `__slotHints__`. The slot's setter (`ItemsSetter`) takes the same arguments as that kind's strict builder, so `$with.<slot>` is that builder. The kind is either the slot's own list kind or the list a chain of wrappers holds (`hoistedListKind`); a builder whose sole slot repeats counts as a list (`buildsFromItems`). When a wrapper above the list is optional, `Args` adds `[]`, so the empty call drops the optional wrapper. The whole node and, on an optional slot, no argument stay separate setter forms.
+Marks a slot that holds a list, carrying the arguments of the kind its setter builds (`Args`, that kind's `BuildArgs`). Stamped per slot under the reserved `$listSlots` key of `__slotHints__`. The slot's setter (`ItemsSetter`) takes the same arguments as that kind's strict builder, so `$with.<slot>` is that builder. The kind is either the slot's own list kind or the list a chain of wrappers holds (`hoistedListKind`); a builder whose sole slot repeats counts as a list (`buildsFromItems`). When a wrapper above the list is optional, `Args` adds `[]`, so the empty call drops the optional wrapper. An empty array is among `Args` where it builds something. Where it leaves an optional slot out, `Cleared` is true instead, and the slot of the result reads as `undefined`. The whole node and, on an optional slot, no argument stay separate setter forms.
 
 ### `packages/types/src/node-surface.ts::FlatShapesOf`
 
@@ -412,7 +420,7 @@ A list's options bag where a caller passes it: a list slot's setter and a genera
 
 ### `packages/types/src/node-surface.ts::SlotSetterOf`
 
-A slot's setter: `ValueSetter`, and for a list slot also `ItemsSetter`.
+A slot's setter: `ValueSetter`, and for a list slot also `ItemsSetter`. Where an empty array leaves the slot out (`ListSlotHint`'s `Cleared`), `ClearingSetter` takes it. It stands between the two, because a value typed `any` picks the first signature and `SetterResults` reads the last.
 
 ### `packages/types/src/node-surface.ts::WithNode`
 
@@ -462,7 +470,7 @@ The brand on a count slot's input hint, carrying the keyword's text: the slot ho
 
 Whether a type carries the `CountedKeyword` brand. It distributes over a union, so an optional hint, which may be `undefined`, gives `boolean`, not `true`. `ConfigHoistedValue`'s count arm therefore applies only to a required hint (a `repeat1` count); an optional count's config value stays the brand, which takes a plain number, as an optional boolean slot's stays `BooleanKeyword`.
 
-### `packages/types/src/portable-build.ts::QueryPlan`
+### `packages/types/src/query-plan.ts::QueryPlan`
 
 The plan language one condition compiles to, which the native walk and `holds` both evaluate. Leaves read the values a slot holds, the slot named by its number in each kind (`SlotSubject`): `eq` and `match` their text, `present` that one exists, and `is` their kind ids: the id the read stores for a value it stores as a unit (an enum kind's member, however its node spells it), and the stamped kind id of any other. An `is` leaf may instead test the node itself (`SelfText`), by its stamped kind: under a `child` step that guards a kind's own plan to the nodes of that kind. The ids are expanded by membership when the plan is compiled, as `ofType` expands them, so the evaluators compare ids and never names. `child` moves the condition to a node the slot holds, narrowed by an anchor, so a flag spelled inside a wrapper (rust `function_item (function_modifiers "async")`) is still one plan. `not`, `and` and `or` combine. A constant is `and` or `or` over no plans, never an op of its own: a plan that always holds (a flag the kind's own form spells) is `{ op: 'and', of: [] }`, and one that never holds is `{ op: 'or', of: [] }`.
 
@@ -511,7 +519,11 @@ A list's or a config's refusals. It stops at a value identical to a member of it
 
 ### `packages/types/src/node-surface.ts::ConfigShapes`
 
-The declared configs a config can be: the config members of its declared shape (`Configs`), narrowed by its `$type` when it carries one (`Tagged`), as TypeScript narrows a union by its discriminant.
+The declared configs a config can be: the config members of its declared shape (`Configs`), narrowed by its `$type` when it carries one (`Tagged`), as TypeScript narrows a union by its discriminant, and to those that need no `$type` when it carries none (`Untagged`). So a one-slot builder, whose declared shape also holds the configs of its slot's kinds, holds an untagged config to its own keys: `awaitExpression({ expression, operator })` names a key only a unary expression has.
+
+### `packages/types/src/node-surface.ts::Untagged`
+
+The declared configs a config without a `$type` can be: those that declare no `$type`, or an optional one.
 
 ### `packages/types/src/node-surface.ts::Configs`
 
@@ -523,7 +535,7 @@ The declared configs whose `$type` admits a tag. A config that declares no `$typ
 
 ### `packages/types/src/node-surface.ts::KeyRefusals`
 
-The keys of a config that none of its declared configs names, each as `an unknown key: <path><key>`, a numeric or symbol key included (`KeyText`). `$type` is the tag, which the declared configs narrow by, not a key to check. A config with no declared config at its place, as on a strict builder's value, has no key check. With several declared configs a key is checked against the keys of all of them together (type-fest's `KeysOfUnion`), as TypeScript's own excess-property check does against a union: an untagged config whose place declares both the kind's own config and its bare slot's config can name a key of either.
+The keys of a config that none of its declared configs names, each as `an unknown key: <path><key>`, a numeric or symbol key included (`KeyText`). `$type` is the tag, which the declared configs narrow by, not a key to check. A config with no declared config at its place, as on a strict builder's value, has no key check. With several declared configs a key is checked against the keys of all of them together (type-fest's `KeysOfUnion`), as TypeScript's own excess-property check does against a union: an untagged config can name a key of any declared config that needs no `$type`, as where a list's own config and that of its one item kind stand at the same place.
 
 ### `packages/types/src/node-surface.ts::FieldRefusals`
 
@@ -586,11 +598,11 @@ Each kind's vocabulary flags by stamped kind id, each the plan that tests the fl
 
 Each kind's slot flags by stamped kind id and slot accessor (`slotFlagsOf`): for each flag a kind the slot can hold declares, a `SlotFlagTest`, the types of the kinds that always carry it, which a slot's `is` tests by membership, and the ids of the kinds that carry it by their own slots, whose plans it runs on the node the slot holds; or a `SlotFlagRefusal` naming the kind that declares it through its context, which no plan of the slot's owner can read. A slot that holds a kind-id leaf, an enum member whose fixed text spells the flag, is how the flag is reached at all: the leaf is no node a view returns.
 
-### `packages/types/src/portable-build.ts::StepAnchor`
+### `packages/types/src/query-plan.ts::StepAnchor`
 
 The one anchor vocabulary shared by a portable read test's `via` step, a plan's `child` step and a build table's step (`PortableSlotStep::anchor`), declared beside the table so the pinned emitter's input imports nothing: `first`, `last`, or `only`, which reaches the node only when the slot holds exactly one.
 
-### `packages/types/src/portable-build.ts::SlotSubject`
+### `packages/types/src/query-plan.ts::SlotSubject`
 
 A slot by its number in each kind that has it, keyed by stamped kind id. The number is the slot's position among the kind's native node slots, the numbering the native read routes children by, so a plan names a slot exactly as the read does: the evaluator asks the node's kind how it finds its slots (`ReadNode::router`: its children one at a time, a group of its token's text, or the node itself for an envelope) and keeps what lands in that number. Numbers are per kind, so a plan over several kinds, or a step that lands on several, carries one per kind, expanded when it is compiled as `is` membership is. A node of a kind the map lacks holds nothing there.
 
@@ -598,11 +610,11 @@ A slot by its number in each kind that has it, keyed by stamped kind id. The num
 
 The recorder member of one slot of a node type: a `PresenceRef` when the slot's hint takes a `BooleanKeyword`, else a `SlotRef`. Over a union it is the union of each member's, so a slot that is boolean in one kind and text in another has an `eq` taking `string & boolean`, which no argument satisfies: the union rule the recorder applies to slots, applied to their members.
 
-### `packages/types/src/portable-build.ts::QueryPlan::delimiter`
+### `packages/types/src/query-plan.ts::QueryPlan::delimiter`
 
 The delimiter a query plan reads through, when it has one.
 
-### `packages/types/src/portable-build.ts::QueryPlan::min`
+### `packages/types/src/query-plan.ts::QueryPlan::min`
 
 The minimum count a query plan requires.
 
@@ -1312,10 +1324,6 @@ Kept for callers that name it; no generated module does. `FoldRead` takes the sl
 
 The single-slot entries of a structure row, as storage key and label pairs.
 
-### `packages/types/src/engine-api.ts::LanguageHooks::portableBuild`
-
-The loader for the portable build table, when the language has one.
-
 ### `packages/types/src/engine-api.ts::StructureRow::final`
 
 `true` on the structure row for a final seat.
@@ -1342,373 +1350,49 @@ The value the shared kind tree holds at a vocabulary namespace, a prefix of kind
 
 An alias path has the same node: it is no kind, and it names what its target holds in a language that holds the alias.
 
-### `packages/types/src/portable-build.ts::PortableCallShape`
-
-The shape of a builder's call: config, spread, text, constant, nullary, direct, elements, forwarded or placed. A `constant` entry is a value (a leaf's kind id); a `nullary` entry is a call that takes no arguments (a compound with no slots).
-
-### `packages/types/src/portable-build.ts::PortableMountCall`
-
-How a mount is called: none, holder, child, merge, keyed or keyedArgs.
-
-### `packages/types/src/portable-build.ts::PortableKeyedMount`
-
-A keyed mount: its call, its key, the shape of its seats, and an outer keyed mount it sits in.
-
-### `packages/types/src/portable-build.ts::PortableKeyedMount::call`
-
-The keyed call form.
-
-### `packages/types/src/portable-build.ts::PortableKeyedMount::key`
-
-The key the mount is stored under.
-
-### `packages/types/src/portable-build.ts::PortableKeyedMount::seats`
-
-The call shape of the mount's seats.
-
-### `packages/types/src/portable-build.ts::PortableKeyedMount::outer`
-
-The outer keyed mount, when this one sits in another.
-
-### `packages/types/src/portable-build.ts::PortableMount`
-
-A mount: a keyed call with its key and the outer keyed mount it sits in.
-
-### `packages/types/src/portable-build.ts::PortableMount::call`
-
-The keyed call form.
-
-### `packages/types/src/portable-build.ts::PortableMount::key`
-
-The key the mount is stored under.
-
-### `packages/types/src/portable-build.ts::PortableMount::outer`
-
-The outer keyed mount, when this one sits in another.
-
-### `packages/types/src/portable-build.ts::PortableSlotStep`
-
-One step into a slot: its key, its builder, whether it is optional, and any mount.
-
-### `packages/types/src/portable-build.ts::PortableSlotStep::key`
-
-The key of the step.
-
-### `packages/types/src/portable-build.ts::PortableSlotStep::builder`
-
-The builder the step uses.
-
-### `packages/types/src/portable-build.ts::PortableSlotStep::optional`
-
-Whether the step is optional.
-
-### `packages/types/src/portable-build.ts::PortableSlotStep::mounted`
-
-The mount the step carries.
-
-### `packages/types/src/portable-build.ts::PortableContainer`
-
-A container step: its builder, its kind where a read tests it, its key, optionality and mount.
-
-### `packages/types/src/portable-build.ts::PortableContainer::builder`
-
-The container's builder.
-
-### `packages/types/src/portable-build.ts::PortableContainer::kind`
-
-The container's kind, stamped only on the outer container of a seat on a route with `reads`, the one place a read tests it (`readsWhole`). The read keeps such a seat's values whole when the route reads this kind, and otherwise keeps only the values whose own kinds it reads. No other reader asks for a container's kind, so no other container carries it.
-
-### `packages/types/src/portable-build.ts::PortableContainer::key`
-
-The key the container is stored under.
-
-### `packages/types/src/portable-build.ts::PortableContainer::optional`
-
-Whether the container's element slot, the one at `key`, may be left out; it says nothing of the container itself, whose presence is decided by the link that holds it. On a container with another inside it, the element slot holds that inner container, so the inner container may be absent. On the innermost container, the element slot holds the value itself, so for a list it means the list may be empty.
-
-### `packages/types/src/portable-build.ts::PortableContainer::mounted`
-
-The mount the container carries.
-
-### `packages/types/src/portable-build.ts::PortableSeat`
-
-A seat: the holder and key it sits at, the kinds it takes, its leaf text, and whether it is repeated.
-
-### `packages/types/src/portable-build.ts::PortableSeat::at`
-
-The holder number and key the seat sits at.
-
-### `packages/types/src/portable-build.ts::PortableSeat::kinds`
-
-The kind ids the seat takes.
-
-### `packages/types/src/portable-build.ts::PortableSeat::leaf`
-
-The leaf text the seat takes, when it is a leaf.
-
-### `packages/types/src/portable-build.ts::PortableSeat::within`
-
-The enclosing holders the seat sits within, by number, or null.
-
-### `packages/types/src/portable-build.ts::PortableSeat::many`
-
-Whether the seat takes many values.
-
-### `packages/types/src/portable-build.ts::PortableSlotText`
-
-One test on the text a slot holds, or on the text of its first item (`first`): equal to `text`, or matching `pattern`.
-
-### `packages/types/src/portable-build.ts::PortableReadTexts`
-
-The slot texts that decide whether a node an arm builds reads as the arm's path. The bindings tell some paths of one kind apart only by a text: a Python assignment is `declaration.constant` when its name is in capitals and `declaration.variable` when it is not, and a method whose first parameter is `self` is no `declaration.function`. No type states that, so the generated build tests the texts and refuses, as the run-time build does by reading the built node back. `own` holds the patterns of the arm's own claim; a text it compares whole picks the arm or is a preset, so it is not repeated here. `others` holds, for each claim that would be read before the arm's, the tests that must not all hold.
-
-### `packages/types/src/portable-build.ts::PortableSlotRoute`
-
-One member step: its name, its slot steps, whether it is repeated, its seats and what it requires.
-
-### `packages/types/src/portable-build.ts::PortableSlotRoute::name`
-
-The member name.
-
-### `packages/types/src/portable-build.ts::PortableSlotRoute::steps`
-
-The slot steps the member takes.
-
-### `packages/types/src/portable-build.ts::PortableSlotRoute::multiple`
-
-Whether the member takes many values.
-
-### `packages/types/src/portable-build.ts::PortableSlotRoute::seats`
-
-The call shape of the member's seats.
-
-### `packages/types/src/portable-build.ts::PortableSlotRoute::requires`
-
-The member sets the member needs present, as lists of names.
-
-### `packages/types/src/portable-build.ts::PortablePreset`
-
-A preset: the steps it takes, and its kind, text or builder.
-
-### `packages/types/src/portable-build.ts::PortablePreset::steps`
-
-The slot steps the preset takes.
-
-### `packages/types/src/portable-build.ts::PortablePreset::kind`
-
-The kind id the preset builds, when it has one.
-
-### `packages/types/src/portable-build.ts::PortablePreset::text`
-
-The text the preset builds, when it has one.
-
-### `packages/types/src/portable-build.ts::PortablePreset::builder`
-
-The builder the preset uses.
-
-### `packages/types/src/portable-build.ts::PortableModifierStep`
-
-A flag step: the presets it sets, and the presets it unsets.
-
-### `packages/types/src/portable-build.ts::PortableModifierStep::presets`
-
-The presets the step sets.
-
-### `packages/types/src/portable-build.ts::PortableModifierStep::unset`
-
-The presets the step unsets, when it unsets any.
-
-### `packages/types/src/portable-build.ts::PortablePickTest`
-
-A test that picks a build arm: absent, required, flag, set, member, kinds, text, literal, spelled, variant, value or default.
-
-### `packages/types/src/portable-build.ts::PortablePickTest::absent`
-
-The arm applies when the slot is absent.
-
-### `packages/types/src/portable-build.ts::PortablePickTest::required`
-
-The arm applies when the slot is required.
-
-### `packages/types/src/portable-build.ts::PortablePickTest::modifier`
-
-The arm applies when the flag is set.
-
-### `packages/types/src/portable-build.ts::PortablePickTest::set`
-
-The arm applies when the slot is set.
-
-### `packages/types/src/portable-build.ts::PortablePickTest::slot`
-
-The arm applies when the member is set.
-
-### `packages/types/src/portable-build.ts::PortablePickTest::kinds`
-
-The arm applies to the given kinds.
-
-### `packages/types/src/portable-build.ts::PortablePickTest::text`
-
-The arm applies to the given text.
-
-### `packages/types/src/portable-build.ts::PortablePickTest::literal`
-
-The arm applies when the structure's value is the arm's literal value, the one a binding declares for its kind: that boolean or number, or a bigint equal to the number.
-
-### `packages/types/src/portable-build.ts::PortablePickTest::variant`
-
-The arm applies to a variant.
-
-### `packages/types/src/portable-build.ts::PortablePickTest::value`
-
-The arm applies to the given value. In a `spelled` test the value is the arm's own: no other arm of the path builds a structure whose `spelled` slot holds it (java's qualified super claims `property: "super"`).
-
-### `packages/types/src/portable-build.ts::PortablePickTest::default`
-
-The arm is the default when no other test applies.
-
-### `packages/types/src/portable-build.ts::PortableDecimalParts`
+### `packages/types/src/query-plan.ts::PortableDecimalParts`
 
 The parts of a decimal number: integer, fraction, exponent, marker and the exponent's sign.
 
-### `packages/types/src/portable-build.ts::PortableDecimalParts::integer`
+### `packages/types/src/query-plan.ts::PortableDecimalParts::integer`
 
 The integer part.
 
-### `packages/types/src/portable-build.ts::PortableDecimalParts::fraction`
+### `packages/types/src/query-plan.ts::PortableDecimalParts::fraction`
 
 The fraction part.
 
-### `packages/types/src/portable-build.ts::PortableDecimalParts::exponent`
+### `packages/types/src/query-plan.ts::PortableDecimalParts::exponent`
 
 The exponent part.
 
-### `packages/types/src/portable-build.ts::PortableDecimalParts::marker`
+### `packages/types/src/query-plan.ts::PortableDecimalParts::marker`
 
 The marker part.
 
-### `packages/types/src/portable-build.ts::PortableDecimalParts::exponentSign`
+### `packages/types/src/query-plan.ts::PortableDecimalParts::exponentSign`
 
 The exponent's sign.
 
-### `packages/types/src/portable-build.ts::PortableBuildArm`
+### `packages/types/src/query-plan.ts::QuerySlotEntry`
 
-One build arm: the builder or kind it builds, the test that picks it, and the members and flags it sets.
+The row a node read and a query share for one slot, so the two number a kind's slots the same way.
 
-### `packages/types/src/portable-build.ts::PortableBuildArm::kind`
+### `packages/types/src/query-plan.ts::SelfText`
 
-The kind id the arm builds.
+The subject of a test on the node itself. Only a read test has one: the native walk evaluates a `where` before it hands the node over.
 
-### `packages/types/src/portable-build.ts::PortableBuildArm::builder`
+### `packages/types/src/query-plan.ts::QuerySubject`
 
-The builder the arm uses.
+The subjects a read test's plan takes.
 
-### `packages/types/src/portable-build.ts::PortableBuildArm::mounted`
+### `packages/types/src/query-plan.ts::PortableStep`
 
-The mount the arm carries.
+One step of the way from a node to the text a fact compares (`PortableFact::same`).
 
-### `packages/types/src/portable-build.ts::PortableBuildArm::seated`
+### `packages/types/src/query-plan.ts::PortableFact`
 
-The call shape of the arm's seat.
-
-### `packages/types/src/portable-build.ts::PortableBuildArm::scalar`
-
-The scalar type of a number arm.
-
-### `packages/types/src/portable-build.ts::PortableBuildArm::numeric`
-
-The numeric text or decimal parts of a number arm. With a base prefix in its own slot, the list is the prefix slot and then the digits. An empty list means no slot spells the number: the arm takes no `$value`, and a read keeps its node.
-
-### `packages/types/src/portable-build.ts::PortableBuildArm::when`
-
-The tests that pick the arm.
-
-### `packages/types/src/portable-build.ts::PortableBuildArm::holders`
-
-The holders the arm builds into, by number and key.
-
-### `packages/types/src/portable-build.ts::PortableBuildArm::slots`
-
-The member steps the arm takes.
-
-### `packages/types/src/portable-build.ts::PortableBuildArm::presets`
-
-The presets the arm takes.
-
-### `packages/types/src/portable-build.ts::PortableBuildArm::modifiers`
-
-The flag query the arm reads.
-
-### `packages/types/src/portable-build.ts::PortableBuildArm::template`
-
-A template the arm fills: its member, its pattern and its holes.
-
-### `packages/types/src/portable-build.ts::PortableBuildPath`
-
-A path of build arms, with whether it is the root.
-
-### `packages/types/src/portable-build.ts::PortableBuildPath::scalar`
-
-Set on a path some arm of which reads its `$value` as a number (`PortableBuildArm::scalar`). The portable reader keeps a node there raw, carried as `scalar`, when none of its arms reads a number from it: a number spelling an arm's read refuses, or a kind whose arm has no number shape (`portable-value-unshaped`), such as java's `0`. Stamped once, where the build table writes the path's arms, so the reader and the typed module's raw arms (`exactSlotsOf`) read the same fact.
-
-### `packages/types/src/portable-build.ts::PortableBuildPath::root`
-
-Whether the path builds at the root, with no holder: true when one of its arms is no holder slot's own, the arm a root build takes. A path whose every arm is built only at its holders' slots (python's suites, `*x`) has no path function, and a root build of it is refused naming the holder slots it builds in.
-
-### `packages/types/src/portable-build.ts::PortableBuildPath::arms`
-
-The arms the path takes.
-
-### `packages/types/src/portable-build.ts::PortableStructure`
-
-A portable structure: the path, flag and value entries a builder reads.
-
-### `packages/types/src/portable-build.ts::PortableStructure::$path`
-
-The path entry of the structure.
-
-### `packages/types/src/portable-build.ts::PortableStructure::$modifiers`
-
-The flags entry of the structure.
-
-### `packages/types/src/portable-build.ts::PortableStructure::$value`
-
-The value entry of the structure.
-
-### `packages/types/src/portable-build.ts::PortableValueBuild`
-
-How a value is built: its integer, float, true and false texts.
-
-### `packages/types/src/portable-build.ts::PortableValueBuild::integer`
-
-The integer text.
-
-### `packages/types/src/portable-build.ts::PortableValueBuild::float`
-
-The float text.
-
-### `packages/types/src/portable-build.ts::PortableValueBuild::true`
-
-The text of `true`.
-
-### `packages/types/src/portable-build.ts::PortableValueBuild::false`
-
-The text of `false`.
-
-### `packages/types/src/portable-build.ts::PortableBuildTable`
-
-The portable build table: builders, paths and values.
-
-### `packages/types/src/portable-build.ts::PortableBuildTable::builders`
-
-The call shape of each builder.
-
-### `packages/types/src/portable-build.ts::PortableBuildTable::paths`
-
-The build path for each path.
-
-### `packages/types/src/portable-build.ts::PortableBuildTable::values`
-
-How each value is built, by name.
+What a container says of a node it holds: a path or a modifier the node reads as when the container's slot has an item the test holds for, with the test on the node itself when there is one, the slot that spells the fact, and the two texts that must be the same. python's `@property` above a method makes it an accessor, and `@x.setter` does only when `x` is the method's name.
 
 ### `packages/types/src/vocabulary/features/static-storage/declaration.ts::Declaration`
 
@@ -1737,174 +1421,6 @@ Omits the keys of a type that are registered, leaving the rest.
 ### `packages/types/src/index.ts::OmitLeadingOption`
 
 A positional builder's argument tuples with a key removed from the options object the tuple leads with. A tuple whose options keep no key other than `$type` after the removal becomes `never`. A tuple that leads with a child rather than an options object is left unchanged.
-
-### `packages/types/src/portable-build.ts::PortableSlotStep::flatten`
-
-Whether the step flattens its slot.
-
-### `packages/types/src/portable-build.ts::PortableSlotStep::seated`
-
-The call shape of the step's seat.
-
-### `packages/types/src/portable-build.ts::PortableSlotStep::many`
-
-Whether the step takes many values.
-
-### `packages/types/src/portable-build.ts::PortableContainer::flatten`
-
-Whether the container flattens its slot.
-
-### `packages/types/src/portable-build.ts::PortableContainer::through`
-
-The keys the container passes through.
-
-### `packages/types/src/portable-build.ts::PortableSeat::texts`
-
-The text kinds the seat takes.
-
-### `packages/types/src/portable-build.ts::PortableSeat::pattern`
-
-The pattern the seat matches, as its source and flags.
-
-### `packages/types/src/portable-build.ts::PortableSlotRoute::reads`
-
-The kinds the member reads, absent when it reads every kind its slot admits. A walked item is read when its own kind is listed, or the kind seated in it is (`seatedIn`), so two members can split one list by the kinds their items' seats hold: the table emitter lists a member's seated kinds when its route `holds` kinds or excepts kinds its items' seats hold, and narrows its seats to them.
-
-### `packages/types/src/portable-build.ts::PortableBuildTable::options`
-
-The options each builder takes, by name.
-
-### `packages/types/src/portable-build.ts::PortableContainer::slots`
-
-The container's member steps, each naming a member and the slot steps it takes.
-
-### `packages/types/src/portable-build.ts::PortableBuildArm::content`
-
-The content slot's name. A `content` arm builds a lexed identifier from the text of this slot and passes that text to its builder.
-
-### `packages/types/src/portable-build.ts::PortableBuildArm::sole`
-
-The member a `sole` arm builds its list from, and the delimiter that makes one item a list.
-
-### `packages/types/src/portable-build.ts::PortableBuildTable::delimiters`
-
-By delimiter token kind id, the facets of each delimiter token that carry meaning. A delimiter's other facets are spelled from its content, so reading none of them loses nothing.
-
-### `packages/types/src/portable-build.ts::PortableBuildTable::tokens`
-
-By kind id, the kinds whose read can be kept whole as `opaque`. A lexed token the external scanner makes from no rule of the grammar's own, its interior authored under `renderAs` (`AssembledLexedPattern::renderOnly`), is listed with no accessors: its text can fail that interior, and then it reads verbatim. Each holder of such a token is listed with the accessors of the slots that can hold one: python's `string`, whose `string_start` the scanner reads with a prefix like `bf` outside the prefix enum, and rust's `raw_string_literal`. A token the grammar writes as its own rule is never listed, even when the externals list holds it, as typescript's `escape_sequence` is: no scanner emits one, so its rule is its interior and its text cannot fail it. The portable reader keeps a listed kind's node raw when it, or an item at one of its accessors, reads verbatim, and throws on a verbatim token of a kind not listed (`portableReader`); a kind listed here gains the `opaque` raw arm in its read type.
-
-### `packages/types/src/portable-build.ts::PortableDelimiterToken`
-
-A delimiter token's facets that carry meaning: its meaning, and where present its content facet, its spellings, and its read-only members.
-
-### `packages/types/src/portable-build.ts::PortableDelimiterToken::content`
-
-The delimiter's content facet: its facet name, and the kind of the content leaf that reads its text.
-
-### `packages/types/src/portable-build.ts::PortableDelimiterToken::meaning`
-
-The facets of the delimiter token that carry meaning.
-
-### `packages/types/src/portable-build.ts::PortableDelimiterToken::readOnly`
-
-By spelled facet, the canonical members that are read and never built.
-
-### `packages/types/src/portable-build.ts::PortableDelimiterToken::spellings`
-
-By spelled facet, each spelling that is not its own canonical member, mapped to that member.
-
-### `packages/types/src/portable-build.ts::PortableModifierStep::delimiter`
-
-The delimiter token kind a flag step reads through, when the flag sits on a delimiter.
-
-### `packages/types/src/portable-build.ts::PortableModifierStep::list`
-
-The slot steps that reach the list a flag step tests, when the flag sits on a list.
-
-### `packages/types/src/portable-build.ts::PortablePickTest::empty`
-
-A pick test that holds when every listed slot is empty.
-
-### `packages/types/src/portable-build.ts::PortablePreset::among`
-
-The kinds a preset is chosen among, when the preset names a set of kinds rather than one.
-
-### `packages/types/src/portable-build.ts::PortableSeat::contents`
-
-The text of each content index of a seat that is read as text, keyed by its index.
-
-### `packages/types/src/portable-build.ts::PortableSeat::final`
-
-`true` on the seat that is the final one of its sequence.
-
-### `packages/types/src/portable-build.ts::PortableSeat::text`
-
-`true` on a seat that holds text rather than a node.
-
-### `packages/types/src/portable-build.ts::PortablePreset::presence`
-
-Set on a keyword preset whose slot is a presence slot: the keyword alone in that slot, which the slot's builder takes as `true`, not as the keyword's kind id.
-
-### `packages/types/src/portable-build.ts::PortableSlotRoute::emptyContainer`
-
-Set where the route reaches its list through a container that may be left out and the list may be empty there, or through a grammar slot with another form that holds no route of this list, so a missing container and an empty one are different values: typescript's `namespace M {}` and `declare module "m";`, `new Foo()` beside `new Foo`, and a lambda's `() => {}` beside `x => x + 1`. The read leaves the slot absent when the container is absent and reads `[]` when it is present and empty, instead of reading every absent list as `[]`; both builds make the empty container for `[]` and leave it out for an absent slot. Where the arm cannot leave the container out, both refuse an absent slot: typescript's `expression.call.construct` needs its `arguments`, and `new Foo` is the bare path. A list the grammar requires non-empty is never stamped, since a present container then always holds an element: it reads `[]` when absent and leaves the container out for `[]`, as every unstamped list does. Codegen stamps it in the walk that stamps `minimum` (`build.ts::emitPortableBuild`).
-
-### `packages/types/src/portable-build.ts::PortableBuildArm::readOnly`
-
-The member steps the read takes beside `slots` and no build takes: a form of a list slot that holds one node, such as a loop's bare statement beside the block it builds; and a form that holds a list but loses every tie to its grammar slot's default subtype, which takes every list it takes, such as python's inline suite beside the indented block.
-
-### `packages/types/src/portable-build.ts::PortableSlotStep::kinds`
-
-The kind ids of the form a step enters, where its grammar slot holds other kinds too. A read takes only a node of these kinds at the step and refuses the route for any other, and where the step holds a list it keeps only the items of these kinds. So the read takes the route of the form that is present by the form's kind, a stamped fact, not by which keys the present node happens to have: python's `with (a):` holds a parenthesized expression where the value's route through `as_pattern` steps, and the parenthesized expression's own `expression` is not read as the item's value. A step whose grammar slot holds only the kind it enters has no `kinds`.
-
-### `packages/types/src/portable-build.ts::PortableSlotStep::empty`
-
-The builder of the form of a step's grammar slot that holds nothing (every read entry of its kind is stamped `empty`), beside the form the step enters. It is stamped only where the step has `kinds` and exactly one such form exists. A list routed through the step that is empty, or absent where absence reads as empty, builds that form at the step and nothing past it; an optional step before it, or the step itself being optional, leaves the list out instead, and a route whose empty list builds its empty container keeps doing so. The interpreter and the generated build both take it: python's `def f():`, `if x:` and every other holder of `_suite` build `suite_empty` for no statements, and `suite_block` only around at least one. A form that writes a keyword or a terminator, such as typescript's `debugger;`, holds something, so `statement_block` steps carry no `empty`.
-
-### `packages/types/src/portable-build.ts::PortableBuildArm::carriesNode`
-
-Stamped on an arm whose slot admits a value an earlier arm of the path also takes, spelled with different fixed text. A read of that arm keeps the parsed node, because a read may normalize a value's spelling but never the value.
-
-### `packages/types/src/portable-build.ts::PortableModifierStep::carriesNode`
-
-Marks a flag whose presence makes the node's source text part of its value. Python's `f"{a+b=}"` prints `a+b=` followed by the result, so respacing the expression changes the string. A read keeps such a node instead of a structure, and a build from a structure still sets the flag, since a new node has no source text to preserve.
-
-### `packages/types/src/portable-build.ts::PortableSeat::count`
-
-`true` on a seat that holds a count: how many times its slot repeats one fixed token. It is read and built as a number, never a list; the builder's count check refuses one below the slot's least.
-
-### `packages/types/src/portable-build.ts::PortablePickTest::spelled`
-
-The arm applies when this member holds its `value`, the one word the arm's kind spells in its own form. A read of the kind states the member with that text, as a one-item list where the test is stamped `list`, and a build of it writes nothing for it: java's qualified super `A.super` is an `expression.member` whose `property` is `'super'`, and typescript's `default:` a `clause.case.switch` whose `labels` are `['default']`.
-
-### `packages/types/src/portable-build.ts::PortablePickTest::list`
-
-In a `spelled` test, that the path declares the member a list: the arm's word is then stated as a one-item list (`spelledValueOf`), so typescript's `default:` is `labels: ['default']`, and the arm's form types the member `readonly ['default']`. Codegen stamps it from the spelled route's declared arity.
-
-### `packages/types/src/portable-build.ts::PortableBranch`
-
-The build table stamps it under the builder's key (`PortableBuildTable::branches`). The table writes it from the same `coOptionalBranchOf` that types the builder's rows as `CoOptionalRows`, so the generated build's split and the type it must satisfy read one answer. The generated build calls such a builder twice over, on whether the needed slot is stated: absent, with every branch key and option it names as `undefined`, after refusing a stated branch slot (`statement.exec: locals needs globals`); present, with the needed slot unguarded, since the test narrows it. Both calls pass one config shape, and each path runs the comparisons the unsplit call ran. A float's exponent is a branch too, spelled from `decimalSpelling`'s parts rather than stated, so its split tests the needed part and refuses nothing.
-
-### `packages/types/src/portable-build.ts::PortableBuildTable::branches`
-
-The optional branch of each builder whose config holds one (`PortableBranch`), by name.
-
-### `packages/types/src/portable-build.ts::PortableSlotStep::anchor`
-
-The anchor a binding's `.` pins on a step that holds a list: `first`, `last` or `only`. The walk takes that item of the list (`anchored`, none for `only` unless the list holds exactly one) before the step's `kinds` filter, so python's `doc` reads the string that opens a body: `def f():⏎    "s"⏎    x` reads `doc: "s"`, and `def f():⏎    x⏎    "s"` reads none, because the first statement is not a string and the filter does not look past it. The table stamps it only on a `many` step that another step follows; a step that ends its route reads the whole list. Where an anchored route takes the first item of a list route of the same arm, that list route is `anchored` (`PortableSlotRoute::anchored`).
-
-### `packages/types/src/portable-build.ts::PortableSlotRoute::anchored`
-
-The slot of the same arm whose anchored route reads this list route's first item, decided when the table is emitted: the other route walks this route's steps and anchors `first` at the step where this route ends, and every later list step it passes anchors `first` or `only`. Python's function, method, property and class bodies carry it on `statements` or `members`, naming `doc`. The read leaves the list's first item out when the named slot read a value, so a docstring is read once, as `doc`. Both builds write the named slot's item first and the list's items after it in one list: the interpreter splices the frame the anchored route built ahead of the list, and the generated build passes it as the list builder's first argument when the slot is given. The two routes share an owner (`conflicts` does not separate them), so a structure states both together. An anchored route that takes any other item of a list route fails the table emitter.
-
-### `packages/types/src/portable-build.ts::PortableSlotRoute::split`
-
-The holder slot whose count divides this route's list slot, decided when the table is emitted: the slot has two routes that one owner of an arm builds together, that reach apart (`reachApart`) and that seat a kind in common, so an item's kind does not tell its place, and this route is the second. The vocabulary declares the count as the path's `split` slot, as rustc_ast keeps a type alias's where clauses (`TyAliasWhereClauses.split`), and a path that declares none fails the table emitter. The read writes the count, the number of items read before this route, when this route reads an item. The interpreter builds the first `split` items through the other route and the rest through this one; with no count stated, the whole list builds through the other route, the place every context accepts. The generated build leaves a slot with two routes to the interpreter.
-
-### `packages/types/src/portable-build.ts::PortableSeat::part`
-
-The vocabulary path whose part a text seat's text reads as, stamped where the bindings say so of the captured kind (`#set! part`). The read gives the seat's text as `{ $path: part, $value: text }`. The build takes only that structure there, its `$value` spelled by the seat's pattern, and refuses bare text. So an arm with a part seat and an arm with a plain text seat of one slot never take each other's values, even where their patterns overlap.
 
 ### `packages/types/src/vocabulary/features/range-expressions/expression.ts::Legacy`
 
@@ -2188,11 +1704,11 @@ The bound-clauses feature marker: an interface extending `BoundedQuantification`
 
 ### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/constrained-type-parameters/index.ts::ConstrainedTypeParameters`
 
-The constrained-type-parameters feature marker: an interface extending `BoundedQuantification` and `PythonTypeForms` with `'constrained-type-parameters': true`. It adds the python type-forms surface to bounded quantification and no slots of its own.
+The constrained-type-parameters feature marker: an interface extending `BoundedQuantification` and `PythonTypeForms` with `'constrained-type-parameters': true`. It adds `type.constrained`, a type parameter with the type it is restricted to, whose `constraint` is required. The kind is declared here and not among python's type forms, so a language that composes only those has no such path, instead of one it can't write.
 
 ### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/constrained-type-parameters/type.ts::Type::Constrained`
 
-The `type.constrained` node: a type whose `constraint` slot holds the single type its parameter is restricted to. The slot takes any `Type.Any`.
+The `type.constrained` node: a type parameter's annotation (`T: int`), the parameter in `baseType` and the type it is restricted to in `constraint`.
 
 ### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/declaration.ts::Declaration::Type::Enum`
 
@@ -2240,11 +1756,7 @@ Higher-rank polymorphism: an interface extending `BoundedQuantification` with `'
 
 ### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/index.ts::BoundedQuantification`
 
-Bounded quantification: an interface extending `ParametricPolymorphism` with `'bounded-quantification': true`. It joins the declaration, element and type arms, and the bounds a type parameter must satisfy appear in its constraint and in where clauses.
-
-### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/type.ts::Type::Constrained`
-
-The `type.constrained` arm under bounded quantification. It declares no slots of its own.
+Bounded quantification: an interface extending `ParametricPolymorphism` with `'bounded-quantification': true`. It joins the declaration and element arms, and the bounds a type parameter must satisfy appear in its constraint and in where clauses.
 
 ### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/where-clauses/element.ts::Element::Predicate`
 
@@ -2628,11 +2140,11 @@ The block unsafe-code adds beneath `statement.block`.
 
 ### `packages/types/src/vocabulary/input.ts::BuildInput`
 
-The input type of the build for path `P` in grammar `G`: the input shape of that path's type, looked up through `Paths<G>`.
+The input type of the build for path `P` in grammar `G`: the input of what reads as that path (`FormsRead`), with its text where it takes one. `A` names the arms of the path a place holds, as `Read`'s third argument does; without it the input is the whole path's. Each member's input adds to the member's read what a build also takes, so a read fits the input of its own path and arms.
 
 ### `packages/types/src/vocabulary/input.ts::PathInput`
 
-A path function's input: the path's build input, or its form without `$path`, with its named flags. A path's own `$path` is optional because the function already names the path. A path whose structure has no members other than `$path` takes the weak type `{ readonly $path?: P }` alone, so a number or a text is refused: an intersection with the empty member set would not be weak, and TypeScript would admit every non-nullish value. A path its override reads as text also takes that text, and no other (`TextRead`), so its root function builds from what the read gives: typescript's `expression.meta` takes `'import.meta'` or `'new.target'`. `S` adds the tails the input may spell `$path` with (`TailInput`): an arm function takes the tails every slot that seats it admits, and a root function takes none.
+A path function's input: the path's build input, or its form without `$path`, with its named flags. A path's own `$path` is optional because the function already names the path. A path whose structure has no members other than `$path` takes the weak type `{ readonly $path?: P }` alone, so a number or a text is refused: an intersection with the empty member set would not be weak, and TypeScript would admit every non-nullish value. A path its override reads as text also takes that text, and no other (`TextRead`), so its root function builds from what the read gives: typescript's `expression.meta` takes `'import.meta'` or `'new.target'`. `S` adds the tails the input may spell `$path` with (`TailInput`): an arm function takes the tails every slot that seats it admits, and a root function takes none. `A` names the arms of the path a place holds, as in `BuildInput`.
 
 ### `packages/types/src/vocabulary/input.ts::TailInput`
 
@@ -2682,6 +2194,32 @@ Maps each key of `Ids` to its node type, bound by `Bound` and parsed as `Parsed`
 
 The string input accepted for path `P`: the string members of its input type, or `never` when the grammar has no input entry for `P`.
 
+### `packages/types/src/vocabulary/map.ts::OverrideAt`
+
+What a grammar's map states for a member of a path, in a one-element tuple, or the empty tuple where it states nothing. The tuple keeps a stated `never` apart from nothing stated.
+
+### `packages/types/src/vocabulary/map.ts::Slot`
+
+The type of a path's slot in a grammar: what the grammar's map states for it, or else what the vocabulary declares, with each path's modifiers and nodes added.
+
+The vocabulary's side stands in the conditional's branch, so the compiler expands it only where someone reads the slot. A slot's declared type can hold more than a hundred paths, and every program that imports a language checks every slot's declaration. Passed to a helper type as an argument, that side is expanded at each declaration, and the vocabulary takes seven times the types and memory to check. `packages/tools/tests/vocabulary/type-count.test.ts` holds the count.
+
+### `packages/types/src/vocabulary/map.ts::ArmsAt`
+
+The forms the grammar's map states at a path under `$arms`, for the named arms.
+
+### `packages/types/src/vocabulary/map.ts::FormsRead`
+
+What reads as the path `P`, by its forms: the whole path's where `A` is `never`, else those of the arms `A` names. `Read` and the input types take it, so a place's read and its input follow the same arms.
+
+### `packages/types/src/vocabulary/map.ts::FormMisfit`
+
+A path's forms that name a member the path lacks, or narrow one to a type outside it: one misfit per member, and one for something that is no `Form`, reported at the member `N` (`$forms`, or `$arms.<name>` for an arm).
+
+### `packages/types/src/vocabulary/map.ts::ArmMisfit`
+
+The misfits of a path's `$arms`: each arm's forms as `FormMisfit` judges them, and each arm whose read isn't part of the path's own read.
+
 ### `packages/types/src/vocabulary/map.ts::Valued`
 
 For a type `D` shaped `{ $path; $value: string }`, the text input of that path. Any other `D` gives `never`.
@@ -2710,9 +2248,49 @@ The members a form names in `N` or `T`, each required and typed `NonEmptyOf` or 
 
 The scoped-visibility feature's marker: the `scoped-visibility` flag on a type that extends `Visibility`. The path it is limited to lives in the `Restricted` modifier's `path` slot, not on this marker.
 
+### `packages/types/src/vocabulary/features/visibility/scoped-visibility/declaration.ts::Declaration`
+
+The namespace of the declarations scoped visibility restricts: for each declaration kind that takes module visibility, `Public.Restricted`, the kind refined by the `Restricted` modifier. They are declared beside the modifier, since a kind refined by a value of a feature the language lacks would be a path nothing can write (`vocabulary/plan.ts::plan`).
+
+### `packages/types/src/vocabulary/features/visibility/scoped-visibility/declaration.ts::Declaration::Constant`
+
+A constant restricted to a named module: `Public.Restricted`, rust's `pub(in a::b) const`.
+
+### `packages/types/src/vocabulary/features/visibility/scoped-visibility/declaration.ts::Declaration::Type`
+
+The type declarations scoped visibility restricts: enums, traits, structs with their tuple and unit shapes, type aliases and unions, each as `Public.Restricted`.
+
+### `packages/types/src/vocabulary/features/visibility/scoped-visibility/declaration.ts::Declaration::Member`
+
+The members scoped visibility restricts: enum members with their struct and tuple shapes, fields, and methods and method signatures, static ones included. Each holds `Public.Restricted`.
+
+### `packages/types/src/vocabulary/features/visibility/scoped-visibility/declaration.ts::Declaration::Function`
+
+A function restricted to a named module, `Public.Restricted`, and its `Signature`, a function without a body, restricted the same way.
+
+### `packages/types/src/vocabulary/features/visibility/scoped-visibility/declaration.ts::Declaration::Import`
+
+The import declaration scoped visibility restricts: `Package.Public.Restricted`, rust's `pub(in a::b) extern crate`. An import statement is under `Statement`.
+
+### `packages/types/src/vocabulary/features/visibility/scoped-visibility/declaration.ts::Declaration::Module`
+
+A module restricted to a named module: `Public.Restricted`, rust's `pub(in a::b) mod`.
+
+### `packages/types/src/vocabulary/features/visibility/scoped-visibility/declaration.ts::Declaration::Variable`
+
+A variable restricted to a named module: `Public.Restricted`, rust's `pub(in a::b) static`.
+
+### `packages/types/src/vocabulary/features/visibility/scoped-visibility/statement.ts::Statement`
+
+The namespace of the statements scoped visibility restricts. `Import` is the only one.
+
+### `packages/types/src/vocabulary/features/visibility/scoped-visibility/statement.ts::Statement::Import`
+
+An import statement restricted to a named module: `Public.Restricted`, rust's `pub(in a::b) use`.
+
 ### `packages/types/src/vocabulary/features/visibility/scoped-visibility/modifier.ts::Modifier`
 
-The namespace of the scoped-visibility modifier. It holds `Visibility.Public.Restricted`, the one restricted form, whose `path` slot names the module the visibility is limited to.
+The namespace of the scoped-visibility modifier. It holds `Visibility.Public.Restricted`, the one restricted form, whose `path` slot names the module the visibility is limited to. A language without the feature has no such level.
 
 ### `packages/types/src/vocabulary/features/visibility/scoped-visibility/modifier.ts::Modifier::Visibility`
 
@@ -2724,11 +2302,11 @@ The module-visibility feature's marker: the `module-visibility` flag on a type t
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/modifier.ts::Modifier`
 
-The namespace of the module-visibility modifier. It holds `Visibility.Public` and its `Internal`, `Parent` and `Restricted` refinements, each keyed by its `modifier.visibility.public.*` path.
+The namespace of the module-visibility modifier. It holds `Visibility.Public` and its `Internal` and `Parent` refinements, each keyed by its `modifier.visibility.public.*` path.
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/modifier.ts::Modifier::Visibility`
 
-The visibility namespace of the module-visibility modifier. It holds `Public`, which nests `Internal`, `Parent` and `Restricted`. The `Private` modifier the declarations refine is not declared here; it comes from the shared visibility modifier.
+The visibility namespace of the module-visibility modifier. It holds `Public`, which nests `Internal` and `Parent`; the restricted level is scoped visibility's. The `Private` modifier the declarations refine is not declared here; it comes from the shared visibility modifier.
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/statement.ts::Statement`
 
@@ -2736,59 +2314,59 @@ The namespace of the module-visibility import statement. It nests `Import`, whos
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/statement.ts::Statement::Import`
 
-The import statement under module visibility. `Private` and `Public` refine the import with the shared visibility modifiers, and `Public` nests `Internal`, `Parent` and `Restricted`.
+The import statement under module visibility. `Private` and `Public` refine the import with the shared visibility modifiers, and `Public` nests `Internal` and `Parent`.
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration`
 
-The namespace of module-visibility declarations. For each declaration kind it gives the kind's visibility variants: `Private` and `Public` refine the kind with the shared visibility modifiers, and `Public` nests `Internal`, `Parent` and `Restricted`. Each variant's `$path` is the `declaration.*` path of that combination.
+The namespace of module-visibility declarations. For each declaration kind it gives the kind's visibility variants: `Private` and `Public` refine the kind with the shared visibility modifiers, and `Public` nests `Internal` and `Parent`. Each variant's `$path` is the `declaration.*` path of that combination. The restricted level of each kind is scoped visibility's, beside the modifier it refines the kind by.
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Constant`
 
-Constant declarations under module visibility. `Private` and `Public` refine the constant kind, and `Public` nests `Internal`, `Parent` and `Restricted`.
+Constant declarations under module visibility. `Private` and `Public` refine the constant kind, and `Public` nests `Internal` and `Parent`.
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Type::Enum`
 
-Enum declarations under module visibility. `Private` and `Public` refine the enum kind, and `Public` nests `Internal`, `Parent` and `Restricted`.
+Enum declarations under module visibility. `Private` and `Public` refine the enum kind, and `Public` nests `Internal` and `Parent`.
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Member::EnumMember`
 
-Enum members under module visibility. The bare member takes `Private` or `Public` (with its `Internal`, `Parent` and `Restricted` refinements). The `Struct` and `Tuple` member shapes each repeat that set.
+Enum members under module visibility. The bare member takes `Private` or `Public` (with its `Internal` and `Parent` refinements). The `Struct` and `Tuple` member shapes each repeat that set.
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Member::Field`
 
-Field declarations under module visibility. Only `Public` is offered, and it nests `Internal`, `Parent` and `Restricted`; there is no `Private` field variant.
+Field declarations under module visibility. Only `Public` is offered, and it nests `Internal` and `Parent`; there is no `Private` field variant.
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Function`
 
-Function declarations under module visibility. `Private` and `Public` refine the function kind, with `Public` nesting `Internal`, `Parent` and `Restricted`. The `Signature` shape (a function without a body) repeats that set.
+Function declarations under module visibility. `Private` and `Public` refine the function kind, with `Public` nesting `Internal` and `Parent`. The `Signature` shape (a function without a body) repeats that set.
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Type::Interface`
 
-Interface declarations under module visibility. Only the `Trait` shape carries visibility: it takes `Private` or `Public`, with `Public` nesting `Internal`, `Parent` and `Restricted`.
+Interface declarations under module visibility. Only the `Trait` shape carries visibility: it takes `Private` or `Public`, with `Public` nesting `Internal` and `Parent`.
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Member::Method`
 
-Method declarations under module visibility. Only `Public` is offered, nesting `Internal`, `Parent` and `Restricted`; there is no `Private` method variant. The `Signature` shape repeats the `Public` set.
+Method declarations under module visibility. Only `Public` is offered, nesting `Internal` and `Parent`; there is no `Private` method variant. The `Signature` shape repeats the `Public` set.
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Module`
 
-Module declarations under module visibility. `Private` and `Public` refine the module kind, and `Public` nests `Internal`, `Parent` and `Restricted`.
+Module declarations under module visibility. `Private` and `Public` refine the module kind, and `Public` nests `Internal` and `Parent`.
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Type::Struct`
 
-Struct declarations under module visibility. The bare struct takes `Private` or `Public` (with `Internal`, `Parent` and `Restricted`). The `Tuple` and `Unit` struct shapes each repeat that set.
+Struct declarations under module visibility. The bare struct takes `Private` or `Public` (with `Internal` and `Parent`). The `Tuple` and `Unit` struct shapes each repeat that set.
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Type::TypeAlias`
 
-Type alias declarations under module visibility. `Private` and `Public` refine the alias kind, and `Public` nests `Internal`, `Parent` and `Restricted`.
+Type alias declarations under module visibility. `Private` and `Public` refine the alias kind, and `Public` nests `Internal` and `Parent`.
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Type::Union`
 
-Union declarations under module visibility. `Private` and `Public` refine the union kind, and `Public` nests `Internal`, `Parent` and `Restricted`.
+Union declarations under module visibility. `Private` and `Public` refine the union kind, and `Public` nests `Internal` and `Parent`.
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Variable`
 
-Variable declarations under module visibility. `Private` and `Public` refine the variable kind, and `Public` nests `Internal`, `Parent` and `Restricted`.
+Variable declarations under module visibility. `Private` and `Public` refine the variable kind, and `Public` nests `Internal` and `Parent`.
 
 ### `packages/types/src/query.ts::NativeSlotReader`
 
@@ -3060,7 +2638,7 @@ The declaration-patterns pattern of the vocabulary.
 
 ### `packages/types/src/vocabulary/features/declaration-patterns/pattern.ts::Pattern::Declaration`
 
-The `Declaration` namespace of declaration patterns, beneath `pattern.declaration`. It adds `type` to `pattern.declaration.variable`: a type pattern (Java's `String s`) declares a variable of the type it tests, as javac's `JCBindingPattern` holds a variable declaration.
+The `Declaration` namespace of declaration patterns, beneath `pattern.declaration`. It adds `type` to `pattern.declaration.variable`: a type pattern (Java's `String s`) declares a variable of the type it tests, as javac's `JCBindingPattern` holds a variable declaration. It is optional, since match expressions add the path and a language may have them without declaration patterns.
 
 ### `packages/types/src/vocabulary/features/match-expressions/pattern.ts::Pattern::Or`
 
@@ -3926,7 +3504,7 @@ The `declaration.import.package.public.internal` node: an `extern crate` visible
 
 The `declaration.import.package.public.parent` node: an `extern crate` visible in its parent module, rust's `pub(super)`.
 
-### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Import::Package::Public::Restricted`
+### `packages/types/src/vocabulary/features/visibility/scoped-visibility/declaration.ts::Declaration::Import::Package::Public::Restricted`
 
 The `declaration.import.package.public.restricted` node: an `extern crate` visible in the module its restriction names, rust's `pub(in a::b)`.
 
@@ -4102,6 +3680,10 @@ The kinds a slot holds only in a narrower form than the kind's own. They are the
 
 The bare forms of a slot that holds several kinds, without the configs that have no tag and without the arrays. A bare slot of one of the kinds may hold a single kind, whose config needs no tag there. Reached through the outer slot it has no kind to go to: `_resolveOne` reads a config among several kinds by its tag alone, and throws. An array goes to the slot's default kind alone, so the arrays of the other kinds go too, and those of the default come back through `WidenBareArrays`. Text, numbers and nodes stay, because the resolver places those by what they are.
 
+### `packages/types/src/index.ts::BareNodesAt`
+
+The generated types carry the ids per slot (`__bareNodes__`), because the type system can't count which of a slot's kinds take a node. The loose value of a slot keeps only the nodes and tagged configs with these ids among what its kinds take bare, and among the items of its arrays.
+
 ### `packages/types/src/index.ts::BareArray`
 
 Says that a slot of several kinds takes the arrays of one of them, the kind the grammar names its default. The types can't find that kind by themselves: a default is a fact of the slot, and an interface names only the kinds the slot holds. So the generator writes it, in `__looseHints__` and in the slot type of a list's arguments. It is a marker with one phantom field, and `WidenBareArrays` replaces it, so no value ever has it.
@@ -4112,7 +3694,7 @@ The arrays a slot takes for its default kind: what that kind's own bare slot tak
 
 ### `packages/types/src/index.ts::HeldBareLoose`
 
-What the slot that a holder reaches bare through a kind takes, one hop further on. `BareArm` asks it for the kinds it has not been through, and `WidenBareArrays` for any.
+What the slot that a holder reaches bare through a kind takes, one hop further on. `BareArm` asks it for the kinds it has not been through, and `WidenBareArrays` for any. When the kind's own builder takes nothing bare (`Bare` is `never`), a bag or an array there is the kind's own config, so only nodes, tagged bags, texts and scalars pass.
 
 ### `packages/types/src/index.ts::OmittableKeys`
 
@@ -4121,3 +3703,23 @@ The fields a loose config may leave out though the node always holds a value: a 
 ### `packages/types/src/index.ts::DefaultFormKeys`
 
 The fields a declared default form pins together, from the interface's `__defaultForm__`: typescript's `object_type` with its two braces. A loose config is a union over them, one arm with all of them and one with none, so one brace alone is refused as the builder refuses it. A default form that pins one field needs no union and goes through `OmittableKeys`: typescript's `member_expression` is held by every expression, and the union there goes past the compiler's depth limit.
+
+### `packages/types/src/portable.ts::PortableCarry`
+
+What a read carries past the structure: unclaimed, a scalar or text, or a set of modifiers.
+
+### `packages/types/src/portable.ts::PortableCarry::reason`
+
+Why the read carries the node.
+
+### `packages/types/src/portable.ts::PortableCarry::modifiers`
+
+The modifiers a modifier carry names.
+
+### `packages/types/src/portable.ts::PortableCarried`
+
+The callback that receives each carried node and what it carries.
+
+### `packages/types/src/portable.ts::PortableModules`
+
+Kept apart from the language's other hooks, so a strict engine never loads the build functions or the projection.

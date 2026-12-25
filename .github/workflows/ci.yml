@@ -7,6 +7,10 @@ on:
   pull_request:
     branches-ignore: ["sub**"]
 
+# No job here changes the repository.
+permissions:
+  contents: read
+
 # Crate-download resilience for every cargo-running job. The napi builds fetch
 # from a cold registry and intermittently die on `download of <crate> failed` /
 # `[16] Error in the HTTP2 framing layer` (libcurl's HTTP/2 connection collapsing
@@ -17,14 +21,14 @@ on:
 env:
   CARGO_NET_RETRY: "10"
   CARGO_HTTP_MULTIPLEXING: "false"
-  # The join seam derivation, which the coverage and Bun shards leave out.
+  # The join seam derivation, which the Bun shards leave out.
   JOIN_SEAMS_TEST: packages/codegen/src/__tests__/join-seams-fresh.test.ts
 
 jobs:
   # Builds the packages and native addons once, hands the build to the test
   # shards, then runs the checks that need only the build.
   build:
-    name: build (24.x)
+    name: build (26.x)
     runs-on: ubuntu-latest
 
     steps:
@@ -33,10 +37,10 @@ jobs:
       - name: Install pnpm
         uses: pnpm/action-setup@v4
 
-      - name: Use Node.js 24.x
+      - name: Use Node.js 26.x
         uses: actions/setup-node@v6
         with:
-          node-version: 24.x
+          node-version: 26.x
           cache: "pnpm"
 
       - name: Install dependencies
@@ -106,85 +110,9 @@ jobs:
         run: pnpm audit --audit-level moderate
         continue-on-error: true
 
-  # The whole suite split across parallel runners. Each shard writes a blob
-  # report with its coverage; `CI (24.x)` merges them into the one run that
-  # is recorded.
+  # The whole suite, split across parallel runners, over the build the build
+  # job made.
   test:
-    name: test (shard ${{ matrix.shard }}/${{ strategy.job-total }})
-    needs: build
-    runs-on: ubuntu-latest
-
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: [1, 2, 3, 4]
-
-    steps:
-      - uses: actions/checkout@v6
-
-      - name: Ready the built workspace
-        uses: ./.github/actions/built-workspace
-        with:
-          node-version: 24.x
-
-      # `generated output drift` runs the join seam derivation. Coverage makes
-      # it four times slower, which doubles the time of the shard it lands in.
-      - name: Test
-        run: pnpm exec vitest run --coverage --exclude "$JOIN_SEAMS_TEST" --shard=${{ matrix.shard }}/${{ strategy.job-total }} --reporter=default --reporter=blob
-
-      - name: Upload the blob report
-        if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: vitest-blob-${{ matrix.shard }}
-          path: .vitest-reports/
-          include-hidden-files: true
-          if-no-files-found: error
-
-  # The required check. It passes only when the build job and every shard
-  # passed, then merges the shards' reports into the one whole-suite run that
-  # `test-and-record` records and covers.
-  CI:
-    name: CI (24.x)
-    needs: [build, test]
-    if: ${{ always() }}
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Every upstream job passed
-        if: ${{ needs.build.result != 'success' || needs.test.result != 'success' }}
-        run: |
-          echo "build: ${{ needs.build.result }}, test shards: ${{ needs.test.result }}"
-          exit 1
-
-      - uses: actions/checkout@v6
-
-      - name: Install pnpm
-        uses: pnpm/action-setup@v4
-
-      - name: Use Node.js 24.x
-        uses: actions/setup-node@v6
-        with:
-          node-version: 24.x
-          cache: "pnpm"
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Download the blob reports
-        uses: actions/download-artifact@v4
-        with:
-          pattern: vitest-blob-*
-          merge-multiple: true
-          path: .vitest-reports
-
-      - name: Merge the shards' reports, record and cover
-        run: pnpm run test -- --merge-reports --coverage
-
-  # The whole suite again on the newest Node the engines floor admits, over
-  # the build the `build (24.x)` job made: the packages and native addons
-  # carry no Node version, so only the runtime under the tests changes.
-  test-node-26:
     name: test (26.x, shard ${{ matrix.shard }}/${{ strategy.job-total }})
     needs: build
     runs-on: ubuntu-latest
@@ -205,18 +133,19 @@ jobs:
       - name: Test
         run: pnpm exec vitest run --shard=${{ matrix.shard }}/${{ strategy.job-total }}
 
-  # Passes only when the build job and every Node 26 shard passed.
-  CI-26:
+  # The required check. It passes only when the build job and every shard
+  # passed.
+  CI:
     name: CI (26.x)
-    needs: [build, test-node-26]
+    needs: [build, test]
     if: ${{ always() }}
     runs-on: ubuntu-latest
 
     steps:
       - name: Every upstream job passed
         run: |
-          echo "build: ${{ needs.build.result }}, test shards: ${{ needs.test-node-26.result }}"
-          [ "${{ needs.build.result }}" = success ] && [ "${{ needs.test-node-26.result }}" = success ]
+          echo "build: ${{ needs.build.result }}, test shards: ${{ needs.test.result }}"
+          [ "${{ needs.build.result }}" = success ] && [ "${{ needs.test.result }}" = success ]
 
   # The whole suite on the oldest Bun the engines floor admits, over the same
   # build. Node stays installed for the tests and tools that start it by name.
@@ -236,7 +165,7 @@ jobs:
       - name: Ready the built workspace
         uses: ./.github/actions/built-workspace
         with:
-          node-version: 24.x
+          node-version: 26.x
 
       - name: Read the Bun engines floor
         id: bun
@@ -314,10 +243,10 @@ jobs:
           fetch-depth: 0
       - name: Install pnpm
         uses: pnpm/action-setup@v4
-      - name: Use Node.js 24.x
+      - name: Use Node.js 26.x
         uses: actions/setup-node@v6
         with:
-          node-version: 24.x
+          node-version: 26.x
           cache: "pnpm"
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -377,10 +306,10 @@ jobs:
       - uses: actions/checkout@v6
       - name: Install pnpm
         uses: pnpm/action-setup@v4
-      - name: Use Node.js 24.x
+      - name: Use Node.js 26.x
         uses: actions/setup-node@v6
         with:
-          node-version: 24.x
+          node-version: 26.x
           cache: "pnpm"
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -445,10 +374,10 @@ jobs:
       - uses: actions/checkout@v6
       - name: Install pnpm
         uses: pnpm/action-setup@v4
-      - name: Use Node.js 24.x
+      - name: Use Node.js 26.x
         uses: actions/setup-node@v6
         with:
-          node-version: 24.x
+          node-version: 26.x
           cache: "pnpm"
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -485,10 +414,10 @@ jobs:
         uses: actions/checkout@v6
       - name: Install pnpm
         uses: pnpm/action-setup@v4
-      - name: Use Node.js 24.x
+      - name: Use Node.js 26.x
         uses: actions/setup-node@v6
         with:
-          node-version: 24.x
+          node-version: 26.x
           cache: "pnpm"
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -541,7 +470,7 @@ jobs:
       - name: Clippy with the record arena and napi bindings (warnings denied)
         run: cargo clippy --workspace --all-targets --features sittir-parity-tests/arena -- -D warnings
       - name: Record arena tests
-        run: cargo test --workspace --no-default-features --features sittir-parity-tests/arena
+        run: cargo test --workspace --no-default-features --features sittir-parity-tests/arena --no-fail-fast
       - name: Typed reader debug diagnostics
         run: cargo test -p sittir-parity-tests --no-default-features --test typed_read --features sittir-core/read-debug-checks
       # Every crate that defines the read-debug-checks feature runs its tests with
@@ -554,7 +483,7 @@ jobs:
           for crate in $crates; do
             features=$(jq -r --arg c "$crate" '.packages[] | select(.name == $c) | .features | keys[] | select(. != "napi-bindings")' <<<"$meta" | paste -sd, -)
             echo "$crate: --features $features"
-            cargo test -p "$crate" --features "$features"
+            cargo test -p "$crate" --features "$features" --no-fail-fast
           done
 
   # Generated output drift: regenerating every grammar must reproduce every
@@ -575,7 +504,7 @@ jobs:
     # compat target to pin to): the "Regenerate every grammar" step's `npx tsx
     # ... gen --all` runs `tree-sitter generate`, and the locked
     # tree-sitter-cli@0.26.9 prebuilt binary requires GLIBC 2.39, which
-    # ubuntu-22.04's 2.35 doesn't have. `CI (24.x)` already runs the same
+    # ubuntu-22.04's 2.35 doesn't have. `CI (26.x)` already runs the same
     # codegen path successfully on ubuntu-latest.
     runs-on: ubuntu-latest
     steps:
@@ -585,7 +514,7 @@ jobs:
       - name: Install Node (for codegen + regen)
         uses: actions/setup-node@v5
         with:
-          node-version: 24.x
+          node-version: 26.x
           cache: pnpm
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -647,7 +576,7 @@ jobs:
       - name: Install Node.js
         uses: actions/setup-node@v6
         with:
-          node-version: 24.x
+          node-version: 26.x
           cache: pnpm
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -680,7 +609,7 @@ jobs:
       - name: Install Node.js
         uses: actions/setup-node@v6
         with:
-          node-version: 24.x
+          node-version: 26.x
           cache: pnpm
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -725,7 +654,7 @@ jobs:
       # unified away unless the whole workspace test run also disables it.
       - name: cargo test --workspace (skip cross-compiled targets)
         if: matrix.cross == false
-        run: cargo test --workspace --no-default-features --target ${{ matrix.target }}
+        run: cargo test --workspace --no-default-features --target ${{ matrix.target }} --no-fail-fast
       # The typed read's least stack at each nesting level, dev and release,
       # held to the target's pinned row in typed_read_nesting's CEILINGS. The
       # measured levels are printed, so a target with no row fails here with
@@ -802,10 +731,10 @@ jobs:
       - uses: actions/checkout@v6
       - name: Install pnpm
         uses: pnpm/action-setup@v4
-      - name: Use Node.js 24.x
+      - name: Use Node.js 26.x
         uses: actions/setup-node@v6
         with:
-          node-version: 24.x
+          node-version: 26.x
           cache: "pnpm"
       - name: Install dependencies
         run: pnpm install --frozen-lockfile

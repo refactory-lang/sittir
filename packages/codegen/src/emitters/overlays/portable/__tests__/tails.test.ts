@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { mapTailsOf, tailsOf } from '../grammar-map.ts';
 import type { ExactSet } from '../exact.ts';
 
-const set = (kinds: readonly string[]): ExactSet => ({ arms: [], kinds, unmapped: [], texts: [], scalars: [], raw: [], narrowings: {} });
+const set = (kinds: readonly string[]): ExactSet => ({ arms: [], kinds, unmapped: [], texts: [], scalars: [], raw: [], narrowings: {}, readers: {}, holes: false });
 
 describe("a slot's tails", () => {
 	it('gives each admitted path its shortest suffix no other admitted path ends with', () => {

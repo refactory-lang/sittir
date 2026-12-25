@@ -109,6 +109,8 @@ import {
 	_slotRe_buildIntegerLegacyOctalLong_marker,
 	_slotRe_buildIntegerDecimalLong_content,
 	_slotRe_buildIntegerDecimalLong_marker,
+	_slotRe_buildIntegerDecimalImaginary_content,
+	_slotRe_buildIntegerDecimalImaginary_marker,
 	_slotRe_buildFloatPoint_integer,
 	_slotRe_buildFloatPoint_fraction,
 	_slotRe_buildFloatPoint_imaginary,
@@ -1949,7 +1951,7 @@ function withExceptClause(node: object, setter: string, args: readonly unknown[]
 					items: 'values',
 					optional: true,
 					make: buildExceptClauseExceptionList,
-					forms: [TSKindId.ExceptClauseExceptionAs]
+					forms: [TSKindId.ExceptClauseExceptionNamed]
 				},
 				handle,
 				args,
@@ -3146,6 +3148,7 @@ function withClassDefinition(node: object, setter: string, args: readonly unknow
 							kind: TSKindId.ArgumentList as const,
 							items: 'arguments',
 							optional: true,
+							empty: () => buildArgumentList(),
 							make: buildArgumentList
 						},
 						(value?: Admit<T.ArgumentList>) => buildClassDefinition$set(node, 'bases', { bases: value })
@@ -10492,6 +10495,89 @@ function withIntegerDecimalLong(node: object, setter: string, args: readonly unk
 	throw new Error(`integer_decimal_long has no $with.${setter}`);
 }
 
+function buildIntegerDecimalImaginary$patch(
+	source: object,
+	value: Admit<string | number | bigint>,
+	options?: T.IntegerDecimalImaginary.Options
+): T.IntegerDecimalImaginary.Bound {
+	const { _content, _marker } = D.buildIntegerDecimalImaginary$data(value, options);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'integer_decimal_imaginary', { content: _content, marker: _marker });
+	handle?.verifyStored?.(TSKindId.IntegerDecimalImaginary as const, { _content, _marker });
+	const node = setSlots(source, TSKindId.IntegerDecimalImaginary as const, [
+		{ at: 0, key: '_content', value: _content },
+		{ at: 1, key: '_marker', value: _marker }
+	]);
+	return node as unknown as T.IntegerDecimalImaginary.Bound;
+}
+function buildIntegerDecimalImaginary$set(
+	source: object,
+	...[slot, input]: ['content', Admit<string | number | bigint>] | ['marker', T.IntegerDecimalImaginary.Options]
+): T.IntegerDecimalImaginary.Bound {
+	if (!patchesByCopy(source)) {
+		const inputs = builtInputs(source);
+		switch (slot) {
+			case 'content':
+				return buildIntegerDecimalImaginary$patch(source, input, inputs.options as T.IntegerDecimalImaginary.Options);
+			case 'marker':
+				return buildIntegerDecimalImaginary$patch(source, inputs.config['content'] as Admit<string | number | bigint>, {
+					...(inputs.options as T.IntegerDecimalImaginary.Options),
+					...input
+				});
+		}
+	}
+	switch (slot) {
+		case 'content': {
+			const value = input;
+			const _content = numberText(10, '', value);
+			if (typeof _content !== 'string')
+				throw new Error(`integer_decimal_imaginary.content: text must be a string: ${describeValue(_content)}`);
+			if (!_slotRe_buildIntegerDecimalImaginary_content.test(_content))
+				throw new Error(`integer_decimal_imaginary.content: text does not match pattern: ${describeValue(_content)}`);
+			return setSlot(
+				source,
+				TSKindId.IntegerDecimalImaginary as const,
+				'integer_decimal_imaginary',
+				0,
+				'content',
+				'_content',
+				_content
+			) as unknown as T.IntegerDecimalImaginary.Bound;
+		}
+		case 'marker': {
+			const options = input;
+			const _marker = options?.marker ?? 'j';
+			if (_marker !== undefined && typeof _marker !== 'string')
+				throw new Error(`integer_decimal_imaginary.marker: text must be a string: ${describeValue(_marker)}`);
+			if (_marker !== undefined && !_slotRe_buildIntegerDecimalImaginary_marker.test(_marker))
+				throw new Error(`integer_decimal_imaginary.marker: text does not match pattern: ${describeValue(_marker)}`);
+			return setSlot(
+				source,
+				TSKindId.IntegerDecimalImaginary as const,
+				'integer_decimal_imaginary',
+				1,
+				'marker',
+				'_marker',
+				_marker
+			) as unknown as T.IntegerDecimalImaginary.Bound;
+		}
+	}
+}
+function withIntegerDecimalImaginary(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (value: Admit<string | number | bigint>) =>
+				rebuilt(node, handle, () => buildIntegerDecimalImaginary$set(node, 'content', value))
+			);
+		case 'marker':
+			return applySetter(args, (spelling: 'j' | 'J') =>
+				rebuilt(node, handle, () => buildIntegerDecimalImaginary$set(node, 'marker', { marker: spelling }))
+			);
+	}
+	throw new Error(`integer_decimal_imaginary has no $with.${setter}`);
+}
+
 function buildFloatPoint$patch(
 	source: object,
 	config: WidenSlots<
@@ -11186,34 +11272,34 @@ function withSimplePatternNegative(node: object, setter: string, args: readonly 
 	throw new Error(`simple_pattern_negative has no $with.${setter}`);
 }
 
-function buildExceptClauseExceptionAs$patch(
+function buildExceptClauseExceptionNamed$patch(
 	source: object,
-	config: T.ExceptClauseExceptionAs.Config
-): T.ExceptClauseExceptionAs.Bound {
-	currentHandle()?.admit?.(TSKindId.ExceptClauseExceptionAs, [config]);
-	const { _value, _alias } = D.buildExceptClauseExceptionAs$data(config);
+	config: T.ExceptClauseExceptionNamed.Config
+): T.ExceptClauseExceptionNamed.Bound {
+	currentHandle()?.admit?.(TSKindId.ExceptClauseExceptionNamed, [config]);
+	const { _value, _alias } = D.buildExceptClauseExceptionNamed$data(config);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'except_clause_exception_as', { value: _value, alias: _alias });
-	handle?.verifyStored?.(TSKindId.ExceptClauseExceptionAs as const, { _value, _alias });
-	const node = setSlots(source, TSKindId.ExceptClauseExceptionAs as const, [
+	if (handle !== undefined) admitChildren(handle, 'except_clause_exception_named', { value: _value, alias: _alias });
+	handle?.verifyStored?.(TSKindId.ExceptClauseExceptionNamed as const, { _value, _alias });
+	const node = setSlots(source, TSKindId.ExceptClauseExceptionNamed as const, [
 		{ at: 0, key: '_value', value: _value },
 		{ at: 1, key: '_alias', value: _alias }
 	]);
-	return node as unknown as T.ExceptClauseExceptionAs.Bound;
+	return node as unknown as T.ExceptClauseExceptionNamed.Bound;
 }
-function buildExceptClauseExceptionAs$set(
+function buildExceptClauseExceptionNamed$set(
 	source: object,
 	...[slot, input]:
-		| ['value', Partial<T.ExceptClauseExceptionAs.Config>]
-		| ['alias', Partial<T.ExceptClauseExceptionAs.Config>]
-): T.ExceptClauseExceptionAs.Bound {
+		| ['value', Partial<T.ExceptClauseExceptionNamed.Config>]
+		| ['alias', Partial<T.ExceptClauseExceptionNamed.Config>]
+): T.ExceptClauseExceptionNamed.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'value':
 			case 'alias':
-				return buildExceptClauseExceptionAs$patch(source, {
-					...(inputs.config as T.ExceptClauseExceptionAs.Config),
+				return buildExceptClauseExceptionNamed$patch(source, {
+					...(inputs.config as T.ExceptClauseExceptionNamed.Config),
 					...input
 				});
 		}
@@ -11221,45 +11307,45 @@ function buildExceptClauseExceptionAs$set(
 	switch (slot) {
 		case 'value': {
 			const config = input;
-			const _value = kindIdStorage<NonNullable<T.ExceptClauseExceptionAs['_value']>>(config.value);
+			const _value = kindIdStorage<NonNullable<T.ExceptClauseExceptionNamed['_value']>>(config.value);
 			return setSlot(
 				source,
-				TSKindId.ExceptClauseExceptionAs as const,
-				'except_clause_exception_as',
+				TSKindId.ExceptClauseExceptionNamed as const,
+				'except_clause_exception_named',
 				0,
 				'value',
 				'_value',
 				_value
-			) as unknown as T.ExceptClauseExceptionAs.Bound;
+			) as unknown as T.ExceptClauseExceptionNamed.Bound;
 		}
 		case 'alias': {
 			const config = input;
-			const _alias = kindIdStorage<NonNullable<T.ExceptClauseExceptionAs['_alias']>>(config.alias);
+			const _alias = kindIdStorage<NonNullable<T.ExceptClauseExceptionNamed['_alias']>>(config.alias);
 			return setSlot(
 				source,
-				TSKindId.ExceptClauseExceptionAs as const,
-				'except_clause_exception_as',
+				TSKindId.ExceptClauseExceptionNamed as const,
+				'except_clause_exception_named',
 				1,
 				'alias',
 				'_alias',
 				_alias
-			) as unknown as T.ExceptClauseExceptionAs.Bound;
+			) as unknown as T.ExceptClauseExceptionNamed.Bound;
 		}
 	}
 }
-function withExceptClauseExceptionAs(node: object, setter: string, args: readonly unknown[]): unknown {
+function withExceptClauseExceptionNamed(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'value':
-			return applySetter(args, (value: Admit<NonNullable<T.ExceptClauseExceptionAs.Config>['value']>) =>
-				rebuilt(node, handle, () => buildExceptClauseExceptionAs$set(node, 'value', { value: value }))
+			return applySetter(args, (value: Admit<NonNullable<T.ExceptClauseExceptionNamed.Config>['value']>) =>
+				rebuilt(node, handle, () => buildExceptClauseExceptionNamed$set(node, 'value', { value: value }))
 			);
 		case 'alias':
-			return applySetter(args, (value?: Admit<NonNullable<T.ExceptClauseExceptionAs.Config>['alias']>) =>
-				rebuilt(node, handle, () => buildExceptClauseExceptionAs$set(node, 'alias', { alias: value }))
+			return applySetter(args, (value?: Admit<NonNullable<T.ExceptClauseExceptionNamed.Config>['alias']>) =>
+				rebuilt(node, handle, () => buildExceptClauseExceptionNamed$set(node, 'alias', { alias: value }))
 			);
 	}
-	throw new Error(`except_clause_exception_as has no $with.${setter}`);
+	throw new Error(`except_clause_exception_named has no $with.${setter}`);
 }
 
 function buildExceptClauseExceptionList$patch(source: object, ...args: unknown[]): T.ExceptClauseExceptionList.Bound {
@@ -11285,7 +11371,7 @@ function withExceptClauseExceptionList(node: object, setter: string, args: reado
 
 function buildExceptClauseException$patch(
 	source: object,
-	value: Admit<T.ExceptClauseExceptionAs | T.ExceptClauseExceptionList>
+	value: Admit<T.ExceptClauseExceptionNamed | T.ExceptClauseExceptionList>
 ): T.ExceptClauseException.Bound {
 	const { _content } = D.buildExceptClauseException$data(value);
 	const handle = currentHandle();
@@ -11298,7 +11384,7 @@ function withExceptClauseException(node: object, setter: string, args: readonly 
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
-			return applySetter(args, (value: Admit<T.ExceptClauseExceptionAs | T.ExceptClauseExceptionList>) =>
+			return applySetter(args, (value: Admit<T.ExceptClauseExceptionNamed | T.ExceptClauseExceptionList>) =>
 				rebuilt(node, handle, () => buildExceptClauseException$patch(node, value))
 			);
 	}
@@ -11364,28 +11450,28 @@ function withParenthesizedImportList(node: object, setter: string, args: readonl
 	throw new Error(`parenthesized_import_list has no $with.${setter}`);
 }
 
-function buildAssignmentEq$patch(source: object, config: T.AssignmentEq.Config): T.AssignmentEq.Bound {
-	currentHandle()?.admit?.(TSKindId.AssignmentEq, [config]);
-	const { _name, _value } = D.buildAssignmentEq$data(config);
+function buildAssignmentUntyped$patch(source: object, config: T.AssignmentUntyped.Config): T.AssignmentUntyped.Bound {
+	currentHandle()?.admit?.(TSKindId.AssignmentUntyped, [config]);
+	const { _name, _value } = D.buildAssignmentUntyped$data(config);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'assignment_eq', { name: _name, value: _value });
-	handle?.verifyStored?.(TSKindId.AssignmentEq as const, { _name, _value });
-	const node = setSlots(source, TSKindId.AssignmentEq as const, [
+	if (handle !== undefined) admitChildren(handle, 'assignment_untyped', { name: _name, value: _value });
+	handle?.verifyStored?.(TSKindId.AssignmentUntyped as const, { _name, _value });
+	const node = setSlots(source, TSKindId.AssignmentUntyped as const, [
 		{ at: 0, key: '_name', value: _name },
 		{ at: 1, key: '_value', value: _value }
 	]);
-	return node as unknown as T.AssignmentEq.Bound;
+	return node as unknown as T.AssignmentUntyped.Bound;
 }
-function buildAssignmentEq$set(
+function buildAssignmentUntyped$set(
 	source: object,
-	...[slot, input]: ['name', Partial<T.AssignmentEq.Config>] | ['value', Partial<T.AssignmentEq.Config>]
-): T.AssignmentEq.Bound {
+	...[slot, input]: ['name', Partial<T.AssignmentUntyped.Config>] | ['value', Partial<T.AssignmentUntyped.Config>]
+): T.AssignmentUntyped.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'name':
 			case 'value':
-				return buildAssignmentEq$patch(source, { ...(inputs.config as T.AssignmentEq.Config), ...input });
+				return buildAssignmentUntyped$patch(source, { ...(inputs.config as T.AssignmentUntyped.Config), ...input });
 		}
 	}
 	switch (slot) {
@@ -11394,66 +11480,74 @@ function buildAssignmentEq$set(
 			const _name = config.name;
 			return setSlot(
 				source,
-				TSKindId.AssignmentEq as const,
-				'assignment_eq',
+				TSKindId.AssignmentUntyped as const,
+				'assignment_untyped',
 				0,
 				'name',
 				'_name',
 				_name
-			) as unknown as T.AssignmentEq.Bound;
+			) as unknown as T.AssignmentUntyped.Bound;
 		}
 		case 'value': {
 			const config = input;
-			const _value = kindIdStorage<NonNullable<T.AssignmentEq['_value']>>(config.value);
+			const _value = kindIdStorage<NonNullable<T.AssignmentUntyped['_value']>>(config.value);
 			return setSlot(
 				source,
-				TSKindId.AssignmentEq as const,
-				'assignment_eq',
+				TSKindId.AssignmentUntyped as const,
+				'assignment_untyped',
 				1,
 				'value',
 				'_value',
 				_value
-			) as unknown as T.AssignmentEq.Bound;
+			) as unknown as T.AssignmentUntyped.Bound;
 		}
 	}
 }
-function withAssignmentEq(node: object, setter: string, args: readonly unknown[]): unknown {
+function withAssignmentUntyped(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'name':
 			return applySetter(args, (value: Admit<T.Pattern | T.PatternList>) =>
-				rebuilt(node, handle, () => buildAssignmentEq$set(node, 'name', { name: value }))
+				rebuilt(node, handle, () => buildAssignmentUntyped$set(node, 'name', { name: value }))
 			);
 		case 'value':
-			return applySetter(args, (value: Admit<NonNullable<T.AssignmentEq.Config>['value']>) =>
-				rebuilt(node, handle, () => buildAssignmentEq$set(node, 'value', { value: value }))
+			return applySetter(args, (value: Admit<NonNullable<T.AssignmentUntyped.Config>['value']>) =>
+				rebuilt(node, handle, () => buildAssignmentUntyped$set(node, 'value', { value: value }))
 			);
 	}
-	throw new Error(`assignment_eq has no $with.${setter}`);
+	throw new Error(`assignment_untyped has no $with.${setter}`);
 }
 
-function buildAssignmentType$patch(source: object, config: T.AssignmentType.Config): T.AssignmentType.Bound {
-	currentHandle()?.admit?.(TSKindId.AssignmentType, [config]);
-	const { _name, _type } = D.buildAssignmentType$data(config, buildType);
+function buildAssignmentUninitialized$patch(
+	source: object,
+	config: T.AssignmentUninitialized.Config
+): T.AssignmentUninitialized.Bound {
+	currentHandle()?.admit?.(TSKindId.AssignmentUninitialized, [config]);
+	const { _name, _type } = D.buildAssignmentUninitialized$data(config, buildType);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'assignment_type', { name: _name, type: _type });
-	handle?.verifyStored?.(TSKindId.AssignmentType as const, { _name, _type });
-	const node = setSlots(source, TSKindId.AssignmentType as const, [
+	if (handle !== undefined) admitChildren(handle, 'assignment_uninitialized', { name: _name, type: _type });
+	handle?.verifyStored?.(TSKindId.AssignmentUninitialized as const, { _name, _type });
+	const node = setSlots(source, TSKindId.AssignmentUninitialized as const, [
 		{ at: 0, key: '_name', value: _name },
 		{ at: 1, key: '_type', value: _type }
 	]);
-	return node as unknown as T.AssignmentType.Bound;
+	return node as unknown as T.AssignmentUninitialized.Bound;
 }
-function buildAssignmentType$set(
+function buildAssignmentUninitialized$set(
 	source: object,
-	...[slot, input]: ['name', Partial<T.AssignmentType.Config>] | ['type', Partial<T.AssignmentType.Config>]
-): T.AssignmentType.Bound {
+	...[slot, input]:
+		| ['name', Partial<T.AssignmentUninitialized.Config>]
+		| ['type', Partial<T.AssignmentUninitialized.Config>]
+): T.AssignmentUninitialized.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'name':
 			case 'type':
-				return buildAssignmentType$patch(source, { ...(inputs.config as T.AssignmentType.Config), ...input });
+				return buildAssignmentUninitialized$patch(source, {
+					...(inputs.config as T.AssignmentUninitialized.Config),
+					...input
+				});
 		}
 	}
 	switch (slot) {
@@ -11462,35 +11556,35 @@ function buildAssignmentType$set(
 			const _name = config.name;
 			return setSlot(
 				source,
-				TSKindId.AssignmentType as const,
-				'assignment_type',
+				TSKindId.AssignmentUninitialized as const,
+				'assignment_uninitialized',
 				0,
 				'name',
 				'_name',
 				_name
-			) as unknown as T.AssignmentType.Bound;
+			) as unknown as T.AssignmentUninitialized.Bound;
 		}
 		case 'type': {
 			const config = input;
 			const _type = wrapHoisted(config.type, (v: never) => buildType(v), TSKindId.Type);
 			return setSlot(
 				source,
-				TSKindId.AssignmentType as const,
-				'assignment_type',
+				TSKindId.AssignmentUninitialized as const,
+				'assignment_uninitialized',
 				1,
 				'type',
 				'_type',
 				_type
-			) as unknown as T.AssignmentType.Bound;
+			) as unknown as T.AssignmentUninitialized.Bound;
 		}
 	}
 }
-function withAssignmentType(node: object, setter: string, args: readonly unknown[]): unknown {
+function withAssignmentUninitialized(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'name':
 			return applySetter(args, (value: Admit<T.Pattern | T.PatternList>) =>
-				rebuilt(node, handle, () => buildAssignmentType$set(node, 'name', { name: value }))
+				rebuilt(node, handle, () => buildAssignmentUninitialized$set(node, 'name', { name: value }))
 			);
 		case 'type':
 			return hoistedWith(
@@ -11559,26 +11653,26 @@ function withAssignmentType(node: object, setter: string, args: readonly unknown
 				args,
 				(args) =>
 					args.length === 0
-						? applySetter(args, (value: Admit<NonNullable<T.AssignmentType.Config>['type']>) =>
-								rebuilt(node, handle, () => buildAssignmentType$set(node, 'type', { type: value }))
+						? applySetter(args, (value: Admit<NonNullable<T.AssignmentUninitialized.Config>['type']>) =>
+								rebuilt(node, handle, () => buildAssignmentUninitialized$set(node, 'type', { type: value }))
 							)
 						: applySetter(args, (list: never) =>
 								rebuilt(node, handle, () =>
-									((value: Admit<NonNullable<T.AssignmentType.Config>['type']>) =>
-										buildAssignmentType$set(node, 'type', { type: value }))(
+									((value: Admit<NonNullable<T.AssignmentUninitialized.Config>['type']>) =>
+										buildAssignmentUninitialized$set(node, 'type', { type: value }))(
 										(list === undefined ? undefined : buildType(list)) as never
 									)
 								)
 							),
 				(value) =>
-					applySetter([value], (value: Admit<NonNullable<T.AssignmentType.Config>['type']>) =>
-						rebuilt(node, handle, () => buildAssignmentType$set(node, 'type', { type: value }))
+					applySetter([value], (value: Admit<NonNullable<T.AssignmentUninitialized.Config>['type']>) =>
+						rebuilt(node, handle, () => buildAssignmentUninitialized$set(node, 'type', { type: value }))
 					),
 				undefined,
 				TSKindId.Type
 			);
 	}
-	throw new Error(`assignment_type has no $with.${setter}`);
+	throw new Error(`assignment_uninitialized has no $with.${setter}`);
 }
 
 function buildAssignmentTyped$patch(source: object, config: T.AssignmentTyped.Config): T.AssignmentTyped.Bound {
@@ -11986,21 +12080,24 @@ function withWithClauseBare(node: object, setter: string, args: readonly unknown
 	throw new Error(`with_clause_bare has no $with.${setter}`);
 }
 
-function _buildWithClauseParen$patch(source: object, value: Admit<T.WithClauseWithItems>): T.WithClauseParen.Bound {
-	const { _with_items } = D.buildWithClauseParen$data(value);
+function _buildWithClauseParenthesized$patch(
+	source: object,
+	value: Admit<T.WithClauseWithItems>
+): T.WithClauseParenthesized.Bound {
+	const { _with_items } = D.buildWithClauseParenthesized$data(value);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'with_clause_paren', { withItems: _with_items });
-	handle?.verifyStored?.(TSKindId.WithClauseParen as const, { _with_items });
+	if (handle !== undefined) admitChildren(handle, 'with_clause_parenthesized', { withItems: _with_items });
+	handle?.verifyStored?.(TSKindId.WithClauseParenthesized as const, { _with_items });
 	const node = setSlots(
 		source,
-		TSKindId.WithClauseParen as const,
+		TSKindId.WithClauseParenthesized as const,
 		[{ at: 0, key: '_with_items', value: _with_items }],
 		undefined,
 		{ at: 0, key: '_with_items', value: _with_items }
 	);
-	return node as unknown as T.WithClauseParen.Bound;
+	return node as unknown as T.WithClauseParenthesized.Bound;
 }
-function withWithClauseParen(node: object, setter: string, args: readonly unknown[]): unknown {
+function withWithClauseParenthesized(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'withItems':
@@ -12015,7 +12112,7 @@ function withWithClauseParen(node: object, setter: string, args: readonly unknow
 				restItems(args),
 				(args) =>
 					applySetter(args, (value: Admit<NonNullable<T.WithClauseWithItems>>) =>
-						rebuilt(node, handle, () => _buildWithClauseParen$patch(node, value))
+						rebuilt(node, handle, () => _buildWithClauseParenthesized$patch(node, value))
 					),
 				undefined,
 				(args: readonly never[]) => [
@@ -12027,7 +12124,7 @@ function withWithClauseParen(node: object, setter: string, args: readonly unknow
 				TSKindId.WithClauseWithItems
 			);
 	}
-	throw new Error(`with_clause_paren has no $with.${setter}`);
+	throw new Error(`with_clause_parenthesized has no $with.${setter}`);
 }
 
 function _buildSuiteInline$patch(
@@ -14278,6 +14375,8 @@ export function withNode(node: object, setter: string, args: readonly unknown[])
 			return withIntegerLegacyOctalPlain(node, setter, args);
 		case 98 /* IntegerDecimalLong */:
 			return withIntegerDecimalLong(node, setter, args);
+		case 99 /* IntegerDecimalImaginary */:
+			return withIntegerDecimalImaginary(node, setter, args);
 		case 101 /* FloatPoint */:
 			return withFloatPoint(node, setter, args);
 		case 102 /* FloatLeadingPoint */:
@@ -14560,26 +14659,26 @@ export function withNode(node: object, setter: string, args: readonly unknown[])
 			return withComprehensionClauses(node, setter, args);
 		case 295 /* SimplePatternNegative */:
 			return withSimplePatternNegative(node, setter, args);
-		case 296 /* ExceptClauseExceptionAs */:
-			return withExceptClauseExceptionAs(node, setter, args);
+		case 296 /* ExceptClauseExceptionNamed */:
+			return withExceptClauseExceptionNamed(node, setter, args);
 		case 297 /* ExceptClauseExceptionList */:
 			return withExceptClauseExceptionList(node, setter, args);
 		case 298 /* ExceptClauseException */:
 			return withExceptClauseException(node, setter, args);
 		case 299 /* ParenthesizedImportList */:
 			return withParenthesizedImportList(node, setter, args);
-		case 302 /* AssignmentEq */:
-			return withAssignmentEq(node, setter, args);
-		case 303 /* AssignmentType */:
-			return withAssignmentType(node, setter, args);
+		case 302 /* AssignmentUntyped */:
+			return withAssignmentUntyped(node, setter, args);
+		case 303 /* AssignmentUninitialized */:
+			return withAssignmentUninitialized(node, setter, args);
 		case 304 /* AssignmentTyped */:
 			return withAssignmentTyped(node, setter, args);
 		case 305 /* ExpressionStatementTuple */:
 			return withExpressionStatementTuple(node, setter, args);
 		case 306 /* WithClauseBare */:
 			return withWithClauseBare(node, setter, args);
-		case 307 /* WithClauseParen */:
-			return withWithClauseParen(node, setter, args);
+		case 307 /* WithClauseParenthesized */:
+			return withWithClauseParenthesized(node, setter, args);
 		case 308 /* SuiteInline */:
 			return withSuiteInline(node, setter, args);
 		case 309 /* SuiteBlock */:

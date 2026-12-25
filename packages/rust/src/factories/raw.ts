@@ -19,6 +19,7 @@ export const buildNonSpecialToken = dispatched(() => backend().buildNonSpecialTo
 export const buildAttributeItem = dispatched(() => backend().buildAttributeItem);
 export const buildInnerAttributeItem = dispatched(() => backend().buildInnerAttributeItem);
 export const buildAttribute = dispatched(() => backend().buildAttribute);
+export const buildForeignModItem = dispatched(() => backend().buildForeignModItem);
 export const buildDeclarationList = dispatched(() => backend().buildDeclarationList);
 export const buildUnionItem = dispatched(() => backend().buildUnionItem);
 export const buildEnumItem = dispatched(() => backend().buildEnumItem);
@@ -184,32 +185,32 @@ export const buildEscapeSequenceHex = dispatched(() => backend().buildEscapeSequ
 export const buildAttributeInput = dispatched(() => backend().buildAttributeInput);
 export const buildClosureExpressionBlock = dispatched(() => backend().buildClosureExpressionBlock);
 export const buildClosureExpressionExpr = dispatched(() => backend().buildClosureExpressionExpr);
-export const buildReferenceExpressionRawConst = dispatched(() => backend().buildReferenceExpressionRawConst);
-export const buildReferenceExpressionRawMut = dispatched(() => backend().buildReferenceExpressionRawMut);
-export const buildReferenceExpressionMut = dispatched(() => backend().buildReferenceExpressionMut);
+export const buildReferenceExpressionRaw = dispatched(() => backend().buildReferenceExpressionRaw);
+export const buildReferenceExpressionRawMutable = dispatched(() => backend().buildReferenceExpressionRawMutable);
+export const buildReferenceExpressionMutable = dispatched(() => backend().buildReferenceExpressionMutable);
 export const buildReferenceExpressionBare = dispatched(() => backend().buildReferenceExpressionBare);
 export const buildImplItemPositiveClause = dispatched(() => backend().buildImplItemPositiveClause);
 export const buildImplItemNegativeClause = dispatched(() => backend().buildImplItemNegativeClause);
-export const buildVisibilityModifierPubScopeInPath = dispatched(() => backend().buildVisibilityModifierPubScopeInPath);
-export const buildVisibilityModifierPubScope = dispatched(() => backend().buildVisibilityModifierPubScope);
-export const buildVisibilityModifierPub = dispatched(() => backend().buildVisibilityModifierPub);
-export const buildFunctionTypeTraitForm = dispatched(() => backend().buildFunctionTypeTraitForm);
-export const buildFunctionTypeFnForm = dispatched(() => backend().buildFunctionTypeFnForm);
+export const buildVisibilityModifierPublicScopePath = dispatched(
+	() => backend().buildVisibilityModifierPublicScopePath
+);
+export const buildVisibilityModifierPublicScope = dispatched(() => backend().buildVisibilityModifierPublicScope);
+export const buildVisibilityModifierPublic = dispatched(() => backend().buildVisibilityModifierPublic);
+export const buildFunctionTypeTrait = dispatched(() => backend().buildFunctionTypeTrait);
+export const buildFunctionTypePointer = dispatched(() => backend().buildFunctionTypePointer);
 export const buildWherePredicateLifetime = dispatched(() => backend().buildWherePredicateLifetime);
 export const buildWherePredicateTypeBound = dispatched(() => backend().buildWherePredicateTypeBound);
 export const buildModItemExternal = dispatched(() => backend().buildModItemExternal);
 export const buildModItemInline = dispatched(() => backend().buildModItemInline);
-export const buildPointerTypeConst = dispatched(() => backend().buildPointerTypeConst);
-export const buildPointerTypeMut = dispatched(() => backend().buildPointerTypeMut);
+export const buildPointerTypeImmutable = dispatched(() => backend().buildPointerTypeImmutable);
+export const buildPointerTypeMutable = dispatched(() => backend().buildPointerTypeMutable);
 export const buildRangeExpressionBounded = dispatched(() => backend().buildRangeExpressionBounded);
 export const buildRangeExpressionLowerBounded = dispatched(() => backend().buildRangeExpressionLowerBounded);
 export const buildRangeExpressionUpperBounded = dispatched(() => backend().buildRangeExpressionUpperBounded);
 export const buildRangeExpressionUnbounded = dispatched(() => backend().buildRangeExpressionUnbounded);
-export const buildExpressionStatementWithSemi = dispatched(() => backend().buildExpressionStatementWithSemi);
-export const buildForeignModItemSemi = dispatched(() => backend().buildForeignModItemSemi);
-export const buildForeignModItemBody = dispatched(() => backend().buildForeignModItemBody);
-export const buildMatchArmWithComma = dispatched(() => backend().buildMatchArmWithComma);
-export const buildMatchArmBlockEnding = dispatched(() => backend().buildMatchArmBlockEnding);
+export const buildExpressionStatementTerminated = dispatched(() => backend().buildExpressionStatementTerminated);
+export const buildMatchArmExpression = dispatched(() => backend().buildMatchArmExpression);
+export const buildMatchArmBlock = dispatched(() => backend().buildMatchArmBlock);
 export const buildLineCommentExtraSlashes = dispatched(() => backend().buildLineCommentExtraSlashes);
 export const buildLineCommentDocOuter = dispatched(() => backend().buildLineCommentDocOuter);
 export const buildLineCommentDocInner = dispatched(() => backend().buildLineCommentDocInner);
@@ -228,7 +229,7 @@ export const buildMacroDefinitionBrace = dispatched(() => backend().buildMacroDe
 export const buildRangePatternUpperBounded = dispatched(() => backend().buildRangePatternUpperBounded);
 export const buildRangePatternBounded = dispatched(() => backend().buildRangePatternBounded);
 export const buildRangePatternLowerBounded = dispatched(() => backend().buildRangePatternLowerBounded);
-export const buildStructItemBrace = dispatched(() => backend().buildStructItemBrace);
+export const buildStructItemNamed = dispatched(() => backend().buildStructItemNamed);
 export const buildStructItemTuple = dispatched(() => backend().buildStructItemTuple);
 export const buildStructItemUnit = dispatched(() => backend().buildStructItemUnit);
 export const buildAttributedFieldDeclaration = dispatched(() => backend().buildAttributedFieldDeclaration);
@@ -297,6 +298,7 @@ export const _factoryMap = {
 	attribute_item: buildAttributeItem,
 	inner_attribute_item: buildInnerAttributeItem,
 	attribute: buildAttribute,
+	foreign_mod_item: buildForeignModItem,
 	declaration_list: buildDeclarationList,
 	union_item: buildUnionItem,
 	enum_item: buildEnumItem,
@@ -460,32 +462,30 @@ export const _factoryMap = {
 	attribute_input: buildAttributeInput,
 	closure_expression_block: buildClosureExpressionBlock,
 	closure_expression_expr: buildClosureExpressionExpr,
-	reference_expression_raw_const: buildReferenceExpressionRawConst,
-	reference_expression_raw_mut: buildReferenceExpressionRawMut,
-	reference_expression_mut: buildReferenceExpressionMut,
+	reference_expression_raw: buildReferenceExpressionRaw,
+	reference_expression_raw_mutable: buildReferenceExpressionRawMutable,
+	reference_expression_mutable: buildReferenceExpressionMutable,
 	reference_expression_bare: buildReferenceExpressionBare,
 	impl_item_positive_clause: buildImplItemPositiveClause,
 	impl_item_negative_clause: buildImplItemNegativeClause,
-	visibility_modifier_pub_scope_in_path: buildVisibilityModifierPubScopeInPath,
-	visibility_modifier_pub_scope: buildVisibilityModifierPubScope,
-	visibility_modifier_pub: buildVisibilityModifierPub,
-	function_type_trait_form: buildFunctionTypeTraitForm,
-	function_type_fn_form: buildFunctionTypeFnForm,
+	visibility_modifier_public_scope_path: buildVisibilityModifierPublicScopePath,
+	visibility_modifier_public_scope: buildVisibilityModifierPublicScope,
+	visibility_modifier_public: buildVisibilityModifierPublic,
+	function_type_trait: buildFunctionTypeTrait,
+	function_type_pointer: buildFunctionTypePointer,
 	where_predicate_lifetime: buildWherePredicateLifetime,
 	where_predicate_type_bound: buildWherePredicateTypeBound,
 	mod_item_external: buildModItemExternal,
 	mod_item_inline: buildModItemInline,
-	pointer_type_const: buildPointerTypeConst,
-	pointer_type_mut: buildPointerTypeMut,
+	pointer_type_immutable: buildPointerTypeImmutable,
+	pointer_type_mutable: buildPointerTypeMutable,
 	range_expression_bounded: buildRangeExpressionBounded,
 	range_expression_lower_bounded: buildRangeExpressionLowerBounded,
 	range_expression_upper_bounded: buildRangeExpressionUpperBounded,
 	range_expression_unbounded: buildRangeExpressionUnbounded,
-	expression_statement_with_semi: buildExpressionStatementWithSemi,
-	foreign_mod_item_semi: buildForeignModItemSemi,
-	foreign_mod_item_body: buildForeignModItemBody,
-	match_arm_with_comma: buildMatchArmWithComma,
-	match_arm_block_ending: buildMatchArmBlockEnding,
+	expression_statement_terminated: buildExpressionStatementTerminated,
+	match_arm_expression: buildMatchArmExpression,
+	match_arm_block: buildMatchArmBlock,
 	line_comment_extra_slashes: buildLineCommentExtraSlashes,
 	line_comment_doc_outer: buildLineCommentDocOuter,
 	line_comment_doc_inner: buildLineCommentDocInner,
@@ -504,7 +504,7 @@ export const _factoryMap = {
 	range_pattern_upper_bounded: buildRangePatternUpperBounded,
 	range_pattern_bounded: buildRangePatternBounded,
 	range_pattern_lower_bounded: buildRangePatternLowerBounded,
-	struct_item_brace: buildStructItemBrace,
+	struct_item_named: buildStructItemNamed,
 	struct_item_tuple: buildStructItemTuple,
 	struct_item_unit: buildStructItemUnit,
 	attributed_field_declaration: buildAttributedFieldDeclaration,

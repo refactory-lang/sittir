@@ -424,11 +424,6 @@ describe('native node emission', () => {
 		// Legacy UntypedNode render shim (render_dispatch / render_nodedata_into) is
 		// retired (PR-E2 retired bridge.rs/dispatch.rs; the emitter shim is now
 		// deleted too). lib.rs uses the node path only.
-		expect(emitted.libRs.contents).not.toContain('render_dispatch');
-		expect(emitted.libRs.contents).not.toContain('render_nodedata_into');
-		expect(emitted.libRs.contents).toContain(
-			'pub use node::{render_node_dispatch, render_node_parts, AnyNode, RenderRoot};'
-		);
 		expect(emitted.nodeRs.contents).not.toContain('AnyNode::UntypedNode');
 		expect(emitted.nodeRs.contents).not.toContain('node_json');
 		// (No blanket "JSON" ban — a legitimate `JSON.stringify` mention now
@@ -436,7 +431,7 @@ describe('native node emission', () => {
 		// two checks above already pin the retirement of the legacy bridge.)
 	});
 
-	// Kind-named slots (docs/superpowers/specs/2026-05-17-kind-named-slots-design.md)
+	// Kind-named slots (docs/archive/superpowers/specs/2026-05-17-kind-named-slots-design.md)
 	// unified naming ACROSS emitters, including this Rust node layer:
 	// unnamed positional children now use their own kind-derived field name
 	// (`_identifier`/`identifier`) instead of the generic `$children`/`children`

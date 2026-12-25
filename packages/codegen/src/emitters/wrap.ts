@@ -366,7 +366,7 @@ function handleListParts(node: AuthoredCompound | AssembledList | AssembledAlias
 function emitRecordHandle(node: AuthoredCompound | AssembledList | AssembledAlias<AuthoredCompound | AssembledList>, kindEntries: readonly KindEnumEntry[], ctx: EmitWrapConfig, places: RecordPlaces, shared: HandleShared): string {
 	const { nodeMap } = ctx;
 	const parsedType = declaredParsedType(node);
-	const plan = seatPlanOf(node, nodeMap, kindEntries);
+	const plan = seatPlanOf(node, ctx, kindEntries);
 	const prefix = `view${node.typeName}`;
 	const functions: string[] = [];
 	const member = (name: string, body: string): string => {
@@ -562,7 +562,7 @@ export class WrapEmitter implements CodegenEmitter<string> {
 			`import { ${utils.join(', ')} } from '@sittir/common/utils';`,
 			`import type { ${WRAP_TYPES.join(', ')} } from '@sittir/common/utils';`,
 			"import type { ParsedRoot } from '@sittir/common/engine';",
-			"import type { AnyUntypedNode as _UntypedNode, NativeSlots } from '@sittir/types';",
+			"import type { AnyUntypedNode as _UntypedNode, NativeSlots, NonEmptyArray, TwoOrMoreArray } from '@sittir/types';",
 			"import { TSKindId } from './kinds.js';",
 			...(this.#rootEmptyForm() !== undefined ? [`import type { ${this.#rootEmptyForm()} } from './types.js';`] : []),
 			DELIMITER_IMPORT,
@@ -620,7 +620,7 @@ export class WrapEmitter implements CodegenEmitter<string> {
 			'}',
 			''
 		);
-		return pruneUnusedImports(lines, ['Delimiter', 'O', 'ParsedRoot', ...WRAP_TYPES, ...utils]).join('\n');
+		return pruneUnusedImports(lines, ['Delimiter', 'NonEmptyArray', 'O', 'ParsedRoot', 'TwoOrMoreArray', ...WRAP_TYPES, ...utils]).join('\n');
 	}
 }
 

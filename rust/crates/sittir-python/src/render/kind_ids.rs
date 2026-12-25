@@ -303,18 +303,18 @@ pub const INTEGER_BINARY: KindId = KindId(292);
 pub const INTEGER_LEGACY_OCTAL: KindId = KindId(293);
 pub const INTEGER_DECIMAL: KindId = KindId(294);
 pub const SIMPLE_PATTERN_NEGATIVE: KindId = KindId(295);
-pub const EXCEPT_CLAUSE_EXCEPTION_AS: KindId = KindId(296);
+pub const EXCEPT_CLAUSE_EXCEPTION_NAMED: KindId = KindId(296);
 pub const EXCEPT_CLAUSE_EXCEPTION_LIST: KindId = KindId(297);
 pub const EXCEPT_CLAUSE_EXCEPTION: KindId = KindId(298);
 pub const _PARENTHESIZED_IMPORT_LIST: KindId = KindId(299);
 pub const SPLAT_PATTERN_LIST: KindId = KindId(300);
 pub const SPLAT_PATTERN_DICTIONARY: KindId = KindId(301);
-pub const ASSIGNMENT_EQ: KindId = KindId(302);
-pub const ASSIGNMENT_TYPE: KindId = KindId(303);
+pub const ASSIGNMENT_UNTYPED: KindId = KindId(302);
+pub const ASSIGNMENT_UNINITIALIZED: KindId = KindId(303);
 pub const ASSIGNMENT_TYPED: KindId = KindId(304);
 pub const EXPRESSION_STATEMENT_TUPLE: KindId = KindId(305);
 pub const WITH_CLAUSE_BARE: KindId = KindId(306);
-pub const WITH_CLAUSE_PAREN: KindId = KindId(307);
+pub const WITH_CLAUSE_PARENTHESIZED: KindId = KindId(307);
 pub const SUITE_INLINE: KindId = KindId(308);
 pub const SUITE_BLOCK: KindId = KindId(309);
 pub const SUITE_EMPTY: KindId = KindId(310);
@@ -388,16 +388,7 @@ pub const SIMPLE_PATTERN: KindId = KindId(374);
 const _: () = assert!(ERROR.get() == KindId::ERROR.get());
 
 /// The surface kinds: list kinds, whose items the surface exposes in their place, the wrappers a list seats around each element, which expose the element in their place, unit kinds, which it exposes as a kind id, the extras that are layout members, which it assigns as layout, the depth members a layout run's excess indentation reads as, the kinds a row holds that have an inner side, their own template's or that of the kind they show as, and whether the grammar has trivia that isn't whitespace.
-pub const SURFACE_KINDS: ::sittir_core::trivia_table::SurfaceKinds = ::sittir_core::trivia_table::SurfaceKinds {
-    lists: &[KindId(141), KindId(186), KindId(197), KindId(198), KindId(222), KindId(222), KindId(247), KindId(264), KindId(265), KindId(266), KindId(267), KindId(268), KindId(269), KindId(270), KindId(271), KindId(278), KindId(279), KindId(280), KindId(281), KindId(282), KindId(283), KindId(284), KindId(288), KindId(305), KindId(306), KindId(326)],
-    wrappers: &[],
-    units: &[KindId(2), KindId(3), KindId(4), KindId(5), KindId(6), KindId(7), KindId(8), KindId(9), KindId(10), KindId(11), KindId(12), KindId(13), KindId(14), KindId(15), KindId(16), KindId(17), KindId(18), KindId(19), KindId(20), KindId(21), KindId(22), KindId(23), KindId(24), KindId(25), KindId(26), KindId(27), KindId(28), KindId(30), KindId(31), KindId(32), KindId(33), KindId(34), KindId(35), KindId(36), KindId(37), KindId(38), KindId(39), KindId(40), KindId(41), KindId(42), KindId(43), KindId(44), KindId(45), KindId(46), KindId(47), KindId(48), KindId(49), KindId(50), KindId(51), KindId(52), KindId(53), KindId(54), KindId(55), KindId(56), KindId(57), KindId(58), KindId(59), KindId(60), KindId(61), KindId(62), KindId(63), KindId(64), KindId(67), KindId(68), KindId(69), KindId(70), KindId(71), KindId(73), KindId(75), KindId(76), KindId(77), KindId(78), KindId(79), KindId(80), KindId(81), KindId(82), KindId(83), KindId(84), KindId(85), KindId(86), KindId(87), KindId(88), KindId(89), KindId(112), KindId(113), KindId(114), KindId(115), KindId(116), KindId(117), KindId(118), KindId(119), KindId(120), KindId(121), KindId(122), KindId(123), KindId(128), KindId(129), KindId(130), KindId(131), KindId(132), KindId(143), KindId(153), KindId(154), KindId(155), KindId(215), KindId(216), KindId(257), KindId(262), KindId(263), KindId(287)],
-    layout: &[KindId(111), KindId(112)],
-    indent: KindId(122),
-    dedent: KindId(123),
-    inner: &[KindId(133), KindId(160), KindId(171), KindId(182), KindId(192), KindId(201), KindId(202), KindId(237), KindId(239), KindId(240), KindId(315), KindId(316)],
-    named_extras: true,
-};
+pub const SURFACE_KINDS: ::sittir_core::trivia_table::SurfaceKinds = ::sittir_core::trivia_table::SurfaceKinds { lists: &[KindId(141), KindId(186), KindId(197), KindId(198), KindId(222), KindId(222), KindId(247), KindId(264), KindId(265), KindId(266), KindId(267), KindId(268), KindId(269), KindId(270), KindId(271), KindId(278), KindId(279), KindId(280), KindId(281), KindId(282), KindId(283), KindId(284), KindId(288), KindId(305), KindId(306), KindId(326)], wrappers: &[], units: &[KindId(2), KindId(3), KindId(4), KindId(5), KindId(6), KindId(7), KindId(8), KindId(9), KindId(10), KindId(11), KindId(12), KindId(13), KindId(14), KindId(15), KindId(16), KindId(17), KindId(18), KindId(19), KindId(20), KindId(21), KindId(22), KindId(23), KindId(24), KindId(25), KindId(26), KindId(27), KindId(28), KindId(30), KindId(31), KindId(32), KindId(33), KindId(34), KindId(35), KindId(36), KindId(37), KindId(38), KindId(39), KindId(40), KindId(41), KindId(42), KindId(43), KindId(44), KindId(45), KindId(46), KindId(47), KindId(48), KindId(49), KindId(50), KindId(51), KindId(52), KindId(53), KindId(54), KindId(55), KindId(56), KindId(57), KindId(58), KindId(59), KindId(60), KindId(61), KindId(62), KindId(63), KindId(64), KindId(67), KindId(68), KindId(69), KindId(70), KindId(71), KindId(73), KindId(75), KindId(76), KindId(77), KindId(78), KindId(79), KindId(80), KindId(81), KindId(82), KindId(83), KindId(84), KindId(85), KindId(86), KindId(87), KindId(88), KindId(89), KindId(112), KindId(113), KindId(114), KindId(115), KindId(116), KindId(117), KindId(118), KindId(119), KindId(120), KindId(121), KindId(122), KindId(123), KindId(128), KindId(129), KindId(130), KindId(131), KindId(132), KindId(143), KindId(153), KindId(154), KindId(155), KindId(215), KindId(216), KindId(257), KindId(262), KindId(263), KindId(287)], layout: &[KindId(111), KindId(112)], indent: KindId(122), dedent: KindId(123), inner: &[KindId(133), KindId(160), KindId(171), KindId(182), KindId(192), KindId(201), KindId(202), KindId(237), KindId(239), KindId(240), KindId(315), KindId(316)], named_extras: true, };
 
 /// The grammar's root kinds: a render whose root is one of them is a document.
 pub const ROOT_KINDS: &[KindId] = &[KindId(133)];
@@ -715,18 +706,18 @@ pub fn kind_name_from_id(id: KindId) -> &'static str {
         293 => "integer_legacy_octal", // "integer_legacy_octal"
         294 => "integer_decimal", // "integer_decimal"
         295 => "simple_pattern_negative", // "simple_pattern_negative"
-        296 => "except_clause_exception_as", // "except_clause_exception_as"
+        296 => "except_clause_exception_named", // "except_clause_exception_named"
         297 => "except_clause_exception_list", // "except_clause_exception_list"
         298 => "except_clause_exception", // "except_clause_exception"
         299 => "parenthesized_import_list", // "_parenthesized_import_list"
         300 => "spread_pattern", // "splat_pattern_list"
         301 => "map_spread_pattern", // "splat_pattern_dictionary"
-        302 => "assignment_eq", // "assignment_eq"
-        303 => "assignment_type", // "assignment_type"
+        302 => "assignment_untyped", // "assignment_untyped"
+        303 => "assignment_uninitialized", // "assignment_uninitialized"
         304 => "assignment_typed", // "assignment_typed"
         305 => "expression_statement_tuple", // "expression_statement_tuple"
         306 => "with_clause_bare", // "with_clause_bare"
-        307 => "with_clause_paren", // "with_clause_paren"
+        307 => "with_clause_parenthesized", // "with_clause_parenthesized"
         308 => "suite_inline", // "suite_inline"
         309 => "suite_block", // "suite_block"
         310 => "suite_empty", // "suite_empty"

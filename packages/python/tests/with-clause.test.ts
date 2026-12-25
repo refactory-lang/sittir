@@ -8,16 +8,16 @@ const engines = {
 	arena: await sharedEngine(() => createEngine(python, { nodeStorage: 'arena' }))
 };
 
-type Clause = 'WithClauseBare' | 'WithClauseParen';
+type Clause = 'WithClauseBare' | 'WithClauseParenthesized';
 type Value = 'Identifier' | 'ParenthesizedExpression' | 'AsPattern' | 'Attribute' | 'BinaryOperator' | 'Tuple' | 'Subscript';
 
 const forms: ReadonlyArray<readonly [head: string, clause: Clause, resources: readonly Value[]]> = [
-	['(a)', 'WithClauseParen', ['Identifier']],
-	['(a,)', 'WithClauseParen', ['Identifier']],
-	['(a, b)', 'WithClauseParen', ['Identifier', 'Identifier']],
-	['((a))', 'WithClauseParen', ['ParenthesizedExpression']],
-	['((a), b)', 'WithClauseParen', ['ParenthesizedExpression', 'Identifier']],
-	['(a as t)', 'WithClauseParen', ['AsPattern']],
+	['(a)', 'WithClauseParenthesized', ['Identifier']],
+	['(a,)', 'WithClauseParenthesized', ['Identifier']],
+	['(a, b)', 'WithClauseParenthesized', ['Identifier', 'Identifier']],
+	['((a))', 'WithClauseParenthesized', ['ParenthesizedExpression']],
+	['((a), b)', 'WithClauseParenthesized', ['ParenthesizedExpression', 'Identifier']],
+	['(a as t)', 'WithClauseParenthesized', ['AsPattern']],
 	['a', 'WithClauseBare', ['Identifier']],
 	['(a) as t', 'WithClauseBare', ['AsPattern']],
 	['(a, b) as t', 'WithClauseBare', ['AsPattern']],

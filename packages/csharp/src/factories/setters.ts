@@ -534,6 +534,7 @@ function withAttribute(node: object, setter: string, args: readonly unknown[]): 
 							kind: TSKindId.AttributeArgumentList as const,
 							items: 'attributeArguments',
 							optional: true,
+							empty: () => buildAttributeArgumentList(),
 							make: buildAttributeArgumentList
 						},
 						(value?: Admit<T.AttributeArgumentList>) =>
@@ -4406,6 +4407,7 @@ function withEventDeclaration(node: object, setter: string, args: readonly unkno
 							kind: TSKindId.AccessorList as const,
 							items: 'accessorDeclarations',
 							optional: true,
+							empty: () => buildAccessorList(),
 							make: buildAccessorList
 						},
 						(value?: Admit<T.AccessorList>) => buildEventDeclaration$set(node, 'accessors', { accessors: value })
@@ -4939,6 +4941,7 @@ function withIndexerDeclaration(node: object, setter: string, args: readonly unk
 							kind: TSKindId.AccessorList as const,
 							items: 'accessorDeclarations',
 							optional: true,
+							empty: () => buildAccessorList(),
 							make: buildAccessorList
 						},
 						(value: Admit<T.AccessorList>) =>
@@ -7778,13 +7781,13 @@ function withSwitchBody(node: object, setter: string, args: readonly unknown[]):
 
 function buildSwitchSection$patch(source: object, config: T.SwitchSection.Config): T.SwitchSection.Bound {
 	currentHandle()?.admit?.(TSKindId.SwitchSection, [config]);
-	const { _switch_section_arm2, _statements } = D.buildSwitchSection$data(config);
+	const { _switch_section_case, _statements } = D.buildSwitchSection$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'switch_section', { switchSectionArm2: _switch_section_arm2, statements: _statements });
-	handle?.verifyStored?.(TSKindId.SwitchSection as const, { _switch_section_arm2, _statements });
+		admitChildren(handle, 'switch_section', { switchSectionCase: _switch_section_case, statements: _statements });
+	handle?.verifyStored?.(TSKindId.SwitchSection as const, { _switch_section_case, _statements });
 	const node = setSlots(source, TSKindId.SwitchSection as const, [
-		{ at: 0, key: '_switch_section_arm2', value: _switch_section_arm2 },
+		{ at: 0, key: '_switch_section_case', value: _switch_section_case },
 		{ at: 1, key: '_statements', value: _statements }
 	]);
 	return node as unknown as T.SwitchSection.Bound;
@@ -7792,31 +7795,31 @@ function buildSwitchSection$patch(source: object, config: T.SwitchSection.Config
 function buildSwitchSection$set(
 	source: object,
 	...[slot, input]:
-		| ['switchSectionArm2', Partial<T.SwitchSection.Config>]
+		| ['switchSectionCase', Partial<T.SwitchSection.Config>]
 		| ['statements', Partial<T.SwitchSection.Config>]
 ): T.SwitchSection.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'switchSectionArm2':
+			case 'switchSectionCase':
 			case 'statements':
 				return buildSwitchSection$patch(source, { ...(inputs.config as T.SwitchSection.Config), ...input });
 		}
 	}
 	switch (slot) {
-		case 'switchSectionArm2': {
+		case 'switchSectionCase': {
 			const config = input;
-			const _switch_section_arm2 = kindIdStorage<NonNullable<T.SwitchSection['_switch_section_arm2']>>(
-				config.switchSectionArm2
+			const _switch_section_case = kindIdStorage<NonNullable<T.SwitchSection['_switch_section_case']>>(
+				config.switchSectionCase
 			);
 			return setSlot(
 				source,
 				TSKindId.SwitchSection as const,
 				'switch_section',
 				0,
-				'switchSectionArm2',
-				'_switch_section_arm2',
-				_switch_section_arm2
+				'switchSectionCase',
+				'_switch_section_case',
+				_switch_section_case
 			) as unknown as T.SwitchSection.Bound;
 		}
 		case 'statements': {
@@ -7840,9 +7843,9 @@ function buildSwitchSection$set(
 function withSwitchSection(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'switchSectionArm2':
-			return applySetter(args, (value: Admit<NonNullable<T.SwitchSection.Config>['switchSectionArm2']>) =>
-				rebuilt(node, handle, () => buildSwitchSection$set(node, 'switchSectionArm2', { switchSectionArm2: value }))
+		case 'switchSectionCase':
+			return applySetter(args, (value: Admit<NonNullable<T.SwitchSection.Config>['switchSectionCase']>) =>
+				rebuilt(node, handle, () => buildSwitchSection$set(node, 'switchSectionCase', { switchSectionCase: value }))
 			);
 		case 'statements':
 			return applySetter(
@@ -9396,315 +9399,23 @@ function withParenthesizedPatternWithDesignation(node: object, setter: string, a
 	throw new Error(`parenthesized_pattern_with_designation has no $with.${setter}`);
 }
 
-function buildConstantPattern$patch(
-	source: object,
-	value: Admit<
-		| T.BinaryExpression
-		| T.DefaultExpression
-		| T.InterpolatedStringExpression
-		| T.ParenthesizedExpression
-		| T.PostfixUnaryExpression
-		| T.PrefixUnaryExpression
-		| T.SizeofExpression
-		| T.TupleExpression
-		| T.TypeofExpression
-		| T.MemberAccessExpression
-		| T.NameInvocationPattern
-		| T.ComplexInvocationExpression
-		| T.CastExpression
-		| T.Identifier
-		| T.GenericName
-		| T.Literal
-	>
-): T.ConstantPattern.Bound {
-	const { _content } = D.buildConstantPattern$data(value);
+function buildConstantPattern$patch(source: object, value: Admit<T.Expression>): T.ConstantPattern.Bound {
+	const { _expression } = D.buildConstantPattern$data(value);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'constant_pattern', { content: _content });
-	handle?.verifyStored?.(TSKindId.ConstantPattern as const, { _content });
-	const node = setSlots(source, TSKindId.ConstantPattern as const, [{ at: 0, key: '_content', value: _content }]);
+	if (handle !== undefined) admitChildren(handle, 'constant_pattern', { expression: _expression });
+	handle?.verifyStored?.(TSKindId.ConstantPattern as const, { _expression });
+	const node = setSlots(source, TSKindId.ConstantPattern as const, [{ at: 0, key: '_expression', value: _expression }]);
 	return node as unknown as T.ConstantPattern.Bound;
 }
 function withConstantPattern(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'content':
-			return applySetter(
-				args,
-				(
-					value: Admit<
-						NonNullable<
-							| T.BinaryExpression
-							| T.DefaultExpression
-							| T.InterpolatedStringExpression
-							| T.ParenthesizedExpression
-							| T.PostfixUnaryExpression
-							| T.PrefixUnaryExpression
-							| T.SizeofExpression
-							| T.TupleExpression
-							| T.TypeofExpression
-							| T.MemberAccessExpression
-							| T.NameInvocationPattern
-							| T.ComplexInvocationExpression
-							| T.CastExpression
-							| T.Identifier
-							| T.GenericName
-							| T.Literal
-						>
-					>
-				) => rebuilt(node, handle, () => buildConstantPattern$patch(node, value))
+		case 'expression':
+			return applySetter(args, (value: Admit<NonNullable<T.Expression>>) =>
+				rebuilt(node, handle, () => buildConstantPattern$patch(node, value))
 			);
 	}
 	throw new Error(`constant_pattern has no $with.${setter}`);
-}
-
-function buildNameInvocationPattern$patch(
-	source: object,
-	config: T.NameInvocationPattern.Config
-): T.NameInvocationPattern.Bound {
-	currentHandle()?.admit?.(TSKindId.NameInvocationPattern, [config]);
-	const { _function, _arguments } = D.buildNameInvocationPattern$data(config, buildArgumentList);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'name_invocation_pattern', { function: _function, arguments: _arguments });
-	handle?.verifyStored?.(TSKindId.NameInvocationPattern as const, { _function, _arguments });
-	const node = setSlots(source, TSKindId.NameInvocationPattern as const, [
-		{ at: 0, key: '_function', value: _function },
-		{ at: 1, key: '_arguments', value: _arguments }
-	]);
-	return node as unknown as T.NameInvocationPattern.Bound;
-}
-function buildNameInvocationPattern$set(
-	source: object,
-	...[slot, input]:
-		| ['function', Partial<T.NameInvocationPattern.Config>]
-		| ['arguments', Partial<T.NameInvocationPattern.Config>]
-): T.NameInvocationPattern.Bound {
-	if (!patchesByCopy(source)) {
-		const inputs = builtInputs(source);
-		switch (slot) {
-			case 'function':
-			case 'arguments':
-				return buildNameInvocationPattern$patch(source, {
-					...(inputs.config as T.NameInvocationPattern.Config),
-					...input
-				});
-		}
-	}
-	switch (slot) {
-		case 'function': {
-			const config = input;
-			const _function = config.function;
-			return setSlot(
-				source,
-				TSKindId.NameInvocationPattern as const,
-				'name_invocation_pattern',
-				0,
-				'function',
-				'_function',
-				_function
-			) as unknown as T.NameInvocationPattern.Bound;
-		}
-		case 'arguments': {
-			const config = input;
-			const _arguments = orDefault(
-				wrapHoisted(
-					config.arguments,
-					(v: readonly never[]) =>
-						v.length === 0
-							? buildArgumentList()
-							: (buildArgumentList as unknown as (...items: never[]) => never)(...(v as never[])),
-					TSKindId.ArgumentList
-				),
-				() => buildArgumentList()
-			);
-			return setSlot(
-				source,
-				TSKindId.NameInvocationPattern as const,
-				'name_invocation_pattern',
-				1,
-				'arguments',
-				'_arguments',
-				_arguments
-			) as unknown as T.NameInvocationPattern.Bound;
-		}
-	}
-}
-function withNameInvocationPattern(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'function':
-			return applySetter(args, (value: Admit<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>) =>
-				rebuilt(node, handle, () => buildNameInvocationPattern$set(node, 'function', { function: value }))
-			);
-		case 'arguments':
-			return hoistedWith(
-				node,
-				'arguments',
-				'_arguments',
-				'arguments',
-				false,
-				undefined,
-				handle,
-				restItems(args),
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								node,
-								args,
-								{
-									slot: 'arguments',
-									kind: TSKindId.ArgumentList as const,
-									items: 'arguments',
-									optional: false,
-									make: buildArgumentList
-								},
-								(value: Admit<NonNullable<T.NameInvocationPattern.Config>['arguments']>) =>
-									buildNameInvocationPattern$set(node, 'arguments', { arguments: value })
-							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						v.length === 0
-							? buildArgumentList()
-							: (buildArgumentList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
-				],
-				TSKindId.ArgumentList
-			);
-	}
-	throw new Error(`name_invocation_pattern has no $with.${setter}`);
-}
-
-function buildComplexInvocationExpression$patch(
-	source: object,
-	config: T.ComplexInvocationExpression.Config
-): T.ComplexInvocationExpression.Bound {
-	currentHandle()?.admit?.(TSKindId.ComplexInvocationExpression, [config]);
-	const { _function, _arguments } = D.buildComplexInvocationExpression$data(config, buildArgumentList);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'complex_invocation_expression', { function: _function, arguments: _arguments });
-	handle?.verifyStored?.(TSKindId.ComplexInvocationExpression as const, { _function, _arguments });
-	const node = setSlots(source, TSKindId.ComplexInvocationExpression as const, [
-		{ at: 0, key: '_function', value: _function },
-		{ at: 1, key: '_arguments', value: _arguments }
-	]);
-	return node as unknown as T.ComplexInvocationExpression.Bound;
-}
-function buildComplexInvocationExpression$set(
-	source: object,
-	...[slot, input]:
-		| ['function', Partial<T.ComplexInvocationExpression.Config>]
-		| ['arguments', Partial<T.ComplexInvocationExpression.Config>]
-): T.ComplexInvocationExpression.Bound {
-	if (!patchesByCopy(source)) {
-		const inputs = builtInputs(source);
-		switch (slot) {
-			case 'function':
-			case 'arguments':
-				return buildComplexInvocationExpression$patch(source, {
-					...(inputs.config as T.ComplexInvocationExpression.Config),
-					...input
-				});
-		}
-	}
-	switch (slot) {
-		case 'function': {
-			const config = input;
-			const _function = config.function;
-			return setSlot(
-				source,
-				TSKindId.ComplexInvocationExpression as const,
-				'complex_invocation_expression',
-				0,
-				'function',
-				'_function',
-				_function
-			) as unknown as T.ComplexInvocationExpression.Bound;
-		}
-		case 'arguments': {
-			const config = input;
-			const _arguments = orDefault(
-				wrapHoisted(
-					config.arguments,
-					(v: readonly never[]) =>
-						v.length === 0
-							? buildArgumentList()
-							: (buildArgumentList as unknown as (...items: never[]) => never)(...(v as never[])),
-					TSKindId.ArgumentList
-				),
-				() => buildArgumentList()
-			);
-			return setSlot(
-				source,
-				TSKindId.ComplexInvocationExpression as const,
-				'complex_invocation_expression',
-				1,
-				'arguments',
-				'_arguments',
-				_arguments
-			) as unknown as T.ComplexInvocationExpression.Bound;
-		}
-	}
-}
-function withComplexInvocationExpression(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'function':
-			return applySetter(
-				args,
-				(
-					value: Admit<
-						| T.MemberAccessExpression
-						| T.ElementAccessExpression
-						| T.InvocationExpression
-						| T.ParenthesizedExpression
-						| T.ConditionalAccessExpression
-						| T.CastExpression
-					>
-				) => rebuilt(node, handle, () => buildComplexInvocationExpression$set(node, 'function', { function: value }))
-			);
-		case 'arguments':
-			return hoistedWith(
-				node,
-				'arguments',
-				'_arguments',
-				'arguments',
-				false,
-				undefined,
-				handle,
-				restItems(args),
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								node,
-								args,
-								{
-									slot: 'arguments',
-									kind: TSKindId.ArgumentList as const,
-									items: 'arguments',
-									optional: false,
-									make: buildArgumentList
-								},
-								(value: Admit<NonNullable<T.ComplexInvocationExpression.Config>['arguments']>) =>
-									buildComplexInvocationExpression$set(node, 'arguments', { arguments: value })
-							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						v.length === 0
-							? buildArgumentList()
-							: (buildArgumentList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
-				],
-				TSKindId.ArgumentList
-			);
-	}
-	throw new Error(`complex_invocation_expression has no $with.${setter}`);
 }
 
 function buildParenthesizedPattern$patch(source: object, value: Admit<T.Pattern>): T.ParenthesizedPattern.Bound {
@@ -10031,6 +9742,7 @@ function withRecursivePattern(node: object, setter: string, args: readonly unkno
 							kind: TSKindId.PositionalPatternClause as const,
 							items: 'subpatterns',
 							optional: true,
+							empty: () => buildPositionalPatternClause(),
 							make: buildPositionalPatternClause
 						},
 						(value?: Admit<T.PositionalPatternClause>) => (
@@ -10051,6 +9763,7 @@ function withRecursivePattern(node: object, setter: string, args: readonly unkno
 							kind: TSKindId.PropertyPatternClause as const,
 							items: 'subpatterns',
 							optional: true,
+							empty: () => buildPropertyPatternClause(),
 							make: buildPropertyPatternClause,
 							element: { make: buildSubpattern, wrapper: { kind: TSKindId.Subpattern, content: 'pattern' } }
 						},
@@ -10931,24 +10644,98 @@ function withPrefixUnaryExpression(node: object, setter: string, args: readonly 
 
 function buildPointerIndirectionExpression$patch(
 	source: object,
-	value: Admit<T.LvalueExpression>
+	value: Admit<
+		| TSKindId.BaseKeyword
+		| TSKindId.ThisKeyword
+		| T.Identifier
+		| T.GenericName
+		| T.Literal
+		| T.InterpolatedStringExpression
+		| T.ParenthesizedExpression
+		| T.ParenthesizedLvalueExpression
+		| T.TupleExpression
+		| T.MemberAccessExpression
+		| T.ConditionalAccessExpression
+		| T.InvocationExpression
+		| T.ElementAccessExpression
+		| T.PostfixUnaryExpression
+		| T.ObjectCreationExpression
+		| T.ImplicitObjectCreationExpression
+		| T.AnonymousObjectCreationExpression
+		| T.ArrayCreationExpression
+		| T.ImplicitArrayCreationExpression
+		| T.StackallocExpression
+		| T.ImplicitStackallocExpression
+		| T.CollectionExpression
+		| T.AnonymousMethodExpression
+		| T.CheckedExpression
+		| T.DefaultExpression
+		| T.SizeofExpression
+		| T.TypeofExpression
+		| T.MakerefExpression
+		| T.ReftypeExpression
+		| T.RefvalueExpression
+		| T.PrefixUnaryExpression
+		| T.CastExpression
+		| T.AwaitExpression
+		| T.PointerIndirectionExpression
+	>
 ): T.PointerIndirectionExpression.Bound {
-	const { _lvalue_expression } = D.buildPointerIndirectionExpression$data(value);
+	const { _expression } = D.buildPointerIndirectionExpression$data(value);
 	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'pointer_indirection_expression', { lvalueExpression: _lvalue_expression });
-	handle?.verifyStored?.(TSKindId.PointerIndirectionExpression as const, { _lvalue_expression });
+	if (handle !== undefined) admitChildren(handle, 'pointer_indirection_expression', { expression: _expression });
+	handle?.verifyStored?.(TSKindId.PointerIndirectionExpression as const, { _expression });
 	const node = setSlots(source, TSKindId.PointerIndirectionExpression as const, [
-		{ at: 0, key: '_lvalue_expression', value: _lvalue_expression }
+		{ at: 0, key: '_expression', value: _expression }
 	]);
 	return node as unknown as T.PointerIndirectionExpression.Bound;
 }
 function withPointerIndirectionExpression(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'lvalueExpression':
-			return applySetter(args, (value: Admit<NonNullable<T.LvalueExpression>>) =>
-				rebuilt(node, handle, () => buildPointerIndirectionExpression$patch(node, value))
+		case 'expression':
+			return applySetter(
+				args,
+				(
+					value: Admit<
+						NonNullable<
+							| TSKindId.BaseKeyword
+							| TSKindId.ThisKeyword
+							| T.Identifier
+							| T.GenericName
+							| T.Literal
+							| T.InterpolatedStringExpression
+							| T.ParenthesizedExpression
+							| T.ParenthesizedLvalueExpression
+							| T.TupleExpression
+							| T.MemberAccessExpression
+							| T.ConditionalAccessExpression
+							| T.InvocationExpression
+							| T.ElementAccessExpression
+							| T.PostfixUnaryExpression
+							| T.ObjectCreationExpression
+							| T.ImplicitObjectCreationExpression
+							| T.AnonymousObjectCreationExpression
+							| T.ArrayCreationExpression
+							| T.ImplicitArrayCreationExpression
+							| T.StackallocExpression
+							| T.ImplicitStackallocExpression
+							| T.CollectionExpression
+							| T.AnonymousMethodExpression
+							| T.CheckedExpression
+							| T.DefaultExpression
+							| T.SizeofExpression
+							| T.TypeofExpression
+							| T.MakerefExpression
+							| T.ReftypeExpression
+							| T.RefvalueExpression
+							| T.PrefixUnaryExpression
+							| T.CastExpression
+							| T.AwaitExpression
+							| T.PointerIndirectionExpression
+						>
+					>
+				) => rebuilt(node, handle, () => buildPointerIndirectionExpression$patch(node, value))
 			);
 	}
 	throw new Error(`pointer_indirection_expression has no $with.${setter}`);
@@ -13270,6 +13057,7 @@ function withObjectCreationExpression(node: object, setter: string, args: readon
 							kind: TSKindId.ArgumentList as const,
 							items: 'arguments',
 							optional: true,
+							empty: () => buildArgumentList(),
 							make: buildArgumentList
 						},
 						(value?: Admit<T.ArgumentList>) =>
@@ -13289,6 +13077,7 @@ function withObjectCreationExpression(node: object, setter: string, args: readon
 							items: 'expressions',
 							nests: true,
 							optional: true,
+							empty: () => buildInitializerExpression(),
 							make: buildInitializerExpression
 						},
 						(value?: Admit<T.InitializerExpression>) =>
@@ -13600,6 +13389,7 @@ function withArrayCreationExpression(node: object, setter: string, args: readonl
 							items: 'expressions',
 							nests: true,
 							optional: true,
+							empty: () => buildInitializerExpression(),
 							make: buildInitializerExpression
 						},
 						(value?: Admit<T.InitializerExpression>) =>
@@ -13740,6 +13530,7 @@ function withAnonymousMethodExpression(node: object, setter: string, args: reado
 							kind: TSKindId.ParameterList as const,
 							items: 'elements',
 							optional: true,
+							empty: () => buildParameterList(),
 							make: buildParameterList
 						},
 						(value?: Admit<T.ParameterList>) =>
@@ -14131,6 +13922,7 @@ function withImplicitObjectCreationExpression(node: object, setter: string, args
 							items: 'expressions',
 							nests: true,
 							optional: true,
+							empty: () => buildInitializerExpression(),
 							make: buildInitializerExpression
 						},
 						(value?: Admit<T.InitializerExpression>) =>
@@ -14907,6 +14699,7 @@ function withStackallocExpression(node: object, setter: string, args: readonly u
 							items: 'expressions',
 							nests: true,
 							optional: true,
+							empty: () => buildInitializerExpression(),
 							make: buildInitializerExpression
 						},
 						(value?: Admit<T.InitializerExpression>) =>
@@ -18650,117 +18443,9 @@ function withForStatementConditionsInitializer(node: object, setter: string, arg
 	throw new Error(`for_statement_conditions_initializer has no $with.${setter}`);
 }
 
-function buildSwitchSectionArm1$patch(source: object, config: T.SwitchSectionArm1.Config): T.SwitchSectionArm1.Bound {
-	currentHandle()?.admit?.(TSKindId.SwitchSectionArm1, [config]);
-	const { _pattern, _when_clause } = D.buildSwitchSectionArm1$data(config, buildWhenClause);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'switch_section_arm1', { pattern: _pattern, whenClause: _when_clause });
-	handle?.verifyStored?.(TSKindId.SwitchSectionArm1 as const, { _pattern, _when_clause });
-	const node = setSlots(source, TSKindId.SwitchSectionArm1 as const, [
-		{ at: 0, key: '_pattern', value: _pattern },
-		{ at: 1, key: '_when_clause', value: _when_clause }
-	]);
-	return node as unknown as T.SwitchSectionArm1.Bound;
-}
-function buildSwitchSectionArm1$set(
-	source: object,
-	...[slot, input]:
-		| ['pattern', Partial<T.SwitchSectionArm1.Config>]
-		| ['whenClause', Partial<T.SwitchSectionArm1.Config>]
-): T.SwitchSectionArm1.Bound {
-	if (!patchesByCopy(source)) {
-		const inputs = builtInputs(source);
-		switch (slot) {
-			case 'pattern':
-			case 'whenClause':
-				return buildSwitchSectionArm1$patch(source, { ...(inputs.config as T.SwitchSectionArm1.Config), ...input });
-		}
-	}
-	switch (slot) {
-		case 'pattern': {
-			const config = input;
-			const _pattern = kindIdStorage<NonNullable<T.SwitchSectionArm1['_pattern']>>(config.pattern);
-			return setSlot(
-				source,
-				TSKindId.SwitchSectionArm1 as const,
-				'switch_section_arm1',
-				0,
-				'pattern',
-				'_pattern',
-				_pattern
-			) as unknown as T.SwitchSectionArm1.Bound;
-		}
-		case 'whenClause': {
-			const config = input;
-			const _when_clause = wrapHoisted(config.whenClause, (v: never) => buildWhenClause(v), TSKindId.WhenClause);
-			return setSlot(
-				source,
-				TSKindId.SwitchSectionArm1 as const,
-				'switch_section_arm1',
-				1,
-				'whenClause',
-				'_when_clause',
-				_when_clause
-			) as unknown as T.SwitchSectionArm1.Bound;
-		}
-	}
-}
-function withSwitchSectionArm1(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'pattern':
-			return applySetter(args, (value: Admit<NonNullable<T.SwitchSectionArm1.Config>['pattern']>) =>
-				rebuilt(node, handle, () => buildSwitchSectionArm1$set(node, 'pattern', { pattern: value }))
-			);
-		case 'whenClause':
-			return hoistedWith(
-				node,
-				'whenClause',
-				'_when_clause',
-				'expression',
-				true,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (value?: Admit<NonNullable<T.SwitchSectionArm1.Config>['whenClause']>) =>
-						rebuilt(node, handle, () => buildSwitchSectionArm1$set(node, 'whenClause', { whenClause: value }))
-					),
-				undefined,
-				(args: readonly never[]) =>
-					args.map((v) => wrapHoisted(v, (v: never) => buildWhenClause(v), TSKindId.WhenClause)),
-				TSKindId.WhenClause
-			);
-	}
-	throw new Error(`switch_section_arm1 has no $with.${setter}`);
-}
-
-function buildSwitchSectionArm2$patch(
-	source: object,
-	value: Admit<T.Expression | T.SwitchSectionArm1>
-): T.SwitchSectionArm2.Bound {
-	const { _content } = D.buildSwitchSectionArm2$data(value);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'switch_section_arm2', { content: _content });
-	handle?.verifyStored?.(TSKindId.SwitchSectionArm2 as const, { _content });
-	const node = setSlots(source, TSKindId.SwitchSectionArm2 as const, [{ at: 0, key: '_content', value: _content }]);
-	return node as unknown as T.SwitchSectionArm2.Bound;
-}
-function withSwitchSectionArm2(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (value: Admit<NonNullable<T.Expression | T.SwitchSectionArm1>>) =>
-				rebuilt(node, handle, () => buildSwitchSectionArm2$patch(node, value))
-			);
-	}
-	throw new Error(`switch_section_arm2 has no $with.${setter}`);
-}
-
 function _buildListPatternElements$patch(
 	source: object,
-	elements: NonEmptyArray<Admit<T.Pattern | TSKindId.DotDot>>,
+	elements: NonEmptyArray<Admit<T.Pattern | T.SlicePattern | TSKindId.DotDot>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.ListPatternElements.Bound {
 	currentHandle()?.admit?.(TSKindId.ListPatternElements, elements);
@@ -18779,7 +18464,7 @@ function _buildListPatternElements$patch(
 function _buildListPatternElements$set(
 	source: object,
 	...[slot, input]:
-		| ['items', NonEmptyArray<Admit<T.Pattern | TSKindId.DotDot>>]
+		| ['items', NonEmptyArray<Admit<T.Pattern | T.SlicePattern | TSKindId.DotDot>>]
 		| ['delimiter', { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }]
 ): T.ListPatternElements.Bound {
 	if (!patchesByCopy(source)) {
@@ -18794,7 +18479,7 @@ function _buildListPatternElements$set(
 			case 'delimiter':
 				return _buildListPatternElements$patch(
 					source,
-					inputs.elements as NonEmptyArray<Admit<T.Pattern | TSKindId.DotDot>>,
+					inputs.elements as NonEmptyArray<Admit<T.Pattern | T.SlicePattern | TSKindId.DotDot>>,
 					{
 						...(inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }),
 						...input
@@ -18805,7 +18490,7 @@ function _buildListPatternElements$set(
 	switch (slot) {
 		case 'items': {
 			const elements = input;
-			const _item = rejectBareText(elements, 'ListPatternElements.items', 'a built Pattern');
+			const _item = rejectBareText(elements, 'ListPatternElements.items', 'a built Pattern / SlicePattern');
 			return setSlot(
 				source,
 				TSKindId.ListPatternElements as const,
@@ -18835,7 +18520,7 @@ function withListPatternElements(node: object, setter: string, args: readonly un
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'items':
-			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Pattern | TSKindId.DotDot>>) =>
+			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Pattern | T.SlicePattern | TSKindId.DotDot>>) =>
 				rebuilt(node, handle, () =>
 					typeof vs[0] === 'object' &&
 					vs[0] !== null &&
@@ -20496,6 +20181,25 @@ function withAnonymousObjectMemberDeclaratorArm(node: object, setter: string, ar
 	throw new Error(`anonymous_object_member_declarator_arm has no $with.${setter}`);
 }
 
+function buildSlicePattern$patch(source: object, value: Admit<T.Pattern>): T.SlicePattern.Bound {
+	const { _pattern } = D.buildSlicePattern$data(value);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'slice_pattern', { pattern: _pattern });
+	handle?.verifyStored?.(TSKindId.SlicePattern as const, { _pattern });
+	const node = setSlots(source, TSKindId.SlicePattern as const, [{ at: 0, key: '_pattern', value: _pattern }]);
+	return node as unknown as T.SlicePattern.Bound;
+}
+function withSlicePattern(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'pattern':
+			return applySetter(args, (value: Admit<NonNullable<T.Pattern>>) =>
+				rebuilt(node, handle, () => buildSlicePattern$patch(node, value))
+			);
+	}
+	throw new Error(`slice_pattern has no $with.${setter}`);
+}
+
 function buildOrdering$patch(source: object, config: ConfigOf<T.Ordering>): T.Ordering.Bound {
 	currentHandle()?.admit?.(TSKindId.Ordering, [config]);
 	const { _expression, _direction } = D.buildOrdering$data(config);
@@ -21702,6 +21406,92 @@ function withUsingDirectiveAlias(node: object, setter: string, args: readonly un
 	throw new Error(`using_directive_alias has no $with.${setter}`);
 }
 
+function buildSwitchSectionCase$patch(source: object, config: T.SwitchSectionCase.Config): T.SwitchSectionCase.Bound {
+	currentHandle()?.admit?.(TSKindId.SwitchSectionCase, [config]);
+	const { _pattern, _when_clause } = D.buildSwitchSectionCase$data(config, buildWhenClause);
+	const handle = currentHandle();
+	if (handle !== undefined)
+		admitChildren(handle, 'switch_section_case', { pattern: _pattern, whenClause: _when_clause });
+	handle?.verifyStored?.(TSKindId.SwitchSectionCase as const, { _pattern, _when_clause });
+	const node = setSlots(source, TSKindId.SwitchSectionCase as const, [
+		{ at: 0, key: '_pattern', value: _pattern },
+		{ at: 1, key: '_when_clause', value: _when_clause }
+	]);
+	return node as unknown as T.SwitchSectionCase.Bound;
+}
+function buildSwitchSectionCase$set(
+	source: object,
+	...[slot, input]:
+		| ['pattern', Partial<T.SwitchSectionCase.Config>]
+		| ['whenClause', Partial<T.SwitchSectionCase.Config>]
+): T.SwitchSectionCase.Bound {
+	if (!patchesByCopy(source)) {
+		const inputs = builtInputs(source);
+		switch (slot) {
+			case 'pattern':
+			case 'whenClause':
+				return buildSwitchSectionCase$patch(source, { ...(inputs.config as T.SwitchSectionCase.Config), ...input });
+		}
+	}
+	switch (slot) {
+		case 'pattern': {
+			const config = input;
+			const _pattern = kindIdStorage<NonNullable<T.SwitchSectionCase['_pattern']>>(config.pattern);
+			return setSlot(
+				source,
+				TSKindId.SwitchSectionCase as const,
+				'switch_section_case',
+				0,
+				'pattern',
+				'_pattern',
+				_pattern
+			) as unknown as T.SwitchSectionCase.Bound;
+		}
+		case 'whenClause': {
+			const config = input;
+			const _when_clause = wrapHoisted(config.whenClause, (v: never) => buildWhenClause(v), TSKindId.WhenClause);
+			return setSlot(
+				source,
+				TSKindId.SwitchSectionCase as const,
+				'switch_section_case',
+				1,
+				'whenClause',
+				'_when_clause',
+				_when_clause
+			) as unknown as T.SwitchSectionCase.Bound;
+		}
+	}
+}
+function withSwitchSectionCase(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'pattern':
+			return applySetter(args, (value: Admit<NonNullable<T.SwitchSectionCase.Config>['pattern']>) =>
+				rebuilt(node, handle, () => buildSwitchSectionCase$set(node, 'pattern', { pattern: value }))
+			);
+		case 'whenClause':
+			return hoistedWith(
+				node,
+				'whenClause',
+				'_when_clause',
+				'expression',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (value?: Admit<NonNullable<T.SwitchSectionCase.Config>['whenClause']>) =>
+						rebuilt(node, handle, () => buildSwitchSectionCase$set(node, 'whenClause', { whenClause: value }))
+					),
+				undefined,
+				(args: readonly never[]) =>
+					args.map((v) => wrapHoisted(v, (v: never) => buildWhenClause(v), TSKindId.WhenClause)),
+				TSKindId.WhenClause
+			);
+	}
+	throw new Error(`switch_section_case has no $with.${setter}`);
+}
+
 function _buildElementBindingExpression$patch(
 	source: object,
 	value: Admit<T.Arguments>
@@ -21761,497 +21551,493 @@ function withElementBindingExpression(node: object, setter: string, args: readon
 export function withNode(node: object, setter: string, args: readonly unknown[]): unknown {
 	const kind = (node as { readonly $type: number }).$type;
 	switch (kind) {
-		case 169 /* VerbatimStringLiteral */:
+		case 170 /* VerbatimStringLiteral */:
 			return withVerbatimStringLiteral(node, setter, args);
-		case 194 /* ShebangDirective */:
+		case 195 /* ShebangDirective */:
 			return withShebangDirective(node, setter, args);
-		case 199 /* RealLiteralArm1 */:
+		case 200 /* RealLiteralArm1 */:
 			return withRealLiteralArm1(node, setter, args);
-		case 200 /* RealLiteralArm2 */:
+		case 201 /* RealLiteralArm2 */:
 			return withRealLiteralArm2(node, setter, args);
-		case 201 /* RealLiteralArm3 */:
+		case 202 /* RealLiteralArm3 */:
 			return withRealLiteralArm3(node, setter, args);
-		case 202 /* RealLiteralArm4 */:
+		case 203 /* RealLiteralArm4 */:
 			return withRealLiteralArm4(node, setter, args);
-		case 207 /* CommentArm1 */:
+		case 208 /* CommentArm1 */:
 			return withCommentArm1(node, setter, args);
-		case 208 /* CommentArm2 */:
+		case 209 /* CommentArm2 */:
 			return withCommentArm2(node, setter, args);
-		case 252 /* CompilationUnit */:
+		case 253 /* CompilationUnit */:
 			return withCompilationUnit(node, setter, args);
-		case 254 /* GlobalStatement */:
+		case 255 /* GlobalStatement */:
 			return withGlobalStatement(node, setter, args);
-		case 255 /* ExternAliasDirective */:
+		case 256 /* ExternAliasDirective */:
 			return withExternAliasDirective(node, setter, args);
-		case 256 /* UsingDirective */:
+		case 257 /* UsingDirective */:
 			return withUsingDirective(node, setter, args);
-		case 257 /* GlobalAttribute */:
+		case 258 /* GlobalAttribute */:
 			return withGlobalAttribute(node, setter, args);
-		case 258 /* Attribute */:
+		case 259 /* Attribute */:
 			return withAttribute(node, setter, args);
-		case 259 /* AttributeArgumentList */:
+		case 260 /* AttributeArgumentList */:
 			return withAttributeArgumentList(node, setter, args);
-		case 260 /* AttributeArgument */:
+		case 261 /* AttributeArgument */:
 			return withAttributeArgument(node, setter, args);
-		case 261 /* AttributeList */:
+		case 262 /* AttributeList */:
 			return withAttributeList(node, setter, args);
-		case 264 /* NamespaceDeclaration */:
+		case 265 /* NamespaceDeclaration */:
 			return withNamespaceDeclaration(node, setter, args);
-		case 265 /* FileScopedNamespaceDeclaration */:
+		case 266 /* FileScopedNamespaceDeclaration */:
 			return withFileScopedNamespaceDeclaration(node, setter, args);
-		case 267 /* ClassDeclaration */:
+		case 268 /* ClassDeclaration */:
 			return withClassDeclaration(node, setter, args);
-		case 269 /* StructDeclaration */:
+		case 270 /* StructDeclaration */:
 			return withStructDeclaration(node, setter, args);
-		case 273 /* EnumMemberDeclarationList */:
+		case 274 /* EnumMemberDeclarationList */:
 			return withEnumMemberDeclarationList(node, setter, args);
-		case 274 /* EnumMemberDeclaration */:
+		case 275 /* EnumMemberDeclaration */:
 			return withEnumMemberDeclaration(node, setter, args);
-		case 275 /* InterfaceDeclaration */:
+		case 276 /* InterfaceDeclaration */:
 			return withInterfaceDeclaration(node, setter, args);
-		case 277 /* DelegateDeclaration */:
+		case 278 /* DelegateDeclaration */:
 			return withDelegateDeclaration(node, setter, args);
-		case 279 /* RecordDeclaration */:
+		case 280 /* RecordDeclaration */:
 			return withRecordDeclaration(node, setter, args);
-		case 283 /* PrimaryConstructorBaseType */:
+		case 284 /* PrimaryConstructorBaseType */:
 			return withPrimaryConstructorBaseType(node, setter, args);
-		case 285 /* TypeParameterList */:
+		case 286 /* TypeParameterList */:
 			return withTypeParameterList(node, setter, args);
-		case 286 /* TypeParameter */:
+		case 287 /* TypeParameter */:
 			return withTypeParameter(node, setter, args);
-		case 287 /* BaseList */:
+		case 288 /* BaseList */:
 			return withBaseList(node, setter, args);
-		case 288 /* TypeParameterConstraintsClause */:
+		case 289 /* TypeParameterConstraintsClause */:
 			return withTypeParameterConstraintsClause(node, setter, args);
-		case 291 /* OperatorDeclaration */:
+		case 292 /* OperatorDeclaration */:
 			return withOperatorDeclaration(node, setter, args);
-		case 292 /* ConversionOperatorDeclaration */:
+		case 293 /* ConversionOperatorDeclaration */:
 			return withConversionOperatorDeclaration(node, setter, args);
-		case 293 /* DeclarationList */:
+		case 294 /* DeclarationList */:
 			return withDeclarationList(node, setter, args);
-		case 295 /* FieldDeclaration */:
+		case 296 /* FieldDeclaration */:
 			return withFieldDeclaration(node, setter, args);
-		case 296 /* ConstructorDeclaration */:
+		case 297 /* ConstructorDeclaration */:
 			return withConstructorDeclaration(node, setter, args);
-		case 298 /* DestructorDeclaration */:
+		case 299 /* DestructorDeclaration */:
 			return withDestructorDeclaration(node, setter, args);
-		case 299 /* MethodDeclaration */:
+		case 300 /* MethodDeclaration */:
 			return withMethodDeclaration(node, setter, args);
-		case 300 /* EventDeclaration */:
+		case 301 /* EventDeclaration */:
 			return withEventDeclaration(node, setter, args);
-		case 301 /* EventFieldDeclaration */:
+		case 302 /* EventFieldDeclaration */:
 			return withEventFieldDeclaration(node, setter, args);
-		case 302 /* AccessorList */:
+		case 303 /* AccessorList */:
 			return withAccessorList(node, setter, args);
-		case 303 /* AccessorDeclaration */:
+		case 304 /* AccessorDeclaration */:
 			return withAccessorDeclaration(node, setter, args);
-		case 304 /* IndexerDeclaration */:
+		case 305 /* IndexerDeclaration */:
 			return withIndexerDeclaration(node, setter, args);
-		case 305 /* BracketedParameterList */:
+		case 306 /* BracketedParameterList */:
 			return withBracketedParameterList(node, setter, args);
-		case 306 /* PropertyDeclaration */:
+		case 307 /* PropertyDeclaration */:
 			return withPropertyDeclaration(node, setter, args);
-		case 307 /* ExplicitInterfaceSpecifier */:
+		case 308 /* ExplicitInterfaceSpecifier */:
 			return withExplicitInterfaceSpecifier(node, setter, args);
-		case 308 /* ParameterList */:
+		case 309 /* ParameterList */:
 			return withParameterList(node, setter, args);
-		case 309 /* Parameter */:
+		case 310 /* Parameter */:
 			return withParameter(node, setter, args);
-		case 310 /* ParameterArray */:
+		case 311 /* ParameterArray */:
 			return withParameterArray(node, setter, args);
-		case 311 /* ConstructorInitializer */:
+		case 312 /* ConstructorInitializer */:
 			return withConstructorInitializer(node, setter, args);
-		case 312 /* ArgumentList */:
+		case 313 /* ArgumentList */:
 			return withArgumentList(node, setter, args);
-		case 313 /* TuplePattern */:
+		case 314 /* TuplePattern */:
 			return withTuplePattern(node, setter, args);
-		case 314 /* Argument */:
+		case 315 /* Argument */:
 			return withArgument(node, setter, args);
-		case 315 /* Block */:
+		case 316 /* Block */:
 			return withBlock(node, setter, args);
-		case 316 /* ArrowExpressionClause */:
+		case 317 /* ArrowExpressionClause */:
 			return withArrowExpressionClause(node, setter, args);
-		case 318 /* VariableDeclaration */:
+		case 319 /* VariableDeclaration */:
 			return withVariableDeclaration(node, setter, args);
-		case 319 /* UsingVariableDeclaration */:
+		case 320 /* UsingVariableDeclaration */:
 			return withUsingVariableDeclaration(node, setter, args);
-		case 320 /* VariableDeclarator */:
+		case 321 /* VariableDeclarator */:
 			return withVariableDeclarator(node, setter, args);
-		case 321 /* UsingVariableDeclarator */:
+		case 322 /* UsingVariableDeclarator */:
 			return withUsingVariableDeclarator(node, setter, args);
-		case 322 /* BracketedArgumentList */:
+		case 323 /* BracketedArgumentList */:
 			return withBracketedArgumentList(node, setter, args);
-		case 324 /* AliasQualifiedName */:
+		case 325 /* AliasQualifiedName */:
 			return withAliasQualifiedName(node, setter, args);
-		case 326 /* QualifiedName */:
+		case 327 /* QualifiedName */:
 			return withQualifiedName(node, setter, args);
-		case 327 /* GenericName */:
+		case 328 /* GenericName */:
 			return withGenericName(node, setter, args);
-		case 331 /* ArrayType */:
+		case 332 /* ArrayType */:
 			return withArrayType(node, setter, args);
-		case 333 /* ArrayRankSpecifier */:
+		case 334 /* ArrayRankSpecifier */:
 			return withArrayRankSpecifier(node, setter, args);
-		case 334 /* NullableType */:
+		case 335 /* NullableType */:
 			return withNullableType(node, setter, args);
-		case 335 /* PointerType */:
+		case 336 /* PointerType */:
 			return withPointerType(node, setter, args);
-		case 337 /* FunctionPointerType */:
+		case 338 /* FunctionPointerType */:
 			return withFunctionPointerType(node, setter, args);
-		case 338 /* CallingConvention */:
+		case 339 /* CallingConvention */:
 			return withCallingConvention(node, setter, args);
-		case 339 /* FunctionPointerParameter */:
+		case 340 /* FunctionPointerParameter */:
 			return withFunctionPointerParameter(node, setter, args);
-		case 341 /* RefType */:
+		case 342 /* RefType */:
 			return withRefType(node, setter, args);
-		case 343 /* ScopedType */:
+		case 344 /* ScopedType */:
 			return withScopedType(node, setter, args);
-		case 345 /* TupleType */:
+		case 346 /* TupleType */:
 			return withTupleType(node, setter, args);
-		case 346 /* TupleElement */:
+		case 347 /* TupleElement */:
 			return withTupleElement(node, setter, args);
-		case 349 /* CheckedStatement */:
+		case 350 /* CheckedStatement */:
 			return withCheckedStatement(node, setter, args);
-		case 351 /* DoStatement */:
+		case 352 /* DoStatement */:
 			return withDoStatement(node, setter, args);
-		case 353 /* ExpressionStatement */:
+		case 354 /* ExpressionStatement */:
 			return withExpressionStatement(node, setter, args);
-		case 354 /* FixedStatement */:
+		case 355 /* FixedStatement */:
 			return withFixedStatement(node, setter, args);
-		case 355 /* ForStatement */:
+		case 356 /* ForStatement */:
 			return withForStatement(node, setter, args);
-		case 357 /* ReturnStatement */:
+		case 358 /* ReturnStatement */:
 			return withReturnStatement(node, setter, args);
-		case 358 /* LockStatement */:
+		case 359 /* LockStatement */:
 			return withLockStatement(node, setter, args);
-		case 359 /* YieldStatement */:
+		case 360 /* YieldStatement */:
 			return withYieldStatement(node, setter, args);
-		case 361 /* SwitchBody */:
+		case 362 /* SwitchBody */:
 			return withSwitchBody(node, setter, args);
-		case 362 /* SwitchSection */:
+		case 363 /* SwitchSection */:
 			return withSwitchSection(node, setter, args);
-		case 363 /* ThrowStatement */:
+		case 364 /* ThrowStatement */:
 			return withThrowStatement(node, setter, args);
-		case 364 /* TryStatement */:
+		case 365 /* TryStatement */:
 			return withTryStatement(node, setter, args);
-		case 365 /* CatchClause */:
+		case 366 /* CatchClause */:
 			return withCatchClause(node, setter, args);
-		case 366 /* CatchDeclaration */:
+		case 367 /* CatchDeclaration */:
 			return withCatchDeclaration(node, setter, args);
-		case 367 /* CatchFilterClause */:
+		case 368 /* CatchFilterClause */:
 			return withCatchFilterClause(node, setter, args);
-		case 368 /* FinallyClause */:
+		case 369 /* FinallyClause */:
 			return withFinallyClause(node, setter, args);
-		case 369 /* UnsafeStatement */:
+		case 370 /* UnsafeStatement */:
 			return withUnsafeStatement(node, setter, args);
-		case 370 /* UsingStatement */:
+		case 371 /* UsingStatement */:
 			return withUsingStatement(node, setter, args);
-		case 371 /* ForeachStatement */:
+		case 372 /* ForeachStatement */:
 			return withForeachStatement(node, setter, args);
-		case 373 /* GotoStatement */:
+		case 374 /* GotoStatement */:
 			return withGotoStatement(node, setter, args);
-		case 374 /* LabeledStatement */:
+		case 375 /* LabeledStatement */:
 			return withLabeledStatement(node, setter, args);
-		case 375 /* IfStatement */:
+		case 376 /* IfStatement */:
 			return withIfStatement(node, setter, args);
-		case 376 /* WhileStatement */:
+		case 377 /* WhileStatement */:
 			return withWhileStatement(node, setter, args);
-		case 377 /* LocalDeclarationStatement */:
+		case 378 /* LocalDeclarationStatement */:
 			return withLocalDeclarationStatement(node, setter, args);
-		case 378 /* LocalFunctionStatement */:
+		case 379 /* LocalFunctionStatement */:
 			return withLocalFunctionStatement(node, setter, args);
-		case 381 /* ParenthesizedPatternWithDesignation */:
+		case 382 /* ParenthesizedPatternWithDesignation */:
 			return withParenthesizedPatternWithDesignation(node, setter, args);
-		case 382 /* ConstantPattern */:
+		case 383 /* ConstantPattern */:
 			return withConstantPattern(node, setter, args);
-		case 383 /* NameInvocationPattern */:
-			return withNameInvocationPattern(node, setter, args);
-		case 384 /* ComplexInvocationExpression */:
-			return withComplexInvocationExpression(node, setter, args);
-		case 385 /* ParenthesizedPattern */:
+		case 384 /* ParenthesizedPattern */:
 			return withParenthesizedPattern(node, setter, args);
-		case 386 /* VarPattern */:
+		case 385 /* VarPattern */:
 			return withVarPattern(node, setter, args);
-		case 387 /* TypePattern */:
+		case 386 /* TypePattern */:
 			return withTypePattern(node, setter, args);
-		case 388 /* ListPattern */:
+		case 387 /* ListPattern */:
 			return withListPattern(node, setter, args);
-		case 389 /* RecursivePattern */:
+		case 388 /* RecursivePattern */:
 			return withRecursivePattern(node, setter, args);
-		case 390 /* PositionalPatternClause */:
+		case 389 /* PositionalPatternClause */:
 			return withPositionalPatternClause(node, setter, args);
-		case 391 /* PropertyPatternClause */:
+		case 390 /* PropertyPatternClause */:
 			return withPropertyPatternClause(node, setter, args);
-		case 392 /* Subpattern */:
+		case 391 /* Subpattern */:
 			return withSubpattern(node, setter, args);
-		case 393 /* RelationalPattern */:
+		case 392 /* RelationalPattern */:
 			return withRelationalPattern(node, setter, args);
-		case 394 /* NegatedPattern */:
+		case 393 /* NegatedPattern */:
 			return withNegatedPattern(node, setter, args);
-		case 395 /* AndPattern */:
+		case 394 /* AndPattern */:
 			return withAndPattern(node, setter, args);
-		case 396 /* OrPattern */:
+		case 395 /* OrPattern */:
 			return withOrPattern(node, setter, args);
-		case 397 /* DeclarationPattern */:
+		case 396 /* DeclarationPattern */:
 			return withDeclarationPattern(node, setter, args);
-		case 398 /* VariableDesignation */:
+		case 397 /* VariableDesignation */:
 			return withVariableDesignation(node, setter, args);
-		case 399 /* ParenthesizedVariableDesignation */:
+		case 398 /* ParenthesizedVariableDesignation */:
 			return withParenthesizedVariableDesignation(node, setter, args);
-		case 404 /* AssignmentExpression */:
+		case 403 /* AssignmentExpression */:
 			return withAssignmentExpression(node, setter, args);
-		case 405 /* BinaryExpression */:
+		case 404 /* BinaryExpression */:
 			return withBinaryExpression(node, setter, args);
-		case 406 /* PostfixUnaryExpression */:
+		case 405 /* PostfixUnaryExpression */:
 			return withPostfixUnaryExpression(node, setter, args);
-		case 407 /* PrefixUnaryExpression */:
+		case 406 /* PrefixUnaryExpression */:
 			return withPrefixUnaryExpression(node, setter, args);
-		case 408 /* PointerIndirectionExpression */:
+		case 407 /* PointerIndirectionExpression */:
 			return withPointerIndirectionExpression(node, setter, args);
-		case 409 /* QueryExpression */:
+		case 408 /* QueryExpression */:
 			return withQueryExpression(node, setter, args);
-		case 410 /* FromClause */:
+		case 409 /* FromClause */:
 			return withFromClause(node, setter, args);
-		case 413 /* JoinClause */:
+		case 412 /* JoinClause */:
 			return withJoinClause(node, setter, args);
-		case 416 /* JoinIntoClause */:
+		case 415 /* JoinIntoClause */:
 			return withJoinIntoClause(node, setter, args);
-		case 417 /* LetClause */:
+		case 416 /* LetClause */:
 			return withLetClause(node, setter, args);
-		case 418 /* OrderByClause */:
+		case 417 /* OrderByClause */:
 			return withOrderByClause(node, setter, args);
-		case 419 /* WhereClause */:
+		case 418 /* WhereClause */:
 			return withWhereClause(node, setter, args);
-		case 421 /* GroupClause */:
+		case 420 /* GroupClause */:
 			return withGroupClause(node, setter, args);
-		case 422 /* SelectClause */:
+		case 421 /* SelectClause */:
 			return withSelectClause(node, setter, args);
-		case 423 /* ConditionalExpression */:
+		case 422 /* ConditionalExpression */:
 			return withConditionalExpression(node, setter, args);
-		case 424 /* ConditionalAccessExpression */:
+		case 423 /* ConditionalAccessExpression */:
 			return withConditionalAccessExpression(node, setter, args);
-		case 425 /* AsExpression */:
+		case 424 /* AsExpression */:
 			return withAsExpression(node, setter, args);
-		case 426 /* IsExpression */:
+		case 425 /* IsExpression */:
 			return withIsExpression(node, setter, args);
-		case 427 /* IsPatternExpression */:
+		case 426 /* IsPatternExpression */:
 			return withIsPatternExpression(node, setter, args);
-		case 428 /* CastExpression */:
+		case 427 /* CastExpression */:
 			return withCastExpression(node, setter, args);
-		case 429 /* CheckedExpression */:
+		case 428 /* CheckedExpression */:
 			return withCheckedExpression(node, setter, args);
-		case 430 /* InvocationExpression */:
+		case 429 /* InvocationExpression */:
 			return withInvocationExpression(node, setter, args);
-		case 431 /* SwitchExpression */:
+		case 430 /* SwitchExpression */:
 			return withSwitchExpression(node, setter, args);
-		case 433 /* SwitchExpressionArm */:
+		case 432 /* SwitchExpressionArm */:
 			return withSwitchExpressionArm(node, setter, args);
-		case 434 /* WhenClause */:
+		case 433 /* WhenClause */:
 			return withWhenClause(node, setter, args);
-		case 435 /* AwaitExpression */:
+		case 434 /* AwaitExpression */:
 			return withAwaitExpression(node, setter, args);
-		case 436 /* ThrowExpression */:
+		case 435 /* ThrowExpression */:
 			return withThrowExpression(node, setter, args);
-		case 437 /* ElementAccessExpression */:
+		case 436 /* ElementAccessExpression */:
 			return withElementAccessExpression(node, setter, args);
-		case 438 /* InterpolatedStringExpression */:
+		case 437 /* InterpolatedStringExpression */:
 			return withInterpolatedStringExpression(node, setter, args);
-		case 442 /* Interpolation */:
+		case 441 /* Interpolation */:
 			return withInterpolation(node, setter, args);
-		case 443 /* InterpolationAlignmentClause */:
+		case 442 /* InterpolationAlignmentClause */:
 			return withInterpolationAlignmentClause(node, setter, args);
-		case 445 /* MemberAccessExpression */:
+		case 444 /* MemberAccessExpression */:
 			return withMemberAccessExpression(node, setter, args);
-		case 446 /* MemberBindingExpression */:
+		case 445 /* MemberBindingExpression */:
 			return withMemberBindingExpression(node, setter, args);
-		case 447 /* ObjectCreationExpression */:
+		case 446 /* ObjectCreationExpression */:
 			return withObjectCreationExpression(node, setter, args);
-		case 448 /* ParenthesizedExpression */:
+		case 447 /* ParenthesizedExpression */:
 			return withParenthesizedExpression(node, setter, args);
-		case 449 /* ParenthesizedLvalueExpression */:
+		case 448 /* ParenthesizedLvalueExpression */:
 			return withParenthesizedLvalueExpression(node, setter, args);
-		case 450 /* LambdaExpression */:
+		case 449 /* LambdaExpression */:
 			return withLambdaExpression(node, setter, args);
-		case 453 /* ArrayCreationExpression */:
+		case 452 /* ArrayCreationExpression */:
 			return withArrayCreationExpression(node, setter, args);
-		case 454 /* AnonymousMethodExpression */:
+		case 453 /* AnonymousMethodExpression */:
 			return withAnonymousMethodExpression(node, setter, args);
-		case 455 /* AnonymousObjectCreationExpression */:
+		case 454 /* AnonymousObjectCreationExpression */:
 			return withAnonymousObjectCreationExpression(node, setter, args);
-		case 457 /* ImplicitArrayCreationExpression */:
+		case 456 /* ImplicitArrayCreationExpression */:
 			return withImplicitArrayCreationExpression(node, setter, args);
-		case 458 /* ImplicitObjectCreationExpression */:
+		case 457 /* ImplicitObjectCreationExpression */:
 			return withImplicitObjectCreationExpression(node, setter, args);
-		case 459 /* ImplicitStackallocExpression */:
+		case 458 /* ImplicitStackallocExpression */:
 			return withImplicitStackallocExpression(node, setter, args);
-		case 460 /* CollectionExpression */:
+		case 459 /* CollectionExpression */:
 			return withCollectionExpression(node, setter, args);
-		case 461 /* CollectionElement */:
+		case 460 /* CollectionElement */:
 			return withCollectionElement(node, setter, args);
-		case 462 /* ExpressionElement */:
+		case 461 /* ExpressionElement */:
 			return withExpressionElement(node, setter, args);
-		case 463 /* SpreadElement */:
+		case 462 /* SpreadElement */:
 			return withSpreadElement(node, setter, args);
-		case 464 /* InitializerExpression */:
+		case 463 /* InitializerExpression */:
 			return withInitializerExpression(node, setter, args);
-		case 465 /* DeclarationExpression */:
+		case 464 /* DeclarationExpression */:
 			return withDeclarationExpression(node, setter, args);
-		case 466 /* DefaultExpression */:
+		case 465 /* DefaultExpression */:
 			return withDefaultExpression(node, setter, args);
-		case 467 /* WithExpression */:
+		case 466 /* WithExpression */:
 			return withWithExpression(node, setter, args);
-		case 469 /* WithInitializer */:
+		case 468 /* WithInitializer */:
 			return withWithInitializer(node, setter, args);
-		case 470 /* SizeofExpression */:
+		case 469 /* SizeofExpression */:
 			return withSizeofExpression(node, setter, args);
-		case 471 /* TypeofExpression */:
+		case 470 /* TypeofExpression */:
 			return withTypeofExpression(node, setter, args);
-		case 472 /* MakerefExpression */:
+		case 471 /* MakerefExpression */:
 			return withMakerefExpression(node, setter, args);
-		case 473 /* RefExpression */:
+		case 472 /* RefExpression */:
 			return withRefExpression(node, setter, args);
-		case 474 /* ReftypeExpression */:
+		case 473 /* ReftypeExpression */:
 			return withReftypeExpression(node, setter, args);
-		case 475 /* RefvalueExpression */:
+		case 474 /* RefvalueExpression */:
 			return withRefvalueExpression(node, setter, args);
-		case 476 /* StackallocExpression */:
+		case 475 /* StackallocExpression */:
 			return withStackallocExpression(node, setter, args);
-		case 477 /* RangeExpression */:
+		case 476 /* RangeExpression */:
 			return withRangeExpression(node, setter, args);
-		case 478 /* TupleExpression */:
+		case 477 /* TupleExpression */:
 			return withTupleExpression(node, setter, args);
-		case 480 /* CharacterLiteral */:
+		case 479 /* CharacterLiteral */:
 			return withCharacterLiteral(node, setter, args);
-		case 483 /* StringLiteral */:
+		case 482 /* StringLiteral */:
 			return withStringLiteral(node, setter, args);
-		case 485 /* RawStringLiteral */:
+		case 484 /* RawStringLiteral */:
 			return withRawStringLiteral(node, setter, args);
-		case 487 /* PreprocIf */:
+		case 486 /* PreprocIf */:
 			return withPreprocIf(node, setter, args);
-		case 488 /* PreprocElse */:
+		case 487 /* PreprocElse */:
 			return withPreprocElse(node, setter, args);
-		case 489 /* PreprocElif */:
+		case 488 /* PreprocElif */:
 			return withPreprocElif(node, setter, args);
-		case 490 /* PreprocIfInTopLevel */:
+		case 489 /* PreprocIfInTopLevel */:
 			return withPreprocIfInTopLevel(node, setter, args);
-		case 491 /* PreprocElseInTopLevel */:
+		case 490 /* PreprocElseInTopLevel */:
 			return withPreprocElseInTopLevel(node, setter, args);
-		case 492 /* PreprocElifInTopLevel */:
+		case 491 /* PreprocElifInTopLevel */:
 			return withPreprocElifInTopLevel(node, setter, args);
-		case 493 /* PreprocIfInExpression */:
+		case 492 /* PreprocIfInExpression */:
 			return withPreprocIfInExpression(node, setter, args);
-		case 494 /* PreprocElseInExpression */:
+		case 493 /* PreprocElseInExpression */:
 			return withPreprocElseInExpression(node, setter, args);
-		case 495 /* PreprocElifInExpression */:
+		case 494 /* PreprocElifInExpression */:
 			return withPreprocElifInExpression(node, setter, args);
-		case 496 /* PreprocIfInEnumMemberDeclaration */:
+		case 495 /* PreprocIfInEnumMemberDeclaration */:
 			return withPreprocIfInEnumMemberDeclaration(node, setter, args);
-		case 497 /* PreprocElseInEnumMemberDeclaration */:
+		case 496 /* PreprocElseInEnumMemberDeclaration */:
 			return withPreprocElseInEnumMemberDeclaration(node, setter, args);
-		case 498 /* PreprocElifInEnumMemberDeclaration */:
+		case 497 /* PreprocElifInEnumMemberDeclaration */:
 			return withPreprocElifInEnumMemberDeclaration(node, setter, args);
-		case 499 /* PreprocIfInAttributeList */:
+		case 498 /* PreprocIfInAttributeList */:
 			return withPreprocIfInAttributeList(node, setter, args);
-		case 500 /* PreprocElseInAttributeList */:
+		case 499 /* PreprocElseInAttributeList */:
 			return withPreprocElseInAttributeList(node, setter, args);
-		case 501 /* PreprocElifInAttributeList */:
+		case 500 /* PreprocElifInAttributeList */:
 			return withPreprocElifInAttributeList(node, setter, args);
-		case 503 /* PreprocParenthesizedExpression */:
+		case 502 /* PreprocParenthesizedExpression */:
 			return withPreprocParenthesizedExpression(node, setter, args);
-		case 504 /* UnaryExpression */:
+		case 503 /* UnaryExpression */:
 			return withUnaryExpression(node, setter, args);
-		case 505 /* PreprocBinaryExpression */:
+		case 504 /* PreprocBinaryExpression */:
 			return withPreprocBinaryExpression(node, setter, args);
-		case 506 /* PreprocRegion */:
+		case 505 /* PreprocRegion */:
 			return withPreprocRegion(node, setter, args);
-		case 507 /* PreprocEndregion */:
+		case 506 /* PreprocEndregion */:
 			return withPreprocEndregion(node, setter, args);
-		case 508 /* PreprocLine */:
+		case 507 /* PreprocLine */:
 			return withPreprocLine(node, setter, args);
-		case 509 /* PreprocPragma */:
+		case 508 /* PreprocPragma */:
 			return withPreprocPragma(node, setter, args);
-		case 510 /* PreprocNullable */:
+		case 509 /* PreprocNullable */:
 			return withPreprocNullable(node, setter, args);
-		case 511 /* PreprocError */:
+		case 510 /* PreprocError */:
 			return withPreprocError(node, setter, args);
-		case 512 /* PreprocWarning */:
+		case 511 /* PreprocWarning */:
 			return withPreprocWarning(node, setter, args);
-		case 513 /* PreprocDefine */:
+		case 512 /* PreprocDefine */:
 			return withPreprocDefine(node, setter, args);
-		case 514 /* PreprocUndef */:
+		case 513 /* PreprocUndef */:
 			return withPreprocUndef(node, setter, args);
-		case 515 /* Attributes */:
+		case 514 /* Attributes */:
 			return withAttributes(node, setter, args);
-		case 516 /* EnumMemberDeclarationListElements */:
+		case 515 /* EnumMemberDeclarationListElements */:
 			return withEnumMemberDeclarationListElements(node, setter, args);
-		case 518 /* Arguments */:
+		case 517 /* Arguments */:
 			return withArguments(node, setter, args);
-		case 519 /* ForStatementConditionsInitializer */:
+		case 518 /* ForStatementConditionsInitializer */:
 			return withForStatementConditionsInitializer(node, setter, args);
-		case 520 /* SwitchSectionArm1 */:
-			return withSwitchSectionArm1(node, setter, args);
-		case 521 /* SwitchSectionArm2 */:
-			return withSwitchSectionArm2(node, setter, args);
-		case 522 /* ListPatternElements */:
+		case 519 /* ListPatternElements */:
 			return withListPatternElements(node, setter, args);
-		case 523 /* Subpatterns */:
+		case 520 /* Subpatterns */:
 			return withSubpatterns(node, setter, args);
-		case 524 /* SwitchExpressionArms */:
+		case 521 /* SwitchExpressionArms */:
 			return withSwitchExpressionArms(node, setter, args);
-		case 525 /* AnonymousObjectMemberDeclarators */:
+		case 522 /* AnonymousObjectMemberDeclarators */:
 			return withAnonymousObjectMemberDeclarators(node, setter, args);
-		case 526 /* CollectionElements */:
+		case 523 /* CollectionElements */:
 			return withCollectionElements(node, setter, args);
-		case 527 /* Expressions */:
+		case 524 /* Expressions */:
 			return withExpressions(node, setter, args);
-		case 528 /* WithInitializers */:
+		case 525 /* WithInitializers */:
 			return withWithInitializers(node, setter, args);
-		case 529 /* PreprocLineArm1 */:
+		case 526 /* PreprocLineArm1 */:
 			return withPreprocLineArm1(node, setter, args);
-		case 530 /* PreprocLineArm2 */:
+		case 527 /* PreprocLineArm2 */:
 			return withPreprocLineArm2(node, setter, args);
-		case 531 /* PreprocPragmaArm1 */:
+		case 528 /* PreprocPragmaArm1 */:
 			return withPreprocPragmaArm1(node, setter, args);
-		case 532 /* PreprocPragmaArm2 */:
+		case 529 /* PreprocPragmaArm2 */:
 			return withPreprocPragmaArm2(node, setter, args);
-		case 533 /* AttributeArgumentArm */:
+		case 530 /* AttributeArgumentArm */:
 			return withAttributeArgumentArm(node, setter, args);
-		case 534 /* PropertyDeclarationArm */:
+		case 531 /* PropertyDeclarationArm */:
 			return withPropertyDeclarationArm(node, setter, args);
-		case 535 /* CallingConventionArm */:
+		case 532 /* CallingConventionArm */:
 			return withCallingConventionArm(node, setter, args);
-		case 536 /* ForeachStatementInitializerArm */:
+		case 533 /* ForeachStatementInitializerArm */:
 			return withForeachStatementInitializerArm(node, setter, args);
-		case 537 /* SubpatternArm */:
+		case 534 /* SubpatternArm */:
 			return withSubpatternArm(node, setter, args);
-		case 538 /* QueryBodyGroup */:
+		case 535 /* QueryBodyGroup */:
 			return withQueryBodyGroup(node, setter, args);
-		case 539 /* AnonymousObjectMemberDeclaratorArm */:
+		case 536 /* AnonymousObjectMemberDeclaratorArm */:
 			return withAnonymousObjectMemberDeclaratorArm(node, setter, args);
-		case 542 /* Ordering */:
+		case 540 /* SlicePattern */:
+			return withSlicePattern(node, setter, args);
+		case 544 /* Ordering */:
 			return withOrdering(node, setter, args);
-		case 543 /* SwitchStatementParenthesized */:
+		case 545 /* SwitchStatementParenthesized */:
 			return withSwitchStatementParenthesized(node, setter, args);
-		case 544 /* SwitchStatementTuple */:
+		case 546 /* SwitchStatementTuple */:
 			return withSwitchStatementTuple(node, setter, args);
-		case 549 /* TypeParameterConstraintDefault */:
+		case 551 /* TypeParameterConstraintDefault */:
 			return withTypeParameterConstraintDefault(node, setter, args);
-		case 550 /* EnumDeclarationWithBody */:
+		case 552 /* EnumDeclarationWithBody */:
 			return withEnumDeclarationWithBody(node, setter, args);
-		case 551 /* EnumDeclarationWithoutBody */:
+		case 553 /* EnumDeclarationWithoutBody */:
 			return withEnumDeclarationWithoutBody(node, setter, args);
-		case 552 /* DeclarationListBodyWithBody */:
+		case 554 /* DeclarationListBodyWithBody */:
 			return withDeclarationListBodyWithBody(node, setter, args);
-		case 554 /* TypeArgumentListUnbound */:
+		case 556 /* TypeArgumentListUnbound */:
 			return withTypeArgumentListUnbound(node, setter, args);
-		case 555 /* TypeArgumentListBound */:
+		case 557 /* TypeArgumentListBound */:
 			return withTypeArgumentListBound(node, setter, args);
-		case 556 /* RecordBaseNames */:
+		case 558 /* RecordBaseNames */:
 			return withRecordBaseNames(node, setter, args);
-		case 557 /* RecordBasePrimaryConstructor */:
+		case 559 /* RecordBasePrimaryConstructor */:
 			return withRecordBasePrimaryConstructor(node, setter, args);
-		case 558 /* UsingDirectiveAlias */:
+		case 560 /* UsingDirectiveAlias */:
 			return withUsingDirectiveAlias(node, setter, args);
-		case 610 /* ElementBindingExpression */:
+		case 561 /* SwitchSectionCase */:
+			return withSwitchSectionCase(node, setter, args);
+		case 616 /* ElementBindingExpression */:
 			return withElementBindingExpression(node, setter, args);
 	}
 	throw new Error(`no builder writes kind ${kind}, so a node of that kind has no $with`);

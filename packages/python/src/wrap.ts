@@ -1235,7 +1235,7 @@ function viewExceptClause$exception(this: RecordHandle) {
 		viewSlot<T.ExceptClauseException | undefined>(this, 3),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<T.ExceptClauseExceptionAs | T.ExceptClauseExceptionList>(this, 2);
+				return viewSlot<T.ExceptClauseExceptionNamed | T.ExceptClauseExceptionList>(this, 2);
 			}
 		],
 		false
@@ -6653,6 +6653,44 @@ function viewIntegerDecimalLong(data: RecordPosition, tree: TreeHandle): T.Integ
 	return node as unknown as T.IntegerDecimalLong.Parsed;
 }
 
+function viewIntegerDecimalImaginary$content(this: RecordHandle) {
+	return viewSlot<string>(this, 2);
+}
+function viewIntegerDecimalImaginary$marker(this: RecordHandle) {
+	return viewSlot<'j' | 'J'>(this, 3);
+}
+function viewIntegerDecimalImaginary(data: RecordPosition, tree: TreeHandle): T.IntegerDecimalImaginary.Parsed {
+	const node = {
+		$type: TSKindId.IntegerDecimalImaginary as const,
+		$tree: tree,
+		$at: data.$at,
+		$link: data.$link,
+		$cellWord: data.$cellWord,
+		$item: data.$item,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		$verbatim: undefined as string | undefined,
+		content: viewIntegerDecimalImaginary$content,
+		marker: viewIntegerDecimalImaginary$marker,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	(node as { [SELF]?: object })[SELF] = node;
+	node.$with = { content: O.$with$content, marker: O.$with$marker, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	node.$verbatim = viewSlot<string | undefined>(node, 4);
+	return node as unknown as T.IntegerDecimalImaginary.Parsed;
+}
+
 function viewFloatPoint$integer(this: RecordHandle) {
 	return viewSlot<string>(this, 2);
 }
@@ -7106,15 +7144,15 @@ function viewSimplePatternNegative(data: RecordPosition, tree: TreeHandle): T.Si
 	return node as unknown as T.SimplePatternNegative.Parsed;
 }
 
-function viewExceptClauseExceptionAs$value(this: RecordHandle) {
+function viewExceptClauseExceptionNamed$value(this: RecordHandle) {
 	return viewSlot<T.Expression>(this, 2);
 }
-function viewExceptClauseExceptionAs$alias(this: RecordHandle) {
+function viewExceptClauseExceptionNamed$alias(this: RecordHandle) {
 	return viewSlot<T.Expression | undefined>(this, 3);
 }
-function viewExceptClauseExceptionAs(data: RecordPosition, tree: TreeHandle): T.ExceptClauseExceptionAs.Parsed {
+function viewExceptClauseExceptionNamed(data: RecordPosition, tree: TreeHandle): T.ExceptClauseExceptionNamed.Parsed {
 	const node = {
-		$type: TSKindId.ExceptClauseExceptionAs as const,
+		$type: TSKindId.ExceptClauseExceptionNamed as const,
 		$tree: tree,
 		$at: data.$at,
 		$link: data.$link,
@@ -7123,8 +7161,8 @@ function viewExceptClauseExceptionAs(data: RecordPosition, tree: TreeHandle): T.
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		value: viewExceptClauseExceptionAs$value,
-		alias: viewExceptClauseExceptionAs$alias,
+		value: viewExceptClauseExceptionNamed$value,
+		alias: viewExceptClauseExceptionNamed$alias,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -7139,7 +7177,7 @@ function viewExceptClauseExceptionAs(data: RecordPosition, tree: TreeHandle): T.
 	(node as { [SELF]?: object })[SELF] = node;
 	node.$with = { value: O.$with$value, alias: O.$with$alias, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.ExceptClauseExceptionAs.Parsed;
+	return node as unknown as T.ExceptClauseExceptionNamed.Parsed;
 }
 
 function viewExceptClauseExceptionList$values(this: RecordHandle) {
@@ -7175,7 +7213,7 @@ function viewExceptClauseExceptionList(data: RecordPosition, tree: TreeHandle): 
 }
 
 function viewExceptClauseException$content(this: RecordHandle) {
-	return viewSlot<T.ExceptClauseExceptionAs | T.ExceptClauseExceptionList>(this, 2);
+	return viewSlot<T.ExceptClauseExceptionNamed | T.ExceptClauseExceptionList>(this, 2);
 }
 function viewExceptClauseException(data: RecordPosition, tree: TreeHandle): T.ExceptClauseException.Parsed {
 	const node = {
@@ -7280,15 +7318,15 @@ function viewParenthesizedImportList(data: RecordPosition, tree: TreeHandle): T.
 	return node as unknown as T.ParenthesizedImportList.Parsed;
 }
 
-function viewAssignmentEq$name(this: RecordHandle) {
+function viewAssignmentUntyped$name(this: RecordHandle) {
 	return viewSlot<T.Pattern | T.PatternList>(this, 2);
 }
-function viewAssignmentEq$value(this: RecordHandle) {
+function viewAssignmentUntyped$value(this: RecordHandle) {
 	return viewSlot<T.Expression | T.ExpressionList | T.PatternList | T.Yield | T.Assignment>(this, 3);
 }
-function viewAssignmentEq(data: RecordPosition, tree: TreeHandle): T.AssignmentEq.Parsed {
+function viewAssignmentUntyped(data: RecordPosition, tree: TreeHandle): T.AssignmentUntyped.Parsed {
 	const node = {
-		$type: TSKindId.AssignmentEq as const,
+		$type: TSKindId.AssignmentUntyped as const,
 		$tree: tree,
 		$at: data.$at,
 		$link: data.$link,
@@ -7297,8 +7335,8 @@ function viewAssignmentEq(data: RecordPosition, tree: TreeHandle): T.AssignmentE
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		name: viewAssignmentEq$name,
-		value: viewAssignmentEq$value,
+		name: viewAssignmentUntyped$name,
+		value: viewAssignmentUntyped$value,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -7313,13 +7351,13 @@ function viewAssignmentEq(data: RecordPosition, tree: TreeHandle): T.AssignmentE
 	(node as { [SELF]?: object })[SELF] = node;
 	node.$with = { name: O.$with$name, value: O.$with$value, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.AssignmentEq.Parsed;
+	return node as unknown as T.AssignmentUntyped.Parsed;
 }
 
-function viewAssignmentType$name(this: RecordHandle) {
+function viewAssignmentUninitialized$name(this: RecordHandle) {
 	return viewSlot<T.Pattern | T.PatternList>(this, 2);
 }
-function viewAssignmentType$type(this: RecordHandle) {
+function viewAssignmentUninitialized$type(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.Type>(this, 3),
 		[
@@ -7333,12 +7371,12 @@ function viewAssignmentType$type(this: RecordHandle) {
 		false
 	);
 }
-function viewAssignmentType$type$native(this: RecordHandle) {
+function viewAssignmentUninitialized$type$native(this: RecordHandle) {
 	return viewSlot<T.Type>(this, 3);
 }
-function viewAssignmentType(data: RecordPosition, tree: TreeHandle): T.AssignmentType.Parsed {
+function viewAssignmentUninitialized(data: RecordPosition, tree: TreeHandle): T.AssignmentUninitialized.Parsed {
 	const node = {
-		$type: TSKindId.AssignmentType as const,
+		$type: TSKindId.AssignmentUninitialized as const,
 		$tree: tree,
 		$at: data.$at,
 		$link: data.$link,
@@ -7347,8 +7385,8 @@ function viewAssignmentType(data: RecordPosition, tree: TreeHandle): T.Assignmen
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		name: viewAssignmentType$name,
-		type: viewAssignmentType$type,
+		name: viewAssignmentUninitialized$name,
+		type: viewAssignmentUninitialized$type,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -7363,7 +7401,7 @@ function viewAssignmentType(data: RecordPosition, tree: TreeHandle): T.Assignmen
 	(node as { [SELF]?: object })[SELF] = node;
 	node.$with = { name: O.$with$name, type: O.$with$type, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.AssignmentType.Parsed;
+	return node as unknown as T.AssignmentUninitialized.Parsed;
 }
 
 function viewAssignmentTyped$name(this: RecordHandle) {
@@ -7571,7 +7609,7 @@ function viewWithClauseBare(data: RecordPosition, tree: TreeHandle): T.WithClaus
 	return node as unknown as T.WithClauseBare.Parsed;
 }
 
-function viewWithClauseParen$withItems(this: RecordHandle) {
+function viewWithClauseParenthesized$withItems(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.WithClauseWithItems>(this, 2),
 		[
@@ -7585,15 +7623,15 @@ function viewWithClauseParen$withItems(this: RecordHandle) {
 		true
 	);
 }
-function viewWithClauseParen$withItems$native(this: RecordHandle) {
+function viewWithClauseParenthesized$withItems$native(this: RecordHandle) {
 	return viewSlot<T.WithClauseWithItems>(this, 2);
 }
-function viewWithClauseParen$listRead(this: { readonly withItems: () => unknown }): readonly unknown[] {
+function viewWithClauseParenthesized$listRead(this: { readonly withItems: () => unknown }): readonly unknown[] {
 	return listItems(ownerElements(this.withItems(), 'items'), undefined);
 }
-function viewWithClauseParen(data: RecordPosition, tree: TreeHandle): T.WithClauseParen.Parsed {
+function viewWithClauseParenthesized(data: RecordPosition, tree: TreeHandle): T.WithClauseParenthesized.Parsed {
 	const node = {
-		$type: TSKindId.WithClauseParen as const,
+		$type: TSKindId.WithClauseParenthesized as const,
 		$tree: tree,
 		$at: data.$at,
 		$link: data.$link,
@@ -7602,7 +7640,7 @@ function viewWithClauseParen(data: RecordPosition, tree: TreeHandle): T.WithClau
 		$words: positionWords(data),
 		$cache: (data as Partial<RecordHandle>).$cache,
 		$_layout: data.$_layout,
-		withItems: viewWithClauseParen$withItems,
+		withItems: viewWithClauseParenthesized$withItems,
 		length: 0,
 		at: LIST_METHODS.at,
 		concat: LIST_METHODS.concat,
@@ -7652,8 +7690,8 @@ function viewWithClauseParen(data: RecordPosition, tree: TreeHandle): T.WithClau
 	const listView = ownerView(childSlot(node, 2, _wrap), '_item', (list) => hydrate(list, tree));
 	node.length = listView.length ?? 0;
 	node.delimiter = listOption(listView.list, 'delimiter', undefined) ?? undefined;
-	holdReadItems(node, viewWithClauseParen$listRead);
-	return node as unknown as T.WithClauseParen.Parsed;
+	holdReadItems(node, viewWithClauseParenthesized$listRead);
+	return node as unknown as T.WithClauseParenthesized.Parsed;
 }
 
 function viewSuiteInline$statements(this: RecordHandle) {
@@ -9306,6 +9344,8 @@ function viewRecord(data: RecordPosition, tree: TreeHandle): object | undefined 
 			return viewIntegerLegacyOctalPlain(data, tree);
 		case 98 /* IntegerDecimalLong */:
 			return viewIntegerDecimalLong(data, tree);
+		case 99 /* IntegerDecimalImaginary */:
+			return viewIntegerDecimalImaginary(data, tree);
 		case 101 /* FloatPoint */:
 			return viewFloatPoint(data, tree);
 		case 102 /* FloatLeadingPoint */:
@@ -9328,26 +9368,26 @@ function viewRecord(data: RecordPosition, tree: TreeHandle): object | undefined 
 			return viewEscapeSequenceNamed(data, tree);
 		case 295 /* SimplePatternNegative */:
 			return viewSimplePatternNegative(data, tree);
-		case 296 /* ExceptClauseExceptionAs */:
-			return viewExceptClauseExceptionAs(data, tree);
+		case 296 /* ExceptClauseExceptionNamed */:
+			return viewExceptClauseExceptionNamed(data, tree);
 		case 297 /* ExceptClauseExceptionList */:
 			return viewExceptClauseExceptionList(data, tree);
 		case 298 /* ExceptClauseException */:
 			return viewExceptClauseException(data, tree);
 		case 299 /* ParenthesizedImportList */:
 			return viewParenthesizedImportList(data, tree);
-		case 302 /* AssignmentEq */:
-			return viewAssignmentEq(data, tree);
-		case 303 /* AssignmentType */:
-			return viewAssignmentType(data, tree);
+		case 302 /* AssignmentUntyped */:
+			return viewAssignmentUntyped(data, tree);
+		case 303 /* AssignmentUninitialized */:
+			return viewAssignmentUninitialized(data, tree);
 		case 304 /* AssignmentTyped */:
 			return viewAssignmentTyped(data, tree);
 		case 305 /* ExpressionStatementTuple */:
 			return viewExpressionStatementTuple(data, tree);
 		case 306 /* WithClauseBare */:
 			return viewWithClauseBare(data, tree);
-		case 307 /* WithClauseParen */:
-			return viewWithClauseParen(data, tree);
+		case 307 /* WithClauseParenthesized */:
+			return viewWithClauseParenthesized(data, tree);
 		case 308 /* SuiteInline */:
 			return viewSuiteInline(data, tree);
 		case 309 /* SuiteBlock */:
@@ -9638,9 +9678,9 @@ export const nativeSlots: NativeSlots = Object.freeze({
 			return viewParenthesizedImportList$importList$native.call(this as RecordHandle);
 		}
 	}),
-	[TSKindId.AssignmentType]: Object.freeze({
+	[TSKindId.AssignmentUninitialized]: Object.freeze({
 		type(this: object) {
-			return viewAssignmentType$type$native.call(this as RecordHandle);
+			return viewAssignmentUninitialized$type$native.call(this as RecordHandle);
 		}
 	}),
 	[TSKindId.AssignmentTyped]: Object.freeze({
@@ -9653,9 +9693,9 @@ export const nativeSlots: NativeSlots = Object.freeze({
 			return viewWithClauseBare$items$native.call(this as RecordHandle);
 		}
 	}),
-	[TSKindId.WithClauseParen]: Object.freeze({
+	[TSKindId.WithClauseParenthesized]: Object.freeze({
 		withItems(this: object) {
-			return viewWithClauseParen$withItems$native.call(this as RecordHandle);
+			return viewWithClauseParenthesized$withItems$native.call(this as RecordHandle);
 		}
 	}),
 	[TSKindId.SuiteInline]: Object.freeze({

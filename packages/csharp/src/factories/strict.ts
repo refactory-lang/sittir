@@ -104,8 +104,6 @@ export {
 	buildLocalFunctionStatement,
 	buildParenthesizedPatternWithDesignation,
 	buildConstantPattern,
-	buildNameInvocationPattern,
-	buildComplexInvocationExpression,
 	buildDiscard,
 	buildParenthesizedPattern,
 	buildVarPattern,
@@ -241,8 +239,6 @@ export {
 	buildEnumMemberDeclarationListElements,
 	buildArguments,
 	buildForStatementConditionsInitializer,
-	buildSwitchSectionArm1,
-	buildSwitchSectionArm2,
 	buildListPatternElements,
 	buildSubpatterns,
 	buildSwitchExpressionArms,
@@ -261,6 +257,7 @@ export {
 	buildSubpatternArm,
 	buildQueryBodyGroup,
 	buildAnonymousObjectMemberDeclaratorArm,
+	buildSlicePattern,
 	buildRefReadonly,
 	buildOrdering,
 	buildSwitchStatementParenthesized,
@@ -279,6 +276,7 @@ export {
 	buildRecordBaseNames,
 	buildRecordBasePrimaryConstructor,
 	buildUsingDirectiveAlias,
+	buildSwitchSectionCase,
 	buildInterpolationRegularStart,
 	buildInterpolationVerbatimStart,
 	buildInterpolationRawStart,
@@ -363,11 +361,6 @@ export const indexerDeclaration$seated: Seat<
 	ReturnType<typeof F.buildIndexerDeclaration>
 > = K.indexerDeclaration$branch(F.buildIndexerDeclaration);
 
-export const interpolatedStringExpression$seated: Seat<
-	T.InterpolatedStringExpression.BuildArgs,
-	ReturnType<typeof F.buildInterpolatedStringExpression>
-> = K.interpolatedStringExpression$branch(F.buildInterpolatedStringExpression);
-
 export const recursivePattern$seated: Seat<
 	T.RecursivePattern.BuildArgs,
 	ReturnType<typeof F.buildRecursivePattern>
@@ -392,6 +385,11 @@ export const switchExpression$seated: Seat<
 	T.SwitchExpression.BuildArgs,
 	ReturnType<typeof F.buildSwitchExpression>
 > = K.switchExpression$switchExpressionArms(F.buildSwitchExpression, F.buildSwitchExpressionArms);
+
+export const interpolatedStringExpression$seated: Seat<
+	T.InterpolatedStringExpression.BuildArgs,
+	ReturnType<typeof F.buildInterpolatedStringExpression>
+> = K.interpolatedStringExpression$branch(F.buildInterpolatedStringExpression);
 
 export const anonymousObjectMemberDeclarators$seated: Seat<
 	T.AnonymousObjectMemberDeclarators.BuildArgs,

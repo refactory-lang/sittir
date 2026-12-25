@@ -4,7 +4,7 @@
 
 **Architecture** — Both operations use the same sparse JS draft, validation and bound builders. After a successful callback, `$with` publishes an independent copy of the selected receiver with its changes. `$update` applies the staged changes to the current owner in one commit. Each placement owns its structure, side bindings and cache. A live input read is optional. The native writer reuses safe spans, publishes complete output synchronously and finishes skipped text relocation and whole-root teardown in bounded turns on the owning thread.
 
-**Stack** — TypeScript, generated grammar packages, Rust, Node-API, Vitest and Cargo. Use the toolchains pinned by the checkout. The baseline requires Node ≥24.12.0 and pins pnpm 10.32.1.
+**Stack** — TypeScript, generated grammar packages, Rust, Node-API, Vitest and Cargo. Use the toolchains pinned by the checkout. The checkout requires Node 26 or later and pins pnpm 10.32.1.
 
 **Design** — Read the [TextRef specification](../specs/2026-12-16-textref-rendered-text-design.md) alongside this plan. Its [removal and replacement map](../specs/2026-12-16-textref-rendered-text-design.md#removal-and-replacement-map) is the symbol-level checklist. The plan sets the order. The [experiments](../probes/2026-12-17-textref/README.md) record baseline observations and models.
 

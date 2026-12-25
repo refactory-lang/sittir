@@ -35,7 +35,7 @@ describe.each(Object.entries(engines))('a creation writes its constructor type a
 	] as const;
 	const built = (first: string, second: string, type: string) =>
 		build.unqualifiedObjectCreationExpression({
-			typeArguments: build.typeArguments(['B']),
+			typeArguments: ['B'],
 			annotations: [build.markerAnnotation(first), build.markerAnnotation(second)],
 			type,
 			arguments: build.argumentList()

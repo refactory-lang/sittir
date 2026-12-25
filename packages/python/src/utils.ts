@@ -23,9 +23,9 @@ export const triviaFacts = Object.freeze({
 	]),
 	innerKinds: INNER_SITES,
 	rebuildWrappers: new Set<number>([
-		90, 91, 92, 93, 94, 95, 96, 97, 98, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 264, 265, 266, 267, 268, 269,
-		270, 271, 272, 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 312, 313, 321, 322,
-		323, 330, 371
+		90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 264, 265, 266, 267, 268,
+		269, 270, 271, 272, 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 312, 313, 321,
+		322, 323, 330, 371
 	]),
 	layout: new Set<number>([111, 112, 121, 122, 123, 128, 129, 130, 131, 132]),
 	innerRegions: new Map<number, readonly string[]>([
@@ -84,6 +84,10 @@ export const querySlots: QuerySlots = Object.freeze({
 	],
 	97: [['content', 0, undefined, '_content']],
 	98: [
+		['content', 0, undefined, '_content'],
+		['marker', 1, undefined, '_marker']
+	],
+	99: [
 		['content', 0, undefined, '_content'],
 		['marker', 1, undefined, '_marker']
 	],
@@ -684,6 +688,17 @@ export const structure: StructureTable = Object.freeze({
 			['_marker', 'IntegerDecimalLong.marker']
 		],
 		texts: [['_marker', 'IntegerDecimalLong.marker', ['L', 'l']]],
+		config: ['content', 'marker'],
+		options: ['marker']
+	},
+	99: {
+		kind: 'integer_decimal_imaginary',
+		required: [['_content', 'content']],
+		single: [
+			['_content', 'IntegerDecimalImaginary.content'],
+			['_marker', 'IntegerDecimalImaginary.marker']
+		],
+		texts: [['_marker', 'IntegerDecimalImaginary.marker', ['j', 'J']]],
 		config: ['content', 'marker'],
 		options: ['marker']
 	},
@@ -2479,19 +2494,19 @@ export const structure: StructureTable = Object.freeze({
 		config: ['value']
 	},
 	296: {
-		kind: 'except_clause_exception_as',
+		kind: 'except_clause_exception_named',
 		required: [['_value', 'value']],
 		single: [
-			['_value', 'ExceptClauseExceptionAs.value'],
-			['_alias', 'ExceptClauseExceptionAs.alias']
+			['_value', 'ExceptClauseExceptionNamed.value'],
+			['_alias', 'ExceptClauseExceptionNamed.alias']
 		],
 		nodeOnly: [
-			['_value', 'ExceptClauseExceptionAs.value', 'a built Expression', [209]],
-			['_alias', 'ExceptClauseExceptionAs.alias', 'a built Expression', [209]]
+			['_value', 'ExceptClauseExceptionNamed.value', 'a built Expression', [209]],
+			['_alias', 'ExceptClauseExceptionNamed.alias', 'a built Expression', [209]]
 		],
 		folds: [
-			['_value', 'except_clause_exception_as.value', 218, ['lambda']],
-			['_alias', 'except_clause_exception_as.alias', 218, ['lambda']]
+			['_value', 'except_clause_exception_named.value', 218, ['lambda']],
+			['_alias', 'except_clause_exception_named.alias', 218, ['lambda']]
 		],
 		config: ['value', 'alias']
 	},
@@ -2510,7 +2525,7 @@ export const structure: StructureTable = Object.freeze({
 			[
 				'_content',
 				'ExceptClauseException.content',
-				'a built ExceptClauseExceptionAs / ExceptClauseExceptionList',
+				'a built ExceptClauseExceptionNamed / ExceptClauseExceptionList',
 				[296, 297]
 			]
 		],
@@ -2525,50 +2540,50 @@ export const structure: StructureTable = Object.freeze({
 		config: ['importList']
 	},
 	302: {
-		kind: 'assignment_eq',
+		kind: 'assignment_untyped',
 		required: [
 			['_name', 'name'],
 			['_value', 'value']
 		],
 		single: [
-			['_name', 'AssignmentEq.name'],
-			['_value', 'AssignmentEq.value']
+			['_name', 'AssignmentUntyped.name'],
+			['_value', 'AssignmentUntyped.value']
 		],
 		nodeOnly: [
-			['_name', 'AssignmentEq.name', 'a built Pattern / BareTuplePattern', [200, 222]],
+			['_name', 'AssignmentUntyped.name', 'a built Pattern / BareTuplePattern', [200, 222]],
 			[
 				'_value',
-				'AssignmentEq.value',
+				'AssignmentUntyped.value',
 				'a built Expression / ExpressionList / BareTuplePattern / Yield / Assignment',
 				[186, 209, 220, 222, 224]
 			]
 		],
 		folds: [
-			['_name', 'assignment_eq.name', 205, ['list_splat_pattern']],
-			['_name', 'assignment_eq.name', 222, ['pattern_list']],
-			['_value', 'assignment_eq.value', 218, ['lambda']],
-			['_value', 'assignment_eq.value', 222, ['pattern_list']]
+			['_name', 'assignment_untyped.name', 205, ['list_splat_pattern']],
+			['_name', 'assignment_untyped.name', 222, ['pattern_list']],
+			['_value', 'assignment_untyped.value', 218, ['lambda']],
+			['_value', 'assignment_untyped.value', 222, ['pattern_list']]
 		],
 		config: ['name', 'value']
 	},
 	303: {
-		kind: 'assignment_type',
+		kind: 'assignment_uninitialized',
 		required: [
 			['_name', 'name'],
 			['_type', 'type']
 		],
 		single: [
-			['_name', 'AssignmentType.name'],
-			['_type', 'AssignmentType.type']
+			['_name', 'AssignmentUninitialized.name'],
+			['_type', 'AssignmentUninitialized.type']
 		],
 		nodeOnly: [
-			['_name', 'AssignmentType.name', 'a built Pattern / BareTuplePattern', [200, 222]],
-			['_type', 'AssignmentType.type', 'a built Type', [230]]
+			['_name', 'AssignmentUninitialized.name', 'a built Pattern / BareTuplePattern', [200, 222]],
+			['_type', 'AssignmentUninitialized.type', 'a built Type', [230]]
 		],
-		hoisted: [['type', 'AssignmentType.type', 'a built Type', [230, 231, 232, 233, 234, 235, 324]]],
+		hoisted: [['type', 'AssignmentUninitialized.type', 'a built Type', [230, 231, 232, 233, 234, 235, 324]]],
 		folds: [
-			['_name', 'assignment_type.name', 205, ['list_splat_pattern']],
-			['_name', 'assignment_type.name', 222, ['pattern_list']]
+			['_name', 'assignment_uninitialized.name', 205, ['list_splat_pattern']],
+			['_name', 'assignment_uninitialized.name', 222, ['pattern_list']]
 		],
 		config: ['name', 'type']
 	},
@@ -2617,11 +2632,11 @@ export const structure: StructureTable = Object.freeze({
 		lists: [['items', false, 0]]
 	},
 	307: {
-		kind: 'with_clause_paren',
+		kind: 'with_clause_parenthesized',
 		required: [['_with_items', 'withItems']],
-		single: [['_with_items', 'WithClauseParen.withItems']],
-		nodeOnly: [['_with_items', 'WithClauseParen.withItems', 'a built WithClauseWithItems', [265]]],
-		hoisted: [['withItems', 'WithClauseParen.withItems', 'a built WithClauseWithItems', [169, 265, 320]]],
+		single: [['_with_items', 'WithClauseParenthesized.withItems']],
+		nodeOnly: [['_with_items', 'WithClauseParenthesized.withItems', 'a built WithClauseWithItems', [265]]],
+		hoisted: [['withItems', 'WithClauseParenthesized.withItems', 'a built WithClauseWithItems', [169, 265, 320]]],
 		config: ['withItems']
 	},
 	308: {

@@ -52,7 +52,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.collection.list'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -138,7 +138,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.collection.list'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -178,7 +178,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.StringLiteralTextBlock.Parsed;
-			readonly path: V.Read<JavaMap, 'identifier'> | V.Read<JavaMap, 'identifier.qualified'>;
+			readonly path: V.Read<JavaMap, 'identifier'> | V.Read<JavaMap, 'identifier.qualified', 'scoped_identifier'>;
 			readonly $forms: V.Form<'path', 'arguments'> | V.Form<'arguments' | 'path'>;
 		};
 		readonly 'clause.bounds': {
@@ -195,8 +195,8 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.type.enum.private'>
 				| V.Read<JavaMap, 'declaration.type.enum.public'>
 				| V.Read<JavaMap, 'declaration.type.interface'>
-				| V.Read<JavaMap, 'declaration.variable'>
-				| V.Read<JavaMap, 'declaration.variable.constant'>
+				| V.Read<JavaMap, 'declaration.variable', 'local_variable_declaration'>
+				| V.Read<JavaMap, 'declaration.variable.constant', 'local_variable_declaration'>
 				| V.Read<JavaMap, 'expression.assignment'>
 				| V.Read<JavaMap, 'expression.assignment.compound.add'>
 				| V.Read<JavaMap, 'expression.assignment.compound.bitwise_and'>
@@ -234,10 +234,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -282,6 +282,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Unmapped<'java:annotation_type_declaration'>
 				| V.Unmapped<'java:package_declaration'>
 				| V.Unmapped<'java:synchronized_statement'>
+				| V.Unmapped<'java:try_statement_catches'>
 				| T.BinaryIntegerLiteral.Parsed
 				| T.ClassDeclaration.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
@@ -311,7 +312,7 @@ export interface JavaMap extends V.GrammarMap {
 			readonly $forms: V.Form<'typeList'>;
 		};
 		readonly 'clause.import.wildcard': {
-			readonly path: V.Read<JavaMap, 'identifier'> | V.Read<JavaMap, 'identifier.qualified'>;
+			readonly path: V.Read<JavaMap, 'identifier'> | V.Read<JavaMap, 'identifier.qualified', 'scoped_identifier'>;
 			readonly $forms: V.Form<'path'>;
 		};
 		readonly 'comment.block': {
@@ -327,7 +328,7 @@ export interface JavaMap extends V.GrammarMap {
 			readonly declarators: V.Unmapped<'java:variable_declarator'>;
 			readonly type:
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
@@ -352,7 +353,7 @@ export interface JavaMap extends V.GrammarMap {
 			readonly declarators: V.Unmapped<'java:variable_declarator'>;
 			readonly type:
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
@@ -377,7 +378,7 @@ export interface JavaMap extends V.GrammarMap {
 			readonly declarators: V.Unmapped<'java:variable_declarator'>;
 			readonly type:
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
@@ -469,10 +470,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -519,7 +520,7 @@ export interface JavaMap extends V.GrammarMap {
 			readonly declarators: V.Unmapped<'java:variable_declarator'>;
 			readonly type:
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
@@ -544,7 +545,7 @@ export interface JavaMap extends V.GrammarMap {
 			readonly declarators: V.Unmapped<'java:variable_declarator'>;
 			readonly type:
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
@@ -569,7 +570,7 @@ export interface JavaMap extends V.GrammarMap {
 			readonly declarators: V.Unmapped<'java:variable_declarator'>;
 			readonly type:
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
@@ -594,7 +595,7 @@ export interface JavaMap extends V.GrammarMap {
 			readonly declarators: V.Unmapped<'java:variable_declarator'>;
 			readonly type:
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
@@ -622,7 +623,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Unmapped<'java:formal_parameters_list'>;
 			readonly returnType:
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
@@ -653,7 +654,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Unmapped<'java:formal_parameters_list'>;
 			readonly returnType:
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
@@ -684,7 +685,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Unmapped<'java:formal_parameters_list'>;
 			readonly returnType:
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
@@ -715,7 +716,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Unmapped<'java:formal_parameters_list'>;
 			readonly returnType:
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
@@ -746,7 +747,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Unmapped<'java:formal_parameters_list'>;
 			readonly returnType:
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
@@ -777,7 +778,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Unmapped<'java:formal_parameters_list'>;
 			readonly returnType:
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
@@ -808,7 +809,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Unmapped<'java:formal_parameters_list'>;
 			readonly returnType:
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
@@ -839,7 +840,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Unmapped<'java:formal_parameters_list'>;
 			readonly returnType:
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
@@ -870,7 +871,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Unmapped<'java:formal_parameters_list'>;
 			readonly returnType:
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
@@ -901,7 +902,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Unmapped<'java:formal_parameters_list'>;
 			readonly returnType:
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
@@ -929,14 +930,14 @@ export interface JavaMap extends V.GrammarMap {
 			readonly $forms: V.Form<'block'>;
 		};
 		readonly 'declaration.module': {
-			readonly name: V.Read<JavaMap, 'identifier'> | V.Read<JavaMap, 'identifier.qualified'>;
+			readonly name: V.Read<JavaMap, 'identifier'> | V.Read<JavaMap, 'identifier.qualified', 'scoped_identifier'>;
 			readonly $forms: V.Form<'body' | 'name'>;
 		};
 		readonly 'declaration.parameter': {
 			readonly name: V.Read<JavaMap, 'identifier'> | V.Text<JavaMap, 'pattern.wildcard'> | '_';
 			readonly type:
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
@@ -970,7 +971,7 @@ export interface JavaMap extends V.GrammarMap {
 			readonly extends: V.Read<JavaMap, 'clause.extends'>;
 			readonly implements:
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
@@ -1022,7 +1023,7 @@ export interface JavaMap extends V.GrammarMap {
 			readonly name: V.Read<JavaMap, 'identifier'>;
 			readonly type:
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
@@ -1043,13 +1044,44 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| V.Unmapped<'java:annotated_type'>;
 			readonly $forms: V.Form<'name' | 'type', 'declarators' | 'modifiers'> | V.Form<'type', 'name', {}, 'declarators'>;
+			readonly $arms: {
+				readonly local_variable_declaration: V.Form<
+					never,
+					'name',
+					{
+						readonly type:
+							| V.Read<JavaMap, 'identifier'>
+							| V.Read<JavaMap, 'identifier.qualified', 'scoped_type_identifier'>
+							| V.Read<JavaMap, 'type.expression.collection.list'>
+							| V.Read<JavaMap, 'type.expression.instantiation'>
+							| V.Text<JavaMap, 'type.primitive.boolean'>
+							| V.Text<JavaMap, 'type.primitive.character'>
+							| V.Text<JavaMap, 'type.primitive.floating.float32'>
+							| V.Text<JavaMap, 'type.primitive.floating.float64'>
+							| V.Text<JavaMap, 'type.primitive.integral.int16'>
+							| V.Text<JavaMap, 'type.primitive.integral.int32'>
+							| V.Text<JavaMap, 'type.primitive.integral.int64'>
+							| V.Text<JavaMap, 'type.primitive.integral.int8'>
+							| 'boolean'
+							| 'byte'
+							| 'char'
+							| 'double'
+							| 'float'
+							| 'int'
+							| 'long'
+							| 'short';
+					},
+					'declarators'
+				>;
+				readonly type_pattern: V.Form<'name' | 'type', 'declarators' | 'modifiers'>;
+			};
 		};
 		readonly 'declaration.variable.constant': {
 			readonly declarators: V.Unmapped<'java:variable_declarator'>;
 			readonly name: V.Read<JavaMap, 'identifier'>;
 			readonly type:
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
@@ -1070,10 +1102,40 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| V.Unmapped<'java:annotated_type'>;
 			readonly $forms: V.Form<'modifiers' | 'type', 'name', {}, 'declarators'>;
+			readonly $arms: {
+				readonly local_variable_declaration: V.Form<
+					'modifiers',
+					'name',
+					{
+						readonly type:
+							| V.Read<JavaMap, 'identifier'>
+							| V.Read<JavaMap, 'identifier.qualified', 'scoped_type_identifier'>
+							| V.Read<JavaMap, 'type.expression.collection.list'>
+							| V.Read<JavaMap, 'type.expression.instantiation'>
+							| V.Text<JavaMap, 'type.primitive.boolean'>
+							| V.Text<JavaMap, 'type.primitive.character'>
+							| V.Text<JavaMap, 'type.primitive.floating.float32'>
+							| V.Text<JavaMap, 'type.primitive.floating.float64'>
+							| V.Text<JavaMap, 'type.primitive.integral.int16'>
+							| V.Text<JavaMap, 'type.primitive.integral.int32'>
+							| V.Text<JavaMap, 'type.primitive.integral.int64'>
+							| V.Text<JavaMap, 'type.primitive.integral.int8'>
+							| 'boolean'
+							| 'byte'
+							| 'char'
+							| 'double'
+							| 'float'
+							| 'int'
+							| 'long'
+							| 'short';
+					},
+					'declarators'
+				>;
+			};
 		};
 		readonly 'expression.assignment': {
 			readonly left:
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'identifier'>;
 			readonly right:
@@ -1114,10 +1176,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -1161,7 +1223,7 @@ export interface JavaMap extends V.GrammarMap {
 		};
 		readonly 'expression.assignment.compound.add': {
 			readonly left:
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'identifier'>;
 			readonly right:
@@ -1202,10 +1264,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -1249,7 +1311,7 @@ export interface JavaMap extends V.GrammarMap {
 		};
 		readonly 'expression.assignment.compound.bitwise_and': {
 			readonly left:
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'identifier'>;
 			readonly right:
@@ -1290,10 +1352,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -1337,7 +1399,7 @@ export interface JavaMap extends V.GrammarMap {
 		};
 		readonly 'expression.assignment.compound.bitwise_or': {
 			readonly left:
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'identifier'>;
 			readonly right:
@@ -1378,10 +1440,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -1425,7 +1487,7 @@ export interface JavaMap extends V.GrammarMap {
 		};
 		readonly 'expression.assignment.compound.bitwise_xor': {
 			readonly left:
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'identifier'>;
 			readonly right:
@@ -1466,10 +1528,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -1513,7 +1575,7 @@ export interface JavaMap extends V.GrammarMap {
 		};
 		readonly 'expression.assignment.compound.divide': {
 			readonly left:
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'identifier'>;
 			readonly right:
@@ -1554,10 +1616,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -1601,7 +1663,7 @@ export interface JavaMap extends V.GrammarMap {
 		};
 		readonly 'expression.assignment.compound.modulo': {
 			readonly left:
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'identifier'>;
 			readonly right:
@@ -1642,10 +1704,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -1689,7 +1751,7 @@ export interface JavaMap extends V.GrammarMap {
 		};
 		readonly 'expression.assignment.compound.multiply': {
 			readonly left:
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'identifier'>;
 			readonly right:
@@ -1730,10 +1792,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -1777,7 +1839,7 @@ export interface JavaMap extends V.GrammarMap {
 		};
 		readonly 'expression.assignment.compound.shift_left': {
 			readonly left:
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'identifier'>;
 			readonly right:
@@ -1818,10 +1880,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -1865,7 +1927,7 @@ export interface JavaMap extends V.GrammarMap {
 		};
 		readonly 'expression.assignment.compound.shift_right': {
 			readonly left:
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'identifier'>;
 			readonly right:
@@ -1906,10 +1968,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -1953,7 +2015,7 @@ export interface JavaMap extends V.GrammarMap {
 		};
 		readonly 'expression.assignment.compound.shift_right_unsigned': {
 			readonly left:
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'identifier'>;
 			readonly right:
@@ -1994,10 +2056,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -2041,7 +2103,7 @@ export interface JavaMap extends V.GrammarMap {
 		};
 		readonly 'expression.assignment.compound.subtract': {
 			readonly left:
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'identifier'>;
 			readonly right:
@@ -2082,10 +2144,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -2166,10 +2228,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -2247,10 +2309,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -2330,10 +2392,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -2411,10 +2473,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -2495,10 +2557,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -2576,10 +2638,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -2660,10 +2722,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -2741,10 +2803,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -2825,10 +2887,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -2906,10 +2968,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -2990,10 +3052,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -3071,10 +3133,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -3155,10 +3217,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -3236,10 +3298,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -3320,10 +3382,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -3401,10 +3463,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -3485,10 +3547,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -3566,10 +3628,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -3650,10 +3712,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -3731,10 +3793,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -3815,10 +3877,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -3896,10 +3958,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -3980,10 +4042,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -4061,10 +4123,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -4145,10 +4207,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -4226,10 +4288,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -4310,10 +4372,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -4391,10 +4453,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -4475,10 +4537,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -4556,10 +4618,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -4640,10 +4702,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -4721,10 +4783,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -4805,10 +4867,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -4886,10 +4948,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -4970,10 +5032,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -5014,10 +5076,10 @@ export interface JavaMap extends V.GrammarMap {
 				| T.OctalIntegerLiteral.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly right:
-				| V.Read<JavaMap, 'declaration.variable'>
+				| V.Read<JavaMap, 'declaration.variable', 'type_pattern'>
 				| V.Read<JavaMap, 'declaration.variable.constant'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<JavaMap, 'pattern.expression.call.construct'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
@@ -5088,10 +5150,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -5132,29 +5194,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.OctalIntegerLiteral.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly callee: V.Read<JavaMap, 'identifier'>;
-			readonly typeArguments:
-				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
-				| V.Read<JavaMap, 'type.expression.collection.list'>
-				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
-				| V.Unmapped<'java:annotated_type'>
-				| V.Unmapped<'java:wildcard'>;
+			readonly typeArguments: never;
 			readonly $forms: V.Form<'arguments' | 'callee'>;
 		};
 		readonly 'expression.call.construct': {
@@ -5196,10 +5236,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -5242,7 +5282,7 @@ export interface JavaMap extends V.GrammarMap {
 			readonly callee: never;
 			readonly typeArguments:
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
@@ -5306,10 +5346,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -5349,10 +5389,10 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.StringLiteralTextBlock.Parsed;
-			readonly callee: V.Read<JavaMap, 'expression.member'> | T.MethodInvocationArm.Parsed;
+			readonly callee: V.Read<JavaMap, 'expression.member', 'method_invocation_arm'> | T.MethodInvocationArm.Parsed;
 			readonly typeArguments:
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
@@ -5380,6 +5420,9 @@ export interface JavaMap extends V.GrammarMap {
 			readonly callee: never;
 			readonly typeArguments: never;
 			readonly $forms: V.Form<'templateArgument' | 'templateProcessor'>;
+		};
+		readonly 'expression.cast': {
+			readonly $forms: V.Form<'types' | 'value'>;
 		};
 		readonly 'expression.collection.list': {
 			readonly elements:
@@ -5424,7 +5467,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.collection.list'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -5466,7 +5509,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.StringLiteralTextBlock.Parsed;
 			readonly type:
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
 				| V.Text<JavaMap, 'type.primitive.character'>
@@ -5488,6 +5531,9 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Form<never, 'annotations' | 'content' | 'elements' | 'type'>
 				| V.Form<never, 'annotations' | 'content' | 'type' | 'variableInitializers'>
 				| V.Form<'content' | 'type', 'elements' | 'variableInitializers'>;
+			readonly $arms: {
+				readonly array_creation_expression: V.Form<'content' | 'type', 'elements' | 'variableInitializers'>;
+			};
 		};
 		readonly 'expression.conditional': {
 			readonly alternative:
@@ -5528,10 +5574,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -5609,10 +5655,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -5690,10 +5736,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -5774,10 +5820,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -5858,10 +5904,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -5914,13 +5960,13 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.construct'>
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
-				| V.Read<JavaMap, 'expression.collection.list'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_super' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Text<JavaMap, 'identifier.super'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
@@ -5961,6 +6007,124 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Form<'object', never, { readonly property: 'super' }>
 				| V.Form<'object', never, { readonly property: 'this' }>
 				| V.Form<'object' | 'property'>;
+			readonly $arms: {
+				readonly field_access: V.Form<
+					never,
+					never,
+					{
+						readonly object:
+							| V.Read<JavaMap, 'expression.call'>
+							| V.Read<JavaMap, 'expression.call.construct'>
+							| V.Read<JavaMap, 'expression.call.member'>
+							| V.Read<JavaMap, 'expression.call.template'>
+							| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
+							| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_super' | 'qualified_this'>
+							| V.Read<JavaMap, 'expression.member_reference'>
+							| V.Read<JavaMap, 'expression.parenthesized'>
+							| V.Read<JavaMap, 'expression.subscript'>
+							| V.Read<JavaMap, 'identifier'>
+							| V.Text<JavaMap, 'identifier.receiver'>
+							| V.Text<JavaMap, 'identifier.super'>
+							| V.Read<JavaMap, 'literal.boolean.false'>
+							| V.Read<JavaMap, 'literal.boolean.true'>
+							| V.Read<JavaMap, 'literal.character'>
+							| V.Read<JavaMap, 'literal.class'>
+							| V.Read<JavaMap, 'literal.null'>
+							| V.Read<JavaMap, 'literal.number.float'>
+							| V.Read<JavaMap, 'literal.number.integer'>
+							| V.Read<JavaMap, 'literal.number.integer.binary'>
+							| V.Read<JavaMap, 'literal.number.integer.hex'>
+							| V.Read<JavaMap, 'literal.number.integer.octal'>
+							| V.Read<JavaMap, 'literal.string'>
+							| V.Read<JavaMap, 'literal.string.multiline'>
+							| 'super'
+							| 'this'
+							| T.BinaryIntegerLiteral.Parsed
+							| T.DecimalFloatingPointLiteralArm1.Parsed
+							| T.DecimalFloatingPointLiteralArm2.Parsed
+							| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
+							| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+							| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+							| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+							| T.DecimalIntegerLiteralArm1.Parsed
+							| T.DecimalIntegerLiteralArm2.Parsed
+							| T.HexFloatingPointLiteralArm1.Parsed
+							| T.HexFloatingPointLiteralArm2.Parsed
+							| T.HexIntegerLiteral.Parsed
+							| T.OctalIntegerLiteral.Parsed
+							| T.StringLiteralTextBlock.Parsed;
+						readonly property: V.Read<JavaMap, 'identifier'>;
+					}
+				>;
+				readonly method_invocation_arm: V.Form<
+					never,
+					never,
+					{
+						readonly object:
+							| V.Read<JavaMap, 'expression.call'>
+							| V.Read<JavaMap, 'expression.call.construct'>
+							| V.Read<JavaMap, 'expression.call.member'>
+							| V.Read<JavaMap, 'expression.call.template'>
+							| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
+							| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_super' | 'qualified_this'>
+							| V.Read<JavaMap, 'expression.member_reference'>
+							| V.Read<JavaMap, 'expression.parenthesized'>
+							| V.Read<JavaMap, 'expression.subscript'>
+							| V.Read<JavaMap, 'identifier'>
+							| V.Text<JavaMap, 'identifier.receiver'>
+							| V.Text<JavaMap, 'identifier.super'>
+							| V.Read<JavaMap, 'literal.boolean.false'>
+							| V.Read<JavaMap, 'literal.boolean.true'>
+							| V.Read<JavaMap, 'literal.character'>
+							| V.Read<JavaMap, 'literal.class'>
+							| V.Read<JavaMap, 'literal.null'>
+							| V.Read<JavaMap, 'literal.number.float'>
+							| V.Read<JavaMap, 'literal.number.integer'>
+							| V.Read<JavaMap, 'literal.number.integer.binary'>
+							| V.Read<JavaMap, 'literal.number.integer.hex'>
+							| V.Read<JavaMap, 'literal.number.integer.octal'>
+							| V.Read<JavaMap, 'literal.string'>
+							| V.Read<JavaMap, 'literal.string.multiline'>
+							| 'super'
+							| 'this'
+							| T.BinaryIntegerLiteral.Parsed
+							| T.DecimalFloatingPointLiteralArm1.Parsed
+							| T.DecimalFloatingPointLiteralArm2.Parsed
+							| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
+							| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+							| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+							| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+							| T.DecimalIntegerLiteralArm1.Parsed
+							| T.DecimalIntegerLiteralArm2.Parsed
+							| T.HexFloatingPointLiteralArm1.Parsed
+							| T.HexFloatingPointLiteralArm2.Parsed
+							| T.HexIntegerLiteral.Parsed
+							| T.OctalIntegerLiteral.Parsed
+							| T.StringLiteralTextBlock.Parsed;
+						readonly property: V.Read<JavaMap, 'identifier'>;
+					}
+				>;
+				readonly qualified_super: V.Form<
+					never,
+					never,
+					{
+						readonly object:
+							| V.Read<JavaMap, 'identifier'>
+							| V.Read<JavaMap, 'identifier.qualified', 'scoped_identifier'>;
+						readonly property: 'super';
+					}
+				>;
+				readonly qualified_this: V.Form<
+					never,
+					never,
+					{
+						readonly object:
+							| V.Read<JavaMap, 'identifier'>
+							| V.Read<JavaMap, 'identifier.qualified', 'scoped_identifier'>;
+						readonly property: 'this';
+					}
+				>;
+			};
 		};
 		readonly 'expression.member_reference': {
 			readonly method: V.Read<JavaMap, 'identifier'> | 'new';
@@ -5969,13 +6133,13 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.construct'>
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
-				| V.Read<JavaMap, 'expression.collection.list'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_super' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Text<JavaMap, 'identifier.super'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
@@ -6027,7 +6191,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.StringLiteralTextBlock.Parsed;
 			readonly typeArguments:
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
@@ -6089,10 +6253,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -6173,10 +6337,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -6243,9 +6407,13 @@ export interface JavaMap extends V.GrammarMap {
 			readonly name: V.Read<JavaMap, 'identifier'>;
 			readonly qualifier:
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>;
 			readonly $forms: V.Form<'name' | 'scope', 'annotations' | 'qualifier'> | V.Form<'name' | 'qualifier', 'scope'>;
+			readonly $arms: {
+				readonly scoped_identifier: V.Form<'name' | 'scope', 'annotations' | 'qualifier'>;
+				readonly scoped_type_identifier: V.Form<'name' | 'qualifier', 'scope'>;
+			};
 		};
 		readonly 'identifier.receiver': {
 			readonly $text: PortableTexts['identifier.receiver'];
@@ -6260,7 +6428,7 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'literal.class': {
 			readonly type:
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
@@ -6304,8 +6472,7 @@ export interface JavaMap extends V.GrammarMap {
 			readonly elements:
 				| V.Read<JavaMap, 'expression.interpolation'>
 				| V.Read<JavaMap, 'literal.string.escape'>
-				| V.Read<JavaMap, 'literal.string.text'>
-				| string;
+				| V.Read<JavaMap, 'literal.string.text', 'string_fragment'>;
 		};
 		readonly 'literal.string.escape': {
 			readonly elements: never;
@@ -6315,12 +6482,16 @@ export interface JavaMap extends V.GrammarMap {
 			readonly elements:
 				| V.Read<JavaMap, 'expression.interpolation'>
 				| V.Read<JavaMap, 'literal.string.escape'>
-				| V.Read<JavaMap, 'literal.string.text'>
+				| V.Read<JavaMap, 'literal.string.text', 'multiline_string_fragment'>
 				| string;
 		};
 		readonly 'literal.string.text': {
 			readonly elements: never;
 			readonly $forms: V.Form<'$value'>;
+			readonly $arms: {
+				readonly multiline_string_fragment: V.Form<'$value', 'elements'>;
+				readonly string_fragment: V.Form<'$value', 'elements'>;
+			};
 		};
 		readonly modifier: {
 			readonly $forms: V.Form<'elements'>;
@@ -6348,8 +6519,8 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.type.enum.private'>
 				| V.Read<JavaMap, 'declaration.type.enum.public'>
 				| V.Read<JavaMap, 'declaration.type.interface'>
-				| V.Read<JavaMap, 'declaration.variable'>
-				| V.Read<JavaMap, 'declaration.variable.constant'>
+				| V.Read<JavaMap, 'declaration.variable', 'local_variable_declaration'>
+				| V.Read<JavaMap, 'declaration.variable.constant', 'local_variable_declaration'>
 				| V.Read<JavaMap, 'expression.assignment'>
 				| V.Read<JavaMap, 'expression.assignment.compound.add'>
 				| V.Read<JavaMap, 'expression.assignment.compound.bitwise_and'>
@@ -6387,10 +6558,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -6435,6 +6606,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Unmapped<'java:annotation_type_declaration'>
 				| V.Unmapped<'java:package_declaration'>
 				| V.Unmapped<'java:synchronized_statement'>
+				| V.Unmapped<'java:try_statement_catches'>
 				| T.BinaryIntegerLiteral.Parsed
 				| T.ClassDeclaration.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
@@ -6467,8 +6639,8 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.type.enum.private'>
 				| V.Read<JavaMap, 'declaration.type.enum.public'>
 				| V.Read<JavaMap, 'declaration.type.interface'>
-				| V.Read<JavaMap, 'declaration.variable'>
-				| V.Read<JavaMap, 'declaration.variable.constant'>
+				| V.Read<JavaMap, 'declaration.variable', 'local_variable_declaration'>
+				| V.Read<JavaMap, 'declaration.variable.constant', 'local_variable_declaration'>
 				| V.Read<JavaMap, 'expression.assignment'>
 				| V.Read<JavaMap, 'expression.assignment.compound.add'>
 				| V.Read<JavaMap, 'expression.assignment.compound.bitwise_and'>
@@ -6506,10 +6678,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -6554,6 +6726,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Unmapped<'java:annotation_type_declaration'>
 				| V.Unmapped<'java:package_declaration'>
 				| V.Unmapped<'java:synchronized_statement'>
+				| V.Unmapped<'java:try_statement_catches'>
 				| T.BinaryIntegerLiteral.Parsed
 				| T.ClassDeclaration.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
@@ -6578,7 +6751,7 @@ export interface JavaMap extends V.GrammarMap {
 			readonly argument:
 				| V.Read<JavaMap, 'clause.import.wildcard'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>;
+				| V.Read<JavaMap, 'identifier.qualified', 'scoped_identifier'>;
 			readonly $forms: V.Form<'argument'>;
 		};
 		readonly 'statement.labeled': {
@@ -6623,10 +6796,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -6681,7 +6854,7 @@ export interface JavaMap extends V.GrammarMap {
 		};
 		readonly 'statement.resource': {
 			readonly resources:
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access'>
 				| V.Read<JavaMap, 'identifier'>
 				| V.Unmapped<'java:resource_arm'>;
 			readonly $forms: V.Form<'body', never, {}, 'resources'>;
@@ -6725,10 +6898,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -6811,10 +6984,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.collection.list', 'array_creation_expression'>
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
-				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
@@ -6859,7 +7032,7 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'type.expression.collection.list': {
 			readonly element:
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
@@ -6881,10 +7054,10 @@ export interface JavaMap extends V.GrammarMap {
 			readonly $forms: V.Form<'dimensions' | 'element'>;
 		};
 		readonly 'type.expression.instantiation': {
-			readonly type: V.Read<JavaMap, 'identifier'> | V.Read<JavaMap, 'identifier.qualified'>;
+			readonly type: V.Read<JavaMap, 'identifier'> | V.Read<JavaMap, 'identifier.qualified', 'scoped_type_identifier'>;
 			readonly typeArguments:
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'identifier.qualified', 'scoped_type_identifier'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
@@ -11193,19 +11366,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
 			};
-			readonly typeArguments: {
-				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-			};
 		};
 		readonly 'expression.call.construct': {
 			readonly arguments: {
@@ -12452,6 +12612,7 @@ declare module '@sittir/types/vocabulary' {
 		readonly 'java:package_declaration': T.PackageDeclaration.Parsed;
 		readonly 'java:resource_arm': T.ResourceArm.Parsed;
 		readonly 'java:synchronized_statement': T.SynchronizedStatement.Parsed;
+		readonly 'java:try_statement_catches': T.TryStatementCatches.Parsed;
 		readonly 'java:variable_declarator': T.VariableDeclarator.Parsed;
 		readonly 'java:wildcard': T.Wildcard.Parsed;
 	}

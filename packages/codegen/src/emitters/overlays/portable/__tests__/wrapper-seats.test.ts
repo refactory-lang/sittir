@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { PortableBuildTable, PortableSeat } from '@sittir/types';
+import type { PortableBuildTable, PortableSeat } from '@sittir/model/portable-table';
 import { wrapperSeatsDiffering } from '../build.ts';
 
 const wrapped = (outer: string): PortableSeat => ({ at: [9, 'definition'], kinds: [1], within: [{ builder: outer, key: 'items' }, { builder: 'decorated', key: 'definition', slots: [{ name: 'decorators', steps: [{ key: 'decorators' }], multiple: true, seats: [] }] }] });

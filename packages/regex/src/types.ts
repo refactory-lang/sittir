@@ -2,6 +2,7 @@
 import type {
 	ConfigOf,
 	LooseValue,
+	BareNodesAt,
 	NodeNs,
 	KeywordNs,
 	LayoutNs,
@@ -545,6 +546,9 @@ export interface Pattern {
 	readonly __slotNames__?: {
 		readonly _content: 'content';
 	};
+	readonly __bareNodes__?: {
+		readonly content: never;
+	};
 	readonly __slotHints__?: {
 		readonly content: SlotHint<T.Alternation | T.Term>;
 	};
@@ -571,6 +575,9 @@ export interface Term {
 	readonly __slotNames__?: {
 		readonly _term_group: 'termGroups';
 	};
+	readonly __bareNodes__?: {
+		readonly term_group: _N0;
+	};
 	readonly __slotHints__?: {
 		readonly termGroups: SlotHint<NonEmptyArray<T.TermGroup>, false, true, T.TermGroup.Config>;
 	};
@@ -583,6 +590,9 @@ export interface LookaroundAssertion {
 	readonly _content: LookaheadAssertion | LookbehindAssertion;
 	readonly __slotNames__?: {
 		readonly _content: 'content';
+	};
+	readonly __bareNodes__?: {
+		readonly content: never;
 	};
 	readonly __slotHints__?: {
 		readonly content: SlotHint<T.LookaheadAssertion | T.LookbehindAssertion>;
@@ -605,6 +615,9 @@ export interface LookaheadAssertion {
 	};
 	readonly __wrapperHints__?: {
 		readonly pattern: Pattern;
+	};
+	readonly __bareNodes__?: {
+		readonly pattern: _N1;
 	};
 	readonly __slotHints__?: {
 		readonly operator: SlotHint<NonNullable<T.LookaheadAssertion.Config>['operator']>;
@@ -629,6 +642,9 @@ export interface LookbehindAssertion {
 	};
 	readonly __wrapperHints__?: {
 		readonly pattern: Pattern;
+	};
+	readonly __bareNodes__?: {
+		readonly pattern: _N1;
 	};
 	readonly __slotHints__?: {
 		readonly operator: SlotHint<NonNullable<T.LookbehindAssertion.Config>['operator']>;
@@ -663,6 +679,9 @@ export interface CharacterClass {
 		readonly negation?: BaseBooleanKeyword<'^'>;
 		readonly leading?: BaseBooleanKeyword<'-'>;
 		readonly trailing?: BaseBooleanKeyword<'-'>;
+	};
+	readonly __bareNodes__?: {
+		readonly class_atoms: _N2;
 	};
 	readonly __slotHints__?: {
 		readonly negation: SlotHint<NonNullable<T.CharacterClass.Config>['negation'], true>;
@@ -722,6 +741,10 @@ export interface ClassRange {
 		readonly start: KindEnum<'-', TSKindId.Dash> | ClassCharacter | CharacterClassEscape | ControlEscape;
 		readonly end: KindEnum<'-', TSKindId.Dash> | ClassCharacter | CharacterClassEscape | ControlEscape;
 	};
+	readonly __bareNodes__?: {
+		readonly start: _N3;
+		readonly end: _N3;
+	};
 	readonly __slotHints__?: {
 		readonly start: SlotHint<NonNullable<T.ClassRange.Config>['start']>;
 		readonly end: SlotHint<NonNullable<T.ClassRange.Config>['end']>;
@@ -742,6 +765,9 @@ export interface AnonymousCapturingGroup {
 	};
 	readonly __wrapperHints__?: {
 		readonly pattern: Pattern;
+	};
+	readonly __bareNodes__?: {
+		readonly pattern: _N1;
 	};
 	readonly __slotHints__?: {
 		readonly pattern: SlotHint<NonNullable<T.Pattern>>;
@@ -767,6 +793,9 @@ export interface NamedCapturingGroup {
 	readonly __wrapperHints__?: {
 		readonly pattern: Pattern;
 	};
+	readonly __bareNodes__?: {
+		readonly pattern: _N1;
+	};
 	readonly __slotHints__?: {
 		readonly operator: SlotHint<NonNullable<T.NamedCapturingGroup.Config>['operator']>;
 		readonly groupName: SlotHint<T.GroupName>;
@@ -789,6 +818,9 @@ export interface NonCapturingGroup {
 	};
 	readonly __wrapperHints__?: {
 		readonly pattern: Pattern;
+	};
+	readonly __bareNodes__?: {
+		readonly pattern: _N1;
 	};
 	readonly __slotHints__?: {
 		readonly pattern: SlotHint<NonNullable<T.Pattern>>;
@@ -856,6 +888,9 @@ export interface CountQuantifier {
 	readonly __inputHints__?: {
 		readonly lazy?: BaseBooleanKeyword<'?'>;
 	};
+	readonly __bareNodes__?: {
+		readonly content: never;
+	};
 	readonly __slotHints__?: {
 		readonly content: SlotHint<T.CountQuantifierArm | T.DecimalDigits>;
 		readonly lazy: SlotHint<NonNullable<T.CountQuantifier.Config>['lazy'], true>;
@@ -896,6 +931,9 @@ export interface CharacterClassEscape {
 	readonly _content: CharacterClassEscapeText1 | CharacterClassEscapeArm | UnicodeCharacterEscape;
 	readonly __slotNames__?: {
 		readonly _content: 'content';
+	};
+	readonly __bareNodes__?: {
+		readonly content: never;
 	};
 	readonly __slotHints__?: {
 		readonly content: SlotHint<T.CharacterClassEscapeText1 | T.CharacterClassEscapeArm | T.UnicodeCharacterEscape>;
@@ -988,6 +1026,10 @@ export interface TermGroup {
 			| NamedCapturingGroup
 			| NonCapturingGroup
 			| InlineFlagsGroup;
+	};
+	readonly __bareNodes__?: {
+		readonly content: _N4;
+		readonly quantifier: never;
 	};
 	readonly __slotHints__?: {
 		readonly content: SlotHint<NonNullable<T.TermGroup.Config>['content']>;
@@ -1092,6 +1134,9 @@ export interface InlineFlagsGroupEnable {
 	readonly __wrapperHints__?: {
 		readonly pattern: Pattern;
 	};
+	readonly __bareNodes__?: {
+		readonly pattern: _N1;
+	};
 	readonly __slotHints__?: {
 		readonly enabled: SlotHint<T.Flags>;
 		readonly pattern: SlotHint<NonNullable<T.InlineFlagsGroupEnable.Config>['pattern'], true>;
@@ -1116,6 +1161,9 @@ export interface InlineFlagsGroupToggle {
 	};
 	readonly __wrapperHints__?: {
 		readonly pattern: Pattern;
+	};
+	readonly __bareNodes__?: {
+		readonly pattern: _N1;
 	};
 	readonly __slotHints__?: {
 		readonly enabled: SlotHint<T.Flags>;
@@ -1142,6 +1190,9 @@ export interface InlineFlagsGroupDisable {
 	readonly __wrapperHints__?: {
 		readonly pattern: Pattern;
 	};
+	readonly __bareNodes__?: {
+		readonly pattern: _N1;
+	};
 	readonly __slotHints__?: {
 		readonly disabled: SlotHint<T.Flags>;
 		readonly pattern: SlotHint<NonNullable<T.InlineFlagsGroupDisable.Config>['pattern'], true>;
@@ -1151,6 +1202,49 @@ export interface InlineFlagsGroupDisable {
 	readonly pattern: () => Alternation | Term | undefined;
 }
 
+type _N0 =
+	| TSKindId.AnyCharacter
+	| TSKindId.EndAssertion
+	| TSKindId.BoundaryAssertion
+	| TSKindId.NonBoundaryAssertion
+	| TSKindId.PatternCharacter
+	| TSKindId.DecimalEscape
+	| TSKindId.CharacterClassEscapeText1
+	| TSKindId.ControlLetterEscape
+	| TSKindId.IdentityEscape
+	| TSKindId.StartAssertion
+	| TSKindId.LookaroundAssertion
+	| TSKindId.LookaheadAssertion
+	| TSKindId.LookbehindAssertion
+	| TSKindId.CharacterClass
+	| TSKindId.PosixCharacterClass
+	| TSKindId.PosixClassName
+	| TSKindId.AnonymousCapturingGroup
+	| TSKindId.NamedCapturingGroup
+	| TSKindId.NonCapturingGroup
+	| TSKindId.BackreferenceEscape
+	| TSKindId.NamedGroupBackreference
+	| TSKindId.CharacterClassEscape
+	| TSKindId.UnicodeCharacterEscape
+	| TSKindId.ControlEscape
+	| TSKindId.CharacterClassEscapeArm
+	| TSKindId.InlineFlagsGroupEnable
+	| TSKindId.InlineFlagsGroupToggle
+	| TSKindId.InlineFlagsGroupDisable;
+type _N1 = TSKindId.Alternation | TSKindId.Term;
+type _N2 =
+	| TSKindId.CharacterClassEscapeText1
+	| TSKindId.PosixClassName
+	| TSKindId.UnicodeCharacterEscape
+	| TSKindId.CharacterClassEscapeArm;
+type _N3 = TSKindId.CharacterClassEscapeText1 | TSKindId.UnicodeCharacterEscape | TSKindId.CharacterClassEscapeArm;
+type _N4 =
+	| TSKindId.CharacterClassEscapeText1
+	| TSKindId.LookaheadAssertion
+	| TSKindId.LookbehindAssertion
+	| TSKindId.PosixClassName
+	| TSKindId.UnicodeCharacterEscape
+	| TSKindId.CharacterClassEscapeArm;
 // Leaf node types
 export type AnyCharacter = TSKindId.AnyCharacter;
 
@@ -1731,7 +1825,8 @@ export interface UnicodePropertyValueExpressionNs extends NodeNs<
 	never,
 	TSKindId.UnicodePropertyValueExpression,
 	UnicodePropertyValueExpression.Parsed,
-	never
+	never,
+	'unicode_property_value'
 > {
 	readonly BuildArgs: UnicodePropertyValueExpression.BuildArgs;
 	readonly LooseArgs: UnicodePropertyValueExpression.LooseArgs;
@@ -1762,7 +1857,8 @@ export interface TermGroupNs extends NodeNs<
 	never,
 	TSKindId.TermGroup,
 	TermGroup.Parsed,
-	never
+	never,
+	'content'
 > {
 	readonly BuildArgs: TermGroup.BuildArgs;
 	readonly LooseArgs: TermGroup.LooseArgs;
@@ -1792,7 +1888,8 @@ export interface CountQuantifierArmNs extends NodeNs<
 	never,
 	TSKindId.CountQuantifierArm,
 	CountQuantifierArm.Parsed,
-	never
+	never,
+	'decimal_digits'
 > {
 	readonly BuildArgs: CountQuantifierArm.BuildArgs;
 	readonly LooseArgs: CountQuantifierArm.LooseArgs;
@@ -2326,11 +2423,24 @@ export namespace Term {
 		| [
 				...children:
 					| NonEmptyArgs<
-							LooseValue<T.TermGroup, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap> | T.TermGroup.LooseArgs[0]
+							| LooseValue<
+									T.TermGroup,
+									T.LeafScalarMap,
+									T.LeafStringMap,
+									T.NamespaceMap,
+									BareNodesAt<T.Term, 'term_group'>
+							  >
+							| T.TermGroup.LooseArgs[0]
 					  >
 					| [Admit<T.Term> | T.Term.LooseConfig]
 		  ]
-		| [children: ListItems<NonEmptyArgs<LooseValue<T.TermGroup, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>];
+		| [
+				children: ListItems<
+					NonEmptyArgs<
+						LooseValue<T.TermGroup, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap, BareNodesAt<T.Term, 'term_group'>>
+					>
+				>
+		  ];
 	export type Kind = TSKindId.Term;
 	type NonEmptySlots = Proven<
 		[

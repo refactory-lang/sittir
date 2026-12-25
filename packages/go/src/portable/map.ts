@@ -418,12 +418,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -431,7 +433,8 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralArm9Arm1.Parsed
 				| T.ImaginaryLiteralArm9Arm2.Parsed
 				| T.ImaginaryLiteralArm9Arm3.Parsed
-				| T.IntLiteralArm4.Parsed;
+				| T.IntLiteralArm4.Parsed
+				| T.KeyedElement.Parsed;
 			readonly value:
 				| V.Read<GoMap, 'element.pair'>
 				| V.Read<GoMap, 'expression.binary'>
@@ -487,12 +490,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -500,7 +505,8 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralArm9Arm1.Parsed
 				| T.ImaginaryLiteralArm9Arm2.Parsed
 				| T.ImaginaryLiteralArm9Arm3.Parsed
-				| T.IntLiteralArm4.Parsed;
+				| T.IntLiteralArm4.Parsed
+				| T.KeyedElement.Parsed;
 			readonly $forms: V.Form<'key' | 'value'>;
 		};
 		readonly 'element.spread': {
@@ -558,12 +564,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -629,12 +637,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -697,12 +707,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -768,12 +780,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -836,12 +850,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -907,12 +923,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -975,12 +993,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -1046,12 +1066,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -1114,12 +1136,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -1185,12 +1209,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -1253,12 +1279,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -1324,12 +1352,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -1392,12 +1422,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -1463,12 +1495,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -1531,12 +1565,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -1602,12 +1638,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -1670,12 +1708,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -1741,12 +1781,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -1809,12 +1851,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -1880,12 +1924,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -1948,12 +1994,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -2019,12 +2067,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -2087,12 +2137,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -2158,12 +2210,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -2246,12 +2300,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -2317,12 +2373,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -2385,12 +2443,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -2456,12 +2516,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -2524,12 +2586,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -2595,12 +2659,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -2663,12 +2729,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -2734,12 +2802,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -2802,12 +2872,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -2873,12 +2945,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -2941,12 +3015,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -3012,12 +3088,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -3080,12 +3158,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -3151,12 +3231,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -3219,12 +3301,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -3290,12 +3374,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -3358,12 +3444,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -3429,12 +3517,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -3497,12 +3587,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -3568,12 +3660,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -3636,12 +3730,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -3707,12 +3803,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -3775,12 +3873,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -3846,12 +3946,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -3914,12 +4016,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -3985,12 +4089,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -4053,12 +4159,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -4124,12 +4232,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -4192,12 +4302,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -4263,12 +4375,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -4331,12 +4445,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -4402,12 +4518,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -4470,12 +4588,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -4522,7 +4642,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.collection.struct'>
 				| V.Read<GoMap, 'expression.function'>
 				| V.Read<GoMap, 'expression.instantiation'>
-				| V.Read<GoMap, 'expression.member'>
 				| V.Read<GoMap, 'expression.parenthesized'>
 				| V.Read<GoMap, 'expression.reference'>
 				| V.Read<GoMap, 'expression.slice'>
@@ -4547,12 +4666,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -4705,12 +4826,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -4779,12 +4902,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -4847,12 +4972,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -4918,12 +5045,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -5082,12 +5211,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -5165,12 +5296,15 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
 				| V.Unmapped<'go:send_statement'>
+				| T.AssignmentStatement.Parsed
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -5267,12 +5401,15 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
 				| V.Unmapped<'go:send_statement'>
+				| T.AssignmentStatement.Parsed
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -5335,12 +5472,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -5433,12 +5572,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
+				| T.CallExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
 				| T.FloatLiteralArm4Arm1.Parsed
 				| T.FloatLiteralArm4Arm2.Parsed
 				| T.FloatLiteralArm4Arm3.Parsed
+				| T.FuncLiteral.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
@@ -9167,7 +9308,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.binary.shift.left': 'left';
 				readonly 'expression.binary.shift.right': 'right';
 				readonly 'expression.call': 'call';
-				readonly 'expression.call.member': 'call.member';
+				readonly 'expression.call.member': 'member';
 				readonly 'expression.cast': 'cast';
 				readonly 'expression.cast.conversion': 'conversion';
 				readonly 'expression.collection.list': 'list';

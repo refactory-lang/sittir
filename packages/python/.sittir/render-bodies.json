@@ -193,66 +193,6 @@
 			"field": "assert_statement_after"
 		}
 	],
-	"assignment_eq": [
-		{
-			"kind": "seam",
-			"field": "assignment_eq_before"
-		},
-		{
-			"kind": "slot",
-			"name": "name"
-		},
-		{
-			"kind": "seam",
-			"field": "eq_before"
-		},
-		{
-			"kind": "text",
-			"text": "="
-		},
-		{
-			"kind": "seam",
-			"field": "eq_after"
-		},
-		{
-			"kind": "slot",
-			"name": "value"
-		},
-		{
-			"kind": "seam",
-			"field": "assignment_eq_after"
-		}
-	],
-	"assignment_type": [
-		{
-			"kind": "seam",
-			"field": "assignment_type_before"
-		},
-		{
-			"kind": "slot",
-			"name": "name"
-		},
-		{
-			"kind": "seam",
-			"field": "colon_before"
-		},
-		{
-			"kind": "text",
-			"text": ":"
-		},
-		{
-			"kind": "seam",
-			"field": "colon_after"
-		},
-		{
-			"kind": "slot",
-			"name": "type"
-		},
-		{
-			"kind": "seam",
-			"field": "assignment_type_after"
-		}
-	],
 	"assignment_typed": [
 		{
 			"kind": "seam",
@@ -297,6 +237,66 @@
 		{
 			"kind": "seam",
 			"field": "assignment_typed_after"
+		}
+	],
+	"assignment_uninitialized": [
+		{
+			"kind": "seam",
+			"field": "assignment_uninitialized_before"
+		},
+		{
+			"kind": "slot",
+			"name": "name"
+		},
+		{
+			"kind": "seam",
+			"field": "colon_before"
+		},
+		{
+			"kind": "text",
+			"text": ":"
+		},
+		{
+			"kind": "seam",
+			"field": "colon_after"
+		},
+		{
+			"kind": "slot",
+			"name": "type"
+		},
+		{
+			"kind": "seam",
+			"field": "assignment_uninitialized_after"
+		}
+	],
+	"assignment_untyped": [
+		{
+			"kind": "seam",
+			"field": "assignment_untyped_before"
+		},
+		{
+			"kind": "slot",
+			"name": "name"
+		},
+		{
+			"kind": "seam",
+			"field": "eq_before"
+		},
+		{
+			"kind": "text",
+			"text": "="
+		},
+		{
+			"kind": "seam",
+			"field": "eq_after"
+		},
+		{
+			"kind": "slot",
+			"name": "value"
+		},
+		{
+			"kind": "seam",
+			"field": "assignment_untyped_after"
 		}
 	],
 	"attribute": [
@@ -1761,10 +1761,16 @@
 			"name": "content"
 		}
 	],
-	"except_clause_exception_as": [
+	"except_clause_exception_list": [
+		{
+			"kind": "slot",
+			"name": "value"
+		}
+	],
+	"except_clause_exception_named": [
 		{
 			"kind": "seam",
-			"field": "except_clause_exception_as_before"
+			"field": "except_clause_exception_named_before"
 		},
 		{
 			"kind": "slot",
@@ -1808,13 +1814,7 @@
 		},
 		{
 			"kind": "seam",
-			"field": "except_clause_exception_as_after"
-		}
-	],
-	"except_clause_exception_list": [
-		{
-			"kind": "slot",
-			"name": "value"
+			"field": "except_clause_exception_named_after"
 		}
 	],
 	"exec_statement": [
@@ -2913,6 +2913,19 @@
 		{
 			"kind": "slot",
 			"name": "content"
+		}
+	],
+	"integer_decimal_imaginary": [
+		{
+			"kind": "slot",
+			"name": "content"
+		},
+		{
+			"kind": "adjacent"
+		},
+		{
+			"kind": "slot",
+			"name": "marker"
 		}
 	],
 	"integer_decimal_long": [
@@ -5115,10 +5128,10 @@
 			"name": "item"
 		}
 	],
-	"with_clause_paren": [
+	"with_clause_parenthesized": [
 		{
 			"kind": "seam",
-			"field": "with_clause_paren_before"
+			"field": "with_clause_parenthesized_before"
 		},
 		{
 			"kind": "text",
@@ -5142,7 +5155,7 @@
 		},
 		{
 			"kind": "seam",
-			"field": "with_clause_paren_after"
+			"field": "with_clause_parenthesized_after"
 		}
 	],
 	"with_clause_with_items": [

@@ -860,9 +860,9 @@ export function buildSwitchBody(...args: unknown[]): T.SwitchBody.Bound {
 }
 
 export function buildSwitchSection(config: T.SwitchSection.Config): T.SwitchSection.Bound {
-	const { _switch_section_arm2, _statements } = D.buildSwitchSection$data(config);
+	const { _switch_section_case, _statements } = D.buildSwitchSection$data(config);
 	return stageNode(TSKindId.SwitchSection as const, {
-		_switch_section_arm2,
+		_switch_section_case,
 		_statements
 	}) as unknown as T.SwitchSection.Bound;
 }
@@ -1058,46 +1058,9 @@ export function buildParenthesizedPatternWithDesignation(
 	}) as unknown as T.ParenthesizedPatternWithDesignation.Bound;
 }
 
-export function buildConstantPattern(
-	value: Admit<
-		| T.BinaryExpression
-		| T.DefaultExpression
-		| T.InterpolatedStringExpression
-		| T.ParenthesizedExpression
-		| T.PostfixUnaryExpression
-		| T.PrefixUnaryExpression
-		| T.SizeofExpression
-		| T.TupleExpression
-		| T.TypeofExpression
-		| T.MemberAccessExpression
-		| T.NameInvocationPattern
-		| T.ComplexInvocationExpression
-		| T.CastExpression
-		| T.Identifier
-		| T.GenericName
-		| T.Literal
-	>
-): T.ConstantPattern.Bound {
-	const { _content } = D.buildConstantPattern$data(value);
-	return stageNode(TSKindId.ConstantPattern as const, { _content }) as unknown as T.ConstantPattern.Bound;
-}
-
-export function buildNameInvocationPattern(config: T.NameInvocationPattern.Config): T.NameInvocationPattern.Bound {
-	const { _function, _arguments } = D.buildNameInvocationPattern$data(config, buildArgumentList);
-	return stageNode(TSKindId.NameInvocationPattern as const, {
-		_function,
-		_arguments
-	}) as unknown as T.NameInvocationPattern.Bound;
-}
-
-export function buildComplexInvocationExpression(
-	config: T.ComplexInvocationExpression.Config
-): T.ComplexInvocationExpression.Bound {
-	const { _function, _arguments } = D.buildComplexInvocationExpression$data(config, buildArgumentList);
-	return stageNode(TSKindId.ComplexInvocationExpression as const, {
-		_function,
-		_arguments
-	}) as unknown as T.ComplexInvocationExpression.Bound;
+export function buildConstantPattern(value: Admit<T.Expression>): T.ConstantPattern.Bound {
+	const { _expression } = D.buildConstantPattern$data(value);
+	return stageNode(TSKindId.ConstantPattern as const, { _expression }) as unknown as T.ConstantPattern.Bound;
 }
 
 export const buildDiscard: TSKindId.Discard = TSKindId.Discard;
@@ -1274,11 +1237,46 @@ export function buildPrefixUnaryExpression(config: T.PrefixUnaryExpression.Confi
 }
 
 export function buildPointerIndirectionExpression(
-	value: Admit<T.LvalueExpression>
+	value: Admit<
+		| TSKindId.BaseKeyword
+		| TSKindId.ThisKeyword
+		| T.Identifier
+		| T.GenericName
+		| T.Literal
+		| T.InterpolatedStringExpression
+		| T.ParenthesizedExpression
+		| T.ParenthesizedLvalueExpression
+		| T.TupleExpression
+		| T.MemberAccessExpression
+		| T.ConditionalAccessExpression
+		| T.InvocationExpression
+		| T.ElementAccessExpression
+		| T.PostfixUnaryExpression
+		| T.ObjectCreationExpression
+		| T.ImplicitObjectCreationExpression
+		| T.AnonymousObjectCreationExpression
+		| T.ArrayCreationExpression
+		| T.ImplicitArrayCreationExpression
+		| T.StackallocExpression
+		| T.ImplicitStackallocExpression
+		| T.CollectionExpression
+		| T.AnonymousMethodExpression
+		| T.CheckedExpression
+		| T.DefaultExpression
+		| T.SizeofExpression
+		| T.TypeofExpression
+		| T.MakerefExpression
+		| T.ReftypeExpression
+		| T.RefvalueExpression
+		| T.PrefixUnaryExpression
+		| T.CastExpression
+		| T.AwaitExpression
+		| T.PointerIndirectionExpression
+	>
 ): T.PointerIndirectionExpression.Bound {
-	const { _lvalue_expression } = D.buildPointerIndirectionExpression$data(value);
+	const { _expression } = D.buildPointerIndirectionExpression$data(value);
 	return stageNode(TSKindId.PointerIndirectionExpression as const, {
-		_lvalue_expression
+		_expression
 	}) as unknown as T.PointerIndirectionExpression.Bound;
 }
 
@@ -2495,19 +2493,6 @@ export function buildForStatementConditionsInitializer(...args: unknown[]): T.Fo
 	}) as unknown as T.ForStatementConditionsInitializer.Bound;
 }
 
-export function buildSwitchSectionArm1(config: T.SwitchSectionArm1.Config): T.SwitchSectionArm1.Bound {
-	const { _pattern, _when_clause } = D.buildSwitchSectionArm1$data(config, buildWhenClause);
-	return stageNode(TSKindId.SwitchSectionArm1 as const, {
-		_pattern,
-		_when_clause
-	}) as unknown as T.SwitchSectionArm1.Bound;
-}
-
-export function buildSwitchSectionArm2(value: Admit<T.Expression | T.SwitchSectionArm1>): T.SwitchSectionArm2.Bound {
-	const { _content } = D.buildSwitchSectionArm2$data(value);
-	return stageNode(TSKindId.SwitchSectionArm2 as const, { _content }) as unknown as T.SwitchSectionArm2.Bound;
-}
-
 export function buildListPatternElements(...args: unknown[]) {
 	const _optsFirst =
 		typeof args[0] === 'object' &&
@@ -2520,12 +2505,12 @@ export function buildListPatternElements(...args: unknown[]) {
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
 	const elements = (isNodeValue(given[0]) ? given : restItems(given)) as unknown as NonEmptyArray<
-		Admit<T.Pattern | TSKindId.DotDot>
+		Admit<T.Pattern | T.SlicePattern | TSKindId.DotDot>
 	>;
 	return _buildListPatternElements(elements, options);
 }
 function _buildListPatternElements(
-	elements: NonEmptyArray<Admit<T.Pattern | TSKindId.DotDot>>,
+	elements: NonEmptyArray<Admit<T.Pattern | T.SlicePattern | TSKindId.DotDot>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.ListPatternElements.Bound {
 	const { _item, _delimiter } = D.buildListPatternElements$data(elements, options);
@@ -2790,6 +2775,11 @@ export function buildAnonymousObjectMemberDeclaratorArm(
 	}) as unknown as T.AnonymousObjectMemberDeclaratorArm.Bound;
 }
 
+export function buildSlicePattern(value: Admit<T.Pattern>): T.SlicePattern.Bound {
+	const { _pattern } = D.buildSlicePattern$data(value);
+	return stageNode(TSKindId.SlicePattern as const, { _pattern }) as unknown as T.SlicePattern.Bound;
+}
+
 export const buildRefReadonly: TSKindId.RefReadonly = TSKindId.RefReadonly;
 
 export function buildOrdering(config: ConfigOf<T.Ordering>): T.Ordering.Bound {
@@ -2965,6 +2955,14 @@ export function buildRecordBasePrimaryConstructor(
 export function buildUsingDirectiveAlias(config: T.UsingDirectiveAlias.Config): T.UsingDirectiveAlias.Bound {
 	const { _name, _type } = D.buildUsingDirectiveAlias$data(config);
 	return stageNode(TSKindId.UsingDirectiveAlias as const, { _name, _type }) as unknown as T.UsingDirectiveAlias.Bound;
+}
+
+export function buildSwitchSectionCase(config: T.SwitchSectionCase.Config): T.SwitchSectionCase.Bound {
+	const { _pattern, _when_clause } = D.buildSwitchSectionCase$data(config, buildWhenClause);
+	return stageNode(TSKindId.SwitchSectionCase as const, {
+		_pattern,
+		_when_clause
+	}) as unknown as T.SwitchSectionCase.Bound;
 }
 
 export function buildInterpolationRegularStart(text: string): LeafLiteral<T.InterpolationRegularStart.Bound['$type']> {
@@ -3932,9 +3930,9 @@ export const draftKinds: DraftKinds = {
 	},
 	[TSKindId.SwitchSection]: {
 		build: (slots) =>
-			R.buildSwitchSection({ switchSectionArm2: slots._switch_section_arm2, statements: slots._statements } as never),
+			R.buildSwitchSection({ switchSectionCase: slots._switch_section_case, statements: slots._statements } as never),
 		many: ['statements'],
-		units: ['switchSectionArm2', 'statements']
+		units: ['switchSectionCase', 'statements']
 	},
 	[TSKindId.ThrowStatement]: {
 		build: (slots) => R.buildThrowStatement(slots._expression as never),
@@ -4056,18 +4054,8 @@ export const draftKinds: DraftKinds = {
 		properties: { variableDesignation: { list: TSKindId.ParenthesizedVariableDesignation } }
 	},
 	[TSKindId.ConstantPattern]: {
-		build: (slots) => R.buildConstantPattern(slots._content as never),
-		units: ['content'],
-		properties: { content: { list: TSKindId.TupleExpression } }
-	},
-	[TSKindId.NameInvocationPattern]: {
-		build: (slots) => R.buildNameInvocationPattern({ function: slots._function, arguments: slots._arguments } as never),
-		properties: { arguments: { via: [[TSKindId.ArgumentList, 'arguments']] } }
-	},
-	[TSKindId.ComplexInvocationExpression]: {
-		build: (slots) =>
-			R.buildComplexInvocationExpression({ function: slots._function, arguments: slots._arguments } as never),
-		properties: { arguments: { via: [[TSKindId.ArgumentList, 'arguments']] } }
+		build: (slots) => R.buildConstantPattern(slots._expression as never),
+		units: ['expression']
 	},
 	[TSKindId.ParenthesizedPattern]: {
 		build: (slots) => R.buildParenthesizedPattern(slots._pattern as never),
@@ -4097,6 +4085,7 @@ export const draftKinds: DraftKinds = {
 			} as never),
 		units: ['type', 'variableDesignation'],
 		properties: {
+			type: { list: TSKindId.TupleType },
 			positionalPatternClause: { list: TSKindId.PositionalPatternClause },
 			propertyPatternClause: { list: TSKindId.PropertyPatternClause },
 			variableDesignation: { list: TSKindId.ParenthesizedVariableDesignation }
@@ -4135,7 +4124,10 @@ export const draftKinds: DraftKinds = {
 		build: (slots) =>
 			R.buildDeclarationPattern({ type: slots._type, variableDesignation: slots._variable_designation } as never),
 		units: ['type', 'variableDesignation'],
-		properties: { variableDesignation: { list: TSKindId.ParenthesizedVariableDesignation } }
+		properties: {
+			type: { list: TSKindId.TupleType },
+			variableDesignation: { list: TSKindId.ParenthesizedVariableDesignation }
+		}
 	},
 	[TSKindId.VariableDesignation]: {
 		build: (slots) => R.buildVariableDesignation(slots._content as never),
@@ -4173,8 +4165,8 @@ export const draftKinds: DraftKinds = {
 		units: ['expression']
 	},
 	[TSKindId.PointerIndirectionExpression]: {
-		build: (slots) => R.buildPointerIndirectionExpression(slots._lvalue_expression as never),
-		units: ['lvalueExpression']
+		build: (slots) => R.buildPointerIndirectionExpression(slots._expression as never),
+		units: ['expression']
 	},
 	[TSKindId.QueryExpression]: {
 		build: (slots) =>
@@ -4888,15 +4880,6 @@ export const draftKinds: DraftKinds = {
 		many: ['contents'],
 		units: ['contents']
 	},
-	[TSKindId.SwitchSectionArm1]: {
-		build: (slots) => R.buildSwitchSectionArm1({ pattern: slots._pattern, whenClause: slots._when_clause } as never),
-		units: ['pattern'],
-		properties: { whenClause: { via: [[TSKindId.WhenClause, 'expression']] } }
-	},
-	[TSKindId.SwitchSectionArm2]: {
-		build: (slots) => R.buildSwitchSectionArm2(slots._content as never),
-		units: ['content']
-	},
 	[TSKindId.ListPatternElements]: {
 		build: (slots, options) =>
 			R.buildListPatternElements({ delimiter: slots._delimiter, ...options } as never, (slots._item ?? []) as never),
@@ -5031,6 +5014,7 @@ export const draftKinds: DraftKinds = {
 				'AnonymousObjectMemberDeclaratorArm.name'
 			)
 	},
+	[TSKindId.SlicePattern]: { build: (slots) => R.buildSlicePattern(slots._pattern as never), units: ['pattern'] },
 	[TSKindId.Ordering]: {
 		build: (slots) => R.buildOrdering({ expression: slots._expression, direction: slots._direction } as never),
 		units: ['expression']
@@ -5133,6 +5117,11 @@ export const draftKinds: DraftKinds = {
 		units: ['type'],
 		name: (text) =>
 			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'UsingDirectiveAlias.name')
+	},
+	[TSKindId.SwitchSectionCase]: {
+		build: (slots) => R.buildSwitchSectionCase({ pattern: slots._pattern, whenClause: slots._when_clause } as never),
+		units: ['pattern'],
+		properties: { whenClause: { via: [[TSKindId.WhenClause, 'expression']] } }
 	},
 	[TSKindId.ElementBindingExpression]: {
 		build: (slots) => R.buildElementBindingExpression(slots._arguments as never),

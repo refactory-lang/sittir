@@ -5717,6 +5717,206 @@ impl ::sittir_core::render::Render for CallExpressionContentNodeSlotRecord<'_> {
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[node(choice, stamp = kind::decided_kind, view = TypeConversionExpressionTypeNodeSlotRecord)]
+pub enum TypeConversionExpressionTypeNodeSlot {
+    #[kind(kind::IDENTIFIER)]
+    Identifier(IdentifierNode),
+    #[kind(kind::GENERIC_TYPE)]
+    GenericType(GenericTypeNode),
+    #[kind(kind::QUALIFIED_TYPE)]
+    QualifiedType(QualifiedTypeNode),
+    #[kind(kind::STRUCT_TYPE)]
+    StructType(StructTypeNode),
+    #[kind(kind::INTERFACE_TYPE)]
+    InterfaceType(InterfaceTypeNode),
+    #[kind(kind::ARRAY_TYPE)]
+    ArrayType(ArrayTypeNode),
+    #[kind(kind::SLICE_TYPE)]
+    SliceType(SliceTypeNode),
+    #[kind(kind::MAP_TYPE)]
+    MapType(MapTypeNode),
+    #[kind(kind::CHANNEL_TYPE_BIDIRECTIONAL)]
+    ChannelTypeBidirectional(ChannelTypeBidirectionalNode),
+    #[kind(kind::CHANNEL_TYPE_SEND_ONLY)]
+    ChannelTypeSendOnly(ChannelTypeSendOnlyNode),
+    #[kind(kind::FUNCTION_TYPE)]
+    FunctionType(FunctionTypeNode),
+    #[kind(kind::NEGATED_TYPE)]
+    NegatedType(NegatedTypeNode),
+    #[kind(kind::PARENTHESIZED_TYPE)]
+    ParenthesizedType(ParenthesizedTypeNode),
+    #[node(verbatim)]
+    Verbatim(VerbatimNode),
+}
+
+impl ::sittir_core::prepare::Prepare for TypeConversionExpressionTypeNodeSlot {
+    fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
+        match self {
+            TypeConversionExpressionTypeNodeSlot::Identifier(t) => t.prepare(ctx),
+            TypeConversionExpressionTypeNodeSlot::GenericType(t) => t.prepare(ctx),
+            TypeConversionExpressionTypeNodeSlot::QualifiedType(t) => t.prepare(ctx),
+            TypeConversionExpressionTypeNodeSlot::StructType(t) => t.prepare(ctx),
+            TypeConversionExpressionTypeNodeSlot::InterfaceType(t) => t.prepare(ctx),
+            TypeConversionExpressionTypeNodeSlot::ArrayType(t) => t.prepare(ctx),
+            TypeConversionExpressionTypeNodeSlot::SliceType(t) => t.prepare(ctx),
+            TypeConversionExpressionTypeNodeSlot::MapType(t) => t.prepare(ctx),
+            TypeConversionExpressionTypeNodeSlot::ChannelTypeBidirectional(t) => t.prepare(ctx),
+            TypeConversionExpressionTypeNodeSlot::ChannelTypeSendOnly(t) => t.prepare(ctx),
+            TypeConversionExpressionTypeNodeSlot::FunctionType(t) => t.prepare(ctx),
+            TypeConversionExpressionTypeNodeSlot::NegatedType(t) => t.prepare(ctx),
+            TypeConversionExpressionTypeNodeSlot::ParenthesizedType(t) => t.prepare(ctx),
+            TypeConversionExpressionTypeNodeSlot::Verbatim(t) => t.prepare(ctx),
+        }
+    }
+    fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
+        match self {
+            TypeConversionExpressionTypeNodeSlot::Identifier(t) => t.gap_edges(),
+            TypeConversionExpressionTypeNodeSlot::GenericType(t) => t.gap_edges(),
+            TypeConversionExpressionTypeNodeSlot::QualifiedType(t) => t.gap_edges(),
+            TypeConversionExpressionTypeNodeSlot::StructType(t) => t.gap_edges(),
+            TypeConversionExpressionTypeNodeSlot::InterfaceType(t) => t.gap_edges(),
+            TypeConversionExpressionTypeNodeSlot::ArrayType(t) => t.gap_edges(),
+            TypeConversionExpressionTypeNodeSlot::SliceType(t) => t.gap_edges(),
+            TypeConversionExpressionTypeNodeSlot::MapType(t) => t.gap_edges(),
+            TypeConversionExpressionTypeNodeSlot::ChannelTypeBidirectional(t) => t.gap_edges(),
+            TypeConversionExpressionTypeNodeSlot::ChannelTypeSendOnly(t) => t.gap_edges(),
+            TypeConversionExpressionTypeNodeSlot::FunctionType(t) => t.gap_edges(),
+            TypeConversionExpressionTypeNodeSlot::NegatedType(t) => t.gap_edges(),
+            TypeConversionExpressionTypeNodeSlot::ParenthesizedType(t) => t.gap_edges(),
+            TypeConversionExpressionTypeNodeSlot::Verbatim(t) => t.gap_edges(),
+        }
+    }
+    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
+        match self {
+            TypeConversionExpressionTypeNodeSlot::Identifier(t) => t.snapshot_edge(),
+            TypeConversionExpressionTypeNodeSlot::GenericType(t) => t.snapshot_edge(),
+            TypeConversionExpressionTypeNodeSlot::QualifiedType(t) => t.snapshot_edge(),
+            TypeConversionExpressionTypeNodeSlot::StructType(t) => t.snapshot_edge(),
+            TypeConversionExpressionTypeNodeSlot::InterfaceType(t) => t.snapshot_edge(),
+            TypeConversionExpressionTypeNodeSlot::ArrayType(t) => t.snapshot_edge(),
+            TypeConversionExpressionTypeNodeSlot::SliceType(t) => t.snapshot_edge(),
+            TypeConversionExpressionTypeNodeSlot::MapType(t) => t.snapshot_edge(),
+            TypeConversionExpressionTypeNodeSlot::ChannelTypeBidirectional(t) => t.snapshot_edge(),
+            TypeConversionExpressionTypeNodeSlot::ChannelTypeSendOnly(t) => t.snapshot_edge(),
+            TypeConversionExpressionTypeNodeSlot::FunctionType(t) => t.snapshot_edge(),
+            TypeConversionExpressionTypeNodeSlot::NegatedType(t) => t.snapshot_edge(),
+            TypeConversionExpressionTypeNodeSlot::ParenthesizedType(t) => t.snapshot_edge(),
+            TypeConversionExpressionTypeNodeSlot::Verbatim(t) => t.snapshot_edge(),
+        }
+    }
+    fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
+        match self {
+            TypeConversionExpressionTypeNodeSlot::Identifier(t) => t.source_coordinate(),
+            TypeConversionExpressionTypeNodeSlot::GenericType(t) => t.source_coordinate(),
+            TypeConversionExpressionTypeNodeSlot::QualifiedType(t) => t.source_coordinate(),
+            TypeConversionExpressionTypeNodeSlot::StructType(t) => t.source_coordinate(),
+            TypeConversionExpressionTypeNodeSlot::InterfaceType(t) => t.source_coordinate(),
+            TypeConversionExpressionTypeNodeSlot::ArrayType(t) => t.source_coordinate(),
+            TypeConversionExpressionTypeNodeSlot::SliceType(t) => t.source_coordinate(),
+            TypeConversionExpressionTypeNodeSlot::MapType(t) => t.source_coordinate(),
+            TypeConversionExpressionTypeNodeSlot::ChannelTypeBidirectional(t) => t.source_coordinate(),
+            TypeConversionExpressionTypeNodeSlot::ChannelTypeSendOnly(t) => t.source_coordinate(),
+            TypeConversionExpressionTypeNodeSlot::FunctionType(t) => t.source_coordinate(),
+            TypeConversionExpressionTypeNodeSlot::NegatedType(t) => t.source_coordinate(),
+            TypeConversionExpressionTypeNodeSlot::ParenthesizedType(t) => t.source_coordinate(),
+            TypeConversionExpressionTypeNodeSlot::Verbatim(t) => t.source_coordinate(),
+        }
+    }
+    fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
+        Some(::sittir_core::read::read_coordinate(cursor, ctx))
+    }
+    fn reads_record(grammar: ::sittir_core::types::KindId, display: ::sittir_core::types::KindId) -> bool {
+        <Self as ::sittir_core::read::ReadNode>::router(grammar, display).is_some()
+    }
+}
+
+impl ::sittir_core::view::KindOf for TypeConversionExpressionTypeNodeSlot {
+    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
+        match self {
+            Self::Identifier(inner) => inner.kind_in(kinds),
+            Self::GenericType(inner) => inner.kind_in(kinds),
+            Self::QualifiedType(inner) => inner.kind_in(kinds),
+            Self::StructType(inner) => inner.kind_in(kinds),
+            Self::InterfaceType(inner) => inner.kind_in(kinds),
+            Self::ArrayType(inner) => inner.kind_in(kinds),
+            Self::SliceType(inner) => inner.kind_in(kinds),
+            Self::MapType(inner) => inner.kind_in(kinds),
+            Self::ChannelTypeBidirectional(inner) => inner.kind_in(kinds),
+            Self::ChannelTypeSendOnly(inner) => inner.kind_in(kinds),
+            Self::FunctionType(inner) => inner.kind_in(kinds),
+            Self::NegatedType(inner) => inner.kind_in(kinds),
+            Self::ParenthesizedType(inner) => inner.kind_in(kinds),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1)].iter().any(|k| kinds.contains(k)),
+        }
+    }
+}
+
+impl ::sittir_core::render::Render for TypeConversionExpressionTypeNodeSlot {
+    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+        match self {
+            TypeConversionExpressionTypeNodeSlot::Identifier(inner) => inner.render(w),
+            TypeConversionExpressionTypeNodeSlot::GenericType(inner) => inner.render(w),
+            TypeConversionExpressionTypeNodeSlot::QualifiedType(inner) => inner.render(w),
+            TypeConversionExpressionTypeNodeSlot::StructType(inner) => inner.render(w),
+            TypeConversionExpressionTypeNodeSlot::InterfaceType(inner) => inner.render(w),
+            TypeConversionExpressionTypeNodeSlot::ArrayType(inner) => inner.render(w),
+            TypeConversionExpressionTypeNodeSlot::SliceType(inner) => inner.render(w),
+            TypeConversionExpressionTypeNodeSlot::MapType(inner) => inner.render(w),
+            TypeConversionExpressionTypeNodeSlot::ChannelTypeBidirectional(inner) => inner.render(w),
+            TypeConversionExpressionTypeNodeSlot::ChannelTypeSendOnly(inner) => inner.render(w),
+            TypeConversionExpressionTypeNodeSlot::FunctionType(inner) => inner.render(w),
+            TypeConversionExpressionTypeNodeSlot::NegatedType(inner) => inner.render(w),
+            TypeConversionExpressionTypeNodeSlot::ParenthesizedType(inner) => inner.render(w),
+            TypeConversionExpressionTypeNodeSlot::Verbatim(inner) => inner.render(w),
+        }
+    }
+}
+
+::sittir_core::records_codec! {
+impl ::sittir_core::view::KindOf for TypeConversionExpressionTypeNodeSlotRecord<'_> {
+    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
+        match self {
+            Self::Identifier(inner) => inner.kind_in(kinds),
+            Self::GenericType(inner) => inner.kind_in(kinds),
+            Self::QualifiedType(inner) => inner.kind_in(kinds),
+            Self::StructType(inner) => inner.kind_in(kinds),
+            Self::InterfaceType(inner) => inner.kind_in(kinds),
+            Self::ArrayType(inner) => inner.kind_in(kinds),
+            Self::SliceType(inner) => inner.kind_in(kinds),
+            Self::MapType(inner) => inner.kind_in(kinds),
+            Self::ChannelTypeBidirectional(inner) => inner.kind_in(kinds),
+            Self::ChannelTypeSendOnly(inner) => inner.kind_in(kinds),
+            Self::FunctionType(inner) => inner.kind_in(kinds),
+            Self::NegatedType(inner) => inner.kind_in(kinds),
+            Self::ParenthesizedType(inner) => inner.kind_in(kinds),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1)].iter().any(|k| kinds.contains(k)),
+        }
+    }
+}
+
+impl ::sittir_core::render::Render for TypeConversionExpressionTypeNodeSlotRecord<'_> {
+    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+        match self {
+            TypeConversionExpressionTypeNodeSlotRecord::Identifier(inner) => inner.render(w),
+            TypeConversionExpressionTypeNodeSlotRecord::GenericType(inner) => inner.render(w),
+            TypeConversionExpressionTypeNodeSlotRecord::QualifiedType(inner) => inner.render(w),
+            TypeConversionExpressionTypeNodeSlotRecord::StructType(inner) => inner.render(w),
+            TypeConversionExpressionTypeNodeSlotRecord::InterfaceType(inner) => inner.render(w),
+            TypeConversionExpressionTypeNodeSlotRecord::ArrayType(inner) => inner.render(w),
+            TypeConversionExpressionTypeNodeSlotRecord::SliceType(inner) => inner.render(w),
+            TypeConversionExpressionTypeNodeSlotRecord::MapType(inner) => inner.render(w),
+            TypeConversionExpressionTypeNodeSlotRecord::ChannelTypeBidirectional(inner) => inner.render(w),
+            TypeConversionExpressionTypeNodeSlotRecord::ChannelTypeSendOnly(inner) => inner.render(w),
+            TypeConversionExpressionTypeNodeSlotRecord::FunctionType(inner) => inner.render(w),
+            TypeConversionExpressionTypeNodeSlotRecord::NegatedType(inner) => inner.render(w),
+            TypeConversionExpressionTypeNodeSlotRecord::ParenthesizedType(inner) => inner.render(w),
+            TypeConversionExpressionTypeNodeSlotRecord::Verbatim(inner) => inner.render(w),
+        }
+    }
+}
+}
+
+#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum TypeConversionExpressionTrailingCommaNodeSlot {
     #[kind(kind::COMMA)]
@@ -14029,7 +14229,7 @@ pub struct TypeConversionExpressionNode {
     height: u16,
     #[wire(key = "_type")]
     #[slot(number = 0, field = field::TYPE, word = 2)]
-    pub type_: ::sittir_core::SlotValue<Box<TypeNode>>,
+    pub type_: ::sittir_core::SlotValue<Box<TypeConversionExpressionTypeNodeSlot>>,
     #[wire(key = "_operand")]
     #[slot(number = 1, field = field::OPERAND, word = 3)]
     pub operand: ::sittir_core::SlotValue<Box<ExpressionNode>>,
@@ -24232,6 +24432,26 @@ impl ::sittir_core::prepare::SeatTarget for CallExpressionContentNodeSlot {
     }
 }
 
+impl ::sittir_core::prepare::SeatTarget for TypeConversionExpressionTypeNodeSlot {
+    fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
+        match self {
+            Self::GenericType(t) => t.seat_target(table, ctx),
+            Self::QualifiedType(t) => t.seat_target(table, ctx),
+            Self::StructType(t) => t.seat_target(table, ctx),
+            Self::InterfaceType(t) => t.seat_target(table, ctx),
+            Self::ArrayType(t) => t.seat_target(table, ctx),
+            Self::SliceType(t) => t.seat_target(table, ctx),
+            Self::MapType(t) => t.seat_target(table, ctx),
+            Self::ChannelTypeBidirectional(t) => t.seat_target(table, ctx),
+            Self::ChannelTypeSendOnly(t) => t.seat_target(table, ctx),
+            Self::FunctionType(t) => t.seat_target(table, ctx),
+            Self::NegatedType(t) => t.seat_target(table, ctx),
+            Self::ParenthesizedType(t) => t.seat_target(table, ctx),
+            Self::Identifier { .. } | Self::Verbatim { .. } => None,
+        }
+    }
+}
+
 impl ::sittir_core::prepare::SeatTarget for CompositeLiteralTypeNodeSlot {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         match self {
@@ -24576,6 +24796,7 @@ fn render_var_spec<N: VarSpecFields + ?Sized>(node: &N, w: &mut dyn ::sittir_cor
         w.text("=")?;
         w.site_at(options::SITE_VAR_SPEC_EQ_AFTER);
     }
+    w.join_arm(::sittir_core::render::JoinArm::NEXT);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_content", ::sittir_core::types::ItemIndex(0), w, |w| content.render(w))?;
     w.edge(::sittir_core::types::KindId(143), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -25715,6 +25936,7 @@ fn render_unary_expression<N: UnaryExpressionFields + ?Sized>(node: &N, w: &mut 
     let operand = node.operand();
     let operator = node.operator();
     w.edge(::sittir_core::types::KindId(224), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT);
     if operator.kind_in(&*w, &[::sittir_core::types::KindId(49)]) { w.site_at(options::SITE_UNARY_EXPRESSION_PLUS_BEFORE); }
     if operator.kind_in(&*w, &[::sittir_core::types::KindId(50)]) { w.site_at(options::SITE_UNARY_EXPRESSION_DASH_BEFORE); }
     if operator.kind_in(&*w, &[::sittir_core::types::KindId(51)]) { w.site_at(options::SITE_UNARY_EXPRESSION_BANG_BEFORE); }
@@ -25737,6 +25959,7 @@ fn render_binary_expression<N: BinaryExpressionFields + ?Sized>(node: &N, w: &mu
     w.edge(::sittir_core::types::KindId(225), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_left", ::sittir_core::types::ItemIndex(0), w, |w| left.render(w))?;
     w.site_at(options::SITE_BINARY_EXPRESSION_OPERATOR_BEFORE);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_operator", ::sittir_core::types::ItemIndex(0), w, |w| operator.render(w))?;
     w.site_at(options::SITE_BINARY_EXPRESSION_OPERATOR_AFTER);
     w.join_arm(::sittir_core::render::JoinArm::BOTH);
@@ -28662,7 +28885,7 @@ const _: () = assert!(::core::mem::size_of::<VarSpecNode>() > 256, "VarSpecNode 
 const _: () = assert!(::core::mem::size_of::<VariadicArgumentNode>() <= 256, "VariadicArgumentNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<VariadicParameterDeclarationNode>() <= 256, "VariadicParameterDeclarationNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 
-::sittir_core::grammar_nodes!(TriviaNode; AnyNode, TypeNode, SimpleTypeNode, ChannelTypeNode, StatementNode, SimpleStatementNode, ExpressionNode, IntLiteralNode, FloatLiteralNode, ImaginaryLiteralNode, RuneLiteralNode, FloatLiteralArm4Node, ImaginaryLiteralArm9Node, RuneLiteralEscapedNode, SourceFileElementsNodeSlot, SourceFileTopLevelDeclarationNodeSlot, ImportDeclarationContentNodeSlot, ImportSpecNameNodeSlot, ImportSpecModuleNodeSlot, ConstDeclarationContentNodeSlot, VarDeclarationContentNodeSlot, VarSpecContentNodeSlot, FunctionDeclarationReturnTypeNodeSlot, TypeDeclarationContentNodeSlot, GenericTypeTypeNodeSlot, StatementListContentNodeSlot, AssignmentStatementOperatorNodeSlot, IfStatementAlternativeNodeSlot, ForStatementContentNodeSlot, ExpressionSwitchStatementElementsNodeSlot, TypeSwitchStatementElementsNodeSlot, SelectStatementElementsNodeSlot, CommunicationCaseCommunicationNodeSlot, CallExpressionContentNodeSlot, TypeConversionExpressionTrailingCommaNodeSlot, CompositeLiteralTypeNodeSlot, LiteralElementContentNodeSlot, UnaryExpressionOperatorNodeSlot, BinaryExpressionOperatorNodeSlot, InterpretedStringLiteralElementsNodeSlot, SourceFileArm1TerminatorNodeSlot, ParameterListElementsItemNodeSlot, TypeDeclarationElementsItemNodeSlot, InterfaceElemsItemNodeSlot, ArgumentListElementsItemNodeSlot, LiteralValueElementsItemNodeSlot, FieldDeclarationArmTypeNodeSlot, ReceiveStatementGroupOperatorNodeSlot, SourceFileNode, SourceFileTextNode, PackageClauseNode, ImportDeclarationNode, ImportSpecNode, DotNode, BlankIdentifierNode, ImportSpecListNode, ConstDeclarationNode, ConstSpecNode, VarDeclarationNode, VarSpecNode, VarSpecListNode, FunctionDeclarationNode, MethodDeclarationNode, TypeParameterListNode, TypeParameterDeclarationNode, ParameterListNode, ParameterDeclarationNode, VariadicParameterDeclarationNode, TypeAliasNode, TypeDeclarationNode, TypeSpecNode, ExpressionListNode, ParenthesizedTypeNode, GenericTypeNode, TypeArgumentsNode, PointerTypeNode, ArrayTypeNode, ImplicitLengthArrayTypeNode, SliceTypeNode, StructTypeNode, NegatedTypeNode, FieldDeclarationListNode, FieldDeclarationNode, InterfaceTypeNode, MethodElemNode, TypeElemNode, MapTypeNode, FunctionTypeNode, BlockNode, StatementListNode, EmptyStatementNode, ExpressionStatementNode, SendStatementNode, ReceiveStatementNode, IncStatementNode, DecStatementNode, AssignmentStatementNode, ShortVarDeclarationNode, LabeledStatementNode, EmptyLabeledStatementNode, FallthroughStatementNode, BreakStatementNode, ContinueStatementNode, GotoStatementNode, ReturnStatementNode, GoStatementNode, DeferStatementNode, IfStatementNode, ForStatementNode, ForClauseNode, RangeClauseNode, ExpressionSwitchStatementNode, ExpressionCaseNode, DefaultCaseNode, TypeSwitchStatementNode, TypeCaseNode, SelectStatementNode, CommunicationCaseNode, ParenthesizedExpressionNode, CallExpressionNode, VariadicArgumentNode, SpecialArgumentListNode, ArgumentListNode, SelectorExpressionNode, IndexExpressionNode, SliceExpressionNode, TypeAssertionExpressionNode, TypeConversionExpressionNode, TypeInstantiationExpressionNode, CompositeLiteralNode, LiteralValueNode, LiteralElementNode, KeyedElementNode, FuncLiteralNode, UnaryExpressionNode, BinaryExpressionNode, QualifiedTypeNode, IdentifierNode, RawStringLiteralNode, InterpretedStringLiteralNode, NilNode, TrueNode, FalseNode, IotaNode, RawStringLiteralContentNode, InterpretedStringLiteralContentNode, EscapeSequenceArm1Node, EscapeSequenceArm2Node, EscapeSequenceArm3Node, EscapeSequenceArm4Node, EscapeSequenceArm5Node, IntLiteralArm1Node, IntLiteralArm2Node, IntLiteralArm3Node, IntLiteralArm4Node, IntLiteralArm5Node, FloatLiteralArm1Node, FloatLiteralArm2Node, FloatLiteralArm3Node, FloatLiteralArm4Arm1Node, FloatLiteralArm4Arm2Node, FloatLiteralArm4Arm3Node, ImaginaryLiteralArm1Node, ImaginaryLiteralArm2Node, ImaginaryLiteralArm3Node, ImaginaryLiteralArm4Node, ImaginaryLiteralArm5Node, ImaginaryLiteralArm6Node, ImaginaryLiteralArm7Node, ImaginaryLiteralArm8Node, ImaginaryLiteralArm9Arm1Node, ImaginaryLiteralArm9Arm2Node, ImaginaryLiteralArm9Arm3Node, CommentArm1Node, CommentArm2Node, SourceFileArm1Node, SourceFileArm2Node, ImportSpecsNode, TypeParameterDeclarationsNode, ParameterListElementsNode, TypeDeclarationElementsNode, TypeElemsNode, FieldDeclarationsNode, InterfaceElemsNode, StatementsNode, CallExpressionArm1Node, CallExpressionArm2Node, ArgumentListElementsNode, TypesNode, LiteralValueElementsNode, ImportSpecListArmNode, ImportSpecListGroupNode, ConstDeclarationArmNode, ConstSpecGroupNode, VarSpecArmNode, TypeDeclarationGroupNode, TypeDeclarationArmNode, FieldDeclarationListGroupNode, FieldDeclarationArmNode, InterfaceTypeGroupNode, StatementListGroupNode, StatementListArmNode, ReceiveStatementGroupNode, SpecialArgumentListGroupNode, ChannelTypeBidirectionalNode, ChannelTypeSendOnlyNode, ChannelTypeReceiveOnlyNode, RuneLiteralPlainNode, RuneLiteralEscapedHexByteNode, RuneLiteralEscapedOctalByteNode, RuneLiteralEscapedLittleUNode, RuneLiteralEscapedBigUNode, RuneLiteralEscapedCharNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, IndentNode, DedentNode, PackageKeywordNode, ImportKeywordNode, DotPunctuationNode, LparenNode, RparenNode, ConstKeywordNode, VarKeywordNode, EqNode, FuncKeywordNode, LbrackNode, RbrackNode, DotDotDotNode, TypeKeywordNode, StarNode, StructKeywordNode, TildeNode, LbraceNode, RbraceNode, InterfaceKeywordNode, MapKeywordNode, SemiNode, LtDashNode, PlusPlusNode, DashDashNode, StarEqNode, SlashEqNode, PercentEqNode, LtLtEqNode, GtGtEqNode, AmpEqNode, AmpCaretEqNode, PlusEqNode, DashEqNode, PipeEqNode, CaretEqNode, ColonEqNode, ColonNode, FallthroughKeywordNode, BreakKeywordNode, ContinueKeywordNode, GotoKeywordNode, ReturnKeywordNode, GoKeywordNode, DeferKeywordNode, IfKeywordNode, ElseKeywordNode, ForKeywordNode, RangeKeywordNode, SwitchKeywordNode, CaseKeywordNode, DefaultKeywordNode, SelectKeywordNode, CommaNode, PlusNode, DashNode, BangNode, CaretNode, AmpNode, SlashNode, PercentNode, LtLtNode, GtGtNode, AmpCaretNode, PipeNode, EqEqNode, BangEqNode, LtNode, LtEqNode, GtNode, GtEqNode, AmpAmpNode, PipePipeNode, BquoteNode, DquoteNode, NullNode, ChanKeywordNode, TriviaNode);
+::sittir_core::grammar_nodes!(TriviaNode; AnyNode, TypeNode, SimpleTypeNode, ChannelTypeNode, StatementNode, SimpleStatementNode, ExpressionNode, IntLiteralNode, FloatLiteralNode, ImaginaryLiteralNode, RuneLiteralNode, FloatLiteralArm4Node, ImaginaryLiteralArm9Node, RuneLiteralEscapedNode, SourceFileElementsNodeSlot, SourceFileTopLevelDeclarationNodeSlot, ImportDeclarationContentNodeSlot, ImportSpecNameNodeSlot, ImportSpecModuleNodeSlot, ConstDeclarationContentNodeSlot, VarDeclarationContentNodeSlot, VarSpecContentNodeSlot, FunctionDeclarationReturnTypeNodeSlot, TypeDeclarationContentNodeSlot, GenericTypeTypeNodeSlot, StatementListContentNodeSlot, AssignmentStatementOperatorNodeSlot, IfStatementAlternativeNodeSlot, ForStatementContentNodeSlot, ExpressionSwitchStatementElementsNodeSlot, TypeSwitchStatementElementsNodeSlot, SelectStatementElementsNodeSlot, CommunicationCaseCommunicationNodeSlot, CallExpressionContentNodeSlot, TypeConversionExpressionTypeNodeSlot, TypeConversionExpressionTrailingCommaNodeSlot, CompositeLiteralTypeNodeSlot, LiteralElementContentNodeSlot, UnaryExpressionOperatorNodeSlot, BinaryExpressionOperatorNodeSlot, InterpretedStringLiteralElementsNodeSlot, SourceFileArm1TerminatorNodeSlot, ParameterListElementsItemNodeSlot, TypeDeclarationElementsItemNodeSlot, InterfaceElemsItemNodeSlot, ArgumentListElementsItemNodeSlot, LiteralValueElementsItemNodeSlot, FieldDeclarationArmTypeNodeSlot, ReceiveStatementGroupOperatorNodeSlot, SourceFileNode, SourceFileTextNode, PackageClauseNode, ImportDeclarationNode, ImportSpecNode, DotNode, BlankIdentifierNode, ImportSpecListNode, ConstDeclarationNode, ConstSpecNode, VarDeclarationNode, VarSpecNode, VarSpecListNode, FunctionDeclarationNode, MethodDeclarationNode, TypeParameterListNode, TypeParameterDeclarationNode, ParameterListNode, ParameterDeclarationNode, VariadicParameterDeclarationNode, TypeAliasNode, TypeDeclarationNode, TypeSpecNode, ExpressionListNode, ParenthesizedTypeNode, GenericTypeNode, TypeArgumentsNode, PointerTypeNode, ArrayTypeNode, ImplicitLengthArrayTypeNode, SliceTypeNode, StructTypeNode, NegatedTypeNode, FieldDeclarationListNode, FieldDeclarationNode, InterfaceTypeNode, MethodElemNode, TypeElemNode, MapTypeNode, FunctionTypeNode, BlockNode, StatementListNode, EmptyStatementNode, ExpressionStatementNode, SendStatementNode, ReceiveStatementNode, IncStatementNode, DecStatementNode, AssignmentStatementNode, ShortVarDeclarationNode, LabeledStatementNode, EmptyLabeledStatementNode, FallthroughStatementNode, BreakStatementNode, ContinueStatementNode, GotoStatementNode, ReturnStatementNode, GoStatementNode, DeferStatementNode, IfStatementNode, ForStatementNode, ForClauseNode, RangeClauseNode, ExpressionSwitchStatementNode, ExpressionCaseNode, DefaultCaseNode, TypeSwitchStatementNode, TypeCaseNode, SelectStatementNode, CommunicationCaseNode, ParenthesizedExpressionNode, CallExpressionNode, VariadicArgumentNode, SpecialArgumentListNode, ArgumentListNode, SelectorExpressionNode, IndexExpressionNode, SliceExpressionNode, TypeAssertionExpressionNode, TypeConversionExpressionNode, TypeInstantiationExpressionNode, CompositeLiteralNode, LiteralValueNode, LiteralElementNode, KeyedElementNode, FuncLiteralNode, UnaryExpressionNode, BinaryExpressionNode, QualifiedTypeNode, IdentifierNode, RawStringLiteralNode, InterpretedStringLiteralNode, NilNode, TrueNode, FalseNode, IotaNode, RawStringLiteralContentNode, InterpretedStringLiteralContentNode, EscapeSequenceArm1Node, EscapeSequenceArm2Node, EscapeSequenceArm3Node, EscapeSequenceArm4Node, EscapeSequenceArm5Node, IntLiteralArm1Node, IntLiteralArm2Node, IntLiteralArm3Node, IntLiteralArm4Node, IntLiteralArm5Node, FloatLiteralArm1Node, FloatLiteralArm2Node, FloatLiteralArm3Node, FloatLiteralArm4Arm1Node, FloatLiteralArm4Arm2Node, FloatLiteralArm4Arm3Node, ImaginaryLiteralArm1Node, ImaginaryLiteralArm2Node, ImaginaryLiteralArm3Node, ImaginaryLiteralArm4Node, ImaginaryLiteralArm5Node, ImaginaryLiteralArm6Node, ImaginaryLiteralArm7Node, ImaginaryLiteralArm8Node, ImaginaryLiteralArm9Arm1Node, ImaginaryLiteralArm9Arm2Node, ImaginaryLiteralArm9Arm3Node, CommentArm1Node, CommentArm2Node, SourceFileArm1Node, SourceFileArm2Node, ImportSpecsNode, TypeParameterDeclarationsNode, ParameterListElementsNode, TypeDeclarationElementsNode, TypeElemsNode, FieldDeclarationsNode, InterfaceElemsNode, StatementsNode, CallExpressionArm1Node, CallExpressionArm2Node, ArgumentListElementsNode, TypesNode, LiteralValueElementsNode, ImportSpecListArmNode, ImportSpecListGroupNode, ConstDeclarationArmNode, ConstSpecGroupNode, VarSpecArmNode, TypeDeclarationGroupNode, TypeDeclarationArmNode, FieldDeclarationListGroupNode, FieldDeclarationArmNode, InterfaceTypeGroupNode, StatementListGroupNode, StatementListArmNode, ReceiveStatementGroupNode, SpecialArgumentListGroupNode, ChannelTypeBidirectionalNode, ChannelTypeSendOnlyNode, ChannelTypeReceiveOnlyNode, RuneLiteralPlainNode, RuneLiteralEscapedHexByteNode, RuneLiteralEscapedOctalByteNode, RuneLiteralEscapedLittleUNode, RuneLiteralEscapedBigUNode, RuneLiteralEscapedCharNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, IndentNode, DedentNode, PackageKeywordNode, ImportKeywordNode, DotPunctuationNode, LparenNode, RparenNode, ConstKeywordNode, VarKeywordNode, EqNode, FuncKeywordNode, LbrackNode, RbrackNode, DotDotDotNode, TypeKeywordNode, StarNode, StructKeywordNode, TildeNode, LbraceNode, RbraceNode, InterfaceKeywordNode, MapKeywordNode, SemiNode, LtDashNode, PlusPlusNode, DashDashNode, StarEqNode, SlashEqNode, PercentEqNode, LtLtEqNode, GtGtEqNode, AmpEqNode, AmpCaretEqNode, PlusEqNode, DashEqNode, PipeEqNode, CaretEqNode, ColonEqNode, ColonNode, FallthroughKeywordNode, BreakKeywordNode, ContinueKeywordNode, GotoKeywordNode, ReturnKeywordNode, GoKeywordNode, DeferKeywordNode, IfKeywordNode, ElseKeywordNode, ForKeywordNode, RangeKeywordNode, SwitchKeywordNode, CaseKeywordNode, DefaultKeywordNode, SelectKeywordNode, CommaNode, PlusNode, DashNode, BangNode, CaretNode, AmpNode, SlashNode, PercentNode, LtLtNode, GtGtNode, AmpCaretNode, PipeNode, EqEqNode, BangEqNode, LtNode, LtEqNode, GtNode, GtEqNode, AmpAmpNode, PipePipeNode, BquoteNode, DquoteNode, NullNode, ChanKeywordNode, TriviaNode);
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AmpAmpNode>() == 0, "AmpAmpNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -29201,6 +29424,8 @@ const _: () = assert!(::core::mem::size_of::<TypeCaseNode>() == 248, "TypeCaseNo
 const _: () = assert!(::core::mem::size_of::<TypeConversionExpressionNode>() == 136, "TypeConversionExpressionNode is not the 136 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TypeConversionExpressionTrailingCommaNodeSlot>() == 1, "TypeConversionExpressionTrailingCommaNodeSlot is not the 1 bytes the byte rule in boxed-payloads.ts sizes it");
+#[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<TypeConversionExpressionTypeNodeSlot>() == 176, "TypeConversionExpressionTypeNodeSlot is not the 176 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TypeDeclarationArmNode>() == 120, "TypeDeclarationArmNode is not the 120 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]

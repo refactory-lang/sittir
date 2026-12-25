@@ -34,7 +34,7 @@ import type { CodegenEmitter } from './emitter.ts';
 import { classifyTemplateEmission, listDelimitersOf, type ListDelimiters } from './shared.ts';
 import { resolveFieldStorageInfo } from '../compiler/model/field-storage.ts';
 import { wordCharAsciiTable } from '../util/word-matcher.ts';
-import { ruleJoinArm } from '../compiler/model/join-seams/index.ts';
+import { ruleJoinArm, slotJoinArm } from '../compiler/model/join-seams/index.ts';
 import type { JoinFacts } from '@sittir/model/join-seams';
 import {
 	flanksOf,
@@ -50,7 +50,7 @@ import {
 	type RenderRules
 } from '../compiler/model/render-rules.ts';
 import type { KindEntryLike } from '@sittir/model/symbol-table';
-import { ADJACENT, adjacentInto, DEDENT as DEDENT_BODY, DYNAMIC_EDGE, INDENT as INDENT_BODY, MARKER_EDGE, SPACE, branches, edgeChar, equalBodies, repeat, gateOptionalSlotSeams, gateKeywordSlotSeams, isExpression, mentions, dropSlotSeams, duplicateSlots, literalBody, seam, weight, writesTokenSeam, withJoinArm, armTests } from './render-body.ts';
+import { ADJACENT, adjacentInto, DEDENT as DEDENT_BODY, DYNAMIC_EDGE, INDENT as INDENT_BODY, MARKER_EDGE, SPACE, branches, edgeChar, equalBodies, repeat, gateOptionalSlotSeams, gateKeywordSlotSeams, isExpression, mentions, dropSlotSeams, duplicateSlots, literalBody, seam, weight, writesTokenSeam, withJoinArm, withSlotArms, withoutSlotArms, armTests } from './render-body.ts';
 import { EMPTY, concat, gate, slot as slotRef, text } from '@sittir/model/render-body';
 import { type Body, type BodyNode, type IfArm } from '@sittir/model/render-body';
 import { codegenSwitch } from '../compiler/codegen-switches.ts';
@@ -1037,10 +1037,8 @@ function emitSlotReference(rule: RenderRule, slot: AssembledNonterminal, ctx: Em
 	if (isRepeatedMultiplicity(mult) || isMultiple(slot)) {
 		return emitListSlot(slotName, rule, slot, ctx);
 	}
-	if (mult === 'optional' || (!isRequired(slot) && ctx.requiredInArm?.has(slotName) !== true)) {
-		return gate(slotName, emitScalarSlot(slotName));
-	}
-	return emitScalarSlot(slotName);
+	const written = withJoinArm(emitScalarSlot(slotName), slotJoinArm(ctx.joins, rule));
+	return mult === 'optional' || (!isRequired(slot) && ctx.requiredInArm?.has(slotName) !== true) ? gate(slotName, written) : written;
 }
 
 function emitSymbol(rule: Extract<RenderRule, { type: 'SYMBOL' }>, ctx: EmitCtx): Body {
@@ -1316,8 +1314,6 @@ function withFieldOnCarriers(rule: RenderRule, fieldName: string): RenderRule {
 	}
 }
 
-const withoutSlotJoins = (body: Body): Body => body.map((n) => (n.kind === 'slot' ? { kind: 'slot', name: n.name } : n));
-
 const isLiteralOnly = (body: Body): boolean =>
 	body.every((n) => n.kind === 'text' || n.kind === 'space' || n.kind === 'seam' || n.kind === 'adjacent');
 
@@ -1334,6 +1330,7 @@ export function emitKindGatedLiterals(
 		return undefined;
 	};
 	const arms: KindGatedArm[] = [];
+	const bodies: Body[] = [];
 	let key: string | undefined;
 	const beforeSlots = new Set(ctx.emittedSlotNames);
 	for (const member of rule.members) {
@@ -1342,6 +1339,7 @@ export function emitKindGatedLiterals(
 		if (kinds === undefined) return bail(`arm carries no single slot: ${JSON.stringify(arm).slice(0, 160)}`);
 		const body = emitRule(arm, ctx);
 		restoreEmittedSlotNames(ctx, beforeSlots);
+		bodies.push(body);
 		const at = body.findIndex((n) => n.kind === 'slot');
 		const unit = kinds.length === 1 ? ctx.nodeMap.nodes.get(kinds[0]!) : undefined;
 		if (at >= 0 && unit !== undefined && isFixedTextLeaf(unit) && body.every((n) => n.kind === 'slot' || n.kind === 'seam')) {
@@ -1367,8 +1365,9 @@ export function emitKindGatedLiterals(
 	}
 	if (key === undefined) return bail('no arm carries the slot');
 	if (!arms.some((arm) => arm.prefix !== undefined)) return bail('no arm keeps text before the slot');
-	const prefix = (arms.find((a) => a.prefix !== undefined && a.residual.length > 0) ?? arms.find((a) => a.prefix !== undefined)!).prefix!;
-	if (!arms.every((a) => a.prefix === undefined || equalBodies(withoutSlotJoins(a.prefix), withoutSlotJoins(prefix))))
+	const kept = (arms.find((a) => a.prefix !== undefined && a.residual.length > 0) ?? arms.find((a) => a.prefix !== undefined)!).prefix!;
+	const prefix = withSlotArms(kept, bodies.flat());
+	if (!arms.every((a) => a.prefix === undefined || equalBodies(withoutSlotArms(a.prefix), withoutSlotArms(prefix))))
 		return leadGatedLiterals(arms, key, prefix, ctx) ?? bail(`prefixes differ: ${JSON.stringify(arms.map((a) => a.prefix)).slice(0, 300)}`);
 	if (arms.some((a) => a.prefix === undefined) && prefix.some((n) => n.kind !== 'slot'))
 		return leadGatedLiterals(arms, key, prefix, ctx) ?? bail(`a lone literal arm cannot share leading text: ${JSON.stringify(prefix).slice(0, 160)}`);
@@ -1534,9 +1533,6 @@ function emitChoice(rule: Extract<RenderRule, { type: 'CHOICE' }>, ctx: EmitCtx)
 	if (choiceFieldName !== undefined) {
 		throw noSlotError(rule, ctx);
 	}
-	if (rule.id === '__synthetic_exclusive_choice__') {
-		return concat(...rule.members.map((m) => emitRule(m, ctx)));
-	}
 	const partition = rule.id === undefined || ctx.ownerKind === undefined ? undefined : ctx.nodeMap.choicePartitions?.get(ctx.ownerKind)?.get(rule.id);
 	if (partition !== undefined) return emitPartitioned(rule, partition, ctx);
 	{
@@ -1612,7 +1608,7 @@ export function flatSlotBody(armBodies: readonly Body[]): { readonly body: Body;
 	if (![...armsHolding.values()].some((count) => count >= 2)) return undefined;
 	const armOrders = lists.map((units) => units.map((unit) => unit.name));
 	const order = flatSlotOrder(armOrders);
-	return flatOrderParses(armOrders, order) ? { body: concat(...order.map((name) => unitOf.get(name)!)), slots: order } : undefined;
+	return flatOrderParses(armOrders, order) ? { body: withSlotArms(concat(...order.map((name) => unitOf.get(name)!)), armBodies.flat()), slots: order } : undefined;
 }
 
 interface SlotUnit {
@@ -1642,7 +1638,7 @@ function selfGatedSlotUnits(body: Body): SlotUnit[] | null {
 		}
 		const name = unitSlotOf(node);
 		if (name === undefined) return null;
-		units.push({ name, body: [...before, ...(node.kind === 'slot' ? gate(name, slotRef(name)) : [node])] });
+		units.push({ name, body: [...before, ...(node.kind === 'slot' ? gate(name, slotRef(name)) : withoutSlotArms([node]))] });
 		before = [];
 	}
 	return units.length > 0 && before.length === 0 ? units : null;

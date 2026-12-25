@@ -264,9 +264,14 @@ export function buildElseClause$data(
 
 export function buildIfStatement$data(
 	config: T.IfStatement.Config,
+	buildParenthesizedExpression: (...args: any[]) => Admit<T.ParenthesizedExpression>,
 	buildElseClause: (...args: any[]) => Admit<T.ElseClause>
 ): Pick<T.IfStatement, '_condition' | '_consequence' | '_alternative'> {
-	const _condition = config.condition;
+	const _condition = wrapHoisted(
+		config.condition,
+		(v: never) => buildParenthesizedExpression(v),
+		TSKindId.ParenthesizedExpression
+	);
 	const _consequence = config.consequence;
 	const _alternative = wrapHoisted(config.alternative, (v: never) => buildElseClause(v), TSKindId.ElseClause);
 	return { _condition, _consequence, _alternative } as unknown as Pick<
@@ -277,9 +282,14 @@ export function buildIfStatement$data(
 
 export function buildSwitchStatement$data(
 	config: T.SwitchStatement.Config,
+	buildParenthesizedExpression: (...args: any[]) => Admit<T.ParenthesizedExpression>,
 	buildSwitchBody: (...args: any[]) => Admit<T.SwitchBody>
 ): Pick<T.SwitchStatement, '_value' | '_body'> {
-	const _value = config.value;
+	const _value = wrapHoisted(
+		config.value,
+		(v: never) => buildParenthesizedExpression(v),
+		TSKindId.ParenthesizedExpression
+	);
 	const _body = orDefault(
 		wrapHoisted(
 			config.body,
@@ -322,19 +332,29 @@ export function buildForInStatement$data(
 }
 
 export function buildWhileStatement$data(
-	config: T.WhileStatement.Config
+	config: T.WhileStatement.Config,
+	buildParenthesizedExpression: (...args: any[]) => Admit<T.ParenthesizedExpression>
 ): Pick<T.WhileStatement, '_condition' | '_body'> {
-	const _condition = config.condition;
+	const _condition = wrapHoisted(
+		config.condition,
+		(v: never) => buildParenthesizedExpression(v),
+		TSKindId.ParenthesizedExpression
+	);
 	const _body = kindIdStorage<NonNullable<T.WhileStatement['_body']>>(config.body);
 	return { _condition, _body } as unknown as Pick<T.WhileStatement, '_condition' | '_body'>;
 }
 
 export function buildDoStatement$data(
 	config: T.DoStatement.Config,
-	options: T.DoStatement.Options | undefined
+	options: T.DoStatement.Options | undefined,
+	buildParenthesizedExpression: (...args: any[]) => Admit<T.ParenthesizedExpression>
 ): Pick<T.DoStatement, '_body' | '_condition' | '_terminator'> {
 	const _body = kindIdStorage<NonNullable<T.DoStatement['_body']>>(config.body);
-	const _condition = config.condition;
+	const _condition = wrapHoisted(
+		config.condition,
+		(v: never) => buildParenthesizedExpression(v),
+		TSKindId.ParenthesizedExpression
+	);
 	const _terminator = coerceKindEnumStorage<NonNullable<T.DoStatement['_terminator']>>(
 		blankArmStored(options?.terminator),
 		[['\n', TSKindId.AutomaticSemicolon] as const, [';', TSKindId.Semi] as const]
@@ -353,8 +373,15 @@ export function buildTryStatement$data(
 	return { _body, _handlers, _finalizer } as unknown as Pick<T.TryStatement, '_body' | '_handlers' | '_finalizer'>;
 }
 
-export function buildWithStatement$data(config: T.WithStatement.Config): Pick<T.WithStatement, '_object' | '_body'> {
-	const _object = config.object;
+export function buildWithStatement$data(
+	config: T.WithStatement.Config,
+	buildParenthesizedExpression: (...args: any[]) => Admit<T.ParenthesizedExpression>
+): Pick<T.WithStatement, '_object' | '_body'> {
+	const _object = wrapHoisted(
+		config.object,
+		(v: never) => buildParenthesizedExpression(v),
+		TSKindId.ParenthesizedExpression
+	);
 	const _body = kindIdStorage<NonNullable<T.WithStatement['_body']>>(config.body);
 	return { _object, _body } as unknown as Pick<T.WithStatement, '_object' | '_body'>;
 }
@@ -461,6 +488,13 @@ export function buildCatchClause$data(
 export function buildFinallyClause$data(value: Admit<T.StatementBlock> | undefined): Pick<T.FinallyClause, '_body'> {
 	const _body = value;
 	return { _body } as unknown as Pick<T.FinallyClause, '_body'>;
+}
+
+export function buildParenthesizedExpression$data(
+	value: Admit<T.Expression | T.SequenceExpression>
+): Pick<T.ParenthesizedExpression, '_expression'> {
+	const _expression = kindIdStorage<NonNullable<T.ParenthesizedExpression['_expression']>>(value);
+	return { _expression } as unknown as Pick<T.ParenthesizedExpression, '_expression'>;
 }
 
 export function buildYieldExpression$data(
@@ -1007,7 +1041,7 @@ export function buildArguments$data(
 }
 
 export function buildDecorator$data(
-	value: Admit<T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression>
+	value: Admit<T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.ParenthesizedExpression>
 ): Pick<T.Decorator, '_expression'> {
 	const _expression = value;
 	return { _expression } as unknown as Pick<T.Decorator, '_expression'>;
@@ -1114,7 +1148,9 @@ export function buildComputedPropertyName$data(
 	return { _expression } as unknown as Pick<T.ComputedPropertyName, '_expression'>;
 }
 
-export function buildNonNullExpression$data(value: Admit<T.Expression>): Pick<T.NonNullExpression, '_expression'> {
+export function buildNonNullExpression$data(
+	value: Admit<T.PrimaryExpression | T.NewExpression | T.InstantiationExpression>
+): Pick<T.NonNullExpression, '_expression'> {
 	const _expression = kindIdStorage<NonNullable<T.NonNullExpression['_expression']>>(value);
 	return { _expression } as unknown as Pick<T.NonNullExpression, '_expression'>;
 }
@@ -1154,13 +1190,6 @@ export function buildFunctionSignature$data(
 		T.FunctionSignature,
 		'_async' | '_name' | '_type_parameters' | '_parameters' | '_return_type' | '_terminator'
 	>;
-}
-
-export function buildDecoratorParenthesizedExpression$data(
-	value: Admit<T.Expression | T.SequenceExpression>
-): Pick<T.DecoratorParenthesizedExpression, '_expression'> {
-	const _expression = kindIdStorage<NonNullable<T.DecoratorParenthesizedExpression['_expression']>>(value);
-	return { _expression } as unknown as Pick<T.DecoratorParenthesizedExpression, '_expression'>;
 }
 
 export function buildTypeAssertion$data(
@@ -2527,13 +2556,13 @@ export function buildAmbientDeclarationGlobal$data(
 	return { _body } as unknown as Pick<T.AmbientDeclarationGlobal, '_body'>;
 }
 
-export function buildImportStatementClauseFrom$data(
-	config: T.ImportStatementClauseFrom.Config,
+export function buildImportStatementClause$data(
+	config: T.ImportStatementClause.Config,
 	buildImportClause: (...args: any[]) => Admit<T.ImportClause>
-): Pick<T.ImportStatementClauseFrom, '_import_clause' | '_source'> {
+): Pick<T.ImportStatementClause, '_import_clause' | '_source'> {
 	const _import_clause = wrapHoisted(config.importClause, (v: never) => buildImportClause(v), TSKindId.ImportClause);
 	const _source = config.source;
-	return { _import_clause, _source } as unknown as Pick<T.ImportStatementClauseFrom, '_import_clause' | '_source'>;
+	return { _import_clause, _source } as unknown as Pick<T.ImportStatementClause, '_import_clause' | '_source'>;
 }
 
 export function buildYieldExpressionDelegate$data(
@@ -2551,41 +2580,28 @@ export function buildImportSpecifierName$data(
 	return { _type_only, _name } as unknown as Pick<T.ImportSpecifierName, '_type_only' | '_name'>;
 }
 
-export function buildImportSpecifierAs$data(
-	config: T.ImportSpecifierAs.Config
-): Pick<T.ImportSpecifierAs, '_type_only' | '_export' | '_name'> {
+export function buildImportSpecifierRenamed$data(
+	config: T.ImportSpecifierRenamed.Config
+): Pick<T.ImportSpecifierRenamed, '_type_only' | '_export' | '_name'> {
 	const _type_only = strictBooleanStorage(config.typeOnly);
-	const _export = kindIdStorage<NonNullable<T.ImportSpecifierAs['_export']>>(config.export);
+	const _export = kindIdStorage<NonNullable<T.ImportSpecifierRenamed['_export']>>(config.export);
 	const _name = config.name;
-	return { _type_only, _export, _name } as unknown as Pick<T.ImportSpecifierAs, '_type_only' | '_export' | '_name'>;
+	return { _type_only, _export, _name } as unknown as Pick<
+		T.ImportSpecifierRenamed,
+		'_type_only' | '_export' | '_name'
+	>;
 }
 
-export function buildParenthesizedExpressionTyped$data(
-	config: T.ParenthesizedExpressionTyped.Config,
-	buildTypeAnnotation: (...args: any[]) => Admit<T.TypeAnnotation>
-): Pick<T.ParenthesizedExpressionTyped, '_expression' | '_type'> {
-	const _expression = kindIdStorage<NonNullable<T.ParenthesizedExpressionTyped['_expression']>>(config.expression);
-	const _type = wrapHoisted(config.type, (v: never) => buildTypeAnnotation(v), TSKindId.TypeAnnotation);
-	return { _expression, _type } as unknown as Pick<T.ParenthesizedExpressionTyped, '_expression' | '_type'>;
-}
-
-export function buildParenthesizedExpressionSequence$data(
-	value: Admit<T.SequenceExpression>
-): Pick<T.ParenthesizedExpressionSequence, '_sequence_expression'> {
-	const _sequence_expression = value;
-	return { _sequence_expression } as unknown as Pick<T.ParenthesizedExpressionSequence, '_sequence_expression'>;
-}
-
-export function buildExportStatementEqualsExport$data(
+export function buildExportStatementAssignment$data(
 	value: Admit<T.Expression>,
-	options: T.ExportStatementEqualsExport.Options | undefined
-): Pick<T.ExportStatementEqualsExport, '_value' | '_terminator'> {
-	const _value = kindIdStorage<NonNullable<T.ExportStatementEqualsExport['_value']>>(value);
-	const _terminator = coerceKindEnumStorage<NonNullable<T.ExportStatementEqualsExport['_terminator']>>(
+	options: T.ExportStatementAssignment.Options | undefined
+): Pick<T.ExportStatementAssignment, '_value' | '_terminator'> {
+	const _value = kindIdStorage<NonNullable<T.ExportStatementAssignment['_value']>>(value);
+	const _terminator = coerceKindEnumStorage<NonNullable<T.ExportStatementAssignment['_terminator']>>(
 		options?.terminator,
 		[['\n', TSKindId.AutomaticSemicolon] as const, [';', TSKindId.Semi] as const]
 	);
-	return { _value, _terminator } as unknown as Pick<T.ExportStatementEqualsExport, '_value' | '_terminator'>;
+	return { _value, _terminator } as unknown as Pick<T.ExportStatementAssignment, '_value' | '_terminator'>;
 }
 
 export function buildExportStatementNamespaceExport$data(
@@ -2795,29 +2811,29 @@ export function buildExportStatementDefaultDeclaration$data(
 	return { _attributes, _content } as unknown as Pick<T.ExportStatementDefaultDeclaration, '_attributes' | '_content'>;
 }
 
-export function buildExportStatementDefaultFromStarFrom$data(
+export function buildExportStatementDefaultFromAll$data(
 	value: Admit<T.String>
-): Pick<T.ExportStatementDefaultFromStarFrom, '_source'> {
+): Pick<T.ExportStatementDefaultFromAll, '_source'> {
 	const _source = value;
-	return { _source } as unknown as Pick<T.ExportStatementDefaultFromStarFrom, '_source'>;
+	return { _source } as unknown as Pick<T.ExportStatementDefaultFromAll, '_source'>;
 }
 
-export function buildExportStatementDefaultFromNsFrom$data(
-	config: T.ExportStatementDefaultFromNsFrom.Config
-): Pick<T.ExportStatementDefaultFromNsFrom, '_namespace_export' | '_source'> {
+export function buildExportStatementDefaultFromNamespace$data(
+	config: T.ExportStatementDefaultFromNamespace.Config
+): Pick<T.ExportStatementDefaultFromNamespace, '_namespace_export' | '_source'> {
 	const _namespace_export = config.namespaceExport;
 	const _source = config.source;
 	return { _namespace_export, _source } as unknown as Pick<
-		T.ExportStatementDefaultFromNsFrom,
+		T.ExportStatementDefaultFromNamespace,
 		'_namespace_export' | '_source'
 	>;
 }
 
-export function buildExportStatementDefaultFromClauseFrom$data(
-	config: Partial<T.ExportStatementDefaultFromClauseFrom.Config>,
+export function buildExportStatementDefaultFromNamed$data(
+	config: Partial<T.ExportStatementDefaultFromNamed.Config>,
 	buildExportClause: (...args: any[]) => Admit<T.ExportClause>,
 	buildExportSpecifiers: (...args: any[]) => Admit<T.ExportSpecifiers>
-): Pick<T.ExportStatementDefaultFromClauseFrom, '_export_clause' | '_source'> {
+): Pick<T.ExportStatementDefaultFromNamed, '_export_clause' | '_source'> {
 	const _export_clause = orDefault(
 		wrapHoisted(
 			config.exportClause,
@@ -2835,12 +2851,12 @@ export function buildExportStatementDefaultFromClauseFrom$data(
 	);
 	const _source = config.source;
 	return { _export_clause, _source } as unknown as Pick<
-		T.ExportStatementDefaultFromClauseFrom,
+		T.ExportStatementDefaultFromNamed,
 		'_export_clause' | '_source'
 	>;
 }
 
-export function buildExportStatementDefaultDeclarationDefaultKw$data(
+export function buildExportStatementDefaultDeclarationDefault$data(
 	value: Admit<
 		| Exclude<
 				T.Declaration,
@@ -2854,23 +2870,23 @@ export function buildExportStatementDefaultDeclarationDefaultKw$data(
 				| T.UsingDeclaration
 				| T.VariableDeclaration
 		  >
-		| T.ExportStatementDefaultDeclarationDefaultKwValue
+		| T.ExportStatementDefaultDeclarationDefaultValue
 	>
-): Pick<T.ExportStatementDefaultDeclarationDefaultKw, '_content'> {
+): Pick<T.ExportStatementDefaultDeclarationDefault, '_content'> {
 	const _content = value;
-	return { _content } as unknown as Pick<T.ExportStatementDefaultDeclarationDefaultKw, '_content'>;
+	return { _content } as unknown as Pick<T.ExportStatementDefaultDeclarationDefault, '_content'>;
 }
 
-export function buildExportStatementDefaultDeclarationDefaultKwValue$data(
+export function buildExportStatementDefaultDeclarationDefaultValue$data(
 	value: Admit<T.Expression>,
-	options: T.ExportStatementDefaultDeclarationDefaultKwValue.Options | undefined
-): Pick<T.ExportStatementDefaultDeclarationDefaultKwValue, '_value' | '_automatic_semicolon'> {
-	const _value = kindIdStorage<NonNullable<T.ExportStatementDefaultDeclarationDefaultKwValue['_value']>>(value);
+	options: T.ExportStatementDefaultDeclarationDefaultValue.Options | undefined
+): Pick<T.ExportStatementDefaultDeclarationDefaultValue, '_value' | '_automatic_semicolon'> {
+	const _value = kindIdStorage<NonNullable<T.ExportStatementDefaultDeclarationDefaultValue['_value']>>(value);
 	const _automatic_semicolon = coerceKindEnumStorage<
-		NonNullable<T.ExportStatementDefaultDeclarationDefaultKwValue['_automatic_semicolon']>
+		NonNullable<T.ExportStatementDefaultDeclarationDefaultValue['_automatic_semicolon']>
 	>(options?.automaticSemicolon, [['\n', TSKindId.AutomaticSemicolon] as const, [';', TSKindId.Semi] as const]);
 	return { _value, _automatic_semicolon } as unknown as Pick<
-		T.ExportStatementDefaultDeclarationDefaultKwValue,
+		T.ExportStatementDefaultDeclarationDefaultValue,
 		'_value' | '_automatic_semicolon'
 	>;
 }
@@ -2894,68 +2910,72 @@ export function buildVariableDeclaratorDefinite$data(
 	return { _name, _type } as unknown as Pick<T.VariableDeclaratorDefinite, '_name' | '_type'>;
 }
 
-export function buildForDeclarationVarKind$data(
+export function buildForDeclarationFunctionScoped$data(
 	value: Admit<T.ForBinding>
-): Pick<T.ForDeclarationVarKind, '_declarators'> {
+): Pick<T.ForDeclarationFunctionScoped, '_declarators'> {
 	const _declarators = value;
-	return { _declarators } as unknown as Pick<T.ForDeclarationVarKind, '_declarators'>;
+	return { _declarators } as unknown as Pick<T.ForDeclarationFunctionScoped, '_declarators'>;
 }
 
-export function buildForDeclarationLetConstKind$data(
-	config: T.ForDeclarationLetConstKind.Config,
-	options: T.ForDeclarationLetConstKind.Options | undefined,
+export function buildForDeclarationBlockScoped$data(
+	config: T.ForDeclarationBlockScoped.Config,
+	options: T.ForDeclarationBlockScoped.Options | undefined,
 	buildForBinding: (...args: any[]) => Admit<T.ForBinding>
-): Pick<T.ForDeclarationLetConstKind, '_kind' | '_declarators' | '_terminator'> {
-	const _kind = kindIdStorage<NonNullable<T.ForDeclarationLetConstKind['_kind']>>(config.kind);
+): Pick<T.ForDeclarationBlockScoped, '_kind' | '_declarators' | '_terminator'> {
+	const _kind = kindIdStorage<NonNullable<T.ForDeclarationBlockScoped['_kind']>>(config.kind);
 	const _declarators = wrapHoisted(config.declarators, (v: never) => buildForBinding(v), TSKindId.ForBinding);
-	const _terminator = coerceKindEnumStorage<NonNullable<T.ForDeclarationLetConstKind['_terminator']>>(
+	const _terminator = coerceKindEnumStorage<NonNullable<T.ForDeclarationBlockScoped['_terminator']>>(
 		blankArmStored(options?.terminator),
 		[['\n', TSKindId.AutomaticSemicolon] as const]
 	);
 	return { _kind, _declarators, _terminator } as unknown as Pick<
-		T.ForDeclarationLetConstKind,
+		T.ForDeclarationBlockScoped,
 		'_kind' | '_declarators' | '_terminator'
 	>;
 }
 
-export function buildForDeclarationUsingKind$data(
-	config: T.ForDeclarationUsingKind.Config,
-	options: T.ForDeclarationUsingKind.Options | undefined,
+export function buildForDeclarationDisposable$data(
+	config: T.ForDeclarationDisposable.Config,
+	options: T.ForDeclarationDisposable.Options | undefined,
 	buildForBinding: (...args: any[]) => Admit<T.ForBinding>
-): Pick<T.ForDeclarationUsingKind, '_async' | '_declarators' | '_terminator'> {
+): Pick<T.ForDeclarationDisposable, '_async' | '_declarators' | '_terminator'> {
 	const _async = strictBooleanStorage(config.async);
 	const _declarators = wrapHoisted(config.declarators, (v: never) => buildForBinding(v), TSKindId.ForBinding);
-	const _terminator = coerceKindEnumStorage<NonNullable<T.ForDeclarationUsingKind['_terminator']>>(
+	const _terminator = coerceKindEnumStorage<NonNullable<T.ForDeclarationDisposable['_terminator']>>(
 		blankArmStored(options?.terminator),
 		[['\n', TSKindId.AutomaticSemicolon] as const]
 	);
 	return { _async, _declarators, _terminator } as unknown as Pick<
-		T.ForDeclarationUsingKind,
+		T.ForDeclarationDisposable,
 		'_async' | '_declarators' | '_terminator'
 	>;
 }
 
-export function buildForInitializerLetConstKind$data(
-	config: T.ForInitializerLetConstKind.Config
-): Pick<T.ForInitializerLetConstKind, '_kind' | '_declarators'> {
-	const _kind = kindIdStorage<NonNullable<T.ForInitializerLetConstKind['_kind']>>(config.kind);
-	const _declarators = listStorage<NonNullable<T.ForInitializerLetConstKind['_declarators']>>(config.declarators);
-	return { _kind, _declarators } as unknown as Pick<T.ForInitializerLetConstKind, '_kind' | '_declarators'>;
+export function buildForInitializerBlockScoped$data(
+	config: T.ForInitializerBlockScoped.Config
+): Pick<T.ForInitializerBlockScoped, '_kind' | '_declarators'> {
+	const _kind = kindIdStorage<NonNullable<T.ForInitializerBlockScoped['_kind']>>(config.kind);
+	const _declarators = listStorage<NonNullable<T.ForInitializerBlockScoped['_declarators']>>(config.declarators);
+	return { _kind, _declarators } as unknown as Pick<T.ForInitializerBlockScoped, '_kind' | '_declarators'>;
 }
 
-export function buildForInitializerVarKind$data(
+export function buildForInitializerFunctionScoped$data(
 	children: NonEmptyArgs<Admit<T.VariableDeclarator>>
-): Pick<T.ForInitializerVarKind, '_declarators'> {
-	const _declarators = rejectBareText(children, 'ForInitializerVarKind.declarators', 'a built VariableDeclarator');
-	return { _declarators } as unknown as Pick<T.ForInitializerVarKind, '_declarators'>;
+): Pick<T.ForInitializerFunctionScoped, '_declarators'> {
+	const _declarators = rejectBareText(
+		children,
+		'ForInitializerFunctionScoped.declarators',
+		'a built VariableDeclarator'
+	);
+	return { _declarators } as unknown as Pick<T.ForInitializerFunctionScoped, '_declarators'>;
 }
 
-export function buildForInitializerUsingKind$data(
-	config: T.ForInitializerUsingKind.Config
-): Pick<T.ForInitializerUsingKind, '_async' | '_declarators'> {
+export function buildForInitializerDisposable$data(
+	config: T.ForInitializerDisposable.Config
+): Pick<T.ForInitializerDisposable, '_async' | '_declarators'> {
 	const _async = strictBooleanStorage(config.async);
-	const _declarators = listStorage<NonNullable<T.ForInitializerUsingKind['_declarators']>>(config.declarators);
-	return { _async, _declarators } as unknown as Pick<T.ForInitializerUsingKind, '_async' | '_declarators'>;
+	const _declarators = listStorage<NonNullable<T.ForInitializerDisposable['_declarators']>>(config.declarators);
+	return { _async, _declarators } as unknown as Pick<T.ForInitializerDisposable, '_async' | '_declarators'>;
 }
 
 export function buildSetterParameters$data(

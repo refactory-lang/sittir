@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { portableRuntime } from '@sittir/common/engine';
-import { sharedEngine } from '@sittir/common/testing';
+import { portableOn, sharedEngine } from '@sittir/common/testing';
 import language from '../src/index.ts';
 
 type Read = { readonly $path: string; readonly [slot: string]: unknown };
@@ -15,7 +14,7 @@ const engines = {
 };
 
 describe.each(Object.entries(engines))('typescript reads nest as tsc nests them, and build back, in %s storage', (_, engine) => {
-	const runtime = portableRuntime(engine);
+	const runtime = portableOn(engine);
 	const statementOf = async (source: string): Promise<Read> => {
 		const parsed = engine.parse(source) as { $errors: readonly unknown[] };
 		expect(parsed.$errors).toHaveLength(0);

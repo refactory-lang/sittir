@@ -14,6 +14,7 @@ import type {
 	NumericLiteral,
 	RefuseUndeclared,
 	RefusingConfig,
+	FoldBuilt,
 	WidenSlots,
 	RefusedWordsAt
 } from '@sittir/types';
@@ -335,28 +336,21 @@ export const buildNullLiteral: TSKindId.NullLiteral = TSKindId.NullLiteral;
 
 export function buildCastExpression<
 	TypesSlot extends T.CastExpression.Config['types'],
-	ValueSlot extends T.CastExpression.Config['value'],
-	CastExpressionArmSlot extends T.CastExpression.Config['castExpressionArm']
+	ValueSlot extends T.CastExpression.Config['value']
 >(
-	config?: RefusingConfig<
-		Partial<T.CastExpression.Config>,
-		{ types: TypesSlot; value: ValueSlot; castExpressionArm: CastExpressionArmSlot },
-		T.CastExpression
-	>
+	config: RefusingConfig<T.CastExpression.Config, { types: TypesSlot; value: ValueSlot }, T.CastExpression>
 ): T.CastExpression.Bound;
-export function buildCastExpression(config: Partial<T.CastExpression.Config> = {}): T.CastExpression.Bound {
+export function buildCastExpression(config: T.CastExpression.Config): T.CastExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.CastExpression, [config]);
-	const { _type, _value, _cast_expression_arm } = D.buildCastExpression$data(config);
+	const { _type, _value } = D.buildCastExpression$data(config);
 	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'cast_expression', { types: _type, value: _value, castExpressionArm: _cast_expression_arm });
+	if (handle !== undefined) admitChildren(handle, 'cast_expression', { types: _type, value: _value });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.CastExpression as const, { _type, _value, _cast_expression_arm });
+	handle?.verifyStored?.(TSKindId.CastExpression as const, { _type, _value });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.CastExpression as const);
 		storeList(arena, record, 2, _type);
 		storeCell(arena, record, 3, _value);
-		storeCell(arena, record, 4, _cast_expression_arm);
 		const node = arena.view(record);
 		return node as unknown as T.CastExpression.Bound;
 	});
@@ -848,10 +842,10 @@ export function buildMethodReference(config: T.MethodReference.Config): T.Method
 export function buildTypeArguments(): T.EmptyTypeArguments;
 export function buildTypeArguments<A extends Admit<(T.Type | T.Wildcard)[]>>(
 	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.TypeArguments, 'elements'>>
-): T.TypeArguments.Bound;
+): FoldBuilt<{ readonly elements: A }, TSKindId.TypeArguments, T.FoldFacts>;
 export function buildTypeArguments<V extends ListItems<Admit<(T.Type | T.Wildcard)[]>>>(
 	children: V & RefuseUndeclared<V, RefusedWordsAt<T.TypeArguments, 'elements'>>
-): T.TypeArguments.Bound;
+): FoldBuilt<{ readonly elements: V }, TSKindId.TypeArguments, T.FoldFacts>;
 export function buildTypeArguments(...args: unknown[]): T.TypeArguments.Bound {
 	const children = restItems(args) as unknown as Admit<(T.Type | T.Wildcard)[]>;
 	currentHandle()?.admit?.(TSKindId.TypeArguments, children);
@@ -4737,28 +4731,6 @@ function _buildVariableInitializers(
 	});
 }
 
-export function buildCastExpressionArm<
-	TypeSlot extends T.CastExpressionArm.Config['type'],
-	ValueSlot extends T.CastExpressionArm.Config['value']
->(
-	config: RefusingConfig<T.CastExpressionArm.Config, { type: TypeSlot; value: ValueSlot }, T.CastExpressionArm>
-): T.CastExpressionArm.Bound;
-export function buildCastExpressionArm(config: T.CastExpressionArm.Config): T.CastExpressionArm.Bound {
-	currentHandle()?.admit?.(TSKindId.CastExpressionArm, [config]);
-	const { _type, _value } = D.buildCastExpressionArm$data(config);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'cast_expression_arm', { type: _type, value: _value });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.CastExpressionArm as const, { _type, _value });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.CastExpressionArm as const);
-		storeCell(arena, record, 2, _type);
-		storeCell(arena, record, 3, _value);
-		const node = arena.view(record);
-		return node as unknown as T.CastExpressionArm.Bound;
-	});
-}
-
 export function buildObjectCreationExpressionArm<
 	PrimaryExpressionSlot extends T.ObjectCreationExpressionArm.Config['primaryExpression'],
 	TypeArgumentsSlot extends T.ObjectCreationExpressionArm.Config['typeArguments'],
@@ -5497,7 +5469,6 @@ export type FluentKindMap = {
 	explicit_constructor_invocation_arm1: T.ExplicitConstructorInvocationArm1.Bound;
 	explicit_constructor_invocation_arm2: T.ExplicitConstructorInvocationArm2.Bound;
 	variable_initializers: T.VariableInitializers.Bound;
-	cast_expression_arm: T.CastExpressionArm.Bound;
 	object_creation_expression_arm: T.ObjectCreationExpressionArm.Bound;
 	method_invocation_arm: T.MethodInvocationArm.Bound;
 	wildcard_bounds_arm: T.WildcardBoundsArm.Bound;
@@ -5685,7 +5656,6 @@ export const _factoryMap = {
 	explicit_constructor_invocation_arm1: buildExplicitConstructorInvocationArm1,
 	explicit_constructor_invocation_arm2: buildExplicitConstructorInvocationArm2,
 	variable_initializers: buildVariableInitializers,
-	cast_expression_arm: buildCastExpressionArm,
 	object_creation_expression_arm: buildObjectCreationExpressionArm,
 	method_invocation_arm: buildMethodInvocationArm,
 	wildcard_bounds_arm: buildWildcardBoundsArm,
@@ -5737,7 +5707,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		159: 3,
 		169: 3,
 		170: 3,
-		173: 5,
+		173: 4,
 		174: 5,
 		175: 5,
 		176: 4,
@@ -5858,25 +5828,24 @@ export const builtViews: BuiltViews = Object.freeze({
 		314: 4,
 		315: 4,
 		316: 3,
-		317: 4,
-		318: 8,
-		319: 5,
-		320: 3,
+		317: 8,
+		318: 5,
+		319: 3,
+		320: 4,
 		321: 4,
 		322: 4,
-		323: 4,
-		324: 7,
+		323: 7,
+		324: 3,
 		325: 3,
 		326: 3,
 		327: 3,
-		328: 3,
-		329: 4,
-		330: 3,
+		328: 4,
+		329: 3,
+		330: 4,
 		331: 4,
-		332: 4,
-		333: 5,
-		334: 4,
-		335: 4
+		332: 5,
+		333: 4,
+		334: 4
 	}),
 	places: Object.freeze({
 		3: [
@@ -5923,8 +5892,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		170: [[2, false, '_content']],
 		173: [
 			[2, true, '_type'],
-			[3, false, '_value'],
-			[4, false, '_cast_expression_arm']
+			[3, false, '_value']
 		],
 		174: [
 			[2, false, '_left'],
@@ -6329,10 +6297,6 @@ export const builtViews: BuiltViews = Object.freeze({
 			['side', true, false]
 		],
 		317: [
-			[2, false, '_type'],
-			[3, false, '_value']
-		],
-		318: [
 			[2, false, '_primary_expression'],
 			[3, false, '_type_arguments'],
 			[4, true, '_annotations'],
@@ -6340,58 +6304,58 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_arguments'],
 			[7, false, '_class_body']
 		],
-		319: [
+		318: [
 			[2, false, '_object'],
 			[3, false, '_type_arguments'],
 			[4, false, '_property']
 		],
-		320: [[2, false, '_type']],
-		321: [
+		319: [[2, false, '_type']],
+		320: [
 			[2, true, '_content'],
 			[3, false, '_guard']
 		],
-		322: [
+		321: [
 			[2, false, '_unannotated_type'],
 			[3, false, '_identifier']
 		],
-		323: [
+		322: [
 			[2, false, '_condition'],
 			[3, false, '_message']
 		],
-		324: [
+		323: [
 			[2, false, '_modifiers'],
 			[3, false, '_type'],
 			[4, false, '_name'],
 			[5, false, '_dimensions'],
 			[6, false, '_value']
 		],
-		325: [[2, true, '_init']],
+		324: [[2, true, '_init']],
+		325: [[2, false, '_object']],
 		326: [[2, false, '_object']],
-		327: [[2, false, '_object']],
-		328: [[2, false, '_receiver_parameter']],
-		329: [
+		327: [[2, false, '_receiver_parameter']],
+		328: [
 			[2, false, '_receiver_parameter'],
 			[3, true, '_element']
 		],
-		330: [[2, true, '_elements']],
-		331: [
+		329: [[2, true, '_elements']],
+		330: [
 			[2, false, '_white_space'],
 			[3, true, '_elements']
 		],
-		332: [
+		331: [
 			[2, false, '_body'],
 			[3, true, '_catch_clause']
 		],
-		333: [
+		332: [
 			[2, false, '_body'],
 			[3, true, '_catch_clause'],
 			[4, false, '_finally_clause']
 		],
-		334: [
+		333: [
 			[2, false, '_expression'],
 			[3, false, '_operator']
 		],
-		335: [
+		334: [
 			[2, false, '_operator'],
 			[3, false, '_expression']
 		]

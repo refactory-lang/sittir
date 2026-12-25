@@ -320,6 +320,7 @@ export default grammar(enrich(base), wire({
 		integer_binary_plain: { 'radix_prefix:': preference('0b') },
 		integer_legacy_octal_long: { 'marker:': preference('L') },
 		integer_decimal_long: { 'marker:': preference('L') },
+		integer_decimal_imaginary: { 'marker:': preference('j') },
 		float_point: { 'marker:': preference('e') },
 		float_leading_point: { 'marker:': preference('e') },
 		float_scientific: { 'marker:': preference('e') },
@@ -416,6 +417,7 @@ export default grammar(enrich(base), wire({
 			'2/0/0/2': field('marker', choice('L', 'l')),
 			'3/0/0/2': field('marker', choice('L', 'l')),
 			'4/0/0/1': field('marker', choice('L', 'l')),
+			'4/1/0/1': field('marker', choice('j', 'J')),
 			0: variant('hex'),
 			'0/0': variant('long'),
 			'0/1': variant('plain', { default: true }),
@@ -527,7 +529,7 @@ export default grammar(enrich(base), wire({
 
 		except_clause: [
 			{ '1/0': field('group') },
-			{ '2/0/0': variant('as'), '2/0/1': variant('list') },
+			{ '2/0/0': variant('named'), '2/0/1': variant('list') },
 			{ '2/0': variant('exception') },
 			{ 2: field('exception'), 4: field('body') }
 		],
@@ -599,7 +601,7 @@ export default grammar(enrich(base), wire({
 		],
 		if_clause: { 1: field('condition') },
 
-		assignment: { '1/0': variant('eq'), '1/1': variant('type'), '1/2': variant('typed') },
+		assignment: { '1/0': variant('untyped'), '1/1': variant('uninitialized'), '1/2': variant('typed') },
 
 		expression_statement: {
 			1: variant('tuple')
@@ -612,7 +614,7 @@ export default grammar(enrich(base), wire({
 			{ '1/0': () => prec.dynamic(1, '(') },
 			{
 				0: variant('bare', { default: true }),
-				1: variant('paren')
+				1: variant('parenthesized')
 			}
 		],
 

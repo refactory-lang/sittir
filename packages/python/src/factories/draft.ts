@@ -1808,11 +1808,15 @@ export function buildIntegerDecimalLong(
 	}) as unknown as T.IntegerDecimalLong.Bound;
 }
 
-export function buildIntegerDecimalImaginary(text: string): LeafLiteral<T.IntegerDecimalImaginary.Bound['$type']> {
-	return stageLeaf(
-		TSKindId.IntegerDecimalImaginary as const,
-		D.buildIntegerDecimalImaginary$text(text)
-	) as unknown as LeafLiteral<T.IntegerDecimalImaginary.Bound['$type']>;
+export function buildIntegerDecimalImaginary(
+	value: Admit<string | number | bigint>,
+	options?: T.IntegerDecimalImaginary.Options
+): T.IntegerDecimalImaginary.Bound {
+	const { _content, _marker } = D.buildIntegerDecimalImaginary$data(value, options);
+	return stageNode(TSKindId.IntegerDecimalImaginary as const, {
+		_content,
+		_marker
+	}) as unknown as T.IntegerDecimalImaginary.Bound;
 }
 
 export function buildIntegerDecimalPlain(
@@ -1942,14 +1946,14 @@ export function buildSimplePatternNegative(value: Admit<T.Integer | T.Float>): T
 	return stageNode(TSKindId.SimplePatternNegative as const, { _value }) as unknown as T.SimplePatternNegative.Bound;
 }
 
-export function buildExceptClauseExceptionAs(
-	config: T.ExceptClauseExceptionAs.Config
-): T.ExceptClauseExceptionAs.Bound {
-	const { _value, _alias } = D.buildExceptClauseExceptionAs$data(config);
-	return stageNode(TSKindId.ExceptClauseExceptionAs as const, {
+export function buildExceptClauseExceptionNamed(
+	config: T.ExceptClauseExceptionNamed.Config
+): T.ExceptClauseExceptionNamed.Bound {
+	const { _value, _alias } = D.buildExceptClauseExceptionNamed$data(config);
+	return stageNode(TSKindId.ExceptClauseExceptionNamed as const, {
 		_value,
 		_alias
-	}) as unknown as T.ExceptClauseExceptionAs.Bound;
+	}) as unknown as T.ExceptClauseExceptionNamed.Bound;
 }
 
 export function buildExceptClauseExceptionList(...args: unknown[]): T.ExceptClauseExceptionList.Bound {
@@ -1961,7 +1965,7 @@ export function buildExceptClauseExceptionList(...args: unknown[]): T.ExceptClau
 }
 
 export function buildExceptClauseException(
-	value: Admit<T.ExceptClauseExceptionAs | T.ExceptClauseExceptionList>
+	value: Admit<T.ExceptClauseExceptionNamed | T.ExceptClauseExceptionList>
 ): T.ExceptClauseException.Bound {
 	const { _content } = D.buildExceptClauseException$data(value);
 	return stageNode(TSKindId.ExceptClauseException as const, { _content }) as unknown as T.ExceptClauseException.Bound;
@@ -2004,14 +2008,19 @@ function _buildParenthesizedImportList(value: Admit<T.ImportList>): T.Parenthesi
 	}) as unknown as T.ParenthesizedImportList.Bound;
 }
 
-export function buildAssignmentEq(config: T.AssignmentEq.Config): T.AssignmentEq.Bound {
-	const { _name, _value } = D.buildAssignmentEq$data(config);
-	return stageNode(TSKindId.AssignmentEq as const, { _name, _value }) as unknown as T.AssignmentEq.Bound;
+export function buildAssignmentUntyped(config: T.AssignmentUntyped.Config): T.AssignmentUntyped.Bound {
+	const { _name, _value } = D.buildAssignmentUntyped$data(config);
+	return stageNode(TSKindId.AssignmentUntyped as const, { _name, _value }) as unknown as T.AssignmentUntyped.Bound;
 }
 
-export function buildAssignmentType(config: T.AssignmentType.Config): T.AssignmentType.Bound {
-	const { _name, _type } = D.buildAssignmentType$data(config, buildType);
-	return stageNode(TSKindId.AssignmentType as const, { _name, _type }) as unknown as T.AssignmentType.Bound;
+export function buildAssignmentUninitialized(
+	config: T.AssignmentUninitialized.Config
+): T.AssignmentUninitialized.Bound {
+	const { _name, _type } = D.buildAssignmentUninitialized$data(config, buildType);
+	return stageNode(TSKindId.AssignmentUninitialized as const, {
+		_name,
+		_type
+	}) as unknown as T.AssignmentUninitialized.Bound;
 }
 
 export function buildAssignmentTyped(config: T.AssignmentTyped.Config): T.AssignmentTyped.Bound {
@@ -2068,9 +2077,9 @@ function _buildWithClauseBare(
 	return stageNode(TSKindId.WithClauseBare as const, { _item, _delimiter }) as unknown as T.WithClauseBare.Bound;
 }
 
-export function buildWithClauseParen(...args: unknown[]) {
+export function buildWithClauseParenthesized(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildWithClauseParen(args[0] as Parameters<typeof _buildWithClauseParen>[0]);
+		return _buildWithClauseParenthesized(args[0] as Parameters<typeof _buildWithClauseParenthesized>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -2079,26 +2088,30 @@ export function buildWithClauseParen(...args: unknown[]) {
 	const builtSelf =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.WithClauseParen as const);
+		(args[0] as { $type?: unknown }).$type === (TSKindId.WithClauseParenthesized as const);
 	if (
 		(built || builtSelf) &&
 		typeof args[1] === 'object' &&
 		args[1] !== null &&
 		(args[1] as { $type?: unknown }).$type === undefined
 	) {
-		throw new TypeError('WithClauseParen: a built node carries its own options; pass them when the node is built');
+		throw new TypeError(
+			'WithClauseParenthesized: a built node carries its own options; pass them when the node is built'
+		);
 	}
 	return built && args[1] === undefined
-		? _buildWithClauseParen(args[0] as Parameters<typeof _buildWithClauseParen>[0])
-		: _buildWithClauseParen(
+		? _buildWithClauseParenthesized(args[0] as Parameters<typeof _buildWithClauseParenthesized>[0])
+		: _buildWithClauseParenthesized(
 				(buildWithClauseWithItems as (...a: unknown[]) => unknown)(...args) as Parameters<
-					typeof _buildWithClauseParen
+					typeof _buildWithClauseParenthesized
 				>[0]
 			);
 }
-function _buildWithClauseParen(value: Admit<T.WithClauseWithItems>): T.WithClauseParen.Bound {
-	const { _with_items } = D.buildWithClauseParen$data(value);
-	return stageNode(TSKindId.WithClauseParen as const, { _with_items }) as unknown as T.WithClauseParen.Bound;
+function _buildWithClauseParenthesized(value: Admit<T.WithClauseWithItems>): T.WithClauseParenthesized.Bound {
+	const { _with_items } = D.buildWithClauseParenthesized$data(value);
+	return stageNode(TSKindId.WithClauseParenthesized as const, {
+		_with_items
+	}) as unknown as T.WithClauseParenthesized.Bound;
 }
 
 export function buildSuiteInline(...args: unknown[]) {
@@ -3407,6 +3420,11 @@ export const draftKinds: DraftKinds = {
 			R.buildIntegerDecimalLong(slots._content as never, { marker: slots._marker, ...options } as never),
 		texts: ['content', 'marker']
 	},
+	[TSKindId.IntegerDecimalImaginary]: {
+		build: (slots, options) =>
+			R.buildIntegerDecimalImaginary(slots._content as never, { marker: slots._marker, ...options } as never),
+		texts: ['content', 'marker']
+	},
 	[TSKindId.FloatPoint]: {
 		build: (slots, options) =>
 			R.buildFloatPoint(
@@ -3479,8 +3497,8 @@ export const draftKinds: DraftKinds = {
 		texts: ['content']
 	},
 	[TSKindId.SimplePatternNegative]: { build: (slots) => R.buildSimplePatternNegative(slots._value as never) },
-	[TSKindId.ExceptClauseExceptionAs]: {
-		build: (slots) => R.buildExceptClauseExceptionAs({ value: slots._value, alias: slots._alias } as never),
+	[TSKindId.ExceptClauseExceptionNamed]: {
+		build: (slots) => R.buildExceptClauseExceptionNamed({ value: slots._value, alias: slots._alias } as never),
 		units: ['value', 'alias']
 	},
 	[TSKindId.ExceptClauseExceptionList]: {
@@ -3500,18 +3518,23 @@ export const draftKinds: DraftKinds = {
 		properties: { importList: { via: [[TSKindId.ImportList, 'names']] } },
 		list: { items: 'importList' }
 	},
-	[TSKindId.AssignmentEq]: {
-		build: (slots) => R.buildAssignmentEq({ name: slots._name, value: slots._value } as never),
+	[TSKindId.AssignmentUntyped]: {
+		build: (slots) => R.buildAssignmentUntyped({ name: slots._name, value: slots._value } as never),
 		units: ['value'],
 		properties: { name: { list: TSKindId.BareTuplePattern } },
 		name: (text) =>
-			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'AssignmentEq.name')
+			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'AssignmentUntyped.name')
 	},
-	[TSKindId.AssignmentType]: {
-		build: (slots) => R.buildAssignmentType({ name: slots._name, type: slots._type } as never),
+	[TSKindId.AssignmentUninitialized]: {
+		build: (slots) => R.buildAssignmentUninitialized({ name: slots._name, type: slots._type } as never),
 		properties: { name: { list: TSKindId.BareTuplePattern }, type: { via: [[TSKindId.Type, 'content']] } },
 		name: (text) =>
-			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'AssignmentType.name')
+			wordAt(
+				text,
+				R.buildIdentifier_unguarded as (text: string) => unknown,
+				refusedWords0,
+				'AssignmentUninitialized.name'
+			)
 	},
 	[TSKindId.AssignmentTyped]: {
 		build: (slots) => R.buildAssignmentTyped({ name: slots._name, type: slots._type, value: slots._value } as never),
@@ -3539,8 +3562,8 @@ export const draftKinds: DraftKinds = {
 		properties: { items: { each: [[TSKindId.WithItem, 'value']] } },
 		list: { items: 'items' }
 	},
-	[TSKindId.WithClauseParen]: {
-		build: (slots) => R.buildWithClauseParen(slots._with_items as never),
+	[TSKindId.WithClauseParenthesized]: {
+		build: (slots) => R.buildWithClauseParenthesized(slots._with_items as never),
 		properties: { withItems: { via: [[TSKindId.WithClauseWithItems, 'items']] } },
 		list: { items: 'withItems' }
 	},

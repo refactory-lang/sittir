@@ -11,10 +11,10 @@ import type {
 	QualifiedIdentifier,
 	TypeAliasDeclaration,
 	TypeParameter,
-	UnionType
+	OrTypeExpression
 } from '@sittir/typescript';
 import { isNode, parsedTypescript, type Kinds, type Span, type Statement, type TypescriptSource } from './pinned-typescript.ts';
-import { ANY_WITH, type Declared, type FeatureIndex, FLAG, FLAGGED, type DeclaredSlot, type SlotArity, REFINED_BY, SLOT, SUB_KIND_OF, TEXT } from './vocabulary.ts';
+import { ANY_WITH, type Declared, type FeatureIndex, FLAG, FLAGGED, GATED, type DeclaredSlot, type SlotArity, REFINED_BY, SLOT, SUB_KIND_OF, TEXT } from './vocabulary.ts';
 
 interface Source extends Omit<TypescriptSource, 'spelled'> {
 	readonly text: (item: object | number) => string;
@@ -109,7 +109,7 @@ type AliasType =
 	| ReturnType<LookupType.Parsed['indexType']>
 	| ReturnType<TypeAliasDeclaration.Parsed['value']>
 	| ReturnType<GenericType.Parsed['typeArguments']>[number]
-	| ReturnType<UnionType.Parsed['right']>
+	| ReturnType<OrTypeExpression.Parsed['types']>[number]
 	| ReturnType<TypeParameter.Parsed['default']>
 	| Annotation;
 
@@ -122,13 +122,13 @@ function stringIndex(index: AliasType | undefined, source: Source): string | und
 
 function textsPath(type: AliasType | undefined, source: Source): string | undefined {
 	const { K, text } = source;
-	if (!isNode(type) || type.$type !== K.GenericType || text(type.name()) !== TEXT) return undefined;
+	if (!isNode(type) || type.$type !== K.GenericType || text(type.type()) !== TEXT) return undefined;
 	return stringIndex(type.typeArguments()[1], source);
 }
 
 function flagNames(type: AliasType | undefined, source: Source): string[] {
 	const { K } = source;
-	if (isNode(type) && type.$type === K.UnionType) return [...flagNames(type.left(), source), ...flagNames(type.right(), source)];
+	if (isNode(type) && type.$type === K.OrTypeExpression) return type.types().flatMap((member) => flagNames(member, source));
 	const name = stringIndex(type, source);
 	if (name === undefined) throw new Error(`vocabulary: ${FLAGGED} names its modifiers as a union of string literals`);
 	return [name];
@@ -137,7 +137,7 @@ function flagNames(type: AliasType | undefined, source: Source): string[] {
 function aliasTarget(value: AliasType, source: Source): string | undefined {
 	const { K, text } = source;
 	if (!isNode(value) || value.$type !== K.GenericType) return undefined;
-	const name = value.name();
+	const name = value.type();
 	if (name.$type !== K.QualifiedIdentifier) return undefined;
 	const spelled = text(name);
 	return spelled.startsWith('V.') ? spelled.slice(2) : undefined;
@@ -155,7 +155,7 @@ function declareText(declaration: TypeAliasDeclaration.Parsed, scope: readonly s
 		out.push({ qname: [...scope, text(declaration.name())].join('.'), path: undefined, parent: undefined, refines: undefined, heritage: [], restated: [], slots: [], target });
 		return;
 	}
-	const flagged = isNode(value) && value.$type === K.GenericType && text(value.name()) === FLAGGED ? value : undefined;
+	const flagged = isNode(value) && value.$type === K.GenericType && text(value.type()) === FLAGGED ? value : undefined;
 	const [looked, named] = flagged === undefined ? [value, undefined] : flagged.typeArguments();
 	const path = textsPath(looked, source);
 	if (path === undefined) return;
@@ -193,6 +193,7 @@ function declare(declaration: InterfaceDeclaration.Parsed, scope: readonly strin
 			modifier: isNode(annotation) && annotation.$type === K.Identifier && text(annotation) === FLAG,
 			references: typed === undefined ? [] : references(typed, source),
 			...(typed !== undefined && slotted(typed, source) ? { slotted: true as const } : {}),
+			...(typed !== undefined && slotAdmitsNull(typed, source) ? { admitsNull: true as const } : {}),
 			literals: annotation === undefined ? [] : (stringLiterals(annotation, source) ?? []),
 			...(isNode(annotation) && annotation.$type === K.ObjectType ? { keys: (annotation.members() ?? []).flatMap((key) => (key.$type === K.PropertySignature ? [propertyName(key, source)] : [])) } : {})
 		});
@@ -263,9 +264,8 @@ function arrayType(type: Annotation | undefined, source: Source): boolean {
 
 function hasArrayArm(type: Annotation | undefined, source: Source): boolean {
 	const { K } = source;
-	if (!isNode(type) || type.$type !== K.UnionType) return arrayType(type, source);
-	const left = type.left();
-	return (left !== undefined && hasArrayArm(left, source)) || hasArrayArm(type.right(), source);
+	if (!isNode(type) || type.$type !== K.OrTypeExpression) return arrayType(type, source);
+	return type.types().some((member) => hasArrayArm(member, source));
 }
 
 function arityOf(type: Annotation | undefined, source: Source): { readonly arity?: SlotArity } {
@@ -275,11 +275,9 @@ function arityOf(type: Annotation | undefined, source: Source): { readonly arity
 function stringLiterals(type: AliasType, source: Source): string[] | undefined {
 	const { K, text } = source;
 	if (!isNode(type)) return undefined;
-	if (type.$type === K.UnionType) {
-		const left = type.left();
-		const lefts = left === undefined ? [] : stringLiterals(left, source);
-		const rights = stringLiterals(type.right(), source);
-		return lefts === undefined || rights === undefined ? undefined : [...lefts, ...rights];
+	if (type.$type === K.OrTypeExpression) {
+		const members = type.types().map((member) => stringLiterals(member, source));
+		return members.every((member) => member !== undefined) ? members.flat() : undefined;
 	}
 	if (type.$type !== K.LiteralType) return undefined;
 	const literal = type.content();
@@ -293,7 +291,7 @@ type HeritageType = Heritage[number];
 function refinedValue(heritage: Heritage, source: Source): string | undefined {
 	const { K, text } = source;
 	for (const type of heritage) {
-		if (!isNode(type) || type.$type !== K.GenericType || text(type.name()) !== REFINED_BY) continue;
+		if (!isNode(type) || type.$type !== K.GenericType || text(type.type()) !== REFINED_BY) continue;
 		const value = type.typeArguments()[1];
 		const within = isNode(value) ? source.span(value) : undefined;
 		return within === undefined ? undefined : vocabularyReference(heritage, source, within);
@@ -305,7 +303,7 @@ function restatedKeys(heritage: Heritage | undefined, source: Source): string[] 
 	const { K, text } = source;
 	if (heritage === undefined) return [];
 	return heritage.flatMap((type: HeritageType) => {
-		if (!isNode(type) || type.$type !== K.GenericType || text(type.name()) !== SUB_KIND_OF) return [];
+		if (!isNode(type) || type.$type !== K.GenericType || text(type.type()) !== SUB_KIND_OF) return [];
 		const keys = type.typeArguments()[1];
 		return keys === undefined ? [] : (stringLiterals(keys, source) ?? []);
 	});
@@ -313,7 +311,7 @@ function restatedKeys(heritage: Heritage | undefined, source: Source): string[] 
 
 function heritageNames(heritage: Heritage | undefined, source: Source): string[] {
 	const { K, text } = source;
-	return heritage === undefined ? [] : heritage.flatMap((type: HeritageType) => (!isNode(type) ? [] : [text(type.$type === K.GenericType ? type.name() : type)]));
+	return heritage === undefined ? [] : heritage.flatMap((type: HeritageType) => (!isNode(type) ? [] : [text(type.$type === K.GenericType ? type.type() : type)]));
 }
 
 function markerKey(declaration: InterfaceDeclaration.Parsed, source: Source): string | undefined {
@@ -336,19 +334,33 @@ function exportedFrom(statement: ExportStatementDefaultFrom.Parsed, source: Sour
 function genericTypesIn(typed: PropertySignatureType, source: Source): GenericType.Parsed[] {
 	const { K, engine } = source;
 	if (!isNode(typed)) return [];
-	const below = (engine.query as (node: object) => { readonly $descendants: { ofType(kind: number): Iterable<GenericType.Parsed> } })(typed).$descendants.ofType(K.GenericType);
+	const below = engine.query(typed).$descendants.ofType(K.GenericType);
 	return typed.$type === K.GenericType ? [typed, ...below] : [...below];
+}
+
+type TypeArgument = ReturnType<GenericType.Parsed['typeArguments']>[number];
+
+function admitsNull(type: AliasType | TypeArgument | undefined, source: Source): boolean {
+	const { K, text } = source;
+	if (type === undefined) return false;
+	if (isNode(type) && type.$type === K.OrTypeExpression) return type.types().some((arm) => admitsNull(arm, source));
+	if (isNode(type) && type.$type === K.GenericType && text(type.type()) === GATED) return admitsNull(type.typeArguments()[2], source);
+	return ['null', 'unknown'].includes(text(type));
+}
+
+function slotAdmitsNull(typed: PropertySignatureType, source: Source): boolean {
+	return genericTypesIn(typed, source).some((generic) => source.text(generic.type()) === SLOT && admitsNull(generic.typeArguments()[3], source));
 }
 
 function slotted(typed: PropertySignatureType, source: Source): boolean {
 	const { text } = source;
-	return genericTypesIn(typed, source).some((generic) => text(generic.name()) === SLOT);
+	return genericTypesIn(typed, source).some((generic) => text(generic.type()) === SLOT);
 }
 
 function references(typed: PropertySignatureType, source: Source): string[] {
 	const { K, text } = source;
 	return genericTypesIn(typed, source).flatMap((generic) => {
-		const name = generic.name();
+		const name = generic.type();
 		const spelled = name.$type === K.QualifiedIdentifier ? text(name) : '';
 		return spelled.startsWith('V.') ? [spelled.slice(2)] : [];
 	});

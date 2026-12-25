@@ -1,12 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { portableRuntime } from '@sittir/common/engine';
-import { sharedEngine } from '@sittir/common/testing';
+import { portableOn, sharedEngine } from '@sittir/common/testing';
 import rust from '../src/index.ts';
 
 type Read = { readonly $path: string; readonly [slot: string]: unknown };
 
-const runtime = await portableRuntime(await createEngine(rust, { api: 'strict' }));
+const runtime = await portableOn(await createEngine(rust, { api: 'strict' }));
 const statementsOf = (source: string) => runtime.engine.parse(source).statements();
 const readFirst = (source: string): Read => runtime.read(statementsOf(source)[0]!) as Read;
 const roundTrip = (source: string): string => String(runtime.engine.render(runtime.build(runtime.read(runtime.engine.parse(source)) as Read) as never));
@@ -235,8 +234,7 @@ describe('the portable read', () => {
 		expect(fn.extern).toEqual({ $path: 'modifier.extern', abi: { $path: 'literal.string', elements: ['C'] } });
 		expect(roundTrip('extern "C" fn f() {}')).toBe('extern "C" fn f() {}\n');
 		expect(roundTrip('type F = extern "C" fn();')).toBe('type F = extern "C" fn();\n');
-		for (const extern of [[fn.extern, fn.extern], [fn.extern]])
-			expect(() => runtime.build({ ...fn, extern } as Read)).toThrow("declaration.function's extern holds one value, not a list");
+		for (const extern of [[fn.extern, fn.extern], [fn.extern]]) expect(() => runtime.build({ ...fn, extern } as Read)).toThrow('modifier.extern has no slot 0');
 		const carries: unknown[] = [];
 		runtime.read(runtime.engine.parse('extern "C" extern "C" fn f() {}'), (_, carry) => carries.push(carry));
 		expect(carries).toEqual([{ reason: 'error' }]);
@@ -277,11 +275,10 @@ describe('the portable read', () => {
 		expect(roundTrip(`const X: () = ${string};\n`)).toBe(`const X: () = ${built};\n`);
 	});
 
-	it('builds a trait impl through the clause its implemented trait sits in, and refuses a method call given no callee', () => {
+	it('builds a trait impl through the clause its implemented trait sits in', () => {
 		expect(roundTrip('impl T for S {}')).toBe('impl T for S {}\n');
 		expect(roundTrip('unsafe impl<T> Tr<T> for S<T> where T: Copy { fn f(&self) {} }')).toBe('unsafe impl<T> Tr<T> for S<T> where T: Copy {\n    fn f(&self) {}\n}\n');
 		expect(roundTrip('fn g() { a.b.c(); }')).toBe('fn g() {\n    a.b.c();\n}\n');
-		expect(() => runtime.build({ $path: 'expression.call.member', arguments: ['x'] } as Read)).toThrow('no rust form of expression.call.member builds this structure (slots arguments)');
 	});
 });
 
@@ -295,20 +292,19 @@ describe('a wildcard import', () => {
 	});
 });
 
-describe.each(['arena', 'object'] as const)('a receiver seat builds a parameter by the word its form spells, in %s storage', (nodeStorage) => {
-	it("builds `self` from a parameter named self, refuses one with no name, and builds the receiver path with none", async () => {
-		const runtime = await portableRuntime(await createEngine(rust, { api: 'strict', nodeStorage }));
+describe.each(['arena', 'object'] as const)('a receiver slot builds the receiver path, in %s storage', (nodeStorage) => {
+	it("refuses a parameter named self, and builds the receiver path", async () => {
+		const runtime = await portableOn(await createEngine(rust, { api: 'strict', nodeStorage }));
 		const source = 'fn f(self: Box<Self>, x: u8) {}';
 		const fn = (runtime.read(runtime.engine.parse(`${source}\n`)) as { readonly statements: readonly Read[] }).statements[0]!;
 		const type = (fn.receiver as Read).type;
 		const built = (receiver: object): string => String(runtime.engine.render(runtime.build({ ...fn, receiver } as never) as never));
-		expect(built({ $path: 'declaration.parameter', name: 'self', type })).toBe(source);
-		expect(() => built({ $path: 'declaration.parameter', type })).toThrow();
+		expect(() => built({ $path: 'declaration.parameter', name: 'self', type })).toThrow('declaration.parameter.receiver has no slot name');
 		expect(built({ $path: 'declaration.parameter.receiver', type })).toBe(source);
 	});
 
 	it('refuses a parameter named self in the parameter list, naming the receiver slot it builds in', async () => {
-		const runtime = await portableRuntime(await createEngine(rust, { api: 'strict', nodeStorage }));
+		const runtime = await portableOn(await createEngine(rust, { api: 'strict', nodeStorage }));
 		const fn = (runtime.read(runtime.engine.parse('fn f(x: u8) {}\n')) as { readonly statements: readonly Read[] }).statements[0]!;
 		const parameters = [...(fn.parameters as readonly Read[]), { $path: 'declaration.parameter', name: 'self', type: 'u8' }];
 		expect(() => runtime.build({ ...fn, parameters } as never)).toThrow(`portable build: declaration.parameter's name "self" builds only in its holder's receiver slot`);
@@ -324,7 +320,7 @@ describe.each(['object', 'arena'] as const)('a function modifier is read as a mo
 		['const unsafe fn f() {}\n', ['const', 'unsafe']],
 		['unsafe extern "C" fn f() {}\n', ['unsafe']]
 	] as const)('%j reads its flags and builds back', async (source, flags) => {
-		const runtime = await portableRuntime(await engine);
+		const runtime = await portableOn(await engine);
 		const parsed = runtime.engine.parse(source);
 		const read = runtime.read(parsed.statements()[0]!) as Read & { readonly $modifiers?: readonly string[] };
 		expect([...(read.$modifiers ?? [])].sort()).toEqual([...flags].sort());

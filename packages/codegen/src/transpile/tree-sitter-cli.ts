@@ -149,8 +149,6 @@ interface RuntimeFloors {
 
 const RUNTIME_FLOORS = (require('../../package.json') as { readonly engines: RuntimeFloors }).engines;
 
-const GRAMMAR_NEEDS: RuntimeFloors = { node: 'stripping its TypeScript types needs node', bun: 'sittir needs bun' };
-
 function versionParts(version: string): number[] {
 	return version.replace(/^[v>=\s]+/, '').split('.').map(Number);
 }
@@ -172,7 +170,7 @@ export function grammarRuntimeViolation(runtime: string, version: string, floor?
 	if (name !== 'node' && name !== 'bun') return undefined;
 	const least = floor ?? RUNTIME_FLOORS[name];
 	if (meetsFloor(version, least)) return undefined;
-	return `${runsGrammarWith(runtime)}, which is ${version}; ${GRAMMAR_NEEDS[name]} ${least}`;
+	return `${runsGrammarWith(runtime)}, which is ${version}; sittir needs ${name} ${least}`;
 }
 
 export function runtimeVersion(runtime: string): string {

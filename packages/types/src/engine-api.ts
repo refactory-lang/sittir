@@ -3,7 +3,9 @@ import type { IndentOption } from './options.ts';
 import type { Admit, HoldsSource, HoldsTree, Snapshot } from './node-surface.ts';
 import type { IsExactly } from './type-utils.ts';
 import type { KindMembership, QueryFacet, QueryModifiers, NativeSlots, QuerySlotModifiers, QuerySlots } from './query.ts';
-import type { PortableBuildTable, PortableRows, PortableSurface } from './portable.ts';
+import type { PortableCarried, PortableModules, PortableRows, PortableSurface } from './portable.ts';
+import type { File } from './vocabulary/file.ts';
+import type { ReadOf } from './vocabulary/input.ts';
 
 export interface TriviaFacts<Kind extends number = number> {
 	kindName(type: Kind): string | undefined;
@@ -228,6 +230,20 @@ export interface Language<API extends LanguageAPI> {
 	): Promise<Engine<API, M>>;
 }
 
+/** A descriptor of a language whose grammar has bindings: a `Language` whose `createEngine` also makes the portable engine. */
+export interface PortableLanguage<API extends PortableLanguageAPI> extends Language<API> {
+	createEngine<const R extends API['options'] = API['options'], const M extends BuilderMode = 'default'>(options?: CreateEngineOptions<API, R, M>): Promise<Engine<API, M>>;
+	/**
+	 * Creates an engine for this language over its portable vocabulary: it parses source into structures named by vocabulary path, and builds
+	 * nodes from them.
+	 *
+	 * @param options - `api: 'portable'`, and the engine options every engine takes, with `render` checked against this language's options.
+	 * @returns The portable engine, once the language and its portable modules have loaded.
+	 * @throws When the language or its portable modules fail to load.
+	 */
+	createEngine<const R extends API['options'] = API['options']>(options: PortableEngineOptions<API, R>): Promise<PortableEngine<API>>;
+}
+
 /** An engine's node backend: record views of parsed nodes and records for built ones, or objects for both (`EngineOptions.nodeStorage`). */
 export type NodeStorage = 'arena' | 'object';
 
@@ -256,7 +272,7 @@ export interface StructureRow {
 	readonly nonEmpty?: readonly (readonly [storageKey: string, label: string])[];
 	/** `[storageKey, label, rest, last]`: the list ends with a node of one of `last`, and every item before it is a node of one of `rest` (membership). */
 	readonly final?: readonly (readonly [storageKey: string, label: string, rest: readonly number[], last: readonly number[]])[];
-	/** `[storageKey, label, expected, kinds]`: the slot holds a built node, a coordinate or a kind id, never bare text or any other value; when `kinds` is given, a built node of one of those kinds (membership, so a supertype admits its members). */
+	/** `[storageKey, label, expected, kinds]`: the slot holds a built node, a coordinate or a kind id, never bare text or any other value; when `kinds` is given, a node of one of those kinds, a coordinate by the kind it carries (membership, so a supertype admits its members). */
 	readonly nodeOnly?: readonly (readonly [storageKey: string, label: string, expected: string, kinds?: readonly number[]])[];
 	/** `[storageKey, label]`: the slot holds a boolean, or nothing. */
 	readonly booleans?: readonly (readonly [storageKey: string, label: string])[];
@@ -309,8 +325,8 @@ export interface LanguageHooks<API extends LanguageAPI> {
 	/** The node an engine's object storage shows for `data`, reached by `route` from its tree's root; `given` and `contents` are what a builder was given for a list it shows. */
 	view(data: object, handle: unknown, route: unknown, given?: unknown, contents?: unknown): object;
 	readonly portable?: PortableRows;
-	/** Loads the language's portable build table; a language with no bindings has none. */
-	readonly portableBuild?: () => Promise<PortableBuildTable>;
+	/** Loads the language's portable build functions and projection, which only a portable engine uses; a language with no bindings has none. */
+	readonly portableModules?: PortableModules;
 }
 
 export interface NativeLanguageEngine<API extends LanguageAPI> {
@@ -635,16 +651,51 @@ type LayoutKeysCheck<API extends LanguageAPI, R> = R extends { readonly layout?:
 /** A language whose grammar has bindings, so it has a portable surface. */
 export type PortableLanguageAPI = LanguageAPI & { readonly portable: PortableSurface };
 
-/** The options of a portable engine. */
-export interface PortableEngineOptions {
-	readonly api: 'portable';
-}
+/** The options of a portable engine: `api: 'portable'`, and the options every engine takes, with the `render` block checked against the language's render options. */
+export type PortableEngineOptions<API extends LanguageAPI = LanguageAPI, R = API['options']> = { readonly api: 'portable'; readonly render?: R & RenderOptionsCheck<API, R> } & EngineSettings<API> & NodeStorageOptions;
 
 /**
- * An engine over a language's portable vocabulary: what a node of the language reads as, by vocabulary path.
- * Parsing, rendering and building are not part of it yet; a node to classify comes from the language's default engine.
+ * An engine over a language's portable vocabulary. It parses source into plain structures named by vocabulary path, the same in every
+ * language that has the path, builds nodes from structures, and renders the nodes it built.
  */
-export interface PortableEngine<API extends PortableLanguageAPI> extends EngineIdentity<API> {
+export interface PortableEngine<API extends PortableLanguageAPI> extends EngineIdentity<API>, Disposable {
+	/**
+	 * Per vocabulary path, the function that builds it: `engine.build.statement.return({ expression: 1 })`. Each takes the path's structure, as
+	 * {@link parse} and {@link project} give it, and returns a node of this language, built as a strict engine builds it. A path the language has
+	 * no build of has no function.
+	 *
+	 * @throws When the structure states slots no one form of the path takes together, or a text a slot does not take.
+	 */
+	readonly build: API['portable']['build'];
+	/**
+	 * Parses `source` and returns the whole source as one structure: plain data, read once. It returns a structure that loses nothing of the file
+	 * but its comments, or it throws `ParseErrors`. A node the vocabulary can't express, or one a syntax error sits on, stays in its slot as the
+	 * node itself ({@link isNode} tells it apart), and a build puts it back as it is. The parse's memory is freed before this returns, unless a node stayed; then the engine keeps it
+	 * until it is disposed. A root that a parse hook saw is freed with it.
+	 *
+	 * @param source - The text, or its UTF-8 bytes, as {@link Engine.parse} takes it.
+	 * @throws `ParseErrors` when a syntax error sits on the file itself, so no structure of it is left, and when `options.errors` is `'throw'`
+	 * and the source did not parse cleanly. A plain `Error` when bytes are not valid UTF-8, whatever `options.errors` is. An ordinary engine's
+	 * `parse` returns the broken tree, and {@link project} reads the parts of it that did parse.
+	 */
+	readonly parse: (source: string | Uint8Array, options?: ParseOptions) => File<API['portable']['map']>;
+	/**
+	 * The structure of a node this engine built, or of one another engine of the same language parsed or built. A node the vocabulary can't
+	 * express comes back as itself.
+	 *
+	 * @param carried - Called for each node kept in place of a structure, with the reason.
+	 */
+	readonly project: (node: API['node'], carried?: PortableCarried) => ReadOf<API['portable']['map']> | API['node'];
+	/** Renders a node of this language as source text, as {@link Engine.render} does. */
+	readonly render: (node: API['node'], options?: API['options']) => Rendered;
+	/** Whether `value` is a node of this engine's language, which tells a node kept in a structure from the structures around it. */
+	readonly isNode: (value: unknown) => value is API['node'];
+	/** Releases what a node this engine built holds, as {@link Engine.release} does. A structure holds nothing to release. */
+	readonly release: Engine<API>['release'];
+	/** Opens a commit scope, whose close releases the nodes built in it, as {@link Engine.scope} does. */
+	readonly scope: Engine<API>['scope'];
+	/** Frees the engine: a node it built is not rendered or read after it. */
+	readonly dispose: () => void;
 	/** Per vocabulary path, the grammar kind ids that read as it or a path under it (`$ids`), and the paths under it. */
 	readonly kinds: API['portable']['kinds'];
 	/**

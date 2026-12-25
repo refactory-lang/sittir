@@ -3238,7 +3238,21 @@ function viewTypeAssertionExpression(data: RecordPosition, tree: TreeHandle): T.
 }
 
 function viewTypeConversionExpression$type(this: RecordHandle) {
-	return viewSlot<T.Type>(this, 2);
+	return viewSlot<
+		| T.Identifier
+		| T.GenericType
+		| T.QualifiedType
+		| T.StructType
+		| T.InterfaceType
+		| T.ArrayType
+		| T.SliceType
+		| T.MapType
+		| T.ChannelTypeBidirectional
+		| T.ChannelTypeSendOnly
+		| T.FunctionType
+		| T.NegatedType
+		| T.ParenthesizedType
+	>(this, 2);
 }
 function viewTypeConversionExpression$operand(this: RecordHandle) {
 	return viewSlot<T.Expression>(this, 3);

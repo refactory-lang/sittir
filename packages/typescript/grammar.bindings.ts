@@ -3,7 +3,7 @@
 import sittir from './grammar.sittir.ts';
 import { alias, copy, edit, enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "0de409dc06433f19359ee60f0578c2a7e5179b1e6dd9b9da75fe97360763cdb5";
+export const hash = "bbad0c5d1f7f9e8e275223a599b66efd76294a1a907bbf59a1153f54e3c6cf5c";
 
 export const renames = {
 	program: "file",
@@ -135,25 +135,25 @@ export default grammar(
 			as_expression: { "2": field("type") },
 			asserts: { "0": field("asserts") },
 			assignment_pattern: { "0": field("name"), "2": field("default") },
-			call_expression_call: { "0": field("callee") },
+			call_expression_call: { "0/0": field("callee") },
 			call_expression_member: { "0": field("callee"), "1": field("optional_chain") },
 			call_expression_template_call: { "0": field("callee") },
 			class: { "0/0": field("attributes") },
 			class_declaration: { "0/0": field("attributes") },
 			conditional_type: { "0": field("check_type"), "2": field("extends_type") },
 			export_specifier: { "0/0": field("type_only") },
+			export_statement_assignment: { "2": field("value") },
 			export_statement_default_declaration: { "0/0": field("attributes") },
 			export_statement_default_from: { "1": field("type_only") },
-			export_statement_equals_export: { "2": field("value") },
 			for_in_statement: { "1/0": field("async") },
-			for_initializer_using_kind: { "0/0": field("async"), "1": field("disposable") },
+			for_initializer_disposable: { "0/0": field("async"), "1": field("disposable") },
 			generator_function: { "2": field("generator") },
 			generator_function_declaration: { "2": field("generator") },
 			generic_type: { "0": field("type") },
 			import_alias_entity_name: { "3": field("path") },
 			import_alias_external_module_reference: { "1/0": field("type_only"), "6": field("module") },
-			import_specifier_as: { "0/0": field("type_only"), "1/0": field("export"), "1/2": field("name") },
 			import_specifier_name: { "0/0": field("type_only") },
+			import_specifier_renamed: { "0/0": field("type_only"), "1/0": field("export"), "1/2": field("name") },
 			import_statement: { "1": field("type_only"), "3/0": field("attributes") },
 			infer_type: { "2/0/1": field("bounds") },
 			instantiation_expression: { "0": field("function") },
@@ -164,10 +164,9 @@ export default grammar(
 			method_signature_plain: { "5/0": field("generator") },
 			nested_identifier: [{ "0": field("qualifier"), "2": field("name") }, { ".": merge("qualified_identifier", ["nested_identifier", "nested_type_identifier"]) }],
 			nested_type_identifier: { "0": field("qualifier") },
-			new_expression: { "1": field("callee") },
+			new_expression: { "1/0": field("callee") },
 			object_assignment_pattern: [{ "0/left:": ($, member) => ({ ...member, members: [...member.members, alias("constructor", $.identifier)] }) }, { "0": field("name"), "2": field("default") }],
 			optional_parameter: { "1": field("optional") },
-			parenthesized_expression_typed: { "1/0": field("expression") },
 			program: { "0/0": field("shebang") },
 			public_field_definition_accessor: { "0/0": field("attributes") },
 			public_field_definition_accessor_definite: { "0/0": field("attributes") },

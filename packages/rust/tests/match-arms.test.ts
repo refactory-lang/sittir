@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import rust from '../src/index.ts';
 import { createEngine } from '@sittir/common';
-import { portableRuntime } from '@sittir/common/engine';
+import { portableOn } from '@sittir/common/testing';
 
 const rs = await createEngine(rust);
 const trustingStrict = await createEngine(rust, { verifyStructure: 'compileTimeOnly', api: 'strict' });
@@ -10,7 +10,7 @@ const verifyingStrict = await createEngine(rust, { verifyStructure: 'runtime', a
 type Engine = typeof trustingStrict;
 type Spread = (...arms: unknown[]) => { $render(): string };
 const arm = (engine: Engine, name: string) =>
-	engine.build.matchArm.blockEnding({ match: engine.build.matchPattern({ pattern: engine.build.identifier(name) }), body: engine.build.block({}) });
+	engine.build.matchArm.block({ match: engine.build.matchPattern({ pattern: engine.build.identifier(name) }), body: engine.build.block({}) });
 const last = (engine: Engine, name: string) =>
 	engine.build.lastMatchArm({ match: engine.build.matchPattern({ pattern: engine.build.identifier(name) }), body: engine.build.identifier('z') });
 const erased = (engine: Engine): Spread => engine.build.matchBlock as unknown as Spread;
@@ -32,7 +32,7 @@ describe("a match block's arms: every arm before the last of the arm kinds, the 
 	});
 
 	it('keeps the order in loose input to the match that holds them', () => {
-		const looseArm = rs.build.matchArm.blockEnding({ match: rs.build.matchPattern({ pattern: 'x' }), body: rs.build.block({}) });
+		const looseArm = rs.build.matchArm.block({ match: rs.build.matchPattern({ pattern: 'x' }), body: rs.build.block({}) });
 		const looseLast = rs.build.lastMatchArm({ match: rs.build.matchPattern({ pattern: 'y' }), body: 'z' });
 		expect(rs.build.matchExpression({ subject: 'v', body: [looseArm, looseLast] }).$render()).toBe('match v {\n    x => {}\n    y => z\n}');
 		expect(rs.build.matchExpression({ subject: 'v', body: [] }).$render()).toBe('match v {}');
@@ -55,7 +55,7 @@ describe("a match block's arms: every arm before the last of the arm kinds, the 
 });
 
 describe('a portable match', () => {
-	const runtimeOf = async () => portableRuntime(await createEngine(rust, { api: 'strict' }));
+	const runtimeOf = async () => portableOn(await createEngine(rust, { api: 'strict' }));
 	const caseOf = (pattern: string, value: number) => ({
 		$path: 'clause.case.match',
 		pattern,
@@ -71,7 +71,7 @@ describe('a portable match', () => {
 		};
 		expect(built.$render()).toBe('match x {\n    a => 1,\n    b => 2\n}');
 		const arms = built.body()!;
-		expect(arms.map((a) => a.$type)).toEqual([rs.kinds.MatchArmWithComma, rs.kinds.LastMatchArm]);
+		expect(arms.map((a) => a.$type)).toEqual([rs.kinds.MatchArmExpression, rs.kinds.LastMatchArm]);
 		expect(runtime.read(built as never)).toEqual({ $path: 'statement.match', subject: 'x', arms: [caseOf('a', 1), caseOf('b', 2)] });
 	});
 

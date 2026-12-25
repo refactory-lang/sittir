@@ -29,7 +29,7 @@ loose.parameters([parameter, parameter]);
 loose.functionItem({ name: 'f', parameters: [parameter], body: loose.block({ statements: [] }) });
 loose.functionItem({ name: word, parameters: loose.parameters([parameter]), body: loose.block() });
 loose.arguments([word, word]);
-loose.expressionStatement.withSemi(loose.callExpression({ function: 'f', arguments: [word] }));
+loose.expressionStatement.terminated(loose.callExpression({ function: 'f', arguments: [word] }));
 strict.parameter({ name: strict.identifier('x'), type: strict.identifier('T') });
 strict.parameter({ name: engine.build.identifier('x'), type: strict.identifier('T') });
 

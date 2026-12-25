@@ -81,7 +81,7 @@ export function buildSourceFile$data(
 
 export function buildExpressionStatement$data(
 	value: Admit<
-		| T.ExpressionStatementWithSemi
+		| T.ExpressionStatementTerminated
 		| T.UnsafeBlock
 		| T.AsyncBlock
 		| T.GenBlock
@@ -244,6 +244,33 @@ export function buildAttribute$data(config: T.Attribute.Config): Pick<T.Attribut
 	const _path = kindIdStorage<NonNullable<T.Attribute['_path']>>(config.path);
 	const _input = config.input;
 	return { _path, _input } as unknown as Pick<T.Attribute, '_path' | '_input'>;
+}
+
+export function buildForeignModItem$data(
+	config: Partial<T.ForeignModItem.Config>,
+	buildExternModifier: (...args: any[]) => Admit<T.ExternModifier>,
+	buildDeclarationList: (...args: any[]) => Admit<T.DeclarationList>
+): Pick<T.ForeignModItem, '_unsafe' | '_extern_modifier' | '_body'> {
+	const _unsafe = strictBooleanStorage(config.unsafe);
+	const _extern_modifier = orDefault(
+		wrapHoisted(config.externModifier, (v: never) => buildExternModifier(v), TSKindId.ExternModifier),
+		() => buildExternModifier()
+	);
+	const _body = orDefault(
+		wrapHoisted(
+			config.body,
+			(v: readonly never[]) =>
+				v.length === 0
+					? buildDeclarationList()
+					: (buildDeclarationList as unknown as (...items: never[]) => never)(...(v as never[])),
+			TSKindId.DeclarationList
+		),
+		() => buildDeclarationList()
+	);
+	return { _unsafe, _extern_modifier, _body } as unknown as Pick<
+		T.ForeignModItem,
+		'_unsafe' | '_extern_modifier' | '_body'
+	>;
 }
 
 export function buildDeclarationList$data(
@@ -797,7 +824,7 @@ export function buildAssociatedType$data(
 export function buildTraitBounds$data(
 	children: NonEmptyArgs<
 		Admit<
-			| Exclude<T.Type, T.BoundedType | T.FunctionTypeFnForm>
+			| Exclude<T.Type, T.BoundedType | T.FunctionTypePointer>
 			| T.Lifetime
 			| T.HigherRankedTraitBound
 			| T.RemovedTraitBound
@@ -807,7 +834,7 @@ export function buildTraitBounds$data(
 	const _bounds = rejectBareText(
 		children,
 		'TraitBounds.bounds',
-		'a built Exclude<Type, BoundedType | FunctionTypeFnForm> / Lifetime / HigherRankedTraitBound / RemovedTraitBound'
+		'a built Exclude<Type, BoundedType | FunctionTypePointer> / Lifetime / HigherRankedTraitBound / RemovedTraitBound'
 	);
 	return { _bounds } as unknown as Pick<T.TraitBounds, '_bounds'>;
 }
@@ -832,7 +859,7 @@ export function buildHigherRankedTraitBound$data(
 }
 
 export function buildRemovedTraitBound$data(
-	value: Admit<Exclude<T.Type, T.BoundedType | T.FunctionTypeFnForm>>
+	value: Admit<Exclude<T.Type, T.BoundedType | T.FunctionTypePointer>>
 ): Pick<T.RemovedTraitBound, '_type'> {
 	const _type = kindIdStorage<NonNullable<T.RemovedTraitBound['_type']>>(value);
 	return { _type } as unknown as Pick<T.RemovedTraitBound, '_type'>;
@@ -990,7 +1017,7 @@ export function buildExternModifier$data(value: Admit<T.StringLiteral> | undefin
 }
 
 export function buildVisibilityModifier$data(
-	value: Admit<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPub>
+	value: Admit<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPublic>
 ): Pick<T.VisibilityModifier, '_content'> {
 	const _content = kindIdStorage<NonNullable<T.VisibilityModifier['_content']>>(value);
 	return { _content } as unknown as Pick<T.VisibilityModifier, '_content'>;
@@ -1438,7 +1465,7 @@ export function buildClosureParameters$data(
 			[
 				[
 					329, 330, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162, 327, 1, 260, 312, 313, 315, 316,
-					321, 314, 322, 323, 318, 319, 489, 492, 440, 441, 425, 426, 424, 443, 444
+					321, 314, 322, 323, 318, 319, 487, 490, 438, 439, 423, 424, 422, 441, 442
 				],
 				(v: unknown) => buildClosureParameter(v as never)
 			]
@@ -1924,7 +1951,7 @@ export function buildDynamicTypeElements$data(
 			| T.Identifier
 			| T.ScopedTypeIdentifier
 			| T.GenericType
-			| T.FunctionTypeTraitForm
+			| T.FunctionTypeTrait
 			| T.ParenthesizedTraitBound
 		>
 	>
@@ -1943,7 +1970,7 @@ export function buildAbstractTypeElements$data(
 			| T.Identifier
 			| T.ScopedTypeIdentifier
 			| T.GenericType
-			| T.FunctionTypeTraitForm
+			| T.FunctionTypeTrait
 			| T.ParenthesizedTraitBound
 		>
 	>
@@ -1962,7 +1989,7 @@ export function buildBoundedTypeElements$data(
 			| T.Identifier
 			| T.ScopedTypeIdentifier
 			| T.GenericType
-			| T.FunctionTypeTraitForm
+			| T.FunctionTypeTrait
 			| T.ParenthesizedTraitBound
 		>
 	>
@@ -2287,25 +2314,25 @@ export function buildClosureExpressionExpr$data(
 	>;
 }
 
-export function buildReferenceExpressionRawConst$data(
+export function buildReferenceExpressionRaw$data(
 	value: Admit<T.Expression>
-): Pick<T.ReferenceExpressionRawConst, '_argument'> {
-	const _argument = kindIdStorage<NonNullable<T.ReferenceExpressionRawConst['_argument']>>(value);
-	return { _argument } as unknown as Pick<T.ReferenceExpressionRawConst, '_argument'>;
+): Pick<T.ReferenceExpressionRaw, '_argument'> {
+	const _argument = kindIdStorage<NonNullable<T.ReferenceExpressionRaw['_argument']>>(value);
+	return { _argument } as unknown as Pick<T.ReferenceExpressionRaw, '_argument'>;
 }
 
-export function buildReferenceExpressionRawMut$data(
+export function buildReferenceExpressionRawMutable$data(
 	value: Admit<T.Expression>
-): Pick<T.ReferenceExpressionRawMut, '_argument'> {
-	const _argument = kindIdStorage<NonNullable<T.ReferenceExpressionRawMut['_argument']>>(value);
-	return { _argument } as unknown as Pick<T.ReferenceExpressionRawMut, '_argument'>;
+): Pick<T.ReferenceExpressionRawMutable, '_argument'> {
+	const _argument = kindIdStorage<NonNullable<T.ReferenceExpressionRawMutable['_argument']>>(value);
+	return { _argument } as unknown as Pick<T.ReferenceExpressionRawMutable, '_argument'>;
 }
 
-export function buildReferenceExpressionMut$data(
+export function buildReferenceExpressionMutable$data(
 	value: Admit<T.Expression>
-): Pick<T.ReferenceExpressionMut, '_argument'> {
-	const _argument = kindIdStorage<NonNullable<T.ReferenceExpressionMut['_argument']>>(value);
-	return { _argument } as unknown as Pick<T.ReferenceExpressionMut, '_argument'>;
+): Pick<T.ReferenceExpressionMutable, '_argument'> {
+	const _argument = kindIdStorage<NonNullable<T.ReferenceExpressionMutable['_argument']>>(value);
+	return { _argument } as unknown as Pick<T.ReferenceExpressionMutable, '_argument'>;
 }
 
 export function buildReferenceExpressionBare$data(
@@ -2329,52 +2356,52 @@ export function buildImplItemNegativeClause$data(
 	return { _trait } as unknown as Pick<T.ImplItemNegativeClause, '_trait'>;
 }
 
-export function buildVisibilityModifierPubScopeInPath$data(
+export function buildVisibilityModifierPublicScopePath$data(
 	value: Admit<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier>
-): Pick<T.VisibilityModifierPubScopeInPath, '_path'> {
-	const _path = kindIdStorage<NonNullable<T.VisibilityModifierPubScopeInPath['_path']>>(value);
-	return { _path } as unknown as Pick<T.VisibilityModifierPubScopeInPath, '_path'>;
+): Pick<T.VisibilityModifierPublicScopePath, '_path'> {
+	const _path = kindIdStorage<NonNullable<T.VisibilityModifierPublicScopePath['_path']>>(value);
+	return { _path } as unknown as Pick<T.VisibilityModifierPublicScopePath, '_path'>;
 }
 
-export function buildVisibilityModifierPubScope$data(
-	value: Admit<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.VisibilityModifierPubScopeInPath>
-): Pick<T.VisibilityModifierPubScope, '_content'> {
-	const _content = kindIdStorage<NonNullable<T.VisibilityModifierPubScope['_content']>>(value);
-	return { _content } as unknown as Pick<T.VisibilityModifierPubScope, '_content'>;
+export function buildVisibilityModifierPublicScope$data(
+	value: Admit<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.VisibilityModifierPublicScopePath>
+): Pick<T.VisibilityModifierPublicScope, '_content'> {
+	const _content = kindIdStorage<NonNullable<T.VisibilityModifierPublicScope['_content']>>(value);
+	return { _content } as unknown as Pick<T.VisibilityModifierPublicScope, '_content'>;
 }
 
-export function buildVisibilityModifierPub$data(
-	value: Admit<T.VisibilityModifierPubScope> | undefined
-): Pick<T.VisibilityModifierPub, '_visibility_modifier_pub_scope'> {
-	const _visibility_modifier_pub_scope = value;
-	return { _visibility_modifier_pub_scope } as unknown as Pick<
-		T.VisibilityModifierPub,
-		'_visibility_modifier_pub_scope'
+export function buildVisibilityModifierPublic$data(
+	value: Admit<T.VisibilityModifierPublicScope> | undefined
+): Pick<T.VisibilityModifierPublic, '_visibility_modifier_public_scope'> {
+	const _visibility_modifier_public_scope = value;
+	return { _visibility_modifier_public_scope } as unknown as Pick<
+		T.VisibilityModifierPublic,
+		'_visibility_modifier_public_scope'
 	>;
 }
 
-export function buildFunctionTypeTraitForm$data(
-	config: T.FunctionTypeTraitForm.Config,
+export function buildFunctionTypeTrait$data(
+	config: T.FunctionTypeTrait.Config,
 	buildParameters: (...args: any[]) => Admit<T.Parameters>
-): Pick<T.FunctionTypeTraitForm, '_trait' | '_parameters' | '_return_type'> {
+): Pick<T.FunctionTypeTrait, '_trait' | '_parameters' | '_return_type'> {
 	const _trait = config.trait;
 	const _parameters = orDefault(
 		wrapHoisted(config.parameters, (v: never) => buildParameters(v), TSKindId.Parameters),
 		() => buildParameters()
 	);
-	const _return_type = kindIdStorage<NonNullable<T.FunctionTypeTraitForm['_return_type']>>(config.returnType);
+	const _return_type = kindIdStorage<NonNullable<T.FunctionTypeTrait['_return_type']>>(config.returnType);
 	return { _trait, _parameters, _return_type } as unknown as Pick<
-		T.FunctionTypeTraitForm,
+		T.FunctionTypeTrait,
 		'_trait' | '_parameters' | '_return_type'
 	>;
 }
 
-export function buildFunctionTypeFnForm$data(
-	config: Partial<T.FunctionTypeFnForm.Config>,
+export function buildFunctionTypePointer$data(
+	config: Partial<T.FunctionTypePointer.Config>,
 	buildTypeParameters: (...args: any[]) => Admit<T.TypeParameters>,
 	buildTypeParametersElements: (...args: any[]) => Admit<T.TypeParametersElements>,
 	buildParameters: (...args: any[]) => Admit<T.Parameters>
-): Pick<T.FunctionTypeFnForm, '_type_parameters' | '_unsafe' | '_extern' | '_parameters' | '_return_type'> {
+): Pick<T.FunctionTypePointer, '_type_parameters' | '_unsafe' | '_extern' | '_parameters' | '_return_type'> {
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
 		(v: readonly never[]) =>
@@ -2393,9 +2420,9 @@ export function buildFunctionTypeFnForm$data(
 		wrapHoisted(config.parameters, (v: never) => buildParameters(v), TSKindId.Parameters),
 		() => buildParameters()
 	);
-	const _return_type = kindIdStorage<NonNullable<T.FunctionTypeFnForm['_return_type']>>(config.returnType);
+	const _return_type = kindIdStorage<NonNullable<T.FunctionTypePointer['_return_type']>>(config.returnType);
 	return { _type_parameters, _unsafe, _extern, _parameters, _return_type } as unknown as Pick<
-		T.FunctionTypeFnForm,
+		T.FunctionTypePointer,
 		'_type_parameters' | '_unsafe' | '_extern' | '_parameters' | '_return_type'
 	>;
 }
@@ -2484,14 +2511,14 @@ export function buildModItemInline$data(
 	>;
 }
 
-export function buildPointerTypeConst$data(value: Admit<T.Type>): Pick<T.PointerTypeConst, '_type'> {
-	const _type = kindIdStorage<NonNullable<T.PointerTypeConst['_type']>>(value);
-	return { _type } as unknown as Pick<T.PointerTypeConst, '_type'>;
+export function buildPointerTypeImmutable$data(value: Admit<T.Type>): Pick<T.PointerTypeImmutable, '_type'> {
+	const _type = kindIdStorage<NonNullable<T.PointerTypeImmutable['_type']>>(value);
+	return { _type } as unknown as Pick<T.PointerTypeImmutable, '_type'>;
 }
 
-export function buildPointerTypeMut$data(value: Admit<T.Type>): Pick<T.PointerTypeMut, '_type'> {
-	const _type = kindIdStorage<NonNullable<T.PointerTypeMut['_type']>>(value);
-	return { _type } as unknown as Pick<T.PointerTypeMut, '_type'>;
+export function buildPointerTypeMutable$data(value: Admit<T.Type>): Pick<T.PointerTypeMutable, '_type'> {
+	const _type = kindIdStorage<NonNullable<T.PointerTypeMutable['_type']>>(value);
+	return { _type } as unknown as Pick<T.PointerTypeMutable, '_type'>;
 }
 
 export function buildRangeExpressionBounded$data(
@@ -2523,68 +2550,29 @@ export function buildRangeExpressionUpperBounded$data(
 	return { _end } as unknown as Pick<T.RangeExpressionUpperBounded, '_end'>;
 }
 
-export function buildExpressionStatementWithSemi$data(
+export function buildExpressionStatementTerminated$data(
 	value: Admit<T.Expression>
-): Pick<T.ExpressionStatementWithSemi, '_expression'> {
-	const _expression = kindIdStorage<NonNullable<T.ExpressionStatementWithSemi['_expression']>>(value);
-	return { _expression } as unknown as Pick<T.ExpressionStatementWithSemi, '_expression'>;
+): Pick<T.ExpressionStatementTerminated, '_expression'> {
+	const _expression = kindIdStorage<NonNullable<T.ExpressionStatementTerminated['_expression']>>(value);
+	return { _expression } as unknown as Pick<T.ExpressionStatementTerminated, '_expression'>;
 }
 
-export function buildForeignModItemSemi$data(
-	config: Partial<T.ForeignModItemSemi.Config>,
-	buildExternModifier: (...args: any[]) => Admit<T.ExternModifier>
-): Pick<T.ForeignModItemSemi, '_unsafe' | '_extern_modifier'> {
-	const _unsafe = strictBooleanStorage(config.unsafe);
-	const _extern_modifier = orDefault(
-		wrapHoisted(config.externModifier, (v: never) => buildExternModifier(v), TSKindId.ExternModifier),
-		() => buildExternModifier()
-	);
-	return { _unsafe, _extern_modifier } as unknown as Pick<T.ForeignModItemSemi, '_unsafe' | '_extern_modifier'>;
-}
-
-export function buildForeignModItemBody$data(
-	config: Partial<T.ForeignModItemBody.Config>,
-	buildExternModifier: (...args: any[]) => Admit<T.ExternModifier>,
-	buildDeclarationList: (...args: any[]) => Admit<T.DeclarationList>
-): Pick<T.ForeignModItemBody, '_unsafe' | '_extern_modifier' | '_body'> {
-	const _unsafe = strictBooleanStorage(config.unsafe);
-	const _extern_modifier = orDefault(
-		wrapHoisted(config.externModifier, (v: never) => buildExternModifier(v), TSKindId.ExternModifier),
-		() => buildExternModifier()
-	);
-	const _body = orDefault(
-		wrapHoisted(
-			config.body,
-			(v: readonly never[]) =>
-				v.length === 0
-					? buildDeclarationList()
-					: (buildDeclarationList as unknown as (...items: never[]) => never)(...(v as never[])),
-			TSKindId.DeclarationList
-		),
-		() => buildDeclarationList()
-	);
-	return { _unsafe, _extern_modifier, _body } as unknown as Pick<
-		T.ForeignModItemBody,
-		'_unsafe' | '_extern_modifier' | '_body'
-	>;
-}
-
-export function buildMatchArmWithComma$data(
-	config: T.MatchArmWithComma.Config
-): Pick<T.MatchArmWithComma, '_attributes' | '_match' | '_body'> {
-	const _attributes = listStorage<NonNullable<T.MatchArmWithComma['_attributes']>>(config.attributes ?? []);
+export function buildMatchArmExpression$data(
+	config: T.MatchArmExpression.Config
+): Pick<T.MatchArmExpression, '_attributes' | '_match' | '_body'> {
+	const _attributes = listStorage<NonNullable<T.MatchArmExpression['_attributes']>>(config.attributes ?? []);
 	const _match = config.match;
-	const _body = kindIdStorage<NonNullable<T.MatchArmWithComma['_body']>>(config.body);
-	return { _attributes, _match, _body } as unknown as Pick<T.MatchArmWithComma, '_attributes' | '_match' | '_body'>;
+	const _body = kindIdStorage<NonNullable<T.MatchArmExpression['_body']>>(config.body);
+	return { _attributes, _match, _body } as unknown as Pick<T.MatchArmExpression, '_attributes' | '_match' | '_body'>;
 }
 
-export function buildMatchArmBlockEnding$data(
-	config: T.MatchArmBlockEnding.Config
-): Pick<T.MatchArmBlockEnding, '_attributes' | '_match' | '_body'> {
-	const _attributes = listStorage<NonNullable<T.MatchArmBlockEnding['_attributes']>>(config.attributes ?? []);
+export function buildMatchArmBlock$data(
+	config: T.MatchArmBlock.Config
+): Pick<T.MatchArmBlock, '_attributes' | '_match' | '_body'> {
+	const _attributes = listStorage<NonNullable<T.MatchArmBlock['_attributes']>>(config.attributes ?? []);
 	const _match = config.match;
 	const _body = config.body;
-	return { _attributes, _match, _body } as unknown as Pick<T.MatchArmBlockEnding, '_attributes' | '_match' | '_body'>;
+	return { _attributes, _match, _body } as unknown as Pick<T.MatchArmBlock, '_attributes' | '_match' | '_body'>;
 }
 
 export function buildLineCommentExtraSlashes$text(text: string): string {
@@ -2760,14 +2748,14 @@ export function buildRangePatternLowerBounded$data(
 	return { _start } as unknown as Pick<T.RangePatternLowerBounded, '_start'>;
 }
 
-export function buildStructItemBrace$data(
-	config: T.StructItemBrace.Config,
+export function buildStructItemNamed$data(
+	config: T.StructItemNamed.Config,
 	buildVisibilityModifier: (...args: any[]) => Admit<T.VisibilityModifier>,
 	buildTypeParameters: (...args: any[]) => Admit<T.TypeParameters>,
 	buildTypeParametersElements: (...args: any[]) => Admit<T.TypeParametersElements>,
 	buildFieldDeclarationList: (...args: any[]) => Admit<T.FieldDeclarationList>,
 	buildFieldDeclarationListElements: (...args: any[]) => Admit<T.FieldDeclarationListElements>
-): Pick<T.StructItemBrace, '_visibility_modifier' | '_name' | '_type_parameters' | '_where_clause' | '_body'> {
+): Pick<T.StructItemNamed, '_visibility_modifier' | '_name' | '_type_parameters' | '_where_clause' | '_body'> {
 	const _visibility_modifier = wrapHoisted(
 		config.visibilityModifier,
 		(v: never) => buildVisibilityModifier(v),
@@ -2803,7 +2791,7 @@ export function buildStructItemBrace$data(
 		() => buildFieldDeclarationList()
 	);
 	return { _visibility_modifier, _name, _type_parameters, _where_clause, _body } as unknown as Pick<
-		T.StructItemBrace,
+		T.StructItemNamed,
 		'_visibility_modifier' | '_name' | '_type_parameters' | '_where_clause' | '_body'
 	>;
 }
@@ -2982,7 +2970,7 @@ export function buildMatchBlockArms$data(
 }
 
 export function buildParenthesizedTraitBound$data(
-	value: Admit<T.Identifier | T.ScopedTypeIdentifier | T.GenericType | T.FunctionTypeTraitForm | T.BoundedType>
+	value: Admit<T.Identifier | T.ScopedTypeIdentifier | T.GenericType | T.FunctionTypeTrait | T.BoundedType>
 ): Pick<T.ParenthesizedTraitBound, '_type'> {
 	const _type = value;
 	return { _type } as unknown as Pick<T.ParenthesizedTraitBound, '_type'>;

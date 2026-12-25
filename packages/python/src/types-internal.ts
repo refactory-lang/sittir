@@ -2,6 +2,7 @@
 import type { NonEmptyArray } from '@sittir/types';
 import type {
 	ExpressionList,
+	DottedName,
 	CasePattern,
 	Yield,
 	Attribute,
@@ -13,6 +14,7 @@ import type {
 	IntegerBinaryLong,
 	IntegerBinaryPlain,
 	IntegerDecimalLong,
+	IntegerDecimalImaginary,
 	FloatPoint,
 	FloatLeadingPoint,
 	FloatScientific,
@@ -21,7 +23,6 @@ import type {
 	MapSpreadPattern,
 	LambdaExpression,
 	Identifier,
-	IntegerDecimalImaginary,
 	IntegerDecimalPlain,
 	Pattern,
 	Expression,
@@ -97,7 +98,7 @@ export interface FoldFacts {
 		readonly [TSKindId.DottedName]: {
 			readonly qualifier: {
 				readonly texts: {};
-				readonly leaf: never;
+				readonly leaf: DottedName;
 			};
 			readonly name: {
 				readonly texts: {};
@@ -113,7 +114,6 @@ export interface FoldFacts {
 					readonly _: TSKindId.WildcardPattern;
 				};
 				readonly leaf:
-					| IntegerDecimalImaginary
 					| IntegerDecimalPlain
 					| IntegerHexLong
 					| IntegerHexPlain
@@ -122,9 +122,11 @@ export interface FoldFacts {
 					| IntegerBinaryLong
 					| IntegerBinaryPlain
 					| IntegerDecimalLong
+					| IntegerDecimalImaginary
 					| FloatPoint
 					| FloatLeadingPoint
-					| FloatScientific;
+					| FloatScientific
+					| DottedName;
 			};
 		};
 		readonly [TSKindId.BareTuplePattern]: {
@@ -164,7 +166,6 @@ export interface FoldFacts {
 				};
 				readonly leaf:
 					| Identifier
-					| IntegerDecimalImaginary
 					| IntegerDecimalPlain
 					| IntegerHexLong
 					| IntegerHexPlain
@@ -173,6 +174,7 @@ export interface FoldFacts {
 					| IntegerBinaryLong
 					| IntegerBinaryPlain
 					| IntegerDecimalLong
+					| IntegerDecimalImaginary
 					| FloatPoint
 					| FloatLeadingPoint
 					| FloatScientific;
@@ -182,9 +184,9 @@ export interface FoldFacts {
 }
 
 export interface SubBuilderRowKind {
-	'assignment.eq': TSKindId.AssignmentEq;
-	'assignment.type': TSKindId.AssignmentType;
 	'assignment.typed': TSKindId.AssignmentTyped;
+	'assignment.uninitialized': TSKindId.AssignmentUninitialized;
+	'assignment.untyped': TSKindId.AssignmentUntyped;
 	'compoundStatement.class': TSKindId.ClassDefinition;
 	'compoundStatement.decorated': TSKindId.DecoratedDefinition;
 	'compoundStatement.for': TSKindId.ForStatement;
@@ -376,5 +378,5 @@ export interface SubBuilderRowKind {
 	'typeParam.typeVarTuple': TSKindId.TypeParamTypeVarTuple;
 	withClause: TSKindId.WithClauseBare;
 	'withClause.bare': TSKindId.WithClauseBare;
-	'withClause.paren': TSKindId.WithClauseParen;
+	'withClause.parenthesized': TSKindId.WithClauseParenthesized;
 }
