@@ -521,7 +521,7 @@ May split into two PRs (objects and records, then raw) if the diff passes review
 
 ### Task 14b: The loose builders without run-time tables
 
-**Status:** not started. It waits for two changes of sittir-engine-api, since both edit the same emitter: one-slot kinds inside a slot (`fix/one-slot-kinds-inside-a-slot`), then the follow-up that places a node no single kind of the slot takes, in the slot's declared default or in a list of one (issue 1556). It comes before Task 15.
+**Status:** in progress. The builder half of Step 5 is on master, in a PR of its own. The recorder of Step 1 and the emit input are drafted, and one slot written by hand from the input answers as today's does. The emitter waits for sittir-engine-api's change that places a node through one function per slot, which this task calls. It comes before Task 15.
 
 **Ruled** (the user, 2026-12-23): "I don't like using generated tables at run time", then, for this module, "Close it, generate code". The portable builders already follow the rule ([portable API spec, section 9](../specs/2026-12-25-portable-api-design.md#9-the-generated-code)). It replaces Task 13's **Tables** and Task 14's shared copy of the fixed helpers, which still read them.
 
