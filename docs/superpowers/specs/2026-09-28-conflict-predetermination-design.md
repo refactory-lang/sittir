@@ -68,10 +68,11 @@ The loop writes `packages/<grammar>/.sittir/resolutions.json` beside the other
 generated outputs (`parser.c`, `grammar.json`). It is generated, never
 hand-edited, and it is regenerated whenever the grammar is regenerated.
 
-`sittirGrammar` reads it when the grammar module loads and merges its entries
-into the grammar options. Both runtimes, tree-sitter's CLI running the bundled
-`grammar.js` and sittir's evaluate, run the same `sittirGrammar`, so both see the
-same conflicts and precedences. `parser.c` and sittir's model cannot disagree.
+Each `grammar.sittir.ts` imports the file and hands it to `wire()`, which merges
+its entries into the grammar options. The file has a section for the grammar and
+one for its bound layer. Both runtimes, tree-sitter's CLI through the
+`.sittir/grammar.js` re-export and sittir's evaluate, run that module, so both see
+the same conflicts and precedences. `parser.c` and sittir's model cannot disagree.
 
 `resolutions.json` records the hash of the evaluated grammar it was derived
 from, without the resolutions themselves. When the hash matches, generation uses

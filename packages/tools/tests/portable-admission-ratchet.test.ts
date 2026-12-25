@@ -9,8 +9,11 @@ const UNFORMED: Readonly<Record<string, number>> = { python: 0, rust: 0, typescr
 
 const RAW: Readonly<Record<string, { readonly kind: number; readonly value: number }>> = {
 	python: { kind: 3, value: 3 },
-	rust: { kind: 7, value: 4 },
-	typescript: { kind: 1, value: 3 }
+	// `kind` returns to 8 once the grammar reads a label only on a block used as an expression and no `self` in a
+	// function type, both of which rustc refuses, and to 7 if a closure whose block has a label gets a portable form.
+	rust: { kind: 23, value: 4 },
+	// `kind` returns to 1 once the grammar reads no `this` parameter in an arrow function or a constructor, which tsc refuses.
+	typescript: { kind: 4, value: 3 }
 };
 
 const pinned = (name: string, count: number, ceiling: number, shown: string): void => {

@@ -2964,8 +2964,8 @@ optional(x): the core formula, with no empty-match folding. `flatten` (`compiler
 ```text
 /**
  * (Also the seq branch of `buildOptional`.) A wrapper directly around a seq is not a leaf spread: the enclosing
- * multiplicity must reach the seq's own slot-bearing members (Table 2's
- * per-field storage), so this re-enters `buildSeq` with the combined
+ * multiplicity must reach the seq's own slot-bearing members, each stored
+ * on its own, so this re-enters `buildSeq` with the combined
  * multiplicity instead of stamping the seq node as if it were opaque.
  * The separator is read off the content: `repeat(x)` has no separator
  * parameter (the DSL has none), so link's lifted separator arrives already
@@ -3121,9 +3121,12 @@ optional(x): the core formula, with no empty-match folding. `flatten` (`compiler
  *                                        (a blank arm makes it `optional` over
  *                                        the others: `attributeChoice`)
  *   seq                                → true iff any member is true
- *   repeat / repeat1                   → true
+ *   repeat / repeat1                   → true, also over a literal: how often it
+ *                                        occurs is a fact of the source
  *   optional                           → its content's (`buildOptional`), one
- *                                        level down — never into a seq's members
+ *                                        level down — never into a seq's members.
+ *                                        An optional comma is punctuation: a slot
+ *                                        for it would ask a builder for a comma
  *   field / alias / token / group / variant → the content's, untouched
  * The one stamp no builder can make is a symbol that references a literal
  * rule (it needs the rule map): `compiler/flatten.ts::stampTerminality`
@@ -3259,7 +3262,7 @@ The global `eof()` a grammar file calls. Under tree-sitter's CLI it is tree-sitt
  * `switch (rule.type)` arms (feedback_rule_type_discrimination).
  * Layering mirrors RuleBuilder: dsl-side class; compiler's BaseCtx binds an
  * instance over its rules map (+ diagnostics).
- * Spec: docs/superpowers/specs/2026-07-01-r12-rulewalker-design.md
+ * Spec: docs/archive/superpowers/specs/2026-07-01-r12-rulewalker-design.md
  */
 ```
 
@@ -4384,8 +4387,8 @@ A literal-choice position is a string, a choice of them, or a symbol with no nod
  *
  * `enrich(base)` returns a new grammar with each rule's body enriched
  * by mechanical passes. No side-channel callbacks: enrich builds the
- * wrapped FIELD/SYMBOL nodes inline and injects any required `_kw_<name>`
- * hidden rules directly into `base.grammar.rules`, so tree-sitter's
+ * wrapped FIELD/SYMBOL nodes inline and adds any `_kw_<name>` hidden rules
+ * they need to the rules of the grammar it returns, so tree-sitter's
  * native `grammar()` sees a complete, self-consistent grammar.
  *
  *     export default grammar(enrich(base), { rules: { ... } })
@@ -4467,16 +4470,9 @@ A literal-choice position is a string, a choice of them, or a symbol with no nod
  * `source: 'enriched'` so downstream passes distinguish them from
  * user-authored overrides.
  *
- * Why inject `_kw_<name>` into `base.grammar.rules` instead of using
- * `registerSyntheticRule`: the synthetic-rules module-level map gets
- * reset by `installGrammarWrapper` at the start of every `wrappedGrammar`
- * call (synthetic-rules.ts:394). That works when the registration
- * happens INSIDE a rule callback (pass-1 dry-run captures it before the
- * reset), but enrich runs BEFORE `grammar()` — so the reset wipes the
- * registrations and the enriched rules end up with dangling SYMBOL
- * references. Injecting the hidden rules directly into `base.grammar.rules`
- * sidesteps the scope machinery entirely; tree-sitter's native grammar
- * picks them up via line-315 `Object.assign({}, baseGrammar.rules)`.
+ * The rules enrich mints go into the returned grammar, not through a wire
+ * context: enrich runs outside every rule callback, where no context is
+ * active (`wireRegisterMintedRule` refuses there).
  */
 ```
 
@@ -4662,7 +4658,7 @@ An override field is a patch's own content and is opaque to the clause hoist and
 // as named hidden rules directly into `mergedRules`, pre-generate — see
 // `synthesizeFieldEnumRules`'s doc comment. Runs last so it also sees
 // clause-hoist-minted rules from the merge above. Verified across all
-// three grammars (docs/superpowers/specs/2026-07-30-kindid-invariant-restoration.md
+// three grammars (docs/archive/superpowers/specs/2026-07-30-kindid-invariant-restoration.md
 // §1): `tree-sitter generate` succeeds, `grammar.json`'s `conflicts` array
 // is unchanged, and `node-types.json` is byte-identical for rust,
 // typescript, and python — the `prec(-1, …)` wrapper (see
@@ -5854,7 +5850,7 @@ Each enum rule it adds is recorded in `ruleOrigins` as a `field-enum` mint, owne
 // `field('operator', choice('+', '-', …))` has no catalog row of its own —
 // tree-sitter never sees a name for the choice, only the anon tokens it
 // collapses to — the phantom-kind class documented in
-// docs/superpowers/specs/2026-07-30-kindid-invariant-restoration.md §1.
+// docs/archive/superpowers/specs/2026-07-30-kindid-invariant-restoration.md §1.
 // Mints a named hidden rule for each distinct field-enum member set directly
 // into the rules bag here, at enrich time, so BOTH runtimes (tree-sitter's
 // CLI and sittir's evaluate()) see the same name and tree-sitter issues it a
@@ -5862,7 +5858,7 @@ Each enum rule it adds is recorded in `ruleOrigins` as a `field-enum` mint, owne
 //
 // `dsl/evaluate.ts`'s post-pass version of this same mechanism is
 // DELETED, not still running as a verification pass over it (spec
-// docs/superpowers/specs/2026-07-30-kindid-invariant-restoration.md §1 calls
+// docs/archive/superpowers/specs/2026-07-30-kindid-invariant-restoration.md §1 calls
 // for the post-pass to become assertion-only; that follow-up hasn't landed
 // yet). Concretely: `enrich(base)` runs before `wire()` applies overrides
 // (see e.g. `packages/typescript/grammar.sittir.ts`), so a field-enum shape
@@ -6076,7 +6072,7 @@ themselves.
 
 ### `packages/codegen/src/dsl/enrich.ts::hoistTokenForms`
 
-The unconditional token-form hoist, one pass over every rule before clause hoisting: the body is distributed over its outermost form alternation (`distributeTokenForms`); each arm is minted as a visible group of the `arm` flavor through `visibleGroupSynthName` and referenced by a group-lift symbol, so the arms are reachable by path patches through the lift and a `variant()` on the parent's arms renames them (`renameEnrichLift`), exactly as for any other enrich-minted arm. The rule becomes a choice of the minted symbols and its name is pushed onto `parents`, which enrich appends to the grammar's supertypes. Minted arms get a visible-group source entry and the parent as owner, like every other enrich mint, so `collapseSingletonMintOrdinals` drops the ordinal from a lone unnamed arm. The grammar's `word` rule is left alone too: keyword extraction needs it to stay one token. A rule the grammar declares in `externals` is left alone: the scanner produces that token, and tree-sitter rejects a name that is both an external token and a non-terminal.
+The unconditional token-form hoist, one pass over every rule before clause hoisting: the body is distributed over its outermost form alternation (`distributeTokenForms`); each arm is minted as a visible group of the `arm` flavor through `visibleGroupSynthName` and referenced by a group-lift symbol, so the arms are reachable by path patches through the lift and a `variant()` on the parent's arms renames them (`renameEnrichLift`), exactly as for any other enrich-minted arm. The rule becomes a choice of the minted symbols and its name is pushed onto `parents`, which enrich appends to the grammar's supertypes. Minted arms get a visible-group source entry and the parent as owner, like every other enrich mint, so `collapseSingletonMintOrdinals` drops the ordinal from a lone unnamed arm. The split can't change the parse: inside one token tree-sitter takes the longest matching alternative, across the minted tokens the lexer takes the longest valid token, and every arm is valid in exactly the parse states its parent was, so the longest match decides alike. The grammar's `word` rule is left alone too: keyword extraction needs it to stay one token. A rule the grammar declares in `externals` is left alone: the scanner produces that token, and tree-sitter rejects a name that is both an external token and a non-terminal.
 
 The hoist recurses: each minted arm's body is hoisted in turn under the arm's own name, so an arm that is itself a token over a form alternation becomes a nested parent, listed as a supertype like the top-level one, with its own minted arms. A nested parent keeps `tokenForm` but is never stamped `hoisted` (enrich's group-stamping pass skips every name in `parents`): it is a supertype, and a `hoisted` stamp would make link skip its supertype promotion and assemble classify it as a compound.
 

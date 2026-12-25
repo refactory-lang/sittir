@@ -2,7 +2,7 @@ import { join } from 'node:path';
 import { grammarMapName, probeDiagnostics } from '@sittir/codegen';
 import { REPO_ROOT, grammarPackageDir } from '@sittir/codegen/grammars';
 import { PORTABLE_MAP_FILE, type GrammarName } from '@sittir/model/grammars';
-import { VOCABULARY_DIR } from './admission.ts';
+import { VOCABULARY_DIR } from '@sittir/codegen/bindings';
 
 const PROBE = 'misfits.ts';
 

@@ -12,11 +12,11 @@ export const BOOTSTRAP_INDENT_UNIT = '    ';
 
 export const GRAMMAR_TSCONFIG = 'tsconfig.grammar-sittir.json';
 
-export const PORTABLE_TYPE_TESTS = 'tests/*.portable.test-d.ts';
 
 export const PORTABLE_BUILD_FILE = 'portable/build.ts';
 
-export const PORTABLE_TABLE_FILE = 'portable/table.ts';
+export const REFUSED_WORDS_FILE = 'refused-words.ts';
+
 export const PORTABLE_PROJECT_FILE = 'portable/project.ts';
 
 export const PORTABLE_MAP_FILE = 'portable/map.ts';
@@ -24,6 +24,8 @@ export const PORTABLE_MAP_FILE = 'portable/map.ts';
 export const NODE_MODEL_FILE = 'node-model.json5';
 
 export const PORTABLE_NODE_MODEL_FILE = 'node-model-portable.json5';
+
+export const PORTABLE_TABLE_FILE = 'portable-build-table.json';
 
 export const GRAMMAR_TYPECHECK_SCRIPT = 'type-check:grammar';
 
@@ -64,7 +66,7 @@ export const NATIVE_TARGETS = [
 	'x86_64-pc-windows-msvc'
 ] as const;
 
-export const NODE_ENGINES = '>=24.12.0';
+export const NODE_ENGINES = '>=26.0.0';
 export const BUN_ENGINES = '>=1.5.0';
 
 export function nativeBinaryName(name: GrammarName): string {

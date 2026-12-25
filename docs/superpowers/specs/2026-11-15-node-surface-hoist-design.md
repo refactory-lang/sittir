@@ -1,6 +1,6 @@
 # Node-surface hoist
 
-**Status:** Design spec. Design only: it states the end state, and an implementer builds it from here.
+**Status:** Built. `sittir tool hoist-census` counts the slots the rule holds at, and its test pins them.
 
 ## Decided by the maintainer
 
@@ -79,7 +79,7 @@ The two layers apply the same idea on their own terms. The portable layer flatte
 
 ## 5. Hoisted wrappers
 
-Master's models. The holder slots are named `Type.getter`. The rule holds at 287 slots: python 71, rust 103, typescript 102, regex 8 and scm 3 (the 276 of the three first grammars, and regex's eight `pattern` slots and scm's three).
+Master's models. The holder slots are named `Type.getter`. The pinned census has the number of slots the rule holds at, per grammar.
 
 - **221 are outermost holder slots listed by wrapper.** Python 44 go through 17 wrappers, rust 85 through 23, and typescript 92 through 22. This section lists their single wrappers, §6 their chains, and rows marked §7 have their exact reads and setters there.
 - **37 are listed by holder slot** at the end of this section, most of them the slot of a wrapper that hoists nowhere itself.
@@ -300,7 +300,7 @@ Elsewhere an object sits in a slot that admits other kinds, so it still reads as
 
 ## 8. Pinned fields and the hoist
 
-A refine form pins a token choice: typescript's member `operator` (`.` or `?.`), the `using` kind (`using` or `await using`), and `object_type`'s and `interface_body`'s braces. A pinned field has no setter, since the form defines it. A hoist chain runs only through node slots, in wrappers that spell every token they hold, so a pinned field is never on a chain, and a hoisted setter never sets one.
+A refine form pins a token choice: typescript's member `operator` (`.` or `?.`), and `object_type`'s and `interface_body`'s braces. A pinned field has no setter, since the form defines it. A hoist chain runs only through node slots, in wrappers that spell every token they hold, so a pinned field is never on a chain, and a hoisted setter never sets one.
 
 They meet only as neighbours, on the same holder. Typescript's `object_type` and `interface_body` pin their braces by form and hoist `members` through `object_type_content`. The hoisted `members` setter sets through the chain, and the braces stay without a setter.
 

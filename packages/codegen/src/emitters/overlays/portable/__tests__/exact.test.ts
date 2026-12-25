@@ -1,15 +1,15 @@
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { generate } from '../../../../generate.ts';
 import { exactSlotsOf, rawGroupOf, type ExactSlots } from '../exact.ts';
-import type { PortableTypedInput } from '../typed.ts';
+import type { PortableMapInput } from '../portable-map.ts';
 import { tmpdir } from 'node:os';
 import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 
-const typedInputs = new Map<string, PortableTypedInput>();
+const mapInputs = new Map<string, PortableMapInput>();
 
-vi.mock('../typed.ts', async (importOriginal) => {
-	const original = await importOriginal<typeof import('../typed.ts')>();
-	return { ...original, emitPortableTyped: (input: PortableTypedInput) => (typedInputs.set(input.input.grammar, input), original.emitPortableTyped(input)) };
+vi.mock('../portable-map.ts', async (importOriginal) => {
+	const original = await importOriginal<typeof import('../portable-map.ts')>();
+	return { ...original, emitPortableMap: (input: PortableMapInput) => (mapInputs.set(input.input.grammar, input), original.emitPortableMap(input)) };
 });
 
 let exact: ExactSlots;
@@ -43,8 +43,8 @@ const exactOf = (grammar: string): Promise<ExactSlots> => {
 	const held = exacts.get(grammar);
 	if (held !== undefined) return held;
 	const made = generate({ grammar, outputDir: `${tmpdir()}/sittir-portable-exact-${grammar}/src` }).then((generated) => {
-		if (generated.portableTyped === undefined) throw new Error(`${grammar} emitted no typed module`);
-		return generated.portableTyped.exact;
+		if (generated.portableMap === undefined) throw new Error(`${grammar} has no portable map`);
+		return generated.portableMap.exact;
 	});
 	exacts.set(grammar, made);
 	return made;
@@ -63,7 +63,7 @@ describe('exactSlotsOf', () => {
 
 	it('gives no preset reason to a preset its read entry pins: a visibility, an operator', () => {
 		expect(setAt('file', 'statements').raw.map((arm) => arm.kind)).not.toContain('enum_item');
-		const input = typedInputs.get('rust')!;
+		const input = mapInputs.get('rust')!;
 		expect((input.routes.readEntries.get('binary_expression') ?? []).some((entry) => input.presetCarried.has(entry))).toBe(false);
 		expect(setAt('argument', 'value').raw.map((arm) => arm.kind)).not.toContain('binary_expression');
 	});
@@ -76,12 +76,17 @@ describe('exactSlotsOf', () => {
 		expect(setAt('argument', 'value').raw.map((arm) => arm.kind)).not.toContain('range_expression_unbounded');
 	});
 
+	it('makes a kind raw as unread where a node its routes pass can hold what no slot takes, and leaves it out where a claim takes that node whole', () => {
+		expect(reasonsAt(exact, 'argument', 'value', 'if_expression')).toEqual(['unread']);
+		expect(setAt('argument', 'value').raw.map((arm) => arm.kind)).not.toContain('call_expression');
+	});
+
 	it('keeps a kind out of raw when the text it reads is always there: a metavariable reads its name as its $value', () => {
 		expect(setAt('argument', 'value').raw.map((arm) => arm.kind)).not.toContain('metavariable');
 	});
 
 	it("gives a raw arm the preset reason where the build picks a form the read doesn't record", () => {
-		const input = typedInputs.get('rust')!;
+		const input = mapInputs.get('rust')!;
 		const [path, slot, kind] = [...exact].flatMap(([path, at]) => [...at].flatMap(([slot, set]) => set.raw.map((arm) => [path, slot, arm.kind] as const))).find(([at, name, held]) => !reasonsAt(exact, at, name, held).includes('preset') && input.routes.readEntries.has(held))!;
 		expect(reasonsAt(exact, path, slot, kind)).not.toContain('preset');
 		const carried = exactSlotsOf({ ...input, presetCarried: new Set(input.routes.readEntries.get(kind)) });
@@ -133,6 +138,13 @@ describe('exactSlotsOf, python', () => {
 		expect(statements.filter((path) => path.startsWith('declaration.member.'))).toEqual([]);
 	});
 
+	it("counts nothing unread that the claims rule out or that tells no text: an index list with one item, an empty suite, a delegate's own yield", () => {
+		const statements = setIn(python, 'statement.block', 'statements').raw.map((arm) => arm.kind);
+		for (const kind of ['if_statement', 'function_definition']) expect(statements).not.toContain(kind);
+		const values = setIn(python, 'argument.named', 'value').raw.map((arm) => arm.kind);
+		for (const kind of ['subscript', 'yield']) expect(values).not.toContain(kind);
+	});
+
 	it("narrows a slot to the kind its claim's pattern pins: a constant's name is an identifier", () => {
 		expect(setIn(python, 'declaration.constant', 'name').kinds).toEqual(['identifier']);
 	});
@@ -149,6 +161,10 @@ describe('exactSlotsOf, typescript', () => {
 		const kinds = setIn(typescript, 'clause.case.switch', 'statements').raw.map((arm) => arm.kind);
 		expect(kinds).not.toContain('lexical_declaration');
 		expect(kinds).not.toContain('export_statement_default_declaration');
+	});
+
+	it('makes an arrow function raw as unread, since its parameters can hold a receiver the lambda has no slot for', () => {
+		expect(reasonsAt(typescript, 'declaration.variable', 'value', 'arrow_function')).toEqual(['unread']);
 	});
 
 	it('puts an unclaimed kind in unmapped and never in raw', () => {

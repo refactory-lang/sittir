@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { portableRuntime } from '@sittir/common/engine';
-import { sharedEngine } from '@sittir/common/testing';
+import { portableOn, sharedEngine } from '@sittir/common/testing';
 import python from '../src/index.ts';
 
 type Held = { readonly $type: number; readonly [accessor: string]: unknown };
@@ -15,7 +14,7 @@ const ROWS: readonly (readonly [source: string, held: (root: Held) => Held, kind
 ];
 
 describe.each(['object', 'arena'] as const)('a bare tuple read through the fold, in %s storage', async (nodeStorage) => {
-	const runtime = await portableRuntime(await sharedEngine(() => createEngine(python, { api: 'strict', nodeStorage })));
+	const runtime = await portableOn(await sharedEngine(() => createEngine(python, { api: 'strict', nodeStorage })));
 
 	it.each(ROWS)('%j builds back through its holder, holding the kind its parse holds', (source, held, kind) => {
 		const parsed = runtime.engine.parse(source) as unknown as Held;

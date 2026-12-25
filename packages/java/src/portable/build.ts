@@ -11,6 +11,7 @@ import {
 	spelledValueIs,
 	statesOnly
 } from '@sittir/common/portable/utils';
+import { refusedWords0, refusedWords1, refusedWords2, refusedWords3 } from '../refused-words.js';
 import type { JavaNode } from '../types.js';
 import { isNode as isAnyNode } from '@sittir/common/utils';
 const isNode = (value: unknown): value is JavaNode => isAnyNode(value);
@@ -20,7 +21,9 @@ const unbuilt = (
 		readonly $path?: string;
 	}
 ): never => {
-	throw new Error(owner + ': ' + (value.$path ?? owner) + ' is not generated');
+	throw new Error(
+		owner + ' takes no ' + (value.$path ?? (typeof value === 'object' ? 'structure with no $path' : typeof value))
+	);
 };
 const missing = (owner: string): never => {
 	throw new Error(owner + ' is required');
@@ -94,218 +97,6 @@ const untexted = (owner: string, value: string): never => {
 };
 const unnumbered = (owner: string, scalar: string): never => {
 	throw new Error(owner + ' builds no ' + scalar + ' number');
-};
-const slotWords0 = {
-	abstract: 'is a reserved word',
-	assert: 'is a reserved word',
-	boolean: 'is a reserved word',
-	break: 'is a reserved word',
-	byte: 'is a reserved word',
-	case: 'is a reserved word',
-	catch: 'is a reserved word',
-	char: 'is a reserved word',
-	class: 'is a reserved word',
-	continue: 'is a reserved word',
-	default: 'is a reserved word',
-	do: 'is a reserved word',
-	double: 'is a reserved word',
-	else: 'is a reserved word',
-	enum: 'is a reserved word',
-	extends: 'is a reserved word',
-	final: 'is a reserved word',
-	finally: 'is a reserved word',
-	float: 'is a reserved word',
-	for: 'is a reserved word',
-	if: 'is a reserved word',
-	implements: 'is a reserved word',
-	import: 'is a reserved word',
-	instanceof: 'is a reserved word',
-	int: 'is a reserved word',
-	interface: 'is a reserved word',
-	long: 'is a reserved word',
-	native: 'is a reserved word',
-	new: 'is a reserved word',
-	package: 'is a reserved word',
-	private: 'is a reserved word',
-	protected: 'is a reserved word',
-	public: 'is a reserved word',
-	return: 'is a reserved word',
-	short: 'is a reserved word',
-	static: 'is a reserved word',
-	strictfp: 'is a reserved word',
-	super: 'is a reserved word',
-	switch: 'is a reserved word',
-	synchronized: 'is a reserved word',
-	this: 'is a reserved word',
-	throw: 'is a reserved word',
-	throws: 'is a reserved word',
-	transient: 'is a reserved word',
-	try: 'is a reserved word',
-	void: 'is a reserved word',
-	volatile: 'is a reserved word',
-	while: 'is a reserved word',
-	true: 'is a reserved word',
-	false: 'is a reserved word',
-	null: 'is a reserved word'
-};
-const slotWords1 = {
-	abstract: 'is a reserved word',
-	assert: 'is a reserved word',
-	boolean: 'is a reserved word',
-	break: 'is a reserved word',
-	byte: 'is a reserved word',
-	case: 'is a reserved word',
-	catch: 'is a reserved word',
-	char: 'is a reserved word',
-	class: 'is a reserved word',
-	continue: 'is a reserved word',
-	default: 'is a reserved word',
-	do: 'is a reserved word',
-	double: 'is a reserved word',
-	else: 'is a reserved word',
-	enum: 'is a reserved word',
-	extends: 'is a reserved word',
-	final: 'is a reserved word',
-	finally: 'is a reserved word',
-	float: 'is a reserved word',
-	for: 'is a reserved word',
-	if: 'is a reserved word',
-	implements: 'is a reserved word',
-	import: 'is a reserved word',
-	instanceof: 'is a reserved word',
-	int: 'is a reserved word',
-	interface: 'is a reserved word',
-	long: 'is a reserved word',
-	native: 'is a reserved word',
-	new: 'is a reserved word',
-	package: 'is a reserved word',
-	private: 'is a reserved word',
-	protected: 'is a reserved word',
-	public: 'is a reserved word',
-	return: 'is a reserved word',
-	short: 'is a reserved word',
-	static: 'is a reserved word',
-	strictfp: 'is a reserved word',
-	super: 'is a reserved word',
-	switch: 'is a reserved word',
-	synchronized: 'is a reserved word',
-	this: 'is a reserved word',
-	throw: 'is a reserved word',
-	throws: 'is a reserved word',
-	transient: 'is a reserved word',
-	try: 'is a reserved word',
-	void: 110,
-	volatile: 'is a reserved word',
-	while: 'is a reserved word',
-	true: 'is a reserved word',
-	false: 'is a reserved word',
-	null: 'is a reserved word'
-};
-const slotWords3 = {
-	abstract: 'is a reserved word',
-	assert: 'is a reserved word',
-	boolean: 'is a reserved word',
-	break: 'is a reserved word',
-	byte: 'is a reserved word',
-	case: 'is a reserved word',
-	catch: 'is a reserved word',
-	char: 'is a reserved word',
-	class: 'is a reserved word',
-	continue: 'is a reserved word',
-	default: 'is a reserved word',
-	do: 'is a reserved word',
-	double: 'is a reserved word',
-	else: 'is a reserved word',
-	enum: 'is a reserved word',
-	extends: 'is a reserved word',
-	final: 'is a reserved word',
-	finally: 'is a reserved word',
-	float: 'is a reserved word',
-	for: 'is a reserved word',
-	if: 'is a reserved word',
-	implements: 'is a reserved word',
-	import: 'is a reserved word',
-	instanceof: 'is a reserved word',
-	int: 'is a reserved word',
-	interface: 'is a reserved word',
-	long: 'is a reserved word',
-	native: 'is a reserved word',
-	new: 'is a reserved word',
-	package: 'is a reserved word',
-	private: 'is a reserved word',
-	protected: 'is a reserved word',
-	public: 'is a reserved word',
-	return: 'is a reserved word',
-	short: 'is a reserved word',
-	static: 'is a reserved word',
-	strictfp: 'is a reserved word',
-	super: 116,
-	switch: 'is a reserved word',
-	synchronized: 'is a reserved word',
-	this: 'is a reserved word',
-	throw: 'is a reserved word',
-	throws: 'is a reserved word',
-	transient: 'is a reserved word',
-	try: 'is a reserved word',
-	void: 'is a reserved word',
-	volatile: 'is a reserved word',
-	while: 'is a reserved word',
-	true: 'is a reserved word',
-	false: 'is a reserved word',
-	null: 'is a reserved word'
-};
-const slotWords4 = {
-	abstract: 'is a reserved word',
-	assert: 'is a reserved word',
-	boolean: 'is a reserved word',
-	break: 'is a reserved word',
-	byte: 'is a reserved word',
-	case: 'is a reserved word',
-	catch: 'is a reserved word',
-	char: 'is a reserved word',
-	class: 'is a reserved word',
-	continue: 'is a reserved word',
-	default: 'is a reserved word',
-	do: 'is a reserved word',
-	double: 'is a reserved word',
-	else: 'is a reserved word',
-	enum: 'is a reserved word',
-	extends: 'is a reserved word',
-	final: 'is a reserved word',
-	finally: 'is a reserved word',
-	float: 'is a reserved word',
-	for: 'is a reserved word',
-	if: 'is a reserved word',
-	implements: 'is a reserved word',
-	import: 'is a reserved word',
-	instanceof: 'is a reserved word',
-	int: 'is a reserved word',
-	interface: 'is a reserved word',
-	long: 'is a reserved word',
-	native: 'is a reserved word',
-	new: 57,
-	package: 'is a reserved word',
-	private: 'is a reserved word',
-	protected: 'is a reserved word',
-	public: 'is a reserved word',
-	return: 'is a reserved word',
-	short: 'is a reserved word',
-	static: 'is a reserved word',
-	strictfp: 'is a reserved word',
-	super: 'is a reserved word',
-	switch: 'is a reserved word',
-	synchronized: 'is a reserved word',
-	this: 'is a reserved word',
-	throw: 'is a reserved word',
-	throws: 'is a reserved word',
-	transient: 'is a reserved word',
-	try: 'is a reserved word',
-	void: 'is a reserved word',
-	volatile: 'is a reserved word',
-	while: 'is a reserved word',
-	true: 'is a reserved word',
-	false: 'is a reserved word',
-	null: 'is a reserved word'
 };
 type _I0 = Text<JavaMap, 'identifier'> | BuildInput<JavaMap, 'identifier'> | JavaMap['nodes']['identifier'];
 type _I1 =
@@ -531,9 +322,25 @@ type _I1 =
 	| BuildInput<JavaMap, 'expression.cast'>
 	| TailInput<JavaMap, 'expression.cast', 'cast'>
 	| JavaMap['nodes']['expression.cast']
-	| BuildInput<JavaMap, 'expression.collection.list'>
+	| Exclude<
+			BuildInput<JavaMap, 'expression.collection.list'>,
+			| {
+					readonly content?: undefined;
+			  }
+			| {
+					readonly type?: undefined;
+			  }
+	  >
 	| ArmInput<BuildInput<JavaMap, 'expression.collection.list'>, expression_collection_list$240$Slots>
-	| TailInput<JavaMap, 'expression.collection.list', 'list'>
+	| Exclude<
+			TailInput<JavaMap, 'expression.collection.list', 'list'>,
+			| {
+					readonly content?: undefined;
+			  }
+			| {
+					readonly type?: undefined;
+			  }
+	  >
 	| ArmInput<TailInput<JavaMap, 'expression.collection.list', 'list'>, expression_collection_list$240$Slots>
 	| JavaMap['nodes']['expression.collection.list']
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
@@ -846,9 +653,25 @@ type _I3 =
 	| BuildInput<JavaMap, 'expression.cast'>
 	| TailInput<JavaMap, 'expression.cast', 'cast'>
 	| JavaMap['nodes']['expression.cast']
-	| BuildInput<JavaMap, 'expression.collection.list'>
+	| Exclude<
+			BuildInput<JavaMap, 'expression.collection.list'>,
+			| {
+					readonly content?: undefined;
+			  }
+			| {
+					readonly type?: undefined;
+			  }
+	  >
 	| ArmInput<BuildInput<JavaMap, 'expression.collection.list'>, expression_collection_list$240$Slots>
-	| TailInput<JavaMap, 'expression.collection.list', 'list'>
+	| Exclude<
+			TailInput<JavaMap, 'expression.collection.list', 'list'>,
+			| {
+					readonly content?: undefined;
+			  }
+			| {
+					readonly type?: undefined;
+			  }
+	  >
 	| ArmInput<TailInput<JavaMap, 'expression.collection.list', 'list'>, expression_collection_list$240$Slots>
 	| JavaMap['nodes']['expression.collection.list']
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
@@ -2501,8 +2324,8 @@ type argument_named$238_parameter$Item = _I0;
 const argument_named$238_parameter = (value: argument_named$238_parameter$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-			return b.identifier(admittedWord(value, slotWords0, 'ElementValuePair.parameter'));
-		return b.identifier(admittedWord(value, slotWords0, 'ElementValuePair.parameter'));
+			return b.identifier(admittedWord(value, refusedWords0, 'ElementValuePair.parameter'));
+		return b.identifier(admittedWord(value, refusedWords0, 'ElementValuePair.parameter'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('argument.named.parameter', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -2513,7 +2336,7 @@ const argument_named$238_parameter = (value: argument_named$238_parameter$Item) 
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'ElementValuePair.parameter'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'ElementValuePair.parameter'));
 		default:
 			return unbuilt('argument.named.parameter', value);
 	}
@@ -2526,8 +2349,8 @@ const argument_named$238_value = (value: argument_named$Slots['value']) => {
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'ElementValuePair.value'));
-				return b.identifier(admittedWord(value, slotWords0, 'ElementValuePair.value'));
+					return b.identifier(admittedWord(value, refusedWords0, 'ElementValuePair.value'));
+				return b.identifier(admittedWord(value, refusedWords0, 'ElementValuePair.value'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -2712,7 +2535,7 @@ const argument_named$238_value = (value: argument_named$Slots['value']) => {
 		case 'expression.update.increment':
 			return unbuilt('argument.named.value', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'ElementValuePair.value'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'ElementValuePair.value'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -2762,8 +2585,8 @@ type attribute$235_path$Item = _I2;
 const attribute$235_path = (value: attribute$235_path$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-			return b.identifier(admittedWord(value, slotWords0, 'MarkerAnnotation.path'));
-		return b.identifier(admittedWord(value, slotWords0, 'MarkerAnnotation.path'));
+			return b.identifier(admittedWord(value, refusedWords0, 'MarkerAnnotation.path'));
+		return b.identifier(admittedWord(value, refusedWords0, 'MarkerAnnotation.path'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('attribute.path', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -2774,7 +2597,7 @@ const attribute$235_path = (value: attribute$235_path$Item) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'MarkerAnnotation.path'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'MarkerAnnotation.path'));
 		case undefined:
 		case 'qualified':
 		case 'identifier.qualified':
@@ -2791,8 +2614,8 @@ const attribute$236_arguments$item = (value: attribute$Slots['arguments']) => {
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'AnnotationArgumentList.contents'));
-				return b.identifier(admittedWord(value, slotWords0, 'AnnotationArgumentList.contents'));
+					return b.identifier(admittedWord(value, refusedWords0, 'AnnotationArgumentList.contents'));
+				return b.identifier(admittedWord(value, refusedWords0, 'AnnotationArgumentList.contents'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -2980,7 +2803,7 @@ const attribute$236_arguments$item = (value: attribute$Slots['arguments']) => {
 		case 'expression.update.increment':
 			return unbuilt('attribute.arguments', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'AnnotationArgumentList.contents'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'AnnotationArgumentList.contents'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -3030,8 +2853,8 @@ type attribute$236_path$Item = _I2;
 const attribute$236_path = (value: attribute$236_path$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-			return b.identifier(admittedWord(value, slotWords0, 'Annotation.path'));
-		return b.identifier(admittedWord(value, slotWords0, 'Annotation.path'));
+			return b.identifier(admittedWord(value, refusedWords0, 'Annotation.path'));
+		return b.identifier(admittedWord(value, refusedWords0, 'Annotation.path'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('attribute.path', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -3042,7 +2865,7 @@ const attribute$236_path = (value: attribute$236_path$Item) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'Annotation.path'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'Annotation.path'));
 		case undefined:
 		case 'qualified':
 		case 'identifier.qualified':
@@ -3055,8 +2878,8 @@ type clause_import_wildcard$253_path$Item = _I2;
 const clause_import_wildcard$253_path = (value: clause_import_wildcard$253_path$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-			return b.identifier(admittedWord(value, slotWords0, 'Asterisk.path'));
-		return b.identifier(admittedWord(value, slotWords0, 'Asterisk.path'));
+			return b.identifier(admittedWord(value, refusedWords0, 'Asterisk.path'));
+		return b.identifier(admittedWord(value, refusedWords0, 'Asterisk.path'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('clause.import.wildcard.path', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -3067,7 +2890,7 @@ const clause_import_wildcard$253_path = (value: clause_import_wildcard$253_path$
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'Asterisk.path'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'Asterisk.path'));
 		case undefined:
 		case 'qualified':
 		case 'identifier.qualified':
@@ -3112,8 +2935,8 @@ const declaration_member_field$274_type = (value: declaration_member_field$274_t
 				return 103;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'FieldDeclaration.type'));
-				return b.identifier(admittedWord(value, slotWords0, 'FieldDeclaration.type'));
+					return b.identifier(admittedWord(value, refusedWords0, 'FieldDeclaration.type'));
+				return b.identifier(admittedWord(value, refusedWords0, 'FieldDeclaration.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -3125,7 +2948,7 @@ const declaration_member_field$274_type = (value: declaration_member_field$274_t
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'FieldDeclaration.type'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'FieldDeclaration.type'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('declaration.member.field.type', value);
@@ -3180,8 +3003,8 @@ const declaration_member_field_private$274_type = (value: declaration_member_fie
 				return 103;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'FieldDeclaration.type'));
-				return b.identifier(admittedWord(value, slotWords0, 'FieldDeclaration.type'));
+					return b.identifier(admittedWord(value, refusedWords0, 'FieldDeclaration.type'));
+				return b.identifier(admittedWord(value, refusedWords0, 'FieldDeclaration.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -3193,7 +3016,7 @@ const declaration_member_field_private$274_type = (value: declaration_member_fie
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'FieldDeclaration.type'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'FieldDeclaration.type'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('declaration.member.field.private.type', value);
@@ -3248,8 +3071,8 @@ const declaration_member_field_protected$274_type = (value: declaration_member_f
 				return 103;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'FieldDeclaration.type'));
-				return b.identifier(admittedWord(value, slotWords0, 'FieldDeclaration.type'));
+					return b.identifier(admittedWord(value, refusedWords0, 'FieldDeclaration.type'));
+				return b.identifier(admittedWord(value, refusedWords0, 'FieldDeclaration.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -3261,7 +3084,7 @@ const declaration_member_field_protected$274_type = (value: declaration_member_f
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'FieldDeclaration.type'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'FieldDeclaration.type'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('declaration.member.field.protected.type', value);
@@ -3313,8 +3136,8 @@ const declaration_member_field_public$274_type = (value: declaration_member_fiel
 				return 103;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'FieldDeclaration.type'));
-				return b.identifier(admittedWord(value, slotWords0, 'FieldDeclaration.type'));
+					return b.identifier(admittedWord(value, refusedWords0, 'FieldDeclaration.type'));
+				return b.identifier(admittedWord(value, refusedWords0, 'FieldDeclaration.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -3326,7 +3149,7 @@ const declaration_member_field_public$274_type = (value: declaration_member_fiel
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'FieldDeclaration.type'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'FieldDeclaration.type'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('declaration.member.field.public.type', value);
@@ -3344,8 +3167,8 @@ type declaration_variable$205_name$Item = _I0;
 const declaration_variable$205_name = (value: declaration_variable$205_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-			return b.identifier(admittedWord(value, slotWords0, 'TypePattern.name'));
-		return b.identifier(admittedWord(value, slotWords0, 'TypePattern.name'));
+			return b.identifier(admittedWord(value, refusedWords0, 'TypePattern.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'TypePattern.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.variable.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -3356,7 +3179,7 @@ const declaration_variable$205_name = (value: declaration_variable$205_name$Item
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'TypePattern.name'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'TypePattern.name'));
 		default:
 			return unbuilt('declaration.variable.name', value);
 	}
@@ -3383,8 +3206,8 @@ const declaration_variable$205_type = (value: declaration_variable$205_type$Item
 				return 103;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'TypePattern.type'));
-				return b.identifier(admittedWord(value, slotWords0, 'TypePattern.type'));
+					return b.identifier(admittedWord(value, refusedWords0, 'TypePattern.type'));
+				return b.identifier(admittedWord(value, refusedWords0, 'TypePattern.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -3397,7 +3220,7 @@ const declaration_variable$205_type = (value: declaration_variable$205_type$Item
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'TypePattern.type'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'TypePattern.type'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('declaration.variable.type', value);
@@ -3415,8 +3238,8 @@ type declaration_variable_constant$205_name$Item = _I0;
 const declaration_variable_constant$205_name = (value: declaration_variable_constant$205_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-			return b.identifier(admittedWord(value, slotWords0, 'TypePattern.name'));
-		return b.identifier(admittedWord(value, slotWords0, 'TypePattern.name'));
+			return b.identifier(admittedWord(value, refusedWords0, 'TypePattern.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'TypePattern.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.variable.constant.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -3427,7 +3250,7 @@ const declaration_variable_constant$205_name = (value: declaration_variable_cons
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'TypePattern.name'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'TypePattern.name'));
 		default:
 			return unbuilt('declaration.variable.constant.name', value);
 	}
@@ -3454,8 +3277,8 @@ const declaration_variable_constant$205_type = (value: declaration_variable_cons
 				return 103;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'TypePattern.type'));
-				return b.identifier(admittedWord(value, slotWords0, 'TypePattern.type'));
+					return b.identifier(admittedWord(value, refusedWords0, 'TypePattern.type'));
+				return b.identifier(admittedWord(value, refusedWords0, 'TypePattern.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -3468,7 +3291,7 @@ const declaration_variable_constant$205_type = (value: declaration_variable_cons
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'TypePattern.type'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'TypePattern.type'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('declaration.variable.constant.type', value);
@@ -3486,8 +3309,8 @@ type expression_assignment_compound_add$174_left$Item = _I6;
 const expression_assignment_compound_add$174_left = (value: expression_assignment_compound_add$Slots['left']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-			return b.identifier(admittedWord(value, slotWords0, 'AssignmentExpression.left'));
-		return b.identifier(admittedWord(value, slotWords0, 'AssignmentExpression.left'));
+			return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.left'));
+		return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.left'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.assignment.compound.add.left', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -3512,7 +3335,7 @@ const expression_assignment_compound_add$174_left = (value: expression_assignmen
 		case 'expression.subscript':
 			return unbuilt('expression.assignment.compound.add.left', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'AssignmentExpression.left'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'AssignmentExpression.left'));
 		default:
 			return unbuilt('expression.assignment.compound.add.left', value);
 	}
@@ -3525,8 +3348,8 @@ const expression_assignment_compound_add$174_right = (value: expression_assignme
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'AssignmentExpression.right'));
-				return b.identifier(admittedWord(value, slotWords0, 'AssignmentExpression.right'));
+					return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -3706,7 +3529,7 @@ const expression_assignment_compound_add$174_right = (value: expression_assignme
 		case 'expression.update.increment':
 			return unbuilt('expression.assignment.compound.add.right', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'AssignmentExpression.right'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'AssignmentExpression.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -3758,8 +3581,8 @@ const expression_assignment_compound_bitwise_and$174_left = (
 ) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-			return b.identifier(admittedWord(value, slotWords0, 'AssignmentExpression.left'));
-		return b.identifier(admittedWord(value, slotWords0, 'AssignmentExpression.left'));
+			return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.left'));
+		return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.left'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
@@ -3787,7 +3610,7 @@ const expression_assignment_compound_bitwise_and$174_left = (
 		case 'expression.subscript':
 			return unbuilt('expression.assignment.compound.bitwise_and.left', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'AssignmentExpression.left'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'AssignmentExpression.left'));
 		default:
 			return unbuilt('expression.assignment.compound.bitwise_and.left', value);
 	}
@@ -3802,8 +3625,8 @@ const expression_assignment_compound_bitwise_and$174_right = (
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'AssignmentExpression.right'));
-				return b.identifier(admittedWord(value, slotWords0, 'AssignmentExpression.right'));
+					return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -3983,7 +3806,7 @@ const expression_assignment_compound_bitwise_and$174_right = (
 		case 'expression.update.increment':
 			return unbuilt('expression.assignment.compound.bitwise_and.right', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'AssignmentExpression.right'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'AssignmentExpression.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -4035,8 +3858,8 @@ const expression_assignment_compound_bitwise_or$174_left = (
 ) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-			return b.identifier(admittedWord(value, slotWords0, 'AssignmentExpression.left'));
-		return b.identifier(admittedWord(value, slotWords0, 'AssignmentExpression.left'));
+			return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.left'));
+		return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.left'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
@@ -4064,7 +3887,7 @@ const expression_assignment_compound_bitwise_or$174_left = (
 		case 'expression.subscript':
 			return unbuilt('expression.assignment.compound.bitwise_or.left', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'AssignmentExpression.left'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'AssignmentExpression.left'));
 		default:
 			return unbuilt('expression.assignment.compound.bitwise_or.left', value);
 	}
@@ -4079,8 +3902,8 @@ const expression_assignment_compound_bitwise_or$174_right = (
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'AssignmentExpression.right'));
-				return b.identifier(admittedWord(value, slotWords0, 'AssignmentExpression.right'));
+					return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -4260,7 +4083,7 @@ const expression_assignment_compound_bitwise_or$174_right = (
 		case 'expression.update.increment':
 			return unbuilt('expression.assignment.compound.bitwise_or.right', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'AssignmentExpression.right'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'AssignmentExpression.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -4312,8 +4135,8 @@ const expression_assignment_compound_bitwise_xor$174_left = (
 ) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-			return b.identifier(admittedWord(value, slotWords0, 'AssignmentExpression.left'));
-		return b.identifier(admittedWord(value, slotWords0, 'AssignmentExpression.left'));
+			return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.left'));
+		return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.left'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
@@ -4341,7 +4164,7 @@ const expression_assignment_compound_bitwise_xor$174_left = (
 		case 'expression.subscript':
 			return unbuilt('expression.assignment.compound.bitwise_xor.left', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'AssignmentExpression.left'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'AssignmentExpression.left'));
 		default:
 			return unbuilt('expression.assignment.compound.bitwise_xor.left', value);
 	}
@@ -4356,8 +4179,8 @@ const expression_assignment_compound_bitwise_xor$174_right = (
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'AssignmentExpression.right'));
-				return b.identifier(admittedWord(value, slotWords0, 'AssignmentExpression.right'));
+					return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -4537,7 +4360,7 @@ const expression_assignment_compound_bitwise_xor$174_right = (
 		case 'expression.update.increment':
 			return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'AssignmentExpression.right'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'AssignmentExpression.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -4587,8 +4410,8 @@ type expression_assignment_compound_divide$174_left$Item = _I6;
 const expression_assignment_compound_divide$174_left = (value: expression_assignment_compound_divide$Slots['left']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-			return b.identifier(admittedWord(value, slotWords0, 'AssignmentExpression.left'));
-		return b.identifier(admittedWord(value, slotWords0, 'AssignmentExpression.left'));
+			return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.left'));
+		return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.left'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.assignment.compound.divide.left', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -4613,7 +4436,7 @@ const expression_assignment_compound_divide$174_left = (value: expression_assign
 		case 'expression.subscript':
 			return unbuilt('expression.assignment.compound.divide.left', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'AssignmentExpression.left'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'AssignmentExpression.left'));
 		default:
 			return unbuilt('expression.assignment.compound.divide.left', value);
 	}
@@ -4628,8 +4451,8 @@ const expression_assignment_compound_divide$174_right = (
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'AssignmentExpression.right'));
-				return b.identifier(admittedWord(value, slotWords0, 'AssignmentExpression.right'));
+					return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -4809,7 +4632,7 @@ const expression_assignment_compound_divide$174_right = (
 		case 'expression.update.increment':
 			return unbuilt('expression.assignment.compound.divide.right', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'AssignmentExpression.right'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'AssignmentExpression.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -4859,8 +4682,8 @@ type expression_assignment_compound_modulo$174_left$Item = _I6;
 const expression_assignment_compound_modulo$174_left = (value: expression_assignment_compound_modulo$Slots['left']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-			return b.identifier(admittedWord(value, slotWords0, 'AssignmentExpression.left'));
-		return b.identifier(admittedWord(value, slotWords0, 'AssignmentExpression.left'));
+			return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.left'));
+		return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.left'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.assignment.compound.modulo.left', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -4885,7 +4708,7 @@ const expression_assignment_compound_modulo$174_left = (value: expression_assign
 		case 'expression.subscript':
 			return unbuilt('expression.assignment.compound.modulo.left', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'AssignmentExpression.left'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'AssignmentExpression.left'));
 		default:
 			return unbuilt('expression.assignment.compound.modulo.left', value);
 	}
@@ -4900,8 +4723,8 @@ const expression_assignment_compound_modulo$174_right = (
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'AssignmentExpression.right'));
-				return b.identifier(admittedWord(value, slotWords0, 'AssignmentExpression.right'));
+					return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -5081,7 +4904,7 @@ const expression_assignment_compound_modulo$174_right = (
 		case 'expression.update.increment':
 			return unbuilt('expression.assignment.compound.modulo.right', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'AssignmentExpression.right'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'AssignmentExpression.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -5133,8 +4956,8 @@ const expression_assignment_compound_multiply$174_left = (
 ) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-			return b.identifier(admittedWord(value, slotWords0, 'AssignmentExpression.left'));
-		return b.identifier(admittedWord(value, slotWords0, 'AssignmentExpression.left'));
+			return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.left'));
+		return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.left'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
@@ -5162,7 +4985,7 @@ const expression_assignment_compound_multiply$174_left = (
 		case 'expression.subscript':
 			return unbuilt('expression.assignment.compound.multiply.left', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'AssignmentExpression.left'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'AssignmentExpression.left'));
 		default:
 			return unbuilt('expression.assignment.compound.multiply.left', value);
 	}
@@ -5177,8 +5000,8 @@ const expression_assignment_compound_multiply$174_right = (
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'AssignmentExpression.right'));
-				return b.identifier(admittedWord(value, slotWords0, 'AssignmentExpression.right'));
+					return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -5358,7 +5181,7 @@ const expression_assignment_compound_multiply$174_right = (
 		case 'expression.update.increment':
 			return unbuilt('expression.assignment.compound.multiply.right', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'AssignmentExpression.right'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'AssignmentExpression.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -5410,8 +5233,8 @@ const expression_assignment_compound_shift_left$174_left = (
 ) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-			return b.identifier(admittedWord(value, slotWords0, 'AssignmentExpression.left'));
-		return b.identifier(admittedWord(value, slotWords0, 'AssignmentExpression.left'));
+			return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.left'));
+		return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.left'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
@@ -5439,7 +5262,7 @@ const expression_assignment_compound_shift_left$174_left = (
 		case 'expression.subscript':
 			return unbuilt('expression.assignment.compound.shift_left.left', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'AssignmentExpression.left'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'AssignmentExpression.left'));
 		default:
 			return unbuilt('expression.assignment.compound.shift_left.left', value);
 	}
@@ -5454,8 +5277,8 @@ const expression_assignment_compound_shift_left$174_right = (
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'AssignmentExpression.right'));
-				return b.identifier(admittedWord(value, slotWords0, 'AssignmentExpression.right'));
+					return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -5635,7 +5458,7 @@ const expression_assignment_compound_shift_left$174_right = (
 		case 'expression.update.increment':
 			return unbuilt('expression.assignment.compound.shift_left.right', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'AssignmentExpression.right'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'AssignmentExpression.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -5687,8 +5510,8 @@ const expression_assignment_compound_shift_right$174_left = (
 ) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-			return b.identifier(admittedWord(value, slotWords0, 'AssignmentExpression.left'));
-		return b.identifier(admittedWord(value, slotWords0, 'AssignmentExpression.left'));
+			return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.left'));
+		return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.left'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
@@ -5716,7 +5539,7 @@ const expression_assignment_compound_shift_right$174_left = (
 		case 'expression.subscript':
 			return unbuilt('expression.assignment.compound.shift_right.left', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'AssignmentExpression.left'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'AssignmentExpression.left'));
 		default:
 			return unbuilt('expression.assignment.compound.shift_right.left', value);
 	}
@@ -5731,8 +5554,8 @@ const expression_assignment_compound_shift_right$174_right = (
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'AssignmentExpression.right'));
-				return b.identifier(admittedWord(value, slotWords0, 'AssignmentExpression.right'));
+					return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -5912,7 +5735,7 @@ const expression_assignment_compound_shift_right$174_right = (
 		case 'expression.update.increment':
 			return unbuilt('expression.assignment.compound.shift_right.right', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'AssignmentExpression.right'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'AssignmentExpression.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -5964,8 +5787,8 @@ const expression_assignment_compound_shift_right_unsigned$174_left = (
 ) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-			return b.identifier(admittedWord(value, slotWords0, 'AssignmentExpression.left'));
-		return b.identifier(admittedWord(value, slotWords0, 'AssignmentExpression.left'));
+			return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.left'));
+		return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.left'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
@@ -5993,7 +5816,7 @@ const expression_assignment_compound_shift_right_unsigned$174_left = (
 		case 'expression.subscript':
 			return unbuilt('expression.assignment.compound.shift_right_unsigned.left', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'AssignmentExpression.left'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'AssignmentExpression.left'));
 		default:
 			return unbuilt('expression.assignment.compound.shift_right_unsigned.left', value);
 	}
@@ -6008,8 +5831,8 @@ const expression_assignment_compound_shift_right_unsigned$174_right = (
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'AssignmentExpression.right'));
-				return b.identifier(admittedWord(value, slotWords0, 'AssignmentExpression.right'));
+					return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -6189,7 +6012,7 @@ const expression_assignment_compound_shift_right_unsigned$174_right = (
 		case 'expression.update.increment':
 			return unbuilt('expression.assignment.compound.shift_right_unsigned.right', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'AssignmentExpression.right'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'AssignmentExpression.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -6241,8 +6064,8 @@ const expression_assignment_compound_subtract$174_left = (
 ) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-			return b.identifier(admittedWord(value, slotWords0, 'AssignmentExpression.left'));
-		return b.identifier(admittedWord(value, slotWords0, 'AssignmentExpression.left'));
+			return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.left'));
+		return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.left'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
@@ -6270,7 +6093,7 @@ const expression_assignment_compound_subtract$174_left = (
 		case 'expression.subscript':
 			return unbuilt('expression.assignment.compound.subtract.left', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'AssignmentExpression.left'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'AssignmentExpression.left'));
 		default:
 			return unbuilt('expression.assignment.compound.subtract.left', value);
 	}
@@ -6285,8 +6108,8 @@ const expression_assignment_compound_subtract$174_right = (
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'AssignmentExpression.right'));
-				return b.identifier(admittedWord(value, slotWords0, 'AssignmentExpression.right'));
+					return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'AssignmentExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -6466,7 +6289,7 @@ const expression_assignment_compound_subtract$174_right = (
 		case 'expression.update.increment':
 			return unbuilt('expression.assignment.compound.subtract.right', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'AssignmentExpression.right'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'AssignmentExpression.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -6520,8 +6343,8 @@ const expression_binary_arithmetic_add$175_left = (value: expression_binary_arit
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
-				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -6701,7 +6524,7 @@ const expression_binary_arithmetic_add$175_left = (value: expression_binary_arit
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.arithmetic.add.left', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.left'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -6755,8 +6578,8 @@ const expression_binary_arithmetic_add$175_right = (value: expression_binary_ari
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
-				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -6936,7 +6759,7 @@ const expression_binary_arithmetic_add$175_right = (value: expression_binary_ari
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.arithmetic.add.right', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.right'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -6990,8 +6813,8 @@ const expression_binary_arithmetic_divide$175_left = (value: expression_binary_a
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
-				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -7171,7 +6994,7 @@ const expression_binary_arithmetic_divide$175_left = (value: expression_binary_a
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.arithmetic.divide.left', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.left'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -7225,8 +7048,8 @@ const expression_binary_arithmetic_divide$175_right = (value: expression_binary_
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
-				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -7406,7 +7229,7 @@ const expression_binary_arithmetic_divide$175_right = (value: expression_binary_
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.arithmetic.divide.right', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.right'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -7460,8 +7283,8 @@ const expression_binary_arithmetic_modulo$175_left = (value: expression_binary_a
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
-				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -7641,7 +7464,7 @@ const expression_binary_arithmetic_modulo$175_left = (value: expression_binary_a
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.arithmetic.modulo.left', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.left'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -7695,8 +7518,8 @@ const expression_binary_arithmetic_modulo$175_right = (value: expression_binary_
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
-				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -7876,7 +7699,7 @@ const expression_binary_arithmetic_modulo$175_right = (value: expression_binary_
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.arithmetic.modulo.right', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.right'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -7930,8 +7753,8 @@ const expression_binary_arithmetic_multiply$175_left = (value: expression_binary
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
-				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -8111,7 +7934,7 @@ const expression_binary_arithmetic_multiply$175_left = (value: expression_binary
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.arithmetic.multiply.left', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.left'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -8167,8 +7990,8 @@ const expression_binary_arithmetic_multiply$175_right = (
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
-				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -8348,7 +8171,7 @@ const expression_binary_arithmetic_multiply$175_right = (
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.arithmetic.multiply.right', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.right'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -8402,8 +8225,8 @@ const expression_binary_arithmetic_subtract$175_left = (value: expression_binary
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
-				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -8583,7 +8406,7 @@ const expression_binary_arithmetic_subtract$175_left = (value: expression_binary
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.arithmetic.subtract.left', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.left'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -8639,8 +8462,8 @@ const expression_binary_arithmetic_subtract$175_right = (
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
-				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -8820,7 +8643,7 @@ const expression_binary_arithmetic_subtract$175_right = (
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.arithmetic.subtract.right', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.right'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -8874,8 +8697,8 @@ const expression_binary_bitwise_and$175_left = (value: expression_binary_bitwise
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
-				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -9055,7 +8878,7 @@ const expression_binary_bitwise_and$175_left = (value: expression_binary_bitwise
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.bitwise.and.left', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.left'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -9109,8 +8932,8 @@ const expression_binary_bitwise_and$175_right = (value: expression_binary_bitwis
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
-				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -9290,7 +9113,7 @@ const expression_binary_bitwise_and$175_right = (value: expression_binary_bitwis
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.bitwise.and.right', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.right'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -9344,8 +9167,8 @@ const expression_binary_bitwise_or$175_left = (value: expression_binary_bitwise_
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
-				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -9525,7 +9348,7 @@ const expression_binary_bitwise_or$175_left = (value: expression_binary_bitwise_
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.bitwise.or.left', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.left'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -9579,8 +9402,8 @@ const expression_binary_bitwise_or$175_right = (value: expression_binary_bitwise
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
-				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -9760,7 +9583,7 @@ const expression_binary_bitwise_or$175_right = (value: expression_binary_bitwise
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.bitwise.or.right', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.right'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -9814,8 +9637,8 @@ const expression_binary_bitwise_xor$175_left = (value: expression_binary_bitwise
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
-				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -9995,7 +9818,7 @@ const expression_binary_bitwise_xor$175_left = (value: expression_binary_bitwise
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.bitwise.xor.left', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.left'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -10049,8 +9872,8 @@ const expression_binary_bitwise_xor$175_right = (value: expression_binary_bitwis
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
-				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -10230,7 +10053,7 @@ const expression_binary_bitwise_xor$175_right = (value: expression_binary_bitwis
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.bitwise.xor.right', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.right'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -10284,8 +10107,8 @@ const expression_binary_comparison_equal$175_left = (value: expression_binary_co
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
-				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -10465,7 +10288,7 @@ const expression_binary_comparison_equal$175_left = (value: expression_binary_co
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.comparison.equal.left', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.left'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -10519,8 +10342,8 @@ const expression_binary_comparison_equal$175_right = (value: expression_binary_c
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
-				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -10700,7 +10523,7 @@ const expression_binary_comparison_equal$175_right = (value: expression_binary_c
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.comparison.equal.right', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.right'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -10754,8 +10577,8 @@ const expression_binary_comparison_greater$175_left = (value: expression_binary_
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
-				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -10935,7 +10758,7 @@ const expression_binary_comparison_greater$175_left = (value: expression_binary_
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.comparison.greater.left', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.left'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -10989,8 +10812,8 @@ const expression_binary_comparison_greater$175_right = (value: expression_binary
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
-				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -11170,7 +10993,7 @@ const expression_binary_comparison_greater$175_right = (value: expression_binary
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.comparison.greater.right', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.right'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -11226,8 +11049,8 @@ const expression_binary_comparison_greater_equal$175_left = (
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
-				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -11407,7 +11230,7 @@ const expression_binary_comparison_greater_equal$175_left = (
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.comparison.greater_equal.left', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.left'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -11463,8 +11286,8 @@ const expression_binary_comparison_greater_equal$175_right = (
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
-				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -11644,7 +11467,7 @@ const expression_binary_comparison_greater_equal$175_right = (
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.comparison.greater_equal.right', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.right'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -11698,8 +11521,8 @@ const expression_binary_comparison_less$175_left = (value: expression_binary_com
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
-				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -11879,7 +11702,7 @@ const expression_binary_comparison_less$175_left = (value: expression_binary_com
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.comparison.less.left', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.left'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -11933,8 +11756,8 @@ const expression_binary_comparison_less$175_right = (value: expression_binary_co
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
-				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -12114,7 +11937,7 @@ const expression_binary_comparison_less$175_right = (value: expression_binary_co
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.comparison.less.right', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.right'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -12170,8 +11993,8 @@ const expression_binary_comparison_less_equal$175_left = (
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
-				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -12351,7 +12174,7 @@ const expression_binary_comparison_less_equal$175_left = (
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.comparison.less_equal.left', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.left'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -12407,8 +12230,8 @@ const expression_binary_comparison_less_equal$175_right = (
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
-				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -12588,7 +12411,7 @@ const expression_binary_comparison_less_equal$175_right = (
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.comparison.less_equal.right', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.right'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -12644,8 +12467,8 @@ const expression_binary_comparison_not_equal$175_left = (
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
-				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -12825,7 +12648,7 @@ const expression_binary_comparison_not_equal$175_left = (
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.comparison.not_equal.left', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.left'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -12881,8 +12704,8 @@ const expression_binary_comparison_not_equal$175_right = (
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
-				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -13062,7 +12885,7 @@ const expression_binary_comparison_not_equal$175_right = (
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.comparison.not_equal.right', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.right'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -13116,8 +12939,8 @@ const expression_binary_logical_and$175_left = (value: expression_binary_logical
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
-				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -13297,7 +13120,7 @@ const expression_binary_logical_and$175_left = (value: expression_binary_logical
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.logical.and.left', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.left'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -13351,8 +13174,8 @@ const expression_binary_logical_and$175_right = (value: expression_binary_logica
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
-				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -13532,7 +13355,7 @@ const expression_binary_logical_and$175_right = (value: expression_binary_logica
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.logical.and.right', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.right'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -13586,8 +13409,8 @@ const expression_binary_logical_or$175_left = (value: expression_binary_logical_
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
-				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.left'));
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -13767,7 +13590,7 @@ const expression_binary_logical_or$175_left = (value: expression_binary_logical_
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.logical.or.left', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.left'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -13821,8 +13644,8 @@ const expression_binary_logical_or$175_right = (value: expression_binary_logical
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
-				return b.identifier(admittedWord(value, slotWords0, 'BinaryExpression.right'));
+					return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BinaryExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -14002,7 +13825,7 @@ const expression_binary_logical_or$175_right = (value: expression_binary_logical
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.logical.or.right', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'BinaryExpression.right'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -14058,8 +13881,8 @@ const expression_binary_membership_instanceof$176_left = (
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'InstanceofExpression.left'));
-				return b.identifier(admittedWord(value, slotWords0, 'InstanceofExpression.left'));
+					return b.identifier(admittedWord(value, refusedWords0, 'InstanceofExpression.left'));
+				return b.identifier(admittedWord(value, refusedWords0, 'InstanceofExpression.left'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -14239,7 +14062,7 @@ const expression_binary_membership_instanceof$176_left = (
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.membership.instanceof.left', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'InstanceofExpression.left'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'InstanceofExpression.left'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -14309,8 +14132,8 @@ const expression_binary_membership_instanceof$176_right = (
 				return 103;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'InstanceofExpression.right'));
-				return b.identifier(admittedWord(value, slotWords0, 'InstanceofExpression.right'));
+					return b.identifier(admittedWord(value, refusedWords0, 'InstanceofExpression.right'));
+				return b.identifier(admittedWord(value, refusedWords0, 'InstanceofExpression.right'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -14332,7 +14155,7 @@ const expression_binary_membership_instanceof$176_right = (
 		case 'declaration.variable.constant':
 			return declaration_variable_constant$205(value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'InstanceofExpression.right'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'InstanceofExpression.right'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('expression.binary.membership.instanceof.right', value);
@@ -14357,8 +14180,8 @@ const expression_call$192_arguments = (value: expression_call$Slots['arguments']
 				return b.argumentList(115);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.argumentList(b.identifier(admittedWord(value, slotWords0, 'ArgumentList.expressions')));
-				return b.argumentList(b.identifier(admittedWord(value, slotWords0, 'ArgumentList.expressions')));
+					return b.argumentList(b.identifier(admittedWord(value, refusedWords0, 'ArgumentList.expressions')));
+				return b.argumentList(b.identifier(admittedWord(value, refusedWords0, 'ArgumentList.expressions')));
 		}
 	}
 	if (typeof value === 'number') {
@@ -14538,7 +14361,7 @@ const expression_call$192_arguments = (value: expression_call$Slots['arguments']
 		case 'expression.update.increment':
 			return unbuilt('expression.call.arguments', value);
 		case 'identifier':
-			return b.argumentList(identifier$1(admittedStructure(value, slotWords0, 'ArgumentList.expressions')));
+			return b.argumentList(identifier$1(admittedStructure(value, refusedWords0, 'ArgumentList.expressions')));
 		case 'false':
 		case 'literal.boolean.false':
 			return b.argumentList(literal_boolean_false$6(value));
@@ -14592,8 +14415,8 @@ const expression_call$192_arguments$item = (value: expression_call$Slots['argume
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'ArgumentList.expressions'));
-				return b.identifier(admittedWord(value, slotWords0, 'ArgumentList.expressions'));
+					return b.identifier(admittedWord(value, refusedWords0, 'ArgumentList.expressions'));
+				return b.identifier(admittedWord(value, refusedWords0, 'ArgumentList.expressions'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -14773,7 +14596,7 @@ const expression_call$192_arguments$item = (value: expression_call$Slots['argume
 		case 'expression.update.increment':
 			return unbuilt('expression.call.arguments', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'ArgumentList.expressions'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'ArgumentList.expressions'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -14823,8 +14646,8 @@ type expression_call$192_callee$Item = _I0;
 const expression_call$192_callee = (value: expression_call$192_callee$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-			return b.identifier(admittedWord(value, slotWords0, 'MethodInvocation.content'));
-		return b.identifier(admittedWord(value, slotWords0, 'MethodInvocation.content'));
+			return b.identifier(admittedWord(value, refusedWords0, 'MethodInvocation.content'));
+		return b.identifier(admittedWord(value, refusedWords0, 'MethodInvocation.content'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.call.callee', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -14835,7 +14658,7 @@ const expression_call$192_callee = (value: expression_call$192_callee$Item) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'MethodInvocation.content'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'MethodInvocation.content'));
 		default:
 			return unbuilt('expression.call.callee', value);
 	}
@@ -14848,8 +14671,8 @@ const expression_call_member$192_arguments = (value: expression_call_member$Slot
 				return b.argumentList(115);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.argumentList(b.identifier(admittedWord(value, slotWords0, 'ArgumentList.expressions')));
-				return b.argumentList(b.identifier(admittedWord(value, slotWords0, 'ArgumentList.expressions')));
+					return b.argumentList(b.identifier(admittedWord(value, refusedWords0, 'ArgumentList.expressions')));
+				return b.argumentList(b.identifier(admittedWord(value, refusedWords0, 'ArgumentList.expressions')));
 		}
 	}
 	if (typeof value === 'number') {
@@ -15029,7 +14852,7 @@ const expression_call_member$192_arguments = (value: expression_call_member$Slot
 		case 'expression.update.increment':
 			return unbuilt('expression.call.member.arguments', value);
 		case 'identifier':
-			return b.argumentList(identifier$1(admittedStructure(value, slotWords0, 'ArgumentList.expressions')));
+			return b.argumentList(identifier$1(admittedStructure(value, refusedWords0, 'ArgumentList.expressions')));
 		case 'false':
 		case 'literal.boolean.false':
 			return b.argumentList(literal_boolean_false$6(value));
@@ -15083,8 +14906,8 @@ const expression_call_member$192_arguments$item = (value: expression_call_member
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'ArgumentList.expressions'));
-				return b.identifier(admittedWord(value, slotWords0, 'ArgumentList.expressions'));
+					return b.identifier(admittedWord(value, refusedWords0, 'ArgumentList.expressions'));
+				return b.identifier(admittedWord(value, refusedWords0, 'ArgumentList.expressions'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -15264,7 +15087,7 @@ const expression_call_member$192_arguments$item = (value: expression_call_member
 		case 'expression.update.increment':
 			return unbuilt('expression.call.member.arguments', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'ArgumentList.expressions'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'ArgumentList.expressions'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -15352,8 +15175,8 @@ const expression_call_member$192_typeArguments$item = (value: expression_call_me
 				return 103;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'TypeArguments.elements'));
-				return b.identifier(admittedWord(value, slotWords0, 'TypeArguments.elements'));
+					return b.identifier(admittedWord(value, refusedWords0, 'TypeArguments.elements'));
+				return b.identifier(admittedWord(value, refusedWords0, 'TypeArguments.elements'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -15366,7 +15189,7 @@ const expression_call_member$192_typeArguments$item = (value: expression_call_me
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'TypeArguments.elements'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'TypeArguments.elements'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('expression.call.member.typeArguments', value);
@@ -15388,8 +15211,8 @@ const expression_collection_list$240_elements = (value: expression_collection_li
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'ElementValues.items'));
-				return b.identifier(admittedWord(value, slotWords0, 'ElementValues.items'));
+					return b.identifier(admittedWord(value, refusedWords0, 'ElementValues.items'));
+				return b.identifier(admittedWord(value, refusedWords0, 'ElementValues.items'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -15574,7 +15397,7 @@ const expression_collection_list$240_elements = (value: expression_collection_li
 		case 'expression.update.increment':
 			return unbuilt('expression.collection.list.elements', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'ElementValues.items'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'ElementValues.items'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -15628,8 +15451,8 @@ const expression_conditional$179_alternative = (value: expression_conditional$Sl
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'TernaryExpression.alternative'));
-				return b.identifier(admittedWord(value, slotWords0, 'TernaryExpression.alternative'));
+					return b.identifier(admittedWord(value, refusedWords0, 'TernaryExpression.alternative'));
+				return b.identifier(admittedWord(value, refusedWords0, 'TernaryExpression.alternative'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -15809,7 +15632,7 @@ const expression_conditional$179_alternative = (value: expression_conditional$Sl
 		case 'expression.update.increment':
 			return unbuilt('expression.conditional.alternative', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'TernaryExpression.alternative'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'TernaryExpression.alternative'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -15863,8 +15686,8 @@ const expression_conditional$179_condition = (value: expression_conditional$Slot
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'TernaryExpression.condition'));
-				return b.identifier(admittedWord(value, slotWords0, 'TernaryExpression.condition'));
+					return b.identifier(admittedWord(value, refusedWords0, 'TernaryExpression.condition'));
+				return b.identifier(admittedWord(value, refusedWords0, 'TernaryExpression.condition'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -16044,7 +15867,7 @@ const expression_conditional$179_condition = (value: expression_conditional$Slot
 		case 'expression.update.increment':
 			return unbuilt('expression.conditional.condition', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'TernaryExpression.condition'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'TernaryExpression.condition'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -16098,8 +15921,8 @@ const expression_conditional$179_consequence = (value: expression_conditional$Sl
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'TernaryExpression.consequence'));
-				return b.identifier(admittedWord(value, slotWords0, 'TernaryExpression.consequence'));
+					return b.identifier(admittedWord(value, refusedWords0, 'TernaryExpression.consequence'));
+				return b.identifier(admittedWord(value, refusedWords0, 'TernaryExpression.consequence'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -16279,7 +16102,7 @@ const expression_conditional$179_consequence = (value: expression_conditional$Sl
 		case 'expression.update.increment':
 			return unbuilt('expression.conditional.consequence', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'TernaryExpression.consequence'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'TernaryExpression.consequence'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -16333,8 +16156,8 @@ const expression_interpolation$169_expression = (value: expression_interpolation
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'StringInterpolation.expression'));
-				return b.identifier(admittedWord(value, slotWords0, 'StringInterpolation.expression'));
+					return b.identifier(admittedWord(value, refusedWords0, 'StringInterpolation.expression'));
+				return b.identifier(admittedWord(value, refusedWords0, 'StringInterpolation.expression'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -16514,7 +16337,7 @@ const expression_interpolation$169_expression = (value: expression_interpolation
 		case 'expression.update.increment':
 			return unbuilt('expression.interpolation.expression', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'StringInterpolation.expression'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'StringInterpolation.expression'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -16568,8 +16391,8 @@ const expression_lambda$177_body = (value: expression_lambda$Slots['body']) => {
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'LambdaExpression.body'));
-				return b.identifier(admittedWord(value, slotWords0, 'LambdaExpression.body'));
+					return b.identifier(admittedWord(value, refusedWords0, 'LambdaExpression.body'));
+				return b.identifier(admittedWord(value, refusedWords0, 'LambdaExpression.body'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -16749,7 +16572,7 @@ const expression_lambda$177_body = (value: expression_lambda$Slots['body']) => {
 		case 'expression.update.increment':
 			return unbuilt('expression.lambda.body', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'LambdaExpression.body'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'LambdaExpression.body'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -16802,10 +16625,10 @@ type expression_lambda$177_parameters$Item = _I12;
 const expression_lambda$177_parameters = (value: expression_lambda$177_parameters$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-			return b.identifier(admittedWord(value, slotWords0, 'LambdaExpression.parameters'));
+			return b.identifier(admittedWord(value, refusedWords0, 'LambdaExpression.parameters'));
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-			return b.inferredParameters(b.identifier(admittedWord(value, slotWords0, 'InferredParameters.elements')));
-		return b.identifier(admittedWord(value, slotWords0, 'LambdaExpression.parameters'));
+			return b.inferredParameters(b.identifier(admittedWord(value, refusedWords0, 'InferredParameters.elements')));
+		return b.identifier(admittedWord(value, refusedWords0, 'LambdaExpression.parameters'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.lambda.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -16821,7 +16644,7 @@ const expression_lambda$177_parameters = (value: expression_lambda$177_parameter
 		case 'declaration.parameter.receiver':
 			return unbuilt('expression.lambda.parameters', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'LambdaExpression.parameters'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'LambdaExpression.parameters'));
 		default:
 			return unbuilt('expression.lambda.parameters', value);
 	}
@@ -16830,8 +16653,8 @@ type expression_lambda$177_parameters$item$Item = _I12;
 const expression_lambda$177_parameters$item = (value: expression_lambda$177_parameters$item$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-			return b.identifier(admittedWord(value, slotWords0, 'InferredParameters.elements'));
-		return b.identifier(admittedWord(value, slotWords0, 'InferredParameters.elements'));
+			return b.identifier(admittedWord(value, refusedWords0, 'InferredParameters.elements'));
+		return b.identifier(admittedWord(value, refusedWords0, 'InferredParameters.elements'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.lambda.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -16846,7 +16669,7 @@ const expression_lambda$177_parameters$item = (value: expression_lambda$177_para
 		case 'declaration.parameter.receiver':
 			return unbuilt('expression.lambda.parameters', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'InferredParameters.elements'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'InferredParameters.elements'));
 		default:
 			return unbuilt('expression.lambda.parameters', value);
 	}
@@ -16862,10 +16685,10 @@ const expression_member$189_object = (value: expression_member$325_326_189$Slots
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) {
 					if (value === 'super') return 116;
-					return b.identifier(admittedWord(value, slotWords3, 'FieldAccess.object'));
+					return b.identifier(admittedWord(value, refusedWords2, 'FieldAccess.object'));
 				}
 				if (value === 'super') return 116;
-				return b.identifier(admittedWord(value, slotWords3, 'FieldAccess.object'));
+				return b.identifier(admittedWord(value, refusedWords2, 'FieldAccess.object'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -16921,7 +16744,7 @@ const expression_member$189_object = (value: expression_member$325_326_189$Slots
 		case 'identifier':
 			return statesOnly(value, 'super')
 				? 116
-				: identifier$1(admittedStructure(value, slotWords3, 'FieldAccess.object'));
+				: identifier$1(admittedStructure(value, refusedWords2, 'FieldAccess.object'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -16968,8 +16791,8 @@ type expression_member$189_property$Item = _I14;
 const expression_member$189_property = (value: expression_member$189_property$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-			return b.identifier(admittedWord(value, slotWords0, 'FieldAccess.property'));
-		return b.identifier(admittedWord(value, slotWords0, 'FieldAccess.property'));
+			return b.identifier(admittedWord(value, refusedWords0, 'FieldAccess.property'));
+		return b.identifier(admittedWord(value, refusedWords0, 'FieldAccess.property'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.member.property', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -16980,7 +16803,7 @@ const expression_member$189_property = (value: expression_member$189_property$It
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'FieldAccess.property'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'FieldAccess.property'));
 		default:
 			return unbuilt('expression.member.property', value);
 	}
@@ -16996,10 +16819,10 @@ const expression_member$318$192_object = (value: expression_member$318$192$Slots
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) {
 					if (value === 'super') return 116;
-					return b.identifier(admittedWord(value, slotWords3, 'MethodInvocationArm.object'));
+					return b.identifier(admittedWord(value, refusedWords2, 'MethodInvocationArm.object'));
 				}
 				if (value === 'super') return 116;
-				return b.identifier(admittedWord(value, slotWords3, 'MethodInvocationArm.object'));
+				return b.identifier(admittedWord(value, refusedWords2, 'MethodInvocationArm.object'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -17055,7 +16878,7 @@ const expression_member$318$192_object = (value: expression_member$318$192$Slots
 		case 'identifier':
 			return statesOnly(value, 'super')
 				? 116
-				: identifier$1(admittedStructure(value, slotWords3, 'MethodInvocationArm.object'));
+				: identifier$1(admittedStructure(value, refusedWords2, 'MethodInvocationArm.object'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -17102,8 +16925,8 @@ type expression_member$318$192_property$Item = _I14;
 const expression_member$318$192_property = (value: expression_member$318$192_property$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-			return b.identifier(admittedWord(value, slotWords0, 'MethodInvocationArm.property'));
-		return b.identifier(admittedWord(value, slotWords0, 'MethodInvocationArm.property'));
+			return b.identifier(admittedWord(value, refusedWords0, 'MethodInvocationArm.property'));
+		return b.identifier(admittedWord(value, refusedWords0, 'MethodInvocationArm.property'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.member.property', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -17114,7 +16937,7 @@ const expression_member$318$192_property = (value: expression_member$318$192_pro
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'MethodInvocationArm.property'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'MethodInvocationArm.property'));
 		default:
 			return unbuilt('expression.member.property', value);
 	}
@@ -17123,8 +16946,8 @@ type expression_member$325_object$Item = _I15;
 const expression_member$325_object = (value: expression_member$325_326_189$Slots['object']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-			return b.identifier(admittedWord(value, slotWords0, 'QualifiedSuper.object'));
-		return b.identifier(admittedWord(value, slotWords0, 'QualifiedSuper.object'));
+			return b.identifier(admittedWord(value, refusedWords0, 'QualifiedSuper.object'));
+		return b.identifier(admittedWord(value, refusedWords0, 'QualifiedSuper.object'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.member.object', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -17135,7 +16958,7 @@ const expression_member$325_object = (value: expression_member$325_326_189$Slots
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'QualifiedSuper.object'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'QualifiedSuper.object'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('expression.member.object', value);
@@ -17147,8 +16970,8 @@ type expression_member$326_object$Item = _I15;
 const expression_member$326_object = (value: expression_member$325_326_189$Slots['object']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-			return b.identifier(admittedWord(value, slotWords0, 'QualifiedThis.object'));
-		return b.identifier(admittedWord(value, slotWords0, 'QualifiedThis.object'));
+			return b.identifier(admittedWord(value, refusedWords0, 'QualifiedThis.object'));
+		return b.identifier(admittedWord(value, refusedWords0, 'QualifiedThis.object'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.member.object', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -17159,7 +16982,7 @@ const expression_member$326_object = (value: expression_member$325_326_189$Slots
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'QualifiedThis.object'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'QualifiedThis.object'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('expression.member.object', value);
@@ -17176,10 +16999,10 @@ const expression_member_reference$194_method = (value: expression_member_referen
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) {
 					if (value === 'new') return 57;
-					return b.identifier(admittedWord(value, slotWords4, 'MethodReference.method'));
+					return b.identifier(admittedWord(value, refusedWords3, 'MethodReference.method'));
 				}
 				if (value === 'new') return 57;
-				return b.identifier(admittedWord(value, slotWords4, 'MethodReference.method'));
+				return b.identifier(admittedWord(value, refusedWords3, 'MethodReference.method'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -17193,7 +17016,7 @@ const expression_member_reference$194_method = (value: expression_member_referen
 		case 'identifier':
 			return statesOnly(value, 'new')
 				? 57
-				: identifier$1(admittedStructure(value, slotWords4, 'MethodReference.method'));
+				: identifier$1(admittedStructure(value, refusedWords3, 'MethodReference.method'));
 		default:
 			return unbuilt('expression.member_reference.method', value);
 	}
@@ -17225,10 +17048,10 @@ const expression_member_reference$194_object = (value: expression_member_referen
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) {
 					if (value === 'super') return 116;
-					return b.identifier(admittedWord(value, slotWords3, 'MethodReference.content'));
+					return b.identifier(admittedWord(value, refusedWords2, 'MethodReference.content'));
 				}
 				if (value === 'super') return 116;
-				return b.identifier(admittedWord(value, slotWords3, 'MethodReference.content'));
+				return b.identifier(admittedWord(value, refusedWords2, 'MethodReference.content'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -17284,7 +17107,7 @@ const expression_member_reference$194_object = (value: expression_member_referen
 		case 'identifier':
 			return statesOnly(value, 'super')
 				? 116
-				: identifier$1(admittedStructure(value, slotWords3, 'MethodReference.content'));
+				: identifier$1(admittedStructure(value, refusedWords2, 'MethodReference.content'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('expression.member_reference.object', value);
@@ -17358,8 +17181,8 @@ const expression_member_reference$194_typeArguments$item = (
 				return 103;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'TypeArguments.elements'));
-				return b.identifier(admittedWord(value, slotWords0, 'TypeArguments.elements'));
+					return b.identifier(admittedWord(value, refusedWords0, 'TypeArguments.elements'));
+				return b.identifier(admittedWord(value, refusedWords0, 'TypeArguments.elements'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -17372,7 +17195,7 @@ const expression_member_reference$194_typeArguments$item = (
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'TypeArguments.elements'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'TypeArguments.elements'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('expression.member_reference.typeArguments', value);
@@ -17394,8 +17217,8 @@ const expression_parenthesized$185_expression = (value: expression_parenthesized
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'ParenthesizedExpression.expression'));
-				return b.identifier(admittedWord(value, slotWords0, 'ParenthesizedExpression.expression'));
+					return b.identifier(admittedWord(value, refusedWords0, 'ParenthesizedExpression.expression'));
+				return b.identifier(admittedWord(value, refusedWords0, 'ParenthesizedExpression.expression'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -17575,7 +17398,7 @@ const expression_parenthesized$185_expression = (value: expression_parenthesized
 		case 'expression.update.increment':
 			return unbuilt('expression.parenthesized.expression', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'ParenthesizedExpression.expression'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'ParenthesizedExpression.expression'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -17659,10 +17482,10 @@ const literal_class$186_type = (value: literal_class$186_type$Item) => {
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) {
 					if (value === 'void') return 110;
-					return b.identifier(admittedWord(value, slotWords1, 'ClassLiteral.content'));
+					return b.identifier(admittedWord(value, refusedWords1, 'ClassLiteral.content'));
 				}
 				if (value === 'void') return 110;
-				return b.identifier(admittedWord(value, slotWords1, 'ClassLiteral.content'));
+				return b.identifier(admittedWord(value, refusedWords1, 'ClassLiteral.content'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -17676,7 +17499,7 @@ const literal_class$186_type = (value: literal_class$186_type$Item) => {
 		case 'identifier':
 			return statesOnly(value, 'void')
 				? 110
-				: identifier$1(admittedStructure(value, slotWords1, 'ClassLiteral.content'));
+				: identifier$1(admittedStructure(value, refusedWords1, 'ClassLiteral.content'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('literal.class.type', value);
@@ -17863,10 +17686,14 @@ const statement_block$211_statements = (value: statement_block$Slots['statements
 				return b.expressionStatement(115);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.expression')));
+					return b.expressionStatement(
+						b.identifier(admittedWord(value, refusedWords0, 'ExpressionStatement.expression'))
+					);
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.yieldStatement(b.identifier(admittedWord(value, slotWords0, 'YieldStatement.expression')));
-				return b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.expression')));
+					return b.yieldStatement(b.identifier(admittedWord(value, refusedWords0, 'YieldStatement.expression')));
+				return b.expressionStatement(
+					b.identifier(admittedWord(value, refusedWords0, 'ExpressionStatement.expression'))
+				);
 		}
 	}
 	if (typeof value === 'number') {
@@ -18081,7 +17908,7 @@ const statement_block$211_statements = (value: statement_block$Slots['statements
 			return unbuilt('statement.block.statements', value);
 		case 'identifier':
 			return b.expressionStatement(
-				identifier$1(admittedStructure(value, slotWords0, 'ExpressionStatement.expression'))
+				identifier$1(admittedStructure(value, refusedWords0, 'ExpressionStatement.expression'))
 			);
 		case 'false':
 		case 'literal.boolean.false':
@@ -18176,8 +18003,8 @@ type statement_break$216_label$Item = _I0;
 const statement_break$216_label = (value: statement_break$216_label$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-			return b.identifier(admittedWord(value, slotWords0, 'BreakStatement.label'));
-		return b.identifier(admittedWord(value, slotWords0, 'BreakStatement.label'));
+			return b.identifier(admittedWord(value, refusedWords0, 'BreakStatement.label'));
+		return b.identifier(admittedWord(value, refusedWords0, 'BreakStatement.label'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.break.label', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -18188,7 +18015,7 @@ const statement_break$216_label = (value: statement_break$216_label$Item) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'BreakStatement.label'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'BreakStatement.label'));
 		default:
 			return unbuilt('statement.break.label', value);
 	}
@@ -18197,8 +18024,8 @@ type statement_continue$217_label$Item = _I0;
 const statement_continue$217_label = (value: statement_continue$217_label$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-			return b.identifier(admittedWord(value, slotWords0, 'ContinueStatement.label'));
-		return b.identifier(admittedWord(value, slotWords0, 'ContinueStatement.label'));
+			return b.identifier(admittedWord(value, refusedWords0, 'ContinueStatement.label'));
+		return b.identifier(admittedWord(value, refusedWords0, 'ContinueStatement.label'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.continue.label', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -18209,7 +18036,7 @@ const statement_continue$217_label = (value: statement_continue$217_label$Item) 
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'ContinueStatement.label'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'ContinueStatement.label'));
 		default:
 			return unbuilt('statement.continue.label', value);
 	}
@@ -18218,8 +18045,8 @@ type statement_import$252_argument$Item = _I22;
 const statement_import$252_argument = (value: statement_import$252_argument$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-			return b.identifier(admittedWord(value, slotWords0, 'ImportDeclaration.argument'));
-		return b.identifier(admittedWord(value, slotWords0, 'ImportDeclaration.argument'));
+			return b.identifier(admittedWord(value, refusedWords0, 'ImportDeclaration.argument'));
+		return b.identifier(admittedWord(value, refusedWords0, 'ImportDeclaration.argument'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.import.argument', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -18233,7 +18060,7 @@ const statement_import$252_argument = (value: statement_import$252_argument$Item
 		case 'clause.import.wildcard':
 			return clause_import_wildcard$253(value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'ImportDeclaration.argument'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'ImportDeclaration.argument'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('statement.import.argument', value);
@@ -18249,8 +18076,8 @@ const statement_return$218_expression = (value: statement_return$Slots['expressi
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'ReturnStatement.expression'));
-				return b.identifier(admittedWord(value, slotWords0, 'ReturnStatement.expression'));
+					return b.identifier(admittedWord(value, refusedWords0, 'ReturnStatement.expression'));
+				return b.identifier(admittedWord(value, refusedWords0, 'ReturnStatement.expression'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -18430,7 +18257,7 @@ const statement_return$218_expression = (value: statement_return$Slots['expressi
 		case 'expression.update.increment':
 			return unbuilt('statement.return.expression', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'ReturnStatement.expression'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'ReturnStatement.expression'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -18484,8 +18311,8 @@ const statement_throw$221_expression = (value: statement_throw$Slots['expression
 				return 115;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'ThrowStatement.expression'));
-				return b.identifier(admittedWord(value, slotWords0, 'ThrowStatement.expression'));
+					return b.identifier(admittedWord(value, refusedWords0, 'ThrowStatement.expression'));
+				return b.identifier(admittedWord(value, refusedWords0, 'ThrowStatement.expression'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -18665,7 +18492,7 @@ const statement_throw$221_expression = (value: statement_throw$Slots['expression
 		case 'expression.update.increment':
 			return unbuilt('statement.throw.expression', value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'ThrowStatement.expression'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'ThrowStatement.expression'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
@@ -18715,8 +18542,8 @@ type type_expression_instantiation$292_type$Item = _I2;
 const type_expression_instantiation$292_type = (value: type_expression_instantiation$292_type$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-			return b.identifier(admittedWord(value, slotWords0, 'GenericType.content'));
-		return b.identifier(admittedWord(value, slotWords0, 'GenericType.content'));
+			return b.identifier(admittedWord(value, refusedWords0, 'GenericType.content'));
+		return b.identifier(admittedWord(value, refusedWords0, 'GenericType.content'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('type.expression.instantiation.type', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -18727,7 +18554,7 @@ const type_expression_instantiation$292_type = (value: type_expression_instantia
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'GenericType.content'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'GenericType.content'));
 		case undefined:
 		case 'qualified':
 		case 'identifier.qualified':
@@ -18760,8 +18587,8 @@ const type_expression_instantiation$292_typeArguments$item = (
 				return 103;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, slotWords0, 'TypeArguments.elements'));
-				return b.identifier(admittedWord(value, slotWords0, 'TypeArguments.elements'));
+					return b.identifier(admittedWord(value, refusedWords0, 'TypeArguments.elements'));
+				return b.identifier(admittedWord(value, refusedWords0, 'TypeArguments.elements'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -18774,7 +18601,7 @@ const type_expression_instantiation$292_typeArguments$item = (
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'TypeArguments.elements'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'TypeArguments.elements'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('type.expression.instantiation.typeArguments', value);
@@ -19968,10 +19795,14 @@ const type_primitive_void$110 = (input: PathInput<JavaMap, 'type.primitive.void'
 	if (unroutedSlot !== undefined) return unrouted('type.primitive.void', unroutedSlot);
 	return 110;
 };
-const argument_named = (input: ArmInput<PathInput<JavaMap, 'argument.named'>, argument_named$Slots>) => {
+const argument_named = (
+	input: ArmInput<PathInput<JavaMap, 'argument.named'>, argument_named$Slots>
+): ReturnType<typeof b.elementValuePair> => {
 	return argument_named$238(input);
 };
-const attribute = (input: ArmInput<PathInput<JavaMap, 'attribute'>, attribute$Slots>) => {
+const attribute = (
+	input: ArmInput<PathInput<JavaMap, 'attribute'>, attribute$Slots>
+): ReturnType<typeof b.markerAnnotation> | ReturnType<typeof b.annotation> => {
 	if (input.path !== undefined && input.arguments === undefined) return attribute$235(input);
 	if (input.arguments !== undefined && input.path !== undefined) return attribute$236(input);
 	throw noFormBuildsError('java', 'attribute', input, [
@@ -19979,33 +19810,41 @@ const attribute = (input: ArmInput<PathInput<JavaMap, 'attribute'>, attribute$Sl
 		{ absent: [], required: ['arguments', 'path'] }
 	]);
 };
-const clause_import_wildcard = (input: PathInput<JavaMap, 'clause.import.wildcard'>) => {
+const clause_import_wildcard = (input: PathInput<JavaMap, 'clause.import.wildcard'>): ReturnType<typeof b.asterisk> => {
 	return clause_import_wildcard$253(input);
 };
-const comment_block = (input: PathInput<JavaMap, 'comment.block'>) => {
+const comment_block = (input: PathInput<JavaMap, 'comment.block'>): ReturnType<typeof b.blockComment> => {
 	return comment_block$118(input);
 };
-const comment_block_doc = (input: PathInput<JavaMap, 'comment.block.doc'>) => {
+const comment_block_doc = (input: PathInput<JavaMap, 'comment.block.doc'>): ReturnType<typeof b.blockComment> => {
 	return comment_block_doc$118(input);
 };
-const comment_line = (input: PathInput<JavaMap, 'comment.line'>) => {
+const comment_line = (input: PathInput<JavaMap, 'comment.line'>): ReturnType<typeof b.lineComment> => {
 	return comment_line$117(input);
 };
-const declaration_member_field = (input: PathInput<JavaMap, 'declaration.member.field'>) => {
+const declaration_member_field = (
+	input: PathInput<JavaMap, 'declaration.member.field'>
+): ReturnType<typeof b.fieldDeclaration> => {
 	return declaration_member_field$274(input);
 };
-const declaration_member_field_private = (input: PathInput<JavaMap, 'declaration.member.field.private'>) => {
+const declaration_member_field_private = (
+	input: PathInput<JavaMap, 'declaration.member.field.private'>
+): ReturnType<typeof b.fieldDeclaration> => {
 	return declaration_member_field_private$274(input);
 };
-const declaration_member_field_protected = (input: PathInput<JavaMap, 'declaration.member.field.protected'>) => {
+const declaration_member_field_protected = (
+	input: PathInput<JavaMap, 'declaration.member.field.protected'>
+): ReturnType<typeof b.fieldDeclaration> => {
 	return declaration_member_field_protected$274(input);
 };
-const declaration_member_field_public = (input: PathInput<JavaMap, 'declaration.member.field.public'>) => {
+const declaration_member_field_public = (
+	input: PathInput<JavaMap, 'declaration.member.field.public'>
+): ReturnType<typeof b.fieldDeclaration> => {
 	return declaration_member_field_public$274(input);
 };
 const expression_assignment_compound_add = (
 	input: ArmInput<PathInput<JavaMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
-) => {
+): ReturnType<typeof b.assignmentExpression> => {
 	return expression_assignment_compound_add$174(input);
 };
 const expression_assignment_compound_bitwise_and = (
@@ -20013,7 +19852,7 @@ const expression_assignment_compound_bitwise_and = (
 		PathInput<JavaMap, 'expression.assignment.compound.bitwise_and'>,
 		expression_assignment_compound_bitwise_and$Slots
 	>
-) => {
+): ReturnType<typeof b.assignmentExpression> => {
 	return expression_assignment_compound_bitwise_and$174(input);
 };
 const expression_assignment_compound_bitwise_or = (
@@ -20021,7 +19860,7 @@ const expression_assignment_compound_bitwise_or = (
 		PathInput<JavaMap, 'expression.assignment.compound.bitwise_or'>,
 		expression_assignment_compound_bitwise_or$Slots
 	>
-) => {
+): ReturnType<typeof b.assignmentExpression> => {
 	return expression_assignment_compound_bitwise_or$174(input);
 };
 const expression_assignment_compound_bitwise_xor = (
@@ -20029,7 +19868,7 @@ const expression_assignment_compound_bitwise_xor = (
 		PathInput<JavaMap, 'expression.assignment.compound.bitwise_xor'>,
 		expression_assignment_compound_bitwise_xor$Slots
 	>
-) => {
+): ReturnType<typeof b.assignmentExpression> => {
 	return expression_assignment_compound_bitwise_xor$174(input);
 };
 const expression_assignment_compound_divide = (
@@ -20037,7 +19876,7 @@ const expression_assignment_compound_divide = (
 		PathInput<JavaMap, 'expression.assignment.compound.divide'>,
 		expression_assignment_compound_divide$Slots
 	>
-) => {
+): ReturnType<typeof b.assignmentExpression> => {
 	return expression_assignment_compound_divide$174(input);
 };
 const expression_assignment_compound_modulo = (
@@ -20045,7 +19884,7 @@ const expression_assignment_compound_modulo = (
 		PathInput<JavaMap, 'expression.assignment.compound.modulo'>,
 		expression_assignment_compound_modulo$Slots
 	>
-) => {
+): ReturnType<typeof b.assignmentExpression> => {
 	return expression_assignment_compound_modulo$174(input);
 };
 const expression_assignment_compound_multiply = (
@@ -20053,7 +19892,7 @@ const expression_assignment_compound_multiply = (
 		PathInput<JavaMap, 'expression.assignment.compound.multiply'>,
 		expression_assignment_compound_multiply$Slots
 	>
-) => {
+): ReturnType<typeof b.assignmentExpression> => {
 	return expression_assignment_compound_multiply$174(input);
 };
 const expression_assignment_compound_shift_left = (
@@ -20061,7 +19900,7 @@ const expression_assignment_compound_shift_left = (
 		PathInput<JavaMap, 'expression.assignment.compound.shift_left'>,
 		expression_assignment_compound_shift_left$Slots
 	>
-) => {
+): ReturnType<typeof b.assignmentExpression> => {
 	return expression_assignment_compound_shift_left$174(input);
 };
 const expression_assignment_compound_shift_right = (
@@ -20069,7 +19908,7 @@ const expression_assignment_compound_shift_right = (
 		PathInput<JavaMap, 'expression.assignment.compound.shift_right'>,
 		expression_assignment_compound_shift_right$Slots
 	>
-) => {
+): ReturnType<typeof b.assignmentExpression> => {
 	return expression_assignment_compound_shift_right$174(input);
 };
 const expression_assignment_compound_shift_right_unsigned = (
@@ -20077,7 +19916,7 @@ const expression_assignment_compound_shift_right_unsigned = (
 		PathInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned'>,
 		expression_assignment_compound_shift_right_unsigned$Slots
 	>
-) => {
+): ReturnType<typeof b.assignmentExpression> => {
 	return expression_assignment_compound_shift_right_unsigned$174(input);
 };
 const expression_assignment_compound_subtract = (
@@ -20085,22 +19924,22 @@ const expression_assignment_compound_subtract = (
 		PathInput<JavaMap, 'expression.assignment.compound.subtract'>,
 		expression_assignment_compound_subtract$Slots
 	>
-) => {
+): ReturnType<typeof b.assignmentExpression> => {
 	return expression_assignment_compound_subtract$174(input);
 };
 const expression_binary_arithmetic_add = (
 	input: ArmInput<PathInput<JavaMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
-) => {
+): ReturnType<typeof b.binaryExpression> => {
 	return expression_binary_arithmetic_add$175(input);
 };
 const expression_binary_arithmetic_divide = (
 	input: ArmInput<PathInput<JavaMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
-) => {
+): ReturnType<typeof b.binaryExpression> => {
 	return expression_binary_arithmetic_divide$175(input);
 };
 const expression_binary_arithmetic_modulo = (
 	input: ArmInput<PathInput<JavaMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
-) => {
+): ReturnType<typeof b.binaryExpression> => {
 	return expression_binary_arithmetic_modulo$175(input);
 };
 const expression_binary_arithmetic_multiply = (
@@ -20108,7 +19947,7 @@ const expression_binary_arithmetic_multiply = (
 		PathInput<JavaMap, 'expression.binary.arithmetic.multiply'>,
 		expression_binary_arithmetic_multiply$Slots
 	>
-) => {
+): ReturnType<typeof b.binaryExpression> => {
 	return expression_binary_arithmetic_multiply$175(input);
 };
 const expression_binary_arithmetic_subtract = (
@@ -20116,27 +19955,27 @@ const expression_binary_arithmetic_subtract = (
 		PathInput<JavaMap, 'expression.binary.arithmetic.subtract'>,
 		expression_binary_arithmetic_subtract$Slots
 	>
-) => {
+): ReturnType<typeof b.binaryExpression> => {
 	return expression_binary_arithmetic_subtract$175(input);
 };
 const expression_binary_bitwise_and = (
 	input: ArmInput<PathInput<JavaMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
-) => {
+): ReturnType<typeof b.binaryExpression> => {
 	return expression_binary_bitwise_and$175(input);
 };
 const expression_binary_bitwise_or = (
 	input: ArmInput<PathInput<JavaMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
-) => {
+): ReturnType<typeof b.binaryExpression> => {
 	return expression_binary_bitwise_or$175(input);
 };
 const expression_binary_bitwise_xor = (
 	input: ArmInput<PathInput<JavaMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
-) => {
+): ReturnType<typeof b.binaryExpression> => {
 	return expression_binary_bitwise_xor$175(input);
 };
 const expression_binary_comparison_equal = (
 	input: ArmInput<PathInput<JavaMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
-) => {
+): ReturnType<typeof b.binaryExpression> => {
 	return expression_binary_comparison_equal$175(input);
 };
 const expression_binary_comparison_greater = (
@@ -20144,7 +19983,7 @@ const expression_binary_comparison_greater = (
 		PathInput<JavaMap, 'expression.binary.comparison.greater'>,
 		expression_binary_comparison_greater$Slots
 	>
-) => {
+): ReturnType<typeof b.binaryExpression> => {
 	return expression_binary_comparison_greater$175(input);
 };
 const expression_binary_comparison_greater_equal = (
@@ -20152,12 +19991,12 @@ const expression_binary_comparison_greater_equal = (
 		PathInput<JavaMap, 'expression.binary.comparison.greater_equal'>,
 		expression_binary_comparison_greater_equal$Slots
 	>
-) => {
+): ReturnType<typeof b.binaryExpression> => {
 	return expression_binary_comparison_greater_equal$175(input);
 };
 const expression_binary_comparison_less = (
 	input: ArmInput<PathInput<JavaMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
-) => {
+): ReturnType<typeof b.binaryExpression> => {
 	return expression_binary_comparison_less$175(input);
 };
 const expression_binary_comparison_less_equal = (
@@ -20165,7 +20004,7 @@ const expression_binary_comparison_less_equal = (
 		PathInput<JavaMap, 'expression.binary.comparison.less_equal'>,
 		expression_binary_comparison_less_equal$Slots
 	>
-) => {
+): ReturnType<typeof b.binaryExpression> => {
 	return expression_binary_comparison_less_equal$175(input);
 };
 const expression_binary_comparison_not_equal = (
@@ -20173,17 +20012,17 @@ const expression_binary_comparison_not_equal = (
 		PathInput<JavaMap, 'expression.binary.comparison.not_equal'>,
 		expression_binary_comparison_not_equal$Slots
 	>
-) => {
+): ReturnType<typeof b.binaryExpression> => {
 	return expression_binary_comparison_not_equal$175(input);
 };
 const expression_binary_logical_and = (
 	input: ArmInput<PathInput<JavaMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
-) => {
+): ReturnType<typeof b.binaryExpression> => {
 	return expression_binary_logical_and$175(input);
 };
 const expression_binary_logical_or = (
 	input: ArmInput<PathInput<JavaMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
-) => {
+): ReturnType<typeof b.binaryExpression> => {
 	return expression_binary_logical_or$175(input);
 };
 const expression_binary_membership_instanceof = (
@@ -20191,31 +20030,37 @@ const expression_binary_membership_instanceof = (
 		PathInput<JavaMap, 'expression.binary.membership.instanceof'>,
 		expression_binary_membership_instanceof$Slots
 	>
-) => {
+): ReturnType<typeof b.instanceofExpression> => {
 	return expression_binary_membership_instanceof$176(input);
 };
-const expression_call = (input: ArmInput<PathInput<JavaMap, 'expression.call'>, expression_call$Slots>) => {
+const expression_call = (
+	input: ArmInput<PathInput<JavaMap, 'expression.call'>, expression_call$Slots>
+): ReturnType<typeof b.methodInvocation> => {
 	return expression_call$192(input);
 };
 const expression_call_member = (
 	input: ArmInput<PathInput<JavaMap, 'expression.call.member'>, expression_call_member$Slots>
-) => {
+): ReturnType<typeof b.methodInvocation> => {
 	return expression_call_member$192(input);
 };
 const expression_conditional = (
 	input: ArmInput<PathInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
-) => {
+): ReturnType<typeof b.ternaryExpression> => {
 	return expression_conditional$179(input);
 };
 const expression_interpolation = (
 	input: ArmInput<PathInput<JavaMap, 'expression.interpolation'>, expression_interpolation$Slots>
-) => {
+): ReturnType<typeof b.stringInterpolation> => {
 	return expression_interpolation$169(input);
 };
-const expression_lambda = (input: ArmInput<PathInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>) => {
+const expression_lambda = (
+	input: ArmInput<PathInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+): ReturnType<typeof b.lambdaExpression> => {
 	return expression_lambda$177(input);
 };
-const expression_member = (input: ArmInput<PathInput<JavaMap, 'expression.member'>, expression_member$Slots>) => {
+const expression_member = (
+	input: ArmInput<PathInput<JavaMap, 'expression.member'>, expression_member$Slots>
+): ReturnType<typeof b.fieldAccess> => {
 	if (spelledValueIs(input.property, 'super', false))
 		throw new Error('portable build: expression.member\'s property "super" builds only in its holder\'s object slot');
 	if (spelledValueIs(input.property, 'this', false))
@@ -20226,15 +20071,15 @@ const expression_member = (input: ArmInput<PathInput<JavaMap, 'expression.member
 };
 const expression_member_reference = (
 	input: ArmInput<PathInput<JavaMap, 'expression.member_reference'>, expression_member_reference$Slots>
-) => {
+): ReturnType<typeof b.methodReference> => {
 	return expression_member_reference$194(input);
 };
 const expression_parenthesized = (
 	input: ArmInput<PathInput<JavaMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
-) => {
+): ReturnType<typeof b.parenthesizedExpression> => {
 	return expression_parenthesized$185(input);
 };
-const identifier = (input: PathInput<JavaMap, 'identifier'>) => {
+const identifier = (input: PathInput<JavaMap, 'identifier'>): ReturnType<typeof b.identifier> => {
 	return identifier$1(input);
 };
 const identifier_receiver = (input: PathInput<JavaMap, 'identifier.receiver'>) => {
@@ -20249,33 +20094,50 @@ const literal_boolean_false = (input: PathInput<JavaMap, 'literal.boolean.false'
 const literal_boolean_true = (input: PathInput<JavaMap, 'literal.boolean.true'>) => {
 	return literal_boolean_true$5(input);
 };
-const literal_character = (input: PathInput<JavaMap, 'literal.character'>) => {
+const literal_character = (input: PathInput<JavaMap, 'literal.character'>): ReturnType<typeof b.characterLiteral> => {
 	return literal_character$7(input);
 };
-const literal_class = (input: PathInput<JavaMap, 'literal.class'>) => {
+const literal_class = (input: PathInput<JavaMap, 'literal.class'>): ReturnType<typeof b.classLiteral> => {
 	return literal_class$186(input);
 };
 const literal_null = (input: PathInput<JavaMap, 'literal.null'>) => {
 	return literal_null$16(input);
 };
-const literal_number_integer = (input: PathInput<JavaMap, 'literal.number.integer'>) => {
+const literal_number_integer = (
+	input: PathInput<JavaMap, 'literal.number.integer'>
+): ReturnType<typeof b.decimalIntegerLiteral.arm2> | ReturnType<typeof b.decimalIntegerLiteral.arm1> => {
 	return literal_number_integer$121(input);
 };
-const literal_number_integer_binary = (input: PathInput<JavaMap, 'literal.number.integer.binary'>) => {
+const literal_number_integer_binary = (
+	input: PathInput<JavaMap, 'literal.number.integer.binary'>
+): ReturnType<typeof b.binaryIntegerLiteral> => {
 	return literal_number_integer_binary$4(input);
 };
-const literal_number_integer_hex = (input: PathInput<JavaMap, 'literal.number.integer.hex'>) => {
+const literal_number_integer_hex = (
+	input: PathInput<JavaMap, 'literal.number.integer.hex'>
+): ReturnType<typeof b.hexIntegerLiteral> => {
 	return literal_number_integer_hex$2(input);
 };
-const literal_number_integer_octal = (input: PathInput<JavaMap, 'literal.number.integer.octal'>) => {
+const literal_number_integer_octal = (
+	input: PathInput<JavaMap, 'literal.number.integer.octal'>
+): ReturnType<typeof b.octalIntegerLiteral> => {
 	return literal_number_integer_octal$3(input);
 };
-const literal_string = (input: ArmInput<PathInput<JavaMap, 'literal.string'>, literal_string$Slots>) => {
+const literal_string = (
+	input: ArmInput<PathInput<JavaMap, 'literal.string'>, literal_string$Slots>
+): ReturnType<typeof b.stringLiteralLine> | ReturnType<typeof b.stringLiteralTextBlock> => {
 	if ((input.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
 		return literal_string$329(input);
 	return literal_string$330(input);
 };
-const literal_string_escape = (input: PathInput<JavaMap, 'literal.string.escape'>) => {
+const literal_string_escape = (
+	input: PathInput<JavaMap, 'literal.string.escape'>
+):
+	| ReturnType<typeof b.escapeSequenceArm1>
+	| ReturnType<typeof b.escapeSequenceArm2>
+	| ReturnType<typeof b.escapeSequenceArm3>
+	| ReturnType<typeof b.escapeSequenceArm4>
+	| ReturnType<typeof b.escapeSequenceArm5> => {
 	if ((typeof input.$value !== 'string' || /^(?:(?:[^xu0-7]))$/u.test(input.$value)) && input.$value !== undefined)
 		return literal_string_escape$130(input);
 	if ((typeof input.$value !== 'string' || /^(?:(?:[0-7]{1,3}))$/u.test(input.$value)) && input.$value !== undefined)
@@ -20294,34 +20156,44 @@ const literal_string_escape = (input: PathInput<JavaMap, 'literal.string.escape'
 };
 const literal_string_multiline = (
 	input: ArmInput<PathInput<JavaMap, 'literal.string.multiline'>, literal_string_multiline$Slots>
-) => {
+): ReturnType<typeof b.stringLiteralTextBlock> => {
 	return literal_string_multiline$330(input);
 };
 const pattern_wildcard = (input: PathInput<JavaMap, 'pattern.wildcard'>) => {
 	return pattern_wildcard$67(input);
 };
-const statement_block = (input: ArmInput<PathInput<JavaMap, 'statement.block'>, statement_block$Slots>) => {
+const statement_block = (
+	input: ArmInput<PathInput<JavaMap, 'statement.block'>, statement_block$Slots>
+): ReturnType<typeof b.block> => {
 	return statement_block$211(input);
 };
-const statement_break = (input: PathInput<JavaMap, 'statement.break'>) => {
+const statement_break = (input: PathInput<JavaMap, 'statement.break'>): ReturnType<typeof b.breakStatement> => {
 	return statement_break$216(input);
 };
-const statement_continue = (input: PathInput<JavaMap, 'statement.continue'>) => {
+const statement_continue = (
+	input: PathInput<JavaMap, 'statement.continue'>
+): ReturnType<typeof b.continueStatement> => {
 	return statement_continue$217(input);
 };
-const statement_import = (input: PathInput<JavaMap, 'statement.import'>) => {
+const statement_import = (input: PathInput<JavaMap, 'statement.import'>): ReturnType<typeof b.importDeclaration> => {
 	return statement_import$252(input);
 };
-const statement_return = (input: ArmInput<PathInput<JavaMap, 'statement.return'>, statement_return$Slots>) => {
+const statement_return = (
+	input: ArmInput<PathInput<JavaMap, 'statement.return'>, statement_return$Slots>
+): ReturnType<typeof b.returnStatement> => {
 	return statement_return$218(input);
 };
-const statement_throw = (input: ArmInput<PathInput<JavaMap, 'statement.throw'>, statement_throw$Slots>) => {
+const statement_throw = (
+	input: ArmInput<PathInput<JavaMap, 'statement.throw'>, statement_throw$Slots>
+): ReturnType<typeof b.throwStatement> => {
 	return statement_throw$221(input);
 };
-const statement_try = (input: PathInput<JavaMap, 'statement.try'>) => {
+const statement_try = (input: PathInput<JavaMap, 'statement.try'>): ReturnType<typeof b.tryStatementFinally> => {
 	return statement_try$332(input);
 };
-const type_expression_instantiation = (input: PathInput<JavaMap, 'type.expression.instantiation'>) => {
+const type_expression_instantiation = (
+	input: PathInput<JavaMap, 'type.expression.instantiation'>
+): ReturnType<typeof b.genericType> => {
 	return type_expression_instantiation$292(input);
 };
 const type_primitive_boolean = (input: PathInput<JavaMap, 'type.primitive.boolean'>) => {
@@ -20369,7 +20241,7 @@ const literal_number = (input: PathInput<JavaMap, 'literal.number'>) => {
 	if (unroutedSlot !== undefined) return unrouted('literal.number', unroutedSlot);
 	if (typeof input.$value === 'bigint' || Number.isSafeInteger(input.$value))
 		return literal_number_integer({ $path: 'literal.number.integer', $value: input.$value });
-	return unbuilt('literal.number', input);
+	throw noFormBuildsError('java', 'literal.number', input, []);
 };
 export const portableBuild = {
 	argument: { named: argument_named },

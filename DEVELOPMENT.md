@@ -106,7 +106,7 @@ The snippet type-check resolves `@sittir/*` through `node_modules`, so a git wor
 
 ## Regenerating grammar packages
 
-Generated packages (`packages/<lang>/src` for every grammar, `templates/`,
+Generated packages (`packages/<lang>/src` for every grammar, and its
 `.sittir/`) are derived outputs — never hand-edit them; fix
 `packages/codegen/src/` or `packages/<lang>/grammar.sittir.ts` and
 regenerate.

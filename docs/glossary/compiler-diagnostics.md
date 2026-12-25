@@ -140,10 +140,10 @@ kind from recursing forever.
 //
 // The single source of truth for "how many slots does this rule contribute."
 // Mirrors `collectSlots`' distribution semantics, built on
-// `isNonterminalRuleType` (Table 1). This diagnostic is the only production
+// `isNonterminalRuleType`. This diagnostic is the only production
 // consumer, so the primitives live here rather than in a standalone file.
 //
-// Distribution table (matches the spec design doc):
+// Distribution table:
 //   seq                       → recurse + sum members (distribute)
 //   choice / symbol / supertype /
 //   pattern / enum / repeat /
@@ -177,8 +177,8 @@ kind from recursing forever.
 ```text
 // Everything else is either a slot boundary (nonterminal → 1) or a
 // terminal (string / indent / dedent / newline / terminal → 0).
-// `isNonterminalRuleType` encodes Table 1 and is the authoritative
-// terminality predicate — do not re-derive here.
+// `isNonterminalRuleType` is the one terminality predicate — do not
+// re-derive it here.
 ```
 
 ### `packages/codegen/src/compiler/diagnostics/slot-grouping.ts::countContentSlots`

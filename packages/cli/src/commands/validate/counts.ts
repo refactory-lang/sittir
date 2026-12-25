@@ -6,7 +6,7 @@ export const counts: CommandModule = {
 	describe: 'Per-grammar raw pass/total counts for all four validators',
 	register: (program) => {
 		defineCommand(program, counts)
-			.argument('[grammars...]', 'Grammars to validate; defaults to all')
+			.argument('[grammars...]', 'Grammars to validate; defaults to the stable ones')
 			.addOption(
 				new Option(
 					'--isolate',

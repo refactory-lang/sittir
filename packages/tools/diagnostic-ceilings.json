@@ -1,5 +1,5 @@
 {
 	"python": { "portable-value-unshaped": 1 },
-	"rust": { "portable-emit-unplaced-arm": 4, "portable-integer-partial": 3, "portable-owner-undecided": 1 },
+	"rust": { "portable-emit-unplaced-arm": 4, "portable-integer-partial": 3 },
 	"typescript": { "accessor-class-clash": 1, "read-render-parse-folded-mismatch": 3, "regex-pattern-rewritten": 1 }
 }

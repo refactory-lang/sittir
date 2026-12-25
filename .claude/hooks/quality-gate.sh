@@ -4,7 +4,7 @@
 # (type-check, wave cleanup) rather than running them inline.
 #
 # Silent when clean. Non-blocking (always exits 0 with systemMessage JSON).
-# Matches .claude/hooks/adr-detector.sh's silent-by-default convention.
+# Silent unless it finds something.
 set -u
 
 emit_silent() { printf '{}\n'; exit 0; }

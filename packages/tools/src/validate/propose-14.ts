@@ -2,7 +2,7 @@
  * propose-14 — Principle #14 signature-conformance ratchet (R0).
  *
  * Walks the compiler pipeline modules and classifies every function:
- *   conforming        — `(target, ctx: *Ctx)` or `(target, ctx, <recursion-local>…)` per §7.7 CW6
+ *   conforming        — `(target, ctx: *Ctx)` or `(target, ctx, <recursion-local>…)` per principle 14 of `docs/design-principles.md`
  *   getter-candidate  — single param (R1's getter-vs-method table refines purity by review)
  *   zero-param        — no params; outside the ratchet (not loose-arg debt)
  *   dead              — no in-repo references outside its own tests (FLAGS only; R8 confirms
@@ -317,7 +317,7 @@ export async function run(opts: Propose14Options = {}): Promise<number> {
 		console.error('');
 		for (const r of result.regressions) {
 			console.error(
-				`RATCHET-REGRESSION: ${r.module} non-conforming ${r.current} > baseline ${r.baseline} — new code must use (target, ctx: *Ctx) per Principle #14 (§7.7); sweep rows lower the baseline, never raise it`
+				`RATCHET-REGRESSION: ${r.module} non-conforming ${r.current} > baseline ${r.baseline} — new code must use (target, ctx: *Ctx) per principle 14 (docs/design-principles.md); sweep rows lower the baseline, never raise it`
 			);
 		}
 		return 1;

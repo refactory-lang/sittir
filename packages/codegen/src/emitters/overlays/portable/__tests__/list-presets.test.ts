@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { PortableBuildArm, PortableBuildTable, PortablePreset } from '@sittir/types';
+import type { PortableBuildArm, PortableBuildTable, PortablePreset } from '@sittir/model/portable-table';
 import { uncoveredListPresets, type ListPresetInput } from '../list-presets.ts';
 
 const route = (...keys: string[]): PortablePreset['steps'] => keys.map((key) => ({ key }));

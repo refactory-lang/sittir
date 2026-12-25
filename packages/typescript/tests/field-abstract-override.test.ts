@@ -1,11 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { portableRuntime } from '@sittir/common/engine';
-import { sharedEngine } from '@sittir/common/testing';
+import { portableOn, sharedEngine } from '@sittir/common/testing';
 import typescript from '../src/index.ts';
 
 const engine = await sharedEngine(() => createEngine(typescript, { api: 'strict' }));
-const runtime = await portableRuntime(engine);
+const runtime = await portableOn(engine);
 const render = (node: unknown): string => String(engine.render(node as never));
 
 const squash = (text: string): string => text.replace(/\s+/g, ' ').trim();

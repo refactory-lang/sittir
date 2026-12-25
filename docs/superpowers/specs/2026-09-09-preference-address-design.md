@@ -40,7 +40,7 @@ Three consequences, all observed rather than predicted:
 
 ## The address
 
-**One path grammar, shared with `patches:`.** A preference is keyed by a path
+**One path grammar, shared with `edits:`.** A preference is keyed by a path
 from a kind to a position:
 
 ```
@@ -60,15 +60,18 @@ ordinary terminal segments. There is no `+`/`-` suffix vocabulary, so a path and
 the nested TypeScript object are the same address in two layouts rather than two
 conventions needing a projection rule.
 
-There are three terminals — `before`, `after`, `separator` — and no separate
-flank vocabulary. A list's inside edges are the seams of whatever delimits it.
+The terminals are `before`, `after` and `separator`. A list that nothing
+delimits has an address for each of its own ends, `<slot>:/start` and
+`<slot>:/end` (rust's `'statements:/end'`), and the gap after a run of items of
+one kind is `<slot>:/(<kind>)/run/after`. Everywhere else a list's inside edges
+are the seams of whatever delimits it.
 
 That works because the writer, not a conditional address, keeps an empty body
 bare: an indent immediately followed by a dedent cancels, so `lbrace_after:
 indent` with `rbrace_before: dedent` renders `{}` for an empty block and an
-indented body for a full one, from the same unconditional pair. Flanks were a
-second address for a gap the seams already reach, and `block` declares both
-today.
+indented body for a full one, from the same unconditional pair. A flank address
+on a delimited list would be a second address for a gap the seams already
+reach.
 
 Where a non-indent arm would otherwise emit whitespace into an empty list —
 `space` after an opening paren rendering `f( )` — that is a property of the
@@ -84,9 +87,11 @@ Named positions on a slot:
 
 | segment | position |
 | --- | --- |
-| `separator` | the separator token, where the grammar offers a choice of them |
+| `separator` | the separator token, where the grammar offers a choice of them; the gap between items, where the list has no separator token |
 | `separator/before`, `separator/after` | the gaps flanking a separator token |
 | `before`, `after` | on a kind, its own leading and trailing edges |
+| `start`, `end` | the two ends of a list nothing delimits |
+| `(<kind>)/run/after` | the gap after a run of items of that kind |
 
 **A sibling gap belongs to the child before it.** The gap between two elements
 is the preceding child's `after` edge, scoped to where that child sits:
@@ -95,16 +100,15 @@ is the preceding child's `after` edge, scoped to where that child sits:
 matching a strict subset. `(_)` matches any kind and `_` any segment, as in
 scm.
 
-That retires the empty separator. A repeat with no separator token has nothing
-between its elements but that gap, so `<slot>_separator_space` was naming an
-absence — and naming it as a property of the list meant every element got the
-same gap, which is what made a blank line between an attribute item and the
-item it decorates undeclarable. Nothing it could say is lost, and the
-child-scoped form says more.
+A list with no separator token has nothing between its elements but that gap,
+and `<slot>:/separator` names it for the whole list (python's
+`'block/statements:/separator'`). The child-scoped form says more: with the
+list's gap alone, a blank line between an attribute item and the item it
+decorates couldn't be declared.
 
-`separator` therefore names only the token, where a grammar offers a choice of
-them, with `separator/before` and `separator/after` for the gaps flanking it.
-Those two cannot become child edges: a kind edge is part of a child's own
+Where a list has a separator token, `separator` names the token, if the grammar
+offers a choice of them, and `separator/before` and `separator/after` name the
+gaps beside it. Those two cannot become child edges: a kind edge is part of a child's own
 render body and fires on every occurrence, so a child's `before` cannot tell
 the head of a list from the position after a separator. Only the separator
 knows which gaps sit beside a token.
@@ -132,9 +136,9 @@ once and reaches all three.
 
 ## Declaring: `options:`
 
-Preferences leave `patches:` for their own block. `patches:` keeps structural
-rewriting — `field()`, `variant()`, `alias()`, positional patches — and
-`options:` takes every `preference()`.
+Preferences have a block of their own. `edits:` holds structural rewriting,
+such as `field()`, `variant()`, `alias()` and positional edits, and `options:`
+holds every `preference()`.
 
 `options:` has two halves, following the `_`-prefix convention: bare keys are
 the public surface, `_`-prefixed keys are storage.
@@ -157,7 +161,7 @@ options: {
 }
 ```
 
-**The top level is kind-keyed, as `patches:` is** — a bare identifier, whose
+**The top level is kind-keyed, as `edits:` is** — a bare identifier, whose
 value is a map of paths relative to it. One block's structure teaches the
 other's.
 
@@ -221,6 +225,31 @@ becomes what was written.
 `_labels` keys are full paths, so the block is flat and its keys are distinct
 by construction. Both blocks reject a duplicate key at load time rather than
 letting the object literal silently keep the last one.
+
+## What an option is
+
+- **Every value is a kind id.** An option's type is the union of its arms'
+  kind ids: `TSKindId.Semi | TSKindId.AutomaticSemicolon` for a terminator, the
+  whitespace kinds for a gap. There is no enum per label. The one exception is
+  a list's leading or trailing separator, whose values are the `Delimiter`
+  members the list's own builder takes.
+- **A real choice is an option only where the grammar declares a `preference`
+  for it.** `arm.default` is something else: what a bare value means, such as
+  a bare trait clause being the positive one. It isn't formatting, and no
+  option changes it.
+- **No option changes what a parsed node is.** A node carries its form as its
+  kind. Options govern layout, separators and optional tokens; turning one
+  statement kind into another is an edit.
+- **A call's options win over the engine's, and those over the grammar's
+  defaults.** All three are objects of the same `Options` type, and an unknown
+  key is refused.
+- **Whitespace kinds are externals the scanner never emits.** `_tight`,
+  `_space`, `_tab`, `_newline`, `_blankline`, `_double_blankline`, `_indent`
+  and `_dedent` have ids from the parser and appear in no rule, so no parse
+  state admits them. Python uses its own `_newline`. A gap beside a separator
+  is a kind of its own; nothing compounds a token with its whitespace.
+- **`options.ts` holds types only.** What resolves an options object is
+  emitted into the code that uses it.
 
 ## Resolving: scope by site set
 
@@ -327,9 +356,9 @@ never exposes them, so no caller can set one and none does.
 | retired | replaced by |
 | --- | --- |
 | `<tok>_<side>` seam labels | a literal or structural segment in the path |
-| `<slot>_separator_space` (empty separator) | `<slot>:/(_)/after` — the gap belongs to the child |
+| `<slot>_separator_space` (empty separator) | `<slot>:/separator` for the list, `<slot>:/(<kind>)/after` for one kind of item |
 | `<slot>_<tok>_separator_space_<side>` | `<slot>:/separator/<side>` |
-| `<kind>_start` / `_end` flanks | retired — the delimiter's seams reach the same gap |
+| `<kind>_start` / `_end` flanks | the delimiter's seams; `<slot>:/start` and `<slot>:/end` where nothing delimits the list |
 | `<kind>_before` / `_after` kind edges | `<kind>/before` / `/after` |
 | flank-supertype fan-out, `SUPERTYPE_MEMBERS` | a `(supertype)` segment expanding to its members |
 | `LABELS` as a derived scan | `options._labels` as written |
