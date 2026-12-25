@@ -11,17 +11,11 @@ fn main() {
         _ => {}
     }
 
-    let crate_dir = std::path::PathBuf::from(
-        std::env::var_os("CARGO_MANIFEST_DIR").expect("CARGO_MANIFEST_DIR"),
-    );
+    let crate_dir = std::path::PathBuf::from(std::env::var_os("CARGO_MANIFEST_DIR").expect("CARGO_MANIFEST_DIR"));
     let grammar_src = crate_dir.join("../../../packages/go/.sittir/src");
 
     let mut build = cc::Build::new();
-    build
-        .std("c11")
-        .include(&grammar_src)
-        .flag_if_supported("-Wno-unused-value")
-        .flag_if_supported("-Wno-unused-parameter");
+    build.std("c11").include(&grammar_src).flag_if_supported("-Wno-unused-value").flag_if_supported("-Wno-unused-parameter");
 
     if std::env::var("CARGO_CFG_TARGET_ENV").as_deref() == Ok("msvc") {
         build.flag("-utf-8");
@@ -66,10 +60,7 @@ fn allocate_through_runtime(build: &mut cc::Build) {
 
 /// Rebuild when a scanner source, or any file it quotes in an `#include`,
 /// changes: a scanner may share a header outside the generated sources.
-fn rerun_if_changed_with_includes(
-    path: &std::path::Path,
-    watched: &mut std::collections::HashSet<std::path::PathBuf>,
-) {
+fn rerun_if_changed_with_includes(path: &std::path::Path, watched: &mut std::collections::HashSet<std::path::PathBuf>) {
     if !watched.insert(path.to_path_buf()) {
         return;
     }

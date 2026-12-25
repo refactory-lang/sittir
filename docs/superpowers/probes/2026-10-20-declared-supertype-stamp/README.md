@@ -23,8 +23,8 @@ parent can be a supertype, and today it does not.
   utils, records, render bodies, `node-model.json5` and its portable copy, `nodes.test.ts`, and the
   crate's `render/node.rs`, `render/options.rs` and render hash. No other grammar moves.
 
-So the stamp waits on the polymorph-flattening design
-(`docs/superpowers/specs/2026-09-14-polymorph-flattening-design.md`). The `match_block` node is the
+So the stamp waited on the flattening of such parents
+([builders](../../specs/2026-12-25-builders-design.md#5-a-parent-that-is-only-a-choice)). The `match_block` node is the
 parser's own. Enrich renames upstream's `alias($._match_block, $.block)` to the free name
 `match_block` (`dsl/rule-transforms.ts::unaliasOverloadedDisplays`), so tree-sitter default-aliases
 `_match_block` into a visible node (`.visible = true` in `parser.c`, no alias symbol). That node's

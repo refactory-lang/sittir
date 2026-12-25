@@ -1,15 +1,10 @@
 import { createEngine } from '@sittir/common';
-import { portableRuntime, scopeBuilders } from '@sittir/common/engine';
+import { portableOn } from '@sittir/common/testing';
 import { describe, expect, it } from 'vitest';
 import { TSKindId as PythonKindId } from '../../../python/src/kinds.ts';
-import { portableBuild as pythonBuild } from '../../../python/src/portable/build.ts';
-import { portableBuild as rustBuild } from '../../../rust/src/portable/build.ts';
 import { TSKindId as RustKindId } from '../../../rust/src/kinds.ts';
 import { TSKindId as TypeScriptKindId } from '../../../typescript/src/kinds.ts';
-import { portableBuild as typescriptBuild } from '../../../typescript/src/portable/build.ts';
 import { languageByName } from '../../src/languages.ts';
-
-const generated: Readonly<Record<string, { readonly statement: { readonly return: (input: never) => unknown } }>> = { python: pythonBuild };
 
 describe('a bare number in a slot that builds numbers is a number', () => {
 	it.each([
@@ -26,22 +21,19 @@ describe('a bare number in a slot that builds numbers is a number', () => {
 		['typescript', TypeScriptKindId.True, `return ${TypeScriptKindId.True}`]
 	] as const)('%s expression: %s builds %j', async (grammar, value, rendered) => {
 		using engine = await createEngine(await languageByName(grammar), { api: 'strict' });
-		const runtime = await portableRuntime(engine);
+		const runtime = await portableOn(engine);
 		const structure = { $path: 'statement.return', expression: value };
 		expect(engine.render(runtime.build(structure as never) as never).toString().replace(/;$/, '')).toBe(rendered);
-		const module = generated[grammar];
-		if (module !== undefined) expect(engine.render(scopeBuilders(engine, module).statement.return(structure as never) as never).toString()).toBe(rendered);
 	});
 
 	it('refuses a bigint where the slot builds no bigint', async () => {
 		using engine = await createEngine(await languageByName('rust'), { api: 'strict' });
-		const runtime = await portableRuntime(engine);
-		expect(() => runtime.build({ $path: 'statement.return', expression: 10n } as never)).toThrow(/^portable build: statement\.return's expression builds no bigint number$/);
+		const runtime = await portableOn(engine);
+		expect(() => runtime.build({ $path: 'statement.return', expression: 10n } as never)).toThrow('statement.return.expression takes no bigint');
 	});
 });
 
 describe('a bare number in a slot with no number taker', () => {
-	const builds: Readonly<Record<string, object>> = { python: pythonBuild, rust: rustBuild, typescript: typescriptBuild };
 	it.each([
 		['python', 'declaration.function', PythonKindId.Identifier],
 		['python', 'declaration.function', 1.5],
@@ -49,12 +41,9 @@ describe('a bare number in a slot with no number taker', () => {
 		['typescript', 'declaration.module', TypeScriptKindId.Identifier]
 	] as const)('%s %s refuses %s as its name', async (grammar, path, value) => {
 		using engine = await createEngine(await languageByName(grammar), { api: 'strict' });
-		const runtime = await portableRuntime(engine);
+		const runtime = await portableOn(engine);
 		const structure = { $path: path, name: value };
 		const scalar = Number.isSafeInteger(value) ? 'integer' : 'float';
-		expect(() => runtime.build(structure as never)).toThrow(`portable build: ${path}'s name builds no ${scalar} number`);
-		const [namespace, kind] = path.split('.') as [string, string];
-		const scoped = scopeBuilders(engine, builds[grammar]!) as Record<string, Record<string, (input: never) => unknown>>;
-		expect(() => scoped[namespace]![kind]!(structure as never)).toThrow(`${path}.name builds no ${scalar} number`);
+		expect(() => runtime.build(structure as never)).toThrow(`${path}.name builds no ${scalar} number`);
 	});
 });

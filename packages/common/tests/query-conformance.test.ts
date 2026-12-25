@@ -2,7 +2,7 @@ import { afterAll, describe, expect, it } from 'vitest';
 import type { PortableCondition, PortableStep, QueryPlan, SlotSubject, StepAnchor } from '@sittir/types';
 import rust from '@sittir/rust';
 import { createEngine } from '../src/create-engine.ts';
-import { portableTextOf } from '../src/portable/classify.ts';
+import { sourceTextOf } from '../src/node-data.ts';
 import { nodeAddressOf, treeOf } from '../src/utils.ts';
 import { hooks } from '../../rust/src/api.ts';
 import { rows } from '../../rust/src/portable/index.ts';
@@ -218,11 +218,14 @@ const childrenOf = (holder: string | undefined, expected: readonly Occurrence[])
 	return expected.filter(({ label }) => label.startsWith(under) && !label.slice(under.length).includes('.'));
 };
 
-/** What the accessors reach at each expected label. A unit spells the text its grammar fixes for its kind. */
+/** What a node or unit spells: a unit, the text its grammar fixes for its kind. */
+const spellingOf = (item: unknown): string | undefined => (typeof item === 'number' ? rows.table.fixedText[item] : sourceTextOf(item as object));
+
+/** What the accessors reach at each expected label. */
 const reachedAt = (labelled: Labelled, expected: readonly Occurrence[]): readonly Occurrence[] =>
 	expected.map(({ label }) => {
 		const item = labelled.at(label);
-		return { label, kind: labelled.kindOf(item), spelling: portableTextOf(rows, item) ?? 'nothing' };
+		return { label, kind: labelled.kindOf(item), spelling: spellingOf(item) ?? 'nothing' };
 	});
 
 const ANCHORED = 'fn n() {}\nfn o() { a; }\nfn p() { a; b; }\nfn q() { a; b; c; }\n';
@@ -427,7 +430,7 @@ describe.each(['arena', 'object'] as const)('what a query selects in %s storage'
 		it('tells two swapped results of one text and as many', () => {
 			const swapped = [...found];
 			[swapped[5], swapped[7]] = [swapped[7], swapped[5]];
-			expect([5, 7].map((i) => portableTextOf(rows, found[i]))).toEqual(['a', 'a']);
+			expect([5, 7].map((i) => spellingOf(found[i]))).toEqual(['a', 'a']);
 			expect(compared(swapped)).not.toEqual(labels(expected));
 			expect(compared(swapped)).toHaveLength(expected.length);
 		});

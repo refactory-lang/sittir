@@ -1,9 +1,9 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
-import { parserNameOf } from '../../grammars.ts';
-import { nativeCrateFiles } from '../../emitters/native-crate.ts';
+import { grammarPackage, nativeCrateDir, parserNameOf } from '../../grammars.ts';
+import { nativeCrateInput } from '../../emitters/native-crate.ts';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 
 describe('the tree-sitter grammar name is upstream’s, and the package name is a separate fact', () => {
@@ -73,10 +73,11 @@ describe('the tree-sitter grammar name is upstream’s, and the package name is 
 	});
 
 	it('names the native crate’s parser entry point after the grammar, not the package', () => {
-		const lib = nativeCrateFiles('csharp', 'c_sharp').find((file) => file.path === 'src/lib.rs')!.contents;
+		const lib = readFileSync(join(nativeCrateDir('csharp'), 'src/lib.rs'), 'utf8');
+		expect(nativeCrateInput('csharp', parserNameOf(grammarPackage('csharp'))).parserName).toBe('c_sharp');
 		expect(lib).toContain('fn tree_sitter_c_sharp() -> *const ();');
 		expect(lib).toContain('LanguageFn::from_raw(tree_sitter_c_sharp)');
 		expect(lib).not.toContain('tree_sitter_csharp');
-		expect(nativeCrateFiles('regex').find((file) => file.path === 'src/lib.rs')!.contents).toContain('fn tree_sitter_regex()');
+		expect(readFileSync(join(nativeCrateDir('regex'), 'src/lib.rs'), 'utf8')).toContain('fn tree_sitter_regex()');
 	});
 });

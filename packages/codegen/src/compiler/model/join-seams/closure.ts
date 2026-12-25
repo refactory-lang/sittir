@@ -542,6 +542,21 @@ export class SeamClosure {
 		return [...this.walk.seams].map(([key, seam]) => this.concrete(key, seam));
 	}
 
+	firstsBefore(key: string, state: number, symbol: number): string[] {
+		const { walk } = this;
+		const { entry, through } = walk.seams.get(key)!;
+		const scopes = new Set([...entry.keys()].flatMap((slot) => (slot % walk.symbolCount === symbol ? [Math.floor(slot / walk.symbolCount)] : [])));
+		for (const [at, { scope }] of through) {
+			const { callee, context } = walk.throughs[at]!;
+			if (context.has(ENTRY) && this.hasEntryPrev(callee, walk.pairKey(ENTRY, symbol))) scopes.add(scope);
+		}
+		return [...scopes].flatMap((scope) => {
+			const lexed = this.entryLex(scope);
+			if (lexed === undefined || !hasBit(lexed, state)) return [];
+			return [...walk.firsts.get(scope)!].flatMap(([first, node]) => (walk.wholeTokens(node).has(symbol) ? [first] : []));
+		});
+	}
+
 	private concrete(key: string, seam: Seam): ConcreteSeam {
 		const { walk } = this;
 		const { tables } = walk.view;

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { portableRuntime } from '@sittir/common/engine';
+import { portableOn } from '@sittir/common/testing';
 import python from '../src/index.ts';
 
-const runtime = await portableRuntime(await createEngine(python, { api: 'strict' }));
+const runtime = await portableOn(await createEngine(python, { api: 'strict' }));
 const readOf = (source: string): string => JSON.stringify(runtime.read(runtime.engine.parse(source, { errors: 'throw' })));
 
 describe('a starred type is the rest type, and only * stars a type, as CPython requires', () => {

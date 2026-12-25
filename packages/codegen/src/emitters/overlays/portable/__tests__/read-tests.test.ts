@@ -3,6 +3,8 @@ import type { ModelSlot } from '@sittir/model/node-model-portable';
 import type { SlotSubject } from '@sittir/types';
 import { type GrammarInput, type ModelNode, readBindings, resolveRoutes } from '../../../../bindings/index.ts';
 import { distinctReadEntries, readTestOf, tableReadEntries } from '../read-tests.ts';
+import { testedFormsOf } from '../tested-forms.ts';
+import { makeMinimalNodeMap } from '../../../../__tests__/helpers/node-map-fixtures.ts';
 import { EMPTY_VOCABULARY } from '../../../../__tests__/helpers/vocabulary.ts';
 
 const slot = (name: string, kinds: readonly string[], extra: Partial<ModelSlot> = {}): ModelSlot => ({
@@ -295,6 +297,27 @@ describe('tableReadEntries', () => {
 	it('refuses two kinds read under one kind id, since a read entry stamps only what it refines among its own kind\'s', async () => {
 		const routes = await routesOf(['(binary) @expression.binary', '(cmp) @expression.binary.compare'].join('\n'));
 		expect(() => tableReadEntries(routes.readEntries, () => undefined, () => 1)).toThrow(/binary and cmp read under one kind id/);
+	});
+});
+
+describe('the form a refinement tests beyond its base path', () => {
+	const beyond = async (kind: string, refinement: string) => {
+		const entries = (await routesOf([`(${kind}) @declaration`, refinement].join('\n'))).readEntries.get(kind)!;
+		const [base, refining] = [entries.find((entry) => entry.vocab === 'declaration')!, entries.find((entry) => entry.vocab !== 'declaration')!];
+		return testedFormsOf(MODEL, makeMinimalNodeMap([])).formBeyond(kind, base, refining);
+	};
+
+	it('is the slot it tests and the kinds it takes there', async () => {
+		expect(await beyond('param', '(param (self)) @declaration.receiver')).toEqual({ path: [{ owner: 'param', slot: 'element' }], kinds: ['self'] });
+	});
+
+	it('is the deepest slot alone where it tests a kind further down, since the base path still reads the other nodes of the kinds on the way', async () => {
+		expect(await beyond('params', '(params (param (self))) @declaration.receiver')).toEqual({ path: [{ owner: 'params', slot: 'items' }, { owner: 'param', slot: 'element' }], kinds: ['self'] });
+	});
+
+	it('is none where it tests a text or only counts values, since the base path still reads those kinds', async () => {
+		expect(await beyond('cmp', '(cmp (cmp_op operators: "==")) @declaration.equal')).toBeUndefined();
+		expect(await beyond('params', '(params . (_) . (_) .) @declaration.pair')).toBeUndefined();
 	});
 });
 

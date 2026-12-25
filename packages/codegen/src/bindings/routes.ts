@@ -103,6 +103,15 @@ export const readsList = (route: SlotRoute, slotHoldsList: boolean): boolean => 
 
 export const exceptOf = (route: SlotRoute): readonly string[] => (route.route === 'slot' || route.route === 'nested' ? (route.except ?? []) : []);
 
+export type SeatedKinds = { readonly only: readonly string[] } | { readonly apart: readonly string[] };
+
+export function seatedKindsOf(route: SlotRoute, items: readonly string[], named = (kind: string): string => kind): SeatedKinds | undefined {
+	if (route.route !== 'nested') return undefined;
+	if (route.holds !== undefined) return { only: route.holds.map(named) };
+	const apart = exceptOf(route).map(named).filter((kind) => !items.includes(kind));
+	return apart.length === 0 ? undefined : { apart };
+}
+
 export const VALUE = '$value';
 
 export const entryRoutes = (entry: Pick<ReadEntry, 'slots' | 'value'>): readonly SlotRoute[] => (entry.value === undefined ? entry.slots : [...entry.slots, entry.value]);
@@ -232,10 +241,18 @@ export function slotAnchor(model: SlotModel, holder: string, selector: SlotSelec
 	const slots = shownSlots(model, holder);
 	const own = slotFor(model, slots, selector);
 	if (own?.multiple === true && selector.field === null && selector.kind === null && selector.after?.anchor === 'first' && slotFor(model, slots, selector.after) === own) return 'rest';
-	const crosses = (neighbour: SlotSelector | undefined): boolean => neighbour !== undefined && slotFor(model, slots, neighbour) !== own;
-	const first = selector.anchor === 'first' || selector.anchor === 'only' || crosses(selector.adjacent?.previous);
-	const last = selector.anchor === 'last' || selector.anchor === 'only' || crosses(selector.adjacent?.next);
+	const { first, last } = slotEdges(model, holder, selector);
 	return first && last ? 'only' : first ? 'first' : last ? 'last' : null;
+}
+
+function slotEdges(model: SlotModel, holder: string, selector: SlotSelector): { readonly first: boolean; readonly last: boolean } {
+	const slots = shownSlots(model, holder);
+	const own = slotFor(model, slots, selector);
+	const crosses = (neighbour: SlotSelector | undefined): boolean => neighbour !== undefined && slotFor(model, slots, neighbour) !== own;
+	return {
+		first: selector.anchor === 'first' || selector.anchor === 'only' || crosses(selector.adjacent?.previous),
+		last: selector.anchor === 'last' || selector.anchor === 'only' || crosses(selector.adjacent?.next)
+	};
 }
 
 const VALUE_NAMESPACE = 'literal';
@@ -312,7 +329,7 @@ export function heldStepsDown(model: SlotModel, holder: string | undefined, down
 	return { held, kind: holder };
 }
 
-const heldPath = (held: readonly HeldStep[], anchor: Anchor | null): SlotStep[] =>
+export const heldPath = (held: readonly HeldStep[], anchor: Anchor | null): SlotStep[] =>
 	held.map((step, i) => stepOf(step.holder, step.slot.name, i === held.length - 1 ? anchor : null));
 
 export type SlotNames = ReadonlyMap<string, string | null>;
@@ -495,10 +512,15 @@ function pinnedLiterals(model: SlotModel, slots: readonly ModelSlot[], claim: Cl
 	return literals;
 }
 
-function pinsOf(model: SlotModel, kind: string, claim: ClaimFact, renames: SlotNames): Pin[] {
+function unheldTokens(model: SlotModel, kind: string, claim: ClaimFact): readonly string[] {
 	const slots = shownSlots(model, kind);
 	const separator = modelNode(model, kind)?.list?.separator;
-	const unheld = claim.tokens.filter((text) => text !== separator && slotHoldingText(model, slots, text) === undefined && !textsOfKind(model, kind).includes(text));
+	return claim.tokens.filter((text) => text !== separator && slotHoldingText(model, slots, text) === undefined && !textsOfKind(model, kind).includes(text));
+}
+
+function pinsOf(model: SlotModel, kind: string, claim: ClaimFact, renames: SlotNames): Pin[] {
+	const slots = shownSlots(model, kind);
+	const unheld = unheldTokens(model, kind, claim);
 	if (unheld.length > 0)
 		throw new Error(`bindings: ${kind}'s claim as ${claim.vocab} tests ${unheld.map((text) => `"${text}"`).join(', ')}, which no slot of ${kind} holds and its own text does not spell`);
 	return pinnedLiterals(model, slots, claim).map(([field, text]) => {
@@ -566,8 +588,23 @@ function tokenSite(model: SlotModel, kind: string, child: { readonly subject: Ca
 
 const matchedKinds = (model: SlotModel, kinds: readonly string[]): string[] => concreteKinds(model, kinds.flatMap((kind) => shownKinds(model, kind)));
 
-function guarantees(model: SlotModel, slot: ModelSlot, child: Exclude<ChildFact, { readonly token: string } | { readonly siblings: readonly Sibling[] }>): boolean {
-	if (!slot.required) return false;
+const isAnonymous = (model: SlotModel, kind: string): boolean => modelNode(model, kind)?.anon === true;
+
+function storedKinds(model: SlotModel, slot: ModelSlot): readonly string[] {
+	const membersOf = (kind: string): readonly string[] => (isParserHiddenName(kind) ? (modelNode(model, kind)?.enumMembers ?? []) : []).map((member) => member.kind);
+	const stored = concreteKinds(model, slot.kinds).flatMap((kind) => (membersOf(kind).length === 0 ? [kind] : membersOf(kind)));
+	return [...new Set(stored)].sort();
+}
+
+const namedKinds = (model: SlotModel, slot: ModelSlot): string[] => storedKinds(model, slot).filter((kind) => !isAnonymous(model, kind));
+
+const anonymousTokens = (model: SlotModel, slot: ModelSlot): string[] => [
+	...slot.terminals,
+	...storedKinds(model, slot).flatMap((kind) => (isAnonymous(model, kind) ? [textOfKind(model, kind) ?? kind] : []))
+];
+
+function guarantees(model: SlotModel, slot: ModelSlot, child: Exclude<ChildFact, { readonly token: string } | SiblingsFact>): boolean {
+	if (!slot.required || (!('text' in child) && anonymousTokens(model, slot).length > 0)) return false;
 	if ('present' in child) return true;
 	if ('text' in child) {
 		const values = fixedValues(model, slot);
@@ -577,50 +614,62 @@ function guarantees(model: SlotModel, slot: ModelSlot, child: Exclude<ChildFact,
 	return concreteKinds(model, slot.kinds).every((k) => kinds.includes(k));
 }
 
-function siblingTestsAt(model: SlotModel, kind: string, holder: string, fact: { readonly subject: CaptureSite; readonly siblings: readonly Sibling[] }): ChildTest[] {
+interface SiblingPlaces {
+	readonly placed: readonly (Sibling & { readonly slot: ModelSlot; readonly index: number })[];
+	readonly skipped: ReadonlySet<ModelSlot>;
+}
+
+function siblingPlaces(model: SlotModel, holder: string, siblings: readonly Sibling[]): SiblingPlaces | undefined {
 	const slots = shownSlots(model, holder);
-	const placed = fact.siblings.flatMap((sibling) => {
+	const placed = siblings.flatMap((sibling) => {
 		const slot = slotFor(model, slots, sibling.selector);
 		return slot === undefined ? [] : [{ ...sibling, slot, index: slots.indexOf(slot) }];
 	});
-	if (placed.length < fact.siblings.length) return [];
-	const never = (why: string): never => {
-		throw new Error(`bindings: ${kind}'s claim never matches: ${why}`);
-	};
+	if (placed.length < siblings.length) return undefined;
 	const skipped = new Set<ModelSlot>();
 	const skip = (from: number, to: number): void => slots.slice(from, to).filter(holdsNodes).forEach((slot) => skipped.add(slot));
-	placed.forEach(({ selector, slot, index }, i) => {
+	placed.forEach(({ selector, index }, i) => {
 		const previous = placed[i - 1];
-		if (previous !== undefined && index < previous.index) never(`its children come in an order ${holder}'s slots do not (${previous.slot.name} before ${slot.name})`);
 		if (selector.anchor === 'first' || selector.anchor === 'only') skip(0, index);
 		if (selector.anchor === 'last' || selector.anchor === 'only') skip(index + 1, slots.length);
 		if (selector.adjacent?.previous !== undefined && previous !== undefined) skip(previous.index + 1, index);
 	});
+	return { placed, skipped: new Set([...skipped].filter((slot) => namedKinds(model, slot).length > 0)) };
+}
+
+type SiblingsFact = Extract<ChildFact, { readonly siblings: readonly Sibling[] }>;
+
+function siblingTestsAt(model: SlotModel, kind: string, holder: string, fact: SiblingsFact): ChildTest[] | string {
+	const places = siblingPlaces(model, holder, fact.siblings);
+	if (places === undefined) return [];
+	const { placed, skipped } = places;
+	const never = (why: string): string => `bindings: ${kind}'s claim never matches: ${why}`;
+	const late = placed.findIndex(({ index }, i) => i > 0 && index < placed[i - 1]!.index);
+	if (late > 0) return never(`its children come in an order ${holder}'s slots do not (${placed[late - 1]!.slot.name} before ${placed[late]!.slot.name})`);
 	const site = (slot: ModelSlot, anchor: Anchor | null): CaptureSite => ({ ...fact.subject, down: [...fact.subject.down, { field: slot.name, kind: null, after: null, anchor }] });
 	const tests: ChildTest[] = [];
 	for (const slot of skipped) {
-		if (slot.required) never(`${holder}'s required slot ${slot.name} lies between an anchor and its node`);
+		if (slot.required && anonymousTokens(model, slot).length === 0) return never(`${holder}'s required slot ${slot.name} lies between an anchor and its node`);
 		tests.push({ subject: site(slot, null), excludes: concreteKinds(model, slot.kinds) });
 	}
 	for (const slot of new Set(placed.map((p) => p.slot))) {
 		const shared = placed.filter((p) => p.slot === slot);
-		if (shared.length < 2) continue;
-		if (!slot.multiple) never(`${shared.length} of its children sit in ${holder}'s slot ${slot.name}, which holds one node`);
-		if (shared.length === 2 && shared[0]!.selector.anchor === 'first' && shared[1]!.selector.after?.anchor === 'first') {
-			const { anchor } = shared[1]!.selector;
-			if (anchor === 'last' || anchor === 'only') tests.push({ subject: site(slot, null), exactly: shared.length, held: concreteKinds(model, slot.kinds) });
-			continue;
-		}
+		const [lead, follow] = shared;
+		if (lead === undefined || follow === undefined) continue;
+		if (!slot.multiple) return never(`${shared.length} of its children sit in ${holder}'s slot ${slot.name}, which holds one node`);
 		const held = concreteKinds(model, slot.kinds);
+		const bounded = shared.length === 2 && follow.selector.adjacent?.previous !== undefined && slotEdges(model, holder, lead.selector).first && slotEdges(model, holder, follow.selector).last;
+		if (bounded) tests.push({ subject: site(slot, null), exactly: shared.length, held });
+		if (shared.length === 2 && lead.selector.anchor === 'first' && follow.selector.after?.anchor === 'first') continue;
 		const guaranteed = ({ bare, selector: { kind } }: Sibling): boolean => bare && (kind === null || held.every((k) => matchedKinds(model, [kind]).includes(k)));
 		if (shared.length > 2 || !shared.every(guaranteed))
 			throw new Error(`bindings: ${kind}'s claim tests ${shared.length} nodes of ${holder}'s slot ${slot.name} with their own tests; a read test counts only two nodes the slot guarantees`);
-		tests.push({ subject: site(slot, 'only'), excludes: held });
+		if (!bounded) tests.push({ subject: site(slot, 'only'), excludes: held });
 	}
 	return tests;
 }
 
-function siblingTests(model: SlotModel, kind: string, fact: { readonly subject: CaptureSite; readonly siblings: readonly Sibling[] }): ChildTest[] {
+function siblingTests(model: SlotModel, kind: string, fact: SiblingsFact): ChildTest[] | string {
 	const tests = (reachedAt(model, kind, fact.subject)?.holders ?? []).map((holder) => siblingTestsAt(model, kind, holder, fact));
 	const [first = []] = tests;
 	if (tests.some((t) => JSON.stringify(t) !== JSON.stringify(first)))
@@ -631,7 +680,7 @@ function siblingTests(model: SlotModel, kind: string, fact: { readonly subject: 
 const reachesThrough = (outer: CaptureSite, inner: CaptureSite): boolean =>
 	outer.up === inner.up && outer.down.length > inner.down.length && inner.down.every((step, i) => JSON.stringify(step) === JSON.stringify(outer.down[i]));
 
-function childTestsOf(model: SlotModel, kind: string, fact: ChildFact, facts: readonly ChildFact[]): ChildTest[] {
+function childTestsOf(model: SlotModel, kind: string, fact: ChildFact, facts: readonly ChildFact[]): ChildTest[] | string {
 	if ('siblings' in fact) return siblingTests(model, kind, fact);
 	const child = 'token' in fact ? { subject: tokenSite(model, kind, fact), text: fact.token } : fact;
 	const reached = reachedAt(model, kind, child.subject);
@@ -642,14 +691,33 @@ function childTestsOf(model: SlotModel, kind: string, fact: ChildFact, facts: re
 	if (slots.length > 0 && !counted && slots.every((slot) => guarantees(model, slot, child))) return [];
 	if ('text' in child) return [child];
 	const held = concreteKinds(model, slots.flatMap((slot) => slot.kinds));
-	if ('present' in child) return [{ subject: child.subject, kinds: held }];
+	if ('present' in child) {
+		const holders = slots.length > 0 ? [] : (reachedAt(model, kind, { ...child.subject, down: child.subject.down.slice(0, -1) })?.holders ?? []);
+		if (holders.length > 0) return `bindings: ${kind}'s claim tests a child no slot of ${holders.join(', ')} holds after the ones before it; name its kind or its field`;
+		return [{ subject: child.subject, kinds: slots.flatMap((slot) => namedKinds(model, slot)) }];
+	}
 	if (!child.captured || slots.every((slot) => slot.required)) return [{ subject: child.subject, kinds: concreteKinds(model, child.kinds) }];
 	const matched = matchedKinds(model, child.kinds);
 	const excludes = held.filter((k) => !matched.includes(k));
 	return excludes.length === 0 ? [] : [{ subject: child.subject, excludes }];
 }
 
-const claimChildTests = (model: SlotModel, kind: string, claim: ClaimFact): ChildTest[] => claim.children.flatMap((child) => childTestsOf(model, kind, child, claim.children));
+function childTestsOn(model: SlotModel, kind: string, claim: ClaimFact): readonly ChildTest[] | string {
+	const tests: ChildTest[] = [];
+	for (const child of claim.children) {
+		const own = childTestsOf(model, kind, child, claim.children);
+		if (typeof own === 'string') return own;
+		tests.push(...own);
+	}
+	return tests;
+}
+
+function meetable<T extends readonly ChildTest[]>(tests: T | string): T {
+	if (typeof tests === 'string') throw new Error(tests);
+	return tests;
+}
+
+const claimChildTests = (model: SlotModel, kind: string, claim: ClaimFact): readonly ChildTest[] => meetable(childTestsOn(model, kind, claim));
 
 function admittedChildTests(input: GrammarInput, kind: string, claim: ClaimFact): ChildTest[] {
 	return claimChildTests(input.model, kind, claim).flatMap((test): ChildTest[] => {
@@ -884,7 +952,7 @@ export interface Guaranteed {
 	readonly told: (path: readonly SlotStep[]) => boolean;
 }
 
-const pathKey = (path: readonly SlotStep[]): string => path.map((step) => `${step.owner} ${step.slot} ${step.anchor ?? ''}`).join(' > ');
+export const pathKey = (path: readonly SlotStep[]): string => path.map((step) => `${step.owner} ${step.slot} ${step.anchor ?? ''}`).join(' > ');
 
 export function guaranteedBy(
 	model: SlotModel,
@@ -1142,7 +1210,8 @@ function slotsOf(
 		const own = slotNameOf(slotNames, slot.name, slot.propertyName);
 		const dropped = new Set(input.bindings.slots.flatMap((m) => (m.route === 'dropped' && owns(m) && slotFor(input.model, slots, m) === slot ? droppedForms(input.model, m, slot) : [])));
 		const whole = new Set(capturesOf(slot).flatMap((m) => (m.modifier !== true && m.kind !== null ? [m.kind] : [])));
-		const taken = (k: string): boolean => dropped.has(k) || (!whole.has(k) && (via.has(k) || entered.has(`${slot.name} ${k}`)));
+		const barred = barredKinds(input.model, slots, entry.claim, slot);
+		const taken = (k: string): boolean => dropped.has(k) || barred.has(k) || (!whole.has(k) && (via.has(k) || entered.has(`${slot.name} ${k}`)));
 		const form = (k: string): boolean => dropped.has(k) || entered.get(`${slot.name} ${k}`)?.has(own) === true;
 		const below = concreteKinds(input.model, slot.kinds).some((k) => form(k) && !slot.kinds.includes(k));
 		const keptBelow = new Set(concreteKinds(input.model, [...kept]));
@@ -1162,7 +1231,7 @@ function slotsOf(
 			continue;
 		}
 		const read = except.length === 0 ? slot : { ...slot, kinds: arms.filter((k) => !except.includes(k)) };
-		const rest = except.length === 0 ? slot : { ...read, required: false };
+		const rest = except.every((k) => barred.has(k)) ? read : { ...read, required: false };
 		const captured = capturesOf(slot).length > 0;
 		const present = concreteKinds(input.model, rest.kinds).filter((k) => guaranteed.present(pathTo(slot))?.includes(k) === true);
 		const pin = guaranteed.pinned(pathTo(slot));
@@ -1511,8 +1580,40 @@ function admittedKinds(model: SlotModel, claim: ClaimFact): string[] {
 	return concreteKinds(model, admitted);
 }
 
-const holdsChildTests = (model: SlotModel, kind: string, claim: ClaimFact): boolean =>
-	claimChildTests(model, kind, claim).every((test) => test.subject.up !== 0 || typeof heldStepsDown(model, kind, test.subject.down) !== 'string');
+export function holdsChildTests(model: SlotModel, kind: string, claim: ClaimFact): boolean {
+	const tests = childTestsOn(model, kind, claim);
+	return (
+		typeof tests !== 'string' &&
+		tests.every((test) => {
+			if (test.subject.up !== 0) return true;
+			const down = heldStepsDown(model, kind, test.subject.down);
+			if (typeof down === 'string') return false;
+			const slot = down.held.at(-1)?.at(-1)?.slot;
+			if (slot === undefined || !('kinds' in test) || slot.terminals.length > 0) return true;
+			const admitted = new Set(concreteKinds(model, slot.kinds));
+			return concreteKinds(model, test.kinds).some((held) => admitted.has(held));
+		})
+	);
+}
+
+function barredKinds(model: SlotModel, slots: readonly ModelSlot[], claim: ClaimFact, slot: ModelSlot): ReadonlySet<string> {
+	return new Set(
+		claim.predicates.flatMap(({ operator, subject, arguments: named }) => {
+			const [selector, ...deeper] = subject?.up === 0 ? subject.down : [];
+			if (operator !== 'not-kind-eq' || selector === undefined || deeper.length > 0 || slotFor(model, slots, selector) !== slot) return [];
+			return matchedKinds(model, named.flatMap((argument) => ('text' in argument ? [argument.text] : [])));
+		})
+	);
+}
+
+export function holdsClaim(model: SlotModel, kind: string, claim: ClaimFact): boolean {
+	const slots = shownSlots(model, kind);
+	const barred = (slot: ModelSlot): boolean => {
+		const kinds = barredKinds(model, slots, claim, slot);
+		return kinds.size > 0 && slot.required && slot.terminals.length === 0 && concreteKinds(model, slot.kinds).every((held) => kinds.has(held));
+	};
+	return unheldTokens(model, kind, claim).length === 0 && holdsChildTests(model, kind, claim) && !slots.some(barred);
+}
 
 const decidedOn = (model: SlotModel, claim: ClaimFact, form: string, naming: BoundNaming): boolean =>
 	literalClaimOf(claim) !== undefined && modelNode(model, form)?.splitFrom != null && form === boundKindName(claim.vocab, isParserHiddenName(form), naming);
@@ -1805,7 +1906,7 @@ function liftMounted(model: SlotModel, refined: readonly RefinedClaim[], readEnt
 			return { ...route, path: [at, ...route.path] };
 		};
 		const subject: CaptureSite = { up: 0, down: [{ field: mount.slot, kind: null, after: null, anchor: null }] };
-		const children = childTestsOf(model, holder, { subject, kinds: [kind], captured: false }, []);
+		const children = meetable(childTestsOf(model, holder, { subject, kinds: [kind], captured: false }, []));
 		const into = readEntries.get(holder);
 		if (into === undefined) throw new Error(`bindings: ${entry.vocab} reads ${kind} at its holder ${holder}, which no claim reads`);
 		into.push({ ...entry, kind: holder, children, present: [], slots: entry.slots.map(lift), ...(entry.value === undefined ? {} : { value: lift(entry.value) }) });
@@ -1845,6 +1946,60 @@ function stampRefinements(entries: readonly ReadEntry[], namespaces: ReadonlySet
 	});
 }
 
+interface AnchoredStep {
+	readonly holder: string;
+	readonly slot: ModelSlot;
+}
+
+function anchoredSteps(model: SlotModel, from: string | undefined, down: readonly SlotSelector[]): readonly AnchoredStep[] {
+	if (from === undefined || from === WILDCARD) return [];
+	return down.flatMap((selector, i) =>
+		(reachedAt(model, from, { up: 0, down: down.slice(0, i) })?.holders ?? []).flatMap((holder) => {
+			const last = heldSteps(model, holder, selector)?.at(-1);
+			return last === undefined || !last.slot.multiple || slotAnchor(model, last.holder, selector) === null ? [] : [last];
+		})
+	);
+}
+
+function refuseToken(model: SlotModel, binding: string, { holder, slot }: AnchoredStep, why: string): void {
+	const [token] = anonymousTokens(model, slot);
+	if (token !== undefined) throw new Error(`bindings: ${binding} ${holder}'s slot ${slot.name}, which can also hold the token "${token}"; ${why}`);
+}
+
+function refuseAnchoredTests(model: SlotModel, kind: string, claimed: string, claim: ClaimFact): void {
+	const binding = `${claimed}'s claim as ${claim.vocab}`;
+	const siblings = claim.children.filter((child): child is SiblingsFact => 'siblings' in child);
+	const compared = claim.predicates.flatMap(({ subject, arguments: given }) => [subject, ...given.map((argument) => ('capture' in argument ? argument.site : undefined))]);
+	const sites = [
+		...claim.children.flatMap((child) => ('siblings' in child ? [] : [child.subject])),
+		...siblings.flatMap(({ subject, siblings: children }) => children.map(({ selector }) => ({ ...subject, down: [...subject.down, selector] }))),
+		...compared.flatMap((site) => site ?? [])
+	];
+	for (const { up, down } of sites)
+		for (const step of anchoredSteps(model, up === 0 ? kind : claim.within[up - 1], down))
+			refuseToken(model, `${binding} anchors a child in`, step, "a query's anchor skips an anonymous token and a read counts it, so leave the anchor out, and capture the whole slot where it leads to a capture");
+	for (const fact of siblings)
+		for (const holder of reachedAt(model, kind, fact.subject)?.holders ?? []) {
+			const { placed = [], skipped = [] } = siblingPlaces(model, holder, fact.siblings) ?? {};
+			for (const slot of skipped)
+				refuseToken(model, `${binding} anchors a child past`, { holder, slot }, "a query's anchor skips an anonymous token there and stops at a node, so leave the anchor out");
+			for (const { slot } of placed.filter((place, i) => place.slot.multiple && placed.findIndex((other) => other.slot === place.slot) < i))
+				refuseToken(model, `${binding} counts children in`, { holder, slot }, 'a query counts no anonymous token and a read does, so test one child');
+		}
+}
+
+const CAPTURE_ADVICE = "a query's anchor skips an anonymous token and a read counts it, so capture the whole slot";
+
+const captureLabel = (fact: SlotCapture): string => (fact.route === 'rename' ? `@${fact.name}` : '@dropped');
+
+function refuseAnchoredCaptures(model: SlotModel, entry: ReadEntry): void {
+	for (const route of entryRoutes(entry))
+		for (const step of route.path ?? []) {
+			const slot = step.anchor === undefined ? undefined : modelNode(model, step.owner)?.slots.find((held) => held.name === step.slot);
+			if (slot?.multiple === true) refuseToken(model, `${entry.kind}'s capture @${route.name} is anchored in`, { holder: step.owner, slot }, CAPTURE_ADVICE);
+		}
+}
+
 export function resolveRoutes(given: GrammarInput): GrammarRoutes {
 	const reads = readsByKind(given.model, given.bindings.claims, given.vocabulary);
 	const throughContainers = new Map<SlotFact, { readonly slot: string; readonly name: string }>(
@@ -1868,12 +2023,12 @@ export function resolveRoutes(given: GrammarInput): GrammarRoutes {
 		if ((fact.route !== 'rename' && fact.route !== 'dropped') || (fact.route === 'rename' && fact.modifier === true)) continue;
 		for (const form of formsOf(input.model, fact.owner)) {
 			const slot = capturedSlot(input.model, fact, form);
+			for (const step of droppedToken(fact) === undefined ? anchoredSteps(input.model, form, [fact]) : []) refuseToken(input.model, `${fact.owner}'s capture ${captureLabel(fact)} is anchored in`, step, CAPTURE_ADVICE);
 			if (slot !== undefined && droppedForms(input.model, fact, slot).length === 0 && (fact.route === 'dropped' || namesEvery(fact, reads.get(form) ?? [], declaredBy(input.vocabulary)))) (slotNames.get(form) ?? slotNames.set(form, new Map<string, string | null>()).get(form))?.set(slot.name, fact.route === 'rename' ? fact.name : null);
 		}
 		if (modelled(fact.owner) && !holdsCapture(input.model, fact)) {
 			const token = droppedToken(fact);
-			const capture = fact.route === 'rename' ? `@${fact.name}` : '@dropped';
-			throw new Error(`bindings: ${fact.owner}'s ${capture} captures ${token === undefined ? selectorText(fact) : `the token "${token}"`}, which no form of ${fact.owner} holds`);
+			throw new Error(`bindings: ${fact.owner}'s ${captureLabel(fact)} captures ${token === undefined ? selectorText(fact) : `the token "${token}"`}, which no form of ${fact.owner} holds`);
 		}
 	}
 	for (const [fact, { slot, name }] of throughContainers)
@@ -1888,6 +2043,7 @@ export function resolveRoutes(given: GrammarInput): GrammarRoutes {
 			readEntries.set(
 				kind,
 				at.map(({ form, claimed, vocab, claim, index, spelled, decided, splitCopy }) => {
+					refuseAnchoredTests(input.model, kind, claimed, claim);
 					const entry: ReadEntry = {
 						kind,
 						claimed,
@@ -1960,6 +2116,8 @@ export function resolveRoutes(given: GrammarInput): GrammarRoutes {
 		if (entries.length > 0) readEntries.set(kind, entries);
 	}
 	for (const [kind, entries] of readEntries) readEntries.set(kind, stampRefinements(entries, input.vocabulary.namespaces, (entry) => claims[entry.index]!.basePath));
+
+	for (const entries of readEntries.values()) for (const entry of entries) refuseAnchoredCaptures(input.model, entry);
 
 	const slotRoutes = new Map<string, SlotRoute[]>();
 	for (const [kind, routed] of readEntries) {

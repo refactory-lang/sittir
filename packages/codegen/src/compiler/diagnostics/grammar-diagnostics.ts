@@ -14,7 +14,7 @@ import { makeSlotGroupingCollector } from '../simplify.ts';
 import { diagnoseRepeatedSeqGrouping, type SlotGroupingDiagnostic } from './slot-grouping.ts';
 import { isLiteralOnlyRule } from '../../dsl/rule-transforms.ts';
 import { boundNameOf } from '../../dsl/bind.ts';
-import type { RawGrammar, LinkedGrammar, NormalizedGrammar, DesugarDivergenceEvent, ReservedWordsets, RuleCatalog } from '../types.ts';
+import type { RawGrammar, LinkedGrammar, NormalizedGrammar, ReservedWordsets, RuleCatalog } from '../types.ts';
 import { collectGeneratedKindEntries, predictedEntriesOf, predictedIdTablesOf, renameAwareSymbolSource, reservedWordset, type GeneratedIdTables } from '../../dsl/symbol-table.ts';
 import type { KindEntryLike } from '@sittir/model/symbol-table';
 import type { CompilerDiagnostic, PickDiagnosticCode } from '../../types/diagnostics.ts';
@@ -246,23 +246,6 @@ export function fromBodyPatternZeroMatch(grammar: string, hiddenName: string): G
 		ownerKind: hiddenName,
 		message: `groups: body-pattern '${hiddenName}' matched no base-grammar position — the visible-group elevation it declares never fired, so its match sites keep their flat (un-elevated) shape.`,
 		proposal: `The pattern body must remain STRUCTURALLY IDENTICAL to the base-grammar sub-tree it targets. If the base grammar changed (or the entry's body was edited), re-align the body — or delete the entry if the pattern is obsolete.`,
-		canProceed: true
-	};
-}
-
-const DESUGAR_DIVERGENCE_DESCRIPTIONS: Record<DesugarDivergenceEvent['site'], string> = {
-	'body-pattern-group': "evaluateRulesAndInjectSynthetics's body-pattern-group fallback fired with no wire-side deposit"
-};
-
-export function fromDesugarDivergence(grammar: string, event: DesugarDivergenceEvent): GrammarDiagnostic {
-	return {
-		scope: 'grammar',
-		code: `desugar-divergence-${event.site}`,
-		severity: 'warning',
-		grammar,
-		ownerKind: event.name,
-		message: `${DESUGAR_DIVERGENCE_DESCRIPTIONS[event.site]}: '${event.name}'. Tree-sitter's separate execution of this grammar never registers this rule, so it has no parser-issued kindId — a phantom kind by construction.`,
-		proposal: `Route this synthesis through the DSL layer (enrich/wire) pre-generate, so both executions mint the same rule, instead of leaving it to this evaluate-only fallback.`,
 		canProceed: true
 	};
 }
@@ -647,10 +630,6 @@ export function collectGrammarDiagnosticsForGrammar(input: {
 	registerOptions({ nodeMap, kindEntries, options: rawGrammar.options });
 	guardPhase('assemble', rawGrammar.name, carried, () => stampDelimiterFacets(nodeMap));
 	const slotGroupingDiagnostics = slotGroupingCollector.all;
-	const contentAliasDiagnostics = diagnoseContentAliasInjectivity({
-		grammar: rawGrammar.name,
-		contentAliasedTo: linked.contentAliasedTo
-	});
 	const symbols = renameAwareSymbolSource({
 		...symbolFactsOf(rawGrammar),
 		kindEntries: predictedEntriesOf(rawGrammar.predictedKinds)
@@ -674,7 +653,6 @@ export function collectGrammarDiagnosticsForGrammar(input: {
 				assembleWarnings: nodeMap.assembleWarnings,
 				slotGroupingDiagnostics
 			}).diagnostics,
-			...contentAliasDiagnostics,
 			...diagnoseDistributedAliases({ grammar: rawGrammar.name, symbols }),
 			...diagnoseInlineTokenAliases({ grammar: rawGrammar.name, symbols }),
 			...diagnoseMixedDisplayUnions({ grammar: rawGrammar.name, displayUnions: linked.displayUnions, symbols }),
@@ -761,7 +739,6 @@ export function evaluateRecords(raw: RawGrammar): GrammarDiagnostic[] {
 		...eofDiagnostics(raw),
 		...unexpectableExpectEntries(raw.name, raw.expectDiagnostics),
 		...(raw.bodyPatternZeroMatches ?? []).map((name) => fromBodyPatternZeroMatch(raw.name, name)),
-		...(raw.desugarDivergences ?? []).map((event) => fromDesugarDivergence(raw.name, event)),
 		...emptyChoiceRecords(raw),
 		...flaggedPatternRecords(raw),
 		...listMinimumShapeRecords(raw),
@@ -812,39 +789,4 @@ export function writeGrammarDiagnosticsJson(
 	outPath: string
 ): void {
 	writeFileSync(outPath, JSON.stringify(diagnostics, null, 2));
-}
-
-export function diagnoseContentAliasInjectivity(input: {
-	grammar: string;
-	contentAliasedTo?: ReadonlyMap<string, readonly string[]>;
-}): readonly GrammarDiagnostic[] {
-	const { contentAliasedTo } = input;
-	if (!contentAliasedTo || contentAliasedTo.size === 0) return [];
-
-	const bodiesByTwin = new Map<string, Set<string>>();
-	for (const [body, twins] of contentAliasedTo) {
-		for (const twin of twins) {
-			const set = bodiesByTwin.get(twin) ?? new Set<string>();
-			set.add(body);
-			bodiesByTwin.set(twin, set);
-		}
-	}
-
-	const diagnostics: GrammarDiagnostic[] = [];
-	for (const [twin, bodies] of bodiesByTwin) {
-		if (bodies.size <= 1) continue;
-		const bodyList = [...bodies].sort();
-		diagnostics.push({
-			scope: 'grammar',
-			code: 'content-alias-noninjective',
-			severity: 'error',
-			grammar: input.grammar,
-			ownerKind: twin,
-			message: `Content-alias twin '${twin}' is minted from ${bodies.size} distinct hidden bodies (${bodyList.join(', ')}); the second mint is silently dropped, so the kind's shape depends on order.`,
-			proposal: `Give each hidden body its own visible twin name, or merge the bodies into one shared kind.`,
-			canProceed: true,
-			details: { twin, bodies: bodyList }
-		});
-	}
-	return diagnostics;
 }

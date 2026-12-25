@@ -19,7 +19,7 @@ const PASS_STATEMENT: EmitInputs['src/portable/build.ts'] = {
 	grammar: 'python',
 	node: 'PythonNode',
 	map: 'PythonMap',
-	imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
+	imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types', words: '../refused-words.js' },
 	table: {
 		builders: { passStatement: 'nullary' },
 		paths: { 'statement.pass': { root: true, arms: [{ kind: 1, builder: 'passStatement', when: [], slots: [], presets: [], modifiers: {} }] } }
@@ -50,7 +50,7 @@ const statement_pass$1 = (input: PathInput<PythonMap, 'statement.pass'>): Return
   if (unroutedSlot !== undefined) return unrouted('statement.pass', unroutedSlot);
   return b.passStatement();
 };
-const statement_pass = (input: PathInput<PythonMap, 'statement.pass'>) => {
+const statement_pass = (input: PathInput<PythonMap, 'statement.pass'>): ReturnType<typeof b.passStatement> => {
   return statement_pass$1(input);
 };
 export const portableBuild = { statement: { pass: statement_pass } };`;

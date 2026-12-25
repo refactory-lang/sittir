@@ -1,5 +1,6 @@
 import { afterAll, describe, expect, it } from 'vitest';
 import type { PortableRows, QueryPlan } from '@sittir/types';
+import python from '@sittir/python';
 import rust from '@sittir/rust';
 import typescript from '@sittir/typescript';
 import { hooks as rustHooks } from '../../rust/src/api.ts';
@@ -12,8 +13,9 @@ import { conditionReads } from './support/probed.ts';
 import { slotSubjects } from './support/slot-subjects.ts';
 
 // The cases where the native evaluator and the JavaScript one answer a plan
-// differently today. Each test states both answers, so the change that settles
-// a case fails here and moves it to the results both must meet.
+// differently today, and where a slot's view differs from the plans over the
+// slot. Each test states today's answers, so the change that settles a case
+// fails here and moves it to the results all must meet.
 
 type Walked = { $query(): { readonly $descendants: { ofType(kind: number): Iterable<{ readonly $type: number }> } } };
 
@@ -30,7 +32,9 @@ const answersOf = (rows: PortableRows, node: { readonly $type: number }, plan: Q
 describe.each(['arena', 'object'] as const)('where the evaluators still differ, in %s storage', async (nodeStorage) => {
 	const rs = await createEngine(rust, { nodeStorage });
 	const ts = await createEngine(typescript, { nodeStorage });
+	const py = await createEngine(python, { nodeStorage });
 	afterAll(() => {
+		py.dispose();
 		rs.dispose();
 		ts.dispose();
 	});
@@ -54,5 +58,12 @@ describe.each(['arena', 'object'] as const)('where the evaluators still differ, 
 		const empty = nodeStorage === 'object';
 		expect(answersOf(typescriptRows, node, { op: 'eq', ...terminator, text: '\n' })).toEqual({ native: !empty, javascript: true });
 		expect(answersOf(typescriptRows, node, { op: 'eq', ...terminator, text: '' })).toEqual({ native: empty, javascript: false });
+	});
+
+	it('a view of a repeated keyword gives its count, which a kind test on the view takes for a kind id', () => {
+		const prefix = firstOf(py.parse('from ...a import b\n'), py.kinds.ImportPrefix) as unknown as { $query(): { readonly dots: Iterable<unknown> & { ofType(kind: number): Iterable<unknown> } } };
+		const { dots } = prefix.$query();
+		expect([...dots]).toEqual([3]);
+		expect([...dots.ofType(3)]).toEqual([3]);
 	});
 });

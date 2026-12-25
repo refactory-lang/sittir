@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { portableRuntime } from '@sittir/common/engine';
-import { sharedEngine } from '@sittir/common/testing';
+import { portableOn, sharedEngine } from '@sittir/common/testing';
 import language from '../src/index.ts';
 
 type Read = { readonly $path?: string; readonly [slot: string]: unknown };
@@ -254,7 +253,7 @@ const normalized: ReadonlyArray<readonly [row: string, source: string, path: str
 ];
 
 describe.each(Object.entries(engines))('typescript reads take the compiler names, and build back, in %s storage', (_, engine) => {
-	const runtime = portableRuntime(engine);
+	const runtime = portableOn(engine);
 
 	it.each(rows)('%s: %j reads %s', async (_row, source, path, read, gone) => {
 		const parsed = engine.parse(source) as { $errors: readonly unknown[] };
@@ -337,10 +336,9 @@ describe.each(Object.entries(engines))('typescript reads take the compiler names
 		const [list] = root.$query().$descendants.ofType(engine.kinds[kind]);
 		expect(String(list!.$with.types(list!.types()[0]!).$render())).toBe(text);
 	});
+});
 
-	it('N28: unique symbol is the unique type operator', async () => {
-		const { is } = await runtime;
-		const guards = is as unknown as { type: { expression: { unary: { unique: (value: unknown) => boolean } } } };
-		expect(guards.type.expression?.unary?.unique?.('unique symbol')).toBe(true);
-	});
+it('N28: unique symbol is the unique type operator', async () => {
+	using portable = await createEngine(language, { api: 'portable' });
+	expect(portable.is.type.expression.unary.unique('unique symbol')).toBe(true);
 });

@@ -1,0 +1,81 @@
+/** Which of the values a step's slot holds it reaches, nodes and units alike: the first, the last, the one value when the slot holds exactly one, or all those after the first. */
+export type StepAnchor = 'first' | 'last' | 'only' | 'rest';
+
+/** The slot a config builder takes each part of a number's decimal spelling through: its digits before and after the point, its exponent's digits, the exponent marker and the exponent's sign. */
+export interface PortableDecimalParts {
+	readonly integer?: string;
+	readonly fraction?: string;
+	readonly exponent?: string;
+	readonly marker?: string;
+	readonly exponentSign?: string;
+}
+
+/**
+ * A slot by its number in each kind that has it, keyed by stamped kind id: the slot's position among the kind's node
+ * slots, the numbering the native read routes children by. A node of a kind the map lacks holds nothing there.
+ */
+export interface SlotSubject {
+	readonly slots: Readonly<Record<number, number>>;
+}
+
+/**
+ * One slot of a kind: the accessor a node reads it through, its number (`SlotSubject`), the keyword
+ * when the slot holds that keyword's presence (`undefined` otherwise), the key the node stores it under, the keyword's kind id
+ * when its storage stamps one, `true` when the slot is an optional preference whose blank arm its accessor reads as `null`,
+ * and, for a slot whose grammar spells a member more than one way, each other spelling mapped to the member its accessor reads.
+ */
+export type QuerySlotEntry = readonly [
+	accessor: string,
+	slot: number,
+	keyword: string | undefined,
+	storageKey: string,
+	keywordKind?: number,
+	blank?: true,
+	spellings?: Readonly<Record<string, string>>
+];
+
+/** The node itself as a condition's subject, in place of a slot: its own text, or its own kind for an `is` leaf. */
+export interface SelfText {
+	readonly self: true;
+}
+
+/** What a comparison reads: a slot by its numbers, or the node's own text. */
+export type QuerySubject = SlotSubject | SelfText;
+
+/**
+ * A compiled condition, each comparison reading the subject `S`. A `where` condition reads slots only (the default) and is
+ * evaluated by the native walk; a portable read test may also read the node's own text (`QueryPlan<QuerySubject>`), which
+ * the classifier and a grammar's generated reader evaluate and the native walk does not. An `is` leaf tests the kinds of the
+ * values its slot holds, or the kind of the tested value itself: a node's stamped kind, or the id the read stores for a
+ * unit. A `count` leaf holds when its slot holds at least `min` values, a `delimiter` leaf holds when the node is a list
+ * whose delimiter flags hold one of `delimiter`'s (`Delimiter`), and a `child` step evaluates its condition on each value
+ * its slot holds that its anchor keeps, a node or a unit. The parts of a token are neither.
+ */
+export type QueryPlan<S extends QuerySubject = SlotSubject> =
+	| ({ readonly op: 'eq'; readonly text: string } & S)
+	| ({ readonly op: 'match'; readonly pattern: string } & S)
+	| ({ readonly op: 'present' } & SlotSubject)
+	| ({ readonly op: 'count'; readonly min: number } & SlotSubject)
+	| { readonly op: 'delimiter'; readonly delimiter: number }
+	| ({ readonly op: 'child'; readonly anchor?: StepAnchor; readonly of: QueryPlan<S> } & SlotSubject)
+	| ({ readonly op: 'is'; readonly types: readonly number[] } & (S | SelfText))
+	| { readonly op: 'not'; readonly of: QueryPlan<S> }
+	| { readonly op: 'and' | 'or'; readonly of: readonly QueryPlan<S>[] };
+
+/** One step of a condition: a slot by its numbers, narrowed to its first value, its last or every value after the first (`rest`) when `anchor` is set, or reaching its value only when it holds exactly one (`only`). */
+export interface PortableStep extends SlotSubject {
+	readonly anchor?: StepAnchor;
+}
+
+export interface PortableFact {
+	readonly name: string;
+	readonly path?: string;
+	readonly modifier?: string;
+	readonly container: number;
+	readonly slot: string;
+	readonly items: SlotSubject;
+	readonly test: QueryPlan<QuerySubject>;
+	readonly own?: QueryPlan<QuerySubject>;
+	readonly spelled?: SlotSubject;
+	readonly same?: { readonly item: readonly PortableStep[]; readonly node: readonly PortableStep[] };
+}

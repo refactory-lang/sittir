@@ -1,7 +1,7 @@
 import { byCodepoint, camel, compositionOf, declaredModifiers, derive, envelopeTargets, lineageOf, readVocabulary, readVocabularySource, resolveRoutes, VOCABULARY_DIR, type Vocabulary } from '@sittir/codegen/bindings';
-import { PORTABLE_TABLE_FILE, type GrammarName } from '@sittir/model/grammars';
-import type { PortableBuildTable } from '@sittir/types';
-import { requireGrammarModule } from '../grammar-internals.ts';
+import { readPortableTable } from '@sittir/codegen/grammars';
+import type { GrammarName } from '@sittir/model/grammars';
+import type { PortableBuildTable } from '@sittir/model/portable-table';
 import { loadInputs } from '../inventory/index.ts';
 import { plan, under, type Plan } from '../vocabulary/plan.ts';
 
@@ -69,7 +69,9 @@ export function guardRows(p: Plan, vocabulary: Pick<Vocabulary, 'slots'>, compos
 }
 
 export async function heldBy(grammar: GrammarName): Promise<Held> {
-	const [[input], { build: table }] = await Promise.all([loadInputs([grammar]), requireGrammarModule(grammar, PORTABLE_TABLE_FILE)]);
+	const table = readPortableTable(grammar);
+	if (table === undefined) throw new Error(`feature-guard: ${grammar} has no portable build table`);
+	const [input] = await loadInputs([grammar]);
 	const d = derive([input!]);
 	const { readEntries } = resolveRoutes(input!);
 	const entries = [...readEntries.values()].flat();

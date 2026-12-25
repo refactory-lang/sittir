@@ -7,9 +7,9 @@ into the same scalar fields as a build. Wrappers may still be lazy. The model
 rules, greedy capture order and portable scanner contract continue to apply.
 
 **Original status.** Implemented for every kind in the census. Generalizes item 3 of the minor factory-ergonomics
-page (`2026-09-17-factory-ergonomics-minor.md`), which becomes its first
+page (`docs/archive/superpowers/specs/2026-09-17-factory-ergonomics-minor.md`), which becomes its first
 application. Builds on the text-content design
-(`2026-08-26-text-content-vs-source-provenance.md`): a read node is a
+(`docs/archive/superpowers/specs/2026-08-26-text-content-vs-source-provenance.md`): a read node is a
 coordinate, a built node is a native node.
 
 ---

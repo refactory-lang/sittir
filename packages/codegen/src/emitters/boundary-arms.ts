@@ -1,4 +1,4 @@
-import { SEPARATING_KINDS, TIGHT_KINDS, layoutKindsOfText } from '../compiler/model/layout-kinds.ts';
+import { layoutKindsRefOfText, type LayoutKindsRef } from '../compiler/model/layout-kinds.ts';
 import { isWhitespaceOnly } from './render-body.ts';
 import { type Body, type BodyNode } from '@sittir/model/render-body';
 
@@ -7,7 +7,7 @@ export type BoundarySide = 'before' | 'after';
 export type BoundaryMark =
 	| { readonly at: 'site'; readonly site: number }
 	| { readonly at: 'flank'; readonly site: number }
-	| { readonly at: 'seam'; readonly kinds: string };
+	| { readonly at: 'seam'; readonly kinds: LayoutKindsRef };
 
 export interface BoundaryArm {
 	readonly next: number;
@@ -164,13 +164,13 @@ function stepOf(node: BodyNode, template: BoundaryTemplate, prior: BodyNode | un
 		case 'adjacent':
 			return {
 				step: 'mark',
-				mark: { at: 'seam', kinds: TIGHT_KINDS },
+				mark: { at: 'seam', kinds: { member: 'TIGHT' } },
 				...(prior?.kind === 'slot' && template.optional(prior.name) ? { follows: prior.name } : {})
 			};
 		case 'tokenSeam':
-			return { step: 'mark', mark: { at: 'seam', kinds: layoutKindsOfText(node.text + run) } };
+			return { step: 'mark', mark: { at: 'seam', kinds: layoutKindsRefOfText(node.text + run) } };
 		case 'wordSeam':
-			return { step: 'mark', mark: { at: 'seam', kinds: SEPARATING_KINDS } };
+			return { step: 'mark', mark: { at: 'seam', kinds: { member: 'SEPARATING' } } };
 		case 'indent':
 		case 'dedent':
 			return undefined;

@@ -1,9 +1,9 @@
 import type { IsBooleanKeyword } from './keyword-presence.ts';
 import type { ModifiersHintOf, NarrowTo, SlotModifiersHintOf, SlotHint, SlotHintsOf } from './node-surface.ts';
 import type { PortableKind, PortableNamespace } from './portable.ts';
-import type { QueryPlan, QuerySlotEntry, QuerySubject, SelfText, SlotSubject } from './portable-build.ts';
+import type { QueryPlan, QuerySlotEntry, QuerySubject, SelfText, SlotSubject } from './query-plan.ts';
 
-export type { QueryPlan, QuerySlotEntry, QuerySubject, SelfText, SlotSubject } from './portable-build.ts';
+export type { QueryPlan, QuerySlotEntry, QuerySubject, SelfText, SlotSubject } from './query-plan.ts';
 
 /** A language's kind membership: which node types count as a given kind. */
 export interface KindMembership {

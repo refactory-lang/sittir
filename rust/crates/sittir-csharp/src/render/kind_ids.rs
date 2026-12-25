@@ -612,34 +612,26 @@ pub const _ARGUMENT_LIST_OPTIONAL1_REPEAT1: KindId = KindId(601);
 pub const ARGUMENTS_REPEAT1: KindId = KindId(602);
 pub const _CALLING_CONVENTION_OPTIONAL1_REPEAT1: KindId = KindId(603);
 pub const FOR_STATEMENT_CONDITIONS_INITIALIZER_REPEAT1: KindId = KindId(604);
-pub const LIST_PATTERN_ELEMENTS_REPEAT1: KindId = KindId(605);
-pub const SUBPATTERNS_REPEAT1: KindId = KindId(606);
-pub const _PARENTHESIZED_VARIABLE_DESIGNATION_OPTIONAL1_REPEAT1: KindId = KindId(607);
-pub const SWITCH_EXPRESSION_ARMS_REPEAT1: KindId = KindId(608);
-pub const ANONYMOUS_OBJECT_MEMBER_DECLARATORS_REPEAT1: KindId = KindId(609);
-pub const COLLECTION_ELEMENTS_REPEAT1: KindId = KindId(610);
-pub const EXPRESSIONS_REPEAT1: KindId = KindId(611);
-pub const WITH_INITIALIZERS_REPEAT1: KindId = KindId(612);
-pub const _PREPROC_PRAGMA_OPTIONAL1_REPEAT1: KindId = KindId(613);
-pub const TYPE_ARGUMENT_LIST_BOUND_REPEAT1: KindId = KindId(614);
-pub const _ELEMENT_BINDING_EXPRESSION: KindId = KindId(615);
-pub const _INTERPOLATION_QUOTE: KindId = KindId(616);
+pub const __FOR_STATEMENT_CONDITIONS_OPTIONAL1_REPEAT1: KindId = KindId(605);
+pub const LIST_PATTERN_ELEMENTS_REPEAT1: KindId = KindId(606);
+pub const SUBPATTERNS_REPEAT1: KindId = KindId(607);
+pub const _PARENTHESIZED_VARIABLE_DESIGNATION_OPTIONAL1_REPEAT1: KindId = KindId(608);
+pub const SWITCH_EXPRESSION_ARMS_REPEAT1: KindId = KindId(609);
+pub const ANONYMOUS_OBJECT_MEMBER_DECLARATORS_REPEAT1: KindId = KindId(610);
+pub const COLLECTION_ELEMENTS_REPEAT1: KindId = KindId(611);
+pub const EXPRESSIONS_REPEAT1: KindId = KindId(612);
+pub const WITH_INITIALIZERS_REPEAT1: KindId = KindId(613);
+pub const _PREPROC_PRAGMA_OPTIONAL1_REPEAT1: KindId = KindId(614);
+pub const TYPE_ARGUMENT_LIST_BOUND_REPEAT1: KindId = KindId(615);
+pub const _ELEMENT_BINDING_EXPRESSION: KindId = KindId(616);
+pub const _INTERPOLATION_QUOTE: KindId = KindId(617);
 pub const ERROR: KindId = KindId(65535);
-pub const VARIABLE_DESIGNATION: KindId = KindId(617);
+pub const VARIABLE_DESIGNATION: KindId = KindId(618);
 
 const _: () = assert!(ERROR.get() == KindId::ERROR.get());
 
 /// The surface kinds: list kinds, whose items the surface exposes in their place, the wrappers a list seats around each element, which expose the element in their place, unit kinds, which it exposes as a kind id, the extras that are layout members, which it assigns as layout, the depth members a layout run's excess indentation reads as, the kinds a row holds that have an inner side, their own template's or that of the kind they show as, and whether the grammar has trivia that isn't whitespace.
-pub const SURFACE_KINDS: ::sittir_core::trivia_table::SurfaceKinds = ::sittir_core::trivia_table::SurfaceKinds {
-    lists: &[KindId(514), KindId(515), KindId(517), KindId(519), KindId(520), KindId(521), KindId(522), KindId(523), KindId(524), KindId(525)],
-    wrappers: &[KindId(536)],
-    units: &[KindId(2), KindId(3), KindId(4), KindId(5), KindId(6), KindId(7), KindId(8), KindId(9), KindId(10), KindId(11), KindId(12), KindId(13), KindId(14), KindId(15), KindId(16), KindId(17), KindId(18), KindId(19), KindId(20), KindId(21), KindId(22), KindId(23), KindId(24), KindId(25), KindId(26), KindId(27), KindId(28), KindId(29), KindId(30), KindId(31), KindId(32), KindId(33), KindId(34), KindId(35), KindId(36), KindId(37), KindId(38), KindId(39), KindId(40), KindId(41), KindId(42), KindId(43), KindId(44), KindId(45), KindId(46), KindId(47), KindId(48), KindId(49), KindId(50), KindId(51), KindId(52), KindId(53), KindId(54), KindId(55), KindId(56), KindId(57), KindId(58), KindId(59), KindId(60), KindId(61), KindId(62), KindId(63), KindId(64), KindId(65), KindId(66), KindId(67), KindId(68), KindId(69), KindId(70), KindId(71), KindId(72), KindId(73), KindId(74), KindId(75), KindId(76), KindId(77), KindId(78), KindId(79), KindId(80), KindId(81), KindId(82), KindId(83), KindId(84), KindId(85), KindId(86), KindId(87), KindId(88), KindId(89), KindId(90), KindId(91), KindId(92), KindId(93), KindId(94), KindId(95), KindId(96), KindId(97), KindId(98), KindId(99), KindId(100), KindId(101), KindId(102), KindId(103), KindId(104), KindId(105), KindId(106), KindId(107), KindId(108), KindId(109), KindId(110), KindId(111), KindId(112), KindId(113), KindId(114), KindId(115), KindId(116), KindId(117), KindId(118), KindId(119), KindId(120), KindId(121), KindId(122), KindId(123), KindId(124), KindId(125), KindId(126), KindId(127), KindId(128), KindId(129), KindId(130), KindId(131), KindId(132), KindId(133), KindId(134), KindId(135), KindId(136), KindId(137), KindId(138), KindId(139), KindId(140), KindId(141), KindId(142), KindId(143), KindId(144), KindId(145), KindId(146), KindId(147), KindId(148), KindId(149), KindId(151), KindId(152), KindId(154), KindId(155), KindId(156), KindId(157), KindId(158), KindId(159), KindId(160), KindId(161), KindId(162), KindId(163), KindId(164), KindId(167), KindId(172), KindId(173), KindId(174), KindId(176), KindId(177), KindId(178), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185), KindId(186), KindId(187), KindId(188), KindId(189), KindId(190), KindId(191), KindId(192), KindId(193), KindId(194), KindId(196), KindId(210), KindId(211), KindId(212), KindId(213), KindId(214), KindId(215), KindId(216), KindId(217), KindId(218), KindId(219), KindId(220), KindId(221), KindId(222), KindId(223), KindId(224), KindId(225), KindId(226), KindId(227), KindId(228), KindId(229), KindId(230), KindId(231), KindId(232), KindId(245), KindId(246), KindId(247), KindId(248), KindId(249), KindId(250), KindId(251), KindId(252), KindId(291), KindId(331), KindId(349), KindId(351), KindId(353), KindId(543), KindId(548), KindId(549), KindId(550), KindId(555)],
-    layout: &[],
-    indent: KindId(251),
-    dedent: KindId(252),
-    inner: &[KindId(253), KindId(260), KindId(274), KindId(294), KindId(303), KindId(306), KindId(309), KindId(313), KindId(316), KindId(334), KindId(358), KindId(360), KindId(362), KindId(364), KindId(374), KindId(387), KindId(389), KindId(390), KindId(398), KindId(454), KindId(459), KindId(463), KindId(556)],
-    named_extras: true,
-};
+pub const SURFACE_KINDS: ::sittir_core::trivia_table::SurfaceKinds = ::sittir_core::trivia_table::SurfaceKinds { lists: &[KindId(514), KindId(515), KindId(517), KindId(519), KindId(520), KindId(521), KindId(522), KindId(523), KindId(524), KindId(525)], wrappers: &[KindId(536)], units: &[KindId(2), KindId(3), KindId(4), KindId(5), KindId(6), KindId(7), KindId(8), KindId(9), KindId(10), KindId(11), KindId(12), KindId(13), KindId(14), KindId(15), KindId(16), KindId(17), KindId(18), KindId(19), KindId(20), KindId(21), KindId(22), KindId(23), KindId(24), KindId(25), KindId(26), KindId(27), KindId(28), KindId(29), KindId(30), KindId(31), KindId(32), KindId(33), KindId(34), KindId(35), KindId(36), KindId(37), KindId(38), KindId(39), KindId(40), KindId(41), KindId(42), KindId(43), KindId(44), KindId(45), KindId(46), KindId(47), KindId(48), KindId(49), KindId(50), KindId(51), KindId(52), KindId(53), KindId(54), KindId(55), KindId(56), KindId(57), KindId(58), KindId(59), KindId(60), KindId(61), KindId(62), KindId(63), KindId(64), KindId(65), KindId(66), KindId(67), KindId(68), KindId(69), KindId(70), KindId(71), KindId(72), KindId(73), KindId(74), KindId(75), KindId(76), KindId(77), KindId(78), KindId(79), KindId(80), KindId(81), KindId(82), KindId(83), KindId(84), KindId(85), KindId(86), KindId(87), KindId(88), KindId(89), KindId(90), KindId(91), KindId(92), KindId(93), KindId(94), KindId(95), KindId(96), KindId(97), KindId(98), KindId(99), KindId(100), KindId(101), KindId(102), KindId(103), KindId(104), KindId(105), KindId(106), KindId(107), KindId(108), KindId(109), KindId(110), KindId(111), KindId(112), KindId(113), KindId(114), KindId(115), KindId(116), KindId(117), KindId(118), KindId(119), KindId(120), KindId(121), KindId(122), KindId(123), KindId(124), KindId(125), KindId(126), KindId(127), KindId(128), KindId(129), KindId(130), KindId(131), KindId(132), KindId(133), KindId(134), KindId(135), KindId(136), KindId(137), KindId(138), KindId(139), KindId(140), KindId(141), KindId(142), KindId(143), KindId(144), KindId(145), KindId(146), KindId(147), KindId(148), KindId(149), KindId(151), KindId(152), KindId(154), KindId(155), KindId(156), KindId(157), KindId(158), KindId(159), KindId(160), KindId(161), KindId(162), KindId(163), KindId(164), KindId(167), KindId(172), KindId(173), KindId(174), KindId(176), KindId(177), KindId(178), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185), KindId(186), KindId(187), KindId(188), KindId(189), KindId(190), KindId(191), KindId(192), KindId(193), KindId(194), KindId(196), KindId(210), KindId(211), KindId(212), KindId(213), KindId(214), KindId(215), KindId(216), KindId(217), KindId(218), KindId(219), KindId(220), KindId(221), KindId(222), KindId(223), KindId(224), KindId(225), KindId(226), KindId(227), KindId(228), KindId(229), KindId(230), KindId(231), KindId(232), KindId(245), KindId(246), KindId(247), KindId(248), KindId(249), KindId(250), KindId(251), KindId(252), KindId(291), KindId(331), KindId(349), KindId(351), KindId(353), KindId(543), KindId(548), KindId(549), KindId(550), KindId(555)], layout: &[], indent: KindId(251), dedent: KindId(252), inner: &[KindId(253), KindId(260), KindId(274), KindId(294), KindId(303), KindId(306), KindId(309), KindId(313), KindId(316), KindId(334), KindId(358), KindId(360), KindId(362), KindId(364), KindId(374), KindId(387), KindId(389), KindId(390), KindId(398), KindId(454), KindId(459), KindId(463), KindId(556)], named_extras: true, };
 
 /// The grammar's root kinds: a render whose root is one of them is a document.
 pub const ROOT_KINDS: &[KindId] = &[KindId(253)];
@@ -648,7 +640,7 @@ pub const ROOT_KINDS: &[KindId] = &[KindId(253)];
 #[must_use]
 pub fn decided_kind(grammar: KindId, display: KindId) -> KindId {
     match (grammar.0, display.0) {
-        (_, 315 | 615) => display,
+        (_, 315 | 616) => display,
         (3 | 33 | 54 | 66 | 72 | 102 | 107 | 137..=142 | 144..=147 | 150 | 196 | 217 | 230..=232, 1) => display,
         (165, 164) => display,
         (237 | 238, 167) => display,
@@ -1058,7 +1050,7 @@ pub fn kind_name_from_id(id: KindId) -> &'static str {
         395 => "or_pattern", // "or_pattern"
         396 => "declaration_pattern", // "declaration_pattern"
         397 => "_variable_designation", // "_variable_designation"
-        617 => "variable_designation", // "_variable_designation"
+        618 => "variable_designation", // "_variable_designation"
         398 => "parenthesized_variable_designation", // "parenthesized_variable_designation"
         399 => "expression", // "expression"
         400 => "non_lvalue_expression", // "non_lvalue_expression"
@@ -1266,18 +1258,19 @@ pub fn kind_name_from_id(id: KindId) -> &'static str {
         602 => "arguments_repeat1", // "arguments_repeat1"
         603 => "_calling_convention_optional1_repeat1", // "_calling_convention_optional1_repeat1"
         604 => "for_statement_conditions_initializer_repeat1", // "for_statement_conditions_initializer_repeat1"
-        605 => "list_pattern_elements_repeat1", // "list_pattern_elements_repeat1"
-        606 => "subpatterns_repeat1", // "subpatterns_repeat1"
-        607 => "_parenthesized_variable_designation_optional1_repeat1", // "_parenthesized_variable_designation_optional1_repeat1"
-        608 => "switch_expression_arms_repeat1", // "switch_expression_arms_repeat1"
-        609 => "anonymous_object_member_declarators_repeat1", // "anonymous_object_member_declarators_repeat1"
-        610 => "collection_elements_repeat1", // "collection_elements_repeat1"
-        611 => "expressions_repeat1", // "expressions_repeat1"
-        612 => "with_initializers_repeat1", // "with_initializers_repeat1"
-        613 => "_preproc_pragma_optional1_repeat1", // "_preproc_pragma_optional1_repeat1"
-        614 => "type_argument_list_bound_repeat1", // "type_argument_list_bound_repeat1"
-        615 => "element_binding_expression", // "_element_binding_expression"
-        616 => "interpolation_quote", // "_interpolation_quote"
+        605 => "__for_statement_conditions_optional1_repeat1", // "__for_statement_conditions_optional1_repeat1"
+        606 => "list_pattern_elements_repeat1", // "list_pattern_elements_repeat1"
+        607 => "subpatterns_repeat1", // "subpatterns_repeat1"
+        608 => "_parenthesized_variable_designation_optional1_repeat1", // "_parenthesized_variable_designation_optional1_repeat1"
+        609 => "switch_expression_arms_repeat1", // "switch_expression_arms_repeat1"
+        610 => "anonymous_object_member_declarators_repeat1", // "anonymous_object_member_declarators_repeat1"
+        611 => "collection_elements_repeat1", // "collection_elements_repeat1"
+        612 => "expressions_repeat1", // "expressions_repeat1"
+        613 => "with_initializers_repeat1", // "with_initializers_repeat1"
+        614 => "_preproc_pragma_optional1_repeat1", // "_preproc_pragma_optional1_repeat1"
+        615 => "type_argument_list_bound_repeat1", // "type_argument_list_bound_repeat1"
+        616 => "element_binding_expression", // "_element_binding_expression"
+        617 => "interpolation_quote", // "_interpolation_quote"
         65535 => "ERROR", // "ERROR"
         _ => "<unknown>",
     }

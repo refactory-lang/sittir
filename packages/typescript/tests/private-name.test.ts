@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { portableRuntime } from '@sittir/common/engine';
+import { portableOn } from '@sittir/common/testing';
 import typescript from '../src/index.ts';
 
-const runtime = await portableRuntime(await createEngine(typescript, { api: 'strict' }));
+const runtime = await portableOn(await createEngine(typescript, { api: 'strict' }));
 const carriesOf = (source: string): string[] => {
 	const carries: string[] = [];
 	runtime.read(runtime.engine.parse(source, { errors: 'throw' }), (node) => carries.push(String(runtime.engine.trivia.kindName(node.$type))));

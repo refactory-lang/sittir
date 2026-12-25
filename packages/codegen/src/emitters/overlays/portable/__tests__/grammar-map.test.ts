@@ -1,8 +1,8 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { SHARED_HOOK_MS } from './shared-generated.ts';
-import { portableTypedOf as typedOf } from './shared-typed.ts';
+import { portableMapOf } from './shared-map.ts';
 
-const mapOf = async (grammar: string): Promise<string> => (await typedOf(grammar)).map;
+const mapOf = async (grammar: string): Promise<string> => (await portableMapOf(grammar)).source;
 
 const entryOf = (map: string, path: string): string | undefined => {
 	const start = map.indexOf(`\t\treadonly "${path}": {\n`);
@@ -31,7 +31,7 @@ describe('emitGrammarMap, rust', () => {
 	let fits: string;
 
 	beforeAll(async () => {
-		({ map, fits } = await typedOf('rust'));
+		({ source: map, fits } = await portableMapOf('rust'));
 	}, SHARED_HOOK_MS);
 
 	it("types a modifier a container's own token sets on what it holds: an inner attribute item sets inner on its attribute", () => {
@@ -70,6 +70,14 @@ describe('emitGrammarMap, rust', () => {
 		const tokens = armsAt(map, 'attribute', 'tokens');
 		expect(tokens).toContain('V.Read<RustMap, "macro.group.paren">');
 		expect(tokens).not.toContain('V.Read<RustMap, "macro.group">');
+	});
+
+	it("holds nothing in a slot's form where no reader of the slot passes the form's kind test: a plain struct's build takes tuple fields its reads never give", () => {
+		const fields = (type: string): string => `{ readonly fields: ${type}[] }`;
+		const forms = typeAt(map, 'declaration.type.struct', '$forms');
+		expect(forms).toContain('"declaration.member.field", "field_declaration"');
+		expect(forms).toContain(fields('never').replace('never', '(never)'));
+		expect(forms).not.toContain('V.Read<RustMap, "declaration.member.field">');
 	});
 
 	it('overrides only a path the grammar reads, and holds a family by the slots it holds', () => {
@@ -132,9 +140,23 @@ describe('emitGrammarMap, python', () => {
 
 	it('narrows a slot a form tests by kind to the reads of those kinds', () => {
 		const forms = typeAt(map, 'identifier.qualified', '$forms');
-		expect(forms).toContain('V.Form<"name", never, { readonly qualifier?: V.Read<PythonMap, "identifier.qualified"> }>');
-		expect(forms).toContain('V.Form<"name", never, { readonly qualifier: V.Read<PythonMap, "identifier.qualified"> | V.Read<PythonMap, "type.expression.instantiation"> |');
+		expect(forms).toContain('V.Form<"name", never, { readonly qualifier?: V.Read<PythonMap, "identifier.qualified", "dotted_name"> }>');
+		expect(forms).toContain('V.Form<"name", never, { readonly qualifier: V.Read<PythonMap, "identifier.qualified", "member_type"> | V.Read<PythonMap, "type.expression.instantiation"> |');
 		expect(forms).not.toContain('V.Read<PythonMap, "type">');
+	});
+
+	it("reads a path at a slot as the arms the slot's place holds, by their kinds, and states each arm's form once at the path", () => {
+		expect(armsAt(map, 'identifier.qualified', 'qualifier')).toContain('V.Read<PythonMap, "identifier.qualified", "dotted_name"');
+		const arms = typeAt(map, 'identifier.qualified', '$arms');
+		expect(arms).toContain('readonly "dotted_name": V.Form<"name", never, { readonly qualifier?: V.Read<PythonMap, "identifier.qualified", "dotted_name"> }>;');
+		expect(arms).toContain('readonly "member_type": V.Form<"name", never, { readonly qualifier: V.Read<PythonMap, "identifier.qualified", "member_type"> |');
+		expect(armsAt(map, 'declaration.constant', 'name')).toEqual(['V.Read<PythonMap, "identifier">']);
+	});
+
+	it('names the arm a folded copy reads by after the kind it is folded into, never by the hidden rule it copies', () => {
+		expect(typeAt(map, 'identifier.qualified', '$arms')).toMatch(/readonly "dotted_name\$\d+": V\.Form</);
+		expect(map).toMatch(/V\.Read<PythonMap, "identifier\.qualified", [^>]*"dotted_name\$\d+"/);
+		expect(map).not.toContain('_dotted_name_key_value_pattern');
 	});
 
 	it('states no forms where one of the path\'s builds tests nothing a type states', () => {
@@ -171,6 +193,12 @@ describe('emitGrammarMap, typescript', () => {
 		map = await mapOf('typescript');
 	}, SHARED_HOOK_MS);
 
+	it("reads a list's hole as null where its grammar list takes holes and the vocabulary's slot admits null", () => {
+		expect(armsAt(map, 'expression.collection.list', 'elements')).toContain('null');
+		expect(armsAt(map, 'pattern.expression.collection.list', 'elements')).toContain('null');
+		expect(armsAt(map, 'expression.call', 'arguments')).not.toContain('null');
+	});
+
 	it('registers the unclaimed kinds a read seat holds as their low-level nodes, and admits them by name', () => {
 		expect(armsAt(map, 'clause.extends', 'types')).toEqual(['V.Unmapped<"typescript:extends_clause_single">']);
 		const registry = map.slice(map.indexOf('declare module "@sittir/types/vocabulary" {'));
@@ -178,6 +206,7 @@ describe('emitGrammarMap, typescript', () => {
 			'declare module "@sittir/types/vocabulary" {',
 			'\tinterface UnmappedKinds {',
 			'\t\treadonly "typescript:extends_clause_single": T.ExtendsClauseSingle.Parsed;',
+			'\t\treadonly "typescript:private_property_identifier": T.PrivatePropertyIdentifier.Parsed;',
 			'\t\treadonly "typescript:type_query_subscript_expression": T.TypeQuerySubscriptExpression.Parsed;',
 			'\t}',
 			'}'

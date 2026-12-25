@@ -29,6 +29,11 @@ describe("the record's facts, on the compiled python model", () => {
 		expect(slotTextKinds(content!, new Set(['wildcard_pattern']), python.nodeMap)).toEqual({ leaves: ['_simple_pattern'], keywords: [], arm: undefined, leafArms: [] });
 	});
 
+	it('counts a kind built from its whole text among those leaves, though it has slots: a number with a marker', () => {
+		const through = python.nodeMap.nodes.get('_simple_pattern')!.textLeavesThrough;
+		for (const kind of ['integer_decimal_imaginary', 'integer_decimal_long', 'integer_hex_plain', 'float_point']) expect(through).toContain(kind);
+	});
+
 	it('holds a list\'s default delimiter on the list', () => {
 		const lists = [...python.nodeMap.nodes.values()].filter((node): node is AssembledList => node.modelType === 'list');
 		expect(lists.map((list) => list.defaultDelimiter)).toContain('Delimiter.None');

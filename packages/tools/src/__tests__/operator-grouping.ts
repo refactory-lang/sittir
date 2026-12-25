@@ -37,6 +37,24 @@ export interface Operators {
 
 export type Prediction = { readonly spans: readonly string[]; readonly unordered: readonly (readonly [Operator, Operator])[] } | { readonly undecided: readonly [Operator, Operator] } | { readonly refused: true };
 
+export interface Frame {
+	readonly expression: string;
+	readonly before: string;
+	readonly after: string;
+}
+
+export const FRAMES: Readonly<Record<string, Frame>> = {
+	csharp: { expression: 'expression', before: 'class C { async void M() { var q = ', after: '; } }' },
+	go: { expression: '_expression', before: 'package p\nvar q = ', after: '\n' },
+	java: { expression: 'expression', before: 'class C { Object q = ', after: '; }' },
+	python: { expression: 'expression', before: 'q = ', after: '\n' },
+	rust: { expression: '_expression', before: 'fn f() { let q = ', after: '; }' },
+	typescript: { expression: 'expression', before: 'async function* f() { const q = ', after: '; }' }
+};
+
+export const ATOM = 'identifier';
+export const NAMES: ReadonlySet<string> = new Set([ATOM, 'type_identifier', '_identifier']);
+
 const MAX_PRODUCTIONS = 4096;
 
 function withOneOperand(arms: readonly Step[][], isOperand: (symbol: string) => boolean): Step[][] {
@@ -255,6 +273,10 @@ export function operatorsOf(grammar: string, expression: string, name: ReadonlyS
 		return undefined;
 	};
 	return { all, compare };
+}
+
+export function touch(left: Operator, right: Operator): boolean {
+	return (left.right !== undefined) !== (right.left !== undefined);
 }
 
 export interface Sample {

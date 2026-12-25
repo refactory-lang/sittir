@@ -1,3 +1,4 @@
+import type { PortableBuildTable } from '@sittir/model/portable-table';
 import { spawnSync } from 'node:child_process';
 import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -6,9 +7,9 @@ import { inspect, isDeepStrictEqual } from 'node:util';
 import { afterAll, describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { classifierOf, hasKind } from '@sittir/common/portable';
-import { portableRuntime } from '@sittir/common/engine';
+import { portableOn } from '@sittir/common/testing';
 import { accessedValues, storedValues } from '@sittir/common/portable/utils';
-import { REPO_ROOT } from '@sittir/codegen/grammars';
+import { REPO_ROOT, readPortableTable } from '@sittir/codegen/grammars';
 import { loadCorpusEntries } from '@sittir/codegen/corpus';
 import type { PortableRows } from '@sittir/types';
 import { bootstrapDir, isBootstrapped } from '../../codegen/src/bootstrap/bootstrap.ts';
@@ -26,7 +27,8 @@ afterAll(() => rmSync(dir, { recursive: true, force: true }));
 
 const rowsOf = async (grammar: string): Promise<PortableRows> => ((await import(join(REPO_ROOT, 'packages', grammar, 'src/portable/index.ts'))) as { rows: PortableRows }).rows;
 
-const inputFor = (grammar: string) => projectionInputOf(grammar, join(REPO_ROOT, 'packages', grammar, 'src'), join(REPO_ROOT, 'packages', grammar, '.sittir'), join(REPO_ROOT, 'packages', grammar, 'src/wrap.ts'));
+const inputFor = (grammar: string, change: (table: PortableBuildTable) => PortableBuildTable = (table) => table) =>
+	projectionInputOf(grammar, join(REPO_ROOT, 'packages', grammar, 'src'), join(REPO_ROOT, 'packages', grammar, '.sittir'), join(REPO_ROOT, 'packages', grammar, 'src/wrap.ts'), change(readPortableTable(grammar)!));
 
 const emitted = (grammar: string, input: ProjectionEmitInput, extra = ''): string => {
 	const moduleFile = join(dir, `${grammar}-project.ts`);
@@ -213,7 +215,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 
 	it('reads a node through the arm its text pick chooses, and every other node through the rest', async () => {
 		const path = 'declaration.member.method';
-		const input = await projectionInputOf('python', join(REPO_ROOT, 'packages/python/src'), join(REPO_ROOT, 'packages/python/.sittir'), join(REPO_ROOT, 'packages/python/src/wrap.ts'), (table) => {
+		const input = await inputFor('python', (table) => {
 			const [method] = table.paths[path]!.arms;
 			const picked = { ...method!, when: [{ slot: 'name', texts: ['pick'] }, ...method!.when] };
 			const rest = { ...method!, slots: method!.slots.filter((slot) => slot.name !== 'returnType') };
@@ -229,7 +231,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 
 	it('carries the container of a carried node where the container holds something beside it', async () => {
 		const path = 'declaration.member.method';
-		const input = await projectionInputOf('typescript', join(REPO_ROOT, 'packages/typescript/src'), join(REPO_ROOT, 'packages/typescript/.sittir'), join(REPO_ROOT, 'packages/typescript/src/wrap.ts'), (table) => ({
+		const input = await inputFor('typescript', (table) => ({
 			...table,
 			paths: { ...table.paths, [path]: { ...table.paths[path]!, arms: table.paths[path]!.arms.map((arm) => ({ ...arm, slots: arm.slots.filter((slot) => slot.name !== 'returnType') })) } }
 		}));
@@ -337,7 +339,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 		let broken = 0;
 		for (const nodeStorage of ['object', 'arena'] as const) {
 			using engine = await createEngine(await languageByName(grammar), { api: 'strict', nodeStorage });
-			const runtime = await portableRuntime(engine);
+			const runtime = await portableOn(engine);
 			for (const { source, stray } of sources) {
 				const root = engine.parse(source);
 				if ((root.$errors?.length ?? 0) === 0) continue;
@@ -375,7 +377,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 		const report = { files: 0, same: 0, kinds: new Map<string, number>() };
 		for (const nodeStorage of ['object', 'arena'] as const) {
 			using engine = await createEngine(await languageByName(grammar), { api: 'strict', nodeStorage });
-			const today = (await portableRuntime(engine)).read;
+			const today = (await portableOn(engine)).read;
 			expect(erring.filter((source) => (engine.parse(source).$errors?.length ?? 0) === 0)).toEqual([]);
 			for (const source of sources) {
 				const root = engine.parse(source);

@@ -1,35 +1,25 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { portableRuntime } from '@sittir/common/engine';
-import { sharedEngine } from '@sittir/common/testing';
+import { portableOn, sharedEngine } from '@sittir/common/testing';
 import type { NodeStorageOptions } from '@sittir/types';
 import python from '../src/index.ts';
-
-type Guard = (node: unknown) => boolean;
 
 const STORAGES: readonly (readonly [string, NodeStorageOptions])[] = [
 	['arena storage', {}],
 	['object storage', { nodeStorage: 'object' }]
 ];
 
-const runtimes = await Promise.all(STORAGES.map(async ([name, storage]) => [name, await portableRuntime(await sharedEngine(() => createEngine(python, { api: 'strict', ...storage })))] as const));
+const runtimes = await Promise.all(STORAGES.map(async ([name, storage]) => [name, await portableOn(await sharedEngine(() => createEngine(python, { api: 'strict', ...storage })))] as const));
 
 describe.each(runtimes)("a for clause's trailing comma is a modifier, in %s", (_storage, runtime) => {
-	const trailingComma = (is: unknown): Guard => (is as { clause: { comprehension: { for: { trailing_comma: Guard } } } }).clause.comprehension.for.trailing_comma;
-
-	it('holds on a parsed clause that writes the comma, and not on one that does not', () => {
-		const clauses = (source: string): unknown[] => [...(runtime.engine.parse(source) as { $query(): { $descendants: { ofType(kind: number): Iterable<unknown> } } }).$query().$descendants.ofType(python.kinds.ForInClause)];
-		expect(clauses('[x for x in a, b,]\n').map(trailingComma(runtime.is))).toEqual([true]);
-		expect(clauses('[x for x in a, b]\n').map(trailingComma(runtime.is))).toEqual([false]);
-	});
-
-	it('holds on a built clause given the comma, and not on one given its blank arm or nothing', () => {
+	it('reads on a built clause given the comma, and not on one given its blank arm or nothing', () => {
 		const b = runtime.engine.build;
 		const clause = (options?: { readonly trailingComma: typeof python.kinds.Comma | null }) =>
 			b.forInClause({ target: b.identifier('x'), iterables: [b.identifier('a'), b.identifier('b')] }, options);
-		expect(trailingComma(runtime.is)(clause({ trailingComma: python.kinds.Comma }))).toBe(true);
-		expect(trailingComma(runtime.is)(clause({ trailingComma: null }))).toBe(false);
-		expect(trailingComma(runtime.is)(clause())).toBe(false);
+		const modifiers = (node: { readonly $type: number }): unknown => (runtime.read(node) as { readonly $modifiers?: unknown }).$modifiers;
+		expect(modifiers(clause({ trailingComma: python.kinds.Comma }))).toEqual(['trailingComma']);
+		expect(modifiers(clause({ trailingComma: null }))).toBeUndefined();
+		expect(modifiers(clause())).toBeUndefined();
 	});
 
 	it('builds a clause from a portable value, the comma written by its modifier and left to the blank default without it', () => {

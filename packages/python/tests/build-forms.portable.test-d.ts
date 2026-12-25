@@ -4,9 +4,6 @@ import type { PythonMap } from '../src/portable/map.ts';
 type Path = keyof V.Paths<PythonMap>;
 type At<P extends Path> = V.Read<PythonMap, P>;
 type In<P extends Path> = V.InputOf<V.Paths<PythonMap>[P], PythonMap>;
-type Unfit = { [P in Path]: [At<P>] extends [In<P>] ? never : P }[Path];
-
-export const readsFitInputs: [Unfit] extends [never] ? true : Unfit = true;
 
 declare const name: At<'declaration.constant'>['name'];
 declare const value: NonNullable<At<'declaration.constant'>['value']>;

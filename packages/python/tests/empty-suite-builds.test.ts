@@ -1,20 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { portableRuntime, scopeBuilders } from '@sittir/common/engine';
-import { sharedEngine } from '@sittir/common/testing';
+import { portableOn, sharedEngine } from '@sittir/common/testing';
 import python from '../src/index.ts';
-import { portableBuild } from '../src/portable/build.ts';
 
 const engine = await sharedEngine(() => createEngine(python, { api: 'strict' }));
-const runtime = await portableRuntime(engine);
-const generated = scopeBuilders(engine, portableBuild) as unknown as Record<string, unknown>;
+const runtime = await portableOn(engine);
 
 type Structure = { readonly $path: string } & Readonly<Record<string, unknown>>;
-
-const builds: Readonly<Record<string, (structure: Structure) => unknown>> = {
-	interpreted: (structure) => runtime.build(structure as never),
-	generated: (structure) => (structure.$path.split('.').reduce<unknown>((at, segment) => (at as Record<string, unknown>)[segment], generated) as (input: Structure) => unknown)(structure)
-};
 
 const emptied = (value: unknown, path: string, stated: boolean, found: { count: number }): unknown => {
 	if (Array.isArray(value)) return value.map((item) => emptied(item, path, stated, found));
@@ -41,17 +33,15 @@ const holders = [
 	['statement.loop.for_each', 'statement.loop.for_each', 'for a in b:\n']
 ] as const;
 
-const cases = holders.flatMap(([label, path, source]) =>
-	Object.keys(builds).flatMap((build) => (['no statements', 'none stated'] as const).map((given) => [label, build, given, path, source] as const))
-);
+const cases = holders.flatMap(([label, path, source]) => (['no statements', 'none stated'] as const).map((given) => [label, given, path, source] as const));
 
 describe('a python suite holder with no statements builds the empty suite', () => {
-	it.each(cases)('%s, through the %s build from %s', (_, build, given, path, source) => {
+	it.each(cases)('%s, from %s', (_, given, path, source) => {
 		const [top] = (runtime.read(engine.parse(source)) as unknown as { readonly statements: readonly Structure[] }).statements;
 		const found = { count: 0 };
 		const structure = emptied(top, path, given === 'no statements', found) as Structure;
 		expect(found.count, 'one holder with an empty suite').toBe(1);
-		const rendered = String(engine.render(builds[build]!(structure) as never));
+		const rendered = String(engine.render(runtime.build(structure) as never));
 		expect(rendered).toBe(source);
 		const reparsed = engine.parse(rendered).$query().$descendants;
 		expect(Array.from(reparsed.ofType(python.kinds.SuiteEmpty))).toHaveLength(1);
@@ -68,17 +58,13 @@ describe('a python suite holder with no statements builds the empty suite', () =
 });
 
 describe.each(['object', 'arena'] as const)('a python if with no else, in %s storage', (nodeStorage) => {
-	it('reads alternative: [] and builds it as no else in both builds, as it builds the alternative left out', async () => {
+	it('reads alternative: [] and builds it as no else, as it builds the alternative left out', async () => {
 		using engine = await createEngine(python, { api: 'strict', nodeStorage });
-		const runtime = await portableRuntime(engine);
-		const generated = scopeBuilders(engine, portableBuild) as unknown as { readonly statement: { readonly if: (input: Structure) => unknown } };
+		const runtime = await portableOn(engine);
 		const source = 'if x:\n    pass\n';
 		const [top] = (runtime.read(engine.parse(source)) as unknown as { readonly statements: readonly Structure[] }).statements;
 		expect(top).toMatchObject({ $path: 'statement.if', alternative: [] });
 		const { alternative: _, ...absent } = top!;
-		for (const structure of [top!, absent as Structure]) {
-			expect(String(engine.render(runtime.build(structure as never) as never))).toBe(source);
-			expect(String(engine.render(generated.statement.if(structure) as never))).toBe(source);
-		}
+		for (const structure of [top!, absent]) expect(String(engine.render(runtime.build(structure) as never))).toBe(source);
 	});
 });

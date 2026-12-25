@@ -9,7 +9,7 @@
 - Link reads the stamp, so each part is one field of the holder in both lowerings.
 - Java's layer reauthors its declaration rules with the phrase, under `accepts-invalid-syntax`, and its `modifiers` kind goes.
 
-**Spec:** `docs/superpowers/specs/2026-12-05-permutation-phrase-design.md`, approved 2026-12-05 with the threshold at 64. It is the authority. Also read the builder-exclusions spec's "Order" (`docs/superpowers/specs/2026-10-19-builder-exclusions-design.md`).
+**Spec:** [shared grammar rules, section 6](../specs/2026-12-25-grammar-rules-design.md#6-permutation-phrases), approved 2026-12-05 with the threshold at 64. It is the authority. Also read the rule on order in [builders](../specs/2026-12-25-builders-design.md#10-the-order-of-modifiers-and-a-build-no-arm-admits).
 
 **Base:** master after the grammar rule library merges (`feat/rule-library`). Java exists only on that branch, and so does the answer this plan reuses from its Task 1c Step 1: how the corpus-tree validators read a kind the layer removed. If the work must start sooner, the branch stacks on `feat/rule-library` with its PR based there, and the two merge top down. The implementer is named then.
 
@@ -17,8 +17,8 @@
 
 ## Rulings
 
-- **A part read twice, under the `repeat` lowering** (the user, 2026-12-05: "Keep first, mark nothing"). The read keeps the first occurrence and marks nothing; the variance record with its witnesses is the record that the parse admits it. The builder-exclusions primitive, whose `Excluded` bit the spec first named, isn't built (no `excludedBy`, `exclusionGroups`, contexts mask or `Excluded` bit in code); the bit comes with it.
-- **Not in this plan:** javac's other illegal combinations, such as `abstract final`, are exclusions, and the exclusions primitive isn't built. They stay unrefused by the builders, as today.
+- **A part read twice, under the `repeat` lowering** (the user, 2026-12-05: "Keep first, mark nothing"). The read keeps the first occurrence and marks nothing; the variance record with its witnesses is the record that the parse admits it.
+- **Not in this plan:** javac's other illegal combinations, such as `abstract final`, are exclusions, which aren't built. The builders don't refuse them, as today.
 
 ## Global Constraints
 
@@ -181,5 +181,5 @@ Design's census, at rule library `e559e1920`:
 
 ## Later
 
-- **Typescript's class field** takes `permutation(abstract?, readonly?)` and `permutation(declare?, access?)`, which lower to `seq` (counts 4 and 10). That replaces its spelled-out second arm. First check whether the builder-exclusions "Order" rule about a later arm being only the source's other order has any case left (the spec's Not checked). A stable grammar's output moves, so that gets its own plan.
+- **Typescript's class field** takes `permutation(abstract?, readonly?)` and `permutation(declare?, access?)`, which lower to `seq` (counts 4 and 10). That replaces its spelled-out second arm. First check whether the rule on order about a later arm that is only the source's other order has any case left (not checked). A stable grammar's output moves, so that gets its own plan.
 - **C#** takes `seq(permutation(…), optional('partial'))` when it gets a build table, with its access pairs settled then.

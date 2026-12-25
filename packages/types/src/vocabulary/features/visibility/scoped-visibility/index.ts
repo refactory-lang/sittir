@@ -1,4 +1,6 @@
+export type * from './declaration.ts';
 export type * from './modifier.ts';
+export type * from './statement.ts';
 
 import type { Visibility } from '../index.ts';
 

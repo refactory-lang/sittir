@@ -5,7 +5,7 @@ import rust from '@sittir/rust';
 import python from '@sittir/python';
 import typescript from '@sittir/typescript';
 import { createEngine } from '../src/create-engine.ts';
-import { slotItems } from '../src/query-holds.ts';
+import { keywordsRead, slotItems } from '../src/query-holds.ts';
 import { spanSlicer } from '../src/span.ts';
 import { spanOf } from '../src/utils.ts';
 import { identityOf } from './support/occurrences.ts';
@@ -22,7 +22,7 @@ const source = (path: string): string => readFileSync(new URL(`../../../${path}`
 
 const GRAMMARS = [
 	['rust', () => createEngine(rust), rustHooks.querySlots, source('rust/crates/sittir-core/src/query.rs')],
-	['python', () => createEngine(python), pythonHooks.querySlots, source('docs/superpowers/probes/2026-10-13-node-flags/census.py')],
+	['python', () => createEngine(python), pythonHooks.querySlots, `${source('docs/superpowers/probes/2026-10-13-node-flags/census.py')}\nfrom ..flags import census\n`],
 	['typescript', () => createEngine(typescript), typescriptHooks.querySlots, source('packages/common/src/query.ts')]
 ] as const;
 
@@ -46,7 +46,7 @@ describe('a where over a slot selects the nodes its read gives the slot', () => 
 		let checked = 0;
 		for (const [kind, nodes] of byKind) {
 			for (const [accessor, , keyword] of querySlots[kind] ?? []) {
-				const held = (node: Node) => slotItems(node, accessor).filter((item) => (keyword === undefined ? item !== false && item !== null : item === true));
+				const held = (node: Node) => slotItems(node, accessor).filter((item) => (keyword === undefined ? item !== false && item !== null : keywordsRead(item) > 0));
 				const expected = nodes.filter((node) => held(node).length > 0).map(at);
 				const native = (condition: Parameters<View['where']>[0]) => [...all().ofType(kind).where(condition)].filter((node) => node.$type === kind).map(at);
 				const present = native((c) => (keyword === undefined ? c[accessor]!.match(/^/) : c[accessor]!.eq(true)));

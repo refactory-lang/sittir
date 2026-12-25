@@ -12,12 +12,7 @@ See [AGENTS.md § Wave-style decomposition before commits](../../AGENTS.md).
 
 ### `packages/codegen/src/dsl/wire/wire.ts::getCurrentWireContext`
 
-```text
-/** Read the active wire context, or null if no `wire()`-wrapped rule
- *  fn is currently executing. DSL helpers use this to decide whether
- *  to route state into the wire closure or into the legacy module
- *  accumulator in `synthetic-rules.ts`. */
-```
+The active wire context, or null when no rule function wrapped by `wire()` is running. Tests read it; the module's own functions read `currentContext`.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::isRetiredAddressKey`
 
@@ -1497,8 +1492,14 @@ The body patterns (`GroupsConfig`), with the same `$` typing as `rules`: each en
 /**
  * dsl/wire.ts — opts-wrapping helper for grammar() invocations.
  *
- * See `docs/adr/0007-wire-opts-declarative-polymorphs.md` for the full
- * design.
+ * Every rule sittir adds has to be in the options before `grammar()` runs:
+ * tree-sitter snapshots `Object.keys(options.rules)` at entry and resolves
+ * `$._name` against that list, so a rule registered while the rules are
+ * being evaluated throws `ReferenceError` where it is referenced. That is
+ * why the edits are declared, and why `wire` adds the rules they imply up
+ * front. Each new kind keeps a hidden rule of its own under its alias: an
+ * alias over an inline sequence gives every child of the sequence the new
+ * kind, and the children lose their own.
  *
  * `wire(config)` is a synchronous transformation of the options object
  * the author passes to `grammar()`. It:
@@ -1525,12 +1526,6 @@ The body patterns (`GroupsConfig`), with the same `$` typing as `rules`: each en
  * `wire()` creates. A module-level `currentContext` pointer is set by
  * the rule-fn wrapper so DSL helpers invoked synchronously during that
  * rule's evaluation can reach the context. No `globalThis` mutations.
- *
- * Fallback during migration: until all three grammars move to `wire()`,
- * the existing `dsl/synthetic-rules.ts` module state still handles
- * variant/alias for ungated paths. When `currentContext` is set, the
- * synthetic-rules helpers route to it instead. This lets each grammar
- * migrate independently.
  */
 ```
 

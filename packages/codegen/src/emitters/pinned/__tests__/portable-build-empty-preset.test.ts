@@ -9,7 +9,7 @@ const inputWith = (path: string, builders: BuildInput['table']['builders'], arm:
 	grammar: 'typescript',
 	node: 'TypescriptNode',
 	map: 'TypescriptMap',
-	imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
+	imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types', words: '../refused-words.js' },
 	table: { builders, paths: { [path]: { root: true, arms: [arm] } } },
 	slots,
 	viewed: [],

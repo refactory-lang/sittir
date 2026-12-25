@@ -4,18 +4,18 @@
 on `renderAs:`, all five grammars, measured ceilings, upstream taken from the
 base `wire()` receives); amended again 2026-09-26 (diagnostics are checks
 over the evaluated rule tree and gate link, §4); implemented 2026-09-27:
-ceilings typescript 6 / rust 13 / python 14 / scm 1 / regex 1, floors recorded
-in each grammar's `expectDiagnostics`; amended 2026-11-05 by the maintainer
+the ceilings are in `hand-rule-ratchet.test.ts`, the floors in each grammar's
+`expectDiagnostics`; amended 2026-11-05 by the maintainer
 (an external's body and its visibility are both declared on `renderAs:`, §1.2).
 
 **Goal:** the compiler refuses every grammar shape it does not model, at the
 site, naming the shape and the patch form that resolves it; and every
 hand-authored departure from the upstream grammar (a `rules:` entry, a
-`renderAs:` entry or a `patches:` entry) is justified by a diagnostic it resolves. Nothing is
+`renderAs:` entry or an `edits:` entry) is justified by a diagnostic it resolves. Nothing is
 "resolved by structural recursion" any more, and a departure the compiler no
 longer needs is itself reported.
 
-**Builds on:** `2026-05-28-grammar-diagnostics-preflight-design.md` (the
+**Builds on:** `docs/archive/superpowers/specs/2026-05-28-grammar-diagnostics-preflight-design.md` (the
 preflight, `canProceed`, code-based gating) and the alias-identity spec's
 amendment (`alias-distributed`, `display-union-mixed`).
 
@@ -84,7 +84,7 @@ rules: {
   rule. `vocabulary-replaces-upstream`, blocking, otherwise.
 - a bare body is a compile-time error: `rule-cause-missing`, blocking.
 
-A helper minted by a patch (`rule(name, body)` in `patches:`) is not declared
+A helper minted by an edit (`rule(name, body)` in `edits:`) is not declared
 in `rules:`; its reason is the patch's claim (§2).
 
 ### 1.2 External bodies and their visibility live on `renderAs:`
@@ -126,7 +126,7 @@ external listed in `renderAs:` is visible:
 
 `renderAs:` is the only way an external becomes visible. There is no
 `visibleExternals:` block, and an authored `alias(...)` of an external in
-`patches:` or in a `rules:` body is blocking (`external-alias-outside-render-as`),
+`edits:` or in a `rules:` body is blocking (`external-alias-outside-render-as`),
 unless it reproduces an upstream site: the same external under the same name.
 An entry's own alias must be named, and must name something: a string alias,
 and an alias on an external upstream already aliases, are
@@ -185,14 +185,15 @@ define is the same mismatch.
 
 ### 1.4 Ratchet
 
-`hand-written rules: typescript 12, rust 14, python 15, scm 1, regex 1` are
-ceilings recorded beside the phantom-kind ceilings, counted from the
-evaluated `rules:` entries (a duplicate key counts once, as evaluated). A
-count above its ceiling fails the ratchet check; ceilings only go down.
+Each grammar has a ceiling on its hand-written rules, counted from the
+evaluated `rules:` entries (a duplicate key counts once, as evaluated) and
+without the rules the compiler verifies itself. The ceilings are in
+`hand-rule-ratchet.test.ts`. A count above its ceiling fails the test;
+ceilings only go down.
 
 ## 2. Patches claim a diagnostic
 
-A `patches:` entry exists for one of two reasons: authoring (a field name, a
+An `edits:` entry exists for one of two reasons: authoring (a field name, a
 variant name, an options registration, a spelling site) or resolving a shape
 the compiler cannot model at that path. The second kind must claim the
 diagnostic it resolves; the first kind claims nothing and is never demanded
@@ -428,5 +429,5 @@ type ResolvedBy = { rule: string } | { patch: { ownerKind: string; path: string;
 - Fixing any of the shapes the census surfaces; each is its own work item.
 - The `expectTestFailures` list: it stays as the corpus-divergence record,
   and nothing here reads it.
-- A cause vocabulary for `patches:` entries; the claim is the diagnostic
+- A cause vocabulary for `edits:` entries; the claim is the diagnostic
   code itself.
