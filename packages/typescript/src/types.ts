@@ -33,6 +33,7 @@ import type {
 	SlotHint,
 	ListViewHint,
 	ListSlotHint,
+	PlacedHint,
 	FlatHint,
 	FlatShapesOf,
 	BoundOf,
@@ -2938,6 +2939,9 @@ export interface Program {
 			true,
 			true
 		>;
+		readonly $placed: {
+			readonly statements: PlacedHint<T.Program.LooseConfig['statements'], _N1, _N1>;
+		};
 	};
 	readonly shebang: () => HashBangLine | undefined;
 	readonly statements: () => readonly Statement[];
@@ -2968,13 +2972,16 @@ export interface NamespaceExport {
 		readonly module_export_name: BareArray<StringDouble, 'elements'>;
 	};
 	readonly __bareNodes__?: {
-		readonly module_export_name: _N1;
+		readonly module_export_name: _N2;
 	};
 	readonly __refusedWords__?: {
 		readonly moduleExportName: _W0;
 	};
 	readonly __slotHints__?: {
 		readonly moduleExportName: SlotHint<NonNullable<T.Identifier | T.String | TSKindId.DefaultKeyword>>;
+		readonly $placed: {
+			readonly moduleExportName: PlacedHint<T.NamespaceExport.LooseConfig['moduleExportName'], never, never>;
+		};
 		readonly $listSlots: {
 			readonly moduleExportName: ListSlotHint<ArrayArgs<T.StringDouble.BuildArgs> | [readonly []]>;
 		};
@@ -2998,13 +3005,16 @@ export interface ExportClause {
 		readonly export_specifiers?: NonEmptyArray<ExportSpecifier> | ExportSpecifiers;
 	};
 	readonly __bareNodes__?: {
-		readonly export_specifiers: _N2;
+		readonly export_specifiers: _N3;
 	};
 	readonly __slotHints__?: {
 		readonly exportSpecifiers: SlotHint<
 			Exclude<NonNullable<T.ExportSpecifiers>, readonly unknown[]> | ReturnType<T.ExportClause['exportSpecifiers']>,
 			true
 		>;
+		readonly $placed: {
+			readonly exportSpecifiers: PlacedHint<T.ExportClause.LooseConfig['exportSpecifiers'], never, never>;
+		};
 		readonly $listView: ListViewHint<
 			T.ExportSpecifier | T.Identifier | T.String | TSKindId.DefaultKeyword,
 			{
@@ -3038,8 +3048,8 @@ export interface ExportSpecifier {
 		readonly alias?: BareArray<StringDouble, 'elements'> | readonly [];
 	};
 	readonly __bareNodes__?: {
-		readonly name: _N1;
-		readonly alias: _N1;
+		readonly name: _N2;
+		readonly alias: _N2;
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W0;
@@ -3049,6 +3059,10 @@ export interface ExportSpecifier {
 		readonly typeOnly: SlotHint<NonNullable<T.ExportSpecifier.Config>['typeOnly'], true>;
 		readonly name: SlotHint<NonNullable<T.ExportSpecifier.Config>['name']>;
 		readonly alias: SlotHint<NonNullable<T.ExportSpecifier.Config>['alias'], true>;
+		readonly $placed: {
+			readonly name: PlacedHint<T.ExportSpecifier.LooseConfig['name'], never, never>;
+			readonly alias: PlacedHint<T.ExportSpecifier.LooseConfig['alias'], never, never>;
+		};
 		readonly $listSlots: {
 			readonly name: ListSlotHint<ArrayArgs<T.StringDouble.BuildArgs> | [readonly []]>;
 			readonly alias: ListSlotHint<ArrayArgs<T.StringDouble.BuildArgs>, true>;
@@ -3080,13 +3094,16 @@ export interface ImportStatement {
 		readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi;
 	};
 	readonly __bareNodes__?: {
-		readonly module_specifier: _N1;
+		readonly module_specifier: _N2;
 	};
 	readonly __slotHints__?: {
 		readonly typeOnly: SlotHint<NonNullable<T.ImportStatement.Config>['typeOnly'], true>;
 		readonly moduleSpecifier: SlotHint<T.ImportStatementClause | T.String>;
 		readonly attributes: SlotHint<T.ImportAttribute, true>;
 		readonly terminator: SlotHint<NonNullable<T.ImportStatement.Options>['terminator']>;
+		readonly $placed: {
+			readonly moduleSpecifier: PlacedHint<T.ImportStatement.LooseConfig['moduleSpecifier'], never, never>;
+		};
 		readonly $listSlots: {
 			readonly moduleSpecifier: ListSlotHint<ArrayArgs<T.StringDouble.BuildArgs> | [readonly []]>;
 		};
@@ -3107,10 +3124,13 @@ export interface ImportClause {
 		readonly content: BareArray<NamedImports, 'import_specifiers'>;
 	};
 	readonly __bareNodes__?: {
-		readonly content: _N3;
+		readonly content: _N4;
 	};
 	readonly __slotHints__?: {
 		readonly content: SlotHint<T.NamespaceImport | T.NamedImports | T.ImportClauseDefaultImport>;
+		readonly $placed: {
+			readonly content: PlacedHint<T.ImportClause.LooseConfig['content'], never, never>;
+		};
 		readonly $listSlots: {
 			readonly content: ListSlotHint<ArrayArgs<T.NamedImports.BuildArgs> | [readonly []]>;
 		};
@@ -3149,13 +3169,16 @@ export interface NamedImports {
 		readonly import_specifiers?: NonEmptyArray<ImportSpecifier> | ImportSpecifiers;
 	};
 	readonly __bareNodes__?: {
-		readonly import_specifiers: _N4;
+		readonly import_specifiers: _N5;
 	};
 	readonly __slotHints__?: {
 		readonly importSpecifiers: SlotHint<
 			Exclude<NonNullable<T.ImportSpecifiers>, readonly unknown[]> | ReturnType<T.NamedImports['importSpecifiers']>,
 			true
 		>;
+		readonly $placed: {
+			readonly importSpecifiers: PlacedHint<T.NamedImports.LooseConfig['importSpecifiers'], never, never>;
+		};
 		readonly $listView: ListViewHint<
 			T.ImportSpecifier,
 			{
@@ -3204,6 +3227,9 @@ export interface ImportAttribute {
 			| ReturnType<T.ImportAttribute['elements']>,
 			true
 		>;
+		readonly $placed: {
+			readonly elements: PlacedHint<T.ImportAttribute.LooseConfig['elements'], never, never>;
+		};
 		readonly $listSlots: {
 			readonly elements: ListSlotHint<T.ImportAttributeElements.BuildArgs, true>;
 		};
@@ -3272,11 +3298,14 @@ export interface VariableDeclaration {
 		readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi;
 	};
 	readonly __bareNodes__?: {
-		readonly declarators: _N5;
+		readonly declarators: _N6;
 	};
 	readonly __slotHints__?: {
 		readonly declarators: SlotHint<NonEmptyArray<T.VariableDeclarator>, false, true>;
 		readonly terminator: SlotHint<NonNullable<T.VariableDeclaration.Options>['terminator']>;
+		readonly $placed: {
+			readonly declarators: PlacedHint<T.VariableDeclaration.LooseConfig['declarators'], never, never>;
+		};
 	};
 	readonly declarators: () => NonEmptyArray<VariableDeclarator>;
 	readonly terminator: () => TSKindId.AutomaticSemicolon | TSKindId.Semi;
@@ -3300,12 +3329,15 @@ export interface LexicalDeclaration {
 		readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi;
 	};
 	readonly __bareNodes__?: {
-		readonly declarators: _N5;
+		readonly declarators: _N6;
 	};
 	readonly __slotHints__?: {
 		readonly kind: SlotHint<NonNullable<T.LexicalDeclaration.Config>['kind']>;
 		readonly declarators: SlotHint<NonEmptyArray<T.VariableDeclarator>, false, true>;
 		readonly terminator: SlotHint<NonNullable<T.LexicalDeclaration.Options>['terminator']>;
+		readonly $placed: {
+			readonly declarators: PlacedHint<T.LexicalDeclaration.LooseConfig['declarators'], never, never>;
+		};
 	};
 	readonly kind: () => TSKindId.LetKeyword | TSKindId.ConstKeyword;
 	readonly declarators: () => NonEmptyArray<VariableDeclarator>;
@@ -3330,12 +3362,15 @@ export interface UsingDeclaration {
 		readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi;
 	};
 	readonly __bareNodes__?: {
-		readonly declarators: _N5;
+		readonly declarators: _N6;
 	};
 	readonly __slotHints__?: {
 		readonly async: SlotHint<NonNullable<T.UsingDeclaration.Config>['async'], true>;
 		readonly declarators: SlotHint<NonEmptyArray<T.VariableDeclarator>, false, true>;
 		readonly terminator: SlotHint<NonNullable<T.UsingDeclaration.Options>['terminator']>;
+		readonly $placed: {
+			readonly declarators: PlacedHint<T.UsingDeclaration.LooseConfig['declarators'], never, never>;
+		};
 	};
 	readonly async: () => boolean;
 	readonly declarators: () => NonEmptyArray<VariableDeclarator>;
@@ -3363,6 +3398,9 @@ export interface StatementBlock {
 	readonly __slotHints__?: {
 		readonly statements: SlotHint<T.Statement[], false, true>;
 		readonly terminator: SlotHint<NonNullable<T.StatementBlock.Options>['terminator'], true>;
+		readonly $placed: {
+			readonly statements: PlacedHint<T.StatementBlock.LooseConfig['statements'], _N1, _N1>;
+		};
 	};
 	readonly statements: () => readonly Statement[];
 	readonly terminator: () => NonNullable<T.StatementBlock.Options>['terminator'] | undefined;
@@ -3404,7 +3442,7 @@ export interface ElseClause {
 			  >;
 	};
 	readonly __bareNodes__?: {
-		readonly body: _N6;
+		readonly body: _N7;
 	};
 	readonly __slotHints__?: {
 		readonly body: SlotHint<
@@ -3424,6 +3462,9 @@ export interface ElseClause {
 				>
 			>
 		>;
+		readonly $placed: {
+			readonly body: PlacedHint<T.ElseClause.LooseConfig['body'], _N1, never>;
+		};
 	};
 	readonly body: () => Exclude<
 		Statement,
@@ -3487,8 +3528,8 @@ export interface IfStatement {
 	};
 	readonly __bareNodes__?: {
 		readonly condition: never;
-		readonly consequence: _N6;
-		readonly alternative: _N6;
+		readonly consequence: _N7;
+		readonly alternative: _N7;
 	};
 	readonly __slotHints__?: {
 		readonly condition: SlotHint<NonNullable<T.IfStatement.Config>['condition']>;
@@ -3509,6 +3550,11 @@ export interface IfStatement {
 			>
 		>;
 		readonly alternative: SlotHint<NonNullable<T.IfStatement.Config>['alternative'], true>;
+		readonly $placed: {
+			readonly condition: PlacedHint<T.IfStatement.LooseConfig['condition'], _N1, never>;
+			readonly consequence: PlacedHint<T.IfStatement.LooseConfig['consequence'], _N1, never>;
+			readonly alternative: PlacedHint<T.IfStatement.LooseConfig['alternative'], _N8, never>;
+		};
 	};
 	readonly condition: () => Expression | SequenceExpression;
 	readonly consequence: () => Exclude<
@@ -3568,6 +3614,10 @@ export interface SwitchStatement {
 	readonly __slotHints__?: {
 		readonly value: SlotHint<NonNullable<T.SwitchStatement.Config>['value']>;
 		readonly body: SlotHint<NonNullable<T.SwitchStatement.Config>['body']>;
+		readonly $placed: {
+			readonly value: PlacedHint<T.SwitchStatement.LooseConfig['value'], _N1, never>;
+			readonly body: PlacedHint<T.SwitchStatement.LooseConfig['body'], never, never>;
+		};
 		readonly $listSlots: {
 			readonly body: ListSlotHint<T.SwitchBody.BuildArgs | [readonly []]>;
 		};
@@ -3662,7 +3712,7 @@ export interface ForStatement {
 		readonly initializer: never;
 		readonly condition: never;
 		readonly increment: never;
-		readonly body: _N6;
+		readonly body: _N7;
 	};
 	readonly __refusedWords__?: {
 		readonly initializer: _W2;
@@ -3674,6 +3724,9 @@ export interface ForStatement {
 		readonly condition: SlotHint<NonNullable<T.ForStatement.Config>['condition']>;
 		readonly increment: SlotHint<NonNullable<T.ForStatement.Config>['increment'], true>;
 		readonly body: SlotHint<NonNullable<T.ForStatement.Config>['body']>;
+		readonly $placed: {
+			readonly body: PlacedHint<T.ForStatement.LooseConfig['body'], _N1, never>;
+		};
 	};
 	readonly initializer: () => ForInitializer | Expression | SequenceExpression | TSKindId.EmptyStatement;
 	readonly condition: () => Expression | SequenceExpression | TSKindId.EmptyStatement;
@@ -3751,9 +3804,9 @@ export interface ForInStatement {
 			  >;
 	};
 	readonly __bareNodes__?: {
-		readonly target: _N7;
+		readonly target: _N9;
 		readonly iterable: never;
-		readonly body: _N6;
+		readonly body: _N7;
 	};
 	readonly __refusedWords__?: {
 		readonly iterable: _W2;
@@ -3764,6 +3817,10 @@ export interface ForInStatement {
 		readonly operator: SlotHint<NonNullable<T.ForInStatement.Config>['operator']>;
 		readonly iterable: SlotHint<NonNullable<T.ForInStatement.Config>['iterable']>;
 		readonly body: SlotHint<NonNullable<T.ForInStatement.Config>['body']>;
+		readonly $placed: {
+			readonly target: PlacedHint<T.ForInStatement.LooseConfig['target'], _N10, never>;
+			readonly body: PlacedHint<T.ForInStatement.LooseConfig['body'], _N1, never>;
+		};
 	};
 	readonly async: () => boolean;
 	readonly target: () => LhsExpression | ParenthesizedExpression | ForDeclaration;
@@ -3827,11 +3884,15 @@ export interface WhileStatement {
 	};
 	readonly __bareNodes__?: {
 		readonly condition: never;
-		readonly body: _N6;
+		readonly body: _N7;
 	};
 	readonly __slotHints__?: {
 		readonly condition: SlotHint<NonNullable<T.WhileStatement.Config>['condition']>;
 		readonly body: SlotHint<NonNullable<T.WhileStatement.Config>['body']>;
+		readonly $placed: {
+			readonly condition: PlacedHint<T.WhileStatement.LooseConfig['condition'], _N1, never>;
+			readonly body: PlacedHint<T.WhileStatement.LooseConfig['body'], _N1, never>;
+		};
 	};
 	readonly condition: () => Expression | SequenceExpression;
 	readonly body: () => Exclude<
@@ -3897,13 +3958,17 @@ export interface DoStatement {
 		readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi | 0 | null;
 	};
 	readonly __bareNodes__?: {
-		readonly body: _N6;
+		readonly body: _N7;
 		readonly condition: never;
 	};
 	readonly __slotHints__?: {
 		readonly body: SlotHint<NonNullable<T.DoStatement.Config>['body']>;
 		readonly condition: SlotHint<NonNullable<T.DoStatement.Config>['condition']>;
 		readonly terminator: SlotHint<NonNullable<T.DoStatement.Options>['terminator'], true>;
+		readonly $placed: {
+			readonly body: PlacedHint<T.DoStatement.LooseConfig['body'], _N1, never>;
+			readonly condition: PlacedHint<T.DoStatement.LooseConfig['condition'], _N1, never>;
+		};
 	};
 	readonly body: () => Exclude<
 		Statement,
@@ -3939,17 +4004,21 @@ export interface TryStatement {
 		readonly finalizer: FinallyClause;
 	};
 	readonly __looseHints__?: {
-		readonly body: readonly Statement[];
-		readonly finalizer?: readonly Statement[];
+		readonly body: readonly (KindEnum<';', TSKindId.Semi> | Statement)[];
+		readonly finalizer?: readonly (KindEnum<';', TSKindId.Semi> | Statement)[];
 	};
 	readonly __bareNodes__?: {
-		readonly body: _N8;
-		readonly finalizer: _N8;
+		readonly body: _N11;
+		readonly finalizer: _N11;
 	};
 	readonly __slotHints__?: {
 		readonly body: SlotHint<T.StatementBlock>;
 		readonly handlers: SlotHint<T.CatchClause, true>;
 		readonly finalizer: SlotHint<NonNullable<T.TryStatement.Config>['finalizer'], true>;
+		readonly $placed: {
+			readonly body: PlacedHint<T.TryStatement.LooseConfig['body'], _N8, _N1>;
+			readonly finalizer: PlacedHint<T.TryStatement.LooseConfig['finalizer'], _N8, _N1>;
+		};
 		readonly $listSlots: {
 			readonly body: ListSlotHint<T.StatementBlock.BuildArgs | [readonly []]>;
 			readonly finalizer: ListSlotHint<T.StatementBlock.BuildArgs | [readonly []]>;
@@ -4003,11 +4072,15 @@ export interface WithStatement {
 	};
 	readonly __bareNodes__?: {
 		readonly object: never;
-		readonly body: _N6;
+		readonly body: _N7;
 	};
 	readonly __slotHints__?: {
 		readonly object: SlotHint<NonNullable<T.WithStatement.Config>['object']>;
 		readonly body: SlotHint<NonNullable<T.WithStatement.Config>['body']>;
+		readonly $placed: {
+			readonly object: PlacedHint<T.WithStatement.LooseConfig['object'], _N1, never>;
+			readonly body: PlacedHint<T.WithStatement.LooseConfig['body'], _N1, never>;
+		};
 	};
 	readonly object: () => Expression | SequenceExpression;
 	readonly body: () => Exclude<
@@ -4185,7 +4258,7 @@ export interface LabeledStatement {
 		readonly body: KindEnum<';', TSKindId.Semi> | Exclude<Statement, Declaration | ExportStatement | ImportStatement>;
 	};
 	readonly __bareNodes__?: {
-		readonly body: _N6;
+		readonly body: _N7;
 	};
 	readonly __refusedWords__?: {
 		readonly label: _W2;
@@ -4193,6 +4266,9 @@ export interface LabeledStatement {
 	readonly __slotHints__?: {
 		readonly label: SlotHint<T.Identifier>;
 		readonly body: SlotHint<NonNullable<T.LabeledStatement.Config>['body']>;
+		readonly $placed: {
+			readonly body: PlacedHint<T.LabeledStatement.LooseConfig['body'], _N1, never>;
+		};
 	};
 	readonly label: () => Identifier;
 	readonly body: () => Exclude<Statement, Declaration | ExportStatement | ImportStatement>;
@@ -4244,7 +4320,7 @@ export interface SwitchCase {
 	};
 	readonly __bareNodes__?: {
 		readonly labels: never;
-		readonly statements: _N9;
+		readonly statements: _N12;
 	};
 	readonly __refusedWords__?: {
 		readonly labels: _W2;
@@ -4256,6 +4332,9 @@ export interface SwitchCase {
 			true,
 			true
 		>;
+		readonly $placed: {
+			readonly statements: PlacedHint<T.SwitchCase.LooseConfig['statements'], _N1, _N1>;
+		};
 	};
 	readonly labels: () => Expression | SequenceExpression;
 	readonly statements: () => readonly Exclude<
@@ -4280,7 +4359,7 @@ export interface SwitchDefault {
 		)[];
 	};
 	readonly __bareNodes__?: {
-		readonly statements: _N9;
+		readonly statements: _N12;
 	};
 	readonly __slotHints__?: {
 		readonly statements: SlotHint<
@@ -4288,6 +4367,9 @@ export interface SwitchDefault {
 			false,
 			true
 		>;
+		readonly $placed: {
+			readonly statements: PlacedHint<T.SwitchDefault.LooseConfig['statements'], _N1, _N1>;
+		};
 	};
 	readonly statements: () => readonly Exclude<
 		Statement,
@@ -4304,15 +4386,18 @@ export interface CatchClause {
 		readonly _body: 'body';
 	};
 	readonly __looseHints__?: {
-		readonly body: readonly Statement[];
+		readonly body: readonly (KindEnum<';', TSKindId.Semi> | Statement)[];
 	};
 	readonly __bareNodes__?: {
-		readonly catch_clause_group: _N7;
-		readonly body: _N8;
+		readonly catch_clause_group: _N9;
+		readonly body: _N11;
 	};
 	readonly __slotHints__?: {
 		readonly catchClauseGroup: SlotHint<T.CatchClauseGroup, true>;
 		readonly body: SlotHint<T.StatementBlock>;
+		readonly $placed: {
+			readonly body: PlacedHint<T.CatchClause.LooseConfig['body'], _N8, _N1>;
+		};
 		readonly $flat: FlatHint<
 			'catchClauseGroup',
 			T.CatchClauseGroup,
@@ -4337,13 +4422,16 @@ export interface FinallyClause {
 		readonly _body: 'body';
 	};
 	readonly __looseHints__?: {
-		readonly body: readonly Statement[];
+		readonly body: readonly (KindEnum<';', TSKindId.Semi> | Statement)[];
 	};
 	readonly __bareNodes__?: {
-		readonly body: _N8;
+		readonly body: _N11;
 	};
 	readonly __slotHints__?: {
 		readonly body: SlotHint<T.StatementBlock>;
+		readonly $placed: {
+			readonly body: PlacedHint<T.FinallyClause.LooseConfig['body'], _N8, _N1>;
+		};
 		readonly $listSlots: {
 			readonly body: ListSlotHint<T.StatementBlock.BuildArgs | [readonly []]>;
 		};
@@ -4431,13 +4519,16 @@ export interface Object {
 		readonly properties?: NonEmptyArray<Pair | SpreadElement | MethodDefinition | Identifier> | ObjectProperties;
 	};
 	readonly __bareNodes__?: {
-		readonly properties: _N10;
+		readonly properties: _N13;
 	};
 	readonly __slotHints__?: {
 		readonly properties: SlotHint<
 			Exclude<NonNullable<T.ObjectProperties>, readonly unknown[]> | ReturnType<T.Object['properties']>,
 			true
 		>;
+		readonly $placed: {
+			readonly properties: PlacedHint<T.Object.LooseConfig['properties'], _N1, _N1>;
+		};
 		readonly $listView: ListViewHint<
 			T.Pair | T.SpreadElement | T.MethodDefinition | T.Identifier,
 			{
@@ -4469,13 +4560,16 @@ export interface ObjectPattern {
 			| ObjectPatternProperties;
 	};
 	readonly __bareNodes__?: {
-		readonly properties: _N11;
+		readonly properties: _N14;
 	};
 	readonly __slotHints__?: {
 		readonly properties: SlotHint<
 			Exclude<NonNullable<T.ObjectPatternProperties>, readonly unknown[]> | ReturnType<T.ObjectPattern['properties']>,
 			true
 		>;
+		readonly $placed: {
+			readonly properties: PlacedHint<T.ObjectPattern.LooseConfig['properties'], _N10, _N10>;
+		};
 		readonly $listView: ListViewHint<
 			T.PairPattern | T.RestPattern | T.ObjectAssignmentPattern | T.Identifier,
 			{
@@ -4513,7 +4607,7 @@ export interface AssignmentPattern {
 			| Expression;
 	};
 	readonly __bareNodes__?: {
-		readonly name: _N12;
+		readonly name: _N15;
 		readonly default: never;
 	};
 	readonly __refusedWords__?: {
@@ -4522,6 +4616,9 @@ export interface AssignmentPattern {
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Pattern>;
 		readonly default: SlotHint<NonNullable<T.AssignmentPattern.Config>['default']>;
+		readonly $placed: {
+			readonly name: PlacedHint<T.AssignmentPattern.LooseConfig['name'], _N10, never>;
+		};
 	};
 	readonly name: () => Pattern;
 	readonly default: () => Expression;
@@ -4549,7 +4646,7 @@ export interface ObjectAssignmentPattern {
 			| Expression;
 	};
 	readonly __bareNodes__?: {
-		readonly name: _N13;
+		readonly name: _N16;
 		readonly default: never;
 	};
 	readonly __refusedWords__?: {
@@ -4559,6 +4656,9 @@ export interface ObjectAssignmentPattern {
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Identifier | T.ObjectPattern | T.ArrayPattern>;
 		readonly default: SlotHint<NonNullable<T.ObjectAssignmentPattern.Config>['default']>;
+		readonly $placed: {
+			readonly name: PlacedHint<T.ObjectAssignmentPattern.LooseConfig['name'], _N10, never>;
+		};
 	};
 	readonly name: () => Identifier | ObjectPattern | ArrayPattern;
 	readonly default: () => Expression;
@@ -4605,10 +4705,13 @@ export interface ArrayPattern {
 		readonly _elements: 'elements';
 	};
 	readonly __bareNodes__?: {
-		readonly elements: _N12;
+		readonly elements: _N15;
 	};
 	readonly __slotHints__?: {
 		readonly elements: SlotHint<((T.Pattern | T.AssignmentPattern) | null)[], false, true>;
+		readonly $placed: {
+			readonly elements: PlacedHint<T.ArrayPattern.LooseConfig['elements'], _N10, _N10>;
+		};
 	};
 	readonly elements: () => readonly (Pattern | AssignmentPattern | null)[];
 }
@@ -4653,12 +4756,12 @@ export interface Class {
 			| Decorator
 		)[];
 		readonly type_parameters?: NonEmptyArray<TypeParameter> | TypeParametersElements;
-		readonly body: readonly ClassBodyMember[];
+		readonly body: readonly (KindEnum<';', TSKindId.Semi> | ClassBodyMember)[];
 	};
 	readonly __bareNodes__?: {
-		readonly attributes: _N14;
-		readonly heritage: _N15;
-		readonly body: _N16;
+		readonly attributes: _N17;
+		readonly heritage: _N18;
+		readonly body: _N19;
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W1;
@@ -4677,6 +4780,12 @@ export interface Class {
 		>;
 		readonly heritage: SlotHint<NonNullable<T.Class.Config>['heritage'], true>;
 		readonly body: SlotHint<NonNullable<T.Class.Config>['body']>;
+		readonly $placed: {
+			readonly attributes: PlacedHint<T.Class.LooseConfig['attributes'], _N1, _N1>;
+			readonly typeParameters: PlacedHint<T.Class.LooseConfig['typeParameters'], never, never>;
+			readonly heritage: PlacedHint<T.Class.LooseConfig['heritage'], never, never>;
+			readonly body: PlacedHint<T.Class.LooseConfig['body'], _N20, _N20>;
+		};
 		readonly $listSlots: {
 			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs, true>;
 			readonly body: ListSlotHint<T.ClassBody.BuildArgs | [readonly []]>;
@@ -4737,13 +4846,13 @@ export interface ClassDeclaration {
 			| Decorator
 		)[];
 		readonly type_parameters?: NonEmptyArray<TypeParameter> | TypeParametersElements;
-		readonly body: readonly ClassBodyMember[];
+		readonly body: readonly (KindEnum<';', TSKindId.Semi> | ClassBodyMember)[];
 		readonly terminator?: TSKindId.AutomaticSemicolon | 0 | null;
 	};
 	readonly __bareNodes__?: {
-		readonly attributes: _N14;
-		readonly heritage: _N15;
-		readonly body: _N16;
+		readonly attributes: _N17;
+		readonly heritage: _N18;
+		readonly body: _N19;
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W1;
@@ -4763,6 +4872,12 @@ export interface ClassDeclaration {
 		readonly heritage: SlotHint<NonNullable<T.ClassDeclaration.Config>['heritage'], true>;
 		readonly body: SlotHint<NonNullable<T.ClassDeclaration.Config>['body']>;
 		readonly terminator: SlotHint<NonNullable<T.ClassDeclaration.Options>['terminator'], true>;
+		readonly $placed: {
+			readonly attributes: PlacedHint<T.ClassDeclaration.LooseConfig['attributes'], _N1, _N1>;
+			readonly typeParameters: PlacedHint<T.ClassDeclaration.LooseConfig['typeParameters'], never, never>;
+			readonly heritage: PlacedHint<T.ClassDeclaration.LooseConfig['heritage'], never, never>;
+			readonly body: PlacedHint<T.ClassDeclaration.LooseConfig['body'], _N20, _N20>;
+		};
 		readonly $listSlots: {
 			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs, true>;
 			readonly body: ListSlotHint<T.ClassBody.BuildArgs | [readonly []]>;
@@ -4788,10 +4903,13 @@ export interface ClassHeritage {
 		readonly _content: 'content';
 	};
 	readonly __bareNodes__?: {
-		readonly content: _N15;
+		readonly content: _N18;
 	};
 	readonly __slotHints__?: {
 		readonly content: SlotHint<T.ClassHeritageExtendsClause | T.ImplementsClause>;
+		readonly $placed: {
+			readonly content: PlacedHint<T.ClassHeritage.LooseConfig['content'], never, never>;
+		};
 	};
 	readonly content: () => ClassHeritageExtendsClause | ImplementsClause;
 }
@@ -4824,12 +4942,12 @@ export interface FunctionExpression {
 	readonly __looseHints__?: {
 		readonly type_parameters?: NonEmptyArray<TypeParameter> | TypeParametersElements;
 		readonly parameters: BareArray<FormalParametersElements, 'item'> | readonly [];
-		readonly body: readonly Statement[];
+		readonly body: readonly (KindEnum<';', TSKindId.Semi> | Statement)[];
 	};
 	readonly __bareNodes__?: {
-		readonly parameters: _N17;
-		readonly return_type: _N18;
-		readonly body: _N8;
+		readonly parameters: _N21;
+		readonly return_type: _N22;
+		readonly body: _N11;
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W1;
@@ -4845,6 +4963,12 @@ export interface FunctionExpression {
 		readonly parameters: SlotHint<NonNullable<T.FunctionExpression.Config>['parameters']>;
 		readonly returnType: SlotHint<T.TypeAnnotation | T.AssertsAnnotation | T.TypePredicateAnnotation, true>;
 		readonly body: SlotHint<T.StatementBlock>;
+		readonly $placed: {
+			readonly typeParameters: PlacedHint<T.FunctionExpression.LooseConfig['typeParameters'], never, never>;
+			readonly parameters: PlacedHint<T.FunctionExpression.LooseConfig['parameters'], _N10, _N10>;
+			readonly returnType: PlacedHint<T.FunctionExpression.LooseConfig['returnType'], _N23, never>;
+			readonly body: PlacedHint<T.FunctionExpression.LooseConfig['body'], _N8, _N1>;
+		};
 		readonly $listSlots: {
 			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs, true>;
 			readonly parameters: ListSlotHint<T.FormalParametersElements.BuildArgs | [] | [readonly []]>;
@@ -4890,13 +5014,13 @@ export interface FunctionDeclaration {
 	readonly __looseHints__?: {
 		readonly type_parameters?: NonEmptyArray<TypeParameter> | TypeParametersElements;
 		readonly parameters: BareArray<FormalParametersElements, 'item'> | readonly [];
-		readonly body: readonly Statement[];
+		readonly body: readonly (KindEnum<';', TSKindId.Semi> | Statement)[];
 		readonly terminator?: TSKindId.AutomaticSemicolon | 0 | null;
 	};
 	readonly __bareNodes__?: {
-		readonly parameters: _N17;
-		readonly return_type: _N18;
-		readonly body: _N8;
+		readonly parameters: _N21;
+		readonly return_type: _N22;
+		readonly body: _N11;
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W1;
@@ -4913,6 +5037,12 @@ export interface FunctionDeclaration {
 		readonly returnType: SlotHint<T.TypeAnnotation | T.AssertsAnnotation | T.TypePredicateAnnotation, true>;
 		readonly body: SlotHint<T.StatementBlock>;
 		readonly terminator: SlotHint<NonNullable<T.FunctionDeclaration.Options>['terminator'], true>;
+		readonly $placed: {
+			readonly typeParameters: PlacedHint<T.FunctionDeclaration.LooseConfig['typeParameters'], never, never>;
+			readonly parameters: PlacedHint<T.FunctionDeclaration.LooseConfig['parameters'], _N10, _N10>;
+			readonly returnType: PlacedHint<T.FunctionDeclaration.LooseConfig['returnType'], _N23, never>;
+			readonly body: PlacedHint<T.FunctionDeclaration.LooseConfig['body'], _N8, _N1>;
+		};
 		readonly $listSlots: {
 			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs, true>;
 			readonly parameters: ListSlotHint<T.FormalParametersElements.BuildArgs | [] | [readonly []]>;
@@ -4956,12 +5086,12 @@ export interface GeneratorFunction {
 	readonly __looseHints__?: {
 		readonly type_parameters?: NonEmptyArray<TypeParameter> | TypeParametersElements;
 		readonly parameters: BareArray<FormalParametersElements, 'item'> | readonly [];
-		readonly body: readonly Statement[];
+		readonly body: readonly (KindEnum<';', TSKindId.Semi> | Statement)[];
 	};
 	readonly __bareNodes__?: {
-		readonly parameters: _N17;
-		readonly return_type: _N18;
-		readonly body: _N8;
+		readonly parameters: _N21;
+		readonly return_type: _N22;
+		readonly body: _N11;
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W1;
@@ -4977,6 +5107,12 @@ export interface GeneratorFunction {
 		readonly parameters: SlotHint<NonNullable<T.GeneratorFunction.Config>['parameters']>;
 		readonly returnType: SlotHint<T.TypeAnnotation | T.AssertsAnnotation | T.TypePredicateAnnotation, true>;
 		readonly body: SlotHint<T.StatementBlock>;
+		readonly $placed: {
+			readonly typeParameters: PlacedHint<T.GeneratorFunction.LooseConfig['typeParameters'], never, never>;
+			readonly parameters: PlacedHint<T.GeneratorFunction.LooseConfig['parameters'], _N10, _N10>;
+			readonly returnType: PlacedHint<T.GeneratorFunction.LooseConfig['returnType'], _N23, never>;
+			readonly body: PlacedHint<T.GeneratorFunction.LooseConfig['body'], _N8, _N1>;
+		};
 		readonly $listSlots: {
 			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs, true>;
 			readonly parameters: ListSlotHint<T.FormalParametersElements.BuildArgs | [] | [readonly []]>;
@@ -5022,13 +5158,13 @@ export interface GeneratorFunctionDeclaration {
 	readonly __looseHints__?: {
 		readonly type_parameters?: NonEmptyArray<TypeParameter> | TypeParametersElements;
 		readonly parameters: BareArray<FormalParametersElements, 'item'> | readonly [];
-		readonly body: readonly Statement[];
+		readonly body: readonly (KindEnum<';', TSKindId.Semi> | Statement)[];
 		readonly terminator?: TSKindId.AutomaticSemicolon | 0 | null;
 	};
 	readonly __bareNodes__?: {
-		readonly parameters: _N17;
-		readonly return_type: _N18;
-		readonly body: _N8;
+		readonly parameters: _N21;
+		readonly return_type: _N22;
+		readonly body: _N11;
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W1;
@@ -5045,6 +5181,12 @@ export interface GeneratorFunctionDeclaration {
 		readonly returnType: SlotHint<T.TypeAnnotation | T.AssertsAnnotation | T.TypePredicateAnnotation, true>;
 		readonly body: SlotHint<T.StatementBlock>;
 		readonly terminator: SlotHint<NonNullable<T.GeneratorFunctionDeclaration.Options>['terminator'], true>;
+		readonly $placed: {
+			readonly typeParameters: PlacedHint<T.GeneratorFunctionDeclaration.LooseConfig['typeParameters'], never, never>;
+			readonly parameters: PlacedHint<T.GeneratorFunctionDeclaration.LooseConfig['parameters'], _N10, _N10>;
+			readonly returnType: PlacedHint<T.GeneratorFunctionDeclaration.LooseConfig['returnType'], _N23, never>;
+			readonly body: PlacedHint<T.GeneratorFunctionDeclaration.LooseConfig['body'], _N8, _N1>;
+		};
 		readonly $listSlots: {
 			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs, true>;
 			readonly parameters: ListSlotHint<T.FormalParametersElements.BuildArgs | [] | [readonly []]>;
@@ -5086,7 +5228,7 @@ export interface ArrowFunction {
 			| StatementBlock;
 	};
 	readonly __bareNodes__?: {
-		readonly content: _N19;
+		readonly content: _N24;
 		readonly body: never;
 	};
 	readonly __refusedWords__?: {
@@ -5096,6 +5238,9 @@ export interface ArrowFunction {
 		readonly async: SlotHint<NonNullable<T.ArrowFunction.Config>['async'], true>;
 		readonly content: SlotHint<T.ArrowFunctionParameter | T.CallSignature>;
 		readonly body: SlotHint<NonNullable<T.ArrowFunction.Config>['body']>;
+		readonly $placed: {
+			readonly content: PlacedHint<T.ArrowFunction.LooseConfig['content'], never, never>;
+		};
 	};
 	readonly async: () => boolean;
 	readonly content: () => ArrowFunctionParameter | CallSignature;
@@ -5131,13 +5276,56 @@ export interface NewExpression {
 		readonly type_arguments: TypeArguments;
 	};
 	readonly __looseHints__?: {
-		readonly type_arguments?: NonEmptyArray<Type> | Types;
-		readonly arguments?: readonly (Expression | SpreadElement | null)[];
+		readonly type_arguments?:
+			| NonEmptyArray<
+					| KindEnum<
+							| 'any'
+							| 'number'
+							| 'boolean'
+							| 'string'
+							| 'symbol'
+							| 'unique symbol'
+							| 'void'
+							| 'unknown'
+							| 'never'
+							| 'object'
+							| 'this'
+							| 'const',
+							| TSKindId.AnyKeyword
+							| TSKindId.NumberKeyword
+							| TSKindId.BooleanKeyword
+							| TSKindId.StringKeyword
+							| TSKindId.SymbolKeyword
+							| TSKindId.Unique
+							| TSKindId.VoidKeyword
+							| TSKindId.UnknownKeyword
+							| TSKindId.NeverKeyword
+							| TSKindId.ObjectKeyword
+							| TSKindId.ThisKeyword
+							| TSKindId.ConstKeyword
+					  >
+					| Type
+			  >
+			| Types;
+		readonly arguments?: readonly (
+			| KindEnum<
+					'undefined' | 'this' | 'super' | 'true' | 'false' | 'null',
+					| TSKindId.Undefined
+					| TSKindId.ThisKeyword
+					| TSKindId.SuperKeyword
+					| TSKindId.TrueKeyword
+					| TSKindId.FalseKeyword
+					| TSKindId.NullKeyword
+			  >
+			| Expression
+			| SpreadElement
+			| null
+		)[];
 	};
 	readonly __bareNodes__?: {
 		readonly callee: never;
-		readonly type_arguments: _N20;
-		readonly arguments: _N21;
+		readonly type_arguments: _N25;
+		readonly arguments: _N26;
 	};
 	readonly __refusedWords__?: {
 		readonly callee: _W2;
@@ -5153,6 +5341,10 @@ export interface NewExpression {
 			true
 		>;
 		readonly arguments: SlotHint<T.Arguments, true>;
+		readonly $placed: {
+			readonly typeArguments: PlacedHint<T.NewExpression.LooseConfig['typeArguments'], _N23, _N23>;
+			readonly arguments: PlacedHint<T.NewExpression.LooseConfig['arguments'], _N1, never>;
+		};
 		readonly $listSlots: {
 			readonly typeArguments: ListSlotHint<T.TypeArguments.BuildArgs, true>;
 			readonly arguments: ListSlotHint<T.Arguments.BuildArgs | [readonly []]>;
@@ -5319,7 +5511,7 @@ export interface LhsExpression {
 			| NonNullExpression;
 	};
 	readonly __bareNodes__?: {
-		readonly content: _N22;
+		readonly content: _N27;
 	};
 	readonly __refusedWords__?: {
 		readonly content: _W4;
@@ -5336,6 +5528,9 @@ export interface LhsExpression {
 				| T.NonNullExpression
 			>
 		>;
+		readonly $placed: {
+			readonly content: PlacedHint<T.LhsExpression.LooseConfig['content'], never, never>;
+		};
 	};
 	readonly content: () =>
 		| MemberExpression
@@ -5369,7 +5564,7 @@ export interface AssignmentExpression {
 			| Expression;
 	};
 	readonly __bareNodes__?: {
-		readonly left: _N7;
+		readonly left: _N9;
 		readonly right: never;
 	};
 	readonly __refusedWords__?: {
@@ -5378,6 +5573,9 @@ export interface AssignmentExpression {
 	readonly __slotHints__?: {
 		readonly left: SlotHint<T.ParenthesizedExpression | T.LhsExpression>;
 		readonly right: SlotHint<NonNullable<T.AssignmentExpression.Config>['right']>;
+		readonly $placed: {
+			readonly left: PlacedHint<T.AssignmentExpression.LooseConfig['left'], _N10, never>;
+		};
 	};
 	readonly left: () => ParenthesizedExpression | LhsExpression;
 	readonly right: () => Expression;
@@ -5685,10 +5883,13 @@ export interface TemplateString {
 		readonly _elements: 'elements';
 	};
 	readonly __bareNodes__?: {
-		readonly elements: _N6;
+		readonly elements: _N7;
 	};
 	readonly __slotHints__?: {
 		readonly elements: SlotHint<(T.TemplateChars | T.EscapeSequence | T.TemplateSubstitution)[], false, true>;
+		readonly $placed: {
+			readonly elements: PlacedHint<T.TemplateString.LooseConfig['elements'], _N1, _N1>;
+		};
 	};
 	readonly elements: () => readonly (TemplateChars | EscapeSequence | TemplateSubstitution)[];
 }
@@ -5794,7 +5995,7 @@ export interface Decorator {
 		readonly _expression: 'expression';
 	};
 	readonly __bareNodes__?: {
-		readonly expression: _N14;
+		readonly expression: _N17;
 	};
 	readonly __refusedWords__?: {
 		readonly expression: _W1;
@@ -5803,6 +6004,9 @@ export interface Decorator {
 		readonly expression: SlotHint<
 			T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.ParenthesizedExpression
 		>;
+		readonly $placed: {
+			readonly expression: PlacedHint<T.Decorator.LooseConfig['expression'], _N1, never>;
+		};
 	};
 	readonly expression: () => Identifier | QualifiedIdentifier | DecoratorCallExpression | ParenthesizedExpression;
 }
@@ -5826,12 +6030,55 @@ export interface DecoratorCallExpression {
 		readonly arguments: Arguments;
 	};
 	readonly __looseHints__?: {
-		readonly type_arguments?: NonEmptyArray<Type> | Types;
-		readonly arguments: readonly (Expression | SpreadElement | null)[];
+		readonly type_arguments?:
+			| NonEmptyArray<
+					| KindEnum<
+							| 'any'
+							| 'number'
+							| 'boolean'
+							| 'string'
+							| 'symbol'
+							| 'unique symbol'
+							| 'void'
+							| 'unknown'
+							| 'never'
+							| 'object'
+							| 'this'
+							| 'const',
+							| TSKindId.AnyKeyword
+							| TSKindId.NumberKeyword
+							| TSKindId.BooleanKeyword
+							| TSKindId.StringKeyword
+							| TSKindId.SymbolKeyword
+							| TSKindId.Unique
+							| TSKindId.VoidKeyword
+							| TSKindId.UnknownKeyword
+							| TSKindId.NeverKeyword
+							| TSKindId.ObjectKeyword
+							| TSKindId.ThisKeyword
+							| TSKindId.ConstKeyword
+					  >
+					| Type
+			  >
+			| Types;
+		readonly arguments: readonly (
+			| KindEnum<
+					'undefined' | 'this' | 'super' | 'true' | 'false' | 'null',
+					| TSKindId.Undefined
+					| TSKindId.ThisKeyword
+					| TSKindId.SuperKeyword
+					| TSKindId.TrueKeyword
+					| TSKindId.FalseKeyword
+					| TSKindId.NullKeyword
+			  >
+			| Expression
+			| SpreadElement
+			| null
+		)[];
 	};
 	readonly __bareNodes__?: {
 		readonly function: never;
-		readonly type_arguments: _N20;
+		readonly type_arguments: _N25;
 		readonly arguments: never;
 	};
 	readonly __refusedWords__?: {
@@ -5848,6 +6095,10 @@ export interface DecoratorCallExpression {
 			true
 		>;
 		readonly arguments: SlotHint<NonNullable<T.DecoratorCallExpression.Config>['arguments']>;
+		readonly $placed: {
+			readonly typeArguments: PlacedHint<T.DecoratorCallExpression.LooseConfig['typeArguments'], _N23, _N23>;
+			readonly arguments: PlacedHint<T.DecoratorCallExpression.LooseConfig['arguments'], _N1, _N1>;
+		};
 		readonly $listSlots: {
 			readonly typeArguments: ListSlotHint<T.TypeArguments.BuildArgs, true>;
 			readonly arguments: ListSlotHint<T.Arguments.BuildArgs | [readonly []]>;
@@ -5868,10 +6119,13 @@ export interface ClassBody {
 		readonly members?: readonly (KindEnum<';', TSKindId.Semi> | ClassBodyMember)[];
 	};
 	readonly __bareNodes__?: {
-		readonly members: _N16;
+		readonly members: _N19;
 	};
 	readonly __slotHints__?: {
 		readonly members: SlotHint<T.ClassBodyMember[], false, true>;
+		readonly $placed: {
+			readonly members: PlacedHint<T.ClassBody.LooseConfig['members'], never, never>;
+		};
 	};
 	readonly members: () => readonly ClassBodyMember[];
 }
@@ -5886,10 +6140,13 @@ export interface FormalParameters {
 		readonly elements?: BareArray<FormalParametersElements, 'item'> | readonly [];
 	};
 	readonly __bareNodes__?: {
-		readonly elements: _N17;
+		readonly elements: _N21;
 	};
 	readonly __slotHints__?: {
 		readonly elements: SlotHint<T.FormalParametersElements | T.FormalParametersElementsReceiver, true>;
+		readonly $placed: {
+			readonly elements: PlacedHint<T.FormalParameters.LooseConfig['elements'], _N10, _N10>;
+		};
 		readonly $listSlots: {
 			readonly elements: ListSlotHint<ArrayArgs<T.FormalParametersElements.BuildArgs>, true>;
 		};
@@ -5910,14 +6167,17 @@ export interface ClassStaticBlock {
 	};
 	readonly __looseHints__?: {
 		readonly terminator?: TSKindId.AutomaticSemicolon | 0 | null;
-		readonly body: readonly Statement[];
+		readonly body: readonly (KindEnum<';', TSKindId.Semi> | Statement)[];
 	};
 	readonly __bareNodes__?: {
-		readonly body: _N8;
+		readonly body: _N11;
 	};
 	readonly __slotHints__?: {
 		readonly body: SlotHint<T.StatementBlock>;
 		readonly terminator: SlotHint<NonNullable<T.ClassStaticBlock.Options>['terminator'], true>;
+		readonly $placed: {
+			readonly body: PlacedHint<T.ClassStaticBlock.LooseConfig['body'], _N8, _N1>;
+		};
 		readonly $listSlots: {
 			readonly body: ListSlotHint<T.StatementBlock.BuildArgs | [readonly []]>;
 		};
@@ -5950,7 +6210,7 @@ export interface RestPattern {
 			| NonNullExpression;
 	};
 	readonly __bareNodes__?: {
-		readonly lhs_expression: _N22;
+		readonly lhs_expression: _N27;
 	};
 	readonly __refusedWords__?: {
 		readonly lhsExpression: _W4;
@@ -5970,6 +6230,9 @@ export interface RestPattern {
 				| Admit<T.LhsExpression>
 			>
 		>;
+		readonly $placed: {
+			readonly lhsExpression: PlacedHint<T.RestPattern.LooseConfig['lhsExpression'], never, never>;
+		};
 	};
 	readonly lhsExpression: () =>
 		| MemberExpression
@@ -6006,7 +6269,7 @@ export interface Pair {
 		readonly key: BareArray<StringDouble, 'elements'>;
 	};
 	readonly __bareNodes__?: {
-		readonly key: _N23;
+		readonly key: _N28;
 		readonly value: never;
 	};
 	readonly __refusedWords__?: {
@@ -6015,6 +6278,9 @@ export interface Pair {
 	readonly __slotHints__?: {
 		readonly key: SlotHint<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>;
 		readonly value: SlotHint<NonNullable<T.Pair.Config>['value']>;
+		readonly $placed: {
+			readonly key: PlacedHint<T.Pair.LooseConfig['key'], _N1, never>;
+		};
 		readonly $listSlots: {
 			readonly key: ListSlotHint<ArrayArgs<T.StringDouble.BuildArgs> | [readonly []]>;
 		};
@@ -6035,12 +6301,16 @@ export interface PairPattern {
 		readonly key: BareArray<StringDouble, 'elements'>;
 	};
 	readonly __bareNodes__?: {
-		readonly key: _N23;
-		readonly value: _N12;
+		readonly key: _N28;
+		readonly value: _N15;
 	};
 	readonly __slotHints__?: {
 		readonly key: SlotHint<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>;
 		readonly value: SlotHint<T.Pattern | T.AssignmentPattern>;
+		readonly $placed: {
+			readonly key: PlacedHint<T.PairPattern.LooseConfig['key'], _N1, never>;
+			readonly value: PlacedHint<T.PairPattern.LooseConfig['value'], _N10, never>;
+		};
 		readonly $listSlots: {
 			readonly key: ListSlotHint<ArrayArgs<T.StringDouble.BuildArgs> | [readonly []]>;
 		};
@@ -6148,8 +6418,8 @@ export interface FunctionSignature {
 		readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi | TSKindId.FunctionSignatureAutomaticSemicolon;
 	};
 	readonly __bareNodes__?: {
-		readonly parameters: _N17;
-		readonly return_type: _N18;
+		readonly parameters: _N21;
+		readonly return_type: _N22;
 		readonly terminator: never;
 	};
 	readonly __refusedWords__?: {
@@ -6166,6 +6436,11 @@ export interface FunctionSignature {
 		readonly parameters: SlotHint<NonNullable<T.FunctionSignature.Config>['parameters']>;
 		readonly returnType: SlotHint<T.TypeAnnotation | T.AssertsAnnotation | T.TypePredicateAnnotation, true>;
 		readonly terminator: SlotHint<NonNullable<T.FunctionSignature.Options>['terminator']>;
+		readonly $placed: {
+			readonly typeParameters: PlacedHint<T.FunctionSignature.LooseConfig['typeParameters'], never, never>;
+			readonly parameters: PlacedHint<T.FunctionSignature.LooseConfig['parameters'], _N10, _N10>;
+			readonly returnType: PlacedHint<T.FunctionSignature.LooseConfig['returnType'], _N23, never>;
+		};
 		readonly $listSlots: {
 			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs, true>;
 			readonly parameters: ListSlotHint<T.FormalParametersElements.BuildArgs | [] | [readonly []]>;
@@ -6229,7 +6504,7 @@ export interface TypeAssertion {
 			| Expression;
 	};
 	readonly __bareNodes__?: {
-		readonly type: _N20;
+		readonly type: _N25;
 		readonly expression: never;
 	};
 	readonly __refusedWords__?: {
@@ -6242,6 +6517,9 @@ export interface TypeAssertion {
 	readonly __slotHints__?: {
 		readonly type: SlotHint<NonNullable<T.TypeAssertion.Config>['type']>;
 		readonly expression: SlotHint<NonNullable<T.TypeAssertion.Config>['expression']>;
+		readonly $placed: {
+			readonly type: PlacedHint<T.TypeAssertion.LooseConfig['type'], _N29, never>;
+		};
 	};
 	readonly type: () => Type;
 	readonly expression: () => Expression;
@@ -6298,7 +6576,7 @@ export interface AsExpression {
 	};
 	readonly __bareNodes__?: {
 		readonly expression: never;
-		readonly type: _N20;
+		readonly type: _N25;
 	};
 	readonly __refusedWords__?: {
 		readonly expression: _W2;
@@ -6310,6 +6588,9 @@ export interface AsExpression {
 	readonly __slotHints__?: {
 		readonly expression: SlotHint<NonNullable<T.AsExpression.Config>['expression']>;
 		readonly type: SlotHint<NonNullable<T.AsExpression.Config>['type']>;
+		readonly $placed: {
+			readonly type: PlacedHint<T.AsExpression.LooseConfig['type'], _N29, never>;
+		};
 	};
 	readonly expression: () => Expression;
 	readonly type: () => TSKindId.ConstKeyword | Type;
@@ -6366,7 +6647,7 @@ export interface SatisfiesExpression {
 	};
 	readonly __bareNodes__?: {
 		readonly expression: never;
-		readonly type: _N20;
+		readonly type: _N25;
 	};
 	readonly __refusedWords__?: {
 		readonly expression: _W2;
@@ -6378,6 +6659,9 @@ export interface SatisfiesExpression {
 	readonly __slotHints__?: {
 		readonly expression: SlotHint<NonNullable<T.SatisfiesExpression.Config>['expression']>;
 		readonly type: SlotHint<NonNullable<T.SatisfiesExpression.Config>['type']>;
+		readonly $placed: {
+			readonly type: PlacedHint<T.SatisfiesExpression.LooseConfig['type'], _N29, never>;
+		};
 	};
 	readonly expression: () => Expression;
 	readonly type: () => Type;
@@ -6410,11 +6694,41 @@ export interface InstantiationExpression {
 		readonly type_arguments: TypeArguments;
 	};
 	readonly __looseHints__?: {
-		readonly type_arguments: NonEmptyArray<Type> | Types;
+		readonly type_arguments:
+			| NonEmptyArray<
+					| KindEnum<
+							| 'any'
+							| 'number'
+							| 'boolean'
+							| 'string'
+							| 'symbol'
+							| 'unique symbol'
+							| 'void'
+							| 'unknown'
+							| 'never'
+							| 'object'
+							| 'this'
+							| 'const',
+							| TSKindId.AnyKeyword
+							| TSKindId.NumberKeyword
+							| TSKindId.BooleanKeyword
+							| TSKindId.StringKeyword
+							| TSKindId.SymbolKeyword
+							| TSKindId.Unique
+							| TSKindId.VoidKeyword
+							| TSKindId.UnknownKeyword
+							| TSKindId.NeverKeyword
+							| TSKindId.ObjectKeyword
+							| TSKindId.ThisKeyword
+							| TSKindId.ConstKeyword
+					  >
+					| Type
+			  >
+			| Types;
 	};
 	readonly __bareNodes__?: {
 		readonly function: never;
-		readonly type_arguments: _N20;
+		readonly type_arguments: _N25;
 	};
 	readonly __refusedWords__?: {
 		readonly function: _W2;
@@ -6425,6 +6739,9 @@ export interface InstantiationExpression {
 	readonly __slotHints__?: {
 		readonly function: SlotHint<NonNullable<T.InstantiationExpression.Config>['function']>;
 		readonly typeArguments: SlotHint<NonNullable<T.InstantiationExpression.Config>['typeArguments']>;
+		readonly $placed: {
+			readonly typeArguments: PlacedHint<T.InstantiationExpression.LooseConfig['typeArguments'], _N23, _N23>;
+		};
 		readonly $listSlots: {
 			readonly typeArguments: ListSlotHint<T.TypeArguments.BuildArgs>;
 		};
@@ -6440,10 +6757,13 @@ export interface ExtendsClause {
 		readonly _types: 'types';
 	};
 	readonly __bareNodes__?: {
-		readonly types: _N24;
+		readonly types: _N30;
 	};
 	readonly __slotHints__?: {
 		readonly types: SlotHint<NonEmptyArray<T.ExtendsClauseSingle>, false, true>;
+		readonly $placed: {
+			readonly types: PlacedHint<T.ExtendsClause.LooseConfig['types'], _N1, _N1>;
+		};
 	};
 	readonly types: () => NonEmptyArray<ExtendsClauseSingle>;
 }
@@ -6474,11 +6794,41 @@ export interface ExtendsClauseSingle {
 		readonly type_arguments: TypeArguments;
 	};
 	readonly __looseHints__?: {
-		readonly type_arguments?: NonEmptyArray<Type> | Types;
+		readonly type_arguments?:
+			| NonEmptyArray<
+					| KindEnum<
+							| 'any'
+							| 'number'
+							| 'boolean'
+							| 'string'
+							| 'symbol'
+							| 'unique symbol'
+							| 'void'
+							| 'unknown'
+							| 'never'
+							| 'object'
+							| 'this'
+							| 'const',
+							| TSKindId.AnyKeyword
+							| TSKindId.NumberKeyword
+							| TSKindId.BooleanKeyword
+							| TSKindId.StringKeyword
+							| TSKindId.SymbolKeyword
+							| TSKindId.Unique
+							| TSKindId.VoidKeyword
+							| TSKindId.UnknownKeyword
+							| TSKindId.NeverKeyword
+							| TSKindId.ObjectKeyword
+							| TSKindId.ThisKeyword
+							| TSKindId.ConstKeyword
+					  >
+					| Type
+			  >
+			| Types;
 	};
 	readonly __bareNodes__?: {
 		readonly value: never;
-		readonly type_arguments: _N20;
+		readonly type_arguments: _N25;
 	};
 	readonly __refusedWords__?: {
 		readonly value: _W2;
@@ -6493,6 +6843,9 @@ export interface ExtendsClauseSingle {
 			| ReturnType<T.ExtendsClauseSingle['typeArguments']>,
 			true
 		>;
+		readonly $placed: {
+			readonly typeArguments: PlacedHint<T.ExtendsClauseSingle.LooseConfig['typeArguments'], _N23, _N23>;
+		};
 		readonly $listSlots: {
 			readonly typeArguments: ListSlotHint<T.TypeArguments.BuildArgs, true>;
 		};
@@ -6539,7 +6892,7 @@ export interface ImplementsClause {
 		>;
 	};
 	readonly __bareNodes__?: {
-		readonly type: _N20;
+		readonly type: _N25;
 	};
 	readonly __refusedWords__?: {
 		readonly types: _W1;
@@ -6549,6 +6902,9 @@ export interface ImplementsClause {
 	};
 	readonly __slotHints__?: {
 		readonly types: SlotHint<NonEmptyArray<T.Type>, false, true>;
+		readonly $placed: {
+			readonly types: PlacedHint<T.ImplementsClause.LooseConfig['types'], _N29, _N29>;
+		};
 	};
 	readonly types: () => NonEmptyArray<Type>;
 }
@@ -6560,12 +6916,15 @@ export interface AmbientDeclaration {
 		readonly _content: 'content';
 	};
 	readonly __bareNodes__?: {
-		readonly content: _N25;
+		readonly content: _N31;
 	};
 	readonly __slotHints__?: {
 		readonly content: SlotHint<
 			Exclude<T.Declaration, T.AmbientDeclaration | T.UsingDeclaration> | T.AmbientDeclarationGlobal
 		>;
+		readonly $placed: {
+			readonly content: PlacedHint<T.AmbientDeclaration.LooseConfig['content'], never, never>;
+		};
 	};
 	readonly content: () => Exclude<Declaration, AmbientDeclaration | UsingDeclaration> | AmbientDeclarationGlobal;
 }
@@ -6610,12 +6969,12 @@ export interface AbstractClassDeclaration {
 			| Decorator
 		)[];
 		readonly type_parameters?: NonEmptyArray<TypeParameter> | TypeParametersElements;
-		readonly body: readonly ClassBodyMember[];
+		readonly body: readonly (KindEnum<';', TSKindId.Semi> | ClassBodyMember)[];
 	};
 	readonly __bareNodes__?: {
-		readonly attributes: _N14;
-		readonly heritage: _N15;
-		readonly body: _N16;
+		readonly attributes: _N17;
+		readonly heritage: _N18;
+		readonly body: _N19;
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W1;
@@ -6634,6 +6993,12 @@ export interface AbstractClassDeclaration {
 		>;
 		readonly heritage: SlotHint<NonNullable<T.AbstractClassDeclaration.Config>['heritage'], true>;
 		readonly body: SlotHint<NonNullable<T.AbstractClassDeclaration.Config>['body']>;
+		readonly $placed: {
+			readonly attributes: PlacedHint<T.AbstractClassDeclaration.LooseConfig['attributes'], _N1, _N1>;
+			readonly typeParameters: PlacedHint<T.AbstractClassDeclaration.LooseConfig['typeParameters'], never, never>;
+			readonly heritage: PlacedHint<T.AbstractClassDeclaration.LooseConfig['heritage'], never, never>;
+			readonly body: PlacedHint<T.AbstractClassDeclaration.LooseConfig['body'], _N20, _N20>;
+		};
 		readonly $listSlots: {
 			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs, true>;
 			readonly body: ListSlotHint<T.ClassBody.BuildArgs | [readonly []]>;
@@ -6661,11 +7026,11 @@ export interface Module {
 	};
 	readonly __looseHints__?: {
 		readonly name: BareArray<StringDouble, 'elements'>;
-		readonly body?: readonly Statement[];
+		readonly body?: readonly (KindEnum<';', TSKindId.Semi> | Statement)[];
 	};
 	readonly __bareNodes__?: {
-		readonly name: _N1;
-		readonly body: _N8;
+		readonly name: _N2;
+		readonly body: _N11;
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W1;
@@ -6673,6 +7038,10 @@ export interface Module {
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.String | T.Identifier | T.QualifiedIdentifier>;
 		readonly body: SlotHint<T.StatementBlock, true>;
+		readonly $placed: {
+			readonly name: PlacedHint<T.Module.LooseConfig['name'], never, never>;
+			readonly body: PlacedHint<T.Module.LooseConfig['body'], _N8, _N1>;
+		};
 		readonly $listSlots: {
 			readonly name: ListSlotHint<ArrayArgs<T.StringDouble.BuildArgs> | [readonly []]>;
 			readonly body: ListSlotHint<T.StatementBlock.BuildArgs | [readonly []]>;
@@ -6692,11 +7061,11 @@ export interface InternalModule {
 	};
 	readonly __looseHints__?: {
 		readonly name: BareArray<StringDouble, 'elements'>;
-		readonly body?: readonly Statement[];
+		readonly body?: readonly (KindEnum<';', TSKindId.Semi> | Statement)[];
 	};
 	readonly __bareNodes__?: {
-		readonly name: _N1;
-		readonly body: _N8;
+		readonly name: _N2;
+		readonly body: _N11;
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W1;
@@ -6704,6 +7073,10 @@ export interface InternalModule {
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.String | T.Identifier | T.QualifiedIdentifier>;
 		readonly body: SlotHint<T.StatementBlock, true>;
+		readonly $placed: {
+			readonly name: PlacedHint<T.InternalModule.LooseConfig['name'], never, never>;
+			readonly body: PlacedHint<T.InternalModule.LooseConfig['body'], _N8, _N1>;
+		};
 		readonly $listSlots: {
 			readonly name: ListSlotHint<ArrayArgs<T.StringDouble.BuildArgs> | [readonly []]>;
 			readonly body: ListSlotHint<T.StatementBlock.BuildArgs | [readonly []]>;
@@ -6756,6 +7129,10 @@ export interface InterfaceDeclaration {
 			true
 		>;
 		readonly body: SlotHint<T.InterfaceBody>;
+		readonly $placed: {
+			readonly typeParameters: PlacedHint<T.InterfaceDeclaration.LooseConfig['typeParameters'], never, never>;
+			readonly extendsTypeClause: PlacedHint<T.InterfaceDeclaration.LooseConfig['extendsTypeClause'], never, never>;
+		};
 		readonly $listSlots: {
 			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs, true>;
 			readonly extendsTypeClause: ListSlotHint<T.ExtendsTypeClause.BuildArgs, true>;
@@ -6806,7 +7183,7 @@ export interface EnumDeclaration {
 		readonly body: NonEmptyArray<EnumBodyElement> | EnumBodyElements;
 	};
 	readonly __bareNodes__?: {
-		readonly body: _N26;
+		readonly body: _N32;
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W1;
@@ -6815,6 +7192,9 @@ export interface EnumDeclaration {
 		readonly const: SlotHint<NonNullable<T.EnumDeclaration.Config>['const'], true>;
 		readonly name: SlotHint<T.Identifier>;
 		readonly body: SlotHint<NonNullable<T.EnumDeclaration.Config>['body']>;
+		readonly $placed: {
+			readonly body: PlacedHint<T.EnumDeclaration.LooseConfig['body'], _N1, _N1>;
+		};
 		readonly $listSlots: {
 			readonly body: ListSlotHint<T.EnumBody.BuildArgs | [readonly []]>;
 		};
@@ -6840,13 +7220,16 @@ export interface EnumBody {
 		readonly elements?: NonEmptyArray<EnumBodyElement> | EnumBodyElements;
 	};
 	readonly __bareNodes__?: {
-		readonly elements: _N26;
+		readonly elements: _N32;
 	};
 	readonly __slotHints__?: {
 		readonly elements: SlotHint<
 			Exclude<NonNullable<T.EnumBodyElements>, readonly unknown[]> | ReturnType<T.EnumBody['elements']>,
 			true
 		>;
+		readonly $placed: {
+			readonly elements: PlacedHint<T.EnumBody.LooseConfig['elements'], _N1, _N1>;
+		};
 		readonly $listView: ListViewHint<
 			T.EnumBodyElement,
 			{
@@ -6885,7 +7268,7 @@ export interface EnumAssignment {
 		readonly name: BareArray<StringDouble, 'elements'>;
 	};
 	readonly __bareNodes__?: {
-		readonly name: _N23;
+		readonly name: _N28;
 		readonly value: never;
 	};
 	readonly __refusedWords__?: {
@@ -6894,6 +7277,9 @@ export interface EnumAssignment {
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>;
 		readonly value: SlotHint<NonNullable<T.EnumAssignment.Config>['value']>;
+		readonly $placed: {
+			readonly name: PlacedHint<T.EnumAssignment.LooseConfig['name'], _N1, never>;
+		};
 		readonly $listSlots: {
 			readonly name: ListSlotHint<ArrayArgs<T.StringDouble.BuildArgs> | [readonly []]>;
 		};
@@ -6954,7 +7340,7 @@ export interface TypeAliasDeclaration {
 		readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi;
 	};
 	readonly __bareNodes__?: {
-		readonly value: _N20;
+		readonly value: _N25;
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W1;
@@ -6972,6 +7358,10 @@ export interface TypeAliasDeclaration {
 		>;
 		readonly value: SlotHint<NonNullable<T.TypeAliasDeclaration.Config>['value']>;
 		readonly terminator: SlotHint<NonNullable<T.TypeAliasDeclaration.Options>['terminator']>;
+		readonly $placed: {
+			readonly typeParameters: PlacedHint<T.TypeAliasDeclaration.LooseConfig['typeParameters'], never, never>;
+			readonly value: PlacedHint<T.TypeAliasDeclaration.LooseConfig['value'], _N29, never>;
+		};
 		readonly $listSlots: {
 			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs, true>;
 		};
@@ -7041,9 +7431,9 @@ export interface RequiredParameter {
 		readonly override?: 'override' | 'override';
 	};
 	readonly __bareNodes__?: {
-		readonly attributes: _N14;
-		readonly name: _N12;
-		readonly type: _N20;
+		readonly attributes: _N17;
+		readonly name: _N15;
+		readonly type: _N25;
 		readonly value: never;
 	};
 	readonly __refusedWords__?: {
@@ -7064,6 +7454,11 @@ export interface RequiredParameter {
 		readonly name: SlotHint<T.Pattern>;
 		readonly type: SlotHint<NonNullable<T.RequiredParameter.Config>['type'], true>;
 		readonly value: SlotHint<NonNullable<T.RequiredParameter.Config>['value'], true>;
+		readonly $placed: {
+			readonly attributes: PlacedHint<T.RequiredParameter.LooseConfig['attributes'], _N1, _N1>;
+			readonly name: PlacedHint<T.RequiredParameter.LooseConfig['name'], _N10, never>;
+			readonly type: PlacedHint<T.RequiredParameter.LooseConfig['type'], _N23, never>;
+		};
 	};
 	readonly attributes: () => readonly (
 		| Identifier
@@ -7143,9 +7538,9 @@ export interface OptionalParameter {
 		readonly override?: 'override' | 'override';
 	};
 	readonly __bareNodes__?: {
-		readonly attributes: _N14;
-		readonly name: _N12;
-		readonly type: _N20;
+		readonly attributes: _N17;
+		readonly name: _N15;
+		readonly type: _N25;
 		readonly value: never;
 	};
 	readonly __refusedWords__?: {
@@ -7166,6 +7561,11 @@ export interface OptionalParameter {
 		readonly name: SlotHint<NonNullable<T.OptionalParameter.Config>['name']>;
 		readonly type: SlotHint<NonNullable<T.OptionalParameter.Config>['type'], true>;
 		readonly value: SlotHint<NonNullable<T.OptionalParameter.Config>['value'], true>;
+		readonly $placed: {
+			readonly attributes: PlacedHint<T.OptionalParameter.LooseConfig['attributes'], _N1, _N1>;
+			readonly name: PlacedHint<T.OptionalParameter.LooseConfig['name'], _N10, never>;
+			readonly type: PlacedHint<T.OptionalParameter.LooseConfig['type'], _N23, never>;
+		};
 	};
 	readonly attributes: () => readonly (
 		| Identifier
@@ -7222,7 +7622,7 @@ export interface TypeAnnotation {
 			| Type;
 	};
 	readonly __bareNodes__?: {
-		readonly type: _N20;
+		readonly type: _N25;
 	};
 	readonly __refusedWords__?: {
 		readonly type: _W1;
@@ -7232,6 +7632,9 @@ export interface TypeAnnotation {
 	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<NonNullable<T.Type>>;
+		readonly $placed: {
+			readonly type: PlacedHint<T.TypeAnnotation.LooseConfig['type'], _N29, never>;
+		};
 	};
 	readonly type: () => Type;
 }
@@ -7268,6 +7671,9 @@ export interface AssertsAnnotation {
 	};
 	readonly __slotHints__?: {
 		readonly asserts: SlotHint<T.Asserts>;
+		readonly $placed: {
+			readonly asserts: PlacedHint<T.AssertsAnnotation.LooseConfig['asserts'], _N33, never>;
+		};
 	};
 	readonly asserts: () => Asserts;
 }
@@ -7287,8 +7693,8 @@ export interface TupleParameter {
 		readonly type: TypeAnnotation;
 	};
 	readonly __bareNodes__?: {
-		readonly name: _N27;
-		readonly type: _N20;
+		readonly name: _N34;
+		readonly type: _N25;
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W1;
@@ -7299,6 +7705,10 @@ export interface TupleParameter {
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Identifier | T.RestPattern>;
 		readonly type: SlotHint<NonNullable<T.TupleParameter.Config>['type']>;
+		readonly $placed: {
+			readonly name: PlacedHint<T.TupleParameter.LooseConfig['name'], _N10, never>;
+			readonly type: PlacedHint<T.TupleParameter.LooseConfig['type'], _N23, never>;
+		};
 	};
 	readonly name: () => Identifier | RestPattern;
 	readonly type: () => Type;
@@ -7319,7 +7729,7 @@ export interface OptionalTupleParameter {
 		readonly type: TypeAnnotation;
 	};
 	readonly __bareNodes__?: {
-		readonly type: _N20;
+		readonly type: _N25;
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W1;
@@ -7330,6 +7740,9 @@ export interface OptionalTupleParameter {
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Identifier>;
 		readonly type: SlotHint<NonNullable<T.OptionalTupleParameter.Config>['type']>;
+		readonly $placed: {
+			readonly type: PlacedHint<T.OptionalTupleParameter.LooseConfig['type'], _N23, never>;
+		};
 	};
 	readonly name: () => Identifier;
 	readonly type: () => Type;
@@ -7372,7 +7785,7 @@ export interface OptionalType {
 			| Type;
 	};
 	readonly __bareNodes__?: {
-		readonly type: _N20;
+		readonly type: _N25;
 	};
 	readonly __refusedWords__?: {
 		readonly type: _W1;
@@ -7382,6 +7795,9 @@ export interface OptionalType {
 	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<NonNullable<T.Type>>;
+		readonly $placed: {
+			readonly type: PlacedHint<T.OptionalType.LooseConfig['type'], _N29, never>;
+		};
 	};
 	readonly type: () => Type;
 }
@@ -7423,7 +7839,7 @@ export interface RestType {
 			| Type;
 	};
 	readonly __bareNodes__?: {
-		readonly type: _N20;
+		readonly type: _N25;
 	};
 	readonly __refusedWords__?: {
 		readonly type: _W1;
@@ -7433,6 +7849,9 @@ export interface RestType {
 	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<NonNullable<T.Type>>;
+		readonly $placed: {
+			readonly type: PlacedHint<T.RestType.LooseConfig['type'], _N29, never>;
+		};
 	};
 	readonly type: () => Type;
 }
@@ -7491,8 +7910,8 @@ export interface ConstructorType {
 		readonly parameters: BareArray<FormalParametersElements, 'item'> | readonly [];
 	};
 	readonly __bareNodes__?: {
-		readonly parameters: _N17;
-		readonly type: _N20;
+		readonly parameters: _N21;
+		readonly type: _N25;
 	};
 	readonly __refusedWords__?: {
 		readonly type: _W1;
@@ -7509,6 +7928,11 @@ export interface ConstructorType {
 		>;
 		readonly parameters: SlotHint<NonNullable<T.ConstructorType.Config>['parameters']>;
 		readonly type: SlotHint<NonNullable<T.ConstructorType.Config>['type']>;
+		readonly $placed: {
+			readonly typeParameters: PlacedHint<T.ConstructorType.LooseConfig['typeParameters'], never, never>;
+			readonly parameters: PlacedHint<T.ConstructorType.LooseConfig['parameters'], _N10, _N10>;
+			readonly type: PlacedHint<T.ConstructorType.LooseConfig['type'], _N29, never>;
+		};
 		readonly $listSlots: {
 			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs, true>;
 			readonly parameters: ListSlotHint<T.FormalParametersElements.BuildArgs | [] | [readonly []]>;
@@ -7557,7 +7981,7 @@ export interface TemplateType {
 			| Type;
 	};
 	readonly __bareNodes__?: {
-		readonly type: _N20;
+		readonly type: _N25;
 	};
 	readonly __refusedWords__?: {
 		readonly type: _W1;
@@ -7567,6 +7991,9 @@ export interface TemplateType {
 	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<NonNullable<T.Type>>;
+		readonly $placed: {
+			readonly type: PlacedHint<T.TemplateType.LooseConfig['type'], _N29, never>;
+		};
 	};
 	readonly type: () => Type;
 }
@@ -7578,10 +8005,13 @@ export interface TemplateLiteralType {
 		readonly _elements: 'elements';
 	};
 	readonly __bareNodes__?: {
-		readonly elements: _N28;
+		readonly elements: _N35;
 	};
 	readonly __slotHints__?: {
 		readonly elements: SlotHint<(T.TemplateChars | T.EscapeSequence | T.TemplateType)[], false, true>;
+		readonly $placed: {
+			readonly elements: PlacedHint<T.TemplateLiteralType.LooseConfig['elements'], _N23, _N23>;
+		};
 	};
 	readonly elements: () => readonly (TemplateChars | EscapeSequence | TemplateType)[];
 }
@@ -7625,7 +8055,7 @@ export interface InferType {
 			| Type;
 	};
 	readonly __bareNodes__?: {
-		readonly bounds: _N20;
+		readonly bounds: _N25;
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W1;
@@ -7637,6 +8067,9 @@ export interface InferType {
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Identifier>;
 		readonly bounds: SlotHint<NonNullable<T.InferType.Config>['bounds'], true>;
+		readonly $placed: {
+			readonly bounds: PlacedHint<T.InferType.LooseConfig['bounds'], _N29, never>;
+		};
 	};
 	readonly name: () => Identifier;
 	readonly bounds: () => Type | undefined;
@@ -7769,10 +8202,10 @@ export interface ConditionalType {
 			| Type;
 	};
 	readonly __bareNodes__?: {
-		readonly check_type: _N20;
-		readonly extends_type: _N20;
-		readonly consequence: _N20;
-		readonly alternative: _N20;
+		readonly check_type: _N25;
+		readonly extends_type: _N25;
+		readonly consequence: _N25;
+		readonly alternative: _N25;
 	};
 	readonly __refusedWords__?: {
 		readonly checkType: _W1;
@@ -7791,6 +8224,12 @@ export interface ConditionalType {
 		readonly extendsType: SlotHint<NonNullable<T.ConditionalType.Config>['extendsType']>;
 		readonly consequence: SlotHint<NonNullable<T.ConditionalType.Config>['consequence']>;
 		readonly alternative: SlotHint<NonNullable<T.ConditionalType.Config>['alternative']>;
+		readonly $placed: {
+			readonly checkType: PlacedHint<T.ConditionalType.LooseConfig['checkType'], _N29, never>;
+			readonly extendsType: PlacedHint<T.ConditionalType.LooseConfig['extendsType'], _N29, never>;
+			readonly consequence: PlacedHint<T.ConditionalType.LooseConfig['consequence'], _N29, never>;
+			readonly alternative: PlacedHint<T.ConditionalType.LooseConfig['alternative'], _N29, never>;
+		};
 	};
 	readonly checkType: () => Type;
 	readonly extendsType: () => Type;
@@ -7813,11 +8252,41 @@ export interface GenericType {
 		readonly type_arguments: TypeArguments;
 	};
 	readonly __looseHints__?: {
-		readonly type_arguments: NonEmptyArray<Type> | Types;
+		readonly type_arguments:
+			| NonEmptyArray<
+					| KindEnum<
+							| 'any'
+							| 'number'
+							| 'boolean'
+							| 'string'
+							| 'symbol'
+							| 'unique symbol'
+							| 'void'
+							| 'unknown'
+							| 'never'
+							| 'object'
+							| 'this'
+							| 'const',
+							| TSKindId.AnyKeyword
+							| TSKindId.NumberKeyword
+							| TSKindId.BooleanKeyword
+							| TSKindId.StringKeyword
+							| TSKindId.SymbolKeyword
+							| TSKindId.Unique
+							| TSKindId.VoidKeyword
+							| TSKindId.UnknownKeyword
+							| TSKindId.NeverKeyword
+							| TSKindId.ObjectKeyword
+							| TSKindId.ThisKeyword
+							| TSKindId.ConstKeyword
+					  >
+					| Type
+			  >
+			| Types;
 	};
 	readonly __bareNodes__?: {
 		readonly type: never;
-		readonly type_arguments: _N20;
+		readonly type_arguments: _N25;
 	};
 	readonly __refusedWords__?: {
 		readonly type: _W1;
@@ -7828,6 +8297,9 @@ export interface GenericType {
 	readonly __slotHints__?: {
 		readonly type: SlotHint<T.Identifier | T.QualifiedIdentifier>;
 		readonly typeArguments: SlotHint<NonNullable<T.GenericType.Config>['typeArguments']>;
+		readonly $placed: {
+			readonly typeArguments: PlacedHint<T.GenericType.LooseConfig['typeArguments'], _N23, _N23>;
+		};
 		readonly $listSlots: {
 			readonly typeArguments: ListSlotHint<T.TypeArguments.BuildArgs>;
 		};
@@ -7915,7 +8387,7 @@ export interface TypePredicate {
 	};
 	readonly __bareNodes__?: {
 		readonly parameter: never;
-		readonly type: _N20;
+		readonly type: _N25;
 	};
 	readonly __refusedWords__?: {
 		readonly parameter: _W5;
@@ -7928,6 +8400,9 @@ export interface TypePredicate {
 	readonly __slotHints__?: {
 		readonly parameter: SlotHint<NonNullable<T.TypePredicate.Config>['parameter']>;
 		readonly type: SlotHint<NonNullable<T.TypePredicate.Config>['type']>;
+		readonly $placed: {
+			readonly type: PlacedHint<T.TypePredicate.LooseConfig['type'], _N29, never>;
+		};
 	};
 	readonly parameter: () =>
 		| Identifier
@@ -8052,7 +8527,7 @@ export interface TypeQuerySubscriptExpression {
 	};
 	readonly __bareNodes__?: {
 		readonly object: never;
-		readonly index: _N1;
+		readonly index: _N2;
 	};
 	readonly __refusedWords__?: {
 		readonly object: _W1;
@@ -8064,6 +8539,9 @@ export interface TypeQuerySubscriptExpression {
 		readonly object: SlotHint<NonNullable<T.TypeQuerySubscriptExpression.Config>['object']>;
 		readonly optionalChain: SlotHint<NonNullable<T.TypeQuerySubscriptExpression.Config>['optionalChain'], true>;
 		readonly index: SlotHint<NonNullable<T.TypeQuerySubscriptExpression.Config>['index']>;
+		readonly $placed: {
+			readonly index: PlacedHint<T.TypeQuerySubscriptExpression.LooseConfig['index'], never, never>;
+		};
 		readonly $listSlots: {
 			readonly index: ListSlotHint<ArrayArgs<T.StringDouble.BuildArgs> | [readonly []]>;
 		};
@@ -8100,11 +8578,41 @@ export interface TypeQueryInstantiationExpression {
 		readonly type_arguments: TypeArguments;
 	};
 	readonly __looseHints__?: {
-		readonly type_arguments: NonEmptyArray<Type> | Types;
+		readonly type_arguments:
+			| NonEmptyArray<
+					| KindEnum<
+							| 'any'
+							| 'number'
+							| 'boolean'
+							| 'string'
+							| 'symbol'
+							| 'unique symbol'
+							| 'void'
+							| 'unknown'
+							| 'never'
+							| 'object'
+							| 'this'
+							| 'const',
+							| TSKindId.AnyKeyword
+							| TSKindId.NumberKeyword
+							| TSKindId.BooleanKeyword
+							| TSKindId.StringKeyword
+							| TSKindId.SymbolKeyword
+							| TSKindId.Unique
+							| TSKindId.VoidKeyword
+							| TSKindId.UnknownKeyword
+							| TSKindId.NeverKeyword
+							| TSKindId.ObjectKeyword
+							| TSKindId.ThisKeyword
+							| TSKindId.ConstKeyword
+					  >
+					| Type
+			  >
+			| Types;
 	};
 	readonly __bareNodes__?: {
 		readonly function: never;
-		readonly type_arguments: _N20;
+		readonly type_arguments: _N25;
 	};
 	readonly __refusedWords__?: {
 		readonly function: _W1;
@@ -8115,6 +8623,9 @@ export interface TypeQueryInstantiationExpression {
 	readonly __slotHints__?: {
 		readonly function: SlotHint<T.Identifier | T.TypeQueryMemberExpression | T.TypeQuerySubscriptExpression>;
 		readonly typeArguments: SlotHint<NonNullable<T.TypeQueryInstantiationExpression.Config>['typeArguments']>;
+		readonly $placed: {
+			readonly typeArguments: PlacedHint<T.TypeQueryInstantiationExpression.LooseConfig['typeArguments'], _N23, _N23>;
+		};
 		readonly $listSlots: {
 			readonly typeArguments: ListSlotHint<T.TypeArguments.BuildArgs>;
 		};
@@ -8210,7 +8721,7 @@ export interface IndexTypeQuery {
 			| InferType;
 	};
 	readonly __bareNodes__?: {
-		readonly type: _N20;
+		readonly type: _N25;
 	};
 	readonly __refusedWords__?: {
 		readonly type: _W1;
@@ -8220,6 +8731,9 @@ export interface IndexTypeQuery {
 	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<NonNullable<T.PrimaryType | T.ReadonlyType | T.InferType>>;
+		readonly $placed: {
+			readonly type: PlacedHint<T.IndexTypeQuery.LooseConfig['type'], _N29, never>;
+		};
 	};
 	readonly type: () => PrimaryType | ReadonlyType | InferType;
 }
@@ -8291,8 +8805,8 @@ export interface LookupType {
 			| Type;
 	};
 	readonly __bareNodes__?: {
-		readonly object_type: _N20;
-		readonly index_type: _N20;
+		readonly object_type: _N25;
+		readonly index_type: _N25;
 	};
 	readonly __refusedWords__?: {
 		readonly objectType: _W1;
@@ -8305,6 +8819,10 @@ export interface LookupType {
 	readonly __slotHints__?: {
 		readonly objectType: SlotHint<NonNullable<T.LookupType.Config>['objectType']>;
 		readonly indexType: SlotHint<NonNullable<T.LookupType.Config>['indexType']>;
+		readonly $placed: {
+			readonly objectType: PlacedHint<T.LookupType.LooseConfig['objectType'], _N29, never>;
+			readonly indexType: PlacedHint<T.LookupType.LooseConfig['indexType'], _N29, never>;
+		};
 	};
 	readonly objectType: () => PrimaryType;
 	readonly indexType: () => Type;
@@ -8343,7 +8861,7 @@ export interface LiteralType {
 		readonly content: BareArray<StringDouble, 'elements'>;
 	};
 	readonly __bareNodes__?: {
-		readonly content: _N1;
+		readonly content: _N2;
 	};
 	readonly __slotHints__?: {
 		readonly content: SlotHint<
@@ -8357,6 +8875,9 @@ export interface LiteralType {
 				| TSKindId.Undefined
 			>
 		>;
+		readonly $placed: {
+			readonly content: PlacedHint<T.LiteralType.LooseConfig['content'], never, never>;
+		};
 		readonly $listSlots: {
 			readonly content: ListSlotHint<ArrayArgs<T.StringDouble.BuildArgs> | [readonly []]>;
 		};
@@ -8408,7 +8929,7 @@ export interface ParenthesizedType {
 			| Type;
 	};
 	readonly __bareNodes__?: {
-		readonly type: _N20;
+		readonly type: _N25;
 	};
 	readonly __refusedWords__?: {
 		readonly type: _W1;
@@ -8418,6 +8939,9 @@ export interface ParenthesizedType {
 	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<NonNullable<T.Type>>;
+		readonly $placed: {
+			readonly type: PlacedHint<T.ParenthesizedType.LooseConfig['type'], _N29, never>;
+		};
 	};
 	readonly type: () => Type;
 }
@@ -8435,16 +8959,49 @@ export interface TypeArguments {
 		readonly types: Types;
 	};
 	readonly __looseHints__?: {
-		readonly types: NonEmptyArray<Type> | Types;
+		readonly types:
+			| NonEmptyArray<
+					| KindEnum<
+							| 'any'
+							| 'number'
+							| 'boolean'
+							| 'string'
+							| 'symbol'
+							| 'unique symbol'
+							| 'void'
+							| 'unknown'
+							| 'never'
+							| 'object'
+							| 'this'
+							| 'const',
+							| TSKindId.AnyKeyword
+							| TSKindId.NumberKeyword
+							| TSKindId.BooleanKeyword
+							| TSKindId.StringKeyword
+							| TSKindId.SymbolKeyword
+							| TSKindId.Unique
+							| TSKindId.VoidKeyword
+							| TSKindId.UnknownKeyword
+							| TSKindId.NeverKeyword
+							| TSKindId.ObjectKeyword
+							| TSKindId.ThisKeyword
+							| TSKindId.ConstKeyword
+					  >
+					| Type
+			  >
+			| Types;
 	};
 	readonly __bareNodes__?: {
-		readonly types: _N20;
+		readonly types: _N25;
 	};
 	readonly __shadowedTexts__?: {
 		readonly types: _W3;
 	};
 	readonly __slotHints__?: {
 		readonly types: SlotHint<NonNullable<T.Types>>;
+		readonly $placed: {
+			readonly types: PlacedHint<T.TypeArguments.LooseConfig['types'], _N23, _N23>;
+		};
 		readonly $listView: ListViewHint<
 			T.Type,
 			{
@@ -8494,13 +9051,16 @@ export interface ObjectType {
 			| ObjectTypeContent;
 	};
 	readonly __bareNodes__?: {
-		readonly members: _N29;
+		readonly members: _N36;
 	};
 	readonly __slotHints__?: {
 		readonly members: SlotHint<
 			Exclude<NonNullable<ConfigOf<T.ObjectType>>['members'], readonly unknown[]> | ReturnType<T.ObjectType['members']>,
 			true
 		>;
+		readonly $placed: {
+			readonly members: PlacedHint<T.ObjectType.LooseConfig['members'], _N1, _N1>;
+		};
 		readonly $listSlots: {
 			readonly members: ListSlotHint<T.ObjectTypeContent.BuildArgs, true>;
 		};
@@ -8537,8 +9097,8 @@ export interface CallSignature {
 		readonly parameters: BareArray<FormalParametersElements, 'item'> | readonly [];
 	};
 	readonly __bareNodes__?: {
-		readonly parameters: _N17;
-		readonly return_type: _N18;
+		readonly parameters: _N21;
+		readonly return_type: _N22;
 	};
 	readonly __slotHints__?: {
 		readonly typeParameters: SlotHint<
@@ -8548,6 +9108,11 @@ export interface CallSignature {
 		>;
 		readonly parameters: SlotHint<NonNullable<T.CallSignature.Config>['parameters']>;
 		readonly returnType: SlotHint<T.TypeAnnotation | T.AssertsAnnotation | T.TypePredicateAnnotation, true>;
+		readonly $placed: {
+			readonly typeParameters: PlacedHint<T.CallSignature.LooseConfig['typeParameters'], never, never>;
+			readonly parameters: PlacedHint<T.CallSignature.LooseConfig['parameters'], _N10, _N10>;
+			readonly returnType: PlacedHint<T.CallSignature.LooseConfig['returnType'], _N23, never>;
+		};
 		readonly $listSlots: {
 			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs, true>;
 			readonly parameters: ListSlotHint<T.FormalParametersElements.BuildArgs | [] | [readonly []]>;
@@ -8595,8 +9160,8 @@ export interface PropertySignature {
 		readonly name: BareArray<StringDouble, 'elements'>;
 	};
 	readonly __bareNodes__?: {
-		readonly name: _N23;
-		readonly type: _N20;
+		readonly name: _N28;
+		readonly type: _N25;
 	};
 	readonly __shadowedTexts__?: {
 		readonly type: _W3;
@@ -8609,6 +9174,10 @@ export interface PropertySignature {
 		readonly name: SlotHint<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>;
 		readonly optional: SlotHint<NonNullable<T.PropertySignature.Config>['optional'], true>;
 		readonly type: SlotHint<NonNullable<T.PropertySignature.Config>['type'], true>;
+		readonly $placed: {
+			readonly name: PlacedHint<T.PropertySignature.LooseConfig['name'], _N1, never>;
+			readonly type: PlacedHint<T.PropertySignature.LooseConfig['type'], _N23, never>;
+		};
 		readonly $listSlots: {
 			readonly name: ListSlotHint<ArrayArgs<T.StringDouble.BuildArgs> | [readonly []]>;
 		};
@@ -8643,6 +9212,9 @@ export interface TypeParameters {
 	};
 	readonly __slotHints__?: {
 		readonly elements: SlotHint<NonNullable<T.TypeParametersElements>>;
+		readonly $placed: {
+			readonly elements: PlacedHint<T.TypeParameters.LooseConfig['elements'], never, never>;
+		};
 		readonly $listView: ListViewHint<
 			T.TypeParameter | T.Identifier,
 			{
@@ -8676,7 +9248,7 @@ export interface TypeParameter {
 		readonly default: DefaultType;
 	};
 	readonly __bareNodes__?: {
-		readonly default: _N20;
+		readonly default: _N25;
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W1;
@@ -8690,6 +9262,10 @@ export interface TypeParameter {
 		readonly name: SlotHint<T.Identifier>;
 		readonly constraint: SlotHint<T.Constraint, true>;
 		readonly default: SlotHint<NonNullable<T.TypeParameter.Config>['default'], true>;
+		readonly $placed: {
+			readonly constraint: PlacedHint<T.TypeParameter.LooseConfig['constraint'], _N23, never>;
+			readonly default: PlacedHint<T.TypeParameter.LooseConfig['default'], _N23, never>;
+		};
 	};
 	readonly const: () => boolean;
 	readonly name: () => Identifier;
@@ -8734,7 +9310,7 @@ export interface DefaultType {
 			| Type;
 	};
 	readonly __bareNodes__?: {
-		readonly type: _N20;
+		readonly type: _N25;
 	};
 	readonly __refusedWords__?: {
 		readonly type: _W1;
@@ -8744,6 +9320,9 @@ export interface DefaultType {
 	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<NonNullable<T.Type>>;
+		readonly $placed: {
+			readonly type: PlacedHint<T.DefaultType.LooseConfig['type'], _N29, never>;
+		};
 	};
 	readonly type: () => Type;
 }
@@ -8791,7 +9370,7 @@ export interface Constraint {
 		readonly operator?: TSKindId.ExtendsKeyword | TSKindId.Colon;
 	};
 	readonly __bareNodes__?: {
-		readonly type: _N20;
+		readonly type: _N25;
 	};
 	readonly __refusedWords__?: {
 		readonly type: _W1;
@@ -8802,6 +9381,9 @@ export interface Constraint {
 	readonly __slotHints__?: {
 		readonly type: SlotHint<NonNullable<T.Type>>;
 		readonly operator: SlotHint<NonNullable<T.Constraint.Options>['operator']>;
+		readonly $placed: {
+			readonly type: PlacedHint<T.Constraint.LooseConfig['type'], _N29, never>;
+		};
 	};
 	readonly operator: () => TSKindId.ExtendsKeyword | TSKindId.Colon;
 	readonly type: () => Type;
@@ -8835,8 +9417,8 @@ export interface ConstructSignature {
 		readonly parameters: BareArray<FormalParametersElements, 'item'> | readonly [];
 	};
 	readonly __bareNodes__?: {
-		readonly parameters: _N17;
-		readonly type: _N20;
+		readonly parameters: _N21;
+		readonly type: _N25;
 	};
 	readonly __shadowedTexts__?: {
 		readonly type: _W3;
@@ -8850,6 +9432,11 @@ export interface ConstructSignature {
 		>;
 		readonly parameters: SlotHint<NonNullable<T.ConstructSignature.Config>['parameters']>;
 		readonly type: SlotHint<NonNullable<T.ConstructSignature.Config>['type'], true>;
+		readonly $placed: {
+			readonly typeParameters: PlacedHint<T.ConstructSignature.LooseConfig['typeParameters'], never, never>;
+			readonly parameters: PlacedHint<T.ConstructSignature.LooseConfig['parameters'], _N10, _N10>;
+			readonly type: PlacedHint<T.ConstructSignature.LooseConfig['type'], _N23, never>;
+		};
 		readonly $listSlots: {
 			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs, true>;
 			readonly parameters: ListSlotHint<T.FormalParametersElements.BuildArgs | [] | [readonly []]>;
@@ -8909,8 +9496,8 @@ export interface IndexSignature {
 		readonly type: TypeAnnotation;
 	};
 	readonly __bareNodes__?: {
-		readonly index_type: _N20;
-		readonly type: _N20;
+		readonly index_type: _N25;
+		readonly type: _N25;
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W2;
@@ -8925,6 +9512,10 @@ export interface IndexSignature {
 		readonly name: SlotHint<T.Identifier>;
 		readonly indexType: SlotHint<NonNullable<T.IndexSignature.Config>['indexType']>;
 		readonly type: SlotHint<NonNullable<T.IndexSignature.Config>['type']>;
+		readonly $placed: {
+			readonly indexType: PlacedHint<T.IndexSignature.LooseConfig['indexType'], _N29, never>;
+			readonly type: PlacedHint<T.IndexSignature.LooseConfig['type'], _N23, never>;
+		};
 	};
 	readonly readonly: () => boolean;
 	readonly name: () => Identifier;
@@ -8969,7 +9560,7 @@ export interface ArrayType {
 			| PrimaryType;
 	};
 	readonly __bareNodes__?: {
-		readonly element: _N20;
+		readonly element: _N25;
 	};
 	readonly __refusedWords__?: {
 		readonly element: _W1;
@@ -8979,6 +9570,9 @@ export interface ArrayType {
 	};
 	readonly __slotHints__?: {
 		readonly element: SlotHint<NonNullable<T.PrimaryType>>;
+		readonly $placed: {
+			readonly element: PlacedHint<T.ArrayType.LooseConfig['element'], _N29, never>;
+		};
 	};
 	readonly element: () => PrimaryType;
 }
@@ -8999,11 +9593,43 @@ export interface TupleType {
 	};
 	readonly __looseHints__?: {
 		readonly tuple_type_members?:
-			| NonEmptyArray<TupleParameter | OptionalTupleParameter | OptionalType | RestType | Type>
+			| NonEmptyArray<
+					| KindEnum<
+							| 'any'
+							| 'number'
+							| 'boolean'
+							| 'string'
+							| 'symbol'
+							| 'unique symbol'
+							| 'void'
+							| 'unknown'
+							| 'never'
+							| 'object'
+							| 'this'
+							| 'const',
+							| TSKindId.AnyKeyword
+							| TSKindId.NumberKeyword
+							| TSKindId.BooleanKeyword
+							| TSKindId.StringKeyword
+							| TSKindId.SymbolKeyword
+							| TSKindId.Unique
+							| TSKindId.VoidKeyword
+							| TSKindId.UnknownKeyword
+							| TSKindId.NeverKeyword
+							| TSKindId.ObjectKeyword
+							| TSKindId.ThisKeyword
+							| TSKindId.ConstKeyword
+					  >
+					| TupleParameter
+					| OptionalTupleParameter
+					| OptionalType
+					| RestType
+					| Type
+			  >
 			| TupleTypeMembers;
 	};
 	readonly __bareNodes__?: {
-		readonly tuple_type_members: _N20;
+		readonly tuple_type_members: _N25;
 	};
 	readonly __shadowedTexts__?: {
 		readonly tupleTypeMembers: _W3;
@@ -9013,6 +9639,9 @@ export interface TupleType {
 			Exclude<NonNullable<T.TupleTypeMembers>, readonly unknown[]> | ReturnType<T.TupleType['tupleTypeMembers']>,
 			true
 		>;
+		readonly $placed: {
+			readonly tupleTypeMembers: PlacedHint<T.TupleType.LooseConfig['tupleTypeMembers'], _N23, _N23>;
+		};
 		readonly $listView: ListViewHint<
 			T.TupleParameter | T.OptionalTupleParameter | T.OptionalType | T.RestType | T.Type,
 			{
@@ -9067,7 +9696,7 @@ export interface ReadonlyType {
 			| InferType;
 	};
 	readonly __bareNodes__?: {
-		readonly type: _N20;
+		readonly type: _N25;
 	};
 	readonly __refusedWords__?: {
 		readonly type: _W1;
@@ -9077,6 +9706,9 @@ export interface ReadonlyType {
 	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<NonNullable<T.PrimaryType | T.ReadonlyType | T.InferType>>;
+		readonly $placed: {
+			readonly type: PlacedHint<T.ReadonlyType.LooseConfig['type'], _N29, never>;
+		};
 	};
 	readonly type: () => PrimaryType | ReadonlyType | InferType;
 }
@@ -9134,8 +9766,8 @@ export interface FunctionType {
 		readonly parameters: BareArray<FormalParametersElements, 'item'> | readonly [];
 	};
 	readonly __bareNodes__?: {
-		readonly parameters: _N17;
-		readonly return_type: _N20;
+		readonly parameters: _N21;
+		readonly return_type: _N25;
 	};
 	readonly __refusedWords__?: {
 		readonly returnType: _W1;
@@ -9151,6 +9783,11 @@ export interface FunctionType {
 		>;
 		readonly parameters: SlotHint<NonNullable<T.FunctionType.Config>['parameters']>;
 		readonly returnType: SlotHint<NonNullable<T.FunctionType.Config>['returnType']>;
+		readonly $placed: {
+			readonly typeParameters: PlacedHint<T.FunctionType.LooseConfig['typeParameters'], never, never>;
+			readonly parameters: PlacedHint<T.FunctionType.LooseConfig['parameters'], _N10, _N10>;
+			readonly returnType: PlacedHint<T.FunctionType.LooseConfig['returnType'], _N29, never>;
+		};
 		readonly $listSlots: {
 			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs, true>;
 			readonly parameters: ListSlotHint<T.FormalParametersElements.BuildArgs | [] | [readonly []]>;
@@ -9172,7 +9809,7 @@ export interface ExportSpecifiers {
 		readonly item: NonEmptyArray<T.ExportSpecifier | T.Identifier | T.String | TSKindId.DefaultKeyword>;
 	};
 	readonly __bareNodes__?: {
-		readonly item: _N2;
+		readonly item: _N3;
 	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<
@@ -9181,6 +9818,9 @@ export interface ExportSpecifiers {
 			true
 		>;
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
+		readonly $placed: {
+			readonly items: PlacedHint<T.ExportSpecifiers.LooseConfig['items'], never, never>;
+		};
 		readonly $listView: ListViewHint<
 			T.ExportSpecifier | T.Identifier | T.String | TSKindId.DefaultKeyword,
 			{
@@ -9199,11 +9839,14 @@ export interface ImportSpecifiers {
 		readonly _item: 'items';
 	};
 	readonly __bareNodes__?: {
-		readonly item: _N4;
+		readonly item: _N5;
 	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<NonEmptyArray<T.ImportSpecifier>, false, true>;
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
+		readonly $placed: {
+			readonly items: PlacedHint<T.ImportSpecifiers.LooseConfig['items'], never, never>;
+		};
 		readonly $listView: ListViewHint<
 			T.ImportSpecifier,
 			{
@@ -9222,11 +9865,14 @@ export interface FormalParametersElements {
 		readonly _item: 'items';
 	};
 	readonly __bareNodes__?: {
-		readonly item: _N30;
+		readonly item: _N37;
 	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<NonEmptyArray<T.RequiredParameter | T.OptionalParameter>, false, true>;
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
+		readonly $placed: {
+			readonly items: PlacedHint<T.FormalParametersElements.LooseConfig['items'], _N10, _N10>;
+		};
 		readonly $listView: ListViewHint<
 			T.RequiredParameter | T.OptionalParameter,
 			{
@@ -9247,10 +9893,13 @@ export interface EnumBodyElementName {
 		readonly name: BareArray<StringDouble, 'elements'>;
 	};
 	readonly __bareNodes__?: {
-		readonly name: _N23;
+		readonly name: _N28;
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>;
+		readonly $placed: {
+			readonly name: PlacedHint<T.EnumBodyElementName.LooseConfig['name'], _N1, never>;
+		};
 		readonly $listSlots: {
 			readonly name: ListSlotHint<ArrayArgs<T.StringDouble.BuildArgs> | [readonly []]>;
 		};
@@ -9266,11 +9915,14 @@ export interface EnumBodyElements {
 		readonly _item: 'items';
 	};
 	readonly __bareNodes__?: {
-		readonly item: _N26;
+		readonly item: _N32;
 	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<NonEmptyArray<T.EnumBodyElement>, false, true>;
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
+		readonly $placed: {
+			readonly items: PlacedHint<T.EnumBodyElements.LooseConfig['items'], _N1, _N1>;
+		};
 		readonly $listView: ListViewHint<
 			T.EnumBodyElement,
 			{
@@ -9289,7 +9941,7 @@ export interface Types {
 		readonly _item: 'items';
 	};
 	readonly __bareNodes__?: {
-		readonly item: _N20;
+		readonly item: _N25;
 	};
 	readonly __refusedWords__?: {
 		readonly items: _W1;
@@ -9300,6 +9952,9 @@ export interface Types {
 	readonly __slotHints__?: {
 		readonly items: SlotHint<NonEmptyArray<T.Type>, false, true>;
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
+		readonly $placed: {
+			readonly items: PlacedHint<T.Types.LooseConfig['items'], _N29, _N29>;
+		};
 		readonly $listView: ListViewHint<
 			T.Type,
 			{
@@ -9323,6 +9978,9 @@ export interface TypeParametersElements {
 	readonly __slotHints__?: {
 		readonly items: SlotHint<NonEmptyArray<T.TypeParameter | T.Identifier>, false, true>;
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
+		readonly $placed: {
+			readonly items: PlacedHint<T.TypeParametersElements.LooseConfig['items'], never, never>;
+		};
 		readonly $listView: ListViewHint<
 			T.TypeParameter | T.Identifier,
 			{
@@ -9341,7 +9999,7 @@ export interface TupleTypeMembers {
 		readonly _item: 'items';
 	};
 	readonly __bareNodes__?: {
-		readonly item: _N20;
+		readonly item: _N25;
 	};
 	readonly __refusedWords__?: {
 		readonly items: _W1;
@@ -9356,6 +10014,9 @@ export interface TupleTypeMembers {
 			true
 		>;
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
+		readonly $placed: {
+			readonly items: PlacedHint<T.TupleTypeMembers.LooseConfig['items'], _N29, _N29>;
+		};
 		readonly $listView: ListViewHint<
 			T.TupleParameter | T.OptionalTupleParameter | T.OptionalType | T.RestType | T.Type,
 			{
@@ -9376,10 +10037,13 @@ export interface ImportClauseGroup {
 		readonly content: BareArray<NamedImports, 'import_specifiers'>;
 	};
 	readonly __bareNodes__?: {
-		readonly content: _N3;
+		readonly content: _N4;
 	};
 	readonly __slotHints__?: {
 		readonly content: SlotHint<T.NamespaceImport | T.NamedImports>;
+		readonly $placed: {
+			readonly content: PlacedHint<T.ImportClauseGroup.LooseConfig['content'], never, never>;
+		};
 		readonly $listSlots: {
 			readonly content: ListSlotHint<ArrayArgs<T.NamedImports.BuildArgs> | [readonly []]>;
 		};
@@ -9402,8 +10066,8 @@ export interface CatchClauseGroup {
 		readonly type: TypeAnnotation;
 	};
 	readonly __bareNodes__?: {
-		readonly parameter: _N13;
-		readonly type: _N20;
+		readonly parameter: _N16;
+		readonly type: _N25;
 	};
 	readonly __refusedWords__?: {
 		readonly parameter: _W1;
@@ -9414,6 +10078,10 @@ export interface CatchClauseGroup {
 	readonly __slotHints__?: {
 		readonly parameter: SlotHint<T.Identifier | T.ObjectPattern | T.ArrayPattern>;
 		readonly type: SlotHint<NonNullable<T.CatchClauseGroup.Config>['type'], true>;
+		readonly $placed: {
+			readonly parameter: PlacedHint<T.CatchClauseGroup.LooseConfig['parameter'], _N10, never>;
+			readonly type: PlacedHint<T.CatchClauseGroup.LooseConfig['type'], _N23, never>;
+		};
 	};
 	readonly parameter: () => Identifier | ObjectPattern | ArrayPattern;
 	readonly type: () => Type | undefined;
@@ -9426,10 +10094,13 @@ export interface GetAccessorSignature {
 		readonly _type: 'type';
 	};
 	readonly __bareNodes__?: {
-		readonly type: _N18;
+		readonly type: _N22;
 	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<T.TypeAnnotation | T.AssertsAnnotation | T.TypePredicateAnnotation, true>;
+		readonly $placed: {
+			readonly type: PlacedHint<T.GetAccessorSignature.LooseConfig['type'], _N23, never>;
+		};
 	};
 	readonly type: () => TypeAnnotation | AssertsAnnotation | TypePredicateAnnotation | undefined;
 }
@@ -9500,6 +10171,9 @@ export interface ImportTypeAttributes {
 			true
 		>;
 		readonly trailingComma: SlotHint<NonNullable<T.ImportTypeAttributes.Options>['trailingComma'], true>;
+		readonly $placed: {
+			readonly elements: PlacedHint<T.ImportTypeAttributes.LooseConfig['elements'], never, never>;
+		};
 		readonly $listView: ListViewHint<
 			{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String },
 			{
@@ -9543,12 +10217,42 @@ export interface ImportType {
 			readonly $type: TSKindId.Pair;
 			readonly key: () => Identifier | String;
 		}>;
-		readonly type_arguments?: NonEmptyArray<Type> | Types;
+		readonly type_arguments?:
+			| NonEmptyArray<
+					| KindEnum<
+							| 'any'
+							| 'number'
+							| 'boolean'
+							| 'string'
+							| 'symbol'
+							| 'unique symbol'
+							| 'void'
+							| 'unknown'
+							| 'never'
+							| 'object'
+							| 'this'
+							| 'const',
+							| TSKindId.AnyKeyword
+							| TSKindId.NumberKeyword
+							| TSKindId.BooleanKeyword
+							| TSKindId.StringKeyword
+							| TSKindId.SymbolKeyword
+							| TSKindId.Unique
+							| TSKindId.VoidKeyword
+							| TSKindId.UnknownKeyword
+							| TSKindId.NeverKeyword
+							| TSKindId.ObjectKeyword
+							| TSKindId.ThisKeyword
+							| TSKindId.ConstKeyword
+					  >
+					| Type
+			  >
+			| Types;
 	};
 	readonly __bareNodes__?: {
-		readonly source: _N1;
+		readonly source: _N2;
 		readonly qualifier: never;
-		readonly type_arguments: _N20;
+		readonly type_arguments: _N25;
 	};
 	readonly __shadowedTexts__?: {
 		readonly typeArguments: _W3;
@@ -9562,6 +10266,11 @@ export interface ImportType {
 			| ReturnType<T.ImportType['typeArguments']>,
 			true
 		>;
+		readonly $placed: {
+			readonly source: PlacedHint<T.ImportType.LooseConfig['source'], never, never>;
+			readonly attributes: PlacedHint<T.ImportType.LooseConfig['attributes'], never, never>;
+			readonly typeArguments: PlacedHint<T.ImportType.LooseConfig['typeArguments'], _N23, _N23>;
+		};
 		readonly $listSlots: {
 			readonly source: ListSlotHint<ArrayArgs<T.StringDouble.BuildArgs> | [readonly []]>;
 			readonly attributes: ListSlotHint<ArrayArgs<T.ImportAttributeElements.BuildArgs> | [readonly []]>;
@@ -9613,7 +10322,7 @@ export interface MappedTypeTypeParameter {
 			| Type;
 	};
 	readonly __bareNodes__?: {
-		readonly bounds: _N20;
+		readonly bounds: _N25;
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W1;
@@ -9625,6 +10334,9 @@ export interface MappedTypeTypeParameter {
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Identifier>;
 		readonly bounds: SlotHint<NonNullable<T.MappedTypeTypeParameter.Config>['bounds']>;
+		readonly $placed: {
+			readonly bounds: PlacedHint<T.MappedTypeTypeParameter.LooseConfig['bounds'], _N29, never>;
+		};
 	};
 	readonly name: () => Identifier;
 	readonly bounds: () => Type;
@@ -9733,9 +10445,9 @@ export interface MappedType {
 			| ObjectTypeContent;
 	};
 	readonly __bareNodes__?: {
-		readonly name_type: _N20;
-		readonly type: _N20;
-		readonly members: _N29;
+		readonly name_type: _N25;
+		readonly type: _N25;
+		readonly members: _N36;
 	};
 	readonly __refusedWords__?: {
 		readonly nameType: _W1;
@@ -9755,6 +10467,11 @@ export interface MappedType {
 			true
 		>;
 		readonly terminator: SlotHint<NonNullable<T.MappedType.Options>['terminator']>;
+		readonly $placed: {
+			readonly nameType: PlacedHint<T.MappedType.LooseConfig['nameType'], _N29, never>;
+			readonly type: PlacedHint<T.MappedType.LooseConfig['type'], _N23, never>;
+			readonly members: PlacedHint<T.MappedType.LooseConfig['members'], _N1, _N1>;
+		};
 		readonly $listSlots: {
 			readonly members: ListSlotHint<T.ObjectTypeContent.BuildArgs, true>;
 		};
@@ -9779,13 +10496,16 @@ export interface ForBinding {
 		readonly _name: 'name';
 	};
 	readonly __bareNodes__?: {
-		readonly name: _N13;
+		readonly name: _N16;
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Identifier | T.ObjectPattern | T.ArrayPattern>;
+		readonly $placed: {
+			readonly name: PlacedHint<T.ForBinding.LooseConfig['name'], _N10, never>;
+		};
 	};
 	readonly name: () => Identifier | ObjectPattern | ArrayPattern;
 }
@@ -9801,7 +10521,7 @@ export interface ObjectTypeContent {
 		readonly _item: 'items';
 	};
 	readonly __bareNodes__?: {
-		readonly item: _N29;
+		readonly item: _N36;
 	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<
@@ -9821,6 +10541,9 @@ export interface ObjectTypeContent {
 			Delimiter.None | Delimiter.Leading | Delimiter.Trailing | Delimiter.Both | Delimiter.TrailingIfBroken,
 			true
 		>;
+		readonly $placed: {
+			readonly items: PlacedHint<T.ObjectTypeContent.LooseConfig['items'], _N1, _N1>;
+		};
 		readonly $listView: ListViewHint<
 			| T.ExportStatement
 			| T.PropertySignature
@@ -10319,7 +11042,7 @@ export interface ClassBodyMemberMethod {
 		readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi | 0 | null;
 	};
 	readonly __bareNodes__?: {
-		readonly decorator: _N14;
+		readonly decorator: _N17;
 		readonly method_definition: never;
 	};
 	readonly __slotHints__?: {
@@ -10330,6 +11053,9 @@ export interface ClassBodyMemberMethod {
 		>;
 		readonly methodDefinition: SlotHint<T.MethodDefinition | T.ConstructorDeclaration>;
 		readonly terminator: SlotHint<NonNullable<T.ClassBodyMemberMethod.Options>['terminator'], true>;
+		readonly $placed: {
+			readonly decorators: PlacedHint<T.ClassBodyMemberMethod.LooseConfig['decorators'], _N1, _N1>;
+		};
 	};
 	readonly decorators: () => readonly (
 		| Identifier
@@ -10381,13 +11107,16 @@ export interface ClassBodyMemberDeclaration {
 		readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi | TSKindId.Comma;
 	};
 	readonly __bareNodes__?: {
-		readonly member: _N31;
+		readonly member: _N38;
 	};
 	readonly __slotHints__?: {
 		readonly member: SlotHint<
 			T.AbstractMethodSignature | T.IndexSignature | T.MethodSignature | T.PublicFieldDefinition
 		>;
 		readonly terminator: SlotHint<NonNullable<T.ClassBodyMemberDeclaration.Options>['terminator']>;
+		readonly $placed: {
+			readonly member: PlacedHint<T.ClassBodyMemberDeclaration.LooseConfig['member'], never, never>;
+		};
 	};
 	readonly member: () => AbstractMethodSignature | IndexSignature | MethodSignature | PublicFieldDefinition;
 	readonly terminator: () => TSKindId.AutomaticSemicolon | TSKindId.Semi | TSKindId.Comma;
@@ -10400,13 +11129,16 @@ export interface AmbientDeclarationGlobal {
 		readonly _body: 'body';
 	};
 	readonly __looseHints__?: {
-		readonly body: readonly Statement[];
+		readonly body: readonly (KindEnum<';', TSKindId.Semi> | Statement)[];
 	};
 	readonly __bareNodes__?: {
-		readonly body: _N8;
+		readonly body: _N11;
 	};
 	readonly __slotHints__?: {
 		readonly body: SlotHint<T.StatementBlock>;
+		readonly $placed: {
+			readonly body: PlacedHint<T.AmbientDeclarationGlobal.LooseConfig['body'], _N8, _N1>;
+		};
 		readonly $listSlots: {
 			readonly body: ListSlotHint<T.StatementBlock.BuildArgs | [readonly []]>;
 		};
@@ -10433,12 +11165,16 @@ export interface ImportStatementClause {
 		readonly source: BareArray<StringDouble, 'elements'>;
 	};
 	readonly __bareNodes__?: {
-		readonly import_clause: _N3;
-		readonly source: _N1;
+		readonly import_clause: _N4;
+		readonly source: _N2;
 	};
 	readonly __slotHints__?: {
 		readonly importClause: SlotHint<NonNullable<T.ImportStatementClause.Config>['importClause']>;
 		readonly source: SlotHint<T.String>;
+		readonly $placed: {
+			readonly importClause: PlacedHint<T.ImportStatementClause.LooseConfig['importClause'], never, never>;
+			readonly source: PlacedHint<T.ImportStatementClause.LooseConfig['source'], never, never>;
+		};
 		readonly $listSlots: {
 			readonly importClause: ListSlotHint<T.NamedImports.BuildArgs | [readonly []]>;
 			readonly source: ListSlotHint<ArrayArgs<T.StringDouble.BuildArgs> | [readonly []]>;
@@ -10519,7 +11255,7 @@ export interface ImportSpecifierRenamed {
 		readonly export: BareArray<StringDouble, 'elements'>;
 	};
 	readonly __bareNodes__?: {
-		readonly export: _N1;
+		readonly export: _N2;
 	};
 	readonly __refusedWords__?: {
 		readonly export: _W0;
@@ -10529,6 +11265,9 @@ export interface ImportSpecifierRenamed {
 		readonly typeOnly: SlotHint<NonNullable<T.ImportSpecifierRenamed.Config>['typeOnly'], true>;
 		readonly export: SlotHint<NonNullable<T.ImportSpecifierRenamed.Config>['export']>;
 		readonly name: SlotHint<T.Identifier>;
+		readonly $placed: {
+			readonly export: PlacedHint<T.ImportSpecifierRenamed.LooseConfig['export'], never, never>;
+		};
 		readonly $listSlots: {
 			readonly export: ListSlotHint<ArrayArgs<T.StringDouble.BuildArgs> | [readonly []]>;
 		};
@@ -10635,12 +11374,55 @@ export interface CallExpressionCall {
 		readonly arguments: Arguments;
 	};
 	readonly __looseHints__?: {
-		readonly type_arguments?: NonEmptyArray<Type> | Types;
-		readonly arguments: readonly (Expression | SpreadElement | null)[];
+		readonly type_arguments?:
+			| NonEmptyArray<
+					| KindEnum<
+							| 'any'
+							| 'number'
+							| 'boolean'
+							| 'string'
+							| 'symbol'
+							| 'unique symbol'
+							| 'void'
+							| 'unknown'
+							| 'never'
+							| 'object'
+							| 'this'
+							| 'const',
+							| TSKindId.AnyKeyword
+							| TSKindId.NumberKeyword
+							| TSKindId.BooleanKeyword
+							| TSKindId.StringKeyword
+							| TSKindId.SymbolKeyword
+							| TSKindId.Unique
+							| TSKindId.VoidKeyword
+							| TSKindId.UnknownKeyword
+							| TSKindId.NeverKeyword
+							| TSKindId.ObjectKeyword
+							| TSKindId.ThisKeyword
+							| TSKindId.ConstKeyword
+					  >
+					| Type
+			  >
+			| Types;
+		readonly arguments: readonly (
+			| KindEnum<
+					'undefined' | 'this' | 'super' | 'true' | 'false' | 'null',
+					| TSKindId.Undefined
+					| TSKindId.ThisKeyword
+					| TSKindId.SuperKeyword
+					| TSKindId.TrueKeyword
+					| TSKindId.FalseKeyword
+					| TSKindId.NullKeyword
+			  >
+			| Expression
+			| SpreadElement
+			| null
+		)[];
 	};
 	readonly __bareNodes__?: {
 		readonly callee: never;
-		readonly type_arguments: _N20;
+		readonly type_arguments: _N25;
 		readonly arguments: never;
 	};
 	readonly __refusedWords__?: {
@@ -10657,6 +11439,10 @@ export interface CallExpressionCall {
 			true
 		>;
 		readonly arguments: SlotHint<NonNullable<T.CallExpressionCall.Config>['arguments']>;
+		readonly $placed: {
+			readonly typeArguments: PlacedHint<T.CallExpressionCall.LooseConfig['typeArguments'], _N23, _N23>;
+			readonly arguments: PlacedHint<T.CallExpressionCall.LooseConfig['arguments'], _N1, _N1>;
+		};
 		readonly $listSlots: {
 			readonly typeArguments: ListSlotHint<T.TypeArguments.BuildArgs, true>;
 			readonly arguments: ListSlotHint<T.Arguments.BuildArgs | [readonly []]>;
@@ -10698,7 +11484,7 @@ export interface CallExpressionTemplateCall {
 	};
 	readonly __bareNodes__?: {
 		readonly callee: never;
-		readonly arguments: _N6;
+		readonly arguments: _N7;
 	};
 	readonly __refusedWords__?: {
 		readonly callee: _W2;
@@ -10706,6 +11492,9 @@ export interface CallExpressionTemplateCall {
 	readonly __slotHints__?: {
 		readonly callee: SlotHint<NonNullable<T.CallExpressionTemplateCall.Config>['callee']>;
 		readonly arguments: SlotHint<NonNullable<T.CallExpressionTemplateCall.Config>['arguments']>;
+		readonly $placed: {
+			readonly arguments: PlacedHint<T.CallExpressionTemplateCall.LooseConfig['arguments'], _N1, _N1>;
+		};
 		readonly $listSlots: {
 			readonly arguments: ListSlotHint<T.TemplateString.BuildArgs | [readonly []]>;
 		};
@@ -10744,12 +11533,55 @@ export interface CallExpressionMember {
 		readonly arguments: Arguments;
 	};
 	readonly __looseHints__?: {
-		readonly type_arguments?: NonEmptyArray<Type> | Types;
-		readonly arguments: readonly (Expression | SpreadElement | null)[];
+		readonly type_arguments?:
+			| NonEmptyArray<
+					| KindEnum<
+							| 'any'
+							| 'number'
+							| 'boolean'
+							| 'string'
+							| 'symbol'
+							| 'unique symbol'
+							| 'void'
+							| 'unknown'
+							| 'never'
+							| 'object'
+							| 'this'
+							| 'const',
+							| TSKindId.AnyKeyword
+							| TSKindId.NumberKeyword
+							| TSKindId.BooleanKeyword
+							| TSKindId.StringKeyword
+							| TSKindId.SymbolKeyword
+							| TSKindId.Unique
+							| TSKindId.VoidKeyword
+							| TSKindId.UnknownKeyword
+							| TSKindId.NeverKeyword
+							| TSKindId.ObjectKeyword
+							| TSKindId.ThisKeyword
+							| TSKindId.ConstKeyword
+					  >
+					| Type
+			  >
+			| Types;
+		readonly arguments: readonly (
+			| KindEnum<
+					'undefined' | 'this' | 'super' | 'true' | 'false' | 'null',
+					| TSKindId.Undefined
+					| TSKindId.ThisKeyword
+					| TSKindId.SuperKeyword
+					| TSKindId.TrueKeyword
+					| TSKindId.FalseKeyword
+					| TSKindId.NullKeyword
+			  >
+			| Expression
+			| SpreadElement
+			| null
+		)[];
 	};
 	readonly __bareNodes__?: {
 		readonly callee: never;
-		readonly type_arguments: _N20;
+		readonly type_arguments: _N25;
 		readonly arguments: never;
 	};
 	readonly __refusedWords__?: {
@@ -10766,6 +11598,10 @@ export interface CallExpressionMember {
 			true
 		>;
 		readonly arguments: SlotHint<NonNullable<T.CallExpressionMember.Config>['arguments']>;
+		readonly $placed: {
+			readonly typeArguments: PlacedHint<T.CallExpressionMember.LooseConfig['typeArguments'], _N23, _N23>;
+			readonly arguments: PlacedHint<T.CallExpressionMember.LooseConfig['arguments'], _N1, _N1>;
+		};
 		readonly $listSlots: {
 			readonly typeArguments: ListSlotHint<T.TypeArguments.BuildArgs, true>;
 			readonly arguments: ListSlotHint<T.Arguments.BuildArgs | [readonly []]>;
@@ -10911,11 +11747,39 @@ export interface ClassHeritageExtendsClause {
 	};
 	readonly __looseHints__?: {
 		readonly extends_clause: NonEmptyArray<ExtendsClauseSingle>;
-		readonly implements_clause?: NonEmptyArray<Type>;
+		readonly implements_clause?: NonEmptyArray<
+			| KindEnum<
+					| 'any'
+					| 'number'
+					| 'boolean'
+					| 'string'
+					| 'symbol'
+					| 'unique symbol'
+					| 'void'
+					| 'unknown'
+					| 'never'
+					| 'object'
+					| 'this'
+					| 'const',
+					| TSKindId.AnyKeyword
+					| TSKindId.NumberKeyword
+					| TSKindId.BooleanKeyword
+					| TSKindId.StringKeyword
+					| TSKindId.SymbolKeyword
+					| TSKindId.Unique
+					| TSKindId.VoidKeyword
+					| TSKindId.UnknownKeyword
+					| TSKindId.NeverKeyword
+					| TSKindId.ObjectKeyword
+					| TSKindId.ThisKeyword
+					| TSKindId.ConstKeyword
+			  >
+			| Type
+		>;
 	};
 	readonly __bareNodes__?: {
-		readonly extends_clause: _N24;
-		readonly implements_clause: _N20;
+		readonly extends_clause: _N30;
+		readonly implements_clause: _N25;
 	};
 	readonly __shadowedTexts__?: {
 		readonly implementsClause: _W3;
@@ -10927,6 +11791,10 @@ export interface ClassHeritageExtendsClause {
 			| ReturnType<T.ClassHeritageExtendsClause['implementsClause']>,
 			true
 		>;
+		readonly $placed: {
+			readonly extendsClause: PlacedHint<T.ClassHeritageExtendsClause.LooseConfig['extendsClause'], _N1, _N1>;
+			readonly implementsClause: PlacedHint<T.ClassHeritageExtendsClause.LooseConfig['implementsClause'], _N23, _N23>;
+		};
 		readonly $listSlots: {
 			readonly extendsClause: ListSlotHint<T.ExtendsClause.BuildArgs>;
 			readonly implementsClause: ListSlotHint<T.ImplementsClause.BuildArgs, true>;
@@ -10954,7 +11822,7 @@ export interface ImportClauseDefaultImport {
 		readonly import_clause_group?: BareArray<NamedImports, 'import_specifiers'>;
 	};
 	readonly __bareNodes__?: {
-		readonly import_clause_group: _N3;
+		readonly import_clause_group: _N4;
 	};
 	readonly __refusedWords__?: {
 		readonly identifier: _W1;
@@ -10962,6 +11830,13 @@ export interface ImportClauseDefaultImport {
 	readonly __slotHints__?: {
 		readonly identifier: SlotHint<T.Identifier>;
 		readonly importClauseGroup: SlotHint<NonNullable<T.ImportClauseDefaultImport.Config>['importClauseGroup'], true>;
+		readonly $placed: {
+			readonly importClauseGroup: PlacedHint<
+				T.ImportClauseDefaultImport.LooseConfig['importClauseGroup'],
+				never,
+				never
+			>;
+		};
 		readonly $listSlots: {
 			readonly importClauseGroup: ListSlotHint<T.NamedImports.BuildArgs, true>;
 		};
@@ -10991,7 +11866,7 @@ export interface ExportStatementDefaultFrom {
 		readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi;
 	};
 	readonly __bareNodes__?: {
-		readonly content: _N32;
+		readonly content: _N39;
 	};
 	readonly __slotHints__?: {
 		readonly typeOnly: SlotHint<NonNullable<T.ExportStatementDefaultFrom.Config>['typeOnly'], true>;
@@ -10999,6 +11874,9 @@ export interface ExportStatementDefaultFrom {
 			T.ExportStatementDefaultFromAll | T.ExportStatementDefaultFromNamespace | T.ExportStatementDefaultFromNamed
 		>;
 		readonly terminator: SlotHint<NonNullable<T.ExportStatementDefaultFrom.Options>['terminator']>;
+		readonly $placed: {
+			readonly content: PlacedHint<T.ExportStatementDefaultFrom.LooseConfig['content'], never, never>;
+		};
 	};
 	readonly typeOnly: () => boolean;
 	readonly content: () =>
@@ -11037,8 +11915,8 @@ export interface ExportStatementDefaultDeclaration {
 		)[];
 	};
 	readonly __bareNodes__?: {
-		readonly attributes: _N14;
-		readonly content: _N33;
+		readonly attributes: _N17;
+		readonly content: _N40;
 	};
 	readonly __slotHints__?: {
 		readonly attributes: SlotHint<
@@ -11050,6 +11928,10 @@ export interface ExportStatementDefaultDeclaration {
 			true
 		>;
 		readonly content: SlotHint<Exclude<T.Declaration, T.UsingDeclaration> | T.ExportStatementDefaultDeclarationDefault>;
+		readonly $placed: {
+			readonly attributes: PlacedHint<T.ExportStatementDefaultDeclaration.LooseConfig['attributes'], _N1, _N1>;
+			readonly content: PlacedHint<T.ExportStatementDefaultDeclaration.LooseConfig['content'], _N1, never>;
+		};
 	};
 	readonly attributes: () => readonly (
 		| Identifier
@@ -11070,10 +11952,13 @@ export interface ExportStatementDefaultFromAll {
 		readonly source: BareArray<StringDouble, 'elements'>;
 	};
 	readonly __bareNodes__?: {
-		readonly source: _N1;
+		readonly source: _N2;
 	};
 	readonly __slotHints__?: {
 		readonly source: SlotHint<T.String>;
+		readonly $placed: {
+			readonly source: PlacedHint<T.ExportStatementDefaultFromAll.LooseConfig['source'], never, never>;
+		};
 		readonly $listSlots: {
 			readonly source: ListSlotHint<ArrayArgs<T.StringDouble.BuildArgs> | [readonly []]>;
 		};
@@ -11094,11 +11979,19 @@ export interface ExportStatementDefaultFromNamespace {
 		readonly source: BareArray<StringDouble, 'elements'>;
 	};
 	readonly __bareNodes__?: {
-		readonly source: _N1;
+		readonly source: _N2;
 	};
 	readonly __slotHints__?: {
 		readonly namespaceExport: SlotHint<T.NamespaceExport>;
 		readonly source: SlotHint<T.String>;
+		readonly $placed: {
+			readonly namespaceExport: PlacedHint<
+				T.ExportStatementDefaultFromNamespace.LooseConfig['namespaceExport'],
+				never,
+				never
+			>;
+			readonly source: PlacedHint<T.ExportStatementDefaultFromNamespace.LooseConfig['source'], never, never>;
+		};
 		readonly $listSlots: {
 			readonly namespaceExport: ListSlotHint<ArrayArgs<T.StringDouble.BuildArgs> | [readonly []]>;
 			readonly source: ListSlotHint<ArrayArgs<T.StringDouble.BuildArgs> | [readonly []]>;
@@ -11127,12 +12020,16 @@ export interface ExportStatementDefaultFromNamed {
 		readonly source?: BareArray<StringDouble, 'elements'> | readonly [];
 	};
 	readonly __bareNodes__?: {
-		readonly export_clause: _N2;
-		readonly source: _N1;
+		readonly export_clause: _N3;
+		readonly source: _N2;
 	};
 	readonly __slotHints__?: {
 		readonly exportClause: SlotHint<NonNullable<T.ExportStatementDefaultFromNamed.Config>['exportClause']>;
 		readonly source: SlotHint<T.String, true>;
+		readonly $placed: {
+			readonly exportClause: PlacedHint<T.ExportStatementDefaultFromNamed.LooseConfig['exportClause'], never, never>;
+			readonly source: PlacedHint<T.ExportStatementDefaultFromNamed.LooseConfig['source'], never, never>;
+		};
 		readonly $listSlots: {
 			readonly exportClause: ListSlotHint<T.ExportClause.BuildArgs | [readonly []]>;
 			readonly source: ListSlotHint<ArrayArgs<T.StringDouble.BuildArgs>, true>;
@@ -11162,7 +12059,7 @@ export interface ExportStatementDefaultDeclarationDefault {
 		readonly _content: 'content';
 	};
 	readonly __bareNodes__?: {
-		readonly content: _N34;
+		readonly content: _N30;
 	};
 	readonly __slotHints__?: {
 		readonly content: SlotHint<
@@ -11180,6 +12077,9 @@ export interface ExportStatementDefaultDeclarationDefault {
 			  >
 			| T.ExportStatementDefaultDeclarationDefaultValue
 		>;
+		readonly $placed: {
+			readonly content: PlacedHint<T.ExportStatementDefaultDeclarationDefault.LooseConfig['content'], _N1, never>;
+		};
 	};
 	readonly content: () =>
 		| Exclude<
@@ -11266,8 +12166,8 @@ export interface VariableDeclaratorPlain {
 		readonly type: TypeAnnotation;
 	};
 	readonly __bareNodes__?: {
-		readonly name: _N13;
-		readonly type: _N20;
+		readonly name: _N16;
+		readonly type: _N25;
 		readonly value: never;
 	};
 	readonly __refusedWords__?: {
@@ -11281,6 +12181,10 @@ export interface VariableDeclaratorPlain {
 		readonly name: SlotHint<T.Identifier | T.ObjectPattern | T.ArrayPattern>;
 		readonly type: SlotHint<NonNullable<T.VariableDeclaratorPlain.Config>['type'], true>;
 		readonly value: SlotHint<NonNullable<T.VariableDeclaratorPlain.Config>['value'], true>;
+		readonly $placed: {
+			readonly name: PlacedHint<T.VariableDeclaratorPlain.LooseConfig['name'], _N10, never>;
+			readonly type: PlacedHint<T.VariableDeclaratorPlain.LooseConfig['type'], _N23, never>;
+		};
 	};
 	readonly name: () => Identifier | ObjectPattern | ArrayPattern;
 	readonly type: () => Type | undefined;
@@ -11302,7 +12206,7 @@ export interface VariableDeclaratorDefinite {
 		readonly type: TypeAnnotation;
 	};
 	readonly __bareNodes__?: {
-		readonly type: _N20;
+		readonly type: _N25;
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W1;
@@ -11313,6 +12217,9 @@ export interface VariableDeclaratorDefinite {
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Identifier>;
 		readonly type: SlotHint<NonNullable<T.VariableDeclaratorDefinite.Config>['type']>;
+		readonly $placed: {
+			readonly type: PlacedHint<T.VariableDeclaratorDefinite.LooseConfig['type'], _N23, never>;
+		};
 	};
 	readonly name: () => Identifier;
 	readonly type: () => Type;
@@ -11331,10 +12238,13 @@ export interface ForDeclarationFunctionScoped {
 		readonly declarators: ForBinding;
 	};
 	readonly __bareNodes__?: {
-		readonly declarators: _N13;
+		readonly declarators: _N16;
 	};
 	readonly __slotHints__?: {
 		readonly declarators: SlotHint<NonNullable<T.ForBinding>>;
+		readonly $placed: {
+			readonly declarators: PlacedHint<T.ForDeclarationFunctionScoped.LooseConfig['declarators'], _N10, never>;
+		};
 	};
 	readonly declarators: () => Identifier | ObjectPattern | ArrayPattern;
 }
@@ -11361,12 +12271,15 @@ export interface ForDeclarationBlockScoped {
 		readonly terminator?: TSKindId.AutomaticSemicolon | 0 | null;
 	};
 	readonly __bareNodes__?: {
-		readonly declarators: _N13;
+		readonly declarators: _N16;
 	};
 	readonly __slotHints__?: {
 		readonly kind: SlotHint<NonNullable<T.ForDeclarationBlockScoped.Config>['kind']>;
 		readonly declarators: SlotHint<NonNullable<T.ForDeclarationBlockScoped.Config>['declarators']>;
 		readonly terminator: SlotHint<NonNullable<T.ForDeclarationBlockScoped.Options>['terminator'], true>;
+		readonly $placed: {
+			readonly declarators: PlacedHint<T.ForDeclarationBlockScoped.LooseConfig['declarators'], _N10, never>;
+		};
 	};
 	readonly kind: () => TSKindId.LetKeyword | TSKindId.ConstKeyword;
 	readonly declarators: () => Identifier | ObjectPattern | ArrayPattern;
@@ -11395,12 +12308,15 @@ export interface ForDeclarationDisposable {
 		readonly terminator?: TSKindId.AutomaticSemicolon | 0 | null;
 	};
 	readonly __bareNodes__?: {
-		readonly declarators: _N13;
+		readonly declarators: _N16;
 	};
 	readonly __slotHints__?: {
 		readonly async: SlotHint<NonNullable<T.ForDeclarationDisposable.Config>['async'], true>;
 		readonly declarators: SlotHint<NonNullable<T.ForDeclarationDisposable.Config>['declarators']>;
 		readonly terminator: SlotHint<NonNullable<T.ForDeclarationDisposable.Options>['terminator'], true>;
+		readonly $placed: {
+			readonly declarators: PlacedHint<T.ForDeclarationDisposable.LooseConfig['declarators'], _N10, never>;
+		};
 	};
 	readonly async: () => boolean;
 	readonly declarators: () => Identifier | ObjectPattern | ArrayPattern;
@@ -11419,11 +12335,14 @@ export interface ForInitializerBlockScoped {
 		readonly kind: KindEnum<'let' | 'const', TSKindId.LetKeyword | TSKindId.ConstKeyword>;
 	};
 	readonly __bareNodes__?: {
-		readonly declarators: _N5;
+		readonly declarators: _N6;
 	};
 	readonly __slotHints__?: {
 		readonly kind: SlotHint<NonNullable<T.ForInitializerBlockScoped.Config>['kind']>;
 		readonly declarators: SlotHint<NonEmptyArray<T.VariableDeclarator>, false, true>;
+		readonly $placed: {
+			readonly declarators: PlacedHint<T.ForInitializerBlockScoped.LooseConfig['declarators'], never, never>;
+		};
 	};
 	readonly kind: () => TSKindId.LetKeyword | TSKindId.ConstKeyword;
 	readonly declarators: () => NonEmptyArray<VariableDeclarator>;
@@ -11436,10 +12355,13 @@ export interface ForInitializerFunctionScoped {
 		readonly _declarators: 'declarators';
 	};
 	readonly __bareNodes__?: {
-		readonly declarators: _N5;
+		readonly declarators: _N6;
 	};
 	readonly __slotHints__?: {
 		readonly declarators: SlotHint<NonEmptyArray<T.VariableDeclarator>, false, true>;
+		readonly $placed: {
+			readonly declarators: PlacedHint<T.ForInitializerFunctionScoped.LooseConfig['declarators'], never, never>;
+		};
 	};
 	readonly declarators: () => NonEmptyArray<VariableDeclarator>;
 }
@@ -11456,11 +12378,14 @@ export interface ForInitializerDisposable {
 		readonly async?: BaseBooleanKeyword<'await'>;
 	};
 	readonly __bareNodes__?: {
-		readonly declarators: _N5;
+		readonly declarators: _N6;
 	};
 	readonly __slotHints__?: {
 		readonly async: SlotHint<NonNullable<T.ForInitializerDisposable.Config>['async'], true>;
 		readonly declarators: SlotHint<NonEmptyArray<T.VariableDeclarator>, false, true>;
+		readonly $placed: {
+			readonly declarators: PlacedHint<T.ForInitializerDisposable.LooseConfig['declarators'], never, never>;
+		};
 	};
 	readonly async: () => boolean;
 	readonly declarators: () => NonEmptyArray<VariableDeclarator>;
@@ -11481,11 +12406,14 @@ export interface SetterParameters {
 		readonly trailing_comma?: TSKindId.Comma | 0 | null;
 	};
 	readonly __bareNodes__?: {
-		readonly parameter: _N35;
+		readonly parameter: _N41;
 	};
 	readonly __slotHints__?: {
 		readonly parameter: SlotHint<T.SetterParameter>;
 		readonly trailingComma: SlotHint<NonNullable<T.SetterParameters.Options>['trailingComma'], true>;
+		readonly $placed: {
+			readonly parameter: PlacedHint<T.SetterParameters.LooseConfig['parameter'], _N42, never>;
+		};
 	};
 	readonly parameter: () => SetterParameter;
 	readonly trailingComma: () => NonNullable<T.SetterParameters.Options>['trailingComma'] | undefined;
@@ -11538,9 +12466,9 @@ export interface SetterParameter {
 		readonly override?: 'override' | 'override';
 	};
 	readonly __bareNodes__?: {
-		readonly decorator: _N14;
-		readonly pattern: _N7;
-		readonly type: _N20;
+		readonly decorator: _N17;
+		readonly pattern: _N9;
+		readonly type: _N25;
 	};
 	readonly __shadowedTexts__?: {
 		readonly type: _W3;
@@ -11556,6 +12484,11 @@ export interface SetterParameter {
 		readonly readonly: SlotHint<NonNullable<T.SetterParameter.Config>['readonly'], true>;
 		readonly pattern: SlotHint<NonNullable<T.SetterParameter.Config>['pattern']>;
 		readonly type: SlotHint<NonNullable<T.SetterParameter.Config>['type'], true>;
+		readonly $placed: {
+			readonly decorators: PlacedHint<T.SetterParameter.LooseConfig['decorators'], _N1, _N1>;
+			readonly pattern: PlacedHint<T.SetterParameter.LooseConfig['pattern'], _N10, never>;
+			readonly type: PlacedHint<T.SetterParameter.LooseConfig['type'], _N23, never>;
+		};
 	};
 	readonly decorators: () => readonly (
 		| Identifier
@@ -11625,13 +12558,13 @@ export interface MethodDefinitionPlain {
 		readonly name: BareArray<StringDouble, 'elements'>;
 		readonly type_parameters?: NonEmptyArray<TypeParameter> | TypeParametersElements;
 		readonly parameters: BareArray<FormalParametersElements, 'item'> | readonly [];
-		readonly body: readonly Statement[];
+		readonly body: readonly (KindEnum<';', TSKindId.Semi> | Statement)[];
 	};
 	readonly __bareNodes__?: {
-		readonly name: _N23;
-		readonly parameters: _N17;
-		readonly return_type: _N18;
-		readonly body: _N8;
+		readonly name: _N28;
+		readonly parameters: _N21;
+		readonly return_type: _N22;
+		readonly body: _N11;
 	};
 	readonly __slotHints__?: {
 		readonly accessibilityModifier: SlotHint<
@@ -11653,6 +12586,13 @@ export interface MethodDefinitionPlain {
 		readonly parameters: SlotHint<NonNullable<T.MethodDefinitionPlain.Config>['parameters']>;
 		readonly returnType: SlotHint<T.TypeAnnotation | T.AssertsAnnotation | T.TypePredicateAnnotation, true>;
 		readonly body: SlotHint<T.StatementBlock>;
+		readonly $placed: {
+			readonly name: PlacedHint<T.MethodDefinitionPlain.LooseConfig['name'], _N1, never>;
+			readonly typeParameters: PlacedHint<T.MethodDefinitionPlain.LooseConfig['typeParameters'], never, never>;
+			readonly parameters: PlacedHint<T.MethodDefinitionPlain.LooseConfig['parameters'], _N10, _N10>;
+			readonly returnType: PlacedHint<T.MethodDefinitionPlain.LooseConfig['returnType'], _N23, never>;
+			readonly body: PlacedHint<T.MethodDefinitionPlain.LooseConfig['body'], _N8, _N1>;
+		};
 		readonly $listSlots: {
 			readonly name: ListSlotHint<ArrayArgs<T.StringDouble.BuildArgs> | [readonly []]>;
 			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs, true>;
@@ -11705,12 +12645,12 @@ export interface MethodDefinitionGetter {
 	readonly __looseHints__?: {
 		readonly override?: 'override' | 'override';
 		readonly name: BareArray<StringDouble, 'elements'>;
-		readonly body: readonly Statement[];
+		readonly body: readonly (KindEnum<';', TSKindId.Semi> | Statement)[];
 	};
 	readonly __bareNodes__?: {
-		readonly name: _N23;
-		readonly type: _N18;
-		readonly body: _N8;
+		readonly name: _N28;
+		readonly type: _N22;
+		readonly body: _N11;
 	};
 	readonly __slotHints__?: {
 		readonly accessibilityModifier: SlotHint<
@@ -11722,6 +12662,11 @@ export interface MethodDefinitionGetter {
 		readonly name: SlotHint<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>;
 		readonly type: SlotHint<T.TypeAnnotation | T.AssertsAnnotation | T.TypePredicateAnnotation, true>;
 		readonly body: SlotHint<T.StatementBlock>;
+		readonly $placed: {
+			readonly name: PlacedHint<T.MethodDefinitionGetter.LooseConfig['name'], _N1, never>;
+			readonly type: PlacedHint<T.MethodDefinitionGetter.LooseConfig['type'], _N23, never>;
+			readonly body: PlacedHint<T.MethodDefinitionGetter.LooseConfig['body'], _N8, _N1>;
+		};
 		readonly $listSlots: {
 			readonly name: ListSlotHint<ArrayArgs<T.StringDouble.BuildArgs> | [readonly []]>;
 			readonly body: ListSlotHint<T.StatementBlock.BuildArgs | [readonly []]>;
@@ -11770,12 +12715,12 @@ export interface MethodDefinitionSetter {
 	readonly __looseHints__?: {
 		readonly override?: 'override' | 'override';
 		readonly name: BareArray<StringDouble, 'elements'>;
-		readonly body: readonly Statement[];
+		readonly body: readonly (KindEnum<';', TSKindId.Semi> | Statement)[];
 	};
 	readonly __bareNodes__?: {
-		readonly name: _N23;
-		readonly parameter: _N35;
-		readonly body: _N8;
+		readonly name: _N28;
+		readonly parameter: _N41;
+		readonly body: _N11;
 	};
 	readonly __slotHints__?: {
 		readonly accessibilityModifier: SlotHint<
@@ -11787,6 +12732,11 @@ export interface MethodDefinitionSetter {
 		readonly name: SlotHint<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>;
 		readonly parameter: SlotHint<NonNullable<T.MethodDefinitionSetter.Config>['parameter']>;
 		readonly body: SlotHint<T.StatementBlock>;
+		readonly $placed: {
+			readonly name: PlacedHint<T.MethodDefinitionSetter.LooseConfig['name'], _N1, never>;
+			readonly parameter: PlacedHint<T.MethodDefinitionSetter.LooseConfig['parameter'], _N42, never>;
+			readonly body: PlacedHint<T.MethodDefinitionSetter.LooseConfig['body'], _N8, _N1>;
+		};
 		readonly $listSlots: {
 			readonly name: ListSlotHint<ArrayArgs<T.StringDouble.BuildArgs> | [readonly []]>;
 			readonly body: ListSlotHint<T.StatementBlock.BuildArgs | [readonly []]>;
@@ -11855,9 +12805,9 @@ export interface MethodSignaturePlain {
 		readonly parameters: BareArray<FormalParametersElements, 'item'> | readonly [];
 	};
 	readonly __bareNodes__?: {
-		readonly name: _N23;
-		readonly parameters: _N17;
-		readonly return_type: _N18;
+		readonly name: _N28;
+		readonly parameters: _N21;
+		readonly return_type: _N22;
 	};
 	readonly __slotHints__?: {
 		readonly accessibilityModifier: SlotHint<NonNullable<T.MethodSignaturePlain.Config>['accessibilityModifier'], true>;
@@ -11875,6 +12825,12 @@ export interface MethodSignaturePlain {
 		>;
 		readonly parameters: SlotHint<NonNullable<T.MethodSignaturePlain.Config>['parameters']>;
 		readonly returnType: SlotHint<T.TypeAnnotation | T.AssertsAnnotation | T.TypePredicateAnnotation, true>;
+		readonly $placed: {
+			readonly name: PlacedHint<T.MethodSignaturePlain.LooseConfig['name'], _N1, never>;
+			readonly typeParameters: PlacedHint<T.MethodSignaturePlain.LooseConfig['typeParameters'], never, never>;
+			readonly parameters: PlacedHint<T.MethodSignaturePlain.LooseConfig['parameters'], _N10, _N10>;
+			readonly returnType: PlacedHint<T.MethodSignaturePlain.LooseConfig['returnType'], _N23, never>;
+		};
 		readonly $listSlots: {
 			readonly name: ListSlotHint<ArrayArgs<T.StringDouble.BuildArgs> | [readonly []]>;
 			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs, true>;
@@ -11925,8 +12881,8 @@ export interface MethodSignatureGetter {
 		readonly name: BareArray<StringDouble, 'elements'>;
 	};
 	readonly __bareNodes__?: {
-		readonly name: _N23;
-		readonly type: _N18;
+		readonly name: _N28;
+		readonly type: _N22;
 	};
 	readonly __slotHints__?: {
 		readonly accessibilityModifier: SlotHint<
@@ -11937,6 +12893,10 @@ export interface MethodSignatureGetter {
 		readonly override: SlotHint<NonNullable<T.MethodSignatureGetter.Config>['override'], true>;
 		readonly name: SlotHint<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>;
 		readonly type: SlotHint<T.TypeAnnotation | T.AssertsAnnotation | T.TypePredicateAnnotation, true>;
+		readonly $placed: {
+			readonly name: PlacedHint<T.MethodSignatureGetter.LooseConfig['name'], _N1, never>;
+			readonly type: PlacedHint<T.MethodSignatureGetter.LooseConfig['type'], _N23, never>;
+		};
 		readonly $listSlots: {
 			readonly name: ListSlotHint<ArrayArgs<T.StringDouble.BuildArgs> | [readonly []]>;
 		};
@@ -11983,8 +12943,8 @@ export interface MethodSignatureSetter {
 		readonly name: BareArray<StringDouble, 'elements'>;
 	};
 	readonly __bareNodes__?: {
-		readonly name: _N23;
-		readonly parameter: _N35;
+		readonly name: _N28;
+		readonly parameter: _N41;
 	};
 	readonly __slotHints__?: {
 		readonly accessibilityModifier: SlotHint<
@@ -11995,6 +12955,10 @@ export interface MethodSignatureSetter {
 		readonly override: SlotHint<NonNullable<T.MethodSignatureSetter.Config>['override'], true>;
 		readonly name: SlotHint<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>;
 		readonly parameter: SlotHint<NonNullable<T.MethodSignatureSetter.Config>['parameter']>;
+		readonly $placed: {
+			readonly name: PlacedHint<T.MethodSignatureSetter.LooseConfig['name'], _N1, never>;
+			readonly parameter: PlacedHint<T.MethodSignatureSetter.LooseConfig['parameter'], _N42, never>;
+		};
 		readonly $listSlots: {
 			readonly name: ListSlotHint<ArrayArgs<T.StringDouble.BuildArgs> | [readonly []]>;
 		};
@@ -12064,7 +13028,7 @@ export interface ImportAliasExternalModuleReference {
 		readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi;
 	};
 	readonly __bareNodes__?: {
-		readonly module: _N1;
+		readonly module: _N2;
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W1;
@@ -12074,6 +13038,9 @@ export interface ImportAliasExternalModuleReference {
 		readonly name: SlotHint<T.Identifier>;
 		readonly module: SlotHint<T.String>;
 		readonly terminator: SlotHint<NonNullable<T.ImportAliasExternalModuleReference.Options>['terminator']>;
+		readonly $placed: {
+			readonly module: PlacedHint<T.ImportAliasExternalModuleReference.LooseConfig['module'], never, never>;
+		};
 		readonly $listSlots: {
 			readonly module: ListSlotHint<ArrayArgs<T.StringDouble.BuildArgs> | [readonly []]>;
 		};
@@ -12126,9 +13093,9 @@ export interface AbstractMethodSignaturePlain {
 		readonly parameters: BareArray<FormalParametersElements, 'item'> | readonly [];
 	};
 	readonly __bareNodes__?: {
-		readonly name: _N23;
-		readonly parameters: _N17;
-		readonly return_type: _N18;
+		readonly name: _N28;
+		readonly parameters: _N21;
+		readonly return_type: _N22;
 	};
 	readonly __slotHints__?: {
 		readonly accessibilityModifier: SlotHint<
@@ -12146,6 +13113,12 @@ export interface AbstractMethodSignaturePlain {
 		>;
 		readonly parameters: SlotHint<NonNullable<T.AbstractMethodSignaturePlain.Config>['parameters']>;
 		readonly returnType: SlotHint<T.TypeAnnotation | T.AssertsAnnotation | T.TypePredicateAnnotation, true>;
+		readonly $placed: {
+			readonly name: PlacedHint<T.AbstractMethodSignaturePlain.LooseConfig['name'], _N1, never>;
+			readonly typeParameters: PlacedHint<T.AbstractMethodSignaturePlain.LooseConfig['typeParameters'], never, never>;
+			readonly parameters: PlacedHint<T.AbstractMethodSignaturePlain.LooseConfig['parameters'], _N10, _N10>;
+			readonly returnType: PlacedHint<T.AbstractMethodSignaturePlain.LooseConfig['returnType'], _N23, never>;
+		};
 		readonly $listSlots: {
 			readonly name: ListSlotHint<ArrayArgs<T.StringDouble.BuildArgs> | [readonly []]>;
 			readonly typeParameters: ListSlotHint<T.TypeParameters.BuildArgs, true>;
@@ -12190,8 +13163,8 @@ export interface AbstractMethodSignatureGetter {
 		readonly name: BareArray<StringDouble, 'elements'>;
 	};
 	readonly __bareNodes__?: {
-		readonly name: _N23;
-		readonly type: _N18;
+		readonly name: _N28;
+		readonly type: _N22;
 	};
 	readonly __slotHints__?: {
 		readonly accessibilityModifier: SlotHint<
@@ -12201,6 +13174,10 @@ export interface AbstractMethodSignatureGetter {
 		readonly override: SlotHint<NonNullable<T.AbstractMethodSignatureGetter.Config>['override'], true>;
 		readonly name: SlotHint<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>;
 		readonly type: SlotHint<T.TypeAnnotation | T.AssertsAnnotation | T.TypePredicateAnnotation, true>;
+		readonly $placed: {
+			readonly name: PlacedHint<T.AbstractMethodSignatureGetter.LooseConfig['name'], _N1, never>;
+			readonly type: PlacedHint<T.AbstractMethodSignatureGetter.LooseConfig['type'], _N23, never>;
+		};
 		readonly $listSlots: {
 			readonly name: ListSlotHint<ArrayArgs<T.StringDouble.BuildArgs> | [readonly []]>;
 		};
@@ -12243,8 +13220,8 @@ export interface AbstractMethodSignatureSetter {
 		readonly name: BareArray<StringDouble, 'elements'>;
 	};
 	readonly __bareNodes__?: {
-		readonly name: _N23;
-		readonly parameter: _N35;
+		readonly name: _N28;
+		readonly parameter: _N41;
 	};
 	readonly __slotHints__?: {
 		readonly accessibilityModifier: SlotHint<
@@ -12254,6 +13231,10 @@ export interface AbstractMethodSignatureSetter {
 		readonly override: SlotHint<NonNullable<T.AbstractMethodSignatureSetter.Config>['override'], true>;
 		readonly name: SlotHint<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>;
 		readonly parameter: SlotHint<NonNullable<T.AbstractMethodSignatureSetter.Config>['parameter']>;
+		readonly $placed: {
+			readonly name: PlacedHint<T.AbstractMethodSignatureSetter.LooseConfig['name'], _N1, never>;
+			readonly parameter: PlacedHint<T.AbstractMethodSignatureSetter.LooseConfig['parameter'], _N42, never>;
+		};
 		readonly $listSlots: {
 			readonly name: ListSlotHint<ArrayArgs<T.StringDouble.BuildArgs> | [readonly []]>;
 		};
@@ -12340,9 +13321,9 @@ export interface PublicFieldDefinitionPlain {
 		readonly name: BareArray<StringDouble, 'elements'>;
 	};
 	readonly __bareNodes__?: {
-		readonly attributes: _N14;
-		readonly name: _N23;
-		readonly type: _N20;
+		readonly attributes: _N17;
+		readonly name: _N28;
+		readonly type: _N25;
 		readonly value: never;
 	};
 	readonly __refusedWords__?: {
@@ -12373,6 +13354,11 @@ export interface PublicFieldDefinitionPlain {
 		readonly operator: SlotHint<NonNullable<T.PublicFieldDefinitionPlain.Config>['operator'], true>;
 		readonly type: SlotHint<NonNullable<T.PublicFieldDefinitionPlain.Config>['type'], true>;
 		readonly value: SlotHint<NonNullable<T.PublicFieldDefinitionPlain.Config>['value'], true>;
+		readonly $placed: {
+			readonly attributes: PlacedHint<T.PublicFieldDefinitionPlain.LooseConfig['attributes'], _N1, _N1>;
+			readonly name: PlacedHint<T.PublicFieldDefinitionPlain.LooseConfig['name'], _N1, never>;
+			readonly type: PlacedHint<T.PublicFieldDefinitionPlain.LooseConfig['type'], _N23, never>;
+		};
 		readonly $listSlots: {
 			readonly name: ListSlotHint<ArrayArgs<T.StringDouble.BuildArgs> | [readonly []]>;
 		};
@@ -12462,9 +13448,9 @@ export interface PublicFieldDefinitionAccessor {
 		readonly name: BareArray<StringDouble, 'elements'>;
 	};
 	readonly __bareNodes__?: {
-		readonly attributes: _N14;
-		readonly name: _N23;
-		readonly type: _N20;
+		readonly attributes: _N17;
+		readonly name: _N28;
+		readonly type: _N25;
 		readonly value: never;
 	};
 	readonly __refusedWords__?: {
@@ -12492,6 +13478,11 @@ export interface PublicFieldDefinitionAccessor {
 		readonly name: SlotHint<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>;
 		readonly type: SlotHint<NonNullable<T.PublicFieldDefinitionAccessor.Config>['type'], true>;
 		readonly value: SlotHint<NonNullable<T.PublicFieldDefinitionAccessor.Config>['value'], true>;
+		readonly $placed: {
+			readonly attributes: PlacedHint<T.PublicFieldDefinitionAccessor.LooseConfig['attributes'], _N1, _N1>;
+			readonly name: PlacedHint<T.PublicFieldDefinitionAccessor.LooseConfig['name'], _N1, never>;
+			readonly type: PlacedHint<T.PublicFieldDefinitionAccessor.LooseConfig['type'], _N23, never>;
+		};
 		readonly $listSlots: {
 			readonly name: ListSlotHint<ArrayArgs<T.StringDouble.BuildArgs> | [readonly []]>;
 		};
@@ -12559,9 +13550,9 @@ export interface PublicFieldDefinitionAccessorDefinite {
 		readonly name: BareArray<StringDouble, 'elements'>;
 	};
 	readonly __bareNodes__?: {
-		readonly attributes: _N14;
-		readonly name: _N23;
-		readonly type: _N20;
+		readonly attributes: _N17;
+		readonly name: _N28;
+		readonly type: _N25;
 	};
 	readonly __shadowedTexts__?: {
 		readonly type: _W3;
@@ -12582,6 +13573,11 @@ export interface PublicFieldDefinitionAccessorDefinite {
 		readonly override: SlotHint<NonNullable<T.PublicFieldDefinitionAccessorDefinite.Config>['override'], true>;
 		readonly name: SlotHint<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>;
 		readonly type: SlotHint<NonNullable<T.PublicFieldDefinitionAccessorDefinite.Config>['type']>;
+		readonly $placed: {
+			readonly attributes: PlacedHint<T.PublicFieldDefinitionAccessorDefinite.LooseConfig['attributes'], _N1, _N1>;
+			readonly name: PlacedHint<T.PublicFieldDefinitionAccessorDefinite.LooseConfig['name'], _N1, never>;
+			readonly type: PlacedHint<T.PublicFieldDefinitionAccessorDefinite.LooseConfig['type'], _N23, never>;
+		};
 		readonly $listSlots: {
 			readonly name: ListSlotHint<ArrayArgs<T.StringDouble.BuildArgs> | [readonly []]>;
 		};
@@ -12610,7 +13606,7 @@ export interface ObjectProperties {
 		readonly _item: 'items';
 	};
 	readonly __bareNodes__?: {
-		readonly item: _N10;
+		readonly item: _N13;
 	};
 	readonly __refusedWords__?: {
 		readonly items: _W1;
@@ -12618,6 +13614,9 @@ export interface ObjectProperties {
 	readonly __slotHints__?: {
 		readonly items: SlotHint<NonEmptyArray<T.Pair | T.SpreadElement | T.MethodDefinition | T.Identifier>, false, true>;
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
+		readonly $placed: {
+			readonly items: PlacedHint<T.ObjectProperties.LooseConfig['items'], _N1, _N1>;
+		};
 		readonly $listView: ListViewHint<
 			T.Pair | T.SpreadElement | T.MethodDefinition | T.Identifier,
 			{
@@ -12636,7 +13635,7 @@ export interface ObjectPatternProperties {
 		readonly _item: 'items';
 	};
 	readonly __bareNodes__?: {
-		readonly item: _N11;
+		readonly item: _N14;
 	};
 	readonly __refusedWords__?: {
 		readonly items: _W1;
@@ -12648,6 +13647,9 @@ export interface ObjectPatternProperties {
 			true
 		>;
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
+		readonly $placed: {
+			readonly items: PlacedHint<T.ObjectPatternProperties.LooseConfig['items'], _N10, _N10>;
+		};
 		readonly $listView: ListViewHint<
 			T.PairPattern | T.RestPattern | T.ObjectAssignmentPattern | T.Identifier,
 			{
@@ -12680,11 +13682,11 @@ export interface ConstructorDeclaration {
 	};
 	readonly __looseHints__?: {
 		readonly parameters: BareArray<FormalParametersElements, 'item'> | readonly [];
-		readonly body: readonly Statement[];
+		readonly body: readonly (KindEnum<';', TSKindId.Semi> | Statement)[];
 	};
 	readonly __bareNodes__?: {
-		readonly parameters: _N17;
-		readonly body: _N8;
+		readonly parameters: _N21;
+		readonly body: _N11;
 	};
 	readonly __slotHints__?: {
 		readonly accessibilityModifier: SlotHint<
@@ -12693,6 +13695,10 @@ export interface ConstructorDeclaration {
 		>;
 		readonly parameters: SlotHint<NonNullable<T.ConstructorDeclaration.Config>['parameters']>;
 		readonly body: SlotHint<T.StatementBlock>;
+		readonly $placed: {
+			readonly parameters: PlacedHint<T.ConstructorDeclaration.LooseConfig['parameters'], _N10, _N10>;
+			readonly body: PlacedHint<T.ConstructorDeclaration.LooseConfig['body'], _N8, _N1>;
+		};
 		readonly $listSlots: {
 			readonly parameters: ListSlotHint<T.FormalParametersElements.BuildArgs | [] | [readonly []]>;
 			readonly body: ListSlotHint<T.StatementBlock.BuildArgs | [readonly []]>;
@@ -12764,8 +13770,8 @@ export interface ReceiverParameterDeclaration {
 		readonly override?: 'override' | 'override';
 	};
 	readonly __bareNodes__?: {
-		readonly attributes: _N14;
-		readonly type: _N20;
+		readonly attributes: _N17;
+		readonly type: _N25;
 		readonly value: never;
 	};
 	readonly __refusedWords__?: {
@@ -12791,6 +13797,10 @@ export interface ReceiverParameterDeclaration {
 		readonly readonly: SlotHint<NonNullable<T.ReceiverParameterDeclaration.Config>['readonly'], true>;
 		readonly type: SlotHint<NonNullable<T.ReceiverParameterDeclaration.Config>['type'], true>;
 		readonly value: SlotHint<NonNullable<T.ReceiverParameterDeclaration.Config>['value'], true>;
+		readonly $placed: {
+			readonly attributes: PlacedHint<T.ReceiverParameterDeclaration.LooseConfig['attributes'], _N1, _N1>;
+			readonly type: PlacedHint<T.ReceiverParameterDeclaration.LooseConfig['type'], _N23, never>;
+		};
 	};
 	readonly attributes: () => readonly (
 		| Identifier
@@ -12821,11 +13831,18 @@ export interface FormalParametersElementsReceiver {
 		readonly formal_parameters_elements_receiver_group?: NonEmptyArray<RequiredParameter | OptionalParameter>;
 	};
 	readonly __bareNodes__?: {
-		readonly formal_parameters_elements_receiver_group: _N36;
+		readonly formal_parameters_elements_receiver_group: _N43;
 	};
 	readonly __slotHints__?: {
 		readonly receiver: SlotHint<T.ReceiverParameterDeclaration>;
 		readonly formalParametersElementsReceiverGroup: SlotHint<T.FormalParametersElementsReceiverGroup, true>;
+		readonly $placed: {
+			readonly formalParametersElementsReceiverGroup: PlacedHint<
+				T.FormalParametersElementsReceiver.LooseConfig['formalParametersElementsReceiverGroup'],
+				_N10,
+				_N10
+			>;
+		};
 		readonly $listSlots: {
 			readonly formalParametersElementsReceiverGroup: ListSlotHint<
 				T.FormalParametersElementsReceiverGroup.BuildArgs,
@@ -12853,7 +13870,7 @@ export interface FormalParametersElementsReceiverGroup {
 		readonly elements?: NonEmptyArray<RequiredParameter | OptionalParameter> | FormalParametersElements;
 	};
 	readonly __bareNodes__?: {
-		readonly elements: _N30;
+		readonly elements: _N37;
 	};
 	readonly __slotHints__?: {
 		readonly elements: SlotHint<
@@ -12861,6 +13878,9 @@ export interface FormalParametersElementsReceiverGroup {
 			| ReturnType<T.FormalParametersElementsReceiverGroup['elements']>,
 			true
 		>;
+		readonly $placed: {
+			readonly elements: PlacedHint<T.FormalParametersElementsReceiverGroup.LooseConfig['elements'], _N10, _N10>;
+		};
 		readonly $listView: ListViewHint<
 			T.RequiredParameter | T.OptionalParameter,
 			{
@@ -12932,7 +13952,7 @@ export interface InterfaceBody {
 			| ObjectTypeContent;
 	};
 	readonly __bareNodes__?: {
-		readonly members: _N29;
+		readonly members: _N36;
 	};
 	readonly __slotHints__?: {
 		readonly members: SlotHint<
@@ -12940,6 +13960,9 @@ export interface InterfaceBody {
 			| ReturnType<T.InterfaceBody['members']>,
 			true
 		>;
+		readonly $placed: {
+			readonly members: PlacedHint<T.InterfaceBody.LooseConfig['members'], _N1, _N1>;
+		};
 		readonly $listSlots: {
 			readonly members: ListSlotHint<T.ObjectTypeContent.BuildArgs, true>;
 		};
@@ -12961,7 +13984,7 @@ export interface OrTypeExpression {
 		readonly _types: 'types';
 	};
 	readonly __bareNodes__?: {
-		readonly types: _N20;
+		readonly types: _N25;
 	};
 	readonly __refusedWords__?: {
 		readonly types: _W1;
@@ -12976,6 +13999,9 @@ export interface OrTypeExpression {
 			true
 		>;
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Leading, true>;
+		readonly $placed: {
+			readonly types: PlacedHint<T.OrTypeExpression.LooseConfig['types'], _N29, _N29>;
+		};
 		readonly $listView: ListViewHint<
 			T.IntersectionType | T.PrimaryType | T.ReadonlyType | T.InferType,
 			{
@@ -12994,7 +14020,7 @@ export interface AndTypeExpression {
 		readonly _types: 'types';
 	};
 	readonly __bareNodes__?: {
-		readonly types: _N20;
+		readonly types: _N25;
 	};
 	readonly __refusedWords__?: {
 		readonly types: _W1;
@@ -13005,6 +14031,9 @@ export interface AndTypeExpression {
 	readonly __slotHints__?: {
 		readonly types: SlotHint<NonEmptyArray<T.PrimaryType | T.ReadonlyType | T.InferType>, false, true>;
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Leading, true>;
+		readonly $placed: {
+			readonly types: PlacedHint<T.AndTypeExpression.LooseConfig['types'], _N29, _N29>;
+		};
 		readonly $listView: ListViewHint<
 			T.PrimaryType | T.ReadonlyType | T.InferType,
 			{
@@ -13183,6 +14212,7 @@ type _W5 =
 type _W6 = 'unique symbol';
 type _N0 =
 	| TSKindId.Identifier
+	| TSKindId.Undefined
 	| TSKindId.NumberHex
 	| TSKindId.NumberFloatPoint
 	| TSKindId.NumberFloatLeadingPoint
@@ -13214,175 +14244,11 @@ type _N0 =
 	| TSKindId.SequenceExpression
 	| TSKindId.TemplateString
 	| TSKindId.Regex
-	| TSKindId.NonNullExpression
-	| TSKindId.TypeAssertion
-	| TSKindId.AsExpression
-	| TSKindId.SatisfiesExpression
-	| TSKindId.InstantiationExpression
-	| TSKindId.BinaryExpressionIn
-	| TSKindId.BinaryExpressionDefault
-	| TSKindId.AmbientDeclarationGlobal
-	| TSKindId.CallExpressionCall
-	| TSKindId.CallExpressionTemplateCall
-	| TSKindId.CallExpressionMember
-	| TSKindId.StringDouble
-	| TSKindId.StringSingle
-	| TSKindId.UpdateExpressionPostfix
-	| TSKindId.UpdateExpressionPrefix;
-type _N1 = TSKindId.UnescapedDoubleStringFragment | TSKindId.EscapeSequence;
-type _N2 =
-	| TSKindId.Identifier
-	| TSKindId.UnescapedDoubleStringFragment
-	| TSKindId.EscapeSequence
-	| TSKindId.StringDouble
-	| TSKindId.StringSingle;
-type _N3 =
-	| TSKindId.Identifier
-	| TSKindId.ImportSpecifiers
-	| TSKindId.ImportSpecifierName
-	| TSKindId.ImportSpecifierRenamed;
-type _N4 = TSKindId.Identifier;
-type _N5 = TSKindId.Identifier | TSKindId.ObjectPattern | TSKindId.ArrayPattern;
-type _N6 =
-	| TSKindId.Identifier
-	| TSKindId.NumberHex
-	| TSKindId.NumberFloatPoint
-	| TSKindId.NumberFloatLeadingPoint
-	| TSKindId.NumberFloatScientific
-	| TSKindId.NumberLegacyOctal
-	| TSKindId.NumberDecimal
-	| TSKindId.NumberBinary
-	| TSKindId.NumberOctal
-	| TSKindId.NumberBigintHex
-	| TSKindId.NumberBigintBinary
-	| TSKindId.NumberBigintOctal
-	| TSKindId.NumberBigintDecimal
-	| TSKindId.ParenthesizedExpression
-	| TSKindId.YieldExpression
-	| TSKindId.Object
-	| TSKindId.Array
-	| TSKindId.Class
-	| TSKindId.FunctionExpression
-	| TSKindId.GeneratorFunction
-	| TSKindId.ArrowFunction
-	| TSKindId.NewExpression
-	| TSKindId.AwaitExpression
-	| TSKindId.MemberExpression
-	| TSKindId.SubscriptExpression
-	| TSKindId.AssignmentExpression
-	| TSKindId.AugmentedAssignmentExpression
-	| TSKindId.TernaryExpression
-	| TSKindId.UnaryExpression
-	| TSKindId.SequenceExpression
-	| TSKindId.TemplateString
-	| TSKindId.Regex
-	| TSKindId.NonNullExpression
-	| TSKindId.TypeAssertion
-	| TSKindId.AsExpression
-	| TSKindId.SatisfiesExpression
-	| TSKindId.InstantiationExpression
-	| TSKindId.BinaryExpressionIn
-	| TSKindId.BinaryExpressionDefault
-	| TSKindId.CallExpressionCall
-	| TSKindId.CallExpressionTemplateCall
-	| TSKindId.CallExpressionMember
-	| TSKindId.StringDouble
-	| TSKindId.StringSingle
-	| TSKindId.UpdateExpressionPostfix
-	| TSKindId.UpdateExpressionPrefix;
-type _N7 =
-	| TSKindId.Identifier
-	| TSKindId.ObjectPattern
-	| TSKindId.ObjectAssignmentPattern
-	| TSKindId.ArrayPattern
-	| TSKindId.MemberExpression
-	| TSKindId.SubscriptExpression
-	| TSKindId.RestPattern
-	| TSKindId.PairPattern
-	| TSKindId.NonNullExpression
-	| TSKindId.ObjectPatternProperties;
-type _N8 =
-	| TSKindId.Identifier
-	| TSKindId.NumberHex
-	| TSKindId.NumberFloatPoint
-	| TSKindId.NumberFloatLeadingPoint
-	| TSKindId.NumberFloatScientific
-	| TSKindId.NumberLegacyOctal
-	| TSKindId.NumberDecimal
-	| TSKindId.NumberBinary
-	| TSKindId.NumberOctal
-	| TSKindId.NumberBigintHex
-	| TSKindId.NumberBigintBinary
-	| TSKindId.NumberBigintOctal
-	| TSKindId.NumberBigintDecimal
-	| TSKindId.StatementBlock
-	| TSKindId.ParenthesizedExpression
-	| TSKindId.YieldExpression
-	| TSKindId.Object
-	| TSKindId.Array
-	| TSKindId.Class
-	| TSKindId.FunctionExpression
-	| TSKindId.GeneratorFunction
-	| TSKindId.ArrowFunction
-	| TSKindId.NewExpression
-	| TSKindId.AwaitExpression
-	| TSKindId.MemberExpression
-	| TSKindId.SubscriptExpression
-	| TSKindId.AssignmentExpression
-	| TSKindId.AugmentedAssignmentExpression
-	| TSKindId.TernaryExpression
-	| TSKindId.UnaryExpression
-	| TSKindId.SequenceExpression
-	| TSKindId.TemplateString
-	| TSKindId.Regex
-	| TSKindId.NonNullExpression
-	| TSKindId.TypeAssertion
-	| TSKindId.AsExpression
-	| TSKindId.SatisfiesExpression
-	| TSKindId.InstantiationExpression
-	| TSKindId.BinaryExpressionIn
-	| TSKindId.BinaryExpressionDefault
-	| TSKindId.AmbientDeclarationGlobal
-	| TSKindId.CallExpressionCall
-	| TSKindId.CallExpressionTemplateCall
-	| TSKindId.CallExpressionMember
-	| TSKindId.StringDouble
-	| TSKindId.StringSingle
-	| TSKindId.UpdateExpressionPostfix
-	| TSKindId.UpdateExpressionPrefix;
-type _N9 =
-	| TSKindId.Identifier
-	| TSKindId.NumberHex
-	| TSKindId.NumberFloatPoint
-	| TSKindId.NumberFloatLeadingPoint
-	| TSKindId.NumberFloatScientific
-	| TSKindId.NumberLegacyOctal
-	| TSKindId.NumberDecimal
-	| TSKindId.NumberBinary
-	| TSKindId.NumberOctal
-	| TSKindId.NumberBigintHex
-	| TSKindId.NumberBigintBinary
-	| TSKindId.NumberBigintOctal
-	| TSKindId.NumberBigintDecimal
-	| TSKindId.ParenthesizedExpression
-	| TSKindId.YieldExpression
-	| TSKindId.Object
-	| TSKindId.Array
-	| TSKindId.Class
-	| TSKindId.FunctionExpression
-	| TSKindId.GeneratorFunction
-	| TSKindId.ArrowFunction
-	| TSKindId.NewExpression
-	| TSKindId.AwaitExpression
-	| TSKindId.MemberExpression
-	| TSKindId.SubscriptExpression
-	| TSKindId.AssignmentExpression
-	| TSKindId.AugmentedAssignmentExpression
-	| TSKindId.TernaryExpression
-	| TSKindId.UnaryExpression
-	| TSKindId.SequenceExpression
-	| TSKindId.TemplateString
-	| TSKindId.Regex
+	| TSKindId.This
+	| TSKindId.Super
+	| TSKindId.True
+	| TSKindId.False
+	| TSKindId.Null
 	| TSKindId.NonNullExpression
 	| TSKindId.TypeAssertion
 	| TSKindId.AsExpression
@@ -13398,9 +14264,226 @@ type _N9 =
 	| TSKindId.StringSingle
 	| TSKindId.UpdateExpressionPostfix
 	| TSKindId.UpdateExpressionPrefix
+	| TSKindId.MetaPropertyNewTarget
+	| TSKindId.MetaPropertyImportMeta;
+type _N1 =
+	| TSKindId.Undefined
+	| TSKindId.This
+	| TSKindId.Super
+	| TSKindId.True
+	| TSKindId.False
+	| TSKindId.Null
+	| TSKindId.MetaPropertyNewTarget
+	| TSKindId.MetaPropertyImportMeta;
+type _N2 = TSKindId.UnescapedDoubleStringFragment | TSKindId.EscapeSequence;
+type _N3 =
+	| TSKindId.Identifier
+	| TSKindId.UnescapedDoubleStringFragment
+	| TSKindId.EscapeSequence
+	| TSKindId.StringDouble
+	| TSKindId.StringSingle;
+type _N4 =
+	| TSKindId.Identifier
+	| TSKindId.ImportSpecifiers
+	| TSKindId.ImportSpecifierName
+	| TSKindId.ImportSpecifierRenamed;
+type _N5 = TSKindId.Identifier;
+type _N6 = TSKindId.Identifier | TSKindId.ObjectPattern | TSKindId.ArrayPattern;
+type _N7 =
+	| TSKindId.Identifier
+	| TSKindId.Undefined
+	| TSKindId.NumberHex
+	| TSKindId.NumberFloatPoint
+	| TSKindId.NumberFloatLeadingPoint
+	| TSKindId.NumberFloatScientific
+	| TSKindId.NumberLegacyOctal
+	| TSKindId.NumberDecimal
+	| TSKindId.NumberBinary
+	| TSKindId.NumberOctal
+	| TSKindId.NumberBigintHex
+	| TSKindId.NumberBigintBinary
+	| TSKindId.NumberBigintOctal
+	| TSKindId.NumberBigintDecimal
+	| TSKindId.ParenthesizedExpression
+	| TSKindId.YieldExpression
+	| TSKindId.Object
+	| TSKindId.Array
+	| TSKindId.Class
+	| TSKindId.FunctionExpression
+	| TSKindId.GeneratorFunction
+	| TSKindId.ArrowFunction
+	| TSKindId.NewExpression
+	| TSKindId.AwaitExpression
+	| TSKindId.MemberExpression
+	| TSKindId.SubscriptExpression
+	| TSKindId.AssignmentExpression
+	| TSKindId.AugmentedAssignmentExpression
+	| TSKindId.TernaryExpression
+	| TSKindId.UnaryExpression
+	| TSKindId.SequenceExpression
+	| TSKindId.TemplateString
+	| TSKindId.Regex
+	| TSKindId.This
+	| TSKindId.Super
+	| TSKindId.True
+	| TSKindId.False
+	| TSKindId.Null
+	| TSKindId.NonNullExpression
+	| TSKindId.TypeAssertion
+	| TSKindId.AsExpression
+	| TSKindId.SatisfiesExpression
+	| TSKindId.InstantiationExpression
+	| TSKindId.BinaryExpressionIn
+	| TSKindId.BinaryExpressionDefault
+	| TSKindId.CallExpressionCall
+	| TSKindId.CallExpressionTemplateCall
+	| TSKindId.CallExpressionMember
+	| TSKindId.StringDouble
+	| TSKindId.StringSingle
+	| TSKindId.UpdateExpressionPostfix
+	| TSKindId.UpdateExpressionPrefix
+	| TSKindId.MetaPropertyNewTarget
+	| TSKindId.MetaPropertyImportMeta;
+type _N8 =
+	| TSKindId.Undefined
+	| TSKindId.EmptyStatement
+	| TSKindId.This
+	| TSKindId.Super
+	| TSKindId.True
+	| TSKindId.False
+	| TSKindId.Null
+	| TSKindId.MetaPropertyNewTarget
+	| TSKindId.MetaPropertyImportMeta;
+type _N9 =
+	| TSKindId.Identifier
+	| TSKindId.Undefined
+	| TSKindId.ObjectPattern
+	| TSKindId.ObjectAssignmentPattern
+	| TSKindId.ArrayPattern
+	| TSKindId.MemberExpression
+	| TSKindId.SubscriptExpression
+	| TSKindId.RestPattern
+	| TSKindId.PairPattern
+	| TSKindId.NonNullExpression
+	| TSKindId.ObjectPatternProperties;
+type _N10 = TSKindId.Undefined;
+type _N11 =
+	| TSKindId.Identifier
+	| TSKindId.Undefined
+	| TSKindId.NumberHex
+	| TSKindId.NumberFloatPoint
+	| TSKindId.NumberFloatLeadingPoint
+	| TSKindId.NumberFloatScientific
+	| TSKindId.NumberLegacyOctal
+	| TSKindId.NumberDecimal
+	| TSKindId.NumberBinary
+	| TSKindId.NumberOctal
+	| TSKindId.NumberBigintHex
+	| TSKindId.NumberBigintBinary
+	| TSKindId.NumberBigintOctal
+	| TSKindId.NumberBigintDecimal
+	| TSKindId.StatementBlock
+	| TSKindId.ParenthesizedExpression
+	| TSKindId.YieldExpression
+	| TSKindId.Object
+	| TSKindId.Array
+	| TSKindId.Class
+	| TSKindId.FunctionExpression
+	| TSKindId.GeneratorFunction
+	| TSKindId.ArrowFunction
+	| TSKindId.NewExpression
+	| TSKindId.AwaitExpression
+	| TSKindId.MemberExpression
+	| TSKindId.SubscriptExpression
+	| TSKindId.AssignmentExpression
+	| TSKindId.AugmentedAssignmentExpression
+	| TSKindId.TernaryExpression
+	| TSKindId.UnaryExpression
+	| TSKindId.SequenceExpression
+	| TSKindId.TemplateString
+	| TSKindId.Regex
+	| TSKindId.This
+	| TSKindId.Super
+	| TSKindId.True
+	| TSKindId.False
+	| TSKindId.Null
+	| TSKindId.NonNullExpression
+	| TSKindId.TypeAssertion
+	| TSKindId.AsExpression
+	| TSKindId.SatisfiesExpression
+	| TSKindId.InstantiationExpression
+	| TSKindId.BinaryExpressionIn
+	| TSKindId.BinaryExpressionDefault
+	| TSKindId.AmbientDeclarationGlobal
+	| TSKindId.CallExpressionCall
+	| TSKindId.CallExpressionTemplateCall
+	| TSKindId.CallExpressionMember
+	| TSKindId.StringDouble
+	| TSKindId.StringSingle
+	| TSKindId.UpdateExpressionPostfix
+	| TSKindId.UpdateExpressionPrefix
+	| TSKindId.MetaPropertyNewTarget
+	| TSKindId.MetaPropertyImportMeta;
+type _N12 =
+	| TSKindId.Identifier
+	| TSKindId.Undefined
+	| TSKindId.NumberHex
+	| TSKindId.NumberFloatPoint
+	| TSKindId.NumberFloatLeadingPoint
+	| TSKindId.NumberFloatScientific
+	| TSKindId.NumberLegacyOctal
+	| TSKindId.NumberDecimal
+	| TSKindId.NumberBinary
+	| TSKindId.NumberOctal
+	| TSKindId.NumberBigintHex
+	| TSKindId.NumberBigintBinary
+	| TSKindId.NumberBigintOctal
+	| TSKindId.NumberBigintDecimal
+	| TSKindId.ParenthesizedExpression
+	| TSKindId.YieldExpression
+	| TSKindId.Object
+	| TSKindId.Array
+	| TSKindId.Class
+	| TSKindId.FunctionExpression
+	| TSKindId.GeneratorFunction
+	| TSKindId.ArrowFunction
+	| TSKindId.NewExpression
+	| TSKindId.AwaitExpression
+	| TSKindId.MemberExpression
+	| TSKindId.SubscriptExpression
+	| TSKindId.AssignmentExpression
+	| TSKindId.AugmentedAssignmentExpression
+	| TSKindId.TernaryExpression
+	| TSKindId.UnaryExpression
+	| TSKindId.SequenceExpression
+	| TSKindId.TemplateString
+	| TSKindId.Regex
+	| TSKindId.This
+	| TSKindId.Super
+	| TSKindId.True
+	| TSKindId.False
+	| TSKindId.Null
+	| TSKindId.NonNullExpression
+	| TSKindId.TypeAssertion
+	| TSKindId.AsExpression
+	| TSKindId.SatisfiesExpression
+	| TSKindId.InstantiationExpression
+	| TSKindId.BinaryExpressionIn
+	| TSKindId.BinaryExpressionDefault
+	| TSKindId.AmbientDeclarationGlobal
+	| TSKindId.CallExpressionCall
+	| TSKindId.CallExpressionTemplateCall
+	| TSKindId.CallExpressionMember
+	| TSKindId.StringDouble
+	| TSKindId.StringSingle
+	| TSKindId.UpdateExpressionPostfix
+	| TSKindId.UpdateExpressionPrefix
+	| TSKindId.MetaPropertyNewTarget
+	| TSKindId.MetaPropertyImportMeta
 	| TSKindId.ImportAliasEntityName
 	| TSKindId.ImportAliasExternalModuleReference;
-type _N10 =
+type _N13 =
+	| TSKindId.Undefined
 	| TSKindId.NumberHex
 	| TSKindId.NumberFloatPoint
 	| TSKindId.NumberFloatLeadingPoint
@@ -13431,6 +14514,11 @@ type _N10 =
 	| TSKindId.UnaryExpression
 	| TSKindId.TemplateString
 	| TSKindId.Regex
+	| TSKindId.This
+	| TSKindId.Super
+	| TSKindId.True
+	| TSKindId.False
+	| TSKindId.Null
 	| TSKindId.NonNullExpression
 	| TSKindId.TypeAssertion
 	| TSKindId.AsExpression
@@ -13444,22 +14532,27 @@ type _N10 =
 	| TSKindId.StringDouble
 	| TSKindId.StringSingle
 	| TSKindId.UpdateExpressionPostfix
-	| TSKindId.UpdateExpressionPrefix;
-type _N11 =
+	| TSKindId.UpdateExpressionPrefix
+	| TSKindId.MetaPropertyNewTarget
+	| TSKindId.MetaPropertyImportMeta;
+type _N14 =
+	| TSKindId.Undefined
 	| TSKindId.ObjectPattern
 	| TSKindId.ArrayPattern
 	| TSKindId.MemberExpression
 	| TSKindId.SubscriptExpression
 	| TSKindId.NonNullExpression
 	| TSKindId.ObjectPatternProperties;
-type _N12 =
+type _N15 =
 	| TSKindId.Identifier
+	| TSKindId.Undefined
 	| TSKindId.ObjectPattern
 	| TSKindId.ArrayPattern
 	| TSKindId.MemberExpression
 	| TSKindId.SubscriptExpression
 	| TSKindId.NonNullExpression;
-type _N13 =
+type _N16 =
+	| TSKindId.Undefined
 	| TSKindId.ObjectAssignmentPattern
 	| TSKindId.MemberExpression
 	| TSKindId.SubscriptExpression
@@ -13467,7 +14560,8 @@ type _N13 =
 	| TSKindId.PairPattern
 	| TSKindId.NonNullExpression
 	| TSKindId.ObjectPatternProperties;
-type _N14 =
+type _N17 =
+	| TSKindId.Undefined
 	| TSKindId.NumberHex
 	| TSKindId.NumberFloatPoint
 	| TSKindId.NumberFloatLeadingPoint
@@ -13498,6 +14592,11 @@ type _N14 =
 	| TSKindId.SequenceExpression
 	| TSKindId.TemplateString
 	| TSKindId.Regex
+	| TSKindId.This
+	| TSKindId.Super
+	| TSKindId.True
+	| TSKindId.False
+	| TSKindId.Null
 	| TSKindId.NonNullExpression
 	| TSKindId.TypeAssertion
 	| TSKindId.AsExpression
@@ -13511,9 +14610,11 @@ type _N14 =
 	| TSKindId.StringDouble
 	| TSKindId.StringSingle
 	| TSKindId.UpdateExpressionPostfix
-	| TSKindId.UpdateExpressionPrefix;
-type _N15 = TSKindId.ExtendsClause;
-type _N16 =
+	| TSKindId.UpdateExpressionPrefix
+	| TSKindId.MetaPropertyNewTarget
+	| TSKindId.MetaPropertyImportMeta;
+type _N18 = TSKindId.ExtendsClause;
+type _N19 =
 	| TSKindId.StatementBlock
 	| TSKindId.IndexSignature
 	| TSKindId.MethodDefinitionPlain
@@ -13526,8 +14627,10 @@ type _N16 =
 	| TSKindId.PublicFieldDefinitionAccessor
 	| TSKindId.PublicFieldDefinitionAccessorDefinite
 	| TSKindId.ConstructorDeclaration;
-type _N17 =
+type _N20 = TSKindId.EmptyMember;
+type _N21 =
 	| TSKindId.Identifier
+	| TSKindId.Undefined
 	| TSKindId.ObjectPattern
 	| TSKindId.ArrayPattern
 	| TSKindId.MemberExpression
@@ -13538,8 +14641,20 @@ type _N17 =
 	| TSKindId.RequiredParameter
 	| TSKindId.OptionalParameter
 	| TSKindId.ReceiverParameterDeclaration;
-type _N18 =
+type _N22 =
 	| TSKindId.Identifier
+	| TSKindId.ConstKeyword
+	| TSKindId.VoidKeyword
+	| TSKindId.AnyKeyword
+	| TSKindId.NumberKeyword
+	| TSKindId.BooleanKeyword
+	| TSKindId.StringKeyword
+	| TSKindId.SymbolKeyword
+	| TSKindId.ObjectKeyword
+	| TSKindId.Undefined
+	| TSKindId.Unique
+	| TSKindId.UnknownKeyword
+	| TSKindId.NeverKeyword
 	| TSKindId.NumberHex
 	| TSKindId.NumberFloatPoint
 	| TSKindId.NumberFloatLeadingPoint
@@ -13553,6 +14668,9 @@ type _N18 =
 	| TSKindId.NumberBigintOctal
 	| TSKindId.NumberBigintDecimal
 	| TSKindId.QualifiedIdentifier
+	| TSKindId.True
+	| TSKindId.False
+	| TSKindId.Null
 	| TSKindId.Asserts
 	| TSKindId.ConstructorType
 	| TSKindId.TemplateLiteralType
@@ -13576,9 +14694,28 @@ type _N18 =
 	| TSKindId.StringDouble
 	| TSKindId.StringSingle
 	| TSKindId.OrTypeExpression
-	| TSKindId.AndTypeExpression;
-type _N19 = TSKindId.Identifier | TSKindId.FormalParameters;
-type _N20 =
+	| TSKindId.AndTypeExpression
+	| TSKindId.ThisType;
+type _N23 =
+	| TSKindId.ConstKeyword
+	| TSKindId.VoidKeyword
+	| TSKindId.AnyKeyword
+	| TSKindId.NumberKeyword
+	| TSKindId.BooleanKeyword
+	| TSKindId.StringKeyword
+	| TSKindId.SymbolKeyword
+	| TSKindId.ObjectKeyword
+	| TSKindId.Undefined
+	| TSKindId.Unique
+	| TSKindId.UnknownKeyword
+	| TSKindId.NeverKeyword
+	| TSKindId.True
+	| TSKindId.False
+	| TSKindId.Null
+	| TSKindId.ThisType;
+type _N24 = TSKindId.Identifier | TSKindId.FormalParameters;
+type _N25 =
+	| TSKindId.Undefined
 	| TSKindId.NumberHex
 	| TSKindId.NumberFloatPoint
 	| TSKindId.NumberFloatLeadingPoint
@@ -13591,18 +14728,22 @@ type _N20 =
 	| TSKindId.NumberBigintBinary
 	| TSKindId.NumberBigintOctal
 	| TSKindId.NumberBigintDecimal
+	| TSKindId.True
+	| TSKindId.False
+	| TSKindId.Null
 	| TSKindId.LiteralTypeNegativeNumber
 	| TSKindId.StringDouble
 	| TSKindId.StringSingle;
-type _N21 = TSKindId.Arguments;
-type _N22 =
+type _N26 = TSKindId.Arguments;
+type _N27 =
 	| TSKindId.ObjectAssignmentPattern
 	| TSKindId.RestPattern
 	| TSKindId.PairPattern
 	| TSKindId.ObjectPatternProperties;
-type _N23 =
+type _N28 =
 	| TSKindId.UnescapedDoubleStringFragment
 	| TSKindId.EscapeSequence
+	| TSKindId.Undefined
 	| TSKindId.ParenthesizedExpression
 	| TSKindId.YieldExpression
 	| TSKindId.Object
@@ -13621,6 +14762,11 @@ type _N23 =
 	| TSKindId.UnaryExpression
 	| TSKindId.TemplateString
 	| TSKindId.Regex
+	| TSKindId.This
+	| TSKindId.Super
+	| TSKindId.True
+	| TSKindId.False
+	| TSKindId.Null
 	| TSKindId.NonNullExpression
 	| TSKindId.TypeAssertion
 	| TSKindId.AsExpression
@@ -13632,8 +14778,11 @@ type _N23 =
 	| TSKindId.CallExpressionTemplateCall
 	| TSKindId.CallExpressionMember
 	| TSKindId.UpdateExpressionPostfix
-	| TSKindId.UpdateExpressionPrefix;
-type _N24 =
+	| TSKindId.UpdateExpressionPrefix
+	| TSKindId.MetaPropertyNewTarget
+	| TSKindId.MetaPropertyImportMeta;
+type _N29 = TSKindId.Undefined | TSKindId.True | TSKindId.False | TSKindId.Null;
+type _N30 =
 	| TSKindId.Identifier
 	| TSKindId.Undefined
 	| TSKindId.NumberHex
@@ -13687,10 +14836,11 @@ type _N24 =
 	| TSKindId.UpdateExpressionPrefix
 	| TSKindId.MetaPropertyNewTarget
 	| TSKindId.MetaPropertyImportMeta;
-type _N25 = TSKindId.StatementBlock;
-type _N26 =
+type _N31 = TSKindId.StatementBlock;
+type _N32 =
 	| TSKindId.Identifier
 	| TSKindId.PrivatePropertyIdentifier
+	| TSKindId.Undefined
 	| TSKindId.NumberHex
 	| TSKindId.NumberFloatPoint
 	| TSKindId.NumberFloatLeadingPoint
@@ -13721,6 +14871,11 @@ type _N26 =
 	| TSKindId.UnaryExpression
 	| TSKindId.TemplateString
 	| TSKindId.Regex
+	| TSKindId.This
+	| TSKindId.Super
+	| TSKindId.True
+	| TSKindId.False
+	| TSKindId.Null
 	| TSKindId.ComputedPropertyName
 	| TSKindId.NonNullExpression
 	| TSKindId.TypeAssertion
@@ -13735,8 +14890,12 @@ type _N26 =
 	| TSKindId.StringDouble
 	| TSKindId.StringSingle
 	| TSKindId.UpdateExpressionPostfix
-	| TSKindId.UpdateExpressionPrefix;
-type _N27 =
+	| TSKindId.UpdateExpressionPrefix
+	| TSKindId.MetaPropertyNewTarget
+	| TSKindId.MetaPropertyImportMeta;
+type _N33 = TSKindId.This;
+type _N34 =
+	| TSKindId.Undefined
 	| TSKindId.ObjectPattern
 	| TSKindId.ObjectAssignmentPattern
 	| TSKindId.ArrayPattern
@@ -13745,8 +14904,20 @@ type _N27 =
 	| TSKindId.PairPattern
 	| TSKindId.NonNullExpression
 	| TSKindId.ObjectPatternProperties;
-type _N28 =
+type _N35 =
 	| TSKindId.Identifier
+	| TSKindId.ConstKeyword
+	| TSKindId.VoidKeyword
+	| TSKindId.AnyKeyword
+	| TSKindId.NumberKeyword
+	| TSKindId.BooleanKeyword
+	| TSKindId.StringKeyword
+	| TSKindId.SymbolKeyword
+	| TSKindId.ObjectKeyword
+	| TSKindId.Undefined
+	| TSKindId.Unique
+	| TSKindId.UnknownKeyword
+	| TSKindId.NeverKeyword
 	| TSKindId.NumberHex
 	| TSKindId.NumberFloatPoint
 	| TSKindId.NumberFloatLeadingPoint
@@ -13760,6 +14931,9 @@ type _N28 =
 	| TSKindId.NumberBigintOctal
 	| TSKindId.NumberBigintDecimal
 	| TSKindId.QualifiedIdentifier
+	| TSKindId.True
+	| TSKindId.False
+	| TSKindId.Null
 	| TSKindId.ConstructorType
 	| TSKindId.TemplateLiteralType
 	| TSKindId.InferType
@@ -13781,10 +14955,12 @@ type _N28 =
 	| TSKindId.StringDouble
 	| TSKindId.StringSingle
 	| TSKindId.OrTypeExpression
-	| TSKindId.AndTypeExpression;
-type _N29 =
+	| TSKindId.AndTypeExpression
+	| TSKindId.ThisType;
+type _N36 =
 	| TSKindId.Identifier
 	| TSKindId.PrivatePropertyIdentifier
+	| TSKindId.Undefined
 	| TSKindId.NumberHex
 	| TSKindId.NumberFloatPoint
 	| TSKindId.NumberFloatLeadingPoint
@@ -13815,6 +14991,11 @@ type _N29 =
 	| TSKindId.UnaryExpression
 	| TSKindId.TemplateString
 	| TSKindId.Regex
+	| TSKindId.This
+	| TSKindId.Super
+	| TSKindId.True
+	| TSKindId.False
+	| TSKindId.Null
 	| TSKindId.FormalParameters
 	| TSKindId.ComputedPropertyName
 	| TSKindId.NonNullExpression
@@ -13830,9 +15011,12 @@ type _N29 =
 	| TSKindId.StringDouble
 	| TSKindId.StringSingle
 	| TSKindId.UpdateExpressionPostfix
-	| TSKindId.UpdateExpressionPrefix;
-type _N30 =
+	| TSKindId.UpdateExpressionPrefix
+	| TSKindId.MetaPropertyNewTarget
+	| TSKindId.MetaPropertyImportMeta;
+type _N37 =
 	| TSKindId.Identifier
+	| TSKindId.Undefined
 	| TSKindId.ObjectPattern
 	| TSKindId.ArrayPattern
 	| TSKindId.MemberExpression
@@ -13840,7 +15024,7 @@ type _N30 =
 	| TSKindId.LhsExpression
 	| TSKindId.RestPattern
 	| TSKindId.NonNullExpression;
-type _N31 =
+type _N38 =
 	| TSKindId.Identifier
 	| TSKindId.PrivatePropertyIdentifier
 	| TSKindId.NumberHex
@@ -13858,9 +15042,10 @@ type _N31 =
 	| TSKindId.ComputedPropertyName
 	| TSKindId.StringDouble
 	| TSKindId.StringSingle;
-type _N32 = TSKindId.ExportClause | TSKindId.StringDouble | TSKindId.StringSingle;
-type _N33 =
+type _N39 = TSKindId.ExportClause | TSKindId.StringDouble | TSKindId.StringSingle;
+type _N40 =
 	| TSKindId.Identifier
+	| TSKindId.Undefined
 	| TSKindId.NumberHex
 	| TSKindId.NumberFloatPoint
 	| TSKindId.NumberFloatLeadingPoint
@@ -13892,6 +15077,11 @@ type _N33 =
 	| TSKindId.UnaryExpression
 	| TSKindId.TemplateString
 	| TSKindId.Regex
+	| TSKindId.This
+	| TSKindId.Super
+	| TSKindId.True
+	| TSKindId.False
+	| TSKindId.Null
 	| TSKindId.NonNullExpression
 	| TSKindId.TypeAssertion
 	| TSKindId.AsExpression
@@ -13907,55 +15097,12 @@ type _N33 =
 	| TSKindId.StringSingle
 	| TSKindId.UpdateExpressionPostfix
 	| TSKindId.UpdateExpressionPrefix
-	| TSKindId.ExportStatementDefaultDeclarationDefaultValue;
-type _N34 =
+	| TSKindId.ExportStatementDefaultDeclarationDefaultValue
+	| TSKindId.MetaPropertyNewTarget
+	| TSKindId.MetaPropertyImportMeta;
+type _N41 =
 	| TSKindId.Identifier
-	| TSKindId.NumberHex
-	| TSKindId.NumberFloatPoint
-	| TSKindId.NumberFloatLeadingPoint
-	| TSKindId.NumberFloatScientific
-	| TSKindId.NumberLegacyOctal
-	| TSKindId.NumberDecimal
-	| TSKindId.NumberBinary
-	| TSKindId.NumberOctal
-	| TSKindId.NumberBigintHex
-	| TSKindId.NumberBigintBinary
-	| TSKindId.NumberBigintOctal
-	| TSKindId.NumberBigintDecimal
-	| TSKindId.ParenthesizedExpression
-	| TSKindId.YieldExpression
-	| TSKindId.Object
-	| TSKindId.Array
-	| TSKindId.Class
-	| TSKindId.FunctionExpression
-	| TSKindId.GeneratorFunction
-	| TSKindId.ArrowFunction
-	| TSKindId.NewExpression
-	| TSKindId.AwaitExpression
-	| TSKindId.MemberExpression
-	| TSKindId.SubscriptExpression
-	| TSKindId.AssignmentExpression
-	| TSKindId.AugmentedAssignmentExpression
-	| TSKindId.TernaryExpression
-	| TSKindId.UnaryExpression
-	| TSKindId.TemplateString
-	| TSKindId.Regex
-	| TSKindId.NonNullExpression
-	| TSKindId.TypeAssertion
-	| TSKindId.AsExpression
-	| TSKindId.SatisfiesExpression
-	| TSKindId.InstantiationExpression
-	| TSKindId.BinaryExpressionIn
-	| TSKindId.BinaryExpressionDefault
-	| TSKindId.CallExpressionCall
-	| TSKindId.CallExpressionTemplateCall
-	| TSKindId.CallExpressionMember
-	| TSKindId.StringDouble
-	| TSKindId.StringSingle
-	| TSKindId.UpdateExpressionPostfix
-	| TSKindId.UpdateExpressionPrefix;
-type _N35 =
-	| TSKindId.Identifier
+	| TSKindId.Undefined
 	| TSKindId.ObjectPattern
 	| TSKindId.ObjectAssignmentPattern
 	| TSKindId.ArrayPattern
@@ -13967,8 +15114,10 @@ type _N35 =
 	| TSKindId.PairPattern
 	| TSKindId.NonNullExpression
 	| TSKindId.ObjectPatternProperties;
-type _N36 =
+type _N42 = TSKindId.Undefined | TSKindId.This;
+type _N43 =
 	| TSKindId.Identifier
+	| TSKindId.Undefined
 	| TSKindId.ObjectPattern
 	| TSKindId.ArrayPattern
 	| TSKindId.MemberExpression

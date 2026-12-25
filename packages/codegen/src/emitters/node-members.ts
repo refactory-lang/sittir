@@ -3,11 +3,14 @@ import { LIST_VIEW_MEMBERS } from '@sittir/common/utils';
 import { emptyForms, type InnerSideCtx } from '../compiler/model/trivia.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { isRequired, type AssembledAlias, type AssembledList, type AssembledNonterminal, type AuthoredCompound } from '../compiler/model/node-map.ts';
+import { placedIn, placedItems } from './place.ts';
+import { aloneInArray, hoistedListKind } from '../compiler/model/held-lists.ts';
 import { chainWrapExpr, hoistedCardinality, wholeHops, wrapperChainFor, type WrapperChain } from '../compiler/model/wrapper-chain.ts';
 import { slotKindNames } from '../compiler/model/slot-kinds.ts';
 import { kindDiscriminantExpr } from './kind-discriminant.ts';
 import { nestsIn } from './membership.ts';
 import type { KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
+import { splicedDisplayOf } from '../compiler/model/spliced-envelopes.ts';
 import { spelledReadExpr } from './shared.ts';
 import type { GroupSeatHint, ListViewPlan, SeatPlan } from './factories.ts';
 
@@ -27,7 +30,8 @@ export interface HoistSet {
 	readonly list?: string;
 	readonly wrap: string;
 	readonly inner?: string;
-	readonly kind: string;
+	readonly whole: readonly string[];
+	readonly alone: readonly string[];
 	readonly nests: boolean;
 	readonly placed?: { readonly params: string; readonly body: string };
 	readonly listPlaced?: { readonly params: string; readonly body: string };
@@ -86,8 +90,9 @@ export interface NodeMemberSpec {
 	readonly leaf?: true;
 }
 
-function hoistedArgsWrap(chain: WrapperChain, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], factoryScope: string, slot: AssembledNonterminal, from = 0): string {
-	const arrow = chainWrapExpr(chain, nodeMap, factoryScope, !isRequired(slot), from);
+export function hoistedArgsWrap(chain: WrapperChain, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], factoryScope: string, slot: AssembledNonterminal, from = 0): string {
+	const last = chain.slots.at(-1)!;
+	const arrow = chainWrapExpr(chain, nodeMap, factoryScope, !isRequired(slot), from, (value, items) => (items ? placedItems : placedIn)(last, value, nodeMap));
 	const rest = arrow.startsWith('(v: readonly never[])');
 	const whole = wholeHops(chain, nodeMap, from).map((hop) => kindDiscriminantExpr(chain.storage[hop]!, nodeMap, kindEntries));
 	return rest ? `(args: readonly never[]) => [(${arrow})(${whole.length === 0 ? 'args' : `wholeOr(args, [${whole.join(', ')}])`})]` : `(args: readonly never[]) => args.map((v) => wrapHoisted(v, ${arrow}, ${kindDiscriminantExpr(chain.storage[from]!, nodeMap, kindEntries)}))`;
@@ -98,7 +103,12 @@ export function withHoists(setters: readonly SetterEntry[], node: { readonly kin
 	return setters.map((entry) => {
 		const slot = slots.find((candidate) => candidate.propertyName === entry.name);
 		const chain = slot === undefined ? undefined : wrapperChainFor(nodeMap, node.kind, slot.name);
-		return slot === undefined || chain === undefined ? entry : { ...entry, hoist: { storage: slot.storageKey, slot: chain.slots[0]!.propertyName, optional: !isRequired(slot), multiple: hoistedCardinality(chain, slot, nodeMap).multiple, wrap: hoistedArgsWrap(chain, nodeMap, kindEntries, factoryScope, slot), ...(chain.storage.length > 1 && wrapperChainFor(nodeMap, chain.storage[0]!, chain.slots[0]!.name) === undefined ? { inner: hoistedArgsWrap(chain, nodeMap, kindEntries, factoryScope, slot, 1) } : {}), kind: kindDiscriminantExpr(chain.storage[0]!, nodeMap, kindEntries), nests: nestsIn([chain.storage[0]!], slotKindNames(chain.slots.at(-1)!), nodeMap) } };
+		if (slot === undefined || chain === undefined) return entry;
+		const listed = hoistedListKind(nodeMap.nodes.get(node.kind)!, slot, nodeMap);
+		const alone = listed === undefined ? aloneInArray(nodeMap.nodes.get(chain.storage[0]!)!, nodeMap) : aloneInArray(listed.kind, nodeMap, true);
+		const wholeKinds = [chain.storage[0]!, ...[splicedDisplayOf(slot, nodeMap)].flatMap((envelope) => envelope?.kind ?? [])];
+		const exprsOf = (kinds: readonly string[]): readonly string[] => kinds.map((kind) => kindDiscriminantExpr(kind, nodeMap, kindEntries));
+		return { ...entry, hoist: { storage: slot.storageKey, slot: chain.slots[0]!.propertyName, optional: !isRequired(slot), multiple: hoistedCardinality(chain, slot, nodeMap).multiple, wrap: hoistedArgsWrap(chain, nodeMap, kindEntries, factoryScope, slot), ...(chain.storage.length > 1 && wrapperChainFor(nodeMap, chain.storage[0]!, chain.slots[0]!.name) === undefined ? { inner: hoistedArgsWrap(chain, nodeMap, kindEntries, factoryScope, slot, 1) } : {}), whole: exprsOf(wholeKinds), alone: exprsOf(alone), nests: nestsIn([chain.storage[0]!], slotKindNames(chain.slots.at(-1)!), nodeMap) } };
 	});
 }
 
@@ -150,14 +160,16 @@ function sharedSetterName(members: string, entry: SetterEntry): string {
 	return `${members}$with$${entry.name}`;
 }
 
-function appliedSetter(entry: SetterEntry): string {
-	const applied = (list: string) => `applySetter(${list}, (${entry.params}) => rebuilt(node, handle, () => ${entry.body}))`;
+const rebuiltNode = (body: string): string => `rebuilt(node, handle, () => ${body})`;
+
+export function appliedSetter(entry: SetterEntry, settled: (body: string) => string = rebuiltNode): string {
+	const applied = (list: string) => `applySetter(${list}, (${entry.params}) => ${settled(entry.body)})`;
 	if (entry.hoist === undefined) return applied('args');
 	const { placed } = entry.hoist;
 	const inner = entry.hoist.list === undefined ? entry.hoist.inner : undefined;
-	const placedApplied = (list: string) => `applySetter(${list}, (${placed!.params}) => rebuilt(node, handle, () => ${placed!.body}))`;
+	const placedApplied = (list: string) => `applySetter(${list}, (${placed!.params}) => ${settled(placed!.body)})`;
 	const place = placed === undefined ? '' : `, (value) => ${placedApplied('[value]')}`;
-	return `hoistedWith(node, ${asciiJson(entry.name)}, ${asciiJson(entry.hoist.storage)}, ${asciiJson(entry.hoist.slot)}, ${entry.hoist.optional}, ${entry.hoist.list === undefined ? 'undefined' : `{ ${entry.hoist.list} }`}, handle, ${entry.hoist.multiple ? 'restItems(args)' : 'args'}, (args) => ${placed === undefined ? applied('args') : `args.length === 0 ? ${placedApplied('args')} : ${entry.hoist.listPlaced === undefined ? applied('args') : `applySetter(args, (${entry.hoist.listPlaced.params}) => rebuilt(node, handle, () => ${entry.hoist.listPlaced.body}))`}`}${place === '' ? ', undefined' : place}, ${entry.hoist.list === undefined ? entry.hoist.wrap : 'undefined'}, ${entry.hoist.kind}${inner !== undefined ? `, ${inner}` : entry.hoist.nests ? ', undefined' : ''}${entry.hoist.nests ? ', true' : ''})`;
+	return `hoistedWith(node, ${asciiJson(entry.name)}, ${asciiJson(entry.hoist.storage)}, ${asciiJson(entry.hoist.slot)}, ${entry.hoist.optional}, ${entry.hoist.multiple}, ${entry.hoist.list === undefined ? 'undefined' : `{ ${entry.hoist.list} }`}, handle, args, (args) => ${placed === undefined ? applied('args') : `args.length === 0 ? ${placedApplied('args')} : ${entry.hoist.listPlaced === undefined ? applied('args') : `applySetter(args, (${entry.hoist.listPlaced.params}) => ${settled(entry.hoist.listPlaced.body)})`}`}${place === '' ? ', undefined' : place}, ${entry.hoist.list === undefined ? entry.hoist.wrap : 'undefined'}, [${entry.hoist.whole.join(', ')}], [${entry.hoist.alone.join(', ')}]${inner !== undefined ? `, ${inner}` : entry.hoist.nests ? ', undefined' : ''}${entry.hoist.nests ? ', true' : ''})`;
 }
 
 function withLines(name: string, kind: string, nodeType: string, prelude: readonly string[], setters: readonly SetterEntry[], caseLines: (entry: SetterEntry) => readonly string[] = () => []): string[] {
@@ -270,15 +282,16 @@ export function seatedSetters(setters: readonly SetterEntry[], plan: SeatPlan): 
 		return entry;
 	});
 	const keyed: SetterEntry[] = [];
-	for (const { hint, spec } of plan.groups) {
+	for (const { hint, spec, given } of plan.groups) {
 		const seat = seated.find((entry) => entry.name === hint.slot);
 		if (seat === undefined) continue;
 		const base = `(${seat.params}) => ${seat.body}`;
-		for (const key of hint.keys) {
+		for (const [index, key] of hint.keys.entries()) {
+			const value = given[index];
 			keyed.push({
 				name: key.name,
 				params: '...args: unknown[]',
-				body: `seatWith(${spec}, ${asciiJson(key.name)}, args, ${base}, () => ${readGroupName(hint.slot)}.call(node))`,
+				body: `seatWith(${spec}, ${asciiJson(key.name)}, args, ${base}, () => ${readGroupName(hint.slot)}.call(node)${value === undefined ? '' : `, ${value}`})`,
 				reads: seat.reads
 			});
 		}

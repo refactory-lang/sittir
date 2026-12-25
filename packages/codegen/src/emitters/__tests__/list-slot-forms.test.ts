@@ -94,13 +94,13 @@ const inParentheses = (content: string) => ({
 });
 
 it('a slot read through a wrapper that takes a list by default says when that wrapper can stand in itself', async () => {
-	const setter = (text: string): string | undefined => /return hoistedWith\(node, "value", .*?TSKindId\.Wrapped(?:, undefined, (?:true|false))?\);/.exec(text.replace(/\s+/g, ' '))?.[0];
+	const setter = (text: string): string | undefined => /return hoistedWith\(node, "value", .*?\[TSKindId\.Wrapped\], \[[^\]]*\](?:, undefined, (?:true|false))?\);/.exec(text.replace(/\s+/g, ' '))?.[0];
 	const beside = inParentheses('$.word, $.wrapped, $.exprs');
 	const nested = setter(await emitDemo(beside, "edits: { wrapped: { '1/2': arm.default } }"));
 	expect(nested).toContain("make:");
-	expect(nested).toMatch(/TSKindId\.Wrapped, undefined, true\);$/);
+	expect(nested).toMatch(/\[TSKindId\.Wrapped\], \[TSKindId\.Exprs\], undefined, true\);$/);
 	expect(setter(await emitDemo(beside))).not.toContain('make:');
 	const flat = setter(await emitDemo(inParentheses('$.word, $.exprs')));
 	expect(flat).toContain("make:");
-	expect(flat).toMatch(/TSKindId\.Wrapped\);$/);
+	expect(flat).toMatch(/\[TSKindId\.Wrapped\], \[TSKindId\.Exprs\]\);$/);
 });

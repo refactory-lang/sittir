@@ -15,6 +15,7 @@ import type { GrammarName } from '@sittir/model/grammars';
 
 import { FactoryEmitter } from './factories.ts';
 import { FromEmitter } from './from.ts';
+import { placeEmitInput } from './place.ts';
 import { WrapEmitter } from './wrap.ts';
 import { emitTypesModules } from './types.ts';
 import { constsEmitInput } from './consts.ts';
@@ -67,6 +68,7 @@ export interface EmitAllResult {
 	factoriesDispatch: string;
 	overlayModules: Readonly<Record<OverlayModulePath, TypesEmitInput>>;
 	from: TypesEmitInput;
+	place: TypesEmitInput;
 	wrap: string;
 	types: TypesEmitInput;
 	typesInternal: TypesEmitInput;
@@ -197,6 +199,7 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 	const factoriesRecords = collector.guard(() => factoryEmitter.finalizeRecords());
 	const factoriesDispatch = factories === undefined ? undefined : collector.guard(() => factoryEmitter.finalizeDispatch(factories));
 	const from = collector.guard(() => fromEmitter.finalize());
+	const place = collector.guard(() => placeEmitInput(nodeMap, kindEntries));
 	const wrap = collector.guard(() => wrapEmitter.finalize());
 	const templates = collector.guard(() => templateEmitter.finalize());
 	const renderModule = templates === undefined ? undefined : collector.guard(() => renderModuleEmitterInst?.finalize(templates));
@@ -231,6 +234,7 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 		factoriesRecords === undefined ||
 		factoriesDispatch === undefined ||
 		from === undefined ||
+		place === undefined ||
 		wrap === undefined ||
 		templates === undefined ||
 		namespaceFiles === undefined ||
@@ -251,6 +255,7 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 		factoriesDispatch,
 		overlayModules: namespaceFiles.modules,
 		from,
+		place,
 		wrap,
 		types,
 		typesInternal,

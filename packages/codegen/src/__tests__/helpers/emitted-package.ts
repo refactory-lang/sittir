@@ -39,6 +39,7 @@ export async function typeProbe(pkg: EmitAllResult, probe: string): Promise<Type
 				'factories.ts': flatSpecifiers(pkg.factories),
 				'from.ts': flatSpecifiers(printTypesInput(pkg.from)),
 				'raw.ts': flatSpecifiers(pkg.factories),
+				'place.ts': flatSpecifiers(printTypesInput(pkg.place)),
 				'probe.ts': probe
 			}
 		},

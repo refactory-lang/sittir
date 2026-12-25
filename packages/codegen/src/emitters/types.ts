@@ -54,7 +54,8 @@ import {
 	fixedTextOfKind,
 	snakeToCamel
 } from '../compiler/model/node-map.ts';
-import { LIST_ROW_TYPES, bareNodesType, soleWrappedKindOf, optionsTypeOf, shadowedSlotTexts, isRequired, isMultiple, isNonEmpty, slotListType, finalSeatOf, referencedKinds, fieldTypeComponents, nodeType, typeNamed, subtypesThroughCopies, emitsBuildArgsAlias, emitsPlainBuiltAlias, scalarLeafKinds, canonicalSeparatedListField, enumMemberDiscriminantType, needsNonEmptyHoist, spelledReadTypeExpression, kindEnumTextEntries, storedLeafTextEntries, type KindEnumTextEntry } from './shared.ts';
+import { LIST_ROW_TYPES, bareNodesType, kindIdsType, soleWrappedKindOf, optionsTypeOf, shadowedSlotTexts, isRequired, isMultiple, isNonEmpty, slotListType, finalSeatOf, referencedKinds, fieldTypeComponents, nodeType, typeNamed, subtypesThroughCopies, emitsBuildArgsAlias, emitsPlainBuiltAlias, scalarLeafKinds, canonicalSeparatedListField, enumMemberDiscriminantType, needsNonEmptyHoist, spelledReadTypeExpression, kindEnumTextEntries, storedLeafTextEntries, type KindEnumTextEntry } from './shared.ts';
+import { placedIdsAt } from './place.ts';
 import { arrayFormAt, arrayKindAt, defaultArrayKind, heldContentSlot } from '../compiler/model/from.ts';
 import { fromBareInput, bareValueSlot, soleSlotFacts } from '../compiler/model/shared.ts';
 import { isAffixedLeaf, rankedTextChecks, slotTextKinds, stringConstructibleTexts } from '../compiler/model/bare-text.ts';
@@ -424,6 +425,7 @@ const VOCABULARY_IMPORTS: readonly (string | ImportSpecifierInput)[] = [
 	'SlotHint',
 	'ListViewHint',
 	'ListSlotHint',
+	'PlacedHint',
 	'FlatHint',
 	'FlatShapesOf',
 	'BoundOf',
@@ -995,7 +997,7 @@ function emitInterface(
 		if (storageNodeOf(node) instanceof AssembledList) members.push(...listOptionStorageSignatures(separatedListSurface(node as AssembledList | AssembledAlias<AssembledList>, nodeMap, kindEntries)));
 		members.push({ name: '__slotNames__', readonly: true, optional: true, type: objectType(slots.map((f) => ({ name: propertyName(f.storageKey), readonly: true, type: literalType(f.propertyName) }))) });
 		members.push(...fieldInputHintMembers(slots, node.kind, nodeMap, kindEntries, narrowing, storageElementType, wordUnions, nodeUnions));
-		members.push(...slotHintMembers(node, ctx, kindEntries));
+		members.push(...slotHintMembers(node, ctx, kindEntries, nodeUnions));
 		if (aliasContentType(node, nodeMap, kindEntries) !== undefined) {
 			members.push({ name: '__aliasContent__', readonly: true, optional: true, type: qualifiedIdentifier(node.typeName, 'Types') });
 		}
@@ -1173,7 +1175,7 @@ function listSlotHintType({ holder, kind, empty, arrays }: ListSlotHintFacts, no
 	return genericType('ListSlotHint', unionType([args, ...(empty === 'emptied' ? [tupleType([])] : []), ...(empty === 'refused' ? [] : [tupleType([readonlyType(tupleType([]))])])]));
 }
 
-function slotHintMembers(node: StructuralNode, ctx: InnerSideCtx, kindEntries: readonly KindEnumEntry[]): PropertySignature[] {
+function slotHintMembers(node: StructuralNode, ctx: InnerSideCtx, kindEntries: readonly KindEnumEntry[], idUnions: InternedUnions): PropertySignature[] {
 	const { nodeMap } = ctx;
 	const setters = builtTypeSurfaceOf(node, nodeMap, kindEntries)?.setters ?? [];
 	const view = listViewHint(node, nodeMap, kindEntries);
@@ -1181,6 +1183,7 @@ function slotHintMembers(node: StructuralNode, ctx: InnerSideCtx, kindEntries: r
 	const groupSeats = groupSeatHints(node, nodeMap, kindEntries);
 	if (setters.length === 0 && view === undefined) return [];
 	const entries: PropertySignature[] = [];
+	const placed: PropertySignature[] = [];
 	const elementConfigs = elementConfigsOf(node, nodeMap);
 	const storage = storageNodeOf(node);
 	for (const setter of setters) {
@@ -1203,7 +1206,14 @@ function slotHintMembers(node: StructuralNode, ctx: InnerSideCtx, kindEntries: r
 						? [literalType(true)]
 						: [];
 		entries.push({ name: propertyName(setter.name), readonly: true, type: genericType('SlotHint', input, ...flags) });
+		const ids = slot === undefined ? undefined : placedIdsAt(node, slot, nodeMap, kindEntries);
+		if (ids !== undefined) {
+			const given = lookupType(qualifiedIdentifier(`T.${node.typeName}`, 'LooseConfig'), literalType(setter.name));
+			const [alone, items] = [ids.alone, ids.items].map((placedIds) => (placedIds.length === 0 ? predefinedType('never') : idUnions.nameOf(kindIdsType(placedIds, kindEntries))));
+			placed.push({ name: propertyName(setter.name), readonly: true, type: genericType('PlacedHint', given, alone!, items!) });
+		}
 	}
+	if (placed.length > 0) entries.push({ name: '$placed', readonly: true, type: objectType(placed) });
 	if (view !== undefined) entries.push({ name: '$listView', readonly: true, type: genericType('ListViewHint', verbatimType(view.element), view.options) });
 	if (groupSeats.length > 0) {
 		const flat = groupSeats.map((seat) => {
@@ -1385,6 +1395,16 @@ function fieldInputHintType(
 		const surface = separatedListSurface(ownerStorage, nodeMap, kindEntries);
 		return surface.wrapper === undefined ? undefined : verbatimType(surface.elemType);
 	}
+	return storedInputHintType(f, kind, nodeMap, kindEntries, narrowing);
+}
+
+function storedInputHintType(
+	f: AssembledNonterminal,
+	kind: string,
+	nodeMap: NodeMap,
+	kindEntries: readonly KindEnumEntry[],
+	narrowing: FoldNarrowing | undefined
+): TypeExpression | undefined {
 	const storageInfo = resolveFieldStorageInfo(f, nodeMap);
 	if (storageInfo.kind === 'boolean') {
 		return genericType('BaseBooleanKeyword', stringUnionType(storageInfo.texts));
@@ -1421,7 +1441,7 @@ function wrapChildrenListHint(
 	}
 	return unionType(
 		heldSlotsOf(wrapped.holder, wrapped.list, nodeMap).flatMap((elementSlot) => {
-			const list = slotListType(elementSlot, (slot) => unionType([holedType(slot, fieldType(slot, nodeMap, narrowing, kindEntries)), ...bareArrayArms(slot, nodeMap, kindEntries, narrowing)]), 'readonly');
+			const list = slotListType(elementSlot, (slot) => unionType([holedType(slot, storedInputHintType(slot, wrapped.kind, nodeMap, kindEntries, narrowing) ?? fieldType(slot, nodeMap, narrowing, kindEntries)), ...bareArrayArms(slot, nodeMap, kindEntries, narrowing)]), 'readonly');
 			return finalSeatOf(elementSlot) === undefined ? [list] : [list, readonlyType(tupleType([]))];
 		})
 	);

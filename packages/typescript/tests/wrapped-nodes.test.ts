@@ -48,8 +48,7 @@ describe.each(engines)('a node given where its wrapper goes ($nodeStorage storag
 		expect(String(branch)).toBe('if (c) f();');
 		expect(structure(branch)).toEqual(structure(build.ifStatement({ condition, consequence: statement })));
 		expect(structure(branch.$with.consequence(statement))).toEqual(structure(branch));
-		// @ts-expect-error a setter takes a statement, as the strict builder does
-		void (() => branch.$with.consequence(call));
+		expect(structure(branch.$with.consequence(call))).toEqual(structure(branch));
 		expect(structure(build.statementBlock(call))).toEqual(structure(build.statementBlock(statement)));
 		expect(structure(build.statementBlock('x'))).toEqual(structure(build.statementBlock(build.expressionStatement('x'))));
 		expect(structure(build.statementBlock(1, true))).toEqual(structure(build.statementBlock(build.expressionStatement(1), build.expressionStatement(true))));

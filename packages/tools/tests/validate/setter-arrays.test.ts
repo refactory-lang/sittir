@@ -134,3 +134,51 @@ describe.each(GRAMMARS)('an array of the items a slot holds in a list (%s)', (gr
 		).toEqual([]);
 	}, 240_000);
 });
+
+interface AloneCase {
+	readonly grammar: (typeof GRAMMARS)[number];
+	readonly source: string;
+	readonly holder: string;
+	readonly slot: string;
+	readonly given: string;
+	readonly holds: string;
+	readonly writes: string;
+}
+
+const ALONE: readonly AloneCase[] = [
+	{ grammar: 'python', source: 'try:\n  a\nexcept b:\n  c\nd\n', holder: 'ExceptClause', slot: 'exception', given: 'Identifier', holds: 'ExceptClauseExceptionNamed', writes: 'except d: c' },
+	{ grammar: 'typescript', source: "type A = import('a', { with: { b: 'c' } });\ntype B = import('a', { with: { d: 'e' } });", holder: 'ImportType', slot: 'attributes', given: 'ImportAttributeElements', holds: 'ImportTypeAttributes', writes: "import('a', { with: { d: 'e' } })" },
+	{ grammar: 'csharp', source: 'class A { int a; }\nclass B { int b; }', holder: 'ClassDeclaration', slot: 'declarationListBody', given: 'DeclarationList', holds: 'DeclarationListBodyWithBody', writes: 'class A { int b; }' }
+];
+
+describe.each(ALONE)('the $slot of $holder ($grammar), given a $given', ({ grammar, source, holder, slot, given, holds, writes }) => {
+	it('takes it where its builder does, by type and at run time', async () => {
+		const lang = (await import(`../../../${grammar}/src/index.ts`)).default;
+		const text = `(null as never as T.${holder}.Bound).$with.${slot}(null as never as T.${given}.Bound);`;
+		expect([...refusals(grammar, [{ what: slot, text, build: () => undefined }])]).toEqual([]);
+		for (const nodeStorage of ['object', 'arena'] as const) {
+			for (const verifyStructure of ['compileTimeOnly', 'runtime'] as const) {
+				using engine = await createEngine(lang, { nodeStorage, verifyStructure });
+				const kinds = engine.kinds as unknown as Record<string, number>;
+				const nodes = [...(engine.parse(source) as unknown as Root).$query().$descendants];
+				const node = nodes.find(({ $type }) => $type === kinds[holder])!;
+				const last = nodes.findLast(({ $type }) => $type === kinds[given])!;
+				const set = (node.$with![slot] as Builder)(last);
+				expect(outcomeOf(() => set), `${nodeStorage}, ${verifyStructure}`).toBe(written(writes));
+				expect((heldAt(set, slot) as Node).$type, `${nodeStorage}, ${verifyStructure}`).toBe(kinds[holds]);
+			}
+		}
+	}, 240_000);
+});
+
+it('a slot that takes one item of a list still refuses an array, and more than one', async () => {
+	const lang = (await import('../../../python/src/index.ts')).default;
+	const [clause, name] = ['null as never as T.ExceptClause.Bound', 'null as never as T.Identifier.Bound'];
+	const calls = [`[${name}]`, `[${name}, ${name}]`, `${name}, ${name}`, '[]'].map((args) => ({ what: args, text: `(${clause}).$with.exception(${args});`, build: () => undefined }));
+	expect(refusals('python', calls).size).toBe(calls.length);
+	using engine = await createEngine(lang, { verifyStructure: 'runtime' });
+	const nodes = [...(engine.parse('try:\n  a\nexcept b:\n  c\nd\n') as unknown as Root).$query().$descendants];
+	const clauseNode = nodes.find(({ $type }) => $type === engine.kinds.ExceptClause)!;
+	const item = nodes.findLast(({ $type }) => $type === engine.kinds.Identifier)!;
+	for (const args of [[[item]], [[item, item]], [[]]]) expect(() => (clauseNode.$with!.exception as Builder)(...args)).toThrow(/holds one value, not a list/);
+});

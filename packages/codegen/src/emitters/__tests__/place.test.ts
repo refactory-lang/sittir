@@ -1,0 +1,79 @@
+import { expect, it } from 'vitest';
+import { assemblePredicted, rawIdTablesOf, withFixtureLexicalRanks } from '../../__tests__/helpers/linked.ts';
+import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
+import { itemSlotAt, nodePlacementsAt } from '../../compiler/model/from.ts';
+import { aloneInArray } from '../../compiler/model/held-lists.ts';
+import { collectKindEntries } from '../../compiler/model/kind-discriminant.ts';
+import { storageNodeOf } from '../../compiler/model/node-map.ts';
+import { placeEmitInput, placedItems, placerAt } from '../place.ts';
+
+const UPSTREAM = {
+	extras: '/\\s/',
+	supertypes: '$._statement, $._expression',
+	rules: [
+		'source: ($) => repeat($.loop)',
+		"loop: ($) => seq('loop', field('body', $._statement), field('name', $.word))",
+		'_statement: ($) => choice($.expression_statement, $.block, $.jump)',
+		"jump: ($) => seq('jump', field('target', $.word), field('count', $.digits))",
+		"expression_statement: ($) => seq($._expression, ';')",
+		"block: ($) => seq('{', repeat($._statement), '}')",
+		'_expression: ($) => choice($.word, $.call)',
+		"call: ($) => seq(field('callee', $.word), field('arguments', $.arguments))",
+		"arguments: ($) => seq('(', optional($.argument_list), ')')",
+		"argument_list: ($) => seq($._expression, repeat(seq(',', $._expression)))",
+		'digits: () => /[0-9]+/',
+		'word: () => /[a-z]+/'
+	].join(', ')
+};
+
+async function demo() {
+	const raw = await evaluateTempGrammar(UPSTREAM, '');
+	const { nodeMap, generatedIdTables } = assemblePredicted(raw, withFixtureLexicalRanks(rawIdTablesOf(raw)));
+	const slotAt = (kind: string, name: string) => storageNodeOf(nodeMap.nodes.get(kind)!).slots.find((slot) => slot.name === name)!;
+	const items = placeEmitInput(nodeMap, collectKindEntries(nodeMap, generatedIdTables)).items;
+	const functions = new Map(items.flatMap((item) => (item.kind === 'function' ? [[item.name, item.body.join('\n')] as const] : [])));
+	return { nodeMap, slotAt, functions };
+}
+
+it('puts a node into the one kind of the slot that takes it, by its kind id, and gives back any other value', async () => {
+	const { nodeMap, slotAt, functions } = await demo();
+	const body = slotAt('loop', 'body');
+	expect(nodePlacementsAt(body, nodeMap)).toEqual([
+		{ kind: 'word', taker: 'expression_statement' },
+		{ kind: 'call', taker: 'expression_statement' }
+	]);
+	expect(functions.get(placerAt(body, nodeMap)!)).toBe(
+		[
+			'  switch (typeof value === "number" ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {',
+			'    case TSKindId.Word:',
+			'    case TSKindId.Call:',
+			'      return F.buildExpressionStatement(value as never) as T;',
+			'    default:',
+			'      return value;',
+			'  }'
+		].join('\n')
+	);
+});
+
+it('writes one function for slots that take the same nodes, and none for a slot that takes its own kinds alone', async () => {
+	const { nodeMap, slotAt, functions } = await demo();
+	const [body, statements, name] = [slotAt('loop', 'body'), storageNodeOf(nodeMap.nodes.get('block')!).slots[0]!, slotAt('loop', 'name')];
+	expect(placerAt(statements, nodeMap)).toBe(placerAt(body, nodeMap));
+	expect(placedItems(statements, 'items', nodeMap)).toBe(`P.each(items, P.${placerAt(body, nodeMap)})`);
+	expect(placerAt(name, nodeMap)).toBeUndefined();
+	expect(placedItems(name, 'items', nodeMap)).toBe('items');
+	expect([...functions.keys()].filter((name) => name !== 'each').length).toBe(new Set([...nodeMap.nodes.values()].flatMap((node) => storageNodeOf(node).slots.flatMap((slot) => placerAt(slot, nodeMap) ?? []))).size);
+});
+
+it('reads a list node that is an array\'s only item as that list, unless the list holds its own kind', async () => {
+	const { nodeMap, slotAt } = await demo();
+	const alone = (kind: string, spread = false) => aloneInArray(nodeMap.nodes.get(kind)!, nodeMap, spread);
+	const [list] = nodeMap.nodes.get('arguments') === undefined ? [] : storageNodeOf(nodeMap.nodes.get('arguments')!).slots;
+	const held = nodeMap.nodes.get('argument_list')!;
+	expect(alone('argument_list')).toEqual(['argument_list']);
+	expect(alone('arguments')).toEqual(['argument_list']);
+	expect(alone('arguments', true)).toEqual(['arguments', 'argument_list']);
+	expect(alone('block')).toEqual([]);
+	expect(itemSlotAt(list!, nodeMap)).toBe(storageNodeOf(held).slots[0]);
+	expect(itemSlotAt(slotAt('loop', 'body'), nodeMap)).toBeUndefined();
+});

@@ -6690,6 +6690,86 @@ The node kinds the slot takes besides its own (`from.ts::bareNodeKindsOf`), for 
 
 The kinds of `bareNodeKindsAt` as a type: a union of their ids, `never` when there are none, `undefined` when the slot has no filter. A kind's interface carries it as the slot's `__bareNodes__` mark, and its coercer reads the mark there (`BareNodesAt`). A copy folded into the kind it shows as has no interface of its own, so its coercer gets the ids written out.
 
+### `packages/codegen/src/emitters/shared.ts::kindIdsType`
+
+A union of kind ids as a type, `never` for none.
+
+### `packages/codegen/src/emitters/shared.ts::storedIdsOf`
+
+The ids a node of one of these kinds can carry: each kind's own id, the ids of the kinds a supertype stands for, and the member ids of an enum. The placement functions switch on them.
+
+### `packages/codegen/src/emitters/place.ts::placeEmitInput`
+
+The module `src/factories/place.ts` of a grammar package: one function per distinct slot, and `each`, which runs one over the items of an array. Such a function takes a value and gives back the value the slot stores: a `switch` on the value's kind id has a case for each kind the slot doesn't hold but one of its kinds takes, and builds that kind around it. Everything else, the slot's own kinds among them, is given back as it is. Two slots that hold the same kinds, with the same default and the same forms, share one function.
+
+The raw builders' setters, a parsed node's setters and the coercers all call these functions, so a node is put into the same kind wherever it is given. A slot that takes nothing besides its own kinds has no function and its setters call none.
+
+### `packages/codegen/src/emitters/place.ts::PLACE_NAMESPACE`
+
+The name the generated modules import `place.ts` under.
+
+### `packages/codegen/src/emitters/place.ts::placerAt`
+
+The name of the slot's placement function, or `undefined` for a slot that takes only the kinds it holds. A slot of one supertype gives the function its name (`placeStatement`); others are numbered.
+
+### `packages/codegen/src/emitters/place.ts::placedAt`
+
+The expression that places a setter's value at the owner's slot: `placedItems` for a repeated slot, `placedIn` for another. A hoisted slot's value is left as it is, because the setter of the wrapper it goes into places it.
+
+### `packages/codegen/src/emitters/place.ts::placedIn`
+
+The expression that places one value at a slot, or the value itself where the slot has no placement function.
+
+### `packages/codegen/src/emitters/place.ts::placedItems`
+
+The expression that places each item of an array at a slot, or the array itself where the slot has no placement function.
+
+### `packages/codegen/src/emitters/place.ts::placedInText`
+
+The builder call in one `case`: the kind that takes the node (`taker`) around the value. Where the taker's own slot doesn't hold the node either, that slot's placement function runs first.
+
+A slot that holds the taker in several forms whose slots place nodes differently halts codegen (`slot-forms-of-one-kind`): the node could go into one of them, and nothing says which.
+
+### `packages/codegen/src/emitters/place.ts::placedIdsAt`
+
+The kind ids a slot's setter takes besides the slot's own input, given alone (`alone`) and in an array (`items`). They are written into the types (`PlacedHint`), because TypeScript folds a kind id into `number` where the slot takes numbers too and the setter can't find it again. `undefined` where the slot places nothing.
+
+### `packages/codegen/src/emitters/place.ts::PlacedIds`
+
+The two lists of `placedIdsAt`.
+
+### `packages/codegen/src/emitters/factories.ts::loneSpecOf`
+
+The part of a list slot's setter facts that places a lone node: the placement function of the slot that holds the list, where that slot holds other kinds as well. `listSlotValue` runs it on a single argument.
+
+### `packages/codegen/src/emitters/factories.ts::aloneSpecOf`
+
+The part of a list slot's setter facts that names the kinds whose node, alone in an array, stands for the list (`aloneInArray`). A hoisted slot has none here; `hoistedWith` gets them as an argument.
+
+### `packages/codegen/src/emitters/factories.ts::innerListSpecOf`
+
+The part of a list slot's setter facts that names the only kind the list's content slot holds (`inner`). A node of that kind is what the list holds and not one of the items, so it is placed.
+
+### `packages/codegen/src/emitters/factories.ts::listMakeText`
+
+The builder a list slot's setter calls with the items. The items are placed first, at the list's own repeated slot, or put into the wrappers that slot holds them in (`hoistedArgsWrap`). A kind that forwards to a list of its own kind's items, as C#'s `finally` clause does to its block, is built from that list by name: given one block as an item, the clause's own builder would take it as the whole block.
+
+### `packages/codegen/src/emitters/factories.ts::absentGroupValue`
+
+What a flattened key's setter gives the builder of a group the node doesn't hold yet: the setter's arguments run through the group's own setter for that slot, over a stand-in node of the group's kind that holds nothing. Go's `const a` has no group with a value, so `$with.value(node)` builds one, and the builder of the group takes a list, not one item of it. `undefined` for a required group, which is always there, and for a slot whose builder takes the argument as it is.
+
+### `packages/codegen/src/emitters/node-members.ts::appliedSetter`
+
+The call in one case of a kind's setter function: the setter's body over its arguments, for a hoisted slot through `hoistedWith`. `settled` says what is done with the node the body builds; by default it takes over the comments and the place of the node the setter was called on (`rebuilt`).
+
+### `packages/codegen/src/emitters/node-members.ts::hoistedArgsWrap`
+
+A function that puts the items of a hoisted slot into the wrappers between them and the slot, each placed first at the innermost wrapper's slot. Where the wrappers hold the items together, it returns one wrapper around all of them, and otherwise one wrapper for each.
+
+### `packages/codegen/src/emitters/types.ts::storedInputHintType`
+
+The type of the input of a slot that stores something else than nodes: a boolean, a count, a set of flags, or words by their kind ids, with the kinds it also holds as nodes. `undefined` for a slot of nodes alone. The items of a kind built from items take it too (`wrapChildrenListHint`), so java's `modifiers: [TSKindId.PublicKeyword]` type-checks.
+
 ### `packages/codegen/src/emitters/shared.ts::emptyArrayIsAbsent`
 
 Whether an empty array at the slot is the slot left out. It is where the slot is optional, holds one thing, and the kind the array would build has no empty form (`standsEmpty`): rust's `whereClause: []` writes no `where`, java's `dimensions: []` no `[]` after the name.
@@ -9780,7 +9860,7 @@ The scalar branch of `_resolveOne` and `_resolveOneLeaf`: a boolean, number or b
 
 ### `packages/codegen/src/emitters/from.ts::emitResolverHelpers`
 
-In `_resolveOne`, a node that no kind of the slot holds is placed by its kind (`_placeKind`), and so is the literal a number or a boolean builds: it goes into the one kind that takes it and writes nothing of its own (`_takesAlone`, from `kindsTakenAlone`), else into the only kind that takes it bare (`_BARE_ACCEPTS`), else into the slot's default when that takes it and is no list (`_takesByDefault`, from `kindsTakenByDefault`). `_asContent`, on the way into any builder (`_builderInput`), puts it under the content slot's key where that kind's builder takes no bare value (`heldContentSlot`). `_resolveOneBranch` does the same at a slot of one such kind, which takes whatever its content slot takes (`_takesBare`, `_takesAlone` with `kindsTakenByContent`). These functions are written as `switch` statements over the kind names, not as tables.
+In `_resolveOne`, a node that no kind of the slot holds is placed by its kind (`_placeKind`), and so is the literal a number or a boolean builds: the slot's placement function (`place`, from `emitters/place.ts`) puts it into the kind that takes it. A node the function gives back unchanged is one no kind takes; the builder refuses it. A kind id it gives back unchanged is a word that several kinds have or that one has as its own text, and it goes to the only kind that takes it bare, or is refused with their names. `_asContent`, on the way into any builder (`_builderInput`), puts it under the content slot's key where that kind's builder takes no bare value (`heldContentSlot`). `_resolveOneBranch` does the same at a slot of one such kind, which takes whatever its content slot takes (`_takesBare`, `_takesAlone` with `kindsTakenByContent`). These functions are written as `switch` statements over the kind names, not as tables.
 
 A value that is neither a config object nor kinded data hoists into a branch arm only when that arm is the slot's sole branch kind or its declared default arm; a string additionally needs the arm to be string-capable. Any other string goes where a node of the leaf it reads as would go (`_armOfText`), and only through kinds that write nothing: `string_fragment` reads almost any text, and the string around it would add its quotes. The first leaf in rank order that any kind takes decides: the one kind that takes it and writes nothing, else the default, else the string is refused, as a node of it is. At a slot that holds the grammar's word, no other kind takes a string.
 
@@ -12162,21 +12242,6 @@ The signatures that go in front of a function's declarations when the kind has a
 
 The anchored regex literal of each pattern and enum slot in a lexed kind's interior, by slot name, with the name of the constant that holds it (`_slotRe_<factory>_<slot>`): a pattern slot's own pattern, an enum slot's arms longest first (`interiorEnumArms`), each through `anchoredLeafRegexLiteral`. An enum slot also carries its `values`. A slot whose pattern yields no literal is left out. `buildLeafReConsts` exports one constant per entry from the raw factories module, and the raw builder's per-slot guard reads it there; the loose coercer imports the content slot's constant as `spelledInterior`'s `accepts`, so the strip and the guard test the same object.
 
-### `packages/codegen/src/emitters/shared.ts::holdsOwnKind`
-
-```text
-Can the kind's one config slot hold the kind itself: its own kind is among the kinds the slot holds,
-expanded through supertypes, or the slot holds a child whose elements the builder takes and those
-elements admit it. That child is a list (`tuple` through `collection_elements`), or the one kind the
-builder forwards to when that kind is built from its spread elements (typescript's parenthesized
-sequence through `sequence_expression`). For such a kind a single argument of its own kind is ambiguous between the
-node itself and a value of the slot, so its coercer has no own-node short circuit and no re-spread of
-the node's elements: the argument is resolved as the slot's value, and the call wraps it
-(`await(awaitNode)` is `await await x`, `array(arr)` is `[[…]]`). A list that cannot contain itself
-(`arguments`) is not selected and keeps taking its own node as its elements. A kind with several
-config slots is not selected either: its argument is a config object, which a node is not.
-```
-
 ### `packages/codegen/src/emitters/render-body.ts::adjacentInto`
 
 Puts a tight join (`adjacent`, printed as `seam(TIGHT)`) before every slot and literal of a body, descending into the arms of a gate so the join is only written when the gated member is. A node that follows a site or token seam gets none: that seam is the flank's one seam. A lexed token's interior joins its parts through this: tree-sitter lexes the token as one unit, so no join inside it may take the word-boundary space, a literal after a slot (a bigint's `n`) included.
@@ -13054,7 +13119,7 @@ How a list's view is planned: its owner and its element view.
 
 ### `packages/codegen/src/emitters/factories.ts::SeatPlan`
 
-The plan for a node's seats: its view and its groups.
+The plan for a node's seats: its view, its list slots, its elements slots and its groups, each group with what its keys give the group's builder while the node holds no such group (`given`, from `absentGroupValue`).
 
 ### `packages/codegen/src/emitters/factories.ts::SlotStorageCoercion`
 
@@ -14340,10 +14405,6 @@ Compiler options laid over the probe defaults, after them, so an option set here
 
 Type-checks a probe with tsrs and returns its diagnostics, through `tsrsDiagnostics`. The probe's files and tsconfig go in a fresh temporary directory, which is removed afterwards. The directory is marked as an ES module package. The tsconfig sets `noEmit`, the node types from `cwd`'s `node_modules/@types`, and `.ts` imports with no rewrite, so a probe file may import any module of the repo by its absolute path. Without those type roots, tsrs stops at the missing node types and checks no file.
 
-### `packages/codegen/src/emitters/factories.ts::hoistedListKind`
-
-The kind a hoisted list slot builds through. It is the chain's last wrapper when that wrapper builds from items (`buildsFromItems`); otherwise it is the kind an array builds at the chain's last slot (`from.ts::arrayKindAt`), when that builds from items, and the slot's other kinds are forms seated as they are. It also returns the slot that holds that kind (`holder`), whose own words are set whole too, as C#'s `managed` is where the slot otherwise holds a list, the wrappers around the kind, and those of them that can be built without the list (`emptied`). `undefined` when nothing on the chain builds from items, when the items are wrapped already, or when an array builds nothing at the last slot. The builder refuses an array there, so the setter takes a node: typescript's class heritage holds an `extends` clause or an `implements` list, and reading items as the list would lose the clause.
-
 ### `packages/codegen/src/emitters/factories.ts::chainItemsAt`
 
 The hop of a chain where its first list kind sits, when that hop is the last, or the one before an assembled list that is last: the point a hoisted read stops walking wrappers and returns the list's stored elements.
@@ -14496,10 +14557,6 @@ The type parameters of a word kind's leaf builders: `<const W extends string>`, 
 
 The structure row of a slot's final seat (`finalSeatOf`), or none when it has no final seat: its storage key, its label, and the kind ids of its rest and last seats. A compound slot (`compoundStructureRow`) and a list's elements (`listStructureRow`) row their final seat with it, and `common/src/verify-structure.ts::checkFinal` checks it in the `'runtime'` mode: an element before the last of a kind only the last takes is refused.
 
-### `packages/codegen/src/emitters/factories.ts::splicedDisplayOf`
-
-The envelope a spliced slot shows: its spliced envelope (`splicedEnvelopeOf`), or, for a copy folded into its source envelope, the source (`foldedInto`). A folded copy is never a node of its own, so the run-time admission and the kinds a slot admits name the source.
-
 ### `packages/codegen/src/emitters/factories.ts::foldsHeldBy`
 
 What a slot holds narrowed of each fold it reaches (`foldHoldingsOf`), as `[fold, held]`: the fold's kind id and the names (`narrowingNameOf`) of the grammar kinds under it the slot holds. A fold held whole, held under every kind under it, or with no kind id is left out, since any node of it fits. A holder's row lists each with the slot (`foldPlacementsOf`); a narrowing read carries the one its fold's slot does not hold alike (`foldReadsUnder`).
@@ -14507,10 +14564,6 @@ What a slot holds narrowed of each fold it reaches (`foldHoldingsOf`), as `[fold
 ### `packages/codegen/src/emitters/factories.ts::NarrowingRead`
 
 One read of a fold's narrowing as the structure table writes it, `[accessor, kinds, required, fold?]`, taken from `@sittir/types`' `StructureRow['narrowings']`, so the emitter writes the type the run-time check reads (`foldReadsUnder`, `narrowingNameOf`).
-
-### `packages/codegen/src/emitters/factories.ts::buildsFromItems`
-
-Whether a kind's builder takes a list's items: it is a list kind, or its raw factory spreads its children into its sole slot and that slot repeats. A list slot's setter builds such a kind. `listSlotTargets` and `hoistedListKind` use it to find that kind, so a slot that holds a block or an argument list takes the items just as its list slots do.
 
 ### `packages/codegen/src/emitters/factories.ts::itemsArrayForm`
 
@@ -14578,7 +14631,7 @@ How a list whose one item always spells its separator treats a `Delimiter.None`,
 
 ### `packages/codegen/src/emitters/node-members.ts::HoistSet`
 
-What a hoisted slot's `$with` setter takes from the emitter: the storage key, the wrapper slot it sets through, whether the holder slot is optional, whether the slot reads as many values (`multiple`), the list spec, the wrap expression, the kind the value may already be, whether a wrapper of that kind can hold one of its own (`nests`), and the placed setter bodies for a whole wrapper and for a list.
+What a hoisted slot's `$with` setter takes from the emitter: the storage key, the wrapper slot it sets through, whether the holder slot is optional, whether the slot reads as many values (`multiple`), the list spec, the wrap expression, the kinds the value may already be (`whole`), the kinds whose node alone in an array stands for the list (`alone`, from `aloneInArray`), whether a wrapper can hold one of its own kind (`nests`), and the placed setter bodies for a whole wrapper and for a list.
 
 The setter of a slot with `multiple` turns a lone array into its items before anything else looks at them. A read value then passes straight back, and an empty array empties the slot as no arguments do.
 

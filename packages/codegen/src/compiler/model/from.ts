@@ -150,49 +150,47 @@ function narrowerFormsAt(slot: { readonly values: readonly NodeOrTerminal[] }, n
 	return new Map([...forms].filter(([kind]) => !whole.has(kind)).map(([kind, held]) => [kind, [...held]]));
 }
 
-export function takerFormsAt(slot: AssembledNonterminal, nodeMap: NodeMap): readonly string[] | undefined {
+export interface NodePlacement {
+	readonly kind: string;
+	readonly taker: string;
+}
+
+export function nodePlacementsAt(slot: AssembledNonterminal, nodeMap: NodeMap): readonly NodePlacement[] {
 	const arms = armsOf(slot, nodeMap);
-	const { leafKinds, branchKinds, forms } = arms;
-	if (forms.size === 0) return undefined;
-	const own = new Set([...leafKinds, ...branchKinds]);
-	const taken = (kinds: readonly string[]): ReadonlySet<string> =>
-		new Set(kinds.flatMap((kind) => [...kindsTakenBare(kind, nodeMap), ...(kindsTakenAlone(nodeMap).get(kind) ?? [])]).filter((inner) => !own.has(inner)));
-	const takesAsMuch = (held: readonly string[], kind: string): boolean => {
-		const narrow = taken(held);
-		return [...taken([kind])].every((inner) => narrow.has(inner));
-	};
-	const whole = { ...arms, forms: new Map() };
-	if ([...taken(branchKinds)].every((kind) => takerOf(kind, arms, nodeMap) === takerOf(kind, whole, nodeMap))) return undefined;
-	return branchKinds.map((kind) => {
-		const held = forms.get(kind);
-		if (held === undefined || takesAsMuch(held, kind)) return kind;
-		if (held.length > 1) {
-			throw emitShapeFailure({
-				code: 'slot-forms-of-one-kind',
-				message: `slot '${slot.name}' holds '${kind}' in ${held.length} forms (${held.join(', ')}) that together take less than '${kind}' does; a node put into it can go into one`,
-				details: { slot: slot.name, kind }
-			});
-		}
-		return held[0]!;
+	const own = new Set([...arms.leafKinds, ...arms.branchKinds]);
+	const sole = own.size === 1 ? arms.branchKinds[0] : undefined;
+	const alone = kindsTakenAlone(nodeMap);
+	const formsOf = (branch: string): readonly string[] => arms.forms.get(branch) ?? [branch];
+	const reached = new Set(
+		sole !== undefined
+			? formsOf(sole).flatMap((form) => [...kindsTakenAround(form, nodeMap)])
+			: [
+					...arms.branchKinds.flatMap(formsOf).flatMap((form) => [...kindsTakenBare(form, nodeMap), ...(alone.get(form) ?? [])]),
+					...(arms.list === undefined ? [] : formsOf(arms.list)).flatMap((form) => [...kindsTakenAsItem(form, nodeMap)])
+				]
+	);
+	return [...reached].flatMap((kind) => {
+		if (own.has(kind) || !nodeMap.nodes.has(kind)) return [];
+		const taker = sole ?? takerOf(kind, arms, nodeMap);
+		return taker !== undefined && formsOf(taker).some((form) => placesNode(form, kind, nodeMap, new Set())) ? [{ kind, taker }] : [];
 	});
 }
 
 export function bareNodeKindsOf(slot: AssembledNonterminal, nodeMap: NodeMap): readonly string[] | undefined {
-	const arms = armsOf(slot, nodeMap);
-	const own = new Set([...arms.leafKinds, ...arms.branchKinds]);
-	if (own.size < 2) return undefined;
-	const alone = kindsTakenAlone(nodeMap);
-	const formsOf = (branch: string): readonly string[] => arms.forms.get(branch) ?? [branch];
-	const bare = new Set([
-		...arms.branchKinds.flatMap(formsOf).flatMap((form) => [...kindsTakenBare(form, nodeMap), ...(alone.get(form) ?? [])]),
-		...(arms.list === undefined ? [] : formsOf(arms.list)).flatMap((form) => [...kindsTakenAsItem(form, nodeMap)])
-	]);
-	return [...bare].filter((kind) => {
-		const node = nodeMap.nodes.get(kind);
-		if (own.has(kind) || node === undefined || storageNodeOf(node).storage === 'kindId') return false;
-		const taker = takerOf(kind, arms, nodeMap);
-		return taker !== undefined && formsOf(taker).some((form) => placesNode(form, kind, nodeMap, new Set()));
-	});
+	const { leafKinds, branchKinds } = slotResolverKinds(slot, nodeMap);
+	return new Set([...leafKinds, ...branchKinds]).size < 2 ? undefined : nodePlacementsAt(slot, nodeMap).map(({ kind }) => kind);
+}
+
+export function placedSlotOf(kind: string, nodeMap: NodeMap): AssembledNonterminal | undefined {
+	const node = nodeMap.nodes.get(kind);
+	return node === undefined ? undefined : (bareContentSlot(node, nodeMap) ?? listSlotOf(node, nodeMap));
+}
+
+export function itemSlotAt(slot: AssembledNonterminal, nodeMap: NodeMap, within: ReadonlySet<string> = new Set()): AssembledNonterminal | undefined {
+	if (isMultiple(slot)) return slot;
+	const { list, forms } = armsOf(slot, nodeMap);
+	const content = list === undefined || within.has(list) ? undefined : placedSlotOf(forms.get(list)?.[0] ?? list, nodeMap);
+	return content === undefined ? undefined : itemSlotAt(content, nodeMap, new Set([...within, list!]));
 }
 
 function takerOf(kind: string, arms: SlotArms, nodeMap: NodeMap, entered: ReadonlySet<string> = new Set()): string | undefined {
@@ -354,7 +352,13 @@ export function heldContentSlot(node: AssembledNode, nodeMap: NodeMap): Assemble
 	return bareSlotOf(node, nodeMap) === undefined && addsNoText(node.kind, nodeMap) ? bareContentSlot(node, nodeMap) : undefined;
 }
 
+function kindsTakenAround(kind: string, nodeMap: NodeMap): ReadonlySet<string> {
+	const node = nodeMap.nodes.get(kind)!;
+	return wrapsChildren(node, nodeMap) ? kindsTakenAsItem(kind, nodeMap) : new Set([...kindsTakenByContent(node, nodeMap), ...(kindsTakenAlone(nodeMap).get(kind) ?? [])]);
+}
+
 export function kindsTakenByContent(node: AssembledNode, nodeMap: NodeMap): ReadonlySet<string> {
+	if (storageNodeOf(node).foldsFixedWord === true) return node.bareAccepts ?? NO_KINDS;
 	const content = heldContentSlot(node, nodeMap);
 	const alone = kindsTakenAlone(nodeMap).get(node.kind);
 	return new Set(content === undefined ? [] : bareNodeKindsOf(content, nodeMap)?.filter((kind) => alone?.has(kind) !== true));
@@ -368,7 +372,7 @@ interface ContentOf {
 
 function contentOf(kind: string, nodeMap: NodeMap): ContentOf | undefined {
 	const node = nodeMap.nodes.get(kind);
-	const slot = node === undefined ? undefined : (bareContentSlot(node, nodeMap) ?? listSlotOf(node, nodeMap));
+	const slot = placedSlotOf(kind, nodeMap);
 	if (slot === undefined) return undefined;
 	const kinds = slotKindNames(slot);
 	const itemContent = storageNodeOf(node) instanceof AssembledList && kinds.length === 1 ? transparentWrapperContentSlot(kinds[0]!, nodeMap) : undefined;

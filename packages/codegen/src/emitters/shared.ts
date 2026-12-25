@@ -156,27 +156,6 @@ export function slotAliases(f: AssembledNonterminal, nodeMap: NodeMap): Assemble
 	return aliases;
 }
 
-export function holdsOwnKind(node: AssembledNode | undefined, nodeMap: NodeMap): boolean {
-	if (node === undefined) return false;
-	const nodeStorage = storageNodeOf(node);
-	if (!(nodeStorage instanceof AbstractAssembledCompound)) return false;
-	const slot = nodeStorage.soleSlot;
-	if (slot === undefined) return false;
-	const heldBy = (held: AssembledNonterminal): string[] => slotKindNames(held).flatMap((kind) => concreteKindsOf(kind, nodeMap));
-	const held = heldBy(slot);
-	if (held.includes(node.kind)) return true;
-	const forwarded = forwardedTargetKind(node, nodeMap);
-	return held.some((kind) => {
-		const child = nodeMap.nodes.get(kind);
-		const childStorage = child === undefined ? undefined : storageNodeOf(child);
-		const takesItsElements =
-			childStorage instanceof AssembledList ||
-			(childStorage instanceof AbstractAssembledCompound && kind === forwarded && classifyFactoryShape(childStorage, nodeMap) === 'spread');
-		const element = takesItsElements ? childStorage.soleSlot : undefined;
-		return element !== undefined && heldBy(element).includes(node.kind);
-	});
-}
-
 export function resolveHiddenKeywordLeaf(
 	kindName: string,
 	nodeMap: NodeMap
@@ -760,7 +739,7 @@ export function soleWrappedKindOf(
 	slot: AssembledNonterminal,
 	nodeMap: NodeMap,
 	kindEntries: readonly KindEnumEntry[]
-): { readonly holder: AssembledNonterminal; readonly slots: readonly AssembledNonterminal[]; readonly list: AssembledNonterminal | undefined } | undefined {
+): { readonly holder: AssembledNonterminal; readonly kind: string; readonly slots: readonly AssembledNonterminal[]; readonly list: AssembledNonterminal | undefined } | undefined {
 	const kinds = isMultiple(slot) ? [] : slotKindNames(slot);
 	const kind = kinds.length === 1 ? kinds[0]! : undefined;
 	const node = kind === undefined ? undefined : nodeMap.nodes.get(kind);
@@ -768,7 +747,17 @@ export function soleWrappedKindOf(
 	const { holder, kind: target } = constructorHolderOf(slot, node, nodeMap);
 	const storage = storageNodeOf(target);
 	const sole = soleSlotFacts(target, nodeMap);
-	return isSlotBearingCompound(storage) ? { holder, slots: storage.slots, list: sole?.multiple === true ? sole.slot : undefined } : undefined;
+	return isSlotBearingCompound(storage) ? { holder, kind: target.kind, slots: storage.slots, list: sole?.multiple === true ? sole.slot : undefined } : undefined;
+}
+
+export function storedIdsOf(kinds: Iterable<string>, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): number[] {
+	const ids = [...kinds].flatMap((kind) => {
+		const node = nodeMap.nodes.get(kind);
+		const storage = node === undefined ? undefined : storageNodeOf(node);
+		if (storage instanceof AssembledEnum) return [...storage.resolvedKindIds];
+		return findKindEntry(kindEntries, kind)?.id ?? [];
+	});
+	return [...new Set(ids)].sort((a, b) => a - b);
 }
 
 function bareNodeKindsAt(owner: string, slot: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly string[] | undefined {
@@ -783,11 +772,15 @@ function bareNodeKindsAt(owner: string, slot: AssembledNonterminal, nodeMap: Nod
 	return [...new Set([...taken, ...above.flatMap(({ leafKinds, branchKinds }) => [...leafKinds, ...branchKinds])])];
 }
 
+export function kindIdsType(ids: readonly number[], kindEntries: readonly KindEnumEntry[]): TypeExpression {
+	const entries = kindEntries.filter(({ id }) => ids.includes(id));
+	return entries.length === 0 ? predefinedType('never') : unionType(entries.map(kindIdType));
+}
+
 export function bareNodesType(owner: string, slot: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): TypeExpression | undefined {
 	const kinds = bareNodeKindsAt(owner, slot, nodeMap, kindEntries);
 	if (kinds === undefined) return undefined;
-	const ids = kinds.flatMap((kind) => findKindEntry(kindEntries, kind) ?? []).sort((a, b) => a.id - b.id);
-	return ids.length === 0 ? predefinedType('never') : unionType(ids.map(kindIdType));
+	return kindIdsType(storedIdsOf(kinds, nodeMap, kindEntries), kindEntries);
 }
 
 export function emptyArrayIsAbsent(slot: AssembledNonterminal, ctx: InnerSideCtx, kindEntries: readonly KindEnumEntry[]): boolean {

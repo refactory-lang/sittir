@@ -1254,8 +1254,11 @@ type WidenBareArrays<T, Scalars, Strings, Depth extends number[], NsMap, Visited
 		? ArrayOrItem<BareLoose<K, Key, Scalars, Strings, Depth, NsMap, [...Visited, K['$type']]>, Nodes>
 		: never;
 
-/** @internal — the arrays in `V`, and the nodes and tagged bags in it whose kind is one of `Nodes` ({@link BareNodesAt}). */
-type ArrayOrItem<V, Nodes> = Extract<V, readonly unknown[]> | (unknown extends Nodes ? never : WithNodesOf<Extract<V, { readonly $type: unknown }>, Nodes>);
+/** @internal — the arrays in `V`, and the nodes, tagged bags and kind ids in it whose kind is one of `Nodes` ({@link BareNodesAt}). */
+type ArrayOrItem<V, Nodes> = Extract<V, readonly unknown[]> | (unknown extends Nodes ? never : WithNodesOf<Extract<V, { readonly $type: unknown }>, Nodes> | KindIdsOf<V, Nodes>);
+
+/** @internal — the kind ids in `V` that are among `Nodes`. A plain number is none. */
+type KindIdsOf<V, Nodes> = V extends number ? (number extends V ? never : V extends Nodes ? V : never) : never;
 
 /** @internal — the kind ids of the nodes in `T`. */
 type KindsOf<T> = T extends { readonly $type: infer K } ? K : never;

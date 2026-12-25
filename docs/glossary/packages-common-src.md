@@ -702,7 +702,7 @@ The `Symbol.iterator` member of a list node: the iterator of the items it holds 
 
 ### `packages/common/src/utils.ts::listSlotWith`
 
-A list slot's `$with` setter. With no arguments it clears an optional slot or builds the empty list. An empty array does the same, except at an optional slot whose list has an empty form (`empty`), where it builds that. One argument that is the list itself, a node of a kind the slot admits, a number that is the id of a stored kind the slot admits (`units`; such a kind has no node to hold, so its id is the value, while the id of a kind that needs a node is no complete value), or `undefined` is set as it is. Anything else is the list's items. The list the slot holds takes them through its own setter (`items` names it), so its comments, its delimiter and its unchanged items' wrappers stay; where the slot holds none, or another kind, the items build a list, each element built as `toElement` builds it.
+A list slot's `$with` setter. With no arguments it clears an optional slot or builds the empty list. An empty array does the same, except at an optional slot whose list has an empty form (`empty`), where it builds that. One argument that is the list itself, a node of a kind the slot admits, a number that is the id of a stored kind the slot admits (`units`; such a kind has no node to hold, so its id is the value, while the id of a kind that needs a node is no complete value), or `undefined` is set as it is. A lone node or kind id that the slot's builder puts into another of the slot's kinds is put there (`place`). An array whose only item is the list it would build is that list (`alone`). Anything else is the list's items. The list the slot holds takes them through its own setter (`items` names it), so its comments, its delimiter and its unchanged items' wrappers stay; where the slot holds none, or another kind, the items build a list, each element built as `toElement` builds it.
 
 At a slot whose setter takes one value (`arrays`), only an array is the list's items, and any other argument is set as it is. A list can hold one of its own kind: a block's only statement may be a block. Where the grammar admits that (`nests`, which the generator works out), one node of the list's kind is an item when the list the slot holds gives it (`nodeIdentity`) and the whole list otherwise.
 
@@ -712,7 +712,7 @@ An elements slot's `$with` setter. Its elements are its arguments, or the one ar
 
 ### `packages/common/src/utils.ts::seatWith`
 
-A seated key's `$with` setter. Through a present group it writes the group's own field; with no value it leaves the group absent; with a value it builds an absent group from that field alone when no other field is required, and otherwise throws naming the required fields. A key that spells the seat's slot also takes the whole group.
+A seated key's `$with` setter. Through a present group it writes the group's own field; with no value it leaves the group absent; with a value it builds an absent group from that field alone when no other field is required, and otherwise throws naming the required fields. The group's builder takes the value as `given` makes it from the arguments, where it doesn't take the argument itself. A key that spells the seat's slot also takes the whole group.
 
 ### `packages/common/src/node-data.ts::isSlotKey`
 
@@ -2121,7 +2121,7 @@ The kind a refusal message names: a name as given, or an id resolved through the
 
 ### `packages/common/src/utils.ts::hoistedWith`
 
-The `$with` setter of a hoisted slot. A whole wrapper (a value of the wrapper kind) replaces what the slot holds through `place`. The content the existing wrapper has (`isSameItem`) puts that wrapper back as it is, with its comments and its text. Any other value sets through the existing wrapper's own slot, so the wrapper's facts stay, and builds the chain only when the holder has none. A slot that holds a list of wrappers is given their contents, and each one it gave goes back in its own wrapper (`inOwnWrappers`). `args` are the slot's items: the caller has already spread a lone array given for a slot that holds many. An empty array for a list that needs an item, in a wrapper that can do without one, empties the wrapper; where the holder has no wrapper yet, `list.empty` builds one with nothing in it. An optional slot whose list has no `empty` is cleared. So a setter takes what its getter returns, a list without items too. The structure table admits each value first, and a refusal rethrows naming the three things the setter takes: the slot's items, its list node, or a wrapper on its chain.
+The `$with` setter of a hoisted slot. A whole wrapper (a node of one of the kinds in `whole`) replaces what the slot holds through `place`. The content the existing wrapper has (`isSameItem`) puts that wrapper back as it is, with its comments and its text. Any other value sets through the existing wrapper's own slot, so the wrapper's facts stay, and builds the chain only when the holder has none. A slot that holds a list of wrappers is given their contents, and each one it gave goes back in its own wrapper (`inOwnWrappers`). `args` are the slot's items, or for a slot that holds many (`multiple`) one array of them. An array whose only item is a node of a kind in `alone` stands for that node: it is the list the array would build. An empty array for a list that needs an item, in a wrapper that can do without one, empties the wrapper; where the holder has no wrapper yet, `list.empty` builds one with nothing in it. An optional slot whose list has no `empty` is cleared. So a setter takes what its getter returns, a list without items too. The structure table admits each value first, and a refusal rethrows naming the three things the setter takes: the slot's items, its list node, or a wrapper on its chain.
 
 A wrapper can hold one of its own kind: java's `if ((x))` has parentheses in parentheses, and a block's only statement may be a block. For the few slots where that can be (`nests`, which the generator works out), a node of the wrapper's kind is an item when the existing wrapper gives it, and a whole wrapper otherwise. A node outside the span of the slot's holder is not one of its items, so a body taken from another function is placed without a look at the old one (`couldHold`).
 
@@ -2145,7 +2145,11 @@ A list setter's arguments, or the one argument itself where it is a node of one 
 
 ### `packages/common/src/utils.ts::toElement`
 
-The element a list item builds. A config object of the element's group (`isGroupConfig` over `keys`) is built with `make`. In a list whose items are a wrapper (`wrapper`: its kind id and the key of its content), an item that is not a node of the wrapper kind is the wrapper's content, built into a wrapper with `make`; a wrapper node stays as it is. A list's factory and its `$with` setters all build their items through it, so a setter takes the bare content its item type admits as the factory does, in both storages.
+The element a list item builds. A config object of the element's group (`isGroupConfig` over `keys`) is built with `make`. In a list whose items are a wrapper (`wrapper`: its kind id and the key of its content), an item that is not a node of the wrapper kind is the wrapper's content, put into the kind the content slot holds (`place`) and built into a wrapper with `make`; a wrapper node stays as it is. A list's factory and its `$with` setters all build their items through it, so a setter takes the bare content its item type admits as the factory does, in both storages.
+
+### `packages/common/src/utils.ts::takenAlone`
+
+A setter's arguments, where one array whose only item is a node of one of `kinds` stands for that node: the node is the list the array would build.
 
 ### `packages/common/src/utils.ts::hasSlot`
 

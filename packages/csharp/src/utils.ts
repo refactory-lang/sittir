@@ -1511,7 +1511,16 @@ export const structure: StructureTable = Object.freeze({
 			['_argument_list', 'PrimaryConstructorBaseType.argumentList', 'a built ArgumentList', [313]]
 		],
 		hoisted: [
-			['argumentList', 'PrimaryConstructorBaseType.argumentList', 'a built ArgumentList', [313, 315, 399, 464]]
+			[
+				'argumentList',
+				'PrimaryConstructorBaseType.argumentList',
+				'a built ArgumentList',
+				[
+					1, 64, 69, 163, 170, 172, 173, 197, 198, 199, 200, 201, 202, 203, 313, 315, 328, 399, 403, 404, 405, 406, 407,
+					408, 422, 423, 424, 425, 426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452, 453, 454,
+					456, 457, 458, 459, 463, 464, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482, 484, 492
+				]
+			]
 		],
 		config: ['type', 'argumentList']
 	},
@@ -2176,7 +2185,18 @@ export const structure: StructureTable = Object.freeze({
 		],
 		nodeOnly: [['_argument_list', 'ConstructorInitializer.argumentList', 'a built ArgumentList', [313]]],
 		kindIds: [['_operator', 'ConstructorInitializer.operator', [64, 69]]],
-		hoisted: [['argumentList', 'ConstructorInitializer.argumentList', 'a built ArgumentList', [313, 315, 399, 464]]],
+		hoisted: [
+			[
+				'argumentList',
+				'ConstructorInitializer.argumentList',
+				'a built ArgumentList',
+				[
+					1, 64, 69, 163, 170, 172, 173, 197, 198, 199, 200, 201, 202, 203, 313, 315, 328, 399, 403, 404, 405, 406, 407,
+					408, 422, 423, 424, 425, 426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452, 453, 454,
+					456, 457, 458, 459, 463, 464, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482, 484, 492
+				]
+			]
+		],
 		config: ['operator', 'argumentList']
 	},
 	313: {
@@ -2264,7 +2284,11 @@ export const structure: StructureTable = Object.freeze({
 				'bracketedArgumentList',
 				'VariableDeclarator.bracketedArgumentList',
 				'a built BracketedArgumentList',
-				[315, 323, 399, 464, 517]
+				[
+					1, 64, 69, 163, 170, 172, 173, 197, 198, 199, 200, 201, 202, 203, 315, 323, 328, 399, 403, 404, 405, 406, 407,
+					408, 422, 423, 424, 425, 426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452, 453, 454,
+					456, 457, 458, 459, 463, 464, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482, 484, 492, 517
+				]
 			]
 		],
 		config: ['content', 'bracketedArgumentList', 'expression']
@@ -2287,7 +2311,18 @@ export const structure: StructureTable = Object.freeze({
 		required: [['_arguments', 'arguments']],
 		single: [['_arguments', 'BracketedArgumentList.arguments']],
 		nodeOnly: [['_arguments', 'BracketedArgumentList.arguments', 'a built Arguments', [517]]],
-		hoisted: [['arguments', 'BracketedArgumentList.arguments', 'a built Arguments', [315, 399, 464, 517]]],
+		hoisted: [
+			[
+				'arguments',
+				'BracketedArgumentList.arguments',
+				'a built Arguments',
+				[
+					1, 64, 69, 163, 170, 172, 173, 197, 198, 199, 200, 201, 202, 203, 315, 328, 399, 403, 404, 405, 406, 407, 408,
+					422, 423, 424, 425, 426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452, 453, 454, 456,
+					457, 458, 459, 463, 464, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482, 484, 492, 517
+				]
+			]
+		],
 		config: ['arguments']
 	},
 	325: {
@@ -2470,7 +2505,7 @@ export const structure: StructureTable = Object.freeze({
 		],
 		nodeOnly: [['_block', 'CheckedStatement.block', 'a built Block', [316]]],
 		kindIds: [['_operator', 'CheckedStatement.operator', [95, 96]]],
-		hoisted: [['block', 'CheckedStatement.block', 'a built Block', [316, 348]]],
+		hoisted: [['block', 'CheckedStatement.block', 'a built Block', [316, 348, 403, 405, 406, 429, 434, 446, 447]]],
 		config: ['operator', 'block']
 	},
 	352: {
@@ -2605,7 +2640,7 @@ export const structure: StructureTable = Object.freeze({
 			['_catch_clause', 'TryStatement.catchClauses', 'a built CatchClause', [316, 366]],
 			['_finally_clause', 'TryStatement.finallyClause', 'a built FinallyClause', [369]]
 		],
-		hoisted: [['body', 'TryStatement.body', 'a built Block', [316, 348]]],
+		hoisted: [['body', 'TryStatement.body', 'a built Block', [316, 348, 403, 405, 406, 429, 434, 446, 447]]],
 		config: ['body', 'catchClauses', 'finallyClause'],
 		lists: [['catchClauses', false, 'key']]
 	},
@@ -2617,7 +2652,7 @@ export const structure: StructureTable = Object.freeze({
 			['_elements', 'CatchClause.elements', 'a built CatchDeclaration / CatchFilterClause', [367, 368]],
 			['_body', 'CatchClause.body', 'a built Block', [316]]
 		],
-		hoisted: [['body', 'CatchClause.body', 'a built Block', [316, 348]]],
+		hoisted: [['body', 'CatchClause.body', 'a built Block', [316, 348, 403, 405, 406, 429, 434, 446, 447]]],
 		config: ['elements', 'body'],
 		lists: [['elements', false, 'key']]
 	},
@@ -2646,7 +2681,7 @@ export const structure: StructureTable = Object.freeze({
 		required: [['_block', 'block']],
 		single: [['_block', 'FinallyClause.block']],
 		nodeOnly: [['_block', 'FinallyClause.block', 'a built Block', [316]]],
-		hoisted: [['block', 'FinallyClause.block', 'a built Block', [316, 348]]],
+		hoisted: [['block', 'FinallyClause.block', 'a built Block', [316, 348, 403, 405, 406, 429, 434, 446, 447]]],
 		config: ['block']
 	},
 	370: {
@@ -2654,7 +2689,7 @@ export const structure: StructureTable = Object.freeze({
 		required: [['_block', 'block']],
 		single: [['_block', 'UnsafeStatement.block']],
 		nodeOnly: [['_block', 'UnsafeStatement.block', 'a built Block', [316]]],
-		hoisted: [['block', 'UnsafeStatement.block', 'a built Block', [316, 348]]],
+		hoisted: [['block', 'UnsafeStatement.block', 'a built Block', [316, 348, 403, 405, 406, 429, 434, 446, 447]]],
 		config: ['block']
 	},
 	371: {
@@ -3002,7 +3037,20 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'property_pattern_clause',
 		single: [['_subpatterns', 'PropertyPatternClause.subpatterns']],
 		nodeOnly: [['_subpatterns', 'PropertyPatternClause.subpatterns', 'a built Subpatterns', [520]]],
-		hoisted: [['subpatterns', 'PropertyPatternClause.subpatterns', 'a built Subpatterns', [381, 391, 520]]],
+		hoisted: [
+			[
+				'subpatterns',
+				'PropertyPatternClause.subpatterns',
+				'a built Subpatterns',
+				[
+					1, 64, 69, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 113, 163, 170, 172, 173,
+					197, 198, 199, 200, 201, 202, 203, 325, 327, 328, 331, 332, 335, 336, 338, 342, 344, 346, 381, 382, 383, 384,
+					385, 386, 387, 388, 391, 392, 393, 394, 395, 396, 403, 404, 405, 406, 407, 408, 422, 423, 424, 425, 426, 427,
+					428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452, 453, 454, 456, 457, 458, 459, 463, 465, 466,
+					469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482, 484, 492, 520
+				]
+			]
+		],
 		config: ['subpatterns']
 	},
 	391: {
@@ -3500,7 +3548,18 @@ export const structure: StructureTable = Object.freeze({
 			],
 			['_arguments', 'InvocationExpression.arguments', 'a built ArgumentList', [313]]
 		],
-		hoisted: [['arguments', 'InvocationExpression.arguments', 'a built ArgumentList', [313, 315, 399, 464]]],
+		hoisted: [
+			[
+				'arguments',
+				'InvocationExpression.arguments',
+				'a built ArgumentList',
+				[
+					1, 64, 69, 163, 170, 172, 173, 197, 198, 199, 200, 201, 202, 203, 313, 315, 328, 399, 403, 404, 405, 406, 407,
+					408, 422, 423, 424, 425, 426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452, 453, 454,
+					456, 457, 458, 459, 463, 464, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482, 484, 492
+				]
+			]
+		],
 		config: ['function', 'arguments']
 	},
 	430: {
@@ -3582,7 +3641,16 @@ export const structure: StructureTable = Object.freeze({
 			['_subscript', 'ElementAccessExpression.subscript', 'a built BracketedArgumentList', [323]]
 		],
 		hoisted: [
-			['subscript', 'ElementAccessExpression.subscript', 'a built BracketedArgumentList', [315, 323, 399, 464, 517]]
+			[
+				'subscript',
+				'ElementAccessExpression.subscript',
+				'a built BracketedArgumentList',
+				[
+					1, 64, 69, 163, 170, 172, 173, 197, 198, 199, 200, 201, 202, 203, 315, 323, 328, 399, 403, 404, 405, 406, 407,
+					408, 422, 423, 424, 425, 426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452, 453, 454,
+					456, 457, 458, 459, 463, 464, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482, 484, 492, 517
+				]
+			]
 		],
 		config: ['expression', 'subscript']
 	},
@@ -3883,7 +3951,9 @@ export const structure: StructureTable = Object.freeze({
 			['_static', 'AnonymousMethodExpression.static'],
 			['_async', 'AnonymousMethodExpression.async']
 		],
-		hoisted: [['block', 'AnonymousMethodExpression.block', 'a built Block', [316, 348]]],
+		hoisted: [
+			['block', 'AnonymousMethodExpression.block', 'a built Block', [316, 348, 403, 405, 406, 429, 434, 446, 447]]
+		],
 		config: ['static', 'async', 'parameters', 'block']
 	},
 	454: {
@@ -3949,7 +4019,16 @@ export const structure: StructureTable = Object.freeze({
 			]
 		],
 		hoisted: [
-			['argumentList', 'ImplicitObjectCreationExpression.argumentList', 'a built ArgumentList', [313, 315, 399, 464]]
+			[
+				'argumentList',
+				'ImplicitObjectCreationExpression.argumentList',
+				'a built ArgumentList',
+				[
+					1, 64, 69, 163, 170, 172, 173, 197, 198, 199, 200, 201, 202, 203, 313, 315, 328, 399, 403, 404, 405, 406, 407,
+					408, 422, 423, 424, 425, 426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452, 453, 454,
+					456, 457, 458, 459, 463, 464, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482, 484, 492
+				]
+			]
 		],
 		config: ['argumentList', 'initializerExpression']
 	},
@@ -3986,7 +4065,11 @@ export const structure: StructureTable = Object.freeze({
 				'collectionElements',
 				'CollectionExpression.collectionElements',
 				'a built CollectionElements',
-				[460, 461, 462, 523]
+				[
+					1, 64, 69, 163, 170, 172, 173, 197, 198, 199, 200, 201, 202, 203, 328, 403, 404, 405, 406, 407, 408, 422, 423,
+					424, 425, 426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452, 453, 454, 456, 457, 458,
+					459, 460, 461, 462, 463, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482, 484, 492, 523
+				]
 			]
 		],
 		config: ['collectionElements']
@@ -5010,7 +5093,16 @@ export const structure: StructureTable = Object.freeze({
 			['_body', 'SwitchStatementTuple.body', 'a built SwitchBody', [362]]
 		],
 		hoisted: [
-			['value', 'SwitchStatementTuple.value', 'a built TupleExpression', [315, 399, 464, 477]],
+			[
+				'value',
+				'SwitchStatementTuple.value',
+				'a built TupleExpression',
+				[
+					1, 64, 69, 163, 170, 172, 173, 197, 198, 199, 200, 201, 202, 203, 315, 328, 399, 403, 404, 405, 406, 407, 408,
+					422, 423, 424, 425, 426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452, 453, 454, 456,
+					457, 458, 459, 463, 464, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482, 484, 492
+				]
+			],
 			['body', 'SwitchStatementTuple.body', 'a built SwitchBody', [362, 363, 381, 561]]
 		],
 		config: ['value', 'body']
@@ -5172,7 +5264,18 @@ export const structure: StructureTable = Object.freeze({
 		required: [['_arguments', 'arguments']],
 		single: [['_arguments', 'ElementBindingExpression.arguments']],
 		nodeOnly: [['_arguments', 'ElementBindingExpression.arguments', 'a built Arguments', [517]]],
-		hoisted: [['arguments', 'ElementBindingExpression.arguments', 'a built Arguments', [315, 399, 464, 517]]],
+		hoisted: [
+			[
+				'arguments',
+				'ElementBindingExpression.arguments',
+				'a built Arguments',
+				[
+					1, 64, 69, 163, 170, 172, 173, 197, 198, 199, 200, 201, 202, 203, 315, 328, 399, 403, 404, 405, 406, 407, 408,
+					422, 423, 424, 425, 426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452, 453, 454, 456,
+					457, 458, 459, 463, 464, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482, 484, 492, 517
+				]
+			]
+		],
 		config: ['arguments']
 	}
 });

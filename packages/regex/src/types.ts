@@ -22,6 +22,7 @@ import type {
 	TriviaSetter,
 	GrammarInnerTrivia,
 	SlotHint,
+	PlacedHint,
 	BoundOf,
 	ParsedOf,
 	Admit,
@@ -561,6 +562,9 @@ export interface Alternation {
 	};
 	readonly __slotHints__?: {
 		readonly terms: SlotHint<TwoOrMoreArray<T.Term | null>, false, true>;
+		readonly $placed: {
+			readonly terms: PlacedHint<T.Alternation.LooseConfig['terms'], _N0, _N0>;
+		};
 	};
 	readonly terms: () => TwoOrMoreArray<Term | null>;
 }
@@ -572,10 +576,13 @@ export interface Term {
 		readonly _term_group: 'termGroups';
 	};
 	readonly __bareNodes__?: {
-		readonly term_group: _N0;
+		readonly term_group: _N1;
 	};
 	readonly __slotHints__?: {
 		readonly termGroups: SlotHint<NonEmptyArray<T.TermGroup>, false, true, T.TermGroup.Config>;
+		readonly $placed: {
+			readonly termGroups: PlacedHint<T.Term.LooseConfig['termGroups'], _N0, _N0>;
+		};
 	};
 	readonly termGroups: () => NonEmptyArray<TermGroup>;
 }
@@ -616,6 +623,9 @@ export interface LookaheadAssertion {
 	readonly __slotHints__?: {
 		readonly operator: SlotHint<NonNullable<T.LookaheadAssertion.Config>['operator']>;
 		readonly pattern: SlotHint<NonNullable<T.LookaheadAssertion.Config>['pattern']>;
+		readonly $placed: {
+			readonly pattern: PlacedHint<T.LookaheadAssertion.LooseConfig['pattern'], never, never>;
+		};
 	};
 	readonly operator: () => TSKindId.Eq | TSKindId.Bang;
 	readonly pattern: () => Alternation | Term;
@@ -642,6 +652,9 @@ export interface LookbehindAssertion {
 	readonly __slotHints__?: {
 		readonly operator: SlotHint<NonNullable<T.LookbehindAssertion.Config>['operator']>;
 		readonly pattern: SlotHint<NonNullable<T.LookbehindAssertion.Config>['pattern']>;
+		readonly $placed: {
+			readonly pattern: PlacedHint<T.LookbehindAssertion.LooseConfig['pattern'], never, never>;
+		};
 	};
 	readonly operator: () => TSKindId.Eq | TSKindId.Bang;
 	readonly pattern: () => Alternation | Term;
@@ -673,7 +686,7 @@ export interface CharacterClass {
 		readonly trailing?: BaseBooleanKeyword<'-'>;
 	};
 	readonly __bareNodes__?: {
-		readonly class_atoms: _N1;
+		readonly class_atoms: _N2;
 	};
 	readonly __slotHints__?: {
 		readonly negation: SlotHint<NonNullable<T.CharacterClass.Config>['negation'], true>;
@@ -692,6 +705,9 @@ export interface CharacterClass {
 			true
 		>;
 		readonly trailing: SlotHint<NonNullable<T.CharacterClass.Config>['trailing'], true>;
+		readonly $placed: {
+			readonly classAtoms: PlacedHint<T.CharacterClass.LooseConfig['classAtoms'], never, never>;
+		};
 	};
 	readonly negation: () => boolean;
 	readonly leading: () => boolean;
@@ -732,12 +748,16 @@ export interface ClassRange {
 		readonly end: KindEnum<'-', TSKindId.Dash> | ClassCharacter | CharacterClassEscape | ControlEscape;
 	};
 	readonly __bareNodes__?: {
-		readonly start: _N2;
-		readonly end: _N2;
+		readonly start: _N3;
+		readonly end: _N3;
 	};
 	readonly __slotHints__?: {
 		readonly start: SlotHint<NonNullable<T.ClassRange.Config>['start']>;
 		readonly end: SlotHint<NonNullable<T.ClassRange.Config>['end']>;
+		readonly $placed: {
+			readonly start: PlacedHint<T.ClassRange.LooseConfig['start'], never, never>;
+			readonly end: PlacedHint<T.ClassRange.LooseConfig['end'], never, never>;
+		};
 	};
 	readonly start: () => ClassCharacter | CharacterClassEscape | ControlEscape | TSKindId.Dash;
 	readonly end: () => ClassCharacter | CharacterClassEscape | ControlEscape | TSKindId.Dash;
@@ -760,6 +780,9 @@ export interface AnonymousCapturingGroup {
 	};
 	readonly __slotHints__?: {
 		readonly pattern: SlotHint<NonNullable<T.Pattern>>;
+		readonly $placed: {
+			readonly pattern: PlacedHint<T.AnonymousCapturingGroup.LooseConfig['pattern'], never, never>;
+		};
 	};
 	readonly pattern: () => Alternation | Term;
 }
@@ -788,6 +811,9 @@ export interface NamedCapturingGroup {
 		readonly operator: SlotHint<NonNullable<T.NamedCapturingGroup.Config>['operator']>;
 		readonly groupName: SlotHint<T.GroupName>;
 		readonly pattern: SlotHint<NonNullable<T.NamedCapturingGroup.Config>['pattern']>;
+		readonly $placed: {
+			readonly pattern: PlacedHint<T.NamedCapturingGroup.LooseConfig['pattern'], never, never>;
+		};
 	};
 	readonly operator: () => TSKindId.LparenQmarkLt | TSKindId.LparenQmarkPLt;
 	readonly groupName: () => GroupName;
@@ -811,6 +837,9 @@ export interface NonCapturingGroup {
 	};
 	readonly __slotHints__?: {
 		readonly pattern: SlotHint<NonNullable<T.Pattern>>;
+		readonly $placed: {
+			readonly pattern: PlacedHint<T.NonCapturingGroup.LooseConfig['pattern'], never, never>;
+		};
 	};
 	readonly pattern: () => Alternation | Term;
 }
@@ -932,6 +961,13 @@ export interface UnicodePropertyValueExpression {
 	readonly __slotHints__?: {
 		readonly unicodePropertyValueExpressionGroup: SlotHint<T.UnicodePropertyValueExpressionGroup, true>;
 		readonly unicodePropertyValue: SlotHint<T.UnicodePropertyValue>;
+		readonly $placed: {
+			readonly unicodePropertyValueExpressionGroup: PlacedHint<
+				T.UnicodePropertyValueExpression.LooseConfig['unicodePropertyValueExpressionGroup'],
+				never,
+				never
+			>;
+		};
 	};
 	readonly unicodePropertyValueExpressionGroup: () => UnicodePropertyValueExpressionGroup | undefined;
 	readonly unicodePropertyValue: () => UnicodePropertyValue;
@@ -1005,12 +1041,15 @@ export interface TermGroup {
 			| InlineFlagsGroup;
 	};
 	readonly __bareNodes__?: {
-		readonly content: _N3;
+		readonly content: _N4;
 		readonly quantifier: never;
 	};
 	readonly __slotHints__?: {
 		readonly content: SlotHint<NonNullable<T.TermGroup.Config>['content']>;
 		readonly quantifier: SlotHint<T.ZeroOrMore | T.OneOrMore | T.Optional | T.CountQuantifier, true>;
+		readonly $placed: {
+			readonly content: PlacedHint<T.TermGroup.LooseConfig['content'], never, never>;
+		};
 	};
 	readonly content: () =>
 		| TSKindId.StartAssertion
@@ -1059,6 +1098,9 @@ export interface CountQuantifierArm {
 	readonly __slotHints__?: {
 		readonly decimalDigits: SlotHint<T.DecimalDigits>;
 		readonly countQuantifierGroup: SlotHint<T.CountQuantifierGroup, true>;
+		readonly $placed: {
+			readonly countQuantifierGroup: PlacedHint<T.CountQuantifierArm.LooseConfig['countQuantifierGroup'], never, never>;
+		};
 	};
 	readonly decimalDigits: () => DecimalDigits;
 	readonly countQuantifierGroup: () => CountQuantifierGroup | undefined;
@@ -1075,6 +1117,13 @@ export interface CharacterClassEscapeArm {
 	readonly __slotHints__?: {
 		readonly characterClassEscapeText2: SlotHint<T.CharacterClassEscapeText2>;
 		readonly unicodePropertyValueExpression: SlotHint<T.UnicodePropertyValueExpression>;
+		readonly $placed: {
+			readonly unicodePropertyValueExpression: PlacedHint<
+				T.CharacterClassEscapeArm.LooseConfig['unicodePropertyValueExpression'],
+				never,
+				never
+			>;
+		};
 	};
 	readonly characterClassEscapeText2: () => CharacterClassEscapeText2;
 	readonly unicodePropertyValueExpression: () => UnicodePropertyValueExpression;
@@ -1112,6 +1161,9 @@ export interface InlineFlagsGroupEnable {
 	readonly __slotHints__?: {
 		readonly enabled: SlotHint<T.Flags>;
 		readonly pattern: SlotHint<NonNullable<T.InlineFlagsGroupEnable.Config>['pattern'], true>;
+		readonly $placed: {
+			readonly pattern: PlacedHint<T.InlineFlagsGroupEnable.LooseConfig['pattern'], never, never>;
+		};
 	};
 	readonly enabled: () => Flags;
 	readonly pattern: () => Alternation | Term | undefined;
@@ -1140,6 +1192,9 @@ export interface InlineFlagsGroupToggle {
 		readonly enabled: SlotHint<T.Flags>;
 		readonly disabled: SlotHint<T.Flags>;
 		readonly pattern: SlotHint<NonNullable<T.InlineFlagsGroupToggle.Config>['pattern'], true>;
+		readonly $placed: {
+			readonly pattern: PlacedHint<T.InlineFlagsGroupToggle.LooseConfig['pattern'], never, never>;
+		};
 	};
 	readonly enabled: () => Flags;
 	readonly disabled: () => Flags;
@@ -1166,12 +1221,21 @@ export interface InlineFlagsGroupDisable {
 	readonly __slotHints__?: {
 		readonly disabled: SlotHint<T.Flags>;
 		readonly pattern: SlotHint<NonNullable<T.InlineFlagsGroupDisable.Config>['pattern'], true>;
+		readonly $placed: {
+			readonly pattern: PlacedHint<T.InlineFlagsGroupDisable.LooseConfig['pattern'], never, never>;
+		};
 	};
 	readonly disabled: () => Flags;
 	readonly pattern: () => Alternation | Term | undefined;
 }
 
 type _N0 =
+	| TSKindId.AnyCharacter
+	| TSKindId.EndAssertion
+	| TSKindId.BoundaryAssertion
+	| TSKindId.NonBoundaryAssertion
+	| TSKindId.StartAssertion;
+type _N1 =
 	| TSKindId.AnyCharacter
 	| TSKindId.EndAssertion
 	| TSKindId.BoundaryAssertion
@@ -1200,13 +1264,13 @@ type _N0 =
 	| TSKindId.InlineFlagsGroupEnable
 	| TSKindId.InlineFlagsGroupToggle
 	| TSKindId.InlineFlagsGroupDisable;
-type _N1 =
+type _N2 =
 	| TSKindId.CharacterClassEscapeText1
 	| TSKindId.PosixClassName
 	| TSKindId.UnicodeCharacterEscape
 	| TSKindId.CharacterClassEscapeArm;
-type _N2 = TSKindId.CharacterClassEscapeText1 | TSKindId.UnicodeCharacterEscape | TSKindId.CharacterClassEscapeArm;
-type _N3 =
+type _N3 = TSKindId.CharacterClassEscapeText1 | TSKindId.UnicodeCharacterEscape | TSKindId.CharacterClassEscapeArm;
+type _N4 =
 	| TSKindId.CharacterClassEscapeText1
 	| TSKindId.LookaheadAssertion
 	| TSKindId.LookbehindAssertion

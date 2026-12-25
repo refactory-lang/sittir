@@ -31,12 +31,13 @@ type BranchLikeForFrom = AuthoredCompound | AssembledAlias<AuthoredCompound>;
 type FormChildForFrom = AuthoredCompound;
 
 import { wrapperChainOfSlot } from '../compiler/model/wrapper-chain.ts';
-import { emptyArrayIsAbsent, finalSeatOf, emptyOverloads, declaredOverload, functionText, signatureInput, type Parameter, refuseUndeclared, refusingParam, seatFunction, type FunctionDeclaration, type Signature, isRequired, isMultiple, holdsOwnKind, fieldResolverName, needsNonEmptyHoist, fromEmitsChildrenCoercer, emptyDefaultOf, scalarLeafKinds, isWrapChildrenKind, canonicalSeparatedListField, resolvesLooseInput, looseElementType, forwardedOptionsTarget, leadingOptionsOf, fixedTextEntryOf, type LeadingOptions, coercerShadow, shadowedWordsAt, shadowedTextIdPairs, typeText, LIST_ROW_TYPES } from './shared.ts';
+import { storedIdsOf, emptyArrayIsAbsent, finalSeatOf, emptyOverloads, declaredOverload, functionText, signatureInput, type Parameter, refuseUndeclared, refusingParam, seatFunction, type FunctionDeclaration, type Signature, isRequired, isMultiple, fieldResolverName, needsNonEmptyHoist, fromEmitsChildrenCoercer, emptyDefaultOf, scalarLeafKinds, isWrapChildrenKind, canonicalSeparatedListField, resolvesLooseInput, looseElementType, forwardedOptionsTarget, leadingOptionsOf, fixedTextEntryOf, type LeadingOptions, coercerShadow, shadowedWordsAt, shadowedTextIdPairs, typeText, LIST_ROW_TYPES } from './shared.ts';
 import { soleSlotFacts, type SoleSlotFacts } from '../compiler/model/shared.ts';
 import { fromBareInput, transparentWrapperContentSlot } from '../compiler/model/shared.ts';
 import { registeredSlots } from '../compiler/model/shared.ts';
 import { classifyFactoryShape, resolveSingleFieldFactorySlot, lexedContentSlot, classifyFromEmission } from '../compiler/model/shared.ts';
-import { admitStatement, fieldElementType, heldArgumentsType, heldNodeCast, childElementType, foldBuiltType, kindEnumMemberDiscriminants, keywordArmTextMapExpr, separatedListSurface, spellingTypeOf, listOptionKeys, leadingOptionsSplit, spellingKeysOf, slotStorageCoercion, splicedEnvelopeKindExprs, storageCallExpr, hoistedListKind, wordMakerOf, wordSiteOf } from './factories.ts';
+import { admitStatement, fieldElementType, heldArgumentsType, heldNodeCast, childElementType, foldBuiltType, kindEnumMemberDiscriminants, keywordArmTextMapExpr, separatedListSurface, spellingTypeOf, listOptionKeys, leadingOptionsSplit, spellingKeysOf, slotStorageCoercion, splicedEnvelopeKindExprs, storageCallExpr, wordMakerOf, wordSiteOf } from './factories.ts';
+import { hoistedListKind, holdsOwnKind } from '../compiler/model/held-lists.ts';
 import { listSpreadTarget } from '../compiler/model/factories.ts';
 import { bareTextTables, keywordAliasContent, rankedTextChecks } from '../compiler/model/bare-text.ts';
 import { defaultFormOf, pinnedPropertiesOf } from '../compiler/model/refine-forms.ts';
@@ -59,7 +60,8 @@ import { slotKindNames } from '../compiler/model/slot-kinds.ts';
 import { keywordPresenceKind, resolveFieldStorageInfo } from '../compiler/model/field-storage.ts';
 import { siblingLeads } from '../compiler/model/spelled-trivia.ts';
 import type { TriviaSibling } from '../compiler/model/spelled-trivia.ts';
-import { arrayKindAt, defaultArmKindOf, heldContentSlot, kindsTakenAlone, kindsTakenAsItem, kindsTakenBare, kindsTakenByContent, kindsTakenByDefault, slotResolverKinds, takerFormsAt } from '../compiler/model/from.ts';
+import { arrayKindAt, defaultArmKindOf, heldContentSlot, kindsTakenAlone, kindsTakenAsItem, kindsTakenBare, kindsTakenByContent, kindsTakenByDefault, slotResolverKinds } from '../compiler/model/from.ts';
+import { PLACE_NAMESPACE, placerAt } from './place.ts';
 import type { TextKindCheck } from '@sittir/model/from';
 
 export interface EmitFromConfig extends InnerSideCtx {
@@ -170,6 +172,7 @@ function importsOf(source: string, typeOnly: boolean, names: readonly [string, .
 
 const IMPORT_CANDIDATES: readonly ModuleImport[] = [
 	{ kind: 'namespaceImport', source: './raw.js', name: 'RawBuilders', typeOnly: false },
+	{ kind: 'namespaceImport', source: './place.js', name: PLACE_NAMESPACE, typeOnly: false },
 	importsOf('../consts.js', false, ['TOKEN_INTERIORS']),
 	importsOf('@sittir/common/utils', false, ['lexedConfig', 'interiorPattern', 'numberText', 'spelledForm', 'spelledInterior', 'refuseSiblingLead']),
 	{ kind: 'namespaceImport', source: '../types-internal.js', name: 'T', typeOnly: true },
@@ -1241,14 +1244,13 @@ function buildInternedArrayResolverCall(
 	elementType?: string,
 	defaultArmKind?: string,
 	site?: readonly string[],
-	forms?: readonly string[]
+	placer?: string
 ): string {
 	const leafArr = intern(leafKinds);
 	const branchArr = intern(branchKinds);
 	const helper = fieldMultiple ? '_resolveMany' : '_resolveOne';
 	const tArg = elementType ? `<${elementType}>` : '';
-	const formsArg = forms === undefined ? undefined : intern(forms);
-	const given = [defaultArmKind === undefined ? undefined : asciiJson(defaultArmKind), site?.[0], site?.[1], site?.[2], formsArg];
+	const given = [defaultArmKind === undefined ? undefined : asciiJson(defaultArmKind), site?.[0], site?.[1], site?.[2], placer === undefined ? undefined : `${PLACE_NAMESPACE}.${placer}`];
 	const args = given.slice(0, given.findLastIndex((arg) => arg !== undefined) + 1).map((arg) => arg ?? 'undefined');
 	return `${helper}${tArg}(${[prop, leafArr, branchArr, ...args].join(', ')})`;
 }
@@ -1353,7 +1355,7 @@ function storedFieldCall(
 			elementType,
 			defaultArmKindOf(field, nodeMap),
 			site,
-			slot === undefined ? undefined : takerFormsAt(slot, nodeMap)?.map((form) => formKeyOf(form, nodeMap))
+			slot === undefined ? undefined : placerAt(slot, nodeMap)
 		);
 	const baseCall = callFor(prop);
 	if (storageInfo?.kind !== 'kindEnum' && storageInfo?.kind !== 'mixedEnum') return baseCall;
@@ -1527,16 +1529,6 @@ function scalarResolutionOf(nodeMap: NodeMap, kindEntries: readonly KindEnumEntr
 	};
 }
 
-function storedIdsOf(kinds: Iterable<string>, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): number[] {
-	const ids = [...kinds].flatMap((kind) => {
-		const node = nodeMap.nodes.get(kind);
-		const storage = node === undefined ? undefined : storageNodeOf(node);
-		if (storage instanceof AssembledEnum) return [...storage.resolvedKindIds];
-		return findKindEntry(kindEntries, kind)?.id ?? [];
-	});
-	return [...new Set(ids)].sort((a, b) => a - b);
-}
-
 function bareRoutingTables(nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): ConstantItem[] {
 	const idOf = (kind: string): number | undefined => findKindEntry(kindEntries, kind)?.id;
 	const idStored: number[] = [];
@@ -1552,12 +1544,11 @@ function bareRoutingTables(nodeMap: NodeMap, kindEntries: readonly KindEnumEntry
 		if (!(nodeStorage instanceof AssembledEnum)) continue;
 		for (const id of nodeStorage.resolvedKindIds) enumsOfMember.set(id, [...(enumsOfMember.get(id) ?? []), kind]);
 	}
-	const forms = heldForms(nodeMap);
 	const accepts: [string, number[]][] = [];
 	for (const [kind, node] of nodeMap.nodes) {
-		if (isFoldedCopy(node) && !forms.has(kind)) continue;
+		if (isFoldedCopy(node)) continue;
 		const ids = storedIdsOf(kindsTakenBare(kind, nodeMap), nodeMap, kindEntries);
-		if (ids.length > 0) accepts.push([formKeyOf(kind, nodeMap), ids]);
+		if (ids.length > 0) accepts.push([kind, ids]);
 	}
 	const setOf = (ids: readonly number[]) => newValue(nameValue('Set'), arrayValue(ids.map(numberValue)));
 	const idSet = genericType('ReadonlySet', predefinedType('number'));
@@ -1586,22 +1577,13 @@ function storedNamesOf(kinds: ReadonlySet<string>, nodeMap: NodeMap, kindEntries
 	return [...new Set([...kinds, ...kindEntries.filter((entry) => ids.has(entry.id)).map((entry) => modelKindOfEntry(entry, kindEntries))])].sort();
 }
 
-function formKeyOf(kind: string, nodeMap: NodeMap): string {
-	const node = nodeMap.nodes.get(kind);
-	return node !== undefined && isFoldedCopy(node) ? `${node.foldedInto!.kind}$${node.kindId}` : kind;
-}
-
-function heldForms(nodeMap: NodeMap): ReadonlySet<string> {
-	return new Set([...nodeMap.nodes.values()].flatMap((node) => storageNodeOf(node).slots.flatMap((slot) => takerFormsAt(slot, nodeMap) ?? [])));
-}
-
-function emitTakesHelper(lines: string[], name: string, takenBy: Iterable<readonly [holder: string, kinds: ReadonlySet<string>]>, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], otherwise = 'false', forms: ReadonlySet<string> = new Set()): void {
+function emitTakesHelper(lines: string[], name: string, takenBy: Iterable<readonly [holder: string, kinds: ReadonlySet<string>]>, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], otherwise = 'false'): void {
 	const holdersByKinds = new Map<string, string[]>();
 	for (const [holder, kinds] of takenBy) {
 		const node = nodeMap.nodes.get(holder);
-		if (kinds.size === 0 || (!forms.has(holder) && (node?.fromFunctionName === undefined || isFoldedCopy(node)))) continue;
+		if (kinds.size === 0 || node?.fromFunctionName === undefined || isFoldedCopy(node)) continue;
 		const cases = storedNamesOf(kinds, nodeMap, kindEntries).map((kind) => `        case ${asciiJson(kind)}:`).join('\n');
-		holdersByKinds.set(cases, [...(holdersByKinds.get(cases) ?? []), formKeyOf(holder, nodeMap)]);
+		holdersByKinds.set(cases, [...(holdersByKinds.get(cases) ?? []), holder]);
 	}
 	if (holdersByKinds.size === 0) {
 		const unread = otherwise === 'false' ? '_' : '';
@@ -1624,12 +1606,10 @@ function emitArmHelpers(lines: string[], nodeMap: NodeMap, kindEntries: readonly
 		return leafKinds.length + branchKinds.length > 1;
 	});
 	const chosen = new Set(several.flatMap((slot) => slotResolverKinds(slot, nodeMap).branchKinds));
-	const forms = heldForms(nodeMap);
 	const lists = new Set(several.flatMap((slot) => arrayKindAt(slot, nodeMap)?.kind ?? []));
-	const contentKinds = (node: AssembledNode): ReadonlySet<string> => (storageNodeOf(node).foldsFixedWord === true ? (node.bareAccepts ?? new Set()) : kindsTakenByContent(node, nodeMap));
-	const asked = [...kindsTakenAlone(nodeMap)].filter(([kind]) => chosen.has(kind) || forms.has(kind) || heldContentSlot(nodeMap.nodes.get(kind)!, nodeMap) !== undefined);
-	emitTakesHelper(lines, '_takesAlone', asked, nodeMap, kindEntries, 'false', forms);
-	emitTakesHelper(lines, '_takesBare', [...nodeMap.nodes].map(([kind, node]) => [kind, contentKinds(node)] as const), nodeMap, kindEntries, '_takesAlone(holder, kind)');
+	const asked = [...kindsTakenAlone(nodeMap)].filter(([kind]) => chosen.has(kind) || heldContentSlot(nodeMap.nodes.get(kind)!, nodeMap) !== undefined);
+	emitTakesHelper(lines, '_takesAlone', asked, nodeMap, kindEntries);
+	emitTakesHelper(lines, '_takesBare', [...nodeMap.nodes].map(([kind, node]) => [kind, kindsTakenByContent(node, nodeMap)] as const), nodeMap, kindEntries, '_takesAlone(holder, kind)');
 	emitTakesHelper(lines, '_takesByDefault', [...defaults].map((kind) => [kind, kindsTakenByDefault(kind, nodeMap)] as const), nodeMap, kindEntries);
 	emitTakesHelper(lines, '_takesAsItem', [...lists].map((kind) => [kind, kindsTakenAsItem(kind, nodeMap)] as const), nodeMap, kindEntries);
 	lines.push('function _asContent(holder: string, v: _LooseFieldInput): _LooseFieldInput {');
@@ -1655,18 +1635,18 @@ function emitArmHelpers(lines: string[], nodeMap: NodeMap, kindEntries: readonly
 }
 
 function emitPlaceKindHelper(lines: string[]): void {
-	lines.push('function _placeKind(v: unknown, kindId: number, leafKinds: readonly string[], branchKinds: readonly string[], defaultArm: string | undefined, forms: readonly string[]): unknown {');
+	lines.push('function _placeKind(v: unknown, kindId: number, leafKinds: readonly string[], branchKinds: readonly string[], place?: (value: unknown) => unknown): unknown {');
 	lines.push('  const kindName = KIND_NAMES.get(kindId);');
 	lines.push(
 		'  if (kindName !== undefined && (leafKinds.includes(kindName) || branchKinds.includes(kindName) || (_ENUMS_OF_MEMBER[kindId] ?? []).some((e) => leafKinds.includes(e)))) return v;'
 	);
-	lines.push('  const alone = branchKinds.filter((_, i) => _takesAlone(forms[i]!, kindName));');
-	lines.push('  const arms = alone.length > 0 ? alone : branchKinds.filter((_, i) => _BARE_ACCEPTS[forms[i]!]?.has(kindId) === true);');
-	lines.push('  const arm = arms.length <= 1 ? arms[0] : (arms.find((b) => _KEYWORD_BRANCH_BY_KIND_ID[kindId] === b) ?? (defaultArm !== undefined && _takesByDefault(defaultArm, kindName) ? defaultArm : undefined));');
+	lines.push('  const placed = place === undefined ? v : place(v);');
+	lines.push('  if (placed !== v) return placed;');
+	lines.push('  if (isNodeValue(v)) return undefined;');
+	lines.push('  const arms = branchKinds.filter((b) => _takesAlone(b, kindName) || _BARE_ACCEPTS[b]?.has(kindId) === true);');
+	lines.push('  const arm = arms.length === 1 ? arms[0] : arms.find((b) => _KEYWORD_BRANCH_BY_KIND_ID[kindId] === b);');
 	lines.push('  if (arm !== undefined && _buildsFrom(arm)) return _resolveByName(arm, v as _LooseFieldInput);');
-	lines.push('  const list = branchKinds.length === 1 ? branchKinds[0] : defaultArm;');
-	lines.push('  if (list !== undefined && _takesAsItem(list, kindName)) return _listOf(list, [v]);');
-	lines.push('  if (arms.length > 1 && !isNodeValue(v)) {');
+	lines.push('  if (arms.length > 1) {');
 	lines.push(
 		'    throw new Error(`_resolveOne: a bare ${kindName ?? kindId} fits more than one arm: [${arms.join(", ")}]; name the arm explicitly`);'
 	);
@@ -1688,20 +1668,20 @@ function emitResolveOneHelper(lines: string[], resolvesScalars: boolean): void {
 	lines.push('  refused?: ReadonlyMap<string, string>,');
 	lines.push('  where?: string,');
 	lines.push('  members?: () => readonly (readonly [string, number])[],');
-	lines.push('  forms: readonly string[] = branchKinds,');
+	lines.push('  place?: (value: unknown) => unknown,');
 	lines.push('): Admit<T> {');
 	lines.push('  if (v === undefined || v === null) return v as Admit<T>;');
 	lines.push(
 		'  const kindId = isNodeValue(v) ? v.$type : typeof v === "number" && _KIND_ID_STORED.has(v) ? v : undefined;'
 	);
 	lines.push('  if (typeof kindId === "number") {');
-	lines.push('    const placed = _placeKind(v, kindId, leafKinds, branchKinds, defaultArm, forms);');
+	lines.push('    const placed = _placeKind(v, kindId, leafKinds, branchKinds, place);');
 	lines.push('    if (placed !== undefined || isNodeValue(v)) return (placed ?? v) as Admit<T>;');
 	lines.push('  }');
 	if (resolvesScalars) {
 		lines.push('  if (typeof v === "boolean" || typeof v === "number" || typeof v === "bigint") {');
 		lines.push('    const scalar = _resolveScalar(v);');
-		lines.push('    if (scalar !== undefined) return (_placeKind(scalar, isNodeValue(scalar) ? scalar.$type : scalar, leafKinds, branchKinds, defaultArm, forms) ?? scalar) as Admit<T>;');
+		lines.push('    if (scalar !== undefined) return (_placeKind(scalar, isNodeValue(scalar) ? scalar.$type : scalar, leafKinds, branchKinds, place) ?? scalar) as Admit<T>;');
 		lines.push('  }');
 	}
 	lines.push('  if (typeof v === "string") {');
@@ -1731,7 +1711,7 @@ function emitResolveOneHelper(lines: string[], resolvesScalars: boolean): void {
 	lines.push('  if (tagged !== undefined) {');
 	lines.push('    const built = _resolveByName(_fromOfTag(tagged.tag, [...leafKinds, ...branchKinds]), tagged.rest, undefined, refused, where) as _LooseFieldInput;');
 	lines.push(
-		'    return (isNodeValue(built) ? _resolveOne<T>(built, leafKinds, branchKinds, defaultArm, undefined, undefined, undefined, forms) : built) as Admit<T>;'
+		'    return (isNodeValue(built) ? _resolveOne<T>(built, leafKinds, branchKinds, defaultArm, undefined, undefined, undefined, place) : built) as Admit<T>;'
 	);
 	lines.push('  }');
 	lines.push('  if (branchKinds.length === 1 && typeof v === "object" && !Array.isArray(v)) {');
@@ -1984,8 +1964,8 @@ function emitResolverHelpers(
 	lines.push('}');
 	lines.push('');
 	lines.push('function _resolveKindEnumItems<T>(v: _LooseFieldInput, stored: readonly number[], resolve: (v: _LooseFieldInput) => readonly T[]): readonly T[] {');
-	lines.push('  if (!Array.isArray(v)) return _resolveKindEnum(v, stored, () => resolve(v));');
-	lines.push('  return v.flatMap((item: _LooseFieldInput) => (typeof item === "number" && stored.includes(item) ? [item as T] : resolve([item])));');
+	lines.push('  if (v === undefined || v === null) return resolve(v);');
+	lines.push('  return (Array.isArray(v) ? v : [v]).flatMap((item: _LooseFieldInput) => (typeof item === "number" && stored.includes(item) ? [item as T] : resolve([item])));');
 	lines.push('}');
 	lines.push('');
 	lines.push('function _resolveKindEnumScalar<T>(v: _LooseFieldInput, resolve: () => T): T {');
@@ -2060,11 +2040,11 @@ function emitResolverHelpers(
 	lines.push('  refused?: ReadonlyMap<string, string>,');
 	lines.push('  where?: string,');
 	lines.push('  members?: () => readonly (readonly [string, number])[],');
-	lines.push('  forms?: readonly string[],');
+	lines.push('  place?: (value: unknown) => unknown,');
 	lines.push('): readonly Admit<T>[] {');
 	lines.push('  if (v === undefined || v === null) return [];');
 	lines.push('  const arr: readonly _LooseFieldInput[] = Array.isArray(v) ? v : [v];');
-	lines.push('  return arr.map(e => _resolveOne<T>(e, leafKinds, branchKinds, defaultArm, refused, where, members, forms));');
+	lines.push('  return arr.map(e => _resolveOne<T>(e, leafKinds, branchKinds, defaultArm, refused, where, members, place));');
 	lines.push('}');
 	lines.push('');
 
