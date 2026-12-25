@@ -150,7 +150,7 @@ function casesOf(kind: string, nodeMap: NodeMap, { slots: tested, longest }: Tes
 
 type Readable = ReturnType<typeof readableOf>[number];
 
-const readableOf = (list: readonly ReadEntry[], readTest: PortableMapInput['readTest']) =>
+export const readableOf = (list: readonly ReadEntry[], readTest: PortableMapInput['readTest']) =>
 	readableEntries(list.map((entry) => ({ entry, path: entry.vocab, refines: entry.refines, within: entry.claim.within, test: readTest(entry) })));
 
 function coverageOf(kind: string, base: Readable, readable: readonly Readable[], nodeMap: NodeMap): Covering {

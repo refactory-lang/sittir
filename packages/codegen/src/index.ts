@@ -12,6 +12,6 @@ export {
 
 export { parseTypeCheckDiagnostics, probeDiagnostics, tsrsDiagnostics, typeCheckOutput, type TypeCheckDiagnostic, type TypeCheckProbe } from './typecheck.ts';
 export type { PortableMapOutput } from './emitters/overlays/portable/portable-map.ts';
-export { exactSlotsOf, rawGroupOf, type ExactSet, type ExactSlots, type RawArm, type RawReason } from './emitters/overlays/portable/exact.ts';
+export { rawGroupOf, type ExactSet, type ExactSlots, type RawArm, type RawReason } from './emitters/overlays/portable/exact.ts';
 export { grammarMapName } from './emitters/overlays/portable/grammar-map.ts';
 export { assertBunFloor } from './transpile/tree-sitter-cli.ts';

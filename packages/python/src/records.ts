@@ -206,7 +206,7 @@ export const records = {
 	IntegerLegacyOctalLongNode: { words: 5, content: { word: 2 }, marker: { word: 3 }, verbatim: { word: 4 } },
 	IntegerLegacyOctalPlainNode: { words: 4, content: { word: 2 }, verbatim: { word: 3 } },
 	IntegerDecimalLongNode: { words: 5, content: { word: 2 }, marker: { word: 3 }, verbatim: { word: 4 } },
-	IntegerDecimalImaginaryNode: { words: 2 },
+	IntegerDecimalImaginaryNode: { words: 5, content: { word: 2 }, marker: { word: 3 }, verbatim: { word: 4 } },
 	IntegerDecimalPlainNode: { words: 2 },
 	FloatPointNode: {
 		words: 9,

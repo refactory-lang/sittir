@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { generate } from '../../../../generate.ts';
-import { exactSlotsOf, rawGroupOf, type ExactSlots } from '../exact.ts';
+import { exactSetsOf, rawGroupOf, type ExactSlots } from '../exact.ts';
 import type { PortableMapInput } from '../portable-map.ts';
 import { tmpdir } from 'node:os';
 import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
@@ -50,7 +50,7 @@ const exactOf = (grammar: string): Promise<ExactSlots> => {
 	return made;
 };
 
-describe('exactSlotsOf', () => {
+describe('exactSetsOf', () => {
 	it('keeps the paths a slot holds uncollapsed, where the role they share would admit the whole namespace', () => {
 		expect(setAt('attribute', 'path').kinds).toEqual(['identifier', 'identifier.qualified']);
 	});
@@ -89,13 +89,39 @@ describe('exactSlotsOf', () => {
 		const input = mapInputs.get('rust')!;
 		const [path, slot, kind] = [...exact].flatMap(([path, at]) => [...at].flatMap(([slot, set]) => set.raw.map((arm) => [path, slot, arm.kind] as const))).find(([at, name, held]) => !reasonsAt(exact, at, name, held).includes('preset') && input.routes.readEntries.has(held))!;
 		expect(reasonsAt(exact, path, slot, kind)).not.toContain('preset');
-		const carried = exactSlotsOf({ ...input, presetCarried: new Set(input.routes.readEntries.get(kind)) });
+		const { slots: carried } = exactSetsOf({ ...input, presetCarried: new Set(input.routes.readEntries.get(kind)) });
 		expect(reasonsAt(carried, path, slot, kind)).toContain('preset');
 	}, 30_000);
 
 	it("narrows a slot to the kinds its claim's tests guarantee: a constant's name is the identifier its claim tests, where a variable's from the same field holds patterns too", () => {
 		expect(setIn(python, 'declaration.constant', 'name').kinds).toEqual(['identifier']);
 		expect(setIn(python, 'declaration.variable', 'name').kinds).toContain('pattern.expression.collection.tuple');
+	});
+
+	it("takes no route its claim's own tests rule out on the way: a member call's callee is a member, a qualified call's a qualified name", () => {
+		expect(setAt('expression.call.member', 'callee').kinds).toEqual(['expression.member']);
+		expect(setAt('expression.call.qualified', 'callee').kinds).toEqual(['identifier.qualified']);
+	});
+
+	it("leaves out of a base path's slot what a refinement takes several steps down: a plain call's callee is neither, with type arguments or without", () => {
+		const callees = setAt('expression.call', 'callee').kinds;
+		expect(callees).toContain('identifier');
+		expect(callees).not.toContain('expression.member');
+		expect(callees).not.toContain('identifier.qualified');
+	});
+
+	it("leaves out of a base path's slot an entry that never reads there: a plain struct's fields are named ones, a parameter's name is no receiver", () => {
+		const readersOf = (path: string): readonly string[] => setAt(path, 'fields').readers['declaration.member.field'] ?? [];
+		expect(readersOf('declaration.type.struct')).toEqual(['field_declaration']);
+		expect(readersOf('declaration.type.struct.tuple')).toEqual(['attributed_ordered_field']);
+		expect(setAt('declaration.parameter', 'name').texts).not.toContain('self');
+	});
+
+	it("gives an enum member the fields of its own form, and none to the plain one", () => {
+		const fieldsOf = (path: string): readonly string[] => setAt(path, 'fields').kinds;
+		expect(fieldsOf('declaration.member.enum_member.struct')).toEqual(fieldsOf('declaration.type.struct'));
+		expect(fieldsOf('declaration.member.enum_member.tuple')).toEqual(fieldsOf('declaration.type.struct.tuple'));
+		expect(fieldsOf('declaration.member.enum_member')).toEqual([]);
 	});
 
 	it("leaves out of a base path's slot what its refinement's selector on that slot takes: a pattern-named declarator reads as declaration.variable.pattern", async () => {
@@ -110,7 +136,7 @@ describe('exactSlotsOf', () => {
 	});
 });
 
-describe('exactSlotsOf, python', () => {
+describe('exactSetsOf, python', () => {
 	let python: ExactSlots;
 
 	beforeAll(async () => {
@@ -150,7 +176,7 @@ describe('exactSlotsOf, python', () => {
 	});
 });
 
-describe('exactSlotsOf, typescript', () => {
+describe('exactSetsOf, typescript', () => {
 	let typescript: ExactSlots;
 
 	beforeAll(async () => {
@@ -171,6 +197,13 @@ describe('exactSlotsOf, typescript', () => {
 		const set = setIn(typescript, 'clause.extends', 'types');
 		expect(set.unmapped).toContain('typescript:extends_clause_single');
 		expect(set.raw.map((arm) => arm.kind)).not.toContain('extends_clause_single');
+	});
+
+	it("leaves a private name unmapped where no seat reads it by its content: beside in, where a member's name is one", () => {
+		const PRIVATE = 'typescript:private_property_identifier';
+		expect(setIn(typescript, 'expression.binary.membership.in', 'left').unmapped).toContain(PRIVATE);
+		expect(setIn(typescript, 'expression.member', 'property').unmapped).toEqual([]);
+		expect(setIn(typescript, 'expression.member', 'property').kinds).toContain('identifier');
 	});
 
 	it('reads an alias that only relaxes the identifier it holds as that identifier, while a kind with a slot no claim reads stays raw', () => {

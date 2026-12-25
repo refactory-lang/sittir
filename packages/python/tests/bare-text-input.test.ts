@@ -27,6 +27,11 @@ describe('a text leaf slot takes a built node strictly and its text loosely', ()
 		}
 	);
 
+	it.each(['1', '1j', '10L', '0x1F', '0o17', '1.5', '.5', '1e10'])('builds a case pattern from the number %s, whether or not its kind keeps parts of the text apart', (text) => {
+		expect(py.build.casePattern(text).$render()).toBe(text);
+		expect(py.build.keyValuePattern({ key: text, value: text }).$render()).toBe(`${text}: ${text}`);
+	});
+
 	it('builds no string delimiter on its own: the string derives them', () => {
 		expect('stringStart' in py.build).toBe(false);
 		expect('stringEnd' in py.build).toBe(false);

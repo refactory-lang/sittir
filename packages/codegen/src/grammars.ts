@@ -5,6 +5,7 @@ import { dirname, join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BINDINGS_MODULE, GRAMMAR_ENTRY, GRAMMAR_LAYERS, type GrammarName, grammarTypePrefix, NATIVE_TARGETS, nativeBindingRelDir, nativeCrateRelDir, NODE_MODEL_FILE, PORTABLE_NODE_MODEL_FILE, PORTABLE_TABLE_FILE, UPSTREAM_WASM, upstreamPackage } from '@sittir/model/grammars';
 import type { PortableBuildTable } from '@sittir/model/portable-table';
+import { compareOrdinal } from './util/ordinal.ts';
 
 export interface GrammarPackage {
 	readonly name: GrammarName;
@@ -28,7 +29,7 @@ export function grammarPackages(): readonly GrammarPackage[] {
 	discovered ??= readdirSync(PACKAGES_DIR, { withFileTypes: true })
 		.filter((entry) => entry.isDirectory() && existsSync(join(PACKAGES_DIR, entry.name, GRAMMAR_ENTRY)))
 		.map((entry) => grammarPackage(entry.name))
-		.sort((a, b) => a.name.localeCompare(b.name));
+		.sort((a, b) => compareOrdinal(a.name, b.name));
 	return discovered;
 }
 

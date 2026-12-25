@@ -19,7 +19,7 @@ import { ownTextClaimsOf, portableFactOf, presenceKeywordOf, readTestOf, slotSub
 import { emitPortableSurface } from './surface.ts';
 import { emitPortableMap, type PortableMapOutput } from './portable-map.ts';
 import { grammarMapName, scalarInputsOf, VOCABULARY_MODULE } from './grammar-map.ts';
-import type { ExactSet, ExactSlots } from './exact.ts';
+import type { ExactSlots } from './exact.ts';
 import { type PortableBuildTable, readsEmptyWhenAbsent, tableSeats } from '@sittir/model/portable-table';
 import type { PortableEmitInput, PortableEmitSlot } from '../../inputs/portable-build.ts';
 import { foldNarrowingNameOf, foldNarrowingsOf } from '../../types.ts';
@@ -115,7 +115,7 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 	if (uncovered.length > 0)
 		throw new Error(`portable: a preset whose route crosses a list is never one value to a read, so a claim or fact has to test what it writes; none does for ${uncovered.join('; ')}`);
 	const coverage = familyCoverageOf({ routes, nodeMap, table: build.table, readTest, kindEntries });
-	const map = emitPortableMap({ routes, input, nodeMap, kindEntries, readTest, table: build.table, claims: build.claims, presetCarried: build.presetCarried, covered: new Set([...coverage.map(({ entry }) => entry), ...[...routes.readEntries].flatMap(([kind, list]) => list.filter((entry) => !holdsChildTests(input.model, kind, entry.claim)))]), totalIntegerReads: build.totalIntegerReads, freeTextClosedBy: build.freeTextClosedBy, modifiers: new Map([...plansByKind].map(([kind, plans]) => [kind, [...plans.keys()]])) });
+	const map = emitPortableMap({ routes, input, nodeMap, kindEntries, readTest, table: build.table, claims: build.claims, holes: build.holes, presetCarried: build.presetCarried, covered: new Set([...coverage.map(({ entry }) => entry), ...[...routes.readEntries].flatMap(([kind, list]) => list.filter((entry) => !holdsChildTests(input.model, kind, entry.claim)))]), totalIntegerReads: build.totalIntegerReads, freeTextClosedBy: build.freeTextClosedBy, modifiers: new Map([...plansByKind].map(([kind, plans]) => [kind, [...plans.keys()]])) });
 	return {
 		emit: {
 			grammar: input.grammar,
@@ -123,7 +123,7 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 			node: grammarNodeTypeName(nodeMap.name),
 			imports: { vocabulary: VOCABULARY_MODULE, builders: moduleSpecifier(PORTABLE_BUILD_FILE, 'ir-strict.ts'), map: moduleSpecifier(PORTABLE_BUILD_FILE, PORTABLE_MAP_FILE), utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: moduleSpecifier(PORTABLE_BUILD_FILE, 'types.ts'), internal: moduleSpecifier(PORTABLE_BUILD_FILE, 'types-internal.ts'), surface: '@sittir/types', words: moduleSpecifier(PORTABLE_BUILD_FILE, REFUSED_WORDS_FILE) },
 			table: withHeldSlots(build.table, map.slots),
-			slots: emitSlotsOf(map.slots, map.exact, build.table, (path, slot) => input.vocabulary.slots(path).get(slot)?.optional === true),
+			slots: emitSlotsOf(map, build.table, (path, slot) => input.vocabulary.slots(path).get(slot)?.optional === true),
 			viewed: map.reads.viewed,
 			textPaths: map.reads.textPaths,
 			textInputs: map.textInputs,
@@ -185,8 +185,7 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 }
 
 function emitSlotsOf(
-	mapped: ReadonlyMap<string, ReadonlyMap<string, ExactSet>>,
-	exact: ReadonlyMap<string, ReadonlyMap<string, ExactSet>>,
+	{ slots: mapped, exact, slotArms }: Pick<PortableMapOutput, 'slots' | 'exact' | 'slotArms'>,
 	table: PortableBuildTable,
 	optional: (path: string, slot: string) => boolean
 ): PortableEmitInput<PortableBuildTable>['slots'] {
@@ -209,7 +208,9 @@ function emitSlotsOf(
 					string: set.scalars.includes('string'),
 					scalars: [...new Set(set.kinds.flatMap((at) => scalars.get(at) ?? []))].sort(),
 					optional: optional(path, slot),
-					narrowed: Object.keys(set.narrowings).filter((child) => set.kinds.includes(child))
+					narrowed: Object.keys(set.narrowings).filter((child) => set.kinds.includes(child)),
+					...(set.holes ? { holes: true as const } : {}),
+					...(slotArms.get(path)?.has(slot) ? { arms: slotArms.get(path)!.get(slot)! } : {})
 				}
 			]))
 		])
