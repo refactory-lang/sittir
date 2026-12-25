@@ -289,14 +289,14 @@ describe('where', () => {
 		expect(() => defs.where((c) => (c.name as unknown as () => never)())).toThrow();
 		expect(() => defs.where((() => true) as never)).toThrow(/recorded condition/);
 		expect(() => defs.where((c) => c.name.match(/a/i))).toThrow(/flags/);
+		expect(() => defs.where((c) => c.name.match(/(a)\1/))).toThrow(/back-reference/);
 	});
 
-	it('refuses a pattern the native matcher cannot compile when it runs', () => {
-		expect(() => [
-			...descendants()
-				.ofType(K.FunctionDefinition)
-				.where((c) => c.name.match(/(a)\1/))
-		]).toThrow();
+	it('refuses a pattern that grows too large for the native matcher when it runs', () => {
+		const large = descendants()
+			.ofType(K.FunctionDefinition)
+			.where((c) => c.name.match(/\p{L}{1,1000}/u));
+		expect(() => [...large]).toThrow(/grows too large/);
 	});
 });
 

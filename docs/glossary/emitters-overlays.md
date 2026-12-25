@@ -160,7 +160,7 @@ Whether a predicate compares one capture's text (`eq`, `match`) rather than its 
 
 ### `packages/codegen/src/emitters/overlays/portable/read-tests.ts::comparisonOf`
 
-The plan a predicate compares with, given the subject it reads, or the reason it cannot compile: `eq` and `match` of one capture against one text, and `kind-eq` and `not-kind-eq` of one capture against kind names, which become an `is` of the ids of every kind a node of those kinds reads as (`readAs`), negated for `not-kind-eq`. A kind with no id is refused.
+The plan a predicate compares with, given the subject it reads, or the reason it cannot compile: `eq` and `match` of one capture against one text, and `kind-eq` and `not-kind-eq` of one capture against kind names, which become an `is` of the ids of every kind a node of those kinds reads as (`readAs`), negated for `not-kind-eq`. A kind with no id is refused, and so is a pattern one of the plan's evaluators cannot answer (`@sittir/common`'s `patternRefusal`), which would otherwise fail only when a query runs the plan natively.
 
 ### `packages/codegen/src/emitters/overlays/portable/read-tests.ts::readAs`
 

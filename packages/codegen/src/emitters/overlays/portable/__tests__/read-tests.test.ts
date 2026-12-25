@@ -269,6 +269,12 @@ describe('readTestOf', () => {
 		);
 	});
 
+	it('refuses a pattern no native evaluator can answer, naming the claim and the construct', async () => {
+		await expect(testsOf('((boolean) @literal.boolean.x (#match? @literal.boolean.x "^t(?=rue)"))', 'boolean')).rejects.toThrow(
+			/literal\.boolean\.x.*the look-ahead \(\?=/
+		);
+	});
+
 	it('refuses a predicate it cannot compile, naming the claim', async () => {
 		await expect(testsOf('((boolean) @literal.boolean.x (#not-eq? @literal.boolean.x "x"))', 'boolean')).rejects.toThrow(
 			/literal\.boolean\.x.*not-eq/

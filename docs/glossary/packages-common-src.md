@@ -318,6 +318,18 @@ A slot's values as an anchored step reads them: the first, the last, every one a
 
 Throws a query refusal as a `TypeError` with the message given. The query facet and the evaluator refuse through it alike.
 
+### `packages/common/src/query-pattern.ts::patternRefusal`
+
+Why a pattern cannot be a condition's, or nothing when it can: JavaScript's own message when the source is not valid under `u`, or the construct that has no equal in the native evaluator (`unmatchedNatively`). The `where` recorder and the generator's reading of a `#match?` predicate both refuse by it, so no plan holds a pattern that only one evaluator can answer. A pattern the native matcher finds too large, or whose property it doesn't know, passes here and is refused where the plan is compiled (`sittir-core`'s `pattern.rs`), since only that library can tell.
+
+### `packages/common/src/query-pattern.ts::unmatchedNatively`
+
+The first construct of a pattern that Rust's `regex` has no equal for, as a refusal names it: a back-reference, a look-ahead, a look-behind or an inline flag. A lookalike inside a class or behind a backslash is text and is skipped.
+
+### `packages/common/src/query-pattern.ts::CONSTRUCTS`
+
+The spellings `unmatchedNatively` tells apart, one named group a construct. An escape and a whole class match without a group, so nothing inside them is taken for a construct. It assumes a source that is valid under `u`, where a class holds no unescaped `]`.
+
 ### `packages/common/src/query-holds.ts::module`
 
 The query plan evaluator and the slot reader it shares with the portable classifier, kept apart from the query facet so that a module a language descriptor loads (the portable guards) reaches no engine runtime.
