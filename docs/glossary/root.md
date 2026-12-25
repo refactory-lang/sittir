@@ -778,6 +778,10 @@ Where a grammar package keeps its upstream parser: `.sittir/upstream.wasm`, the 
 
 A grammar's build table, read from `.sittir/portable-build-table.json`, or `undefined` for a grammar with no bindings. The table is codegen's record of how each path is built, beside the portable node model; tests and tools read it, and nothing a package ships does.
 
+### `packages/codegen/src/grammars.ts::readPortableReadTable`
+
+A grammar's read table, read from `.sittir/portable-read-table.json`, or `undefined` for a grammar with no bindings.
+
 ### `packages/codegen/src/corpus.ts::CORPUS_ROOT`
 
 `packages/codegen/fixtures/`. Each grammar owns `<grammar>/upstream/` (the

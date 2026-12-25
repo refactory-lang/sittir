@@ -1,16 +1,23 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { REPO_ROOT, readPortableTable } from '@sittir/codegen/grammars';
+import { REPO_ROOT } from '@sittir/codegen/grammars';
 import type { PortableBuildArm, PortableBuildTable, PortableSlotRoute } from '@sittir/model/portable-table';
+import type { PortableCondition } from '@sittir/model/portable-read-table';
+import { slotClaimsOf } from '@sittir/model/portable-unread';
 import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import rust from '@sittir/rust';
+import type { QueryPlan } from '@sittir/types';
 import { bootstrapDir, isBootstrapped } from '../../codegen/src/bootstrap/bootstrap.ts';
 import type { ProjectionEmitInput } from '../../codegen/src/emitters/inputs/portable-project.ts';
 import { emitThroughPin } from '../../codegen/src/emitters/pinned/__tests__/support.ts';
-import { projectionInputOf } from '../../codegen/src/emitters/projection-input.ts';
+import { emittedPathReader } from '../../codegen/src/emitters/pinned/__tests__/support.ts';
+import { conditionReads, isProbe, probeOf, readRowsOf, type ReadRows } from '../../common/tests/support/probed.ts';
+import { slotSubjects } from '../../common/tests/support/slot-subjects.ts';
+import { nodeAddressOf, treeOf } from '../../common/src/utils.ts';
 import { languageByName } from '../src/languages.ts';
+import { emittedReader, projectionInputFor } from './helpers/emitted-reader.ts';
 
 type Node = { readonly $type: number };
 type Project = (value: unknown, carried?: (node: Node, carry: unknown) => void) => unknown;
@@ -25,19 +32,20 @@ mkdirSync(join(REPO_ROOT, 'packages/tools/node_modules/.cache'), { recursive: tr
 const dir = mkdtempSync(join(REPO_ROOT, 'packages/tools/node_modules/.cache/portable-projection-gaps-'));
 afterAll(() => rmSync(dir, { recursive: true, force: true }));
 
-const inputFor = (grammar: Grammar, change: Change): Promise<ProjectionEmitInput> =>
-	projectionInputOf(grammar, join(REPO_ROOT, 'packages', grammar, 'src'), join(REPO_ROOT, 'packages', grammar, '.sittir'), join(REPO_ROOT, 'packages', grammar, 'src/wrap.ts'), change(readPortableTable(grammar)!));
+const rowsOf = async (grammar: Grammar): Promise<ReadRows> => readRowsOf(grammar, (await projectionInputFor(grammar)).querySlots);
+
+/** What a kind's nodes read as when a condition is the only thing they are read by, in the generated path functions. */
+const probedPath = async (grammar: Grammar, kind: number, condition: PortableCondition): Promise<(node: { readonly $type: number }) => string | undefined> => {
+	const { hoisted, querySlots, slots, fixedText, entries, imports } = await projectionInputFor(grammar);
+	return emittedPathReader({ hoisted, querySlots, slots, fixedText, imports: { values: imports.values }, entries: { ...entries, [kind]: slotClaimsOf([probeOf(condition)]) } });
+};
 
 const projects = new Map<string, Promise<Project>>();
 const generated = (grammar: Grammar, name: string, change: Change, edit: (input: ProjectionEmitInput) => ProjectionEmitInput = (input) => input): Promise<Project> => {
 	const known = projects.get(name);
 	if (known !== undefined) return known;
 	const emitting = (async () => {
-		const { text, diagnostics } = emitThroughPin('src/portable/project.ts', edit(await inputFor(grammar, change)));
-		expect(diagnostics).toEqual([]);
-		const file = join(dir, `${name}.ts`);
-		writeFileSync(file, text!);
-		return ((await import(file)) as { project: Project }).project;
+		return ((await import(emittedReader(dir, name, edit(await projectionInputFor(grammar, change))))) as { project: Project }).project;
 	})();
 	projects.set(name, emitting);
 	return emitting;
@@ -118,7 +126,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir())).each(['object', 'arena'] as con
 	const rustTwice = () =>
 		generated('rust', 'rust-other', through(textOnInline, holdingItsContainer, floatArmWithoutNumber), (input) => ({
 			...input,
-			entries: { ...input.entries, [rust.kinds.StringLiteral]: [{ path: 'literal.string', test: [], refinedBy: [], kindId: false }] }
+			entries: { ...input.entries, [rust.kinds.StringLiteral]: [{ path: 'literal.string', test: [], refinedBy: [] }] }
 		}));
 	const committed = (grammar: Grammar = 'rust') => generated(grammar, `${grammar}-committed`, unchanged);
 	const readOf = async (grammar: Grammar, source: string, kind: string) => {
@@ -145,7 +153,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir())).each(['object', 'arena'] as con
 	});
 
 	it('throws for a verbatim node of a kind that lists no scanned slot', async () => {
-		const input = await inputFor('python', unchanged);
+		const input = await projectionInputFor('python', unchanged);
 		const { kind } = input.arms.find((arm) => input.tokens[arm.kind] === undefined)!;
 		const project = await pythonOnce();
 		expect(() => project({ $type: kind, $verbatim: 'text' })).toThrow(`portable read: python's ${input.kindNames[kind]} token "text" reads verbatim`);
@@ -208,7 +216,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir())).each(['object', 'arena'] as con
 	});
 
 	it('projects the parts of a joined name only when more than one contributes or a split is counted', async () => {
-		const { text } = emitThroughPin('src/portable/project.ts', await inputFor('rust', unchanged));
+		const { text } = emitThroughPin('src/portable/project.ts', await projectionInputFor('rust', unchanged));
 		const reads = text!.match(/const bounds_i\d+ = .*/g) ?? [];
 		expect(reads.length).toBeGreaterThan(1);
 		expect(reads.filter((line) => !line.includes('= bounds_flat && '))).toEqual([]);
@@ -269,9 +277,202 @@ describe.skipIf(!isBootstrapped(bootstrapDir())).each(['object', 'arena'] as con
 	});
 });
 
+interface Tested {
+	readonly name: string;
+	readonly kind: string;
+	readonly plan: (subject: ReturnType<typeof slotSubjects>, kinds: Readonly<Record<string, number>>) => QueryPlan;
+	readonly sources: readonly (readonly [source: string, holds: boolean])[];
+}
+
+const TESTED = {
+	rust: [
+		{
+			name: 'two steps past the first value, which two values may meet',
+			kind: 'TupleTypeElements',
+			plan: (subject, kinds) => {
+				const rest = (type: string): QueryPlan => ({ op: 'child', ...subject(kinds.TupleTypeElements!, 'items'), anchor: 'rest', of: { op: 'is', self: true, types: [kinds[type]!] } });
+				return { op: 'and', of: [rest('U8Keyword'), rest('Identifier')] };
+			},
+			sources: [
+				['type T = (A, u8, B);\n', true],
+				['type T = (A, B, u8);\n', true],
+				['type T = (u8, A);\n', false]
+			]
+		},
+		{
+			name: 'a step to the first value, by what only a node holds',
+			kind: 'TupleTypeElements',
+			plan: (subject, kinds) => ({ op: 'child', ...subject(kinds.TupleTypeElements!, 'items'), anchor: 'first', of: { op: 'eq', ...subject(kinds.ReferenceType!, 'type'), text: 'str' } }),
+			sources: [
+				['type T = (&str, u8);\n', true],
+				['type T = (u8, &str);\n', false]
+			]
+		},
+		{
+			name: 'a step into a token, whose parts are no values it holds',
+			kind: 'IntegerLiteralDecimal',
+			plan: (subject, kinds) => ({ op: 'child', ...subject(kinds.IntegerLiteralDecimal!, 'suffix'), of: { op: 'not', of: { op: 'is', self: true, types: [kinds.Identifier!] } } }),
+			sources: [['const N: u8 = 1u8;\n', false]]
+		},
+		{
+			name: 'a step to a unit, tested by what it is not',
+			kind: 'Parameter',
+			plan: (subject, kinds) => ({ op: 'child', ...subject(kinds.Parameter!, 'type'), of: { op: 'not', of: { op: 'is', self: true, types: [kinds.U16Keyword!] } } }),
+			sources: [
+				['fn f(a: u8) {}\n', true],
+				['fn f(a: u16) {}\n', false]
+			]
+		}
+	],
+	python: [
+		{
+			name: 'a keyword counted as often as it is written',
+			kind: 'ImportPrefix',
+			plan: (subject, kinds) => ({ op: 'count', ...subject(kinds.ImportPrefix!, 'dots'), min: 2 }),
+			sources: [
+				['from .a import b\n', false],
+				['from ..a import b\n', true]
+			]
+		}
+	]
+} satisfies { readonly [G in Grammar]?: readonly Tested[] };
+
+describe.skipIf(!isBootstrapped(bootstrapDir())).each(Object.entries(TESTED) as [Grammar, readonly Tested[]][])('a condition of %s reads the same in the generated reader, in the classifier and natively', async (grammar, tested) => {
+	const rows = await rowsOf(grammar);
+	const language = await languageByName(grammar as string);
+	const kinds = await (async () => {
+		using engine = await createEngine(language);
+		return engine.kinds as unknown as Readonly<Record<string, number>>;
+	})();
+	const conditionOf = ({ plan }: Tested): PortableCondition => ({ up: 0, via: [], plan: plan(slotSubjects(rows.querySlots), kinds) });
+	const pathOf = (each: Tested) => probedPath(grammar, kinds[each.kind]!, conditionOf(each));
+	const generated = new Map<Tested, ReturnType<typeof pathOf>>();
+	const generatedPath = (each: Tested) => generated.get(each) ?? generated.set(each, pathOf(each)).get(each)!;
+
+	describe.each(['arena', 'object'] as const)('in %s storage', (nodeStorage) => {
+		it.each(tested)('$name', async (each) => {
+			using engine = await createEngine(language, { nodeStorage });
+			const path = await generatedPath(each);
+			for (const [source, expected] of each.sources) {
+				const [node] = engine.query(engine.parse(source)).$descendants.ofType(kinds[each.kind] as never) as Iterable<{ readonly $type: number }>;
+				const condition = conditionOf(each);
+				const native = treeOf(node!)!.query!.planHolds([nodeAddressOf(node as never)!], condition.plan as QueryPlan)[0];
+				expect({ source, native, classified: conditionReads(rows, node!, condition), generated: isProbe(path(node!)) }).toEqual({ source, native: expected, classified: expected, generated: expected });
+			}
+		});
+	});
+});
+
+interface Together {
+	readonly name: string;
+	readonly kind: string;
+	readonly condition: (subject: ReturnType<typeof slotSubjects>, kinds: Readonly<Record<string, number>>) => PortableCondition;
+	readonly sources: readonly (readonly [source: string, holds: boolean])[];
+}
+
+const TOGETHER: readonly Together[] = [
+	{
+		name: 'the first value among theirs, where the parts of a token are none',
+		kind: 'ArrayExpressionListElements',
+		condition: (subject, kinds) => {
+			const own = (kind: string, slot: string) => subject(kinds[kind]!, slot).slots;
+			const calls: QueryPlan = { op: 'count', min: 1, ...subject(kinds.CallExpression!, 'function') };
+			return {
+				up: 0,
+				via: [subject(kinds.ArrayExpressionListElements!, 'items')],
+				plan: { op: 'child', slots: { ...own('IntegerLiteralDecimal', 'content'), ...own('ReferenceExpressionBare', 'argument') }, anchor: 'first', of: calls }
+			};
+		},
+		sources: [
+			['const Y: u8 = [1u8, &g(y)];\n', true],
+			['const Y: u8 = [1u8, &y];\n', false]
+		]
+	},
+	{
+		name: 'two steps through a slot of one value, which two of the nodes may meet',
+		kind: 'TupleTypeElements',
+		condition: (subject, kinds) => {
+			const target = (type: string): QueryPlan => ({ op: 'child', ...subject(kinds.ReferenceType!, 'type'), of: { op: 'is', self: true, types: [kinds[type]!] } });
+			return { up: 0, via: [subject(kinds.TupleTypeElements!, 'items')], plan: { op: 'and', of: [target('U8Keyword'), target('Identifier')] } };
+		},
+		sources: [
+			['type T = (&u8, &A);\n', true],
+			['type T = (&u8, &u8);\n', false]
+		]
+	}
+];
+
+describe.skipIf(!isBootstrapped(bootstrapDir())).each(['arena', 'object'] as const)('a condition over the nodes its steps reach together reads the same in the generated reader and the classifier, in %s storage', (nodeStorage) => {
+	it.each(TOGETHER)('$name', async ({ kind, condition: conditionOf, sources }) => {
+		const rows = await rowsOf('rust');
+		using engine = await createEngine(rust, { nodeStorage });
+		const kinds = engine.kinds as unknown as Readonly<Record<string, number>>;
+		const condition = conditionOf(slotSubjects(rows.querySlots), kinds);
+		const pathOf = await probedPath('rust', kinds[kind]!, condition);
+		for (const [source, expected] of sources) {
+			const [node] = engine.query(engine.parse(source)).$descendants.ofType(kinds[kind] as never) as Iterable<{ readonly $type: number }>;
+			expect({ source, classified: conditionReads(rows, node!, condition), generated: isProbe(pathOf(node!)) }).toEqual({ source, classified: expected, generated: expected });
+		}
+	});
+});
+
+type SubjectsOf = (kind: string, slot: string) => ReturnType<ReturnType<typeof slotSubjects>>['slots'];
+
+const SHARING: readonly { readonly name: string; readonly tests: (of: SubjectsOf) => readonly QueryPlan[]; readonly sources: readonly (readonly [source: string, modifiers: readonly string[]])[] }[] = [
+	{
+		name: 'one accessor on two kinds',
+		tests: (of) => [
+			{ op: 'eq', slots: of('BaseFieldInitializer', 'value'), text: 'nope' },
+			{ op: 'eq', slots: of('FieldInitializer', 'value'), text: 'z' }
+		],
+		sources: [
+			['const S: A = B { a: x, #[q] b: y, c: z };\n', ['m1']],
+			['const S: A = B { a: x, ..z };\n', []]
+		]
+	},
+	{
+		name: 'the same accessors on the same kinds, each kind by another one',
+		tests: (of) => [
+			{ op: 'eq', slots: { ...of('FieldInitializer', 'name'), ...of('BaseFieldInitializer', 'value'), ...of('ShorthandFieldInitializer', 'name') }, text: 'nope' },
+			{ op: 'eq', slots: { ...of('FieldInitializer', 'value'), ...of('BaseFieldInitializer', 'value'), ...of('ShorthandFieldInitializer', 'name') }, text: 'z' }
+		],
+		sources: [
+			['const S: A = B { a: x, b: z };\n', ['m1']],
+			['const S: A = B { z: x, b: y };\n', []]
+		]
+	}
+];
+
+describe.skipIf(!isBootstrapped(bootstrapDir()))('a generated reader whose facts read lists of the same name', () => {
+	it.each(SHARING)('reads each fact its own list, as the classifier does: $name', async ({ name: shared, tests: testsOf, sources }) => {
+		const rows = await rowsOf('rust');
+		using engine = await createEngine(rust, { nodeStorage: 'object' });
+		const kinds = engine.kinds as unknown as Readonly<Record<string, number>>;
+		const subject = slotSubjects(rows.querySlots);
+		const container = kinds.FieldInitializerListElements!;
+		const tests = testsOf((kind, slot) => subject(kinds[kind]!, slot).slots);
+		const input = await projectionInputFor('rust');
+		const arm = input.arms.find((found) => found.arm.slots.length > 0)!;
+		const facts = tests.map((test, i) => ({ name: `f${i}`, modifier: `m${i}`, container, slot: 'held', items: subject(container, 'items'), test }));
+		const name = `placed${arm.kind}_${container}`;
+		const file = emittedReader(
+			dir,
+			`lists-${SHARING.findIndex((held) => held.name === shared)}`,
+			{ ...input, arms: input.arms.map((found) => (found === arm ? { ...arm, facts, readable: ['m0', 'm1'] } : found)), retain: [name] },
+			(text) => `${text}\nexport { ${name} as placed };\n`
+		);
+		const { placed } = (await import(file)) as { placed: (node: object, container: object) => { readonly modifiers: readonly string[] } | undefined };
+		for (const [source, expected] of sources) {
+			const [list] = engine.query(engine.parse(source)).$descendants.ofType(container as never) as Iterable<{ readonly $type: number; items(): readonly { readonly $type: number }[] }>;
+			const classified = tests.flatMap((plan, i) => (list!.items().some((item) => conditionReads(rows, item, { up: 0, via: [], plan })) ? [`m${i}`] : []));
+			expect({ source, classified, generated: placed(list!, list!)?.modifiers ?? [] }).toEqual({ source, classified: expected, generated: expected });
+		}
+	});
+});
+
 describe.skipIf(!isBootstrapped(bootstrapDir()))('a generated reader whose decorator facts set one modifier', () => {
 	it('writes the modifier list as the one conditional list, not a spread of it', async () => {
-		const input = await inputFor('python', unchanged);
+		const input = await projectionInputFor('python', unchanged);
 		const single = { ...input, arms: input.arms.map((arm) => ({ ...arm, facts: arm.facts.filter((fact) => fact.modifier !== 'static') })) };
 		const { text, diagnostics } = emitThroughPin('src/portable/project.ts', single);
 		expect(diagnostics).toEqual([]);

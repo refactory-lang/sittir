@@ -4,9 +4,9 @@ import type {
 	KindMembership,
 	PortableKind,
 	PortableNamespace,
-	PortableRows,
 	PresenceRef,
 	QueryModifiers,
+	QueryPaths,
 	QueryPlan,
 	QuerySlotModifiers,
 	QuerySlots,
@@ -22,8 +22,8 @@ import { treeOf } from './tree-token.ts';
 import { handleArenaOf } from './built-ref.ts';
 import { coordinateAddress, hydrateWith, nodeAddressOf, type NodeAddress } from './utils.ts';
 import { nodeEquals } from './equals.ts';
-import { refuse, slotItems } from './query-holds.ts';
-import { portablePathOf, readsAs } from './portable/classify.ts';
+import { slotItems } from './record-view.ts';
+import { patternRefusal } from './query-pattern.ts';
 import { kindOf, type KindTest } from './language.ts';
 
 export interface DescendantWalk {
@@ -54,11 +54,11 @@ export interface TreeQuery {
 
 export interface QueryHooks {
 	readonly querySlots: QuerySlots;
-	readonly queryModifiers: QueryModifiers;
-	readonly querySlotModifiers: QuerySlotModifiers;
+	readonly queryPaths: QueryPaths | undefined;
+	readonly queryModifiers: QueryModifiers | undefined;
+	readonly querySlotModifiers: QuerySlotModifiers | undefined;
 	readonly membership: KindMembership;
 	readonly kindTest: KindTest;
-	readonly portable: PortableRows | undefined;
 	readonly kindName: (kind: number) => string | undefined;
 	readonly wrap: (data: unknown, tree: unknown) => unknown;
 }
@@ -66,7 +66,7 @@ export interface QueryHooks {
 export const BATCH_LIMITS: readonly number[] = [1, 4, 16, 64, 256];
 
 const NO_TREE =
-	'query: this node holds no parsed tree (a built node, a $with draft, or a copy that lost its tree); $commit() it, then $query()';
+	'query: this node holds no parsed tree (a built node, a $with draft, or a copy that lost its tree); render it, parse the text, and query the root that parse returns';
 
 export function queryFacet(node: object, hooks: QueryHooks): object {
 	const tree = treeOf(node) ?? handleArenaOf(node)?.tree;
@@ -159,17 +159,11 @@ function everyAccessor(table: QuerySlots): ReadonlySet<string> {
 	return new Set(Object.values(table).flatMap((row) => row.map(([accessor]) => accessor)));
 }
 
-function everyModifier(table: QueryModifiers): ReadonlySet<string> {
-	return new Set(Object.values(table).flatMap((flags) => Object.keys(flags)));
+function refuse(message: string): never {
+	throw new TypeError(message);
 }
 
 const ALWAYS: QueryPlan = Object.freeze({ op: 'and', of: Object.freeze([]) });
-
-function everySlotModifier(table: QuerySlotModifiers, slot: string): ReadonlySet<string> {
-	return new Set(Object.values(table).flatMap((slots) => Object.keys(slots[slot] ?? {})));
-}
-
-type SlotFlagRow = QuerySlotModifiers[number][string] | undefined;
 
 function anyOf(plans: readonly QueryPlan[]): QueryPlan {
 	const [only, ...rest] = plans;
@@ -177,15 +171,15 @@ function anyOf(plans: readonly QueryPlan[]): QueryPlan {
 }
 
 function carriedBy(context: Context, kind: number, flag: string): QueryPlan {
-	const plan = context.hooks.queryModifiers[kind]?.[flag];
+	const plan = context.hooks.queryModifiers?.planOf(kind, flag);
 	if (plan === undefined || plan === null) refuse(`query: ${kindLabel(context, kind)} has no plan for its modifier ${flag}`);
 	return { op: 'and', of: [{ op: 'is', self: true, types: [kind] }, plan] };
 }
 
-function slotFlagRef(context: Context, slot: string, subject: SlotSubject, row: SlotFlagRow): (flag: string) => Cond {
+function slotFlagRef(context: Context, slot: string, subject: SlotSubject, kind: number, accessor: string): (flag: string) => Cond {
 	return (flag) => {
 		if (typeof flag !== 'string') refuse(`query: ${slot}.is takes the name of a modifier`);
-		const held = row?.[flag];
+		const held = context.hooks.querySlotModifiers?.testOf(kind, accessor, flag);
 		if (held === undefined) refuse(`query: no kind ${slot} holds declares the modifier ${flag}`);
 		if ('kind' in held) refuse(`query: ${flag} on ${kindLabel(context, held.kind)}, which ${slot} holds, depends on the node's context`);
 		const { types, kinds } = held;
@@ -198,7 +192,7 @@ function slotFlagRef(context: Context, slot: string, subject: SlotSubject, row: 
 function shapeFlagRef(context: Context, slot: string): (flag: string) => Cond {
 	return (flag) => {
 		if (typeof flag !== 'string') refuse(`query: ${slot}.is takes the name of a modifier`);
-		if (!everySlotModifier(context.hooks.querySlotModifiers, slot).has(flag)) refuse(`query: no kind a ${slot} slot of this grammar holds declares the modifier ${flag}`);
+		if (context.hooks.querySlotModifiers?.isDeclared(slot, flag) !== true) refuse(`query: no kind a ${slot} slot of this grammar holds declares the modifier ${flag}`);
 		return cond(ALWAYS);
 	};
 }
@@ -207,10 +201,10 @@ function flagRef(context: Context, kind: number | undefined, owner: string): (fl
 	return (flag) => {
 		if (typeof flag !== 'string') refuse('query: is takes the name of a modifier');
 		if (kind === undefined) {
-			if (!everyModifier(context.hooks.queryModifiers).has(flag)) refuse(`query: no kind of this grammar declares the modifier ${flag}`);
+			if (context.hooks.queryModifiers?.isDeclared(flag) !== true) refuse(`query: no kind of this grammar declares the modifier ${flag}`);
 			return cond(ALWAYS);
 		}
-		const plan = context.hooks.queryModifiers[kind]?.[flag];
+		const plan = context.hooks.queryModifiers?.planOf(kind, flag);
 		if (plan === undefined) refuse(`query: ${owner} declares no modifier ${flag}`);
 		if (plan === null) refuse(`query: ${flag} on ${owner} depends on the node's context`);
 		return cond(plan);
@@ -309,11 +303,10 @@ function ofTypeSteps(context: Context, kind: unknown): readonly Step[] {
 	if (typeof kind === 'number') return [{ op: 'ofKinds', kinds: new Set(context.hooks.membership.membersOf(kind)) }];
 	const path = portablePathArgument(kind);
 	if (path === undefined) refuse('query: ofType takes a kind id, a portable kind or a portable namespace');
-	const rows = context.hooks.portable;
-	const read = rows === undefined ? undefined : portablePathOf(rows, path);
-	if (rows === undefined || read === undefined) return [{ op: 'ofKinds', kinds: new Set() }];
-	const ofKinds: Step = { op: 'ofKinds', kinds: new Set(read.ids) };
-	return read.exact ? [ofKinds] : [ofKinds, { op: 'filter', fn: (node) => readsAs(rows, path, node as AnyUntypedNode | number) }];
+	const read = context.hooks.queryPaths?.(path);
+	const ofKinds: Step = { op: 'ofKinds', kinds: new Set(read?.kinds) };
+	const reads = read?.reads;
+	return reads === undefined ? [ofKinds] : [ofKinds, { op: 'filter', fn: (node) => (typeof node === 'number' ? reads(node) : reads((node as AnyUntypedNode).$type as number, node as AnyUntypedNode)) }];
 }
 
 function portablePathArgument(value: unknown): string | undefined {
@@ -695,6 +688,8 @@ function slotRef(slot: string, subject: SlotSubject, is: (flag: string) => Cond)
 			if (!(pattern instanceof RegExp)) refuse(`query: ${slot}.match takes a RegExp`);
 			if (pattern.flags.replace(/u/g, '') !== '')
 				refuse(`query: ${slot}.match: flags ${pattern.flags} have no native equivalent`);
+			const refusal = patternRefusal(pattern.source);
+			if (refusal !== undefined) refuse(`query: ${slot}.match: ${refusal}`);
 			return cond({ op: 'match', slots: subject.slots, pattern: pattern.source });
 		}
 	});
@@ -713,8 +708,8 @@ function presenceRef(slot: string, subject: SlotSubject, keyword: string): Prese
 	});
 }
 
-const refOf = (context: Context, key: string, slot: QuerySlot, row: SlotFlagRow): SlotRef<string> | PresenceRef =>
-	slot.keyword === undefined ? slotRef(key, slot.subject, slotFlagRef(context, key, slot.subject, row)) : presenceRef(key, slot.subject, slot.keyword);
+const refOf = (context: Context, label: string, slot: QuerySlot, kind: number, accessor: string): SlotRef<string> | PresenceRef =>
+	slot.keyword === undefined ? slotRef(label, slot.subject, slotFlagRef(context, label, slot.subject, kind, accessor)) : presenceRef(label, slot.subject, slot.keyword);
 
 function shapeRef(context: Context, slot: string): SlotRef<string> {
 	const text = slotRef(slot, NO_SLOT, shapeFlagRef(context, slot));
@@ -730,10 +725,9 @@ function recorder(context: Context, kind: number | undefined): Recorder<unknown>
 	const table = context.hooks.querySlots;
 	const owner = kind === undefined ? 'this grammar' : kindLabel(context, kind);
 	const known = kind === undefined ? undefined : slotsOf(table, kind);
-	const slotFlags = kind === undefined ? undefined : context.hooks.querySlotModifiers[kind];
 	const names: ReadonlySet<string> = known === undefined ? everyAccessor(table) : new Set(known.keys());
 	const refFor = (key: string): SlotRef<string> | PresenceRef =>
-		known === undefined ? shapeRef(context, key) : refOf(context, `${owner}.${key}`, known.get(key)!, slotFlags?.[key]);
+		known === undefined || kind === undefined ? shapeRef(context, key) : refOf(context, `${owner}.${key}`, known.get(key)!, kind, key);
 	const refuseRecorder = (what: string): never =>
 		refuse(`query: ${what}; a condition reads slots and compares them (c.slot.eq / .match)`);
 	return new Proxy(Object.create(null) as Recorder<unknown>, {

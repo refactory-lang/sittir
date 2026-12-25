@@ -1,3 +1,6 @@
+import type { RustArgumentInput } from './inputs/render-module.ts';
+import { rustArg } from './rust-arguments.ts';
+
 export const RECORD_HEADER_WORDS = 2;
 
 export const PRESENCE_BITS_PER_WORD = 32;
@@ -49,8 +52,9 @@ export function recordLayoutOf(fields: readonly RecordField[]): RecordLayout {
 	return { words: nextWord, places };
 }
 
-export function recordArgs(place: RecordPlace): string {
-	if ('bit' in place) return `word = ${place.word}, bit = ${place.bit}`;
-	if ('count' in place) return `word = ${place.word}, count`;
-	return place.run ? `word = ${place.word}, run` : `word = ${place.word}`;
+export function recordArgs(place: RecordPlace): RustArgumentInput[] {
+	const word = rustArg.named('word', rustArg.number(place.word));
+	if ('bit' in place) return [word, rustArg.named('bit', rustArg.number(place.bit))];
+	if ('count' in place) return [word, rustArg.path('count')];
+	return place.run ? [word, rustArg.path('run')] : [word];
 }

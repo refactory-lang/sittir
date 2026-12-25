@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { createEngine } from '../src/create-engine.ts';
-import { portable, portableGuardsOf } from '../src/portable/index.ts';
+import { languageGuards } from '../src/language.ts';
 import { createRenderHandle } from '../src/engine.ts';
 import { liveEngineCount } from '../src/engine-census.ts';
 
@@ -233,7 +233,10 @@ describe('createEngine', () => {
 	const portableLanguage = async () => {
 		const f = fakeLanguage();
 		const hooks = await f.language.load();
-		const rows = { table: { paths: { expression: { ids: [1], exact: true } }, entries: {}, fixedText: {} }, querySlots: {} };
+		const expression = (value: unknown): boolean => value === 1;
+		const kinds = { expression: { $path: 'expression' } };
+		const language = { ...f.language, kinds: { ...f.language.kinds, portable: kinds }, is: {} };
+		language.is = languageGuards(() => ({}), language, () => ({ portable: { expression } }));
 		const carry = { reason: 'unclaimed' };
 		const portableModules = {
 			build: async () => ({ expression: ({ text }: { readonly text: string }) => ({ $type: 1, text }) }),
@@ -242,21 +245,18 @@ describe('createEngine', () => {
 				return node.text === 'kept' ? node : { $path: 'expression', text: node.text };
 			}
 		};
-		Object.assign(hooks, { portable: rows, portableModules });
-		return { f, rows, carry, engine: (await createEngine(f.language as never, { ...OBJECT, api: 'portable' } as never)) as any };
+		Object.assign(hooks, { portableModules });
+		return { f, kinds, expression, carry, engine: (await createEngine(language as never, { ...OBJECT, api: 'portable' } as never)) as any };
 	};
 
-	it("makes a portable engine of the language's generated modules, the shared kinds and the language's portable guards, and nothing it does not implement", async () => {
-		const { f, rows, engine } = await portableLanguage();
+	it("makes a portable engine of the language's generated modules, the language's portable kinds and guards, and nothing it does not implement", async () => {
+		const { kinds, expression, engine } = await portableLanguage();
 		expect(Object.keys(engine).sort()).toEqual(
-			['build', 'dispose', 'is', 'isNode', 'kinds', 'language', 'options', 'parse', 'portable', 'project', 'release', 'render', 'renderModuleHash', 'rootKinds', 'scope', 'trivia'].sort()
+			['build', 'dispose', 'is', 'isNode', 'kinds', 'language', 'options', 'parse', 'project', 'release', 'render', 'renderModuleHash', 'rootKinds', 'scope', 'trivia'].sort()
 		);
 		expect(Object.isFrozen(engine)).toBe(true);
-		expect(engine.portable).toBe(rows);
-		expect(engine.kinds).toBe(portable.kinds);
-		expect(engine.is).toBe(portableGuardsOf(f.language as never));
-		expect(engine.is.expression({ $type: 1 })).toBe(false);
-		expect(engine.is.expression(1)).toBe(true);
+		expect(engine.kinds).toBe(kinds);
+		expect(engine.is.expression).toBe(expression);
 	});
 
 	it('parses into the projection, projects a node, builds through the generated function at a path and renders what it built', async () => {
@@ -291,7 +291,7 @@ describe('createEngine', () => {
 
 	it('names the language whose portable modules fail to load', async () => {
 		const f = fakeLanguage();
-		Object.assign(await f.language.load(), { portable: { table: {} }, portableModules: { build: async () => Promise.reject(new Error('gone')), project: async () => () => undefined } });
+		Object.assign(await f.language.load(), { portableModules: { build: async () => Promise.reject(new Error('gone')), project: async () => () => undefined } });
 		await expect(createEngine(f.language as never, { ...OBJECT, api: 'portable' } as never)).rejects.toThrow('failed to load the portable modules of language "fake"');
 	});
 

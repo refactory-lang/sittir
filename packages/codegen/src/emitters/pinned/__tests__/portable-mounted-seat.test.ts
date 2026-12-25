@@ -53,3 +53,27 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))("a slot with a seat inside a fo
 		expect(text).toContain("sitsIn(input.body, ['statement.block'], [6]))))) return b.ambient.form(declaration_ambient$8_body$1(input.body));");
 	}, 150_000);
 });
+
+describe.skipIf(!isBootstrapped(bootstrapDir()))('a slot that holds the values after a first one its arm states, in the generated portable build', () => {
+	const after = (arity: Pick<PortableSlotRoute, 'multiple' | 'list'>) =>
+		emitted({
+			slots: [{ name: 'body', steps: [{ key: 'content', anchor: 'rest' }], seats: [{ ...plain, kinds: [BINDING, BLOCK] }], ...arity }],
+			presets: [{ steps: [{ key: 'content' }], text: 'self' }]
+		});
+
+	it.each([
+		['a list', { multiple: false, list: true }],
+		['one value or a list, over a slot that holds many', { multiple: true }]
+	] satisfies [string, Pick<PortableSlotRoute, 'multiple' | 'list'>][])('writes each value after it, for %s', (_, arity) => {
+		const { text, diagnostics } = after(arity);
+		expect(diagnostics).toEqual([]);
+		expect(text).toMatch(/'self',\s*\.\.\./);
+		expect(text).not.toContain('unlisted(');
+	}, 150_000);
+
+	it('writes the one value after it, for a single one', () => {
+		const { text, diagnostics } = after({ multiple: false, list: false });
+		expect(diagnostics).toEqual([]);
+		expect(text).toContain('unlisted(');
+	}, 150_000);
+});

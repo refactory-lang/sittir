@@ -13,7 +13,7 @@ interface FlagView extends Iterable<unknown> {
 }
 
 const SLOTS = Object.freeze({ 7: [['declarations', 0, undefined, '_declarations']], 42: [] }) as QuerySlots;
-const FLAGS = { queryModifiers: { 42: { static: null } }, querySlotModifiers: { 7: { declarations: { static: { kind: 42 } } } } };
+const FLAGS = { kinds: { 42: { static: null } }, slots: { 7: { declarations: { static: { kind: 42 } } } } };
 
 describe("a modifier that depends on the node's context", () => {
 	it('is refused by name on the kind that declares it, before any walk', () => {
