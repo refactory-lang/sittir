@@ -527,6 +527,10 @@ export function kindEnumTextEntries(
 	return byText;
 }
 
+export function oneOfTest(name: string, texts: readonly string[]): string {
+	return `(${name}) => ${texts.map((text) => `${name} === ${text}`).join(' || ')}`;
+}
+
 function enumTextEntries(node: AssembledNode | undefined, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): KindEnumTextEntry[] {
 	const resolved = node === undefined ? undefined : storageNodeOf(node);
 	if (resolved?.modelType !== 'enum') return [];

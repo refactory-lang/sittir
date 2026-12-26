@@ -263,7 +263,6 @@ function _resolve_identifier(v: unknown, where: string): any {
 
 function _resolve5(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -281,7 +280,6 @@ function _resolve5(v: unknown, where: string): any {
 
 function _resolve_predicate_type(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -318,7 +316,6 @@ function _resolve_parameters(v: unknown, where: string): any {
 
 function _resolve_quantifier(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;

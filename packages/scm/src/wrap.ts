@@ -294,8 +294,8 @@ function wrapString$with(node: Held, setter: string, args: readonly unknown[]): 
 							? undefined
 							: (RAW.buildStringContent as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				[TSKindId.StringContent],
-				[TSKindId.StringContent]
+				(kind) => kind === TSKindId.StringContent,
+				(kind) => kind === TSKindId.StringContent
 			);
 	}
 	throw new Error(`string has no $with.${setter}`);
@@ -380,8 +380,8 @@ function wrapImmediateString$with(node: Held, setter: string, args: readonly unk
 							? undefined
 							: (RAW.buildStringContent as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				[TSKindId.StringContent],
-				[TSKindId.StringContent]
+				(kind) => kind === TSKindId.StringContent,
+				(kind) => kind === TSKindId.StringContent
 			);
 	}
 	throw new Error(`immediate_string has no $with.${setter}`);
@@ -720,7 +720,7 @@ function wrapMissingNode$with(node: Held, setter: string, args: readonly unknown
 							make: RAW.buildString,
 							arrays: true,
 							inner: TSKindId.StringContent,
-							alone: [TSKindId.StringContent]
+							alone: (kind) => kind === TSKindId.StringContent
 						},
 						(v: NonNullable<T.MissingNode['_name']>) =>
 							wrapMissingNode(
@@ -802,7 +802,7 @@ function wrapAnonymousNode$with(node: Held, setter: string, args: readonly unkno
 							make: RAW.buildString,
 							arrays: true,
 							inner: TSKindId.StringContent,
-							alone: [TSKindId.StringContent]
+							alone: (kind) => kind === TSKindId.StringContent
 						},
 						(v: NonNullable<T.AnonymousNode['_name']>) =>
 							wrapAnonymousNode(
@@ -1040,8 +1040,8 @@ function wrapPredicate$with(node: Held, setter: string, args: readonly unknown[]
 									...(RAW.placeEach(v, RAW.place1) as never[])
 								))(args)
 				],
-				[TSKindId.Parameters],
-				[TSKindId.Parameters]
+				(kind) => kind === TSKindId.Parameters,
+				(kind) => kind === TSKindId.Parameters
 			);
 	}
 	throw new Error(`predicate has no $with.${setter}`);
@@ -1419,7 +1419,7 @@ function wrapNamedNodeSupertyped$with(node: Held, setter: string, args: readonly
 							make: RAW.buildImmediateString,
 							arrays: true,
 							inner: TSKindId.StringContent,
-							alone: [TSKindId.StringContent]
+							alone: (kind) => kind === TSKindId.StringContent
 						},
 						(v: NonNullable<T.NamedNodeSupertyped['_name']>) =>
 							wrapNamedNodeSupertyped(
@@ -1716,11 +1716,9 @@ function viewCapture(data: RecordPosition, tree: TreeHandle): T.Capture.Parsed {
 function viewString$stringContent(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.StringContent | undefined>(this, 2),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.StringContentText | T.EscapeSequence>(this, 2, true);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlots<T.StringContentText | T.EscapeSequence>(this, 2, true);
+		},
 		true
 	);
 }
@@ -1755,11 +1753,9 @@ function viewString(data: RecordPosition, tree: TreeHandle): T.String.Parsed {
 function viewImmediateString$stringContent(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.StringContent | undefined>(this, 2),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.StringContentText | T.EscapeSequence>(this, 2, true);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlots<T.StringContentText | T.EscapeSequence>(this, 2, true);
+		},
 		true
 	);
 }
@@ -2075,11 +2071,9 @@ function viewPredicate$type(this: RecordHandle) {
 function viewPredicate$parameters(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.Parameters | undefined>(this, 5),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.Capture | T.String | T.Identifier>(this, 2, true);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlots<T.Capture | T.String | T.Identifier>(this, 2, true);
+		},
 		true
 	);
 }

@@ -94,7 +94,7 @@ const ARGS_HELPER = [
 const TYPES_IMPORT_ALWAYS = 'AnyUntypedNode';
 const TYPES_IMPORT_OPTIONAL = ['Admit', 'BareArray', 'BareNodesAt', 'LooseValue', ...LIST_ROW_TYPES, 'RefusedWordsAt', 'ShadowedTextsAt', 'NonEmptyArray', 'NumberBeside', 'NumericInput', 'PlainBuilders', 'RefuseUndeclared', 'RefusingInput', 'WidenSlots', 'SiblingLeadRefusal', 'CoercedSpelling', 'WithSpelling', 'SupertypeSurface', 'FoldItems', 'FoldGiven', 'FoldBuilt'] as const;
 
-function importsOf(source: string, typeOnly: boolean, names: readonly [string, ...string[]]): ModuleImport {
+export function importsOf(source: string, typeOnly: boolean, names: readonly [string, ...string[]]): ModuleImport {
 	const [first, ...rest] = names;
 	return { kind: 'import', source, typeOnly, specifiers: [{ name: first }, ...rest.map((name) => ({ name }))] };
 }

@@ -105,10 +105,11 @@ describe('the arguments of a setter whose slot holds a wrapped list', () => {
 	const args = (...values: unknown[]) => values as unknown as readonly never[];
 	it('are the one node given where that is the list itself, and the arguments otherwise', () => {
 		const list = factoryNode({ $type: LIST });
+		const whole = (kind: number): boolean => kind === LIST;
 		const items = args(name());
 		const several = args(list, name());
-		expect(wholeOr(args(list), [LIST])).toBe(list);
-		expect(wholeOr(items, [LIST])).toBe(items);
-		expect(wholeOr(several, [LIST])).toBe(several);
+		expect(wholeOr(args(list), whole)).toBe(list);
+		expect(wholeOr(items, whole)).toBe(items);
+		expect(wholeOr(several, whole)).toBe(several);
 	});
 });

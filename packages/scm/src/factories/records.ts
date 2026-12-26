@@ -397,8 +397,8 @@ function withString(node: object, setter: string, args: readonly unknown[]): unk
 							? undefined
 							: (buildStringContent as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				[TSKindId.StringContent],
-				[TSKindId.StringContent]
+				(kind) => kind === TSKindId.StringContent,
+				(kind) => kind === TSKindId.StringContent
 			);
 	}
 	throw new Error(`string has no $with.${setter}`);
@@ -504,8 +504,8 @@ function withImmediateString(node: object, setter: string, args: readonly unknow
 							? undefined
 							: (buildStringContent as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				[TSKindId.StringContent],
-				[TSKindId.StringContent]
+				(kind) => kind === TSKindId.StringContent,
+				(kind) => kind === TSKindId.StringContent
 			);
 	}
 	throw new Error(`immediate_string has no $with.${setter}`);
@@ -984,7 +984,7 @@ function withMissingNode(node: object, setter: string, args: readonly unknown[])
 							make: buildString,
 							arrays: true,
 							inner: TSKindId.StringContent,
-							alone: [TSKindId.StringContent]
+							alone: (kind) => kind === TSKindId.StringContent
 						},
 						(value?: Admit<T.Identifier | T.String>) => buildMissingNode$set(node, 'name', { name: place3(value) })
 					)
@@ -1093,7 +1093,7 @@ function withAnonymousNode(node: object, setter: string, args: readonly unknown[
 							make: buildString,
 							arrays: true,
 							inner: TSKindId.StringContent,
-							alone: [TSKindId.StringContent]
+							alone: (kind) => kind === TSKindId.StringContent
 						},
 						(value: Admit<NonNullable<T.AnonymousNode.Config>['name']>) =>
 							buildAnonymousNode$set(node, 'name', { name: place4(value) })
@@ -1429,8 +1429,8 @@ function withPredicate(node: object, setter: string, args: readonly unknown[]): 
 						args
 					)
 				],
-				[TSKindId.Parameters],
-				[TSKindId.Parameters]
+				(kind) => kind === TSKindId.Parameters,
+				(kind) => kind === TSKindId.Parameters
 			);
 	}
 	throw new Error(`predicate has no $with.${setter}`);
@@ -2055,7 +2055,7 @@ function withNamedNodeSupertyped(node: object, setter: string, args: readonly un
 							make: buildImmediateString,
 							arrays: true,
 							inner: TSKindId.StringContent,
-							alone: [TSKindId.StringContent]
+							alone: (kind) => kind === TSKindId.StringContent
 						},
 						(value: Admit<T.ImmediateIdentifier | T.ImmediateString>) =>
 							buildNamedNodeSupertyped$set(node, 'name', { name: place8(value) })

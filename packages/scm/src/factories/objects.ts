@@ -11,7 +11,7 @@ import type {
 	RefuseUndeclared,
 	RefusingConfig
 } from '@sittir/types';
-import type { Held, HoistHop, WithMembers } from '@sittir/common/utils';
+import type { Held, WithMembers } from '@sittir/common/utils';
 import {
 	currentHandle,
 	recordBuilders,
@@ -34,8 +34,8 @@ import {
 	callSetter,
 	objectSlot,
 	objectSlots,
-	objectHop,
 	applySetter,
+	storedSlotRead,
 	objectLeading,
 	objectTrailing,
 	objectRender,
@@ -562,15 +562,20 @@ function buildString$with(node: Held, setter: string, args: readonly unknown[]):
 							? undefined
 							: (buildStringContent as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				[TSKindId.StringContent],
-				[TSKindId.StringContent]
+				(kind) => kind === TSKindId.StringContent,
+				(kind) => kind === TSKindId.StringContent
 			);
 	}
 	throw new Error(`string has no $with.${setter}`);
 }
-const objectString$stringContent$hops: readonly HoistHop[] = [objectHop('contents', '_content', true)];
 export function objectString$stringContent(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_string_content'), objectString$stringContent$hops, true);
+	return hoistRead(
+		objectSlot(this, '_string_content'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'contents', '_content', true);
+		},
+		true
+	);
 }
 export function objectString$with$stringContent(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'stringContent', args);
@@ -675,15 +680,20 @@ function buildImmediateString$with(node: Held, setter: string, args: readonly un
 							? undefined
 							: (buildStringContent as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				[TSKindId.StringContent],
-				[TSKindId.StringContent]
+				(kind) => kind === TSKindId.StringContent,
+				(kind) => kind === TSKindId.StringContent
 			);
 	}
 	throw new Error(`immediate_string has no $with.${setter}`);
 }
-const objectImmediateString$stringContent$hops: readonly HoistHop[] = [objectHop('contents', '_content', true)];
 export function objectImmediateString$stringContent(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_string_content'), objectImmediateString$stringContent$hops, true);
+	return hoistRead(
+		objectSlot(this, '_string_content'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'contents', '_content', true);
+		},
+		true
+	);
 }
 export function objectImmediateString$with$stringContent(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'stringContent', args);
@@ -1074,7 +1084,7 @@ function buildMissingNode$with(node: Held, setter: string, args: readonly unknow
 							make: buildString,
 							arrays: true,
 							inner: TSKindId.StringContent,
-							alone: [TSKindId.StringContent]
+							alone: (kind) => kind === TSKindId.StringContent
 						},
 						(value?: Admit<T.Identifier | T.String>) => buildMissingNode({ ...config, name: place3(value) })
 					)
@@ -1155,7 +1165,7 @@ function buildAnonymousNode$with(node: Held, setter: string, args: readonly unkn
 							make: buildString,
 							arrays: true,
 							inner: TSKindId.StringContent,
-							alone: [TSKindId.StringContent]
+							alone: (kind) => kind === TSKindId.StringContent
 						},
 						(value: Admit<NonNullable<T.AnonymousNode.Config>['name']>) =>
 							buildAnonymousNode({ ...config, name: place4(value) })
@@ -1403,8 +1413,8 @@ function buildPredicate$with(node: Held, setter: string, args: readonly unknown[
 						args
 					)
 				],
-				[TSKindId.Parameters],
-				[TSKindId.Parameters]
+				(kind) => kind === TSKindId.Parameters,
+				(kind) => kind === TSKindId.Parameters
 			);
 	}
 	throw new Error(`predicate has no $with.${setter}`);
@@ -1418,9 +1428,14 @@ export function objectPredicate$name(this: Held & Readonly<Record<string, unknow
 export function objectPredicate$type(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return this._type;
 }
-const objectPredicate$parameters$hops: readonly HoistHop[] = [objectHop('elements', '_elements', true)];
 export function objectPredicate$parameters(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_parameters'), objectPredicate$parameters$hops, true);
+	return hoistRead(
+		objectSlot(this, '_parameters'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'elements', '_elements', true);
+		},
+		true
+	);
 }
 export function objectPredicate$with$prefix(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'prefix', args);
@@ -1862,7 +1877,7 @@ function buildNamedNodeSupertyped$with(node: Held, setter: string, args: readonl
 							make: buildImmediateString,
 							arrays: true,
 							inner: TSKindId.StringContent,
-							alone: [TSKindId.StringContent]
+							alone: (kind) => kind === TSKindId.StringContent
 						},
 						(value: Admit<T.ImmediateIdentifier | T.ImmediateString>) =>
 							buildNamedNodeSupertyped({ ...config, name: place8(value) })

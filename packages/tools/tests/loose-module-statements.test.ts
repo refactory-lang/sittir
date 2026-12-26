@@ -17,3 +17,21 @@ describe('the loose builders read no table', () => {
 		expect([...code.matchAll(/^(?:import .*|\}) from "([^"]+)";$/gm)].map(([, from]) => from).filter((from) => !IMPORTED.includes(from!))).toEqual([]);
 	});
 });
+
+const TEXT = String.raw`"(?:[^"\\]|\\.)*"`;
+const LISTS = {
+	'kind ids': /(?<!nodeKinds: )\[TSKindId\.\w+(?:, TSKindId\.\w+)*\](?!:)/g,
+	'texts and kind ids': new RegExp(String.raw`\[\[${TEXT}, TSKindId`, 'g'),
+	'texts searched': new RegExp(String.raw`\[${TEXT}(?:, ${TEXT})*\]\.(?:includes|find|some)\(`, 'g'),
+	'readers': /hoistRead\([^;]*\[(?:function|\()/g
+};
+
+describe('the strict builders, the setters and the readers walk no list', () => {
+	it.each(allGrammars().flatMap((grammar) => ['factories/objects.ts', 'factories/records.ts', 'wrap.ts'].map((file) => [grammar, file] as const)))('%s: %s', async (grammar, file) => {
+		const source = readFileSync(join(grammarPackageDir(grammar), 'src', file), 'utf8');
+		const { code } = await transform(source, { loader: 'ts', target: 'esnext', minifySyntax: false });
+		const flat = code.replace(/\s+/g, ' ').replace(/\[ /g, '[').replace(/ \]/g, ']');
+
+		expect(Object.fromEntries(Object.entries(LISTS).map(([name, list]) => [name, flat.match(list)?.slice(0, 3) ?? []]))).toEqual({ 'kind ids': [], 'texts and kind ids': [], 'texts searched': [], readers: [] });
+	});
+});

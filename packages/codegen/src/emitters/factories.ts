@@ -55,7 +55,7 @@ import {
 } from '../compiler/model/node-map.ts';
 import { anchoredLeafRegex, regexLiteral } from '../compiler/model/leaf-pattern.ts';
 import type { BuilderSurface } from './overlays/module.ts';
-import { storedIdsOf, arrayTypeOf, bareNodesType, DELIMITER_IMPORT, finalSeatOf, itemsTypeOf, slotItemsTypeOf, slotListTypeOf, isRequired, isMultiple, isNonEmpty, standsEmpty, narrowedTypeText, nodeTypeText, forwardedOptionsTarget, reportSkippedParserSymbol, needsNonEmptyHoist, emptyDefaultOf, assertOmittedSlotsFilled, kindEnumTextEntries, kindEnumSpelledEntries, type KindEnumTextEntry, canonicalSeparatedListField, escForSource, emitsPlainBuiltAlias, isAuthoredCompound, enumMemberDiscriminant, optionKeysOf, emptyOverloads, listOptionsParam, listRestParamType, resolvesLooseInput, looseElementType, pruneUnusedImports, blankFromInput, blankArmImports, blankForRead, leadingOptionsOf, slotAliases, type LeadingOptions, declaredOverload, signatureText, type Signature, optionalRefusing, plainParams, refuseUndeclared, typeText, refusingParam, refusingTypeParam, declaredParameters, parameterListText, type Parameter, withTrailingParam, type RefusingParams, spelledReadImports, optionsTypeOf, LIST_ROW_TYPES, slotMaximum } from './shared.ts';
+import { oneOfTest, storedIdsOf, arrayTypeOf, bareNodesType, DELIMITER_IMPORT, finalSeatOf, itemsTypeOf, slotItemsTypeOf, slotListTypeOf, isRequired, isMultiple, isNonEmpty, standsEmpty, narrowedTypeText, nodeTypeText, forwardedOptionsTarget, reportSkippedParserSymbol, needsNonEmptyHoist, emptyDefaultOf, assertOmittedSlotsFilled, kindEnumTextEntries, kindEnumSpelledEntries, type KindEnumTextEntry, canonicalSeparatedListField, escForSource, emitsPlainBuiltAlias, isAuthoredCompound, enumMemberDiscriminant, optionKeysOf, emptyOverloads, listOptionsParam, listRestParamType, resolvesLooseInput, looseElementType, pruneUnusedImports, blankFromInput, blankArmImports, blankForRead, leadingOptionsOf, slotAliases, type LeadingOptions, declaredOverload, signatureText, type Signature, optionalRefusing, plainParams, refuseUndeclared, typeText, refusingParam, refusingTypeParam, declaredParameters, parameterListText, type Parameter, withTrailingParam, type RefusingParams, spelledReadImports, optionsTypeOf, LIST_ROW_TYPES, slotMaximum } from './shared.ts';
 import { quoteKey } from '../util/identifier-shape.ts';
 import { parenthesizeUnion } from './type-expression.ts';
 import type { TypeParameter } from './inputs/types.ts';
@@ -77,6 +77,7 @@ import { slotKindNames, expandAndDedupeContentTypes } from '../compiler/model/sl
 import { countLeastOf, valueStorageOf, resolveFieldStorageInfo, isTextEnum } from '../compiler/model/field-storage.ts';
 import { arrayKindAt, bareContentSlot, defaultArrayKind, nodePlacementsAt, placedSlotOf } from '../compiler/model/from.ts';
 import { placedAt, placedIn, placedItems, placerAt, placerTexts } from './place.ts';
+import { optionSlotFunction, optionSlotsImport } from './option-slots.ts';
 import { coOptionalBranchOf, coOptionalBranchOfNode, constructorHolderOf, exclusiveArmsOf, factoryArgumentsOf, forwardedChildTarget, forwardedConstructorTarget, forwardedDirectKind, listSpreadTarget, restForwardTarget, type ExclusiveArms, type FieldCarryingNode } from '../compiler/model/factories.ts';
 
 export type Backend = 'objects' | 'records';
@@ -107,8 +108,8 @@ function collectStorageCoercionImports(nodeMap: NodeMap, kindEntries: readonly K
 	const imports = new Set<string>();
 	for (const node of nodeMap.nodes.values()) {
 		for (const slot of storageNodeOf(node).slots) {
-			const coercion = slotStorageCoercion(slot, nodeMap, kindEntries, slot.registeredOption === 'choice');
-			if (coercion !== undefined) imports.add(coercion.helper);
+			const coercion = slotStorageCoercion(slot, nodeMap, kindEntries, slot.registeredOption === 'choice' && node.typeName);
+			if (coercion !== undefined && coercion.generated !== true) imports.add(coercion.helper);
 			if (isListStorage(slot, nodeMap)) imports.add('listStorage');
 			if (!isMultiple(slot) && emptyDefaultOf(slot, nodeMap, kindEntries)) imports.add('orDefault');
 			if (isMultiple(slot) && hasOptionalElements(slot)) imports.add('admitHoles');
@@ -124,17 +125,6 @@ function collectStorageCoercionImports(nodeMap: NodeMap, kindEntries: readonly K
 		if (ownTextLeaf(node) !== undefined) imports.add('unaffixed');
 	}
 	return [...imports].sort();
-}
-
-function collectUsesKindIdFromName(nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): boolean {
-	for (const node of nodeMap.nodes.values()) {
-		for (const slot of storageNodeOf(node).slots) {
-			const storageInfo = resolveFieldStorageInfo(slot, nodeMap);
-			if (storageInfo.kind !== 'kindEnum' && storageInfo.kind !== 'mixedEnum') continue;
-			if (kindEnumTextMapExpr(slot, nodeMap, kindEntries).includes('kindIdFromName(')) return true;
-		}
-	}
-	return false;
 }
 
 function emitFluentSetterHelpers(): string[] {
@@ -648,14 +638,6 @@ function bitflagTextsExpr(texts: readonly string[]): string {
 	return `[${texts.map((text) => asciiJson(text)).join(', ')}]`;
 }
 
-export function kindEnumTextMapExpr(
-	f: AssembledNonterminal,
-	nodeMap: NodeMap,
-	kindEntries: readonly KindEnumEntry[]
-): string {
-	return textMapExpr(kindEnumSpelledEntries(f, nodeMap, kindEntries));
-}
-
 export function takenKeywordEntries(
 	f: AssembledNonterminal,
 	nodeMap: NodeMap,
@@ -670,10 +652,6 @@ function keywordArmTextEntries(
 	kindEntries: readonly KindEnumEntry[]
 ): KindEnumTextEntry[] {
 	return kindEnumSpelledEntries(f, nodeMap, kindEntries).filter((entry) => entry.keyword);
-}
-
-function textMapExpr(entries: readonly KindEnumTextEntry[]): string {
-	return `[${entries.map(({ text, discriminant }) => `[${asciiJson(text)}, ${discriminant}] as const`).join(', ')}]`;
 }
 
 function slotStorageFromValueExpr(
@@ -804,18 +782,19 @@ function aliasContentAdmission(
 	const aliases = slotAliases(f, nodeMap);
 	if (aliases.length === 0) return expr;
 	const direct = new Set(slotStoredIds(f, nodeMap, kindEntries));
-	const table = aliases.flatMap((alias) => {
+	const cases = aliases.flatMap((alias) => {
 		const ids = alias.slots.flatMap((slot) => slotStoredIds(slot, nodeMap, kindEntries)).filter((id) => !direct.has(id));
-		return ids.length === 0 ? [] : [`[${asciiJson(ids)}, (v: unknown) => ${alias.rawFactoryName}(v as never)]`];
+		return ids.length === 0 ? [] : [`${ids.map((id) => `case ${id}: `).join('')}return ${alias.rawFactoryName}(v as never);`];
 	});
-	if (table.length === 0) return expr;
-	return `admitAliasContent<${storedType}>(${expr}, [${table.join(', ')}])`;
+	if (cases.length === 0) return expr;
+	return `admitAliasContent<${storedType}>(${expr}, (kind, v) => { switch (kind) { ${cases.join(' ')} default: return v; } })`;
 }
 
 export interface SlotStorageCoercion {
 	readonly helper: string;
 	readonly args: string;
 	readonly typed: boolean;
+	readonly generated?: true;
 }
 
 export function storageCallExpr(
@@ -832,31 +811,29 @@ export function storageCallExpr(
 		return `listStorage${typeArg}(${args.join(', ')})`;
 	}
 	if (coercion === undefined) return valueExpr;
-	return `${coercion.helper}${coercion.typed ? typeArg : ''}(${valueExpr}${coercion.args})`;
+	const call = (types: string): string => `${coercion.helper}${types}(${valueExpr}${coercion.args})`;
+	return coercion.generated === true && stored !== undefined ? `(${call('')} as ${stored})` : call(coercion.typed ? typeArg : '');
 }
 
 export function slotStorageCoercion(
 	f: AssembledNonterminal,
 	nodeMap: NodeMap,
 	kindEntries: readonly KindEnumEntry[],
-	textInput: boolean,
-	storageInfo: FieldStorageInfo = resolveFieldStorageInfo(f, nodeMap)
+	optionOf: string | false
 ): SlotStorageCoercion | undefined {
+	const storageInfo = resolveFieldStorageInfo(f, nodeMap);
 	switch (storageInfo.kind) {
 		case 'boolean':
-			return { helper: textInput ? 'coerceBooleanKeywordStorage' : 'strictBooleanStorage', args: '', typed: false };
+			return { helper: optionOf ? 'coerceBooleanKeywordStorage' : 'strictBooleanStorage', args: '', typed: false };
 		case 'count':
 			return { helper: 'countStorage', args: `, ${countLeastOf(f)}, ${asciiJson(f.propertyName)}`, typed: false };
 		case 'bitflag':
 			return { helper: 'coerceBitflagStorage', args: `, ${bitflagTextsExpr(storageInfo.texts)}`, typed: false };
 		case 'kindEnum':
 		case 'mixedEnum':
-			if (!textInput || !storageInfo.spelled) return { helper: 'kindIdStorage', args: '', typed: true };
-			return {
-				helper: storageInfo.kind === 'kindEnum' ? 'coerceKindEnumStorage' : 'coerceMixedEnumStorage',
-				args: `, ${kindEnumTextMapExpr(f, nodeMap, kindEntries)}`,
-				typed: true
-			};
+			return optionOf && storageInfo.spelled
+				? { helper: optionSlotFunction(f, nodeMap, kindEntries), args: `, ${asciiJson(`${optionOf}.${f.propertyName}`)}`, typed: true, generated: true }
+				: { helper: 'kindIdStorage', args: '', typed: true };
 		case 'verbatim':
 			return undefined;
 	}
@@ -872,7 +849,7 @@ function storedSlotValueExpr(
 ): string {
 	return storageCallExpr(
 		valueExpr,
-		slotStorageCoercion(f, nodeMap, kindEntries, textInput),
+		slotStorageCoercion(f, nodeMap, kindEntries, textInput && typeName),
 		isListStorage(f, nodeMap),
 		storedSlotType(f, typeName),
 		hasOptionalElements(f)
@@ -3285,7 +3262,6 @@ export function listSlotHints(node: AssembledNode, ctx: InnerSideCtx, kindEntrie
 
 function formsSpecOf({ holder, forms = [] }: Pick<HeldList, 'holder' | 'forms'>, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string {
 	const held = membershipKindsOf(forms.map((form) => form.kind), nodeMap);
-	const exprs = (kinds: readonly string[]): string => kinds.map((kind) => kindDiscriminantExpr(kind, nodeMap, kindEntries)).join(', ');
 	const stored = held.filter((kind) => {
 		const member = nodeMap.nodes.get(kind);
 		return member !== undefined && storageNodeOf(member).storage === 'kindId';
@@ -3296,7 +3272,7 @@ function formsSpecOf({ holder, forms = [] }: Pick<HeldList, 'holder' | 'forms'>,
 		return storage === undefined ? [] : textStoragesOf(storage).flatMap((text) => valueKindIdExpr(text, holderInfo, kindEntries) ?? []);
 	});
 	const units = [...new Set([...stored.map((kind) => kindDiscriminantExpr(kind, nodeMap, kindEntries)), ...words])];
-	return `${held.length === 0 ? '' : `, forms: [${exprs(held)}]`}${units.length === 0 ? '' : `, units: [${units.join(', ')}]`}`;
+	return `${held.length === 0 ? '' : `, forms: ${oneOfTest('kind', held.map((kind) => kindDiscriminantExpr(kind, nodeMap, kindEntries)))}`}${units.length === 0 ? '' : `, units: ${oneOfTest('kind', units)}`}`;
 }
 
 function lonePlacerOf({ holder, forms = [] }: Pick<HeldList, 'holder' | 'forms'>, nodeMap: NodeMap): string | undefined {
@@ -3315,7 +3291,7 @@ function loneSpecOf(held: Pick<HeldList, 'holder' | 'forms'>, nodeMap: NodeMap, 
 
 function aloneSpecOf({ slot, kind, takesArguments }: ListSlotTarget, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string {
 	const alone = wrapperChainOfSlot(nodeMap, slot) === undefined ? aloneInArray(kind, nodeMap, takesArguments) : [];
-	return alone.length === 0 ? '' : `, alone: [${alone.map((name) => kindDiscriminantExpr(name, nodeMap, kindEntries)).join(', ')}]`;
+	return alone.length === 0 ? '' : `, alone: ${oneOfTest('kind', alone.map((name) => kindDiscriminantExpr(name, nodeMap, kindEntries)))}`;
 }
 
 function innerListOf(kind: AssembledNode, nodeMap: NodeMap): string | undefined {
@@ -3415,14 +3391,15 @@ function storedHopOf(node: AssembledNode, slot: AssembledNonterminal): string {
 	const nodeStorage = storageNodeOf(node);
 	if (nodeStorage instanceof AssembledList) {
 		const canonical = canonicalSeparatedListField(nodeStorage);
-		return `objectHop(${asciiJson(canonical.propertyName)}, ${asciiJson(listContentStorageKey(nodeStorage))}, true)`;
+		return `storedSlotRead(this, ${asciiJson(canonical.propertyName)}, ${asciiJson(listContentStorageKey(nodeStorage))}, true)`;
 	}
-	return `objectHop(${asciiJson(slot.propertyName)}, ${asciiJson(slot.storageKey)}, ${isMultiple(slot)})`;
+	return `storedSlotRead(this, ${asciiJson(slot.propertyName)}, ${asciiJson(slot.storageKey)}, ${isMultiple(slot)})`;
 }
 
 export function chainItemsHop(nodeMap: NodeMap, chain: WrapperChain, hop: number): string {
 	const target = listViewTarget(nodeMap.nodes.get(chain.storage[hop]!)!, nodeMap)!;
-	return `listElementsHop(${target.owner === undefined ? 'undefined' : asciiJson(target.owner.propertyName)}, ${asciiJson(canonicalSeparatedListField(storageNodeOf(target.list)).propertyName)})`;
+	const list = target.owner === undefined ? 'this' : `(this as unknown as Record<string, () => unknown>)[${asciiJson(target.owner.propertyName)}]!()`;
+	return `hoistElements(ownerElements(${list}, ${asciiJson(canonicalSeparatedListField(storageNodeOf(target.list)).propertyName)}))`;
 }
 
 export function chainItemsAt(nodeMap: NodeMap, chain: WrapperChain): number | undefined {
@@ -3462,7 +3439,7 @@ export function seatedSetterImports(ctx: InnerSideCtx, kindEntries: readonly Kin
 	for (const node of ctx.nodeMap.nodes.values()) {
 		const plan = seatPlanOf(node, ctx, kindEntries);
 		if (plan.slots.length > 0) names.add('listSlotWith');
-		for (const name of ['hoistedWith', 'hoistRead', 'listElementsHop', 'wrapHoisted', 'wrapHoistedEach', 'isNodeOfKind', 'wholeOr']) names.add(name);
+		for (const name of ['hoistedWith', 'hoistRead', 'hoistThrough', 'hoistElements', 'ownerElements', 'wrapHoisted', 'wrapHoistedEach', 'isNodeOfKind', 'wholeOr']) names.add(name);
 		if (plan.elements.length > 0) names.add('elementsWith');
 		if (plan.groups.length > 0) for (const name of ['seatWith', 'groupField']) names.add(name);
 		if (plan.viewPlan !== undefined) {
@@ -3617,7 +3594,7 @@ export function withLeadingOptions(optionsType: string, params: readonly Paramet
 function leadingOptionsTest(head: string, keys: readonly string[]): string {
 	return (
 		`typeof ${head} === 'object' && ${head} !== null && !Array.isArray(${head}) && !('$type' in (${head} as object)) && ` +
-		`Object.keys(${head} as object).every((k) => ${asciiJson(keys)}.includes(k))`
+		`Object.keys(${head} as object).every(${oneOfTest('k', keys.map((key) => asciiJson(key)))})`
 	);
 }
 
@@ -3943,7 +3920,8 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 		lines.push(`import type * as T from '../types-internal.js';`);
 		lines.push(DELIMITER_IMPORT);
 		lines.push(`import { TSKindId } from '../kinds.js';`);
-		if (collectUsesKindIdFromName(nodeMap, kindEntries)) lines.push(`import { kindIdFromName } from '../types.js';`);
+		const optionSlots = optionSlotsImport(nodeMap, kindEntries);
+		if (optionSlots !== undefined) lines.push(optionSlots);
 		const usesElementWrap = wrappedItemLists(nodeMap, kindEntries).length > 0;
 		const storageCoercionImports = collectStorageCoercionImports(nodeMap, kindEntries);
 		lines.push(`import type { ${SITTIR_TYPES_IMPORT_CANDIDATES.join(', ')} } from '@sittir/types';`);
@@ -4117,7 +4095,7 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 		if (backend === 'records') lines.push(...this.#views.tableLines(), '');
 
 		const tailImports = backend === 'records' ? ['DelimitedSpec', ...this.#utilsImports, ...RECORD_CONSTRUCTION_IMPORTS, ...RECORD_VIEW_TYPES] : [];
-		return pruneUnusedImports(lines, [...placers.keys(), 'recordBuilders', 'hasLeading', 'Delimiter', 'describeValue', 'withOptions', 'hoistedWith', 'hoistRead', 'listElementsHop', 'wrapHoisted', 'wrapHoistedEach', 'isNodeOfKind', 'wholeOr', ...SITTIR_TYPES_IMPORT_CANDIDATES, ...OBJECT_MEMBER_VALUES, 'objectInner', ...OBJECT_MEMBER_TYPES, ...tailImports]).join('\n');
+		return pruneUnusedImports(lines, [...placers.keys(), 'recordBuilders', 'hasLeading', 'Delimiter', 'describeValue', 'withOptions', 'hoistedWith', 'hoistRead', 'hoistThrough', 'hoistElements', 'ownerElements', 'wrapHoisted', 'wrapHoistedEach', 'isNodeOfKind', 'wholeOr', ...SITTIR_TYPES_IMPORT_CANDIDATES, ...OBJECT_MEMBER_VALUES, 'objectInner', ...OBJECT_MEMBER_TYPES, ...tailImports]).join('\n');
 	}
 
 }
@@ -4130,7 +4108,7 @@ function objectLeafViewOf(typeName: string): string {
 	return `${objectMembersOf(typeName)}$view`;
 }
 
-const OBJECT_MEMBER_VALUES = ['HANDLE', 'INPUT', 'OPTIONS', 'READ_TREE', 'WITH', 'callSetter', 'objectSlot', 'objectSlots', 'objectHop', 'listSeparatorOf', 'listOption', 'ownerView', 'receiverOf', 'applySetter', 'fillsSlot', 'refuseLostArm', 'refuseLoneDelimiter', 'storedSlotRead', 'objectLeading', 'objectTrailing', 'objectRender', 'objectEngine', 'objectText', 'handleToString', 'handleSave', 'renderText', 'leafLiteral', 'LEAF_LITERAL', 'LEAF_HOLDER'];
-const OBJECT_MEMBER_TYPES = ['Held', 'Received', 'EngineHandle', 'HoistHop', 'WithMembers'];
+const OBJECT_MEMBER_VALUES = ['HANDLE', 'INPUT', 'OPTIONS', 'READ_TREE', 'WITH', 'callSetter', 'objectSlot', 'objectSlots', 'listSeparatorOf', 'listOption', 'ownerView', 'receiverOf', 'applySetter', 'fillsSlot', 'refuseLostArm', 'refuseLoneDelimiter', 'storedSlotRead', 'objectLeading', 'objectTrailing', 'objectRender', 'objectEngine', 'objectText', 'handleToString', 'handleSave', 'renderText', 'leafLiteral', 'LEAF_LITERAL', 'LEAF_HOLDER'];
+const OBJECT_MEMBER_TYPES = ['Held', 'Received', 'EngineHandle', 'WithMembers'];
 
 const SITTIR_TYPES_IMPORT_CANDIDATES = ['Admit', 'BareArray', 'BareNodesAt', 'LeafLiteral', ...LIST_ROW_TYPES, 'AnyUntypedNode', 'ConfigOf', 'LooseValue', 'NonEmptyArray', 'TwoOrMoreArray', 'NumberBeside', 'NumericConfig', 'NumericLiteral', 'OmitEach', 'RefuseUndeclared', 'RefusingConfig', 'SupertypeSurface', 'FoldBuilt', 'WidenSlots', 'RefusedWordsAt'];
