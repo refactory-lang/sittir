@@ -2807,6 +2807,10 @@ The slots an arm places when it builds: its own, and the slot a path's `$value` 
 
 The modifiers an arm can write: those it sets by a preset or a step, those its tests ask for, and those a fact its container spells stands for.
 
+### `packages/model/src/portable-table.ts::writtenModifiers`
+
+The modifiers an arm writes when they are stated: those it has a step for, those a test of its own needs set, and those a fact its container spells stands for. Unlike `builtModifiers` it leaves out a modifier the arm's tests need unset. The build refuses a stated modifier outside this set, and the generation refuses a claim whose modifier no arm of its kind writes (`portable-modifier-unwritten`).
+
 ### `packages/model/src/portable-table.ts::nullaryBuilt`
 
 Whether an arm takes nothing: it fills no slot, and its builder is one that takes no argument.

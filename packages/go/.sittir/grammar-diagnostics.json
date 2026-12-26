@@ -826,5 +826,35 @@
         ]
       }
     }
+  },
+  {
+    "scope": "grammar",
+    "grammar": "go",
+    "code": "portable-kind-uncaptured",
+    "severity": "error",
+    "canProceed": false,
+    "ownerKind": "expression_list",
+    "slotName": "expression",
+    "message": "declaration.variable: the claim at bindings.scm line 61 reads expression_list's expression slot as @names, but the slot also holds binary_expression, call_expression_allocation, call_expression_call, composite_literal, false, float_literal_hex, float_literal_leading_point, float_literal_point and 35 more, which a read would leave out. Capture them, mark them @dropped, or bar them from the claim with #not-kind-eq?"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "go",
+    "code": "portable-kind-uncaptured",
+    "severity": "error",
+    "canProceed": false,
+    "ownerKind": "expression_list",
+    "slotName": "expression",
+    "message": "statement.switch.type: the claim at bindings.scm line 154 reads expression_list's expression slot as @name, but the slot also holds binary_expression, call_expression_allocation, call_expression_call, composite_literal, false, float_literal_hex, float_literal_leading_point, float_literal_point and 35 more, which a read would leave out. Capture them, mark them @dropped, or bar them from the claim with #not-kind-eq?"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "go",
+    "code": "portable-kind-uncaptured",
+    "severity": "error",
+    "canProceed": false,
+    "ownerKind": "expression_list",
+    "slotName": "expression",
+    "message": "declaration.variable: the claim at bindings.scm line 182 reads expression_list's expression slot as @names, but the slot also holds binary_expression, call_expression_allocation, call_expression_call, composite_literal, false, float_literal_hex, float_literal_leading_point, float_literal_point and 35 more, which a read would leave out. Capture them, mark them @dropped, or bar them from the claim with #not-kind-eq?"
   }
 ]
