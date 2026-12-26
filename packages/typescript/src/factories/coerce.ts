@@ -6096,7 +6096,7 @@ function _tagged30(
 			return coerceToSubscriptExpression(v as never);
 		case TSKindId.LhsExpression:
 			return coerceToLhsExpression(v as never);
-		case 542:
+		case 544:
 			return coerceToLhsExpression(v as never);
 		case TSKindId.RestPattern:
 			return coerceToRestPattern(v as never);
@@ -6567,7 +6567,7 @@ function _tagged51(
 			return coerceToParenthesizedExpression(v as never);
 		case TSKindId.LhsExpression:
 			return coerceToLhsExpression(v as never);
-		case 542:
+		case 544:
 			return coerceToLhsExpression(v as never);
 		default:
 			return _tagged29(v, where);
@@ -8715,7 +8715,7 @@ function _tagged125(
 	switch (v.$type) {
 		case TSKindId.LhsExpression:
 			return coerceToLhsExpression(v as never);
-		case 542:
+		case 544:
 			return coerceToLhsExpression(v as never);
 		case TSKindId.This:
 			return _constant(v, 'this', TSKindId.This, where);

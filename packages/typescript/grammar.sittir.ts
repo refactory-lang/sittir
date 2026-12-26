@@ -515,6 +515,17 @@ const ASSERTION_MISREADS = {
 const NON_NULL_MISREAD = [{ text: 'x = a - b!;\n', form: [operand, '!'], kind: 'non_null_expression', nodeText: 'b!' }] as const;
 const GENERIC_CALL_MISREAD = [{ text: 'x = !f<T>();\n', form: [operand, typeArguments, { symbol: 'arguments' }], kind: 'unary_expression', nodeText: '!f<T>()' }] as const;
 const INSTANTIATION_MISREAD = [{ text: 'x = !f<T>;\n', form: [operand, typeArguments], kind: 'instantiation_expression', nodeText: 'f<T>' }] as const;
+const ARROW_LINE_BREAK = 'ECMAScript ArrowFunction: ArrowParameters [no LineTerminator here] `=>` ConciseBody (tsc TS1200)';
+const ARROW_LINE_BREAK_WITNESSES = [
+	{ text: 'x = (a)\n=> a;\n', form: [{ symbol: 'formal_parameters' }, '=>', { symbol: 'expression' }], kind: 'arrow_function', production: ARROW_LINE_BREAK, counterpart: 'x = (a) =>\n a;\n' },
+	{ text: 'x = a\n=> a;\n', form: [{ symbol: 'identifier' }, '=>', { symbol: 'expression' }], kind: 'arrow_function', production: ARROW_LINE_BREAK, counterpart: 'x = a =>\n a;\n' }
+] as const;
+const THROW_LINE_BREAK_WITNESSES = [
+	{ text: 'throw\nx;\n', form: ['throw', { symbol: '_expressions' }, ';'], kind: 'throw_statement', production: 'ECMAScript ThrowStatement: `throw` [no LineTerminator here] Expression (tsc TS1142)', counterpart: 'throw x\n;\n' }
+] as const;
+const RETURN_LINE_BREAK_WITNESSES = [
+	{ text: 'function f() {\n  return\n  +x;\n}\n', form: ['return', { symbol: '_expressions' }, ';'], kind: 'return_statement', nodeText: 'return\n  +x;' }
+] as const;
 const TYPE_ARGUMENTS_COMPARED = 'TypeScript canFollowTypeArgumentsInExpression: no type arguments of an expression end before `<`, `>`, `+` or `-`, and `>=`, `>>` and `>>>` start with `>` (tsc TS1109, TS1005)';
 const INSTANTIATION_COMPARED = [
 	{ text: 'x = a<T> > b;\n', form: [operand, typeArguments], kind: 'instantiation_expression', production: TYPE_ARGUMENTS_COMPARED, counterpart: 'x = a<T>> b;\n' },
@@ -538,8 +549,10 @@ const AWAIT_CALL_MISREAD = [{ text: 'await (f)(x);\n', form: ['await', operand],
 const ASSERTED_UPDATE_MISREAD = [{ text: 'x = <T>a++;\n', form: ['<', { symbol: 'type' }, '>', operand], kind: 'type_assertion', nodeText: '<T>a++' }] as const;
 const LABEL_MISREAD = [{ text: 'x = () => { k: 1 };\n', form: [{ symbol: 'identifier' }, ':', { symbol: 'statement' }], kind: 'labeled_statement', nodeText: 'k: 1' }] as const;
 
+const beforeNoLineBreak = ($: Readonly<Record<string, SymbolRule<string>>>, token: string) => seq(token, optional($._no_line_break));
+
 const uncomparedTypeArguments = ($: Readonly<Record<string, SymbolRule<string>>>) =>
-	choice($.type_arguments, prec('type_arguments', seq($.type_arguments, choice('<', '>', '>=', '>>', '>>>', '+', '-'), $._operator_after_type_arguments)));
+	choice($.type_arguments, prec('type_arguments', seq($.type_arguments, choice('<', '>', '>=', '>>', '>>>', '+', '-'), $._refused)));
 
 const isOther = (name: string) => (member: GrammarRule) => !(member.type === 'SYMBOL' && member.name === name);
 const leftHandSide = ($: Readonly<Record<string, SymbolRule<string>>>, ...more: readonly SymbolRule<string>[]) => choice($.primary_expression, $.new_expression, ...more);
@@ -601,7 +614,7 @@ export default grammar(enrich(base), wire({
 	resolutions,
 	name: 'typescript',
 	layout: { newline: 'lists' },
-	externals: ($, previous) => previous.concat([role($._after_let, 'sentinel'), $._type_member_automatic_semicolon, role($._after_member_name, 'sentinel'), $._out_modifier, role($._operator_after_type_arguments, 'sentinel')]),
+	externals: ($, previous) => previous.concat([role($._after_let, 'sentinel'), $._type_member_automatic_semicolon, role($._after_member_name, 'sentinel'), $._out_modifier, role($._refused, 'sentinel'), role($._no_line_break, 'sentinel'), role($._line_break_before_arrow, 'sentinel')]),
 	options: {
 		indent: preference('  '),
 		body: { before: preference('indent'), after: preference('dedent') },
@@ -1456,17 +1469,16 @@ export default grammar(enrich(base), wire({
 		// the existing factory, and no per-parent form kind is minted for a
 		// body that has a name of its own. Positions are unchanged, so the
 		// `parameter` polymorph path above stays valid.
-		arrow_function: reauthored('accepts-invalid-syntax', ARROW_RECEIVER_WITNESSES, ($, original) => ({
-			...original,
-			members: original.members.map((m: object, i: number) =>
-				i === 1
-					? {
-							...m,
-							members: (m as { members: unknown[] }).members.map((arm, j) => (j === 1 ? alias($._call_signature_without_receiver, $.call_signature) : arm))
-						}
-					: m
-			)
-		})),
+		arrow_function: reauthored('accepts-invalid-syntax', [...ARROW_RECEIVER_WITNESSES, ...ARROW_LINE_BREAK_WITNESSES], ($, original) =>
+			edit(original, {
+				'1/1': alias($._call_signature_without_receiver, $.call_signature),
+				2: seq(optional(seq($._line_break_before_arrow, $._refused)), '=>')
+			})
+		),
+		throw_statement: reauthored('accepts-invalid-syntax', THROW_LINE_BREAK_WITNESSES, ($, original) =>
+			edit(original, { 0: seq(beforeNoLineBreak($, 'throw'), optional(seq($._automatic_semicolon, $._refused))) })
+		),
+		return_statement: reauthored('misreads-valid-syntax', RETURN_LINE_BREAK_WITNESSES, ($, original) => edit(original, { 0: beforeNoLineBreak($, 'return') })),
 
 		type_parameter: reauthored('rejects-valid-syntax', VARIANCE_WITNESSES, ($, original) => {
 			const contravariant = field('contravariant', 'in');

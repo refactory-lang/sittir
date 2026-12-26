@@ -33261,11 +33261,11 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 		wrapDecoratorCallExpression(d as unknown as T.DecoratorCallExpression, t),
 	[TSKindId.ClassBody]: (d, t) => wrapClassBody(d as unknown as T.ClassBody, t),
 	[TSKindId.FormalParameters]: (d, t) => wrapFormalParameters(d as unknown as T.FormalParameters, t),
-	[476]: (d, t) => wrapFormalParameters(d as unknown as T.FormalParameters, t),
+	[478]: (d, t) => wrapFormalParameters(d as unknown as T.FormalParameters, t),
 	[TSKindId.ClassStaticBlock]: (d, t) => wrapClassStaticBlock(d as unknown as T.ClassStaticBlock, t),
 	[TSKindId.RestPattern]: (d, t) => wrapRestPattern(d as unknown as T.RestPattern, t),
 	[TSKindId.Pair]: (d, t) => wrapPair(d as unknown as T.Pair, t),
-	[473]: (d, t) => wrapPair(d as unknown as T.Pair, t),
+	[475]: (d, t) => wrapPair(d as unknown as T.Pair, t),
 	[TSKindId.PairPattern]: (d, t) => wrapPairPattern(d as unknown as T.PairPattern, t),
 	[TSKindId.ComputedPropertyName]: (d, t) => wrapComputedPropertyName(d as unknown as T.ComputedPropertyName, t),
 	[TSKindId.NonNullExpression]: (d, t) => wrapNonNullExpression(d as unknown as T.NonNullExpression, t),
@@ -33290,7 +33290,7 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.EnumAssignment]: (d, t) => wrapEnumAssignment(d as unknown as T.EnumAssignment, t),
 	[TSKindId.TypeAliasDeclaration]: (d, t) => wrapTypeAliasDeclaration(d as unknown as T.TypeAliasDeclaration, t),
 	[TSKindId.RequiredParameter]: (d, t) => wrapRequiredParameter(d as unknown as T.RequiredParameter, t),
-	[478]: (d, t) => wrapRequiredParameter(d as unknown as T.RequiredParameter, t),
+	[480]: (d, t) => wrapRequiredParameter(d as unknown as T.RequiredParameter, t),
 	[TSKindId.OptionalParameter]: (d, t) => wrapOptionalParameter(d as unknown as T.OptionalParameter, t),
 	[TSKindId.TypeAnnotation]: (d, t) => wrapTypeAnnotation(d as unknown as T.TypeAnnotation, t),
 	[TSKindId.Asserts]: (d, t) => wrapAsserts(d as unknown as T.Asserts, t),
@@ -33322,7 +33322,7 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.TypeArguments]: (d, t) => wrapTypeArguments(d as unknown as T.TypeArguments, t),
 	[TSKindId.ObjectType]: (d, t) => wrapObjectType(d as unknown as T.ObjectType, t),
 	[TSKindId.CallSignature]: (d, t) => wrapCallSignature(d as unknown as T.CallSignature, t),
-	[480]: (d, t) => wrapCallSignature(d as unknown as T.CallSignature, t),
+	[482]: (d, t) => wrapCallSignature(d as unknown as T.CallSignature, t),
 	[TSKindId.PropertySignature]: (d, t) => wrapPropertySignature(d as unknown as T.PropertySignature, t),
 	[TSKindId.TypeParameters]: (d, t) => wrapTypeParameters(d as unknown as T.TypeParameters, t),
 	[TSKindId.TypeParameter]: (d, t) => wrapTypeParameter(d as unknown as T.TypeParameter, t),
@@ -33338,7 +33338,7 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.ImportSpecifiers]: (d, t) => wrapImportSpecifiers(d as unknown as T.ImportSpecifiers, t),
 	[TSKindId.FormalParametersElements]: (d, t) =>
 		wrapFormalParametersElements(d as unknown as T.FormalParametersElements, t),
-	[477]: (d, t) => wrapFormalParametersElements(d as unknown as T.FormalParametersElements, t),
+	[479]: (d, t) => wrapFormalParametersElements(d as unknown as T.FormalParametersElements, t),
 	[TSKindId.EnumBodyElementName]: (d, t) => wrapEnumBodyElementName(d as unknown as T.EnumBodyElementName, t),
 	[TSKindId.EnumBodyElements]: (d, t) => wrapEnumBodyElements(d as unknown as T.EnumBodyElements, t),
 	[TSKindId.Types]: (d, t) => wrapTypes(d as unknown as T.Types, t),
@@ -33479,9 +33479,9 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 		wrapFormalParametersElementsReceiverGroup(d as unknown as T.FormalParametersElementsReceiverGroup, t),
 	[TSKindId.QualifiedIdentifier]: (d, t) => wrapQualifiedIdentifier(d as unknown as T.QualifiedIdentifier, t),
 	[TSKindId.NestedTypeIdentifier]: (d, t) => wrapQualifiedIdentifier(d as unknown as T.QualifiedIdentifier, t),
-	[482]: (d, t) => wrapQualifiedIdentifier(d as unknown as T.QualifiedIdentifier, t),
-	[475]: (d, t) => wrapQualifiedIdentifier(d as unknown as T.QualifiedIdentifier, t),
-	[483]: (d, t) => wrapQualifiedIdentifier(d as unknown as T.QualifiedIdentifier, t),
+	[484]: (d, t) => wrapQualifiedIdentifier(d as unknown as T.QualifiedIdentifier, t),
+	[477]: (d, t) => wrapQualifiedIdentifier(d as unknown as T.QualifiedIdentifier, t),
+	[485]: (d, t) => wrapQualifiedIdentifier(d as unknown as T.QualifiedIdentifier, t),
 	[TSKindId.InterfaceBody]: (d, t) => wrapInterfaceBody(d as unknown as T.InterfaceBody, t),
 	[TSKindId.OrTypeExpression]: (d, t) => wrapOrTypeExpression(d as unknown as T.OrTypeExpression, t),
 	[TSKindId.UnionTypePrefix]: (d, t) => wrapOrTypeExpression(d as unknown as T.OrTypeExpression, t),
@@ -33572,11 +33572,11 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.DecoratorCallExpression]: viewDecoratorCallExpression,
 	[TSKindId.ClassBody]: viewClassBody,
 	[TSKindId.FormalParameters]: viewFormalParameters,
-	[476]: viewFormalParameters,
+	[478]: viewFormalParameters,
 	[TSKindId.ClassStaticBlock]: viewClassStaticBlock,
 	[TSKindId.RestPattern]: viewRestPattern,
 	[TSKindId.Pair]: viewPair,
-	[473]: viewPair,
+	[475]: viewPair,
 	[TSKindId.PairPattern]: viewPairPattern,
 	[TSKindId.ComputedPropertyName]: viewComputedPropertyName,
 	[TSKindId.NonNullExpression]: viewNonNullExpression,
@@ -33599,7 +33599,7 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.EnumAssignment]: viewEnumAssignment,
 	[TSKindId.TypeAliasDeclaration]: viewTypeAliasDeclaration,
 	[TSKindId.RequiredParameter]: viewRequiredParameter,
-	[478]: viewRequiredParameter,
+	[480]: viewRequiredParameter,
 	[TSKindId.OptionalParameter]: viewOptionalParameter,
 	[TSKindId.TypeAnnotation]: viewTypeAnnotation,
 	[TSKindId.Asserts]: viewAsserts,
@@ -33627,7 +33627,7 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.TypeArguments]: viewTypeArguments,
 	[TSKindId.ObjectType]: viewObjectType,
 	[TSKindId.CallSignature]: viewCallSignature,
-	[480]: viewCallSignature,
+	[482]: viewCallSignature,
 	[TSKindId.PropertySignature]: viewPropertySignature,
 	[TSKindId.TypeParameters]: viewTypeParameters,
 	[TSKindId.TypeParameter]: viewTypeParameter,
@@ -33642,7 +33642,7 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.ExportSpecifiers]: viewExportSpecifiers,
 	[TSKindId.ImportSpecifiers]: viewImportSpecifiers,
 	[TSKindId.FormalParametersElements]: viewFormalParametersElements,
-	[477]: viewFormalParametersElements,
+	[479]: viewFormalParametersElements,
 	[TSKindId.EnumBodyElementName]: viewEnumBodyElementName,
 	[TSKindId.EnumBodyElements]: viewEnumBodyElements,
 	[TSKindId.Types]: viewTypes,
@@ -33737,9 +33737,9 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.FormalParametersElementsReceiverGroup]: viewFormalParametersElementsReceiverGroup,
 	[TSKindId.QualifiedIdentifier]: viewQualifiedIdentifier,
 	[TSKindId.NestedTypeIdentifier]: viewQualifiedIdentifier,
-	[482]: viewQualifiedIdentifier,
-	[475]: viewQualifiedIdentifier,
-	[483]: viewQualifiedIdentifier,
+	[484]: viewQualifiedIdentifier,
+	[477]: viewQualifiedIdentifier,
+	[485]: viewQualifiedIdentifier,
 	[TSKindId.InterfaceBody]: viewInterfaceBody,
 	[TSKindId.OrTypeExpression]: viewOrTypeExpression,
 	[TSKindId.UnionTypePrefix]: viewOrTypeExpression,
@@ -34044,7 +34044,7 @@ export const nativeSlots: NativeSlots = Object.freeze({
 				: wrapRequiredParameter$type$native.call(this);
 		}
 	}),
-	[478]: Object.freeze({
+	[480]: Object.freeze({
 		attributes(this: object) {
 			return isRecordPosition(this)
 				? viewRequiredParameter$attributes$native.call(this as unknown as RecordHandle)
@@ -34134,7 +34134,7 @@ export const nativeSlots: NativeSlots = Object.freeze({
 				: wrapCallSignature$parameters$native.call(this);
 		}
 	}),
-	[480]: Object.freeze({
+	[482]: Object.freeze({
 		typeParameters(this: object) {
 			return isRecordPosition(this)
 				? viewCallSignature$typeParameters$native.call(this as unknown as RecordHandle)

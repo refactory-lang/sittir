@@ -39,8 +39,8 @@ export interface PortableIds {
 	'comment.html': TSKindId.HtmlComment;
 	'comment.line': TSKindId.CommentLine;
 	declaration:
+		| 482
 		| 480
-		| 478
 		| TSKindId.AbstractClassDeclaration
 		| TSKindId.AbstractMethodSignatureGetter
 		| TSKindId.AbstractMethodSignaturePlain
@@ -118,7 +118,7 @@ export interface PortableIds {
 	'declaration.import.namespace': TSKindId.NamespaceImport;
 	'declaration.import.specifier': TSKindId.ImportSpecifierName | TSKindId.ImportSpecifierRenamed;
 	'declaration.member':
-		| 480
+		| 482
 		| TSKindId.AbstractMethodSignatureGetter
 		| TSKindId.AbstractMethodSignaturePlain
 		| TSKindId.AbstractMethodSignatureSetter
@@ -288,8 +288,8 @@ export interface PortableIds {
 		| TSKindId.PublicFieldDefinitionAccessorDefinite;
 	'declaration.member.property.signature': TSKindId.PublicFieldDefinitionAccessor;
 	'declaration.member.property.signature.abstract': TSKindId.PublicFieldDefinitionAccessor;
-	'declaration.member.signature': 480 | TSKindId.CallSignature | TSKindId.ConstructSignature | TSKindId.IndexSignature;
-	'declaration.member.signature.call': 480 | TSKindId.CallSignature;
+	'declaration.member.signature': 482 | TSKindId.CallSignature | TSKindId.ConstructSignature | TSKindId.IndexSignature;
+	'declaration.member.signature.call': 482 | TSKindId.CallSignature;
 	'declaration.member.signature.construct': TSKindId.ConstructSignature;
 	'declaration.member.signature.index': TSKindId.IndexSignature;
 	'declaration.member.static_block': TSKindId.ClassStaticBlock;
@@ -297,30 +297,30 @@ export interface PortableIds {
 	'declaration.module.external': TSKindId.Module;
 	'declaration.module.global': TSKindId.AmbientDeclarationGlobal;
 	'declaration.parameter':
-		| 478
+		| 480
 		| TSKindId.OptionalParameter
 		| TSKindId.ReceiverParameterDeclaration
 		| TSKindId.RequiredParameter
 		| TSKindId.SetterParameter;
 	'declaration.parameter.private':
-		| 478
+		| 480
 		| TSKindId.OptionalParameter
 		| TSKindId.ReceiverParameterDeclaration
 		| TSKindId.RequiredParameter
 		| TSKindId.SetterParameter;
 	'declaration.parameter.protected':
-		| 478
+		| 480
 		| TSKindId.OptionalParameter
 		| TSKindId.ReceiverParameterDeclaration
 		| TSKindId.RequiredParameter
 		| TSKindId.SetterParameter;
 	'declaration.parameter.public':
-		| 478
+		| 480
 		| TSKindId.OptionalParameter
 		| TSKindId.ReceiverParameterDeclaration
 		| TSKindId.RequiredParameter
 		| TSKindId.SetterParameter;
-	'declaration.parameter.receiver': 478 | TSKindId.ReceiverParameterDeclaration | TSKindId.RequiredParameter;
+	'declaration.parameter.receiver': 480 | TSKindId.ReceiverParameterDeclaration | TSKindId.RequiredParameter;
 	'declaration.type':
 		| TSKindId.AbstractClassDeclaration
 		| TSKindId.ClassDeclaration
@@ -362,13 +362,13 @@ export interface PortableIds {
 		| TSKindId.ForInitializerFunctionScoped
 		| TSKindId.VariableDeclaration;
 	element:
-		| 473
+		| 475
 		| TSKindId.OptionalTupleParameter
 		| TSKindId.Pair
 		| TSKindId.SpreadElement
 		| TSKindId.TemplateType
 		| TSKindId.TupleParameter;
-	'element.pair': 473 | TSKindId.Pair;
+	'element.pair': 475 | TSKindId.Pair;
 	'element.spread': TSKindId.SpreadElement;
 	'element.template': TSKindId.TemplateType;
 	'element.template.substitution': TSKindId.TemplateType;
@@ -376,10 +376,10 @@ export interface PortableIds {
 	'element.tuple.member': TSKindId.OptionalTupleParameter | TSKindId.TupleParameter;
 	'element.tuple.member.optional': TSKindId.OptionalTupleParameter;
 	expression:
-		| 483
-		| 475
+		| 485
+		| 477
 		| TSKindId.TemplateChars
-		| 482
+		| 484
 		| TSKindId.Array
 		| TSKindId.ArrowFunction
 		| TSKindId.AsExpression
@@ -525,9 +525,9 @@ export interface PortableIds {
 	'expression.conditional': TSKindId.TernaryExpression;
 	'expression.function': TSKindId.FunctionExpression | TSKindId.GeneratorFunction;
 	'expression.identifier':
-		| 483
-		| 475
-		| 482
+		| 485
+		| 477
+		| 484
 		| TSKindId.DefaultKeyword
 		| TSKindId.Identifier
 		| TSKindId.QualifiedIdentifier
@@ -587,9 +587,9 @@ export interface PortableIds {
 	'expression.yield.delegate': TSKindId.YieldExpression;
 	file: TSKindId.Program;
 	identifier:
-		| 483
-		| 475
-		| 482
+		| 485
+		| 477
+		| 484
 		| TSKindId.DefaultKeyword
 		| TSKindId.Identifier
 		| TSKindId.QualifiedIdentifier
@@ -599,9 +599,9 @@ export interface PortableIds {
 		| TSKindId.This
 		| TSKindId.TypeQueryMemberExpression;
 	'identifier.qualified':
-		| 483
-		| 475
-		| 482
+		| 485
+		| 477
+		| 484
 		| TSKindId.QualifiedIdentifier
 		| TSKindId.NestedTypeIdentifier
 		| TSKindId.TypeQueryMemberExpression;
@@ -702,10 +702,10 @@ export interface PortableIds {
 	'modifier.visibility.protected': TSKindId.ProtectedKeyword;
 	'modifier.visibility.public': TSKindId.PublicKeyword;
 	pattern:
-		| 483
-		| 475
+		| 485
+		| 477
 		| TSKindId.TemplateChars
-		| 482
+		| 484
 		| TSKindId.ArrayPattern
 		| TSKindId.AssignmentPattern
 		| TSKindId.DefaultKeyword
@@ -759,9 +759,9 @@ export interface PortableIds {
 	'pattern.expression.collection.list': TSKindId.ArrayPattern;
 	'pattern.expression.collection.object': TSKindId.ObjectPattern;
 	'pattern.identifier':
-		| 483
-		| 475
-		| 482
+		| 485
+		| 477
+		| 484
 		| TSKindId.DefaultKeyword
 		| TSKindId.Identifier
 		| TSKindId.QualifiedIdentifier
@@ -799,12 +799,12 @@ export interface PortableIds {
 		| TSKindId.UnescapedDoubleStringFragment
 		| TSKindId.UnescapedSingleStringFragment;
 	statement:
-		| 480
-		| 483
-		| 475
-		| 478
-		| TSKindId.TemplateChars
 		| 482
+		| 485
+		| 477
+		| 480
+		| TSKindId.TemplateChars
+		| 484
 		| TSKindId.AbstractClassDeclaration
 		| TSKindId.AbstractMethodSignatureGetter
 		| TSKindId.AbstractMethodSignaturePlain
@@ -954,8 +954,8 @@ export interface PortableIds {
 	'statement.continue': TSKindId.ContinueStatement;
 	'statement.debugger': TSKindId.DebuggerStatement;
 	'statement.declaration':
+		| 482
 		| 480
-		| 478
 		| TSKindId.AbstractClassDeclaration
 		| TSKindId.AbstractMethodSignatureGetter
 		| TSKindId.AbstractMethodSignaturePlain
@@ -1023,10 +1023,10 @@ export interface PortableIds {
 	'statement.export.all': TSKindId.ExportStatementDefaultFrom;
 	'statement.export.default': TSKindId.ExportStatementDefaultDeclaration;
 	'statement.expression':
-		| 483
-		| 475
+		| 485
+		| 477
 		| TSKindId.TemplateChars
-		| 482
+		| 484
 		| TSKindId.Array
 		| TSKindId.ArrowFunction
 		| TSKindId.AsExpression
@@ -1110,10 +1110,10 @@ export interface PortableIds {
 	'statement.throw': TSKindId.ThrowStatement;
 	'statement.try': TSKindId.TryStatement;
 	type:
-		| 483
-		| 475
+		| 485
+		| 477
 		| TSKindId.TemplateChars
-		| 482
+		| 484
 		| TSKindId.AnyKeyword
 		| TSKindId.ArrayType
 		| TSKindId.Asserts
@@ -1236,9 +1236,9 @@ export interface PortableIds {
 	'type.expression.unary.typeof': TSKindId.TypeQuery;
 	'type.expression.unary.unique': TSKindId.Unique;
 	'type.identifier':
-		| 483
-		| 475
-		| 482
+		| 485
+		| 477
+		| 484
 		| TSKindId.DefaultKeyword
 		| TSKindId.Identifier
 		| TSKindId.QualifiedIdentifier

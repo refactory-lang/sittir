@@ -419,3 +419,50 @@ describe('the constructor of a class', () => {
 		expect(errorsOf(source)).toEqual([]);
 	});
 });
+
+describe('a line break before a word that starts with `in`', () => {
+	it.each([
+		['members of a type', 'interface I {\n  a: string\n  in_x: number\n  in1: number\n  instanceof_x: number\n}\n'],
+		['type members named `in` and `instanceof`', 'interface I {\n  a: string\n  in: number\n  instanceof: number\n}\n'],
+		['class members', 'class C {\n  a = 1\n  in_x = 2\n  b: number\n  in = 3\n  m(): void\n  instanceof() {}\n}\n'],
+		['statements', 'a\nin_x = 1\nb\ninstanceof1()\n'],
+		['operators', 'x = a\nin b\ny = a\ninstanceof b\n'],
+		['headers of loops', 'for (let x\nin y) {}\nfor (var x\nin y) {}\nfor (x\nin y) {}\n']
+	])('accepts the %s', (_, source) => {
+		expect(errorsOf(source)).toEqual([]);
+	});
+
+	it.each([['field named `in` after a value', 'class C {\n  a = 1\n  in = 2\n}\n']])('rejects the %s', (_, source) => {
+		expect(errorsOf(source)).not.toEqual([]);
+	});
+});
+
+describe('a line break where none may be', () => {
+	it.each([
+		['before the arrow of a list', 'const f = (a)\n=> a;\n'],
+		['before the arrow of an empty list', 'const f = ()\n=> a;\n'],
+		['before the arrow of a name', 'const f = a\n=> a;\n'],
+		['before the arrow of an async function', 'const f = async (a)\n=> a;\n'],
+		['before the arrow after a return type', 'const f = (a): T\n=> a;\n'],
+		['in a comment before the arrow', 'const f = (a) /*\n*/ => a;\n'],
+		['after a comment before the arrow', 'const f = (a) // b\n=> a;\n'],
+		['after `throw`', 'throw\nx;\n'],
+		['after `throw`, before a parenthesis', 'throw\n(x);\n'],
+		['after `throw`, before a template', 'throw\n`x`;\n']
+	])('rejects the one %s', (_, source) => {
+		expect(errorsOf(source)).not.toEqual([]);
+	});
+
+	it.each([
+		['after an arrow', 'const f = (a) =>\n  a;\n'],
+		['before a return type', 'const f = (a)\n: T => a;\n'],
+		[
+			'before the arrow of a function type',
+			'type F = (a: A)\n=> T;\ntype G = (a)\n=> T;\nlet x: ()\n=> T;\ntype H = new (a)\n=> T;\n'
+		],
+		['inside a thrown value', 'throw a\n  .b(\n    c\n  );\n'],
+		['after `return`', 'function f() {\n  return\n  +x;\n  return\n  `x`;\n  return\n  /x/;\n}\n']
+	])('accepts the one %s', (_, source) => {
+		expect(errorsOf(source)).toEqual([]);
+	});
+});

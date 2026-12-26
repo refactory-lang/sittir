@@ -112,3 +112,26 @@ describe('`out` is a variance modifier only before a name', () => {
 		expect(branch.tree).not.toContain('(out_modifier');
 	});
 });
+
+describe('a line break and the words `in` and `instanceof`', () => {
+	it.each(['x = a\nin b;', 'x = a\ninstanceof b;', 'x = a as T\nin b;'])('reads %j as one statement', (text) => {
+		const branch = read(ours, text);
+		expect(branch.hasError).toBe(false);
+		expect(branch.tree.match(/\(expression_statement/g)).toHaveLength(1);
+	});
+
+	it.each(['a\nin1;', 'a\nin_x;', 'a\ninstanceofx;', 'a\nin\u00e9;', 'a\nin$;'])('reads %j as two', (text) => {
+		const branch = read(ours, text);
+		expect(branch.hasError).toBe(false);
+		expect(branch.tree.match(/\(expression_statement/g)).toHaveLength(2);
+	});
+});
+
+describe('a line break after `return` ends the statement', () => {
+	it.each(['+x;', '-x;', '`x`;', '/x/;', '.5;', '(x);', '[x];', '<T>x;'])('before %j', (next) => {
+		const text = `function f() {\n  return\n  ${next}\n}`;
+		const branch = read(ours, text);
+		expect(branch.hasError).toBe(false);
+		expect(branch.tree).toContain('(return_statement (automatic_semicolon)) (expression_statement');
+	});
+});

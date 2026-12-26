@@ -1964,3 +1964,291 @@ x.constructor = 1;
           (identifier)
           (identifier)))
       (number_decimal))))
+
+================================================================================
+Line breaks before in, instanceof and after return
+================================================================================
+
+interface I {
+  a: string
+  in_x: number
+  in1: number
+  instanceof_x: number
+}
+interface I {
+  a: string
+  in: number
+  instanceof: number
+}
+class C {
+  a = 1
+  in_x = 2
+  b: number
+  in = 3
+  m(): void
+  instanceof() {}
+}
+a
+in_x = 1
+b
+instanceof1()
+x = a
+in b
+y = a
+instanceof b
+for (let x
+in y) {}
+for (var x
+in y) {}
+for (x
+in y) {}
+const f = (a) =>
+  a;
+const f = (a)
+: T => a;
+type F = (a: A)
+=> T;
+type G = (a)
+=> T;
+let x: ()
+=> T;
+type H = new (a)
+=> T;
+throw a
+  .b(
+    c
+  );
+function f() {
+  return
+  +x;
+  return
+  `x`;
+  return
+  /x/;
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (interface_declaration
+    (identifier)
+    (interface_body
+      (object_type_content
+        (property_signature
+          (identifier)
+          (type_annotation
+            (predefined_type)))
+        (automatic_semicolon)
+        (property_signature
+          (identifier)
+          (type_annotation
+            (predefined_type)))
+        (automatic_semicolon)
+        (property_signature
+          (identifier)
+          (type_annotation
+            (predefined_type)))
+        (automatic_semicolon)
+        (property_signature
+          (identifier)
+          (type_annotation
+            (predefined_type)))
+        (automatic_semicolon))))
+  (interface_declaration
+    (identifier)
+    (interface_body
+      (object_type_content
+        (property_signature
+          (identifier)
+          (type_annotation
+            (predefined_type)))
+        (automatic_semicolon)
+        (property_signature
+          (identifier)
+          (type_annotation
+            (predefined_type)))
+        (automatic_semicolon)
+        (property_signature
+          (identifier)
+          (type_annotation
+            (predefined_type)))
+        (automatic_semicolon))))
+  (class_declaration
+    (identifier)
+    (class_body
+      (class_body_member_declaration
+        (public_field_definition_plain
+          (identifier)
+          (number_decimal))
+        (automatic_semicolon))
+      (class_body_member_declaration
+        (public_field_definition_plain
+          (identifier)
+          (number_decimal))
+        (automatic_semicolon))
+      (class_body_member_declaration
+        (public_field_definition_plain
+          (identifier)
+          (type_annotation
+            (predefined_type)))
+        (automatic_semicolon))
+      (class_body_member_declaration
+        (public_field_definition_plain
+          (identifier)
+          (number_decimal))
+        (automatic_semicolon))
+      (class_body_member_declaration
+        (method_signature_plain
+          (identifier)
+          (formal_parameters)
+          (type_annotation
+            (predefined_type)))
+        (automatic_semicolon))
+      (class_body_member_method
+        (method_definition_plain
+          (identifier)
+          (formal_parameters)
+          (statement_block
+            (automatic_semicolon)))
+        (automatic_semicolon)))
+    (automatic_semicolon))
+  (expression_statement
+    (identifier)
+    (automatic_semicolon))
+  (expression_statement
+    (assignment_expression
+      (lhs_expression
+        (identifier))
+      (number_decimal))
+    (automatic_semicolon))
+  (expression_statement
+    (identifier)
+    (automatic_semicolon))
+  (expression_statement
+    (call_expression_call
+      (identifier)
+      (arguments))
+    (automatic_semicolon))
+  (expression_statement
+    (assignment_expression
+      (lhs_expression
+        (identifier))
+      (binary_expression_in
+        (identifier)
+        (identifier)))
+    (automatic_semicolon))
+  (expression_statement
+    (assignment_expression
+      (lhs_expression
+        (identifier))
+      (binary_expression_default
+        (identifier)
+        (identifier)))
+    (automatic_semicolon))
+  (for_in_statement
+    (for_declaration_block_scoped
+      (for_binding
+        (identifier))
+      (automatic_semicolon))
+    (identifier)
+    (statement_block
+      (automatic_semicolon)))
+  (for_in_statement
+    (for_declaration_function_scoped
+      (for_binding
+        (identifier)))
+    (identifier)
+    (statement_block
+      (automatic_semicolon)))
+  (for_in_statement
+    (lhs_expression
+      (identifier))
+    (identifier)
+    (statement_block
+      (automatic_semicolon)))
+  (lexical_declaration
+    (variable_declarator_plain
+      (identifier)
+      (arrow_function
+        (call_signature
+          (formal_parameters
+            (formal_parameters_elements
+              (required_parameter
+                (lhs_expression
+                  (identifier))))))
+        (identifier))))
+  (lexical_declaration
+    (variable_declarator_plain
+      (identifier)
+      (arrow_function
+        (call_signature
+          (formal_parameters
+            (formal_parameters_elements
+              (required_parameter
+                (lhs_expression
+                  (identifier)))))
+          (type_annotation
+            (identifier)))
+        (identifier))))
+  (type_alias_declaration
+    (identifier)
+    (function_type
+      (formal_parameters
+        (formal_parameters_elements
+          (required_parameter
+            (lhs_expression
+              (identifier))
+            (type_annotation
+              (identifier)))))
+      (identifier)))
+  (type_alias_declaration
+    (identifier)
+    (function_type
+      (formal_parameters
+        (formal_parameters_elements
+          (required_parameter
+            (lhs_expression
+              (identifier)))))
+      (identifier)))
+  (lexical_declaration
+    (variable_declarator_plain
+      (identifier)
+      (type_annotation
+        (function_type
+          (formal_parameters)
+          (identifier)))))
+  (type_alias_declaration
+    (identifier)
+    (constructor_type
+      (formal_parameters
+        (formal_parameters_elements
+          (required_parameter
+            (lhs_expression
+              (identifier)))))
+      (identifier)))
+  (throw_statement
+    (call_expression_call
+      (member_expression
+        (identifier)
+        (identifier))
+      (arguments
+        (identifier))))
+  (function_declaration
+    (identifier)
+    (formal_parameters)
+    (statement_block
+      (return_statement
+        (automatic_semicolon))
+      (expression_statement
+        (unary_expression
+          (identifier)))
+      (return_statement
+        (automatic_semicolon))
+      (expression_statement
+        (template_string
+          (string_fragment)))
+      (return_statement
+        (regex
+          (regex_pattern)))
+      (automatic_semicolon))
+    (automatic_semicolon)))

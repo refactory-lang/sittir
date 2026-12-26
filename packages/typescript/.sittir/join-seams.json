@@ -1,9 +1,9 @@
 {
 	"parser": {
-		"source": "34dbe6148447d1f77f1082fead4c2b605874d0c8405adf1a329f3214725ed846",
-		"wasm": "f197641bebcb7858b75090fd7757ac84e1d348a3ddd12ebccc5878f74618fd76"
+		"source": "29667afd0a1761d2c8f1d167e19def19de5e3b39c4efeffbb9b9af00210cb920",
+		"wasm": "462da7fd6e1896a7d5092c9f296e0ac884f276d64241253ba339c6f77cccc3c1"
 	},
-	"inputs": "2d98a083dec15ce6c43b7487e0f9cefaa62b5fb444e7a357871996de2af8df48",
+	"inputs": "3c05267c9fa2337aa1ebaed50b77157f3acecd176e2313be19cbae445993a633",
 	"seams": [
 		{"seam":"_expressions:members.0","next":"proven","ends":"+-"},
 		{"seam":"_expressions:members.1","next":"proven","ends":"+-"},
@@ -132,7 +132,6 @@
 		{"seam":"parenthesized_type:members.1","next":"proven","ends":"-"},
 		{"seam":"program:members.1","next":"unproven","ends":"+-"},
 		{"seam":"program:members.1/content","next":"proven","ends":"!+-/<"},
-		{"seam":"regex:members.1","previous":"unproven"},
 		{"seam":"required_parameter:members.2","previous":"proven"},
 		{"seam":"required_parameter:members.2/members.0","previous":"proven"},
 		{"seam":"rest_type:members.1","next":"proven","ends":"-"},
@@ -179,7 +178,6 @@
 		{"pair":"++","proof":"proven"},
 		{"pair":"--","proof":"proven"},
 		{"pair":"//","proof":"proven"},
-		{"pair":"/=","proof":"unproven"},
 		{"pair":"<<","proof":"proven"},
 		{"pair":"?.","proof":"proven"},
 		{"pair":"undefinedU","proof":"proven"},
@@ -267,10 +265,10 @@
 		"yield_expression",
 		"yield_expression_delegate"
 	],
-	"blocked": [
-		{"seam":"regex:members.1","pair":"/=","states":[42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,59,106,107,109,111,112,113,114,115,116,117,118,119,120,121,122,124,125,128,129,131,333,334],"reasons":["the tight text does not parse as built"]}
-	],
+	"blocked": [],
 	"tight": [
+		{"seam":"regex:members.1","previous":"/","next":"x","witness":"corpus","reason":"the space lexes into the next token"},
+		{"seam":"regex:members.2","previous":"x","next":"/","witness":"corpus","reason":"the space lexes into the previous token"},
 		{"seam":"string_double:members.1/content","previous":"\"","next":"\\a","witness":"built","reason":"the space lexes into the next token"},
 		{"seam":"string_double:members.1","previous":"\"","next":"\\a","witness":"built","reason":"the space lexes into the next token"},
 		{"seam":"string_double:members.2","previous":"example","next":"\"","witness":"corpus","reason":"the space lexes into the previous token"},

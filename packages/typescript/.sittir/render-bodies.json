@@ -8348,11 +8348,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "pattern",
-			"join": {
-				"previous": true,
-				"next": false
-			}
+			"name": "pattern"
 		},
 		{
 			"kind": "text",

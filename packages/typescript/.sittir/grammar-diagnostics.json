@@ -2047,6 +2047,8 @@
           "primary_expression",
           "arrow_function",
           "arrow_function",
+          "arrow_function",
+          "arrow_function",
           "_property_name"
         ]
       }
@@ -2083,6 +2085,8 @@
         "lookahead": "'('",
         "interpretations": [
           "primary_expression",
+          "arrow_function",
+          "arrow_function",
           "arrow_function",
           "arrow_function"
         ]
