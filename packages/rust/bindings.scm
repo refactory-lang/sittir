@@ -561,7 +561,7 @@
 (bounded_type) @type.dynamic.bare
 (bounded_type (bounded_type_elements item: (_) @bounds))
 (macro_type) @type.expression.call.macro
-(bracketed_type) @type.qualified
+(bracketed_type) @type.expression.member
 (scoped_type_identifier) @identifier.scoped
 (scoped_type_identifier path: (_) @qualifier)
 (scoped_type_identifier_in_expression_position) @identifier.scoped
@@ -638,7 +638,9 @@
 ["for" "while" "loop"] @keyword.repeat
 ["return" "break" "continue"] @keyword.return
 ["pub"] @keyword.visibility
-["async" "unsafe" "const" "static" "move" "dyn"] @keyword.modifier
+["async" "unsafe" "const" "static" "move"] @keyword.modifier
+(abstract_type "impl" @type.keyword.modifier)
+(dynamic_type "dyn" @type.keyword.modifier)
 (mutable_specifier) @keyword.modifier
 ["as" "in" "where"] @keyword.operator
 ["(" ")" "[" "]" "{" "}"] @punctuation.bracket

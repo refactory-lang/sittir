@@ -2768,7 +2768,7 @@ function _resolve40(v: unknown, where: string): any {
 			}
 			break;
 	}
-	return _refuse(v, where, 'declaration, ambient_declaration_global');
+	return _refuse(v, where, 'declaration, global_module_declaration');
 }
 
 function _resolve41(v: unknown, where: string): any {
@@ -4099,7 +4099,7 @@ function _resolve58(v: unknown, where: string): any {
 			}
 			break;
 	}
-	return _refuse(v, where, 'statement, ambient_declaration_global');
+	return _refuse(v, where, 'statement, global_module_declaration');
 }
 
 function _resolve_pair(v: unknown, where: string): any {
@@ -5864,8 +5864,8 @@ function _tagged24(
 			return coerceToInterfaceDeclaration(v as never);
 		case TSKindId.TypeAliasDeclaration:
 			return coerceToTypeAliasDeclaration(v as never);
-		case TSKindId.AmbientDeclarationGlobal:
-			return coerceToAmbientDeclarationGlobal(v as never);
+		case TSKindId.GlobalModuleDeclaration:
+			return coerceToGlobalModuleDeclaration(v as never);
 		case TSKindId.ImportAliasEntityName:
 			return coerceToImportAliasEntityName(v as never);
 		case TSKindId.ImportAliasExternalModuleReference:
@@ -6953,8 +6953,8 @@ function _tagged63(v: { readonly $type?: unknown; readonly text?: unknown }): an
 			return coerceToEnumDeclaration(v as never);
 		case TSKindId.TypeAliasDeclaration:
 			return coerceToTypeAliasDeclaration(v as never);
-		case TSKindId.AmbientDeclarationGlobal:
-			return coerceToAmbientDeclarationGlobal(v as never);
+		case TSKindId.GlobalModuleDeclaration:
+			return coerceToGlobalModuleDeclaration(v as never);
 		case TSKindId.ImportAliasEntityName:
 			return coerceToImportAliasEntityName(v as never);
 		case TSKindId.ImportAliasExternalModuleReference:
@@ -8400,8 +8400,8 @@ function _tagged118(
 			return coerceToEnumDeclaration(v as never);
 		case TSKindId.TypeAliasDeclaration:
 			return coerceToTypeAliasDeclaration(v as never);
-		case TSKindId.AmbientDeclarationGlobal:
-			return coerceToAmbientDeclarationGlobal(v as never);
+		case TSKindId.GlobalModuleDeclaration:
+			return coerceToGlobalModuleDeclaration(v as never);
 		case TSKindId.ExportStatementDefaultDeclarationDefault:
 			return coerceToExportStatementDefaultDeclarationDefault(v as never);
 		case TSKindId.ImportAliasEntityName:
@@ -12205,6 +12205,34 @@ export function coerceToCatchClauseGroup(input: T.CatchClauseGroup.Loose): Retur
 	});
 }
 
+export function coerceToGlobalModuleDeclaration<const A extends T.StatementBlock.LooseArgs>(
+	...args: RefusingInput<A, T.StatementBlock.LooseArgs>
+): ReturnType<typeof F.buildGlobalModuleDeclaration>;
+
+export function coerceToGlobalModuleDeclaration<const I extends T.GlobalModuleDeclaration.Loose | undefined>(
+	input: RefusingInput<I, T.GlobalModuleDeclaration.Loose>
+): ReturnType<typeof F.buildGlobalModuleDeclaration>;
+
+export function coerceToGlobalModuleDeclaration(input?: undefined): ReturnType<typeof F.buildGlobalModuleDeclaration>;
+
+export function coerceToGlobalModuleDeclaration(...args: unknown[]): ReturnType<typeof F.buildGlobalModuleDeclaration> {
+	if (args.length > 1 || isItemConfig(args[0], TSKindId.GlobalModuleDeclaration, TSKindId.StatementBlock))
+		return F.buildGlobalModuleDeclaration(
+			coerceToStatementBlock(...(args as Parameters<typeof coerceToStatementBlock>))
+		);
+	const input = args[0] as T.GlobalModuleDeclaration.Loose | undefined;
+	if (input !== undefined && isNodeOfKind(input, TSKindId.GlobalModuleDeclaration))
+		return input as unknown as ReturnType<typeof F.buildGlobalModuleDeclaration>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'body', TSKindId.GlobalModuleDeclaration))
+		currentHandle()?.admit?.(TSKindId.GlobalModuleDeclaration, [input], undefined, true);
+	return F.buildGlobalModuleDeclaration(
+		_resolve_statement_block(
+			configFieldOr(input, 'body', () => input, TSKindId.GlobalModuleDeclaration),
+			'GlobalModuleDeclaration.body'
+		) ?? F.buildStatementBlock()
+	);
+}
+
 export function coerceToModuleBlock(): T.EmptyModuleBlock;
 
 export function coerceToModuleBlock<const A extends T.ModuleBlock.LooseArgs>(
@@ -13520,36 +13548,6 @@ export function coerceToClassBodyMemberDeclaration(
 	return F.buildClassBodyMemberDeclaration(
 		_resolve64(_wraps ? _content : input, 'ClassBodyMemberDeclaration.member'),
 		options
-	);
-}
-
-export function coerceToAmbientDeclarationGlobal<const A extends T.StatementBlock.LooseArgs>(
-	...args: RefusingInput<A, T.StatementBlock.LooseArgs>
-): ReturnType<typeof F.buildAmbientDeclarationGlobal>;
-
-export function coerceToAmbientDeclarationGlobal<const I extends T.AmbientDeclarationGlobal.Loose | undefined>(
-	input: RefusingInput<I, T.AmbientDeclarationGlobal.Loose>
-): ReturnType<typeof F.buildAmbientDeclarationGlobal>;
-
-export function coerceToAmbientDeclarationGlobal(input?: undefined): ReturnType<typeof F.buildAmbientDeclarationGlobal>;
-
-export function coerceToAmbientDeclarationGlobal(
-	...args: unknown[]
-): ReturnType<typeof F.buildAmbientDeclarationGlobal> {
-	if (args.length > 1 || isItemConfig(args[0], TSKindId.AmbientDeclarationGlobal, TSKindId.StatementBlock))
-		return F.buildAmbientDeclarationGlobal(
-			coerceToStatementBlock(...(args as Parameters<typeof coerceToStatementBlock>))
-		);
-	const input = args[0] as T.AmbientDeclarationGlobal.Loose | undefined;
-	if (input !== undefined && isNodeOfKind(input, TSKindId.AmbientDeclarationGlobal))
-		return input as unknown as ReturnType<typeof F.buildAmbientDeclarationGlobal>;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'body', TSKindId.AmbientDeclarationGlobal))
-		currentHandle()?.admit?.(TSKindId.AmbientDeclarationGlobal, [input], undefined, true);
-	return F.buildAmbientDeclarationGlobal(
-		_resolve_statement_block(
-			configFieldOr(input, 'body', () => input, TSKindId.AmbientDeclarationGlobal),
-			'AmbientDeclarationGlobal.body'
-		) ?? F.buildStatementBlock()
 	);
 }
 

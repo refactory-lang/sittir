@@ -832,8 +832,8 @@ export interface Routes<Builders extends AnyBuilders> {
 		ArgsOf<Builders['buildInterfaceDeclaration']>,
 		ReturnType<typeof F.buildAmbientDeclaration>
 	>;
-	readonly ambientDeclaration$global: Seat<
-		ArgsOf<Builders['buildAmbientDeclarationGlobal']>,
+	readonly ambientDeclaration$globalModuleDeclaration: Seat<
+		ArgsOf<Builders['buildGlobalModuleDeclaration']>,
 		ReturnType<typeof F.buildAmbientDeclaration>
 	>;
 	readonly ambientDeclaration$importAlias$entityName: Seat<
@@ -861,7 +861,7 @@ export interface Routes<Builders extends AnyBuilders> {
 			readonly entityName: Overlay.Routes<Builders>['ambientDeclaration$importAlias$entityName'];
 			readonly externalModuleReference: Overlay.Routes<Builders>['ambientDeclaration$importAlias$externalModuleReference'];
 		};
-		readonly global: Overlay.Routes<Builders>['ambientDeclaration$global'];
+		readonly globalModuleDeclaration: Overlay.Routes<Builders>['ambientDeclaration$globalModuleDeclaration'];
 	};
 	readonly exportStatementDefaultDeclaration$function: <
 		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
@@ -1237,16 +1237,16 @@ export interface Routes<Builders extends AnyBuilders> {
 			>,
 		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
 	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$ambient$global: <
+	readonly exportStatementDefaultDeclaration$ambient$globalModuleDeclaration: <
 		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$global']>;
+			content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$globalModuleDeclaration']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$global']>;
+					content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$globalModuleDeclaration']>;
 				}
 			>,
 		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
@@ -1451,7 +1451,7 @@ export interface Routes<Builders extends AnyBuilders> {
 				readonly entityName: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$importAlias$entityName'];
 				readonly externalModuleReference: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$importAlias$externalModuleReference'];
 			};
-			readonly global: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$global'];
+			readonly globalModuleDeclaration: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$globalModuleDeclaration'];
 		};
 		readonly default: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$default'] & {
 			readonly function: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$default$function'];
@@ -2413,7 +2413,7 @@ export const ambientDeclaration$interface =
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 
-export const ambientDeclaration$global =
+export const ambientDeclaration$globalModuleDeclaration =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
@@ -2735,7 +2735,7 @@ export const exportStatementDefaultDeclaration$ambient$interface =
 		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 	};
 
-export const exportStatementDefaultDeclaration$ambient$global =
+export const exportStatementDefaultDeclaration$ambient$globalModuleDeclaration =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { content: seated, ...rest } = config;

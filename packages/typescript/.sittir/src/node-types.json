@@ -1727,26 +1727,10 @@
           "named": true
         },
         {
-          "type": "ambient_declaration_global",
+          "type": "global_module_declaration",
           "named": true
         }
       ]
-    }
-  },
-  {
-    "type": "ambient_declaration_global",
-    "named": true,
-    "fields": {
-      "body": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "statement_block",
-            "named": true
-          }
-        ]
-      }
     }
   },
   {
@@ -4938,6 +4922,22 @@
     }
   },
   {
+    "type": "global_module_declaration",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "statement_block",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "if_statement",
     "named": true,
     "fields": {
@@ -6808,7 +6808,7 @@
         "required": false,
         "types": [
           {
-            "type": "ambient_declaration_global",
+            "type": "global_module_declaration",
             "named": true
           },
           {

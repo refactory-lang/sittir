@@ -8428,10 +8428,11 @@
             },
             {
               "type": "SYMBOL",
-              "name": "ambient_declaration_global",
+              "name": "global_module_declaration",
               "annotations": {
-                "variant": "global",
-                "variantOf": "ambient_declaration"
+                "variant": "global_module_declaration",
+                "variantOf": "ambient_declaration",
+                "definedBy": "enrich"
               }
             }
           ]
@@ -12555,6 +12556,26 @@
         "fieldSource": "override"
       }
     },
+    "global_module_declaration": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "global"
+        },
+        {
+          "type": "FIELD",
+          "name": "body",
+          "content": {
+            "type": "SYMBOL",
+            "name": "statement_block"
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
+        }
+      ]
+    },
     "module_block": {
       "type": "PREC_RIGHT",
       "value": 0,
@@ -12579,7 +12600,7 @@
                   },
                   {
                     "type": "SYMBOL",
-                    "name": "ambient_declaration_global"
+                    "name": "global_module_declaration"
                   }
                 ]
               }
@@ -15894,29 +15915,6 @@
                 "value": ","
               }
             ]
-          },
-          "annotations": {
-            "fieldSource": "override"
-          }
-        }
-      ],
-      "annotations": {
-        "hoisted": true
-      }
-    },
-    "ambient_declaration_global": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "global"
-        },
-        {
-          "type": "FIELD",
-          "name": "body",
-          "content": {
-            "type": "SYMBOL",
-            "name": "statement_block"
           },
           "annotations": {
             "fieldSource": "override"

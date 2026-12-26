@@ -660,6 +660,7 @@ const kinds24 = (kind: number): any => {
 };
 const kinds25 = (kind: number): any => {
 	switch (kind) {
+		case 239:
 		case 241:
 		case 243:
 		case 244:
@@ -2436,6 +2437,7 @@ const tree = (path: any, namespace: any) => ({
 			instantiation: path('type.expression.instantiation', (kind: number) => kind === 246 || kind === 247, {
 				turbofish: path('type.expression.instantiation.turbofish', (kind: number) => kind === 247)
 			}),
+			member: path('type.expression.member', (kind: number) => kind === 239),
 			parenthesized: path('type.expression.parenthesized', (kind: number) => kind === 365 || kind === 437),
 			reference: path('type.expression.reference', (kind: number) => kind === 252 || kind === 398 || kind === 399, {
 				raw: path('type.expression.reference.raw', (kind: number) => kind === 398 || kind === 399)
@@ -2461,8 +2463,7 @@ const tree = (path: any, namespace: any) => ({
 			}),
 			never: path('type.primitive.never', (kind: number) => kind === 254),
 			string: path('type.primitive.string', (kind: number) => kind === 76)
-		}),
-		qualified: path('type.qualified', (kind: number) => kind === 239)
+		})
 	})
 });
 export const portableKinds = pathKinds(tree);

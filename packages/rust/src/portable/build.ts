@@ -6891,6 +6891,10 @@ type _I53 =
 	| RustMap['nodes']['identifier']
 	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_identifier'>, identifier_qualified$263$Slots>
 	| ArmInput<
+			TailInput<RustMap, 'identifier.qualified', 'qualified', 'scoped_identifier'>,
+			identifier_qualified$263$Slots
+	  >
+	| ArmInput<
 			BuildInput<RustMap, 'type.expression.instantiation.turbofish'>,
 			type_expression_instantiation_turbofish$Slots
 	  >
@@ -6899,8 +6903,9 @@ type _I53 =
 			type_expression_instantiation_turbofish$Slots
 	  >
 	| RustMap['nodes']['type.expression.instantiation.turbofish']
-	| ArmInput<BuildInput<RustMap, 'type.qualified'>, type_qualified$Slots>
-	| RustMap['nodes']['type.qualified'];
+	| ArmInput<BuildInput<RustMap, 'type.expression.member'>, type_expression_member$Slots>
+	| ArmInput<TailInput<RustMap, 'type.expression.member', 'member'>, type_expression_member$Slots>
+	| RustMap['nodes']['type.expression.member'];
 type _I54 =
 	| 'crate'
 	| 'self'
@@ -6909,6 +6914,10 @@ type _I54 =
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_identifier'>, identifier_qualified$263$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'identifier.qualified', 'qualified', 'scoped_identifier'>,
+			identifier_qualified$263$Slots
+	  >
 	| ArmInput<BuildInput<RustMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
 	| RustMap['nodes']['type.expression.instantiation']
@@ -6921,8 +6930,9 @@ type _I54 =
 			type_expression_instantiation_turbofish$Slots
 	  >
 	| RustMap['nodes']['type.expression.instantiation.turbofish']
-	| ArmInput<BuildInput<RustMap, 'type.qualified'>, type_qualified$Slots>
-	| RustMap['nodes']['type.qualified'];
+	| ArmInput<BuildInput<RustMap, 'type.expression.member'>, type_expression_member$Slots>
+	| ArmInput<TailInput<RustMap, 'type.expression.member', 'member'>, type_expression_member$Slots>
+	| RustMap['nodes']['type.expression.member'];
 type _I55 =
 	| string
 	| {
@@ -9435,6 +9445,10 @@ type type_expression_instantiation_turbofish$Slots = {
 	readonly type: type_expression_instantiation_turbofish$247_type$Item;
 	readonly typeArguments: type_expression_instantiation_turbofish$247_typeArguments$item$Item;
 };
+type type_expression_member$Slots = {
+	readonly trait: type_expression_member$239_trait$Item;
+	readonly type: type_expression_member$239_type$Item;
+};
 type type_expression_parenthesized$365$Slots = {
 	readonly type: type_expression_parenthesized$365_type$Item;
 };
@@ -9446,10 +9460,6 @@ type type_expression_reference$Slots = {
 };
 type type_expression_reference_raw$Slots = {
 	readonly type: type_expression_reference_raw$398_type$Item | type_expression_reference_raw$399_type$Item;
-};
-type type_qualified$Slots = {
-	readonly trait: type_qualified$239_trait$Item;
-	readonly type: type_qualified$239_type$Item;
 };
 type argument$433_attributes$Item = _I0;
 const argument$433_attributes = (value: argument$Slots['attributes']) => {
@@ -134871,13 +134881,15 @@ const identifier_qualified$263_qualifier = (value: identifier_qualified$263_264$
 					: statesOnly(value, 'super')
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'ScopedIdentifier.qualifier'));
+		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'turbofish':
 		case 'type.expression.instantiation.turbofish':
 			return type_expression_instantiation_turbofish$247(value);
-		case 'type.qualified':
-			return type_qualified$239(value);
+		case 'member':
+		case 'type.expression.member':
+			return type_expression_member$239(value);
 		default:
 			return unbuilt('identifier.qualified.qualifier', value);
 	}
@@ -134951,13 +134963,15 @@ const identifier_qualified$264_qualifier = (value: identifier_qualified$263_264$
 						: identifier$1(
 								admittedStructure(value, refusedWords1, 'ScopedTypeIdentifierInExpressionPosition.qualifier')
 							);
+		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'turbofish':
 		case 'type.expression.instantiation.turbofish':
 			return type_expression_instantiation_turbofish$247(value);
-		case 'type.qualified':
-			return type_qualified$239(value);
+		case 'member':
+		case 'type.expression.member':
+			return type_expression_member$239(value);
 		default:
 			return unbuilt('identifier.qualified.qualifier', value);
 	}
@@ -135029,6 +135043,7 @@ const identifier_qualified$265_qualifier = (value: identifier_qualified$265$Slot
 					: statesOnly(value, 'super')
 						? 129
 						: identifier$1(admittedStructure(value, refusedWords1, 'ScopedTypeIdentifier.qualifier'));
+		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'instantiation':
@@ -135037,8 +135052,9 @@ const identifier_qualified$265_qualifier = (value: identifier_qualified$265$Slot
 		case 'turbofish':
 		case 'type.expression.instantiation.turbofish':
 			return type_expression_instantiation_turbofish$247(value);
-		case 'type.qualified':
-			return type_qualified$239(value);
+		case 'member':
+		case 'type.expression.member':
+			return type_expression_member$239(value);
 		default:
 			return unbuilt('identifier.qualified.qualifier', value);
 	}
@@ -165397,6 +165413,235 @@ const type_expression_instantiation_turbofish$247_typeArguments$item = (
 			return unbuilt('type.expression.instantiation.turbofish.typeArguments', value);
 	}
 };
+type type_expression_member$239_trait$Item =
+	| _I6
+	| RustMap['narrowings']['type.expression.member']['trait']['identifier.qualified'];
+const type_expression_member$239_trait = (value: type_expression_member$Slots['trait']) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '!':
+				return 254;
+			case '()':
+				return 244;
+			case 'bool':
+				return 75;
+			case 'char':
+				return 77;
+			case 'f32':
+				return 73;
+			case 'f64':
+				return 74;
+			case 'i128':
+				return 70;
+			case 'i16':
+				return 64;
+			case 'i32':
+				return 66;
+			case 'i64':
+				return 68;
+			case 'i8':
+				return 62;
+			case 'isize':
+				return 71;
+			case 'str':
+				return 76;
+			case 'u128':
+				return 69;
+			case 'u16':
+				return 63;
+			case 'u32':
+				return 65;
+			case 'u64':
+				return 67;
+			case 'u8':
+				return 61;
+			case 'usize':
+				return 72;
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'BracketedType.trait'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BracketedType.trait'));
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered('type.expression.member.trait', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 241, 243, 244, 246, 252, 253, 254, 255,
+					256, 265, 341, 365, 367, 392, 398, 399, 501
+				]
+			)
+		)
+			return value;
+		return unseated('type.expression.member.trait', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('type.expression.member.trait', value);
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(admittedStructure(value, refusedWords0, 'BracketedType.trait'));
+		case 'qualified':
+		case 'identifier.qualified':
+			return identifier_qualified$265(value);
+		case 'abstract':
+		case 'type.abstract':
+			return type_abstract$255(value);
+		case 'dynamic':
+		case 'type.dynamic':
+			return type_dynamic$256(value);
+		case 'macro':
+		case 'type.expression.call.macro':
+			return type_expression_call_macro$501(value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$367(value);
+		case 'sized':
+		case 'type.expression.collection.list.sized':
+			return type_expression_collection_list_sized$241(value);
+		case 'tuple':
+		case 'type.expression.collection.tuple':
+			return type_expression_collection_tuple$243(value);
+		case 'function':
+		case 'type.expression.function':
+			return type_expression_function$392(value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$246(value);
+		case 'parenthesized':
+		case 'type.expression.parenthesized':
+			return type_expression_parenthesized$365(value);
+		case 'reference':
+		case 'type.expression.reference':
+			return type_expression_reference$252(value);
+		case 'raw':
+		case 'type.expression.reference.raw':
+			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined)
+				return type_expression_reference_raw$399(value);
+			return type_expression_reference_raw$398(value);
+		default:
+			return unbuilt('type.expression.member.trait', value);
+	}
+};
+type type_expression_member$239_type$Item =
+	| _I15
+	| RustMap['narrowings']['type.expression.member']['type']['identifier.qualified'];
+const type_expression_member$239_type = (value: type_expression_member$Slots['type']) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '!':
+				return 254;
+			case '()':
+				return 244;
+			case 'bool':
+				return 75;
+			case 'char':
+				return 77;
+			case 'f32':
+				return 73;
+			case 'f64':
+				return 74;
+			case 'i128':
+				return 70;
+			case 'i16':
+				return 64;
+			case 'i32':
+				return 66;
+			case 'i64':
+				return 68;
+			case 'i8':
+				return 62;
+			case 'isize':
+				return 71;
+			case 'str':
+				return 76;
+			case 'u128':
+				return 69;
+			case 'u16':
+				return 63;
+			case 'u32':
+				return 65;
+			case 'u64':
+				return 67;
+			case 'u8':
+				return 61;
+			case 'usize':
+				return 72;
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'BracketedType.type'));
+				return b.identifier(admittedWord(value, refusedWords0, 'BracketedType.type'));
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered('type.expression.member.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 238, 241, 242, 243, 244, 246, 248, 252,
+					253, 254, 255, 256, 265, 341, 365, 367, 392, 393, 398, 399, 501
+				]
+			)
+		)
+			return value;
+		return unseated('type.expression.member.type', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('type.expression.member.type', value);
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(admittedStructure(value, refusedWords0, 'BracketedType.type'));
+		case 'qualified':
+		case 'identifier.qualified':
+			return identifier_qualified$265(value);
+		case 'abstract':
+		case 'type.abstract':
+			return type_abstract$255(value);
+		case 'dynamic':
+		case 'type.dynamic':
+			return type_dynamic$256(value);
+		case 'bare':
+		case 'type.dynamic.bare':
+			return type_dynamic_bare$248(value);
+		case 'macro':
+		case 'type.expression.call.macro':
+			return type_expression_call_macro$501(value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$367(value);
+		case 'sized':
+		case 'type.expression.collection.list.sized':
+			return type_expression_collection_list_sized$241(value);
+		case 'tuple':
+		case 'type.expression.collection.tuple':
+			return type_expression_collection_tuple$243(value);
+		case 'function':
+		case 'type.expression.function':
+			if (value.trait !== undefined && value.extern === undefined && value.typeParameters === undefined)
+				return type_expression_function$392(value);
+			return type_expression_function$393(value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$246(value);
+		case 'parenthesized':
+		case 'type.expression.parenthesized':
+			return type_expression_parenthesized$365(value);
+		case 'reference':
+		case 'type.expression.reference':
+			return type_expression_reference$252(value);
+		case 'raw':
+		case 'type.expression.reference.raw':
+			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined)
+				return type_expression_reference_raw$399(value);
+			return type_expression_reference_raw$398(value);
+		default:
+			return unbuilt('type.expression.member.type', value);
+	}
+};
 type type_expression_parenthesized$365_type$Item =
 	| _I15
 	| RustMap['narrowings']['type.expression.parenthesized']['type']['identifier.qualified'];
@@ -165921,231 +166166,6 @@ const type_expression_reference_raw$399_type = (value: type_expression_reference
 			return type_expression_reference_raw$398(value);
 		default:
 			return unbuilt('type.expression.reference.raw.type', value);
-	}
-};
-type type_qualified$239_trait$Item = _I6 | RustMap['narrowings']['type.qualified']['trait']['identifier.qualified'];
-const type_qualified$239_trait = (value: type_qualified$Slots['trait']) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case '!':
-				return 254;
-			case '()':
-				return 244;
-			case 'bool':
-				return 75;
-			case 'char':
-				return 77;
-			case 'f32':
-				return 73;
-			case 'f64':
-				return 74;
-			case 'i128':
-				return 70;
-			case 'i16':
-				return 64;
-			case 'i32':
-				return 66;
-			case 'i64':
-				return 68;
-			case 'i8':
-				return 62;
-			case 'isize':
-				return 71;
-			case 'str':
-				return 76;
-			case 'u128':
-				return 69;
-			case 'u16':
-				return 63;
-			case 'u32':
-				return 65;
-			case 'u64':
-				return 67;
-			case 'u8':
-				return 61;
-			case 'usize':
-				return 72;
-			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.identifier(admittedWord(value, refusedWords0, 'BracketedType.trait'));
-				return b.identifier(admittedWord(value, refusedWords0, 'BracketedType.trait'));
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered('type.qualified.trait', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 241, 243, 244, 246, 252, 253, 254, 255,
-					256, 265, 341, 365, 367, 392, 398, 399, 501
-				]
-			)
-		)
-			return value;
-		return unseated('type.qualified.trait', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('type.qualified.trait', value);
-	switch (value.$path) {
-		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords0, 'BracketedType.trait'));
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$265(value);
-		case 'abstract':
-		case 'type.abstract':
-			return type_abstract$255(value);
-		case 'dynamic':
-		case 'type.dynamic':
-			return type_dynamic$256(value);
-		case 'macro':
-		case 'type.expression.call.macro':
-			return type_expression_call_macro$501(value);
-		case 'list':
-		case 'type.expression.collection.list':
-			return type_expression_collection_list$367(value);
-		case 'sized':
-		case 'type.expression.collection.list.sized':
-			return type_expression_collection_list_sized$241(value);
-		case 'tuple':
-		case 'type.expression.collection.tuple':
-			return type_expression_collection_tuple$243(value);
-		case 'function':
-		case 'type.expression.function':
-			return type_expression_function$392(value);
-		case 'instantiation':
-		case 'type.expression.instantiation':
-			return type_expression_instantiation$246(value);
-		case 'parenthesized':
-		case 'type.expression.parenthesized':
-			return type_expression_parenthesized$365(value);
-		case 'reference':
-		case 'type.expression.reference':
-			return type_expression_reference$252(value);
-		case 'raw':
-		case 'type.expression.reference.raw':
-			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined)
-				return type_expression_reference_raw$399(value);
-			return type_expression_reference_raw$398(value);
-		default:
-			return unbuilt('type.qualified.trait', value);
-	}
-};
-type type_qualified$239_type$Item = _I15 | RustMap['narrowings']['type.qualified']['type']['identifier.qualified'];
-const type_qualified$239_type = (value: type_qualified$Slots['type']) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case '!':
-				return 254;
-			case '()':
-				return 244;
-			case 'bool':
-				return 75;
-			case 'char':
-				return 77;
-			case 'f32':
-				return 73;
-			case 'f64':
-				return 74;
-			case 'i128':
-				return 70;
-			case 'i16':
-				return 64;
-			case 'i32':
-				return 66;
-			case 'i64':
-				return 68;
-			case 'i8':
-				return 62;
-			case 'isize':
-				return 71;
-			case 'str':
-				return 76;
-			case 'u128':
-				return 69;
-			case 'u16':
-				return 63;
-			case 'u32':
-				return 65;
-			case 'u64':
-				return 67;
-			case 'u8':
-				return 61;
-			case 'usize':
-				return 72;
-			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.identifier(admittedWord(value, refusedWords0, 'BracketedType.type'));
-				return b.identifier(admittedWord(value, refusedWords0, 'BracketedType.type'));
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered('type.qualified.type', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 238, 241, 242, 243, 244, 246, 248, 252,
-					253, 254, 255, 256, 265, 341, 365, 367, 392, 393, 398, 399, 501
-				]
-			)
-		)
-			return value;
-		return unseated('type.qualified.type', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('type.qualified.type', value);
-	switch (value.$path) {
-		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords0, 'BracketedType.type'));
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$265(value);
-		case 'abstract':
-		case 'type.abstract':
-			return type_abstract$255(value);
-		case 'dynamic':
-		case 'type.dynamic':
-			return type_dynamic$256(value);
-		case 'bare':
-		case 'type.dynamic.bare':
-			return type_dynamic_bare$248(value);
-		case 'macro':
-		case 'type.expression.call.macro':
-			return type_expression_call_macro$501(value);
-		case 'list':
-		case 'type.expression.collection.list':
-			return type_expression_collection_list$367(value);
-		case 'sized':
-		case 'type.expression.collection.list.sized':
-			return type_expression_collection_list_sized$241(value);
-		case 'tuple':
-		case 'type.expression.collection.tuple':
-			return type_expression_collection_tuple$243(value);
-		case 'function':
-		case 'type.expression.function':
-			if (value.trait !== undefined && value.extern === undefined && value.typeParameters === undefined)
-				return type_expression_function$392(value);
-			return type_expression_function$393(value);
-		case 'instantiation':
-		case 'type.expression.instantiation':
-			return type_expression_instantiation$246(value);
-		case 'parenthesized':
-		case 'type.expression.parenthesized':
-			return type_expression_parenthesized$365(value);
-		case 'reference':
-		case 'type.expression.reference':
-			return type_expression_reference$252(value);
-		case 'raw':
-		case 'type.expression.reference.raw':
-			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined)
-				return type_expression_reference_raw$399(value);
-			return type_expression_reference_raw$398(value);
-		default:
-			return unbuilt('type.qualified.type', value);
 	}
 };
 const argument$433 = (input: ArmInput<PathInput<RustMap, 'argument'>, argument$Slots>) => {
@@ -178028,6 +178048,15 @@ const type_expression_instantiation_turbofish$247 = (
 		)
 	});
 };
+const type_expression_member$239 = (
+	input: ArmInput<PathInput<RustMap, 'type.expression.member', 'member'>, type_expression_member$Slots>
+): ReturnType<typeof b.bracketedType> => {
+	refuseUnheld('type.expression.member', input, ['trait', 'type']);
+	return b.bracketedType({
+		type: type_expression_member$239_type(input.type),
+		trait: input.trait === undefined ? undefined : type_expression_member$239_trait(input.trait)
+	});
+};
 const type_expression_parenthesized$365 = (
 	input: ArmInput<
 		PathInput<RustMap, 'type.expression.parenthesized', 'parenthesized'>,
@@ -178217,15 +178246,6 @@ const type_primitive_never$254 = (input: PathInput<RustMap, 'type.primitive.neve
 const type_primitive_string$76 = (input: PathInput<RustMap, 'type.primitive.string'>) => {
 	refuseUnheld('type.primitive.string', input);
 	return 76;
-};
-const type_qualified$239 = (
-	input: ArmInput<PathInput<RustMap, 'type.qualified'>, type_qualified$Slots>
-): ReturnType<typeof b.bracketedType> => {
-	refuseUnheld('type.qualified', input, ['trait', 'type']);
-	return b.bracketedType({
-		type: type_qualified$239_type(input.type),
-		trait: input.trait === undefined ? undefined : type_qualified$239_trait(input.trait)
-	});
 };
 const attribute = (input: ArmInput<PathInput<RustMap, 'attribute'>, attribute$Slots>) => {
 	refuseOtherPath('attribute', input);
@@ -180754,6 +180774,12 @@ const type_expression_instantiation_turbofish = (
 	refuseOtherPath('type.expression.instantiation.turbofish', input);
 	return type_expression_instantiation_turbofish$247(input);
 };
+const type_expression_member = (
+	input: ArmInput<PathInput<RustMap, 'type.expression.member'>, type_expression_member$Slots>
+): ReturnType<typeof b.bracketedType> => {
+	refuseOtherPath('type.expression.member', input);
+	return type_expression_member$239(input);
+};
 const type_expression_reference = (
 	input: ArmInput<PathInput<RustMap, 'type.expression.reference'>, type_expression_reference$Slots>
 ): ReturnType<typeof b.referenceType> => {
@@ -180871,12 +180897,6 @@ const type_primitive_never = (input: PathInput<RustMap, 'type.primitive.never'>)
 const type_primitive_string = (input: PathInput<RustMap, 'type.primitive.string'>) => {
 	refuseOtherPath('type.primitive.string', input, ['str']);
 	return type_primitive_string$76(input);
-};
-const type_qualified = (
-	input: ArmInput<PathInput<RustMap, 'type.qualified'>, type_qualified$Slots>
-): ReturnType<typeof b.bracketedType> => {
-	refuseOtherPath('type.qualified', input);
-	return type_qualified$239(input);
 };
 const literal_number = (input: PathInput<RustMap, 'literal.number'>) => {
 	refuseOtherPath('literal.number', input);
@@ -181281,6 +181301,7 @@ export const portableBuild = {
 			instantiation: Object.assign(type_expression_instantiation, {
 				turbofish: type_expression_instantiation_turbofish
 			}),
+			member: type_expression_member,
 			reference: Object.assign(type_expression_reference, { raw: type_expression_reference_raw }),
 			unit: type_expression_unit
 		},
@@ -181298,7 +181319,6 @@ export const portableBuild = {
 			},
 			never: type_primitive_never,
 			string: type_primitive_string
-		}),
-		qualified: type_qualified
+		})
 	}
 };

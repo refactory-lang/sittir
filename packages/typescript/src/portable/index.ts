@@ -45,7 +45,6 @@ export interface PortableIds {
 		| TSKindId.AbstractMethodSignatureGetter
 		| TSKindId.AbstractMethodSignaturePlain
 		| TSKindId.AbstractMethodSignatureSetter
-		| TSKindId.AmbientDeclarationGlobal
 		| TSKindId.CallSignature
 		| TSKindId.Class
 		| TSKindId.ClassDeclaration
@@ -68,6 +67,7 @@ export interface PortableIds {
 		| TSKindId.FunctionSignature
 		| TSKindId.GeneratorFunction
 		| TSKindId.GeneratorFunctionDeclaration
+		| TSKindId.GlobalModuleDeclaration
 		| TSKindId.ImportAliasEntityName
 		| TSKindId.ImportAliasExternalModuleReference
 		| TSKindId.ImportClause
@@ -293,9 +293,9 @@ export interface PortableIds {
 	'declaration.member.signature.construct': TSKindId.ConstructSignature;
 	'declaration.member.signature.index': TSKindId.IndexSignature;
 	'declaration.member.static_block': TSKindId.ClassStaticBlock;
-	'declaration.module': TSKindId.AmbientDeclarationGlobal | TSKindId.InternalModule | TSKindId.Module;
+	'declaration.module': TSKindId.GlobalModuleDeclaration | TSKindId.InternalModule | TSKindId.Module;
 	'declaration.module.external': TSKindId.Module;
-	'declaration.module.global': TSKindId.AmbientDeclarationGlobal;
+	'declaration.module.global': TSKindId.GlobalModuleDeclaration;
 	'declaration.parameter':
 		| 480
 		| TSKindId.OptionalParameter
@@ -809,7 +809,6 @@ export interface PortableIds {
 		| TSKindId.AbstractMethodSignatureGetter
 		| TSKindId.AbstractMethodSignaturePlain
 		| TSKindId.AbstractMethodSignatureSetter
-		| TSKindId.AmbientDeclarationGlobal
 		| TSKindId.Array
 		| TSKindId.ArrowFunction
 		| TSKindId.AsExpression
@@ -857,6 +856,7 @@ export interface PortableIds {
 		| TSKindId.FunctionSignature
 		| TSKindId.GeneratorFunction
 		| TSKindId.GeneratorFunctionDeclaration
+		| TSKindId.GlobalModuleDeclaration
 		| TSKindId.Identifier
 		| TSKindId.IfStatement
 		| TSKindId.Import
@@ -960,7 +960,6 @@ export interface PortableIds {
 		| TSKindId.AbstractMethodSignatureGetter
 		| TSKindId.AbstractMethodSignaturePlain
 		| TSKindId.AbstractMethodSignatureSetter
-		| TSKindId.AmbientDeclarationGlobal
 		| TSKindId.CallSignature
 		| TSKindId.Class
 		| TSKindId.ClassDeclaration
@@ -983,6 +982,7 @@ export interface PortableIds {
 		| TSKindId.FunctionSignature
 		| TSKindId.GeneratorFunction
 		| TSKindId.GeneratorFunctionDeclaration
+		| TSKindId.GlobalModuleDeclaration
 		| TSKindId.ImportAliasEntityName
 		| TSKindId.ImportAliasExternalModuleReference
 		| TSKindId.ImportClause
@@ -1187,6 +1187,8 @@ export interface PortableIds {
 		| TSKindId.VoidKeyword;
 	'type.declaration': TSKindId.InferType | TSKindId.MappedTypeTypeParameter;
 	'type.declaration.type_parameter': TSKindId.InferType | TSKindId.MappedTypeTypeParameter;
+	'type.element': TSKindId.RestType;
+	'type.element.spread': TSKindId.RestType;
 	'type.expression':
 		| TSKindId.ArrayType
 		| TSKindId.ConditionalType
@@ -1312,7 +1314,6 @@ export interface PortableIds {
 	'type.primitive.unknown': TSKindId.UnknownKeyword;
 	'type.primitive.void': TSKindId.VoidKeyword;
 	'type.receiver': TSKindId.ThisType;
-	'type.rest': TSKindId.RestType;
 	'type.template': TSKindId.TemplateLiteralType;
 	'type.union': TSKindId.OrTypeExpression | TSKindId.UnionTypePrefix;
 }
@@ -1642,6 +1643,8 @@ export interface PortableTexts {
 		| 'void';
 	'type.declaration': never;
 	'type.declaration.type_parameter': never;
+	'type.element': never;
+	'type.element.spread': never;
 	'type.expression': 'unique symbol';
 	'type.expression.binary': never;
 	'type.expression.binary.logical': never;
@@ -1703,7 +1706,6 @@ export interface PortableTexts {
 	'type.primitive.unknown': 'unknown';
 	'type.primitive.void': 'void';
 	'type.receiver': 'this';
-	'type.rest': never;
 	'type.template': never;
 	'type.union': never;
 }
@@ -2513,6 +2515,7 @@ export interface PortableKindsAt {
 	type: {
 		readonly $path: 'type';
 		readonly declaration: PortableKindsAt['type.declaration'];
+		readonly element: PortableKindsAt['type.element'];
 		readonly expression: PortableKindsAt['type.expression'];
 		readonly identifier: PortableKindsAt['type.identifier'];
 		readonly intersection: PortableKindsAt['type.intersection'];
@@ -2522,7 +2525,6 @@ export interface PortableKindsAt {
 		readonly predicate: PortableKindsAt['type.predicate'];
 		readonly primitive: PortableKindsAt['type.primitive'];
 		readonly receiver: PortableKindsAt['type.receiver'];
-		readonly rest: PortableKindsAt['type.rest'];
 		readonly template: PortableKindsAt['type.template'];
 		readonly union: PortableKindsAt['type.union'];
 	};
@@ -2531,6 +2533,8 @@ export interface PortableKindsAt {
 		readonly type_parameter: PortableKindsAt['type.declaration.type_parameter'];
 	};
 	'type.declaration.type_parameter': { readonly $path: 'type.declaration.type_parameter' };
+	'type.element': { readonly $namespace: 'type.element'; readonly spread: PortableKindsAt['type.element.spread'] };
+	'type.element.spread': { readonly $path: 'type.element.spread' };
 	'type.expression': {
 		readonly $path: 'type.expression';
 		readonly binary: PortableKindsAt['type.expression.binary'];
@@ -2648,7 +2652,6 @@ export interface PortableKindsAt {
 	'type.primitive.unknown': { readonly $path: 'type.primitive.unknown' };
 	'type.primitive.void': { readonly $path: 'type.primitive.void' };
 	'type.receiver': { readonly $path: 'type.receiver' };
-	'type.rest': { readonly $path: 'type.rest' };
 	'type.template': { readonly $path: 'type.template' };
 	'type.union': { readonly $namespace: 'type.union' };
 }
@@ -4767,6 +4770,7 @@ export interface PortableIsAt {
 	> & {};
 	type: PortableGuard<PortableIds['type'], TypescriptNode, TSKindId, PortableTexts['type']> & {
 		readonly declaration: PortableIsAt['type.declaration'];
+		readonly element: PortableIsAt['type.element'];
 		readonly expression: PortableIsAt['type.expression'];
 		readonly identifier: PortableIsAt['type.identifier'];
 		readonly intersection: PortableIsAt['type.intersection'];
@@ -4776,7 +4780,6 @@ export interface PortableIsAt {
 		readonly predicate: PortableIsAt['type.predicate'];
 		readonly primitive: PortableIsAt['type.primitive'];
 		readonly receiver: PortableIsAt['type.receiver'];
-		readonly rest: PortableIsAt['type.rest'];
 		readonly template: PortableIsAt['type.template'];
 		readonly union: PortableIsAt['type.union'];
 	};
@@ -4791,6 +4794,18 @@ export interface PortableIsAt {
 		TypescriptNode,
 		TSKindId,
 		PortableTexts['type.declaration.type_parameter']
+	> & {};
+	'type.element': PortableGuard<
+		PortableIds['type.element'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['type.element']
+	> & { readonly spread: PortableIsAt['type.element.spread'] };
+	'type.element.spread': PortableGuard<
+		PortableIds['type.element.spread'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['type.element.spread']
 	> & {};
 	'type.expression': PortableGuard<
 		PortableIds['type.expression'],
@@ -5131,7 +5146,6 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['type.receiver']
 	> & {};
-	'type.rest': PortableGuard<PortableIds['type.rest'], TypescriptNode, TSKindId, PortableTexts['type.rest']> & {};
 	'type.template': PortableGuard<
 		PortableIds['type.template'],
 		TypescriptNode,

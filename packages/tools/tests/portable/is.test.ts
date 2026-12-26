@@ -192,7 +192,7 @@ describe('portable is: python', async () => {
 		expect(at('pattern.element.spread')(rest)).toBe(true);
 		expect(at('pattern.element.spread.map')(rest)).toBe(false);
 		expect(at('pattern.element.spread.map')(map)).toBe(true);
-		expect(at('type.rest')(restType)).toBe(true);
+		expect(at('type.element.spread')(restType)).toBe(true);
 	});
 
 	it('reads a renamed import as a namespace import in an import statement and as a specifier in a from-import, and each as an import binding, which a wildcard is not', () => {
@@ -505,7 +505,7 @@ describe('portable is: typescript', async () => {
 		const restType = find(SOURCE, 'rest_type');
 		expect(at('pattern.expression.collection.list')(list)).toBe(true);
 		expect(at('pattern.element.spread')(rest)).toBe(true);
-		expect(at('type.rest')(restType)).toBe(true);
+		expect(at('type.element.spread')(restType)).toBe(true);
 	});
 
 	it('reads both assertions as the assertion, the angle-bracket one by its refinement, and import-equals as the import alias declaration', () => {

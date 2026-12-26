@@ -2,7 +2,7 @@
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import sittir from './grammar.sittir.ts';
 import { enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
-export const hash = 'b7eeeb913d25ac73b10184eda972c03d93b40afcdb77cb2540de238bc07a8056';
+export const hash = 'f69a7a2a8d7aae61ae450db0c88102485df7eca49ecf78ecb96d4f48da79bd38';
 
 export const renames = {
 	program: 'file',
@@ -24,7 +24,6 @@ export const renames = {
 	variable_declaration: 'function_scoped_reassignable_variable_declaration',
 	required_parameter: 'parameter_declaration',
 	type_parameter: 'type_parameter_declaration',
-	ambient_declaration_global: 'global_module_declaration',
 	internal_module: 'module_declaration',
 	module: 'external_module_declaration',
 	class_static_block: 'static_block_declaration',
@@ -82,6 +81,7 @@ export const renames = {
 	import_type_attributes: 'attributes_import_clause',
 	type_predicate: 'predicate_type',
 	readonly_type: 'readonly_unary_type_expression',
+	rest_type: 'spread_type',
 	parenthesized_type: 'parenthesized_type_expression',
 	template_literal_type: 'template_type',
 	index_type_query: 'keyof_unary_type_expression',

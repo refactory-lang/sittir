@@ -867,6 +867,8 @@ export interface PortableIds {
 		| TSKindId.Type
 		| TSKindId.UnionType;
 	'type.constrained': TSKindId.ConstrainedType;
+	'type.element': TSKindId.SplatType;
+	'type.element.spread': TSKindId.SplatType;
 	'type.expression': TSKindId.GenericType | TSKindId.UnionType;
 	'type.expression.binary': TSKindId.UnionType;
 	'type.expression.binary.logical': TSKindId.UnionType;
@@ -911,7 +913,6 @@ export interface PortableIds {
 	'type.primitive.floating.float64': 316 | TSKindId.Type;
 	'type.primitive.integral': 316 | TSKindId.Type;
 	'type.primitive.string': 316 | TSKindId.Type;
-	'type.rest': TSKindId.SplatType;
 	'type.union': TSKindId.UnionType;
 }
 
@@ -1159,6 +1160,8 @@ export interface PortableTexts {
 	'statement.try': never;
 	type: 'bool' | 'float' | 'int' | 'str';
 	'type.constrained': never;
+	'type.element': never;
+	'type.element.spread': never;
 	'type.expression': never;
 	'type.expression.binary': never;
 	'type.expression.binary.logical': never;
@@ -1173,7 +1176,6 @@ export interface PortableTexts {
 	'type.primitive.floating.float64': 'float';
 	'type.primitive.integral': 'int';
 	'type.primitive.string': 'str';
-	'type.rest': never;
 	'type.union': never;
 }
 
@@ -1785,14 +1787,16 @@ export interface PortableKindsAt {
 	type: {
 		readonly $path: 'type';
 		readonly constrained: PortableKindsAt['type.constrained'];
+		readonly element: PortableKindsAt['type.element'];
 		readonly expression: PortableKindsAt['type.expression'];
 		readonly identifier: PortableKindsAt['type.identifier'];
 		readonly literal: PortableKindsAt['type.literal'];
 		readonly primitive: PortableKindsAt['type.primitive'];
-		readonly rest: PortableKindsAt['type.rest'];
 		readonly union: PortableKindsAt['type.union'];
 	};
 	'type.constrained': { readonly $path: 'type.constrained' };
+	'type.element': { readonly $namespace: 'type.element'; readonly spread: PortableKindsAt['type.element.spread'] };
+	'type.element.spread': { readonly $path: 'type.element.spread' };
 	'type.expression': {
 		readonly $path: 'type.expression';
 		readonly binary: PortableKindsAt['type.expression.binary'];
@@ -1829,7 +1833,6 @@ export interface PortableKindsAt {
 	'type.primitive.floating.float64': { readonly $path: 'type.primitive.floating.float64' };
 	'type.primitive.integral': { readonly $path: 'type.primitive.integral' };
 	'type.primitive.string': { readonly $path: 'type.primitive.string' };
-	'type.rest': { readonly $path: 'type.rest' };
 	'type.union': { readonly $namespace: 'type.union' };
 }
 
@@ -3449,11 +3452,11 @@ export interface PortableIsAt {
 	> & {};
 	type: PortableGuard<PortableIds['type'], PythonNode, TSKindId, PortableTexts['type']> & {
 		readonly constrained: PortableIsAt['type.constrained'];
+		readonly element: PortableIsAt['type.element'];
 		readonly expression: PortableIsAt['type.expression'];
 		readonly identifier: PortableIsAt['type.identifier'];
 		readonly literal: PortableIsAt['type.literal'];
 		readonly primitive: PortableIsAt['type.primitive'];
-		readonly rest: PortableIsAt['type.rest'];
 		readonly union: PortableIsAt['type.union'];
 	};
 	'type.constrained': PortableGuard<
@@ -3461,6 +3464,15 @@ export interface PortableIsAt {
 		PythonNode,
 		TSKindId,
 		PortableTexts['type.constrained']
+	> & {};
+	'type.element': PortableGuard<PortableIds['type.element'], PythonNode, TSKindId, PortableTexts['type.element']> & {
+		readonly spread: PortableIsAt['type.element.spread'];
+	};
+	'type.element.spread': PortableGuard<
+		PortableIds['type.element.spread'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['type.element.spread']
 	> & {};
 	'type.expression': PortableGuard<
 		PortableIds['type.expression'],
@@ -3549,7 +3561,6 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['type.primitive.string']
 	> & {};
-	'type.rest': PortableGuard<PortableIds['type.rest'], PythonNode, TSKindId, PortableTexts['type.rest']> & {};
 	'type.union': PortableGuard<PortableIds['type.union'], PythonNode, TSKindId, PortableTexts['type.union']> & {};
 }
 

@@ -2009,7 +2009,7 @@ export interface IsGuards {
 		> & {
 			readonly $type: TSKindId.AmbientDeclaration;
 		};
-		global<
+		globalModuleDeclaration<
 			T extends {
 				readonly $type: number;
 			}
@@ -3055,6 +3055,22 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.GetAccessorSignature;
 	};
+	globalModuleDeclaration<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.GlobalModuleDeclaration;
+	};
 	moduleBlock<
 		T extends
 			| {
@@ -3550,22 +3566,6 @@ export interface IsGuards {
 		}
 	> & {
 		readonly $type: TSKindId.ClassBodyMemberDeclaration;
-	};
-	ambientDeclarationGlobal<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.AmbientDeclarationGlobal;
 	};
 	importStatementClause<
 		T extends
@@ -4834,7 +4834,7 @@ export interface IsGuards {
 			> & {
 				readonly $type: TSKindId.AmbientDeclaration;
 			};
-			global<
+			globalModuleDeclaration<
 				T extends {
 					readonly $type: number;
 				}
@@ -6852,20 +6852,20 @@ const _supertype_statement_ids = new Set<number>([
 ]);
 const _supertype_variableDeclarator_ids = new Set<number>([446, 447]);
 const _supertype_expression_ids = new Set<number>([
-	306, 307, 308, 305, 262, 261, 236, 117, 1, 281, 282, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 432,
-	433, 276, 278, 283, 284, 285, 240, 244, 250, 252, 247, 448, 449, 429, 430, 431, 301, 264, 266, 260, 272, 414, 413,
+	306, 307, 308, 305, 262, 261, 236, 117, 1, 281, 282, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 432,
+	433, 276, 278, 283, 284, 285, 240, 244, 250, 252, 247, 448, 449, 429, 430, 431, 301, 264, 266, 260, 272, 415, 414,
 	270, 434, 435, 259, 239, 254
 ]);
 const _supertype_primaryExpression_ids = new Set<number>([
-	262, 261, 236, 117, 1, 281, 282, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 432, 433, 276, 278, 283,
+	262, 261, 236, 117, 1, 281, 282, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 432, 433, 276, 278, 283,
 	284, 285, 240, 244, 250, 252, 247, 448, 449, 429, 430, 431, 301
 ]);
 const _supertype_callExpression_ids = new Set<number>([429, 430, 431]);
-const _supertype_binaryExpression_ids = new Set<number>([414, 413]);
+const _supertype_binaryExpression_ids = new Set<number>([415, 414]);
 const _supertype_updateExpression_ids = new Set<number>([434, 435]);
 const _supertype_string_ids = new Set<number>([432, 433]);
-const _supertype_comment_ids = new Set<number>([131, 132]);
-const _supertype_number_ids = new Set<number>([133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144]);
+const _supertype_comment_ids = new Set<number>([132, 133]);
+const _supertype_number_ids = new Set<number>([134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145]);
 const _supertype_metaProperty_ids = new Set<number>([448, 449]);
 const _supertype_pattern_ids = new Set<number>([263, 293]);
 const _supertype_methodDefinition_ids = new Set<number>([486, 487, 488]);
@@ -6875,19 +6875,19 @@ const _supertype_abstractMethodSignature_ids = new Set<number>([495, 496, 497]);
 const _supertype_importAlias_ids = new Set<number>([493, 494]);
 const _supertype_type_ids = new Set<number>([
 	456, 458, 246, 545, 356, 58, 59, 60, 61, 62, 126, 39, 127, 128, 63, 72, 1, 345, 359, 368, 369, 351, 352, 354, 353,
-	342, 12, 401, 396, 370, 343, 344, 373, 339
+	342, 12, 402, 397, 370, 343, 344, 373, 339
 ]);
 const _supertype_primaryType_ids = new Set<number>([
-	246, 545, 356, 58, 59, 60, 61, 62, 126, 39, 127, 128, 63, 72, 1, 345, 359, 368, 369, 351, 352, 354, 353, 342, 12, 401,
-	396
+	246, 545, 356, 58, 59, 60, 61, 62, 126, 39, 127, 128, 63, 72, 1, 345, 359, 368, 369, 351, 352, 354, 353, 342, 12, 402,
+	397
 ]);
 const _supertype_unionType_ids = new Set<number>([456]);
 const _supertype_intersectionType_ids = new Set<number>([458]);
-const _supertype_classBodyMember_ids = new Set<number>([417, 418, 291, 402, 403, 419, 416]);
+const _supertype_classBodyMember_ids = new Set<number>([418, 419, 291, 403, 404, 420, 417]);
 const _supertype_enumBodyElement_ids = new Set<number>([378, 323]);
 const _supertype_forInitializer_ids = new Set<number>([453, 454, 455]);
 const _supertype_forDeclaration_ids = new Set<number>([450, 451, 452]);
-const _supertype_numberBigint_ids = new Set<number>([141, 142, 143, 144]);
+const _supertype_numberBigint_ids = new Set<number>([142, 143, 144, 145]);
 const _supertype_exportStatementDefault_ids = new Set<number>([439, 440]);
 const _supertype_466_ids = new Set<number>([
 	226, 208, 251, 253, 248, 210, 209, 304, 313, 314, 315, 324, 321, 319, 312, 213, 215, 216, 217, 218, 220, 221, 222,
@@ -7021,7 +7021,7 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_TypeAliasDeclaration_guard = _g(TSKindId.TypeAliasDeclaration);
 	const _kind_EnumDeclaration_guard = _g(TSKindId.EnumDeclaration);
 	const _kind_InterfaceDeclaration_guard = _g(TSKindId.InterfaceDeclaration);
-	const _kind_AmbientDeclarationGlobal_guard = _g(TSKindId.AmbientDeclarationGlobal);
+	const _kind_GlobalModuleDeclaration_guard = _g(TSKindId.GlobalModuleDeclaration);
 	const _kind_AmbientDeclaration_guard = _g(TSKindId.AmbientDeclaration);
 	const _kind_ImportSpecifierName_guard = _g(TSKindId.ImportSpecifierName);
 	const _kind_ImportSpecifierRenamed_guard = _g(TSKindId.ImportSpecifierRenamed);
@@ -7278,7 +7278,7 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_ErrorRecovery_guard = _g(TSKindId.ErrorRecovery);
 	const _kind_ThisType_guard = _mg(TSKindId.ThisType);
 	const _form_AmbientDeclaration_guard = _vg(_g(TSKindId.AmbientDeclaration), {
-		global: _at(_kind_AmbientDeclaration_guard, 'content', _kind_AmbientDeclarationGlobal_guard)
+		globalModuleDeclaration: _at(_kind_AmbientDeclaration_guard, 'content', _kind_GlobalModuleDeclaration_guard)
 	});
 	const _form_ImportStatement_guard = _vg(_g(TSKindId.ImportStatement), {
 		clause: _at(_kind_ImportStatement_guard, 'moduleSpecifier', _kind_ImportStatementClause_guard)
@@ -7415,17 +7415,17 @@ export function guardsWith(test: KindTest): IsGuards {
 		name: _kind_EnumBodyElementName_guard,
 		assignment: _kind_EnumAssignment_guard
 	});
-	const _supertype_forInitializer_guard = _vg(_mg(389), {
+	const _supertype_forInitializer_guard = _vg(_mg(390), {
 		blockScoped: _kind_ForInitializerBlockScoped_guard,
 		functionScoped: _kind_ForInitializerFunctionScoped_guard,
 		disposable: _kind_ForInitializerDisposable_guard
 	});
-	const _supertype_forDeclaration_guard = _vg(_mg(408), {
+	const _supertype_forDeclaration_guard = _vg(_mg(409), {
 		functionScoped: _kind_ForDeclarationFunctionScoped_guard,
 		blockScoped: _kind_ForDeclarationBlockScoped_guard,
 		disposable: _kind_ForDeclarationDisposable_guard
 	});
-	const _supertype_numberBigint_guard = _vg(_mg(412), {
+	const _supertype_numberBigint_guard = _vg(_mg(413), {
 		hex: _kind_NumberBigintHex_guard,
 		binary: _kind_NumberBigintBinary_guard,
 		octal: _kind_NumberBigintOctal_guard,
@@ -7638,6 +7638,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		importClauseGroup: _kind_ImportClauseGroup_guard,
 		catchClauseGroup: _kind_CatchClauseGroup_guard,
 		getAccessorSignature: _kind_GetAccessorSignature_guard,
+		globalModuleDeclaration: _kind_GlobalModuleDeclaration_guard,
 		moduleBlock: _kind_ModuleBlock_guard,
 		importAttributeElements: _kind_ImportAttributeElements_guard,
 		importTypeAttributes: _kind_ImportTypeAttributes_guard,
@@ -7669,7 +7670,6 @@ export function guardsWith(test: KindTest): IsGuards {
 		classBodyMemberMethod: _kind_ClassBodyMemberMethod_guard,
 		classBodyMemberMethodSig: _kind_ClassBodyMemberMethodSig_guard,
 		classBodyMemberDeclaration: _kind_ClassBodyMemberDeclaration_guard,
-		ambientDeclarationGlobal: _kind_AmbientDeclarationGlobal_guard,
 		importStatementClause: _kind_ImportStatementClause_guard,
 		yieldExpressionDelegate: _kind_YieldExpressionDelegate_guard,
 		importSpecifierName: _kind_ImportSpecifierName_guard,

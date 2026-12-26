@@ -198,6 +198,7 @@ export type LeafStringMap = {
 	[TSKindId.ObjectKeyword]: 'object';
 	[TSKindId.BigintKeyword]: 'bigint';
 	[TSKindId.Comma]: ',';
+	[TSKindId.GlobalKeyword]: 'global';
 	[TSKindId.ConstructorKeyword]: 'constructor';
 	[TSKindId.AmpAmp]: '&&';
 	[TSKindId.PipePipe]: '||';
@@ -217,7 +218,6 @@ export type LeafStringMap = {
 	[TSKindId.GtEq]: '>=';
 	[TSKindId.QmarkQmark]: '??';
 	[TSKindId.InstanceofKeyword]: 'instanceof';
-	[TSKindId.GlobalKeyword]: 'global';
 	[TSKindId.FromKeyword]: 'from';
 	[TSKindId.ExportKeyword]: 'export';
 	[TSKindId.Dquote]: '"';
@@ -375,36 +375,36 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[127, 'unknown_keyword'],
 	[128, 'never_keyword'],
 	[129, 'of_keyword'],
-	[130, 'constructor_keyword'],
-	[131, 'comment_line'],
-	[132, 'comment_block'],
-	[133, 'number_hex'],
-	[134, 'number_float_point'],
-	[135, 'number_float_leading_point'],
-	[136, 'number_float_scientific'],
-	[137, 'number_legacy_octal'],
-	[138, 'number_decimal'],
-	[139, 'number_binary'],
-	[140, 'number_octal'],
-	[141, 'number_bigint_hex'],
-	[142, 'number_bigint_binary'],
-	[143, 'number_bigint_octal'],
-	[144, 'number_bigint_decimal'],
-	[145, 'amp_amp'],
-	[146, 'pipe_pipe'],
-	[147, 'lt_lt'],
-	[148, 'amp'],
-	[149, 'caret'],
-	[150, 'pipe'],
-	[151, 'percent'],
-	[152, 'star_star'],
-	[153, 'lt_eq'],
-	[154, 'eq_eq'],
-	[155, 'eq_eq_eq'],
-	[156, 'bang_eq'],
-	[157, 'bang_eq_eq'],
-	[158, 'qmark_qmark'],
-	[159, 'global_keyword'],
+	[130, 'global_keyword'],
+	[131, 'constructor_keyword'],
+	[132, 'comment_line'],
+	[133, 'comment_block'],
+	[134, 'number_hex'],
+	[135, 'number_float_point'],
+	[136, 'number_float_leading_point'],
+	[137, 'number_float_scientific'],
+	[138, 'number_legacy_octal'],
+	[139, 'number_decimal'],
+	[140, 'number_binary'],
+	[141, 'number_octal'],
+	[142, 'number_bigint_hex'],
+	[143, 'number_bigint_binary'],
+	[144, 'number_bigint_octal'],
+	[145, 'number_bigint_decimal'],
+	[146, 'amp_amp'],
+	[147, 'pipe_pipe'],
+	[148, 'lt_lt'],
+	[149, 'amp'],
+	[150, 'caret'],
+	[151, 'pipe'],
+	[152, 'percent'],
+	[153, 'star_star'],
+	[154, 'lt_eq'],
+	[155, 'eq_eq'],
+	[156, 'eq_eq_eq'],
+	[157, 'bang_eq'],
+	[158, 'bang_eq_eq'],
+	[159, 'qmark_qmark'],
 	[160, 'dquote'],
 	[161, 'dquote2'],
 	[162, 'squote'],
@@ -634,39 +634,39 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[385, 'catch_clause_group'],
 	[386, '_get_accessor_signature'],
 	[387, '_set_accessor_signature'],
-	[388, 'module_block'],
-	[389, '_for_initializer'],
-	[390, 'import_attribute_elements'],
-	[391, '_union_type_member'],
-	[392, '_intersection_type_member'],
-	[393, 'import_type_attributes'],
-	[394, '_import_type_attributes_argument'],
-	[395, '_import_type_qualifier'],
-	[396, 'import_type'],
-	[397, 'mapped_type_type_parameter'],
-	[398, '_mapped_type_name_type'],
-	[399, 'mapped_type_readonly_token'],
-	[400, 'mapped_type_question_token'],
-	[401, 'mapped_type'],
-	[402, 'constructor_declaration'],
-	[403, 'constructor_signature'],
-	[404, '_constructor_head'],
-	[405, '_formal_parameter_without_receiver'],
-	[406, '_identifier_name'],
-	[407, '_member_type_annotation'],
-	[408, 'for_declaration'],
-	[409, 'for_binding'],
-	[410, 'object_type_content'],
-	[411, 'literal_type_negative_number'],
-	[412, 'number_bigint'],
-	[413, 'binary_expression_in'],
-	[414, 'binary_expression_default'],
-	[415, 'default_case_label'],
-	[416, 'empty_member'],
-	[417, 'class_body_member_method'],
-	[418, 'class_body_member_method_sig'],
-	[419, 'class_body_member_declaration'],
-	[420, 'ambient_declaration_global'],
+	[388, 'global_module_declaration'],
+	[389, 'module_block'],
+	[390, '_for_initializer'],
+	[391, 'import_attribute_elements'],
+	[392, '_union_type_member'],
+	[393, '_intersection_type_member'],
+	[394, 'import_type_attributes'],
+	[395, '_import_type_attributes_argument'],
+	[396, '_import_type_qualifier'],
+	[397, 'import_type'],
+	[398, 'mapped_type_type_parameter'],
+	[399, '_mapped_type_name_type'],
+	[400, 'mapped_type_readonly_token'],
+	[401, 'mapped_type_question_token'],
+	[402, 'mapped_type'],
+	[403, 'constructor_declaration'],
+	[404, 'constructor_signature'],
+	[405, '_constructor_head'],
+	[406, '_formal_parameter_without_receiver'],
+	[407, '_identifier_name'],
+	[408, '_member_type_annotation'],
+	[409, 'for_declaration'],
+	[410, 'for_binding'],
+	[411, 'object_type_content'],
+	[412, 'literal_type_negative_number'],
+	[413, 'number_bigint'],
+	[414, 'binary_expression_in'],
+	[415, 'binary_expression_default'],
+	[416, 'default_case_label'],
+	[417, 'empty_member'],
+	[418, 'class_body_member_method'],
+	[419, 'class_body_member_method_sig'],
+	[420, 'class_body_member_declaration'],
 	[421, 'import_statement_clause'],
 	[422, 'yield_expression_delegate'],
 	[423, 'optional_chain_marker'],
@@ -900,36 +900,36 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[127, 'unknown'],
 	[128, 'never'],
 	[129, 'of'],
-	[130, 'identifier'],
-	[131, 'comment_line'],
-	[132, 'comment_block'],
-	[133, 'number_hex'],
-	[134, 'number_float_point'],
-	[135, 'number_float_leading_point'],
-	[136, 'number_float_scientific'],
-	[137, 'number_legacy_octal'],
-	[138, 'number_decimal'],
-	[139, 'number_binary'],
-	[140, 'number_octal'],
-	[141, 'number_bigint_hex'],
-	[142, 'number_bigint_binary'],
-	[143, 'number_bigint_octal'],
-	[144, 'number_bigint_decimal'],
-	[145, '&&'],
-	[146, '||'],
-	[147, '<<'],
-	[148, '&'],
-	[149, '^'],
-	[150, '|'],
-	[151, '%'],
-	[152, '**'],
-	[153, '<='],
-	[154, '=='],
-	[155, '==='],
-	[156, '!='],
-	[157, '!=='],
-	[158, '??'],
-	[159, 'global'],
+	[130, 'global'],
+	[131, 'identifier'],
+	[132, 'comment_line'],
+	[133, 'comment_block'],
+	[134, 'number_hex'],
+	[135, 'number_float_point'],
+	[136, 'number_float_leading_point'],
+	[137, 'number_float_scientific'],
+	[138, 'number_legacy_octal'],
+	[139, 'number_decimal'],
+	[140, 'number_binary'],
+	[141, 'number_octal'],
+	[142, 'number_bigint_hex'],
+	[143, 'number_bigint_binary'],
+	[144, 'number_bigint_octal'],
+	[145, 'number_bigint_decimal'],
+	[146, '&&'],
+	[147, '||'],
+	[148, '<<'],
+	[149, '&'],
+	[150, '^'],
+	[151, '|'],
+	[152, '%'],
+	[153, '**'],
+	[154, '<='],
+	[155, '=='],
+	[156, '==='],
+	[157, '!='],
+	[158, '!=='],
+	[159, '??'],
 	[160, '"'],
 	[161, '"'],
 	[162, "'"],
@@ -1159,39 +1159,39 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[385, 'catch_clause_group'],
 	[386, '_get_accessor_signature'],
 	[387, '_set_accessor_signature'],
-	[388, 'module_block'],
-	[389, '_for_initializer'],
-	[390, 'import_attribute_elements'],
-	[391, '_union_type_member'],
-	[392, '_intersection_type_member'],
-	[393, 'import_type_attributes'],
-	[394, '_import_type_attributes_argument'],
-	[395, '_import_type_qualifier'],
-	[396, 'import_type'],
-	[397, 'mapped_type_type_parameter'],
-	[398, '_mapped_type_name_type'],
-	[399, 'mapped_type_readonly_token'],
-	[400, 'mapped_type_question_token'],
-	[401, 'mapped_type'],
-	[402, 'constructor_declaration'],
-	[403, 'constructor_signature'],
-	[404, '_constructor_head'],
-	[405, '_formal_parameter_without_receiver'],
-	[406, '_identifier_name'],
-	[407, '_member_type_annotation'],
-	[408, 'for_declaration'],
-	[409, 'for_binding'],
-	[410, 'object_type_content'],
-	[411, 'literal_type_negative_number'],
-	[412, 'number_bigint'],
-	[413, 'binary_expression_in'],
-	[414, 'binary_expression_default'],
-	[415, 'default_case_label'],
-	[416, 'empty_member'],
-	[417, 'class_body_member_method'],
-	[418, 'class_body_member_method_sig'],
-	[419, 'class_body_member_declaration'],
-	[420, 'ambient_declaration_global'],
+	[388, 'global_module_declaration'],
+	[389, 'module_block'],
+	[390, '_for_initializer'],
+	[391, 'import_attribute_elements'],
+	[392, '_union_type_member'],
+	[393, '_intersection_type_member'],
+	[394, 'import_type_attributes'],
+	[395, '_import_type_attributes_argument'],
+	[396, '_import_type_qualifier'],
+	[397, 'import_type'],
+	[398, 'mapped_type_type_parameter'],
+	[399, '_mapped_type_name_type'],
+	[400, 'mapped_type_readonly_token'],
+	[401, 'mapped_type_question_token'],
+	[402, 'mapped_type'],
+	[403, 'constructor_declaration'],
+	[404, 'constructor_signature'],
+	[405, '_constructor_head'],
+	[406, '_formal_parameter_without_receiver'],
+	[407, '_identifier_name'],
+	[408, '_member_type_annotation'],
+	[409, 'for_declaration'],
+	[410, 'for_binding'],
+	[411, 'object_type_content'],
+	[412, 'literal_type_negative_number'],
+	[413, 'number_bigint'],
+	[414, 'binary_expression_in'],
+	[415, 'binary_expression_default'],
+	[416, 'default_case_label'],
+	[417, 'empty_member'],
+	[418, 'class_body_member_method'],
+	[419, 'class_body_member_method_sig'],
+	[420, 'class_body_member_declaration'],
 	[421, 'import_statement_clause'],
 	[422, 'yield_expression_delegate'],
 	[423, 'optional_chain_marker'],
@@ -1561,6 +1561,8 @@ export function kindIdFromName(kindName: string): TSKindId | 461 {
 			return TSKindId.NeverKeyword;
 		case 'of_keyword':
 			return TSKindId.OfKeyword;
+		case 'global_keyword':
+			return TSKindId.GlobalKeyword;
 		case 'constructor_keyword':
 			return TSKindId.ConstructorKeyword;
 		case 'comment_line':
@@ -1619,8 +1621,6 @@ export function kindIdFromName(kindName: string): TSKindId | 461 {
 			return TSKindId.BangEqEq;
 		case 'qmark_qmark':
 			return TSKindId.QmarkQmark;
-		case 'global_keyword':
-			return TSKindId.GlobalKeyword;
 		case 'dquote':
 			return TSKindId.Dquote;
 		case 'dquote2':
@@ -2077,6 +2077,8 @@ export function kindIdFromName(kindName: string): TSKindId | 461 {
 			return TSKindId.GetAccessorSignature;
 		case '_set_accessor_signature':
 			return TSKindId._SetAccessorSignature;
+		case 'global_module_declaration':
+			return TSKindId.GlobalModuleDeclaration;
 		case 'module_block':
 			return TSKindId.ModuleBlock;
 		case '_for_initializer':
@@ -2141,8 +2143,6 @@ export function kindIdFromName(kindName: string): TSKindId | 461 {
 			return TSKindId.ClassBodyMemberMethodSig;
 		case 'class_body_member_declaration':
 			return TSKindId.ClassBodyMemberDeclaration;
-		case 'ambient_declaration_global':
-			return TSKindId.AmbientDeclarationGlobal;
 		case 'import_statement_clause':
 			return TSKindId.ImportStatementClause;
 		case 'yield_expression_delegate':
@@ -2555,6 +2555,8 @@ export function kindIdFromName(kindName: string): TSKindId | 461 {
 			return TSKindId.NeverKeyword;
 		case 'of':
 			return TSKindId.OfKeyword;
+		case 'global':
+			return TSKindId.GlobalKeyword;
 		case '&&':
 			return TSKindId.AmpAmp;
 		case '||':
@@ -2583,8 +2585,6 @@ export function kindIdFromName(kindName: string): TSKindId | 461 {
 			return TSKindId.BangEqEq;
 		case '??':
 			return TSKindId.QmarkQmark;
-		case 'global':
-			return TSKindId.GlobalKeyword;
 		case '"':
 			return TSKindId.Dquote;
 		case "'":
@@ -7234,7 +7234,7 @@ export interface ImplementsClause {
 
 export interface AmbientDeclaration {
 	readonly $type: TSKindId.AmbientDeclaration;
-	readonly _content: Exclude<Declaration, AmbientDeclaration | UsingDeclaration> | AmbientDeclarationGlobal;
+	readonly _content: Exclude<Declaration, AmbientDeclaration | UsingDeclaration> | GlobalModuleDeclaration;
 	readonly __slotNames__?: {
 		readonly _content: 'content';
 	};
@@ -7243,13 +7243,13 @@ export interface AmbientDeclaration {
 	};
 	readonly __slotHints__?: {
 		readonly content: SlotHint<
-			Exclude<T.Declaration, T.AmbientDeclaration | T.UsingDeclaration> | T.AmbientDeclarationGlobal
+			Exclude<T.Declaration, T.AmbientDeclaration | T.UsingDeclaration> | T.GlobalModuleDeclaration
 		>;
 		readonly $placed: {
 			readonly content: PlacedHint<T.AmbientDeclaration.LooseConfig['content'], never, never>;
 		};
 	};
-	readonly content: () => Exclude<Declaration, AmbientDeclaration | UsingDeclaration> | AmbientDeclarationGlobal;
+	readonly content: () => Exclude<Declaration, AmbientDeclaration | UsingDeclaration> | GlobalModuleDeclaration;
 }
 
 export interface AbstractClassDeclaration {
@@ -7353,7 +7353,7 @@ export interface Module {
 	};
 	readonly __looseHints__?: {
 		readonly name: BareArray<StringDouble, 'elements'>;
-		readonly body?: readonly (KindEnum<';', TSKindId.EmptyStatement> | Statement | AmbientDeclarationGlobal)[];
+		readonly body?: readonly (KindEnum<';', TSKindId.EmptyStatement> | Statement | GlobalModuleDeclaration)[];
 	};
 	readonly __bareNodes__?: {
 		readonly name: _N2;
@@ -10679,16 +10679,43 @@ export interface GetAccessorSignature {
 	readonly type: () => TypeAnnotation | AssertsAnnotation | TypePredicateAnnotation | undefined;
 }
 
+export interface GlobalModuleDeclaration {
+	readonly $type: TSKindId.GlobalModuleDeclaration;
+	readonly _body: StatementBlock;
+	readonly __slotNames__?: {
+		readonly _body: 'body';
+	};
+	readonly __looseHints__?: {
+		readonly body: readonly (KindEnum<';', TSKindId.EmptyStatement> | Statement)[];
+	};
+	readonly __bareNodes__?: {
+		readonly body: _N14;
+	};
+	readonly __placedIds__?: {
+		readonly body: _N10;
+	};
+	readonly __slotHints__?: {
+		readonly body: SlotHint<T.StatementBlock>;
+		readonly $placed: {
+			readonly body: PlacedHint<T.GlobalModuleDeclaration.LooseConfig['body'], _N10, _N1>;
+		};
+		readonly $listSlots: {
+			readonly body: ListSlotHint<T.StatementBlock.BuildArgs | [readonly []]>;
+		};
+	};
+	readonly body: () => StatementBlock;
+}
+
 export interface ModuleBlock {
 	readonly $type: TSKindId.ModuleBlock;
-	readonly _statements: readonly (Statement | AmbientDeclarationGlobal)[];
+	readonly _statements: readonly (Statement | GlobalModuleDeclaration)[];
 	readonly _terminator?: TSKindId.AutomaticSemicolon | 0;
 	readonly __slotNames__?: {
 		readonly _statements: 'statements';
 		readonly _terminator: 'terminator';
 	};
 	readonly __inputHints__?: {
-		readonly statements?: readonly (KindEnum<';', TSKindId.EmptyStatement> | Statement | AmbientDeclarationGlobal)[];
+		readonly statements?: readonly (KindEnum<';', TSKindId.EmptyStatement> | Statement | GlobalModuleDeclaration)[];
 		readonly terminator?: KindEnum<'\n', TSKindId.AutomaticSemicolon>;
 	};
 	readonly __looseHints__?: {
@@ -10701,13 +10728,13 @@ export interface ModuleBlock {
 		readonly statements: _N1;
 	};
 	readonly __slotHints__?: {
-		readonly statements: SlotHint<(T.Statement | T.AmbientDeclarationGlobal)[], false, true>;
+		readonly statements: SlotHint<(T.Statement | T.GlobalModuleDeclaration)[], false, true>;
 		readonly terminator: SlotHint<NonNullable<T.ModuleBlock.Options>['terminator'], true>;
 		readonly $placed: {
 			readonly statements: PlacedHint<T.ModuleBlock.LooseConfig['statements'], _N1, _N1>;
 		};
 	};
-	readonly statements: () => readonly (Statement | AmbientDeclarationGlobal)[];
+	readonly statements: () => readonly (Statement | GlobalModuleDeclaration)[];
 	readonly terminator: () => NonNullable<T.ModuleBlock.Options>['terminator'] | undefined;
 }
 
@@ -11861,33 +11888,6 @@ export interface ClassBodyMemberDeclaration {
 	};
 	readonly member: () => AbstractMethodSignature | IndexSignature | MethodSignature | PublicFieldDefinition;
 	readonly terminator: () => TSKindId.AutomaticSemicolon | TSKindId.Semi | TSKindId.Comma;
-}
-
-export interface AmbientDeclarationGlobal {
-	readonly $type: TSKindId.AmbientDeclarationGlobal;
-	readonly _body: StatementBlock;
-	readonly __slotNames__?: {
-		readonly _body: 'body';
-	};
-	readonly __looseHints__?: {
-		readonly body: readonly (KindEnum<';', TSKindId.EmptyStatement> | Statement)[];
-	};
-	readonly __bareNodes__?: {
-		readonly body: _N14;
-	};
-	readonly __placedIds__?: {
-		readonly body: _N10;
-	};
-	readonly __slotHints__?: {
-		readonly body: SlotHint<T.StatementBlock>;
-		readonly $placed: {
-			readonly body: PlacedHint<T.AmbientDeclarationGlobal.LooseConfig['body'], _N10, _N1>;
-		};
-		readonly $listSlots: {
-			readonly body: ListSlotHint<T.StatementBlock.BuildArgs | [readonly []]>;
-		};
-	};
-	readonly body: () => StatementBlock;
 }
 
 export interface ImportStatementClause {
@@ -15058,9 +15058,9 @@ type _N0 =
 	| TSKindId.AsExpression
 	| TSKindId.SatisfiesExpression
 	| TSKindId.InstantiationExpression
+	| TSKindId.GlobalModuleDeclaration
 	| TSKindId.BinaryExpressionIn
 	| TSKindId.BinaryExpressionDefault
-	| TSKindId.AmbientDeclarationGlobal
 	| TSKindId.CallExpressionCall
 	| TSKindId.CallExpressionTemplateCall
 	| TSKindId.CallExpressionMember
@@ -15298,9 +15298,9 @@ type _N14 =
 	| TSKindId.AsExpression
 	| TSKindId.SatisfiesExpression
 	| TSKindId.InstantiationExpression
+	| TSKindId.GlobalModuleDeclaration
 	| TSKindId.BinaryExpressionIn
 	| TSKindId.BinaryExpressionDefault
-	| TSKindId.AmbientDeclarationGlobal
 	| TSKindId.CallExpressionCall
 	| TSKindId.CallExpressionTemplateCall
 	| TSKindId.CallExpressionMember
@@ -15354,9 +15354,9 @@ type _N15 =
 	| TSKindId.AsExpression
 	| TSKindId.SatisfiesExpression
 	| TSKindId.InstantiationExpression
+	| TSKindId.GlobalModuleDeclaration
 	| TSKindId.BinaryExpressionIn
 	| TSKindId.BinaryExpressionDefault
-	| TSKindId.AmbientDeclarationGlobal
 	| TSKindId.CallExpressionCall
 	| TSKindId.CallExpressionTemplateCall
 	| TSKindId.CallExpressionMember
@@ -16432,9 +16432,9 @@ type _N60 =
 	| TSKindId.AsExpression
 	| TSKindId.SatisfiesExpression
 	| TSKindId.InstantiationExpression
+	| TSKindId.GlobalModuleDeclaration
 	| TSKindId.BinaryExpressionIn
 	| TSKindId.BinaryExpressionDefault
-	| TSKindId.AmbientDeclarationGlobal
 	| TSKindId.CallExpressionCall
 	| TSKindId.CallExpressionTemplateCall
 	| TSKindId.CallExpressionMember
@@ -17154,6 +17154,7 @@ export interface OptionsHintMap {
 	importClauseGroup: ImportClauseGroup.Hints;
 	catchClauseGroup: CatchClauseGroup.Hints;
 	getAccessorSignature: GetAccessorSignature.Hints;
+	globalModuleDeclaration: GlobalModuleDeclaration.Hints;
 	moduleBlock: ModuleBlock.Hints;
 	importAttributeElements: ImportAttributeElements.Hints;
 	importTypeAttributes: ImportTypeAttributes.Hints;
@@ -17171,7 +17172,6 @@ export interface OptionsHintMap {
 	classBodyMemberMethod: ClassBodyMemberMethod.Hints;
 	classBodyMemberMethodSig: ClassBodyMemberMethodSig.Hints;
 	classBodyMemberDeclaration: ClassBodyMemberDeclaration.Hints;
-	ambientDeclarationGlobal: AmbientDeclarationGlobal.Hints;
 	importStatementClause: ImportStatementClause.Hints;
 	yieldExpressionDelegate: YieldExpressionDelegate.Hints;
 	importSpecifierName: ImportSpecifierName.Hints;
@@ -20591,6 +20591,18 @@ export namespace GetAccessorSignature {
 	}
 }
 
+export namespace GlobalModuleDeclaration {
+	export interface Hints {
+		readonly __optionsHint__?: {
+			readonly after?: LayoutKindId;
+			readonly before?: LayoutKindId;
+			readonly globalKeyword?: {
+				readonly after?: LayoutKindId;
+			};
+		};
+	}
+}
+
 export namespace ModuleBlock {
 	export interface Hints {
 		readonly __optionsHint__?: {
@@ -20608,9 +20620,6 @@ export namespace ModuleBlock {
 					readonly after?: LayoutKindId;
 				};
 				readonly ambientDeclaration?: {
-					readonly after?: LayoutKindId;
-				};
-				readonly ambientDeclarationGlobal?: {
 					readonly after?: LayoutKindId;
 				};
 				readonly breakStatement?: {
@@ -20663,6 +20672,9 @@ export namespace ModuleBlock {
 					readonly after?: LayoutKindId;
 				};
 				readonly generatorFunctionDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly globalModuleDeclaration?: {
 					readonly after?: LayoutKindId;
 				};
 				readonly ifStatement?: {
@@ -21043,18 +21055,6 @@ export namespace ClassBodyMemberDeclaration {
 				readonly before?: LayoutKindId;
 			};
 			readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi | TSKindId.Comma;
-		};
-	}
-}
-
-export namespace AmbientDeclarationGlobal {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly after?: LayoutKindId;
-			readonly before?: LayoutKindId;
-			readonly globalKeyword?: {
-				readonly after?: LayoutKindId;
-			};
 		};
 	}
 }
@@ -24604,6 +24604,21 @@ export interface GetAccessorSignatureNs extends NodeNs<
 	readonly LooseArgs: GetAccessorSignature.LooseArgs;
 }
 
+export interface GlobalModuleDeclarationNs extends NodeNs<
+	GlobalModuleDeclaration,
+	LeafScalarMap,
+	LeafStringMap,
+	NamespaceMap,
+	GlobalModuleDeclaration.Bound,
+	'body',
+	TSKindId.GlobalModuleDeclaration,
+	GlobalModuleDeclaration.Parsed,
+	never
+> {
+	readonly BuildArgs: GlobalModuleDeclaration.BuildArgs;
+	readonly LooseArgs: GlobalModuleDeclaration.LooseArgs;
+}
+
 export interface ModuleBlockNs extends NodeNs<
 	ModuleBlock,
 	LeafScalarMap,
@@ -25077,21 +25092,6 @@ export interface ClassBodyMemberDeclarationNs extends NodeNs<
 > {
 	readonly BuildArgs: ClassBodyMemberDeclaration.BuildArgs;
 	readonly LooseArgs: ClassBodyMemberDeclaration.LooseArgs;
-}
-
-export interface AmbientDeclarationGlobalNs extends NodeNs<
-	AmbientDeclarationGlobal,
-	LeafScalarMap,
-	LeafStringMap,
-	NamespaceMap,
-	AmbientDeclarationGlobal.Bound,
-	'body',
-	TSKindId.AmbientDeclarationGlobal,
-	AmbientDeclarationGlobal.Parsed,
-	never
-> {
-	readonly BuildArgs: AmbientDeclarationGlobal.BuildArgs;
-	readonly LooseArgs: AmbientDeclarationGlobal.LooseArgs;
 }
 
 export interface ImportStatementClauseNs extends NodeNs<
@@ -26213,6 +26213,7 @@ export interface NamespaceMap {
 	[TSKindId.ImportClauseGroup]: ImportClauseGroupNs;
 	[TSKindId.CatchClauseGroup]: CatchClauseGroupNs;
 	[TSKindId.GetAccessorSignature]: GetAccessorSignatureNs;
+	[TSKindId.GlobalModuleDeclaration]: GlobalModuleDeclarationNs;
 	[TSKindId.ModuleBlock]: ModuleBlockNs;
 	[TSKindId.ImportAttributeElements]: ImportAttributeElementsNs;
 	[TSKindId.ImportTypeAttributes]: ImportTypeAttributesNs;
@@ -26244,7 +26245,6 @@ export interface NamespaceMap {
 	[TSKindId.ClassBodyMemberMethod]: ClassBodyMemberMethodNs;
 	[TSKindId.ClassBodyMemberMethodSig]: ClassBodyMemberMethodSigNs;
 	[TSKindId.ClassBodyMemberDeclaration]: ClassBodyMemberDeclarationNs;
-	[TSKindId.AmbientDeclarationGlobal]: AmbientDeclarationGlobalNs;
 	[TSKindId.ImportStatementClause]: ImportStatementClauseNs;
 	[TSKindId.YieldExpressionDelegate]: YieldExpressionDelegateNs;
 	[TSKindId.ImportSpecifierName]: ImportSpecifierNameNs;
@@ -26490,6 +26490,7 @@ export interface BoundByKindId {
 	[TSKindId.ImportClauseGroup]: ImportClauseGroup.Bound;
 	[TSKindId.CatchClauseGroup]: CatchClauseGroup.Bound;
 	[TSKindId.GetAccessorSignature]: GetAccessorSignature.Bound;
+	[TSKindId.GlobalModuleDeclaration]: GlobalModuleDeclaration.Bound;
 	[TSKindId.ModuleBlock]: ModuleBlock.Bound;
 	[TSKindId.ImportAttributeElements]: ImportAttributeElements.Bound;
 	[TSKindId.ImportTypeAttributes]: ImportTypeAttributes.Bound;
@@ -26521,7 +26522,6 @@ export interface BoundByKindId {
 	[TSKindId.ClassBodyMemberMethod]: ClassBodyMemberMethod.Bound;
 	[TSKindId.ClassBodyMemberMethodSig]: ClassBodyMemberMethodSig.Bound;
 	[TSKindId.ClassBodyMemberDeclaration]: ClassBodyMemberDeclaration.Bound;
-	[TSKindId.AmbientDeclarationGlobal]: AmbientDeclarationGlobal.Bound;
 	[TSKindId.ImportStatementClause]: ImportStatementClause.Bound;
 	[TSKindId.YieldExpressionDelegate]: YieldExpressionDelegate.Bound;
 	[TSKindId.ImportSpecifierName]: ImportSpecifierName.Bound;
@@ -26738,6 +26738,7 @@ export interface ParsedByKindId {
 	[TSKindId.ImportClauseGroup]: ImportClauseGroup.Parsed;
 	[TSKindId.CatchClauseGroup]: CatchClauseGroup.Parsed;
 	[TSKindId.GetAccessorSignature]: GetAccessorSignature.Parsed;
+	[TSKindId.GlobalModuleDeclaration]: GlobalModuleDeclaration.Parsed;
 	[TSKindId.ModuleBlock]: ModuleBlock.Parsed;
 	[TSKindId.ImportAttributeElements]: ImportAttributeElements.Parsed;
 	[TSKindId.ImportTypeAttributes]: ImportTypeAttributes.Parsed;
@@ -26769,7 +26770,6 @@ export interface ParsedByKindId {
 	[TSKindId.ClassBodyMemberMethod]: ClassBodyMemberMethod.Parsed;
 	[TSKindId.ClassBodyMemberMethodSig]: ClassBodyMemberMethodSig.Parsed;
 	[TSKindId.ClassBodyMemberDeclaration]: ClassBodyMemberDeclaration.Parsed;
-	[TSKindId.AmbientDeclarationGlobal]: AmbientDeclarationGlobal.Parsed;
 	[TSKindId.ImportStatementClause]: ImportStatementClause.Parsed;
 	[TSKindId.YieldExpressionDelegate]: YieldExpressionDelegate.Parsed;
 	[TSKindId.ImportSpecifierName]: ImportSpecifierName.Parsed;
@@ -26978,6 +26978,7 @@ export type FixedTextKindId =
 	| TSKindId.ObjectKeyword
 	| TSKindId.BigintKeyword
 	| TSKindId.Comma
+	| TSKindId.GlobalKeyword
 	| TSKindId.ConstructorKeyword
 	| TSKindId.AmpAmp
 	| TSKindId.PipePipe
@@ -26997,7 +26998,6 @@ export type FixedTextKindId =
 	| TSKindId.GtEq
 	| TSKindId.QmarkQmark
 	| TSKindId.InstanceofKeyword
-	| TSKindId.GlobalKeyword
 	| TSKindId.FromKeyword
 	| TSKindId.ExportKeyword
 	| TSKindId.Dquote
@@ -27158,6 +27158,7 @@ export interface TypeKeyOf {
 	[TSKindId.ImportClauseGroup]: 'importClauseGroup';
 	[TSKindId.CatchClauseGroup]: 'catchClauseGroup';
 	[TSKindId.GetAccessorSignature]: 'getAccessorSignature';
+	[TSKindId.GlobalModuleDeclaration]: 'globalModuleDeclaration';
 	[TSKindId.ModuleBlock]: 'moduleBlock';
 	[TSKindId.ImportAttributeElements]: 'importAttributeElements';
 	[TSKindId.ImportTypeAttributes]: 'importTypeAttributes';
@@ -27189,7 +27190,6 @@ export interface TypeKeyOf {
 	[TSKindId.ClassBodyMemberMethod]: 'classBodyMemberMethod';
 	[TSKindId.ClassBodyMemberMethodSig]: 'classBodyMemberMethodSig';
 	[TSKindId.ClassBodyMemberDeclaration]: 'classBodyMemberDeclaration';
-	[TSKindId.AmbientDeclarationGlobal]: 'ambientDeclarationGlobal';
 	[TSKindId.ImportStatementClause]: 'importStatementClause';
 	[TSKindId.YieldExpressionDelegate]: 'yieldExpressionDelegate';
 	[TSKindId.ImportSpecifierName]: 'importSpecifierName';
@@ -29573,7 +29573,7 @@ export namespace AmbientDeclaration {
 	export type Loose = LooseFor<TSKindId.AmbientDeclaration>;
 	export type LooseConfig = LooseConfigFor<TSKindId.AmbientDeclaration>;
 	export type BuildArgs = [
-		value: Admit<Exclude<T.Declaration, T.AmbientDeclaration | T.UsingDeclaration> | T.AmbientDeclarationGlobal>
+		value: Admit<Exclude<T.Declaration, T.AmbientDeclaration | T.UsingDeclaration> | T.GlobalModuleDeclaration>
 	];
 	export type LooseArgs = [value: T.AmbientDeclaration.Loose];
 	export type Kind = TSKindId.AmbientDeclaration;
@@ -31248,6 +31248,26 @@ export namespace GetAccessorSignature {
 	export type Kind = TSKindId.GetAccessorSignature;
 }
 
+export namespace GlobalModuleDeclaration {
+	export type Config = ConfigFor<TSKindId.GlobalModuleDeclaration>;
+	export interface Bound extends BoundOf<T.GlobalModuleDeclaration, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.GlobalModuleDeclaration['$type'];
+		readonly $with: BoundWithNode<this, BoundByKindId>;
+	}
+	export interface Parsed
+		extends ParsedOf<T.GlobalModuleDeclaration, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.GlobalModuleDeclaration['$type'];
+		readonly $with: WithNode<this, BoundByKindId>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
+		readonly $snapshot: () => Snapshot<T.GlobalModuleDeclaration['$type']>;
+	}
+	export type Loose = LooseFor<TSKindId.GlobalModuleDeclaration>;
+	export type LooseConfig = LooseConfigFor<TSKindId.GlobalModuleDeclaration>;
+	export type BuildArgs = [value?: Admit<T.StatementBlock>] | T.StatementBlock.BuildArgs;
+	export type LooseArgs = [value?: T.GlobalModuleDeclaration.Loose] | T.StatementBlock.LooseArgs;
+	export type Kind = TSKindId.GlobalModuleDeclaration;
+}
+
 export namespace ModuleBlock {
 	export type Config = OmitEach<ConfigFor<TSKindId.ModuleBlock>, 'terminator'>;
 	export type Options = {
@@ -31266,18 +31286,18 @@ export namespace ModuleBlock {
 	export type Loose = LooseFor<TSKindId.ModuleBlock>;
 	export type LooseConfig = LooseConfigFor<TSKindId.ModuleBlock>;
 	export type BuildArgs =
-		| [...children: Admit<(T.Statement | T.AmbientDeclarationGlobal)[]>]
-		| [options: ListOptions<T.ModuleBlock.Options>, ...children: Admit<(T.Statement | T.AmbientDeclarationGlobal)[]>]
-		| [children: ListItems<Admit<(T.Statement | T.AmbientDeclarationGlobal)[]>>]
+		| [...children: Admit<(T.Statement | T.GlobalModuleDeclaration)[]>]
+		| [options: ListOptions<T.ModuleBlock.Options>, ...children: Admit<(T.Statement | T.GlobalModuleDeclaration)[]>]
+		| [children: ListItems<Admit<(T.Statement | T.GlobalModuleDeclaration)[]>>]
 		| [
 				options: ListOptions<T.ModuleBlock.Options>,
-				children: ListItems<Admit<(T.Statement | T.AmbientDeclarationGlobal)[]>>
+				children: ListItems<Admit<(T.Statement | T.GlobalModuleDeclaration)[]>>
 		  ];
 	export type LooseArgs =
 		| [
 				...children:
 					| LooseValue<
-							T.Statement | T.AmbientDeclarationGlobal,
+							T.Statement | T.GlobalModuleDeclaration,
 							T.LeafScalarMap,
 							T.LeafStringMap,
 							T.NamespaceMap,
@@ -31289,7 +31309,7 @@ export namespace ModuleBlock {
 				options: ListOptions<T.ModuleBlock.Options>,
 				...children:
 					| LooseValue<
-							T.Statement | T.AmbientDeclarationGlobal,
+							T.Statement | T.GlobalModuleDeclaration,
 							T.LeafScalarMap,
 							T.LeafStringMap,
 							T.NamespaceMap,
@@ -31300,7 +31320,7 @@ export namespace ModuleBlock {
 		| [
 				children: ListItems<
 					LooseValue<
-						T.Statement | T.AmbientDeclarationGlobal,
+						T.Statement | T.GlobalModuleDeclaration,
 						T.LeafScalarMap,
 						T.LeafStringMap,
 						T.NamespaceMap,
@@ -31312,7 +31332,7 @@ export namespace ModuleBlock {
 				options: ListOptions<T.ModuleBlock.Options>,
 				children: ListItems<
 					LooseValue<
-						T.Statement | T.AmbientDeclarationGlobal,
+						T.Statement | T.GlobalModuleDeclaration,
 						T.LeafScalarMap,
 						T.LeafStringMap,
 						T.NamespaceMap,
@@ -32437,26 +32457,6 @@ export namespace ClassBodyMemberDeclaration {
 	];
 	export type LooseArgs = [value: T.ClassBodyMemberDeclaration.Loose, options?: T.ClassBodyMemberDeclaration.Options];
 	export type Kind = TSKindId.ClassBodyMemberDeclaration;
-}
-
-export namespace AmbientDeclarationGlobal {
-	export type Config = ConfigFor<TSKindId.AmbientDeclarationGlobal>;
-	export interface Bound extends BoundOf<T.AmbientDeclarationGlobal, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.AmbientDeclarationGlobal['$type'];
-		readonly $with: BoundWithNode<this, BoundByKindId>;
-	}
-	export interface Parsed
-		extends ParsedOf<T.AmbientDeclarationGlobal, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.AmbientDeclarationGlobal['$type'];
-		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
-		readonly $snapshot: () => Snapshot<T.AmbientDeclarationGlobal['$type']>;
-	}
-	export type Loose = LooseFor<TSKindId.AmbientDeclarationGlobal>;
-	export type LooseConfig = LooseConfigFor<TSKindId.AmbientDeclarationGlobal>;
-	export type BuildArgs = [value?: Admit<T.StatementBlock>] | T.StatementBlock.BuildArgs;
-	export type LooseArgs = [value?: T.AmbientDeclarationGlobal.Loose] | T.StatementBlock.LooseArgs;
-	export type Kind = TSKindId.AmbientDeclarationGlobal;
 }
 
 export namespace ImportStatementClause {

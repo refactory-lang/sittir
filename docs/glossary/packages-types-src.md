@@ -896,9 +896,9 @@ The synonym that stands for the canonical `int8` in this vocabulary: 'byte'.
 
 The synonym that stands for the canonical `reference` in this vocabulary: 'borrow'.
 
-### `packages/types/src/vocabulary/type.ts::TypeSynonyms::rest`
+### `packages/types/src/vocabulary/type.ts::TypeSynonyms::spread`
 
-The synonym that stands for the canonical `rest` in this vocabulary: 'splat' | 'unpack'.
+The synonym that stands for the canonical `spread` in this vocabulary: 'splat' | 'unpack'.
 
 ### `packages/types/src/vocabulary/type.ts::TypeSynonyms::string`
 

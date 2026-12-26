@@ -2497,6 +2497,9 @@ type _I8 =
 	| ArmInput<BuildInput<PythonMap, 'type.constrained'>, type_constrained$Slots>
 	| ArmInput<TailInput<PythonMap, 'type.constrained', 'constrained'>, type_constrained$Slots>
 	| PythonMap['nodes']['type.constrained']
+	| ArmInput<BuildInput<PythonMap, 'type.element.spread'>, type_element_spread$Slots>
+	| ArmInput<TailInput<PythonMap, 'type.element.spread', 'spread'>, type_element_spread$Slots>
+	| PythonMap['nodes']['type.element.spread']
 	| ArmInput<BuildInput<PythonMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| PythonMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<PythonMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
@@ -2513,10 +2516,7 @@ type _I8 =
 			TailInput<PythonMap, 'type.expression.instantiation.nullable', 'nullable'>,
 			type_expression_instantiation_nullable$Slots
 	  >
-	| PythonMap['nodes']['type.expression.instantiation.nullable']
-	| ArmInput<BuildInput<PythonMap, 'type.rest'>, type_rest$Slots>
-	| ArmInput<TailInput<PythonMap, 'type.rest', 'rest'>, type_rest$Slots>
-	| PythonMap['nodes']['type.rest'];
+	| PythonMap['nodes']['type.expression.instantiation.nullable'];
 type _I9 =
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
@@ -9545,10 +9545,6 @@ type _I62 = ArmInput<PathInput<PythonMap, 'clause.catch'>, clause_catch$Slots> |
 type _I63 =
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'type.primitive.boolean'>
-	| Text<PythonMap, 'type.primitive.floating.float64'>
-	| Text<PythonMap, 'type.primitive.integral'>
-	| Text<PythonMap, 'type.primitive.string'>
 	| bigint
 	| false
 	| number
@@ -9848,6 +9844,10 @@ type _I63 =
 type _I64 =
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
+	| Text<PythonMap, 'type.primitive.boolean'>
+	| Text<PythonMap, 'type.primitive.floating.float64'>
+	| Text<PythonMap, 'type.primitive.integral'>
+	| Text<PythonMap, 'type.primitive.string'>
 	| bigint
 	| false
 	| number
@@ -10835,6 +10835,9 @@ type type_constrained$Slots = {
 	readonly baseType: type_constrained$233_baseType$Item;
 	readonly constraint: type_constrained$233_constraint$Item;
 };
+type type_element_spread$Slots = {
+	readonly type: type_element_spread$230_type$Item;
+};
 type type_expression_binary_logical_or$Slots = {
 	readonly types: type_expression_binary_logical_or$232_types$Item;
 };
@@ -10843,9 +10846,6 @@ type type_expression_instantiation$Slots = {
 };
 type type_expression_instantiation_nullable$Slots = {
 	readonly type: type_expression_instantiation_nullable$231_type$Item;
-};
-type type_rest$Slots = {
-	readonly type: type_rest$230_type$Item;
 };
 type argument_named$235_parameter$Item = _I0;
 const argument_named$235_parameter = (value: argument_named$235_parameter$Item) => {
@@ -15033,6 +15033,9 @@ const declaration_constant$303_type = (value: declaration_constant$Slots['type']
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$233(value));
+		case 'spread':
+		case 'type.element.spread':
+			return b.type(type_element_spread$230(value));
 		case 'type.expression.binary.logical.or':
 			return b.type(type_expression_binary_logical_or$232(value));
 		case 'instantiation':
@@ -15041,9 +15044,6 @@ const declaration_constant$303_type = (value: declaration_constant$Slots['type']
 		case 'nullable':
 		case 'type.expression.instantiation.nullable':
 			return b.type(type_expression_instantiation_nullable$231(value));
-		case 'rest':
-		case 'type.rest':
-			return b.type(type_rest$230(value));
 		default:
 			return unbuilt('declaration.constant.type', value);
 	}
@@ -15359,6 +15359,9 @@ const declaration_constant$304_type = (value: declaration_constant$Slots['type']
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$233(value));
+		case 'spread':
+		case 'type.element.spread':
+			return b.type(type_element_spread$230(value));
 		case 'type.expression.binary.logical.or':
 			return b.type(type_expression_binary_logical_or$232(value));
 		case 'instantiation':
@@ -15367,9 +15370,6 @@ const declaration_constant$304_type = (value: declaration_constant$Slots['type']
 		case 'nullable':
 		case 'type.expression.instantiation.nullable':
 			return b.type(type_expression_instantiation_nullable$231(value));
-		case 'rest':
-		case 'type.rest':
-			return b.type(type_rest$230(value));
 		default:
 			return unbuilt('declaration.constant.type', value);
 	}
@@ -16388,6 +16388,9 @@ const declaration_function$171_returnType = (value: declaration_function$Slots['
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$233(value));
+		case 'spread':
+		case 'type.element.spread':
+			return b.type(type_element_spread$230(value));
 		case 'type.expression.binary.logical.or':
 			return b.type(type_expression_binary_logical_or$232(value));
 		case 'instantiation':
@@ -16396,9 +16399,6 @@ const declaration_function$171_returnType = (value: declaration_function$Slots['
 		case 'nullable':
 		case 'type.expression.instantiation.nullable':
 			return b.type(type_expression_instantiation_nullable$231(value));
-		case 'rest':
-		case 'type.rest':
-			return b.type(type_rest$230(value));
 		default:
 			return unbuilt('declaration.function.returnType', value);
 	}
@@ -17777,6 +17777,9 @@ const declaration_function$329_returnType = (value: declaration_function$329_374
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$233(value));
+		case 'spread':
+		case 'type.element.spread':
+			return b.type(type_element_spread$230(value));
 		case 'type.expression.binary.logical.or':
 			return b.type(type_expression_binary_logical_or$232(value));
 		case 'instantiation':
@@ -17785,9 +17788,6 @@ const declaration_function$329_returnType = (value: declaration_function$329_374
 		case 'nullable':
 		case 'type.expression.instantiation.nullable':
 			return b.type(type_expression_instantiation_nullable$231(value));
-		case 'rest':
-		case 'type.rest':
-			return b.type(type_rest$230(value));
 		default:
 			return unbuilt('declaration.function.returnType', value);
 	}
@@ -19188,6 +19188,9 @@ const declaration_function$374_returnType = (value: declaration_function$329_374
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$233(value));
+		case 'spread':
+		case 'type.element.spread':
+			return b.type(type_element_spread$230(value));
 		case 'type.expression.binary.logical.or':
 			return b.type(type_expression_binary_logical_or$232(value));
 		case 'instantiation':
@@ -19196,9 +19199,6 @@ const declaration_function$374_returnType = (value: declaration_function$329_374
 		case 'nullable':
 		case 'type.expression.instantiation.nullable':
 			return b.type(type_expression_instantiation_nullable$231(value));
-		case 'rest':
-		case 'type.rest':
-			return b.type(type_rest$230(value));
 		default:
 			return unbuilt('declaration.function.returnType', value);
 	}
@@ -21273,6 +21273,9 @@ const declaration_member_accessor_getter$374_type = (value: declaration_member_a
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$233(value));
+		case 'spread':
+		case 'type.element.spread':
+			return b.type(type_element_spread$230(value));
 		case 'type.expression.binary.logical.or':
 			return b.type(type_expression_binary_logical_or$232(value));
 		case 'instantiation':
@@ -21281,9 +21284,6 @@ const declaration_member_accessor_getter$374_type = (value: declaration_member_a
 		case 'nullable':
 		case 'type.expression.instantiation.nullable':
 			return b.type(type_expression_instantiation_nullable$231(value));
-		case 'rest':
-		case 'type.rest':
-			return b.type(type_rest$230(value));
 		default:
 			return unbuilt('declaration.member.accessor.getter.type', value);
 	}
@@ -22048,6 +22048,9 @@ const declaration_member_accessor_setter$374_returnType = (
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$233(value));
+		case 'spread':
+		case 'type.element.spread':
+			return b.type(type_element_spread$230(value));
 		case 'type.expression.binary.logical.or':
 			return b.type(type_expression_binary_logical_or$232(value));
 		case 'instantiation':
@@ -22056,9 +22059,6 @@ const declaration_member_accessor_setter$374_returnType = (
 		case 'nullable':
 		case 'type.expression.instantiation.nullable':
 			return b.type(type_expression_instantiation_nullable$231(value));
-		case 'rest':
-		case 'type.rest':
-			return b.type(type_rest$230(value));
 		default:
 			return unbuilt('declaration.member.accessor.setter.returnType', value);
 	}
@@ -23419,6 +23419,9 @@ const declaration_member_constructor$329_returnType = (value: declaration_member
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$233(value));
+		case 'spread':
+		case 'type.element.spread':
+			return b.type(type_element_spread$230(value));
 		case 'type.expression.binary.logical.or':
 			return b.type(type_expression_binary_logical_or$232(value));
 		case 'instantiation':
@@ -23427,9 +23430,6 @@ const declaration_member_constructor$329_returnType = (value: declaration_member
 		case 'nullable':
 		case 'type.expression.instantiation.nullable':
 			return b.type(type_expression_instantiation_nullable$231(value));
-		case 'rest':
-		case 'type.rest':
-			return b.type(type_rest$230(value));
 		default:
 			return unbuilt('declaration.member.constructor.returnType', value);
 	}
@@ -24842,6 +24842,9 @@ const declaration_member_method$374_returnType = (value: declaration_member_meth
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$233(value));
+		case 'spread':
+		case 'type.element.spread':
+			return b.type(type_element_spread$230(value));
 		case 'type.expression.binary.logical.or':
 			return b.type(type_expression_binary_logical_or$232(value));
 		case 'instantiation':
@@ -24850,9 +24853,6 @@ const declaration_member_method$374_returnType = (value: declaration_member_meth
 		case 'nullable':
 		case 'type.expression.instantiation.nullable':
 			return b.type(type_expression_instantiation_nullable$231(value));
-		case 'rest':
-		case 'type.rest':
-			return b.type(type_rest$230(value));
 		default:
 			return unbuilt('declaration.member.method.returnType', value);
 	}
@@ -26255,6 +26255,9 @@ const declaration_member_method_class$374_returnType = (value: declaration_membe
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$233(value));
+		case 'spread':
+		case 'type.element.spread':
+			return b.type(type_element_spread$230(value));
 		case 'type.expression.binary.logical.or':
 			return b.type(type_expression_binary_logical_or$232(value));
 		case 'instantiation':
@@ -26263,9 +26266,6 @@ const declaration_member_method_class$374_returnType = (value: declaration_membe
 		case 'nullable':
 		case 'type.expression.instantiation.nullable':
 			return b.type(type_expression_instantiation_nullable$231(value));
-		case 'rest':
-		case 'type.rest':
-			return b.type(type_rest$230(value));
 		default:
 			return unbuilt('declaration.member.method.class.returnType', value);
 	}
@@ -27690,6 +27690,9 @@ const declaration_member_method_special$374$1_returnType = (
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$233(value));
+		case 'spread':
+		case 'type.element.spread':
+			return b.type(type_element_spread$230(value));
 		case 'type.expression.binary.logical.or':
 			return b.type(type_expression_binary_logical_or$232(value));
 		case 'instantiation':
@@ -27698,9 +27701,6 @@ const declaration_member_method_special$374$1_returnType = (
 		case 'nullable':
 		case 'type.expression.instantiation.nullable':
 			return b.type(type_expression_instantiation_nullable$231(value));
-		case 'rest':
-		case 'type.rest':
-			return b.type(type_rest$230(value));
 		default:
 			return unbuilt('declaration.member.method.special.returnType', value);
 	}
@@ -29128,6 +29128,9 @@ const declaration_member_method_special$374_returnType = (
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$233(value));
+		case 'spread':
+		case 'type.element.spread':
+			return b.type(type_element_spread$230(value));
 		case 'type.expression.binary.logical.or':
 			return b.type(type_expression_binary_logical_or$232(value));
 		case 'instantiation':
@@ -29136,9 +29139,6 @@ const declaration_member_method_special$374_returnType = (
 		case 'nullable':
 		case 'type.expression.instantiation.nullable':
 			return b.type(type_expression_instantiation_nullable$231(value));
-		case 'rest':
-		case 'type.rest':
-			return b.type(type_rest$230(value));
 		default:
 			return unbuilt('declaration.member.method.special.returnType', value);
 	}
@@ -30560,6 +30560,9 @@ const declaration_member_method_static$374_returnType = (
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$233(value));
+		case 'spread':
+		case 'type.element.spread':
+			return b.type(type_element_spread$230(value));
 		case 'type.expression.binary.logical.or':
 			return b.type(type_expression_binary_logical_or$232(value));
 		case 'instantiation':
@@ -30568,9 +30571,6 @@ const declaration_member_method_static$374_returnType = (
 		case 'nullable':
 		case 'type.expression.instantiation.nullable':
 			return b.type(type_expression_instantiation_nullable$231(value));
-		case 'rest':
-		case 'type.rest':
-			return b.type(type_rest$230(value));
 		default:
 			return unbuilt('declaration.member.method.static.returnType', value);
 	}
@@ -32180,6 +32180,9 @@ const declaration_parameter$205_type = (value: declaration_parameter$Slots['type
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$233(value));
+		case 'spread':
+		case 'type.element.spread':
+			return b.type(type_element_spread$230(value));
 		case 'type.expression.binary.logical.or':
 			return b.type(type_expression_binary_logical_or$232(value));
 		case 'instantiation':
@@ -32188,9 +32191,6 @@ const declaration_parameter$205_type = (value: declaration_parameter$Slots['type
 		case 'nullable':
 		case 'type.expression.instantiation.nullable':
 			return b.type(type_expression_instantiation_nullable$231(value));
-		case 'rest':
-		case 'type.rest':
-			return b.type(type_rest$230(value));
 		default:
 			return unbuilt('declaration.parameter.type', value);
 	}
@@ -32514,6 +32514,9 @@ const declaration_parameter$228_type = (value: declaration_parameter$Slots['type
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$233(value));
+		case 'spread':
+		case 'type.element.spread':
+			return b.type(type_element_spread$230(value));
 		case 'type.expression.binary.logical.or':
 			return b.type(type_expression_binary_logical_or$232(value));
 		case 'instantiation':
@@ -32522,9 +32525,6 @@ const declaration_parameter$228_type = (value: declaration_parameter$Slots['type
 		case 'nullable':
 		case 'type.expression.instantiation.nullable':
 			return b.type(type_expression_instantiation_nullable$231(value));
-		case 'rest':
-		case 'type.rest':
-			return b.type(type_rest$230(value));
 		default:
 			return unbuilt('declaration.parameter.type', value);
 	}
@@ -34736,6 +34736,9 @@ const declaration_type_parameter$325_bounds = (value: declaration_type_parameter
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$233(value));
+		case 'spread':
+		case 'type.element.spread':
+			return b.type(type_element_spread$230(value));
 		case 'type.expression.binary.logical.or':
 			return b.type(type_expression_binary_logical_or$232(value));
 		case 'instantiation':
@@ -34744,9 +34747,6 @@ const declaration_type_parameter$325_bounds = (value: declaration_type_parameter
 		case 'nullable':
 		case 'type.expression.instantiation.nullable':
 			return b.type(type_expression_instantiation_nullable$231(value));
-		case 'rest':
-		case 'type.rest':
-			return b.type(type_rest$230(value));
 		default:
 			return unbuilt('declaration.type_parameter.bounds', value);
 	}
@@ -35051,6 +35051,9 @@ const declaration_type_parameter$325_default = (value: declaration_type_paramete
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$233(value));
+		case 'spread':
+		case 'type.element.spread':
+			return b.type(type_element_spread$230(value));
 		case 'type.expression.binary.logical.or':
 			return b.type(type_expression_binary_logical_or$232(value));
 		case 'instantiation':
@@ -35059,9 +35062,6 @@ const declaration_type_parameter$325_default = (value: declaration_type_paramete
 		case 'nullable':
 		case 'type.expression.instantiation.nullable':
 			return b.type(type_expression_instantiation_nullable$231(value));
-		case 'rest':
-		case 'type.rest':
-			return b.type(type_rest$230(value));
 		default:
 			return unbuilt('declaration.type_parameter.default', value);
 	}
@@ -35380,6 +35380,9 @@ const declaration_type_parameter_parameters$327_default = (
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$233(value));
+		case 'spread':
+		case 'type.element.spread':
+			return b.type(type_element_spread$230(value));
 		case 'type.expression.binary.logical.or':
 			return b.type(type_expression_binary_logical_or$232(value));
 		case 'instantiation':
@@ -35388,9 +35391,6 @@ const declaration_type_parameter_parameters$327_default = (
 		case 'nullable':
 		case 'type.expression.instantiation.nullable':
 			return b.type(type_expression_instantiation_nullable$231(value));
-		case 'rest':
-		case 'type.rest':
-			return b.type(type_rest$230(value));
 		default:
 			return unbuilt('declaration.type_parameter.parameters.default', value);
 	}
@@ -35708,6 +35708,9 @@ const declaration_type_parameter_variadic$326_default = (
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$233(value));
+		case 'spread':
+		case 'type.element.spread':
+			return b.type(type_element_spread$230(value));
 		case 'type.expression.binary.logical.or':
 			return b.type(type_expression_binary_logical_or$232(value));
 		case 'instantiation':
@@ -35716,9 +35719,6 @@ const declaration_type_parameter_variadic$326_default = (
 		case 'nullable':
 		case 'type.expression.instantiation.nullable':
 			return b.type(type_expression_instantiation_nullable$231(value));
-		case 'rest':
-		case 'type.rest':
-			return b.type(type_rest$230(value));
 		default:
 			return unbuilt('declaration.type_parameter.variadic.default', value);
 	}
@@ -36085,6 +36085,9 @@ const declaration_type_type_alias$179_value = (value: declaration_type_type_alia
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$233(value));
+		case 'spread':
+		case 'type.element.spread':
+			return b.type(type_element_spread$230(value));
 		case 'type.expression.binary.logical.or':
 			return b.type(type_expression_binary_logical_or$232(value));
 		case 'instantiation':
@@ -36093,9 +36096,6 @@ const declaration_type_type_alias$179_value = (value: declaration_type_type_alia
 		case 'nullable':
 		case 'type.expression.instantiation.nullable':
 			return b.type(type_expression_instantiation_nullable$231(value));
-		case 'rest':
-		case 'type.rest':
-			return b.type(type_rest$230(value));
 		default:
 			return unbuilt('declaration.type.type_alias.value', value);
 	}
@@ -36794,6 +36794,9 @@ const declaration_variable$303_type = (value: declaration_variable$Slots['type']
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$233(value));
+		case 'spread':
+		case 'type.element.spread':
+			return b.type(type_element_spread$230(value));
 		case 'type.expression.binary.logical.or':
 			return b.type(type_expression_binary_logical_or$232(value));
 		case 'instantiation':
@@ -36802,9 +36805,6 @@ const declaration_variable$303_type = (value: declaration_variable$Slots['type']
 		case 'nullable':
 		case 'type.expression.instantiation.nullable':
 			return b.type(type_expression_instantiation_nullable$231(value));
-		case 'rest':
-		case 'type.rest':
-			return b.type(type_rest$230(value));
 		default:
 			return unbuilt('declaration.variable.type', value);
 	}
@@ -37144,6 +37144,9 @@ const declaration_variable$304_type = (value: declaration_variable$Slots['type']
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$233(value));
+		case 'spread':
+		case 'type.element.spread':
+			return b.type(type_element_spread$230(value));
 		case 'type.expression.binary.logical.or':
 			return b.type(type_expression_binary_logical_or$232(value));
 		case 'instantiation':
@@ -37152,9 +37155,6 @@ const declaration_variable$304_type = (value: declaration_variable$Slots['type']
 		case 'nullable':
 		case 'type.expression.instantiation.nullable':
 			return b.type(type_expression_instantiation_nullable$231(value));
-		case 'rest':
-		case 'type.rest':
-			return b.type(type_rest$230(value));
 		default:
 			return unbuilt('declaration.variable.type', value);
 	}
@@ -86855,6 +86855,9 @@ const type_constrained$233_baseType = (value: type_constrained$Slots['baseType']
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$233(value));
+		case 'spread':
+		case 'type.element.spread':
+			return b.type(type_element_spread$230(value));
 		case 'type.expression.binary.logical.or':
 			return b.type(type_expression_binary_logical_or$232(value));
 		case 'instantiation':
@@ -86863,9 +86866,6 @@ const type_constrained$233_baseType = (value: type_constrained$Slots['baseType']
 		case 'nullable':
 		case 'type.expression.instantiation.nullable':
 			return b.type(type_expression_instantiation_nullable$231(value));
-		case 'rest':
-		case 'type.rest':
-			return b.type(type_rest$230(value));
 		default:
 			return unbuilt('type.constrained.baseType', value);
 	}
@@ -87159,6 +87159,9 @@ const type_constrained$233_constraint = (value: type_constrained$Slots['constrai
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$233(value));
+		case 'spread':
+		case 'type.element.spread':
+			return b.type(type_element_spread$230(value));
 		case 'type.expression.binary.logical.or':
 			return b.type(type_expression_binary_logical_or$232(value));
 		case 'instantiation':
@@ -87167,14 +87170,252 @@ const type_constrained$233_constraint = (value: type_constrained$Slots['constrai
 		case 'nullable':
 		case 'type.expression.instantiation.nullable':
 			return b.type(type_expression_instantiation_nullable$231(value));
-		case 'rest':
-		case 'type.rest':
-			return b.type(type_rest$230(value));
 		default:
 			return unbuilt('type.constrained.constraint', value);
 	}
 };
-type type_expression_binary_logical_or$232_types$Item = _I63;
+type type_element_spread$230_type$Item = _I63;
+const type_element_spread$230_type = (value: type_element_spread$Slots['type']) => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, refusedWords0, 'SplatType.type'));
+		return b.identifier(admittedWord(value, refusedWords0, 'SplatType.type'));
+	}
+	if (typeof value === 'bigint') {
+		return literal_number_integer_big$99({ $path: 'literal.number.integer.big', $value: value });
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$101({ $path: 'literal.number.integer', $value: value });
+		}
+		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 210, 213, 214, 224, 225, 227,
+					231, 234, 236, 237, 238, 239, 241, 242, 243, 244, 245, 250, 251, 258, 259, 260, 290, 291, 292, 293, 294
+				]
+			)
+		)
+			return value;
+		return unseated('type.element.spread.type', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('type.element.spread.type', value);
+	switch (value.$path) {
+		case 'await':
+		case 'expression.await':
+			return expression_await$260(value);
+		case 'add':
+		case 'expression.binary.arithmetic.add':
+			return expression_binary_arithmetic_add$213(value);
+		case 'divide':
+		case 'expression.binary.arithmetic.divide':
+			return expression_binary_arithmetic_divide$213(value);
+		case 'exponent':
+		case 'expression.binary.arithmetic.exponent':
+			return expression_binary_arithmetic_exponent$213(value);
+		case 'floor_divide':
+		case 'expression.binary.arithmetic.floor_divide':
+			return expression_binary_arithmetic_floor_divide$213(value);
+		case 'modulo':
+		case 'expression.binary.arithmetic.modulo':
+			return expression_binary_arithmetic_modulo$213(value);
+		case 'multiply':
+		case 'expression.binary.arithmetic.multiply':
+			return expression_binary_arithmetic_multiply$213(value);
+		case 'subtract':
+		case 'expression.binary.arithmetic.subtract':
+			return expression_binary_arithmetic_subtract$213(value);
+		case 'and':
+		case 'expression.binary.bitwise.and':
+			return expression_binary_bitwise_and$213(value);
+		case 'or':
+		case 'expression.binary.bitwise.or':
+			return expression_binary_bitwise_or$213(value);
+		case 'xor':
+		case 'expression.binary.bitwise.xor':
+			return expression_binary_bitwise_xor$213(value);
+		case 'matrix_multiply':
+		case 'expression.binary.matrix_multiply':
+			return expression_binary_matrix_multiply$213(value);
+		case 'left':
+		case 'expression.binary.shift.left':
+			return expression_binary_shift_left$213(value);
+		case 'right':
+		case 'expression.binary.shift.right':
+			return expression_binary_shift_right$213(value);
+		case 'call':
+		case 'expression.call':
+			return expression_call$227(value);
+		case 'call.member':
+		case 'expression.call.member':
+			return expression_call_member$227(value);
+		case 'collection.list':
+		case 'expression.collection.list':
+			return expression_collection_list$236(value);
+		case 'collection.map':
+		case 'expression.collection.map':
+			return expression_collection_map$239(value);
+		case 'collection.set':
+		case 'expression.collection.set':
+			return expression_collection_set$237(value);
+		case 'tuple':
+		case 'expression.collection.tuple':
+			return expression_collection_tuple$238(value);
+		case 'generator':
+		case 'expression.comprehension.generator':
+			return expression_comprehension_generator$244(value);
+		case 'comprehension.list':
+		case 'expression.comprehension.list':
+			return expression_comprehension_list$241(value);
+		case 'comprehension.map':
+		case 'expression.comprehension.map':
+			return expression_comprehension_map$242(value);
+		case 'comprehension.set':
+		case 'expression.comprehension.set':
+			return expression_comprehension_set$243(value);
+		case 'expression.member':
+			return expression_member$224(value);
+		case 'parenthesized':
+		case 'expression.parenthesized':
+			return expression_parenthesized$245(value);
+		case 'subscript':
+		case 'expression.subscript':
+			return expression_subscript$225(value);
+		case 'bitwise_not':
+		case 'expression.unary.bitwise_not':
+			return expression_unary_bitwise_not$214(value);
+		case 'negation':
+		case 'expression.unary.negation':
+			return expression_unary_negation$214(value);
+		case 'plus':
+		case 'expression.unary.plus':
+			return expression_unary_plus$214(value);
+		case 'identifier':
+			return identifier$1(admittedStructure(value, refusedWords0, 'SplatType.type'));
+		case 'qualified':
+		case 'identifier.qualified':
+			return identifier_qualified$234(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return literal_boolean_false$70(value);
+		case 'true':
+		case 'literal.boolean.true':
+			return literal_boolean_true$69(value);
+		case 'ellipsis':
+		case 'literal.ellipsis':
+			return literal_ellipsis$63(value);
+		case 'null':
+		case 'literal.null':
+			return literal_null$71(value);
+		case 'float':
+		case 'literal.number.float':
+			return literal_number_float$102(value);
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return literal_number_float_leading_point$103(value);
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return literal_number_float_scientific$104(value);
+		case 'integer':
+		case 'literal.number.integer':
+			return literal_number_integer$101(value);
+		case 'big':
+		case 'literal.number.integer.big':
+			return literal_number_integer_big$99(value);
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return literal_number_integer_big_binary$95(value);
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return literal_number_integer_big_hex$91(value);
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return literal_number_integer_big_octal$93(value);
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return literal_number_integer_binary$96(value);
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return literal_number_integer_hex$92(value);
+		case 'imaginary':
+		case 'literal.number.integer.imaginary':
+			return literal_number_integer_imaginary$100(value);
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return literal_number_integer_octal$94(value);
+		case 'string':
+		case 'literal.string':
+			return literal_string$251(value);
+		case 'bytes':
+		case 'literal.string.bytes':
+			return literal_string_bytes$251(value);
+		case 'bytes.multiline':
+		case 'literal.string.bytes.multiline':
+			return literal_string_bytes_multiline$251(value);
+		case 'bytes.raw':
+		case 'literal.string.bytes.raw':
+			return literal_string_bytes_raw$251(value);
+		case 'bytes.raw.multiline':
+		case 'literal.string.bytes.raw.multiline':
+			return literal_string_bytes_raw_multiline$251(value);
+		case 'concatenated':
+		case 'literal.string.concatenated':
+			return literal_string_concatenated$250(value);
+		case 'interpolated':
+		case 'literal.string.interpolated':
+			return literal_string_interpolated$251(value);
+		case 'deferred':
+		case 'literal.string.interpolated.deferred':
+			return literal_string_interpolated_deferred$251(value);
+		case 'deferred.multiline':
+		case 'literal.string.interpolated.deferred.multiline':
+			return literal_string_interpolated_deferred_multiline$251(value);
+		case 'deferred.raw':
+		case 'literal.string.interpolated.deferred.raw':
+			return literal_string_interpolated_deferred_raw$251(value);
+		case 'deferred.raw.multiline':
+		case 'literal.string.interpolated.deferred.raw.multiline':
+			return literal_string_interpolated_deferred_raw_multiline$251(value);
+		case 'interpolated.multiline':
+		case 'literal.string.interpolated.multiline':
+			return literal_string_interpolated_multiline$251(value);
+		case 'interpolated.raw':
+		case 'literal.string.interpolated.raw':
+			return literal_string_interpolated_raw$251(value);
+		case 'interpolated.raw.multiline':
+		case 'literal.string.interpolated.raw.multiline':
+			return literal_string_interpolated_raw_multiline$251(value);
+		case 'string.multiline':
+		case 'literal.string.multiline':
+			return literal_string_multiline$251(value);
+		case 'string.raw':
+		case 'literal.string.raw':
+			return literal_string_raw$251(value);
+		case 'string.raw.multiline':
+		case 'literal.string.raw.multiline':
+			return literal_string_raw_multiline$251(value);
+		case 'unicode':
+		case 'literal.string.unicode':
+			return literal_string_unicode$251(value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$231(value);
+		case 'nullable':
+		case 'type.expression.instantiation.nullable':
+			return type_expression_instantiation_nullable$231(value);
+		default:
+			return unbuilt('type.element.spread.type', value);
+	}
+};
+type type_expression_binary_logical_or$232_types$Item = _I64;
 const type_expression_binary_logical_or$232_types = (value: type_expression_binary_logical_or$Slots['types']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -87729,6 +87970,9 @@ const type_expression_instantiation$231_typeArguments$item = (
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$233(value));
+		case 'spread':
+		case 'type.element.spread':
+			return b.type(type_element_spread$230(value));
 		case 'type.expression.binary.logical.or':
 			return b.type(type_expression_binary_logical_or$232(value));
 		case 'instantiation':
@@ -87737,9 +87981,6 @@ const type_expression_instantiation$231_typeArguments$item = (
 		case 'nullable':
 		case 'type.expression.instantiation.nullable':
 			return b.type(type_expression_instantiation_nullable$231(value));
-		case 'rest':
-		case 'type.rest':
-			return b.type(type_rest$230(value));
 		default:
 			return unbuilt('type.expression.instantiation.typeArguments', value);
 	}
@@ -88035,6 +88276,9 @@ const type_expression_instantiation_nullable$231_type = (
 		case 'constrained':
 		case 'type.constrained':
 			return b.type(type_constrained$233(value));
+		case 'spread':
+		case 'type.element.spread':
+			return b.type(type_element_spread$230(value));
 		case 'type.expression.binary.logical.or':
 			return b.type(type_expression_binary_logical_or$232(value));
 		case 'instantiation':
@@ -88043,9 +88287,6 @@ const type_expression_instantiation_nullable$231_type = (
 		case 'nullable':
 		case 'type.expression.instantiation.nullable':
 			return b.type(type_expression_instantiation_nullable$231(value));
-		case 'rest':
-		case 'type.rest':
-			return b.type(type_rest$230(value));
 		default:
 			return unbuilt('type.expression.instantiation.nullable.type', value);
 	}
@@ -88054,247 +88295,6 @@ const type_expression_instantiation_nullable$231_type$type = (value: string) => 
 	if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 		return b.type(b.identifier(admittedWord(value, refusedWords0, 'Type.content')));
 	return b.type(b.identifier(admittedWord(value, refusedWords0, 'Type.content')));
-};
-type type_rest$230_type$Item = _I64;
-const type_rest$230_type = (value: type_rest$Slots['type']) => {
-	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.identifier(admittedWord(value, refusedWords0, 'SplatType.type'));
-		return b.identifier(admittedWord(value, refusedWords0, 'SplatType.type'));
-	}
-	if (typeof value === 'bigint') {
-		return literal_number_integer_big$99({ $path: 'literal.number.integer.big', $value: value });
-	}
-	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$101({ $path: 'literal.number.integer', $value: value });
-		}
-		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
-	}
-	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
-	}
-	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 210, 213, 214, 224, 225, 227,
-					231, 234, 236, 237, 238, 239, 241, 242, 243, 244, 245, 250, 251, 258, 259, 260, 290, 291, 292, 293, 294
-				]
-			)
-		)
-			return value;
-		return unseated('type.rest.type', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('type.rest.type', value);
-	switch (value.$path) {
-		case 'await':
-		case 'expression.await':
-			return expression_await$260(value);
-		case 'add':
-		case 'expression.binary.arithmetic.add':
-			return expression_binary_arithmetic_add$213(value);
-		case 'divide':
-		case 'expression.binary.arithmetic.divide':
-			return expression_binary_arithmetic_divide$213(value);
-		case 'exponent':
-		case 'expression.binary.arithmetic.exponent':
-			return expression_binary_arithmetic_exponent$213(value);
-		case 'floor_divide':
-		case 'expression.binary.arithmetic.floor_divide':
-			return expression_binary_arithmetic_floor_divide$213(value);
-		case 'modulo':
-		case 'expression.binary.arithmetic.modulo':
-			return expression_binary_arithmetic_modulo$213(value);
-		case 'multiply':
-		case 'expression.binary.arithmetic.multiply':
-			return expression_binary_arithmetic_multiply$213(value);
-		case 'subtract':
-		case 'expression.binary.arithmetic.subtract':
-			return expression_binary_arithmetic_subtract$213(value);
-		case 'and':
-		case 'expression.binary.bitwise.and':
-			return expression_binary_bitwise_and$213(value);
-		case 'or':
-		case 'expression.binary.bitwise.or':
-			return expression_binary_bitwise_or$213(value);
-		case 'xor':
-		case 'expression.binary.bitwise.xor':
-			return expression_binary_bitwise_xor$213(value);
-		case 'matrix_multiply':
-		case 'expression.binary.matrix_multiply':
-			return expression_binary_matrix_multiply$213(value);
-		case 'left':
-		case 'expression.binary.shift.left':
-			return expression_binary_shift_left$213(value);
-		case 'right':
-		case 'expression.binary.shift.right':
-			return expression_binary_shift_right$213(value);
-		case 'call':
-		case 'expression.call':
-			return expression_call$227(value);
-		case 'call.member':
-		case 'expression.call.member':
-			return expression_call_member$227(value);
-		case 'collection.list':
-		case 'expression.collection.list':
-			return expression_collection_list$236(value);
-		case 'collection.map':
-		case 'expression.collection.map':
-			return expression_collection_map$239(value);
-		case 'collection.set':
-		case 'expression.collection.set':
-			return expression_collection_set$237(value);
-		case 'tuple':
-		case 'expression.collection.tuple':
-			return expression_collection_tuple$238(value);
-		case 'generator':
-		case 'expression.comprehension.generator':
-			return expression_comprehension_generator$244(value);
-		case 'comprehension.list':
-		case 'expression.comprehension.list':
-			return expression_comprehension_list$241(value);
-		case 'comprehension.map':
-		case 'expression.comprehension.map':
-			return expression_comprehension_map$242(value);
-		case 'comprehension.set':
-		case 'expression.comprehension.set':
-			return expression_comprehension_set$243(value);
-		case 'expression.member':
-			return expression_member$224(value);
-		case 'parenthesized':
-		case 'expression.parenthesized':
-			return expression_parenthesized$245(value);
-		case 'subscript':
-		case 'expression.subscript':
-			return expression_subscript$225(value);
-		case 'bitwise_not':
-		case 'expression.unary.bitwise_not':
-			return expression_unary_bitwise_not$214(value);
-		case 'negation':
-		case 'expression.unary.negation':
-			return expression_unary_negation$214(value);
-		case 'plus':
-		case 'expression.unary.plus':
-			return expression_unary_plus$214(value);
-		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords0, 'SplatType.type'));
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$234(value);
-		case 'false':
-		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
-		case 'true':
-		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
-		case 'ellipsis':
-		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
-		case 'null':
-		case 'literal.null':
-			return literal_null$71(value);
-		case 'float':
-		case 'literal.number.float':
-			return literal_number_float$102(value);
-		case 'leading_point':
-		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$103(value);
-		case 'scientific':
-		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$104(value);
-		case 'integer':
-		case 'literal.number.integer':
-			return literal_number_integer$101(value);
-		case 'big':
-		case 'literal.number.integer.big':
-			return literal_number_integer_big$99(value);
-		case 'big.binary':
-		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$95(value);
-		case 'big.hex':
-		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$91(value);
-		case 'big.octal':
-		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$93(value);
-		case 'integer.binary':
-		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$96(value);
-		case 'integer.hex':
-		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$92(value);
-		case 'imaginary':
-		case 'literal.number.integer.imaginary':
-			return literal_number_integer_imaginary$100(value);
-		case 'integer.octal':
-		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$94(value);
-		case 'string':
-		case 'literal.string':
-			return literal_string$251(value);
-		case 'bytes':
-		case 'literal.string.bytes':
-			return literal_string_bytes$251(value);
-		case 'bytes.multiline':
-		case 'literal.string.bytes.multiline':
-			return literal_string_bytes_multiline$251(value);
-		case 'bytes.raw':
-		case 'literal.string.bytes.raw':
-			return literal_string_bytes_raw$251(value);
-		case 'bytes.raw.multiline':
-		case 'literal.string.bytes.raw.multiline':
-			return literal_string_bytes_raw_multiline$251(value);
-		case 'concatenated':
-		case 'literal.string.concatenated':
-			return literal_string_concatenated$250(value);
-		case 'interpolated':
-		case 'literal.string.interpolated':
-			return literal_string_interpolated$251(value);
-		case 'deferred':
-		case 'literal.string.interpolated.deferred':
-			return literal_string_interpolated_deferred$251(value);
-		case 'deferred.multiline':
-		case 'literal.string.interpolated.deferred.multiline':
-			return literal_string_interpolated_deferred_multiline$251(value);
-		case 'deferred.raw':
-		case 'literal.string.interpolated.deferred.raw':
-			return literal_string_interpolated_deferred_raw$251(value);
-		case 'deferred.raw.multiline':
-		case 'literal.string.interpolated.deferred.raw.multiline':
-			return literal_string_interpolated_deferred_raw_multiline$251(value);
-		case 'interpolated.multiline':
-		case 'literal.string.interpolated.multiline':
-			return literal_string_interpolated_multiline$251(value);
-		case 'interpolated.raw':
-		case 'literal.string.interpolated.raw':
-			return literal_string_interpolated_raw$251(value);
-		case 'interpolated.raw.multiline':
-		case 'literal.string.interpolated.raw.multiline':
-			return literal_string_interpolated_raw_multiline$251(value);
-		case 'string.multiline':
-		case 'literal.string.multiline':
-			return literal_string_multiline$251(value);
-		case 'string.raw':
-		case 'literal.string.raw':
-			return literal_string_raw$251(value);
-		case 'string.raw.multiline':
-		case 'literal.string.raw.multiline':
-			return literal_string_raw_multiline$251(value);
-		case 'unicode':
-		case 'literal.string.unicode':
-			return literal_string_unicode$251(value);
-		case 'instantiation':
-		case 'type.expression.instantiation':
-			return type_expression_instantiation$231(value);
-		case 'nullable':
-		case 'type.expression.instantiation.nullable':
-			return type_expression_instantiation_nullable$231(value);
-		default:
-			return unbuilt('type.rest.type', value);
-	}
 };
 const argument_named$235 = (
 	input: ArmInput<PathInput<PythonMap, 'argument.named', 'named'>, argument_named$Slots>
@@ -91912,6 +91912,12 @@ const type_constrained$233 = (
 		constraint: type_constrained$233_constraint(input.constraint)
 	});
 };
+const type_element_spread$230 = (
+	input: ArmInput<PathInput<PythonMap, 'type.element.spread', 'spread'>, type_element_spread$Slots>
+): ReturnType<typeof b.splatType> => {
+	refuseUnheld('type.element.spread', input, ['type']);
+	return b.splatType(type_element_spread$230_type(input.type));
+};
 const type_expression_binary_logical_or$232 = (
 	input: ArmInput<PathInput<PythonMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 ): ReturnType<typeof b.unionType> => {
@@ -91984,12 +91990,6 @@ const type_primitive_integral$229 = (input: PathInput<PythonMap, 'type.primitive
 const type_primitive_string$229 = (input: PathInput<PythonMap, 'type.primitive.string'>): Built$Type.Bound => {
 	refuseUnheld('type.primitive.string', input);
 	return b.type(b.identifier('str'));
-};
-const type_rest$230 = (
-	input: ArmInput<PathInput<PythonMap, 'type.rest', 'rest'>, type_rest$Slots>
-): ReturnType<typeof b.splatType> => {
-	refuseUnheld('type.rest', input, ['type']);
-	return b.splatType(type_rest$230_type(input.type));
 };
 const argument_named = (
 	input: ArmInput<PathInput<PythonMap, 'argument.named'>, argument_named$Slots>
@@ -93394,6 +93394,12 @@ const type_constrained = (
 	refuseOtherPath('type.constrained', input);
 	return type_constrained$233(input);
 };
+const type_element_spread = (
+	input: ArmInput<PathInput<PythonMap, 'type.element.spread'>, type_element_spread$Slots>
+): ReturnType<typeof b.splatType> => {
+	refuseOtherPath('type.element.spread', input);
+	return type_element_spread$230(input);
+};
 const type_expression_binary_logical_or = (
 	input: ArmInput<PathInput<PythonMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 ): ReturnType<typeof b.unionType> => {
@@ -93432,12 +93438,6 @@ const type_primitive_integral = (input: PathInput<PythonMap, 'type.primitive.int
 const type_primitive_string = (input: PathInput<PythonMap, 'type.primitive.string'>): Built$Type.Bound => {
 	refuseOtherPath('type.primitive.string', input, ['str']);
 	return type_primitive_string$229(input);
-};
-const type_rest = (
-	input: ArmInput<PathInput<PythonMap, 'type.rest'>, type_rest$Slots>
-): ReturnType<typeof b.splatType> => {
-	refuseOtherPath('type.rest', input);
-	return type_rest$230(input);
 };
 const literal_boolean = (input: PathInput<PythonMap, 'literal.boolean'>) => {
 	refuseOtherPath('literal.boolean', input);
@@ -93657,6 +93657,7 @@ export const portableBuild = {
 	},
 	type: {
 		constrained: type_constrained,
+		element: { spread: type_element_spread },
 		expression: {
 			binary: { logical: { or: type_expression_binary_logical_or } },
 			instantiation: Object.assign(type_expression_instantiation, { nullable: type_expression_instantiation_nullable })
@@ -93666,7 +93667,6 @@ export const portableBuild = {
 			floating: { float64: type_primitive_floating_float64 },
 			integral: type_primitive_integral,
 			string: type_primitive_string
-		},
-		rest: type_rest
+		}
 	}
 };

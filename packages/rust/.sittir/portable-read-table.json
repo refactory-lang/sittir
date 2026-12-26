@@ -2866,6 +2866,7 @@
 		"type.expression": {
 			"ids": [
 				241,
+				239,
 				393,
 				392,
 				246,
@@ -2931,6 +2932,11 @@
 		"type.expression.instantiation.turbofish": {
 			"ids": [
 				247
+			]
+		},
+		"type.expression.member": {
+			"ids": [
+				239
 			]
 		},
 		"type.expression.parenthesized": {
@@ -3113,11 +3119,6 @@
 		"type.primitive.string": {
 			"ids": [
 				76
-			]
-		},
-		"type.qualified": {
-			"ids": [
-				239
 			]
 		}
 	},
@@ -10906,7 +10907,7 @@
 		],
 		"239": [
 			{
-				"path": "type.qualified",
+				"path": "type.expression.member",
 				"within": [],
 				"test": []
 			}

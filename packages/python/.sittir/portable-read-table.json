@@ -1960,6 +1960,17 @@
 				233
 			]
 		},
+		"type.element": {
+			"ids": [
+				230
+			],
+			"namespace": true
+		},
+		"type.element.spread": {
+			"ids": [
+				230
+			]
+		},
 		"type.expression": {
 			"ids": [
 				231,
@@ -2077,11 +2088,6 @@
 			"ids": [
 				316,
 				229
-			]
-		},
-		"type.rest": {
-			"ids": [
-				230
 			]
 		},
 		"type.union": {
@@ -3926,7 +3932,7 @@
 		],
 		"230": [
 			{
-				"path": "type.rest",
+				"path": "type.element.spread",
 				"within": [],
 				"test": []
 			}

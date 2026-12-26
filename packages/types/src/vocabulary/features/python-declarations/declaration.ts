@@ -12,11 +12,13 @@ export namespace Declaration {
 	export namespace Type {
 		export interface Class<G extends GrammarMap, K extends Under<'declaration.type.class'> = 'declaration.type.class'> {
 			readonly decorators?: Slot<G, K, 'decorators', V.Attribute.AnyWithExpression<G>>[];
+			readonly doc?: Slot<G, K, 'doc', V.Literal.String.Any<G>>;
 		}
 	}
 	export namespace Member {
 		export interface Method<G extends GrammarMap, K extends Under<'declaration.member.method'> = 'declaration.member.method'> {
 			readonly decorators?: Slot<G, K, 'decorators', V.Attribute.AnyWithExpression<G>>[];
+			readonly doc?: Slot<G, K, 'doc', V.Literal.String.Any<G>>;
 		}
 		export namespace Method {
 			export interface Class<G extends GrammarMap, K extends Under<'declaration.member.method.class'> = 'declaration.member.method.class'> extends SubKindOf<V.Declaration.Member.Method<G, K>, 'name'> {

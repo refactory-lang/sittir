@@ -871,10 +871,6 @@ export default grammar(enrich(base), wire({
 			}
 		],
 
-		ambient_declaration: {
-			'1/1': variant('global')
-		},
-		ambient_declaration_global: { 1: field('body') },
 
 		jsx_namespace_name: { 0: field('namespace'), 2: field('name') },
 
@@ -1203,10 +1199,11 @@ export default grammar(enrich(base), wire({
 			edit(copy('declaration', { name: '_case_clause_declaration' }), { '.': narrow.except(match('using_declaration'), match('import_alias')) })
 		),
 		ambient_declaration: reauthored('accepts-invalid-syntax', [...DOUBLED_DECLARE_WITNESSES, ...DECLARE_USING_WITNESSES, ...FLOW_MODULE_EXPORTS_WITNESSES], ($, original) =>
-			edit(original, { '1/0': $._declaration_after_declare, 1: narrow.except(match('ambient_declaration_arm')) })
+			edit(original, { '1/0': $._declaration_after_declare, '1/1': $.global_module_declaration, 1: narrow.except(match('ambient_declaration_arm')) })
 		),
+		global_module_declaration: vocabulary(($) => seq('global', field('body', $.statement_block))),
 		module: reauthored('rejects-valid-syntax', GLOBAL_AUGMENTATION_WITNESSES, ($, original) => edit(original, { 1: edit(copy('_module'), { 'body:/0': $.module_block }) })),
-		module_block: vocabulary(($) => prec.right(seq('{', field('statements', repeat(choice($.statement, $.ambient_declaration_global))), '}', field('terminator', optional($._automatic_semicolon))))),
+		module_block: vocabulary(($) => prec.right(seq('{', field('statements', repeat(choice($.statement, $.global_module_declaration))), '}', field('terminator', optional($._automatic_semicolon))))),
 		_declaration_without_using: vocabulary(() => edit(copy('declaration', { name: '_declaration_without_using' }), { '.': narrow.except(match('using_declaration')) })),
 		_declaration_after_declare: vocabulary(() => edit(copy('declaration', { name: '_declaration_after_declare' }), { '.': narrow.except(match('ambient_declaration'), match('using_declaration')) })),
 		_declaration_after_default: vocabulary(() =>

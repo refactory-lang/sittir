@@ -1313,7 +1313,7 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'type.dynamic.bare':
 			return { kinds: [248] };
 		case 'type.expression':
-			return { kinds: [241, 243, 244, 246, 247, 252, 365, 367, 392, 393, 398, 399, 437, 501] };
+			return { kinds: [239, 241, 243, 244, 246, 247, 252, 365, 367, 392, 393, 398, 399, 437, 501] };
 		case 'type.expression.call':
 			return { kinds: [501] };
 		case 'type.expression.call.macro':
@@ -1332,6 +1332,8 @@ export const queryPaths: QueryPaths = (path: string) => {
 			return { kinds: [246, 247] };
 		case 'type.expression.instantiation.turbofish':
 			return { kinds: [247] };
+		case 'type.expression.member':
+			return { kinds: [239] };
 		case 'type.expression.parenthesized':
 			return { kinds: [365, 437] };
 		case 'type.expression.reference':
@@ -1378,8 +1380,6 @@ export const queryPaths: QueryPaths = (path: string) => {
 			return { kinds: [254] };
 		case 'type.primitive.string':
 			return { kinds: [76] };
-		case 'type.qualified':
-			return { kinds: [239] };
 		default:
 			return undefined;
 	}

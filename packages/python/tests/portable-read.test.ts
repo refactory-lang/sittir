@@ -255,7 +255,7 @@ describe('the portable read', () => {
 
 	it('reads an unpacked generic type argument as the rest type of the generic, and an unpacked name as the rest type of the name', () => {
 		const typeOf = (source: string) => (firstOf(source) as Read).type;
-		const unpacked = (type: unknown) => ({ $path: 'type.rest', type });
+		const unpacked = (type: unknown) => ({ $path: 'type.element.spread', type });
 		expect(typeOf('x: tuple[int, *tuple[str, ...]]')).toEqual({
 			$path: 'type.expression.instantiation',
 			type: 'tuple',

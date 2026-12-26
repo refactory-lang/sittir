@@ -177,8 +177,8 @@
 (type_parameter default: (default_type (_) @default))
 (type_parameter constraint: (constraint type: (_) @bounds))
 (ambient_declaration "declare" @ambient (_) @element)
-(ambient_declaration_global) @declaration.module.global
-(ambient_declaration_global body: (statement_block statements: (_) @statements))
+(global_module_declaration) @declaration.module.global
+(global_module_declaration body: (statement_block statements: (_) @statements))
 (internal_module) @declaration.module
 (internal_module body: (statement_block statements: (_) @statements))
 (module) @declaration.module.external
@@ -543,7 +543,7 @@
 (type_predicate name: (_) @parameter)
 (readonly_type) @type.expression.unary.readonly
 (optional_type) @type.optional
-(rest_type) @type.rest
+(rest_type) @type.element.spread
 (parenthesized_type) @type.expression.parenthesized
 (template_literal_type) @type.template
 (index_type_query) @type.expression.unary.keyof
@@ -633,6 +633,9 @@
 ["async" "static" "readonly" "abstract" "declare" "override"] @keyword.modifier
 ["public" "private" "protected"] @keyword.visibility
 ["typeof" "instanceof" "in" "of" "as" "new" "delete" "void"] @keyword.operator
+(index_type_query "keyof" @type.keyword.operator)
+(readonly_type "readonly" @type.keyword.operator)
+(type_query "typeof" @type.keyword.operator)
 ["(" ")" "[" "]" "{" "}"] @punctuation.bracket
 ["," ";" ":" "." "?." "=>"] @punctuation.delimiter
 

@@ -1796,6 +1796,11 @@ declare module './declaration.ts' {
 					features.ArrayDimensions,
 					arrayDimensions.Declaration.Member.Method<G, K>['dimensions']
 				>;
+				readonly doc?: gate.In<
+					G,
+					features.PythonDeclarations,
+					pythonDeclarations.Declaration.Member.Method<G, K>['doc']
+				>;
 				readonly extern?: gate.In<
 					G,
 					features.ForeignFunctionInterface,
@@ -2686,6 +2691,7 @@ declare module './declaration.ts' {
 					features.PythonDeclarations,
 					pythonDeclarations.Declaration.Type.Class<G, K>['decorators']
 				>;
+				readonly doc?: gate.In<G, features.PythonDeclarations, pythonDeclarations.Declaration.Type.Class<G, K>['doc']>;
 				readonly extends?: gate.In<
 					G,
 					features.SingleInheritance,
@@ -6354,7 +6360,14 @@ declare module './type.ts' {
 					arrayCreationExpressions.Type.Element.Dimension<G, K>['length']
 				>;
 			}
-			type Any<G extends GrammarMap> = V.Type.Element.Attributed<G> | V.Type.Element.Dimension<G>;
+			interface Spread<
+				G extends GrammarMap,
+				K extends gate.Under<'type.element.spread'> = 'type.element.spread'
+			> extends unionTypes.Type.Element.Spread<G, K> {}
+			type Any<G extends GrammarMap> =
+				| V.Type.Element.Attributed<G>
+				| V.Type.Element.Dimension<G>
+				| V.Type.Element.Spread<G>;
 		}
 		namespace Expression {
 			namespace Binary {
@@ -6486,6 +6499,10 @@ declare module './type.ts' {
 					| V.Type.Expression.Instantiation.Nullable<G>
 					| V.Type.Expression.Instantiation.Turbofish<G>;
 			}
+			interface Member<
+				G extends GrammarMap,
+				K extends gate.Under<'type.expression.member'> = 'type.expression.member'
+			> extends systemsTypes.Type.Expression.Member<G, K> {}
 			interface Parenthesized<
 				G extends GrammarMap,
 				K extends gate.Under<'type.expression.parenthesized'> = 'type.expression.parenthesized'
@@ -6568,6 +6585,7 @@ declare module './type.ts' {
 				| V.Type.Expression.Instantiation<G>
 				| V.Type.Expression.Instantiation.Nullable<G>
 				| V.Type.Expression.Instantiation.Turbofish<G>
+				| V.Type.Expression.Member<G>
 				| V.Type.Expression.Parenthesized<G>
 				| V.Type.Expression.Reference<G>
 				| V.Type.Expression.Reference.Raw<G>
@@ -6709,15 +6727,7 @@ declare module './type.ts' {
 				| V.Type.Primitive.Unknown<G>
 				| V.Type.Primitive.Void<G>;
 		}
-		interface Qualified<
-			G extends GrammarMap,
-			K extends gate.Under<'type.qualified'> = 'type.qualified'
-		> extends systemsTypes.Type.Qualified<G, K> {}
 		type Receiver<G extends GrammarMap> = typedReceivers.Type.Receiver<G>;
-		interface Rest<G extends GrammarMap, K extends gate.Under<'type.rest'> = 'type.rest'> extends unionTypes.Type.Rest<
-			G,
-			K
-		> {}
 		interface Template<
 			G extends GrammarMap,
 			K extends gate.Under<'type.template'> = 'type.template'
@@ -6740,6 +6750,7 @@ declare module './type.ts' {
 			| V.Type.Dynamic.Bare<G>
 			| V.Type.Element.Attributed<G>
 			| V.Type.Element.Dimension<G>
+			| V.Type.Element.Spread<G>
 			| V.Type.Expression<G>
 			| V.Type.Expression.Binary.Logical.And<G>
 			| V.Type.Expression.Binary.Logical.Or<G>
@@ -6756,6 +6767,7 @@ declare module './type.ts' {
 			| V.Type.Expression.Instantiation<G>
 			| V.Type.Expression.Instantiation.Nullable<G>
 			| V.Type.Expression.Instantiation.Turbofish<G>
+			| V.Type.Expression.Member<G>
 			| V.Type.Expression.Parenthesized<G>
 			| V.Type.Expression.Reference<G>
 			| V.Type.Expression.Reference.Raw<G>
@@ -6802,9 +6814,7 @@ declare module './type.ts' {
 			| V.Type.Primitive.Unchecked<G>
 			| V.Type.Primitive.Unknown<G>
 			| V.Type.Primitive.Void<G>
-			| V.Type.Qualified<G>
 			| V.Type.Receiver<G>
-			| V.Type.Rest<G>
 			| V.Type.Template<G>
 			| V.Type.Union<G>
 			| V.Type.Wildcard<G>;
@@ -8681,6 +8691,7 @@ declare module './map.ts' {
 		readonly 'type.dynamic.bare': gate.In<G, features.BareTraitObjects, V.Type.Dynamic.Bare<G>>;
 		readonly 'type.element.attributed': gate.In<G, features.AttributedTypes, V.Type.Element.Attributed<G>>;
 		readonly 'type.element.dimension': gate.In<G, features.ArrayDimensions, V.Type.Element.Dimension<G>>;
+		readonly 'type.element.spread': gate.In<G, features.UnionTypes, V.Type.Element.Spread<G>>;
 		readonly 'type.expression': V.Type.Expression<G>;
 		readonly 'type.expression.binary.logical.and': gate.In<
 			G,
@@ -8733,6 +8744,7 @@ declare module './map.ts' {
 			features.SystemsTypes,
 			V.Type.Expression.Instantiation.Turbofish<G>
 		>;
+		readonly 'type.expression.member': gate.In<G, features.SystemsTypes, V.Type.Expression.Member<G>>;
 		readonly 'type.expression.parenthesized': gate.In<G, features.StaticTypes, V.Type.Expression.Parenthesized<G>>;
 		readonly 'type.expression.reference': gate.In<G, features.SystemsTypes, V.Type.Expression.Reference<G>>;
 		readonly 'type.expression.reference.raw': gate.In<G, features.SystemsTypes, V.Type.Expression.Reference.Raw<G>>;
@@ -8812,9 +8824,7 @@ declare module './map.ts' {
 		readonly 'type.primitive.unchecked': gate.In<G, features.TypeAlgebra, V.Type.Primitive.Unchecked<G>>;
 		readonly 'type.primitive.unknown': gate.In<G, features.TypeAlgebra, V.Type.Primitive.Unknown<G>>;
 		readonly 'type.primitive.void': gate.In<G, features.TypeAlgebra, V.Type.Primitive.Void<G>>;
-		readonly 'type.qualified': gate.In<G, features.SystemsTypes, V.Type.Qualified<G>>;
 		readonly 'type.receiver': gate.In<G, features.TypedReceivers, V.Type.Receiver<G>>;
-		readonly 'type.rest': gate.In<G, features.UnionTypes, V.Type.Rest<G>>;
 		readonly 'type.template': gate.In<G, features.TypeAlgebra, V.Type.Template<G>>;
 		readonly 'type.wildcard': gate.In<G, features.WildcardTypes, V.Type.Wildcard<G>>;
 	}

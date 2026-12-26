@@ -887,6 +887,10 @@ export const queryPaths: QueryPaths = (path: string) => {
 			};
 		case 'type.constrained':
 			return { kinds: [233] };
+		case 'type.element':
+			return { kinds: [230] };
+		case 'type.element.spread':
+			return { kinds: [230] };
 		case 'type.expression':
 			return { kinds: [231, 232] };
 		case 'type.expression.binary':
@@ -920,8 +924,6 @@ export const queryPaths: QueryPaths = (path: string) => {
 			return { kinds: [229, 316], reads: reads100 };
 		case 'type.primitive.string':
 			return { kinds: [229, 316], reads: reads101 };
-		case 'type.rest':
-			return { kinds: [230] };
 		case 'type.union':
 			return { kinds: [232] };
 		default:

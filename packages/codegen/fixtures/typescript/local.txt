@@ -1486,7 +1486,7 @@ declare global { let x: number; }
       (string_double
         (string_fragment))
       (module_block
-        (ambient_declaration_global
+        (global_module_declaration
           (statement_block
             (lexical_declaration
               (variable_declarator_plain
@@ -1507,7 +1507,7 @@ declare global { let x: number; }
                 (identifier)))
             (string_double
               (string_fragment))))
-        (ambient_declaration_global
+        (global_module_declaration
           (statement_block
             (interface_declaration
               (identifier)
@@ -1541,7 +1541,7 @@ declare global { let x: number; }
               (automatic_semicolon))))
         (automatic_semicolon))))
   (ambient_declaration
-    (ambient_declaration_global
+    (global_module_declaration
       (statement_block
         (lexical_declaration
           (variable_declarator_plain

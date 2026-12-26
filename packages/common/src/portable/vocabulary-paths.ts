@@ -649,6 +649,7 @@ export const vocabularyPaths = /* @__PURE__ */ Object.freeze([
 	'type.dynamic.bare',
 	'type.element.attributed',
 	'type.element.dimension',
+	'type.element.spread',
 	'type.expression',
 	'type.expression.binary.logical.and',
 	'type.expression.binary.logical.or',
@@ -665,6 +666,7 @@ export const vocabularyPaths = /* @__PURE__ */ Object.freeze([
 	'type.expression.instantiation',
 	'type.expression.instantiation.nullable',
 	'type.expression.instantiation.turbofish',
+	'type.expression.member',
 	'type.expression.parenthesized',
 	'type.expression.reference',
 	'type.expression.reference.raw',
@@ -708,9 +710,7 @@ export const vocabularyPaths = /* @__PURE__ */ Object.freeze([
 	'type.primitive.unchecked',
 	'type.primitive.unknown',
 	'type.primitive.void',
-	'type.qualified',
 	'type.receiver',
-	'type.rest',
 	'type.template',
 	'type.wildcard'
 ] as const);

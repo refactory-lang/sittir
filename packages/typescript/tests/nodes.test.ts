@@ -1922,7 +1922,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('ambient_declaration', () => {
 		it('factory produces correct type', () => {
 			const node = ir.ambientDeclaration({
-				$type: TSKindId.AmbientDeclarationGlobal,
+				$type: TSKindId.GlobalModuleDeclaration,
 				body: { $type: TSKindId.StatementBlock, statements: [] } as never
 			} as never);
 			expect(node.$type).toBe(TSKindId.AmbientDeclaration);
@@ -1930,7 +1930,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.ambientDeclaration({
-				$type: TSKindId.AmbientDeclarationGlobal,
+				$type: TSKindId.GlobalModuleDeclaration,
 				body: { $type: TSKindId.StatementBlock, statements: [] } as never
 			} as never);
 			const rendered = node.$render!();
@@ -2075,10 +2075,13 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			expect((node as any).content()?.$type).toBe(TSKindId.InterfaceDeclaration);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
-		it('global builds the parent', () => {
-			const node = ir.ambientDeclaration.global({ $type: TSKindId.StatementBlock, statements: [] } as never);
+		it('globalModuleDeclaration builds the parent', () => {
+			const node = ir.ambientDeclaration.globalModuleDeclaration({
+				$type: TSKindId.StatementBlock,
+				statements: []
+			} as never);
 			expect(node.$type).toBe(TSKindId.AmbientDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.AmbientDeclarationGlobal);
+			expect((node as any).content()?.$type).toBe(TSKindId.GlobalModuleDeclaration);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 	});
@@ -3227,6 +3230,27 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
+	describe('global_module_declaration', () => {
+		it('factory produces correct type', () => {
+			const node = ir.globalModuleDeclaration({
+				$type: TSKindId.StatementBlock,
+				statements: [],
+				terminator: TSKindId.AutomaticSemicolon
+			} as never);
+			expect(node.$type).toBe(TSKindId.GlobalModuleDeclaration);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.globalModuleDeclaration({
+				$type: TSKindId.StatementBlock,
+				statements: [],
+				terminator: TSKindId.AutomaticSemicolon
+			} as never);
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
 	describe('module_block', () => {
 		it('factory produces correct type', () => {
 			const node = ir.moduleBlock();
@@ -4297,7 +4321,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('ambient builds the parent', () => {
 			const node = ir.exportStatementDefaultDeclaration.ambient({
 				content: {
-					$type: TSKindId.AmbientDeclarationGlobal,
+					$type: TSKindId.GlobalModuleDeclaration,
 					body: { $type: TSKindId.StatementBlock, statements: [] } as never
 				} as never
 			});
@@ -4489,8 +4513,8 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			expect((node as any).content()?.$type).toBe(TSKindId.AmbientDeclaration);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
-		it('ambient.global builds the parent', () => {
-			const node = ir.exportStatementDefaultDeclaration.ambient.global({
+		it('ambient.globalModuleDeclaration builds the parent', () => {
+			const node = ir.exportStatementDefaultDeclaration.ambient.globalModuleDeclaration({
 				content: [{ $type: TSKindId.StatementBlock, statements: [] } as never]
 			});
 			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);

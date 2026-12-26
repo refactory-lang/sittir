@@ -376,6 +376,9 @@ export const buildCatchClauseGroup = /* @__PURE__ */ dispatched(
 export const buildGetAccessorSignature = /* @__PURE__ */ dispatched(
 	() => records()?.buildGetAccessorSignature ?? O.buildGetAccessorSignature
 );
+export const buildGlobalModuleDeclaration = /* @__PURE__ */ dispatched(
+	() => records()?.buildGlobalModuleDeclaration ?? O.buildGlobalModuleDeclaration
+);
 export const buildModuleBlock = /* @__PURE__ */ dispatched(() => records()?.buildModuleBlock ?? O.buildModuleBlock);
 export const buildImportAttributeElements = /* @__PURE__ */ dispatched(
 	() => records()?.buildImportAttributeElements ?? O.buildImportAttributeElements
@@ -455,9 +458,6 @@ export const buildClassBodyMemberMethodSig = /* @__PURE__ */ dispatched(
 );
 export const buildClassBodyMemberDeclaration = /* @__PURE__ */ dispatched(
 	() => records()?.buildClassBodyMemberDeclaration ?? O.buildClassBodyMemberDeclaration
-);
-export const buildAmbientDeclarationGlobal = /* @__PURE__ */ dispatched(
-	() => records()?.buildAmbientDeclarationGlobal ?? O.buildAmbientDeclarationGlobal
 );
 export const buildImportStatementClause = /* @__PURE__ */ dispatched(
 	() => records()?.buildImportStatementClause ?? O.buildImportStatementClause
@@ -812,6 +812,7 @@ export const _factoryMap = {
 	import_clause_group: buildImportClauseGroup,
 	catch_clause_group: buildCatchClauseGroup,
 	_get_accessor_signature: buildGetAccessorSignature,
+	global_module_declaration: buildGlobalModuleDeclaration,
 	module_block: buildModuleBlock,
 	import_attribute_elements: buildImportAttributeElements,
 	import_type_attributes: buildImportTypeAttributes,
@@ -846,7 +847,6 @@ export const _factoryMap = {
 	class_body_member_method: buildClassBodyMemberMethod,
 	class_body_member_method_sig: buildClassBodyMemberMethodSig,
 	class_body_member_declaration: buildClassBodyMemberDeclaration,
-	ambient_declaration_global: buildAmbientDeclarationGlobal,
 	import_statement_clause: buildImportStatementClause,
 	yield_expression_delegate: buildYieldExpressionDelegate,
 	optional_chain_marker: buildOptionalChainMarker,

@@ -128,3 +128,6 @@ export const importedExport: ImportSpecifier = { $path: 'declaration.import.spec
 // @ts-expect-error a specifier names an export of the statement's module, and a path belongs to rust's import trees
 export const importedPath: ImportSpecifier = { $path: 'declaration.import.specifier', path: dottedRead, name: 'y' };
 export const importedModule: V.BuildInput<PythonMap, 'declaration.import.namespace'> = { $path: 'declaration.import.namespace', module: dottedRead, name: 'n' };
+
+type HoldsDoc<P extends 'declaration.function' | 'declaration.member.method' | 'declaration.type.class'> = 'doc' extends keyof V.BuildInput<PythonMap, P> ? true : false;
+export type DocstringHolders = Expect<[HoldsDoc<'declaration.function'>, HoldsDoc<'declaration.member.method'>, HoldsDoc<'declaration.type.class'>] extends [true, true, true] ? true : false>;

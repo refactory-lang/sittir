@@ -2386,10 +2386,10 @@
       }
     },
     "bracketed_type": {
-      "vocab": "type.qualified",
+      "vocab": "type.expression.member",
       "read": [
         {
-          "vocab": "type.qualified",
+          "vocab": "type.expression.member",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -25441,14 +25441,14 @@
       },
       {
         "depth": 2,
-        "paths": 74,
-        "kinds": 106,
+        "paths": 73,
+        "kinds": 105,
         "refinements": 4
       },
       {
         "depth": 3,
-        "paths": 113,
-        "kinds": 111,
+        "paths": 114,
+        "kinds": 112,
         "refinements": 64
       },
       {

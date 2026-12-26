@@ -8452,10 +8452,10 @@
       ]
     },
     "splat_type": {
-      "vocab": "type.rest",
+      "vocab": "type.element.spread",
       "read": [
         {
-          "vocab": "type.rest",
+          "vocab": "type.element.spread",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -10629,13 +10629,13 @@
       {
         "depth": 2,
         "paths": 65,
-        "kinds": 63,
+        "kinds": 62,
         "refinements": 1
       },
       {
         "depth": 3,
-        "paths": 75,
-        "kinds": 61,
+        "paths": 76,
+        "kinds": 62,
         "refinements": 34
       },
       {

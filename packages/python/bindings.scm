@@ -337,7 +337,7 @@
 (constrained_type) @type.constrained
 (member_type) @identifier.qualified
 (member_type base_type: (_) @qualifier)
-(splat_type) @type.splat
+(splat_type) @type.element.splat
 (splat_type type: (_) @type)
 
 ; ── literal ────────────────────────────────────────────────────────────────────

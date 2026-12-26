@@ -159,11 +159,11 @@ describe('deriveVocabulary', () => {
 		expect(d.uncaptured).toEqual([]);
 	});
 	it('keeps rest-type markers out of the portable slots without losing the held type', () => {
-		const rest = levelSlots(d, 'type.rest');
+		const rest = levelSlots(d, 'type.element.spread');
 		expect(rest.has('type')).toBe(true);
 		for (const grammar of ['python', 'typescript']) expect(rest.get('type')?.grammars.has(grammar), grammar).toBe(true);
 		expect(rest.has('operator')).toBe(false);
-		expect(levelSlots(d, 'type.rest.map').has('operator')).toBe(false);
+		expect(levelSlots(d, 'type.element.spread.map').has('operator')).toBe(false);
 	});
 	it('keeps bounds introducers out of the portable slots without losing the bounds', () => {
 		expect([...levelSlots(d, 'clause.bounds').keys()]).toEqual([]);
@@ -213,6 +213,7 @@ describe('deriveVocabulary', () => {
 			'declaration.member.accessor.setter.signature',
 			'declaration.member.accessor.setter.signature.abstract',
 			'declaration.member.constructor',
+			'declaration.member.constructor.signature',
 			'declaration.member.field',
 			'declaration.member.method',
 			'declaration.member.method.signature',

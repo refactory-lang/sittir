@@ -1576,6 +1576,9 @@ const tree = (path: any, namespace: any) => ({
 		reads95,
 		{
 			constrained: path('type.constrained', (kind: number) => kind === 233),
+			element: namespace('type.element', (kind: number) => kind === 230, {
+				spread: path('type.element.spread', (kind: number) => kind === 230)
+			}),
 			expression: path('type.expression', (kind: number) => kind === 231 || kind === 232, {
 				binary: namespace('type.expression.binary', (kind: number) => kind === 232, {
 					logical: namespace('type.expression.binary.logical', (kind: number) => kind === 232, {
@@ -1604,7 +1607,6 @@ const tree = (path: any, namespace: any) => ({
 				},
 				texts4
 			),
-			rest: path('type.rest', (kind: number) => kind === 230),
 			union: namespace('type.union', (kind: number) => kind === 232)
 		},
 		texts4

@@ -430,28 +430,6 @@
 			"field": "ambient_declaration_after"
 		}
 	],
-	"ambient_declaration_global": [
-		{
-			"kind": "seam",
-			"field": "ambient_declaration_global_before"
-		},
-		{
-			"kind": "text",
-			"text": "global"
-		},
-		{
-			"kind": "seam",
-			"field": "global_keyword_after"
-		},
-		{
-			"kind": "slot",
-			"name": "body"
-		},
-		{
-			"kind": "seam",
-			"field": "ambient_declaration_global_after"
-		}
-	],
 	"and_type_expression": [
 		{
 			"kind": "seam",
@@ -4026,6 +4004,28 @@
 		{
 			"kind": "seam",
 			"field": "generic_type_after"
+		}
+	],
+	"global_module_declaration": [
+		{
+			"kind": "seam",
+			"field": "global_module_declaration_before"
+		},
+		{
+			"kind": "text",
+			"text": "global"
+		},
+		{
+			"kind": "seam",
+			"field": "global_keyword_after"
+		},
+		{
+			"kind": "slot",
+			"name": "body"
+		},
+		{
+			"kind": "seam",
+			"field": "global_module_declaration_after"
 		}
 	],
 	"hash_bang_line": [

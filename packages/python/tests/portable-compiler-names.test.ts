@@ -174,7 +174,7 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['Y38', 'with (a, b)[0]:\n    pass\n', 'statement.resource', { resources: [{ $path: 'element.resource', value: { $path: 'expression.subscript', object: { $path: 'expression.collection.tuple', elements: ['a', 'b'] } } }] }, []],
 	['Y38', 'with (b, x := a) as d:\n    pass\n', 'statement.resource', { resources: [{ $path: 'element.resource', value: { $path: 'expression.collection.tuple', elements: ['b', { $path: 'expression.assignment', left: 'x', right: 'a' }] }, target: 'd' }] }, []],
 	['Y38', 'with (x := a):\n    pass\n', 'statement.resource', { resources: [{ $path: 'element.resource', value: { $path: 'expression.parenthesized', expression: { $path: 'expression.assignment', left: 'x', right: 'a' } } }] }, []],
-	['Y38', 'def f(*args: *a.b):\n    pass\n', 'type.rest', { type: { $path: 'expression.member', object: 'a', property: 'b' } }, []]
+	['Y38', 'def f(*args: *a.b):\n    pass\n', 'type.element.spread', { type: { $path: 'expression.member', object: 'a', property: 'b' } }, []]
 ];
 
 const refused: ReadonlyArray<readonly [row: string, source: string]> = [

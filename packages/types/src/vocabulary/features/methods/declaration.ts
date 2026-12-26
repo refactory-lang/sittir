@@ -10,8 +10,6 @@ export namespace Declaration {
 			readonly $path: K;
 			readonly default?: Flag;
 			// rt only
-			readonly doc?: Slot<G, K, 'doc', V.Literal.String.Any<G>>;
-			// pt only
 			readonly name: Slot<G, K, 'name', V.Expression.Any<G> | string>;
 			readonly parameters: Slot<G, K, 'parameters', V.Declaration.Parameter.AnyWithPattern<G> | V.Declaration.Parameter.AnyWithType<G> | string>[];
 			readonly statements?: Slot<G, K, 'statements', V.Statement.Any<G>>[];

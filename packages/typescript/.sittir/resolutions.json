@@ -1,5 +1,5 @@
 {
-	"grammarHash": "750b34218b0362aefddfed0e5288c772a1f98bde504864f0e8545851bdacc1b1",
+	"grammarHash": "24b92c66087e5f80534d0f0673268bb9071ba078e9286efa6300d0b011a81717",
 	"resolutions": [
 		{"resolution":{"kind":"AddConflict","symbols":["_for_header","primary_expression"]},"step":"upstream-declared","sourceChains":[["_for_header"],["primary_expression"]],"conflict":{"symbolSequence":["'for'","'('","parenthesized_expression"],"lookahead":"'in'","interpretations":["primary_expression","_for_header"]}},
 		{"resolution":{"kind":"AddConflict","symbols":["_formal_parameter","_formal_parameter_without_receiver"]},"step":"default","sourceChains":[["_formal_parameter"],["_formal_parameter_without_receiver"]],"conflict":{"symbolSequence":["'<'","'('","'('","'('","optional_parameter"],"lookahead":"','","interpretations":["_formal_parameter","_formal_parameter_without_receiver"]}},
@@ -71,7 +71,7 @@
 		{"resolution":{"kind":"AddConflict","symbols":["using_declaration","primary_expression"]},"step":"default","sourceChains":[["using_declaration"],["primary_expression"]],"conflict":{"symbolSequence":["'using'"],"lookahead":"'['","interpretations":["using_declaration","using_declaration","primary_expression"]}}
 	],
 	"bound": {
-		"grammarHash": "20ca4984c65bb4ade3233d34095180eab201ae49d84eeeeaf4e8d135002d6077",
+		"grammarHash": "d3630bec16030a5d16dc77e2f8f64f39256de259420390e82ecaae9c1ab236cd",
 		"resolutions": [
 			{"resolution":{"kind":"AddConflict","symbols":["class","_parameter_name_set_accessor_signature"]},"step":"default","sourceChains":[["class"],["_parameter_name_set_accessor_signature","_parameter_name"]],"conflict":{"symbolSequence":["'{'","'set'","_property_name","'('","decorator"],"lookahead":"'class'","interpretations":["class_repeat1","class_body_member_method_repeat1"]}},
 			{"resolution":{"kind":"AddConflict","symbols":["class_body_member_method","public_field_definition_plain","public_field_definition_accessor","public_field_definition_accessor_definite"]},"step":"default","sourceChains":[["class_body_member_method","_class_body_member"],["public_field_definition_plain","public_field_definition"],["public_field_definition_accessor","public_field_definition"],["public_field_definition_accessor_definite","public_field_definition"]],"conflict":{"symbolSequence":["'class'","'{'","decorator"],"lookahead":"'export'","interpretations":["class_repeat1","class_body_member_method_repeat1"]}},

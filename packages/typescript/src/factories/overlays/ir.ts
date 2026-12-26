@@ -146,6 +146,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly types: Builders['buildTypes'];
 	readonly typeParametersElements: Builders['buildTypeParametersElements'];
 	readonly tupleTypeMembers: Builders['buildTupleTypeMembers'];
+	readonly globalModuleDeclaration: Builders['buildGlobalModuleDeclaration'];
 	readonly moduleBlock: Builders['buildModuleBlock'];
 	readonly importAttributeElements: Builders['buildImportAttributeElements'];
 	readonly importTypeAttributes: Builders['buildImportTypeAttributes'];
@@ -929,10 +930,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	);
 	const ambientDeclaration$interface: Overlay.Routes<Builders>['ambientDeclaration$interface'] =
 		K.ambientDeclaration$interface(F.buildAmbientDeclaration, $at('buildInterfaceDeclaration'));
-	const ambientDeclaration$global: Overlay.Routes<Builders>['ambientDeclaration$global'] = K.ambientDeclaration$global(
-		F.buildAmbientDeclaration,
-		$at('buildAmbientDeclarationGlobal')
-	);
+	const ambientDeclaration$globalModuleDeclaration: Overlay.Routes<Builders>['ambientDeclaration$globalModuleDeclaration'] =
+		K.ambientDeclaration$globalModuleDeclaration(F.buildAmbientDeclaration, $at('buildGlobalModuleDeclaration'));
 	const ambientDeclaration$importAlias$entityName: Overlay.Routes<Builders>['ambientDeclaration$importAlias$entityName'] =
 		K.ambientDeclaration$importAlias$entityName(F.buildAmbientDeclaration, importAlias.entityName);
 	const ambientDeclaration$importAlias$externalModuleReference: Overlay.Routes<Builders>['ambientDeclaration$importAlias$externalModuleReference'] =
@@ -958,7 +957,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 				entityName: ambientDeclaration$importAlias$entityName,
 				externalModuleReference: ambientDeclaration$importAlias$externalModuleReference
 			} as const),
-			global: ambientDeclaration$global
+			globalModuleDeclaration: ambientDeclaration$globalModuleDeclaration
 		} as const)
 	);
 	const exportStatementDefaultDeclaration$function: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$function'] =
@@ -1098,10 +1097,10 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			$at('buildExportStatementDefaultDeclaration'),
 			ambientDeclaration.interface
 		);
-	const exportStatementDefaultDeclaration$ambient$global: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$global'] =
-		K.exportStatementDefaultDeclaration$ambient$global(
+	const exportStatementDefaultDeclaration$ambient$globalModuleDeclaration: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$globalModuleDeclaration'] =
+		K.exportStatementDefaultDeclaration$ambient$globalModuleDeclaration(
 			$at('buildExportStatementDefaultDeclaration'),
-			ambientDeclaration.global
+			ambientDeclaration.globalModuleDeclaration
 		);
 	const exportStatementDefaultDeclaration$ambient$importAlias$entityName: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$importAlias$entityName'] =
 		K.exportStatementDefaultDeclaration$ambient$importAlias$entityName(
@@ -1195,7 +1194,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 							entityName: exportStatementDefaultDeclaration$ambient$importAlias$entityName,
 							externalModuleReference: exportStatementDefaultDeclaration$ambient$importAlias$externalModuleReference
 						} as const),
-						global: exportStatementDefaultDeclaration$ambient$global
+						globalModuleDeclaration: exportStatementDefaultDeclaration$ambient$globalModuleDeclaration
 					} as const)
 				),
 				default: Object.freeze(
@@ -1627,6 +1626,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		types: $at('buildTypes'),
 		typeParametersElements: $at('buildTypeParametersElements'),
 		tupleTypeMembers: $at('buildTupleTypeMembers'),
+		globalModuleDeclaration: $at('buildGlobalModuleDeclaration'),
 		moduleBlock: $at('buildModuleBlock'),
 		importAttributeElements: $at('buildImportAttributeElements'),
 		importTypeAttributes: $at('buildImportTypeAttributes'),

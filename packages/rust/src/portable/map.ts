@@ -28230,7 +28230,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
 				| V.Read<RustMap, 'type.expression.instantiation.turbofish'>
-				| V.Read<RustMap, 'type.qualified'>
+				| V.Read<RustMap, 'type.expression.member'>
 				| 'crate'
 				| 'self'
 				| 'super';
@@ -28244,7 +28244,7 @@ export interface RustMap extends V.GrammarMap {
 								| V.Text<RustMap, 'identifier'>
 								| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 								| V.Read<RustMap, 'type.expression.instantiation.turbofish'>
-								| V.Read<RustMap, 'type.qualified'>
+								| V.Read<RustMap, 'type.expression.member'>
 								| 'crate'
 								| 'super';
 						}
@@ -28259,7 +28259,7 @@ export interface RustMap extends V.GrammarMap {
 								| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 								| V.Read<RustMap, 'type.expression.instantiation'>
 								| V.Read<RustMap, 'type.expression.instantiation.turbofish'>
-								| V.Read<RustMap, 'type.qualified'>
+								| V.Read<RustMap, 'type.expression.member'>
 								| 'crate'
 								| 'super';
 						}
@@ -28274,7 +28274,7 @@ export interface RustMap extends V.GrammarMap {
 							| V.Text<RustMap, 'identifier'>
 							| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 							| V.Read<RustMap, 'type.expression.instantiation.turbofish'>
-							| V.Read<RustMap, 'type.qualified'>
+							| V.Read<RustMap, 'type.expression.member'>
 							| 'crate'
 							| 'super';
 					}
@@ -28290,7 +28290,7 @@ export interface RustMap extends V.GrammarMap {
 							| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 							| V.Read<RustMap, 'type.expression.instantiation'>
 							| V.Read<RustMap, 'type.expression.instantiation.turbofish'>
-							| V.Read<RustMap, 'type.qualified'>
+							| V.Read<RustMap, 'type.expression.member'>
 							| 'crate'
 							| 'super';
 					}
@@ -28305,7 +28305,7 @@ export interface RustMap extends V.GrammarMap {
 							| V.Text<RustMap, 'identifier'>
 							| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 							| V.Read<RustMap, 'type.expression.instantiation.turbofish'>
-							| V.Read<RustMap, 'type.qualified'>
+							| V.Read<RustMap, 'type.expression.member'>
 							| 'crate'
 							| 'super';
 					}
@@ -35609,6 +35609,104 @@ export interface RustMap extends V.GrammarMap {
 			readonly typeArguments: V.Read<RustMap, 'element.type_argument'>;
 			readonly $forms: V.Form<'type' | 'typeArguments'>;
 		};
+		readonly 'type.expression.member': {
+			readonly trait:
+				| V.Read<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
+				| V.Read<RustMap, 'type.abstract'>
+				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.expression.call.macro'>
+				| V.Read<RustMap, 'type.expression.collection.list'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
+				| V.Read<RustMap, 'type.expression.collection.tuple'>
+				| V.Read<RustMap, 'type.expression.function', 'function_type_trait'>
+				| V.Read<RustMap, 'type.expression.instantiation'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
+				| V.Read<RustMap, 'type.expression.reference'>
+				| V.Read<RustMap, 'type.expression.reference.raw'>
+				| V.Text<RustMap, 'type.expression.unit'>
+				| V.Text<RustMap, 'type.primitive.boolean'>
+				| V.Text<RustMap, 'type.primitive.character'>
+				| V.Text<RustMap, 'type.primitive.floating.float32'>
+				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Text<RustMap, 'type.primitive.integral.size'>
+				| V.Text<RustMap, 'type.primitive.never'>
+				| V.Text<RustMap, 'type.primitive.string'>
+				| '!'
+				| '()'
+				| 'bool'
+				| 'char'
+				| 'f32'
+				| 'f64'
+				| 'i128'
+				| 'i16'
+				| 'i32'
+				| 'i64'
+				| 'i8'
+				| 'isize'
+				| 'str'
+				| 'u128'
+				| 'u16'
+				| 'u32'
+				| 'u64'
+				| 'u8'
+				| 'usize';
+			readonly type:
+				| V.Read<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
+				| V.Read<RustMap, 'type.abstract'>
+				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
+				| V.Read<RustMap, 'type.expression.call.macro'>
+				| V.Read<RustMap, 'type.expression.collection.list'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
+				| V.Read<RustMap, 'type.expression.collection.tuple'>
+				| V.Read<RustMap, 'type.expression.function'>
+				| V.Read<RustMap, 'type.expression.instantiation'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
+				| V.Read<RustMap, 'type.expression.reference'>
+				| V.Read<RustMap, 'type.expression.reference.raw'>
+				| V.Text<RustMap, 'type.expression.unit'>
+				| V.Text<RustMap, 'type.primitive.boolean'>
+				| V.Text<RustMap, 'type.primitive.character'>
+				| V.Text<RustMap, 'type.primitive.floating.float32'>
+				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Text<RustMap, 'type.primitive.integral.size'>
+				| V.Text<RustMap, 'type.primitive.never'>
+				| V.Text<RustMap, 'type.primitive.string'>
+				| '!'
+				| '()'
+				| 'bool'
+				| 'char'
+				| 'f32'
+				| 'f64'
+				| 'i128'
+				| 'i16'
+				| 'i32'
+				| 'i64'
+				| 'i8'
+				| 'isize'
+				| 'str'
+				| 'u128'
+				| 'u16'
+				| 'u32'
+				| 'u64'
+				| 'u8'
+				| 'usize';
+			readonly $forms: V.Form<'type'>;
+		};
 		readonly 'type.expression.parenthesized': {
 			readonly type:
 				| V.Read<RustMap, 'identifier'>
@@ -35940,104 +36038,6 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'type.primitive.string': {
 			readonly $text: PortableTexts['type.primitive.string'];
-		};
-		readonly 'type.qualified': {
-			readonly trait:
-				| V.Read<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
-				| V.Read<RustMap, 'type.abstract'>
-				| V.Read<RustMap, 'type.dynamic'>
-				| V.Read<RustMap, 'type.expression.call.macro'>
-				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.sized'>
-				| V.Read<RustMap, 'type.expression.collection.tuple'>
-				| V.Read<RustMap, 'type.expression.function', 'function_type_trait'>
-				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
-				| V.Read<RustMap, 'type.expression.reference'>
-				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
-				| '!'
-				| '()'
-				| 'bool'
-				| 'char'
-				| 'f32'
-				| 'f64'
-				| 'i128'
-				| 'i16'
-				| 'i32'
-				| 'i64'
-				| 'i8'
-				| 'isize'
-				| 'str'
-				| 'u128'
-				| 'u16'
-				| 'u32'
-				| 'u64'
-				| 'u8'
-				| 'usize';
-			readonly type:
-				| V.Read<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
-				| V.Read<RustMap, 'type.abstract'>
-				| V.Read<RustMap, 'type.dynamic'>
-				| V.Read<RustMap, 'type.dynamic.bare'>
-				| V.Read<RustMap, 'type.expression.call.macro'>
-				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.sized'>
-				| V.Read<RustMap, 'type.expression.collection.tuple'>
-				| V.Read<RustMap, 'type.expression.function'>
-				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
-				| V.Read<RustMap, 'type.expression.reference'>
-				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
-				| '!'
-				| '()'
-				| 'bool'
-				| 'char'
-				| 'f32'
-				| 'f64'
-				| 'i128'
-				| 'i16'
-				| 'i32'
-				| 'i64'
-				| 'i8'
-				| 'isize'
-				| 'str'
-				| 'u128'
-				| 'u16'
-				| 'u32'
-				| 'u64'
-				| 'u8'
-				| 'usize';
-			readonly $forms: V.Form<'type'>;
 		};
 	};
 	readonly inputs: {
@@ -36406,6 +36406,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly 'type.expression.function': TSKindId.FunctionTypePointer | TSKindId.FunctionTypeTrait;
 			readonly 'type.expression.instantiation': TSKindId.GenericType;
 			readonly 'type.expression.instantiation.turbofish': TSKindId.GenericTypeWithTurbofish;
+			readonly 'type.expression.member': TSKindId.BracketedType;
 			readonly 'type.expression.parenthesized': TSKindId.ParenthesizedTraitBound | TSKindId.ParenthesizedType;
 			readonly 'type.expression.reference': TSKindId.ReferenceType;
 			readonly 'type.expression.reference.raw': TSKindId.PointerTypeImmutable | TSKindId.PointerTypeMutable;
@@ -36422,7 +36423,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly 'type.primitive.integral.size': TSKindId.IsizeKeyword | TSKindId.UsizeKeyword;
 			readonly 'type.primitive.never': TSKindId.NeverType;
 			readonly 'type.primitive.string': TSKindId.StrKeyword;
-			readonly 'type.qualified': TSKindId.BracketedType;
 		},
 		T.BoundByKindId,
 		T.ParsedByKindId
@@ -36772,6 +36772,7 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'type.expression.function': 'unsafe';
 		readonly 'type.expression.instantiation': never;
 		readonly 'type.expression.instantiation.turbofish': never;
+		readonly 'type.expression.member': never;
 		readonly 'type.expression.parenthesized': never;
 		readonly 'type.expression.reference': 'exclusive';
 		readonly 'type.expression.reference.raw': 'writable';
@@ -36789,7 +36790,6 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'type.primitive.integral.size': never;
 		readonly 'type.primitive.never': never;
 		readonly 'type.primitive.string': never;
-		readonly 'type.qualified': never;
 	};
 	readonly facts: {};
 	readonly decided: {
@@ -39988,6 +39988,20 @@ export interface RustMap extends V.GrammarMap {
 					| SupertypeSurface<ScopedIdentifier, T.ParsedByKindId>;
 			};
 		};
+		readonly 'type.expression.member': {
+			readonly trait: {
+				readonly 'identifier.qualified':
+					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedTypeIdentifier['$type'] }>
+					| SupertypeSurface<ScopedTypeIdentifier, T.BoundByKindId>
+					| SupertypeSurface<ScopedTypeIdentifier, T.ParsedByKindId>;
+			};
+			readonly type: {
+				readonly 'identifier.qualified':
+					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedTypeIdentifier['$type'] }>
+					| SupertypeSurface<ScopedTypeIdentifier, T.BoundByKindId>
+					| SupertypeSurface<ScopedTypeIdentifier, T.ParsedByKindId>;
+			};
+		};
 		readonly 'type.expression.parenthesized': {
 			readonly type: {
 				readonly 'identifier.qualified':
@@ -40005,20 +40019,6 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'type.expression.reference.raw': {
-			readonly type: {
-				readonly 'identifier.qualified':
-					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedTypeIdentifier['$type'] }>
-					| SupertypeSurface<ScopedTypeIdentifier, T.BoundByKindId>
-					| SupertypeSurface<ScopedTypeIdentifier, T.ParsedByKindId>;
-			};
-		};
-		readonly 'type.qualified': {
-			readonly trait: {
-				readonly 'identifier.qualified':
-					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedTypeIdentifier['$type'] }>
-					| SupertypeSurface<ScopedTypeIdentifier, T.BoundByKindId>
-					| SupertypeSurface<ScopedTypeIdentifier, T.ParsedByKindId>;
-			};
 			readonly type: {
 				readonly 'identifier.qualified':
 					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedTypeIdentifier['$type'] }>
@@ -60630,8 +60630,10 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'identifier.qualified': {
 			readonly qualifier: {
+				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.instantiation': 'instantiation';
 				readonly 'type.expression.instantiation.turbofish': 'turbofish';
+				readonly 'type.expression.member': 'member';
 			};
 		};
 		readonly 'literal.number.negative': {
@@ -65088,6 +65090,37 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'type.expression.instantiation.turbofish': {
 			readonly type: { readonly 'identifier.qualified': 'qualified' };
 		};
+		readonly 'type.expression.member': {
+			readonly trait: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'type.abstract': 'abstract';
+				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.expression.call.macro': 'macro';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.collection.list.sized': 'sized';
+				readonly 'type.expression.collection.tuple': 'tuple';
+				readonly 'type.expression.function': 'function';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.parenthesized': 'parenthesized';
+				readonly 'type.expression.reference': 'reference';
+				readonly 'type.expression.reference.raw': 'raw';
+			};
+			readonly type: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'type.abstract': 'abstract';
+				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
+				readonly 'type.expression.call.macro': 'macro';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.collection.list.sized': 'sized';
+				readonly 'type.expression.collection.tuple': 'tuple';
+				readonly 'type.expression.function': 'function';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.parenthesized': 'parenthesized';
+				readonly 'type.expression.reference': 'reference';
+				readonly 'type.expression.reference.raw': 'raw';
+			};
+		};
 		readonly 'type.expression.parenthesized': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
@@ -65123,37 +65156,6 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'type.expression.reference.raw': {
-			readonly type: {
-				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.abstract': 'abstract';
-				readonly 'type.dynamic': 'dynamic';
-				readonly 'type.dynamic.bare': 'bare';
-				readonly 'type.expression.call.macro': 'macro';
-				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.sized': 'sized';
-				readonly 'type.expression.collection.tuple': 'tuple';
-				readonly 'type.expression.function': 'function';
-				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.expression.parenthesized': 'parenthesized';
-				readonly 'type.expression.reference': 'reference';
-				readonly 'type.expression.reference.raw': 'raw';
-			};
-		};
-		readonly 'type.qualified': {
-			readonly trait: {
-				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.abstract': 'abstract';
-				readonly 'type.dynamic': 'dynamic';
-				readonly 'type.expression.call.macro': 'macro';
-				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.sized': 'sized';
-				readonly 'type.expression.collection.tuple': 'tuple';
-				readonly 'type.expression.function': 'function';
-				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.expression.parenthesized': 'parenthesized';
-				readonly 'type.expression.reference': 'reference';
-				readonly 'type.expression.reference.raw': 'raw';
-			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';

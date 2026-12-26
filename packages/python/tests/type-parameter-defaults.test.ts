@@ -11,7 +11,7 @@ describe('a type parameter takes a default', () => {
 	it.each([
 		['def f[T = int]():\n    pass\n', [{ $path: 'declaration.type_parameter', name: 'T', default: 'int' }]],
 		['class C[T: str = "x"]:\n    pass\n', [{ $path: 'declaration.type_parameter', name: 'T', bounds: ['str'], default: { $path: 'literal.string' } }]],
-		['class C[*Ts = *tuple[int]]:\n    pass\n', [{ $path: 'declaration.type_parameter.variadic', name: 'Ts', default: { $path: 'type.rest', type: { type: 'tuple', typeArguments: ['int'] } } }]],
+		['class C[*Ts = *tuple[int]]:\n    pass\n', [{ $path: 'declaration.type_parameter.variadic', name: 'Ts', default: { $path: 'type.element.spread', type: { type: 'tuple', typeArguments: ['int'] } } }]],
 		['def g[**P = [int, str]]():\n    pass\n', [{ $path: 'declaration.type_parameter.parameters', name: 'P', default: { $path: 'expression.collection.list', elements: ['int', 'str'] } }]]
 	])('%s', (source, parameters) => {
 		expect(parametersOf(source)).toMatchObject(parameters);
