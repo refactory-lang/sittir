@@ -190,56 +190,6 @@ export interface KindMembers {
 		| TSKindId.GeneratorExpression
 		| TSKindId.Ellipsis;
 	[315]:
-		| TSKindId.Identifier
-		| TSKindId.Subscript
-		| TSKindId.Attribute
-		| TSKindId.TuplePattern
-		| TSKindId.ListPattern
-		| TSKindId.ParenthesizedPattern;
-	[322]:
-		| TSKindId.ComparisonOperator
-		| TSKindId.NotOperator
-		| TSKindId.BooleanOperator
-		| TSKindId.Lambda
-		| TSKindId.Await
-		| TSKindId.BinaryOperator
-		| TSKindId.Identifier
-		| TSKindId.String
-		| TSKindId.ConcatenatedString
-		| TSKindId.IntegerHexLong
-		| TSKindId.IntegerHexPlain
-		| TSKindId.IntegerOctalLong
-		| TSKindId.IntegerOctalPlain
-		| TSKindId.IntegerBinaryLong
-		| TSKindId.IntegerBinaryPlain
-		| TSKindId.IntegerLegacyOctalLong
-		| TSKindId.IntegerLegacyOctalPlain
-		| TSKindId.IntegerDecimalLong
-		| TSKindId.IntegerDecimalImaginary
-		| TSKindId.IntegerDecimalPlain
-		| TSKindId.FloatPoint
-		| TSKindId.FloatLeadingPoint
-		| TSKindId.FloatScientific
-		| TSKindId.True
-		| TSKindId.False
-		| TSKindId.None
-		| TSKindId.UnaryOperator
-		| TSKindId.Attribute
-		| TSKindId.Subscript
-		| TSKindId.Call
-		| TSKindId.List
-		| TSKindId.ListComprehension
-		| TSKindId.Dictionary
-		| TSKindId.DictionaryComprehension
-		| TSKindId.Set
-		| TSKindId.SetComprehension
-		| TSKindId.Tuple
-		| TSKindId.ParenthesizedExpression
-		| TSKindId.GeneratorExpression
-		| TSKindId.Ellipsis
-		| TSKindId.ConditionalExpression
-		| TSKindId.AsPattern;
-	[326]:
 		| TSKindId.ComparisonOperator
 		| TSKindId.NotOperator
 		| TSKindId.BooleanOperator
@@ -282,7 +232,57 @@ export interface KindMembers {
 		| TSKindId.Ellipsis
 		| TSKindId.ConditionalExpression
 		| TSKindId.NamedExpression;
-	[329]:
+	[317]:
+		| TSKindId.Identifier
+		| TSKindId.Subscript
+		| TSKindId.Attribute
+		| TSKindId.TuplePattern
+		| TSKindId.ListPattern
+		| TSKindId.ParenthesizedPattern;
+	[324]:
+		| TSKindId.ComparisonOperator
+		| TSKindId.NotOperator
+		| TSKindId.BooleanOperator
+		| TSKindId.Lambda
+		| TSKindId.Await
+		| TSKindId.BinaryOperator
+		| TSKindId.Identifier
+		| TSKindId.String
+		| TSKindId.ConcatenatedString
+		| TSKindId.IntegerHexLong
+		| TSKindId.IntegerHexPlain
+		| TSKindId.IntegerOctalLong
+		| TSKindId.IntegerOctalPlain
+		| TSKindId.IntegerBinaryLong
+		| TSKindId.IntegerBinaryPlain
+		| TSKindId.IntegerLegacyOctalLong
+		| TSKindId.IntegerLegacyOctalPlain
+		| TSKindId.IntegerDecimalLong
+		| TSKindId.IntegerDecimalImaginary
+		| TSKindId.IntegerDecimalPlain
+		| TSKindId.FloatPoint
+		| TSKindId.FloatLeadingPoint
+		| TSKindId.FloatScientific
+		| TSKindId.True
+		| TSKindId.False
+		| TSKindId.None
+		| TSKindId.UnaryOperator
+		| TSKindId.Attribute
+		| TSKindId.Subscript
+		| TSKindId.Call
+		| TSKindId.List
+		| TSKindId.ListComprehension
+		| TSKindId.Dictionary
+		| TSKindId.DictionaryComprehension
+		| TSKindId.Set
+		| TSKindId.SetComprehension
+		| TSKindId.Tuple
+		| TSKindId.ParenthesizedExpression
+		| TSKindId.GeneratorExpression
+		| TSKindId.Ellipsis
+		| TSKindId.ConditionalExpression
+		| TSKindId.AsPattern;
+	[330]:
 		| TSKindId.SimpleStatements
 		| TSKindId.MethodDeclaration
 		| TSKindId.IfStatement
@@ -6015,7 +6015,7 @@ const _supertype_withClause_ids = new Set<number>([306, 307]);
 const _supertype_suite_ids = new Set<number>([308, 309, 310]);
 const _supertype_splatPattern_ids = new Set<number>([206, 207]);
 const _supertype_parameter_ids = new Set<number>([206, 207, 1, 228, 204, 205, 202, 262, 261]);
-const _supertype_pattern_ids = new Set<number>([206, 1, 225, 224, 202, 203, 327]);
+const _supertype_pattern_ids = new Set<number>([206, 1, 225, 224, 202, 203, 328]);
 const _supertype_expression_ids = new Set<number>([
 	217, 211, 212, 218, 260, 213, 1, 251, 250, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 69, 70, 71,
 	214, 224, 225, 227, 236, 241, 239, 242, 237, 243, 238, 245, 244, 63, 249, 149
@@ -6029,7 +6029,7 @@ const _supertype_escapeSequence_ids = new Set<number>([105, 106, 107, 108, 109, 
 const _supertype_integer_ids = new Set<number>([91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101]);
 const _supertype_float_ids = new Set<number>([102, 103, 104]);
 const _supertype_lineContinuation_ids = new Set<number>([112, 113]);
-const _supertype_typeParam_ids = new Set<number>([323, 324, 325]);
+const _supertype_typeParam_ids = new Set<number>([325, 326, 327]);
 const _supertype_integerHex_ids = new Set<number>([91, 92]);
 const _supertype_integerOctal_ids = new Set<number>([93, 94]);
 const _supertype_integerBinary_ids = new Set<number>([95, 96]);
@@ -6039,17 +6039,17 @@ const _supertype_314_ids = new Set<number>([
 	217, 211, 212, 260, 213, 1, 251, 250, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 69, 70, 71, 214,
 	224, 225, 227, 236, 241, 239, 242, 237, 243, 238, 245, 244, 63
 ]);
-const _supertype_315_ids = new Set<number>([1, 225, 224, 202, 203, 327]);
-const _supertype_322_ids = new Set<number>([
-	217, 211, 212, 218, 260, 213, 1, 251, 250, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 69, 70, 71,
-	214, 224, 225, 227, 236, 241, 239, 242, 237, 243, 238, 245, 244, 63, 249, 208
-]);
-const _supertype_326_ids = new Set<number>([
+const _supertype_315_ids = new Set<number>([
 	217, 211, 212, 218, 260, 213, 1, 251, 250, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 69, 70, 71,
 	214, 224, 225, 227, 236, 241, 239, 242, 237, 243, 238, 245, 244, 63, 249, 149
 ]);
+const _supertype_317_ids = new Set<number>([1, 225, 224, 202, 203, 328]);
+const _supertype_324_ids = new Set<number>([
+	217, 211, 212, 218, 260, 213, 1, 251, 250, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 69, 70, 71,
+	214, 224, 225, 227, 236, 241, 239, 242, 237, 243, 238, 245, 244, 63, 249, 208
+]);
 const _supertype_layout_ids = new Set<number>([129, 130, 131, 122, 132, 133]);
-const _supertype_329_ids = new Set<number>([136, 373, 157, 163, 164, 165, 168, 328, 180, 332, 160]);
+const _supertype_330_ids = new Set<number>([136, 374, 157, 163, 164, 165, 168, 329, 180, 333, 160]);
 const _members = new Map<number, ReadonlySet<number>>([
 	[TSKindId.Statement, _supertype_statement_ids],
 	[TSKindId.WithClause, _supertype_withClause_ids],
@@ -6069,9 +6069,9 @@ const _members = new Map<number, ReadonlySet<number>>([
 	[TSKindId.IntegerDecimal, _supertype_integerDecimal_ids],
 	[314, _supertype_314_ids],
 	[315, _supertype_315_ids],
-	[322, _supertype_322_ids],
-	[326, _supertype_326_ids],
-	[329, _supertype_329_ids]
+	[317, _supertype_317_ids],
+	[324, _supertype_324_ids],
+	[330, _supertype_330_ids]
 ]);
 const _single = new Map<number, ReadonlySet<number>>();
 function _kinds(kind: number): ReadonlySet<number> {

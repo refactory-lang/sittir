@@ -234,11 +234,23 @@ export const fixedText = (kind: number): any => {
 const holds0 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === '+');
 const holds1 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === '-');
 const holds2 = (items: any) =>
+	items.some((item0: any) => valueText(item0, fixedText) === 'str') &&
+	items.some((item0: any) => valueKind(item0) === 1);
+const holds3 = (items: any) =>
+	items.some((item0: any) => valueText(item0, fixedText) === 'bool') &&
+	items.some((item0: any) => valueKind(item0) === 1);
+const holds4 = (items: any) =>
+	items.some((item0: any) => valueText(item0, fixedText) === 'float') &&
+	items.some((item0: any) => valueKind(item0) === 1);
+const holds5 = (items: any) =>
+	items.some((item0: any) => valueText(item0, fixedText) === 'int') &&
+	items.some((item0: any) => valueKind(item0) === 1);
+const holds6 = (items: any) =>
 	items.some((item0: any): any => {
 		const text0 = valueText(item0, fixedText);
 		return text0 !== undefined && /^[A-Z][A-Z_0-9]*$/u.test(text0);
 	}) && items.some((item0: any) => valueKind(item0) === 1);
-const holds3 = (items: any) =>
+const holds7 = (items: any) =>
 	items
 		.filter(isNode)
 		.flatMap((held: any) => (held.$type === 172 ? presentItems(storedSlotRead(held, 'elements', '_elements')) : []))
@@ -434,21 +446,13 @@ export const pathOf227 = (node: any): any => {
 export const pathOf229 = (node: any): any => {
 	const node_content = node.content();
 	const node_content_items = presentItems(node_content);
-	const held0 =
-		node_content_items.some((item0: any) => valueText(item0, fixedText) === 'str') &&
-		node_content_items.some((item0: any) => valueKind(item0) === 1);
+	const held0 = holds2(node_content_items);
 	if (held0) return 'type.primitive.string';
-	const held1 =
-		node_content_items.some((item0: any) => valueText(item0, fixedText) === 'bool') &&
-		node_content_items.some((item0: any) => valueKind(item0) === 1);
+	const held1 = holds3(node_content_items);
 	if (held1) return 'type.primitive.boolean';
-	const held2 =
-		node_content_items.some((item0: any) => valueText(item0, fixedText) === 'float') &&
-		node_content_items.some((item0: any) => valueKind(item0) === 1);
+	const held2 = holds4(node_content_items);
 	if (held2) return 'type.primitive.floating.float64';
-	const held3 =
-		node_content_items.some((item0: any) => valueText(item0, fixedText) === 'int') &&
-		node_content_items.some((item0: any) => valueKind(item0) === 1);
+	const held3 = holds5(node_content_items);
 	if (held3) return 'type.primitive.integral';
 	return undefined;
 };
@@ -632,7 +636,7 @@ export const pathOf269 = (node: any): any => {
 export const pathOf302 = (node: any): any => {
 	const node_name = node.name();
 	const node_name_items = presentItems(node_name);
-	const held0 = holds2(node_name_items);
+	const held0 = holds6(node_name_items);
 	if (held0) return 'declaration.constant';
 	return 'declaration.variable';
 };
@@ -640,7 +644,7 @@ export const pathOf302 = (node: any): any => {
 export const pathOf303 = (node: any): any => {
 	const node_name = node.name();
 	const node_name_items = presentItems(node_name);
-	const held0 = holds2(node_name_items);
+	const held0 = holds6(node_name_items);
 	if (held0) return 'declaration.constant';
 	return 'declaration.variable';
 };
@@ -648,7 +652,7 @@ export const pathOf303 = (node: any): any => {
 export const pathOf304 = (node: any): any => {
 	const node_name = node.name();
 	const node_name_items = presentItems(node_name);
-	const held0 = holds2(node_name_items);
+	const held0 = holds6(node_name_items);
 	if (held0) return 'declaration.constant';
 	return 'declaration.variable';
 };
@@ -690,25 +694,39 @@ export const pathOf312 = (node: any): any => {
 	return 'element.comparator';
 };
 
-export const pathOf328 = (node: any): any => {
+export const pathOf316 = (node: any): any => {
+	const node_content = node.content();
+	const node_content_items = presentItems(node_content);
+	const held0 = holds2(node_content_items);
+	if (held0) return 'type.primitive.string';
+	const held1 = holds3(node_content_items);
+	if (held1) return 'type.primitive.boolean';
+	const held2 = holds4(node_content_items);
+	if (held2) return 'type.primitive.floating.float64';
+	const held3 = holds5(node_content_items);
+	if (held3) return 'type.primitive.integral';
+	return undefined;
+};
+
+export const pathOf329 = (node: any): any => {
 	const node_parameters = storedSlotRead(node, 'parameters', '_parameters');
 	const node_parameters_items = presentItems(node_parameters);
-	const held0 = holds3(node_parameters_items);
+	const held0 = holds7(node_parameters_items);
 	if (held0) return 'declaration.member.constructor';
 	return 'declaration.function';
 };
 
-export const pathOf373 = (node: any): any => {
+export const pathOf374 = (node: any): any => {
 	const node_parameters = storedSlotRead(node, 'parameters', '_parameters');
 	const node_parameters_items = presentItems(node_parameters);
-	const held0 = holds3(node_parameters_items);
+	const held0 = holds7(node_parameters_items);
 	const node_name = node.name();
 	const node_name_items = presentItems(node_name);
 	const held2 =
 		node_name_items.some((item0: any): any => {
 			const text0 = valueText(item0, fixedText);
 			return text0 !== undefined && /^__.*__$/u.test(text0);
-		}) && holds3(node_parameters_items);
+		}) && holds7(node_parameters_items);
 	const held3 = node_name_items.some((item0: any) => valueText(item0, fixedText) === '__new__');
 	const held4 = node_name_items.some((item0: any) => valueText(item0, fixedText) === '__init_subclass__');
 	const held5 = node_name_items.some((item0: any) => valueText(item0, fixedText) === '__class_getitem__');

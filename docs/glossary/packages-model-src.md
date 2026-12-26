@@ -704,7 +704,7 @@ What to test on a passed node of one kind. A case without `checks` is a kind no 
 
 ### `packages/model/src/portable-unread.ts::SeatReads`
 
-What `seatReadsOf` answers: whether a kind is held at a seat as it is, which accessors open it, the seats entered through one, whether a container is passed whole, the kinds steps can reach, and the unread checks of an arm, of a container read on its own, and of a container read whole beside its element.
+What `seatReadsOf` answers: whether a kind is held at a seat as it is, which accessors open it, the seats entered through one, whether a container is passed whole, the kinds steps can reach, and the unread checks of an arm, of a container read on its own, and of a container read whole beside its element. A kind a seat both holds and opens (`PortableSeat.refined`) is held only where a claim reads it. The kind a copy is shown as answers as the copy does: it is held as it is only where the seat names one of its kinds that it does not open.
 
 ### `packages/model/src/portable-unread.ts::seatReadsOf`
 

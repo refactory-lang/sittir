@@ -5108,7 +5108,7 @@
             "type": "SYMBOL",
             "name": "_annotation_expression",
             "annotations": {
-              "variant": "annotation_expression",
+              "variant": "annotation",
               "variantOf": "type",
               "definedBy": "enrich"
             }
@@ -5253,21 +5253,13 @@
             "type": "FIELD",
             "name": "types",
             "content": {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "SYMBOL",
-                  "name": "primary_expression"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "generic_type"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "member_type"
-                }
-              ]
+              "type": "ALIAS",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_union_member"
+              },
+              "named": true,
+              "value": "type"
             },
             "annotations": {
               "fieldSource": "override"
@@ -5292,21 +5284,13 @@
                       "type": "FIELD",
                       "name": "types",
                       "content": {
-                        "type": "CHOICE",
-                        "members": [
-                          {
-                            "type": "SYMBOL",
-                            "name": "primary_expression"
-                          },
-                          {
-                            "type": "SYMBOL",
-                            "name": "generic_type"
-                          },
-                          {
-                            "type": "SYMBOL",
-                            "name": "member_type"
-                          }
-                        ]
+                        "type": "ALIAS",
+                        "content": {
+                          "type": "SYMBOL",
+                          "name": "_union_member"
+                        },
+                        "named": true,
+                        "value": "type"
                       },
                       "annotations": {
                         "fieldSource": "override"
@@ -10297,6 +10281,110 @@
         ]
       }
     },
+    "_annotation_expression": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "comparison_operator",
+          "annotations": {
+            "variant": "comparison",
+            "variantOf": "expression",
+            "definedBy": "enrich"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "not_operator",
+          "annotations": {
+            "variant": "not",
+            "variantOf": "expression",
+            "definedBy": "enrich"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "boolean_operator",
+          "annotations": {
+            "variant": "boolean",
+            "variantOf": "expression",
+            "definedBy": "enrich"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "lambda",
+          "annotations": {
+            "variant": "lambda",
+            "variantOf": "expression",
+            "definedBy": "enrich"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "primary_expression",
+          "annotations": {
+            "variant": "primary",
+            "variantOf": "expression",
+            "definedBy": "enrich"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "conditional_expression",
+          "annotations": {
+            "variant": "conditional",
+            "variantOf": "expression",
+            "definedBy": "enrich"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "named_expression",
+          "annotations": {
+            "variant": "named",
+            "variantOf": "expression",
+            "definedBy": "enrich"
+          }
+        }
+      ]
+    },
+    "_union_member": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "PREC",
+          "value": 14,
+          "content": {
+            "type": "SYMBOL",
+            "name": "primary_expression",
+            "annotations": {
+              "variant": "primary",
+              "variantOf": "type",
+              "definedBy": "enrich"
+            }
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "generic_type",
+          "annotations": {
+            "variant": "generic",
+            "variantOf": "type",
+            "definedBy": "enrich"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "member_type",
+          "annotations": {
+            "variant": "member",
+            "variantOf": "type",
+            "definedBy": "enrich"
+          }
+        }
+      ]
+    },
     "_pattern_without_splat": {
       "type": "CHOICE",
       "members": [
@@ -10864,74 +10952,6 @@
         "hoisted": true
       }
     },
-    "_annotation_expression": {
-      "type": "CHOICE",
-      "members": [
-        {
-          "type": "SYMBOL",
-          "name": "comparison_operator",
-          "annotations": {
-            "variant": "comparison",
-            "variantOf": "expression",
-            "definedBy": "enrich"
-          }
-        },
-        {
-          "type": "SYMBOL",
-          "name": "not_operator",
-          "annotations": {
-            "variant": "not",
-            "variantOf": "expression",
-            "definedBy": "enrich"
-          }
-        },
-        {
-          "type": "SYMBOL",
-          "name": "boolean_operator",
-          "annotations": {
-            "variant": "boolean",
-            "variantOf": "expression",
-            "definedBy": "enrich"
-          }
-        },
-        {
-          "type": "SYMBOL",
-          "name": "lambda",
-          "annotations": {
-            "variant": "lambda",
-            "variantOf": "expression",
-            "definedBy": "enrich"
-          }
-        },
-        {
-          "type": "SYMBOL",
-          "name": "primary_expression",
-          "annotations": {
-            "variant": "primary",
-            "variantOf": "expression",
-            "definedBy": "enrich"
-          }
-        },
-        {
-          "type": "SYMBOL",
-          "name": "conditional_expression",
-          "annotations": {
-            "variant": "conditional",
-            "variantOf": "expression",
-            "definedBy": "enrich"
-          }
-        },
-        {
-          "type": "SYMBOL",
-          "name": "named_expression",
-          "annotations": {
-            "variant": "named",
-            "variantOf": "expression",
-            "definedBy": "enrich"
-          }
-        }
-      ]
-    },
     "parenthesized_pattern": {
       "type": "SEQ",
       "members": [
@@ -11416,7 +11436,7 @@
   "conflicts": [
     [
       "binary_operator",
-      "union_type"
+      "_union_member"
     ],
     [
       "except_clause_exception_named",
@@ -11577,9 +11597,9 @@
     "with_clause",
     "_suite",
     "_disjunction",
+    "_annotation_expression",
     "_pattern_without_splat",
     "_expression_without_named",
-    "_annotation_expression",
     "_compound_statement_class_definition",
     "_statement_class_definition",
     "_suite_class_definition"

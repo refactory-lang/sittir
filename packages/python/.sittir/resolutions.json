@@ -1,7 +1,7 @@
 {
-	"grammarHash": "7d5a1e948df1775864a5327d98b9cba2f4915cc33b459132d41f851f50b014f1",
+	"grammarHash": "6085fc93c9d0fe3773dcd5225c97090f99c2ecb9150b995cf822e2d7daf33e8b",
 	"resolutions": [
-		{"resolution":{"kind":"AddConflict","symbols":["binary_operator","union_type"]},"step":"default","sourceChains":[["binary_operator"],["union_type"]],"conflict":{"symbolSequence":["pattern","':'","primary_expression","'|'","primary_expression"],"lookahead":"':'","interpretations":["union_type_repeat1","binary_operator"]}},
+		{"resolution":{"kind":"AddConflict","symbols":["binary_operator","_union_member"]},"step":"default","sourceChains":[["binary_operator"],["_union_member","type"]],"conflict":{"symbolSequence":["pattern","':'","primary_expression"],"lookahead":"'|'","interpretations":["binary_operator","_union_member"]}},
 		{"resolution":{"kind":"AddConflict","symbols":["except_clause_exception_named","except_clause_exception_list"]},"step":"default","sourceChains":[["except_clause_exception_named","except_clause_exception","except_clause"],["except_clause_exception_list","except_clause_exception","except_clause"]],"conflict":{"symbolSequence":["'try'","':'","suite_inline","'except'","expression"],"lookahead":"':'","interpretations":["except_clause_exception_named","except_clause_exception_list"]}},
 		{"resolution":{"kind":"AddConflict","symbols":["expression","_expression_without_named"]},"step":"default","sourceChains":[["expression"],["_expression_without_named","expression"]],"conflict":{"symbolSequence":["'with'","'('","primary_expression"],"lookahead":"','","interpretations":["expression","_expression_without_named"]}},
 		{"resolution":{"kind":"AddConflict","symbols":["expression_statement","expression_statement_tuple"]},"step":"default","sourceChains":[["expression_statement"],["expression_statement_tuple","expression_statement"]],"conflict":{"symbolSequence":["expression"],"lookahead":"';'","interpretations":["expression_statement","expression_statement_tuple"]}},
@@ -15,7 +15,7 @@
 		{"resolution":{"kind":"AddConflict","symbols":["tuple_pattern","tuple"]},"step":"upstream-declared","sourceChains":[["tuple_pattern"],["tuple"]],"conflict":{"symbolSequence":["'('","')'"],"lookahead":"','","interpretations":["tuple_pattern","tuple"]}}
 	],
 	"bound": {
-		"grammarHash": "24408ee312e1bd752cf2215f8f485f8f9e6c597033a71a2a5b2a1797dbbd4a4a",
+		"grammarHash": "b665f8d6d93ea3570c7b83a4a49994de9e700e40f8ed53322a39a8f60709d85d",
 		"resolutions": []
 	}
 }

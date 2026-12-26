@@ -79,13 +79,13 @@
 		},
 		"declaration": {
 			"ids": [
-				320,
+				322,
 				143,
 				304,
 				303,
 				302,
 				180,
-				328,
+				329,
 				204,
 				207,
 				188,
@@ -93,14 +93,14 @@
 				1,
 				206,
 				234,
-				373,
+				374,
 				311,
 				301,
 				300,
 				179,
+				327,
 				325,
-				323,
-				324,
+				326,
 				205,
 				228
 			],
@@ -120,9 +120,9 @@
 		},
 		"declaration.function": {
 			"ids": [
-				328,
+				329,
 				171,
-				373
+				374
 			]
 		},
 		"declaration.import": {
@@ -147,8 +147,8 @@
 				303,
 				302,
 				180,
-				328,
-				373,
+				329,
+				374,
 				179
 			],
 			"namespace": true,
@@ -159,18 +159,18 @@
 		},
 		"declaration.member.accessor": {
 			"ids": [
-				373
+				374
 			],
 			"namespace": true
 		},
 		"declaration.member.accessor.getter": {
 			"ids": [
-				373
+				374
 			]
 		},
 		"declaration.member.accessor.setter": {
 			"ids": [
-				373
+				374
 			]
 		},
 		"declaration.member.constant": {
@@ -186,28 +186,28 @@
 		},
 		"declaration.member.constructor": {
 			"ids": [
-				328,
-				373
+				329,
+				374
 			]
 		},
 		"declaration.member.method": {
 			"ids": [
-				373
+				374
 			]
 		},
 		"declaration.member.method.class": {
 			"ids": [
-				373
+				374
 			]
 		},
 		"declaration.member.method.special": {
 			"ids": [
-				373
+				374
 			]
 		},
 		"declaration.member.method.static": {
 			"ids": [
-				373
+				374
 			]
 		},
 		"declaration.member.type": {
@@ -222,7 +222,7 @@
 		},
 		"declaration.parameter": {
 			"ids": [
-				320,
+				322,
 				204,
 				207,
 				188,
@@ -241,7 +241,7 @@
 		},
 		"declaration.parameter.identifier": {
 			"ids": [
-				320,
+				322,
 				188,
 				1,
 				234
@@ -282,19 +282,19 @@
 		},
 		"declaration.type_parameter": {
 			"ids": [
+				327,
 				325,
-				323,
-				324
+				326
 			]
 		},
 		"declaration.type_parameter.parameters": {
 			"ids": [
-				325
+				327
 			]
 		},
 		"declaration.type_parameter.variadic": {
 			"ids": [
-				324
+				326
 			]
 		},
 		"declaration.variable": {
@@ -421,7 +421,7 @@
 		},
 		"expression": {
 			"ids": [
-				320,
+				322,
 				224,
 				220,
 				260,
@@ -449,7 +449,7 @@
 				103,
 				102,
 				104,
-				372,
+				373,
 				257,
 				244,
 				1,
@@ -841,7 +841,7 @@
 		},
 		"expression.identifier": {
 			"ids": [
-				320,
+				322,
 				188,
 				1,
 				234
@@ -853,7 +853,7 @@
 		},
 		"expression.interpolation": {
 			"ids": [
-				372,
+				373,
 				257,
 				253,
 				66
@@ -975,7 +975,7 @@
 		},
 		"identifier": {
 			"ids": [
-				320,
+				322,
 				188,
 				1,
 				234
@@ -983,7 +983,7 @@
 		},
 		"identifier.qualified": {
 			"ids": [
-				320,
+				322,
 				188,
 				234
 			]
@@ -1273,12 +1273,12 @@
 		},
 		"pattern": {
 			"ids": [
-				320,
+				322,
 				191,
-				316,
 				318,
+				320,
 				280,
-				317,
+				319,
 				196,
 				197,
 				250,
@@ -1316,7 +1316,7 @@
 				206,
 				234,
 				71,
-				327,
+				328,
 				221,
 				295,
 				301,
@@ -1387,15 +1387,15 @@
 		},
 		"pattern.expression": {
 			"ids": [
-				316,
 				318,
+				320,
 				280,
-				317,
+				319,
 				196,
 				197,
 				193,
 				203,
-				327,
+				328,
 				221,
 				202,
 				192
@@ -1448,9 +1448,9 @@
 		},
 		"pattern.expression.collection": {
 			"ids": [
-				316,
+				318,
 				280,
-				317,
+				319,
 				193,
 				203,
 				221,
@@ -1460,7 +1460,7 @@
 		},
 		"pattern.expression.collection.list": {
 			"ids": [
-				316,
+				318,
 				203
 			]
 		},
@@ -1472,7 +1472,7 @@
 		"pattern.expression.collection.tuple": {
 			"ids": [
 				280,
-				317,
+				319,
 				221,
 				202
 			]
@@ -1485,13 +1485,13 @@
 		},
 		"pattern.expression.parenthesized": {
 			"ids": [
-				318,
-				327
+				320,
+				328
 			]
 		},
 		"pattern.identifier": {
 			"ids": [
-				320,
+				322,
 				188,
 				1,
 				234
@@ -1555,7 +1555,7 @@
 		},
 		"statement": {
 			"ids": [
-				320,
+				322,
 				143,
 				147,
 				304,
@@ -1566,7 +1566,7 @@
 				260,
 				213,
 				186,
-				330,
+				331,
 				212,
 				155,
 				227,
@@ -1574,7 +1574,7 @@
 				217,
 				250,
 				249,
-				328,
+				329,
 				156,
 				204,
 				152,
@@ -1600,7 +1600,7 @@
 				102,
 				104,
 				163,
-				372,
+				373,
 				257,
 				171,
 				140,
@@ -1628,7 +1628,7 @@
 				206,
 				160,
 				234,
-				373,
+				374,
 				149,
 				311,
 				71,
@@ -1657,9 +1657,9 @@
 				238,
 				179,
 				66,
+				327,
 				325,
-				323,
-				324,
+				326,
 				205,
 				228,
 				214,
@@ -1685,7 +1685,7 @@
 		"statement.block": {
 			"ids": [
 				186,
-				330,
+				331,
 				310,
 				308
 			]
@@ -1702,13 +1702,13 @@
 		},
 		"statement.declaration": {
 			"ids": [
-				320,
+				322,
 				143,
 				304,
 				303,
 				302,
 				180,
-				328,
+				329,
 				204,
 				207,
 				188,
@@ -1716,14 +1716,14 @@
 				1,
 				206,
 				234,
-				373,
+				374,
 				311,
 				301,
 				300,
 				179,
+				327,
 				325,
-				323,
-				324,
+				326,
 				205,
 				228
 			],
@@ -1753,7 +1753,7 @@
 		},
 		"statement.expression": {
 			"ids": [
-				320,
+				322,
 				224,
 				220,
 				260,
@@ -1781,7 +1781,7 @@
 				103,
 				102,
 				104,
-				372,
+				373,
 				257,
 				244,
 				1,
@@ -1908,7 +1908,8 @@
 		},
 		"type": {
 			"ids": [
-				320,
+				322,
+				316,
 				250,
 				233,
 				188,
@@ -1994,7 +1995,7 @@
 		},
 		"type.identifier": {
 			"ids": [
-				320,
+				322,
 				188,
 				1,
 				234
@@ -2044,31 +2045,37 @@
 		},
 		"type.primitive": {
 			"ids": [
+				316,
 				229
 			]
 		},
 		"type.primitive.boolean": {
 			"ids": [
+				316,
 				229
 			]
 		},
 		"type.primitive.floating": {
 			"ids": [
+				316,
 				229
 			]
 		},
 		"type.primitive.floating.float64": {
 			"ids": [
+				316,
 				229
 			]
 		},
 		"type.primitive.integral": {
 			"ids": [
+				316,
 				229
 			]
 		},
 		"type.primitive.string": {
 			"ids": [
+				316,
 				229
 			]
 		},
@@ -5107,61 +5114,183 @@
 		],
 		"316": [
 			{
+				"path": "type.primitive.string",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "str",
+							"slots": {
+								"316": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "is",
+							"types": [
+								1
+							],
+							"slots": {
+								"316": 0
+							}
+						}
+					}
+				]
+			},
+			{
+				"path": "type.primitive.boolean",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "bool",
+							"slots": {
+								"316": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "is",
+							"types": [
+								1
+							],
+							"slots": {
+								"316": 0
+							}
+						}
+					}
+				]
+			},
+			{
+				"path": "type.primitive.floating.float64",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "float",
+							"slots": {
+								"316": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "is",
+							"types": [
+								1
+							],
+							"slots": {
+								"316": 0
+							}
+						}
+					}
+				]
+			},
+			{
+				"path": "type.primitive.integral",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "int",
+							"slots": {
+								"316": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "is",
+							"types": [
+								1
+							],
+							"slots": {
+								"316": 0
+							}
+						}
+					}
+				]
+			}
+		],
+		"318": [
+			{
 				"path": "pattern.expression.collection.list",
 				"within": [],
 				"test": []
 			}
 		],
-		"317": [
+		"319": [
 			{
 				"path": "pattern.expression.collection.tuple",
 				"within": [],
 				"test": []
 			}
 		],
-		"318": [
+		"320": [
 			{
 				"path": "pattern.expression.parenthesized",
 				"within": [],
 				"test": []
 			}
 		],
-		"320": [
+		"322": [
 			{
 				"path": "identifier.qualified",
 				"within": [],
 				"test": []
 			}
 		],
-		"323": [
+		"325": [
 			{
 				"path": "declaration.type_parameter",
 				"within": [],
 				"test": []
 			}
 		],
-		"324": [
+		"326": [
 			{
 				"path": "declaration.type_parameter.variadic",
 				"within": [],
 				"test": []
 			}
 		],
-		"325": [
+		"327": [
 			{
 				"path": "declaration.type_parameter.parameters",
 				"within": [],
 				"test": []
 			}
 		],
-		"327": [
+		"328": [
 			{
 				"path": "pattern.expression.parenthesized",
 				"within": [],
 				"test": []
 			}
 		],
-		"328": [
+		"329": [
 			{
 				"path": "declaration.member.constructor",
 				"within": [],
@@ -5171,7 +5300,7 @@
 						"via": [
 							{
 								"slots": {
-									"328": 2
+									"329": 2
 								}
 							},
 							{
@@ -5197,7 +5326,7 @@
 						"via": [
 							{
 								"slots": {
-									"328": 2
+									"329": 2
 								}
 							}
 						],
@@ -5216,7 +5345,7 @@
 						"via": [
 							{
 								"slots": {
-									"328": 2
+									"329": 2
 								}
 							},
 							{
@@ -5250,21 +5379,21 @@
 				"test": []
 			}
 		],
-		"330": [
+		"331": [
 			{
 				"path": "statement.block",
 				"within": [],
 				"test": []
 			}
 		],
-		"372": [
+		"373": [
 			{
 				"path": "expression.interpolation",
 				"within": [],
 				"test": []
 			}
 		],
-		"373": [
+		"374": [
 			{
 				"path": "declaration.member.method",
 				"within": [],
@@ -5274,7 +5403,7 @@
 						"via": [
 							{
 								"slots": {
-									"373": 3
+									"374": 3
 								}
 							},
 							{
@@ -5300,7 +5429,7 @@
 						"via": [
 							{
 								"slots": {
-									"373": 3
+									"374": 3
 								}
 							}
 						],
@@ -5319,7 +5448,7 @@
 						"via": [
 							{
 								"slots": {
-									"373": 3
+									"374": 3
 								}
 							},
 							{
@@ -5358,7 +5487,7 @@
 							"op": "match",
 							"pattern": "^__(?<name>.*[^_]_?)$",
 							"slots": {
-								"373": 1
+								"374": 1
 							}
 						}
 					},
@@ -5367,7 +5496,7 @@
 						"via": [
 							{
 								"slots": {
-									"373": 3
+									"374": 3
 								}
 							},
 							{
@@ -5404,7 +5533,7 @@
 							"op": "match",
 							"pattern": "^__.*__$",
 							"slots": {
-								"373": 1
+								"374": 1
 							}
 						}
 					},
@@ -5413,7 +5542,7 @@
 						"via": [
 							{
 								"slots": {
-									"373": 3
+									"374": 3
 								}
 							},
 							{
@@ -5439,7 +5568,7 @@
 						"via": [
 							{
 								"slots": {
-									"373": 3
+									"374": 3
 								}
 							}
 						],
@@ -5458,7 +5587,7 @@
 						"via": [
 							{
 								"slots": {
-									"373": 3
+									"374": 3
 								}
 							},
 							{
@@ -5498,7 +5627,7 @@
 							"op": "eq",
 							"text": "__new__",
 							"slots": {
-								"373": 1
+								"374": 1
 							}
 						}
 					}
@@ -5519,7 +5648,7 @@
 							"op": "eq",
 							"text": "__init_subclass__",
 							"slots": {
-								"373": 1
+								"374": 1
 							}
 						}
 					}
@@ -5540,7 +5669,7 @@
 							"op": "eq",
 							"text": "__class_getitem__",
 							"slots": {
-								"373": 1
+								"374": 1
 							}
 						}
 					}
@@ -5561,7 +5690,7 @@
 							"op": "eq",
 							"text": "__init__",
 							"slots": {
-								"373": 1
+								"374": 1
 							}
 						}
 					}
@@ -5578,15 +5707,15 @@
 		]
 	},
 	"facts": {
-		"373": [
+		"374": [
 			{
-				"container": 332,
+				"container": 333,
 				"name": "getter",
 				"path": "declaration.member.accessor.getter",
 				"slot": "decorators",
 				"items": {
 					"slots": {
-						"332": 0
+						"333": 0
 					}
 				},
 				"test": {
@@ -5602,7 +5731,7 @@
 						{
 							"op": "child",
 							"slots": {
-								"373": 3
+								"374": 3
 							},
 							"of": {
 								"op": "child",
@@ -5626,7 +5755,7 @@
 						{
 							"op": "child",
 							"slots": {
-								"373": 3
+								"374": 3
 							},
 							"of": {
 								"op": "is",
@@ -5641,7 +5770,7 @@
 						{
 							"op": "child",
 							"slots": {
-								"373": 3
+								"374": 3
 							},
 							"of": {
 								"op": "child",
@@ -5673,13 +5802,13 @@
 				}
 			},
 			{
-				"container": 332,
+				"container": 333,
 				"name": "setter",
 				"path": "declaration.member.accessor.setter",
 				"slot": "decorators",
 				"items": {
 					"slots": {
-						"332": 0
+						"333": 0
 					}
 				},
 				"test": {
@@ -5701,7 +5830,7 @@
 						{
 							"op": "child",
 							"slots": {
-								"373": 3
+								"374": 3
 							},
 							"of": {
 								"op": "child",
@@ -5735,7 +5864,7 @@
 						{
 							"op": "child",
 							"slots": {
-								"373": 3
+								"374": 3
 							},
 							"of": {
 								"op": "child",
@@ -5759,7 +5888,7 @@
 						{
 							"op": "child",
 							"slots": {
-								"373": 3
+								"374": 3
 							},
 							"of": {
 								"op": "is",
@@ -5774,7 +5903,7 @@
 						{
 							"op": "child",
 							"slots": {
-								"373": 3
+								"374": 3
 							},
 							"of": {
 								"op": "child",
@@ -5799,7 +5928,7 @@
 						{
 							"op": "child",
 							"slots": {
-								"373": 3
+								"374": 3
 							},
 							"of": {
 								"op": "child",
@@ -5845,20 +5974,20 @@
 					"node": [
 						{
 							"slots": {
-								"373": 1
+								"374": 1
 							}
 						}
 					]
 				}
 			},
 			{
-				"container": 332,
+				"container": 333,
 				"name": "static",
 				"path": "declaration.member.method.static",
 				"slot": "decorators",
 				"items": {
 					"slots": {
-						"332": 0
+						"333": 0
 					}
 				},
 				"test": {
@@ -5875,13 +6004,13 @@
 				}
 			},
 			{
-				"container": 332,
+				"container": 333,
 				"name": "class",
 				"path": "declaration.member.method.class",
 				"slot": "decorators",
 				"items": {
 					"slots": {
-						"332": 0
+						"333": 0
 					}
 				},
 				"test": {
@@ -5897,7 +6026,7 @@
 						{
 							"op": "child",
 							"slots": {
-								"373": 3
+								"374": 3
 							},
 							"of": {
 								"op": "child",
@@ -5921,7 +6050,7 @@
 						{
 							"op": "child",
 							"slots": {
-								"373": 3
+								"374": 3
 							},
 							"of": {
 								"op": "is",
@@ -5936,7 +6065,7 @@
 						{
 							"op": "child",
 							"slots": {
-								"373": 3
+								"374": 3
 							},
 							"of": {
 								"op": "child",
@@ -5968,13 +6097,13 @@
 				}
 			},
 			{
-				"container": 332,
+				"container": 333,
 				"name": "override",
 				"modifier": "override",
 				"slot": "decorators",
 				"items": {
 					"slots": {
-						"332": 0
+						"333": 0
 					}
 				},
 				"test": {
@@ -5991,13 +6120,13 @@
 				}
 			},
 			{
-				"container": 332,
+				"container": 333,
 				"name": "override",
 				"modifier": "override",
 				"slot": "decorators",
 				"items": {
 					"slots": {
-						"332": 0
+						"333": 0
 					}
 				},
 				"test": {
@@ -6375,34 +6504,34 @@
 				]
 			}
 		},
-		"328": {
+		"329": {
 			"async": {
 				"op": "present",
 				"slots": {
-					"328": 0
-				}
-			}
-		},
-		"372": {
-			"debug": {
-				"op": "present",
-				"slots": {
-					"372": 1
+					"329": 0
 				}
 			}
 		},
 		"373": {
+			"debug": {
+				"op": "present",
+				"slots": {
+					"373": 1
+				}
+			}
+		},
+		"374": {
 			"async": {
 				"op": "present",
 				"slots": {
-					"373": 0
+					"374": 0
 				}
 			},
 			"privateName": {
 				"op": "match",
 				"pattern": "^__(?<name>.*[^_]_?)$",
 				"slots": {
-					"373": 1
+					"374": 1
 				}
 			},
 			"override": null
@@ -7396,24 +7525,6 @@
 				}
 			}
 		},
-		"232": {
-			"types": {
-				"imaginary": {
-					"types": [],
-					"kinds": [
-						102,
-						103,
-						104
-					]
-				},
-				"privateName": {
-					"types": [],
-					"kinds": [
-						224
-					]
-				}
-			}
-		},
 		"235": {
 			"value": {
 				"imaginary": {
@@ -7689,7 +7800,7 @@
 				"debug": {
 					"types": [],
 					"kinds": [
-						372
+						373
 					]
 				}
 			}
@@ -8043,7 +8154,25 @@
 				}
 			}
 		},
-		"319": {
+		"316": {
+			"content": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						224
+					]
+				}
+			}
+		},
+		"321": {
 			"content": {
 				"imaginary": {
 					"types": [],
@@ -8061,7 +8190,7 @@
 				}
 			}
 		},
-		"327": {
+		"328": {
 			"pattern": {
 				"privateName": {
 					"types": [],
@@ -8071,49 +8200,49 @@
 				}
 			}
 		},
-		"330": {
+		"331": {
 			"statements": {
 				"async": {
 					"types": [],
 					"kinds": [
 						163,
 						168,
-						328,
-						373
+						329,
+						374
 					]
 				},
 				"override": {
-					"kind": 373
+					"kind": 374
 				},
 				"privateName": {
 					"types": [],
 					"kinds": [
-						373
+						374
 					]
 				}
 			}
 		},
-		"332": {
+		"333": {
 			"definition": {
 				"async": {
 					"types": [],
 					"kinds": [
-						328,
-						373
+						329,
+						374
 					]
 				},
 				"override": {
-					"kind": 373
+					"kind": 374
 				},
 				"privateName": {
 					"types": [],
 					"kinds": [
-						373
+						374
 					]
 				}
 			}
 		},
-		"371": {
+		"372": {
 			"content": {
 				"imaginary": {
 					"types": [],
@@ -8131,7 +8260,7 @@
 				}
 			}
 		},
-		"372": {
+		"373": {
 			"expression": {
 				"imaginary": {
 					"types": [],

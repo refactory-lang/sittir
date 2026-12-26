@@ -987,6 +987,36 @@ describe('a copy shown as its source', () => {
 	});
 });
 
+describe('a copy of a visible choice, always shown as its source', () => {
+	const UPSTREAM = {
+		extras: '/\\s/',
+		supertypes: '$.expression, $.primary',
+		rules: [
+			'source: ($) => repeat(choice($.type, $.union))',
+			'type: ($) => choice($.expression, $.generic, $.splat)',
+			'expression: ($) => choice($.primary, $.negated, $.grouped)',
+			'primary: ($) => choice($.word, $.num)',
+			"negated: ($) => seq('!', $.primary)",
+			"grouped: ($) => seq('(', $.expression, ')')",
+			"generic: ($) => seq($.word, '[', $.type, ']')",
+			"splat: ($) => seq('*', $.type)",
+			"union: ($) => seq('|', field('member', $.type), ';')",
+			'num: () => /[0-9]+/'
+		].join(', ')
+	};
+
+	it('narrows its source, whose slot holds no more for it', async () => {
+		const member = "replace(copy('type', { name: '_member' }), '.', choice($.primary, $.generic))";
+		const annotation = "choice(edit(copy('expression', { name: '_annotation' }), { '.': narrow.except(match('negated')) }), ...original.members.slice(1))";
+		const bindings = `rules: { type: ($, original) => ${annotation}, _member: ($) => ${member}, union: ($) => seq('|', field('member', alias($._member, $.type)), ';') }`;
+		const { nodeMap } = assemblePredicted(await evaluateTempGrammar(UPSTREAM, '', { bindings }));
+		const [source, copy] = [nodeMap.nodes.get('type')!, nodeMap.nodes.get('_member')!];
+		expect(copy.foldedInto).toBe(source);
+		expect(valueKinds(source, 'content')).toEqual(['_annotation', 'generic', 'splat']);
+		expect(valueKinds(copy, 'content')).toEqual(['generic', 'primary']);
+	});
+});
+
 describe('the copies the grammars show as their source', () => {
 	it(
 		"folds go's embedded pointer copy into pointer_type, and the field holds pointer_type by the copy",

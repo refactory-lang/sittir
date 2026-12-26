@@ -24,6 +24,21 @@ describe('the portable read', () => {
 		expect(python.is.portable.pattern.wildcard('_')).toBe(true);
 	});
 
+	it('tells str, int, float and bool as the members of a union too', () => {
+		const source = 'def f(a: int | None, b: list[int] | str | A) -> float | bool:\n    pass\n';
+		expect(roundTrip(source)).toBe(source);
+		const { string, integral, floating, boolean } = python.is.portable.type.primitive;
+		const told = (given: Parameters<typeof string>[0]): string | undefined => (string(given) ? 'string' : integral(given) ? 'integral' : floating(given) ? 'floating' : boolean(given) ? 'boolean' : undefined);
+		const types = [...runtime.engine.parse(source).$query().$descendants.ofType(python.kinds.Type)];
+		expect(types.flatMap((type) => (told(type) === undefined ? [] : [[String(type), told(type)]]))).toEqual([
+			['int', 'integral'],
+			['int', 'integral'],
+			['str', 'string'],
+			['float', 'floating'],
+			['bool', 'boolean']
+		]);
+	});
+
 	it('reads str, int, float and bool in an annotation as their text, tells them from another name there, and builds them back', () => {
 		const source = 'def f(a: str, b: list[int], c: Any) -> bool:\n    x: float = str(1)\n';
 		const { returnType, parameters, statements } = firstOf(source) as { returnType: unknown; parameters: readonly Read[]; statements: readonly Read[] };

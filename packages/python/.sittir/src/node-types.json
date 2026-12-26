@@ -5155,15 +5155,7 @@
         "required": true,
         "types": [
           {
-            "type": "generic_type",
-            "named": true
-          },
-          {
-            "type": "member_type",
-            "named": true
-          },
-          {
-            "type": "primary_expression",
+            "type": "type",
             "named": true
           }
         ]

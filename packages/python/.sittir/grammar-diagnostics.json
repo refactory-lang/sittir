@@ -28,14 +28,14 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "python",
-    "message": "conflict between binary_operator, union_type on ':' resolved by AddConflict (default)",
+    "message": "conflict between binary_operator, _union_member on '|' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
       "resolution": {
         "kind": "AddConflict",
         "symbols": [
           "binary_operator",
-          "union_type"
+          "_union_member"
         ]
       },
       "step": "default",
@@ -44,21 +44,20 @@
           "binary_operator"
         ],
         [
-          "union_type"
+          "_union_member",
+          "type"
         ]
       ],
       "conflict": {
         "symbolSequence": [
           "pattern",
           "':'",
-          "primary_expression",
-          "'|'",
           "primary_expression"
         ],
-        "lookahead": "':'",
+        "lookahead": "'|'",
         "interpretations": [
-          "union_type_repeat1",
-          "binary_operator"
+          "binary_operator",
+          "_union_member"
         ]
       }
     }

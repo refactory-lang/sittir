@@ -13,7 +13,12 @@ import type * as T from '../types.js';
 import type { TSKindId } from '../kinds.js';
 import type { PortableTexts } from './index.js';
 
-export type DottedName$320 = { readonly $type: TSKindId.DottedName; readonly qualifier: () => T.DottedName };
+export type Type$316 = {
+	readonly $type: TSKindId.Type;
+	readonly content: () => T.PrimaryExpression | T.GenericType | T.MemberType;
+};
+
+export type DottedName$322 = { readonly $type: TSKindId.DottedName; readonly qualifier: () => T.DottedName };
 
 export interface PythonMap extends V.GrammarMap {
 	readonly features: V.PythonFeatures;
@@ -15613,7 +15618,7 @@ export interface PythonMap extends V.GrammarMap {
 						}
 				  >;
 			readonly $arms: {
-				readonly dotted_name$320: V.Form<
+				readonly dotted_name$322: V.Form<
 					'name',
 					never,
 					{ readonly qualifier: V.Read<PythonMap, 'identifier.qualified', 'dotted_name'> }
@@ -15873,7 +15878,7 @@ export interface PythonMap extends V.GrammarMap {
 		};
 		readonly 'pattern.element.pair': {
 			readonly key:
-				| V.Read<PythonMap, 'identifier.qualified', 'dotted_name$320'>
+				| V.Read<PythonMap, 'identifier.qualified', 'dotted_name$322'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.null'>
@@ -20177,6 +20182,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'type.expression.instantiation'>
 				| V.Read<PythonMap, 'type.expression.instantiation.nullable'>
+				| V.Text<PythonMap, 'type.primitive.boolean'>
+				| V.Text<PythonMap, 'type.primitive.floating.float64'>
+				| V.Text<PythonMap, 'type.primitive.integral'>
+				| V.Text<PythonMap, 'type.primitive.string'>
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
@@ -21453,9 +21462,9 @@ export interface PythonMap extends V.GrammarMap {
 		readonly 'pattern.element.pair': {
 			readonly key: {
 				readonly 'identifier.qualified':
-					| Exclude<PythonMap['nodes']['identifier.qualified'], { readonly $type: DottedName$320['$type'] }>
-					| SupertypeSurface<DottedName$320, T.BoundByKindId>
-					| SupertypeSurface<DottedName$320, T.ParsedByKindId>;
+					| Exclude<PythonMap['nodes']['identifier.qualified'], { readonly $type: DottedName$322['$type'] }>
+					| SupertypeSurface<DottedName$322, T.BoundByKindId>
+					| SupertypeSurface<DottedName$322, T.ParsedByKindId>;
 			};
 		};
 		readonly 'pattern.expression.collection.list': {
@@ -21560,6 +21569,26 @@ export interface PythonMap extends V.GrammarMap {
 					  >
 					| SupertypeSurface<PatternList, T.BoundByKindId>
 					| SupertypeSurface<PatternList, T.ParsedByKindId>;
+			};
+		};
+		readonly 'type.expression.binary.logical.or': {
+			readonly types: {
+				readonly 'type.primitive.boolean':
+					| Exclude<PythonMap['nodes']['type.primitive.boolean'], { readonly $type: Type$316['$type'] }>
+					| SupertypeSurface<Type$316, T.BoundByKindId>
+					| SupertypeSurface<Type$316, T.ParsedByKindId>;
+				readonly 'type.primitive.floating.float64':
+					| Exclude<PythonMap['nodes']['type.primitive.floating.float64'], { readonly $type: Type$316['$type'] }>
+					| SupertypeSurface<Type$316, T.BoundByKindId>
+					| SupertypeSurface<Type$316, T.ParsedByKindId>;
+				readonly 'type.primitive.integral':
+					| Exclude<PythonMap['nodes']['type.primitive.integral'], { readonly $type: Type$316['$type'] }>
+					| SupertypeSurface<Type$316, T.BoundByKindId>
+					| SupertypeSurface<Type$316, T.ParsedByKindId>;
+				readonly 'type.primitive.string':
+					| Exclude<PythonMap['nodes']['type.primitive.string'], { readonly $type: Type$316['$type'] }>
+					| SupertypeSurface<Type$316, T.BoundByKindId>
+					| SupertypeSurface<Type$316, T.ParsedByKindId>;
 			};
 		};
 	};

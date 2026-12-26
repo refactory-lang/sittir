@@ -102,6 +102,30 @@ export interface FoldFacts {
 					| DottedName;
 			};
 		};
+		readonly [TSKindId.Type]: {
+			readonly content: {
+				readonly texts: {
+					readonly True: TSKindId.True;
+					readonly False: TSKindId.False;
+					readonly None: TSKindId.None;
+					readonly '...': TSKindId.Ellipsis;
+				};
+				readonly leaf:
+					| Identifier
+					| IntegerDecimalPlain
+					| IntegerHexLong
+					| IntegerHexPlain
+					| IntegerOctalLong
+					| IntegerOctalPlain
+					| IntegerBinaryLong
+					| IntegerBinaryPlain
+					| IntegerDecimalLong
+					| IntegerDecimalImaginary
+					| FloatPoint
+					| FloatLeadingPoint
+					| FloatScientific;
+			};
+		};
 		readonly [TSKindId.BareTuplePattern]: {
 			readonly elements: {
 				readonly texts: {};

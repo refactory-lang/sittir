@@ -23,6 +23,7 @@ import {
 	token,
 	spellings,
 	reauthored,
+	replace,
 	vocabulary,
 	enrich,
 	wire,
@@ -752,9 +753,12 @@ export default grammar(enrich(base), wire({
 			choice(prec(1, edit(copy('expression', { name: '_annotation_expression' }), { '.': narrow.except(match('as_pattern')) })), ...original.members.slice(1))
 		),
 		union_type: reauthored('semantic-gap', UNION_TYPES_GAP, ($) => {
-			const type = field('type', choice($.primary_expression, $.generic_type, $.member_type));
+			const type = field('type', alias($._union_member, $.type));
 			return prec.right(seq(type, repeat1(prec.dynamic(1, prec.left(UPSTREAM_BITWISE_OR, seq('|', type))))));
 		}),
+		_union_member: vocabulary(($) =>
+			replace(copy('type', { name: '_union_member' }), '.', choice(prec(UPSTREAM_BITWISE_OR, $.primary_expression), $.generic_type, $.member_type))
+		),
 		member_type: reauthored('misreads-valid-syntax', MEMBER_TYPE_MISREAD, ($, original) => edit(original, { 0: field('base_type', choice($.generic_type, $.member_type)), 2: field('name') })),
 		splat_type: reauthored(
 			[

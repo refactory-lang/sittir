@@ -129,10 +129,11 @@ export function seatReadsOf(facts: SeatFacts): SeatReads {
 	const { folds, slotsOf, kindsIn, numberOf, shownIn, single, claimsOf, tellsText, readWhole } = facts;
 	const armed = new Set(facts.arms.map((arm) => arm.kind));
 	const builtBy = Map.groupBy(facts.arms, (arm) => arm.builder);
-	const { isAmong } = foldedKindsOf(folds);
+	const { isAmong, membersOf } = foldedKindsOf(folds);
+	const holdsUnopened = ({ kinds, refined = [] }: PortableSeat, kind: number): boolean => membersOf(kind).some((member) => kinds.includes(member) && !refined.includes(member));
 	const heldIn: SeatReads['heldIn'] = (pending, kind) => {
 		const seats = directSeatsOf(pending).filter((seat) => isAmong(kind, seat.kinds) && !pending.some((other) => other.seat === seat && other.containers[0]?.sets?.kind === kind));
-		if (seats.some((seat) => seat.refined?.includes(kind) !== true)) return 'always';
+		if (seats.some((seat) => holdsUnopened(seat, kind))) return 'always';
 		return seats.length > 0 && claimsOf(kind).length > 0 ? 'claimed' : undefined;
 	};
 	const keysIn: SeatReads['keysIn'] = (pending, kind) => {
@@ -140,7 +141,7 @@ export function seatReadsOf(facts: SeatFacts): SeatReads {
 		return seatKeysOf(pending).filter((key) => slots.includes(key));
 	};
 	const enteredBy: SeatReads['enteredBy'] = (pending, kind, key) => pending.flatMap(({ seat, containers }) => (containers[0]?.key === key ? enterable(seat, containers.slice(1), !single(kind, key)) : []));
-	const passesWhole: SeatReads['passesWhole'] = (pending, kind, key) => readWhole(kind) && pending.some(({ seat, containers }) => containers.length === 1 && containers[0]!.key === key && seat.at[0] === kind);
+	const passesWhole: SeatReads['passesWhole'] = (pending, kind, key) => readWhole(kind) && pending.some(({ seat, containers }) => containers.length === 1 && containers[0]!.key === key && isAmong(kind, [seat.at[0]]));
 	const kindsReached: SeatReads['kindsReached'] = (root, steps) =>
 		steps.reduce<readonly number[]>(
 			(from, step) => [...new Set(from.flatMap((kind) => (slotsOf(kind).includes(step.key) ? kindsIn(kind, step.key) : [])))].filter((kind) => step.kinds === undefined || isAmong(kind, step.kinds)).sort((a, b) => a - b),

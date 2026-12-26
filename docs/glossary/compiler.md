@@ -2191,6 +2191,10 @@ ordinary union.
  *   already handled structurally via the alias-form mechanism (`name` the storage
  *   kind, `aliasedTo` the display name), so only visible sources need this union —
  *   hence the split.
+ *   A copy shown as its own source (`copyBaseOf`) is left out: it only narrows that
+ *   source (`alias-envelopes.ts::decideCopyFolds` refuses it otherwise), so the source's
+ *   slot holds nothing for it. The parser counts such a copy visible where every
+ *   reference to it is aliased, though its name is hidden.
  *
  * @param rawRules - The EVALUATED (pre-resolveRule) rules map, alias nodes present.
  */

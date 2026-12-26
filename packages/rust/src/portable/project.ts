@@ -4675,8 +4675,9 @@ const open54 = (item: any): any => {
 const open55 = (item: any): any => {
 	if (typeof item === 'number') return item;
 	if (!isNode(item)) return unfit;
-	if (item.$type === 377) return item;
 	switch (item.$type) {
+		case 377:
+			return pathOf377(item) === undefined ? (openedIn(item.content(), open0, false) === unfit ? unfit : item) : item;
 		case 449:
 			return pathOf449(item) === undefined ? (openedIn(item.content(), open0, false) === unfit ? unfit : item) : item;
 		default:
