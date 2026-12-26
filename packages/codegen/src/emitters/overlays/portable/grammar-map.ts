@@ -1,10 +1,11 @@
 import { GENERATED_HEADER } from '../../../util/generated-source.ts';
-import { byCodepoint, compositionOf, lineageOf, textKind, textValued } from '../../../bindings/vocabulary.ts';
+import { byCodepoint, compositionOf, lineageOf, takesLists, textKind, textValued } from '../../../bindings/vocabulary.ts';
 import { posix } from 'node:path';
 import { PORTABLE_FITS_TEST, PORTABLE_SURFACE_FILE, grammarDisplayName, moduleSpecifier } from '../../../grammars.ts';
 import { PORTABLE_MAP_FILE, type GrammarName } from '@sittir/model/grammars';
 import { stringLiteral as q } from '../../../util/string-literal.ts';
-import { type PortableBuildArm, type PortableBuildTable, type PortablePickTest, builtModifiers, containerSetModifiers, textBuilt } from '@sittir/model/portable-table';
+import { type PortableBuildArm, type PortableBuildTable, type PortablePickTest, type PortableSlotRoute, builtModifiers, containerSetModifiers, textBuilt } from '@sittir/model/portable-table';
+import { buildsOnlyItem, holdsList } from '@sittir/model/portable-seats';
 import type { NodeMap } from '../../../compiler/types.ts';
 import type { AssembledNode } from '../../../compiler/model/node-map.ts';
 import { isFoldedCopy, surfaceNodeOf } from '../../../compiler/model/node-map.ts';
@@ -36,10 +37,33 @@ function unmappedKindsBlock(
 		: [`declare module ${q(module)} {`, '\tinterface UnmappedKinds {', ...entries, '\t}', '}'];
 }
 
-interface FormTerm {
-	readonly required?: readonly string[];
-	readonly absent?: readonly string[];
-	readonly slot?: readonly [name: string, type: string];
+type FormFact =
+	| { readonly fact: 'required' | 'absent' | 'empty' | 'nonEmpty' | 'twoOrMore' | 'atMostOne'; readonly slot: string }
+	| { readonly fact: 'typed'; readonly slot: string; readonly type: string };
+
+type FormFacts = ReadonlyMap<string, FormFact>;
+
+const factsOf = (facts: Iterable<FormFact>): FormFacts => new Map([...facts].map((fact) => [JSON.stringify(fact), fact]));
+
+const requiring = (slots: Iterable<string>): readonly FormFact[] => [...slots].map((slot) => ({ fact: 'required', slot }));
+
+const lacking = (slots: Iterable<string>): readonly FormFact[] => [...slots].map((slot) => ({ fact: 'absent', slot }));
+
+const COVERED_BY: Readonly<Partial<Record<FormFact['fact'], FormFact['fact']>>> = { required: 'absent', nonEmpty: 'empty' };
+
+function joinedForms(forms: readonly FormFacts[]): readonly FormFacts[] {
+	const beyond = (a: FormFacts, b: FormFacts): readonly FormFact[] => [...a].flatMap(([key, fact]) => (b.has(key) ? [] : [fact]));
+	const cover = (a: FormFacts, b: FormFacts): boolean => {
+		const [[own, ...more], [other, ...rest]] = [beyond(a, b), beyond(b, a)];
+		return own !== undefined && other !== undefined && more.length === 0 && rest.length === 0 && own.slot === other.slot && COVERED_BY[own.fact] === other.fact;
+	};
+	for (const [i, a] of forms.entries())
+		for (const [j, b] of forms.entries()) {
+			if (i === j) continue;
+			if (beyond(b, a).length === 0) return joinedForms(forms.filter((_, at) => at !== i));
+			if (cover(a, b)) return joinedForms(forms.flatMap((form, at) => (at === j ? [] : at === i ? [new Map([...a].filter(([key]) => b.has(key)))] : [form])));
+		}
+	return forms;
 }
 
 const slottedOf = ({ input: { vocabulary } }: PortableMapInput, path: string, sets: ReadonlyMap<string, ExactSet>): ReadonlyMap<string, ExactSet> => {
@@ -114,7 +138,7 @@ export function mapFoldNarrowingsOf(mapInput: PortableMapInput): MapFoldNarrowin
 }
 
 export function mapArmsOf(mapInput: PortableMapInput, reads: ExactReads, map: string, exact: ExactArms, stated: MapForms['arms']): MapArms {
-	const { nodeMap } = mapInput;
+	const { nodeMap, input } = mapInput;
 	const viewed = new Set(reads.viewed);
 	const texts = new Set(reads.textPaths);
 	const held = new Map<string, HeldArms>();
@@ -126,16 +150,18 @@ export function mapArmsOf(mapInput: PortableMapInput, reads: ExactReads, map: st
 				return kinds.length === 0 ? [] : [[path, kinds.map((kind) => armNameOf(nodeMap, kind))]];
 			})
 		);
-	const readOf = (path: string, readers: readonly string[]): string => {
+	const built = new Set(textBuiltPaths(mapInput));
+	const readOf = (path: string, readers: readonly string[], structured: boolean): string => {
 		const kinds = armsHeld(path, readers);
-		if (kinds.length === 0) return `V.Read<${map}, ${q(path)}>`;
-		const read = `V.Read<${map}, ${q(path)}, ${kinds.map((kind) => q(armNameOf(nodeMap, kind))).join(' | ')}>`;
+		const type = structured && built.has(path) && textValued(input.vocabulary, path) ? 'V.Structure' : 'V.Read';
+		if (kinds.length === 0) return `${type}<${map}, ${q(path)}>`;
+		const read = `${type}<${map}, ${q(path)}, ${kinds.map((kind) => q(armNameOf(nodeMap, kind))).join(' | ')}>`;
 		held.set(read, { path, kinds });
 		return read;
 	};
-	const pathArms = (path: string, readers: readonly string[] = []): readonly string[] => [
-		...(viewed.has(path) ? [readOf(path, readers)] : []),
-		...(texts.has(path) ? [`V.Text<${map}, ${q(path)}>`] : [])
+	const pathArms = (path: string, readers: readonly string[] = [], structured = false): readonly string[] => [
+		...(viewed.has(path) ? [readOf(path, readers, structured)] : []),
+		...(texts.has(path) && !(structured && built.has(path)) ? [`V.Text<${map}, ${q(path)}>`] : [])
 	];
 	const { typeOf, rawOf } = mapFoldNarrowingsOf(mapInput);
 	const lowOf = (kind: string, set: ExactSet): readonly string[] => {
@@ -147,7 +173,7 @@ export function mapArmsOf(mapInput: PortableMapInput, reads: ExactReads, map: st
 	};
 	const armsOf = (set: ExactSet): readonly string[] => [
 		...new Set([
-			...set.kinds.flatMap((path) => pathArms(path, set.readers[path])),
+			...set.kinds.flatMap((path) => pathArms(path, set.readers[path], set.structured)),
 			...set.texts.map(q),
 			...set.scalars,
 			...(set.holes ? ['null'] : []),
@@ -184,12 +210,15 @@ export interface UnformedTest {
 	readonly slot: string;
 }
 
-type FormArm = Pick<PortableBuildArm, 'when' | 'slots' | 'owners'>;
+type FormArm = Pick<PortableBuildArm, 'when' | 'slots' | 'owners' | 'modifiers' | 'builder'>;
+
+export type NeededLists = ReadonlyMap<string, readonly (readonly (readonly string[])[])[]>;
 
 export interface MapForms {
 	readonly forms: ReadonlyMap<string, readonly string[]>;
 	readonly arms: ReadonlyMap<string, ReadonlyMap<string, readonly string[]>>;
 	readonly unformed: readonly UnformedTest[];
+	readonly neededLists: NeededLists;
 }
 
 export function mapFormsOf(
@@ -205,23 +234,18 @@ export function mapFormsOf(
 	for (const entry of kindEntries) (kindsOfId.get(entry.id) ?? kindsOfId.set(entry.id, []).get(entry.id)!).push(entry.kind);
 	const readsId = (reader: string, id: number): boolean => findKindEntry(kindEntries, reader)?.id === id;
 	const builtBy = (path: string, ids: ReadonlySet<number>): boolean => (table.paths[path]?.arms ?? []).some((arm) => ids.has(arm.kind));
-	const listed = (path: string, slot: string): boolean => {
+	const listed = (path: string, slot: string): boolean => takesLists(vocabulary.slots(path).get(slot));
+	const unionAt = (path: string, slot: string, set: ExactSet): string => {
 		const arity = vocabulary.slots(path).get(slot)?.arity;
-		return arity === 'list' || arity === 'either';
-	};
-	const arityOf = (path: string, slot: string, type: string): string => {
-		const arity = vocabulary.slots(path).get(slot)?.arity;
+		const held = armsOf(set);
+		const type = held.length === 0 ? 'never' : held.join(' | ');
 		return arity === 'list' ? `(${type})[]` : arity === 'either' ? `${type} | (${type})[]` : type;
 	};
-	const unionAt = (path: string, slot: string, set: ExactSet): string => {
-		const held = armsOf(set);
-		return arityOf(path, slot, held.length === 0 ? 'never' : held.join(' | '));
-	};
-	const narrowed = (path: string, slot: string, kinds: readonly number[], sets: ReadonlyMap<string, ExactSet> | undefined): FormTerm | undefined => {
+	const narrowed = (path: string, slot: string, kinds: readonly number[], sets: ReadonlyMap<string, ExactSet> | undefined): readonly FormFact[] => {
 		const set = sets?.get(slot);
 		if (set === undefined) {
 			unformed.push({ path, slot });
-			return undefined;
+			return [];
 		}
 		const ids = new Set(kinds);
 		const names = new Set(kinds.flatMap((id) => kindsOfId.get(id) ?? []));
@@ -236,59 +260,128 @@ export function mapFormsOf(
 			raw: set.raw.filter((arm) => names.has(arm.kind)),
 			narrowings: set.narrowings,
 			holes: set.holes,
-			readers
+			readers,
+			...(set.structured === undefined ? {} : { structured: set.structured })
 		};
-		return { slot: [slot, unionAt(path, slot, tested)] };
+		return [{ fact: 'typed', slot, type: unionAt(path, slot, tested) }];
 	};
 	const unformed: UnformedTest[] = [];
-	const termOf = (path: string, test: PortablePickTest, sets: ReadonlyMap<string, ExactSet> | undefined): FormTerm | undefined => {
-		if ('absent' in test) return { required: test.required, absent: test.absent };
+	const ANY = 'V.Form';
+	const testFacts = (path: string, test: PortablePickTest, sets: ReadonlyMap<string, ExactSet> | undefined): readonly FormFact[] => {
+		if ('absent' in test) return [...requiring(test.required), ...lacking(test.absent)];
 		if ('kinds' in test) return narrowed(path, test.slot, test.kinds, sets);
-		if ('literal' in test) return { slot: ['$value', String(test.literal)] };
-		if ('spelled' in test) return { required: [test.spelled], slot: [test.spelled, test.list === true ? `[${q(test.value)}]` : q(test.value)] };
-		return undefined;
+		if ('literal' in test) return [{ fact: 'typed', slot: '$value', type: String(test.literal) }];
+		if ('spelled' in test) return [...requiring([test.spelled]), { fact: 'typed', slot: test.spelled, type: test.list === true ? `[${q(test.value)}]` : q(test.value) }];
+		return [];
 	};
-	const keys = (names: ReadonlySet<string>): string => (names.size === 0 ? 'never' : [...names].sort().map(q).join(' | '));
-	const formOf = (path: string, arm: FormArm, held: ReadonlySet<string>, sets = slots.get(path), own: readonly FormTerm[] = []): string | null | undefined => {
-		const terms = [
-			...own,
-			...arm.when.flatMap((test) => {
-				const term = termOf(path, test, sets);
-				return term === undefined ? [] : [term];
-			})
-		];
-		const absent = new Set(terms.flatMap((term) => term.absent ?? []));
-		if ([...absent].some((slot) => held.has(slot))) return null;
-		const stated = new Set(terms.flatMap((term) => term.required ?? []));
-		const slots = new Map(terms.flatMap((term) => (term.slot === undefined || absent.has(term.slot[0]) ? [] : [term.slot])));
-		const needing = (minimum: 1 | 2): ReadonlySet<string> =>
-			new Set(
-				arm.owners !== undefined
-					? []
-					: arm.slots
-							.filter((route) => !absent.has(route.name) && listed(path, route.name) && Math.min(...arm.slots.flatMap((other) => (other.name === route.name ? [other.minimum ?? 0] : []))) === minimum)
-							.map((route) => route.name)
-			);
-		const nonEmpty = needing(1);
-		const twoOrMore = needing(2);
-		const filled = new Set([...nonEmpty, ...twoOrMore]);
-		const required = new Set([...stated].filter((slot) => !slots.has(slot) && !filled.has(slot)));
-		const typed = [...slots]
-			.sort(([a], [b]) => byCodepoint(a, b))
-			.map(([slot, type]) => `readonly ${slot}${stated.has(slot) || held.has(slot) || filled.has(slot) ? '' : '?'}: ${type}`);
-		const args = [keys(required), keys(absent), typed.length === 0 ? '{}' : `{ ${typed.join('; ')} }`, keys(nonEmpty), keys(twoOrMore)];
-		while (args.length > 0 && (args.at(-1) === 'never' || (args.length === 3 && args.at(-1) === '{}'))) args.pop();
-		return args.length === 0 ? undefined : `V.Form<${args.join(', ')}>`;
+	const leftOut = (path: string, slot: string): readonly FormFact[] => [{ fact: vocabulary.slots(path).get(slot)?.arity === 'list' ? 'empty' : 'absent', slot }];
+	const byName = (routes: readonly PortableSlotRoute[]): ReadonlyMap<string, readonly PortableSlotRoute[]> => {
+		const named = new Map<string, PortableSlotRoute[]>();
+		for (const route of routes) (named.get(route.name) ?? named.set(route.name, []).get(route.name)!).push(route);
+		return named;
 	};
 	const formed = (path: string): readonly PortableBuildArm[] => (table.paths[path]?.arms ?? []).filter((arm) => !arm.when.some((test) => 'text' in test));
+	const routesOf = (arm: FormArm): readonly (readonly PortableSlotRoute[])[] => (arm.owners ?? [arm.slots.map((_, i) => i)]).map((owner) => owner.map((i) => arm.slots[i]!));
+	const entered = ({ steps }: PortableSlotRoute): boolean => steps.every((step) => step.optional !== true);
+	const partsFrom = (route: PortableSlotRoute, other: PortableSlotRoute): boolean => {
+		const at = route.steps.findIndex(({ key, builder }, i) => key !== other.steps[i]?.key || builder !== other.steps[i]!.builder);
+		return at !== -1 && route.steps[at]!.key === other.steps[at]?.key;
+	};
+	const listEntered = (route: PortableSlotRoute): boolean => (route.list ?? route.multiple) && route.steps.slice(0, -1).every((step) => step.optional !== true);
+	const tellsForm = (path: string, arm: FormArm, slot: string, at: readonly PortableSlotRoute[], own: ReadonlyMap<string, readonly PortableSlotRoute[]>): boolean => {
+		const toldBeside = (other: PortableSlotRoute): boolean => [...own].some(([name, routes]) => name !== slot && routes.some((route) => entered(route) && partsFrom(route, other)));
+		const tellsApart = (route: PortableSlotRoute, other: PortableSlotRoute): boolean => !own.has(other.name) && listEntered(route) && partsFrom(route, other) && !toldBeside(other);
+		const otherWay = (others: readonly PortableSlotRoute[]): boolean =>
+			others.length > 0 && at.every((route) => others.every((other) => partsFrom(route, other))) && (at.every(entered) || (others.every(entered) && !others.some(toldBeside)));
+		const lacks = (routes: readonly PortableSlotRoute[]): boolean => routes.every(({ name }) => name !== slot);
+		return (
+			routesOf(arm).some((routes) => otherWay(routes.filter(({ name }) => name === slot))) ||
+			formed(path)
+				.flatMap(routesOf)
+				.filter(lacks)
+				.some((routes) => at.every((route) => entered(route) || routes.some((other) => tellsApart(route, other))))
+		);
+	};
+	const holdsOne = (route: PortableSlotRoute): boolean => buildsOnlyItem(route) || (route.list !== true && !holdsList(route));
+	const routeFacts = (path: string, arm: FormArm, routes: readonly PortableSlotRoute[], held: ReadonlySet<string>): readonly FormFact[] => {
+		const own = byName(routes);
+		const all = new Set(arm.slots.map(({ name }) => name));
+		return [...all].flatMap((slot): readonly FormFact[] => {
+			const at = own.get(slot);
+			if (at === undefined) return leftOut(path, slot);
+			const least = listed(path, slot) ? Math.min(...at.map((route) => route.minimum ?? 0)) : 0;
+			return [
+				...(least > 0 ? [{ fact: least === 1 ? 'nonEmpty' : 'twoOrMore', slot } as const] : !held.has(slot) && tellsForm(path, arm, slot, at, own) ? requiring([slot]) : []),
+				...(listed(path, slot) && at.every(holdsOne) ? [{ fact: 'atMostOne', slot } as const] : [])
+			];
+		});
+	};
+	const needsOf = (arm: FormArm, routes: readonly PortableSlotRoute[], { requires = [], steps }: PortableSlotRoute): readonly (readonly string[])[] => {
+		const branch = arm.builder === undefined ? undefined : table.branches?.[arm.builder];
+		const within = (keys: readonly string[], [step]: PortableSlotRoute['steps']): boolean => step !== undefined && keys.includes(step.key);
+		if (branch === undefined || !within(branch.keys, steps) || within(branch.needed, steps)) return requires;
+		return [...requires, ...routes.filter((route) => within(branch.needed, route.steps)).map(({ name }) => [name])];
+	};
+	const besideFacts = (path: string, arm: FormArm, routes: readonly PortableSlotRoute[], held: ReadonlySet<string>): readonly (readonly FormFact[])[] => {
+		const besideOf = (name: string): readonly FormFact[] => (vocabulary.slots(path).get(name)?.arity === 'either' && routes.every((route) => route.name !== name || holdsOne(route)) ? [{ fact: 'nonEmpty', slot: name }] : requiring([name]));
+		return [...byName(routes)].reduce<readonly (readonly FormFact[])[]>(
+			(forms, [slot, at]) => {
+				const [first, ...others] = at.map((route) => needsOf(arm, routes, route));
+				const groups = first!.filter((group) => others.every((other) => other.some((names) => names.join() === group.join())) && !group.some((name) => held.has(name) || Object.hasOwn(arm.modifiers, name)));
+				return groups.reduce((stated, group) => stated.flatMap((facts) => [...(held.has(slot) && !listed(path, slot) ? [] : [[...facts, ...leftOut(path, slot)]]), ...group.map((name) => [...facts, ...besideOf(name)])]), forms);
+			},
+			[[]]
+		);
+	};
+	const formOf = (facts: readonly FormFact[], held: ReadonlySet<string>): readonly FormFacts[] => {
+		const without = new Map(facts.flatMap((fact) => (fact.fact === 'absent' || fact.fact === 'empty' ? [[fact.slot, fact.fact] as const] : [])));
+		if (facts.some(({ fact, slot }) => without.get(slot) === 'absent' && (fact === 'required' || held.has(slot)))) return [];
+		const typed = new Map(facts.flatMap((fact) => (fact.fact === 'typed' ? [[fact.slot, fact] as const] : [])));
+		const counted = new Set(facts.flatMap(({ fact, slot }) => (without.has(slot) || (fact !== 'nonEmpty' && fact !== 'twoOrMore') ? [] : [slot])));
+		const states = (fact: FormFact): boolean => {
+			if (fact.fact === 'required') return !counted.has(fact.slot);
+			if (without.has(fact.slot)) return fact.fact === without.get(fact.slot);
+			return fact.fact !== 'typed' || typed.get(fact.slot) === fact;
+		};
+		return [factsOf(facts.filter(states))];
+	};
+	const armForms = (path: string, arm: FormArm, held: ReadonlySet<string>, sets = slots.get(path), own: readonly FormFact[] = []): readonly FormFacts[] => {
+		const tested = arm.when.flatMap((test) => testFacts(path, test, sets));
+		return routesOf(arm).flatMap((routes) => besideFacts(path, arm, routes, held).flatMap((beside) => formOf([...own, ...routeFacts(path, arm, routes, held), ...tested, ...beside], held)));
+	};
+	const formTexts = (forms: readonly FormFacts[], held: ReadonlySet<string>): readonly string[] => joinedForms(forms).map((form) => formText(form, held));
+	const formText = (form: FormFacts, held: ReadonlySet<string>): string => {
+		const slotsWith = (fact: FormFact['fact']): ReadonlySet<string> => new Set([...form.values()].flatMap((own) => (own.fact === fact ? [own.slot] : [])));
+		const [stated, nonEmpty, twoOrMore] = [slotsWith('required'), slotsWith('nonEmpty'), slotsWith('twoOrMore')];
+		const types = new Map([...form.values()].flatMap((own) => (own.fact === 'typed' ? [[own.slot, own.type] as const] : own.fact === 'empty' ? [[own.slot, 'readonly []'] as const] : [])));
+		const filled = new Set([...nonEmpty, ...twoOrMore]);
+		const keys = (names: Iterable<string>): string => [...names].sort().map(q).join(' | ') || 'never';
+		const typed = [...types]
+			.sort(([a], [b]) => byCodepoint(a, b))
+			.map(([slot, type]) => `readonly ${slot}${stated.has(slot) || held.has(slot) || filled.has(slot) ? '' : '?'}: ${type}`);
+		const args = [
+			keys([...stated].filter((slot) => !types.has(slot) && !filled.has(slot))),
+			keys(slotsWith('absent')),
+			typed.length === 0 ? '{}' : `{ ${typed.join('; ')} }`,
+			keys(nonEmpty),
+			keys(twoOrMore),
+			keys(slotsWith('atMostOne'))
+		];
+		while (args.length > 0 && (args.at(-1) === 'never' || (args.length === 3 && args.at(-1) === '{}'))) args.pop();
+		return args.length === 0 ? ANY : `V.Form<${args.join(', ')}>`;
+	};
 	const heldBy = (path: string): ReadonlySet<string> => new Set([...vocabulary.slots(path)].flatMap(([slot, facts]) => (facts.optional || facts.modifier ? [] : [slot])));
 	const formsOf = (path: string): readonly string[] | undefined => {
 		const built = formed(path);
-		if (built.length === 0 || textKind(vocabulary, path)) return undefined;
+		if (textKind(vocabulary, path) || table.paths[path]!.arms.length === 0) return undefined;
 		const held = heldBy(path);
-		const forms = built.map((arm) => formOf(path, arm, held));
-		if (forms.some((form) => form === undefined)) return undefined;
-		return [...new Set(forms.filter((form): form is string => typeof form === 'string'))];
+		const kinds = [...(arms.get(path)?.keys() ?? [])];
+		const heldByName = (arm: PortableBuildArm): boolean => kinds.length > 1 && kinds.some((kind) => readsId(kind, arm.kind));
+		const stands = (arm: PortableBuildArm, { fact, slot }: FormFact): boolean => fact !== 'required' || vocabulary.slots(path).has(slot) || (slot !== '$value' && heldByName(arm));
+		const every = built.flatMap((arm) => armForms(path, arm, held).map((form) => ({ form, stated: [...form.values()].every((fact) => stands(arm, fact)) })));
+		const stated = every.some((own) => own.stated) ? every.filter((own) => own.stated) : every;
+		const texts = formTexts(stated.map(({ form }) => form), held);
+		return texts.includes(ANY) ? undefined : texts;
 	};
 	const forms = new Map(
 		Object.keys(table.paths)
@@ -298,20 +391,19 @@ export function mapFormsOf(
 				return at === undefined ? [] : [[path, at]];
 			})
 	);
-	const ANY = 'V.Form';
 	const armFormsOf = (path: string, kind: string, sets: ReadonlyMap<string, ExactSet>): readonly string[] | undefined => {
 		const held = heldBy(path);
 		const whole = slots.get(path)!;
-		const own: readonly FormTerm[] = [
-			{ absent: [...whole.keys()].filter((slot) => !sets.has(slot) && !held.has(slot)) },
-			...[...sets].flatMap(([slot, set]): FormTerm[] => (unionAt(path, slot, set) === unionAt(path, slot, whole.get(slot)!) ? [] : [{ slot: [slot, unionAt(path, slot, set)] }]))
+		const own: readonly FormFact[] = [
+			...lacking([...whole.keys()].filter((slot) => !sets.has(slot) && !held.has(slot))),
+			...[...sets].flatMap(([slot, set]): readonly FormFact[] => (unionAt(path, slot, set) === unionAt(path, slot, whole.get(slot)!) ? [] : [{ fact: 'typed', slot, type: unionAt(path, slot, set) }]))
 		];
 		const built = formed(path).filter((arm) => readsId(kind, arm.kind));
-		const stated = [...new Set((built.length === 0 ? [{ when: [], slots: [] }] : built).map((arm) => formOf(path, arm, held, sets, own)).flatMap((form) => (form === null ? [] : [form ?? ANY])))];
+		const stated = formTexts((built.length === 0 ? [{ when: [], slots: [], modifiers: {} }] : built).flatMap((arm) => armForms(path, arm, held, sets, own)), held);
 		const every = forms.get(path) ?? [ANY];
 		return stated.length === 0 || (stated.length === every.length && stated.every((form) => every.includes(form))) ? undefined : stated;
 	};
-	const armForms = new Map(
+	const formsByKind = new Map(
 		[...arms]
 			.filter(([path]) => slots.has(path))
 			.sort(([a], [b]) => byCodepoint(a, b))
@@ -323,7 +415,21 @@ export function mapFormsOf(
 				return stated.length === 0 ? [] : [[path, new Map(stated)]];
 			})
 	);
-	return { forms, arms: armForms, unformed };
+	const neededIn = (path: string, arm: PortableBuildArm, routes: readonly PortableSlotRoute[], held: ReadonlySet<string>): readonly string[] => {
+		const own = byName(routes);
+		const [required, absent] = [new Set(arm.when.flatMap((test) => ('absent' in test ? test.required : []))), new Set(arm.when.flatMap((test) => ('absent' in test ? test.absent : [])))];
+		return [...new Set(arm.slots.map(({ name }) => name))]
+			.filter((slot) => listed(path, slot) && !absent.has(slot) && (held.has(slot) || required.has(slot) || (own.has(slot) && tellsForm(path, arm, slot, own.get(slot)!, own))))
+			.sort(byCodepoint);
+	};
+	const neededLists = new Map(
+		Object.entries(table.paths).flatMap(([path, { arms: built }]) => {
+			const held = heldBy(path);
+			const lists = built.map((arm) => (arm.when.some((test) => 'text' in test) ? [] : routesOf(arm).map((routes) => neededIn(path, arm, routes, held))));
+			return lists.flat(2).length === 0 ? [] : [[path, lists] as const];
+		})
+	);
+	return { forms, arms: formsByKind, unformed, neededLists };
 }
 
 export const textBuiltPaths = ({ table }: PortableMapInput): readonly string[] =>
@@ -465,6 +571,7 @@ export interface GrammarMapOutput {
 	readonly source: string;
 	readonly fits: string;
 	readonly unformed: readonly UnformedTest[];
+	readonly neededLists: NeededLists;
 	readonly slots: ReadonlyMap<string, ReadonlyMap<string, ExactSet>>;
 	readonly textInputs: readonly string[];
 	readonly textValues: readonly string[];
@@ -492,7 +599,7 @@ export function emitGrammarMap(mapInput: PortableMapInput, exact: ExactSets): Gr
 		stated = formed.arms;
 		formed = formsWith(stated);
 	}
-	const { forms, arms: statedArms, unformed, armsOf, namesOf, held } = formed;
+	const { forms, arms: statedArms, unformed, neededLists, armsOf, namesOf, held } = formed;
 	const flags = mapModifiersOf(mapInput);
 	const facts = mapFactsOf(mapInput);
 	const lines = [
@@ -566,6 +673,15 @@ export function emitGrammarMap(mapInput: PortableMapInput, exact: ExactSets): Gr
 			([path, slotTails]) => `\t\treadonly ${q(path)}: { ${slotTails.map(([slot, at]) => `readonly ${slot}: { ${at.map(([admitted, tail]) => `readonly ${q(admitted)}: ${q(tail)};`).join(' ')} };`).join(' ')} };`
 		),
 		'\t};',
+		'\treadonly bareTexts: {',
+		...[...slots].flatMap(([path, sets]) => {
+			const bare = [...sets].flatMap(([slot, set]) => (set.textPath === undefined ? [] : [`readonly ${slot}: ${q(set.textPath)};`]));
+			return bare.length === 0 ? [] : [`\t\treadonly ${q(path)}: { ${bare.join(' ')} };`];
+		}),
+		'\t};',
+		'\treadonly onlyTexts: {',
+		...reads.textPaths.filter((path) => forms.get(path)?.length === 0).map((path) => `\t\treadonly ${q(path)}: PortableTexts[${q(path)}];`),
+		'\t};',
 		'}',
 		'',
 		...unmappedKindsBlock(VOCABULARY_MODULE, input.grammar, nodeMap, unmapped),
@@ -602,6 +718,7 @@ export function emitGrammarMap(mapInput: PortableMapInput, exact: ExactSets): Gr
 		source: lines.join('\n'),
 		fits: fits.join('\n'),
 		unformed,
+		neededLists,
 		slots,
 		textInputs,
 		textValues: textInputs.filter((path) => textValued(mapInput.input.vocabulary, path)),

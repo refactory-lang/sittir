@@ -2,7 +2,7 @@
 
 import type * as T from '../types-internal.js';
 import { TSKindId } from '../kinds.js';
-import type { Admit, LeafLiteral, NonEmptyArgs, TwoOrMoreArgs } from '@sittir/types';
+import type { Admit, LeafLiteral, NonEmptyArgs, TwoOrMoreArgs, NumberBeside } from '@sittir/types';
 import { restItems, isNodeValue } from '@sittir/common/utils';
 import { stageLeaf, stageNode, type DraftKinds } from '@sittir/common/utils';
 import * as D from './data.js';
@@ -285,7 +285,9 @@ export function buildGroupName(text: string): LeafLiteral<T.GroupName.Bound['$ty
 	>;
 }
 
-export function buildDecimalDigits(text: string | number | bigint): LeafLiteral<T.DecimalDigits.Bound['$type']> {
+export function buildDecimalDigits(
+	text: string | NumberBeside<TSKindId> | bigint
+): LeafLiteral<T.DecimalDigits.Bound['$type']> {
 	return stageLeaf(TSKindId.DecimalDigits as const, D.buildDecimalDigits$text(text)) as unknown as LeafLiteral<
 		T.DecimalDigits.Bound['$type']
 	>;

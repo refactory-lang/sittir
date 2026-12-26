@@ -1,4 +1,4 @@
-import type { LooseConfigOf, Terminal } from '@sittir/types';
+import type { LooseConfigOf, NumberBeside, Terminal } from '@sittir/types';
 import type { LeafScalarMap } from '../../packages/rust/src/types.ts';
 import { TSKindId } from '../../packages/rust/src/types.ts';
 
@@ -33,6 +33,7 @@ type Both = Expect<Equal<Extract<Loose['booleanOrIdentifier'], boolean>, boolean
 type OptionalTrue = Expect<Equal<Extract<Loose['optionalTrue'], boolean>, true>>;
 type TrueList = Expect<Equal<Extract<Extract<Loose['trueList'], readonly unknown[]>[number], boolean>, true>>;
 type BooleanList = Expect<Equal<Extract<Extract<Loose['booleanList'], readonly unknown[]>[number], boolean>, boolean>>;
-type Numeric = Expect<Equal<Extract<Loose['numeric'], number | bigint>, number | bigint>>;
+type Numeric = Expect<Equal<Extract<Loose['numeric'], number | bigint>, NumberBeside<TSKindId> | TSKindId.IntegerLiteralDecimal | bigint>>;
+type AnyNumber = Expect<number extends Loose['numeric'] ? true : false>;
 
-export type { TrueOnly, FalseOnly, Both, OptionalTrue, TrueList, BooleanList, Numeric };
+export type { TrueOnly, FalseOnly, Both, OptionalTrue, TrueList, BooleanList, Numeric, AnyNumber };

@@ -12,7 +12,7 @@ describe('a bare string never names an affixed leaf', () => {
 	});
 
 	it('is not sniffed into a char literal by its quotes: no unaffixed pattern accepts it, so it throws', () => {
-		expect(() => rs.build.binaryExpression({ left: "'a'", operator: '+', right: 'x' })).toThrow(/bare string/);
+		expect(() => rs.build.binaryExpression({ left: "'a'", operator: '+', right: 'x' })).toThrow('BinaryExpression.left: takes _expression, not "\'a\'"');
 	});
 
 	it('is the text of a float literal when its shape says so', () => {

@@ -123,7 +123,7 @@ runtime's order of preference: the kinds of the list's element seats
 (`elementSeats`, the hidden transparent wrapper such as `_attributed_argument`)
 when it has any, else the model's `elementKinds` for the list, either expanded
 through the supertypes. A list carries no `slots` in the model, so this is
-the element slot the coercer's `_listElements` resolves through.
+the element slot whose function the coercer puts each item through.
 
 ```text
 /**

@@ -31,3 +31,38 @@ export const refusedWords0 = (text: string): string | undefined => {
 			return undefined;
 	}
 };
+
+export const refusedWords1 = (text: string): string | undefined => {
+	switch (text) {
+		case '_':
+			return "is this slot's keyword";
+		case 'break':
+		case 'case':
+		case 'chan':
+		case 'const':
+		case 'continue':
+		case 'default':
+		case 'defer':
+		case 'else':
+		case 'fallthrough':
+		case 'for':
+		case 'func':
+		case 'go':
+		case 'goto':
+		case 'if':
+		case 'import':
+		case 'interface':
+		case 'map':
+		case 'package':
+		case 'range':
+		case 'return':
+		case 'select':
+		case 'struct':
+		case 'switch':
+		case 'type':
+		case 'var':
+			return 'is a reserved word';
+		default:
+			return undefined;
+	}
+};

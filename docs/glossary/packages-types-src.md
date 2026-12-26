@@ -22,7 +22,7 @@ Walks a polymorph's sibling leads in the runtime's order and, for the first lead
 
 ### `packages/types/src/full-form.ts::SiblingLeadRefusal`
 
-The compile-time form of `refuseSiblingLead`: a full-form coercer's input is `I & SiblingLeadRefusal<I, …>`, so a literal whose interior starts the way a sibling arm does is refused while it is being typed. A plain `string` and a config object pass unchanged and are checked at runtime.
+The compile-time form of a loose builder's sibling-lead check (`SlotFunctions.leads`): a full-form coercer's input is `I & SiblingLeadRefusal<I, …>`, so a literal whose interior starts the way a sibling arm does is refused while it is being typed. A plain `string` and a config object pass unchanged and are checked at runtime.
 
 ### `packages/types/src/full-form.ts::AllOf`
 
@@ -216,6 +216,10 @@ The item type of a slot's read when the slot is a list, else the read itself. A 
 
 Whether two types are identical, by comparing two generic signatures that differ only in `A` and `B`. The comparison is between function types, which are not generic objects, so it resolves even while `A` and `B` are still deferred type parameters. It is the one identity test of `@sittir/types`: `RenderOptionsCheck` skips its check on it, and the refusal walk stops on it (`Refusals`). It lives in a module the package does not re-export, so it is not public. type-fest's `IsEqual` is not used in its place: it first tests assignability both ways, which does not resolve while `A` and `B` are deferred type parameters, so a caller generic over the language could no longer forward options typed `API['options']`, and across the refusal walk it costs about nine percent more instantiations.
 
+### `packages/types/src/type-utils.ts::IsKindConstant`
+
+Whether a number's type is a member of a grammar's kind enum and not a plain number. An enum member's text form reads back as a plain literal, which is another type than the member; for a plain literal both are the same. The types ask it to refuse a kind constant where a slot takes a number, because at run time the two are one value.
+
 ### `packages/types/src/engine-api.ts::EngineOptions`
 
 An engine's options, grouped by concern: the API selection (`ApiSelection`, which requires `api` for every mode except the default) and the other settings (`EngineSettings`). It is a type alias, not an interface.
@@ -276,6 +280,10 @@ Marks a kind that reads as a list, a separated list or a list owner: the type it
 
 Marks a slot that holds a list, carrying the arguments of the kind its setter builds (`Args`, that kind's `BuildArgs`). Stamped per slot under the reserved `$listSlots` key of `__slotHints__`. The slot's setter (`ItemsSetter`) takes the same arguments as that kind's strict builder, so `$with.<slot>` is that builder. The kind is either the slot's own list kind or the list a chain of wrappers holds (`hoistedListKind`); a builder whose sole slot repeats counts as a list (`buildsFromItems`). When a wrapper above the list is optional, `Args` adds `[]`, so the empty call drops the optional wrapper. An empty array is among `Args` where it builds something. Where it leaves an optional slot out, `Cleared` is true instead, and the slot of the result reads as `undefined`. The whole node and, on an optional slot, no argument stay separate setter forms.
 
+### `packages/types/src/node-surface.ts::ArrayArgs`
+
+Of a builder's argument lists, those that are one array of items. A setter whose slot takes a single value reads only an array as items, so it offers these and not the spread form.
+
 ### `packages/types/src/node-surface.ts::FlatShapesOf`
 
 The flattened members of a seated node, one shape per seat, intersected; both the `Bound` and the `Parsed` alias of a seated kind add it to their surface. A required seat has one shape, present. An optional seat is the union of a present and an absent shape. Each flattened field is a property whose value is its reader: a function on the present shape and `undefined` on the absent one, so a plain property check narrows the whole shape, siblings included (`if (block.matchArms !== undefined) block.lastArm()`); `$has` (`FlatHas`) narrows it the same way, and also answers a flattened key that a node holds whatever its type.
@@ -300,7 +308,65 @@ The vocabulary flags a node type's kind declares, read from its `__flags__`, whi
 
 ### `packages/types/src/slot-hints.ts::SlotHintsOf`
 
-The slot hints of a kind interface without the reserved entries (`$listView`, `$listSlots`, `$flat`, `$branch`, `$clears`, `$text`, `$counted`), so a setter is produced per slot and never for those facts.
+The slot hints of a kind interface without the reserved entries (`$listView`, `$listSlots`, `$placed`, `$flat`, `$branch`, `$clears`, `$text`, `$counted`), so a setter is produced per slot and never for those facts.
+
+### `packages/types/src/slot-hints.ts::PlacedHint`
+
+What the builder takes at a slot (`Input`, the slot's type in the loose config, texts and configs included), and the kind ids among it that it puts into a kind the slot holds, given alone (`Alone`) and in an array (`Items`). Stamped per slot under the reserved `$placed` key of `__slotHints__`, for a slot that takes more than it holds. A setter takes the nodes of `Input` and these ids, and puts each into the kind the builder puts it into; the texts, numbers and configs of `Input` go to the builder alone.
+
+The ids are listed apart because `Input` can't give them back: next to `number`, TypeScript folds a kind id into it.
+
+### `packages/types/src/node-surface.ts::PlacedAt`
+
+The nodes and kind ids a slot's builder puts into a kind the slot holds, given alone. The slot's setter takes them too.
+
+### `packages/types/src/node-surface.ts::PlacedItemAt`
+
+The nodes and kind ids a slot's builder takes as items of an array.
+
+### `packages/types/src/node-surface.ts::PlacedItems`
+
+The arrays a slot's builder takes, with only the nodes and kind ids of their items left.
+
+### `packages/types/src/node-surface.ts::OpenItemsSetter`
+
+A list slot's setter for an array that may turn out empty, `names.map(…)` say, where an empty one leaves the slot out: the slot of the result then reads as the list or `undefined`. A list literal and an array known to hold an item go to the setter's own rows, whose result says that the slot is set.
+
+### `packages/types/src/node-surface.ts::PlacedList`
+
+The arrays a slot's builder takes (`PlacedItems`). Where an empty array leaves the slot out, the array has at least one item (`SettingItems`).
+
+### `packages/types/src/node-surface.ts::SettingItems`
+
+A list type as the setter of a slot takes it that an empty array leaves out: with at least one item, since the setter's result says that the slot is set. An array of unknown length may be empty, so `OpenItemsSetter` takes it there. Every other slot takes the list as it is. A slot whose array may be empty or a list with a fixed last item, like rust's match arms, has two list types, and each is answered by itself: together they would take the items in any order.
+
+### `packages/types/src/node-surface.ts::AdmitsList`
+
+A setter of one array of items. The array is inferred as a tuple, so an item type that holds only for the last item (`[...A[], A | B]`) is checked by position.
+
+### `packages/types/src/node-surface.ts::PlacedRows`
+
+`PlacedList` as a setter's arguments: the array, or its items one by one where the setter's own rows (`Rows`) take items so. The array is a `ListItems`: a list node reads as an array of its items, so a bare array type would take a list node of another kind, which the builder refuses.
+
+### `packages/types/src/node-surface.ts::SetterInput`
+
+What a setter of one value takes: the slot's own input and the nodes and kind ids placed there (`PlacedAt`). An array in the input takes no list node (`ArraysAsItems`).
+
+### `packages/types/src/node-surface.ts::ArraysAsItems`
+
+A type with each array in it as a `ListItems`, so that no list node passes for one. An empty array is written `readonly never[]`, which only `[]` fits: beside `readonly []`, whose length is a literal, TypeScript tells the arrays of the union apart by `length` and then compares the rest member by member, where a tuple's last item is not one, so rust's match arms would pass without the last one.
+
+### `packages/types/src/node-surface.ts::KeyInput`
+
+What the setter of a flattened key takes: `SetterInput`, and the arrays the builder takes there.
+
+### `packages/types/src/node-surface.ts::NodeIn`
+
+The nodes among a slot's builder input. It is a conditional type of its own, since `Extract` in its place writes a declaration that refers to itself.
+
+### `packages/types/src/node-surface.ts::AdmittedReads`
+
+The narrowed readers of a value a setter is given, each with the type the slot admits. It is exported because the declaration files of the grammar packages name it: without a name, the declaration of a setter over a narrowed list refers to itself and can't be written.
 
 ### `packages/types/src/slot-hints.ts::CountedHintOf`
 
@@ -412,11 +478,11 @@ What an input admits where it names a node: each member with a numeric `$type` b
 
 ### `packages/types/src/node-surface.ts::ValueSetter`
 
-A slot setter: one value admitted through `Admit` (for a repeated slot, its items as rest arguments or one array of them, each admitted the same way, a never-empty slot's items being `NonEmptyArgs` through `RestItems`), and no argument to clear an optional slot. It is generic over the value (`AdmitsOne`, `AdmitsEach`), so it refuses an untyped node, and a word whose literal text the slot refuses (`RefuseUndeclared` against `RefusedWordsAt<Of, K>`). Otherwise `$with.<slot>` takes what the builder's matching input takes, and the generated builders refuse an untyped node the same way.
+A slot setter: one value admitted through `Admit` (for a repeated slot, its items as rest arguments or one array of them, each admitted the same way, a never-empty slot's items being `NonEmptyArgs` through `RestItems`), and no argument to clear an optional slot. It is generic over the value (`AdmitsOne`, `AdmitsEach`), so it refuses an untyped node, and a word whose literal text the slot refuses (`RefuseUndeclared` against `RefusedWordsAt<Of, K>`). Otherwise `$with.<slot>` takes every node, kind id and array of them that the builder takes for the slot (`SetterInput`); texts, numbers and configs go to the builder alone. The generated builders refuse an untyped node the same way.
 
 ### `packages/types/src/node-surface.ts::ItemsSetter`
 
-A list slot's setter, generic over its arguments (`const A extends Args`), where `Args` is the `BuildArgs` of the kind the slot's setter builds, carried by `ListSlotHint`. The setter therefore takes exactly what that kind's strict builder takes: its items, or one array of them, each with or without the options first. `RefusingInput` refuses an untyped item, and `RefuseLoneList` a lone array that is not the item list. The slot's whole node and, on an optional slot, no argument are the other signatures of `SlotSetterOf`.
+A list slot's setter, generic over its arguments (`const A extends Args`), where `Args` is the `BuildArgs` of the kind the slot's setter builds, carried by `ListSlotHint`. The setter therefore takes what that kind's strict builder takes: its items, or one array of them, each with or without the options first. It also takes the nodes and kind ids that the slot's own builder takes there (`PlacedRows`). `RefusingInput` refuses an untyped item, and `RefuseLoneList` a lone array that is not the item list. The slot's whole node and, on an optional slot, no argument are the other signatures of `SlotSetterOf`.
 
 ### `packages/types/src/node-surface.ts::ListOptions`
 
@@ -424,7 +490,7 @@ A list's options bag where a caller passes it: a list slot's setter and a genera
 
 ### `packages/types/src/node-surface.ts::SlotSetterOf`
 
-A slot's setter: `ValueSetter`, and for a list slot also `ItemsSetter`. Where an empty array leaves the slot out (`ListSlotHint`'s `Cleared`), `ClearingSetter` takes it. It stands between the two, because a value typed `any` picks the first signature and `SetterResults` reads the last.
+A slot's setter: `ValueSetter`, and for a list slot also `ItemsSetter`. Where an empty array leaves the slot out (`ListSlotHint`'s `Cleared`), `ClearingSetter` takes it, and `OpenItemsSetter` one that may be empty. They stand between the two, because a value typed `any` picks the first signature and `SetterResults` reads the last.
 
 ### `packages/types/src/node-surface.ts::WithNode`
 
@@ -1184,15 +1250,15 @@ What a number, bigint or boolean builds at a slot: the slot's leaves whose scala
 
 ### `packages/types/src/node-surface.ts::AfterOptions`
 
-The arguments of a loose list builder past a leading options object, when the builder takes one (`Options`). The head is taken as options when it is neither a node, nor text, nor a number or boolean, nor an array, nor `undefined`: the type-level side of the generated builder's run-time split, which takes a head with no `$type` whose keys are all option names.
+The arguments of a loose list builder past a leading options object, when the builder takes one (`Options`). The head is taken as options when it is neither a node, nor text, nor a number or boolean, nor an array, nor `undefined`, nor a config that holds the list's own key (`Slot`): the type-level side of the generated builder's run-time split, which takes a head with no `$type` whose keys are all option names. The key is asked about in the last branch, as `Slot extends keyof Head`: beside the others in one test, TypeScript would cross every item with an object that holds the key.
 
 ### `packages/types/src/node-surface.ts::FoldSelf`
 
-What a builder over one slot or one list hands back unchanged when it is given alone. For most folds it is a node or config of the fold. A fold that holds its own kind (`SelfHeld`) hands back only the config: go's `pointerType(pointerType('T'))` is a pointer to a pointer, so a node given to it is the slot's value. The generator passes the flag by the test that decides the builder's own check (`emitters/shared.ts::holdsOwnKind`).
+What a builder over one slot or one list hands back unchanged when it is given alone. For most folds it is a node or config of the fold. A fold that holds its own kind (`SelfHeld`) hands back only the config: go's `pointerType(pointerType('T'))` is a pointer to a pointer, so a node given to it is the slot's value. The generator passes the flag by the test that decides the builder's own check (`compiler/model/held-lists.ts::holdsOwnKind`).
 
 ### `packages/types/src/node-surface.ts::FoldItems`
 
-The type-level side of how a generated list builder finds its items: after a leading options object (`AfterOptions`), in one array, or under the list's key in a lone config. It gives a config of the one slot instead of a read, so a list builder's result goes through the same `FoldBuilt` as every other fold builder's. A lone node with a `$type` is an item unless its kind is the fold's own, since the builder hands back a node of its own kind and never reads it as its items. `Keyed` is a parameter because a builder that takes options takes no config under its key.
+The type-level side of how a generated list builder finds its items: after a leading options object (`AfterOptions`), in one array, or under the list's key in a lone config. It gives a config of the one slot instead of a read, so a list builder's result goes through the same `FoldBuilt` as every other fold builder's. A lone node with a `$type` is an item unless its kind is the fold's own, since the builder hands back a node of its own kind and never reads it as its items. `Keyed` is a parameter because not every list builder takes a config under its key.
 
 It spells the arguments by their parts (`readonly [Head, ...Rest]`, `readonly [Only]`) and not as `A`, because in the true branch of a condition TypeScript intersects a type parameter with what it was tested against. Where the head is a union, each member would then be crossed with the whole tuple, and the list would read as one of unknown length that no slot takes.
 
@@ -2144,7 +2210,31 @@ The block unsafe-code adds beneath `statement.block`.
 
 ### `packages/types/src/vocabulary/input.ts::BuildInput`
 
-The input type of the build for path `P` in grammar `G`: the input of what reads as that path (`FormsRead`), with its text where it takes one. `A` names the arms of the path a place holds, as `Read`'s third argument does; without it the input is the whole path's. Each member's input adds to the member's read what a build also takes, so a read fits the input of its own path and arms.
+The input type of the build for path `P` in grammar `G`: its structure (`StructureInput`), or its text where it takes one. `A` names the arms of the path a place holds, as `Read`'s third argument does; without it the input is the whole path's. Each member's input adds to the member's read what a build also takes, so a read fits the input of its own path and arms.
+
+### `packages/types/src/vocabulary/input.ts::StructureInput`
+
+A path's input as a structure: the input of what reads as that path (`FormsRead`), without the bare text a path made of text also takes. A build's item types name it where the slot takes no bare text (`ExactSet::structured`): the pieces of a python f-string, where `'a'` could be the string's text or an expression.
+
+### `packages/types/src/vocabulary/input.ts::AtSlot`
+
+What a map member `F` that is keyed by path and then by slot states for member `M` of the read `R`, or `None` where it states nothing. `Decided`, `Tails`, `Narrowings` and `BareText` are this over their own map members.
+
+### `packages/types/src/vocabulary/input.ts::BareText`
+
+The path a bare text stands for at member `M` of the read `R`, from the map's `bareTexts`, or `never` where the member takes none.
+
+### `packages/types/src/vocabulary/input.ts::HoldsOneAtMost`
+
+Whether a list type is an `AtMostOneArray` and no tuple of a known length. `MemberInput` makes the input of such a list by name (`AtMostOneInput`): mapped over its keys, its `length` would become a member like any other, and the list a plain one.
+
+### `packages/types/src/vocabulary/input.ts::AtMostOneInput`
+
+What a build takes for a list a read gives as `AtMostOneArray`: any array whose length the compiler doesn't know, and one known to hold no more than one item. `'1'?: never` refuses a written-out second item, and `'0'` makes the compiler read a literal as a tuple, so that it sees one. A second item in an array of unknown length is refused by the build, by name.
+
+### `packages/types/src/vocabulary/input.ts::TakesOneAtMost`
+
+Whether a list of an input type is an `AtMostOneInput`: it declares the member `'1'` as a tuple of two does, but no item there.
 
 ### `packages/types/src/vocabulary/input.ts::PathInput`
 
@@ -2180,7 +2270,7 @@ One slot of `ArmInput`: the vocabulary's slot type `V` with its values replaced 
 
 ### `packages/types/src/vocabulary/input.ts::ArmItems`
 
-A list type `A` with each item replaced by `E`, its shape kept: a mapped type over the list's own keys, so `readonly [X, ...X[]]` becomes `readonly [E, ...E[]]` and `readonly X[]` becomes `readonly E[]`, distributing over a union of lists. `ArmSlot` narrows a list slot through it, which keeps the length a vocabulary list requires (`NonEmptyArray`, `TwoOrMoreArray`). The vocabulary's lists hold one item type throughout, so replacing every position with `E` loses no positional distinction.
+A list type `A` with each item replaced by `E`, its shape kept: a mapped type over the list's own keys, so `readonly [X, ...X[]]` becomes `readonly [E, ...E[]]` and `readonly X[]` becomes `readonly E[]`, distributing over a union of lists. `ArmSlot` narrows a list slot through it, which keeps the length a vocabulary list requires (`NonEmptyArray`, `TwoOrMoreArray`). A list of one item at most is rebuilt as `AtMostOneInput` (`TakesOneAtMost`). The vocabulary's lists hold one item type throughout, so replacing every position with `E` loses no positional distinction.
 
 ### `packages/types/src/vocabulary/input.ts::InputLists`
 
@@ -2216,6 +2306,22 @@ The forms the grammar's map states at a path under `$arms`, for the named arms.
 
 What reads as the path `P`, by its forms: the whole path's where `A` is `never`, else those of the arms `A` names. `Read` and the input types take it, so a place's read and its input follow the same arms.
 
+### `packages/types/src/vocabulary/map.ts::Structure`
+
+A path's read as a structure, without the bare text (`Valued`) that `Read` adds for a path made of text. The map writes it at a slot that never reads a bare text (`ExactSet::structured`), so a read's type says which places hold `'a'` and which hold `{ $path, $value: 'a' }`.
+
+### `packages/types/src/vocabulary/map.ts::GrammarMap::bareTexts`
+
+For each path and slot that has no text of its own and yet takes a bare text, the path that text stands for (`ExactSet::textPath`): python's `literal.string` takes `elements: ['a']` as `literal.string.text`. A slot of a string with interpolations has no entry, since a bare text there could be its text or an expression.
+
+### `packages/types/src/vocabulary/map.ts::GrammarMap::onlyTexts`
+
+The paths that read as a text alone, although the vocabulary gives them a structure, with their texts: typescript's `expression.meta` reads as `'import.meta'` or `'new.target'`. No structure of such a path builds, so its `$forms` is `never`.
+
+### `packages/types/src/vocabulary/map.ts::OnlyText`
+
+The texts of a path that reads as a text alone (`GrammarMap::onlyTexts`), else `never`. `Read` and `BuildInput` take them in. It looks the path up by its key and tests no form, so that a type generic over the path can still index the read.
+
 ### `packages/types/src/vocabulary/map.ts::FormMisfit`
 
 A path's forms that name a member the path lacks, or narrow one to a type outside it: one misfit per member, and one for something that is no `Form`, reported at the member `N` (`$forms`, or `$arms.<name>` for an arm).
@@ -2230,7 +2336,7 @@ For a type `D` shaped `{ $path; $value: string }`, the text input of that path. 
 
 ### `packages/types/src/vocabulary/map.ts::Form`
 
-One build arm's form of a path, as a grammar map's `$forms` states it: `R` the members the arm requires present, `A` those it requires absent, `M` members it narrows to the types the arm admits, `N` the list members it requires to hold at least one item, and `T` those it requires to hold at least two. `Formed` applies a path's forms to its read and its input, so on both a member in `N` is a `NonEmptyArray` and one in `T` a `TwoOrMoreArray`.
+One build arm's form of a path, as a grammar map's `$forms` states it: `R` the members the arm requires present, `A` those it requires absent, `M` members it narrows to the types the arm admits, `N` the list members it requires to hold at least one item, `T` those it requires to hold at least two, and `O` those that hold one item at most. `Formed` applies a path's forms to its read and its input, so on both a member in `N` is a `NonEmptyArray` and one in `T` a `TwoOrMoreArray`, one in `O` an `AtMostOneArray`, and one in both `N` and `O` a tuple of one.
 
 ### `packages/types/src/vocabulary/map.ts::NonEmptyOf`
 
@@ -2240,13 +2346,25 @@ A list type as a `NonEmptyArray` of its items; any other type unchanged. A union
 
 A list type as a `TwoOrMoreArray` of its items; any other type unchanged, as `NonEmptyOf` leaves it.
 
+### `packages/types/src/vocabulary/map.ts::AtMostOneOf`
+
+A list type as an `AtMostOneArray` of its items; any other type unchanged, as `NonEmptyOf` leaves it.
+
+### `packages/types/src/vocabulary/map.ts::OneOf`
+
+A list type as the tuple of one of its items; any other type unchanged.
+
 ### `packages/types/src/vocabulary/map.ts::MemberOf`
 
 The type a form gives a member before its item count is applied: the form's own narrowed type where the form narrows the member in `M`, else the read's, without `undefined`.
 
 ### `packages/types/src/vocabulary/map.ts::FilledMembers`
 
-The members a form names in `N` or `T`, each required and typed `NonEmptyOf` or `TwoOrMoreOf` its type (`MemberOf`). A form with neither leaves its members as they are.
+The members a form names in `N` or `T`, each required and typed `NonEmptyOf` or `TwoOrMoreOf` its type (`MemberOf`). A member in `N` that holds one item at most is a tuple of one (`OneOf`). A form with neither leaves its members as they are.
+
+### `packages/types/src/vocabulary/map.ts::SingleMembers`
+
+The members a form names in `O` alone, each typed `AtMostOneOf` its type. One the form also requires is present, and any other stays as optional as the path declares it. A member the form names in `N` too is `FilledMembers`'.
 
 ### `packages/types/src/vocabulary/features/visibility/scoped-visibility/index.ts::ScopedVisibility`
 
@@ -2519,6 +2637,10 @@ The config objects among `C`, the members that are objects and not built nodes. 
 ### `packages/types/src/index.ts::TwoOrMoreArray`
 
 The list a rule that needs two items holds: two or more, never one (`readonly [T, T, ...T[]]`). A read of such a list and its slot type are this, as a never-empty list's are `NonEmptyArray`.
+
+### `packages/types/src/index.ts::AtMostOneArray`
+
+The list of a slot whose build route seats one item: that item, or none (`readonly T[] & { readonly length: 0 | 1 }`). It is no union of `[]` and `[T]`, because reads give it: `includes` on that union takes nothing but `never`, and this is one array type whose methods take a `T`. An input takes more (`AtMostOneInput`): an array of unknown length too.
 
 ### `packages/types/src/index.ts::TwoOrMoreArgs`
 
@@ -3706,19 +3828,39 @@ The kinds a slot holds only in a narrower form than the kind's own. They are the
 
 ### `packages/types/src/index.ts::ExceptBagsAndArrays`
 
-The bare forms of a slot that holds several kinds, without the configs that have no tag and without the arrays. A bare slot of one of the kinds may hold a single kind, whose config needs no tag there. Reached through the outer slot it has no kind to go to: `_resolveOne` reads a config among several kinds by its tag alone, and throws. An array goes to the slot's default kind alone, so the arrays of the other kinds go too, and those of the default come back through `WidenBareArrays`. Text, numbers and nodes stay, because the resolver places those by what they are.
+The bare forms of a slot that holds several kinds, without the configs that have no tag and without the arrays. A bare slot of one of the kinds may hold a single kind, whose config needs no tag there. Reached through the outer slot it has no kind to go to: the slot's function reads a config among several kinds by its tag alone, and throws. An array goes to the slot's default kind alone, so the arrays of the other kinds go too, and those of the default come back through `WidenBareArrays`. Text, numbers and nodes stay, because the resolver places those by what they are.
 
 ### `packages/types/src/index.ts::BareNodesAt`
 
 The generated types carry the ids per slot (`__bareNodes__`), because the type system can't count which of a slot's kinds take a node. The loose value of a slot keeps only the nodes and tagged configs with these ids among what its kinds take bare, and among the items of its arrays.
 
+### `packages/types/src/index.ts::PlacedIdsAt`
+
+The generated types carry the ids per slot (`__placedIds__`), from the same derivation as the setter's (`placedIdsAt`), so a builder and a setter take the same words by their ids. The loose value of a slot has them beside what its kinds take, alone and as an item of its arrays.
+
+### `packages/types/src/index.ts::HeldPlacedIds`
+
+The placed ids of the slot that a value given bare for a kind goes to. `BareArms` takes them out at a slot of several kinds unless the slot's own placements name them: the coercer places a word by the slot's placement function, which doesn't look into a kind for a word it doesn't list, so typescript's `arrowFunction({ content: kinds.Undefined })` would find no kind to go to.
+
+### `packages/types/src/index.ts::NumberBeside`
+
+`LeafScalarMap` types the numeric leaves with it. A kind id is a number, so a slot that takes any number would also take the id of a kind it doesn't hold and write it as a number. `KindRefusals` reads `Ids` back from the slot's type and refuses exactly those constants. An enum of the caller's own isn't among them, so its members pass as the numbers they are. The brand is optional and no value has it, so a plain number fits.
+
 ### `packages/types/src/index.ts::BareArray`
 
-Says that a slot of several kinds takes the arrays of one of them, the kind the grammar names its default. The types can't find that kind by themselves: a default is a fact of the slot, and an interface names only the kinds the slot holds. So the generator writes it, in `__looseHints__` and in the slot type of a list's arguments. It is a marker with one phantom field, and `WidenBareArrays` replaces it, so no value ever has it.
+Says that a slot of several kinds takes the arrays of one of them, and names the slot of that kind the items go to. The types can't find that kind by themselves: which kind an array builds is a fact of the slot, and an interface names only the kinds the slot holds. So the generator writes it, in `__looseHints__` and in the slot type of a list's arguments. It is a marker with one phantom field, and `WidenBareArrays` replaces it, so no value ever has it.
+
+### `packages/types/src/index.ts::KindIdsOf`
+
+The kind ids in `V` that are among the ids of `Nodes`. At a slot whose default builds a list, the builder takes a lone item, a word given by its kind id among them.
 
 ### `packages/types/src/index.ts::WidenBareArrays`
 
-The arrays a slot takes for its default kind: what that kind's own bare slot takes, less everything that is no array. A list may hold lists of its own kind (java's `{ { 1 }, { 2 } }`), so the kind is entered again where the other bare forms stop at a kind they have been through. `MaxBareHops` ends it.
+The arrays a slot takes for the kind `BareArray` names: what that kind's own slot takes, less everything that is no array. A node or a tagged bag alone stays where its kind is one of `Nodes`, since it is then the array's one item. A list may hold lists of its own kind (java's `{ { 1 }, { 2 } }`), so the kind is entered again where the other bare forms stop at a kind they have been through. `MaxBareHops` ends it.
+
+### `packages/types/src/index.ts::ArrayOrItem`
+
+The arrays in `V`, and the nodes and tagged bags in it whose kind is one of `Nodes`. `Nodes` is `unknown` where the slot has no list of the node kinds it takes, and then only the arrays stay.
 
 ### `packages/types/src/index.ts::HeldBareLoose`
 

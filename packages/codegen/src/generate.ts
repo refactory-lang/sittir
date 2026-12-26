@@ -36,7 +36,7 @@ import { completeRenderModule, type RenderModuleBundle } from './emitters/render
 import { loadPackageIdTables } from './compiler/generated-metadata.ts';
 import { assertGrammarJsonInlineIntegrity } from './compiler/inline-sets.ts';
 import { DiagnosticSink, PICK_DIAGNOSTIC_CODES, type CompilerDiagnostic } from './types/diagnostics.ts';
-import { refusedWordsOf } from '@sittir/model/portable-table';
+import { nameRefusedWords, refusedWordsOf } from '@sittir/model/portable-table';
 import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import { REFUSED_WORDS_FILE } from '@sittir/model/grammars';
 import { assertGatePasses, expectationsInEitherSpelling, FLOORED_PORTABLE_CODES, formatCompilerDiagnostics, formatNamingEvents, fromStaleJoinSeams, GrammarDiagnosticError, REFUSED_PORTABLE_CODES, staleExpectEntries } from './compiler/diagnostics/grammar-diagnostics.ts';
@@ -206,7 +206,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			portable === undefined
 				? undefined
 				: await emitGenerated(cfg.grammar, { module: 'src/portable/build.ts', input: portable.emit });
-		const refusedLists = portable === undefined ? [] : [...new Set(refusedWordsOf(portable.emit.table).flatMap((list) => list ?? []))];
+		const refusedWords = nameRefusedWords(emitted.from.words, portable === undefined ? [] : refusedWordsOf(portable.emit.table).flatMap((list) => list ?? []));
 		const moduleText = async <M extends EmitModule>(module: M, path: string, input: EmitInputs[M]): Promise<string> =>
 			(await emitGenerated(cfg.grammar, { module, input })).text;
 		const [descriptor, index, config, reparseHosts, tests] = await Promise.all([
@@ -329,7 +329,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			wrap: emitted.wrap,
 			utils,
 			reparseHosts,
-			from: await moduleText('src/factories/coerce.ts', 'factories/coerce.ts', emitted.from),
+			from: await moduleText('src/factories/coerce.ts', 'factories/coerce.ts', { ...emitted.from, words: refusedWords.named }),
 			consts,
 			options,
 			index,
@@ -341,7 +341,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			portable: portable?.surface,
 			portableTables: portable === undefined ? undefined : { read: portable.read, build: portable.emit.table },
 			portableBuild: portableModule?.text,
-			refusedWords: refusedLists.length === 0 ? undefined : await moduleText('src/refused-words.ts', REFUSED_WORDS_FILE, { lists: refusedLists }),
+			refusedWords: refusedWords.lists.length === 0 ? undefined : await moduleText('src/refused-words.ts', REFUSED_WORDS_FILE, { lists: refusedWords.lists }),
 			portableMap: portable?.map,
 			emitDiagnostics: [...accessorClassDiagnostics(nodeMap, cfg.grammar, leadEffectsOf(raw.bindingEffects)), ...vocabularyRecords, ...portableDiagnostics, ...stalePortableExpectations, ...emitDiagnostics],
 			is,

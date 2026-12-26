@@ -12,6 +12,11 @@ export interface ListSlotHint<Args extends readonly unknown[], Cleared extends b
 	readonly args: Args;
 	readonly cleared: Cleared;
 }
+export interface PlacedHint<Input, Alone extends number = never, Items extends number = never> {
+	readonly input: Input;
+	readonly alone: Alone;
+	readonly items: Items;
+}
 export interface FlatHint<
 	Slot extends string,
 	Group,
@@ -38,7 +43,7 @@ export type HintsOf<Self> = Self extends { readonly __slotHints__?: infer H } ? 
 export type ModifiersHintOf<Self> = Self extends { readonly __modifiers__?: infer F } ? NonNullable<F> : never;
 /** The vocabulary modifiers a slot test can read on each of a node type's slots (its `__slotModifiers__`), by slot accessor. */
 export type SlotModifiersHintOf<Self> = Self extends { readonly __slotModifiers__?: infer F } ? NonNullable<F> : never;
-export type SlotHintsOf<Self> = Remap<HintsOf<Self>, '$listView' | '$listSlots' | '$flat' | '$branch' | '$clears' | '$text' | '$counted'>;
+export type SlotHintsOf<Self> = Remap<HintsOf<Self>, '$listView' | '$listSlots' | '$placed' | '$flat' | '$branch' | '$clears' | '$text' | '$counted'>;
 /** Each slot of a node type that counts a repeated keyword, by its accessor, with the keyword's kind id. */
 export type CountedHintOf<Self> = HintsOf<Self> extends { readonly $counted: infer C } ? C : {};
 type ClearsOf<Self> = HintsOf<Self> extends { readonly $clears: infer C } ? C : {};
@@ -51,6 +56,8 @@ export type FlatSeatSlots<F> = F extends FlatHint<infer S, unknown, { readonly [
 export type FlatKeyNames<Self> = FlatNames<FlatOf<Self>>;
 export type ListViewOf<Self> = HintsOf<Self> extends { readonly $listView: infer L } ? L : never;
 export type ListSlotsOf<Self> = HintsOf<Self> extends { readonly $listSlots: infer L } ? L : {};
+type AnyPlacedHint = PlacedHint<unknown, number, number>;
+export type PlacedOf<Self, K> = HintsOf<Self> extends { readonly $placed: infer P } ? (K extends keyof P ? Extract<P[K], AnyPlacedHint> : never) : never;
 export type SlotInput<Self, K extends keyof SlotHintsOf<Self>> =
 	SlotHintsOf<Self>[K] extends SlotHint<infer I, boolean, boolean, unknown> ? I : never;
 export type SlotOptional<Self, K extends keyof SlotHintsOf<Self>> =

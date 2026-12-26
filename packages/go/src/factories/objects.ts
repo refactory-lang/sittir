@@ -10,6 +10,7 @@ import type {
 	ListOptions,
 	NonEmptyArgs,
 	NonEmptyArray,
+	NumberBeside,
 	NumericConfig,
 	NumericLiteral,
 	RefuseUndeclared,
@@ -5999,13 +6000,13 @@ function objectEscapeSequenceArm1$view(
 	return node;
 }
 
-export function buildEscapeSequenceArm2<const N extends string | number | bigint>(
-	content: N & NumericLiteral<N, true>,
+export function buildEscapeSequenceArm2<const N extends string | NumberBeside<TSKindId> | bigint>(
+	content: N & NumericLiteral<N, true, TSKindId>,
 	affix?: true
 ): T.EscapeSequenceArm2.Bound;
 export function buildEscapeSequenceArm2(text: `\\${string}`, affix: false): T.EscapeSequenceArm2.Bound;
 export function buildEscapeSequenceArm2(
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean = true
 ): T.EscapeSequenceArm2.Bound {
 	const { _content } = D.buildEscapeSequenceArm2$data(input, affix);
@@ -6201,10 +6202,12 @@ function objectEscapeSequenceArm5$view(
 	return node;
 }
 
-export function buildIntLiteralArm1<const N extends string | number | bigint>(
-	text: N & NumericLiteral<N, true>
+export function buildIntLiteralArm1<const N extends string | NumberBeside<TSKindId> | bigint>(
+	text: N & NumericLiteral<N, true, TSKindId>
 ): LeafLiteral<T.IntLiteralArm1.Bound['$type']>;
-export function buildIntLiteralArm1(text: string | number | bigint): LeafLiteral<T.IntLiteralArm1.Bound['$type']> {
+export function buildIntLiteralArm1(
+	text: string | NumberBeside<TSKindId> | bigint
+): LeafLiteral<T.IntLiteralArm1.Bound['$type']> {
 	return leafLiteral(TSKindId.IntLiteralArm1 as const, D.buildIntLiteralArm1$text(text)) as unknown as LeafLiteral<
 		T.IntLiteralArm1.Bound['$type']
 	>;
@@ -6212,48 +6215,54 @@ export function buildIntLiteralArm1(text: string | number | bigint): LeafLiteral
 
 export const buildIntLiteralArm2: TSKindId.IntLiteralArm2 = TSKindId.IntLiteralArm2;
 
-export function buildIntLiteralArm3<const N extends string | number | bigint>(
-	text: N & NumericLiteral<N, true>
+export function buildIntLiteralArm3<const N extends string | NumberBeside<TSKindId> | bigint>(
+	text: N & NumericLiteral<N, true, TSKindId>
 ): LeafLiteral<T.IntLiteralArm3.Bound['$type']>;
-export function buildIntLiteralArm3(text: string | number | bigint): LeafLiteral<T.IntLiteralArm3.Bound['$type']> {
+export function buildIntLiteralArm3(
+	text: string | NumberBeside<TSKindId> | bigint
+): LeafLiteral<T.IntLiteralArm3.Bound['$type']> {
 	return leafLiteral(TSKindId.IntLiteralArm3 as const, D.buildIntLiteralArm3$text(text)) as unknown as LeafLiteral<
 		T.IntLiteralArm3.Bound['$type']
 	>;
 }
 
-export function buildIntLiteralArm4<const N extends string | number | bigint>(
-	text: N & NumericLiteral<N, true>
+export function buildIntLiteralArm4<const N extends string | NumberBeside<TSKindId> | bigint>(
+	text: N & NumericLiteral<N, true, TSKindId>
 ): LeafLiteral<T.IntLiteralArm4.Bound['$type']>;
-export function buildIntLiteralArm4(text: string | number | bigint): LeafLiteral<T.IntLiteralArm4.Bound['$type']> {
+export function buildIntLiteralArm4(
+	text: string | NumberBeside<TSKindId> | bigint
+): LeafLiteral<T.IntLiteralArm4.Bound['$type']> {
 	return leafLiteral(TSKindId.IntLiteralArm4 as const, D.buildIntLiteralArm4$text(text)) as unknown as LeafLiteral<
 		T.IntLiteralArm4.Bound['$type']
 	>;
 }
 
-export function buildIntLiteralArm5<const N extends string | number | bigint>(
-	text: N & NumericLiteral<N, true>
+export function buildIntLiteralArm5<const N extends string | NumberBeside<TSKindId> | bigint>(
+	text: N & NumericLiteral<N, true, TSKindId>
 ): LeafLiteral<T.IntLiteralArm5.Bound['$type']>;
-export function buildIntLiteralArm5(text: string | number | bigint): LeafLiteral<T.IntLiteralArm5.Bound['$type']> {
+export function buildIntLiteralArm5(
+	text: string | NumberBeside<TSKindId> | bigint
+): LeafLiteral<T.IntLiteralArm5.Bound['$type']> {
 	return leafLiteral(TSKindId.IntLiteralArm5 as const, D.buildIntLiteralArm5$text(text)) as unknown as LeafLiteral<
 		T.IntLiteralArm5.Bound['$type']
 	>;
 }
 
 export function buildFloatLiteralArm1<
-	const C extends WidenSlots<T.FloatLiteralArm1.Config, { content: number | bigint }>,
+	const C extends WidenSlots<T.FloatLiteralArm1.Config, { content: NumberBeside<TSKindId> | bigint }>,
 	ContentSlot extends T.FloatLiteralArm1.Config['content'],
 	Content2Slot extends T.FloatLiteralArm1.Config['content2']
 >(
 	config: C &
 		NumericConfig<C, { content: true }> &
-		RefuseUndeclared<C, WidenSlots<T.FloatLiteralArm1.Config, { content: number | bigint }>> &
+		RefuseUndeclared<C, WidenSlots<T.FloatLiteralArm1.Config, { content: NumberBeside<TSKindId> | bigint }>> &
 		RefusingConfig<
-			WidenSlots<T.FloatLiteralArm1.Config, { content: number | bigint }>,
+			WidenSlots<T.FloatLiteralArm1.Config, { content: NumberBeside<TSKindId> | bigint }>,
 			{ content: ContentSlot; content2: Content2Slot }
 		>
 ): T.FloatLiteralArm1.Bound;
 export function buildFloatLiteralArm1(
-	config: WidenSlots<T.FloatLiteralArm1.Config, { content: number | bigint }>
+	config: WidenSlots<T.FloatLiteralArm1.Config, { content: NumberBeside<TSKindId> | bigint }>
 ): T.FloatLiteralArm1.Bound {
 	currentHandle()?.admit?.(TSKindId.FloatLiteralArm1, [config]);
 	const { _content, _content2 } = D.buildFloatLiteralArm1$data(config);
@@ -6307,22 +6316,24 @@ function objectFloatLiteralArm1$view(
 	return node;
 }
 
-export function buildFloatLiteralArm2<const N extends string | number>(
-	text: N & NumericLiteral<N, false>
+export function buildFloatLiteralArm2<const N extends string | NumberBeside<TSKindId>>(
+	text: N & NumericLiteral<N, false, TSKindId>
 ): LeafLiteral<T.FloatLiteralArm2.Bound['$type']>;
-export function buildFloatLiteralArm2(text: string | number): LeafLiteral<T.FloatLiteralArm2.Bound['$type']> {
+export function buildFloatLiteralArm2(
+	text: string | NumberBeside<TSKindId>
+): LeafLiteral<T.FloatLiteralArm2.Bound['$type']> {
 	return leafLiteral(TSKindId.FloatLiteralArm2 as const, D.buildFloatLiteralArm2$text(text)) as unknown as LeafLiteral<
 		T.FloatLiteralArm2.Bound['$type']
 	>;
 }
 
-export function buildFloatLiteralArm3<const N extends string | number | bigint>(
-	content: N & NumericLiteral<N, true>,
+export function buildFloatLiteralArm3<const N extends string | NumberBeside<TSKindId> | bigint>(
+	content: N & NumericLiteral<N, true, TSKindId>,
 	affix?: true
 ): T.FloatLiteralArm3.Bound;
 export function buildFloatLiteralArm3(text: `.${string}`, affix: false): T.FloatLiteralArm3.Bound;
 export function buildFloatLiteralArm3(
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean = true
 ): T.FloatLiteralArm3.Bound {
 	const { _content } = D.buildFloatLiteralArm3$data(input, affix);
@@ -6548,13 +6559,13 @@ function objectFloatLiteralArm4Arm3$view(
 	return node;
 }
 
-export function buildImaginaryLiteralArm1<const N extends string | number | bigint>(
-	content: N & NumericLiteral<N, true>,
+export function buildImaginaryLiteralArm1<const N extends string | NumberBeside<TSKindId> | bigint>(
+	content: N & NumericLiteral<N, true, TSKindId>,
 	affix?: true
 ): T.ImaginaryLiteralArm1.Bound;
 export function buildImaginaryLiteralArm1(text: `${string}i`, affix: false): T.ImaginaryLiteralArm1.Bound;
 export function buildImaginaryLiteralArm1(
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean = true
 ): T.ImaginaryLiteralArm1.Bound {
 	const { _content } = D.buildImaginaryLiteralArm1$data(input, affix);
@@ -6603,13 +6614,13 @@ function objectImaginaryLiteralArm1$view(
 	return node;
 }
 
-export function buildImaginaryLiteralArm2<const N extends string | number | bigint>(
-	content: N & NumericLiteral<N, true>,
+export function buildImaginaryLiteralArm2<const N extends string | NumberBeside<TSKindId> | bigint>(
+	content: N & NumericLiteral<N, true, TSKindId>,
 	affix?: true
 ): T.ImaginaryLiteralArm2.Bound;
 export function buildImaginaryLiteralArm2(text: `${string}i`, affix: false): T.ImaginaryLiteralArm2.Bound;
 export function buildImaginaryLiteralArm2(
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean = true
 ): T.ImaginaryLiteralArm2.Bound {
 	const { _content } = D.buildImaginaryLiteralArm2$data(input, affix);
@@ -6658,13 +6669,13 @@ function objectImaginaryLiteralArm2$view(
 	return node;
 }
 
-export function buildImaginaryLiteralArm3<const N extends string | number | bigint>(
-	content: N & NumericLiteral<N, true>,
+export function buildImaginaryLiteralArm3<const N extends string | NumberBeside<TSKindId> | bigint>(
+	content: N & NumericLiteral<N, true, TSKindId>,
 	affix?: true
 ): T.ImaginaryLiteralArm3.Bound;
 export function buildImaginaryLiteralArm3(text: `${string}i`, affix: false): T.ImaginaryLiteralArm3.Bound;
 export function buildImaginaryLiteralArm3(
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean = true
 ): T.ImaginaryLiteralArm3.Bound {
 	const { _content } = D.buildImaginaryLiteralArm3$data(input, affix);
@@ -6713,13 +6724,13 @@ function objectImaginaryLiteralArm3$view(
 	return node;
 }
 
-export function buildImaginaryLiteralArm4<const N extends string | number | bigint>(
-	content: N & NumericLiteral<N, true>,
+export function buildImaginaryLiteralArm4<const N extends string | NumberBeside<TSKindId> | bigint>(
+	content: N & NumericLiteral<N, true, TSKindId>,
 	affix?: true
 ): T.ImaginaryLiteralArm4.Bound;
 export function buildImaginaryLiteralArm4(text: `${string}i`, affix: false): T.ImaginaryLiteralArm4.Bound;
 export function buildImaginaryLiteralArm4(
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean = true
 ): T.ImaginaryLiteralArm4.Bound {
 	const { _content } = D.buildImaginaryLiteralArm4$data(input, affix);
@@ -6768,13 +6779,13 @@ function objectImaginaryLiteralArm4$view(
 	return node;
 }
 
-export function buildImaginaryLiteralArm5<const N extends string | number | bigint>(
-	content: N & NumericLiteral<N, true>,
+export function buildImaginaryLiteralArm5<const N extends string | NumberBeside<TSKindId> | bigint>(
+	content: N & NumericLiteral<N, true, TSKindId>,
 	affix?: true
 ): T.ImaginaryLiteralArm5.Bound;
 export function buildImaginaryLiteralArm5(text: `${string}i`, affix: false): T.ImaginaryLiteralArm5.Bound;
 export function buildImaginaryLiteralArm5(
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean = true
 ): T.ImaginaryLiteralArm5.Bound {
 	const { _content } = D.buildImaginaryLiteralArm5$data(input, affix);
@@ -6823,12 +6834,15 @@ function objectImaginaryLiteralArm5$view(
 	return node;
 }
 
-export function buildImaginaryLiteralArm6<const N extends string | number>(
-	content: N & NumericLiteral<N, false>,
+export function buildImaginaryLiteralArm6<const N extends string | NumberBeside<TSKindId>>(
+	content: N & NumericLiteral<N, false, TSKindId>,
 	affix?: true
 ): T.ImaginaryLiteralArm6.Bound;
 export function buildImaginaryLiteralArm6(text: `${string}i`, affix: false): T.ImaginaryLiteralArm6.Bound;
-export function buildImaginaryLiteralArm6(input: string | number, affix: boolean = true): T.ImaginaryLiteralArm6.Bound {
+export function buildImaginaryLiteralArm6(
+	input: string | NumberBeside<TSKindId>,
+	affix: boolean = true
+): T.ImaginaryLiteralArm6.Bound {
 	const { _content } = D.buildImaginaryLiteralArm6$data(input, affix);
 	const handle = currentHandle();
 	const start = startOf(handle);
@@ -6875,12 +6889,15 @@ function objectImaginaryLiteralArm6$view(
 	return node;
 }
 
-export function buildImaginaryLiteralArm7<const N extends string | number>(
-	content: N & NumericLiteral<N, false>,
+export function buildImaginaryLiteralArm7<const N extends string | NumberBeside<TSKindId>>(
+	content: N & NumericLiteral<N, false, TSKindId>,
 	affix?: true
 ): T.ImaginaryLiteralArm7.Bound;
 export function buildImaginaryLiteralArm7(text: `${string}i`, affix: false): T.ImaginaryLiteralArm7.Bound;
-export function buildImaginaryLiteralArm7(input: string | number, affix: boolean = true): T.ImaginaryLiteralArm7.Bound {
+export function buildImaginaryLiteralArm7(
+	input: string | NumberBeside<TSKindId>,
+	affix: boolean = true
+): T.ImaginaryLiteralArm7.Bound {
 	const { _content } = D.buildImaginaryLiteralArm7$data(input, affix);
 	const handle = currentHandle();
 	const start = startOf(handle);
@@ -6927,12 +6944,15 @@ function objectImaginaryLiteralArm7$view(
 	return node;
 }
 
-export function buildImaginaryLiteralArm8<const N extends string | number>(
-	content: N & NumericLiteral<N, false>,
+export function buildImaginaryLiteralArm8<const N extends string | NumberBeside<TSKindId>>(
+	content: N & NumericLiteral<N, false, TSKindId>,
 	affix?: true
 ): T.ImaginaryLiteralArm8.Bound;
 export function buildImaginaryLiteralArm8(text: `${string}i`, affix: false): T.ImaginaryLiteralArm8.Bound;
-export function buildImaginaryLiteralArm8(input: string | number, affix: boolean = true): T.ImaginaryLiteralArm8.Bound {
+export function buildImaginaryLiteralArm8(
+	input: string | NumberBeside<TSKindId>,
+	affix: boolean = true
+): T.ImaginaryLiteralArm8.Bound {
 	const { _content } = D.buildImaginaryLiteralArm8$data(input, affix);
 	const handle = currentHandle();
 	const start = startOf(handle);
@@ -10035,8 +10055,8 @@ function objectRuneLiteralEscapedHexByte$view(
 	return node;
 }
 
-export function buildRuneLiteralEscapedOctalByte<const N extends string | number | bigint>(
-	content: N & NumericLiteral<N, true>,
+export function buildRuneLiteralEscapedOctalByte<const N extends string | NumberBeside<TSKindId> | bigint>(
+	content: N & NumericLiteral<N, true, TSKindId>,
 	affix?: true
 ): T.RuneLiteralEscapedOctalByte.Bound;
 export function buildRuneLiteralEscapedOctalByte(
@@ -10044,7 +10064,7 @@ export function buildRuneLiteralEscapedOctalByte(
 	affix: false
 ): T.RuneLiteralEscapedOctalByte.Bound;
 export function buildRuneLiteralEscapedOctalByte(
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean = true
 ): T.RuneLiteralEscapedOctalByte.Bound {
 	const { _content } = D.buildRuneLiteralEscapedOctalByte$data(input, affix);

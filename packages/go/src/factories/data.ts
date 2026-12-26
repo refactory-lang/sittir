@@ -3,7 +3,7 @@
 import type * as T from '../types-internal.js';
 import { Delimiter } from '@sittir/common/utils';
 import { TSKindId } from '../kinds.js';
-import type { Admit, NonEmptyArgs, NonEmptyArray, WidenSlots } from '@sittir/types';
+import type { Admit, NonEmptyArgs, NonEmptyArray, NumberBeside, WidenSlots } from '@sittir/types';
 import type { DelimitedSpec } from '@sittir/common/utils';
 import {
 	wrapHoisted,
@@ -1084,7 +1084,7 @@ export function buildEscapeSequenceArm1$data(input: string, affix: boolean): Pic
 }
 
 export function buildEscapeSequenceArm2$data(
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean
 ): Pick<T.EscapeSequenceArm2, '_content'> {
 	let value = input;
@@ -1146,7 +1146,7 @@ export function buildEscapeSequenceArm5$data(input: string, affix: boolean): Pic
 	return { _content } as unknown as Pick<T.EscapeSequenceArm5, '_content'>;
 }
 
-export function buildIntLiteralArm1$text(text: string | number | bigint): string {
+export function buildIntLiteralArm1$text(text: string | NumberBeside<TSKindId> | bigint): string {
 	text = numberText(2, '0b', text);
 	if (typeof text !== 'string') throw new Error(`int_literal_arm1: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`int_literal_arm1: text must be non-empty`);
@@ -1155,7 +1155,7 @@ export function buildIntLiteralArm1$text(text: string | number | bigint): string
 	return text;
 }
 
-export function buildIntLiteralArm3$text(text: string | number | bigint): string {
+export function buildIntLiteralArm3$text(text: string | NumberBeside<TSKindId> | bigint): string {
 	text = numberText(10, '', text);
 	if (typeof text !== 'string') throw new Error(`int_literal_arm3: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`int_literal_arm3: text must be non-empty`);
@@ -1164,7 +1164,7 @@ export function buildIntLiteralArm3$text(text: string | number | bigint): string
 	return text;
 }
 
-export function buildIntLiteralArm4$text(text: string | number | bigint): string {
+export function buildIntLiteralArm4$text(text: string | NumberBeside<TSKindId> | bigint): string {
 	text = numberText(8, '0o', text);
 	if (typeof text !== 'string') throw new Error(`int_literal_arm4: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`int_literal_arm4: text must be non-empty`);
@@ -1173,7 +1173,7 @@ export function buildIntLiteralArm4$text(text: string | number | bigint): string
 	return text;
 }
 
-export function buildIntLiteralArm5$text(text: string | number | bigint): string {
+export function buildIntLiteralArm5$text(text: string | NumberBeside<TSKindId> | bigint): string {
 	text = numberText(16, '0x', text);
 	if (typeof text !== 'string') throw new Error(`int_literal_arm5: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`int_literal_arm5: text must be non-empty`);
@@ -1183,7 +1183,7 @@ export function buildIntLiteralArm5$text(text: string | number | bigint): string
 }
 
 export function buildFloatLiteralArm1$data(
-	config: WidenSlots<T.FloatLiteralArm1.Config, { content: number | bigint }>
+	config: WidenSlots<T.FloatLiteralArm1.Config, { content: NumberBeside<TSKindId> | bigint }>
 ): Pick<T.FloatLiteralArm1, '_content' | '_content2'> {
 	const _content = numberText(10, '', config.content);
 	if (typeof _content !== 'string')
@@ -1198,7 +1198,7 @@ export function buildFloatLiteralArm1$data(
 	return { _content, _content2 } as unknown as Pick<T.FloatLiteralArm1, '_content' | '_content2'>;
 }
 
-export function buildFloatLiteralArm2$text(text: string | number): string {
+export function buildFloatLiteralArm2$text(text: string | NumberBeside<TSKindId>): string {
 	text = numberText('float', 'e0', text);
 	if (typeof text !== 'string') throw new Error(`float_literal_arm2: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`float_literal_arm2: text must be non-empty`);
@@ -1208,7 +1208,7 @@ export function buildFloatLiteralArm2$text(text: string | number): string {
 }
 
 export function buildFloatLiteralArm3$data(
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean
 ): Pick<T.FloatLiteralArm3, '_content'> {
 	let value = input;
@@ -1274,7 +1274,7 @@ export function buildFloatLiteralArm4Arm3$data(
 }
 
 export function buildImaginaryLiteralArm1$data(
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean
 ): Pick<T.ImaginaryLiteralArm1, '_content'> {
 	let value = input;
@@ -1292,7 +1292,7 @@ export function buildImaginaryLiteralArm1$data(
 }
 
 export function buildImaginaryLiteralArm2$data(
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean
 ): Pick<T.ImaginaryLiteralArm2, '_content'> {
 	let value = input;
@@ -1310,7 +1310,7 @@ export function buildImaginaryLiteralArm2$data(
 }
 
 export function buildImaginaryLiteralArm3$data(
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean
 ): Pick<T.ImaginaryLiteralArm3, '_content'> {
 	let value = input;
@@ -1328,7 +1328,7 @@ export function buildImaginaryLiteralArm3$data(
 }
 
 export function buildImaginaryLiteralArm4$data(
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean
 ): Pick<T.ImaginaryLiteralArm4, '_content'> {
 	let value = input;
@@ -1346,7 +1346,7 @@ export function buildImaginaryLiteralArm4$data(
 }
 
 export function buildImaginaryLiteralArm5$data(
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean
 ): Pick<T.ImaginaryLiteralArm5, '_content'> {
 	let value = input;
@@ -1364,7 +1364,7 @@ export function buildImaginaryLiteralArm5$data(
 }
 
 export function buildImaginaryLiteralArm6$data(
-	input: string | number,
+	input: string | NumberBeside<TSKindId>,
 	affix: boolean
 ): Pick<T.ImaginaryLiteralArm6, '_content'> {
 	let value = input;
@@ -1382,7 +1382,7 @@ export function buildImaginaryLiteralArm6$data(
 }
 
 export function buildImaginaryLiteralArm7$data(
-	input: string | number,
+	input: string | NumberBeside<TSKindId>,
 	affix: boolean
 ): Pick<T.ImaginaryLiteralArm7, '_content'> {
 	let value = input;
@@ -1400,7 +1400,7 @@ export function buildImaginaryLiteralArm7$data(
 }
 
 export function buildImaginaryLiteralArm8$data(
-	input: string | number,
+	input: string | NumberBeside<TSKindId>,
 	affix: boolean
 ): Pick<T.ImaginaryLiteralArm8, '_content'> {
 	let value = input;
@@ -1919,7 +1919,7 @@ export function buildRuneLiteralEscapedHexByte$data(
 }
 
 export function buildRuneLiteralEscapedOctalByte$data(
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean
 ): Pick<T.RuneLiteralEscapedOctalByte, '_content'> {
 	let value = input;

@@ -10,6 +10,7 @@ import type {
 	TwoOrMoreArgs,
 	ConfigOf,
 	NonEmptyArray,
+	NumberBeside,
 	WidenSlots
 } from '@sittir/types';
 import { checkDelimited, restItems, isNodeValue } from '@sittir/common/utils';
@@ -2056,9 +2057,7 @@ export function buildPreprocElseInEnumMemberDeclaration(...args: unknown[]) {
 		);
 	}
 	const built =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.EnumMemberDeclaration as const);
+		typeof args[0] === 'object' && args[0] !== null && typeof (args[0] as { $type?: unknown }).$type === 'number';
 	const builtSelf =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
@@ -2122,9 +2121,7 @@ export function buildPreprocElseInAttributeList(...args: unknown[]) {
 		return _buildPreprocElseInAttributeList(args[0] as Parameters<typeof _buildPreprocElseInAttributeList>[0]);
 	}
 	const built =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.AttributeList as const);
+		typeof args[0] === 'object' && args[0] !== null && typeof (args[0] as { $type?: unknown }).$type === 'number';
 	const builtSelf =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
@@ -2294,7 +2291,7 @@ export function buildShebangDirective(input: string, affix: boolean = true): T.S
 }
 
 export function buildIntegerLiteralArm1(
-	text: string | number | bigint
+	text: string | NumberBeside<TSKindId> | bigint
 ): LeafLiteral<T.IntegerLiteralArm1.Bound['$type']> {
 	return stageLeaf(
 		TSKindId.IntegerLiteralArm1 as const,
@@ -2303,7 +2300,7 @@ export function buildIntegerLiteralArm1(
 }
 
 export function buildIntegerLiteralArm2(
-	text: string | number | bigint
+	text: string | NumberBeside<TSKindId> | bigint
 ): LeafLiteral<T.IntegerLiteralArm2.Bound['$type']> {
 	return stageLeaf(
 		TSKindId.IntegerLiteralArm2 as const,
@@ -2312,7 +2309,7 @@ export function buildIntegerLiteralArm2(
 }
 
 export function buildIntegerLiteralArm3(
-	text: string | number | bigint
+	text: string | NumberBeside<TSKindId> | bigint
 ): LeafLiteral<T.IntegerLiteralArm3.Bound['$type']> {
 	return stageLeaf(
 		TSKindId.IntegerLiteralArm3 as const,
@@ -2323,7 +2320,11 @@ export function buildIntegerLiteralArm3(
 export function buildRealLiteralArm1(
 	config: WidenSlots<
 		T.RealLiteralArm1.Config,
-		{ integer: number | bigint; fraction: number | bigint; exponent: number | bigint }
+		{
+			integer: NumberBeside<TSKindId> | bigint;
+			fraction: NumberBeside<TSKindId> | bigint;
+			exponent: NumberBeside<TSKindId> | bigint;
+		}
 	>
 ): T.RealLiteralArm1.Bound {
 	const { _integer, _fraction, _marker, _exponent_sign, _exponent, _content } = D.buildRealLiteralArm1$data(config);
@@ -2338,7 +2339,10 @@ export function buildRealLiteralArm1(
 }
 
 export function buildRealLiteralArm2(
-	config: WidenSlots<T.RealLiteralArm2.Config, { fraction: number | bigint; exponent: number | bigint }>
+	config: WidenSlots<
+		T.RealLiteralArm2.Config,
+		{ fraction: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
+	>
 ): T.RealLiteralArm2.Bound {
 	const { _fraction, _marker, _exponent_sign, _exponent, _content } = D.buildRealLiteralArm2$data(config);
 	return stageNode(TSKindId.RealLiteralArm2 as const, {
@@ -2351,7 +2355,10 @@ export function buildRealLiteralArm2(
 }
 
 export function buildRealLiteralArm3(
-	config: WidenSlots<T.RealLiteralArm3.Config, { integer: number | bigint; exponent: number | bigint }>
+	config: WidenSlots<
+		T.RealLiteralArm3.Config,
+		{ integer: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
+	>
 ): T.RealLiteralArm3.Bound {
 	const { _integer, _marker, _exponent_sign, _exponent, _content } = D.buildRealLiteralArm3$data(config);
 	return stageNode(TSKindId.RealLiteralArm3 as const, {
@@ -2364,7 +2371,7 @@ export function buildRealLiteralArm3(
 }
 
 export function buildRealLiteralArm4(
-	config: WidenSlots<T.RealLiteralArm4.Config, { integer: number | bigint }>
+	config: WidenSlots<T.RealLiteralArm4.Config, { integer: NumberBeside<TSKindId> | bigint }>
 ): T.RealLiteralArm4.Bound {
 	const { _integer, _content } = D.buildRealLiteralArm4$data(config);
 	return stageNode(TSKindId.RealLiteralArm4 as const, { _integer, _content }) as unknown as T.RealLiteralArm4.Bound;
@@ -3501,8 +3508,7 @@ export const draftKinds: DraftKinds = {
 		units: ['type'],
 		properties: {
 			explicitInterfaceSpecifier: { via: [[TSKindId.ExplicitInterfaceSpecifier, 'name']] },
-			parameters: { via: [[TSKindId.ParameterList, 'elements']] },
-			body: { list: TSKindId.Block }
+			parameters: { via: [[TSKindId.ParameterList, 'elements']] }
 		}
 	},
 	[TSKindId.ConversionOperatorDeclaration]: {
@@ -3518,7 +3524,7 @@ export const draftKinds: DraftKinds = {
 			} as never),
 		many: ['attributeLists', 'modifiers', 'elements'],
 		units: ['elements', 'type'],
-		properties: { parameters: { via: [[TSKindId.ParameterList, 'elements']] }, body: { list: TSKindId.Block } }
+		properties: { parameters: { via: [[TSKindId.ParameterList, 'elements']] } }
 	},
 	[TSKindId.DeclarationList]: {
 		build: (slots) =>
@@ -3545,7 +3551,7 @@ export const draftKinds: DraftKinds = {
 				body: slots._body
 			} as never),
 		many: ['attributeLists', 'modifiers'],
-		properties: { parameters: { via: [[TSKindId.ParameterList, 'elements']] }, body: { list: TSKindId.Block } },
+		properties: { parameters: { via: [[TSKindId.ParameterList, 'elements']] } },
 		name: (text) =>
 			wordAt(
 				text,
@@ -3564,7 +3570,7 @@ export const draftKinds: DraftKinds = {
 				body: slots._body
 			} as never),
 		many: ['attributeLists'],
-		properties: { parameters: { via: [[TSKindId.ParameterList, 'elements']] }, body: { list: TSKindId.Block } },
+		properties: { parameters: { via: [[TSKindId.ParameterList, 'elements']] } },
 		name: (text) =>
 			wordAt(
 				text,
@@ -3591,8 +3597,7 @@ export const draftKinds: DraftKinds = {
 		properties: {
 			explicitInterfaceSpecifier: { via: [[TSKindId.ExplicitInterfaceSpecifier, 'name']] },
 			typeParameters: { via: [[TSKindId.TypeParameterList, 'typeParameters']] },
-			parameters: { via: [[TSKindId.ParameterList, 'elements']] },
-			body: { list: TSKindId.Block }
+			parameters: { via: [[TSKindId.ParameterList, 'elements']] }
 		},
 		name: (text) =>
 			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'MethodDeclaration.name')
@@ -3642,7 +3647,6 @@ export const draftKinds: DraftKinds = {
 			} as never),
 		many: ['attributeLists', 'modifiers'],
 		units: ['name'],
-		properties: { body: { list: TSKindId.Block } },
 		name: (text) =>
 			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords1, 'AccessorDeclaration.name')
 	},
@@ -3827,7 +3831,7 @@ export const draftKinds: DraftKinds = {
 	[TSKindId.ArrayType]: {
 		build: (slots) => R.buildArrayType({ type: slots._type, rank: slots._rank } as never),
 		units: ['type'],
-		properties: { type: { list: TSKindId.TupleType }, rank: { via: [[TSKindId.ArrayRankSpecifier, 'expressions']] } }
+		properties: { rank: { via: [[TSKindId.ArrayRankSpecifier, 'expressions']] } }
 	},
 	[TSKindId.ArrayRankSpecifier]: {
 		build: (slots) =>
@@ -3837,16 +3841,8 @@ export const draftKinds: DraftKinds = {
 		many: ['expressions'],
 		units: ['expressions']
 	},
-	[TSKindId.NullableType]: {
-		build: (slots) => R.buildNullableType(slots._type as never),
-		units: ['type'],
-		properties: { type: { list: TSKindId.TupleType } }
-	},
-	[TSKindId.PointerType]: {
-		build: (slots) => R.buildPointerType(slots._type as never),
-		units: ['type'],
-		properties: { type: { list: TSKindId.TupleType } }
-	},
+	[TSKindId.NullableType]: { build: (slots) => R.buildNullableType(slots._type as never), units: ['type'] },
+	[TSKindId.PointerType]: { build: (slots) => R.buildPointerType(slots._type as never), units: ['type'] },
 	[TSKindId.FunctionPointerType]: {
 		build: (slots) =>
 			R.buildFunctionPointerType({
@@ -3864,8 +3860,7 @@ export const draftKinds: DraftKinds = {
 	},
 	[TSKindId.FunctionPointerParameter]: {
 		build: (slots) => R.buildFunctionPointerParameter({ operator: slots._operator, type: slots._type } as never),
-		units: ['type'],
-		properties: { type: { list: TSKindId.TupleType } }
+		units: ['type']
 	},
 	[TSKindId.RefType]: {
 		build: (slots) => R.buildRefType({ readonly: slots._readonly, type: slots._type } as never),
@@ -4033,8 +4028,7 @@ export const draftKinds: DraftKinds = {
 		units: ['type'],
 		properties: {
 			typeParameters: { via: [[TSKindId.TypeParameterList, 'typeParameters']] },
-			parameters: { via: [[TSKindId.ParameterList, 'elements']] },
-			body: { list: TSKindId.Block }
+			parameters: { via: [[TSKindId.ParameterList, 'elements']] }
 		},
 		name: (text) =>
 			wordAt(
@@ -4085,7 +4079,6 @@ export const draftKinds: DraftKinds = {
 			} as never),
 		units: ['type', 'variableDesignation'],
 		properties: {
-			type: { list: TSKindId.TupleType },
 			positionalPatternClause: { list: TSKindId.PositionalPatternClause },
 			propertyPatternClause: { list: TSKindId.PropertyPatternClause },
 			variableDesignation: { list: TSKindId.ParenthesizedVariableDesignation }
@@ -4124,10 +4117,7 @@ export const draftKinds: DraftKinds = {
 		build: (slots) =>
 			R.buildDeclarationPattern({ type: slots._type, variableDesignation: slots._variable_designation } as never),
 		units: ['type', 'variableDesignation'],
-		properties: {
-			type: { list: TSKindId.TupleType },
-			variableDesignation: { list: TSKindId.ParenthesizedVariableDesignation }
-		}
+		properties: { variableDesignation: { list: TSKindId.ParenthesizedVariableDesignation } }
 	},
 	[TSKindId.VariableDesignation]: {
 		build: (slots) => R.buildVariableDesignation(slots._content as never),
@@ -4439,7 +4429,7 @@ export const draftKinds: DraftKinds = {
 			} as never),
 		many: ['attributeLists'],
 		units: ['type', 'body'],
-		properties: { parameters: { list: TSKindId.ParameterList }, body: { list: TSKindId.Block } }
+		properties: { parameters: { list: TSKindId.ParameterList } }
 	},
 	[TSKindId.ArrayCreationExpression]: {
 		build: (slots) =>
@@ -4606,8 +4596,7 @@ export const draftKinds: DraftKinds = {
 				alternative: slots._alternative
 			} as never),
 		many: ['declarations'],
-		units: ['condition'],
-		properties: { alternative: { list: TSKindId.PreprocElse } }
+		units: ['condition']
 	},
 	[TSKindId.PreprocElse]: {
 		build: (slots) =>
@@ -4623,8 +4612,7 @@ export const draftKinds: DraftKinds = {
 				alternative: slots._alternative
 			} as never),
 		many: ['declarations'],
-		units: ['condition'],
-		properties: { alternative: { list: TSKindId.PreprocElse } }
+		units: ['condition']
 	},
 	[TSKindId.PreprocIfInTopLevel]: {
 		build: (slots) =>
@@ -4635,8 +4623,7 @@ export const draftKinds: DraftKinds = {
 				alternative: slots._alternative
 			} as never),
 		many: ['elements'],
-		units: ['condition', 'elements'],
-		properties: { alternative: { list: TSKindId.PreprocElseInTopLevel } }
+		units: ['condition', 'elements']
 	},
 	[TSKindId.PreprocElseInTopLevel]: {
 		build: (slots) =>
@@ -4655,8 +4642,7 @@ export const draftKinds: DraftKinds = {
 				alternative: slots._alternative
 			} as never),
 		many: ['elements'],
-		units: ['condition', 'elements'],
-		properties: { alternative: { list: TSKindId.PreprocElseInTopLevel } }
+		units: ['condition', 'elements']
 	},
 	[TSKindId.PreprocIfInExpression]: {
 		build: (slots) =>

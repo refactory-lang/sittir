@@ -11,6 +11,7 @@ import { printTypesInput } from '../../emitters/types.ts';
 import { REPO_ROOT } from '../../grammars.ts';
 import { probeDiagnostics, type TypeCheckDiagnostic } from '../../typecheck.ts';
 import { assemblePredicted, rawIdTablesOf, withFixtureLexicalRanks } from './linked.ts';
+import { coerceText } from './emit-from.ts';
 import { evaluateTempGrammar } from './temp-grammar.ts';
 import { IR_STAND_IN } from './ir-stand-in.ts';
 
@@ -23,7 +24,7 @@ export async function emitted(grammar: { rules: readonly string[]; options: stri
 	const renderRules = resolveRenderRules(rulesConfig, (spaced) => stampStaticSpacing(nodeMap, 'demo', spaced, kindEntries, NO_JOINS)).seamed;
 	collectSitePreferences({ nodeMap, kindEntries, renderRules, options: raw.options });
 	const pkg = emitAll({ grammar: 'demo', nodeMap, generatedIdTables, joins: NO_JOINS, options: raw.options, renderAs: raw.renderAs, triviaKinds: [] });
-	return { factories: pkg.factories, loose: printTypesInput(pkg.from), pkg };
+	return { factories: pkg.factories, loose: coerceText(pkg.from), pkg };
 }
 
 const flatSpecifiers = (text: string): string => text.replace(/from ['"](?:\.\.?\/)+([^'"]+)\.js['"]/g, "from './$1.ts'");
@@ -40,8 +41,8 @@ export async function typeProbe(pkg: EmitAllResult, probe: string): Promise<Type
 				'objects.ts': flatSpecifiers(pkg.factories),
 				'data.ts': flatSpecifiers(pkg.factoriesData),
 				'factories.ts': "export * from './objects.ts';",
-				'from.ts': flatSpecifiers(printTypesInput(pkg.from)),
-				'raw.ts': "export * from './objects.ts';",
+				'from.ts': flatSpecifiers(coerceText(pkg.from)),
+				'raw.ts': flatSpecifiers(pkg.factoriesDispatch),
 				'ir.ts': IR_STAND_IN,
 				'probe.ts': probe
 			}

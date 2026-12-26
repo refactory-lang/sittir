@@ -10,15 +10,13 @@ import {
 import type { SeqRule } from '@sittir/model/rule';
 import { flatten } from '../../compiler/flatten.ts';
 import { makeNodeMapWith, withGeneratedIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
-import { emitFrom } from '../../__tests__/helpers/emit-from.ts';
+import { looseModule } from '../../__tests__/helpers/loose-module.ts';
 
 /**
  * Mirrors rust's real `field_pattern` shape: two optional NAMED marker
  * fields (`ref`, `mutable_specifier`) precede the real unnamed
- * content slot in `node.fields` order. The from() resolver's element-type
- * union must come from ALL fields (matching the factory's own derivation
- * via `childElementType`), not from whichever field happens to be
- * `fields[0]`.
+ * content slot in `node.fields` order. What the loose builder takes for the
+ * content must come from that slot, not from whichever field comes first.
  */
 function makeFieldPatternNodeMap(withMarkers: boolean, kindEntries: readonly GeneratedKindEntry[]) {
 	const markers: SeqRule<'link'>['members'] = [
@@ -51,20 +49,19 @@ function makeFieldPatternNodeMap(withMarkers: boolean, kindEntries: readonly Gen
 	return makeNodeMapWith(nodes);
 }
 
-describe('from() children element type', () => {
-	it('unions every choice arm of the sole slot, matching the factory signature', () => {
-		const src = emitFrom({ grammar: 'synth', ...withGeneratedIdTables((kindEntries) => makeFieldPatternNodeMap(false, kindEntries))});
+const looseOf = (withMarkers: boolean) => looseModule({ grammar: 'synth', ...withGeneratedIdTables((kindEntries) => makeFieldPatternNodeMap(withMarkers, kindEntries)) }).loose;
 
-		expect(src).toContain('T.Identifier | T.FieldPatternNamed');
-		expect(src).not.toContain('never | T.FieldPattern');
+describe('the loose builder of a kind with one content slot', () => {
+	it('takes every kind of the slot by its text', () => {
+		const loose = looseOf(false);
+
+		expect(loose.coerceToFieldPattern!('x')).toMatchObject({ builder: 'buildFieldPattern', args: [{ builder: 'buildIdentifier', args: ['x'] }] });
+		expect(loose.coerceToFieldPattern!('X: 1')).toMatchObject({ args: [{ builder: 'buildFieldPatternNamed', args: ['X: 1'] }] });
 	});
 
-	it('emits no children element type for a kind whose sole slot sits beside configurable markers', () => {
-		// ref / mutable_specifier are configurable keyword markers: the
-		// kind is multi-slot for surface purposes and takes a config object,
-		// so from() must not treat it as child-spread.
-		const src = emitFrom({ grammar: 'synth', ...withGeneratedIdTables((kindEntries) => makeFieldPatternNodeMap(true, kindEntries))});
+	it('takes a config where optional markers stand beside the content', () => {
+		const loose = looseOf(true);
 
-		expect(src).not.toContain('"mut" | T.Identifier | T.FieldPatternNamed');
+		expect(loose.coerceToFieldPattern!({ mutableSpecifier: true, content: 'x' })).toMatchObject({ builder: 'buildFieldPattern', args: [{ mutableSpecifier: true, content: { builder: 'buildIdentifier', args: ['x'] } }] });
 	});
 });

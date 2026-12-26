@@ -11,7 +11,7 @@ import type {
 	RefuseUndeclared,
 	Seat
 } from '@sittir/types';
-import { formArgument, formConfig, isFormConfig, isGroupConfig } from '@sittir/common/utils';
+import { formArgument, formConfig, isFormConfig, isGroupConfig, isNodeValue } from '@sittir/common/utils';
 import { TSKindId } from '../../types.js';
 import type * as T from '../../types-internal.js';
 import type * as Overlay from './groups.js';
@@ -3539,6 +3539,7 @@ export const printStatement$plain =
 export const string$flatten$stringStart =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config?: unknown, options?: unknown): ReturnType<PF> => {
+		if (isNodeValue(config)) return _fwd<ReturnType<PF>>(parent, config, options);
 		const keys: Record<string, string> = { prefix: 'prefix' };
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
@@ -3559,6 +3560,7 @@ export const string$flatten$stringStart =
 export const string$flatten$stringEnd =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config?: unknown, options?: unknown): ReturnType<PF> => {
+		if (isNodeValue(config)) return _fwd<ReturnType<PF>>(parent, config, options);
 		const keys: Record<string, string> = {};
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
@@ -3666,7 +3668,7 @@ export const floatLeadingPoint$branch =
 export const slice$flatten$step =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config?: unknown, options?: unknown): ReturnType<PF> => {
-		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
+		if (config === undefined || isNodeValue(config)) return _fwd<ReturnType<PF>>(parent, config, options);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		let seated = false;

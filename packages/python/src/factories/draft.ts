@@ -3,7 +3,15 @@
 import type * as T from '../types-internal.js';
 import { Delimiter } from '@sittir/common/utils';
 import { TSKindId } from '../kinds.js';
-import type { Admit, LeafLiteral, NonEmptyArgs, TwoOrMoreArgs, NonEmptyArray, WidenSlots } from '@sittir/types';
+import type {
+	Admit,
+	LeafLiteral,
+	NonEmptyArgs,
+	TwoOrMoreArgs,
+	NonEmptyArray,
+	NumberBeside,
+	WidenSlots
+} from '@sittir/types';
 import { restItems, isNodeValue } from '@sittir/common/utils';
 import { stageLeaf, stageNode, wordAt, type DraftKinds } from '@sittir/common/utils';
 import * as D from './data.js';
@@ -1708,7 +1716,7 @@ export function buildComprehensionClauses(...args: unknown[]): T.ComprehensionCl
 }
 
 export function buildIntegerHexLong(
-	value: Admit<string | number | bigint>,
+	value: Admit<string | NumberBeside<TSKindId> | bigint>,
 	options?: T.IntegerHexLong.Options
 ): T.IntegerHexLong.Bound {
 	const { _radix_prefix, _content, _marker } = D.buildIntegerHexLong$data(value, options);
@@ -1720,7 +1728,7 @@ export function buildIntegerHexLong(
 }
 
 export function buildIntegerHexPlain(
-	value: Admit<string | number | bigint>,
+	value: Admit<string | NumberBeside<TSKindId> | bigint>,
 	options?: T.IntegerHexPlain.Options
 ): T.IntegerHexPlain.Bound {
 	const { _radix_prefix, _content } = D.buildIntegerHexPlain$data(value, options);
@@ -1731,7 +1739,7 @@ export function buildIntegerHexPlain(
 }
 
 export function buildIntegerOctalLong(
-	value: Admit<string | number | bigint>,
+	value: Admit<string | NumberBeside<TSKindId> | bigint>,
 	options?: T.IntegerOctalLong.Options
 ): T.IntegerOctalLong.Bound {
 	const { _radix_prefix, _content, _marker } = D.buildIntegerOctalLong$data(value, options);
@@ -1743,7 +1751,7 @@ export function buildIntegerOctalLong(
 }
 
 export function buildIntegerOctalPlain(
-	value: Admit<string | number | bigint>,
+	value: Admit<string | NumberBeside<TSKindId> | bigint>,
 	options?: T.IntegerOctalPlain.Options
 ): T.IntegerOctalPlain.Bound {
 	const { _radix_prefix, _content } = D.buildIntegerOctalPlain$data(value, options);
@@ -1754,7 +1762,7 @@ export function buildIntegerOctalPlain(
 }
 
 export function buildIntegerBinaryLong(
-	value: Admit<string | number | bigint>,
+	value: Admit<string | NumberBeside<TSKindId> | bigint>,
 	options?: T.IntegerBinaryLong.Options
 ): T.IntegerBinaryLong.Bound {
 	const { _radix_prefix, _content, _marker } = D.buildIntegerBinaryLong$data(value, options);
@@ -1766,7 +1774,7 @@ export function buildIntegerBinaryLong(
 }
 
 export function buildIntegerBinaryPlain(
-	value: Admit<string | number | bigint>,
+	value: Admit<string | NumberBeside<TSKindId> | bigint>,
 	options?: T.IntegerBinaryPlain.Options
 ): T.IntegerBinaryPlain.Bound {
 	const { _radix_prefix, _content } = D.buildIntegerBinaryPlain$data(value, options);
@@ -1777,7 +1785,7 @@ export function buildIntegerBinaryPlain(
 }
 
 export function buildIntegerLegacyOctalLong(
-	value: Admit<string | number | bigint>,
+	value: Admit<string | NumberBeside<TSKindId> | bigint>,
 	options?: T.IntegerLegacyOctalLong.Options
 ): T.IntegerLegacyOctalLong.Bound {
 	const { _content, _marker } = D.buildIntegerLegacyOctalLong$data(value, options);
@@ -1788,7 +1796,7 @@ export function buildIntegerLegacyOctalLong(
 }
 
 export function buildIntegerLegacyOctalPlain(
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean = true
 ): T.IntegerLegacyOctalPlain.Bound {
 	const { _content } = D.buildIntegerLegacyOctalPlain$data(input, affix);
@@ -1798,7 +1806,7 @@ export function buildIntegerLegacyOctalPlain(
 }
 
 export function buildIntegerDecimalLong(
-	value: Admit<string | number | bigint>,
+	value: Admit<string | NumberBeside<TSKindId> | bigint>,
 	options?: T.IntegerDecimalLong.Options
 ): T.IntegerDecimalLong.Bound {
 	const { _content, _marker } = D.buildIntegerDecimalLong$data(value, options);
@@ -1809,7 +1817,7 @@ export function buildIntegerDecimalLong(
 }
 
 export function buildIntegerDecimalImaginary(
-	value: Admit<string | number | bigint>,
+	value: Admit<string | NumberBeside<TSKindId> | bigint>,
 	options?: T.IntegerDecimalImaginary.Options
 ): T.IntegerDecimalImaginary.Bound {
 	const { _content, _marker } = D.buildIntegerDecimalImaginary$data(value, options);
@@ -1820,7 +1828,7 @@ export function buildIntegerDecimalImaginary(
 }
 
 export function buildIntegerDecimalPlain(
-	text: string | number | bigint
+	text: string | NumberBeside<TSKindId> | bigint
 ): LeafLiteral<T.IntegerDecimalPlain.Bound['$type']> {
 	return stageLeaf(
 		TSKindId.IntegerDecimalPlain as const,
@@ -1831,7 +1839,11 @@ export function buildIntegerDecimalPlain(
 export function buildFloatPoint(
 	config: WidenSlots<
 		T.FloatPoint.Config,
-		{ integer: number | bigint; fraction: number | bigint; exponent: number | bigint }
+		{
+			integer: NumberBeside<TSKindId> | bigint;
+			fraction: NumberBeside<TSKindId> | bigint;
+			exponent: NumberBeside<TSKindId> | bigint;
+		}
 	>,
 	options?: T.FloatPoint.Options
 ): T.FloatPoint.Bound {
@@ -1852,7 +1864,11 @@ export function buildFloatPoint(
 export function buildFloatLeadingPoint(
 	config: WidenSlots<
 		T.FloatLeadingPoint.Config,
-		{ integer: number | bigint; fraction: number | bigint; exponent: number | bigint }
+		{
+			integer: NumberBeside<TSKindId> | bigint;
+			fraction: NumberBeside<TSKindId> | bigint;
+			exponent: NumberBeside<TSKindId> | bigint;
+		}
 	>,
 	options?: T.FloatLeadingPoint.Options
 ): T.FloatLeadingPoint.Bound {
@@ -1871,7 +1887,10 @@ export function buildFloatLeadingPoint(
 }
 
 export function buildFloatScientific(
-	config: WidenSlots<T.FloatScientific.Config, { integer: number | bigint; exponent: number | bigint }>,
+	config: WidenSlots<
+		T.FloatScientific.Config,
+		{ integer: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
+	>,
 	options?: T.FloatScientific.Options
 ): T.FloatScientific.Bound {
 	const { _integer, _marker, _exponent_sign, _exponent, _imaginary } = D.buildFloatScientific$data(config, options);
@@ -1910,7 +1929,7 @@ export function buildEscapeSequenceHex(input: string, affix: boolean = true): T.
 }
 
 export function buildEscapeSequenceOctal(
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean = true
 ): T.EscapeSequenceOctal.Bound {
 	const { _content } = D.buildEscapeSequenceOctal$data(input, affix);
@@ -2187,9 +2206,7 @@ export function buildSuiteEmpty(...args: unknown[]) {
 		return _buildSuiteEmpty(args[0] as Parameters<typeof _buildSuiteEmpty>[0]);
 	}
 	const built =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.Newline as const);
+		typeof args[0] === 'object' && args[0] !== null && typeof (args[0] as { $type?: unknown }).$type === 'number';
 	const builtSelf =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
@@ -2673,10 +2690,7 @@ export const draftKinds: DraftKinds = {
 		name: (text) =>
 			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'AliasedImport.name')
 	},
-	[TSKindId.PrintStatement]: {
-		build: (slots) => R.buildPrintStatement(slots._content as never),
-		properties: { content: { list: TSKindId.PrintStatementPlain } }
-	},
+	[TSKindId.PrintStatement]: { build: (slots) => R.buildPrintStatement(slots._content as never) },
 	[TSKindId.Chevron]: { build: (slots) => R.buildChevron(slots._expression as never), units: ['expression'] },
 	[TSKindId.AssertStatement]: {
 		build: (slots) => R.buildAssertStatement({ condition: slots._condition, message: slots._message } as never),
@@ -2684,8 +2698,7 @@ export const draftKinds: DraftKinds = {
 	},
 	[TSKindId.ExpressionStatement]: {
 		build: (slots) => R.buildExpressionStatement(slots._content as never),
-		units: ['content'],
-		properties: { content: { list: TSKindId.ExpressionStatementTuple } }
+		units: ['content']
 	},
 	[TSKindId.NamedExpression]: {
 		build: (slots) => R.buildNamedExpression({ left: slots._left, right: slots._right } as never),
@@ -2696,18 +2709,15 @@ export const draftKinds: DraftKinds = {
 	},
 	[TSKindId.ReturnStatement]: {
 		build: (slots) => R.buildReturnStatement(slots._expressions as never),
-		units: ['expressions'],
-		properties: { expressions: { list: TSKindId.ExpressionList } }
+		units: ['expressions']
 	},
 	[TSKindId.DeleteStatement]: {
 		build: (slots) => R.buildDeleteStatement(slots._expressions as never),
-		units: ['expressions'],
-		properties: { expressions: { list: TSKindId.ExpressionList } }
+		units: ['expressions']
 	},
 	[TSKindId.RaiseStatement]: {
 		build: (slots) => R.buildRaiseStatement({ expressions: slots._expressions, cause: slots._cause } as never),
-		units: ['expressions', 'cause'],
-		properties: { expressions: { list: TSKindId.ExpressionList } }
+		units: ['expressions', 'cause']
 	},
 	[TSKindId.IfStatement]: {
 		build: (slots) =>
@@ -2731,7 +2741,7 @@ export const draftKinds: DraftKinds = {
 	[TSKindId.MatchStatement]: {
 		build: (slots) => R.buildMatchStatement({ subject: slots._subject, body: slots._body } as never),
 		units: ['subject'],
-		properties: { subject: { list: TSKindId.ExpressionList }, body: { via: [[TSKindId.MatchBlock, 'alternatives']] } }
+		properties: { body: { via: [[TSKindId.MatchBlock, 'alternatives']] } }
 	},
 	[TSKindId.MatchBlock]: {
 		build: (slots) =>
@@ -2740,7 +2750,7 @@ export const draftKinds: DraftKinds = {
 	},
 	[TSKindId.CaseClause]: {
 		build: (slots) => R.buildCaseClause({ pattern: slots._pattern, guard: slots._guard, body: slots._body } as never),
-		properties: { pattern: { list: TSKindId.BareTuplePattern }, guard: { via: [[TSKindId.IfClause, 'condition']] } }
+		properties: { guard: { via: [[TSKindId.IfClause, 'condition']] } }
 	},
 	[TSKindId.ForStatement]: {
 		build: (slots) =>
@@ -2752,11 +2762,7 @@ export const draftKinds: DraftKinds = {
 				alternative: slots._alternative
 			} as never),
 		units: ['iterable'],
-		properties: {
-			target: { list: TSKindId.BareTuplePattern },
-			iterable: { list: TSKindId.ExpressionList },
-			alternative: { via: [[TSKindId.ElseClause, 'body']] }
-		}
+		properties: { alternative: { via: [[TSKindId.ElseClause, 'body']] } }
 	},
 	[TSKindId.WhileStatement]: {
 		build: (slots) =>
@@ -2790,7 +2796,8 @@ export const draftKinds: DraftKinds = {
 	[TSKindId.FinallyClause]: { build: (slots) => R.buildFinallyClause(slots._body as never) },
 	[TSKindId.WithStatement]: {
 		build: (slots) =>
-			R.buildWithStatement({ async: slots._async, resources: slots._resources, body: slots._body } as never)
+			R.buildWithStatement({ async: slots._async, resources: slots._resources, body: slots._body } as never),
+		properties: { resources: { list: TSKindId.WithClauseBare } }
 	},
 	[TSKindId.WithItem]: { build: (slots) => R.buildWithItem(slots._value as never), units: ['value'] },
 	[TSKindId.FunctionDefinition]: {
@@ -2947,7 +2954,7 @@ export const draftKinds: DraftKinds = {
 	[TSKindId.KeyValuePattern]: {
 		build: (slots) => R.buildKeyValuePattern({ key: slots._key, value: slots._value } as never),
 		units: ['key'],
-		properties: { key: { list: TSKindId.ConcatenatedString }, value: { via: [[TSKindId.CasePattern, 'content']] } }
+		properties: { value: { via: [[TSKindId.CasePattern, 'content']] } }
 	},
 	[TSKindId.KeywordPattern]: {
 		build: (slots) => R.buildKeywordPattern({ member: slots._member, pattern: slots._pattern } as never),
@@ -3038,14 +3045,9 @@ export const draftKinds: DraftKinds = {
 	[TSKindId.AugmentedAssignment]: {
 		build: (slots) =>
 			R.buildAugmentedAssignment({ left: slots._left, operator: slots._operator, right: slots._right } as never),
-		units: ['right'],
-		properties: { left: { list: TSKindId.BareTuplePattern } }
+		units: ['right']
 	},
-	[TSKindId.Yield]: {
-		build: (slots) => R.buildYield(slots._content as never),
-		units: ['content'],
-		properties: { content: { list: TSKindId.ExpressionList } }
-	},
+	[TSKindId.Yield]: { build: (slots) => R.buildYield(slots._content as never), units: ['content'] },
 	[TSKindId.Attribute]: {
 		build: (slots) => R.buildAttribute({ object: slots._object, property: slots._property } as never),
 		units: ['object']
@@ -3071,11 +3073,7 @@ export const draftKinds: DraftKinds = {
 		name: (text) =>
 			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'TypedParameter.name')
 	},
-	[TSKindId.Type]: {
-		build: (slots) => R.buildType(slots._content as never),
-		units: ['content'],
-		properties: { content: { list: TSKindId.UnionType } }
-	},
+	[TSKindId.Type]: { build: (slots) => R.buildType(slots._content as never), units: ['content'] },
 	[TSKindId.SplatType]: { build: (slots) => R.buildSplatType(slots._type as never), units: ['type'] },
 	[TSKindId.GenericType]: {
 		build: (slots) => R.buildGenericType({ type: slots._type, typeParameter: slots._type_parameter } as never),
@@ -3168,8 +3166,7 @@ export const draftKinds: DraftKinds = {
 				{ trailingComma: slots._trailing_comma, ...options } as never
 			),
 		many: ['iterables'],
-		units: ['iterables'],
-		properties: { target: { list: TSKindId.BareTuplePattern } }
+		units: ['iterables']
 	},
 	[TSKindId.IfClause]: { build: (slots) => R.buildIfClause(slots._condition as never), units: ['condition'] },
 	[TSKindId.ConditionalExpression]: {
@@ -3509,10 +3506,7 @@ export const draftKinds: DraftKinds = {
 		many: ['values'],
 		units: ['values']
 	},
-	[TSKindId.ExceptClauseException]: {
-		build: (slots) => R.buildExceptClauseException(slots._content as never),
-		properties: { content: { list: TSKindId.ExceptClauseExceptionList } }
-	},
+	[TSKindId.ExceptClauseException]: { build: (slots) => R.buildExceptClauseException(slots._content as never) },
 	[TSKindId.ParenthesizedImportList]: {
 		build: (slots) => R.buildParenthesizedImportList(slots._import_list as never),
 		properties: { importList: { via: [[TSKindId.ImportList, 'names']] } },
@@ -3521,13 +3515,12 @@ export const draftKinds: DraftKinds = {
 	[TSKindId.AssignmentUntyped]: {
 		build: (slots) => R.buildAssignmentUntyped({ name: slots._name, value: slots._value } as never),
 		units: ['value'],
-		properties: { name: { list: TSKindId.BareTuplePattern } },
 		name: (text) =>
 			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'AssignmentUntyped.name')
 	},
 	[TSKindId.AssignmentUninitialized]: {
 		build: (slots) => R.buildAssignmentUninitialized({ name: slots._name, type: slots._type } as never),
-		properties: { name: { list: TSKindId.BareTuplePattern }, type: { via: [[TSKindId.Type, 'content']] } },
+		properties: { type: { via: [[TSKindId.Type, 'content']] } },
 		name: (text) =>
 			wordAt(
 				text,
@@ -3539,7 +3532,7 @@ export const draftKinds: DraftKinds = {
 	[TSKindId.AssignmentTyped]: {
 		build: (slots) => R.buildAssignmentTyped({ name: slots._name, type: slots._type, value: slots._value } as never),
 		units: ['value'],
-		properties: { name: { list: TSKindId.BareTuplePattern }, type: { via: [[TSKindId.Type, 'content']] } },
+		properties: { type: { via: [[TSKindId.Type, 'content']] } },
 		name: (text) =>
 			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'AssignmentTyped.name')
 	},

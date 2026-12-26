@@ -3,7 +3,16 @@
 import type * as T from '../types-internal.js';
 import { Delimiter } from '@sittir/common/utils';
 import { TSKindId } from '../kinds.js';
-import type { Admit, NonEmptyArgs, TwoOrMoreArgs, ConfigOf, NonEmptyArray, OmitEach, WidenSlots } from '@sittir/types';
+import type {
+	Admit,
+	NonEmptyArgs,
+	TwoOrMoreArgs,
+	ConfigOf,
+	NonEmptyArray,
+	NumberBeside,
+	OmitEach,
+	WidenSlots
+} from '@sittir/types';
 import type { DelimitedSpec } from '@sittir/common/utils';
 import {
 	wrapHoisted,
@@ -2050,7 +2059,7 @@ export function buildTupleExpressionElements$data(
 }
 
 export function buildIntegerLiteralDecimal$data(
-	config: WidenSlots<T.IntegerLiteralDecimal.Config, { content: number | bigint }>
+	config: WidenSlots<T.IntegerLiteralDecimal.Config, { content: NumberBeside<TSKindId> | bigint }>
 ): Pick<T.IntegerLiteralDecimal, '_content' | '_suffix'> {
 	const _content = numberText(10, '', config.content);
 	if (typeof _content !== 'string')
@@ -2066,7 +2075,7 @@ export function buildIntegerLiteralDecimal$data(
 }
 
 export function buildIntegerLiteralHex$data(
-	config: WidenSlots<T.IntegerLiteralHex.Config, { content: number | bigint }>
+	config: WidenSlots<T.IntegerLiteralHex.Config, { content: NumberBeside<TSKindId> | bigint }>
 ): Pick<T.IntegerLiteralHex, '_content' | '_suffix'> {
 	const _content = numberText(16, '0x', config.content);
 	if (typeof _content !== 'string')
@@ -2082,7 +2091,7 @@ export function buildIntegerLiteralHex$data(
 }
 
 export function buildIntegerLiteralBinary$data(
-	config: WidenSlots<T.IntegerLiteralBinary.Config, { content: number | bigint }>
+	config: WidenSlots<T.IntegerLiteralBinary.Config, { content: NumberBeside<TSKindId> | bigint }>
 ): Pick<T.IntegerLiteralBinary, '_content' | '_suffix'> {
 	const _content = numberText(2, '0b', config.content);
 	if (typeof _content !== 'string')
@@ -2098,7 +2107,7 @@ export function buildIntegerLiteralBinary$data(
 }
 
 export function buildIntegerLiteralOctal$data(
-	config: WidenSlots<T.IntegerLiteralOctal.Config, { content: number | bigint }>
+	config: WidenSlots<T.IntegerLiteralOctal.Config, { content: NumberBeside<TSKindId> | bigint }>
 ): Pick<T.IntegerLiteralOctal, '_content' | '_suffix'> {
 	const _content = numberText(8, '0o', config.content);
 	if (typeof _content !== 'string')
@@ -3036,7 +3045,7 @@ export function buildAttributedTypeParameter$data(
 	return { _attribute_item, _content } as unknown as Pick<T.AttributedTypeParameter, '_attribute_item' | '_content'>;
 }
 
-export function buildFloatLiteral$text(text: string | number): string {
+export function buildFloatLiteral$text(text: string | NumberBeside<TSKindId>): string {
 	text = numberText('float', '.0', text);
 	if (typeof text !== 'string') throw new Error(`float_literal: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`float_literal: text must be non-empty`);

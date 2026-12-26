@@ -12,6 +12,7 @@ import type {
 	TwoOrMoreArgs,
 	ConfigOf,
 	NonEmptyArray,
+	NumberBeside,
 	NumericConfig,
 	NumericLiteral,
 	OmitEach,
@@ -762,9 +763,7 @@ export function buildAttributeItem(...args: unknown[]) {
 		return _buildAttributeItem(args[0] as Parameters<typeof _buildAttributeItem>[0]);
 	}
 	const built =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.Attribute as const);
+		typeof args[0] === 'object' && args[0] !== null && typeof (args[0] as { $type?: unknown }).$type === 'number';
 	const builtSelf =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
@@ -839,9 +838,7 @@ export function buildInnerAttributeItem(...args: unknown[]) {
 		return _buildInnerAttributeItem(args[0] as Parameters<typeof _buildInnerAttributeItem>[0]);
 	}
 	const built =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.Attribute as const);
+		typeof args[0] === 'object' && args[0] !== null && typeof (args[0] as { $type?: unknown }).$type === 'number';
 	const builtSelf =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
@@ -4412,9 +4409,7 @@ export function buildExternModifier(...args: unknown[]) {
 		return _buildExternModifier(args[0] as Parameters<typeof _buildExternModifier>[0]);
 	}
 	const built =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.StringLiteral as const);
+		typeof args[0] === 'object' && args[0] !== null && typeof (args[0] as { $type?: unknown }).$type === 'number';
 	const builtSelf =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
@@ -7766,9 +7761,7 @@ export function buildConstBlock(...args: unknown[]) {
 		return _buildConstBlock(args[0] as Parameters<typeof _buildConstBlock>[0]);
 	}
 	const built =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.Block as const);
+		typeof args[0] === 'object' && args[0] !== null && typeof (args[0] as { $type?: unknown }).$type === 'number';
 	const builtSelf =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
@@ -8235,9 +8228,7 @@ export function buildUnsafeBlock(...args: unknown[]) {
 		return _buildUnsafeBlock(args[0] as Parameters<typeof _buildUnsafeBlock>[0]);
 	}
 	const built =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.Block as const);
+		typeof args[0] === 'object' && args[0] !== null && typeof (args[0] as { $type?: unknown }).$type === 'number';
 	const builtSelf =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
@@ -8424,9 +8415,7 @@ export function buildTryBlock(...args: unknown[]) {
 		return _buildTryBlock(args[0] as Parameters<typeof _buildTryBlock>[0]);
 	}
 	const built =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.Block as const);
+		typeof args[0] === 'object' && args[0] !== null && typeof (args[0] as { $type?: unknown }).$type === 'number';
 	const builtSelf =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
@@ -12404,20 +12393,20 @@ function objectTupleExpressionElements$view(
 }
 
 export function buildIntegerLiteralDecimal<
-	const C extends WidenSlots<T.IntegerLiteralDecimal.Config, { content: number | bigint }>,
+	const C extends WidenSlots<T.IntegerLiteralDecimal.Config, { content: NumberBeside<TSKindId> | bigint }>,
 	ContentSlot extends T.IntegerLiteralDecimal.Config['content'],
 	SuffixSlot extends T.IntegerLiteralDecimal.Config['suffix']
 >(
 	config: C &
 		NumericConfig<C, { content: true }> &
-		RefuseUndeclared<C, WidenSlots<T.IntegerLiteralDecimal.Config, { content: number | bigint }>> &
+		RefuseUndeclared<C, WidenSlots<T.IntegerLiteralDecimal.Config, { content: NumberBeside<TSKindId> | bigint }>> &
 		RefusingConfig<
-			WidenSlots<T.IntegerLiteralDecimal.Config, { content: number | bigint }>,
+			WidenSlots<T.IntegerLiteralDecimal.Config, { content: NumberBeside<TSKindId> | bigint }>,
 			{ content: ContentSlot; suffix: SuffixSlot }
 		>
 ): T.IntegerLiteralDecimal.Bound;
 export function buildIntegerLiteralDecimal(
-	config: WidenSlots<T.IntegerLiteralDecimal.Config, { content: number | bigint }>
+	config: WidenSlots<T.IntegerLiteralDecimal.Config, { content: NumberBeside<TSKindId> | bigint }>
 ): T.IntegerLiteralDecimal.Bound {
 	currentHandle()?.admit?.(TSKindId.IntegerLiteralDecimal, [config]);
 	const { _content, _suffix } = D.buildIntegerLiteralDecimal$data(config);
@@ -12472,20 +12461,20 @@ function objectIntegerLiteralDecimal$view(
 }
 
 export function buildIntegerLiteralHex<
-	const C extends WidenSlots<T.IntegerLiteralHex.Config, { content: number | bigint }>,
+	const C extends WidenSlots<T.IntegerLiteralHex.Config, { content: NumberBeside<TSKindId> | bigint }>,
 	ContentSlot extends T.IntegerLiteralHex.Config['content'],
 	SuffixSlot extends T.IntegerLiteralHex.Config['suffix']
 >(
 	config: C &
 		NumericConfig<C, { content: true }> &
-		RefuseUndeclared<C, WidenSlots<T.IntegerLiteralHex.Config, { content: number | bigint }>> &
+		RefuseUndeclared<C, WidenSlots<T.IntegerLiteralHex.Config, { content: NumberBeside<TSKindId> | bigint }>> &
 		RefusingConfig<
-			WidenSlots<T.IntegerLiteralHex.Config, { content: number | bigint }>,
+			WidenSlots<T.IntegerLiteralHex.Config, { content: NumberBeside<TSKindId> | bigint }>,
 			{ content: ContentSlot; suffix: SuffixSlot }
 		>
 ): T.IntegerLiteralHex.Bound;
 export function buildIntegerLiteralHex(
-	config: WidenSlots<T.IntegerLiteralHex.Config, { content: number | bigint }>
+	config: WidenSlots<T.IntegerLiteralHex.Config, { content: NumberBeside<TSKindId> | bigint }>
 ): T.IntegerLiteralHex.Bound {
 	currentHandle()?.admit?.(TSKindId.IntegerLiteralHex, [config]);
 	const { _content, _suffix } = D.buildIntegerLiteralHex$data(config);
@@ -12540,20 +12529,20 @@ function objectIntegerLiteralHex$view(
 }
 
 export function buildIntegerLiteralBinary<
-	const C extends WidenSlots<T.IntegerLiteralBinary.Config, { content: number | bigint }>,
+	const C extends WidenSlots<T.IntegerLiteralBinary.Config, { content: NumberBeside<TSKindId> | bigint }>,
 	ContentSlot extends T.IntegerLiteralBinary.Config['content'],
 	SuffixSlot extends T.IntegerLiteralBinary.Config['suffix']
 >(
 	config: C &
 		NumericConfig<C, { content: true }> &
-		RefuseUndeclared<C, WidenSlots<T.IntegerLiteralBinary.Config, { content: number | bigint }>> &
+		RefuseUndeclared<C, WidenSlots<T.IntegerLiteralBinary.Config, { content: NumberBeside<TSKindId> | bigint }>> &
 		RefusingConfig<
-			WidenSlots<T.IntegerLiteralBinary.Config, { content: number | bigint }>,
+			WidenSlots<T.IntegerLiteralBinary.Config, { content: NumberBeside<TSKindId> | bigint }>,
 			{ content: ContentSlot; suffix: SuffixSlot }
 		>
 ): T.IntegerLiteralBinary.Bound;
 export function buildIntegerLiteralBinary(
-	config: WidenSlots<T.IntegerLiteralBinary.Config, { content: number | bigint }>
+	config: WidenSlots<T.IntegerLiteralBinary.Config, { content: NumberBeside<TSKindId> | bigint }>
 ): T.IntegerLiteralBinary.Bound {
 	currentHandle()?.admit?.(TSKindId.IntegerLiteralBinary, [config]);
 	const { _content, _suffix } = D.buildIntegerLiteralBinary$data(config);
@@ -12608,20 +12597,20 @@ function objectIntegerLiteralBinary$view(
 }
 
 export function buildIntegerLiteralOctal<
-	const C extends WidenSlots<T.IntegerLiteralOctal.Config, { content: number | bigint }>,
+	const C extends WidenSlots<T.IntegerLiteralOctal.Config, { content: NumberBeside<TSKindId> | bigint }>,
 	ContentSlot extends T.IntegerLiteralOctal.Config['content'],
 	SuffixSlot extends T.IntegerLiteralOctal.Config['suffix']
 >(
 	config: C &
 		NumericConfig<C, { content: true }> &
-		RefuseUndeclared<C, WidenSlots<T.IntegerLiteralOctal.Config, { content: number | bigint }>> &
+		RefuseUndeclared<C, WidenSlots<T.IntegerLiteralOctal.Config, { content: NumberBeside<TSKindId> | bigint }>> &
 		RefusingConfig<
-			WidenSlots<T.IntegerLiteralOctal.Config, { content: number | bigint }>,
+			WidenSlots<T.IntegerLiteralOctal.Config, { content: NumberBeside<TSKindId> | bigint }>,
 			{ content: ContentSlot; suffix: SuffixSlot }
 		>
 ): T.IntegerLiteralOctal.Bound;
 export function buildIntegerLiteralOctal(
-	config: WidenSlots<T.IntegerLiteralOctal.Config, { content: number | bigint }>
+	config: WidenSlots<T.IntegerLiteralOctal.Config, { content: NumberBeside<TSKindId> | bigint }>
 ): T.IntegerLiteralOctal.Bound {
 	currentHandle()?.admit?.(TSKindId.IntegerLiteralOctal, [config]);
 	const { _content, _suffix } = D.buildIntegerLiteralOctal$data(config);
@@ -17300,10 +17289,10 @@ function objectAttributedTypeParameter$view(
 	return node;
 }
 
-export function buildFloatLiteral<const N extends string | number>(
-	text: N & NumericLiteral<N, false>
+export function buildFloatLiteral<const N extends string | NumberBeside<TSKindId>>(
+	text: N & NumericLiteral<N, false, TSKindId>
 ): LeafLiteral<T.FloatLiteral.Bound['$type']>;
-export function buildFloatLiteral(text: string | number): LeafLiteral<T.FloatLiteral.Bound['$type']> {
+export function buildFloatLiteral(text: string | NumberBeside<TSKindId>): LeafLiteral<T.FloatLiteral.Bound['$type']> {
 	return leafLiteral(TSKindId.FloatLiteral as const, D.buildFloatLiteral$text(text)) as unknown as LeafLiteral<
 		T.FloatLiteral.Bound['$type']
 	>;
@@ -18471,9 +18460,7 @@ export function buildConstPattern(...args: unknown[]) {
 		return _buildConstPattern(args[0] as Parameters<typeof _buildConstPattern>[0]);
 	}
 	const built =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.Block as const);
+		typeof args[0] === 'object' && args[0] !== null && typeof (args[0] as { $type?: unknown }).$type === 'number';
 	const builtSelf =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&

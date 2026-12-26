@@ -1,4 +1,4 @@
-import { FromEmitter } from '../from.ts';
+import { FromEmitter, type CoerceEmitDraft } from '../from.ts';
 import { describe, expect, it } from 'vitest';
 import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { emitReadyModel } from '../../__tests__/helpers/emit-ready-model.ts';
@@ -11,7 +11,7 @@ import { verbatimValueTexts } from '../value-expression.ts';
 import { emitTypesModules } from '../types.ts';
 import { arrayType, functionType, genericType, keyofType, objectType, predefinedType, typeIdentifier, unionType, verbatimType, verbatimTypeTexts } from '../type-expression.ts';
 
-const SETTER_AND_LIST_TEXT_SITES = ['__slotHints__/SlotHint#0', '__slotHints__/Exclude#0', '__slotHints__/ListViewHint#0', '__inputHints__/NonEmptyArray#0', 'accessor of node.trailingComma/blank-arm', 'accessor of node.terminator/blank-arm', 'accessor of node.leadingVert/blank-arm'];
+const SETTER_AND_LIST_TEXT_SITES = ['__slotHints__/SlotHint#0', '__slotHints__/ArrayArgs#0', '__slotHints__/Exclude#0', '__slotHints__/ListViewHint#0', '__inputHints__/NonEmptyArray#0', 'accessor of node.trailingComma/blank-arm', 'accessor of node.terminator/blank-arm', 'accessor of node.leadingVert/blank-arm'];
 
 const SURFACE_MAIN_TYPE_SITES = [
 	'$type/member',
@@ -224,9 +224,9 @@ describe('the overlay module inputs', async () => {
 	});
 }, FULL_PIPELINE_TIMEOUT);
 
-const COERCE_TEXT_SITES = ['_fromOptionedRows value', '_leafRegistry value', 'text coercer text'];
+const COERCE_TEXT_SITES = ['text coercer text'];
 
-function coerceTextSites(input: TypesEmitInput): string[] {
+function coerceTextSites(input: Pick<CoerceEmitDraft, 'items'>): string[] {
 	return input.items.flatMap((item) => {
 		if (item.kind === 'text') return [`text ${item.site}`];
 		if (item.kind === 'constant') return [...(verbatimTypeTexts(item.type).length > 0 ? [`${item.name} type`] : []), ...(verbatimValueTexts(item.value).length > 0 ? [`${item.name} value`] : [])];
@@ -235,11 +235,11 @@ function coerceTextSites(input: TypesEmitInput): string[] {
 	});
 }
 
-function coercerLeaves(input: TypesEmitInput): [writer: string, leaves: number][] {
+function coercerLeaves(input: Pick<CoerceEmitDraft, 'items'>): [writer: string, leaves: number][] {
 	return input.items.flatMap((item): [string, number][] => (item.kind === 'function' ? [[item.writer, [...item.overloads, item.implementation].flatMap(signatureTypes).flatMap(verbatimTypeTexts).length]] : []));
 }
 
-const COERCER_VERBATIM_LEAVES = { branch: 0, 'field resolver': 0, keyword: 0, 'leaf text': 0, 'rest param': 0 };
+const COERCER_VERBATIM_LEAVES = { branch: 0, keyword: 0, 'leaf text': 0, optioned: 0, 'rest param': 0 };
 
 describe('the coercer module input', async () => {
 	const inputs = await Promise.all(

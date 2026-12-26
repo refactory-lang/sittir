@@ -52,6 +52,7 @@ export interface FunctionItem {
 	readonly kind: 'function';
 	readonly name: string;
 	readonly writer: string;
+	readonly exported?: false;
 	readonly overloads: readonly SignatureInput[];
 	readonly implementation: SignatureInput;
 	readonly body: readonly string[];

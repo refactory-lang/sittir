@@ -28,7 +28,7 @@ describe.each(engines)('a list given as a config ($nodeStorage storage)', ({ eng
 		expect(trailing).toBe('a, b,');
 		expect(String(build.expressionList({ elements: ['a', 'b'], delimiter }))).toBe(trailing);
 		expect(String(build.expressionList({ delimiter }, { elements: ['a', 'b'] }))).toBe(trailing);
-		expect(() => build.expressionList({ delimiter }, { elements: ['a'], delimiter } as never)).toThrow('delimiter is given twice');
+		expect(() => build.expressionList({ delimiter }, { elements: ['a'], delimiter } as never)).toThrow('delimiter given twice, in the options and in the config');
 	});
 
 	it('keeps a config of another kind as an item, though it holds the same key', () => {

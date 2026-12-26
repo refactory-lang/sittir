@@ -3,7 +3,15 @@
 import type * as T from '../types-internal.js';
 import { Delimiter } from '@sittir/common/utils';
 import { TSKindId } from '../kinds.js';
-import type { Admit, NonEmptyArgs, TwoOrMoreArgs, ConfigOf, NonEmptyArray, WidenSlots } from '@sittir/types';
+import type {
+	Admit,
+	NonEmptyArgs,
+	TwoOrMoreArgs,
+	ConfigOf,
+	NonEmptyArray,
+	NumberBeside,
+	WidenSlots
+} from '@sittir/types';
 import type { DelimitedSpec } from '@sittir/common/utils';
 import {
 	wrapHoisted,
@@ -2979,7 +2987,7 @@ export function buildShebangDirective$data(input: string, affix: boolean): Pick<
 	return { _content } as unknown as Pick<T.ShebangDirective, '_content'>;
 }
 
-export function buildIntegerLiteralArm1$text(text: string | number | bigint): string {
+export function buildIntegerLiteralArm1$text(text: string | NumberBeside<TSKindId> | bigint): string {
 	text = numberText(10, '', text);
 	if (typeof text !== 'string') throw new Error(`integer_literal_arm1: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`integer_literal_arm1: text must be non-empty`);
@@ -2988,7 +2996,7 @@ export function buildIntegerLiteralArm1$text(text: string | number | bigint): st
 	return text;
 }
 
-export function buildIntegerLiteralArm2$text(text: string | number | bigint): string {
+export function buildIntegerLiteralArm2$text(text: string | NumberBeside<TSKindId> | bigint): string {
 	text = numberText(16, '0x', text);
 	if (typeof text !== 'string') throw new Error(`integer_literal_arm2: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`integer_literal_arm2: text must be non-empty`);
@@ -2997,7 +3005,7 @@ export function buildIntegerLiteralArm2$text(text: string | number | bigint): st
 	return text;
 }
 
-export function buildIntegerLiteralArm3$text(text: string | number | bigint): string {
+export function buildIntegerLiteralArm3$text(text: string | NumberBeside<TSKindId> | bigint): string {
 	text = numberText(2, '0b', text);
 	if (typeof text !== 'string') throw new Error(`integer_literal_arm3: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`integer_literal_arm3: text must be non-empty`);
@@ -3009,7 +3017,11 @@ export function buildIntegerLiteralArm3$text(text: string | number | bigint): st
 export function buildRealLiteralArm1$data(
 	config: WidenSlots<
 		T.RealLiteralArm1.Config,
-		{ integer: number | bigint; fraction: number | bigint; exponent: number | bigint }
+		{
+			integer: NumberBeside<TSKindId> | bigint;
+			fraction: NumberBeside<TSKindId> | bigint;
+			exponent: NumberBeside<TSKindId> | bigint;
+		}
 	>
 ): Pick<T.RealLiteralArm1, '_integer' | '_fraction' | '_marker' | '_exponent_sign' | '_exponent' | '_content'> {
 	const _integer = numberText(10, '', config.integer);
@@ -3049,7 +3061,10 @@ export function buildRealLiteralArm1$data(
 }
 
 export function buildRealLiteralArm2$data(
-	config: WidenSlots<T.RealLiteralArm2.Config, { fraction: number | bigint; exponent: number | bigint }>
+	config: WidenSlots<
+		T.RealLiteralArm2.Config,
+		{ fraction: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
+	>
 ): Pick<T.RealLiteralArm2, '_fraction' | '_marker' | '_exponent_sign' | '_exponent' | '_content'> {
 	const _fraction = numberText(10, '', config.fraction);
 	if (typeof _fraction !== 'string')
@@ -3083,7 +3098,10 @@ export function buildRealLiteralArm2$data(
 }
 
 export function buildRealLiteralArm3$data(
-	config: WidenSlots<T.RealLiteralArm3.Config, { integer: number | bigint; exponent: number | bigint }>
+	config: WidenSlots<
+		T.RealLiteralArm3.Config,
+		{ integer: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
+	>
 ): Pick<T.RealLiteralArm3, '_integer' | '_marker' | '_exponent_sign' | '_exponent' | '_content'> {
 	const _integer = numberText(10, '', config.integer);
 	if (typeof _integer !== 'string')
@@ -3117,7 +3135,7 @@ export function buildRealLiteralArm3$data(
 }
 
 export function buildRealLiteralArm4$data(
-	config: WidenSlots<T.RealLiteralArm4.Config, { integer: number | bigint }>
+	config: WidenSlots<T.RealLiteralArm4.Config, { integer: NumberBeside<TSKindId> | bigint }>
 ): Pick<T.RealLiteralArm4, '_integer' | '_content'> {
 	const _integer = numberText(10, '', config.integer);
 	if (typeof _integer !== 'string')

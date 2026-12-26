@@ -725,6 +725,10 @@ export function storedLayoutOf(node: object): CarriedLayout {
 	return indexOf(node) === undefined ? (layoutIn(node) ?? {}) : layoutOf(node);
 }
 
+export function hasLeading(value: unknown): boolean {
+	return typeof value === 'object' && value !== null && sideEntries(value, 'leading').entries.length > 0;
+}
+
 export function sitedLeaf(node: object): (LeafHandle & { readonly $site: NonNullable<LeafHandle['$site']> }) | undefined {
 	return isLeafHandle(node) && node.$site !== undefined ? (node as LeafHandle & { readonly $site: NonNullable<LeafHandle['$site']> }) : undefined;
 }

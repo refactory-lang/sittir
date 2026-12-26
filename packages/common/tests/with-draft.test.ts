@@ -607,7 +607,7 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 
 		it("leaves the default engine's builders taking text", () => {
 			expect(text(edit(read(source), (d, b) => d.parameters.push(b.parameter({ name: 'x', type: 'X' }))))).toBe('fn f(a: i32, x: X) { g(1); }');
-			expect(() => edit(read(source), (d, b) => d.parameters.push(b.parameter({ name: 'x y', type: 'X' })))).toThrow('a bare string picks no arm');
+			expect(() => edit(read(source), (d, b) => d.parameters.push(b.parameter({ name: 'x y', type: 'X' })))).toThrow('Parameter.name: takes');
 		});
 	});
 
@@ -1188,33 +1188,25 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 			expect(shown(edited)).toBe('[/*a*/y,1,z,[/*a*/y,z]]');
 		});
 
-		it('reads a leaf given as a word by its text, as the ordinary builder does', () => {
+		it('leaves a node where a slot takes the kind id of an enum member to the render, as the ordinary builder does', () => {
 			const program = (): any => {
 				const root = ts.parse('assert;\nimport a from "a" with { b: "c" };');
 				return placed(() => root);
 			};
 			const made = (word: unknown, elements: unknown, build: any): unknown => build.importAttribute({ operator: word, elements });
-			const { build } = ts as any;
-			const ordinary = made(build.identifier('assert'), program().statements()[1].attributes().elements(), build);
+			const shown = (attribute: unknown): string => {
+				try {
+					return String(attribute);
+				} catch (error) {
+					return (error as Error).message;
+				}
+			};
+			const root = program();
+			const ordinary = made(root.statements()[0].expression(), root.statements()[1].attributes().elements(), (ts as any).build);
 			const edited = edit(program(), (draft, build) => {
-				const word = draft.statements[0].expression;
-				expect(word.text).toBe('assert');
-				draft.statements[1].attributes = made(word, draft.statements[1].attributes.elements, build);
+				draft.statements[1].attributes = made(draft.statements[0].expression, draft.statements[1].attributes.elements, build);
 			});
-			expect(String(edited.statements()[1].attributes())).toBe(String(ordinary));
-			expect(String(ordinary).replace(/\s+/g, ' ')).toBe('assert { b: "c" }');
-		});
-
-		it('refuses a node where a slot takes the kind id of an enum member, as the ordinary builder does', () => {
-			const refusal = 'ClassDeclaration.modifiers: an enum member is given by its kind id, never by a node ("partial")';
-			const root: any = cs.parse('class A { int partial; } class B { }');
-			const made = (word: unknown, body: unknown, build: any): unknown => build.classDeclaration({ modifiers: [word], name: 'C', declarationListBody: body });
-			const { build } = cs as any;
-			expect(() => made(build.identifier('partial'), root.topLevelItems()[1].declarationListBody(), build)).toThrow(refusal);
-			edit(root, (draft, build) => {
-				const { content } = draft.topLevelItems[0].declarationListBody.body[0].variableDeclaration.variableDeclarators[0];
-				for (const word of [content, build.identifier('partial')]) expect(() => made(word, draft.topLevelItems[1].declarationListBody, build)).toThrow(refusal);
-			});
+			expect(shown(edited.statements()[1].attributes())).toBe(shown(ordinary));
 		});
 
 		it('takes a part that is a kind id where a slot takes the kind id of an enum member', () => {
@@ -1234,7 +1226,7 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 				for (const word of [draft.name, build.identifier('f')]) expect(() => build.identifier(word)).toThrow('identifier: text must be a string: "f"');
 				expect(() => (engine.build as any).identifier((engine.build as any).identifier('f'))).toThrow('identifier: text must be a string: "f"');
 				expect(() => build.identifier(draft.body)).toThrow('identifier: text must be a string: "block"');
-				expect(() => build.parenthesizedExpression(draft.parameters)).toThrow('["parameter"]');
+				expect(() => build.parenthesizedExpression([draft.parameters[0]])).toThrow('ParenthesizedExpression.expression: takes _expression, not ["parameter"]');
 			});
 		});
 

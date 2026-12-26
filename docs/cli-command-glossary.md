@@ -274,6 +274,27 @@ Fetch a grammar's upstream test corpus at the version its package depends on
 pnpm exec tsx packages/cli/src/cli.ts tool fetch-corpus [options]
 ```
 
+### `tool build-instructions`
+
+Compare the processor instructions two built checkouts need to build the corpus back from its portable reads, a count that other work on the machine hardly moves
+
+**Arguments**
+
+- `base` (required) — The checkout to compare against, with its packages and addons built
+- `other` (required) — The checkout to compare, with its packages and addons built
+
+**Options**
+
+- `--grammars <grammars...>` — The grammars to measure (default: every grammar with a portable build)
+- `--pairs <n>` — How often each checkout is measured, one after the other (default: `4`)
+- `--rounds <n>` — How often a measured process builds the corpus (default: `20`)
+
+**Example**
+
+```sh
+pnpm exec tsx packages/cli/src/cli.ts tool build-instructions <base> <other> [options]
+```
+
 ### `tool check-baseline`
 
 Check or collect parity baselines
@@ -826,6 +847,22 @@ List the vocabulary slots and own slots whose type admits a kind no read of the 
 
 ```sh
 pnpm exec tsx packages/cli/src/cli.ts tool portable-admission [options]
+```
+
+### `tool portable-input-census`
+
+Compare what each portable build function's type takes with what the function builds, over inputs made from the corpus's own reads
+
+**Options**
+
+- `--grammar <grammar...>` — The grammars to compare (default: every grammar with a portable build)
+- `--every-read` — Also put one read of every path in every slot, which takes up to a minute and 2 GB a grammar
+- `--rows` — Print every input the two judge differently, one JSON record a line
+
+**Example**
+
+```sh
+pnpm exec tsx packages/cli/src/cli.ts tool portable-input-census [options]
 ```
 
 ### `tool probe-kind`

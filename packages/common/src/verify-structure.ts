@@ -44,6 +44,7 @@ export function checkHoisted(row: StructureRow, property: string, values: readon
 
 export function checkInput(row: StructureRow, args: readonly unknown[], declared: readonly string[] | undefined = row.config, membership?: NamedMembership, own?: number): void {
 	const head = args[0];
+	if (declared !== undefined && isNodeValue(head)) throw new TypeError(`${row.kind}: takes a config, not a node of kind ${membership?.nameOf?.(head.$type) ?? head.$type}`);
 	if (declared !== undefined && isConfigInput(head)) refuseUndeclared(row, head, declared, 'config key');
 	else if (row.lists !== undefined) checkSpreadKeys(row, args, own);
 	if (membership !== undefined) {

@@ -221,7 +221,7 @@ describe('the tree table across threads and processes', () => {
 		});
 		const message = await reply<{ rendered?: string; error?: string }>(worker);
 		expect(message.rendered).toBeUndefined();
-		expect(message.error).toContain('the identifier tag takes its text');
+		expect(message.error).toContain('identifier takes its text');
 	}, 60_000);
 
 	it('refuses read data copied in from another process as no node, never rendering from a tree of the receiver', () => {
@@ -240,6 +240,6 @@ describe('the tree table across threads and processes', () => {
 		expect(Object.keys(JSON.parse(leaf) as object).filter((key) => HANDLE_FIELDS.has(key))).toEqual([]);
 		const message = JSON.parse(run('tree-leaf-receiver.mts', leaf)) as { rendered?: string; error?: string };
 		expect(message.rendered).toBeUndefined();
-		expect(message.error).toContain('the identifier tag takes its text');
+		expect(message.error).toContain('identifier takes its text');
 	}, 60_000);
 });

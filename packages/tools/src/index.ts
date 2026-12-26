@@ -24,6 +24,7 @@ export { run as probeValidate, type ProbeValidateOptions } from './probe/validat
 export { run as profile, type ProfileOptions } from './profile/failures.ts';
 export { run as profileFactory, type ProfileFactoryOptions } from './profile/factory.ts';
 export { run as pairedRefs, type PairedOptions } from './profile/paired.ts';
+export { run as buildInstructions, buildInstructions as measureBuildInstructions, type BuildInstructions, type BuildInstructionsOptions } from './profile/build-instructions.ts';
 export { redecide as pairedDecide, type RowChange } from './profile/paired-redecide.ts';
 export { updateReference as pairedReference, type ReferenceOptions } from './profile/paired-reference.ts';
 export { run as diffFailures, type DiffFailuresOptions } from './validate/diff.ts';
@@ -154,4 +155,5 @@ export { run as vocabularyFeatures, type VocabularyFeaturesOptions } from './voc
 export { bootstrapGrammar, type BootstrapGrammarOptions } from './bootstrap/grammar.ts';
 export { fetchUpstreamCorpus, type CorpusSource, type FetchCorpusOptions } from './corpus/fetch.ts';
 export { run as portableAdmission, portableAdmission as computePortableAdmission, formatAdmission, type AdmissionReport, type PortableAdmissionOptions } from './portable/admission.ts';
+export { run as portableInputCensus, inputCensus, censusChanges, inputExceptions, type InputCensus, type InputExceptions, type InputRow, type PortableInputCensusOptions } from './portable/input-census.ts';
 export { featureGuard, guardRows, heldBy, holdsSlot, holdsPath, UNHELD_SLOTS, type GuardRow, type Held } from './portable/feature-guard.ts';

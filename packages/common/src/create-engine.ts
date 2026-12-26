@@ -46,7 +46,7 @@ import { refuseReviver } from './json-refusal.ts';
 import { ARENA_FEATURE_REFUSED, createRenderHandle, nativeArenaRecords, saverOf, type TextWriter } from './engine.ts';
 import { currentText, pendingFile, type FileVerb } from './pending.ts';
 import { INPUT, isLeafLiteral, isObjectNode, isRecordPosition, type Held } from './handle.ts';
-import { handleOf, isEmptyNode as isEmptyUntypedNode, isErrorNode, isNode } from './utils.ts';
+import { handleOf, isEmptyNode as isEmptyUntypedNode, isErrorNode, isNode, isNodeValue } from './utils.ts';
 
 type Middleware<Call, Result> = (call: Call, next: () => Result) => Result;
 
@@ -253,6 +253,13 @@ function admitterOf(mode: EngineOptions<LanguageAPI>['verifyStructure'], table: 
 	};
 }
 
+function ownAdmitterOf(mode: EngineOptions<LanguageAPI>['verifyStructure'], table: StructureTable, membership: NamedMembership): EngineHandle['admitOwn'] {
+	if (mode !== 'runtime') return undefined;
+	return (kind, input) => {
+		if (isNodeValue(input) && input.$type !== kind) throw new TypeError(`${table[kind]?.kind ?? membership.nameOf?.(kind) ?? kind}: takes its own input or a node of its own kind, not a node of kind ${membership.nameOf?.(input.$type) ?? input.$type}`);
+	};
+}
+
 function hoistedAdmitterOf(mode: EngineOptions<LanguageAPI>['verifyStructure'], table: StructureTable, membership: NamedMembership): EngineHandle['admitHoisted'] {
 	if (mode !== 'runtime') return undefined;
 	return (kind, property, values) => {
@@ -303,6 +310,7 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 		settle: keepingBuilt(settlerOf(options?.verifyStructure, hooks.structure, named), records === undefined ? viewed : undefined),
 		verifyStored: storedVerifierOf(options?.verifyStructure, hooks.structure, named),
 		admit: admitterOf(options?.verifyStructure, hooks.structure, named),
+		admitOwn: ownAdmitterOf(options?.verifyStructure, hooks.structure, named),
 		admitHoisted: hoistedAdmitterOf(options?.verifyStructure, hooks.structure, named)
 	};
 	const interceptors = options?.intercept ?? [];

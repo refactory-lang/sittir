@@ -1216,7 +1216,17 @@ export const structure: StructureTable = Object.freeze({
 			['_body', 'ExceptClause.body', 'a built Suite', [308, 309, 310]]
 		],
 		booleans: [['_group', 'ExceptClause.group']],
-		hoisted: [['exception', 'ExceptClause.exception', 'a built ExceptClauseException', [209, 296, 297, 298]]],
+		hoisted: [
+			[
+				'exception',
+				'ExceptClause.exception',
+				'a built ExceptClauseException',
+				[
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 211, 212, 213, 214,
+					217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 261, 296, 297, 298
+				]
+			]
+		],
 		config: ['group', 'exception', 'body']
 	},
 	166: {
@@ -1276,8 +1286,8 @@ export const structure: StructureTable = Object.freeze({
 		],
 		booleans: [['_async', 'FunctionDefinition.async']],
 		hoisted: [
-			['typeParameters', 'FunctionDefinition.typeParameters', 'a built TypeParams', [275, 277, 278]],
-			['parameters', 'FunctionDefinition.parameters', 'a built Parameters', [171, 197, 199]],
+			['typeParameters', 'FunctionDefinition.typeParameters', 'a built TypeParams', [1, 275, 277, 278]],
+			['parameters', 'FunctionDefinition.parameters', 'a built Parameters', [171, 197, 199, 202, 279, 325]],
 			['returnType', 'FunctionDefinition.returnType', 'a built Type', [230, 231, 232, 233, 234, 235, 324]]
 		],
 		config: ['async', 'name', 'typeParameters', 'parameters', 'returnType', 'body']
@@ -1286,7 +1296,7 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'parameters',
 		single: [['_elements', 'Parameters.elements']],
 		nodeOnly: [['_elements', 'Parameters.elements', 'a built ParametersElements', [197]]],
-		hoisted: [['elements', 'Parameters.elements', 'a built ParametersElements', [197, 199]]],
+		hoisted: [['elements', 'Parameters.elements', 'a built ParametersElements', [197, 199, 202, 279, 325]]],
 		config: ['elements']
 	},
 	172: {
@@ -1294,7 +1304,14 @@ export const structure: StructureTable = Object.freeze({
 		required: [['_parameters_elements', 'parametersElements']],
 		single: [['_parameters_elements', 'LambdaParameters.parametersElements']],
 		nodeOnly: [['_parameters_elements', 'LambdaParameters.parametersElements', 'a built ParametersElements', [197]]],
-		hoisted: [['parametersElements', 'LambdaParameters.parametersElements', 'a built ParametersElements', [197, 199]]],
+		hoisted: [
+			[
+				'parametersElements',
+				'LambdaParameters.parametersElements',
+				'a built ParametersElements',
+				[197, 199, 202, 279, 325]
+			]
+		],
 		config: ['parametersElements']
 	},
 	173: {
@@ -1361,7 +1378,7 @@ export const structure: StructureTable = Object.freeze({
 			['_value', 'TypeAliasStatement.value', 'a built Type', [230]]
 		],
 		hoisted: [
-			['typeParameters', 'TypeAliasStatement.typeParameters', 'a built TypeParams', [275, 277, 278]],
+			['typeParameters', 'TypeAliasStatement.typeParameters', 'a built TypeParams', [1, 275, 277, 278]],
 			['value', 'TypeAliasStatement.value', 'a built Type', [230, 231, 232, 233, 234, 235, 324]]
 		],
 		config: ['name', 'typeParameters', 'value']
@@ -1389,7 +1406,7 @@ export const structure: StructureTable = Object.freeze({
 				[308, 310, 330]
 			]
 		],
-		hoisted: [['typeParameters', 'ClassDefinition.typeParameters', 'a built TypeParams', [275, 277, 278]]],
+		hoisted: [['typeParameters', 'ClassDefinition.typeParameters', 'a built TypeParams', [1, 275, 277, 278]]],
 		config: ['name', 'typeParameters', 'bases', 'body']
 	},
 	180: {
@@ -1513,7 +1530,17 @@ export const structure: StructureTable = Object.freeze({
 			['_case_pattern', 'CaseAsPattern.casePattern', 'a built CasePattern', [188]],
 			['_identifier', 'CaseAsPattern.identifier', 'buildIdentifier(\u2026)', [1]]
 		],
-		hoisted: [['casePattern', 'CaseAsPattern.casePattern', 'a built CasePattern', [188, 189, 190, 194]]],
+		hoisted: [
+			[
+				'casePattern',
+				'CaseAsPattern.casePattern',
+				'a built CasePattern',
+				[
+					1, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 188, 189, 190, 191, 192, 194,
+					195, 196, 251, 252, 287, 295, 315, 316, 317
+				]
+			]
+		],
 		config: ['casePattern', 'identifier']
 	},
 	191: {
@@ -1533,7 +1560,7 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'dict_pattern',
 		single: [['_elements', 'DictPattern.elements']],
 		nodeOnly: [['_elements', 'DictPattern.elements', 'a built DictPatternElements', [269]]],
-		hoisted: [['elements', 'DictPattern.elements', 'a built DictPatternElements', [193, 206, 269]]],
+		hoisted: [['elements', 'DictPattern.elements', 'a built DictPatternElements', [1, 193, 206, 269]]],
 		config: ['elements']
 	},
 	193: {
@@ -1555,7 +1582,17 @@ export const structure: StructureTable = Object.freeze({
 			],
 			['_value', 'KeyValuePattern.value', 'a built CasePattern', [188]]
 		],
-		hoisted: [['value', 'KeyValuePattern.value', 'a built CasePattern', [188, 189, 190, 194]]],
+		hoisted: [
+			[
+				'value',
+				'KeyValuePattern.value',
+				'a built CasePattern',
+				[
+					1, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 188, 189, 190, 191, 192, 194,
+					195, 196, 251, 252, 287, 295, 315, 316, 317
+				]
+			]
+		],
 		folds: [['_key', 'key_value_pattern.key', 187, ['a dotted_name whose qualifier is dotted_name']]],
 		config: ['key', 'value']
 	},
@@ -1591,7 +1628,17 @@ export const structure: StructureTable = Object.freeze({
 			['_type', 'ClassPattern.type', 'a built DottedName', [187]],
 			['_arguments', 'ClassPattern.arguments', 'a built ClassPatternArguments', [288]]
 		],
-		hoisted: [['arguments', 'ClassPattern.arguments', 'a built ClassPatternArguments', [188, 189, 190, 194, 288]]],
+		hoisted: [
+			[
+				'arguments',
+				'ClassPattern.arguments',
+				'a built ClassPatternArguments',
+				[
+					1, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 188, 189, 190, 191, 192, 194,
+					195, 196, 251, 252, 287, 288, 295, 315, 316, 317
+				]
+			]
+		],
 		config: ['type', 'arguments']
 	},
 	196: {
@@ -1804,7 +1851,9 @@ export const structure: StructureTable = Object.freeze({
 			['_parameters', 'LambdaExpression.parameters', 'a built LambdaParameters', [172]],
 			['_body', 'LambdaExpression.body', 'a built Expression / LambdaExpression', [209, 218]]
 		],
-		hoisted: [['parameters', 'LambdaExpression.parameters', 'a built LambdaParameters', [172, 197, 199]]],
+		hoisted: [
+			['parameters', 'LambdaExpression.parameters', 'a built LambdaParameters', [172, 197, 199, 202, 279, 325]]
+		],
 		narrowings: [['lambda', [['body', [63, 68, 69, 70, 209], true, [[218, ['lambda']]]]]]],
 		config: ['parameters', 'body']
 	},
@@ -2073,7 +2122,17 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'dictionary',
 		single: [['_elements', 'Dictionary.elements']],
 		nodeOnly: [['_elements', 'Dictionary.elements', 'a built DictionaryElements', [271]]],
-		hoisted: [['elements', 'Dictionary.elements', 'a built DictionaryElements', [174, 241, 271]]],
+		hoisted: [
+			[
+				'elements',
+				'Dictionary.elements',
+				'a built DictionaryElements',
+				[
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 174, 211, 212, 213, 214,
+					217, 218, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 250, 251, 252, 261, 271
+				]
+			]
+		],
 		config: ['elements']
 	},
 	241: {
@@ -2110,7 +2169,17 @@ export const structure: StructureTable = Object.freeze({
 			['_body', 'ListComprehension.body', 'a built Expression / ListSplat', [173, 209]],
 			['_clauses', 'ListComprehension.clauses', 'a built ComprehensionClauses', [289]]
 		],
-		hoisted: [['clauses', 'ListComprehension.clauses', 'a built ComprehensionClauses', [248, 249, 289]]],
+		hoisted: [
+			[
+				'clauses',
+				'ListComprehension.clauses',
+				'a built ComprehensionClauses',
+				[
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 211, 212, 213, 214, 217,
+					218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 248, 249, 250, 251, 252, 261, 289
+				]
+			]
+		],
 		folds: [['_body', 'list_comprehension.body', 218, ['lambda']]],
 		config: ['body', 'clauses']
 	},
@@ -2128,7 +2197,17 @@ export const structure: StructureTable = Object.freeze({
 			['_body', 'DictionaryComprehension.body', 'a built Pair / DictionarySplat', [174, 241]],
 			['_clauses', 'DictionaryComprehension.clauses', 'a built ComprehensionClauses', [289]]
 		],
-		hoisted: [['clauses', 'DictionaryComprehension.clauses', 'a built ComprehensionClauses', [248, 249, 289]]],
+		hoisted: [
+			[
+				'clauses',
+				'DictionaryComprehension.clauses',
+				'a built ComprehensionClauses',
+				[
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 211, 212, 213, 214, 217,
+					218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 248, 249, 250, 251, 252, 261, 289
+				]
+			]
+		],
 		config: ['body', 'clauses']
 	},
 	244: {
@@ -2145,7 +2224,17 @@ export const structure: StructureTable = Object.freeze({
 			['_body', 'SetComprehension.body', 'a built Expression / ListSplat', [173, 209]],
 			['_clauses', 'SetComprehension.clauses', 'a built ComprehensionClauses', [289]]
 		],
-		hoisted: [['clauses', 'SetComprehension.clauses', 'a built ComprehensionClauses', [248, 249, 289]]],
+		hoisted: [
+			[
+				'clauses',
+				'SetComprehension.clauses',
+				'a built ComprehensionClauses',
+				[
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 211, 212, 213, 214, 217,
+					218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 248, 249, 250, 251, 252, 261, 289
+				]
+			]
+		],
 		folds: [['_body', 'set_comprehension.body', 218, ['lambda']]],
 		config: ['body', 'clauses']
 	},
@@ -2163,7 +2252,17 @@ export const structure: StructureTable = Object.freeze({
 			['_body', 'GeneratorExpression.body', 'a built Expression / ListSplat', [173, 209]],
 			['_clauses', 'GeneratorExpression.clauses', 'a built ComprehensionClauses', [289]]
 		],
-		hoisted: [['clauses', 'GeneratorExpression.clauses', 'a built ComprehensionClauses', [248, 249, 289]]],
+		hoisted: [
+			[
+				'clauses',
+				'GeneratorExpression.clauses',
+				'a built ComprehensionClauses',
+				[
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 211, 212, 213, 214, 217,
+					218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 248, 249, 250, 251, 252, 261, 289
+				]
+			]
+		],
 		folds: [['_body', 'generator_expression.body', 218, ['lambda']]],
 		config: ['body', 'clauses']
 	},
@@ -2398,7 +2497,7 @@ export const structure: StructureTable = Object.freeze({
 		required: [['_items', 'items']],
 		single: [['_items', 'TypeParams.items']],
 		nodeOnly: [['_items', 'TypeParams.items', 'a built TypeParamsItems', [278]]],
-		hoisted: [['items', 'TypeParams.items', 'a built TypeParamsItems', [275, 278]]],
+		hoisted: [['items', 'TypeParams.items', 'a built TypeParamsItems', [1, 275, 278]]],
 		config: ['items']
 	},
 	278: {
@@ -2651,7 +2750,19 @@ export const structure: StructureTable = Object.freeze({
 		required: [['_block', 'block']],
 		single: [['_block', 'SuiteBlock.block']],
 		nodeOnly: [['_block', 'SuiteBlock.block', 'a built Block', [185]]],
-		hoisted: [['block', 'SuiteBlock.block', 'a built Block', [134, 185]]],
+		hoisted: [
+			[
+				'block',
+				'SuiteBlock.block',
+				'a built Block',
+				[
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 134, 136, 139, 140, 141, 142,
+					144, 146, 147, 148, 150, 151, 152, 153, 154, 155, 173, 175, 176, 177, 178, 185, 211, 212, 213, 214, 217, 218,
+					221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 261, 264, 283, 285, 286,
+					299, 302, 303, 304, 305, 311, 326
+				]
+			]
+		],
 		config: ['block']
 	},
 	310: {
@@ -2707,14 +2818,34 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'case_list_pattern',
 		single: [['_elements', 'CaseListPattern.elements']],
 		nodeOnly: [['_elements', 'CaseListPattern.elements', 'a built ListPatternCasePatterns', [268]]],
-		hoisted: [['elements', 'CaseListPattern.elements', 'a built ListPatternCasePatterns', [188, 205, 268]]],
+		hoisted: [
+			[
+				'elements',
+				'CaseListPattern.elements',
+				'a built ListPatternCasePatterns',
+				[
+					1, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 188, 189, 190, 191, 192, 194,
+					195, 196, 205, 251, 252, 268, 287, 295, 315, 316, 317
+				]
+			]
+		],
 		config: ['elements']
 	},
 	316: {
 		kind: 'case_tuple_pattern',
 		single: [['_elements', 'CaseTuplePattern.elements']],
 		nodeOnly: [['_elements', 'CaseTuplePattern.elements', 'a built CaseTuplePatternElements', [282]]],
-		hoisted: [['elements', 'CaseTuplePattern.elements', 'a built CaseTuplePatternElements', [188, 205, 282]]],
+		hoisted: [
+			[
+				'elements',
+				'CaseTuplePattern.elements',
+				'a built CaseTuplePatternElements',
+				[
+					1, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 188, 189, 190, 191, 192, 194,
+					195, 196, 205, 251, 252, 282, 287, 295, 315, 316, 317
+				]
+			]
+		],
 		config: ['elements']
 	},
 	317: {
@@ -2722,7 +2853,17 @@ export const structure: StructureTable = Object.freeze({
 		required: [['_pattern', 'pattern']],
 		single: [['_pattern', 'CaseParenthesizedPattern.pattern']],
 		nodeOnly: [['_pattern', 'CaseParenthesizedPattern.pattern', 'a built CasePattern', [188]]],
-		hoisted: [['pattern', 'CaseParenthesizedPattern.pattern', 'a built CasePattern', [188, 189, 190, 194]]],
+		hoisted: [
+			[
+				'pattern',
+				'CaseParenthesizedPattern.pattern',
+				'a built CasePattern',
+				[
+					1, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 188, 189, 190, 191, 192, 194,
+					195, 196, 251, 252, 287, 295, 315, 316, 317
+				]
+			]
+		],
 		config: ['pattern']
 	},
 	321: {
@@ -2787,8 +2928,8 @@ export const structure: StructureTable = Object.freeze({
 		],
 		booleans: [['_async', 'ConstructorDeclaration.async']],
 		hoisted: [
-			['typeParameters', 'ConstructorDeclaration.typeParameters', 'a built TypeParams', [275, 277, 278]],
-			['parameters', 'ConstructorDeclaration.parameters', 'a built Parameters', [171, 197, 199]],
+			['typeParameters', 'ConstructorDeclaration.typeParameters', 'a built TypeParams', [1, 275, 277, 278]],
+			['parameters', 'ConstructorDeclaration.parameters', 'a built Parameters', [171, 197, 199, 202, 279, 325]],
 			['returnType', 'ConstructorDeclaration.returnType', 'a built Type', [230, 231, 232, 233, 234, 235, 324]]
 		],
 		config: ['async', 'typeParameters', 'parameters', 'returnType', 'body']
@@ -2822,7 +2963,12 @@ export const structure: StructureTable = Object.freeze({
 				'blockClassDeclaration',
 				'SuiteBlockClassDeclaration.blockClassDeclaration',
 				'a built BlockClassDeclaration',
-				[328, 329]
+				[
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 136, 139, 140, 141, 142, 144,
+					146, 147, 148, 150, 151, 152, 153, 154, 155, 173, 175, 176, 177, 178, 211, 212, 213, 214, 217, 218, 221, 224,
+					225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 261, 264, 283, 285, 286, 299, 302,
+					303, 304, 305, 311, 326, 328, 329
+				]
 			]
 		],
 		config: ['blockClassDeclaration']
@@ -2903,8 +3049,8 @@ export const structure: StructureTable = Object.freeze({
 		],
 		booleans: [['_async', 'MethodDeclaration.async']],
 		hoisted: [
-			['typeParameters', 'MethodDeclaration.typeParameters', 'a built TypeParams', [275, 277, 278]],
-			['parameters', 'MethodDeclaration.parameters', 'a built Parameters', [171, 197, 199]],
+			['typeParameters', 'MethodDeclaration.typeParameters', 'a built TypeParams', [1, 275, 277, 278]],
+			['parameters', 'MethodDeclaration.parameters', 'a built Parameters', [171, 197, 199, 202, 279, 325]],
 			['returnType', 'MethodDeclaration.returnType', 'a built Type', [230, 231, 232, 233, 234, 235, 324]]
 		],
 		config: ['async', 'name', 'typeParameters', 'parameters', 'returnType', 'body']

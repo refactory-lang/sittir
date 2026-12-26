@@ -3,7 +3,7 @@
 import type * as T from '../types-internal.js';
 import { Delimiter } from '@sittir/common/utils';
 import { TSKindId } from '../kinds.js';
-import type { Admit, NonEmptyArgs, ConfigOf, NonEmptyArray, OmitEach, WidenSlots } from '@sittir/types';
+import type { Admit, NonEmptyArgs, ConfigOf, NonEmptyArray, NumberBeside, OmitEach, WidenSlots } from '@sittir/types';
 import type { DelimitedSpec } from '@sittir/common/utils';
 import {
 	wrapHoisted,
@@ -951,7 +951,7 @@ export function buildUnescapedSingleStringFragment$text(text: string): string {
 }
 
 export function buildEscapeSequence$data(
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean
 ): Pick<T.EscapeSequence, '_content'> {
 	let value = input;
@@ -2231,7 +2231,7 @@ export function buildLiteralTypeNegativeNumber$data(
 }
 
 export function buildNumberHex$data(
-	value: Admit<string | number | bigint>,
+	value: Admit<string | NumberBeside<TSKindId> | bigint>,
 	options: T.NumberHex.Options | undefined
 ): Pick<T.NumberHex, '_radix_prefix' | '_content'> {
 	const _radix_prefix = options?.radixPrefix ?? '0x';
@@ -2250,7 +2250,11 @@ export function buildNumberHex$data(
 export function buildNumberFloatPoint$data(
 	config: WidenSlots<
 		T.NumberFloatPoint.Config,
-		{ integer: number | bigint; fraction: number | bigint; exponent: number | bigint }
+		{
+			integer: NumberBeside<TSKindId> | bigint;
+			fraction: NumberBeside<TSKindId> | bigint;
+			exponent: NumberBeside<TSKindId> | bigint;
+		}
 	>,
 	options: T.NumberFloatPoint.Options | undefined
 ): Pick<T.NumberFloatPoint, '_integer' | '_fraction' | '_marker' | '_exponent_sign' | '_exponent'> {
@@ -2287,7 +2291,10 @@ export function buildNumberFloatPoint$data(
 }
 
 export function buildNumberFloatLeadingPoint$data(
-	config: WidenSlots<T.NumberFloatLeadingPoint.Config, { fraction: number | bigint; exponent: number | bigint }>,
+	config: WidenSlots<
+		T.NumberFloatLeadingPoint.Config,
+		{ fraction: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
+	>,
 	options: T.NumberFloatLeadingPoint.Options | undefined
 ): Pick<T.NumberFloatLeadingPoint, '_fraction' | '_marker' | '_exponent_sign' | '_exponent'> {
 	const _fraction = numberText(10, '', config.fraction);
@@ -2322,7 +2329,10 @@ export function buildNumberFloatLeadingPoint$data(
 }
 
 export function buildNumberFloatScientific$data(
-	config: WidenSlots<T.NumberFloatScientific.Config, { integer: number | bigint; exponent: number | bigint }>,
+	config: WidenSlots<
+		T.NumberFloatScientific.Config,
+		{ integer: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
+	>,
 	options: T.NumberFloatScientific.Options | undefined
 ): Pick<T.NumberFloatScientific, '_integer' | '_marker' | '_exponent_sign' | '_exponent'> {
 	const _integer = numberText(10, '', config.integer);
@@ -2354,7 +2364,7 @@ export function buildNumberFloatScientific$data(
 }
 
 export function buildNumberLegacyOctal$data(
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean
 ): Pick<T.NumberLegacyOctal, '_content'> {
 	let value = input;
@@ -2371,7 +2381,7 @@ export function buildNumberLegacyOctal$data(
 	return { _content } as unknown as Pick<T.NumberLegacyOctal, '_content'>;
 }
 
-export function buildNumberDecimal$text(text: string | number | bigint): string {
+export function buildNumberDecimal$text(text: string | NumberBeside<TSKindId> | bigint): string {
 	text = numberText(10, '', text);
 	if (typeof text !== 'string') throw new Error(`number_decimal: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`number_decimal: text must be non-empty`);
@@ -2381,7 +2391,7 @@ export function buildNumberDecimal$text(text: string | number | bigint): string 
 }
 
 export function buildNumberBinary$data(
-	value: Admit<string | number | bigint>,
+	value: Admit<string | NumberBeside<TSKindId> | bigint>,
 	options: T.NumberBinary.Options | undefined
 ): Pick<T.NumberBinary, '_radix_prefix' | '_content'> {
 	const _radix_prefix = options?.radixPrefix ?? '0b';
@@ -2398,7 +2408,7 @@ export function buildNumberBinary$data(
 }
 
 export function buildNumberOctal$data(
-	value: Admit<string | number | bigint>,
+	value: Admit<string | NumberBeside<TSKindId> | bigint>,
 	options: T.NumberOctal.Options | undefined
 ): Pick<T.NumberOctal, '_radix_prefix' | '_content'> {
 	const _radix_prefix = options?.radixPrefix ?? '0o';
@@ -2415,7 +2425,7 @@ export function buildNumberOctal$data(
 }
 
 export function buildNumberBigintHex$data(
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean
 ): Pick<T.NumberBigintHex, '_content'> {
 	let value = input;
@@ -2433,7 +2443,7 @@ export function buildNumberBigintHex$data(
 }
 
 export function buildNumberBigintBinary$data(
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean
 ): Pick<T.NumberBigintBinary, '_content'> {
 	let value = input;
@@ -2451,7 +2461,7 @@ export function buildNumberBigintBinary$data(
 }
 
 export function buildNumberBigintOctal$data(
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean
 ): Pick<T.NumberBigintOctal, '_content'> {
 	let value = input;
@@ -2469,7 +2479,7 @@ export function buildNumberBigintOctal$data(
 }
 
 export function buildNumberBigintDecimal$data(
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean
 ): Pick<T.NumberBigintDecimal, '_content'> {
 	let value = input;

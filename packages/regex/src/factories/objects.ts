@@ -8,6 +8,7 @@ import type {
 	ListItems,
 	NonEmptyArgs,
 	TwoOrMoreArgs,
+	NumberBeside,
 	NumericLiteral,
 	RefuseUndeclared,
 	RefusingConfig
@@ -1330,10 +1331,12 @@ export function buildGroupName(text: string): LeafLiteral<T.GroupName.Bound['$ty
 	>;
 }
 
-export function buildDecimalDigits<const N extends string | number | bigint>(
-	text: N & NumericLiteral<N, true>
+export function buildDecimalDigits<const N extends string | NumberBeside<TSKindId> | bigint>(
+	text: N & NumericLiteral<N, true, TSKindId>
 ): LeafLiteral<T.DecimalDigits.Bound['$type']>;
-export function buildDecimalDigits(text: string | number | bigint): LeafLiteral<T.DecimalDigits.Bound['$type']> {
+export function buildDecimalDigits(
+	text: string | NumberBeside<TSKindId> | bigint
+): LeafLiteral<T.DecimalDigits.Bound['$type']> {
 	return leafLiteral(TSKindId.DecimalDigits as const, D.buildDecimalDigits$text(text)) as unknown as LeafLiteral<
 		T.DecimalDigits.Bound['$type']
 	>;

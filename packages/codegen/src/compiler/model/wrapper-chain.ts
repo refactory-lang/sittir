@@ -276,7 +276,7 @@ export function wholeHops(chain: WrapperChain, nodeMap: NodeMap, from = 0): read
 	return chain.storage.flatMap((_, hop) => (hop > from && (list < 0 || hop <= list) ? [hop] : []));
 }
 
-export function chainWrapExpr(chain: WrapperChain, nodeMap: NodeMap, holderOptional = false, from = 0): string {
+export function chainWrapExpr(chain: WrapperChain, nodeMap: NodeMap, holderOptional = false, from = 0, given: (value: string, items: boolean) => string = (value) => value): string {
 	const builder = (kind: string): string => nodeMap.nodes.get(kind)!.rawFactoryName!;
 	const kindId = (hop: number): string => `TSKindId.${nodeMap.nodes.get(chain.storage[hop]!)!.typeName}`;
 	const rest = chain.storage.some((_, hop) => hop >= from && isListHop(nodeMap, chain, hop));
@@ -296,7 +296,7 @@ export function chainWrapExpr(chain: WrapperChain, nodeMap: NodeMap, holderOptio
 		}
 		return expr;
 	};
-	const filled = wrapped(from, 'v', rest);
+	const filled = wrapped(from, given('v', rest), rest);
 	const arrow = (body: string): string => `(v: ${rest ? 'readonly never[]' : 'never'}) => ${body}`;
 	if (!rest || from > 0) return arrow(filled);
 	if (holderOptional) return arrow(`v.length === 0 ? undefined : ${filled}`);

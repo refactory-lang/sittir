@@ -3,7 +3,7 @@
 import type * as T from '../types-internal.js';
 import { Delimiter } from '@sittir/common/utils';
 import { TSKindId } from '../kinds.js';
-import type { Admit, LeafLiteral, NonEmptyArgs, NonEmptyArray, WidenSlots } from '@sittir/types';
+import type { Admit, LeafLiteral, NonEmptyArgs, NonEmptyArray, NumberBeside, WidenSlots } from '@sittir/types';
 import { checkDelimited, restItems, isNodeValue } from '@sittir/common/utils';
 import { stageLeaf, stageNode, wordAt, type DraftKinds } from '@sittir/common/utils';
 import * as D from './data.js';
@@ -907,7 +907,7 @@ export function buildEscapeSequenceArm1(input: string, affix: boolean = true): T
 }
 
 export function buildEscapeSequenceArm2(
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean = true
 ): T.EscapeSequenceArm2.Bound {
 	const { _content } = D.buildEscapeSequenceArm2$data(input, affix);
@@ -929,7 +929,9 @@ export function buildEscapeSequenceArm5(input: string, affix: boolean = true): T
 	return stageNode(TSKindId.EscapeSequenceArm5 as const, { _content }) as unknown as T.EscapeSequenceArm5.Bound;
 }
 
-export function buildIntLiteralArm1(text: string | number | bigint): LeafLiteral<T.IntLiteralArm1.Bound['$type']> {
+export function buildIntLiteralArm1(
+	text: string | NumberBeside<TSKindId> | bigint
+): LeafLiteral<T.IntLiteralArm1.Bound['$type']> {
 	return stageLeaf(TSKindId.IntLiteralArm1 as const, D.buildIntLiteralArm1$text(text)) as unknown as LeafLiteral<
 		T.IntLiteralArm1.Bound['$type']
 	>;
@@ -937,39 +939,47 @@ export function buildIntLiteralArm1(text: string | number | bigint): LeafLiteral
 
 export const buildIntLiteralArm2: TSKindId.IntLiteralArm2 = TSKindId.IntLiteralArm2;
 
-export function buildIntLiteralArm3(text: string | number | bigint): LeafLiteral<T.IntLiteralArm3.Bound['$type']> {
+export function buildIntLiteralArm3(
+	text: string | NumberBeside<TSKindId> | bigint
+): LeafLiteral<T.IntLiteralArm3.Bound['$type']> {
 	return stageLeaf(TSKindId.IntLiteralArm3 as const, D.buildIntLiteralArm3$text(text)) as unknown as LeafLiteral<
 		T.IntLiteralArm3.Bound['$type']
 	>;
 }
 
-export function buildIntLiteralArm4(text: string | number | bigint): LeafLiteral<T.IntLiteralArm4.Bound['$type']> {
+export function buildIntLiteralArm4(
+	text: string | NumberBeside<TSKindId> | bigint
+): LeafLiteral<T.IntLiteralArm4.Bound['$type']> {
 	return stageLeaf(TSKindId.IntLiteralArm4 as const, D.buildIntLiteralArm4$text(text)) as unknown as LeafLiteral<
 		T.IntLiteralArm4.Bound['$type']
 	>;
 }
 
-export function buildIntLiteralArm5(text: string | number | bigint): LeafLiteral<T.IntLiteralArm5.Bound['$type']> {
+export function buildIntLiteralArm5(
+	text: string | NumberBeside<TSKindId> | bigint
+): LeafLiteral<T.IntLiteralArm5.Bound['$type']> {
 	return stageLeaf(TSKindId.IntLiteralArm5 as const, D.buildIntLiteralArm5$text(text)) as unknown as LeafLiteral<
 		T.IntLiteralArm5.Bound['$type']
 	>;
 }
 
 export function buildFloatLiteralArm1(
-	config: WidenSlots<T.FloatLiteralArm1.Config, { content: number | bigint }>
+	config: WidenSlots<T.FloatLiteralArm1.Config, { content: NumberBeside<TSKindId> | bigint }>
 ): T.FloatLiteralArm1.Bound {
 	const { _content, _content2 } = D.buildFloatLiteralArm1$data(config);
 	return stageNode(TSKindId.FloatLiteralArm1 as const, { _content, _content2 }) as unknown as T.FloatLiteralArm1.Bound;
 }
 
-export function buildFloatLiteralArm2(text: string | number): LeafLiteral<T.FloatLiteralArm2.Bound['$type']> {
+export function buildFloatLiteralArm2(
+	text: string | NumberBeside<TSKindId>
+): LeafLiteral<T.FloatLiteralArm2.Bound['$type']> {
 	return stageLeaf(TSKindId.FloatLiteralArm2 as const, D.buildFloatLiteralArm2$text(text)) as unknown as LeafLiteral<
 		T.FloatLiteralArm2.Bound['$type']
 	>;
 }
 
 export function buildFloatLiteralArm3(
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean = true
 ): T.FloatLiteralArm3.Bound {
 	const { _content } = D.buildFloatLiteralArm3$data(input, affix);
@@ -1001,7 +1011,7 @@ export function buildFloatLiteralArm4Arm3(config: T.FloatLiteralArm4Arm3.Config)
 }
 
 export function buildImaginaryLiteralArm1(
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean = true
 ): T.ImaginaryLiteralArm1.Bound {
 	const { _content } = D.buildImaginaryLiteralArm1$data(input, affix);
@@ -1009,7 +1019,7 @@ export function buildImaginaryLiteralArm1(
 }
 
 export function buildImaginaryLiteralArm2(
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean = true
 ): T.ImaginaryLiteralArm2.Bound {
 	const { _content } = D.buildImaginaryLiteralArm2$data(input, affix);
@@ -1017,7 +1027,7 @@ export function buildImaginaryLiteralArm2(
 }
 
 export function buildImaginaryLiteralArm3(
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean = true
 ): T.ImaginaryLiteralArm3.Bound {
 	const { _content } = D.buildImaginaryLiteralArm3$data(input, affix);
@@ -1025,7 +1035,7 @@ export function buildImaginaryLiteralArm3(
 }
 
 export function buildImaginaryLiteralArm4(
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean = true
 ): T.ImaginaryLiteralArm4.Bound {
 	const { _content } = D.buildImaginaryLiteralArm4$data(input, affix);
@@ -1033,24 +1043,33 @@ export function buildImaginaryLiteralArm4(
 }
 
 export function buildImaginaryLiteralArm5(
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean = true
 ): T.ImaginaryLiteralArm5.Bound {
 	const { _content } = D.buildImaginaryLiteralArm5$data(input, affix);
 	return stageNode(TSKindId.ImaginaryLiteralArm5 as const, { _content }) as unknown as T.ImaginaryLiteralArm5.Bound;
 }
 
-export function buildImaginaryLiteralArm6(input: string | number, affix: boolean = true): T.ImaginaryLiteralArm6.Bound {
+export function buildImaginaryLiteralArm6(
+	input: string | NumberBeside<TSKindId>,
+	affix: boolean = true
+): T.ImaginaryLiteralArm6.Bound {
 	const { _content } = D.buildImaginaryLiteralArm6$data(input, affix);
 	return stageNode(TSKindId.ImaginaryLiteralArm6 as const, { _content }) as unknown as T.ImaginaryLiteralArm6.Bound;
 }
 
-export function buildImaginaryLiteralArm7(input: string | number, affix: boolean = true): T.ImaginaryLiteralArm7.Bound {
+export function buildImaginaryLiteralArm7(
+	input: string | NumberBeside<TSKindId>,
+	affix: boolean = true
+): T.ImaginaryLiteralArm7.Bound {
 	const { _content } = D.buildImaginaryLiteralArm7$data(input, affix);
 	return stageNode(TSKindId.ImaginaryLiteralArm7 as const, { _content }) as unknown as T.ImaginaryLiteralArm7.Bound;
 }
 
-export function buildImaginaryLiteralArm8(input: string | number, affix: boolean = true): T.ImaginaryLiteralArm8.Bound {
+export function buildImaginaryLiteralArm8(
+	input: string | NumberBeside<TSKindId>,
+	affix: boolean = true
+): T.ImaginaryLiteralArm8.Bound {
 	const { _content } = D.buildImaginaryLiteralArm8$data(input, affix);
 	return stageNode(TSKindId.ImaginaryLiteralArm8 as const, { _content }) as unknown as T.ImaginaryLiteralArm8.Bound;
 }
@@ -1561,7 +1580,7 @@ export function buildRuneLiteralEscapedHexByte(
 }
 
 export function buildRuneLiteralEscapedOctalByte(
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean = true
 ): T.RuneLiteralEscapedOctalByte.Bound {
 	const { _content } = D.buildRuneLiteralEscapedOctalByte$data(input, affix);
@@ -1681,7 +1700,6 @@ export const draftKinds: DraftKinds = {
 	[TSKindId.ImportSpec]: {
 		build: (slots) => R.buildImportSpec({ name: slots._name, module: slots._module } as never),
 		units: ['name'],
-		properties: { module: { list: TSKindId.InterpretedStringLiteral } },
 		name: (text) =>
 			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'ImportSpec.name')
 	},
@@ -1710,8 +1728,7 @@ export const draftKinds: DraftKinds = {
 	},
 	[TSKindId.VarSpec]: {
 		build: (slots) => R.buildVarSpec({ names: slots._name, content: slots._content } as never),
-		many: ['names'],
-		properties: { content: { list: TSKindId.ExpressionList } }
+		many: ['names']
 	},
 	[TSKindId.VarSpecList]: {
 		build: (slots, options) =>
@@ -1890,10 +1907,7 @@ export const draftKinds: DraftKinds = {
 			} as never),
 		many: ['names'],
 		crosses: { names: ['fieldDeclarationArm'], type: ['fieldDeclarationArm'], fieldDeclarationArm: ['names', 'type'] },
-		properties: {
-			fieldDeclarationArm: { via: [[TSKindId.FieldDeclarationArm, 'type']] },
-			tag: { list: TSKindId.InterpretedStringLiteral }
-		}
+		properties: { fieldDeclarationArm: { via: [[TSKindId.FieldDeclarationArm, 'type']] } }
 	},
 	[TSKindId.InterfaceType]: {
 		build: (slots) => R.buildInterfaceType(slots._interface_type_group as never),

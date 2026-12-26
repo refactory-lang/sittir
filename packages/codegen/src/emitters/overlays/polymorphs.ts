@@ -4,21 +4,21 @@ import type { PortableMountCall } from '@sittir/model/portable-table';
 import { emitShapeFailure } from '../../compiler/diagnostics/emit-diagnostics.ts';
 import type { NodeMap } from '../../compiler/types.ts';
 import type { InnerSideCtx } from '../../compiler/model/trivia.ts';
-import { AbstractAssembledCompound, AssembledEnum, AssembledList, AssembledSupertype, delimiterPreferenceOf, isKindIdStored, isNodeRef, isRequired, separatorRequired, slotFilledWhenOmitted, storageKindOfRef, storageNodeOf, type AssembledNode, type AssembledNonterminal } from '../../compiler/model/node-map.ts';
+import { AbstractAssembledCompound, AssembledEnum, AssembledList, AssembledSupertype, delimiterPreferenceOf, isKindIdStored, isNodeRef, isRequired, slotFilledWhenOmitted, storageKindOfRef, storageNodeOf, type AssembledNode, type AssembledNonterminal } from '../../compiler/model/node-map.ts';
 import { pascalCase } from '../../compiler/model/casing.ts';
 import type { KindEnumEntry } from '../../compiler/model/kind-discriminant.ts';
-import { coercerShadow, leadingOptionsOf, functionTypeOf, plainParams, refusingParam, seatDeclaration, withTrailingParam, type LeadingOptions, type LooseRefusal, type Parameter, type RefusingParams } from '../shared.ts';
+import { arrayTypeOf, coercerShadow, slotMinimum, leadingOptionsOf, functionTypeOf, plainParams, refusingParam, seatDeclaration, withTrailingParam, type LeadingOptions, type LooseRefusal, type Parameter, type RefusingParams } from '../shared.ts';
 import { quoteKey } from '../../util/identifier-shape.ts';
 import { classifyFactoryShape, ownTextLeaf, registeredSlots, resolveDirectFactorySlot } from '../../compiler/model/shared.ts';
 import { looseRefusal, numericSeatRefusal } from '../interior.ts';
-import { foldBuiltType, foldSlotsOf, heldArgumentsType, leadingOptionsSplit, listHasOptions, omitRegistered, rowTuple, valueKindEntry, valueKindIdExpr, valueStorageExpr, type ArgumentRow, type BuiltTypeSurface, type FoldInput } from '../factories.ts';
+import { foldBuiltType, foldSlotsOf, heldArgumentsType, leadingOptionsSplit, omitRegistered, rowTuple, valueKindEntry, valueKindIdExpr, valueStorageExpr, type ArgumentRow, type BuiltTypeSurface, type FoldInput } from '../factories.ts';
 import { coOptionalBranchOfNode, formArgumentsOf, type FormArguments } from '../../compiler/model/factories.ts';
 import { defaultFormOf, pinnedPropertiesOf, type BuilderForm, type SlotPin } from '../../compiler/model/refine-forms.ts';
 import { kindDiscriminantExpr, kindDiscriminantType, kindIdRef } from '../kind-discriminant.ts';
 import type { TypeExpression } from '../inputs/type-expression.ts';
 import type { ValueExpression } from '../inputs/value-expression.ts';
 import { genericType, printTypeExpression, replaceTypeIdentifiers, typeIdentifier, typeofType, verbatimType } from '../type-expression.ts';
-import { referencedValueNames, callValue, dottedValue, memberValue, nameValue, objectValue, printValueExpression, valueOfKindType, verbatimValue } from '../value-expression.ts';
+import { referencedValueNames, callValue, dottedValue, kindTestValue, memberValue, nameValue, objectValue, printValueExpression, valueOfKindType, verbatimValue } from '../value-expression.ts';
 import {
 	armConfigKeys,
 	claimantOf,
@@ -31,7 +31,7 @@ import {
 	type SubFactory
 } from '../../compiler/model/sub-factories.ts';
 import { localRef, LOOSE_PARAM, memberAt, moduleRef, refsOf, routesType, keyedRef, withMembers, type BuilderSurface, type Member, type Ref } from './module.ts';
-import { bundleKeyedNodes, flattenedVariantParents, hasOneSurface, isHoistedCompound, isNamespaceArm } from '../../compiler/model/ir-surface.ts';
+import { bundleKeyedNodes, flattenedVariantParents, hasOneSurface, isHoistedCompound, isNamespaceArm, otherFormsOf } from '../../compiler/model/ir-surface.ts';
 import { compareOrdinal } from '../../util/ordinal.ts';
 import { resolveFieldStorageInfo } from '../../compiler/model/field-storage.ts';
 import { emittedArmPath, nestingArmOf, type CoerceEmitted, type ForwardedSeats, type PolymorphWireSet, type PolymorphWires } from '../../compiler/model/polymorphs.ts';
@@ -663,7 +663,7 @@ function shape(
 				`export const ${m} = <${PF}, ${CF}${generic}>(parent: PF, child: CF) =>`,
 				`	(${config}: OmitEach<ArgsOf<PF>[0], '${k}'>, options?: OptionsArg<PF>): ${type} => _s<${type}>(parent)({ ...config, ${k}: ${CALL_C}() } as never, options as never);`
 			],
-			paramFor: (p) => refusingConfig(`OmitEach<ArgsOf<${p}>[0], '${k}'>`, p, loose, config === 'config?')
+			paramFor: (p) => refusingConfig(`OmitEach<ConfigObject<ArgsOf<${p}>[0]>, '${k}'>`, p, loose, config === 'config?')
 		};
 	}
 	if (call === 'keyed') {
@@ -738,7 +738,7 @@ function flattenShape(
 		method: [
 			`export const ${m} = <${PF}, ${CF}>(parent: PF, child: CF) =>`,
 			`	(config?: unknown, ${OPTS}): ReturnType<PF> => {`,
-			`		if (config === undefined) return ${CALL_PO('config')};`,
+			`		if (config === undefined || isNodeValue(config)) return ${CALL_PO('config')};`,
 			`		const rest: Record<string, unknown> = {};`,
 			`		const inner: Record<string, unknown> = {};`,
 			`		let seated = false;`,
@@ -764,6 +764,7 @@ function alwaysFlattenShape(k: string, keys: readonly FlattenKey[], m: string, d
 		method: [
 			`export const ${m} = <${PF}, ${CF}>(parent: PF, child: CF) =>`,
 			`	(config?: unknown, ${OPTS}): ReturnType<PF> => {`,
+			`		if (isNodeValue(config)) return ${CALL_PO('config')};`,
 			`		const keys: Record<string, string> = ${asciiJson(keyOf)};`,
 			`		const rest: Record<string, unknown> = {};`,
 			`		const inner: Record<string, unknown> = {};`,
@@ -792,7 +793,7 @@ function elementsShape(
 	groupKeys: readonly string[],
 	m: string,
 	spread: boolean,
-	list: { readonly nonEmpty: boolean; readonly options: boolean; readonly optionsRequired: boolean } | undefined,
+	minimum: 0 | 1 | 2,
 	ownerTypeName?: string
 ): SeatShape {
 	if (spread) {
@@ -807,8 +808,10 @@ function elementsShape(
 			spread: true
 		};
 	}
-	const seated = (p: string, c: string): string =>
-		`${p} | (OmitEach<NonNullable<${p}>, '${k}'> & { ${k}: ReadonlyArray<${c}[0] | (NonNullable<${p}> extends infer Q ? (Q extends { readonly ${k}?: infer E } ? (E extends readonly (infer I)[] ? I : never) : never) : never)> })`;
+	const seated = (p: string, c: string): string => {
+		const item = `${c}[0] | (NonNullable<${p}> extends infer Q ? (Q extends { readonly ${k}?: infer E } ? (E extends readonly (infer I)[] ? I : never) : never) : never)`;
+		return `${p} | (OmitEach<NonNullable<${p}>, '${k}'> & { ${k}: ${arrayTypeOf(minimum, `(${item})`, 'readonly')} })`;
+	};
 	return {
 		method: [
 			`export const ${m} = <${PF}, ${CF}>(parent: PF, child: CF) => {`,
@@ -904,9 +907,7 @@ function seatEmission(
 					configKeysOf(seat.group),
 					m,
 					forwardedTarget !== undefined || parentStorage instanceof AssembledList || classifyFactoryShape(parent, nodeMap) === 'spread',
-					parentStorage instanceof AssembledList
-						? { nonEmpty: parentStorage.nonEmpty, options: listHasOptions(parentStorage), optionsRequired: separatorRequired(parentStorage) }
-						: undefined,
+					isRequired(seat.slot) ? slotMinimum(seat.slot) : 0,
 					forwardedTarget === undefined ? undefined : parent.typeName
 				);
 	return {
@@ -1027,7 +1028,7 @@ export function pinnedReads(pins: readonly SlotPin[], nodeMap: NodeMap, kindEntr
 
 function formParams({ given, pins, optional }: ReadForm, parentType: string, childType: string | undefined, loose: LooseRefusal, words: TypeExpression | undefined): RefusingParams {
 	const config = withoutPins(`ArgsOf<${parentType}>[0]`, pins);
-	if (given.shape === 'config') return refusingConfig(config, parentType, loose, optional);
+	if (given.shape === 'config') return refusingConfig(pins.length === 0 ? config : withoutPins(`ConfigObject<ArgsOf<${parentType}>[0]>`, pins), parentType, loose, optional);
 	const key = asciiJson(given.slot.propertyName);
 	if (given.shape === 'spread') return refusingParam('items', `FormItems<${config}, ${key}>`, { rest: true, loose });
 	const value = `FormValue<${config}, ${key}>`;
@@ -1353,7 +1354,8 @@ export function emitPolymorphsOverlay(
 			}
 			if (!isBlankVariantName(route.name)) members.push({ key: name, ref: (target as VariantRoute).value });
 		}
-		const entryRef = withMembers(fallback?.callable, false, members);
+		const otherForms = otherFormsOf(parent, nodeMap).map((other) => valueOfKindType(kindDiscriminantType(other.kind, nodeMap, wires.kindEntries)));
+		const entryRef = withMembers(fallback?.callable, false, members, otherForms.length === 0 ? undefined : kindTestValue(otherForms));
 		locals.set(parent.key, entryRef);
 		const entry = declOf(parent.key, entryRef);
 		chunks.push({ kind: parent.node.kind, name: parent.key, combinators: [], decls: [], entry, seated: { loose: [], strict: [] }, seatedRefs: { loose: [], strict: [] }, uses });

@@ -8,7 +8,7 @@ describe.each(['python', 'rust', 'typescript'])('corpus validation — generator
 		async () => {
 			const { generated } = await portableMapOf(grammar);
 			expect(generated.factoriesHoldFactoryMap).toBe(true);
-			expect(generated.fromHoldsFromMap).toBe(true);
+			expect(generated.fromHoldsCoercers).toBe(true);
 			expect(generated.nodeCount).toBeGreaterThan(0);
 		},
 		SHARED_HOOK_MS

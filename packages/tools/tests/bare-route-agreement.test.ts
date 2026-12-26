@@ -10,7 +10,7 @@ interface Agreement {
 	readonly refused: readonly string[];
 }
 
-const EXPECTED_REFUSAL = /reserved word|picks no arm|matches none|is an enum member, given by its kind id/;
+const EXPECTED_REFUSAL = /reserved word|: takes .*, not "|is an enum member, given by its kind id/;
 
 const loadGrammar = (grammar: string, file: string): Promise<any> => import(/* @vite-ignore */ pathToFileURL(resolvePath(import.meta.dirname, '..', '..', grammar, 'src', file)).href);
 

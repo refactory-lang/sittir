@@ -3,7 +3,7 @@
 import type * as T from '../types-internal.js';
 import { Delimiter } from '@sittir/common/utils';
 import { TSKindId } from '../kinds.js';
-import type { Admit, NonEmptyArgs, NonEmptyArray, WidenSlots } from '@sittir/types';
+import type { Admit, NonEmptyArgs, NonEmptyArray, NumberBeside, WidenSlots } from '@sittir/types';
 import type { DelimitedSpec } from '@sittir/common/utils';
 import {
 	wrapHoisted,
@@ -153,7 +153,7 @@ export function buildProgram$data(
 	return { _toplevel_statements } as unknown as Pick<T.Program, '_toplevel_statements'>;
 }
 
-export function buildHexIntegerLiteral$text(text: string | number | bigint): string {
+export function buildHexIntegerLiteral$text(text: string | NumberBeside<TSKindId> | bigint): string {
 	text = numberText(16, '0x', text);
 	if (typeof text !== 'string') throw new Error(`hex_integer_literal: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`hex_integer_literal: text must be non-empty`);
@@ -163,7 +163,7 @@ export function buildHexIntegerLiteral$text(text: string | number | bigint): str
 }
 
 export function buildOctalIntegerLiteral$data(
-	config: WidenSlots<T.OctalIntegerLiteral.Config, { content: number | bigint }>
+	config: WidenSlots<T.OctalIntegerLiteral.Config, { content: NumberBeside<TSKindId> | bigint }>
 ): Pick<T.OctalIntegerLiteral, '_prefix' | '_content' | '_suffix'> {
 	const _prefix = config.prefix;
 	if (typeof _prefix !== 'string')
@@ -184,7 +184,7 @@ export function buildOctalIntegerLiteral$data(
 }
 
 export function buildBinaryIntegerLiteral$data(
-	config: WidenSlots<T.BinaryIntegerLiteral.Config, { content: number | bigint }>
+	config: WidenSlots<T.BinaryIntegerLiteral.Config, { content: NumberBeside<TSKindId> | bigint }>
 ): Pick<T.BinaryIntegerLiteral, '_prefix' | '_content' | '_suffix'> {
 	const _prefix = config.prefix;
 	if (typeof _prefix !== 'string')
@@ -1740,7 +1740,7 @@ export function buildDecimalIntegerLiteralArm1$text(text: string): string {
 	return text;
 }
 
-export function buildDecimalIntegerLiteralArm2$text(text: string | number | bigint): string {
+export function buildDecimalIntegerLiteralArm2$text(text: string | NumberBeside<TSKindId> | bigint): string {
 	text = numberText(10, '', text);
 	if (typeof text !== 'string')
 		throw new Error(`decimal_integer_literal_arm2: text must be a string: ${describeValue(text)}`);
@@ -1751,7 +1751,7 @@ export function buildDecimalIntegerLiteralArm2$text(text: string | number | bigi
 }
 
 export function buildDecimalFloatingPointLiteralArm1$data(
-	config: WidenSlots<T.DecimalFloatingPointLiteralArm1.Config, { content: number | bigint }>
+	config: WidenSlots<T.DecimalFloatingPointLiteralArm1.Config, { content: NumberBeside<TSKindId> | bigint }>
 ): Pick<T.DecimalFloatingPointLiteralArm1, '_content' | '_content2'> {
 	const _content = numberText(10, '', config.content);
 	if (typeof _content !== 'string')
@@ -1771,7 +1771,7 @@ export function buildDecimalFloatingPointLiteralArm1$data(
 }
 
 export function buildDecimalFloatingPointLiteralArm2$data(
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean
 ): Pick<T.DecimalFloatingPointLiteralArm2, '_content'> {
 	let value = input;
@@ -1791,7 +1791,7 @@ export function buildDecimalFloatingPointLiteralArm2$data(
 }
 
 export function buildDecimalFloatingPointLiteralArm3Arm1$data(
-	config: WidenSlots<T.DecimalFloatingPointLiteralArm3Arm1.Config, { content2: number | bigint }>
+	config: WidenSlots<T.DecimalFloatingPointLiteralArm3Arm1.Config, { content2: NumberBeside<TSKindId> | bigint }>
 ): Pick<T.DecimalFloatingPointLiteralArm3Arm1, '_content' | '_suffix' | '_content2'> {
 	const _content = config.content;
 	if (typeof _content !== 'string')
@@ -1827,7 +1827,7 @@ export function buildDecimalFloatingPointLiteralArm3Arm1$data(
 }
 
 export function buildDecimalFloatingPointLiteralArm3Arm2$data(
-	config: WidenSlots<T.DecimalFloatingPointLiteralArm3Arm2.Config, { content2: number | bigint }>
+	config: WidenSlots<T.DecimalFloatingPointLiteralArm3Arm2.Config, { content2: NumberBeside<TSKindId> | bigint }>
 ): Pick<T.DecimalFloatingPointLiteralArm3Arm2, '_content' | '_suffix' | '_content2'> {
 	const _content = config.content;
 	if (typeof _content !== 'string')
@@ -1931,7 +1931,7 @@ export function buildEscapeSequenceArm1$data(input: string, affix: boolean): Pic
 }
 
 export function buildEscapeSequenceArm2$data(
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean
 ): Pick<T.EscapeSequenceArm2, '_content'> {
 	let value = input;

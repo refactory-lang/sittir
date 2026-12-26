@@ -5176,7 +5176,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						},
 						{
@@ -105367,7 +105369,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -105503,7 +105507,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						},
 						{
@@ -105608,7 +105614,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -105809,7 +105817,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -105989,7 +105999,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -106154,7 +106166,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						},
 						{
@@ -106284,7 +106298,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -106397,7 +106413,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -106525,7 +106543,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						},
 						{
@@ -106676,7 +106696,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -106806,7 +106828,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						},
 						{
@@ -106912,7 +106936,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -107050,7 +107076,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						},
 						{
@@ -107156,7 +107184,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -107294,7 +107324,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						},
 						{
@@ -107400,7 +107432,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -107538,7 +107572,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						},
 						{
@@ -107644,7 +107680,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -107782,7 +107820,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						},
 						{
@@ -107888,7 +107928,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -108026,7 +108068,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						},
 						{
@@ -108132,7 +108176,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -108270,7 +108316,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						},
 						{
@@ -108376,7 +108424,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -108514,7 +108564,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						},
 						{
@@ -108620,7 +108672,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -108758,7 +108812,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						},
 						{
@@ -108864,7 +108920,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -109002,7 +109060,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						},
 						{
@@ -109108,7 +109168,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -109230,7 +109292,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						},
 						{
@@ -109380,7 +109444,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -109494,7 +109560,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						},
 						{
@@ -109584,7 +109652,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -109706,7 +109776,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						},
 						{
@@ -109796,7 +109868,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -109918,7 +109992,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						},
 						{
@@ -110008,7 +110084,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -110130,7 +110208,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						},
 						{
@@ -110220,7 +110300,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -110342,7 +110424,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						},
 						{
@@ -110432,7 +110516,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -110554,7 +110640,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						},
 						{
@@ -110644,7 +110732,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -110766,7 +110856,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						},
 						{
@@ -110856,7 +110948,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -110978,7 +111072,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						},
 						{
@@ -111068,7 +111164,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -111190,7 +111288,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						},
 						{
@@ -111280,7 +111380,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -111402,7 +111504,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						},
 						{
@@ -111492,7 +111596,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -111614,7 +111720,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						},
 						{
@@ -111704,7 +111812,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -111826,7 +111936,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						},
 						{
@@ -111916,7 +112028,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -112038,7 +112152,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						},
 						{
@@ -112128,7 +112244,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -112250,7 +112368,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						},
 						{
@@ -112340,7 +112460,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -112462,7 +112584,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						},
 						{
@@ -112552,7 +112676,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -112674,7 +112800,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						},
 						{
@@ -112764,7 +112892,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -112885,7 +113015,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						},
 						{
@@ -112974,7 +113106,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -113095,7 +113229,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						},
 						{
@@ -113184,7 +113320,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -113339,7 +113477,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						},
 						{
@@ -126425,7 +126565,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						},
 						{
@@ -134998,7 +135140,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						},
 						{
@@ -135205,7 +135349,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -135392,7 +135538,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -135582,7 +135730,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -150851,7 +151001,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						},
 						{
@@ -150993,7 +151145,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -151104,7 +151258,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -151229,7 +151385,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						},
 						{
@@ -151320,7 +151478,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						},
 						{
@@ -151410,7 +151570,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						},
 						{
@@ -151501,7 +151663,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -151612,7 +151776,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						},
 						{
@@ -151702,7 +151868,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -151849,7 +152017,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -151961,7 +152131,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -152081,7 +152253,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -152201,7 +152375,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -152321,7 +152497,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -152441,7 +152619,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -152561,7 +152741,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -152675,7 +152857,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -152888,7 +153072,9 @@
 			"arms": [
 				{
 					"kind": 71,
-					"literal": {},
+					"literal": {
+						"value": false
+					},
 					"slots": [],
 					"presets": [],
 					"modifiers": {},
@@ -152901,7 +153087,9 @@
 			"arms": [
 				{
 					"kind": 70,
-					"literal": {},
+					"literal": {
+						"value": true
+					},
 					"slots": [],
 					"presets": [],
 					"modifiers": {},
@@ -153939,6 +154127,7 @@
 				{
 					"kind": 76,
 					"builder": "escapeSequenceArm2",
+					"numberTaken": true,
 					"slots": [],
 					"presets": [],
 					"modifiers": {},
@@ -154562,7 +154751,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						},
 						{
@@ -154652,7 +154843,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						},
 						{
@@ -155242,7 +155435,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -155355,7 +155550,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						},
 						{
@@ -155634,7 +155831,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						}
 					],
@@ -155760,7 +155959,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						},
 						{
@@ -155851,7 +156052,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						},
 						{
@@ -156002,7 +156205,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						},
 						{
@@ -156107,7 +156312,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						},
 						{
@@ -156197,7 +156404,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						},
 						{
@@ -166035,7 +166244,9 @@
 								}
 							],
 							"takers": {
-								"float": "literal.number.integer.imaginary"
+								"float": "literal.number.integer.imaginary",
+								"true": "literal.boolean.true",
+								"false": "literal.boolean.false"
 							}
 						},
 						{
@@ -192231,6 +192442,16 @@
 			"modifiers": [
 				"exclusive"
 			]
+		}
+	},
+	"values": {
+		"literal": {
+			"true": "literal.boolean.true",
+			"false": "literal.boolean.false"
+		},
+		"literal.boolean": {
+			"true": "literal.boolean.true",
+			"false": "literal.boolean.false"
 		}
 	},
 	"features": [

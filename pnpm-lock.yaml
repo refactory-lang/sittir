@@ -20,6 +20,7 @@ overrides:
   '@emnapi/runtime': ^1.9.2
   tree-sitter-rust: github:tree-sitter/tree-sitter-rust#v0.24.2
   tree-sitter-typescript>tree-sitter-javascript: 0.25.0
+  typedoc>typescript: 6.0.3
 
 importers:
 
@@ -75,16 +76,13 @@ importers:
         version: 4.22.3
       typedoc:
         specifier: ^0.28.19
-        version: 0.28.19(typescript@7.1.0-beta)
+        version: 0.28.19(typescript@6.0.3)
       typedoc-plugin-markdown:
         specifier: ^4.11.0
-        version: 4.11.0(typedoc@0.28.19(typescript@7.1.0-beta))
+        version: 4.11.0(typedoc@0.28.19(typescript@6.0.3))
       typedoc-plugin-to-skills:
         specifier: ^0.6.6
-        version: 0.6.6(typedoc@0.28.19(typescript@7.1.0-beta))
-      typescript:
-        specifier: 7.1.0-beta
-        version: 7.1.0-beta
+        version: 0.6.6(typedoc@0.28.19(typescript@6.0.3))
       typescript6:
         specifier: npm:@typescript/typescript6@^6.0.2
         version: '@typescript/typescript6@6.0.2'
@@ -372,9 +370,6 @@ importers:
       tree-sitter-typescript:
         specifier: ^0.23.2
         version: 0.23.2
-      typescript:
-        specifier: 7.1.0-beta
-        version: 7.1.0-beta
       typescript6:
         specifier: npm:@typescript/typescript6@^6.0.2
         version: '@typescript/typescript6@6.0.2'
@@ -2882,7 +2877,7 @@ packages:
     engines: {node: '>= 18', pnpm: '>= 10'}
     hasBin: true
     peerDependencies:
-      typescript: 5.0.x || 5.1.x || 5.2.x || 5.3.x || 5.4.x || 5.5.x || 5.6.x || 5.7.x || 5.8.x || 5.9.x || 6.0.x
+      typescript: 6.0.3
 
   typescript@6.0.3:
     resolution: {integrity: sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==}
@@ -3990,10 +3985,10 @@ snapshots:
 
   '@to-skills/core@0.10.3': {}
 
-  '@to-skills/typedoc@0.11.4(typedoc@0.28.19(typescript@7.1.0-beta))':
+  '@to-skills/typedoc@0.11.4(typedoc@0.28.19(typescript@6.0.3))':
     dependencies:
       '@to-skills/core': 0.10.3
-      typedoc: 0.28.19(typescript@7.1.0-beta)
+      typedoc: 0.28.19(typescript@6.0.3)
 
   '@tsrs/darwin-arm64@7.1.0':
     optional: true
@@ -4958,22 +4953,22 @@ snapshots:
     dependencies:
       tagged-tag: 1.0.0
 
-  typedoc-plugin-markdown@4.11.0(typedoc@0.28.19(typescript@7.1.0-beta)):
+  typedoc-plugin-markdown@4.11.0(typedoc@0.28.19(typescript@6.0.3)):
     dependencies:
-      typedoc: 0.28.19(typescript@7.1.0-beta)
+      typedoc: 0.28.19(typescript@6.0.3)
 
-  typedoc-plugin-to-skills@0.6.6(typedoc@0.28.19(typescript@7.1.0-beta)):
+  typedoc-plugin-to-skills@0.6.6(typedoc@0.28.19(typescript@6.0.3)):
     dependencies:
-      '@to-skills/typedoc': 0.11.4(typedoc@0.28.19(typescript@7.1.0-beta))
-      typedoc: 0.28.19(typescript@7.1.0-beta)
+      '@to-skills/typedoc': 0.11.4(typedoc@0.28.19(typescript@6.0.3))
+      typedoc: 0.28.19(typescript@6.0.3)
 
-  typedoc@0.28.19(typescript@7.1.0-beta):
+  typedoc@0.28.19(typescript@6.0.3):
     dependencies:
       '@gerrit0/mini-shiki': 3.23.0
       lunr: 2.3.9
       markdown-it: 14.1.1
       minimatch: 10.2.5
-      typescript: 7.1.0-beta
+      typescript: 6.0.3
       yaml: 2.8.3
 
   typescript@6.0.3: {}

@@ -2,6 +2,7 @@
 
 import * as O from './objects.js';
 import { dispatched, recordBuilders } from '@sittir/common/utils';
+import { TSKindId } from '../kinds.js';
 
 export * from './objects.js';
 
@@ -72,6 +73,159 @@ export const buildBlankline = O.buildBlankline;
 export const buildDoubleBlankline = O.buildDoubleBlankline;
 export const buildIndent = O.buildIndent;
 export const buildDedent = O.buildDedent;
+
+export function placeEach<A extends readonly unknown[]>(items: A, place: (item: unknown) => unknown): A {
+	let placed: unknown[] | undefined;
+	for (let i = 0; i < items.length; i++) {
+		const item = place(items[i]);
+		if (item !== items[i]) (placed ??= [...items])[i] = item;
+	}
+	return (placed ?? items) as A;
+}
+
+export function placeDefinition<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.String:
+			return buildAnonymousNode({ name: value } as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place0<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.StringContent:
+			return value;
+		case TSKindId.EscapeSequence:
+		case TSKindId.StringContentText:
+			return buildStringContent(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place1<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ImmediateIdentifier:
+			return buildCapture(value as never) as T;
+		case TSKindId.StringContent:
+			return buildString(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function placeListElement<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Capture:
+		case TSKindId.ListElementQuantifier:
+			return value;
+		case TSKindId.ImmediateIdentifier:
+			return buildCapture(value as never) as T;
+		case TSKindId.Star:
+		case TSKindId.Plus:
+		case TSKindId.Qmark:
+			return buildListElementQuantifier(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place2<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.GroupingGroup:
+			return value;
+		case TSKindId.String:
+		case TSKindId.List:
+		case TSKindId.Grouping:
+		case TSKindId.MissingNode:
+		case TSKindId.AnonymousNode:
+		case TSKindId.FieldDefinition:
+		case TSKindId.Predicate:
+		case TSKindId.GroupExpressionArm:
+		case TSKindId.NamedNodePlain:
+		case TSKindId.NamedNodeSupertyped:
+			return buildGroupingGroup({ groupExpression: place6(value) } as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place3<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Identifier:
+		case TSKindId.String:
+			return value;
+		case TSKindId.EscapeSequence:
+		case TSKindId.StringContentText:
+		case TSKindId.StringContent:
+			return buildString(place0(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place4<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.String:
+			return value;
+		case TSKindId.EscapeSequence:
+		case TSKindId.StringContentText:
+		case TSKindId.StringContent:
+			return buildString(place0(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place5<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Parameters:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.ImmediateIdentifier:
+		case TSKindId.Capture:
+		case TSKindId.String:
+		case TSKindId.StringContent:
+			return buildParameters(place1(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place6<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.String:
+			return buildAnonymousNode({ name: value } as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place7<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.String:
+			return buildAnonymousNode({ name: value } as never) as T;
+		case TSKindId.Identifier:
+			return buildNegatedField(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place8<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ImmediateIdentifier:
+		case TSKindId.ImmediateString:
+			return value;
+		case TSKindId.EscapeSequence:
+		case TSKindId.StringContentText:
+		case TSKindId.StringContent:
+			return buildImmediateString(place0(value) as never) as T;
+		default:
+			return value;
+	}
+}
 
 export const _factoryMap = {
 	program: buildProgram,

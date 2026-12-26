@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { genericType, literalType, lookupType, printTypeExpression, replaceTypeIdentifiers, typeIdentifier, typeofType, unionType, verbatimType } from '../type-expression.ts';
-import { arrowValue, assertedValue, callValue, dottedValue, memberValue, nameValue, newValue, nullishValue, numberValue, objectValue, printValueExpression, stringValue, subscriptValue, valueOfKindType, verbatimValue } from '../value-expression.ts';
+import { arrowValue, assertedValue, callValue, dottedValue, kindTestValue, memberValue, nameValue, newValue, nullishValue, numberValue, objectValue, printValueExpression, stringValue, subscriptValue, valueOfKindType, verbatimValue } from '../value-expression.ts';
 import { qualifiedIdentifier } from '../type-expression.ts';
 
 describe('value expressions', () => {
@@ -33,6 +33,11 @@ describe('type identifier replacement', () => {
 		const type = genericType('G', lookupType(typeIdentifier('P'), literalType('k')), unionType([typeIdentifier('P'), typeIdentifier('Q')]), verbatimType('P'));
 		expect(printTypeExpression(replaceTypeIdentifiers(type, swap))).toBe('G<typeof F.x["k"], typeof F.x | Q, P>');
 	});
+});
+
+it('writes a test for one of several kinds as one switch on the kind id', () => {
+	const kinds = [dottedValue('TSKindId', 'A'), dottedValue('TSKindId', 'B')];
+	expect(printValueExpression(kindTestValue(kinds))).toBe('(kind: number) => { switch (kind) { case TSKindId.A: case TSKindId.B: return true; default: return false; } }');
 });
 
 describe('grouping a value that binds looser than its position', () => {

@@ -2,7 +2,7 @@
 
 import type * as T from '../types-internal.js';
 import { TSKindId } from '../kinds.js';
-import type { Admit, NonEmptyArgs, TwoOrMoreArgs } from '@sittir/types';
+import type { Admit, NonEmptyArgs, TwoOrMoreArgs, NumberBeside } from '@sittir/types';
 import {
 	wrapHoisted,
 	describeValue,
@@ -289,7 +289,7 @@ export function buildGroupName$text(text: string): string {
 	return text;
 }
 
-export function buildDecimalDigits$text(text: string | number | bigint): string {
+export function buildDecimalDigits$text(text: string | NumberBeside<TSKindId> | bigint): string {
 	text = numberText(10, '', text);
 	if (typeof text !== 'string') throw new Error(`decimal_digits: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`decimal_digits: text must be non-empty`);

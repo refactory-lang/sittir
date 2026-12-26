@@ -1592,25 +1592,30 @@ function emitChoice(rule: Extract<RenderRule, { type: 'CHOICE' }>, ctx: EmitCtx)
 export function flatSlotBody(armBodies: readonly Body[]): { readonly body: Body; readonly slots: readonly string[] } | undefined {
 	const lists = armBodies.map(selfGatedSlotUnits);
 	if (!lists.every((units): units is SlotUnit[] => units !== null)) return undefined;
-	const unitOf = new Map<string, Body>();
+	const unitOf = new Map<string, SlotUnit>();
 	const armsHolding = new Map<string, number>();
 	for (const units of lists) {
 		for (const unit of units) {
 			const seen = unitOf.get(unit.name);
-			if (seen !== undefined && !equalBodies(seen, unit.body)) return undefined;
-			unitOf.set(unit.name, unit.body);
+			if (seen !== undefined && !equalBodies(seen.tested, unit.tested)) return undefined;
+			if (seen === undefined || unit.untested === undefined) unitOf.set(unit.name, unit);
 		}
 		for (const name of new Set(units.map((unit) => unit.name))) armsHolding.set(name, (armsHolding.get(name) ?? 0) + 1);
 	}
 	if (![...armsHolding.values()].some((count) => count >= 2)) return undefined;
 	const armOrders = lists.map((units) => units.map((unit) => unit.name));
 	const order = flatSlotOrder(armOrders);
-	return flatOrderParses(armOrders, order) ? { body: withSlotArms(concat(...order.map((name) => unitOf.get(name)!)), armBodies.flat()), slots: order } : undefined;
+	const bodyOf = (name: string): Body => {
+		const { tested, untested } = unitOf.get(name)!;
+		return armsHolding.get(name) === lists.length ? (untested ?? tested) : tested;
+	};
+	return flatOrderParses(armOrders, order) ? { body: withSlotArms(concat(...order.map(bodyOf)), armBodies.flat()), slots: order } : undefined;
 }
 
 interface SlotUnit {
 	readonly name: string;
-	readonly body: Body;
+	readonly tested: Body;
+	readonly untested: Body | undefined;
 }
 
 function unitSlotOf(node: BodyNode | undefined): string | undefined {
@@ -1622,23 +1627,35 @@ function unitSlotOf(node: BodyNode | undefined): string | undefined {
 }
 
 function selfGatedSlotUnits(body: Body): SlotUnit[] | null {
-	const units: { name: string; body: BodyNode[] }[] = [];
+	const units: { readonly name: string; readonly before: Body; readonly held: Body; readonly bare: boolean; readonly after: BodyNode[] }[] = [];
 	let before: BodyNode[] = [];
+	let tight = false;
 	for (let i = 0; i < body.length; i++) {
 		const node = body[i]!;
+		if (node.kind === 'adjacent') {
+			tight = true;
+			continue;
+		}
 		if (node.kind === 'seam') {
 			const prev = units[units.length - 1];
-			if (before.length === 0 && prev !== undefined && node.field === `${prev.name}_after`) prev.body.push(node);
+			if (before.length === 0 && !tight && prev !== undefined && node.field === `${prev.name}_after`) prev.after.push(node);
 			else if (node.field === `${unitSlotOf(body[i + 1]) ?? ''}_before`) before.push(node);
 			else return null;
 			continue;
 		}
 		const name = unitSlotOf(node);
 		if (name === undefined) return null;
-		units.push({ name, body: [...before, ...(node.kind === 'slot' ? gate(name, slotRef(name)) : withoutSlotArms([node]))] });
+		const held = tight ? adjacentInto(slotRef(name)) : slotRef(name);
+		units.push({ name, before, held, bare: node.kind === 'slot', after: [] });
 		before = [];
+		tight = false;
 	}
-	return units.length > 0 && before.length === 0 ? units : null;
+	if (units.length === 0 || before.length > 0 || tight) return null;
+	return units.map(({ name, before, held, bare, after }) => ({
+		name,
+		tested: concat(before, gate(name, held), after),
+		untested: bare ? concat(before, held, after) : undefined
+	}));
 }
 
 export function assertNoDuplicateSlots(node: AssembledNode, body: Body): void {

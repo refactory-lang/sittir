@@ -61,7 +61,7 @@ describe.each(['arena', 'object'] as const)('a type annotation takes a type node
 		expect(rendered(b.functionType({ parameters: b.formalParameters(), returnType: e.kinds.VoidKeyword }))).toBe(': () => void');
 		expect(rendered(b.genericType({ type: 'A', typeArguments: b.typeArguments('b') }))).toBe(': A<b>');
 		expect(rendered(e.kinds.StringKeyword)).toBe(': string');
-		expect(() => b.typeAnnotation('a | b')).toThrow(/a bare string picks no arm/);
-		expect(() => b.typeAnnotation('() => void')).toThrow(/a bare string picks no arm/);
+		expect(() => b.typeAnnotation('a | b')).toThrow('TypeAnnotation.type: takes type, not "a | b"');
+		expect(() => b.typeAnnotation('() => void')).toThrow('TypeAnnotation.type: takes type, not "() => void"');
 	});
 });

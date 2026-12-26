@@ -15,6 +15,6 @@ describe.each(['object', 'arena'] as const)('tokenBindingPattern.fragment, %s st
 	});
 
 	it('refuses the member given by its spelling, naming the slot', async () => {
-		await expect(render({ fragment: 'expr' })).rejects.toThrow(/TokenBindingPattern\.fragment: an enum member is given by its kind id/);
+		await expect(render({ fragment: 'expr' })).rejects.toThrow(/^TokenBindingPattern\.fragment: takes one of kinds\..*, not "expr"$/);
 	});
 });

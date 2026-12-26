@@ -245,7 +245,7 @@ export const structure: StructureTable = Object.freeze({
 			['_prefix', 'Predicate.prefix', [20, 21]],
 			['_type', 'Predicate.type', [4, 19]]
 		],
-		hoisted: [['parameters', 'Predicate.parameters', 'a built Parameters', [5, 39, 40, 43]]],
+		hoisted: [['parameters', 'Predicate.parameters', 'a built Parameters', [5, 6, 39, 40, 42, 43]]],
 		config: ['prefix', 'name', 'type', 'parameters']
 	},
 	54: {

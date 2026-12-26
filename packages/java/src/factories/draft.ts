@@ -3,7 +3,7 @@
 import type * as T from '../types-internal.js';
 import { Delimiter } from '@sittir/common/utils';
 import { TSKindId } from '../kinds.js';
-import type { Admit, LeafLiteral, NonEmptyArgs, NonEmptyArray, WidenSlots } from '@sittir/types';
+import type { Admit, LeafLiteral, NonEmptyArgs, NonEmptyArray, NumberBeside, WidenSlots } from '@sittir/types';
 import { checkDelimited, restItems, isNodeValue } from '@sittir/common/utils';
 import { stageLeaf, stageNode, wordAt, type DraftKinds } from '@sittir/common/utils';
 import * as D from './data.js';
@@ -24,7 +24,7 @@ export function buildProgram(...args: unknown[]): T.Program.Bound {
 }
 
 export function buildHexIntegerLiteral(
-	text: string | number | bigint
+	text: string | NumberBeside<TSKindId> | bigint
 ): LeafLiteral<T.HexIntegerLiteral.Bound['$type']> {
 	return stageLeaf(TSKindId.HexIntegerLiteral as const, D.buildHexIntegerLiteral$text(text)) as unknown as LeafLiteral<
 		T.HexIntegerLiteral.Bound['$type']
@@ -32,7 +32,7 @@ export function buildHexIntegerLiteral(
 }
 
 export function buildOctalIntegerLiteral(
-	config: WidenSlots<T.OctalIntegerLiteral.Config, { content: number | bigint }>
+	config: WidenSlots<T.OctalIntegerLiteral.Config, { content: NumberBeside<TSKindId> | bigint }>
 ): T.OctalIntegerLiteral.Bound {
 	const { _prefix, _content, _suffix } = D.buildOctalIntegerLiteral$data(config);
 	return stageNode(TSKindId.OctalIntegerLiteral as const, {
@@ -43,7 +43,7 @@ export function buildOctalIntegerLiteral(
 }
 
 export function buildBinaryIntegerLiteral(
-	config: WidenSlots<T.BinaryIntegerLiteral.Config, { content: number | bigint }>
+	config: WidenSlots<T.BinaryIntegerLiteral.Config, { content: NumberBeside<TSKindId> | bigint }>
 ): T.BinaryIntegerLiteral.Bound {
 	const { _prefix, _content, _suffix } = D.buildBinaryIntegerLiteral$data(config);
 	return stageNode(TSKindId.BinaryIntegerLiteral as const, {
@@ -1313,7 +1313,7 @@ export function buildDecimalIntegerLiteralArm1(text: string): LeafLiteral<T.Deci
 }
 
 export function buildDecimalIntegerLiteralArm2(
-	text: string | number | bigint
+	text: string | NumberBeside<TSKindId> | bigint
 ): LeafLiteral<T.DecimalIntegerLiteralArm2.Bound['$type']> {
 	return stageLeaf(
 		TSKindId.DecimalIntegerLiteralArm2 as const,
@@ -1322,7 +1322,7 @@ export function buildDecimalIntegerLiteralArm2(
 }
 
 export function buildDecimalFloatingPointLiteralArm1(
-	config: WidenSlots<T.DecimalFloatingPointLiteralArm1.Config, { content: number | bigint }>
+	config: WidenSlots<T.DecimalFloatingPointLiteralArm1.Config, { content: NumberBeside<TSKindId> | bigint }>
 ): T.DecimalFloatingPointLiteralArm1.Bound {
 	const { _content, _content2 } = D.buildDecimalFloatingPointLiteralArm1$data(config);
 	return stageNode(TSKindId.DecimalFloatingPointLiteralArm1 as const, {
@@ -1332,7 +1332,7 @@ export function buildDecimalFloatingPointLiteralArm1(
 }
 
 export function buildDecimalFloatingPointLiteralArm2(
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean = true
 ): T.DecimalFloatingPointLiteralArm2.Bound {
 	const { _content } = D.buildDecimalFloatingPointLiteralArm2$data(input, affix);
@@ -1342,7 +1342,7 @@ export function buildDecimalFloatingPointLiteralArm2(
 }
 
 export function buildDecimalFloatingPointLiteralArm3Arm1(
-	config: WidenSlots<T.DecimalFloatingPointLiteralArm3Arm1.Config, { content2: number | bigint }>
+	config: WidenSlots<T.DecimalFloatingPointLiteralArm3Arm1.Config, { content2: NumberBeside<TSKindId> | bigint }>
 ): T.DecimalFloatingPointLiteralArm3Arm1.Bound {
 	const { _content, _suffix, _content2 } = D.buildDecimalFloatingPointLiteralArm3Arm1$data(config);
 	return stageNode(TSKindId.DecimalFloatingPointLiteralArm3Arm1 as const, {
@@ -1353,7 +1353,7 @@ export function buildDecimalFloatingPointLiteralArm3Arm1(
 }
 
 export function buildDecimalFloatingPointLiteralArm3Arm2(
-	config: WidenSlots<T.DecimalFloatingPointLiteralArm3Arm2.Config, { content2: number | bigint }>
+	config: WidenSlots<T.DecimalFloatingPointLiteralArm3Arm2.Config, { content2: NumberBeside<TSKindId> | bigint }>
 ): T.DecimalFloatingPointLiteralArm3Arm2.Bound {
 	const { _content, _suffix, _content2 } = D.buildDecimalFloatingPointLiteralArm3Arm2$data(config);
 	return stageNode(TSKindId.DecimalFloatingPointLiteralArm3Arm2 as const, {
@@ -1407,7 +1407,7 @@ export function buildEscapeSequenceArm1(input: string, affix: boolean = true): T
 }
 
 export function buildEscapeSequenceArm2(
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean = true
 ): T.EscapeSequenceArm2.Bound {
 	const { _content } = D.buildEscapeSequenceArm2$data(input, affix);
@@ -1662,9 +1662,7 @@ export function buildFormalParametersReceiver(...args: unknown[]) {
 		return _buildFormalParametersReceiver(args[0] as Parameters<typeof _buildFormalParametersReceiver>[0]);
 	}
 	const built =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.ReceiverParameter as const);
+		typeof args[0] === 'object' && args[0] !== null && typeof (args[0] as { $type?: unknown }).$type === 'number';
 	const builtSelf =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
@@ -1940,8 +1938,7 @@ export const draftKinds: DraftKinds = {
 	},
 	[TSKindId.LambdaExpression]: {
 		build: (slots) => R.buildLambdaExpression({ parameters: slots._parameters, body: slots._body } as never),
-		units: ['body'],
-		properties: { parameters: { list: TSKindId.InferredParameters }, body: { list: TSKindId.Block } }
+		units: ['body']
 	},
 	[TSKindId.InferredParameters]: {
 		build: (slots) =>
@@ -1969,8 +1966,7 @@ export const draftKinds: DraftKinds = {
 				content: slots._content
 			} as never),
 		many: ['annotations'],
-		units: ['type'],
-		properties: { content: { list: TSKindId.ArrayCreationExpressionArm1 } }
+		units: ['type']
 	},
 	[TSKindId.DimensionsExpr]: {
 		build: (slots) =>
@@ -2011,7 +2007,8 @@ export const draftKinds: DraftKinds = {
 				templateProcessor: slots._template_processor,
 				templateArgument: slots._template_argument
 			} as never),
-		units: ['templateProcessor']
+		units: ['templateProcessor'],
+		properties: { templateArgument: { list: TSKindId.StringLiteralLine } }
 	},
 	[TSKindId.ArrayAccess]: {
 		build: (slots) => R.buildArrayAccess({ array: slots._array, index: slots._index } as never),
@@ -2074,8 +2071,7 @@ export const draftKinds: DraftKinds = {
 		units: ['statements']
 	},
 	[TSKindId.SwitchRule]: {
-		build: (slots) => R.buildSwitchRule({ switchLabel: slots._switch_label, content: slots._content } as never),
-		properties: { content: { list: TSKindId.Block } }
+		build: (slots) => R.buildSwitchRule({ switchLabel: slots._switch_label, content: slots._content } as never)
 	},
 	[TSKindId.SwitchLabel]: {
 		build: (slots) => R.buildSwitchLabel(slots._switch_label_arm as never),
@@ -2228,8 +2224,7 @@ export const draftKinds: DraftKinds = {
 				body: slots._body
 			} as never),
 		many: ['updates'],
-		units: ['condition', 'updates', 'body'],
-		properties: { content: { list: TSKindId.ForStatementArm } }
+		units: ['condition', 'updates', 'body']
 	},
 	[TSKindId.EnhancedForStatement]: {
 		build: (slots) =>

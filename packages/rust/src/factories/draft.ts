@@ -10,6 +10,7 @@ import type {
 	TwoOrMoreArgs,
 	ConfigOf,
 	NonEmptyArray,
+	NumberBeside,
 	OmitEach,
 	WidenSlots
 } from '@sittir/types';
@@ -179,9 +180,7 @@ export function buildAttributeItem(...args: unknown[]) {
 		return _buildAttributeItem(args[0] as Parameters<typeof _buildAttributeItem>[0]);
 	}
 	const built =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.Attribute as const);
+		typeof args[0] === 'object' && args[0] !== null && typeof (args[0] as { $type?: unknown }).$type === 'number';
 	const builtSelf =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
@@ -210,9 +209,7 @@ export function buildInnerAttributeItem(...args: unknown[]) {
 		return _buildInnerAttributeItem(args[0] as Parameters<typeof _buildInnerAttributeItem>[0]);
 	}
 	const built =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.Attribute as const);
+		typeof args[0] === 'object' && args[0] !== null && typeof (args[0] as { $type?: unknown }).$type === 'number';
 	const builtSelf =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
@@ -828,9 +825,7 @@ export function buildExternModifier(...args: unknown[]) {
 		return _buildExternModifier(args[0] as Parameters<typeof _buildExternModifier>[0]);
 	}
 	const built =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.StringLiteral as const);
+		typeof args[0] === 'object' && args[0] !== null && typeof (args[0] as { $type?: unknown }).$type === 'number';
 	const builtSelf =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
@@ -1444,9 +1439,7 @@ export function buildConstBlock(...args: unknown[]) {
 		return _buildConstBlock(args[0] as Parameters<typeof _buildConstBlock>[0]);
 	}
 	const built =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.Block as const);
+		typeof args[0] === 'object' && args[0] !== null && typeof (args[0] as { $type?: unknown }).$type === 'number';
 	const builtSelf =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
@@ -1516,9 +1509,7 @@ export function buildUnsafeBlock(...args: unknown[]) {
 		return _buildUnsafeBlock(args[0] as Parameters<typeof _buildUnsafeBlock>[0]);
 	}
 	const built =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.Block as const);
+		typeof args[0] === 'object' && args[0] !== null && typeof (args[0] as { $type?: unknown }).$type === 'number';
 	const builtSelf =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
@@ -1562,9 +1553,7 @@ export function buildTryBlock(...args: unknown[]) {
 		return _buildTryBlock(args[0] as Parameters<typeof _buildTryBlock>[0]);
 	}
 	const built =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.Block as const);
+		typeof args[0] === 'object' && args[0] !== null && typeof (args[0] as { $type?: unknown }).$type === 'number';
 	const builtSelf =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
@@ -2316,7 +2305,7 @@ function _buildTupleExpressionElements(
 }
 
 export function buildIntegerLiteralDecimal(
-	config: WidenSlots<T.IntegerLiteralDecimal.Config, { content: number | bigint }>
+	config: WidenSlots<T.IntegerLiteralDecimal.Config, { content: NumberBeside<TSKindId> | bigint }>
 ): T.IntegerLiteralDecimal.Bound {
 	const { _content, _suffix } = D.buildIntegerLiteralDecimal$data(config);
 	return stageNode(TSKindId.IntegerLiteralDecimal as const, {
@@ -2326,14 +2315,14 @@ export function buildIntegerLiteralDecimal(
 }
 
 export function buildIntegerLiteralHex(
-	config: WidenSlots<T.IntegerLiteralHex.Config, { content: number | bigint }>
+	config: WidenSlots<T.IntegerLiteralHex.Config, { content: NumberBeside<TSKindId> | bigint }>
 ): T.IntegerLiteralHex.Bound {
 	const { _content, _suffix } = D.buildIntegerLiteralHex$data(config);
 	return stageNode(TSKindId.IntegerLiteralHex as const, { _content, _suffix }) as unknown as T.IntegerLiteralHex.Bound;
 }
 
 export function buildIntegerLiteralBinary(
-	config: WidenSlots<T.IntegerLiteralBinary.Config, { content: number | bigint }>
+	config: WidenSlots<T.IntegerLiteralBinary.Config, { content: NumberBeside<TSKindId> | bigint }>
 ): T.IntegerLiteralBinary.Bound {
 	const { _content, _suffix } = D.buildIntegerLiteralBinary$data(config);
 	return stageNode(TSKindId.IntegerLiteralBinary as const, {
@@ -2343,7 +2332,7 @@ export function buildIntegerLiteralBinary(
 }
 
 export function buildIntegerLiteralOctal(
-	config: WidenSlots<T.IntegerLiteralOctal.Config, { content: number | bigint }>
+	config: WidenSlots<T.IntegerLiteralOctal.Config, { content: NumberBeside<TSKindId> | bigint }>
 ): T.IntegerLiteralOctal.Bound {
 	const { _content, _suffix } = D.buildIntegerLiteralOctal$data(config);
 	return stageNode(TSKindId.IntegerLiteralOctal as const, {
@@ -3082,7 +3071,7 @@ export function buildAttributedTypeParameter(
 	}) as unknown as T.AttributedTypeParameter.Bound;
 }
 
-export function buildFloatLiteral(text: string | number): LeafLiteral<T.FloatLiteral.Bound['$type']> {
+export function buildFloatLiteral(text: string | NumberBeside<TSKindId>): LeafLiteral<T.FloatLiteral.Bound['$type']> {
 	return stageLeaf(TSKindId.FloatLiteral as const, D.buildFloatLiteral$text(text)) as unknown as LeafLiteral<
 		T.FloatLiteral.Bound['$type']
 	>;
@@ -3334,9 +3323,7 @@ export function buildConstPattern(...args: unknown[]) {
 		return _buildConstPattern(args[0] as Parameters<typeof _buildConstPattern>[0]);
 	}
 	const built =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.Block as const);
+		typeof args[0] === 'object' && args[0] !== null && typeof (args[0] as { $type?: unknown }).$type === 'number';
 	const builtSelf =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
@@ -3559,7 +3546,8 @@ export const draftKinds: DraftKinds = {
 	},
 	[TSKindId.ExpressionStatement]: { build: (slots) => R.buildExpressionStatement(slots._content as never) },
 	[TSKindId.MacroRule]: {
-		build: (slots) => R.buildMacroRule({ matcher: slots._matcher, transcriber: slots._transcriber } as never)
+		build: (slots) => R.buildMacroRule({ matcher: slots._matcher, transcriber: slots._transcriber } as never),
+		properties: { matcher: { list: TSKindId.ParenTokenTreeMacro }, transcriber: { list: TSKindId.ParenTokenTreeMacro } }
 	},
 	[TSKindId.TokenBindingPattern]: {
 		build: (slots) => R.buildTokenBindingPattern({ name: slots._name, fragment: slots._fragment } as never)
@@ -3671,7 +3659,10 @@ export const draftKinds: DraftKinds = {
 				value: slots._value
 			} as never),
 		units: ['value'],
-		properties: { visibilityModifier: { via: [[TSKindId.VisibilityModifier, 'content']] } },
+		properties: {
+			visibilityModifier: { via: [[TSKindId.VisibilityModifier, 'content']] },
+			body: { list: TSKindId.FieldDeclarationList }
+		},
 		name: (text) => wordAt(text, R.buildIdentifier as (text: string) => unknown, refusedWords0, 'EnumVariant.name')
 	},
 	[TSKindId.FieldDeclarationList]: {
@@ -4095,7 +4086,8 @@ export const draftKinds: DraftKinds = {
 		properties: { elements: { via: [[TSKindId.DynamicTypeElements, 'items']] } }
 	},
 	[TSKindId.MacroInvocation]: {
-		build: (slots) => R.buildMacroInvocation({ callee: slots._callee, arguments: slots._arguments } as never)
+		build: (slots) => R.buildMacroInvocation({ callee: slots._callee, arguments: slots._arguments } as never),
+		properties: { arguments: { list: TSKindId.DelimTokenTreeParen } }
 	},
 	[TSKindId.UnaryExpression]: {
 		build: (slots) => R.buildUnaryExpression({ operator: slots._operator, argument: slots._argument } as never),
@@ -4132,7 +4124,6 @@ export const draftKinds: DraftKinds = {
 		build: (slots) => R.buildCallExpression({ function: slots._function, arguments: slots._arguments } as never),
 		units: ['function'],
 		properties: {
-			function: { list: TSKindId.TupleExpression },
 			arguments: {
 				via: [
 					[TSKindId.Arguments, 'elements'],
@@ -4657,7 +4648,8 @@ export const draftKinds: DraftKinds = {
 	[TSKindId.AttributeInput]: {
 		build: (slots) => R.buildAttributeInput({ value: slots._value, arguments: slots._arguments } as never),
 		units: ['value'],
-		crosses: { value: ['arguments'], arguments: ['value'] }
+		crosses: { value: ['arguments'], arguments: ['value'] },
+		properties: { arguments: { list: TSKindId.DelimTokenTreeParen } }
 	},
 	[TSKindId.ClosureExpressionBlock]: {
 		build: (slots) =>
@@ -5144,7 +5136,8 @@ export const draftKinds: DraftKinds = {
 			wordAt(text, R.buildIdentifier as (text: string) => unknown, refusedWords2, 'QualifiedIdentifier.name')
 	},
 	[TSKindId.MacroType]: {
-		build: (slots) => R.buildMacroType({ callee: slots._callee, arguments: slots._arguments } as never)
+		build: (slots) => R.buildMacroType({ callee: slots._callee, arguments: slots._arguments } as never),
+		properties: { arguments: { list: TSKindId.DelimTokenTreeParen } }
 	},
 	[TSKindId.ClosureParameter]: {
 		build: (slots) => R.buildClosureParameter(slots._content as never),
@@ -5152,7 +5145,8 @@ export const draftKinds: DraftKinds = {
 	},
 	[TSKindId.ConstPattern]: { build: (slots) => R.buildConstPattern(slots._body as never) },
 	[TSKindId.MacroPattern]: {
-		build: (slots) => R.buildMacroPattern({ callee: slots._callee, arguments: slots._arguments } as never)
+		build: (slots) => R.buildMacroPattern({ callee: slots._callee, arguments: slots._arguments } as never),
+		properties: { arguments: { list: TSKindId.DelimTokenTreeParen } }
 	},
 	[TSKindId.MethodDeclaration]: {
 		build: (slots) =>

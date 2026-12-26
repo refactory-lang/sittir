@@ -2,9 +2,9 @@ import { bootstrapDir, isBootstrapped } from '../../bootstrap/bootstrap.ts';
 import { beforeAll, describe as suite, expect, it } from 'vitest';
 import { stripTypes } from '../../__tests__/helpers/strip-types.ts';
 import { emitted, typeProbe } from '../../__tests__/helpers/emitted-package.ts';
-import { printTypesInput } from '../types.ts';
+import { runLoose, type LooseBuilders } from '../../__tests__/helpers/loose-module.ts';
 import type { EmitAllResult } from '../emit.ts';
-import { configFieldOr, isNodeOfKind, isNodeValue, isWrapperConfig } from '@sittir/common/utils';
+import { isNodeValue, leafLiteral } from '@sittir/common/utils';
 
 const describe = suite.skipIf(!isBootstrapped(bootstrapDir()));
 
@@ -248,65 +248,37 @@ describe('the generated package of the two-level fixture is refused; the generat
 });
 
 describe('a loose input that forwards options to an optional child', () => {
-	let from: string;
+	let loose: LooseBuilders;
 
 	beforeAll(async () => {
-		from = printTypesInput((await emitted(optionalInner)).pkg.from);
+		loose = runLoose((await emitted(optionalInner)).pkg.from, { kinds: { Outer: 1, Inner: 2, Base: 3, Identifier: 4 } });
 	});
 
-	function callCoerce(args: readonly unknown[]): { result: unknown; forwarded: readonly (readonly unknown[])[] } {
-		const forwarded: unknown[][] = [];
-		const F = { buildOuter: (...callArgs: unknown[]) => ({ $type: 'Outer', args: callArgs }) };
-		const coerceToInner = (...callArgs: unknown[]) => {
-			forwarded.push(callArgs);
-			return { $type: 'Inner', args: callArgs };
-		};
-		const _resolveByKind = (_kind: string, child: unknown, options: unknown) => coerceToInner(child, options);
-		const _optionsOf = (options: object, keys: readonly string[]) => {
-			const found: Record<string, unknown> = Object.fromEntries(Object.entries(options).filter(([, value]) => value !== undefined));
-			for (const key of keys) if ((options as Record<string, unknown>)[key] !== undefined) found[key] = (options as Record<string, unknown>)[key];
-			return found;
-		};
-		const isNodeOfKind = (value: unknown, kind: unknown) => (value as { $type?: unknown } | undefined)?.$type === kind;
-		const configFieldOr = (input: unknown, name: string, fallback: () => unknown) =>
-			input !== null && typeof input === 'object' && (input as { $type?: unknown }).$type === undefined
-				? (input as Record<string, unknown>)[name]
-				: fallback();
-		const kinds = new Proxy({}, { get: (_target, key) => String(key) });
-		const coerceToOuter = new Function(
-			'F',
-			'coerceToInner',
-			'_resolveByKind',
-			'_optionsOf',
-			'isNodeOfKind',
-			'isNodeValue',
-			'configFieldOr',
-			'isWrapperConfig',
-			'currentHandle',
-			'TSKindId',
-			`${emittedFunction(from, 'coerceToOuter')}\nreturn coerceToOuter;`
-		)(F, coerceToInner, _resolveByKind, _optionsOf, isNodeOfKind, isNodeValue, configFieldOr, isWrapperConfig, () => undefined, kinds) as (...a: unknown[]) => unknown;
-		return { result: coerceToOuter(...args), forwarded };
-	}
+	const inner = (content: unknown, options?: object) => ({ builder: 'buildInner', args: [content, ...(options === undefined ? [] : [options])] });
+	const outer = (child: unknown) => ({ builder: 'buildOuter', args: [child] });
 
 	it('leaves the child absent when the input is omitted and no options are given', () => {
-		const { result, forwarded } = callCoerce([undefined]);
-		expect(forwarded).toEqual([]);
-		expect((result as { args: unknown[] }).args[0]).toBeUndefined();
+		expect(loose.coerceToOuter!(undefined)).toMatchObject(outer(undefined));
 	});
 
-	it('refuses options given with an omitted input, since they would have no node to belong to', () => {
-		expect(() => callCoerce([undefined, { innerComma: ',' }])).toThrow('options were given with no inner');
+	it('leaves the child absent for an empty list, alone or held in a config', () => {
+		expect(loose.coerceToOuter!([])).toMatchObject(outer(undefined));
+		expect(loose.coerceToOuter!({ inner: [] })).toMatchObject(outer(undefined));
+	});
+
+	it('refuses options given with an omitted input or an empty list, since they would have no node to belong to', () => {
+		for (const absent of [undefined, []]) expect(() => loose.coerceToOuter!(absent, { innerComma: ',' })).toThrow('options were given with no inner');
 	});
 
 	it('forwards the options with a config that carries the child', () => {
-		const { forwarded } = callCoerce([{ inner: { base: 'x' } }, { innerComma: ',' }]);
-		expect(forwarded).toEqual([[{ base: 'x' }, { innerComma: ',' }]]);
+		const built = loose.coerceToOuter!({ inner: { base: { name: 'x' } } }, { innerComma: ',' });
+		expect(built).toMatchObject(outer(inner({ builder: 'buildBase' }, { innerComma: ',' })));
 	});
 
 	it('refuses options given with a built child, whether passed directly or inside a config', () => {
-		expect(() => callCoerce([{ $type: 'Inner' }, { innerComma: ',' }])).toThrow('carries its own options');
-		expect(() => callCoerce([{ inner: { $type: 'Inner' } }, { innerComma: ',' }])).toThrow('carries its own options');
+		const child = leafLiteral(2, 'x');
+		expect(() => loose.coerceToOuter!(child, { innerComma: ',' })).toThrow('carries its own options');
+		expect(() => loose.coerceToOuter!({ inner: child }, { innerComma: ',' })).toThrow('carries its own options');
 	});
 });
 
@@ -352,33 +324,6 @@ describe('an options-only call on a zero-argument target routes its bag to the o
 			expect(outer?.args[1]).toBe(bag);
 			expect(outer?.args[0]).not.toBe(bag);
 		}
-	});
-});
-
-describe('an empty list given for an optional forwarded child is absent in the loose coercer', () => {
-	it('builds the outer with no child for an empty list, alone or held in a config, and refuses options then', async () => {
-		const { pkg } = await emitted(optionalInner);
-		const body = `${emittedFunction(printTypesInput(pkg.from), 'coerceToOuter')}\nreturn coerceToOuter;`;
-		const built: unknown[] = [];
-		const coerceToOuter = new Function('F', 'coerceToInner', '_optionsOf', 'isNodeValue', 'configFieldOr', 'isWrapperConfig', 'currentHandle', 'isNodeOfKind', 'TSKindId', body)(
-			{ buildOuter: (child: unknown) => built.push(child) },
-			(input: unknown) => ({ inner: input }),
-			(options: object, keys: readonly string[]) => {
-			const found: Record<string, unknown> = Object.fromEntries(Object.entries(options).filter(([, value]) => value !== undefined));
-			for (const key of keys) if ((options as Record<string, unknown>)[key] !== undefined) found[key] = (options as Record<string, unknown>)[key];
-			return found;
-		},
-			isNodeValue,
-			configFieldOr,
-			isWrapperConfig,
-			() => undefined,
-			isNodeOfKind,
-			new Proxy({}, { get: (_target, key) => String(key) })
-		) as (...args: unknown[]) => void;
-		coerceToOuter([]);
-		coerceToOuter({ inner: [] });
-		expect(built).toEqual([undefined, undefined]);
-		expect(() => coerceToOuter([], { innerComma: ',' })).toThrow('options were given with no inner');
 	});
 });
 

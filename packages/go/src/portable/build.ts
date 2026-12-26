@@ -12,6 +12,7 @@ import {
 	noFormBuildsError,
 	partIs,
 	refuseOtherPath,
+	refuseOtherValue,
 	refuseUnheld,
 	statesOnly,
 	unbuilt
@@ -164,9 +165,10 @@ const clause_import_wildcard$136_module = (value: clause_import_wildcard$136_mod
 		if (seated(value, [227, 228])) return value;
 		return unseated('clause.import.wildcard.module', value);
 	}
-	if (value === null || value === undefined) return unbuilt('clause.import.wildcard.module', value);
+	if (value === null || typeof value !== 'object') return unbuilt('clause.import.wildcard.module', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('clause.import.wildcard.module', value);
 		case 'string':
 		case 'literal.string':
 			return literal_string$228(value);
@@ -189,9 +191,10 @@ const declaration_import_namespace$136_module = (value: declaration_import_names
 		if (seated(value, [227, 228])) return value;
 		return unseated('declaration.import.namespace.module', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.import.namespace.module', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.import.namespace.module', value);
 	switch (value.$path) {
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.import.namespace.module', value);
 		case 'string':
 		case 'literal.string':
 			return literal_string$228(value);
@@ -224,7 +227,7 @@ const declaration_import_namespace$136_name = (value: declaration_import_namespa
 		if (seated(value, [1, 6])) return value;
 		return unseated('declaration.import.namespace.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.import.namespace.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.import.namespace.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return statesOnly(value, '_') ? 6 : identifier$1(admittedStructure(value, refusedWords0, 'ImportSpec.name'));
@@ -246,7 +249,7 @@ const declaration_parameter$150_names = (value: declaration_parameter$150_names$
 		if (seated(value, [1])) return value;
 		return unseated('declaration.parameter.names', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.parameter.names', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.names', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ParameterDeclaration.names'));
@@ -658,7 +661,7 @@ const declaration_parameter$150_type = (value: declaration_parameter$150_type$It
 			return b.channelTypeBidirectional(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.negatedType(value))));
 		return unseated('declaration.parameter.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.parameter.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ParameterDeclaration.type'));
@@ -704,7 +707,7 @@ const declaration_parameter_variadic$151_name = (value: declaration_parameter_va
 		if (seated(value, [1])) return value;
 		return unseated('declaration.parameter.variadic.name', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.parameter.variadic.name', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.variadic.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'VariadicParameterDeclaration.name'));
@@ -1116,7 +1119,7 @@ const declaration_parameter_variadic$151_type = (value: declaration_parameter_va
 			return b.channelTypeBidirectional(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.negatedType(value))));
 		return unseated('declaration.parameter.variadic.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.parameter.variadic.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.variadic.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'VariadicParameterDeclaration.type'));
@@ -1160,8 +1163,15 @@ const declaration_type_parameter$148_bounds = (value: declaration_type_parameter
 		if (seated(value, [294])) return value;
 		return unseated('declaration.type_parameter.bounds', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type_parameter.bounds', value);
-	return unbuilt('declaration.type_parameter.bounds', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type_parameter.bounds', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.type_parameter.bounds', value);
+		case 'clause.bounds':
+			return unbuilt('declaration.type_parameter.bounds', value);
+		default:
+			return unbuilt('declaration.type_parameter.bounds', value);
+	}
 };
 const declaration_type_parameter$148_bounds$only = (
 	value: PathInput<GoMap, 'declaration.type_parameter'>['bounds']
@@ -1185,7 +1195,7 @@ const declaration_type_parameter$148_names = (value: declaration_type_parameter$
 		if (seated(value, [1])) return value;
 		return unseated('declaration.type_parameter.names', value);
 	}
-	if (value === null || value === undefined) return unbuilt('declaration.type_parameter.names', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type_parameter.names', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'TypeParameterDeclaration.names'));
@@ -1205,7 +1215,7 @@ const literal_character$117_content = (value: literal_character$117_content$Item
 	if (isNode(value)) {
 		return unseated('literal.character.content', value);
 	}
-	if (value === null || value === undefined) return unbuilt('literal.character.content', value);
+	if (value === null || typeof value !== 'object') return unbuilt('literal.character.content', value);
 	throw new Error('literal.character.content takes no structure');
 };
 type literal_character$118_content$Item = _I5;
@@ -1220,7 +1230,7 @@ const literal_character$118_content = (value: literal_character$118_content$Item
 	if (isNode(value)) {
 		return unseated('literal.character.content', value);
 	}
-	if (value === null || value === undefined) return unbuilt('literal.character.content', value);
+	if (value === null || typeof value !== 'object') return unbuilt('literal.character.content', value);
 	throw new Error('literal.character.content takes no structure');
 };
 type literal_character$119_content$Item = _I5;
@@ -1235,7 +1245,7 @@ const literal_character$119_content = (value: literal_character$119_content$Item
 	if (isNode(value)) {
 		return unseated('literal.character.content', value);
 	}
-	if (value === null || value === undefined) return unbuilt('literal.character.content', value);
+	if (value === null || typeof value !== 'object') return unbuilt('literal.character.content', value);
 	throw new Error('literal.character.content takes no structure');
 };
 type literal_character$120_content$Item = _I5;
@@ -1250,7 +1260,7 @@ const literal_character$120_content = (value: literal_character$120_content$Item
 	if (isNode(value)) {
 		return unseated('literal.character.content', value);
 	}
-	if (value === null || value === undefined) return unbuilt('literal.character.content', value);
+	if (value === null || typeof value !== 'object') return unbuilt('literal.character.content', value);
 	throw new Error('literal.character.content takes no structure');
 };
 type literal_character$121_content$Item = _I5;
@@ -1265,7 +1275,7 @@ const literal_character$121_content = (value: literal_character$121_content$Item
 	if (isNode(value)) {
 		return unseated('literal.character.content', value);
 	}
-	if (value === null || value === undefined) return unbuilt('literal.character.content', value);
+	if (value === null || typeof value !== 'object') return unbuilt('literal.character.content', value);
 	throw new Error('literal.character.content takes no structure');
 };
 type literal_character$122_content$Item = _I5;
@@ -1294,7 +1304,7 @@ const literal_character$122_content = (value: literal_character$122_content$Item
 	if (isNode(value)) {
 		return unseated('literal.character.content', value);
 	}
-	if (value === null || value === undefined) return unbuilt('literal.character.content', value);
+	if (value === null || typeof value !== 'object') return unbuilt('literal.character.content', value);
 	throw new Error('literal.character.content takes no structure');
 };
 type literal_string$228_elements$Item = _I6;
@@ -1310,7 +1320,7 @@ const literal_string$228_elements = (value: literal_string$228_elements$Item) =>
 		if (seated(value, [74, 75, 76, 77, 78, 79, 229])) return value;
 		return unseated('literal.string.elements', value);
 	}
-	if (value === null || value === undefined) return unbuilt('literal.string.elements', value);
+	if (value === null || typeof value !== 'object') return unbuilt('literal.string.elements', value);
 	switch (value.$path) {
 		case 'escape':
 		case 'literal.string.escape':
@@ -1353,7 +1363,7 @@ const statement_break$189_label = (value: statement_break$189_label$Item) => {
 		if (seated(value, [1])) return value;
 		return unseated('statement.break.label', value);
 	}
-	if (value === null || value === undefined) return unbuilt('statement.break.label', value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.break.label', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'BreakStatement.label'));
@@ -1375,7 +1385,7 @@ const statement_continue$190_label = (value: statement_continue$190_label$Item) 
 		if (seated(value, [1])) return value;
 		return unseated('statement.continue.label', value);
 	}
-	if (value === null || value === undefined) return unbuilt('statement.continue.label', value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.continue.label', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ContinueStatement.label'));
@@ -1787,7 +1797,7 @@ const type_expression_collection_list$163_element = (value: type_expression_coll
 			return b.channelTypeBidirectional(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.negatedType(value))));
 		return unseated('type.expression.collection.list.element', value);
 	}
-	if (value === null || value === undefined) return unbuilt('type.expression.collection.list.element', value);
+	if (value === null || typeof value !== 'object') return unbuilt('type.expression.collection.list.element', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'SliceType.element'));
@@ -1833,11 +1843,12 @@ const type_expression_instantiation$158_type = (value: type_expression_instantia
 		if (seated(value, [1, 226])) return value;
 		return unseated('type.expression.instantiation.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('type.expression.instantiation.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('type.expression.instantiation.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'GenericType.type'));
 		case undefined:
+			if (Array.isArray(value)) return unbuilt('type.expression.instantiation.type', value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('type.expression.instantiation.type', value);
@@ -2394,7 +2405,7 @@ const type_expression_instantiation$158_typeArguments$item = (
 			);
 		return unseated('type.expression.instantiation.typeArguments', value);
 	}
-	if (value === null || value === undefined) return unbuilt('type.expression.instantiation.typeArguments', value);
+	if (value === null || typeof value !== 'object') return unbuilt('type.expression.instantiation.typeArguments', value);
 	switch (value.$path) {
 		case 'identifier':
 			return b.typeElem(identifier$1(admittedStructure(value, refusedWords0, 'TypeElem.types')));
@@ -2830,7 +2841,7 @@ const type_expression_parenthesized$156_type = (value: type_expression_parenthes
 			return b.channelTypeBidirectional(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.negatedType(value))));
 		return unseated('type.expression.parenthesized.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('type.expression.parenthesized.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('type.expression.parenthesized.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ParenthesizedType.type'));
@@ -3266,7 +3277,7 @@ const type_expression_reference$160_type = (value: type_expression_reference$160
 			return b.channelTypeBidirectional(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.negatedType(value))));
 		return unseated('type.expression.reference.type', value);
 	}
-	if (value === null || value === undefined) return unbuilt('type.expression.reference.type', value);
+	if (value === null || typeof value !== 'object') return unbuilt('type.expression.reference.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'PointerType.type'));
@@ -3357,6 +3368,8 @@ const declaration_type_parameter$148 = (
 	input: PathInput<GoMap, 'declaration.type_parameter'>
 ): ReturnType<typeof b.typeParameterDeclaration> => {
 	refuseUnheld('declaration.type_parameter', input, ['bounds', 'names']);
+	if (input.bounds === undefined) return missing('declaration.type_parameter.bounds');
+	if (input.names === undefined) return missing('declaration.type_parameter.names');
 	const bounds$only = declaration_type_parameter$148_bounds$only(input.bounds);
 	if (bounds$only !== undefined)
 		return b.typeParameterDeclaration({
@@ -3367,6 +3380,8 @@ const declaration_type_parameter$148 = (
 			),
 			bounds: bounds$only
 		});
+	if ((input.bounds ?? []).length > 1)
+		throw new Error('declaration.type_parameter.bounds holds one value, not ' + (input.bounds ?? []).length);
 	throw noFormBuildsError('go', 'declaration.type_parameter', input, []);
 };
 const identifier$1 = (input: PathInput<GoMap, 'identifier'>): ReturnType<typeof b.identifier> => {
@@ -3375,10 +3390,12 @@ const identifier$1 = (input: PathInput<GoMap, 'identifier'>): ReturnType<typeof 
 };
 const literal_boolean_false$71 = (input: PathInput<GoMap, 'literal.boolean.false', 'false'>) => {
 	refuseUnheld('literal.boolean.false', input, ['$value']);
+	refuseOtherValue('literal.boolean.false', input, false);
 	return 71;
 };
 const literal_boolean_true$70 = (input: PathInput<GoMap, 'literal.boolean.true', 'true'>) => {
 	refuseUnheld('literal.boolean.true', input, ['$value']);
+	refuseOtherValue('literal.boolean.true', input, true);
 	return 70;
 };
 const literal_character$117 = (
@@ -3497,6 +3514,7 @@ const literal_string_escape$76 = (
 ): ReturnType<typeof b.escapeSequenceArm2> => {
 	refuseUnheld('literal.string.escape', input, ['$value']);
 	const text = input.$value;
+	if (typeof text !== 'string') return unbuilt('literal.string.escape.$value', text);
 	return b.escapeSequenceArm2(text);
 };
 const literal_string_escape$77 = (
@@ -3565,6 +3583,7 @@ const type_expression_instantiation$158 = (
 	input: PathInput<GoMap, 'type.expression.instantiation', 'instantiation'>
 ): ReturnType<typeof b.genericType> => {
 	refuseUnheld('type.expression.instantiation', input, ['type', 'typeArguments']);
+	if (input.typeArguments === undefined) return missing('type.expression.instantiation.typeArguments');
 	return b.genericType({
 		type:
 			input.type === undefined
@@ -3630,7 +3649,7 @@ const declaration_type_parameter = (
 	return declaration_type_parameter$148(input);
 };
 const identifier = (input: PathInput<GoMap, 'identifier'>): ReturnType<typeof b.identifier> => {
-	refuseOtherPath('identifier', input);
+	refuseOtherPath('identifier', input, true);
 	return identifier$1(input);
 };
 const literal_boolean_false = (input: PathInput<GoMap, 'literal.boolean.false'>) => {
@@ -3689,20 +3708,20 @@ const literal_null = (input: PathInput<GoMap, 'literal.null'>) => {
 	return literal_null$69(input);
 };
 const literal_number_integer = (input: PathInput<GoMap, 'literal.number.integer'>) => {
-	refuseOtherPath('literal.number.integer', input);
+	refuseOtherPath('literal.number.integer', input, true);
 	if (literalValueIs(input.$value, 0)) return literal_number_integer$81(input);
 	return literal_number_integer$82(input);
 };
 const literal_number_integer_binary = (
 	input: PathInput<GoMap, 'literal.number.integer.binary'>
 ): ReturnType<typeof b.intLiteral.arm1> => {
-	refuseOtherPath('literal.number.integer.binary', input);
+	refuseOtherPath('literal.number.integer.binary', input, true);
 	return literal_number_integer_binary$80(input);
 };
 const literal_number_integer_hex = (
 	input: PathInput<GoMap, 'literal.number.integer.hex'>
 ): ReturnType<typeof b.intLiteral.arm5> => {
-	refuseOtherPath('literal.number.integer.hex', input);
+	refuseOtherPath('literal.number.integer.hex', input, true);
 	return literal_number_integer_hex$84(input);
 };
 const literal_number_integer_imaginary = (
@@ -3739,7 +3758,7 @@ const literal_number_integer_imaginary = (
 const literal_number_integer_octal = (
 	input: PathInput<GoMap, 'literal.number.integer.octal'>
 ): ReturnType<typeof b.intLiteral.arm4> => {
-	refuseOtherPath('literal.number.integer.octal', input);
+	refuseOtherPath('literal.number.integer.octal', input, true);
 	return literal_number_integer_octal$83(input);
 };
 const literal_string = (input: PathInput<GoMap, 'literal.string'>): ReturnType<typeof b.interpretedStringLiteral> => {
@@ -3776,7 +3795,7 @@ const literal_string_raw = (input: PathInput<GoMap, 'literal.string.raw'>): Retu
 	return literal_string_raw$227(input);
 };
 const pattern_wildcard = (input: PathInput<GoMap, 'pattern.wildcard'>) => {
-	refuseOtherPath('pattern.wildcard', input);
+	refuseOtherPath('pattern.wildcard', input, ['_']);
 	return pattern_wildcard$6(input);
 };
 const statement_break = (input: PathInput<GoMap, 'statement.break'>): ReturnType<typeof b.breakStatement> => {
@@ -3788,7 +3807,7 @@ const statement_continue = (input: PathInput<GoMap, 'statement.continue'>): Retu
 	return statement_continue$190(input);
 };
 const statement_empty = (input: PathInput<GoMap, 'statement.empty'>) => {
-	refuseOtherPath('statement.empty', input);
+	refuseOtherPath('statement.empty', input, [';']);
 	return statement_empty$177(input);
 };
 const type_expression_collection_list = (
@@ -3809,6 +3828,13 @@ const type_expression_parenthesized = (
 	refuseOtherPath('type.expression.parenthesized', input);
 	return type_expression_parenthesized$156(input);
 };
+const literal_boolean = (input: PathInput<GoMap, 'literal.boolean'>) => {
+	refuseOtherPath('literal.boolean', input);
+	refuseUnheld('literal.boolean', input, ['$value']);
+	if (input.$value === true) return literal_boolean_true({ $path: 'literal.boolean.true', $value: input.$value });
+	if (input.$value === false) return literal_boolean_false({ $path: 'literal.boolean.false', $value: input.$value });
+	throw noFormBuildsError('go', 'literal.boolean', input, []);
+};
 export const portableBuild = {
 	clause: { import: { wildcard: clause_import_wildcard } },
 	comment: { block: comment_block, line: comment_line },
@@ -3819,7 +3845,7 @@ export const portableBuild = {
 	},
 	identifier: identifier,
 	literal: {
-		boolean: { false: literal_boolean_false, true: literal_boolean_true },
+		boolean: Object.assign(literal_boolean, { false: literal_boolean_false, true: literal_boolean_true }),
 		character: literal_character,
 		null: literal_null,
 		number: {
