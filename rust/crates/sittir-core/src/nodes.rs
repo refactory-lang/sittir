@@ -343,7 +343,7 @@ pub trait Nodes<'t> {
 /// token, a unit or a list's separator there (`Nodes::edge_token`), the last
 /// level. A child with nodes under it that its holder reads as a unit of
 /// another kind, an enum kind's member read from its text, is the last level
-/// too, as that unit. `stamped` is the kind a read stamps a level's grammar
+/// too, as that unit. An `ERROR` is one too: it is its text. `stamped` is the kind a read stamps a level's grammar
 /// and display kinds with, `unit` the id a holder's read stores a child as a
 /// unit by, and `arm` the separator the options the tree was read with write
 /// for a list of a kind.
@@ -357,7 +357,7 @@ pub fn for_each_edge_part(
     visit: &mut dyn FnMut(crate::render::EdgeLevel),
 ) {
     let mut holder = *holder;
-    loop {
+    while !holder.error() {
         if let Some(token) = nodes.edge_token(&holder, side, arm) {
             visit(crate::render::EdgeLevel { stamp: stamped(token, token), grammar: token, display: token, field: None });
             return;
@@ -380,11 +380,14 @@ pub fn for_each_edge_part(
 
 /// The last node with bytes at `holder`'s end, level by level down: at
 /// each level the last child, stepping back past zero-width ones (a dedent,
-/// a newline token) to the sibling that ends where its holder does. A
+/// a newline token) to the sibling that ends where its holder does, and
+/// none under an `ERROR`, which is its text, or under a node of a kind
+/// `line_terminated` names, since only the outermost one that goes on to the
+/// end of its line has the flag (`options::KindFlags::LINE_TERMINATED`). A
 /// zero-width child is the only case that lists a node's children.
-pub(crate) fn spelled_end(nodes: &mut dyn Nodes<'_>, holder: &Kid) -> Kid {
+pub(crate) fn spelled_end(nodes: &mut dyn Nodes<'_>, holder: &Kid, line_terminated: &dyn Fn(KindId) -> bool) -> Kid {
     let mut holder = *holder;
-    while let Some(mut child) = nodes.edge(holder.index, Side::After) {
+    while let Some(mut child) = nodes.edge(holder.index, Side::After).filter(|_| !holder.error() && !line_terminated(holder.grammar)) {
         while child.start == child.end {
             match nodes.previous(child.index) {
                 Some(before) => child = before,

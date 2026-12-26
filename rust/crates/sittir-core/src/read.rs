@@ -793,6 +793,37 @@ pub fn goto_from_noting_top(cursor: &mut TreeCursor<'_>, from: NodeIndex, index:
     moved
 }
 
+/// Visits each node under the one `cursor` stands on, in source order, and
+/// goes on below one where `visit` answers so. The cursor ends where it
+/// started.
+pub(crate) fn each_under<E>(cursor: &mut TreeCursor<'_>, mut visit: impl FnMut(&TreeCursor<'_>) -> Result<bool, E>) -> Result<(), E> {
+    if !cursor.goto_first_child() {
+        return Ok(());
+    }
+    let mut levels = 1;
+    let refused = loop {
+        match visit(cursor) {
+            Ok(true) if cursor.goto_first_child() => {
+                levels += 1;
+                continue;
+            }
+            Ok(_) => {}
+            Err(refusal) => break refusal,
+        }
+        while !cursor.goto_next_sibling() {
+            cursor.goto_parent();
+            levels -= 1;
+            if levels == 0 {
+                return Ok(());
+            }
+        }
+    };
+    for _ in 0..levels {
+        cursor.goto_parent();
+    }
+    Err(refused)
+}
+
 /// Whether a node's children tile its span `start..end`: none at all, or
 /// non-trivia children each starting where the one before ends, from the
 /// node's start to its end. A text leaf whose children tile it reads the text

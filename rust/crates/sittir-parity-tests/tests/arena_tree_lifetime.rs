@@ -224,60 +224,83 @@ fn a_read_s_records_store_the_layout_its_tree_does() {
     assert!(apart.is_empty(), "{} sources:\n{}", apart.len(), apart.iter().take(8).cloned().collect::<Vec<_>>().join("\n"));
 }
 
-/// Each `ERROR` node of `source` as its records keep it: where it is kept,
-/// and where each of its children is.
-fn errors_kept<G: sittir_core::arena::RecordGrammar + Copy, N: HydrateNode>(grammar: G, options: fn() -> ResolvedOptions, source: &str) -> Vec<(Option<sittir_core::arena::NodeSite>, Vec<Option<sittir_core::arena::NodeSite>>)> {
+/// Each `ERROR` the records of `source` hold: whether its record is its
+/// own, how many children it lists, its text, and the levels it opens.
+fn errors_kept<G: sittir_core::arena::RecordGrammar + Copy, N: HydrateNode>(grammar: G, options: fn() -> ResolvedOptions, source: &str) -> Vec<(bool, usize, &str, i32)> {
+    use sittir_core::types::KindId;
     let mut engine = Engine::new(grammar, options()).expect("an engine");
-    let Some(root) = engine.parse_records::<N>(source).expect("a parse").root else { return Vec::new() };
+    let root = engine.parse_records::<N>(source).expect("a parse").root.expect("a root");
     let built = engine.written().built();
     let table = RunTable::default();
     let mut nodes = RunNodes::holding(&*built, source.as_bytes(), root, &table, <G as EngineGrammar>::read_shape()).expect("its root");
     let mut errors = Vec::new();
     nodes.walk(NodeIndex::ROOT, &mut |step, kid| {
-        if step == Step::Meet && kid.grammar == sittir_core::types::KindId::ERROR {
-            errors.push(kid.index);
+        if step == Step::Meet && kid.grammar == KindId::ERROR {
+            errors.push(*kid);
         }
         Visit::Enter
     });
     errors
         .into_iter()
-        .map(|index| {
-            let kids: Vec<NodeIndex> = nodes.kids(index).iter().map(|kid| kid.index).collect();
-            (nodes.site(index), kids.into_iter().map(|kid| nodes.site(kid)).collect())
+        .map(|error| {
+            let own = matches!(nodes.site(error.index), Some(sittir_core::arena::NodeSite::Record(_)));
+            (own, nodes.kids(error.index).len(), &source[error.span().range()], nodes.depth_move(error.index, grammar.surface_kinds()).expect("its levels"))
         })
         .collect()
 }
 
 #[test]
-fn an_error_has_a_record_of_its_own_that_holds_its_children() {
-    use sittir_core::arena::NodeSite;
-    let kept = errors_kept::<_, sittir_rust::render::AnyNode>(sittir_rust::RustGrammar, sittir_rust::render::options::defaults, "// lead\nfn f() {\n    a ) b;\n}\n@@@\n");
-    assert_eq!(kept.len(), 2, "one error in the block, one after the function: {kept:?}");
-    for (error, children) in kept {
-        let Some(NodeSite::Record(at)) = error else { panic!("an error is kept in a record of its own: {error:?}") };
-        assert_ne!(children.len(), 0, "an error holds what it could not read");
-        for child in children {
-            assert!(matches!(child, Some(NodeSite::Row { holder, .. }) if holder == at), "an error's child is a row of the error's record: {child:?}");
-        }
-    }
+fn an_error_has_a_record_of_its_own_that_holds_its_text_and_no_node_under_it() {
+    let kept = errors_kept::<_, sittir_rust::render::AnyNode>(sittir_rust::RustGrammar, sittir_rust::render::options::defaults, "// lead\nfn f() {\n    a ) b;\n}\n@@ /* c */ @@@\n");
+    assert_eq!(kept, [(true, 0, "a )", 0), (true, 0, "@@ /* c */ @@@", 0)], "one in the block, one after the function");
+    let nested = errors_kept::<_, sittir_python::render::AnyNode>(sittir_python::PythonGrammar, sittir_python::render::options::defaults, "\n    case *x,:\n        y = 0");
+    assert_eq!(nested.iter().map(|&(own, kids, ..)| (own, kids)).collect::<Vec<_>>(), [(true, 0)], "an ERROR that holds another: {nested:?}");
+}
+
+/// What follows an `ERROR` is indented by the levels its text opens, so its
+/// record holds them though it holds none of the tokens that open them.
+#[test]
+fn an_error_s_record_holds_the_levels_its_text_opens() {
+    let levels = |source| errors_kept::<_, sittir_python::render::AnyNode>(sittir_python::PythonGrammar, sittir_python::render::options::defaults, source).iter().map(|&(.., levels)| levels).collect::<Vec<_>>();
+    assert_eq!(levels("def f():\n    return (1,\n"), [1], "a source that is one ERROR");
+    assert_eq!(levels("a = 1\ndef f():\n    return (1,\n"), [1], "an ERROR after a statement");
+    assert_eq!(levels("def f():\n    return 1 $\n"), [0], "an ERROR inside a body");
 }
 
 #[test]
 fn a_source_that_parses_to_an_error_alone_has_its_error_s_record_for_a_root() {
-    let source = "{\n  (a, ..) => a,\n  B(..) => c,\n  D::E{f: g, ..} => g\n}";
-    let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
-    let parse = engine.parse_records::<sittir_rust::render::AnyNode>(source).expect("a parse");
-    let root = parse.root.expect("a root");
-    let built = engine.written().built();
-    let table = RunTable::default();
-    let mut nodes = RunNodes::holding(&*built, source.as_bytes(), root, &table, <sittir_rust::RustGrammar as EngineGrammar>::read_shape()).expect("its root");
-    let kid = nodes.kid(NodeIndex::ROOT);
-    assert_eq!((kid.grammar, kid.start, kid.end), (sittir_core::types::KindId::ERROR, 0, 55));
-    let tree = parsed(sittir_rust::RustGrammar, sittir_rust::render::options::defaults(), source);
-    let spans = |kids: sittir_core::nodes::Kids| kids.iter().map(|kid| (kid.grammar, kid.start, kid.end)).collect::<Vec<_>>();
-    let held = spans(tree.nodes().kids(NodeIndex::ROOT));
-    assert_ne!(held.len(), 0, "the error holds what it could not read");
-    assert_eq!(spans(nodes.kids(NodeIndex::ROOT)), held, "the root's children are the tree's");
+    use sittir_core::types::KindId;
+    for source in ["{\n  (a, ..) => a,\n  B(..) => c,\n  D::E{f: g, ..} => g\n}", "{\n  (a, ..) => a,\n  B(..) => c,\n  D{f: |x| x, ..} => g\n}"] {
+        let tree = parsed(sittir_rust::RustGrammar, sittir_rust::render::options::defaults(), source);
+        assert_ne!(tree.nodes().kids(NodeIndex::ROOT).len(), 0, "the parser's ERROR holds what it could not read");
+        assert_eq!(errors_kept::<_, sittir_rust::render::AnyNode>(sittir_rust::RustGrammar, sittir_rust::render::options::defaults, source), [(true, 0, source, 0)]);
+        let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
+        let root = engine.parse_records::<sittir_rust::render::AnyNode>(source).expect("a parse").root.expect("a root");
+        let built = engine.written().built();
+        assert_eq!(sittir_core::arena::ArenaRead::header_kind(&*built, root).expect("its header"), KindId::ERROR);
+    }
+}
+
+/// The blank space at the two ends of a source that is one `ERROR` lies
+/// beside its text, as both storages keep it.
+#[test]
+fn a_source_that_parses_to_an_error_alone_has_its_flanks_beside_its_text() {
+    use sittir_core::layout_kinds::LayoutKinds;
+    let arms = "{\n  (a, ..) => a,\n  B(..) => c,\n  D::E{f: g, ..} => g\n}";
+    let kept = |source: &str| {
+        let tree = parsed(sittir_rust::RustGrammar, sittir_rust::render::options::defaults(), source);
+        assert!(tree.nodes().kid(NodeIndex::ROOT).error(), "{source:?}: the root is an ERROR");
+        let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
+        let root = engine.parse_records::<sittir_rust::render::AnyNode>(source).expect("a parse").root.expect("a root");
+        let built = engine.written().built();
+        let records = sittir_core::engine::Records::over(&engine, &built, root).expect("a tree over the records");
+        let flanks = records.flanks(&mut records.nodes());
+        assert_eq!(flanks, tree.flanks(&mut tree.nodes()), "{source:?}: both storages");
+        (flanks.before, flanks.after)
+    };
+    assert_eq!(kept(arms), (LayoutKinds::TIGHT, LayoutKinds::TIGHT));
+    assert_eq!(kept(&format!("\n\n{arms}\n")), (LayoutKinds::BLANKLINE, LayoutKinds::NEWLINE));
+    assert_eq!(kept(&format!("{arms} ")), (LayoutKinds::TIGHT, LayoutKinds::SPACE));
 }
 
 /// The first coordinate a side of a node of `tree` holds, with the id of

@@ -1,8 +1,9 @@
 //! What the writer asks of the bytes of a source themselves, whichever node
 //! a slice of them is of and whether the tree they were parsed as still
 //! stands: which line breaks lie inside a token, which lines begin inside
-//! one, and how the breaks outside them are spelled. They are read token by
-//! token as the source is parsed (`Tokens`) and kept with the source.
+//! one, how the breaks outside them are spelled, and which `ERROR` ends in
+//! a token that goes on to the end of its line. They are read token by token
+//! as the source is parsed (`Tokens`) and kept with the source.
 //!
 //! A token is a node with no children, an extra, whole, or the text between
 //! two nodes that no node covers, as a comment a scanner passed over. The
@@ -24,6 +25,9 @@ pub struct ByteFacts {
     /// token's last ones where they are layout and layout follows them.
     inside: Vec<TokenBreak>,
     spelling: BreakSpelling,
+    /// Where each `ERROR` ends that owes the line break after it
+    /// (`ByteFacts::owes_break`), in source order.
+    owes: Vec<u32>,
 }
 
 /// A line break a token's text holds, by its last byte's offset.
@@ -39,12 +43,12 @@ struct TokenBreak {
 }
 
 /// The facts of a source with no break inside a token and each break a `\n`.
-pub static PLAIN: ByteFacts = ByteFacts { inside: Vec::new(), spelling: BreakSpelling::Lf };
+pub static PLAIN: ByteFacts = ByteFacts { inside: Vec::new(), spelling: BreakSpelling::Lf, owes: Vec::new() };
 
 impl HeapBytes for ByteFacts {
     fn heap_bytes(&self) -> usize {
-        let Self { inside, spelling: _ } = self;
-        inside.capacity() * std::mem::size_of::<TokenBreak>()
+        let Self { inside, spelling: _, owes } = self;
+        inside.capacity() * std::mem::size_of::<TokenBreak>() + owes.heap_bytes()
     }
 }
 
@@ -55,6 +59,7 @@ impl ByteFacts {
     pub fn of(tree: &tree_sitter::Tree, source: &[u8], table: &'static WhitespaceTable, options: &ResolvedOptions) -> Self {
         let mut tokens = Tokens::new(source, table, Some(options));
         tokens.under(&mut tree.walk());
+        tokens.errors(&mut tree.walk());
         tokens.facts()
     }
 
@@ -62,7 +67,7 @@ impl ByteFacts {
     /// `spelling`, with a token's break at each offset of `kept`.
     #[cfg(test)]
     pub(crate) fn holding(spelling: BreakSpelling, kept: &[u32]) -> Self {
-        ByteFacts { inside: kept.iter().map(|&at| TokenBreak { at, kept: true, line: false }).collect(), spelling }
+        ByteFacts { inside: kept.iter().map(|&at| TokenBreak { at, kept: true, line: false }).collect(), spelling, owes: Vec::new() }
     }
 
     /// Whether they say no more than `PLAIN` does.
@@ -93,11 +98,21 @@ impl ByteFacts {
         self.within(span).iter().filter(|found| found.kept).map(|found| found.at).collect()
     }
 
+    /// Whether the text at `span` owes the line break after it: it ends in
+    /// an `ERROR`, in a token whose text ends only at a line break, as a
+    /// line comment's does. What is written after it starts a new line. Any
+    /// other text says so by the kind it ends in
+    /// (`options::KindFlags::LINE_TERMINATED`).
+    #[must_use]
+    pub fn owes_break(&self, span: Span) -> bool {
+        self.owes.binary_search(&span.end).is_ok()
+    }
+
     /// The facts of the bytes at `span` as a text of their own.
     #[must_use]
     pub fn of_part(&self, span: Span) -> Self {
         let inside = self.within(span).iter().map(|found| TokenBreak { at: found.at - span.start, ..*found }).collect();
-        Self { inside, spelling: self.spelling }
+        Self { inside, spelling: self.spelling, owes: if self.owes_break(span) { vec![span.end - span.start] } else { Vec::new() } }
     }
 
     fn within(&self, span: Span) -> &[TokenBreak] {
@@ -124,12 +139,13 @@ pub struct Tokens<'s> {
     /// it there says.
     goes_on: bool,
     inside: Vec<TokenBreak>,
+    owes: Vec<u32>,
 }
 
 impl<'s> Tokens<'s> {
     #[must_use]
     pub fn new(source: &'s [u8], table: &'static WhitespaceTable, options: Option<&'s ResolvedOptions>) -> Self {
-        let mut tokens = Self { source, table, options, passed: 0, next: 0, goes_on: false, inside: Vec::new() };
+        let mut tokens = Self { source, table, options, passed: 0, next: 0, goes_on: false, inside: Vec::new(), owes: Vec::new() };
         tokens.pass(0);
         tokens
     }
@@ -143,6 +159,9 @@ impl<'s> Tokens<'s> {
         if kid.start < self.passed {
             return;
         }
+        if kid.error() {
+            self.error(node);
+        }
         if kid.error() && kid.count > 1 && self.next < kid.end {
             self.under(&mut node.walk());
         } else {
@@ -155,9 +174,46 @@ impl<'s> Tokens<'s> {
     pub fn facts(mut self) -> ByteFacts {
         self.leave(narrow(self.source.len()), false);
         self.inside.shrink_to_fit();
+        self.owes.shrink_to_fit();
         let kept = self.inside.iter().filter(|found| found.kept).map(|found| found.at as usize);
         let spelling = if self.source.contains(&b'\r') { BreakSpelling::outside(self.source, kept) } else { BreakSpelling::Lf };
-        ByteFacts { inside: self.inside, spelling }
+        ByteFacts { inside: self.inside, spelling, owes: self.owes }
+    }
+
+    /// Notes where the `ERROR` `error` ends when it owes the line break
+    /// after it (`ByteFacts::owes_break`), by the last node with bytes at
+    /// each level under it.
+    fn error(&mut self, error: &tree_sitter::Node<'_>) {
+        let Some(options) = self.options else { return };
+        let mut cursor = error.walk();
+        while cursor.goto_last_child() {
+            while Span::of(&cursor.node()).range().is_empty() && cursor.goto_previous_sibling() {}
+            if options.kind_has(crate::read::grammar_id(&cursor.node()), KindFlags::LINE_TERMINATED) {
+                let span = Span::of(&cursor.node());
+                if !span.ends_line(self.source) {
+                    self.owes.push(span.end);
+                }
+                return;
+            }
+        }
+    }
+
+    /// Notes what each `ERROR` of the tree `cursor` walks owes, going under
+    /// no `ERROR` and only under a node that holds one: `under` passes one
+    /// by that no line break lies in.
+    fn errors(&mut self, cursor: &mut tree_sitter::TreeCursor<'_>) {
+        if cursor.node().is_error() {
+            return self.error(&cursor.node());
+        }
+        if cursor.node().has_error() {
+            let _ = crate::read::each_under::<std::convert::Infallible>(cursor, |cursor| {
+                let node = cursor.node();
+                if node.is_error() {
+                    self.error(&node);
+                }
+                Ok(node.has_error() && !node.is_error())
+            });
+        }
     }
 
     /// Meets the node `cursor` stands on and each token under it, asking a

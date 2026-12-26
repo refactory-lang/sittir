@@ -508,7 +508,7 @@ fn an_error_node_has_a_record_and_renders_as_its_source() {
         .expect("an ERROR node");
     assert!(tree.read_error(error).is_some());
     let over = renders.read(&tree);
-    assert!(over.name(error).is_some(), "the read leaves the ERROR a record, which holds every node under it");
+    assert!(over.name(error).is_some(), "the read leaves the ERROR a record");
     assert_eq!(over.render_at(over.root, ChangedEdges::default(), engine.options(), false).expect("a record render"), "fn f( {\n");
 }
 

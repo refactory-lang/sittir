@@ -130,11 +130,6 @@ pub struct Hydration<'a> {
     /// The grammar's depth members, when the walk stamps each record's
     /// depth move.
     kinds: Option<crate::trivia_table::SurfaceKinds>,
-    /// The nodes the walk is under whose records the hydration writes
-    /// itself, an `ERROR` or an extra no reader reads, outermost first,
-    /// where the records outlive their tree: each one's record, the
-    /// descendant index its subtree ends at, and its byte span.
-    errors: Vec<(Draft, u32, Span)>,
     /// How the read stamps a coordinate's kind (`ReadCtx::decided_kind`), where the
     /// records outlive their tree and each keeps its coordinate's.
     stamp: Option<Stamp>,
@@ -437,9 +432,9 @@ impl OpenRun {
     /// facts name, `kind`, with no alias, no extra or `MISSING` and holding
     /// no error, its field its slot's, and named, as every record a slot
     /// holds is.
-    fn states(&self, facts: NodeFacts, kind: KindId, held_by_error: bool) -> bool {
+    fn states(&self, facts: NodeFacts, kind: KindId) -> bool {
         self.cell.is_some_and(|cell| {
-            !(self.within || held_by_error)
+            !self.within
                 && facts.alias.is_none()
                 && !(facts.extra || facts.missing || facts.holds_error)
                 && facts.kind == kind
@@ -465,7 +460,7 @@ impl OpenRun {
     /// entries that end at or before its start (`RunNodes::list_cell`): the
     /// entry of each child record a cell names (`named`), and the row of each
     /// leaf its cell states (`Beside::stated`), in a record that lies under
-    /// no extra or `ERROR` (`within`, `held_by_error`), holds no error, and
+    /// no extra or `ERROR` (`within`), holds no error, and
     /// writes each row at the top of its run, describing a cell, neither a
     /// `MISSING` node, an extra nor holding an error. Every entry stays where
     /// the cells, in their render body's order (`RecordShape::order`), name
@@ -474,8 +469,8 @@ impl OpenRun {
     /// where the reader would take the entry the run holds after it first:
     /// one ending at or before its start, or a row holding entries that
     /// starts there or before.
-    fn leave_named_out(&mut self, shape: Option<super::RecordShape>, held_by_error: bool) {
-        let rows = self.stated && !(self.within || held_by_error || self.facts.is_some_and(|facts| facts.holds_error));
+    fn leave_named_out(&mut self, shape: Option<super::RecordShape>) {
+        let rows = self.stated && !(self.within || self.facts.is_some_and(|facts| facts.holds_error));
         let Some(shape) = shape.filter(|_| rows || !self.named.is_empty()) else { return };
         let mut tops = std::mem::take(&mut self.tops);
         self.named.sort_unstable_by_key(|&(_, at)| at);
@@ -552,9 +547,13 @@ impl OpenRun {
 
     /// The flanks of the record's node, the root of `text`: the gap kinds
     /// beside the first and the last child it was met with that is an item,
-    /// an extra or an `ERROR`, a separator and a fixed token being none, as a
-    /// tree's root has them (`Backing::flanks`).
+    /// an extra or an `ERROR`, a separator and a fixed token being none, or
+    /// beside its text for an `ERROR`, as a tree's root has them
+    /// (`Backing::flanks`).
     fn flanks(&self, text: &[u8]) -> crate::layout_kinds::Flanks {
+        if self.facts.is_some_and(|facts| facts.kind == KindId::ERROR) {
+            return crate::layout_kinds::Flanks::around(text);
+        }
         let mut standing = self.tops.iter().map(|&(entry, _)| entry).filter(|&entry| self.writes(entry) || self.dropped_unit(entry)).map(|entry| self.beside[entry].span);
         let Some(first) = standing.next() else { return crate::layout_kinds::Flanks::default() };
         crate::layout_kinds::Flanks::beside(text, first.start, standing.next_back().unwrap_or(first).end)
@@ -956,13 +955,13 @@ impl<'a> Hydration<'a> {
     /// A hydration into `tree` whose walks hold no extra: `hydrate_into`
     /// makes the one a walk writes records through.
     pub(crate) fn new(tree: &'a mut dyn HydrateInto) -> Self {
-        Self { tree, extras: None, runs: Vec::new(), open: 0, opened: 0, met: None, entering: None, met_at: None, read: None, kinds: None, errors: Vec::new(), stamp: None, placed: Vec::new(), text: b"", apart: Vec::new(), places: false, starts: None, tokens: None, slot: None }
+        Self { tree, extras: None, runs: Vec::new(), open: 0, opened: 0, met: None, entering: None, met_at: None, read: None, kinds: None, stamp: None, placed: Vec::new(), text: b"", apart: Vec::new(), places: false, starts: None, tokens: None, slot: None }
     }
 
     /// The levels a node of `kind` opens (1), closes (-1) or neither, as
     /// the grammar's depth members go; 0 for a walk that stamps none.
     fn depth_of(&self, kind: KindId) -> i32 {
-        self.kinds.map_or(0, |kinds| i32::from(kind == kinds.indent && kinds.is_depth_member(kind)) - i32::from(kind == kinds.dedent && kinds.is_depth_member(kind)))
+        self.kinds.map_or(0, |kinds| kinds.depth_of(kind))
     }
 
     /// What navigation reads of `node`, `kid` its facts.
@@ -987,9 +986,9 @@ impl<'a> Hydration<'a> {
     /// an `ERROR`, an extra its tree already holds, or a hydration whose
     /// walks hold none, whose rows the walk writes itself. Where the
     /// records outlive their tree, an extra no reader reads as a record
-    /// gets one the hydration writes itself, as an `ERROR` does: a header of
-    /// its kind, and the rows under it as its run, so a side's node is
-    /// always a record.
+    /// gets one the hydration writes itself, as an `ERROR` does
+    /// (`Hydration::error`): a header of its kind, and the rows under it as
+    /// its run, so a side's node is always a record.
     ///
     /// # Errors
     ///
@@ -1004,7 +1003,9 @@ impl<'a> Hydration<'a> {
             self.entering = self.met.map(|facts| (kid.index, facts));
             let kind = ctx.stamped_kind(kid.grammar, kid.display);
             let draft = self.open_record(kind, HEADER_WORDS)?;
-            self.errors.push((draft, kid.index.get() + kid.count, kid.span()));
+            self.meet_under(cursor, kid)?;
+            self.finish(draft, kid.span(), parsed_side(None, None), KindId::ERROR)?;
+            return Ok(true);
         }
         Ok(read)
     }
@@ -1243,15 +1244,15 @@ impl<'a> Hydration<'a> {
     }
 
     /// The facts of the node `cursor` stands on (`Kid::at`), met by the
-    /// record open over it.
+    /// record open over it. An `ERROR`'s record is written as it is met
+    /// (`Hydration::error`).
     ///
     /// # Errors
     ///
-    /// What ending an `ERROR`'s record or opening one refuses.
+    /// What writing an `ERROR`'s record refuses.
     pub fn meet(&mut self, cursor: &TreeCursor<'_>) -> Result<crate::nodes::Kid, HydrateError> {
         let node = cursor.node();
         let kid = crate::nodes::Kid::of(&node, crate::read::index_of(cursor), crate::read::field_id(cursor));
-        self.leave_errors(kid.index.get())?;
         if let Some(tokens) = &mut self.tokens {
             tokens.meet(&kid, &node);
         }
@@ -1266,11 +1267,38 @@ impl<'a> Hydration<'a> {
         self.met = Some(facts);
         self.met_at = Some(kid.index);
         if kid.error() {
-            self.entering = Some((kid.index, facts));
-            let draft = self.open_record(KindId::ERROR, HEADER_WORDS)?;
-            self.errors.push((draft, kid.index.get() + kid.count, kid.span()));
+            self.error(&kid, &node, facts)?;
         }
         Ok(kid)
+    }
+
+    /// The record of the `ERROR` `node`, `kid` and `facts` what was read of
+    /// it: its text whole, so no node under it is met. What follows it is
+    /// indented by the levels that text opens net of those it closes, so its
+    /// record holds them as any other's does.
+    fn error(&mut self, kid: &crate::nodes::Kid, node: &crate::tree_sitter::Node<'_>, facts: NodeFacts) -> Result<Address, HydrateError> {
+        self.entering = Some((kid.index, facts));
+        let draft = self.open_record(KindId::ERROR, HEADER_WORDS)?;
+        let depth = self.depth_under(kid, node);
+        if let Some(run) = self.runs[..self.open].last_mut() {
+            run.depth += depth;
+        }
+        self.finish(draft, kid.span(), parsed_side(None, None), KindId::ERROR)?;
+        Ok(draft.at)
+    }
+
+    /// The levels the nodes under `node`, whose facts are `kid`, open net of
+    /// those they close (`Hydration::depth_of`), found by a walk of them only
+    /// where the grammar has depth members.
+    fn depth_under(&self, kid: &crate::nodes::Kid, node: &crate::tree_sitter::Node<'_>) -> i32 {
+        let mut depth = 0;
+        if kid.count > 1 && self.kinds.is_some_and(|kinds| kinds.has_depth_members()) {
+            let _ = crate::read::each_under::<std::convert::Infallible>(&mut node.walk(), |cursor| {
+                depth += self.depth_of(crate::read::grammar_id(&cursor.node()));
+                Ok(true)
+            });
+        }
+        depth
     }
 
     /// Where its holder routed the node the walk met last. One it keeps as a
@@ -1292,20 +1320,6 @@ impl<'a> Hydration<'a> {
         }
     }
 
-    /// Ends the record of each `ERROR` whose subtree ends at or before the
-    /// node at descendant `index`: the walk has left it, so its run holds
-    /// every node under it.
-    fn leave_errors(&mut self, index: u32) -> Result<(), HydrateError> {
-        while let Some(&(draft, end, span)) = self.errors.last() {
-            if end > index {
-                break;
-            }
-            self.errors.pop();
-            self.finish(draft, span, parsed_side(None, None), KindId::ERROR)?;
-        }
-        Ok(())
-    }
-
     /// Hands the facts of the source's bytes to its records' end, every
     /// token met.
     fn keep_facts(&mut self) {
@@ -1314,49 +1328,18 @@ impl<'a> Hydration<'a> {
         }
     }
 
-    /// Writes the row of every node under the one `cursor` stands on, which
-    /// holds `count` nodes counting itself: a subtree the walk does not
-    /// enter. The cursor ends where it started.
+    /// Writes the row of every node under the one `cursor` stands on, `kid`:
+    /// a subtree the walk does not enter. What an `ERROR` holds is its text
+    /// and gets none (`Hydration::error`). The cursor ends where it started.
     ///
     /// # Errors
     ///
     /// What writing a row refuses.
-    pub fn meet_under(&mut self, cursor: &mut TreeCursor<'_>, count: u32) -> Result<(), HydrateError> {
-        if count <= 1 || !cursor.goto_first_child() {
+    pub fn meet_under(&mut self, cursor: &mut TreeCursor<'_>, kid: &crate::nodes::Kid) -> Result<(), HydrateError> {
+        if kid.count <= 1 || kid.error() {
             return Ok(());
         }
-        let mut levels = 1;
-        let met = loop {
-            if let Err(refusal) = self.meet(cursor) {
-                break Err(refusal);
-            }
-            if cursor.goto_first_child() {
-                levels += 1;
-                continue;
-            }
-            while !cursor.goto_next_sibling() {
-                cursor.goto_parent();
-                levels -= 1;
-                if levels == 0 {
-                    return Ok(());
-                }
-            }
-        };
-        for _ in 0..levels {
-            cursor.goto_parent();
-        }
-        met
-    }
-
-    /// Writes the row of the node `cursor` stands on and of every node
-    /// under it: a subtree no walk enters. The cursor ends where it started.
-    ///
-    /// # Errors
-    ///
-    /// What writing a row refuses.
-    pub fn meet_whole(&mut self, cursor: &mut TreeCursor<'_>) -> Result<(), HydrateError> {
-        let kid = self.meet(cursor)?;
-        self.meet_under(cursor, kid.count)
+        crate::read::each_under(cursor, |cursor| self.meet(cursor).map(|kid| !kid.error()))
     }
 
     /// Sets the presence bit `bit` of word `word` of `draft` when `present`.
@@ -1390,13 +1373,6 @@ impl<'a> Hydration<'a> {
     /// What the arena refuses.
     pub fn finish(&mut self, draft: Draft, span: Span, side: SideRecord, kind: KindId) -> Result<Hydrated, HydrateError> {
         let opened = |open: &[OpenRun], at: Address| open.iter().rposition(|open| open.at == at);
-        while let Some(&(error, _, error_span)) = self.errors.last() {
-            if opened(&self.runs[..self.open], error.at) <= opened(&self.runs[..self.open], draft.at) {
-                break;
-            }
-            self.errors.pop();
-            self.finish(error, error_span, parsed_side(None, None), KindId::ERROR)?;
-        }
         let shape = self.tree.shape(kind);
         if shape.is_none() && kind != KindId::ERROR {
             return Err(ArenaError::Malformed { what: "a parsed record of a kind with no shape", word: u32::from(kind.0) }.into());
@@ -1404,14 +1380,13 @@ impl<'a> Hydration<'a> {
         let at = Some(self.tree.span(span)?);
         let found = opened(&self.runs[..self.open], draft.at);
         let names_read = if found.is_some() { self.read.is_some() } else { side.read.is_some() };
-        let held_by_error = !self.errors.is_empty();
         let side = match found {
             Some(found) => {
                 self.open = found;
                 let (holders, ended) = self.runs.split_at_mut(found);
                 let run = &mut ended[0];
                 run.close_to(u32::MAX);
-                run.leave_named_out(shape, held_by_error);
+                run.leave_named_out(shape);
                 run.number();
                 Self::end_apart(run, &mut self.starts, &mut self.apart, &mut *self.tree)?;
                 let from = self.placed.len();
@@ -1443,8 +1418,8 @@ impl<'a> Hydration<'a> {
                     }
                 }
                 let entries = run.written_run();
-                let node = run.facts.filter(|&facts| !run.states(facts, kind, held_by_error));
-                let record = SideRecord { at, parent, held_by_error, node, flanks, read: self.read, depth: run.depth, run: entries, at_site: run.at_site, ..side };
+                let node = run.facts.filter(|&facts| !run.states(facts, kind));
+                let record = SideRecord { at, parent, node, flanks, read: self.read, depth: run.depth, run: entries, at_site: run.at_site, ..side };
                 let at = record.write_in(&mut *self.tree);
                 run.entries = record.run;
                 at?
@@ -1538,7 +1513,7 @@ pub fn hydrate_wrapped<T: HydrateNode>(cursor: &mut TreeCursor<'_>, ctx: &mut Re
         if content.is_none() && !child.entry() {
             ctx.at = Some(child);
             content = Some(hydrate_value::<T>(cursor, ctx, records, shape));
-        } else if let Err(refusal) = records.meet_under(cursor, child.count) {
+        } else if let Err(refusal) = records.meet_under(cursor, &child) {
             break Err(refusal);
         }
         if !cursor.goto_next_sibling() {
@@ -1717,24 +1692,23 @@ pub fn hydrate_whole<N: HydrateNode>(cursor: &mut TreeCursor<'_>, ctx: &mut Read
 }
 
 /// The tree `cursor` walks, whose root is an `ERROR`, written into `into`
-/// as the error's record, which spans the whole source as any root does
-/// (`span_of`), its run holding every node under it, each record naming the
-/// read's own side record `read` and each node stamped with the kind `ctx`
-/// decides for it, as `hydrate_whole` stamps them: the record, which no
-/// reader reads.
+/// as the error's record (`Hydration::error`), which spans the whole source
+/// as any root does (`span_of`) and names the read's own side record `read`,
+/// with the facts of the source's bytes: the record, which no reader reads.
 ///
 /// # Errors
 ///
 /// What the hydration refuses; what it wrote before stays written.
-pub fn hydrate_error(cursor: &mut TreeCursor<'_>, ctx: &ReadCtx<'_>, read: Option<Address>, kinds: crate::trivia_table::SurfaceKinds, whitespace: &'static crate::render::WhitespaceTable, into: &mut dyn HydrateInto) -> Result<Option<Address>, HydrateError> {
+pub fn hydrate_error(cursor: &mut TreeCursor<'_>, ctx: &ReadCtx<'_>, read: Option<Address>, kinds: crate::trivia_table::SurfaceKinds, whitespace: &'static crate::render::WhitespaceTable, into: &mut dyn HydrateInto) -> Result<Address, HydrateError> {
     let records = &mut Hydration { read, kinds: Some(kinds), places: true, stamp: Some(ctx.decided_kind), text: ctx.source.as_bytes(), tokens: Some(crate::byte_facts::Tokens::new(ctx.source.as_bytes(), whitespace, ctx.read_options)), ..Hydration::new(into) };
     crate::read::goto(cursor, NodeIndex::ROOT);
-    records.meet_whole(cursor)?;
-    let root = records.errors.first_mut().map(|(draft, _, span)| {
-        *span = Span::whole(ctx.source);
-        draft.at
-    });
-    records.leave_errors(u32::MAX)?;
+    let (kid, node) = (crate::nodes::Kid::at(cursor), cursor.node());
+    if let Some(tokens) = &mut records.tokens {
+        tokens.meet(&kid, &node);
+    }
+    let facts = records.facts_of(&kid, &node);
+    let Span { start, end } = Span::whole(ctx.source);
+    let root = records.error(&crate::nodes::Kid { start, end, ..kid }, &node, facts)?;
     records.keep_facts();
     Ok(root)
 }
@@ -1778,7 +1752,7 @@ mod tests {
     /// Which entries of `run` its cells state in their place once it leaves
     /// out those of `shape`.
     fn left_out(mut run: OpenRun, shape: RecordShape) -> Vec<bool> {
-        run.leave_named_out(Some(shape), false);
+        run.leave_named_out(Some(shape));
         run.beside.iter().map(|beside| beside.in_cell).collect()
     }
 
@@ -1866,7 +1840,7 @@ mod tests {
             let mut run = run_naming(&(0..cells).map(|cell| (2 + cell, 0)).collect::<Vec<_>>());
             let start = std::time::Instant::now();
             for _ in 0..200 {
-                run.leave_named_out(Some(shape), false);
+                run.leave_named_out(Some(shape));
             }
             let took = start.elapsed();
             assert!(run.beside.iter().all(|beside| beside.in_cell));

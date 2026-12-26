@@ -1,7 +1,7 @@
 //! A parsed record keeps a row only for a node its cells cannot state. A
 //! record that holds an error, a missing node, a trivia row or a row inside a
-//! row keeps every row, as an extra and an `ERROR` and every record under one
-//! do. In any other record a
+//! row keeps every row, as an extra and every record under one do; an
+//! `ERROR` has none. In any other record a
 //! leaf a cell names has no row: its kind and span are its `TextRef`'s, its
 //! field its slot's, and it is named, except where those differ from the
 //! leaf's facts, as an aliased leaf's grammar kind, which its `TextRef` does
@@ -39,7 +39,7 @@ fn rows_against_cells<G: RecordGrammar + Copy, N: HydrateNode + RecordCells, S: 
             let kind = header_of(arena.words(holder, 1).expect("a header")[0]).0;
             let shape = N::shape(kind).unwrap_or_else(|| panic!("{name}: the record at {holder:?} names {kind:?}, a kind with no record shape"));
             let side = side_of(arena, holder);
-            let mut keeps_every_row = kind == KindId::ERROR || side.held_by_error || side.node.is_some_and(|facts| facts.extra || facts.holds_error);
+            let mut keeps_every_row = kind == KindId::ERROR || side.node.is_some_and(|facts| facts.extra || facts.holds_error);
             let mut above = side.parent;
             while let Some(parent) = above.filter(|_| !keeps_every_row) {
                 let up = side_of(arena, parent);

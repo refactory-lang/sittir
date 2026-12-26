@@ -30,7 +30,7 @@ fn within(arena: &dyn ArenaRead, at: Address) -> bool {
     let mut above = Some(at);
     while let Some(record) = above {
         let side = side_of(arena, record);
-        if kind_of(arena, record) == KindId::ERROR || side.held_by_error || side.node.is_some_and(|facts| facts.extra) {
+        if kind_of(arena, record) == KindId::ERROR || side.node.is_some_and(|facts| facts.extra) {
             return true;
         }
         above = side.parent;

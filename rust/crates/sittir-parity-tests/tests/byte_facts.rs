@@ -112,6 +112,21 @@ fn of_every_token(tree: &tree_sitter::Tree, source: &str, table: &WhitespaceTabl
     (lines, breaks, spelling)
 }
 
+/// Whether the last node with bytes of the `ERROR` `cursor` stands on, at
+/// some level, is of a kind whose text ends only at a line break, with none
+/// there.
+fn owes_break(cursor: &tree_sitter::TreeCursor<'_>, source: &str, options: &ResolvedOptions) -> bool {
+    let mut node = cursor.node();
+    if source[..Span::of(&node).range().end].ends_with('\n') {
+        return false;
+    }
+    while !options.kind_has(sittir_core::read::grammar_id(&node), KindFlags::LINE_TERMINATED) {
+        let Some(last) = (0..node.child_count()).rev().filter_map(|at| node.child(at)).find(|child| !Span::of(child).range().is_empty()) else { return false };
+        node = last;
+    }
+    true
+}
+
 /// Sources of `name` that hold tokens over several lines, beside each other
 /// and beside layout: strings of more than one node, comments that a node
 /// holds and that none does.
@@ -149,31 +164,44 @@ fn found_by_both<G: RecordGrammar + Copy, N: HydrateNode>(name: &str, grammar: G
 
 #[test]
 fn the_facts_of_a_source_s_bytes_are_those_a_look_at_every_token_finds_in_both_storages() {
-    fn check<G: RecordGrammar + Copy, N: HydrateNode>(name: &str, grammar: G, options: fn() -> ResolvedOptions) -> [usize; 3] {
-        let mut seen = [0; 3];
+    fn check<G: RecordGrammar + Copy, N: HydrateNode>(name: &str, grammar: G, options: fn() -> ResolvedOptions) -> [usize; 4] {
+        let mut seen = [0; 4];
         let sources = read_fixtures(name).into_iter().chain(over_several_lines(name).iter().map(|&source| source.to_owned()));
         for source in sources.flat_map(|source| spellings(&source)) {
             let facts = found_by_both::<G, N>(name, grammar, options, &source);
             let tree = sittir_parity_tests::parsed(grammar, options(), &source);
             let (lines, breaks, spelling) = of_every_token(tree.tree(), &source, G::WHITESPACE, &options());
             assert_eq!(facts.spelling(), spelling, "{name} {source:?}");
-            let mut cursor = tree.tree().walk();
+            let (mut cursor, mut owing, mut errors_to) = (tree.tree().walk(), BTreeSet::new(), 0);
             for index in (0..descendant_count(&tree.tree().root_node())).map(NodeIndex::new) {
                 goto(&mut cursor, index);
                 let span = Kid::at(&cursor).span();
                 assert!(facts.lines(span).iter().eq(lines.range(span.start.min(span.end)..span.end).filter(|&&line| line > span.start)), "{name} {source:?}: the lines at {span:?}: {:?}, not {lines:?}", facts.lines(span));
                 assert!(facts.breaks(span).iter().eq(breaks.range(span.start.min(span.end)..span.end)), "{name} {source:?}: the breaks at {span:?}: {:?}, not {breaks:?}", facts.breaks(span));
+                let outermost = Kid::at(&cursor).error() && index.0 >= errors_to;
+                if outermost {
+                    errors_to = index.0 + Kid::at(&cursor).count;
+                }
+                let owes = outermost && owes_break(&cursor, &source, &options());
+                assert!(!owes || facts.owes_break(span), "{name} {source:?}: the ERROR at {span:?} owes the line break after it");
+                owing.extend(owes.then_some(span.end));
                 seen[0] += 1;
                 seen[1] += usize::from(!facts.lines(span).is_empty());
                 seen[2] += usize::from(!facts.breaks(span).is_empty());
             }
+            let owed = (0..=narrow(source.len())).filter(|&end| facts.owes_break(Span { start: 0, end }));
+            assert!(owed.eq(owing.iter().copied()), "{name} {source:?}: the ERRORs that owe a line break end at {owing:?}");
+            seen[3] += owing.len();
         }
         seen
     }
-    for (name, [nodes, lines, breaks]) in every_grammar_read!(check) {
-        eprintln!("{name}: {nodes} nodes, {lines} over a line inside a token, {breaks} over a break inside one");
+    let mut owed = 0;
+    for (name, [nodes, lines, breaks, owing]) in every_grammar_read!(check) {
+        eprintln!("{name}: {nodes} nodes, {lines} over a line inside a token, {breaks} over a break inside one, {owing} ERRORs that owe a line break");
+        owed += owing;
         assert_eq!(lines > 0 && breaks > 0, !over_several_lines(name).is_empty(), "{name}: whether some source holds a token over several lines");
     }
+    assert!(owed > 0, "some ERROR ends in a line comment");
 }
 
 /// The lines of `source` that begin inside a token, as both storages answer.

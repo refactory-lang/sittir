@@ -1438,14 +1438,15 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     /// leaves a wider seam standing: the gap takes the larger of the two. A
     /// line-terminated entry's break is held as such. At the render's end
     /// (nothing is written after, `more` is false) only the held break
-    /// remains. Text that ended in a line-terminated token holds a break no
-    /// run may share: one break of the held seam is written first, and the
-    /// runs start the next line.
+    /// remains. Text that ended in a line-terminated token owes a break no
+    /// run may share, whatever gap is held there, a document's own end
+    /// included: one break is written first, and the runs start the next
+    /// line.
     fn write_deferred(&mut self, more: bool) {
         if self.deferring.is_some() || self.deferred.is_empty() {
             return;
         }
-        if self.line_end_held == Some(crate::render::LineHold::Terminated) && self.held_breaks() && !self.at_line_start() {
+        if self.line_end_held == Some(crate::render::LineHold::Terminated) && !self.at_line_start() {
             let text = self.payload_text(Payload { set: LayoutKinds::NEWLINE, pick: LayoutKinds::NEWLINE });
             self.write_text(text.as_bytes());
             self.line_end_held = None;
@@ -1867,9 +1868,10 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     /// so no gap after the token stands for it. So does a line-terminated
     /// entry's break, since without that break what follows would read as
     /// the entry's text, but not at a document's end (its `After` edge),
-    /// where nothing follows; a break the line already ended satisfies one
-    /// line break of the edge. A line continuation held at that gap already
-    /// ends the line, so it stands.
+    /// where only the root's trailing entries follow, which start a new line
+    /// all the same (`write_deferred`); a break the line already ended
+    /// satisfies one line break of the edge. A line continuation held at that
+    /// gap already ends the line, so it stands.
     fn render_flank(&mut self, side: crate::options::Side, arm: crate::types::KindId, strength: SeamStrength) {
         let Some(table) = self.table else {
             return;
@@ -2343,18 +2345,21 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
     fn end_lines_after(&mut self, coord: crate::slot::NodeIdOrCoordinate<'_>) {
         let sources = self.sources;
         let stamp = crate::render::RenderSink::stamp_of(self, coord);
-        let mut first = true;
+        let (mut first, mut error) = (true, false);
         if let Some(sources) = sources {
             sources.for_each_edge_level(coord, crate::options::Side::After, &mut |level| {
                 let kind = match (first, stamp) {
                     (true, Some(stamp)) => stamp,
                     _ => level.grammar,
                 };
-                first = false;
+                (first, error) = (false, level.grammar == crate::types::KindId::ERROR);
                 crate::render::RenderSink::end_line_after(self, kind);
             });
             if let Some(kind) = sources.spelled_end_kind(coord) {
                 crate::render::RenderSink::end_line_after(self, kind);
+            }
+            if error && coord.span(sources).zip(sources.byte_facts(coord)).is_some_and(|(span, facts)| facts.owes_break(span)) {
+                crate::render::RenderSink::hold_line_end(self, crate::render::LineHold::Terminated);
             }
         }
         if first {
@@ -4196,6 +4201,24 @@ mod strength_tests {
         w.hold_line_end(crate::render::LineHold::Terminated);
         w.finish().unwrap();
         assert_eq!(String::from_utf8_lossy(&out), "// c");
+    }
+
+    #[test]
+    fn a_trailing_entry_after_a_documents_last_line_comment_starts_a_new_line() {
+        let end = |gap: KindId, more: bool| {
+            let mut out = Vec::new();
+            let mut w = SpacingWriter::new(&mut out, WordMatcher::default_ident()).with_table(&TABLE).with_document(true);
+            w.text("// c").unwrap();
+            w.hold_line_end(crate::render::LineHold::Terminated);
+            w.render_flank(crate::options::Side::After, gap, SeamStrength::Declared);
+            if more {
+                w.defer_trailing(&mut |w| w.text("/* d */")).unwrap();
+            }
+            w.finish().unwrap();
+            String::from_utf8(out).unwrap()
+        };
+        assert_eq!((end(KindId(1), false), end(KindId(1), true)), ("// c".to_owned(), "// c\n/* d */".to_owned()));
+        assert_eq!((end(KindId(4), false), end(KindId(4), true)), ("// c\n\n".to_owned(), "// c\n/* d */\n\n".to_owned()));
     }
 
     #[test]

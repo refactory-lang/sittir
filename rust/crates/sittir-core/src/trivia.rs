@@ -316,7 +316,9 @@ impl TriviaText {
     /// an entry's text ends its line, so the line breaks that end it are
     /// layout (`RenderSink::layout_text_bytes`); an `ERROR`'s are layout
     /// between the tokens it holds, by the `facts` of its bytes
-    /// (`RenderSink::error_text_bytes`), and without those its own.
+    /// (`RenderSink::error_text_bytes`), which also say whether what follows
+    /// it starts a new line (`ByteFacts::owes_break`), and without those its
+    /// own.
     /// A `\r` that ends the text of either belongs to the break after it
     /// (`line_endings::without_swallowed_cr`).
     pub(crate) fn write(kind: KindId, text: &[u8], facts: Option<&crate::byte_facts::ByteFacts>, w: &mut dyn RenderSink) -> RenderResult {
@@ -325,10 +327,12 @@ impl TriviaText {
             if !text.is_empty() {
                 w.join_arm(crate::render::JoinArm::NEXT);
             }
-            return match facts {
-                Some(facts) => w.error_text_bytes(text, facts),
-                None => w.text(text),
-            };
+            let Some(facts) = facts else { return w.text(text) };
+            w.error_text_bytes(text, facts)?;
+            if facts.owes_break(crate::types::Span::whole(text)) {
+                w.hold_line_end(crate::render::LineHold::Terminated);
+            }
+            return Ok(());
         }
         w.edge(kind, Side::Before, None);
         w.layout_text(text)?;

@@ -27,7 +27,7 @@ pub struct BackerParity {
 /// its children, their parents and its edges, and, for a node with a
 /// record, whether each leaf and unit cell of it names one of its rows
 /// (`cells_name_rows`). A node of the tree the records answer no node for
-/// differs.
+/// differs, but for one its holder writes itself (`AlignedKids::fixed`).
 ///
 /// # Errors
 ///
@@ -87,8 +87,8 @@ pub fn runs_agree<G: RecordGrammar, N: RecordCells>(parsed: &Records<'_, G>, roo
 pub struct AlignedKids {
     /// Each child the read holds, as the records list it and as the tree does.
     pub held: Vec<(crate::nodes::Kid, crate::nodes::Kid)>,
-    /// Each child of the tree its holder's template writes, which the
-    /// records don't list.
+    /// Each child of the tree its holder's template writes, and each of an
+    /// `ERROR`, which is its text: the records don't list them.
     pub fixed: Vec<crate::nodes::Kid>,
     /// The first child of either that the other has no place for.
     pub apart: Option<crate::nodes::Kid>,
@@ -99,8 +99,8 @@ pub struct AlignedKids {
 /// unit by its kind and its slot route, as one of its holder's units in any
 /// order, since the records list a holder's units and flags as its render
 /// body writes its slots and the source may write them in another; and a
-/// child the holder routes as a fixed token or a separator as one the
-/// records don't list. A holder read without routing its children, an
+/// child the holder routes as a fixed token or a separator, or that an
+/// `ERROR` holds, as one the records don't list. A holder read without routing its children, an
 /// envelope, holds its content in its slot. A unit either side has and the
 /// other lacks is apart.
 pub fn aligned_kids<G: crate::engine::EngineGrammar>(grammar: G, records: &mut dyn crate::nodes::Nodes<'_>, run: NodeIndex, tree: &mut dyn crate::nodes::Nodes<'_>, row: NodeIndex) -> AlignedKids {
@@ -122,7 +122,7 @@ pub fn aligned_kids<G: crate::engine::EngineGrammar>(grammar: G, records: &mut d
         } else if let Some(at) = unit {
             aligned.held.push((units[at], *kid));
             taken[at] = true;
-        } else if matches!(route(kid), Some(Route::Layout | Route::Separator { .. })) {
+        } else if at.error() || matches!(route(kid), Some(Route::Layout | Route::Separator { .. })) {
             aligned.fixed.push(*kid);
         } else {
             aligned.apart = aligned.apart.or(Some(*kid));

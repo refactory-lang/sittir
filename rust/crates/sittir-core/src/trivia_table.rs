@@ -388,6 +388,13 @@ impl SurfaceKinds {
         self.indent != KindId::BLANK || self.dedent != KindId::BLANK
     }
 
+    /// The levels a node of `kind` opens (1), closes (-1) or neither: a
+    /// depth member's.
+    #[must_use]
+    pub(crate) fn depth_of(&self, kind: KindId) -> i32 {
+        if self.is_depth_member(kind) { i32::from(kind == self.indent) - i32::from(kind == self.dedent) } else { 0 }
+    }
+
     /// Whether a node of `kind` has an inside, a side its extras and
     /// `ERROR`s are kept on: a unit has none, and renders as its source.
     #[must_use]
@@ -468,7 +475,7 @@ impl DepthMembers {
     /// Counts `kid`, the next node in preorder, when it is a depth member.
     fn meet(&mut self, kid: &Kid, kinds: SurfaceKinds) {
         if kinds.is_depth_member(kid.grammar) {
-            let net = self.net.last().copied().unwrap_or(0) + i32::from(kid.grammar == kinds.indent) - i32::from(kid.grammar == kinds.dedent);
+            let net = self.net.last().copied().unwrap_or(0) + kinds.depth_of(kid.grammar);
             self.at.push(kid.index);
             self.net.push(net);
         }

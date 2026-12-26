@@ -82,7 +82,7 @@ pub fn structure(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn:
     }
     let hydrate = if leaf {
         struct_impl(ident, &quote! {
-            records.meet_under(cursor, __at.count)?;
+            records.meet_under(cursor, &__at)?;
             ::core::result::Result::Ok(::sittir_core::arena::Hydrated::Leaf { kind: __stored_kind(&__node), row: index, span: ::sittir_core::types::Span { start: __at.start, end: __at.end } })
         })
     } else if let Some(pattern) = &attrs.interior {
@@ -209,7 +209,7 @@ fn routed(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn::Result
                     _ => false,
                 };
                 if !__entered {
-                    if let ::core::result::Result::Err(refusal) = records.meet_under(cursor, __child.count) {
+                    if let ::core::result::Result::Err(refusal) = records.meet_under(cursor, &__child) {
                         break 'walk ::core::result::Result::Err(refusal);
                     }
                 }
@@ -264,7 +264,7 @@ fn interior(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>], _pattern: &L
     let end = record_end(&quote!(::core::option::Option::None), &quote!(::core::option::Option::None));
     Ok(quote! {
         #start
-        records.meet_under(cursor, __at.count)?;
+        records.meet_under(cursor, &__at)?;
         let base = ::sittir_core::types::Span::of(&__node).start;
         match __INTERIOR.captures(ctx.text(&__node)) {
             ::core::option::Option::Some(captures) => {
@@ -338,7 +338,7 @@ pub fn choice(ident: &Ident, variants: &[WireVariant<'_>], codec_only: bool) -> 
         let value = match (variant.payload, &variant.first) {
             (Some(payload), _) => quote!(<#payload as ::sittir_core::arena::HydrateNode>::hydrate(cursor, ctx, records)),
             (None, Some(first)) => quote! {
-                records.meet_under(cursor, ctx.current(cursor).count)?;
+                records.meet_under(cursor, &ctx.current(cursor))?;
                 ::core::result::Result::Ok(::sittir_core::arena::Hydrated::Unit { kind: #first, row: ::core::option::Option::Some(__rt::index_of(cursor)) })
             },
             (None, None) => continue,
@@ -400,7 +400,7 @@ pub fn members(ident: &Ident) -> TokenStream {
             ) -> ::core::result::Result<::sittir_core::arena::Hydrated, ::sittir_core::arena::HydrateError> {
                 let at = ctx.current(cursor);
                 let member = __resolve(&mut __rt::LentCursor::new(cursor, ctx.source.as_bytes()), &at).ok_or(__rt::ReadError::Unspelled { kind: at.grammar, index: at.index })?;
-                records.meet_under(cursor, at.count)?;
+                records.meet_under(cursor, &at)?;
                 ::core::result::Result::Ok(::sittir_core::arena::Hydrated::Unit { kind: __id(&member), row: ::core::option::Option::Some(at.index) })
             }
         }

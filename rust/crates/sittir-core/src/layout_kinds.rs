@@ -174,6 +174,14 @@ impl Flanks {
         Self { before: kind(text.get(..start as usize)), after: kind(text.get(end as usize..)) }
     }
 
+    /// The flanks beside all of `text` but the whitespace at its two ends:
+    /// those of a source that is one `ERROR`, whose text is all it holds.
+    #[must_use]
+    pub(crate) fn around(text: &[u8]) -> Self {
+        let end = crate::types::narrow(crate::utf8::trim_end(text).len());
+        Self::beside(text, crate::types::narrow(text.len() - crate::utf8::trim_start(text).len()).min(end), end)
+    }
+
     /// The flanks as one word, as a side record and the wire hold them: the
     /// before kind in the low `BITS` bits, the after kind in the next.
     #[must_use]

@@ -31,6 +31,16 @@ const HOLDING_TOKENS = {
 	go: (n: string, t: string) => ['package main', '', 'func f() {', '\tg(;', `\ts := \`p${t}q\``, '', 'func h() {}', ''].join(n)
 } as const;
 
+/** A comment that goes on to the end of its line, and one that can stand after it. */
+const COMMENTS = {
+	rust: ['fn f() {}', '// c', '/* d */'],
+	typescript: ['f();', '// c', '/* d */'],
+	go: ['package a', '// c', '/* d */'],
+	csharp: ['int a;', '// c', '/* d */'],
+	python: ['a = 1', '# c', '# d'],
+	scm: ['(a)', '; c', '; d']
+} as const;
+
 const UNCLOSED = {
 	go: {
 		source: 'package a\n"abc\n\nvar t = 1\nvar u = 2\n',
@@ -59,6 +69,43 @@ describe.each(['object', 'arena'] as const)('a source that does not parse, in %s
 			expect(errors.some((error: string) => error.includes(own))).toBe(true);
 			expect(String(engine.render(root))).toBe(source(newline, own));
 		});
+	});
+
+	describe.each(Object.entries(COMMENTS))('%s: what is put after a file that ends in a line comment', (grammar, [item, line, added]) => {
+		it.each([
+			['after its last item', `${item}\n${line}`],
+			['beside its last item', `${item} ${line}`],
+			['after text that does not parse', `${item}\n) ${line}`],
+			['alone', line]
+		])('starts a new line, the comment %s', async (_, source) => {
+			const engine = await open(grammar, '\n');
+			const root = engine.parse(source);
+			const after = (trailing: readonly unknown[]) => String(engine.render(root.$trivia.with({ trailing })));
+			expect(after([])).toBe(source);
+			expect(after([added]).trimEnd()).toBe(`${source}\n${added}`);
+		});
+	});
+
+	it('starts a new line after a comment that only a token the parser added follows', async () => {
+		const engine = await open('rust', '\n');
+		const root = engine.parse('let x = 1 // c');
+		expect(root.$errors.map(({ kind }: { kind: string }) => kind)).toEqual(['missing']);
+		expect(String(engine.render(root.$trivia.with({ trailing: ['/* d */'] })))).toBe('let x = 1 // c\n/* d */');
+	});
+
+	it('starts a new line after an ERROR that ends in a line comment, in a side and as a whole file', async () => {
+		const python = await open('python', '\n');
+		const source = 'a = 1\n( x try:\n  a\nelse:\n  b # c';
+		const root = python.parse(source);
+		const [statement] = root.statements();
+		const [, error] = statement.$trivia.trailing();
+		expect([python.isErrorNode(error), String(error)]).toEqual([true, '( x try:\n  a\nelse:\n  b # c']);
+		expect(String(python.render(root.$trivia.with({ trailing: ['# d'] }))).trimEnd()).toBe(`${source}\n# d`);
+		const rust = await open('rust', '\n');
+		const whole = rust.parse('impl A {\n  const default fn b() {\n    // c');
+		expect(rust.isErrorNode(whole)).toBe(true);
+		whole.$trivia.trailing('/* d */');
+		expect(String(rust.render(whole))).toBe('impl A {\n  const default fn b() {\n    // c\n/* d */');
 	});
 
 	it('moves the lines between the tokens an ERROR holds with the node around it, and none inside a token', async () => {

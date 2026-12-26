@@ -965,11 +965,15 @@ pub trait Backing<G: EngineGrammar>: Sized {
     /// The flanks of the source's root (`layout_kinds::Flanks`), beside its
     /// first and its last child, found through `nodes`, that is an item, an
     /// extra or an `ERROR`: a separator and a token its own template writes
-    /// are none. None for a root a write gave its inner side, whose entries no
+    /// are none. A root that is an `ERROR` has them beside its text. None
+    /// for a root a write gave its inner side, whose entries no
     /// gap of the source lies beside.
     fn flanks(&self, nodes: &mut Navigation<'_>) -> crate::layout_kinds::Flanks {
         if self.written_side(NodeIndex::ROOT, TriviaSide::Inner).is_some() {
             return crate::layout_kinds::Flanks::default();
+        }
+        if nodes.kid(NodeIndex::ROOT).error() {
+            return crate::layout_kinds::Flanks::around(self.source().as_bytes());
         }
         let routed = self.routed(nodes, NodeIndex::ROOT);
         let unrouted;
@@ -2803,7 +2807,8 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
     /// it spells them (`nodes::spelled_end`).
     fn spelled_end_kind(&mut self, at: Named) -> Option<KindId> {
         let kid = self.named_kid(at)?;
-        let end = crate::nodes::spelled_end(&mut self.nodes, &kid);
+        let options = self.tree.options();
+        let end = crate::nodes::spelled_end(&mut self.nodes, &kid, &|kind| options.kind_has(kind, crate::options::KindFlags::LINE_TERMINATED));
         (end.index != kid.index).then_some(end.grammar)
     }
 
@@ -3287,7 +3292,7 @@ impl<G: EngineGrammar> Engine<G> {
         let mut ctx = crate::read::ReadCtx::new(source.as_bytes(), crate::types::TreeId(0), grammar.decided_kind()).with_read_options(&self.options);
         let root = if root.is_error() {
             let root = match crate::arena::hydrate_error(&mut tree.walk(), &ctx, Some(read), grammar.surface_kinds(), G::WHITESPACE, &mut writer) {
-                Ok(root) => root,
+                Ok(root) => Some(root),
                 Err(refusal) => return Err(refused(writer, refusal)),
             };
             writer.finish(entry, root).map_err(|refusal| refusal.to_string())?;

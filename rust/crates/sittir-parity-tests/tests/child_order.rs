@@ -7,8 +7,8 @@
 //!
 //! The slot walk (`slots_into`) gives a record with an empty run the
 //! children and siblings the run-walking reader gives it, and a record with
-//! a run the children its run lists beside extras, `ERROR`s and their
-//! children and `MISSING` tokens; a cursor over the slot walk pages through
+//! a run the children its run lists beside extras, `ERROR`s and `MISSING`
+//! tokens; a cursor over the slot walk pages through
 //! a tree's descendants as the run walk's descendant cursor does; each slot
 //! answers a query as `slot_into` reads it; an absent slot and an empty list
 //! hold nothing and are available; and a read fills each slot as its build
@@ -728,8 +728,7 @@ fn a_query_answers_each_slot_as_slot_into_reads_it() {
 /// describes by that row's index, and another unit, flag or count by its
 /// place among the run walk's units; each pair's kind, field and named flag
 /// is compared. A child the run walk alone lists is set aside as what the
-/// run holds it as: an extra, an `ERROR`, a child of an `ERROR` or a
-/// `MISSING` token. The first map is the findings: a child the run walk does
+/// run holds it as: an extra, an `ERROR` or a `MISSING` token. The first map is the findings: a child the run walk does
 /// not list where the slot walk does, another child only the run walk
 /// lists, and a pair whose facts differ but for the parser's facts a row or
 /// a record keeps (`SideRecord::node`). The second counts what was compared
@@ -771,8 +770,6 @@ fn run_walk_against_slot_walk<G: RecordGrammar + Copy, N: HydrateNode + RecordCe
                     "an extra"
                 } else if G::kind_name(kid.grammar) == "ERROR" {
                     "an ERROR"
-                } else if holder_kind == "ERROR" {
-                    "a child of an ERROR"
                 } else if nodes.missing(kid.index) {
                     "a MISSING token"
                 } else {
@@ -828,7 +825,7 @@ fn run_walk_against_slot_walk<G: RecordGrammar + Copy, N: HydrateNode + RecordCe
 /// A record with a run lists, by its run, the children its slots hold, in
 /// the same order and with the same kind, field and named flag but for the
 /// parser's facts a row or record keeps, beside only extras, `ERROR`s and
-/// their children and `MISSING` tokens: on every fixture of the eight
+/// `MISSING` tokens: on every fixture of the eight
 /// grammars, malformed sources included where a grammar has them, Java's
 /// creations, and the run witnesses (`RUN_WITNESSES`): each keyword read as
 /// an identifier is a leaf a row describes, and the list's comments are its
