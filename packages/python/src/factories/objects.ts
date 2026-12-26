@@ -20633,24 +20633,33 @@ export function objectCaseParenthesizedPattern$with$pattern(this: WithMembers, .
 
 export function buildTypeParamTypeVar<
 	NameSlot extends T.TypeParamTypeVar.Config['name'],
-	BoundsSlot extends T.TypeParamTypeVar.Config['bounds']
+	BoundsSlot extends T.TypeParamTypeVar.Config['bounds'],
+	DefaultSlot extends T.TypeParamTypeVar.Config['default']
 >(
-	config: RefusingConfig<T.TypeParamTypeVar.Config, { name: NameSlot; bounds: BoundsSlot }, T.TypeParamTypeVar>
+	config: RefusingConfig<
+		T.TypeParamTypeVar.Config,
+		{ name: NameSlot; bounds: BoundsSlot; default: DefaultSlot },
+		T.TypeParamTypeVar
+	>
 ): T.TypeParamTypeVar.Bound;
 export function buildTypeParamTypeVar(config: T.TypeParamTypeVar.Config): T.TypeParamTypeVar.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeParamTypeVar, [config]);
 	const _name = config.name;
 	const _bounds = wrapHoisted(config.bounds, (v: never) => buildType(v), TSKindId.Type);
+	const _default = wrapHoisted(config.default, (v: never) => buildType(v), TSKindId.Type);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'type_param_type_var', { name: _name, bounds: _bounds });
+	if (handle !== undefined)
+		admitChildren(handle, 'type_param_type_var', { name: _name, bounds: _bounds, default: _default });
 	const node = {
 		$type: TSKindId.TypeParamTypeVar as const,
 		_name,
 		_bounds,
+		_default,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		name: objectTypeParamTypeVar$name,
 		bounds: objectTypeParamTypeVar$bounds,
+		default: objectTypeParamTypeVar$default,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -20663,7 +20672,12 @@ export function buildTypeParamTypeVar(config: T.TypeParamTypeVar.Config): T.Type
 		[WITH]: buildTypeParamTypeVar$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { name: objectTypeParamTypeVar$with$name, bounds: objectTypeParamTypeVar$with$bounds, [RECEIVER]: node };
+	node.$with = {
+		name: objectTypeParamTypeVar$with$name,
+		bounds: objectTypeParamTypeVar$with$bounds,
+		default: objectTypeParamTypeVar$with$default,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.TypeParamTypeVar.Bound;
 }
@@ -20696,6 +20710,26 @@ function buildTypeParamTypeVar$with(node: Held, setter: string, args: readonly u
 				[TSKindId.Type],
 				[]
 			);
+		case 'default':
+			return hoistedWith(
+				node,
+				'default',
+				'_default',
+				'content',
+				true,
+				false,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (value?: Admit<NonNullable<T.TypeParamTypeVar.Config>['default']>) =>
+						rebuilt(node, handle, () => buildTypeParamTypeVar({ ...config, default: value }))
+					),
+				undefined,
+				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildType(v), TSKindId.Type)),
+				[TSKindId.Type],
+				[]
+			);
 	}
 	throw new Error(`type_param_type_var has no $with.${setter}`);
 }
@@ -20706,26 +20740,44 @@ const objectTypeParamTypeVar$bounds$hops: readonly HoistHop[] = [objectHop('cont
 export function objectTypeParamTypeVar$bounds(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return hoistRead(objectSlot(this, '_bounds'), objectTypeParamTypeVar$bounds$hops, false);
 }
+const objectTypeParamTypeVar$default$hops: readonly HoistHop[] = [objectHop('content', '_content', false)];
+export function objectTypeParamTypeVar$default(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(objectSlot(this, '_default'), objectTypeParamTypeVar$default$hops, false);
+}
 export function objectTypeParamTypeVar$with$name(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'name', args);
 }
 export function objectTypeParamTypeVar$with$bounds(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'bounds', args);
 }
+export function objectTypeParamTypeVar$with$default(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'default', args);
+}
 
-export function buildTypeParamTypeVarTuple<V extends Admit<T.Identifier>>(
-	value: V & RefuseUndeclared<V, RefusedWordsAt<T.TypeParamTypeVarTuple, 'name'>>
+export function buildTypeParamTypeVarTuple<
+	NameSlot extends T.TypeParamTypeVarTuple.Config['name'],
+	DefaultSlot extends T.TypeParamTypeVarTuple.Config['default']
+>(
+	config: RefusingConfig<
+		T.TypeParamTypeVarTuple.Config,
+		{ name: NameSlot; default: DefaultSlot },
+		T.TypeParamTypeVarTuple
+	>
 ): T.TypeParamTypeVarTuple.Bound;
-export function buildTypeParamTypeVarTuple(value: Admit<T.Identifier>): T.TypeParamTypeVarTuple.Bound {
-	const _name = value;
+export function buildTypeParamTypeVarTuple(config: T.TypeParamTypeVarTuple.Config): T.TypeParamTypeVarTuple.Bound {
+	currentHandle()?.admit?.(TSKindId.TypeParamTypeVarTuple, [config]);
+	const _name = config.name;
+	const _default = wrapHoisted(config.default, (v: never) => buildType(v), TSKindId.Type);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'type_param_type_var_tuple', { name: _name });
+	if (handle !== undefined) admitChildren(handle, 'type_param_type_var_tuple', { name: _name, default: _default });
 	const node = {
 		$type: TSKindId.TypeParamTypeVarTuple as const,
 		_name,
+		_default,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		name: objectTypeParamTypeVarTuple$name,
+		default: objectTypeParamTypeVarTuple$default,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -20734,20 +20786,46 @@ export function buildTypeParamTypeVarTuple(value: Admit<T.Identifier>): T.TypePa
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[INPUT]: config,
 		[WITH]: buildTypeParamTypeVarTuple$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { name: objectTypeParamTypeVarTuple$with$name, [RECEIVER]: node };
+	node.$with = {
+		name: objectTypeParamTypeVarTuple$with$name,
+		default: objectTypeParamTypeVarTuple$with$default,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.TypeParamTypeVarTuple.Bound;
 }
 
 function buildTypeParamTypeVarTuple$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
+	const config = node[INPUT] as T.TypeParamTypeVarTuple.Config;
 	switch (setter) {
 		case 'name':
 			return applySetter(args, (value: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildTypeParamTypeVarTuple(value))
+				rebuilt(node, handle, () => buildTypeParamTypeVarTuple({ ...config, name: value }))
+			);
+		case 'default':
+			return hoistedWith(
+				node,
+				'default',
+				'_default',
+				'content',
+				true,
+				false,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (value?: Admit<NonNullable<T.TypeParamTypeVarTuple.Config>['default']>) =>
+						rebuilt(node, handle, () => buildTypeParamTypeVarTuple({ ...config, default: value }))
+					),
+				undefined,
+				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildType(v), TSKindId.Type)),
+				[TSKindId.Type],
+				[]
 			);
 	}
 	throw new Error(`type_param_type_var_tuple has no $with.${setter}`);
@@ -20755,23 +20833,37 @@ function buildTypeParamTypeVarTuple$with(node: Held, setter: string, args: reado
 export function objectTypeParamTypeVarTuple$name(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_name');
 }
+const objectTypeParamTypeVarTuple$default$hops: readonly HoistHop[] = [objectHop('content', '_content', false)];
+export function objectTypeParamTypeVarTuple$default(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(objectSlot(this, '_default'), objectTypeParamTypeVarTuple$default$hops, false);
+}
 export function objectTypeParamTypeVarTuple$with$name(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'name', args);
 }
+export function objectTypeParamTypeVarTuple$with$default(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'default', args);
+}
 
-export function buildTypeParamParamSpec<V extends Admit<T.Identifier>>(
-	value: V & RefuseUndeclared<V, RefusedWordsAt<T.TypeParamParamSpec, 'name'>>
+export function buildTypeParamParamSpec<
+	NameSlot extends T.TypeParamParamSpec.Config['name'],
+	DefaultSlot extends T.TypeParamParamSpec.Config['default']
+>(
+	config: RefusingConfig<T.TypeParamParamSpec.Config, { name: NameSlot; default: DefaultSlot }, T.TypeParamParamSpec>
 ): T.TypeParamParamSpec.Bound;
-export function buildTypeParamParamSpec(value: Admit<T.Identifier>): T.TypeParamParamSpec.Bound {
-	const _name = value;
+export function buildTypeParamParamSpec(config: T.TypeParamParamSpec.Config): T.TypeParamParamSpec.Bound {
+	currentHandle()?.admit?.(TSKindId.TypeParamParamSpec, [config]);
+	const _name = config.name;
+	const _default = wrapHoisted(config.default, (v: never) => buildType(v), TSKindId.Type);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'type_param_param_spec', { name: _name });
+	if (handle !== undefined) admitChildren(handle, 'type_param_param_spec', { name: _name, default: _default });
 	const node = {
 		$type: TSKindId.TypeParamParamSpec as const,
 		_name,
+		_default,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		name: objectTypeParamParamSpec$name,
+		default: objectTypeParamParamSpec$default,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -20780,20 +20872,46 @@ export function buildTypeParamParamSpec(value: Admit<T.Identifier>): T.TypeParam
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[INPUT]: config,
 		[WITH]: buildTypeParamParamSpec$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { name: objectTypeParamParamSpec$with$name, [RECEIVER]: node };
+	node.$with = {
+		name: objectTypeParamParamSpec$with$name,
+		default: objectTypeParamParamSpec$with$default,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.TypeParamParamSpec.Bound;
 }
 
 function buildTypeParamParamSpec$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
+	const config = node[INPUT] as T.TypeParamParamSpec.Config;
 	switch (setter) {
 		case 'name':
 			return applySetter(args, (value: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildTypeParamParamSpec(value))
+				rebuilt(node, handle, () => buildTypeParamParamSpec({ ...config, name: value }))
+			);
+		case 'default':
+			return hoistedWith(
+				node,
+				'default',
+				'_default',
+				'content',
+				true,
+				false,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (value?: Admit<NonNullable<T.TypeParamParamSpec.Config>['default']>) =>
+						rebuilt(node, handle, () => buildTypeParamParamSpec({ ...config, default: value }))
+					),
+				undefined,
+				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildType(v), TSKindId.Type)),
+				[TSKindId.Type],
+				[]
 			);
 	}
 	throw new Error(`type_param_param_spec has no $with.${setter}`);
@@ -20801,8 +20919,15 @@ function buildTypeParamParamSpec$with(node: Held, setter: string, args: readonly
 export function objectTypeParamParamSpec$name(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_name');
 }
+const objectTypeParamParamSpec$default$hops: readonly HoistHop[] = [objectHop('content', '_content', false)];
+export function objectTypeParamParamSpec$default(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(objectSlot(this, '_default'), objectTypeParamParamSpec$default$hops, false);
+}
 export function objectTypeParamParamSpec$with$name(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'name', args);
+}
+export function objectTypeParamParamSpec$with$default(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'default', args);
 }
 
 export function buildParenthesizedPattern<V extends Admit<Exclude<T.Pattern, T.ListSplatPattern>>>(

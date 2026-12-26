@@ -171,3 +171,83 @@ print async_, await_
             (identifier)
             (identifier)))))
     (newline)))
+
+================================================================================
+Type parameters with defaults
+================================================================================
+
+def f[T = int, U: str = "x"](): pass
+
+class C[*Ts = *tuple[int], **P = [int, str]]: pass
+
+type A[T = None] = list[T]
+
+--------------------------------------------------------------------------------
+
+(module
+  (function_definition
+    (identifier)
+    (type_params
+      (type_params_items
+        (type_param_type_var
+          (identifier)
+          (type
+            (identifier)))
+        (type_param_type_var
+          (identifier)
+          (type
+            (identifier))
+          (type
+            (string
+              (string_start)
+              (string_content
+                (string_fragment))
+              (string_end))))))
+    (parameters)
+    (suite_inline
+      (simple_statements_elements
+        (pass_statement))
+      (newline)))
+  (class_definition
+    (identifier)
+    (type_params
+      (type_params_items
+        (type_param_type_var_tuple
+          (identifier)
+          (type
+            (splat_type
+              (generic_type
+                (identifier)
+                (type_parameter
+                  (types
+                    (type
+                      (identifier))))))))
+        (type_param_param_spec
+          (identifier)
+          (type
+            (list
+              (collection_elements
+                (identifier)
+                (identifier)))))))
+    (suite_inline
+      (simple_statements_elements
+        (pass_statement))
+      (newline)))
+  (simple_statements
+    (simple_statements_elements
+      (type_alias_statement
+        (identifier)
+        (type_params
+          (type_params_items
+            (type_param_type_var
+              (identifier)
+              (type
+                (none)))))
+        (type
+          (generic_type
+            (identifier)
+            (type_parameter
+              (types
+                (type
+                  (identifier))))))))
+    (newline)))

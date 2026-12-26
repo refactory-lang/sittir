@@ -45,9 +45,12 @@
 (default_parameter value: (_)? @default) @declaration.parameter
 (typed_default_parameter value: (_)? @default) @declaration.parameter
 (type_param_type_var) @declaration.type_parameter
-(type_param_type_var (type) @bounds)
+(type_param_type_var bound: (_) @bounds)
+(type_param_type_var default: (_) @default)
 (type_param_type_var_tuple) @declaration.type_parameter.variadic
+(type_param_type_var_tuple default: (_) @default)
 (type_param_param_spec) @declaration.type_parameter.parameters
+(type_param_param_spec default: (_) @default)
 (assignment_untyped left: (_) @name right: (_) @value) @declaration.variable
 (assignment_typed left: (_) @name right: (_) @value) @declaration.variable
 (assignment_uninitialized left: (_) @name) @declaration.variable

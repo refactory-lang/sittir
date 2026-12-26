@@ -119,7 +119,8 @@ const ASSIGNMENT_WITNESSES = [
 	{ text: 'x = y += 1\n', form: [{ symbol: '_left_hand_side' }, '=', { symbol: 'augmented_assignment' }], kind: 'assignment', production: ASSIGNMENT_PRODUCTION }
 ] as const;
 
-const TYPE_PARAM_PRODUCTION = 'CPython type_params: "[" ",".type_param+ [","] "]"; type_param: NAME [type_param_bound] | "*" NAME | "**" NAME';
+const TYPE_PARAM_PRODUCTION =
+	'CPython type_params: "[" ",".type_param+ [","] "]"; type_param: NAME [type_param_bound] [type_param_default] | "*" NAME [type_param_starred_default] | "**" NAME [type_param_default]';
 
 const FUNCTION_TYPE_PARAMS_WITNESSES = [
 	{
@@ -134,6 +135,15 @@ const FUNCTION_TYPE_PARAMS_WITNESSES = [
 		kind: 'function_definition',
 		production: TYPE_PARAM_PRODUCTION
 	}
+] as const;
+
+const FUNCTION_TYPE_FORM = ['def', { symbol: 'identifier' }, { symbol: 'type_parameter' }, { symbol: 'parameters' }, ':', { symbol: '_suite' }] as const;
+const FUNCTION_TYPE_DEFAULT_WITNESSES = [
+	{ text: 'def f[T = int](): pass\n', form: FUNCTION_TYPE_FORM, kind: 'function_definition' },
+	{ text: 'def f[**P = [int, str]](): pass\n', form: FUNCTION_TYPE_FORM, kind: 'function_definition' }
+] as const;
+const CLASS_TYPE_DEFAULT_WITNESSES = [
+	{ text: 'class C[*Ts = *tuple[int]]: pass\n', form: ['class', { symbol: 'identifier' }, { symbol: 'type_parameter' }, ':', { symbol: '_suite' }], kind: 'class_definition' }
 ] as const;
 
 const CLASS_TYPE_PARAMS_WITNESSES = [
@@ -690,20 +700,29 @@ export default grammar(enrich(base), wire({
 		assignment: reauthored('accepts-invalid-syntax', ASSIGNMENT_WITNESSES, ($, original) =>
 			edit(original, { '1/0/1': field('right', choice($._right_hand_side, $.assignment)) })
 		),
-		function_definition: reauthored('accepts-invalid-syntax', FUNCTION_TYPE_PARAMS_WITNESSES, ($, original) =>
-			edit(original, { 3: field('type_parameters', optional($.type_params)) })
+		function_definition: reauthored(
+			[
+				['accepts-invalid-syntax', FUNCTION_TYPE_PARAMS_WITNESSES],
+				['rejects-valid-syntax', FUNCTION_TYPE_DEFAULT_WITNESSES]
+			],
+			($, original) => edit(original, { 3: field('type_parameters', optional($.type_params)) })
 		),
-		class_definition: reauthored('accepts-invalid-syntax', CLASS_TYPE_PARAMS_WITNESSES, ($, original) =>
-			edit(original, { 2: field('type_parameters', optional($.type_params)) })
+		class_definition: reauthored(
+			[
+				['accepts-invalid-syntax', CLASS_TYPE_PARAMS_WITNESSES],
+				['rejects-valid-syntax', CLASS_TYPE_DEFAULT_WITNESSES]
+			],
+			($, original) => edit(original, { 2: field('type_parameters', optional($.type_params)) })
 		),
 		type_param: vocabulary(($) =>
 			choice(
-				variant('type_var', seq(field('name', $.identifier), optional($._type_param_optional1))),
-				variant('type_var_tuple', seq('*', field('name', $.identifier))),
-				variant('param_spec', seq('**', field('name', $.identifier)))
+				variant('type_var', seq(field('name', $.identifier), optional($._type_param_optional1), optional($._type_param_default))),
+				variant('type_var_tuple', seq('*', field('name', $.identifier), optional($._type_param_default))),
+				variant('param_spec', seq('**', field('name', $.identifier), optional($._type_param_default)))
 			)
 		),
-		_type_param_optional1: vocabulary(($) => seq(':', $.type)),
+		_type_param_optional1: vocabulary(($) => seq(':', field('bound', $.type))),
+		_type_param_default: vocabulary(($) => seq('=', field('default', $.type))),
 		type_params: vocabulary(($) => seq('[', field('items', $.type_params_items), ']')),
 		type_params_items: vocabulary(($) =>
 			seq(field('item', $.type_param), repeat(seq(',', field('item', $.type_param))), optional(','))

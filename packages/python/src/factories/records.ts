@@ -19742,22 +19742,30 @@ function withCaseParenthesizedPattern(node: object, setter: string, args: readon
 
 export function buildTypeParamTypeVar<
 	NameSlot extends T.TypeParamTypeVar.Config['name'],
-	BoundsSlot extends T.TypeParamTypeVar.Config['bounds']
+	BoundsSlot extends T.TypeParamTypeVar.Config['bounds'],
+	DefaultSlot extends T.TypeParamTypeVar.Config['default']
 >(
-	config: RefusingConfig<T.TypeParamTypeVar.Config, { name: NameSlot; bounds: BoundsSlot }, T.TypeParamTypeVar>
+	config: RefusingConfig<
+		T.TypeParamTypeVar.Config,
+		{ name: NameSlot; bounds: BoundsSlot; default: DefaultSlot },
+		T.TypeParamTypeVar
+	>
 ): T.TypeParamTypeVar.Bound;
 export function buildTypeParamTypeVar(config: T.TypeParamTypeVar.Config): T.TypeParamTypeVar.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeParamTypeVar, [config]);
 	const _name = config.name;
 	const _bounds = wrapHoisted(config.bounds, (v: never) => buildType(v), TSKindId.Type);
+	const _default = wrapHoisted(config.default, (v: never) => buildType(v), TSKindId.Type);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'type_param_type_var', { name: _name, bounds: _bounds });
+	if (handle !== undefined)
+		admitChildren(handle, 'type_param_type_var', { name: _name, bounds: _bounds, default: _default });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TypeParamTypeVar as const, { _name, _bounds });
+	handle?.verifyStored?.(TSKindId.TypeParamTypeVar as const, { _name, _bounds, _default });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TypeParamTypeVar as const);
 		storeCell(arena, record, 2, _name);
 		storeCell(arena, record, 3, _bounds);
+		storeCell(arena, record, 4, _default);
 		const node = arena.view(record);
 		return node as unknown as T.TypeParamTypeVar.Bound;
 	});
@@ -19767,27 +19775,34 @@ function buildTypeParamTypeVar$patch(source: object, config: T.TypeParamTypeVar.
 	currentHandle()?.admit?.(TSKindId.TypeParamTypeVar, [config]);
 	const _name = config.name;
 	const _bounds = wrapHoisted(config.bounds, (v: never) => buildType(v), TSKindId.Type);
+	const _default = wrapHoisted(config.default, (v: never) => buildType(v), TSKindId.Type);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'type_param_type_var', { name: _name, bounds: _bounds });
+	if (handle !== undefined)
+		admitChildren(handle, 'type_param_type_var', { name: _name, bounds: _bounds, default: _default });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TypeParamTypeVar as const, { _name, _bounds });
+	handle?.verifyStored?.(TSKindId.TypeParamTypeVar as const, { _name, _bounds, _default });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TypeParamTypeVar as const);
 		patchCell(arena, record, 2, carriedSlot(source, 'name', _name));
 		patchCell(arena, record, 3, carriedSlot(source, 'bounds', _bounds));
+		patchCell(arena, record, 4, carriedSlot(source, 'default', _default));
 		const node = arena.view(record);
 		return node as unknown as T.TypeParamTypeVar.Bound;
 	});
 }
 function buildTypeParamTypeVar$set(
 	source: object,
-	...[slot, input]: ['name', Partial<T.TypeParamTypeVar.Config>] | ['bounds', Partial<T.TypeParamTypeVar.Config>]
+	...[slot, input]:
+		| ['name', Partial<T.TypeParamTypeVar.Config>]
+		| ['bounds', Partial<T.TypeParamTypeVar.Config>]
+		| ['default', Partial<T.TypeParamTypeVar.Config>]
 ): T.TypeParamTypeVar.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'name':
 			case 'bounds':
+			case 'default':
 				return buildTypeParamTypeVar$patch(source, { ...(inputs.config as T.TypeParamTypeVar.Config), ...input });
 		}
 	}
@@ -19814,6 +19829,18 @@ function buildTypeParamTypeVar$set(
 				1,
 				'bounds',
 				_bounds
+			) as unknown as T.TypeParamTypeVar.Bound;
+		}
+		case 'default': {
+			const config = input;
+			const _default = wrapHoisted(config.default, (v: never) => buildType(v), TSKindId.Type);
+			return setSlot(
+				source,
+				TSKindId.TypeParamTypeVar as const,
+				'type_param_type_var',
+				2,
+				'default',
+				_default
 			) as unknown as T.TypeParamTypeVar.Bound;
 		}
 	}
@@ -19845,87 +19872,258 @@ function withTypeParamTypeVar(node: object, setter: string, args: readonly unkno
 				[TSKindId.Type],
 				[]
 			);
+		case 'default':
+			return hoistedWith(
+				node,
+				'default',
+				'_default',
+				'content',
+				true,
+				false,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (value?: Admit<NonNullable<T.TypeParamTypeVar.Config>['default']>) =>
+						rebuilt(node, handle, () => buildTypeParamTypeVar$set(node, 'default', { default: value }))
+					),
+				undefined,
+				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildType(v), TSKindId.Type)),
+				[TSKindId.Type],
+				[]
+			);
 	}
 	throw new Error(`type_param_type_var has no $with.${setter}`);
 }
 
-export function buildTypeParamTypeVarTuple<V extends Admit<T.Identifier>>(
-	value: V & RefuseUndeclared<V, RefusedWordsAt<T.TypeParamTypeVarTuple, 'name'>>
+export function buildTypeParamTypeVarTuple<
+	NameSlot extends T.TypeParamTypeVarTuple.Config['name'],
+	DefaultSlot extends T.TypeParamTypeVarTuple.Config['default']
+>(
+	config: RefusingConfig<
+		T.TypeParamTypeVarTuple.Config,
+		{ name: NameSlot; default: DefaultSlot },
+		T.TypeParamTypeVarTuple
+	>
 ): T.TypeParamTypeVarTuple.Bound;
-export function buildTypeParamTypeVarTuple(value: Admit<T.Identifier>): T.TypeParamTypeVarTuple.Bound {
-	const _name = value;
+export function buildTypeParamTypeVarTuple(config: T.TypeParamTypeVarTuple.Config): T.TypeParamTypeVarTuple.Bound {
+	currentHandle()?.admit?.(TSKindId.TypeParamTypeVarTuple, [config]);
+	const _name = config.name;
+	const _default = wrapHoisted(config.default, (v: never) => buildType(v), TSKindId.Type);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'type_param_type_var_tuple', { name: _name });
+	if (handle !== undefined) admitChildren(handle, 'type_param_type_var_tuple', { name: _name, default: _default });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TypeParamTypeVarTuple as const, { _name });
+	handle?.verifyStored?.(TSKindId.TypeParamTypeVarTuple as const, { _name, _default });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TypeParamTypeVarTuple as const);
 		storeCell(arena, record, 2, _name);
+		storeCell(arena, record, 3, _default);
 		const node = arena.view(record);
 		return node as unknown as T.TypeParamTypeVarTuple.Bound;
 	});
 }
 
-function buildTypeParamTypeVarTuple$patch(source: object, value: Admit<T.Identifier>): T.TypeParamTypeVarTuple.Bound {
-	const _name = value;
+function buildTypeParamTypeVarTuple$patch(
+	source: object,
+	config: T.TypeParamTypeVarTuple.Config
+): T.TypeParamTypeVarTuple.Bound {
+	currentHandle()?.admit?.(TSKindId.TypeParamTypeVarTuple, [config]);
+	const _name = config.name;
+	const _default = wrapHoisted(config.default, (v: never) => buildType(v), TSKindId.Type);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'type_param_type_var_tuple', { name: _name });
+	if (handle !== undefined) admitChildren(handle, 'type_param_type_var_tuple', { name: _name, default: _default });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TypeParamTypeVarTuple as const, { _name });
+	handle?.verifyStored?.(TSKindId.TypeParamTypeVarTuple as const, { _name, _default });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TypeParamTypeVarTuple as const);
 		patchCell(arena, record, 2, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 3, carriedSlot(source, 'default', _default));
 		const node = arena.view(record);
 		return node as unknown as T.TypeParamTypeVarTuple.Bound;
 	});
+}
+function buildTypeParamTypeVarTuple$set(
+	source: object,
+	...[slot, input]:
+		| ['name', Partial<T.TypeParamTypeVarTuple.Config>]
+		| ['default', Partial<T.TypeParamTypeVarTuple.Config>]
+): T.TypeParamTypeVarTuple.Bound {
+	if (!patchesByCopy(source)) {
+		const inputs = builtInputs(source);
+		switch (slot) {
+			case 'name':
+			case 'default':
+				return buildTypeParamTypeVarTuple$patch(source, {
+					...(inputs.config as T.TypeParamTypeVarTuple.Config),
+					...input
+				});
+		}
+	}
+	switch (slot) {
+		case 'name': {
+			const config = input;
+			const _name = config.name;
+			return setSlot(
+				source,
+				TSKindId.TypeParamTypeVarTuple as const,
+				'type_param_type_var_tuple',
+				0,
+				'name',
+				_name
+			) as unknown as T.TypeParamTypeVarTuple.Bound;
+		}
+		case 'default': {
+			const config = input;
+			const _default = wrapHoisted(config.default, (v: never) => buildType(v), TSKindId.Type);
+			return setSlot(
+				source,
+				TSKindId.TypeParamTypeVarTuple as const,
+				'type_param_type_var_tuple',
+				1,
+				'default',
+				_default
+			) as unknown as T.TypeParamTypeVarTuple.Bound;
+		}
+	}
 }
 function withTypeParamTypeVarTuple(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'name':
 			return applySetter(args, (value: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildTypeParamTypeVarTuple$patch(node, value))
+				rebuilt(node, handle, () => buildTypeParamTypeVarTuple$set(node, 'name', { name: value }))
+			);
+		case 'default':
+			return hoistedWith(
+				node,
+				'default',
+				'_default',
+				'content',
+				true,
+				false,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (value?: Admit<NonNullable<T.TypeParamTypeVarTuple.Config>['default']>) =>
+						rebuilt(node, handle, () => buildTypeParamTypeVarTuple$set(node, 'default', { default: value }))
+					),
+				undefined,
+				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildType(v), TSKindId.Type)),
+				[TSKindId.Type],
+				[]
 			);
 	}
 	throw new Error(`type_param_type_var_tuple has no $with.${setter}`);
 }
 
-export function buildTypeParamParamSpec<V extends Admit<T.Identifier>>(
-	value: V & RefuseUndeclared<V, RefusedWordsAt<T.TypeParamParamSpec, 'name'>>
+export function buildTypeParamParamSpec<
+	NameSlot extends T.TypeParamParamSpec.Config['name'],
+	DefaultSlot extends T.TypeParamParamSpec.Config['default']
+>(
+	config: RefusingConfig<T.TypeParamParamSpec.Config, { name: NameSlot; default: DefaultSlot }, T.TypeParamParamSpec>
 ): T.TypeParamParamSpec.Bound;
-export function buildTypeParamParamSpec(value: Admit<T.Identifier>): T.TypeParamParamSpec.Bound {
-	const _name = value;
+export function buildTypeParamParamSpec(config: T.TypeParamParamSpec.Config): T.TypeParamParamSpec.Bound {
+	currentHandle()?.admit?.(TSKindId.TypeParamParamSpec, [config]);
+	const _name = config.name;
+	const _default = wrapHoisted(config.default, (v: never) => buildType(v), TSKindId.Type);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'type_param_param_spec', { name: _name });
+	if (handle !== undefined) admitChildren(handle, 'type_param_param_spec', { name: _name, default: _default });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TypeParamParamSpec as const, { _name });
+	handle?.verifyStored?.(TSKindId.TypeParamParamSpec as const, { _name, _default });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TypeParamParamSpec as const);
 		storeCell(arena, record, 2, _name);
+		storeCell(arena, record, 3, _default);
 		const node = arena.view(record);
 		return node as unknown as T.TypeParamParamSpec.Bound;
 	});
 }
 
-function buildTypeParamParamSpec$patch(source: object, value: Admit<T.Identifier>): T.TypeParamParamSpec.Bound {
-	const _name = value;
+function buildTypeParamParamSpec$patch(
+	source: object,
+	config: T.TypeParamParamSpec.Config
+): T.TypeParamParamSpec.Bound {
+	currentHandle()?.admit?.(TSKindId.TypeParamParamSpec, [config]);
+	const _name = config.name;
+	const _default = wrapHoisted(config.default, (v: never) => buildType(v), TSKindId.Type);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'type_param_param_spec', { name: _name });
+	if (handle !== undefined) admitChildren(handle, 'type_param_param_spec', { name: _name, default: _default });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TypeParamParamSpec as const, { _name });
+	handle?.verifyStored?.(TSKindId.TypeParamParamSpec as const, { _name, _default });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TypeParamParamSpec as const);
 		patchCell(arena, record, 2, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 3, carriedSlot(source, 'default', _default));
 		const node = arena.view(record);
 		return node as unknown as T.TypeParamParamSpec.Bound;
 	});
+}
+function buildTypeParamParamSpec$set(
+	source: object,
+	...[slot, input]: ['name', Partial<T.TypeParamParamSpec.Config>] | ['default', Partial<T.TypeParamParamSpec.Config>]
+): T.TypeParamParamSpec.Bound {
+	if (!patchesByCopy(source)) {
+		const inputs = builtInputs(source);
+		switch (slot) {
+			case 'name':
+			case 'default':
+				return buildTypeParamParamSpec$patch(source, { ...(inputs.config as T.TypeParamParamSpec.Config), ...input });
+		}
+	}
+	switch (slot) {
+		case 'name': {
+			const config = input;
+			const _name = config.name;
+			return setSlot(
+				source,
+				TSKindId.TypeParamParamSpec as const,
+				'type_param_param_spec',
+				0,
+				'name',
+				_name
+			) as unknown as T.TypeParamParamSpec.Bound;
+		}
+		case 'default': {
+			const config = input;
+			const _default = wrapHoisted(config.default, (v: never) => buildType(v), TSKindId.Type);
+			return setSlot(
+				source,
+				TSKindId.TypeParamParamSpec as const,
+				'type_param_param_spec',
+				1,
+				'default',
+				_default
+			) as unknown as T.TypeParamParamSpec.Bound;
+		}
+	}
 }
 function withTypeParamParamSpec(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'name':
 			return applySetter(args, (value: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildTypeParamParamSpec$patch(node, value))
+				rebuilt(node, handle, () => buildTypeParamParamSpec$set(node, 'name', { name: value }))
+			);
+		case 'default':
+			return hoistedWith(
+				node,
+				'default',
+				'_default',
+				'content',
+				true,
+				false,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (value?: Admit<NonNullable<T.TypeParamParamSpec.Config>['default']>) =>
+						rebuilt(node, handle, () => buildTypeParamParamSpec$set(node, 'default', { default: value }))
+					),
+				undefined,
+				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildType(v), TSKindId.Type)),
+				[TSKindId.Type],
+				[]
 			);
 	}
 	throw new Error(`type_param_param_spec has no $with.${setter}`);
@@ -22842,49 +23040,49 @@ export const builtViews: BuiltViews = Object.freeze({
 		270: withSubscripts,
 		271: withDictionaryElements,
 		272: withSliceGroup,
-		277: withTypeParams,
-		278: withTypeParamsItems,
-		279: withTuplePatternElements,
-		281: withTupleElements,
-		282: withCaseTuplePatternElements,
-		283: withPrintArguments,
-		284: withPrintChevronArguments,
-		285: withPrintStatementChevron,
-		286: withPrintStatementPlain,
-		288: withClassPatternArguments,
-		289: withComprehensionClauses,
-		295: withSimplePatternNegative,
-		296: withExceptClauseExceptionNamed,
-		297: withExceptClauseExceptionList,
-		298: withExceptClauseException,
-		299: withParenthesizedImportList,
-		302: withAssignmentUntyped,
-		303: withAssignmentUninitialized,
-		304: withAssignmentTyped,
-		305: withExpressionStatementTuple,
-		306: withWithClauseBare,
-		307: withWithClauseParenthesized,
-		308: withSuiteInline,
-		309: withSuiteBlock,
-		310: withSuiteEmpty,
-		311: withNamespaceImportDeclaration,
-		312: withComparisonOperatorComparator,
-		313: withYieldFromClause,
-		315: withCaseListPattern,
-		316: withCaseTuplePattern,
-		317: withCaseParenthesizedPattern,
-		321: withTypeParamTypeVar,
-		322: withTypeParamTypeVarTuple,
-		323: withTypeParamParamSpec,
-		325: withParenthesizedPattern,
-		326: withNames,
-		327: withConstructorDeclaration,
-		329: withBlockClassDeclaration,
-		330: withSuiteBlockClassDeclaration,
-		331: withDecoratedDefinitionClassDeclaration,
-		371: withAsPatternTarget,
-		372: withFormatExpression,
-		373: withMethodDeclaration
+		278: withTypeParams,
+		279: withTypeParamsItems,
+		280: withTuplePatternElements,
+		282: withTupleElements,
+		283: withCaseTuplePatternElements,
+		284: withPrintArguments,
+		285: withPrintChevronArguments,
+		286: withPrintStatementChevron,
+		287: withPrintStatementPlain,
+		289: withClassPatternArguments,
+		290: withComprehensionClauses,
+		296: withSimplePatternNegative,
+		297: withExceptClauseExceptionNamed,
+		298: withExceptClauseExceptionList,
+		299: withExceptClauseException,
+		300: withParenthesizedImportList,
+		303: withAssignmentUntyped,
+		304: withAssignmentUninitialized,
+		305: withAssignmentTyped,
+		306: withExpressionStatementTuple,
+		307: withWithClauseBare,
+		308: withWithClauseParenthesized,
+		309: withSuiteInline,
+		310: withSuiteBlock,
+		311: withSuiteEmpty,
+		312: withNamespaceImportDeclaration,
+		313: withComparisonOperatorComparator,
+		314: withYieldFromClause,
+		316: withCaseListPattern,
+		317: withCaseTuplePattern,
+		318: withCaseParenthesizedPattern,
+		322: withTypeParamTypeVar,
+		323: withTypeParamTypeVarTuple,
+		324: withTypeParamParamSpec,
+		326: withParenthesizedPattern,
+		327: withNames,
+		328: withConstructorDeclaration,
+		330: withBlockClassDeclaration,
+		331: withSuiteBlockClassDeclaration,
+		332: withDecoratedDefinitionClassDeclaration,
+		372: withAsPatternTarget,
+		373: withFormatExpression,
+		374: withMethodDeclaration
 	}),
 	words: Object.freeze({
 		72: 4,
@@ -23027,49 +23225,49 @@ export const builtViews: BuiltViews = Object.freeze({
 		270: 3,
 		271: 3,
 		272: 3,
-		277: 3,
 		278: 3,
 		279: 3,
-		281: 3,
+		280: 3,
 		282: 3,
 		283: 3,
 		284: 3,
-		285: 4,
-		286: 3,
-		288: 3,
+		285: 3,
+		286: 4,
+		287: 3,
 		289: 3,
-		295: 3,
-		296: 4,
-		297: 3,
+		290: 3,
+		296: 3,
+		297: 4,
 		298: 3,
 		299: 3,
-		302: 4,
+		300: 3,
 		303: 4,
-		304: 5,
-		305: 3,
+		304: 4,
+		305: 5,
 		306: 3,
 		307: 3,
 		308: 3,
 		309: 3,
 		310: 3,
-		311: 4,
+		311: 3,
 		312: 4,
-		313: 3,
-		315: 3,
+		313: 4,
+		314: 3,
 		316: 3,
 		317: 3,
-		321: 4,
-		322: 3,
-		323: 3,
-		325: 3,
+		318: 3,
+		322: 5,
+		323: 4,
+		324: 4,
 		326: 3,
-		327: 7,
-		329: 3,
+		327: 3,
+		328: 7,
 		330: 3,
-		331: 4,
-		371: 3,
-		372: 6,
-		373: 8
+		331: 3,
+		332: 4,
+		372: 3,
+		373: 6,
+		374: 8
 	}),
 	cells: Object.freeze({
 		72: 2,
@@ -23212,23 +23410,22 @@ export const builtViews: BuiltViews = Object.freeze({
 		270: 2,
 		271: 2,
 		272: 2,
-		277: 2,
 		278: 2,
 		279: 2,
-		281: 2,
+		280: 2,
 		282: 2,
 		283: 2,
 		284: 2,
 		285: 2,
 		286: 2,
-		288: 2,
+		287: 2,
 		289: 2,
-		295: 2,
+		290: 2,
 		296: 2,
 		297: 2,
 		298: 2,
 		299: 2,
-		302: 2,
+		300: 2,
 		303: 2,
 		304: 2,
 		305: 2,
@@ -23240,21 +23437,22 @@ export const builtViews: BuiltViews = Object.freeze({
 		311: 2,
 		312: 2,
 		313: 2,
-		315: 2,
+		314: 2,
 		316: 2,
 		317: 2,
-		321: 2,
+		318: 2,
 		322: 2,
 		323: 2,
-		325: 2,
+		324: 2,
 		326: 2,
-		327: 3,
-		329: 2,
+		327: 2,
+		328: 3,
 		330: 2,
 		331: 2,
-		371: 2,
-		372: 3,
-		373: 3
+		332: 2,
+		372: 2,
+		373: 3,
+		374: 3
 	}),
 	places: Object.freeze({
 		72: [[2, false, '_content']],
@@ -23686,16 +23884,12 @@ export const builtViews: BuiltViews = Object.freeze({
 			['side', true, false]
 		],
 		272: [[2, false, '_expression']],
-		277: [[2, false, '_items']],
-		278: [
-			[2, true, '_item'],
-			['side', true, false]
-		],
+		278: [[2, false, '_items']],
 		279: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		281: [
+		280: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
@@ -23712,92 +23906,103 @@ export const builtViews: BuiltViews = Object.freeze({
 			['side', true, false]
 		],
 		285: [
-			[2, false, '_chevron'],
-			[3, false, '_arguments']
-		],
-		286: [[2, false, '_arguments']],
-		288: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		289: [[2, true, '_content']],
-		295: [[2, false, '_value']],
-		296: [
+		286: [
+			[2, false, '_chevron'],
+			[3, false, '_arguments']
+		],
+		287: [[2, false, '_arguments']],
+		289: [
+			[2, true, '_item'],
+			['side', true, false]
+		],
+		290: [[2, true, '_content']],
+		296: [[2, false, '_value']],
+		297: [
 			[2, false, '_value'],
 			[3, false, '_alias']
 		],
-		297: [[2, true, '_value']],
-		298: [[2, false, '_content']],
-		299: [[2, false, '_import_list']],
-		302: [
+		298: [[2, true, '_value']],
+		299: [[2, false, '_content']],
+		300: [[2, false, '_import_list']],
+		303: [
 			[2, false, '_name'],
 			[3, false, '_value']
 		],
-		303: [
+		304: [
 			[2, false, '_name'],
 			[3, false, '_type']
 		],
-		304: [
+		305: [
 			[2, false, '_name'],
 			[3, false, '_type'],
 			[4, false, '_value']
 		],
-		305: [
+		306: [
 			[2, true, '_elements'],
 			['side', true, false]
 		],
-		306: [
+		307: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		307: [[2, false, '_with_items']],
-		308: [[2, false, '_statements']],
-		309: [[2, false, '_block']],
-		310: [[2, false, '_newline']],
-		311: [
+		308: [[2, false, '_with_items']],
+		309: [[2, false, '_statements']],
+		310: [[2, false, '_block']],
+		311: [[2, false, '_newline']],
+		312: [
 			[2, false, '_module'],
 			[3, false, '_name']
 		],
-		312: [
+		313: [
 			[2, false, '_operators'],
 			[3, false, '_primary_expression']
 		],
-		313: [[2, false, '_expression']],
-		315: [[2, false, '_elements']],
+		314: [[2, false, '_expression']],
 		316: [[2, false, '_elements']],
-		317: [[2, false, '_pattern']],
-		321: [
+		317: [[2, false, '_elements']],
+		318: [[2, false, '_pattern']],
+		322: [
 			[2, false, '_name'],
-			[3, false, '_bounds']
+			[3, false, '_bounds'],
+			[4, false, '_default']
 		],
-		322: [[2, false, '_name']],
-		323: [[2, false, '_name']],
-		325: [[2, false, '_pattern']],
-		326: [
+		323: [
+			[2, false, '_name'],
+			[3, false, '_default']
+		],
+		324: [
+			[2, false, '_name'],
+			[3, false, '_default']
+		],
+		326: [[2, false, '_pattern']],
+		327: [
 			[2, true, '_name'],
 			['side', true, false]
 		],
-		327: [
+		328: [
 			[2, 0, '_async'],
 			[3, false, '_type_parameters'],
 			[4, false, '_parameters'],
 			[5, false, '_return_type'],
 			[6, false, '_body']
 		],
-		329: [[2, true, '_statements']],
-		330: [[2, false, '_block_class_declaration']],
-		331: [
+		330: [[2, true, '_statements']],
+		331: [[2, false, '_block_class_declaration']],
+		332: [
 			[2, true, '_decorator'],
 			[3, false, '_definition']
 		],
-		371: [[2, false, '_content']],
-		372: [
+		372: [[2, false, '_content']],
+		373: [
 			[3, false, '_expression'],
 			[2, 0, '_debug'],
 			[4, false, '_conversion'],
 			[5, false, '_format_spec']
 		],
-		373: [
+		374: [
 			[2, 0, '_async'],
 			[3, false, '_name'],
 			[4, false, '_type_parameters'],

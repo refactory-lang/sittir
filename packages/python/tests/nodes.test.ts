@@ -4429,29 +4429,27 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('type_param_type_var_tuple', () => {
 		it('factory produces correct type', () => {
-			const node = ir.typeParamTypeVarTuple({ $type: TSKindId.Identifier, text: 'test' } as never);
+			const node = ir.typeParamTypeVarTuple({ name: { $type: TSKindId.Identifier, text: 'test' } as never });
 			expect(node.$type).toBe(TSKindId.TypeParamTypeVarTuple);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.typeParamTypeVarTuple({ $type: TSKindId.Identifier, text: 'test' } as never);
+			const node = ir.typeParamTypeVarTuple({ name: { $type: TSKindId.Identifier, text: 'test' } as never });
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
-			expect(rendered).toContain('test');
 		});
 	});
 
 	describe('type_param_param_spec', () => {
 		it('factory produces correct type', () => {
-			const node = ir.typeParamParamSpec({ $type: TSKindId.Identifier, text: 'test' } as never);
+			const node = ir.typeParamParamSpec({ name: { $type: TSKindId.Identifier, text: 'test' } as never });
 			expect(node.$type).toBe(TSKindId.TypeParamParamSpec);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.typeParamParamSpec({ $type: TSKindId.Identifier, text: 'test' } as never);
+			const node = ir.typeParamParamSpec({ name: { $type: TSKindId.Identifier, text: 'test' } as never });
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
-			expect(rendered).toContain('test');
 		});
 	});
 

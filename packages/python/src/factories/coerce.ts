@@ -4216,7 +4216,7 @@ function _tagged0(
 	switch (v.$type) {
 		case TSKindId.SimpleStatements:
 			return coerceToSimpleStatements(v as never);
-		case 375:
+		case 376:
 			return coerceToSimpleStatements(v as never);
 		case TSKindId.IfStatement:
 			return coerceToIfStatement(v as never);
@@ -5104,7 +5104,7 @@ function _tagged40(
 	switch (v.$type) {
 		case TSKindId.SimplePattern:
 			return coerceToSimplePattern(v as never);
-		case 374:
+		case 375:
 			return coerceToSimplePattern(v as never);
 		case TSKindId.CaseAsPattern:
 			return coerceToCaseAsPattern(v as never);
@@ -6891,7 +6891,7 @@ function _tagged101(
 	switch (v.$type) {
 		case TSKindId.SimpleStatements:
 			return coerceToSimpleStatements(v as never);
-		case 375:
+		case 376:
 			return coerceToSimpleStatements(v as never);
 		case TSKindId.IfStatement:
 			return coerceToIfStatement(v as never);
@@ -6958,7 +6958,7 @@ function _tagged104(
 			return coerceToCasePattern(v as never);
 		case TSKindId.SimplePattern:
 			return coerceToSimplePattern(v as never);
-		case 374:
+		case 375:
 			return coerceToSimplePattern(v as never);
 		case TSKindId.CaseAsPattern:
 			return coerceToCaseAsPattern(v as never);
@@ -11963,7 +11963,8 @@ export function coerceToTypeParamTypeVar(input: T.TypeParamTypeVar.Loose): Retur
 	currentHandle()?.admit?.(TSKindId.TypeParamTypeVar, [input], undefined, true);
 	return F.buildTypeParamTypeVar({
 		name: _resolve_identifier(input.name, 'TypeParamTypeVar.name'),
-		bounds: _resolve_type(input.bounds, 'TypeParamTypeVar.bounds')
+		bounds: _resolve_type(input.bounds, 'TypeParamTypeVar.bounds'),
+		default: _resolve_type(input.default, 'TypeParamTypeVar.default')
 	});
 }
 
@@ -11974,21 +11975,15 @@ export function coerceToTypeParamTypeVarTuple<const I extends T.TypeParamTypeVar
 export function coerceToTypeParamTypeVarTuple(
 	input: T.TypeParamTypeVarTuple.Loose
 ): ReturnType<typeof F.buildTypeParamTypeVarTuple> {
-	if (isNodeOfKind(input, TSKindId.TypeParamTypeVarTuple))
+	if (!_isLooseConfig<T.TypeParamTypeVarTuple.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.TypeParamTypeVarTuple, input);
 		return input as unknown as ReturnType<typeof F.buildTypeParamTypeVarTuple>;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'name', TSKindId.TypeParamTypeVarTuple))
-		currentHandle()?.admit?.(TSKindId.TypeParamTypeVarTuple, [input], undefined, true);
-	return F.buildTypeParamTypeVarTuple(
-		_resolve_identifier(
-			configFieldOr(
-				input,
-				'name',
-				() => (typeof input === 'string' ? spelledInterior(input, '*', '') : input),
-				TSKindId.TypeParamTypeVarTuple
-			),
-			'TypeParamTypeVarTuple.name'
-		)
-	);
+	}
+	currentHandle()?.admit?.(TSKindId.TypeParamTypeVarTuple, [input], undefined, true);
+	return F.buildTypeParamTypeVarTuple({
+		name: _resolve_identifier(input.name, 'TypeParamTypeVarTuple.name'),
+		default: _resolve_type(input.default, 'TypeParamTypeVarTuple.default')
+	});
 }
 
 export function coerceToTypeParamParamSpec<const I extends T.TypeParamParamSpec.Loose>(
@@ -11998,21 +11993,15 @@ export function coerceToTypeParamParamSpec<const I extends T.TypeParamParamSpec.
 export function coerceToTypeParamParamSpec(
 	input: T.TypeParamParamSpec.Loose
 ): ReturnType<typeof F.buildTypeParamParamSpec> {
-	if (isNodeOfKind(input, TSKindId.TypeParamParamSpec))
+	if (!_isLooseConfig<T.TypeParamParamSpec.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.TypeParamParamSpec, input);
 		return input as unknown as ReturnType<typeof F.buildTypeParamParamSpec>;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'name', TSKindId.TypeParamParamSpec))
-		currentHandle()?.admit?.(TSKindId.TypeParamParamSpec, [input], undefined, true);
-	return F.buildTypeParamParamSpec(
-		_resolve_identifier(
-			configFieldOr(
-				input,
-				'name',
-				() => (typeof input === 'string' ? spelledInterior(input, '**', '') : input),
-				TSKindId.TypeParamParamSpec
-			),
-			'TypeParamParamSpec.name'
-		)
-	);
+	}
+	currentHandle()?.admit?.(TSKindId.TypeParamParamSpec, [input], undefined, true);
+	return F.buildTypeParamParamSpec({
+		name: _resolve_identifier(input.name, 'TypeParamParamSpec.name'),
+		default: _resolve_type(input.default, 'TypeParamParamSpec.default')
+	});
 }
 
 export function coerceToParenthesizedPattern<const I extends T.ParenthesizedPattern.Loose>(

@@ -149,14 +149,14 @@ export interface KindMembers {
 		| TSKindId.IntegerDecimalLong
 		| TSKindId.IntegerDecimalImaginary
 		| TSKindId.IntegerDecimalPlain;
-	[314]:
+	[315]:
 		| TSKindId.Identifier
 		| TSKindId.Subscript
 		| TSKindId.Attribute
 		| TSKindId.TuplePattern
 		| TSKindId.ListPattern
 		| TSKindId.ParenthesizedPattern;
-	[320]:
+	[321]:
 		| TSKindId.LambdaExpression
 		| TSKindId.ComparisonOperator
 		| TSKindId.NotOperator
@@ -199,7 +199,7 @@ export interface KindMembers {
 		| TSKindId.Ellipsis
 		| TSKindId.ConditionalExpression
 		| TSKindId.AsPattern;
-	[324]:
+	[325]:
 		| TSKindId.LambdaExpression
 		| TSKindId.ComparisonOperator
 		| TSKindId.NotOperator
@@ -242,7 +242,7 @@ export interface KindMembers {
 		| TSKindId.Ellipsis
 		| TSKindId.ConditionalExpression
 		| TSKindId.NamedExpression;
-	[328]:
+	[329]:
 		| TSKindId.SimpleStatements
 		| TSKindId.MethodDeclaration
 		| TSKindId.IfStatement
@@ -5987,11 +5987,11 @@ const _supertype_simpleStatement_ids = new Set<number>([
 	139, 136, 140, 144, 146, 147, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178
 ]);
 const _supertype_compoundStatement_ids = new Set<number>([156, 162, 163, 164, 167, 170, 179, 183, 159]);
-const _supertype_withClause_ids = new Set<number>([306, 307]);
-const _supertype_suite_ids = new Set<number>([308, 309, 310]);
+const _supertype_withClause_ids = new Set<number>([307, 308]);
+const _supertype_suite_ids = new Set<number>([309, 310, 311]);
 const _supertype_splatPattern_ids = new Set<number>([205, 206]);
 const _supertype_parameter_ids = new Set<number>([205, 206, 1, 229, 203, 204, 201, 263, 262]);
-const _supertype_pattern_ids = new Set<number>([205, 1, 226, 225, 201, 202, 325]);
+const _supertype_pattern_ids = new Set<number>([205, 1, 226, 225, 201, 202, 326]);
 const _supertype_expression_ids = new Set<number>([
 	218, 217, 211, 212, 261, 213, 1, 252, 251, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 68, 69, 70,
 	214, 225, 226, 228, 237, 242, 240, 243, 238, 244, 239, 246, 245, 63, 250, 148
@@ -6000,28 +6000,28 @@ const _supertype_primaryExpression_ids = new Set<number>([
 	261, 213, 1, 252, 251, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 68, 69, 70, 214, 225, 226, 228,
 	237, 242, 240, 243, 238, 244, 239, 246, 245, 63
 ]);
-const _supertype_assignment_ids = new Set<number>([302, 303, 304]);
+const _supertype_assignment_ids = new Set<number>([303, 304, 305]);
 const _supertype_escapeSequence_ids = new Set<number>([104, 105, 106, 107, 108, 109, 110]);
 const _supertype_integer_ids = new Set<number>([90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100]);
 const _supertype_float_ids = new Set<number>([101, 102, 103]);
 const _supertype_lineContinuation_ids = new Set<number>([111, 112]);
-const _supertype_typeParam_ids = new Set<number>([321, 322, 323]);
+const _supertype_typeParam_ids = new Set<number>([322, 323, 324]);
 const _supertype_integerHex_ids = new Set<number>([90, 91]);
 const _supertype_integerOctal_ids = new Set<number>([92, 93]);
 const _supertype_integerBinary_ids = new Set<number>([94, 95]);
 const _supertype_integerLegacyOctal_ids = new Set<number>([96, 97]);
 const _supertype_integerDecimal_ids = new Set<number>([98, 99, 100]);
-const _supertype_314_ids = new Set<number>([1, 226, 225, 201, 202, 325]);
-const _supertype_320_ids = new Set<number>([
+const _supertype_315_ids = new Set<number>([1, 226, 225, 201, 202, 326]);
+const _supertype_321_ids = new Set<number>([
 	218, 217, 211, 212, 261, 213, 1, 252, 251, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 68, 69, 70,
 	214, 225, 226, 228, 237, 242, 240, 243, 238, 244, 239, 246, 245, 63, 250, 207
 ]);
-const _supertype_324_ids = new Set<number>([
+const _supertype_325_ids = new Set<number>([
 	218, 217, 211, 212, 261, 213, 1, 252, 251, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 68, 69, 70,
 	214, 225, 226, 228, 237, 242, 240, 243, 238, 244, 239, 246, 245, 63, 250, 148
 ]);
 const _supertype_layout_ids = new Set<number>([128, 129, 130, 121, 131, 132]);
-const _supertype_328_ids = new Set<number>([135, 373, 156, 162, 163, 164, 167, 327, 179, 331, 159]);
+const _supertype_329_ids = new Set<number>([135, 374, 156, 162, 163, 164, 167, 328, 179, 332, 159]);
 const _members = new Map<number, ReadonlySet<number>>([
 	[TSKindId.Statement, _supertype_statement_ids],
 	[TSKindId.WithClause, _supertype_withClause_ids],
@@ -6039,10 +6039,10 @@ const _members = new Map<number, ReadonlySet<number>>([
 	[TSKindId.IntegerBinary, _supertype_integerBinary_ids],
 	[TSKindId.IntegerLegacyOctal, _supertype_integerLegacyOctal_ids],
 	[TSKindId.IntegerDecimal, _supertype_integerDecimal_ids],
-	[314, _supertype_314_ids],
-	[320, _supertype_320_ids],
-	[324, _supertype_324_ids],
-	[328, _supertype_328_ids]
+	[315, _supertype_315_ids],
+	[321, _supertype_321_ids],
+	[325, _supertype_325_ids],
+	[329, _supertype_329_ids]
 ]);
 const _single = new Map<number, ReadonlySet<number>>();
 function _kinds(kind: number): ReadonlySet<number> {
@@ -6487,23 +6487,23 @@ export function guardsWith(test: KindTest): IsGuards {
 		typeVarTuple: _kind_TypeParamTypeVarTuple_guard,
 		paramSpec: _kind_TypeParamParamSpec_guard
 	});
-	const _supertype_integerHex_guard = _vg(_mg(290), {
+	const _supertype_integerHex_guard = _vg(_mg(291), {
 		long: _kind_IntegerHexLong_guard,
 		plain: _kind_IntegerHexPlain_guard
 	});
-	const _supertype_integerOctal_guard = _vg(_mg(291), {
+	const _supertype_integerOctal_guard = _vg(_mg(292), {
 		long: _kind_IntegerOctalLong_guard,
 		plain: _kind_IntegerOctalPlain_guard
 	});
-	const _supertype_integerBinary_guard = _vg(_mg(292), {
+	const _supertype_integerBinary_guard = _vg(_mg(293), {
 		long: _kind_IntegerBinaryLong_guard,
 		plain: _kind_IntegerBinaryPlain_guard
 	});
-	const _supertype_integerLegacyOctal_guard = _vg(_mg(293), {
+	const _supertype_integerLegacyOctal_guard = _vg(_mg(294), {
 		long: _kind_IntegerLegacyOctalLong_guard,
 		plain: _kind_IntegerLegacyOctalPlain_guard
 	});
-	const _supertype_integerDecimal_guard = _vg(_mg(294), {
+	const _supertype_integerDecimal_guard = _vg(_mg(295), {
 		long: _kind_IntegerDecimalLong_guard,
 		imaginary: _kind_IntegerDecimalImaginary_guard,
 		plain: _kind_IntegerDecimalPlain_guard
