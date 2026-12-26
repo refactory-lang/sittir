@@ -3,7 +3,6 @@
 import {
 	restItems,
 	fillsSlot,
-	refuseLostArm,
 	withOptions,
 	admitSlot,
 	markEdited as $edited,
@@ -10784,11 +10783,10 @@ function wrapWildcardBound$with(node: Held, setter: string, args: readonly unkno
 								},
 								tree
 							)
-						: (refuseLostArm(node, handle, '_upper_bound', false),
-							wrapWildcardBound(
+						: wrapWildcardBound(
 								{ ...$edited(data), _upper_bound: admitSlot(handle, TSKindId.WildcardBound, 'upperBound', v) },
 								tree
-							))
+							)
 				)
 			);
 		case 'lowerBound':
@@ -10803,11 +10801,10 @@ function wrapWildcardBound$with(node: Held, setter: string, args: readonly unkno
 								},
 								tree
 							)
-						: (refuseLostArm(node, handle, '_lower_bound', false),
-							wrapWildcardBound(
+						: wrapWildcardBound(
 								{ ...$edited(data), _lower_bound: admitSlot(handle, TSKindId.WildcardBound, 'lowerBound', v) },
 								tree
-							))
+							)
 				)
 			);
 	}

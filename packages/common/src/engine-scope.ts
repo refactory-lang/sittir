@@ -29,7 +29,6 @@ export interface EngineHandle {
 	/** The record builder module the engine's builders dispatch to; without one they build objects. */
 	records?: object;
 	readonly settle: <T>(node: T) => T;
-	readonly structure?: StructureTable;
 	readonly admit?: (kindId: unknown, args: readonly unknown[], declared?: readonly string[], keysOnly?: boolean) => void;
 	/** Checks that a node a loose builder of `kind` is given is one of that kind, for an engine verifying structure at run time. */
 	readonly admitOwn?: (kind: number, input: unknown) => void;

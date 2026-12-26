@@ -3,7 +3,6 @@
 import {
 	restItems,
 	fillsSlot,
-	refuseLostArm,
 	withOptions,
 	admitSplicedEnvelope,
 	admitSlot,
@@ -4043,14 +4042,13 @@ function wrapIndexerDeclaration$with(node: Held, setter: string, args: readonly 
 										},
 										tree
 									)
-								: (refuseLostArm(node, handle, '_accessors', false),
-									wrapIndexerDeclaration(
+								: wrapIndexerDeclaration(
 										{
 											...$edited(data),
 											_accessors: admitSlot(handle, TSKindId.IndexerDeclaration, 'accessors', RAW.place14(v))
 										},
 										tree
-									))
+									)
 					)
 				)
 			);
@@ -4077,11 +4075,10 @@ function wrapIndexerDeclaration$with(node: Held, setter: string, args: readonly 
 										},
 										tree
 									)
-								: (refuseLostArm(node, handle, '_value', false),
-									wrapIndexerDeclaration(
+								: wrapIndexerDeclaration(
 										{ ...$edited(data), _value: admitSlot(handle, TSKindId.IndexerDeclaration, 'value', v) },
 										tree
-									))
+									)
 						)
 					),
 				undefined,
@@ -8687,15 +8684,10 @@ function wrapRecursivePattern$with(node: Held, setter: string, args: readonly un
 	switch (setter) {
 		case 'type':
 			return applySetter(args, (v: NonNullable<T.RecursivePattern['_type']>) =>
-				rebuilt(
-					node,
-					handle,
-					() => (
-						fillsSlot(v) || refuseLostArm(node, handle, '_type', false),
-						wrapRecursivePattern(
-							{ ...$edited(data), _type: admitSlot(handle, TSKindId.RecursivePattern, 'type', v) },
-							tree
-						)
+				rebuilt(node, handle, () =>
+					wrapRecursivePattern(
+						{ ...$edited(data), _type: admitSlot(handle, TSKindId.RecursivePattern, 'type', v) },
+						tree
 					)
 				)
 			);
@@ -8717,8 +8709,7 @@ function wrapRecursivePattern$with(node: Held, setter: string, args: readonly un
 								),
 							alone: (kind) => kind === TSKindId.PositionalPatternClause
 						},
-						(v: NonNullable<T.RecursivePattern['_positional_pattern_clause']>) => (
-							fillsSlot(v) || refuseLostArm(node, handle, '_positional_pattern_clause', false),
+						(v: NonNullable<T.RecursivePattern['_positional_pattern_clause']>) =>
 							wrapRecursivePattern(
 								{
 									...$edited(data),
@@ -8731,7 +8722,6 @@ function wrapRecursivePattern$with(node: Held, setter: string, args: readonly un
 								},
 								tree
 							)
-						)
 					)
 				)
 			);
@@ -8758,8 +8748,7 @@ function wrapRecursivePattern$with(node: Held, setter: string, args: readonly un
 							inner: TSKindId.Subpatterns,
 							alone: (kind) => kind === TSKindId.Subpatterns
 						},
-						(v: NonNullable<T.RecursivePattern['_property_pattern_clause']>) => (
-							fillsSlot(v) || refuseLostArm(node, handle, '_property_pattern_clause', false),
+						(v: NonNullable<T.RecursivePattern['_property_pattern_clause']>) =>
 							wrapRecursivePattern(
 								{
 									...$edited(data),
@@ -8772,7 +8761,6 @@ function wrapRecursivePattern$with(node: Held, setter: string, args: readonly un
 								},
 								tree
 							)
-						)
 					)
 				)
 			);
@@ -11402,9 +11390,7 @@ function wrapInterpolatedStringExpression$with(node: Held, setter: string, args:
 				(...v: NonNullable<T.InterpolatedStringExpression['_interpolated_string_contents']>[number][]) =>
 					rebuilt(node, handle, () =>
 						fillsSlot(restItems(v))
-							? (fillsSlot(data._interpolation_regular_start) ||
-									refuseLostArm(node, handle, '_interpolated_string_contents', true),
-								wrapInterpolatedStringExpression(
+							? wrapInterpolatedStringExpression(
 									{
 										...$edited(data),
 										_interpolated_verbatim_string_contents: [],
@@ -11421,7 +11407,7 @@ function wrapInterpolatedStringExpression$with(node: Held, setter: string, args:
 										)
 									},
 									tree
-								))
+								)
 							: wrapInterpolatedStringExpression(
 									{
 										...$edited(data),
@@ -11442,9 +11428,7 @@ function wrapInterpolatedStringExpression$with(node: Held, setter: string, args:
 				(...v: NonNullable<T.InterpolatedStringExpression['_interpolated_verbatim_string_contents']>[number][]) =>
 					rebuilt(node, handle, () =>
 						fillsSlot(restItems(v))
-							? (fillsSlot(data._interpolation_verbatim_start) ||
-									refuseLostArm(node, handle, '_interpolated_verbatim_string_contents', true),
-								wrapInterpolatedStringExpression(
+							? wrapInterpolatedStringExpression(
 									{
 										...$edited(data),
 										_interpolated_string_contents: [],
@@ -11461,7 +11445,7 @@ function wrapInterpolatedStringExpression$with(node: Held, setter: string, args:
 										)
 									},
 									tree
-								))
+								)
 							: wrapInterpolatedStringExpression(
 									{
 										...$edited(data),
@@ -11482,9 +11466,7 @@ function wrapInterpolatedStringExpression$with(node: Held, setter: string, args:
 				(...v: NonNullable<T.InterpolatedStringExpression['_interpolated_raw_string_contents']>[number][]) =>
 					rebuilt(node, handle, () =>
 						fillsSlot(restItems(v))
-							? (fillsSlot(data._interpolation_raw_start) ||
-									refuseLostArm(node, handle, '_interpolated_raw_string_contents', true),
-								wrapInterpolatedStringExpression(
+							? wrapInterpolatedStringExpression(
 									{
 										...$edited(data),
 										_interpolated_string_contents: [],
@@ -11499,7 +11481,7 @@ function wrapInterpolatedStringExpression$with(node: Held, setter: string, args:
 										)
 									},
 									tree
-								))
+								)
 							: wrapInterpolatedStringExpression(
 									{
 										...$edited(data),
@@ -11536,8 +11518,7 @@ function wrapInterpolatedStringExpression$with(node: Held, setter: string, args:
 								},
 								tree
 							)
-						: (refuseLostArm(node, handle, '_interpolation_regular_start', false),
-							wrapInterpolatedStringExpression(
+						: wrapInterpolatedStringExpression(
 								{
 									...$edited(data),
 									_interpolation_regular_start: admitSlot(
@@ -11548,7 +11529,7 @@ function wrapInterpolatedStringExpression$with(node: Held, setter: string, args:
 									)
 								},
 								tree
-							))
+							)
 				)
 			);
 		case 'interpolationVerbatimStart':
@@ -11573,8 +11554,7 @@ function wrapInterpolatedStringExpression$with(node: Held, setter: string, args:
 								},
 								tree
 							)
-						: (refuseLostArm(node, handle, '_interpolation_verbatim_start', false),
-							wrapInterpolatedStringExpression(
+						: wrapInterpolatedStringExpression(
 								{
 									...$edited(data),
 									_interpolation_verbatim_start: admitSlot(
@@ -11585,16 +11565,14 @@ function wrapInterpolatedStringExpression$with(node: Held, setter: string, args:
 									)
 								},
 								tree
-							))
+							)
 				)
 			);
 		case 'interpolationRawStart':
 			return applySetter(args, (v: NonNullable<T.InterpolatedStringExpression['_interpolation_raw_start']>) =>
 				rebuilt(node, handle, () =>
 					fillsSlot(v)
-						? (fillsSlot(data._interpolation_start_quote) ||
-								refuseLostArm(node, handle, '_interpolation_raw_start', true),
-							wrapInterpolatedStringExpression(
+						? wrapInterpolatedStringExpression(
 								{
 									...$edited(data),
 									_interpolated_string_contents: [],
@@ -11609,9 +11587,8 @@ function wrapInterpolatedStringExpression$with(node: Held, setter: string, args:
 									)
 								},
 								tree
-							))
-						: (refuseLostArm(node, handle, '_interpolation_raw_start', false),
-							wrapInterpolatedStringExpression(
+							)
+						: wrapInterpolatedStringExpression(
 								{
 									...$edited(data),
 									_interpolation_raw_start: admitSlot(
@@ -11622,16 +11599,14 @@ function wrapInterpolatedStringExpression$with(node: Held, setter: string, args:
 									)
 								},
 								tree
-							))
+							)
 				)
 			);
 		case 'interpolationStartQuote':
 			return applySetter(args, (v: NonNullable<T.InterpolatedStringExpression['_interpolation_start_quote']>) =>
 				rebuilt(node, handle, () =>
 					fillsSlot(v)
-						? (fillsSlot(data._interpolation_raw_start) ||
-								refuseLostArm(node, handle, '_interpolation_start_quote', true),
-							wrapInterpolatedStringExpression(
+						? wrapInterpolatedStringExpression(
 								{
 									...$edited(data),
 									_interpolated_string_contents: [],
@@ -11646,9 +11621,8 @@ function wrapInterpolatedStringExpression$with(node: Held, setter: string, args:
 									)
 								},
 								tree
-							))
-						: (refuseLostArm(node, handle, '_interpolation_start_quote', false),
-							wrapInterpolatedStringExpression(
+							)
+						: wrapInterpolatedStringExpression(
 								{
 									...$edited(data),
 									_interpolation_start_quote: admitSlot(
@@ -11659,16 +11633,14 @@ function wrapInterpolatedStringExpression$with(node: Held, setter: string, args:
 									)
 								},
 								tree
-							))
+							)
 				)
 			);
 		case 'interpolationEndQuote':
 			return applySetter(args, (v: NonNullable<T.InterpolatedStringExpression['_interpolation_end_quote']>) =>
 				rebuilt(node, handle, () =>
 					fillsSlot(v)
-						? (fillsSlot(data._interpolation_raw_start) ||
-								refuseLostArm(node, handle, '_interpolation_end_quote', true),
-							wrapInterpolatedStringExpression(
+						? wrapInterpolatedStringExpression(
 								{
 									...$edited(data),
 									_interpolated_string_contents: [],
@@ -11683,9 +11655,8 @@ function wrapInterpolatedStringExpression$with(node: Held, setter: string, args:
 									)
 								},
 								tree
-							))
-						: (refuseLostArm(node, handle, '_interpolation_end_quote', false),
-							wrapInterpolatedStringExpression(
+							)
+						: wrapInterpolatedStringExpression(
 								{
 									...$edited(data),
 									_interpolation_end_quote: admitSlot(
@@ -11696,7 +11667,7 @@ function wrapInterpolatedStringExpression$with(node: Held, setter: string, args:
 									)
 								},
 								tree
-							))
+							)
 				)
 			);
 	}
@@ -18793,11 +18764,10 @@ function wrapSubpatternArm$with(node: Held, setter: string, args: readonly unkno
 								},
 								tree
 							)
-						: (refuseLostArm(node, handle, '_expression', false),
-							wrapSubpatternArm(
+						: wrapSubpatternArm(
 								{ ...$edited(data), _expression: admitSlot(handle, TSKindId.SubpatternArm, 'expression', v) },
 								tree
-							))
+							)
 				)
 			);
 		case 'identifier':
@@ -18812,11 +18782,10 @@ function wrapSubpatternArm$with(node: Held, setter: string, args: readonly unkno
 								},
 								tree
 							)
-						: (refuseLostArm(node, handle, '_identifier', false),
-							wrapSubpatternArm(
+						: wrapSubpatternArm(
 								{ ...$edited(data), _identifier: admitSlot(handle, TSKindId.SubpatternArm, 'identifier', v) },
 								tree
-							))
+							)
 				)
 			);
 	}

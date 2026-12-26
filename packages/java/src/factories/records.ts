@@ -40,7 +40,6 @@ import {
 	RECEIVER,
 	applySetter,
 	fillsSlot,
-	refuseLostArm,
 	handleToString,
 	leafLiteral,
 	describeValue,
@@ -16509,8 +16508,7 @@ function withWildcardBound(node: object, setter: string, args: readonly unknown[
 				rebuilt(node, handle, () =>
 					fillsSlot(value)
 						? buildWildcardBound$patch(node, { ...config, lowerBound: undefined, upperBound: value })
-						: (refuseLostArm(node, handle, '_upper_bound', false),
-							buildWildcardBound$patch(node, { ...config, upperBound: value }))
+						: buildWildcardBound$patch(node, { ...config, upperBound: value })
 				)
 			);
 		}
@@ -16521,8 +16519,7 @@ function withWildcardBound(node: object, setter: string, args: readonly unknown[
 				rebuilt(node, handle, () =>
 					fillsSlot(value)
 						? buildWildcardBound$patch(node, { ...config, upperBound: undefined, lowerBound: value })
-						: (refuseLostArm(node, handle, '_lower_bound', false),
-							buildWildcardBound$patch(node, { ...config, lowerBound: value }))
+						: buildWildcardBound$patch(node, { ...config, lowerBound: value })
 				)
 			);
 		}

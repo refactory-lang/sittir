@@ -66,7 +66,6 @@ import {
 	objectSlots,
 	applySetter,
 	fillsSlot,
-	refuseLostArm,
 	storedSlotRead,
 	objectLeading,
 	objectTrailing,
@@ -15231,7 +15230,7 @@ function buildWildcardBound$with(node: Held, setter: string, args: readonly unkn
 				rebuilt(node, handle, () =>
 					fillsSlot(value)
 						? buildWildcardBound({ ...config, lowerBound: undefined, upperBound: value })
-						: (refuseLostArm(node, handle, '_upper_bound', false), buildWildcardBound({ ...config, upperBound: value }))
+						: buildWildcardBound({ ...config, upperBound: value })
 				)
 			);
 		case 'lowerBound':
@@ -15239,7 +15238,7 @@ function buildWildcardBound$with(node: Held, setter: string, args: readonly unkn
 				rebuilt(node, handle, () =>
 					fillsSlot(value)
 						? buildWildcardBound({ ...config, upperBound: undefined, lowerBound: value })
-						: (refuseLostArm(node, handle, '_lower_bound', false), buildWildcardBound({ ...config, lowerBound: value }))
+						: buildWildcardBound({ ...config, lowerBound: value })
 				)
 			);
 	}

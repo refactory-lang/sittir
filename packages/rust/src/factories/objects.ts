@@ -70,7 +70,6 @@ import {
 	objectSlots,
 	applySetter,
 	fillsSlot,
-	refuseLostArm,
 	refuseLoneDelimiter,
 	storedSlotRead,
 	objectLeading,
@@ -22331,7 +22330,7 @@ function buildAttributeInput$with(node: Held, setter: string, args: readonly unk
 				rebuilt(node, handle, () =>
 					fillsSlot(value)
 						? buildAttributeInput({ ...config, arguments: undefined, value: value })
-						: (refuseLostArm(node, handle, '_value', false), buildAttributeInput({ ...config, value: value }))
+						: buildAttributeInput({ ...config, value: value })
 				)
 			);
 		case 'arguments':
@@ -22354,8 +22353,7 @@ function buildAttributeInput$with(node: Held, setter: string, args: readonly unk
 						(value: Admit<T.DelimTokenTree>) =>
 							fillsSlot(value)
 								? buildAttributeInput({ ...config, value: undefined, arguments: placeDelimTokenTree(value) })
-								: (refuseLostArm(node, handle, '_arguments', false),
-									buildAttributeInput({ ...config, arguments: placeDelimTokenTree(value) }))
+								: buildAttributeInput({ ...config, arguments: placeDelimTokenTree(value) })
 					)
 				)
 			);

@@ -4,7 +4,7 @@ import type { StructureRow } from '@sittir/types';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import { LIST_VIEW_MEMBERS } from '@sittir/common/utils';
 import { hostTemplateFor } from '@sittir/common';
-import { armsAfter, armsLostBy, armsRequireSlot } from '@sittir/model/arms';
+import { armsAfter, armsRequireSlot } from '@sittir/model/arms';
 import type { ReparseHostsConfig } from '@sittir/model/reparse-hosts';
 import { REPARSE_HOST_PRIORITY } from '../dsl/wire/reparse-hosts.ts';
 import { accessorMemberLines, withHoists, groupSeatMemberLines, groupSeatMembers, groupSeatReaders, triviaPositionsOf, listSelfViewParts, nodeMemberParts, ownerSeparatorLines, ownerViewParts, seatedSetters, selfSeparatorLines, triviaInnerImports, type HeldLocal, type HeldRead, type SetterEntry, type StoredAccessor,
@@ -1017,22 +1017,10 @@ export function setAcrossArms(
 	slots: readonly AssembledNonterminal[],
 	slot: AssembledNonterminal,
 	value: string,
-	set: (cleared: readonly AssembledNonterminal[]) => string,
-	held: (slot: AssembledNonterminal) => string
+	set: (cleared: readonly AssembledNonterminal[]) => string
 ): string {
-	const found = exclusiveArmsOf(node, slots);
-	if (found === undefined || !found.keys.includes(slot.propertyName)) return set([]);
-	const { emptied, filled, beside } = armsLostBy(armRowsBy(found), slot.propertyName);
-	const told = slots.find((other) => other.propertyName === beside);
-	const refuse = (fills: boolean): string => `refuseLostArm(node, handle, ${asciiJson(slot.storageKey)}, ${fills})`;
-	const onFill = filled ? (told === undefined ? refuse(true) : `fillsSlot(${held(told)}) || ${refuse(true)}`) : undefined;
-	const onEmpty = emptied ? refuse(false) : undefined;
-	const checked = (first: string | undefined, body: string): string => (first === undefined ? body : `(${first}, ${body})`);
-	const fills = `fillsSlot(${value})`;
 	const crossed = armCrossingClears(node, slots, slot);
-	if (crossed.length > 0) return `${fills} ? ${checked(onFill, set(crossed))} : ${checked(onEmpty, set([]))}`;
-	if (onFill === undefined) return checked(onEmpty === undefined ? undefined : `${fills} || ${onEmpty}`, set([]));
-	return checked(onEmpty === undefined ? `${fills} && (${onFill})` : `${fills} ? ${onFill} : ${onEmpty}`, set([]));
+	return crossed.length === 0 ? set([]) : `fillsSlot(${value}) ? ${set(crossed)} : ${set([])}`;
 }
 
 export function clearedSlotEntries(cleared: readonly AssembledNonterminal[], surface: 'config' | 'storage'): readonly string[] {
@@ -2484,17 +2472,13 @@ function fieldCarryingFactoryText(
 		const slotSet = (f: AssembledNonterminal, value: string): Pick<SetterEntry, 'body' | 'reads'> => {
 			const placed = placedAt(node, f, value, nodeMap);
 			const setOf = (cleared: readonly AssembledNonterminal[]): string => call(fn, `{ ...${configAccess}, ${[...clearedSlotEntries(cleared, 'config'), `${f.propertyName}: ${placed}`].join(', ')} }${optionsArg}`);
-			const given = (other: AssembledNonterminal): string => `${configAccess}.${other.propertyName}`;
-			const crosses = armCrossingClears(node, slots, f).length > 0;
-			const filled = crosses ? setAcrossArms(node, slots, f, value, setOf, given) : setOf([]);
+			const filled = setAcrossArms(node, slots, f, value, setOf);
 			const full = {
 				body: branch?.needed.includes(f.propertyName) === true ? `${value} === undefined ? ${withoutBranch()} : ${filled}` : filled,
 				reads: optionsArg === '' ? [configAccess] : [configAccess, 'options']
 			};
-			if (crosses) return full;
-			const set = setBy(f, { local: configAccess, input: `Partial<${configType}>`, partial: true }, `{ ${f.propertyName}: ${placed} }`, full);
-			const stored = (other: AssembledNonterminal): string => `storedSlotRead(node, ${asciiJson(other.propertyName)}, ${asciiJson(other.storageKey)})`;
-			return { ...set, body: setAcrossArms(node, slots, f, value, () => set.body, set === full ? given : stored) };
+			if (armCrossingClears(node, slots, f).length > 0) return full;
+			return setBy(f, { local: configAccess, input: `Partial<${configType}>`, partial: true }, `{ ${f.propertyName}: ${placed} }`, full);
 		};
 		const formDefined = formDefinedProperties(node, nodeMap);
 		for (const f of slots) {
@@ -4136,7 +4120,7 @@ function objectLeafViewOf(typeName: string): string {
 	return `${objectMembersOf(typeName)}$view`;
 }
 
-const OBJECT_MEMBER_VALUES = ['holdsDecoration', 'HANDLE', 'INPUT', 'OPTIONS', 'READ_TREE', 'WITH', 'callSetter', 'objectSlot', 'objectSlots', 'listSeparatorOf', 'listOption', 'ownerView', 'receiverOf', 'applySetter', 'fillsSlot', 'refuseLostArm', 'refuseLoneDelimiter', 'storedSlotRead', 'objectLeading', 'objectTrailing', 'objectRender', 'objectEngine', 'objectText', 'handleToString', 'handleSave', 'renderText', 'leafLiteral', 'LEAF_LITERAL', 'LEAF_HOLDER'];
+const OBJECT_MEMBER_VALUES = ['holdsDecoration', 'HANDLE', 'INPUT', 'OPTIONS', 'READ_TREE', 'WITH', 'callSetter', 'objectSlot', 'objectSlots', 'listSeparatorOf', 'listOption', 'ownerView', 'receiverOf', 'applySetter', 'fillsSlot', 'refuseLoneDelimiter', 'storedSlotRead', 'objectLeading', 'objectTrailing', 'objectRender', 'objectEngine', 'objectText', 'handleToString', 'handleSave', 'renderText', 'leafLiteral', 'LEAF_LITERAL', 'LEAF_HOLDER'];
 const OBJECT_MEMBER_TYPES = ['Held', 'Received', 'EngineHandle', 'WithMembers'];
 
 const SITTIR_TYPES_IMPORT_CANDIDATES = ['Admit', 'BareArray', 'BareNodesAt', 'LeafLiteral', ...LIST_ROW_TYPES, 'AnyUntypedNode', 'ConfigOf', 'LooseValue', 'NonEmptyArray', 'TwoOrMoreArray', 'NumberBeside', 'NumericConfig', 'NumericLiteral', 'OmitEach', 'RefuseUndeclared', 'RefusingConfig', 'SupertypeSurface', 'FoldBuilt', 'WidenSlots', 'RefusedWordsAt'];

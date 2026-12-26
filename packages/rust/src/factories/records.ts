@@ -43,7 +43,6 @@ import {
 	RECEIVER,
 	applySetter,
 	fillsSlot,
-	refuseLostArm,
 	refuseLoneDelimiter,
 	handleToString,
 	leafLiteral,
@@ -22159,8 +22158,7 @@ function withAttributeInput(node: object, setter: string, args: readonly unknown
 				rebuilt(node, handle, () =>
 					fillsSlot(value)
 						? buildAttributeInput$patch(node, { ...config, arguments: undefined, value: value })
-						: (refuseLostArm(node, handle, '_value', false),
-							buildAttributeInput$patch(node, { ...config, value: value }))
+						: buildAttributeInput$patch(node, { ...config, value: value })
 				)
 			);
 		}
@@ -22190,8 +22188,7 @@ function withAttributeInput(node: object, setter: string, args: readonly unknown
 										value: undefined,
 										arguments: placeDelimTokenTree(value)
 									})
-								: (refuseLostArm(node, handle, '_arguments', false),
-									buildAttributeInput$patch(node, { ...config, arguments: placeDelimTokenTree(value) }))
+								: buildAttributeInput$patch(node, { ...config, arguments: placeDelimTokenTree(value) })
 					)
 				)
 			);

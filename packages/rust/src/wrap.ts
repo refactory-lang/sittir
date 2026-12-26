@@ -3,7 +3,6 @@
 import {
 	restItems,
 	fillsSlot,
-	refuseLostArm,
 	refuseLoneDelimiter,
 	withOptions,
 	admitSlot,
@@ -14297,11 +14296,10 @@ function wrapAttributeInput$with(node: Held, setter: string, args: readonly unkn
 								},
 								tree
 							)
-						: (refuseLostArm(node, handle, '_value', false),
-							wrapAttributeInput(
+						: wrapAttributeInput(
 								{ ...$edited(data), _value: admitSlot(handle, TSKindId.AttributeInput, 'value', v) },
 								tree
-							))
+							)
 				)
 			);
 		case 'arguments':
@@ -14333,14 +14331,13 @@ function wrapAttributeInput$with(node: Held, setter: string, args: readonly unkn
 										},
 										tree
 									)
-								: (refuseLostArm(node, handle, '_arguments', false),
-									wrapAttributeInput(
+								: wrapAttributeInput(
 										{
 											...$edited(data),
 											_arguments: admitSlot(handle, TSKindId.AttributeInput, 'arguments', RAW.placeDelimTokenTree(v))
 										},
 										tree
-									))
+									)
 					)
 				)
 			);
