@@ -6746,6 +6746,7 @@ function _holds_booleanLiteral(kind: number): boolean {
 }
 
 export function isMember(kind: number, type: number): boolean {
+	if ((type | 0) !== type) return false;
 	switch (kind) {
 		case TSKindId.TypeDeclaration:
 			return _holds_typeDeclaration(type);

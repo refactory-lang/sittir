@@ -52,7 +52,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the guards module through the 
 		expect(text).toContain("'constructor'");
 		expect(text).toMatch(/function _holds_459\(kind: number\): boolean \{\s*return kind === 1 \|\| kind === 2;\s*\}/);
 		expect(text).toMatch(/function _holds_sparse\(kind: number\): boolean \{\s*return kind < 20\s*\? kind === 3 \|\| \(?kind >= 7 && kind <= 9\)?\s*: kind === 20 \|\| kind === 40;\s*\}/);
-		expect(text).toMatch(/function isMember\(kind: number, type: number\): boolean \{\s*switch \(kind\) \{\s*case 459:\s*return _holds_459\(type\);\s*default:\s*return kind === type;/);
+		expect(text).toMatch(/function isMember\(kind: number, type: number\): boolean \{\s*if \(\(type \| 0\) !== type\) return false;\s*switch \(kind\) \{\s*case 459:\s*return _holds_459\(type\);\s*default:\s*return kind === type;/);
 		expect(text).toMatch(/function membersOf\(kind: number\): readonly number\[\] \{\s*switch \(kind\) \{\s*case 459:\s*return \[1, 2\];\s*default:\s*return \[kind\];/);
 		expect(text).toContain('const _kind_Alpha_guard = _g(TSKindId.Alpha);');
 		expect(text).toContain('const _supertype_x_guard = _vg(_mg(3), { alpha: _kind_Alpha_guard });');
@@ -97,7 +97,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the guards module through the 
 		expect(text).not.toContain('NarrowTo');
 		expect(text).not.toContain('function _vg');
 		expect(text).not.toContain('function _at');
-		expect(text).toMatch(/type: number\): boolean \{\s*return kind === type;/);
+		expect(text).toMatch(/type: number\): boolean \{\s*if \(\(type \| 0\) !== type\) return false;\s*return kind === type;/);
 		expect(text).not.toMatch(/new (?:Map|Set)/);
 	});
 });

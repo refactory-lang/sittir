@@ -781,6 +781,7 @@ function _holds_predicateType(kind: number): boolean {
 }
 
 export function isMember(kind: number, type: number): boolean {
+	if ((type | 0) !== type) return false;
 	switch (kind) {
 		case TSKindId.Definition:
 			return _holds_definition(type);

@@ -903,7 +903,7 @@ The test a guard and a query's `ofType` make of a value: whether its kind is one
 
 ### `packages/common/src/language.ts::holdsKinds`
 
-The kind test with no language check: whether the value has a kind (`kindOf`) and `holds` accepts it. A grammar's package-level `is` is built with it, so it answers for storage data and for a node of any language alike, and a hand-built query context with no language uses it.
+The kind test with no language check: whether the value has a kind (`kindOf`) and `holds` accepts it. A number that is not whole is no kind id and never reaches `holds`, whose comparisons with a range of ids would take it; the one check here also lets the engine compare plain integers from there on. A grammar's package-level `is` is built with it, so it answers for storage data and for a node of any language alike, and a hand-built query context with no language uses it.
 
 ### `packages/common/src/language.ts::kindTestOf`
 

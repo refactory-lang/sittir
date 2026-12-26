@@ -181,7 +181,7 @@ The catalog entry of a kind, found by catalog key or symbol name. Throws `kind-w
 
 Writes the generated `is.ts` from the guards input through the pinned builders: the `KindMembers` and `IsGuards` interfaces (each guard a generic method with a type predicate; an object-form guard a call signature plus its variant members), a `_holds_*` function for each supertype, polymorph parent and enum kind, `isMember` and `membersOf` as a `switch` over the kinds that have members, `_vg` and `_at` only when the input needs them, `guardsWith` with its kind, form and supertype constants, and `export const is`.
 
-A `_holds_*` function compares the kind with the runs of adjacent ids it holds for, split in half until at most three runs are left. A supertype's ids lie too far apart for a `switch` to become a jump table: it is compared case by case, which costs more than a set's lookup, where the split comparisons cost less.
+A `_holds_*` function compares the kind with the runs of adjacent ids it holds for, split in half until at most three runs are left. A range would also take a fraction between two ids, so whoever calls a `_holds_*` function has checked that the kind is a whole number: `holdsKinds` for the guards, `isMember` for its own argument. A supertype's ids lie too far apart for a `switch` to become a jump table: it is compared case by case, which costs more than a set's lookup, where the split comparisons cost less.
 
 ### `packages/codegen/src/emitters/consts.ts::BitflagBinding`
 

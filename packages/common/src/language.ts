@@ -16,7 +16,7 @@ export function kindOf(value: unknown): number | undefined {
 
 export const holdsKinds: KindTest = (value, holds) => {
 	const kind = kindOf(value);
-	return kind !== undefined && holds(kind);
+	return kind !== undefined && (kind | 0) === kind && holds(kind);
 };
 
 const kindTests = new WeakMap<object, KindTest>();

@@ -7055,6 +7055,7 @@ function _holds_predefinedType(kind: number): boolean {
 }
 
 export function isMember(kind: number, type: number): boolean {
+	if ((type | 0) !== type) return false;
 	switch (kind) {
 		case TSKindId.ExportStatement:
 			return _holds_exportStatement(type);

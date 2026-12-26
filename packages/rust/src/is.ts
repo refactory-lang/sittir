@@ -6959,6 +6959,7 @@ function _holds_tokenKeywords(kind: number): boolean {
 }
 
 export function isMember(kind: number, type: number): boolean {
+	if ((type | 0) !== type) return false;
 	switch (kind) {
 		case TSKindId.Statement:
 			return _holds_statement(type);

@@ -21,5 +21,13 @@ describe.each(allGrammars())('the kind guards of %s', (grammar) => {
 
 		expect(lists.filter(([, members]) => members.length > 1)).not.toEqual([]);
 		expect(lists.flatMap(([kind, members]) => ids.filter((type) => isMember(kind, type) !== members.includes(type)).map((type) => [kind, type]))).toEqual([]);
+		expect(lists.flatMap(([kind]) => ids.filter((id) => isMember(kind, id + 0.5)).map((id) => [kind, id + 0.5]))).toEqual([]);
+	});
+
+	it('refuse a number that is no kind id', async () => {
+		const { is } = (await import(file)) as { is: Readonly<Record<string, (value: unknown) => boolean>> };
+		const fractions = Array.from({ length: 900 }, (_, id) => id + 0.5);
+
+		expect(Object.keys(is).filter((name) => name !== 'kind' && fractions.some((type) => is[name]!(type) || is[name]!({ $type: type })))).toEqual([]);
 	});
 });

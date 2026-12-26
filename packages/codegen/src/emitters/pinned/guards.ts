@@ -33,7 +33,7 @@ function runsOf(ids: readonly number[]): readonly IdRun[] {
 export function emitIs(builders: B, input: IsEmitInput, pin: string, kinds: PinnedKinds): EmitBuilt {
 	const t = pinnedGapsOf(builders, pin);
 	const kit = codeKit(t, kinds);
-	const { id, dot, call, str, num, block, ret, header, specifier, typeSpecifier, imported, values, types, typeRef, union, shaped, binary, ternary, paren, constant, freeze, switched, objectOf: objectLiteral } = kit;
+	const { id, dot, call, str, num, block, ret, header, specifier, typeSpecifier, imported, values, types, typeRef, union, shaped, binary, ternary, paren, constant, freeze, switched, when, objectOf: objectLiteral } = kit;
 
 	const refExpr = (ref: KindRefInput) => ('id' in ref ? num(ref.id) : dot(id('TSKindId'), ref.member));
 	const refType = (ref: KindRefInput) => ('id' in ref ? t.literalType(num(ref.id)) : t.qualifiedIdentifier({ qualifier: 'TSKindId', name: ref.member }));
@@ -153,9 +153,10 @@ export function emitIs(builders: B, input: IsEmitInput, pin: string, kinds: Pinn
 		return ternary(binary(id('kind'), '<', num(runs[middle]![0])), inRuns(runs.slice(0, middle)), inRuns(runs.slice(middle)));
 	};
 	const holdsFn = ({ name, ids }: IdSetInput) => fn(name, parameters(parameter('kind', 'number')), boolean, [ret(inRuns(runsOf(ids)))]);
+	const notWhole = binary(paren(binary(id('type'), '|', num(0))), '!==', id('type'));
 	const byKind = (answer: (row: MemberRowInput) => Expression, otherwise: Expression): readonly Statement[] =>
 		input.memberRows.length === 0 ? [ret(otherwise)] : [switched('kind', input.memberRows.map((row) => [[row.key], ret(answer(row))] as const), refExpr, otherwise)];
-	const isMember = exported(fn('isMember', parameters(parameter('kind', 'number'), parameter('type', 'number')), boolean, byKind((row) => call(id(row.holds), id('type')), binary(id('kind'), '===', id('type')))));
+	const isMember = exported(fn('isMember', parameters(parameter('kind', 'number'), parameter('type', 'number')), boolean, [when(notWhole, ret(t.false)), ...byKind((row) => call(id(row.holds), id('type')), binary(id('kind'), '===', id('type')))]));
 	const membersOf = exported(fn('membersOf', parameters(parameter('kind', 'number')), numbers, byKind((row) => t.array(...row.ids.map(num)), t.array(id('kind')))));
 	const generic = (name: string, constraint: Parameters<typeof t.constraint.extends>[0]) => t.typeParameters(t.typeParameter({ name, constraint: t.constraint.extends(constraint) }));
 	const variantFn = fn(
