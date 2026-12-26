@@ -57,19 +57,6 @@ function isDisplayedLiteral(arm: ArmShape): boolean {
 	return arm.type === 'ALIAS' && arm.named === true && arm.content?.type === 'STRING';
 }
 
-function refOf(arm: ArmShape): string {
-	if (arm.type === 'ALIAS') return `${String(arm.value)}\u0000${arm.content?.name ?? ''}`;
-	if (arm.type === 'SYMBOL') return String(arm.name);
-	return JSON.stringify(arm.value);
-}
-
-export function automaticVariantKey(arm: unknown): string | undefined {
-	const shape = arm as ArmShape;
-	const annotations = annotationsOf(shape);
-	if (annotations?.variantOf === undefined) return undefined;
-	return `${annotations.variantOf}\u0000${annotations.variant ?? ''}\u0000${refOf(shape)}`;
-}
-
 function labelOf(owner: string, display: string | undefined, ownerIsSupertype: boolean): RuleAnnotationsShape {
 	return display === undefined ? { variantOf: owner } : { variant: armNameOf(owner, display, ownerIsSupertype), variantOf: owner };
 }
