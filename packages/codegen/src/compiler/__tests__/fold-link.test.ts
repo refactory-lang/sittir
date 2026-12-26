@@ -747,6 +747,18 @@ describe('a copy shown as its source', () => {
 			expect(narrowed).toBe('{ readonly $type: TSKindId.Dyn; readonly items: () => readonly [T.Word | T.Num] }');
 			expect(rowOf('dyn')?.narrowings).toEqual([['a dyn whose items is one word / num', [['items', [id('word'), id('num')].sort((a, b) => a - b), true, [], 1]]]]);
 		});
+
+		it('narrows it to the list, not to the items of the list, where the source may hold another node there', async () => {
+			const upstream = {
+				extras: '/\\s/',
+				rules: `source: ($) => repeat(choice($.dyn, $.ref)), dyn: ($) => seq('dyn', field('held', $.held)), ref: ($) => seq('&', field('type', $.dyn)), held: ($) => seq('(', field('content', choice($.items, $.led)), ')'), items: ($) => seq(${ITEM}, repeat(seq(',', ${ITEM})), optional(',')), led: ($) => seq('!', field('rest', $.num)), num: () => /[0-9]+/`
+			};
+			const raw = await evaluateTempGrammar(upstream, "rules: { ref: ($) => seq('&', field('type', edit(copy('dyn'), { 'held:': edit(copy('held'), { 'content:': $.items }) }))) }");
+			const { nodeMap, generatedIdTables } = assemblePredicted(raw);
+			hydrateSlotRefs(nodeMap);
+			const row = compoundStructureRow(nodeMap.nodes.get('dyn') as never, nodeMap, collectKindEntries(nodeMap, generatedIdTables));
+			expect(row?.narrowings).toEqual([['a dyn whose held is items', [['held', [nodeMap.nodes.get('items')!.kindId!], true]]]]);
+		});
 	});
 
 	describe("where a merge shows the source's kind under another name", () => {
@@ -1012,7 +1024,7 @@ describe('the copies the grammars show as their source', () => {
 		'leaves a copy given a name of its own unfolded',
 		async () => {
 			const { nodeMap } = await emitReadyModel('typescript');
-			expect([...nodeMap.nodes.values()].filter((node) => node.foldedKinds?.includes(node) === true).map((node) => node.kind)).toEqual(['pair', '_automatic_semicolon']);
+			expect([...nodeMap.nodes.values()].filter((node) => node.foldedKinds?.includes(node) === true).map((node) => node.kind)).toEqual(['formal_parameters', 'pair', 'required_parameter', 'call_signature', 'formal_parameters_elements', '_automatic_semicolon']);
 			for (const named of ['setter_parameters', 'object_properties', 'object_pattern_properties']) {
 				expect(nodeMap.nodes.get(named), named).toBeDefined();
 				expect(nodeMap.nodes.get(named)!.foldedInto, named).toBeUndefined();

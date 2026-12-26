@@ -1985,7 +1985,7 @@ export const structure: StructureTable = Object.freeze({
 				'_content',
 				'arrow_function.content',
 				358,
-				['a call_signature whose parameters is required_parameter / optional_parameter or absent']
+				['a call_signature whose parameters is formal_parameters_elements or absent']
 			]
 		],
 		config: ['async', 'content', 'body']
@@ -3136,10 +3136,7 @@ export const structure: StructureTable = Object.freeze({
 			]
 		],
 		narrowings: [
-			[
-				'a call_signature whose parameters is required_parameter / optional_parameter or absent',
-				[['parameters', [325, 326], false]]
-			]
+			['a call_signature whose parameters is formal_parameters_elements or absent', [['parameters', [375], false]]]
 		],
 		config: ['typeParameters', 'parameters', 'returnType']
 	},

@@ -77,7 +77,7 @@ const PAIRS: Readonly<Record<string, readonly Listed[]>> = {
 		['a satisfies T & b', 'satisfies_expression · binary_expression_default', 3, TYPE],
 		['a < T > [ T ]', 'instantiation_expression · subscript_expression', 1, TYPE_ARGUMENTS_END],
 		['a < T > ( )', 'instantiation_expression · call_expression_call', 1, 'the type arguments belong to the call'],
-		['a < T > + b', 'instantiation_expression · binary_expression_default', 2, TYPE_ARGUMENTS_END],
+		['a < T > >> b', 'instantiation_expression · binary_expression_default', 7, TYPE_ARGUMENTS_END],
 		['< T > ( ) => a', 'type_assertion · arrow_function', 1, 'the angle brackets hold the type parameters of the arrow function'],
 		['new a < T >', 'new_expression · instantiation_expression', 1, NEW_ARGUMENTS],
 		['new < T > a', 'new_expression · type_assertion', 1, NEW_NAME],

@@ -7603,7 +7603,7 @@ The list a chain ends at and its item slot, where the chain's last slot holds on
 
 ### `packages/codegen/src/compiler/model/wrapper-chain.ts::readThroughSlots`
 
-The slots a read passes through, from the slot itself to the one whose values the accessor returns: the chain's slots as that slot holds them (`chainHeldBy`), then the item slot of a list the chain ends at (`heldListItems`). The read is present only when every one of them is required, and at most one of them is a list.
+The slots a read passes through, from the slot itself to the one whose values the accessor returns: the chain's slots as that slot holds them (`chainHeldBy`), then the item slot of a list the chain ends at (`heldListItems`), where the chain the accessor was made for ends at a list too: a slot that holds a narrower copy is read by the same accessor, which gives the list node where the kind may hold another node there. The read is present only when every one of them is required, and at most one of them is a list.
 
 ### `packages/codegen/src/compiler/model/surface.ts::SurfaceFacts`
 

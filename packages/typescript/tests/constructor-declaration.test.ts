@@ -29,7 +29,7 @@ describe('a constructor declaration', () => {
 	it('without a body builds from its parameters, and reads back as a constructor signature', () => {
 		const text = ts.build.constructorSignature({ accessibilityModifier: typescript.kinds.PrivateKeyword, parameters: ts.build.formalParameters() }, { terminator: ts.kinds.Semi }).$render().toString();
 		expect(text).toBe('private constructor();');
-		const member = memberOf(`declare class A { ${text} }`);
+		const member = memberOf(`class A { ${text} }`);
 		expect(member.$type).toBe(ts.kinds.ConstructorSignature);
 		expect(member.$render().toString()).toBe(text);
 	});

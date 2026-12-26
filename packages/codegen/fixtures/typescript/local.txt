@@ -1840,6 +1840,8 @@ Constructors of classes
 class C { constructor(private a: string, readonly b?: number) {} }
 class C { constructor(a: string); constructor(a?: string) {} }
 declare class C { private constructor(); }
+declare class D { protected constructor(a: string); }
+declare class E { public constructor(); }
 class C {
   constructor
   () {}
@@ -1896,6 +1898,30 @@ x.constructor = 1;
         (statement_block
           (automatic_semicolon))))
     (automatic_semicolon))
+  (ambient_declaration
+    (class_declaration
+      (identifier)
+      (class_body
+        (constructor_signature
+          (accessibility_modifier)
+          (identifier)
+          (formal_parameters)))
+      (automatic_semicolon)))
+  (ambient_declaration
+    (class_declaration
+      (identifier)
+      (class_body
+        (constructor_signature
+          (accessibility_modifier)
+          (identifier)
+          (formal_parameters
+            (formal_parameters_elements
+              (required_parameter
+                (lhs_expression
+                  (identifier))
+                (type_annotation
+                  (predefined_type)))))))
+      (automatic_semicolon)))
   (ambient_declaration
     (class_declaration
       (identifier)

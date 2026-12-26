@@ -541,6 +541,7 @@
 					"expression.lambda.parameters has no route that seats the text \"a\""
 				],
 				"expression.lambda.parameters, one item, no list": [
+					"expression.lambda.parameters takes no declaration.parameter",
 					"portable build: no typescript form of expression.lambda builds this structure (slots body, parameters, typeParameters, returnType)"
 				],
 				"statement.export.module, left out": [
@@ -742,19 +743,12 @@
 			"expression.binary.bitwise.and",
 			"expression.binary.bitwise.xor",
 			"expression.binary.coalesce",
-			"expression.binary.comparison.greater",
 			"expression.binary.comparison.greater_equal",
-			"expression.binary.comparison.less_equal",
-			"expression.binary.comparison.loose_equal",
 			"expression.binary.comparison.loose_not_equal",
 			"expression.binary.comparison.not_equal",
 			"expression.binary.logical.or",
 			"expression.binary.membership.in",
 			"expression.binary.membership.instanceof",
-			"expression.binary.shift.left",
-			"expression.binary.shift.right",
-			"expression.binary.shift.right_unsigned",
-			"expression.call.construct.bare",
 			"expression.call.import",
 			"expression.call.template",
 			"expression.meta",
@@ -762,7 +756,6 @@
 			"expression.unary.bitwise_not",
 			"expression.unary.delete",
 			"expression.unary.not",
-			"expression.unary.plus",
 			"expression.unary.void",
 			"expression.update.decrement",
 			"expression.yield.delegate",

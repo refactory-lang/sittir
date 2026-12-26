@@ -558,7 +558,7 @@ The externals declared `sentinel` among the given roles.
 
 ### `packages/codegen/src/dsl/primitives/role.ts::needsSentinel`
 
-Whether no parse can reach this content, because it needs a token the scanner never emits. By structure: a symbol needs one when it is a sentinel, a sequence when one member does, a choice when every arm does; an optional or repeat never does; any other wrapper does what its content does. Enrich leaves such content as written and link drops it whole, so both read this one answer.
+Whether no parse can reach this content, because it needs a token the scanner never emits. By structure: a symbol needs one when it is a sentinel, a sequence when one member does, a choice when every arm does; an optional or repeat never does; any other wrapper does what its content does. Enrich leaves such content as written, link drops it whole, and the walk that finds the join seams passes by a choice's arm that needs one beside other content, so all three read this one answer.
 
 ### `packages/codegen/src/dsl/primitives/arm.ts::arm`
 
