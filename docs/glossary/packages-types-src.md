@@ -330,7 +330,7 @@ The arrays a slot's builder takes (`PlacedItems`). Where an empty array leaves t
 
 ### `packages/types/src/node-surface.ts::SettingItems`
 
-A list type as the setter of a slot takes it that an empty array leaves out: with at least one item, since the setter's result says that the slot is set. An array of unknown length may be empty, so `OpenItemsSetter` takes it there. Every other slot takes the list as it is.
+A list type as the setter of a slot takes it that an empty array leaves out: with at least one item, since the setter's result says that the slot is set. An array of unknown length may be empty, so `OpenItemsSetter` takes it there. Every other slot takes the list as it is. A slot whose array may be empty or a list with a fixed last item, like rust's match arms, has two list types, and each is answered by itself: together they would take the items in any order.
 
 ### `packages/types/src/node-surface.ts::AdmitsList`
 
