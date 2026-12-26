@@ -480,6 +480,8 @@
 (tuple_struct_pattern (patterns)? @arguments) @pattern.expression.call.construct
 (field_pattern ref: _? @byReference) @pattern.element.struct.field
 (field_pattern name: (_) @member)
+(field_pattern_shorthand (attribute_item)* @attributes)
+(field_pattern_named (attribute_item)* @attributes)
 (remaining_field_pattern) @pattern.element.struct.base
 (slice_pattern (patterns)? @elements) @pattern.expression.collection.slice
 (or_pattern_list) @pattern.expression.binary.logical.or

@@ -352,17 +352,19 @@ export const records = {
 	DelimTokenTreeBracketNode: { words: 3, tokens: { word: 2, run: true } },
 	DelimTokenTreeBraceNode: { words: 3, tokens: { word: 2, run: true } },
 	FieldPatternShorthandNode: {
-		words: 4,
+		words: 5,
+		attributes: { word: 3, run: true },
 		by_reference: { word: 2, bit: 0 },
 		mutable: { word: 2, bit: 1 },
-		member: { word: 3 }
+		member: { word: 4 }
 	},
 	FieldPatternNamedNode: {
-		words: 5,
+		words: 6,
+		attributes: { word: 3, run: true },
 		by_reference: { word: 2, bit: 0 },
 		mutable: { word: 2, bit: 1 },
-		member: { word: 3 },
-		pattern: { word: 4 }
+		member: { word: 4 },
+		pattern: { word: 5 }
 	},
 	MacroDefinitionParenNode: { words: 4, name: { word: 2 }, macro_rules: { word: 3 } },
 	MacroDefinitionBracketNode: { words: 4, name: { word: 2 }, macro_rules: { word: 3 } },

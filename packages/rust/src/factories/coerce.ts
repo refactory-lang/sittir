@@ -14406,6 +14406,7 @@ export function coerceToFieldPatternShorthand(
 	}
 	currentHandle()?.admit?.(TSKindId.FieldPatternShorthand, [input], undefined, true);
 	return F.buildFieldPatternShorthand({
+		attributes: _each(input.attributes, _resolve_attribute_item, 'FieldPatternShorthand.attributes'),
 		byReference: typeof input.byReference === 'string' ? true : input.byReference,
 		mutable: typeof input.mutable === 'string' ? true : input.mutable,
 		member: _resolve_identifier(input.member, 'FieldPatternShorthand.member')
@@ -14425,6 +14426,7 @@ export function coerceToFieldPatternNamed(
 	}
 	currentHandle()?.admit?.(TSKindId.FieldPatternNamed, [input], undefined, true);
 	return F.buildFieldPatternNamed({
+		attributes: _each(input.attributes, _resolve_attribute_item, 'FieldPatternNamed.attributes'),
 		byReference: typeof input.byReference === 'string' ? true : input.byReference,
 		mutable: typeof input.mutable === 'string' ? true : input.mutable,
 		member: _resolve_identifier(input.member, 'FieldPatternNamed.member'),

@@ -664,15 +664,17 @@ export const querySlots: QuerySlots = Object.freeze({
 	417: [['tokens', 0, undefined, '_tokens']],
 	418: [['tokens', 0, undefined, '_tokens']],
 	419: [
-		['byReference', 0, 'ref', '_by_reference', 132],
-		['mutable', 1, 'mut', '_mutable', 60],
-		['member', 2, undefined, '_member']
+		['attributes', 0, undefined, '_attributes'],
+		['byReference', 1, 'ref', '_by_reference', 132],
+		['mutable', 2, 'mut', '_mutable', 60],
+		['member', 3, undefined, '_member']
 	],
 	420: [
-		['byReference', 0, 'ref', '_by_reference', 132],
-		['mutable', 1, 'mut', '_mutable', 60],
-		['member', 2, undefined, '_member'],
-		['pattern', 3, undefined, '_pattern']
+		['attributes', 0, undefined, '_attributes'],
+		['byReference', 1, 'ref', '_by_reference', 132],
+		['mutable', 2, 'mut', '_mutable', 60],
+		['member', 3, undefined, '_member'],
+		['pattern', 4, undefined, '_pattern']
 	],
 	421: [
 		['name', 0, undefined, '_name'],
@@ -3918,12 +3920,19 @@ export const structure: StructureTable = Object.freeze({
 			['_mutable', 'FieldPatternShorthand.mutable'],
 			['_member', 'FieldPatternShorthand.member']
 		],
-		nodeOnly: [['_member', 'FieldPatternShorthand.member', 'buildIdentifier(\u2026)', [1]]],
+		nodeOnly: [
+			['_attributes', 'FieldPatternShorthand.attributes', 'a built AttributeItem', [191]],
+			['_member', 'FieldPatternShorthand.member', 'buildIdentifier(\u2026)', [1]]
+		],
 		booleans: [
 			['_by_reference', 'FieldPatternShorthand.byReference'],
 			['_mutable', 'FieldPatternShorthand.mutable']
 		],
-		config: ['byReference', 'mutable', 'member']
+		hoisted: [
+			['attributes', 'FieldPatternShorthand.attributes', 'a built AttributeItem', [1, 129, 130, 191, 193, 261, 496]]
+		],
+		config: ['attributes', 'byReference', 'mutable', 'member'],
+		lists: [['attributes', false, 'key']]
 	},
 	420: {
 		kind: 'field_pattern_named',
@@ -3938,6 +3947,7 @@ export const structure: StructureTable = Object.freeze({
 			['_pattern', 'FieldPatternNamed.pattern']
 		],
 		nodeOnly: [
+			['_attributes', 'FieldPatternNamed.attributes', 'a built AttributeItem', [191]],
 			['_member', 'FieldPatternNamed.member', 'buildIdentifier(\u2026)', [1]],
 			['_pattern', 'FieldPatternNamed.pattern', 'a built Pattern', [312]]
 		],
@@ -3945,8 +3955,12 @@ export const structure: StructureTable = Object.freeze({
 			['_by_reference', 'FieldPatternNamed.byReference'],
 			['_mutable', 'FieldPatternNamed.mutable']
 		],
+		hoisted: [
+			['attributes', 'FieldPatternNamed.attributes', 'a built AttributeItem', [1, 129, 130, 191, 193, 261, 496]]
+		],
 		folds: [['_pattern', 'field_pattern_named.pattern', 261, ['scoped_identifier']]],
-		config: ['byReference', 'mutable', 'member', 'pattern']
+		config: ['attributes', 'byReference', 'mutable', 'member', 'pattern'],
+		lists: [['attributes', false, 'key']]
 	},
 	421: {
 		kind: 'macro_definition_paren',

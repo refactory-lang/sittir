@@ -5653,7 +5653,13 @@ declare module './pattern.ts' {
 				interface Field<
 					G extends GrammarMap,
 					K extends gate.Under<'pattern.element.struct.field'> = 'pattern.element.struct.field'
-				> extends structPatterns.Pattern.Element.Struct.Field<G, K> {}
+				> extends structPatterns.Pattern.Element.Struct.Field<G, K> {
+					readonly attributes?: gate.In<
+						G,
+						features.RustDeclarations,
+						rustDeclarations.Pattern.Element.Struct.Field<G, K>['attributes']
+					>;
+				}
 				type Any<G extends GrammarMap> =
 					| V.Pattern.Element.Struct<G>
 					| V.Pattern.Element.Struct.Base<G>

@@ -98761,6 +98761,42 @@
 					"builder": "fieldPatternShorthand",
 					"slots": [
 						{
+							"name": "attributes",
+							"steps": [
+								{
+									"key": "attributes",
+									"optional": true
+								}
+							],
+							"multiple": true,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										419,
+										"attributes"
+									],
+									"kinds": [],
+									"many": true
+								},
+								{
+									"at": [
+										191,
+										"attribute"
+									],
+									"kinds": [
+										193
+									],
+									"within": [
+										{
+											"builder": "attributeItem",
+											"key": "attribute"
+										}
+									]
+								}
+							]
+						},
+						{
 							"name": "member",
 							"steps": [
 								{
@@ -98838,6 +98874,42 @@
 					"kind": 420,
 					"builder": "fieldPatternNamed",
 					"slots": [
+						{
+							"name": "attributes",
+							"steps": [
+								{
+									"key": "attributes",
+									"optional": true
+								}
+							],
+							"multiple": true,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										420,
+										"attributes"
+									],
+									"kinds": [],
+									"many": true
+								},
+								{
+									"at": [
+										191,
+										"attribute"
+									],
+									"kinds": [
+										193
+									],
+									"within": [
+										{
+											"builder": "attributeItem",
+											"key": "attribute"
+										}
+									]
+								}
+							]
+						},
 						{
 							"name": "member",
 							"steps": [
@@ -118021,46 +118093,60 @@
 			}
 		},
 		"419": {
-			"byReference": {
+			"attributes": {
 				"number": 0,
+				"kinds": [
+					191
+				],
+				"many": true
+			},
+			"byReference": {
+				"number": 1,
 				"kinds": [
 					132
 				]
 			},
 			"mutable": {
-				"number": 1,
+				"number": 2,
 				"kinds": [
 					60
 				]
 			},
 			"member": {
-				"number": 2,
+				"number": 3,
 				"kinds": [
 					1
 				]
 			}
 		},
 		"420": {
-			"byReference": {
+			"attributes": {
 				"number": 0,
+				"kinds": [
+					191
+				],
+				"many": true
+			},
+			"byReference": {
+				"number": 1,
 				"kinds": [
 					132
 				]
 			},
 			"mutable": {
-				"number": 1,
+				"number": 2,
 				"kinds": [
 					60
 				]
 			},
 			"member": {
-				"number": 2,
+				"number": 3,
 				"kinds": [
 					1
 				]
 			},
 			"pattern": {
-				"number": 3,
+				"number": 4,
 				"kinds": [
 					1,
 					118,

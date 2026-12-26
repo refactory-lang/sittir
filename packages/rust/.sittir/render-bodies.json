@@ -2803,11 +2803,19 @@
 			"field": "field_pattern_named_before"
 		},
 		{
+			"kind": "slot",
+			"name": "attributes"
+		},
+		{
 			"kind": "if",
 			"arms": [
 				{
 					"test": "by_reference",
 					"body": [
+						{
+							"kind": "seam",
+							"field": "by_reference_before"
+						},
 						{
 							"kind": "slot",
 							"name": "by_reference"
@@ -2873,11 +2881,19 @@
 			"field": "field_pattern_shorthand_before"
 		},
 		{
+			"kind": "slot",
+			"name": "attributes"
+		},
+		{
 			"kind": "if",
 			"arms": [
 				{
 					"test": "by_reference",
 					"body": [
+						{
+							"kind": "seam",
+							"field": "by_reference_before"
+						},
 						{
 							"kind": "slot",
 							"name": "by_reference"

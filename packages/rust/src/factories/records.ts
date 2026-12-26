@@ -25955,28 +25955,40 @@ function withDelimTokenTreeBrace(node: object, setter: string, args: readonly un
 	throw new Error(`delim_token_tree_brace has no $with.${setter}`);
 }
 
-export function buildFieldPatternShorthand<MemberSlot extends T.FieldPatternShorthand.Config['member']>(
-	config: RefusingConfig<T.FieldPatternShorthand.Config, { member: MemberSlot }, T.FieldPatternShorthand>
+export function buildFieldPatternShorthand<
+	AttributesSlot extends T.FieldPatternShorthand.Config['attributes'],
+	MemberSlot extends T.FieldPatternShorthand.Config['member']
+>(
+	config: RefusingConfig<
+		T.FieldPatternShorthand.Config,
+		{ attributes: AttributesSlot; member: MemberSlot },
+		T.FieldPatternShorthand
+	>
 ): T.FieldPatternShorthand.Bound;
 export function buildFieldPatternShorthand(config: T.FieldPatternShorthand.Config): T.FieldPatternShorthand.Bound {
 	currentHandle()?.admit?.(TSKindId.FieldPatternShorthand, [config]);
+	const _attributes = listStorage<NonNullable<T.FieldPatternShorthand['_attributes']>>(
+		wrapHoistedEach(config.attributes, (v: never) => buildAttributeItem(v), TSKindId.AttributeItem) ?? []
+	);
 	const _by_reference = strictBooleanStorage(config.byReference);
 	const _mutable = strictBooleanStorage(config.mutable);
 	const _member = config.member;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'field_pattern_shorthand', {
+			attributes: _attributes,
 			byReference: _by_reference,
 			mutable: _mutable,
 			member: _member
 		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.FieldPatternShorthand as const, { _by_reference, _mutable, _member });
+	handle?.verifyStored?.(TSKindId.FieldPatternShorthand as const, { _attributes, _by_reference, _mutable, _member });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.FieldPatternShorthand as const);
+		storeList(arena, record, 3, _attributes);
 		if (_by_reference) storeFlag(record.data, record.base + 2, 1);
 		if (_mutable) storeFlag(record.data, record.base + 2, 2);
-		storeCell(arena, record, 3, _member);
+		storeCell(arena, record, 4, _member);
 		const node = arena.view(record);
 		return node as unknown as T.FieldPatternShorthand.Bound;
 	});
@@ -25987,23 +25999,28 @@ function buildFieldPatternShorthand$patch(
 	config: T.FieldPatternShorthand.Config
 ): T.FieldPatternShorthand.Bound {
 	currentHandle()?.admit?.(TSKindId.FieldPatternShorthand, [config]);
+	const _attributes = listStorage<NonNullable<T.FieldPatternShorthand['_attributes']>>(
+		wrapHoistedEach(config.attributes, (v: never) => buildAttributeItem(v), TSKindId.AttributeItem) ?? []
+	);
 	const _by_reference = strictBooleanStorage(config.byReference);
 	const _mutable = strictBooleanStorage(config.mutable);
 	const _member = config.member;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'field_pattern_shorthand', {
+			attributes: _attributes,
 			byReference: _by_reference,
 			mutable: _mutable,
 			member: _member
 		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.FieldPatternShorthand as const, { _by_reference, _mutable, _member });
+	handle?.verifyStored?.(TSKindId.FieldPatternShorthand as const, { _attributes, _by_reference, _mutable, _member });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.FieldPatternShorthand as const);
+		patchList(arena, record, 3, _attributes);
 		patchFlag(record, 2, 1, _by_reference);
 		patchFlag(record, 2, 2, _mutable);
-		patchCell(arena, record, 3, carriedSlot(source, 'member', _member));
+		patchCell(arena, record, 4, carriedSlot(source, 'member', _member));
 		const node = arena.view(record);
 		return node as unknown as T.FieldPatternShorthand.Bound;
 	});
@@ -26011,6 +26028,7 @@ function buildFieldPatternShorthand$patch(
 function buildFieldPatternShorthand$set(
 	source: object,
 	...[slot, input]:
+		| ['attributes', Partial<T.FieldPatternShorthand.Config>]
 		| ['byReference', Partial<T.FieldPatternShorthand.Config>]
 		| ['mutable', Partial<T.FieldPatternShorthand.Config>]
 		| ['member', Partial<T.FieldPatternShorthand.Config>]
@@ -26018,6 +26036,7 @@ function buildFieldPatternShorthand$set(
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
+			case 'attributes':
 			case 'byReference':
 			case 'mutable':
 			case 'member':
@@ -26028,6 +26047,20 @@ function buildFieldPatternShorthand$set(
 		}
 	}
 	switch (slot) {
+		case 'attributes': {
+			const config = input;
+			const _attributes = listStorage<NonNullable<T.FieldPatternShorthand['_attributes']>>(
+				wrapHoistedEach(config.attributes, (v: never) => buildAttributeItem(v), TSKindId.AttributeItem) ?? []
+			);
+			return setSlot(
+				source,
+				TSKindId.FieldPatternShorthand as const,
+				'field_pattern_shorthand',
+				0,
+				'attributes',
+				_attributes
+			) as unknown as T.FieldPatternShorthand.Bound;
+		}
 		case 'byReference': {
 			const config = input;
 			const _by_reference = strictBooleanStorage(config.byReference);
@@ -26035,7 +26068,7 @@ function buildFieldPatternShorthand$set(
 				source,
 				TSKindId.FieldPatternShorthand as const,
 				'field_pattern_shorthand',
-				0,
+				1,
 				'byReference',
 				_by_reference
 			) as unknown as T.FieldPatternShorthand.Bound;
@@ -26047,7 +26080,7 @@ function buildFieldPatternShorthand$set(
 				source,
 				TSKindId.FieldPatternShorthand as const,
 				'field_pattern_shorthand',
-				1,
+				2,
 				'mutable',
 				_mutable
 			) as unknown as T.FieldPatternShorthand.Bound;
@@ -26059,7 +26092,7 @@ function buildFieldPatternShorthand$set(
 				source,
 				TSKindId.FieldPatternShorthand as const,
 				'field_pattern_shorthand',
-				2,
+				3,
 				'member',
 				_member
 			) as unknown as T.FieldPatternShorthand.Bound;
@@ -26069,6 +26102,38 @@ function buildFieldPatternShorthand$set(
 function withFieldPatternShorthand(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
+		case 'attributes':
+			return hoistedWith(
+				node,
+				'attributes',
+				'_attributes',
+				'attribute',
+				true,
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(
+						args,
+						(
+							...values: Admit<
+								Extract<
+									NonNullable<NonNullable<T.FieldPatternShorthand.Config>['attributes']>,
+									readonly unknown[]
+								>[number][]
+							>
+						) =>
+							rebuilt(node, handle, () =>
+								buildFieldPatternShorthand$set(node, 'attributes', { attributes: restItems(values) })
+							)
+					),
+				undefined,
+				(args: readonly never[]) =>
+					args.map((v) => wrapHoisted(v, (v: never) => buildAttributeItem(place3(v)), TSKindId.AttributeItem)),
+				[TSKindId.AttributeItem],
+				[]
+			);
 		case 'byReference':
 			return applySetter(args, (value?: Admit<NonNullable<T.FieldPatternShorthand.Config>['byReference']>) =>
 				rebuilt(node, handle, () => buildFieldPatternShorthand$set(node, 'byReference', { byReference: value }))
@@ -26086,13 +26151,21 @@ function withFieldPatternShorthand(node: object, setter: string, args: readonly 
 }
 
 export function buildFieldPatternNamed<
+	AttributesSlot extends T.FieldPatternNamed.Config['attributes'],
 	MemberSlot extends T.FieldPatternNamed.Config['member'],
 	PatternSlot extends T.FieldPatternNamed.Config['pattern']
 >(
-	config: RefusingConfig<T.FieldPatternNamed.Config, { member: MemberSlot; pattern: PatternSlot }, T.FieldPatternNamed>
+	config: RefusingConfig<
+		T.FieldPatternNamed.Config,
+		{ attributes: AttributesSlot; member: MemberSlot; pattern: PatternSlot },
+		T.FieldPatternNamed
+	>
 ): T.FieldPatternNamed.Bound;
 export function buildFieldPatternNamed(config: T.FieldPatternNamed.Config): T.FieldPatternNamed.Bound {
 	currentHandle()?.admit?.(TSKindId.FieldPatternNamed, [config]);
+	const _attributes = listStorage<NonNullable<T.FieldPatternNamed['_attributes']>>(
+		wrapHoistedEach(config.attributes, (v: never) => buildAttributeItem(v), TSKindId.AttributeItem) ?? []
+	);
 	const _by_reference = strictBooleanStorage(config.byReference);
 	const _mutable = strictBooleanStorage(config.mutable);
 	const _member = config.member;
@@ -26100,19 +26173,27 @@ export function buildFieldPatternNamed(config: T.FieldPatternNamed.Config): T.Fi
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'field_pattern_named', {
+			attributes: _attributes,
 			byReference: _by_reference,
 			mutable: _mutable,
 			member: _member,
 			pattern: _pattern
 		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.FieldPatternNamed as const, { _by_reference, _mutable, _member, _pattern });
+	handle?.verifyStored?.(TSKindId.FieldPatternNamed as const, {
+		_attributes,
+		_by_reference,
+		_mutable,
+		_member,
+		_pattern
+	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.FieldPatternNamed as const);
+		storeList(arena, record, 3, _attributes);
 		if (_by_reference) storeFlag(record.data, record.base + 2, 1);
 		if (_mutable) storeFlag(record.data, record.base + 2, 2);
-		storeCell(arena, record, 3, _member);
-		storeCell(arena, record, 4, _pattern);
+		storeCell(arena, record, 4, _member);
+		storeCell(arena, record, 5, _pattern);
 		const node = arena.view(record);
 		return node as unknown as T.FieldPatternNamed.Bound;
 	});
@@ -26120,6 +26201,9 @@ export function buildFieldPatternNamed(config: T.FieldPatternNamed.Config): T.Fi
 
 function buildFieldPatternNamed$patch(source: object, config: T.FieldPatternNamed.Config): T.FieldPatternNamed.Bound {
 	currentHandle()?.admit?.(TSKindId.FieldPatternNamed, [config]);
+	const _attributes = listStorage<NonNullable<T.FieldPatternNamed['_attributes']>>(
+		wrapHoistedEach(config.attributes, (v: never) => buildAttributeItem(v), TSKindId.AttributeItem) ?? []
+	);
 	const _by_reference = strictBooleanStorage(config.byReference);
 	const _mutable = strictBooleanStorage(config.mutable);
 	const _member = config.member;
@@ -26127,19 +26211,27 @@ function buildFieldPatternNamed$patch(source: object, config: T.FieldPatternName
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'field_pattern_named', {
+			attributes: _attributes,
 			byReference: _by_reference,
 			mutable: _mutable,
 			member: _member,
 			pattern: _pattern
 		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.FieldPatternNamed as const, { _by_reference, _mutable, _member, _pattern });
+	handle?.verifyStored?.(TSKindId.FieldPatternNamed as const, {
+		_attributes,
+		_by_reference,
+		_mutable,
+		_member,
+		_pattern
+	});
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.FieldPatternNamed as const);
+		patchList(arena, record, 3, _attributes);
 		patchFlag(record, 2, 1, _by_reference);
 		patchFlag(record, 2, 2, _mutable);
-		patchCell(arena, record, 3, carriedSlot(source, 'member', _member));
-		patchCell(arena, record, 4, carriedSlot(source, 'pattern', _pattern));
+		patchCell(arena, record, 4, carriedSlot(source, 'member', _member));
+		patchCell(arena, record, 5, carriedSlot(source, 'pattern', _pattern));
 		const node = arena.view(record);
 		return node as unknown as T.FieldPatternNamed.Bound;
 	});
@@ -26147,6 +26239,7 @@ function buildFieldPatternNamed$patch(source: object, config: T.FieldPatternName
 function buildFieldPatternNamed$set(
 	source: object,
 	...[slot, input]:
+		| ['attributes', Partial<T.FieldPatternNamed.Config>]
 		| ['byReference', Partial<T.FieldPatternNamed.Config>]
 		| ['mutable', Partial<T.FieldPatternNamed.Config>]
 		| ['member', Partial<T.FieldPatternNamed.Config>]
@@ -26155,6 +26248,7 @@ function buildFieldPatternNamed$set(
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
+			case 'attributes':
 			case 'byReference':
 			case 'mutable':
 			case 'member':
@@ -26163,6 +26257,20 @@ function buildFieldPatternNamed$set(
 		}
 	}
 	switch (slot) {
+		case 'attributes': {
+			const config = input;
+			const _attributes = listStorage<NonNullable<T.FieldPatternNamed['_attributes']>>(
+				wrapHoistedEach(config.attributes, (v: never) => buildAttributeItem(v), TSKindId.AttributeItem) ?? []
+			);
+			return setSlot(
+				source,
+				TSKindId.FieldPatternNamed as const,
+				'field_pattern_named',
+				0,
+				'attributes',
+				_attributes
+			) as unknown as T.FieldPatternNamed.Bound;
+		}
 		case 'byReference': {
 			const config = input;
 			const _by_reference = strictBooleanStorage(config.byReference);
@@ -26170,7 +26278,7 @@ function buildFieldPatternNamed$set(
 				source,
 				TSKindId.FieldPatternNamed as const,
 				'field_pattern_named',
-				0,
+				1,
 				'byReference',
 				_by_reference
 			) as unknown as T.FieldPatternNamed.Bound;
@@ -26182,7 +26290,7 @@ function buildFieldPatternNamed$set(
 				source,
 				TSKindId.FieldPatternNamed as const,
 				'field_pattern_named',
-				1,
+				2,
 				'mutable',
 				_mutable
 			) as unknown as T.FieldPatternNamed.Bound;
@@ -26194,7 +26302,7 @@ function buildFieldPatternNamed$set(
 				source,
 				TSKindId.FieldPatternNamed as const,
 				'field_pattern_named',
-				2,
+				3,
 				'member',
 				_member
 			) as unknown as T.FieldPatternNamed.Bound;
@@ -26206,7 +26314,7 @@ function buildFieldPatternNamed$set(
 				source,
 				TSKindId.FieldPatternNamed as const,
 				'field_pattern_named',
-				3,
+				4,
 				'pattern',
 				_pattern
 			) as unknown as T.FieldPatternNamed.Bound;
@@ -26216,6 +26324,38 @@ function buildFieldPatternNamed$set(
 function withFieldPatternNamed(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
+		case 'attributes':
+			return hoistedWith(
+				node,
+				'attributes',
+				'_attributes',
+				'attribute',
+				true,
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(
+						args,
+						(
+							...values: Admit<
+								Extract<
+									NonNullable<NonNullable<T.FieldPatternNamed.Config>['attributes']>,
+									readonly unknown[]
+								>[number][]
+							>
+						) =>
+							rebuilt(node, handle, () =>
+								buildFieldPatternNamed$set(node, 'attributes', { attributes: restItems(values) })
+							)
+					),
+				undefined,
+				(args: readonly never[]) =>
+					args.map((v) => wrapHoisted(v, (v: never) => buildAttributeItem(place3(v)), TSKindId.AttributeItem)),
+				[TSKindId.AttributeItem],
+				[]
+			);
 		case 'byReference':
 			return applySetter(args, (value?: Admit<NonNullable<T.FieldPatternNamed.Config>['byReference']>) =>
 				rebuilt(node, handle, () => buildFieldPatternNamed$set(node, 'byReference', { byReference: value }))
@@ -34103,8 +34243,8 @@ export const builtViews: BuiltViews = Object.freeze({
 		416: 3,
 		417: 3,
 		418: 3,
-		419: 4,
-		420: 5,
+		419: 5,
+		420: 6,
 		421: 4,
 		422: 4,
 		423: 4,
@@ -35022,15 +35162,17 @@ export const builtViews: BuiltViews = Object.freeze({
 		417: [[2, true, '_tokens']],
 		418: [[2, true, '_tokens']],
 		419: [
+			[3, true, '_attributes'],
 			[2, 0, '_by_reference'],
 			[2, 1, '_mutable'],
-			[3, false, '_member']
+			[4, false, '_member']
 		],
 		420: [
+			[3, true, '_attributes'],
 			[2, 0, '_by_reference'],
 			[2, 1, '_mutable'],
-			[3, false, '_member'],
-			[4, false, '_pattern']
+			[4, false, '_member'],
+			[5, false, '_pattern']
 		],
 		421: [
 			[2, false, '_name'],

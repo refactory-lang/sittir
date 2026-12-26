@@ -427,6 +427,11 @@ const UNIT_STRUCT_WHERE_WITNESSES = [
 	{ text: 'struct S where u8: Copy;\n', form: ['struct', { symbol: '_type_identifier' }, { symbol: 'where_clause' }, ';'], kind: 'struct_item' }
 ] as const;
 
+const FIELD_PATTERN_ATTRIBUTE_WITNESSES = [
+	{ text: 'fn f(s: S) { let S { #[a] x: y } = s; }\n', form: [{ symbol: 'attribute_item' }, { symbol: '_field_identifier' }, ':', { symbol: '_pattern' }], kind: 'field_pattern' },
+	{ text: 'fn f(s: S) { let S { #[a] x } = s; }\n', form: [{ symbol: '_type_identifier' }, '{', { symbol: 'attribute_item' }, { symbol: 'identifier' }, '}'], kind: 'struct_pattern' }
+] as const;
+
 const itemSafety = () => optional(choice(field('unsafe', 'unsafe'), field('safe', 'safe')));
 
 const fnPointerQualifiers = ($: Readonly<Record<string, SymbolRule<string>>>, safety: AuthoringRule = optional(field('unsafe', 'unsafe'))) =>
@@ -647,6 +652,8 @@ export default grammar(enrich(base), wire({
 			'block/statements:/separator': 'gap/separator',
 			'declaration_list/declarations:/separator': 'gap/separator',
 			'field_initializer/attribute_item:/separator': 'gap/separator',
+			'field_pattern_named/attribute_item:/separator': 'gap/separator',
+			'field_pattern_shorthand/attribute_item:/separator': 'gap/separator',
 			'last_match_arm/attributes:/separator': 'gap/separator',
 			'match_arm/attributes:/separator': 'gap/separator',
 			'match_block_arms/arms:/separator': 'gap/separator',
@@ -944,7 +951,7 @@ export default grammar(enrich(base), wire({
 		token_tree: { 0: variant('paren', { default: true }), 1: variant('bracket'), 2: variant('brace') },
 		delim_token_tree: { 0: variant('paren', { default: true }), 1: variant('bracket'), 2: variant('brace') },
 
-		field_pattern: { '1/0': field('mutable'), '2/0': variant('shorthand'), '2/1': variant('named') },
+		field_pattern: { '2/0': field('mutable'), '3/0': variant('shorthand'), '3/1': variant('named') },
 
 		macro_definition: { '2/0': variant('paren', { default: true }), '2/1': variant('bracket'), '2/2': variant('brace') },
 
@@ -1191,6 +1198,8 @@ export default grammar(enrich(base), wire({
 				);
 			}
 		),
+
+		field_pattern: reauthored('rejects-valid-syntax', FIELD_PATTERN_ATTRIBUTE_WITNESSES, ($, original) => seq(repeat($.attribute_item), ...original.members)),
 
 		struct_pattern: reauthored(
 			[

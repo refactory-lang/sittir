@@ -12752,29 +12752,51 @@ export interface DelimTokenTreeBrace {
 
 export interface FieldPatternShorthand {
 	readonly $type: TSKindId.FieldPatternShorthand;
+	readonly _attributes: readonly AttributeItem[];
 	readonly _by_reference: boolean;
 	readonly _mutable: boolean;
 	readonly _member: Identifier;
 	readonly __slotNames__?: {
+		readonly _attributes: 'attributes';
 		readonly _by_reference: 'byReference';
 		readonly _mutable: 'mutable';
 		readonly _member: 'member';
 	};
 	readonly __inputHints__?: {
+		readonly attributes?: readonly Attribute[];
 		readonly by_reference?: BaseBooleanKeyword<'ref'>;
 		readonly mutable?: BaseBooleanKeyword<'mut'>;
 	};
+	readonly __wrapperHints__?: {
+		readonly attributes: AttributeItem;
+	};
 	readonly __looseHints__?: {
+		readonly attributes?: readonly (Attribute | AttributeItem)[];
 		readonly mutable?: 'mut' | 'mut';
+	};
+	readonly __bareNodes__?: {
+		readonly attributes: _N40;
+	};
+	readonly __placedIds__?: {
+		readonly attributes: _N8;
 	};
 	readonly __refusedWords__?: {
 		readonly member: _W4;
 	};
 	readonly __slotHints__?: {
+		readonly attributes: SlotHint<
+			Extract<NonNullable<NonNullable<T.FieldPatternShorthand.Config>['attributes']>, readonly unknown[]>[number][],
+			true,
+			true
+		>;
 		readonly byReference: SlotHint<NonNullable<T.FieldPatternShorthand.Config>['byReference'], true>;
 		readonly mutable: SlotHint<NonNullable<T.FieldPatternShorthand.Config>['mutable'], true>;
 		readonly member: SlotHint<T.Identifier>;
+		readonly $placed: {
+			readonly attributes: PlacedHint<T.FieldPatternShorthand.LooseConfig['attributes'], _N8, _N8>;
+		};
 	};
+	readonly attributes: () => readonly Attribute[];
 	readonly byReference: () => boolean;
 	readonly mutable: () => boolean;
 	readonly member: () => Identifier;
@@ -12782,17 +12804,20 @@ export interface FieldPatternShorthand {
 
 export interface FieldPatternNamed {
 	readonly $type: TSKindId.FieldPatternNamed;
+	readonly _attributes: readonly AttributeItem[];
 	readonly _by_reference: boolean;
 	readonly _mutable: boolean;
 	readonly _member: Identifier;
 	readonly _pattern: Pattern;
 	readonly __slotNames__?: {
+		readonly _attributes: 'attributes';
 		readonly _by_reference: 'byReference';
 		readonly _mutable: 'mutable';
 		readonly _member: 'member';
 		readonly _pattern: 'pattern';
 	};
 	readonly __inputHints__?: {
+		readonly attributes?: readonly Attribute[];
 		readonly by_reference?: BaseBooleanKeyword<'ref'>;
 		readonly mutable?: BaseBooleanKeyword<'mut'>;
 		readonly pattern:
@@ -12802,11 +12827,19 @@ export interface FieldPatternNamed {
 			  >
 			| Pattern;
 	};
+	readonly __wrapperHints__?: {
+		readonly attributes: AttributeItem;
+	};
 	readonly __looseHints__?: {
+		readonly attributes?: readonly (Attribute | AttributeItem)[];
 		readonly mutable?: 'mut' | 'mut';
 	};
 	readonly __bareNodes__?: {
+		readonly attributes: _N40;
 		readonly pattern: _N26;
+	};
+	readonly __placedIds__?: {
+		readonly attributes: _N8;
 	};
 	readonly __refusedWords__?: {
 		readonly member: _W4;
@@ -12816,14 +12849,21 @@ export interface FieldPatternNamed {
 		readonly pattern: _W0;
 	};
 	readonly __slotHints__?: {
+		readonly attributes: SlotHint<
+			Extract<NonNullable<NonNullable<T.FieldPatternNamed.Config>['attributes']>, readonly unknown[]>[number][],
+			true,
+			true
+		>;
 		readonly byReference: SlotHint<NonNullable<T.FieldPatternNamed.Config>['byReference'], true>;
 		readonly mutable: SlotHint<NonNullable<T.FieldPatternNamed.Config>['mutable'], true>;
 		readonly member: SlotHint<T.Identifier>;
 		readonly pattern: SlotHint<NonNullable<T.FieldPatternNamed.Config>['pattern']>;
 		readonly $placed: {
+			readonly attributes: PlacedHint<T.FieldPatternNamed.LooseConfig['attributes'], _N8, _N8>;
 			readonly pattern: PlacedHint<T.FieldPatternNamed.LooseConfig['pattern'], never, never>;
 		};
 	};
+	readonly attributes: () => readonly Attribute[];
 	readonly byReference: () => boolean;
 	readonly mutable: () => boolean;
 	readonly member: () => Identifier;
@@ -21791,9 +21831,18 @@ export namespace FieldPatternShorthand {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
+			readonly attributes?: {
+				readonly attributeItem?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly end?: LayoutKindId;
+				readonly separator?: WhitespaceKindId;
+				readonly start?: LayoutKindId;
+			};
 			readonly before?: LayoutKindId;
 			readonly byReference?: {
 				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
 			};
 			readonly mutable?: {
 				readonly after?: LayoutKindId;
@@ -21807,9 +21856,18 @@ export namespace FieldPatternNamed {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
+			readonly attributes?: {
+				readonly attributeItem?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly end?: LayoutKindId;
+				readonly separator?: WhitespaceKindId;
+				readonly start?: LayoutKindId;
+			};
 			readonly before?: LayoutKindId;
 			readonly byReference?: {
 				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
 			};
 			readonly colon?: {
 				readonly after?: LayoutKindId;

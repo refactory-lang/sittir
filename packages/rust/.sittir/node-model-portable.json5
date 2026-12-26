@@ -8182,6 +8182,17 @@
       ],
       "slots": [
         {
+          "name": "attributes",
+          "route": "slot",
+          "slot": "attributes",
+          "path": [
+            {
+              "owner": "field_pattern_named",
+              "slot": "attributes"
+            }
+          ]
+        },
+        {
           "name": "mutable",
           "route": "slot",
           "slot": "mutable",
@@ -8242,6 +8253,17 @@
         }
       ],
       "slots": [
+        {
+          "name": "attributes",
+          "route": "slot",
+          "slot": "attributes",
+          "path": [
+            {
+              "owner": "field_pattern_shorthand",
+              "slot": "attributes"
+            }
+          ]
+        },
         {
           "name": "mutable",
           "route": "slot",

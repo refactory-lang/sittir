@@ -436,7 +436,7 @@ pub enum AnyNode {
     #[kind(kind::FIELD_PATTERN_SHORTHAND)]
     FieldPatternShorthand(FieldPatternShorthandNode),
     #[kind(kind::FIELD_PATTERN_NAMED)]
-    FieldPatternNamed(FieldPatternNamedNode),
+    FieldPatternNamed(Box<FieldPatternNamedNode>),
     #[kind(kind::MACRO_DEFINITION_PAREN)]
     MacroDefinitionParen(MacroDefinitionParenNode),
     #[kind(kind::MACRO_DEFINITION_BRACKET)]
@@ -12969,7 +12969,7 @@ pub enum StructPatternElementsItemNodeSlot {
     #[kind(kind::FIELD_PATTERN_SHORTHAND)]
     FieldPatternShorthand(FieldPatternShorthandNode),
     #[kind(kind::FIELD_PATTERN_NAMED)]
-    FieldPatternNamed(FieldPatternNamedNode),
+    FieldPatternNamed(Box<FieldPatternNamedNode>),
     #[kind(kind::REMAINING_FIELD_PATTERN, kind::DOT_DOT)]
     #[node(edged)]
     RemainingFieldPattern(::sittir_core::options::Edges),
@@ -13026,7 +13026,7 @@ impl ::sittir_core::render::Render for StructPatternElementsItemNodeSlot {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
             StructPatternElementsItemNodeSlot::FieldPatternShorthand(inner) => inner.render(w),
-            StructPatternElementsItemNodeSlot::FieldPatternNamed(inner) => inner.render(w),
+            StructPatternElementsItemNodeSlot::FieldPatternNamed(inner) => inner.as_ref().render(w),
             StructPatternElementsItemNodeSlot::RemainingFieldPattern(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(319), edges, w, render_remaining_field_pattern),
         }
     }
@@ -36254,13 +36254,16 @@ fn prepare_delim_token_tree_brace<N: DelimTokenTreeBracePrepare + ?Sized>(node: 
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::FIELD_PATTERN_SHORTHAND, words = 4, order = [by_reference, mutable, member], edges =([slot(by_reference), slot(mutable), slot(member)], [slot(member)]), fields = FieldPatternShorthandFields, prepare = FieldPatternShorthandPrepare, view = FieldPatternShorthandNodeRecord, prepare_fn = prepare_field_pattern_shorthand)]
+#[node(kind = kind::FIELD_PATTERN_SHORTHAND, words = 5, order = [attributes, by_reference, mutable, member], edges =([slot(attributes), slot(by_reference), slot(mutable), slot(member)], [slot(member)]), fields = FieldPatternShorthandFields, prepare = FieldPatternShorthandPrepare, view = FieldPatternShorthandNodeRecord, prepare_fn = prepare_field_pattern_shorthand)]
 pub struct FieldPatternShorthandNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[height]
     height: u16,
+    #[wire(key = "_attributes")]
+    #[slot(field = field::ATTRIBUTES, word = 3, run, seated)]
+    pub attributes: Vec<::sittir_core::SlotValue<AttributeItemNode>>,
     #[wire(key = "_by_reference")]
     #[slot(field = field::BY_REFERENCE, presence = kind::REF_KEYWORD, word = 2, bit = 0)]
     pub by_reference: bool,
@@ -36268,8 +36271,11 @@ pub struct FieldPatternShorthandNode {
     #[slot(field = field::MUTABLE, presence = kind::MUTABLE_SPECIFIER, word = 2, bit = 1)]
     pub mutable: bool,
     #[wire(key = "_member")]
-    #[slot(field = field::MEMBER, word = 3)]
+    #[slot(field = field::MEMBER, word = 4)]
     pub member: ::sittir_core::SlotValue<IdentifierNode>,
+    #[wire(key = "_attributes_separator_space")]
+    #[space(slot = 3, side = after, site = options::SITE_FIELD_PATTERN_SHORTHAND_ATTRIBUTES_SEPARATOR_SPACE)]
+    pub attributes_separator_space: Option<KindId>,
 }
 
 impl ::sittir_core::view::KindOf for FieldPatternShorthandNode {
@@ -36335,18 +36341,27 @@ fn prepare_field_pattern_shorthand<N: FieldPatternShorthandPrepare + ?Sized>(nod
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(419), (None, None), ctx);
+    {
+        let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_attributes");
+        ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.attributes, overlay, slot.as_deref());
+    }
+    ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.attributes, overlay, options::SEATS_FIELD_PATTERN_SHORTHAND_ATTRIBUTES, ctx);
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.attributes, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.member, overlay, ctx)?;
     Ok(())
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::FIELD_PATTERN_NAMED, layout = [kind::COLON], words = 5, order = [by_reference, mutable, member, pattern], edges =([slot(by_reference), slot(mutable), slot(member)], [slot(pattern)]), fields = FieldPatternNamedFields, prepare = FieldPatternNamedPrepare, view = FieldPatternNamedNodeRecord, prepare_fn = prepare_field_pattern_named)]
+#[node(kind = kind::FIELD_PATTERN_NAMED, layout = [kind::COLON], words = 6, order = [attributes, by_reference, mutable, member, pattern], edges =([slot(attributes), slot(by_reference), slot(mutable), slot(member)], [slot(pattern)]), fields = FieldPatternNamedFields, prepare = FieldPatternNamedPrepare, view = FieldPatternNamedNodeRecord, prepare_fn = prepare_field_pattern_named)]
 pub struct FieldPatternNamedNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[height]
     height: u16,
+    #[wire(key = "_attributes")]
+    #[slot(field = field::ATTRIBUTES, word = 3, run, seated)]
+    pub attributes: Vec<::sittir_core::SlotValue<AttributeItemNode>>,
     #[wire(key = "_by_reference")]
     #[slot(field = field::BY_REFERENCE, presence = kind::REF_KEYWORD, word = 2, bit = 0)]
     pub by_reference: bool,
@@ -36354,11 +36369,14 @@ pub struct FieldPatternNamedNode {
     #[slot(field = field::MUTABLE, presence = kind::MUTABLE_SPECIFIER, word = 2, bit = 1)]
     pub mutable: bool,
     #[wire(key = "_member")]
-    #[slot(field = field::MEMBER, word = 3)]
+    #[slot(field = field::MEMBER, word = 4)]
     pub member: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_pattern")]
-    #[slot(field = field::PATTERN, word = 4)]
+    #[slot(field = field::PATTERN, word = 5)]
     pub pattern: ::sittir_core::SlotValue<PatternNode>,
+    #[wire(key = "_attributes_separator_space")]
+    #[space(slot = 3, side = after, site = options::SITE_FIELD_PATTERN_NAMED_ATTRIBUTES_SEPARATOR_SPACE)]
+    pub attributes_separator_space: Option<KindId>,
 }
 
 impl ::sittir_core::view::KindOf for FieldPatternNamedNode {
@@ -36424,6 +36442,12 @@ fn prepare_field_pattern_named<N: FieldPatternNamedPrepare + ?Sized>(node: &mut 
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(420), (None, None), ctx);
+    {
+        let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_attributes");
+        ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.attributes, overlay, slot.as_deref());
+    }
+    ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.attributes, overlay, options::SEATS_FIELD_PATTERN_NAMED_ATTRIBUTES, ctx);
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.attributes, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.member, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.pattern, overlay, ctx)?;
     Ok(())
@@ -51101,11 +51125,26 @@ fn render_delim_token_tree_brace<N: DelimTokenTreeBraceFields + ?Sized>(node: &N
 }
 
 fn render_field_pattern_shorthand<N: FieldPatternShorthandFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+    let attributes = ListView {
+        items: node.attributes(),
+        template: "{}",
+        token: "",
+        before: SeparatorSpacing { stamped: None, site: None },
+        after: SeparatorSpacing { stamped: node.attributes_separator_space(), site: Some(options::SITE_FIELD_PATTERN_SHORTHAND_ATTRIBUTES_SEPARATOR_SPACE) },
+        leading: ::sittir_core::view::Leading::No,
+        trailing: ::sittir_core::view::Trailing::No,
+        head: Some(options::SITE_FIELD_PATTERN_SHORTHAND_ATTRIBUTES_START),
+        tail: Some(options::SITE_FIELD_PATTERN_SHORTHAND_ATTRIBUTES_END),
+        units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_attributes"),
+        join: ::sittir_core::render::JoinArm::NONE,
+    };
     let by_reference = View::new(node.by_reference(), "ref");
     let member = node.member();
     let mutable = View::new(::sittir_core::view::Presence::new(node.mutable(), MutableSpecifierNode::MutableSpecifier), "{}");
     w.edge(::sittir_core::types::KindId(419), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
+    attributes.render(w)?;
     if by_reference.is_present() {
+        w.site_at(options::SITE_FIELD_PATTERN_SHORTHAND_BY_REFERENCE_BEFORE);
         ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_by_reference", ::sittir_core::types::ItemIndex(0), w, |w| by_reference.render(w))?;
         w.site_at(options::SITE_FIELD_PATTERN_SHORTHAND_BY_REFERENCE_AFTER);
     }
@@ -51120,12 +51159,27 @@ fn render_field_pattern_shorthand<N: FieldPatternShorthandFields + ?Sized>(node:
 }
 
 fn render_field_pattern_named<N: FieldPatternNamedFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+    let attributes = ListView {
+        items: node.attributes(),
+        template: "{}",
+        token: "",
+        before: SeparatorSpacing { stamped: None, site: None },
+        after: SeparatorSpacing { stamped: node.attributes_separator_space(), site: Some(options::SITE_FIELD_PATTERN_NAMED_ATTRIBUTES_SEPARATOR_SPACE) },
+        leading: ::sittir_core::view::Leading::No,
+        trailing: ::sittir_core::view::Trailing::No,
+        head: Some(options::SITE_FIELD_PATTERN_NAMED_ATTRIBUTES_START),
+        tail: Some(options::SITE_FIELD_PATTERN_NAMED_ATTRIBUTES_END),
+        units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_attributes"),
+        join: ::sittir_core::render::JoinArm::NONE,
+    };
     let by_reference = View::new(node.by_reference(), "ref");
     let member = node.member();
     let mutable = View::new(::sittir_core::view::Presence::new(node.mutable(), MutableSpecifierNode::MutableSpecifier), "{}");
     let pattern = node.pattern();
     w.edge(::sittir_core::types::KindId(420), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
+    attributes.render(w)?;
     if by_reference.is_present() {
+        w.site_at(options::SITE_FIELD_PATTERN_NAMED_BY_REFERENCE_BEFORE);
         ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_by_reference", ::sittir_core::types::ItemIndex(0), w, |w| by_reference.render(w))?;
         w.site_at(options::SITE_FIELD_PATTERN_NAMED_BY_REFERENCE_AFTER);
     }
@@ -55350,7 +55404,7 @@ const _: () = assert!(::core::mem::size_of::<FieldExpressionNode>() <= 256, "Fie
 const _: () = assert!(::core::mem::size_of::<FieldInitializerListElementsNode>() <= 256, "FieldInitializerListElementsNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<FieldInitializerListNode>() <= 256, "FieldInitializerListNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<FieldInitializerNode>()> 256, "FieldInitializerNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
-const _: () = assert!(::core::mem::size_of::<FieldPatternNamedNode>() <= 256, "FieldPatternNamedNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+const _: () = assert!(::core::mem::size_of::<FieldPatternNamedNode>()> 256, "FieldPatternNamedNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<FieldPatternShorthandNode>() <= 256, "FieldPatternShorthandNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<FloatLiteralNode>() <= 256, "FloatLiteralNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ForExpressionNode>() <= 256, "ForExpressionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -55856,9 +55910,9 @@ const _: () = assert!(::core::mem::size_of::<FieldInitializerNameNodeSlot>() == 
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<FieldInitializerNode>() == 328, "FieldInitializerNode is not the 328 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<FieldPatternNamedNode>() == 248, "FieldPatternNamedNode is not the 248 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<FieldPatternNamedNode>() == 272, "FieldPatternNamedNode is not the 272 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<FieldPatternShorthandNode>() == 56, "FieldPatternShorthandNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<FieldPatternShorthandNode>() == 80, "FieldPatternShorthandNode is not the 80 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<FloatLiteralNode>() == 80, "FloatLiteralNode is not the 80 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -56334,7 +56388,7 @@ const _: () = assert!(::core::mem::size_of::<StructItemUnitNode>() == 352, "Stru
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<StructKeywordNode>() == 0, "StructKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<StructPatternElementsItemNodeSlot>() == 248, "StructPatternElementsItemNodeSlot is not the 248 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<StructPatternElementsItemNodeSlot>() == 80, "StructPatternElementsItemNodeSlot is not the 80 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<StructPatternElementsNode>() == 48, "StructPatternElementsNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]

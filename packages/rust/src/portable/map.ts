@@ -32788,6 +32788,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly $text: PortableTexts['pattern.element.struct.base'];
 		};
 		readonly 'pattern.element.struct.field': {
+			readonly attributes: V.Read<RustMap, 'attribute'>;
 			readonly member: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly pattern:
 				| V.Read<RustMap, 'identifier'>
@@ -39547,6 +39548,7 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'expression.instantiation': { readonly typeArguments: 'element.type_argument' };
 		readonly 'expression.lambda': { readonly parameters: 'declaration.parameter' };
 		readonly 'modifier.visibility.public.restricted': { readonly path: 'identifier.qualified' };
+		readonly 'pattern.element.struct.field': { readonly attributes: 'attribute' };
 		readonly 'pattern.expression.call.macro': { readonly callee: 'identifier.qualified' };
 		readonly 'pattern.expression.instantiation': {
 			readonly type: 'identifier.qualified';

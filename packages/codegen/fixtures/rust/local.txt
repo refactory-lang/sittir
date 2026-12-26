@@ -436,3 +436,81 @@ struct S<T> where T: Copy { a: T }
           (field_declaration
             (identifier)
             (identifier)))))))
+
+================================================================================
+Attributes on the fields of a struct pattern
+================================================================================
+
+fn f() { let S { #[cfg(all())] x, .. } = s; }
+fn f() { let S { #[allow(unused)] x: y } = s; }
+fn f() { let S { #[cfg(all())] #[allow(unused)] ref mut x } = s; }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_item
+    (identifier)
+    (parameters)
+    (block
+      (let_declaration
+        (struct_pattern
+          (identifier)
+          (struct_pattern_elements
+            (field_pattern_shorthand
+              (attribute_item
+                (attribute
+                  (identifier)
+                  (attribute_input
+                    (delim_token_tree_paren
+                      (non_special_token
+                        (identifier))
+                      (delim_token_tree_paren)))))
+              (identifier))
+            (remaining_field_pattern)))
+        (identifier))))
+  (function_item
+    (identifier)
+    (parameters)
+    (block
+      (let_declaration
+        (struct_pattern
+          (identifier)
+          (struct_pattern_elements
+            (field_pattern_named
+              (attribute_item
+                (attribute
+                  (identifier)
+                  (attribute_input
+                    (delim_token_tree_paren
+                      (non_special_token
+                        (identifier))))))
+              (identifier)
+              (identifier))))
+        (identifier))))
+  (function_item
+    (identifier)
+    (parameters)
+    (block
+      (let_declaration
+        (struct_pattern
+          (identifier)
+          (struct_pattern_elements
+            (field_pattern_shorthand
+              (attribute_item
+                (attribute
+                  (identifier)
+                  (attribute_input
+                    (delim_token_tree_paren
+                      (non_special_token
+                        (identifier))
+                      (delim_token_tree_paren)))))
+              (attribute_item
+                (attribute
+                  (identifier)
+                  (attribute_input
+                    (delim_token_tree_paren
+                      (non_special_token
+                        (identifier))))))
+              (mutable_specifier)
+              (identifier))))
+        (identifier)))))

@@ -17128,6 +17128,7 @@ export function wrapFieldPatternShorthand(
 		...data,
 		$type: TSKindId.FieldPatternShorthand as const,
 		$with: undefined as unknown as object,
+		attributes: O.objectFieldPatternShorthand$attributes,
 		byReference: O.objectFieldPatternShorthand$byReference,
 		mutable: O.objectFieldPatternShorthand$mutable,
 		member: O.objectFieldPatternShorthand$member,
@@ -17148,6 +17149,7 @@ export function wrapFieldPatternShorthand(
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
+		attributes: O.objectFieldPatternShorthand$with$attributes,
 		byReference: O.objectFieldPatternShorthand$with$byReference,
 		mutable: O.objectFieldPatternShorthand$with$mutable,
 		member: O.objectFieldPatternShorthand$with$member,
@@ -17161,6 +17163,35 @@ function wrapFieldPatternShorthand$with(node: Held, setter: string, args: readon
 	const data = node[INPUT] as T.FieldPatternShorthand;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
+		case 'attributes':
+			return hoistedWith(
+				node,
+				'attributes',
+				'_attributes',
+				'attribute',
+				true,
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...v: NonNullable<T.FieldPatternShorthand['_attributes']>[number][]) =>
+						rebuilt(node, handle, () =>
+							wrapFieldPatternShorthand(
+								{
+									...$edited(data),
+									_attributes: admitSlot(handle, TSKindId.FieldPatternShorthand, 'attributes', restItems(v))
+								},
+								tree
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) =>
+					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildAttributeItem(RAW.place3(v)), TSKindId.AttributeItem)),
+				[TSKindId.AttributeItem],
+				[]
+			);
 		case 'byReference':
 			return applySetter(args, (v: NonNullable<T.FieldPatternShorthand['_by_reference']>) =>
 				rebuilt(node, handle, () =>
@@ -17192,12 +17223,18 @@ function wrapFieldPatternShorthand$with(node: Held, setter: string, args: readon
 	throw new Error(`field_pattern_shorthand has no $with.${setter}`);
 }
 
+function wrapFieldPatternShorthand$attributes$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlots<T.AttributeItem>(this, '_attributes', tree);
+}
+
 export function wrapFieldPatternNamed(data: T.FieldPatternNamed, tree: TreeHandle): T.FieldPatternNamed.Parsed {
 	const handle = currentHandle();
 	const node = {
 		...data,
 		$type: TSKindId.FieldPatternNamed as const,
 		$with: undefined as unknown as object,
+		attributes: O.objectFieldPatternNamed$attributes,
 		byReference: O.objectFieldPatternNamed$byReference,
 		mutable: O.objectFieldPatternNamed$mutable,
 		member: O.objectFieldPatternNamed$member,
@@ -17219,6 +17256,7 @@ export function wrapFieldPatternNamed(data: T.FieldPatternNamed, tree: TreeHandl
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
+		attributes: O.objectFieldPatternNamed$with$attributes,
 		byReference: O.objectFieldPatternNamed$with$byReference,
 		mutable: O.objectFieldPatternNamed$with$mutable,
 		member: O.objectFieldPatternNamed$with$member,
@@ -17233,6 +17271,35 @@ function wrapFieldPatternNamed$with(node: Held, setter: string, args: readonly u
 	const data = node[INPUT] as T.FieldPatternNamed;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
+		case 'attributes':
+			return hoistedWith(
+				node,
+				'attributes',
+				'_attributes',
+				'attribute',
+				true,
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...v: NonNullable<T.FieldPatternNamed['_attributes']>[number][]) =>
+						rebuilt(node, handle, () =>
+							wrapFieldPatternNamed(
+								{
+									...$edited(data),
+									_attributes: admitSlot(handle, TSKindId.FieldPatternNamed, 'attributes', restItems(v))
+								},
+								tree
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) =>
+					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildAttributeItem(RAW.place3(v)), TSKindId.AttributeItem)),
+				[TSKindId.AttributeItem],
+				[]
+			);
 		case 'byReference':
 			return applySetter(args, (v: NonNullable<T.FieldPatternNamed['_by_reference']>) =>
 				rebuilt(node, handle, () =>
@@ -17274,6 +17341,11 @@ function wrapFieldPatternNamed$with(node: Held, setter: string, args: readonly u
 			);
 	}
 	throw new Error(`field_pattern_named has no $with.${setter}`);
+}
+
+function wrapFieldPatternNamed$attributes$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlots<T.AttributeItem>(this, '_attributes', tree);
 }
 
 export function wrapMacroDefinitionParen(
@@ -30195,6 +30267,17 @@ function viewDelimTokenTreeBrace(data: RecordPosition, tree: TreeHandle): T.Deli
 	return node as unknown as T.DelimTokenTreeBrace.Parsed;
 }
 
+function viewFieldPatternShorthand$attributes(this: RecordHandle) {
+	return hoistRead(
+		viewSlots<T.AttributeItem>(this, 3, true),
+		[
+			function (this: RecordHandle) {
+				return viewSlot<T.Attribute>(this, 2);
+			}
+		],
+		true
+	);
+}
 function viewFieldPatternShorthand$byReference(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
@@ -30202,7 +30285,10 @@ function viewFieldPatternShorthand$mutable(this: RecordHandle) {
 	return recordFlag(this, 2, 1);
 }
 function viewFieldPatternShorthand$member(this: RecordHandle) {
-	return viewSlot<T.Identifier>(this, 3);
+	return viewSlot<T.Identifier>(this, 4);
+}
+function viewFieldPatternShorthand$attributes$native(this: RecordHandle) {
+	return viewSlots<T.AttributeItem>(this, 3, true);
 }
 function viewFieldPatternShorthand(data: RecordPosition, tree: TreeHandle): T.FieldPatternShorthand.Parsed {
 	const node = {
@@ -30212,6 +30298,7 @@ function viewFieldPatternShorthand(data: RecordPosition, tree: TreeHandle): T.Fi
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
+		attributes: viewFieldPatternShorthand$attributes,
 		byReference: viewFieldPatternShorthand$byReference,
 		mutable: viewFieldPatternShorthand$mutable,
 		member: viewFieldPatternShorthand$member,
@@ -30226,11 +30313,28 @@ function viewFieldPatternShorthand(data: RecordPosition, tree: TreeHandle): T.Fi
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { byReference: $with$byReference, mutable: $with$mutable, member: $with$member, [RECEIVER]: node };
+	node.$with = {
+		attributes: $with$attributes,
+		byReference: $with$byReference,
+		mutable: $with$mutable,
+		member: $with$member,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.FieldPatternShorthand.Parsed;
 }
 
+function viewFieldPatternNamed$attributes(this: RecordHandle) {
+	return hoistRead(
+		viewSlots<T.AttributeItem>(this, 3, true),
+		[
+			function (this: RecordHandle) {
+				return viewSlot<T.Attribute>(this, 2);
+			}
+		],
+		true
+	);
+}
 function viewFieldPatternNamed$byReference(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
@@ -30238,10 +30342,13 @@ function viewFieldPatternNamed$mutable(this: RecordHandle) {
 	return recordFlag(this, 2, 1);
 }
 function viewFieldPatternNamed$member(this: RecordHandle) {
-	return viewSlot<T.Identifier>(this, 3);
+	return viewSlot<T.Identifier>(this, 4);
 }
 function viewFieldPatternNamed$pattern(this: RecordHandle) {
-	return viewSlot<T.Pattern>(this, 4);
+	return viewSlot<T.Pattern>(this, 5);
+}
+function viewFieldPatternNamed$attributes$native(this: RecordHandle) {
+	return viewSlots<T.AttributeItem>(this, 3, true);
 }
 function viewFieldPatternNamed(data: RecordPosition, tree: TreeHandle): T.FieldPatternNamed.Parsed {
 	const node = {
@@ -30251,6 +30358,7 @@ function viewFieldPatternNamed(data: RecordPosition, tree: TreeHandle): T.FieldP
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
+		attributes: viewFieldPatternNamed$attributes,
 		byReference: viewFieldPatternNamed$byReference,
 		mutable: viewFieldPatternNamed$mutable,
 		member: viewFieldPatternNamed$member,
@@ -30267,6 +30375,7 @@ function viewFieldPatternNamed(data: RecordPosition, tree: TreeHandle): T.FieldP
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
+		attributes: $with$attributes,
 		byReference: $with$byReference,
 		mutable: $with$mutable,
 		member: $with$member,
@@ -33646,6 +33755,20 @@ export const nativeSlots: NativeSlots = Object.freeze({
 			return isRecordPosition(this)
 				? viewModItemInline$body$native.call(this as unknown as RecordHandle)
 				: wrapModItemInline$body$native.call(this);
+		}
+	}),
+	[TSKindId.FieldPatternShorthand]: Object.freeze({
+		attributes(this: object) {
+			return isRecordPosition(this)
+				? viewFieldPatternShorthand$attributes$native.call(this as unknown as RecordHandle)
+				: wrapFieldPatternShorthand$attributes$native.call(this);
+		}
+	}),
+	[TSKindId.FieldPatternNamed]: Object.freeze({
+		attributes(this: object) {
+			return isRecordPosition(this)
+				? viewFieldPatternNamed$attributes$native.call(this as unknown as RecordHandle)
+				: wrapFieldPatternNamed$attributes$native.call(this);
 		}
 	}),
 	[TSKindId.MacroDefinitionParen]: Object.freeze({

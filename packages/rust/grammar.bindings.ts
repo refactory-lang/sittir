@@ -2,7 +2,7 @@
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import sittir from './grammar.sittir.ts';
 import { alias, enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
-export const hash = 'abde1693c2981562a63fcdbe32aac33a6a2fea4cef1d8d2b2ac3778c90278659';
+export const hash = 'bf6b652791ed4d2900f07ed58909abf7e5c5aaf74133008af382a0df22ad6136';
 
 export const renames = {
 	source_file: 'file',
@@ -125,8 +125,8 @@ export default grammar(
 			extern_crate_declaration: { '3': field('module'), '4/0/1': field('name') },
 			field_expression: { '0': field('object'), '2': field('property') },
 			field_initializer: { '0': field('attributes'), '1': field('name') },
-			field_pattern_named: { '0/0': field('by_reference'), '2/0': field('member') },
-			field_pattern_shorthand: { '0/0': field('by_reference'), '2': field('member') },
+			field_pattern_named: { '0': field('attributes'), '1/0': field('by_reference'), '3/0': field('member') },
+			field_pattern_shorthand: { '0': field('attributes'), '1/0': field('by_reference'), '3': field('member') },
 			for_expression: { '2': field('target'), '4': field('iterable') },
 			generic_pattern: { '0': field('type') },
 			last_match_arm: { '3': field('body') },

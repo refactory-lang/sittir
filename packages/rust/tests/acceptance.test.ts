@@ -73,3 +73,24 @@ describe('the where clause of a struct', () => {
 		expect(errorsOf(source)).not.toEqual([]);
 	});
 });
+
+describe('the attributes of a field pattern', () => {
+	it.each([
+		['attribute on a shorthand field', 'fn f() { let S { #[cfg(all())] x, .. } = s; }\n'],
+		['attribute on a named field', 'fn f() { let S { #[allow(unused)] x: y } = s; }\n'],
+		[
+			'two attributes before the words of a binding',
+			'fn f() { let S { #[cfg(all())] #[allow(unused)] ref mut x } = s; }\n'
+		]
+	])('accepts the %s', (_, source) => {
+		expect(errorsOf(source)).toEqual([]);
+	});
+
+	it.each([
+		['attribute on the rest of the fields', 'fn f() { let S { #[cfg(all())] .. } = s; }\n'],
+		['attribute without a field', 'fn f() { let S { #[cfg(all())] } = s; }\n'],
+		['attribute in a tuple pattern', 'fn f() { let (#[cfg(all())] a, b) = p; }\n']
+	])('rejects the %s', (_, source) => {
+		expect(errorsOf(source)).not.toEqual([]);
+	});
+});

@@ -1864,6 +1864,10 @@ The async-blocks statement of the vocabulary.
 
 The block async-blocks adds beneath `statement.block`.
 
+### `packages/types/src/vocabulary/features/rust-declarations/pattern.ts::Pattern`
+
+The marks rust sets on a pattern: a binding taken by reference, exclusively or mutably, and the attributes it lets stand before a field of a struct pattern, as in `S { #[cfg(all())] x, .. }`.
+
 ### `packages/types/src/vocabulary/features/rust-declarations/statement.ts::Statement`
 
 The statement aliases of rust's declarations.

@@ -9151,6 +9151,9 @@ type pattern_declaration_variable$Slots = {
 		| pattern_declaration_variable$323_pattern$Item;
 };
 type pattern_element_struct_field$Slots = {
+	readonly attributes:
+		| pattern_element_struct_field$419_attributes$Item
+		| pattern_element_struct_field$420_attributes$Item;
 	readonly pattern: pattern_element_struct_field$420_pattern$Item;
 };
 type pattern_expression_binary_logical_or$Slots = {
@@ -144248,6 +144251,28 @@ const pattern_declaration_variable$323_pattern = (value: pattern_declaration_var
 			return unbuilt('pattern.declaration.variable.pattern', value);
 	}
 };
+type pattern_element_struct_field$419_attributes$Item = _I0;
+const pattern_element_struct_field$419_attributes = (value: pattern_element_struct_field$Slots['attributes']) => {
+	if (typeof value === 'string') {
+		return untexted('pattern.element.struct.field.attributes', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('pattern.element.struct.field.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [193])) return b.attributeItem(value);
+		return unseated('pattern.element.struct.field.attributes', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('pattern.element.struct.field.attributes', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('pattern.element.struct.field.attributes', value);
+		case 'attribute':
+			return b.attributeItem(attribute$193(value));
+		default:
+			return unbuilt('pattern.element.struct.field.attributes', value);
+	}
+};
 type pattern_element_struct_field$419_member$Item = _I14;
 const pattern_element_struct_field$419_member = (value: pattern_element_struct_field$419_member$Item) => {
 	if (typeof value === 'string') {
@@ -144268,6 +144293,28 @@ const pattern_element_struct_field$419_member = (value: pattern_element_struct_f
 			return identifier$1(admittedStructure(value, refusedWords0, 'FieldPatternShorthand.member'));
 		default:
 			return unbuilt('pattern.element.struct.field.member', value);
+	}
+};
+type pattern_element_struct_field$420_attributes$Item = _I0;
+const pattern_element_struct_field$420_attributes = (value: pattern_element_struct_field$Slots['attributes']) => {
+	if (typeof value === 'string') {
+		return untexted('pattern.element.struct.field.attributes', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('pattern.element.struct.field.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [193])) return b.attributeItem(value);
+		return unseated('pattern.element.struct.field.attributes', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('pattern.element.struct.field.attributes', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('pattern.element.struct.field.attributes', value);
+		case 'attribute':
+			return b.attributeItem(attribute$193(value));
+		default:
+			return unbuilt('pattern.element.struct.field.attributes', value);
 	}
 };
 type pattern_element_struct_field$420_member$Item = _I14;
@@ -175620,8 +175667,9 @@ const pattern_element_struct_base$319 = (input: PathInput<RustMap, 'pattern.elem
 const pattern_element_struct_field$419 = (
 	input: ArmInput<PathInput<RustMap, 'pattern.element.struct.field', 'field'>, pattern_element_struct_field$Slots>
 ): ReturnType<typeof b.fieldPatternShorthand> => {
-	refuseUnheld('pattern.element.struct.field', input, ['member'], ['byReference', 'mutable']);
+	refuseUnheld('pattern.element.struct.field', input, ['attributes', 'member'], ['byReference', 'mutable']);
 	return b.fieldPatternShorthand({
+		attributes: (input.attributes ?? []).map(pattern_element_struct_field$419_attributes),
 		member: pattern_element_struct_field$419_member(input.member),
 		mutable: (input.$modifiers ?? []).includes('mutable'),
 		byReference: (input.$modifiers ?? []).includes('byReference')
@@ -175630,8 +175678,9 @@ const pattern_element_struct_field$419 = (
 const pattern_element_struct_field$420 = (
 	input: ArmInput<PathInput<RustMap, 'pattern.element.struct.field', 'field'>, pattern_element_struct_field$Slots>
 ): ReturnType<typeof b.fieldPatternNamed> => {
-	refuseUnheld('pattern.element.struct.field', input, ['member', 'pattern'], ['byReference', 'mutable']);
+	refuseUnheld('pattern.element.struct.field', input, ['attributes', 'member', 'pattern'], ['byReference', 'mutable']);
 	return b.fieldPatternNamed({
+		attributes: (input.attributes ?? []).map(pattern_element_struct_field$420_attributes),
 		member: pattern_element_struct_field$420_member(input.member),
 		pattern:
 			input.pattern === undefined

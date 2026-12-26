@@ -3424,6 +3424,16 @@
     "type": "field_pattern_named",
     "named": true,
     "fields": {
+      "attributes": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "attribute_item",
+            "named": true
+          }
+        ]
+      },
       "by_reference": {
         "multiple": false,
         "required": false,
@@ -3470,6 +3480,16 @@
     "type": "field_pattern_shorthand",
     "named": true,
     "fields": {
+      "attributes": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "attribute_item",
+            "named": true
+          }
+        ]
+      },
       "by_reference": {
         "multiple": false,
         "required": false,
