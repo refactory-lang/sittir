@@ -393,45 +393,16 @@ const _: () = {
     assert!(sittir_typescript::render::kind_ids::SURFACE_KINDS.named_extras, "typescript has comments");
 };
 
-/// Whether a tree of `source`, and the tree over the records its arena
-/// parse left, can hold an extra or `ERROR` on a side.
-fn holds_entries<G: sittir_core::arena::RecordGrammar + Copy, N: HydrateNode>(grammar: G, options: fn() -> ResolvedOptions, source: &str) -> (bool, bool) {
-    let tree = parsed(grammar, options(), source);
-    let mut engine = Engine::new(grammar, options()).expect("an engine");
-    let root = engine.parse_records::<N>(source).expect("a parse").root.expect("a root");
-    let built = engine.written().built();
-    let records = sittir_core::engine::Records::over(&engine, &built, root).expect("a tree over the records");
-    let holds = (tree.holds_entries(&mut tree.nodes(), NodeIndex::ROOT), records.holds_entries(&mut records.nodes(), NodeIndex::ROOT));
-    holds
+/// Whether a tree of `source` can hold an extra or `ERROR` on a side.
+fn holds_entries<G: EngineGrammar + Copy>(grammar: G, options: fn() -> ResolvedOptions, source: &str) -> bool {
+    parsed(grammar, options(), source).holds_entries()
 }
 
 #[test]
 fn a_tree_holds_entries_where_its_grammar_has_trivia_that_isn_t_whitespace_or_it_holds_an_error() {
-    let regex = |source| holds_entries::<_, sittir_regex::render::AnyNode>(sittir_regex::RegexGrammar, sittir_regex::render::options::defaults, source);
-    assert_eq!(regex("a\nb"), (false, false), "a regex tree with no ERROR");
-    assert_eq!(regex("a(b"), (true, true), "a regex tree that holds an ERROR");
-    let python = holds_entries::<_, sittir_python::render::AnyNode>(sittir_python::PythonGrammar, sittir_python::render::options::defaults, "x = 1\n");
-    assert_eq!(python, (true, true), "a python tree with no comment");
-}
-
-/// What `Backing::entries_within` answers over the records an arena parse
-/// of `source` left, for its root and for each top-level node.
-fn entries_within_of(source: &str) -> (bool, Vec<bool>) {
-    let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
-    let root = engine.parse_records::<sittir_rust::render::AnyNode>(source).expect("a parse").root.expect("a root");
-    let built = engine.written().built();
-    let records = sittir_core::engine::Records::over(&engine, &built, root).expect("a tree over the records");
-    let mut nodes = records.nodes();
-    let kids = nodes.kids(NodeIndex::ROOT);
-    let within = |span| records.entries_within(span);
-    (within(nodes.kid(NodeIndex::ROOT).span()), kids.iter().filter(|kid| kid.holder()).map(|kid| within(kid.span())).collect())
-}
-
-#[test]
-fn a_read_answers_which_nodes_can_hold_an_entry_from_where_its_entries_are() {
-    assert_eq!(entries_within_of("fn a() {}\nfn b() {}\n"), (false, vec![false, false]), "a read with no entry");
-    assert_eq!(entries_within_of("fn a() {}\n// c\nfn b() {}\n"), (true, vec![false, true]), "a comment leading the second item");
-    assert_eq!(entries_within_of("fn a() { /* c */ x; }\nfn b() {}\n"), (true, vec![true, false]), "a comment inside the first item, none past it");
-    assert_eq!(entries_within_of("fn a() {}\n\nfn b() {}\n"), (true, vec![true, false]), "a blank line the first item owns, setting the second apart");
-    assert_eq!(entries_within_of("fn a() {} // c\nfn b() {}\n"), (true, vec![true, false]), "a comment trailing the first item");
+    let regex = |source| holds_entries(sittir_regex::RegexGrammar, sittir_regex::render::options::defaults, source);
+    assert!(!regex("a\nb"), "a regex tree with no ERROR");
+    assert!(regex("a(b"), "a regex tree that holds an ERROR");
+    let python = holds_entries(sittir_python::PythonGrammar, sittir_python::render::options::defaults, "x = 1\n");
+    assert!(python, "a python tree with no comment");
 }

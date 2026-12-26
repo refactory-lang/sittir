@@ -50,15 +50,16 @@ pub fn runs_agree<G: RecordGrammar, N: RecordCells>(parsed: &Records<'_, G>, roo
         }
         let top = row == NodeIndex::ROOT;
         let aligned = aligned_kids(parsed.grammar(), &mut runs, run, nodes, row);
-        let placed: Vec<NodeIndex> = aligned.held.iter().map(|(met, _)| met.index).filter(|&index| !crate::nodes::Nodes::is_unit(&mut runs, index)).collect();
+        let spelled: Vec<crate::nodes::Kid> = aligned.held.iter().map(|&(met, _)| met).filter(|kid| kid.width() > 0 && !crate::nodes::Nodes::is_unit(&mut runs, kid.index)).collect();
+        let edge = |child: Option<&crate::nodes::Kid>, side| child.filter(|child| child.span().at_edge(met.span(), side)).map(|child| child.index);
         let same = crate::nodes::Kid { index: kept.index, count: kept.count, start: if top { kept.start } else { met.start }, end: if top { kept.end } else { met.end }, ..met } == kept
             && runs.missing(run) == nodes.missing(row)
             && runs.holds_error(run) == nodes.holds_error(row)
             && runs.depth_move(run, kinds) == Ok(members.between(row, row + kept.count))
             && aligned.apart.is_none()
             && aligned.held.iter().all(|(kid, _)| runs.parent(kid.index) == Some(run))
-            && runs.edge(run, crate::options::Side::Before).map(|kid| kid.index) == placed.first().copied()
-            && runs.edge(run, crate::options::Side::After).map(|kid| kid.index) == placed.last().copied()
+            && runs.spelled_edge(&met, crate::options::Side::Before).map(|kid| kid.index) == edge(spelled.first(), crate::options::Side::Before)
+            && runs.spelled_edge(&met, crate::options::Side::After).map(|kid| kid.index) == edge(spelled.last(), crate::options::Side::After)
             && match runs.site(run) {
                 Some(super::NodeSite::Record(at)) => cells_name_rows::<N>(&mut runs, built, at).map_err(|refusal| refusal.to_string())?,
                 _ => true,

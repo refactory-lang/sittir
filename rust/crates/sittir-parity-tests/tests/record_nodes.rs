@@ -173,9 +173,14 @@ impl<'t> Nodes<'t> for Counting<'_, 't> {
         self.inner.kids(index)
     }
 
-    fn edge(&mut self, index: NodeIndex, side: Side) -> Option<Kid> {
+    fn edge(&mut self, holder: &Kid, side: Side) -> Option<Kid> {
         self.edges += 1;
-        self.inner.edge(index, side)
+        self.inner.edge(holder, side)
+    }
+
+    fn spelled_edge(&mut self, holder: &Kid, side: Side) -> Option<Kid> {
+        self.edges += 1;
+        self.inner.spelled_edge(holder, side)
     }
 
     fn edge_token(&mut self, holder: &Kid, side: Side, arm: &dyn Fn(sittir_core::types::KindId) -> Option<sittir_core::types::KindId>) -> Option<sittir_core::types::KindId> {

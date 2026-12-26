@@ -433,14 +433,6 @@ const fn side_index(side: TriviaSide) -> usize {
 #[cfg(feature = "arena")]
 type Header = (crate::arena::cell::HeaderLayout, u32);
 
-/// The side a site's key holds `side` as (`RowFields::site_key`): its
-/// trailing side's code for a trailing side, else its leading side's. A
-/// site has no inner side.
-#[cfg(feature = "arena")]
-fn site_side(side: TriviaSide) -> u32 {
-    if side == TriviaSide::Trailing { TriviaSide::Trailing.code() } else { TriviaSide::Leading.code() }
-}
-
 impl<T> TriviaStore<T> {
     /// A store whose records' shapes are `shape`'s: the grammar's stamps.
     #[cfg(feature = "arena")]
@@ -726,6 +718,20 @@ impl<T: Clone> TriviaStore<T> {
         Ok(matches!(self.kept_of(place, side, list, arena)?.as_deref().and_then(<[CompactEntry]>::last), Some(&CompactEntry::Layout { kind: last }) if last == kind))
     }
 
+    /// Whether the record `place` names holds no side, as its own words say:
+    /// its header keeps no layout code and names no side record of rows, and
+    /// `list`, its read's list of replaced ranges, is empty. False too for a
+    /// place with no record and for a side record in another chunk, which take
+    /// a read of their own.
+    #[cfg(feature = "arena")]
+    #[must_use]
+    pub fn holds_no_side(place: Place, list: crate::arena::CellWord, arena: &dyn ArenaRead) -> bool {
+        let Some(at) = place.as_record().filter(|_| list.0 == 0) else { return false };
+        crate::arena::header_side_mask(arena, at).is_ok_and(|(header, side, mask)| {
+            crate::arena::cell::HeaderLayout::of(header).is_ok_and(|layout| layout.is_empty()) && (side == Address::NONE || mask.is_some_and(|mask| mask & crate::arena::side::mask::ROWS == 0))
+        })
+    }
+
     /// The leading and the trailing side of the node at `place` that hold
     /// an entry, each with its entries as this store keeps them, read under
     /// `arena`.
@@ -814,18 +820,6 @@ impl<T: Clone> TriviaStore<T> {
         Ok((trivia.leading.is_some() || trivia.trailing.is_some() || trivia.inner.is_some()).then_some(trivia))
     }
 
-    /// Each side a write gave a node of a read, by the node's name: the
-    /// entries of `list`, its list of replaced ranges (`list_of`), in the
-    /// list's order; not a side its parse placed and no write replaced.
-    ///
-    /// # Errors
-    ///
-    /// What reading the list refuses.
-    #[cfg(feature = "arena")]
-    pub fn written(list: crate::arena::CellWord, arena: &dyn ArenaRead) -> Result<Vec<(crate::types::NodeId, TriviaSide)>, ArenaError> {
-        Ok(crate::arena::Replaced::read(arena, list)?.into_iter().map(|entry| (entry.node, entry.side)).collect())
-    }
-
     /// The sides writes gave each built unit `holder`'s record holds, by the
     /// unit's slot word and its item there, in that order, read under
     /// `arena`.
@@ -877,7 +871,7 @@ impl<T: Clone> TriviaStore<T> {
                 units.push((word, item, crate::trivia::NodeTrivia::default()));
             }
             let Some(unit) = units.last_mut() else { continue };
-            let held = if side == site_side(TriviaSide::Trailing) { &mut unit.2.trailing } else { &mut unit.2.leading };
+            let held = if side == crate::arena::RowFields::site_side(TriviaSide::Trailing) { &mut unit.2.trailing } else { &mut unit.2.leading };
             *held = Some(self.expanded(&Self::entries(cell, arena)?, arena)?);
         }
         Ok(units)
@@ -1034,7 +1028,7 @@ impl<T: Clone> TriviaStore<T> {
     fn row_of(rows: &crate::arena::RowFields, name: crate::types::NodeId, side: TriviaSide) -> Option<crate::arena::CellWord> {
         match name.site() {
             None => rows.side_row(side),
-            Some([word, item]) => rows.site_row(crate::arena::RowFields::site_key(word, item, site_side(side))),
+            Some([word, item]) => rows.at_site(word, item, side),
         }
     }
 
@@ -1044,7 +1038,7 @@ impl<T: Clone> TriviaStore<T> {
     fn set_row_of(rows: &mut crate::arena::RowFields, name: crate::types::NodeId, side: TriviaSide, cell: Option<crate::arena::CellWord>) {
         match name.site() {
             None => *rows.side_row_mut(side) = cell,
-            Some([word, item]) => rows.set_site_row(crate::arena::RowFields::site_key(word, item, site_side(side)), cell),
+            Some([word, item]) => rows.set_site_row(crate::arena::RowFields::site_key(word, item, crate::arena::RowFields::site_side(side)), cell),
         }
     }
 
@@ -1060,7 +1054,7 @@ impl<T: Clone> TriviaStore<T> {
         let Some(rows) = rows else { return Ok(None) };
         let cell = match name.site() {
             None => rows.side_row(side),
-            Some([word, item]) => rows.site_row(crate::arena::RowFields::site_key(word, item, site_side(side))),
+            Some([word, item]) => rows.at_site(word, item, side),
         };
         cell.map(|cell| Self::entries(cell, arena)).transpose()
     }

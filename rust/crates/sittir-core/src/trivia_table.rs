@@ -308,14 +308,9 @@ pub fn edge_item(nodes: &mut dyn Nodes<'_>, list: &Kid, kinds: SurfaceKinds, sid
     if !passes_edges(list, kinds) {
         return None;
     }
-    let leading = side == TriviaSide::Leading;
-    let edge = if leading { crate::options::Side::Before } else { crate::options::Side::After };
-    let placed = nodes.edge(list.index, edge);
-    let mut item = placed;
-    while let Some(passed) = item.filter(|kid| !kid.holder()) {
-        item = if leading { nodes.next(passed.index) } else { nodes.previous(passed.index) };
-    }
-    item.filter(|item| takes_edge_of(item, list, kinds, side)).or_else(|| nodes.edge_unit(list, edge, placed))
+    let edge = if side == TriviaSide::Leading { crate::options::Side::Before } else { crate::options::Side::After };
+    let item = nodes.spelled_edge(list, edge).filter(|item| item.holder() && takes_edge_of(item, list, kinds, side));
+    item.or_else(|| nodes.edge_unit(list, edge))
 }
 
 /// `edge_item`, the holder nearest the edge on `side` among `kids`, which a

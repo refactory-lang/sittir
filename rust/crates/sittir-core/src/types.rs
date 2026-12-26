@@ -722,6 +722,13 @@ impl Span {
         self.start as usize..self.end as usize
     }
 
+    /// Whether it reaches the edge on `side` of `holder`: starts where that
+    /// starts, or ends where that ends.
+    #[must_use]
+    pub(crate) fn at_edge(self, holder: Span, side: crate::options::Side) -> bool {
+        if side == crate::options::Side::Before { self.start == holder.start } else { self.end == holder.end }
+    }
+
     /// Whether the bytes of `text` it spans end in a line break.
     pub(crate) fn ends_line(self, text: &[u8]) -> bool {
         self.start < self.end && text.get(self.end as usize - 1) == Some(&b'\n')

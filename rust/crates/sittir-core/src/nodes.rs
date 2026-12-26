@@ -183,10 +183,14 @@ pub trait Nodes<'t> {
     fn kid(&mut self, index: NodeIndex) -> Kid;
     /// The children of the node at `index`, in order.
     fn kids(&mut self, index: NodeIndex) -> Kids;
-    /// The first child of the node at `index` (`Side::Before`) or its last
-    /// (`Side::After`), `None` for a node with no children, found without
-    /// listing them.
-    fn edge(&mut self, index: NodeIndex, side: Side) -> Option<Kid>;
+    /// The child of `holder` at its edge on `side`: its first, where that
+    /// starts where `holder` does (`Side::Before`), or its last, where that
+    /// ends where `holder` does (`Side::After`), found without listing its
+    /// children. None where a fixed token a backer keeps no node of, a unit
+    /// (`is_unit`) or blank space of `holder` stands there.
+    fn edge(&mut self, holder: &Kid, side: Side) -> Option<Kid>;
+    /// `edge`, the children with no bytes passed over.
+    fn spelled_edge(&mut self, holder: &Kid, side: Side) -> Option<Kid>;
     /// The parent of the node at `index`, `None` for the root.
     fn parent(&mut self, index: NodeIndex) -> Option<NodeIndex>;
     /// Whether the node at `index` is `MISSING`: a token the parser
@@ -278,13 +282,12 @@ pub trait Nodes<'t> {
         None
     }
 
-    /// The unit at the edge of `holder` on `side`, `placed` being the child
-    /// `edge` gives there: a child `holder` keeps as its kind alone, which has
-    /// no place in the source (`is_unit`) and so is no `edge`, where the
-    /// render body of `holder` writes nothing between it and that edge. None
-    /// for a tree, each of whose nodes has a place.
-    fn edge_unit(&mut self, holder: &Kid, side: Side, placed: Option<Kid>) -> Option<Kid> {
-        let _ = (holder, side, placed);
+    /// The unit at the edge of `holder` on `side`: a child `holder` keeps as
+    /// its kind alone, which has no place in the source (`is_unit`) and so is
+    /// no `edge`, where the render body of `holder` writes nothing between it
+    /// and that edge. None for a tree, each of whose nodes has a place.
+    fn edge_unit(&mut self, holder: &Kid, side: Side) -> Option<Kid> {
+        let _ = (holder, side);
         None
     }
 
@@ -318,22 +321,6 @@ pub trait Nodes<'t> {
         }
         Kid { count: if self.has_children(kid.index) { 2 } else { 1 }, ..kid }
     }
-
-    /// The node after the node at `index` among its parent's children.
-    fn next(&mut self, index: NodeIndex) -> Option<Kid> {
-        let parent = self.parent(index)?;
-        let kids = self.kids(parent);
-        let at = kids.iter().position(|kid| kid.index == index)?;
-        kids.get(at + 1).copied()
-    }
-
-    /// The node before the node at `index` among its parent's children.
-    fn previous(&mut self, index: NodeIndex) -> Option<Kid> {
-        let parent = self.parent(index)?;
-        let kids = self.kids(parent);
-        let at = kids.iter().position(|kid| kid.index == index)?;
-        at.checked_sub(1).map(|before| kids[before])
-    }
 }
 
 /// Visits each level at the edge on `side` of `holder`, from the level
@@ -362,12 +349,7 @@ pub fn for_each_edge_part(
             visit(crate::render::EdgeLevel { stamp: stamped(token, token), grammar: token, display: token, field: None });
             return;
         }
-        let Some(child) = nodes.edge(holder.index, side).filter(|child| match side {
-            Side::Before => child.start == holder.start,
-            Side::After => child.end == holder.end,
-        }) else {
-            return;
-        };
+        let Some(child) = nodes.edge(&holder, side) else { return };
         let stamp = stamped(child.grammar, child.display);
         if let Some(member) = nodes.has_children(child.index).then(|| unit(nodes, &holder, &child)).flatten().filter(|&member| member != stamp) {
             visit(crate::render::EdgeLevel { stamp: stamped(member, member), grammar: member, display: member, field: None });
@@ -378,25 +360,15 @@ pub fn for_each_edge_part(
     }
 }
 
-/// The last node with bytes at `holder`'s end, level by level down: at
-/// each level the last child, stepping back past zero-width ones (a dedent,
-/// a newline token) to the sibling that ends where its holder does, and
-/// none under an `ERROR`, which is its text, or under a node of a kind
+/// The last node with bytes at `holder`'s end, level by level down
+/// (`Nodes::spelled_edge`), so past a token of none there, as a dedent; none
+/// under an `ERROR`, which is its text, or under a node of a kind
 /// `line_terminated` names, since only the outermost one that goes on to the
-/// end of its line has the flag (`options::KindFlags::LINE_TERMINATED`). A
-/// zero-width child is the only case that lists a node's children.
+/// end of its line has the flag (`options::KindFlags::LINE_TERMINATED`).
 pub(crate) fn spelled_end(nodes: &mut dyn Nodes<'_>, holder: &Kid, line_terminated: &dyn Fn(KindId) -> bool) -> Kid {
     let mut holder = *holder;
-    while let Some(mut child) = nodes.edge(holder.index, Side::After).filter(|_| !holder.error() && !line_terminated(holder.grammar)) {
-        while child.start == child.end {
-            match nodes.previous(child.index) {
-                Some(before) => child = before,
-                None => return holder,
-            }
-        }
-        if child.end != holder.end {
-            return holder;
-        }
+    while !holder.error() && !line_terminated(holder.grammar) {
+        let Some(child) = nodes.spelled_edge(&holder, Side::After) else { break };
         holder = child;
     }
     holder
@@ -455,6 +427,31 @@ impl<'t> TreeNodes<'t> {
     }
 }
 
+/// The child of `holder`, on which `cursor` stands and ends, at its edge on
+/// `side`: with `spelled` the one with bytes there (`Nodes::edge`,
+/// `Nodes::spelled_edge`). Past an edge child with none, that one is found by
+/// the byte it holds: a cursor that steps back to a sibling numbers its node
+/// wrong.
+pub(crate) fn edge_child(cursor: &mut tree_sitter::TreeCursor<'_>, holder: &Kid, side: Side, spelled: bool) -> Option<Kid> {
+    let moved = match side {
+        Side::Before => cursor.goto_first_child(),
+        Side::After => cursor.goto_last_child(),
+    };
+    if !moved {
+        return None;
+    }
+    let mut span = Span::of(&cursor.node());
+    if spelled && span.range().is_empty() {
+        cursor.goto_parent();
+        let byte = if side == Side::Before { holder.start } else { holder.end.checked_sub(1)? };
+        cursor.goto_first_child_for_byte(byte as usize)?;
+        span = Span::of(&cursor.node());
+    }
+    let child = (span.at_edge(holder.span(), side) && !(spelled && span.range().is_empty())).then(|| Kid::at(cursor));
+    cursor.goto_parent();
+    child
+}
+
 impl<'t> Nodes<'t> for TreeNodes<'t> {
     fn text(&self) -> &'t [u8] {
         self.text
@@ -491,18 +488,12 @@ impl<'t> Nodes<'t> for TreeNodes<'t> {
         kids.into()
     }
 
-    fn edge(&mut self, index: NodeIndex, side: Side) -> Option<Kid> {
-        let cursor = self.reader(index);
-        let moved = match side {
-            Side::Before => cursor.goto_first_child(),
-            Side::After => cursor.goto_last_child(),
-        };
-        if !moved {
-            return None;
-        }
-        let kid = Kid::at(cursor);
-        cursor.goto_parent();
-        Some(kid)
+    fn edge(&mut self, holder: &Kid, side: Side) -> Option<Kid> {
+        edge_child(self.reader(holder.index), holder, side, false)
+    }
+
+    fn spelled_edge(&mut self, holder: &Kid, side: Side) -> Option<Kid> {
+        edge_child(self.reader(holder.index), holder, side, true)
     }
 
     fn parent(&mut self, index: NodeIndex) -> Option<NodeIndex> {
@@ -553,11 +544,6 @@ impl<'t> Nodes<'t> for TreeNodes<'t> {
     fn child_past(&mut self, index: NodeIndex, byte: u32) -> Option<Kid> {
         let cursor = self.reader(index);
         cursor.goto_first_child_for_byte(byte as usize).map(|_| Kid::at(cursor))
-    }
-
-    fn next(&mut self, index: NodeIndex) -> Option<Kid> {
-        let cursor = self.reader(index);
-        cursor.goto_next_sibling().then(|| Kid::at(cursor))
     }
 }
 
@@ -627,16 +613,20 @@ impl<'t> Nodes<'t> for Navigation<'t> {
         self.nodes().kids(index)
     }
 
-    fn edge(&mut self, index: NodeIndex, side: Side) -> Option<Kid> {
-        self.nodes().edge(index, side)
+    fn edge(&mut self, holder: &Kid, side: Side) -> Option<Kid> {
+        self.nodes().edge(holder, side)
+    }
+
+    fn spelled_edge(&mut self, holder: &Kid, side: Side) -> Option<Kid> {
+        self.nodes().spelled_edge(holder, side)
     }
 
     fn edge_token(&mut self, holder: &Kid, side: Side, arm: &dyn Fn(KindId) -> Option<KindId>) -> Option<KindId> {
         self.nodes().edge_token(holder, side, arm)
     }
 
-    fn edge_unit(&mut self, holder: &Kid, side: Side, placed: Option<Kid>) -> Option<Kid> {
-        self.nodes().edge_unit(holder, side, placed)
+    fn edge_unit(&mut self, holder: &Kid, side: Side) -> Option<Kid> {
+        self.nodes().edge_unit(holder, side)
     }
 
     fn is_unit(&mut self, index: NodeIndex) -> bool {
@@ -677,13 +667,5 @@ impl<'t> Nodes<'t> for Navigation<'t> {
 
     fn child_past(&mut self, index: NodeIndex, byte: u32) -> Option<Kid> {
         self.nodes().child_past(index, byte)
-    }
-
-    fn next(&mut self, index: NodeIndex) -> Option<Kid> {
-        self.nodes().next(index)
-    }
-
-    fn previous(&mut self, index: NodeIndex) -> Option<Kid> {
-        self.nodes().previous(index)
     }
 }

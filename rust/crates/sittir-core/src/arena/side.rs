@@ -211,6 +211,19 @@ impl RowFields {
         self.sites.binary_search_by_key(&key, |&(key, _)| key).ok().map(|n| self.sites[n].1)
     }
 
+    /// The row of `side` of the unit or leaf at item `item` of the slot whose
+    /// stamped word is `word`. A site has no inside: its inner side reads as
+    /// its leading one.
+    #[must_use]
+    pub fn at_site(&self, word: u32, item: u32, side: TriviaSide) -> Option<CellWord> {
+        self.site_row(Self::site_key(word, item, Self::site_side(side)))
+    }
+
+    /// The side a site's key holds `side` as (`site_key`).
+    pub(crate) fn site_side(side: TriviaSide) -> u32 {
+        if side == TriviaSide::Trailing { TriviaSide::Trailing.code() } else { TriviaSide::Leading.code() }
+    }
+
     /// The site whose key is `key` holds the row `cell`, or none, the sites
     /// kept in key order.
     pub fn set_site_row(&mut self, key: u32, cell: Option<CellWord>) {

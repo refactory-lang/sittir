@@ -912,18 +912,12 @@ impl<'s> Nodes<'s> for LentCursor<'_, '_, 's> {
         self.at(index, |cursor| survey(cursor).into())
     }
 
-    fn edge(&mut self, index: NodeIndex, side: crate::options::Side) -> Option<Kid> {
-        self.at(index, |cursor| {
-            let moved = match side {
-                crate::options::Side::Before => cursor.goto_first_child(),
-                crate::options::Side::After => cursor.goto_last_child(),
-            };
-            moved.then(|| {
-                let kid = Kid::at(cursor);
-                cursor.goto_parent();
-                kid
-            })
-        })
+    fn edge(&mut self, holder: &Kid, side: crate::options::Side) -> Option<Kid> {
+        self.at(holder.index, |cursor| crate::nodes::edge_child(cursor, holder, side, false))
+    }
+
+    fn spelled_edge(&mut self, holder: &Kid, side: crate::options::Side) -> Option<Kid> {
+        self.at(holder.index, |cursor| crate::nodes::edge_child(cursor, holder, side, true))
     }
 
     fn parent(&mut self, index: NodeIndex) -> Option<NodeIndex> {

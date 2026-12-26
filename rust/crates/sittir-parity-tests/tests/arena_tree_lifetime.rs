@@ -598,6 +598,7 @@ fn a_record_kept_past_its_root_s_release_keeps_its_read_s_entry_starts_until_its
     let before = engine.written().built().allocated_bytes();
     let parse = engine.parse_records::<sittir_rust::render::AnyNode>(source).expect("a parse");
     let root = parse.root.expect("a root");
+    let starts_of = |built: &dyn sittir_core::arena::ArenaRead| sittir_core::arena::read_entry_starts(built, parse.read).expect("the read's starts").map(<[u32]>::to_vec);
     let (deepest, starts) = {
         let built = engine.written().built();
         let whole = sittir_core::engine::Records::over(&engine, &built, root).expect("a tree from the root's record");
@@ -608,15 +609,15 @@ fn a_record_kept_past_its_root_s_release_keeps_its_read_s_entry_starts_until_its
             }
             Visit::Enter
         });
-        (*records.last().expect("a record below the root"), Backing::entry_starts(&whole, |starts| starts.map(<[u32]>::to_vec)))
+        (*records.last().expect("a record below the root"), starts_of(&*built))
     };
     assert!(starts.as_ref().is_some_and(|starts| !starts.is_empty()), "the read keeps the start of its comment's node");
     engine.written().built_mut().hold(deepest).expect("a count of the record below the root");
     engine.written().release(Held::Record(root), true).expect("the root's release");
     {
         let built = engine.written().built();
-        let below = sittir_core::engine::Records::over(&engine, &built, deepest).expect("a tree from the kept record");
-        assert_eq!(Backing::entry_starts(&below, |starts| starts.map(<[u32]>::to_vec)), starts, "the kept record's tree reads its read's starts, not every frame");
+        sittir_core::engine::Records::over(&engine, &built, deepest).expect("a tree from the kept record");
+        assert_eq!(starts_of(&*built), starts, "the kept record keeps its read's starts");
     }
     engine.written().release(Held::Record(deepest), false).expect("the kept record's release");
     assert_eq!(engine.written().built().allocated_bytes(), before, "the starts go with the last record of the read");

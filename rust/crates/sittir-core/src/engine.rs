@@ -467,8 +467,18 @@ pub trait Backing<G: EngineGrammar>: Sized {
     /// What this backer's reads keep once measured.
     fn caches(&self) -> &ReadCaches;
 
-    /// Whether the node at `index` can hold an extra or `ERROR` on a side.
-    fn holds_entries(&self, nodes: &mut dyn Nodes<'_>, index: NodeIndex) -> bool;
+    /// Whether the node at `index` holds no side, where that shows at once;
+    /// false for a node whose sides have to be read to tell.
+    fn holds_no_side(&self, index: NodeIndex) -> bool {
+        let _ = index;
+        false
+    }
+
+    /// Whether a node of this backer can hold an extra or `ERROR` on a side:
+    /// true for one that says so of each node alone.
+    fn holds_entries(&self) -> bool {
+        true
+    }
 
     /// The list slots the parse stamped on the node at `index`, of `kind`;
     /// none for a node whose slots are measured from its children.
@@ -581,20 +591,6 @@ pub trait Backing<G: EngineGrammar>: Sized {
     fn unit_text(&self, kind: KindId) -> Option<Vec<u8>> {
         let _ = kind;
         None
-    }
-
-    /// `answer` of the offsets, sorted, within which this backer's nodes
-    /// hold a side with an entry, each within the node whose side it is;
-    /// `answer` of none for a backer that keeps no account of them.
-    fn entry_starts<R>(&self, answer: impl FnOnce(Option<&[u32]>) -> R) -> R {
-        answer(None)
-    }
-
-    /// Whether a node within `span`, both ends included, can hold a side
-    /// with an entry (`entry_starts`): a frame over `span` reads no side
-    /// where none can. True for a backer that keeps no account of them.
-    fn entries_within(&self, span: Span) -> bool {
-        self.entry_starts(|starts| starts.is_none_or(|starts| EntryCursor::default().within(starts, span)))
     }
 
     /// Where the node `name` names is kept in this backer's records; none
@@ -1086,7 +1082,7 @@ fn lookups<G: EngineGrammar, B: Backing<G>>(tree: &B) -> Lookups<'_, G, B> {
 }
 
 fn lookups_over<'t, G: EngineGrammar, B: Backing<G>>(tree: &'t B, nodes: Navigation<'t>) -> Lookups<'t, G, B> {
-    Lookups { tree, nodes, apart: HashMap::default(), unbroken: NodeIndex::ROOT..NodeIndex::ROOT, ids: HashMap::default(), entries: EntryCursor::default(), answers_alone: false, grammar: std::marker::PhantomData }
+    Lookups { tree, nodes, apart: HashMap::default(), unbroken: NodeIndex::ROOT..NodeIndex::ROOT, ids: HashMap::default(), answers_alone: false, grammar: std::marker::PhantomData }
 }
 
 impl<G: EngineGrammar> Backing<G> for ParsedTree<G> {
@@ -1137,7 +1133,7 @@ impl<G: EngineGrammar> Backing<G> for ParsedTree<G> {
         &self.parsed.caches
     }
 
-    fn holds_entries(&self, _: &mut dyn Nodes<'_>, _: NodeIndex) -> bool {
+    fn holds_entries(&self) -> bool {
         self.parsed.entries
     }
 
@@ -1272,9 +1268,6 @@ pub struct Records<'a, G: EngineGrammar> {
     /// Where the call's lookups of a node by its name last stood in the runs
     /// of the holders they asked about (`node_site`).
     sites: PerCall<crate::arena::site::SiteRows>,
-    /// The source's entry starts, read on the call's first frame
-    /// (`Backing::entry_starts`); none where they could not be read.
-    entry_starts: PerCall<std::cell::OnceCell<Option<std::borrow::Cow<'a, [u32]>>>>,
     /// The read's own side record, which names the read's source, its entry
     /// starts and its list of replaced ranges, and which each of its records
     /// names.
@@ -1295,29 +1288,7 @@ pub struct Records<'a, G: EngineGrammar> {
 }
 
 #[cfg(feature = "arena")]
-impl<'a, G: EngineGrammar> Records<'a, G> {
-    fn read_starts(&self) -> Option<std::borrow::Cow<'a, [u32]>> {
-        let stored = crate::arena::read_entry_starts(self.built, self.read).ok()??;
-        let written = self.written_sites()?;
-        if written.is_empty() {
-            return Some(std::borrow::Cow::Borrowed(stored));
-        }
-        let mut starts = stored.to_vec();
-        let mut runs = crate::arena::RunNodes::over(self.built, self.text, &self.table, self.shape);
-        for (site, _) in written {
-            let held = match site {
-                crate::arena::NodeSite::Unit(crate::trivia_store::Site { holder, .. }) | crate::arena::NodeSite::Flag { holder, .. } => crate::arena::NodeSite::Record(holder),
-                site => site,
-            };
-            if let Some(index) = runs.index_at(held) {
-                starts.push(runs.kid(index).start);
-            }
-        }
-        starts.sort_unstable();
-        starts.dedup();
-        Some(std::borrow::Cow::Owned(starts))
-    }
-
+impl<G: EngineGrammar> Records<'_, G> {
     /// The id this call gives the node `name` names; none for a name no
     /// record of the source holds a node of.
     #[must_use]
@@ -1330,14 +1301,6 @@ impl<'a, G: EngineGrammar> Records<'a, G> {
     #[must_use]
     pub fn index_at(&self, site: crate::arena::NodeSite) -> Option<NodeIndex> {
         crate::arena::RunNodes::over(self.built, self.text, &self.table, self.shape).index_at(site)
-    }
-
-    /// Where each side a write gave a node of the source is kept: its read's
-    /// list of replaced ranges (`TriviaStore::written`).
-    fn written_sites(&self) -> Option<Vec<(crate::arena::NodeSite, TriviaSide)>> {
-        let (shape, _) = self.shape;
-        let written = crate::trivia_store::TriviaStore::<G::Trivia>::written(self.replaced_list(), self.built).ok()?;
-        Some(self.sites.with(|sites| written.into_iter().filter_map(|(name, side)| Some((crate::arena::site::node_site(self.built, shape, name, sites).ok()?, side))).collect()))
     }
 }
 
@@ -1387,10 +1350,8 @@ impl<G: EngineGrammar> Backing<G> for Records<'_, G> {
         &self.caches
     }
 
-    /// A source's root that is an `ERROR` is placed on no side, so the entry
-    /// starts don't show it: the node's own error fact does.
-    fn holds_entries(&self, nodes: &mut dyn Nodes<'_>, index: NodeIndex) -> bool {
-        self.grammar.surface_kinds().named_extras || nodes.holds_error(index) || self.entry_starts(|starts| starts.is_none_or(|starts| !starts.is_empty()))
+    fn holds_no_side(&self, index: NodeIndex) -> bool {
+        self.place(index).is_some_and(|place| TriviaStore::<G::Trivia>::holds_no_side(place, self.replaced_list(), self.built))
     }
 
     /// A record holds its list's separator, in its side record's slot entry,
@@ -1544,13 +1505,6 @@ impl<G: EngineGrammar> Backing<G> for Records<'_, G> {
         kind_text(self.grammar, kind, self.built, &self.store, self.options)
     }
 
-    /// The starts the parse of the source's read kept in the side record its
-    /// entry names (`read_entry_starts`), and those of the nodes a write gave
-    /// a side since (`written_sites`), read once a call.
-    fn entry_starts<R>(&self, answer: impl FnOnce(Option<&[u32]>) -> R) -> R {
-        self.entry_starts.with(|starts| answer(starts.get_or_init(|| self.read_starts()).as_deref()))
-    }
-
     fn named(&self, name: crate::types::NodeId) -> Option<crate::arena::NodeSite> {
         let (shape, _) = self.shape;
         self.sites.with(|sites| crate::arena::site::node_site(self.built, shape, name, sites)).ok().filter(|site| !matches!(site, crate::arena::NodeSite::Unit(_) | crate::arena::NodeSite::Flag { .. }))
@@ -1628,7 +1582,6 @@ impl<'a, G: crate::arena::RecordGrammar> Records<'a, G> {
             shape: G::read_shape(),
             asked: PerCall::default(),
             sites: PerCall::default(),
-            entry_starts: PerCall::default(),
             read,
             text,
             facts: built.byte_facts(source),
@@ -2153,8 +2106,6 @@ struct Lookups<'t, G: EngineGrammar, B: Backing<G>> {
     unbroken: std::ops::Range<NodeIndex>,
     /// The index the call gave each node it was asked about by its id.
     ids: HashMap<crate::types::NodeId, NodeIndex, crate::heap::IndexState>,
-    /// Where the call's frames stand in the tree's entry starts.
-    entries: EntryCursor,
     /// Whether these are a render's: each answer forgets the nodes the one
     /// before it met (`Backing::forget_met`).
     answers_alone: bool,
@@ -2169,33 +2120,6 @@ struct Named {
     span: Span,
     stamp: Option<KindId>,
     changed: crate::slot::ChangedEdges,
-}
-
-/// Where a walk stands in a sorted list of entry starts: the first start
-/// not before the last span it asked about, and that span's start. A walk
-/// that keeps to source order steps through the starts once and, past the
-/// last, asks nothing; a span before the last one asked about, and the
-/// first, seeks.
-#[derive(Debug, Default, Clone, Copy)]
-struct EntryCursor {
-    at: Option<(usize, u32)>,
-}
-
-impl EntryCursor {
-    /// Whether one of `starts` lies within `span`, both ends included.
-    fn within(&mut self, starts: &[u32], span: Span) -> bool {
-        let at = match self.at {
-            Some((at, last)) if span.start >= last => {
-                if at == starts.len() {
-                    return false;
-                }
-                at + starts[at..].iter().take_while(|&&start| start < span.start).count()
-            }
-            _ => starts.partition_point(|&start| start < span.start),
-        };
-        self.at = Some((at, span.start));
-        starts.get(at).is_some_and(|&start| start <= span.end)
-    }
 }
 
 impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
@@ -2524,17 +2448,14 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
     /// a list at its start or its end passes the extras and `ERROR`s of that
     /// edge to (`edge_items`), holding that one side, as the item
     /// frames itself where the list is read as a node. The coordinate's bytes
-    /// hold each item's. A node no entry can be within reads no side
-    /// (`Backing::entry_starts`, through the call's cursor): its one frame
-    /// is empty.
+    /// hold each item's.
     fn frame_levels(&mut self, index: NodeIndex, mut entries: impl FnMut(&mut Self, NodeIndex, TriviaSide) -> Vec<SideEntry<G::Trivia>>) -> Vec<[Vec<SideEntry<G::Trivia>>; 3]> {
-        if let Some(span) = self.kid(index).map(|kid| kid.span()) {
-            let cursor = &mut self.entries;
-            if !self.tree.entry_starts(|starts| starts.is_none_or(|starts| cursor.within(starts, span))) {
-                return vec![[Vec::new(), Vec::new(), Vec::new()]];
-            }
-        }
-        let mut levels = vec![[entries(self, index, TriviaSide::Leading), entries(self, index, TriviaSide::Trailing), entries(self, index, TriviaSide::Inner)]];
+        let own = if self.tree.holds_no_side(index) {
+            [Vec::new(), Vec::new(), Vec::new()]
+        } else {
+            [entries(self, index, TriviaSide::Leading), entries(self, index, TriviaSide::Trailing), entries(self, index, TriviaSide::Inner)]
+        };
+        let mut levels = vec![own];
         for side in [TriviaSide::Leading, TriviaSide::Trailing] {
             for item in self.edge_items(index, side) {
                 let held = entries(self, item, side);
@@ -2555,8 +2476,7 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
     /// The item of a list at the node at `index`'s edge on `side` that the
     /// edge's extras and `ERROR`s pass to (`trivia_table::edge_item`).
     fn edge_item(&mut self, index: NodeIndex, side: TriviaSide) -> Option<NodeIndex> {
-        let tree = self.tree;
-        if !tree.holds_entries(&mut self.nodes, index) {
+        if !self.tree.holds_entries() {
             return None;
         }
         let list = self.kid(index)?;
@@ -3784,19 +3704,6 @@ impl<G: EngineGrammar, B: Backing<G>> SourceTable for ReadSources<'_, G, B> {
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn a_walk_s_cursor_answers_as_a_seek_does_in_order_out_of_order_and_past_the_last_start() {
-        let starts = [3, 10, 20];
-        let spans = [(0, 2), (0, 30), (3, 3), (4, 9), (9, 10), (11, 19), (5, 6), (20, 20), (21, 40), (25, 26), (0, 3)];
-        let mut cursor = EntryCursor::default();
-        for (start, end) in spans {
-            let span = Span { start, end };
-            let sought = EntryCursor::default().within(&starts, span);
-            assert_eq!(sought, starts.iter().any(|&at| start <= at && at <= end), "{span:?}: a seek");
-            assert_eq!(cursor.within(&starts, span), sought, "{span:?}: the walk's cursor");
-        }
-    }
 
     #[test]
     fn an_id_past_the_handle_range_is_refused() {
