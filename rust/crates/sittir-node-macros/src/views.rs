@@ -185,7 +185,7 @@ fn view_field(owner: &Ident, field: &Field<'_>, trivia: &TokenStream, facet: Opt
             let (_, shape) = shape_of(slot)?;
             ViewField {
                 member: quote!(#name: &'a [u8],),
-                init: quote!(#name: ctx.cell_text(ctx.slot_cell(words, at, #shape)?)?,),
+                init: quote!(#name: if side.opaque_token { &[] } else { ctx.cell_text(ctx.slot_cell(words, at, #shape)?)? },),
                 accessor: quote!(fn #name(&self) -> ::sittir_core::utf8::Text<'_> { ::sittir_core::utf8::Text::Bytes(self.#name) }),
             }
         }
@@ -213,6 +213,11 @@ fn view_field(owner: &Ident, field: &Field<'_>, trivia: &TokenStream, facet: Opt
                 accessor: quote!(fn #name(&self) -> ::core::option::Option<::sittir_core::utf8::Text<'_>> { self.#name }),
             }
         }
+        (Role::Verbatim, Shape::OptionalText) => ViewField {
+            member: quote!(#name: ::core::option::Option<&'a [u8]>,),
+            init: quote!(#name: ::sittir_core::arena::opaque_text(ctx, &side)?,),
+            accessor: quote!(fn #name(&self) -> ::core::option::Option<::sittir_core::utf8::Text<'_>> { self.#name.map(::sittir_core::utf8::Text::Bytes) }),
+        },
         (Role::Slot(slot), Shape::Value) if slot.cell.count => {
             let at = cell_at(slot)? as usize;
             ViewField {
@@ -475,19 +480,13 @@ pub fn structure(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn:
         None => (Vec::new(), Vec::new()),
     };
     let own_text = attrs.text.is_some() || attrs.interior.is_some();
-    let verbatim = if let Some(at) = attrs.interior.as_ref().and_then(|_| celled.iter().position(|(field, _)| field.ident == "verbatim")) {
-        let at = u8::try_from(at).map_err(|_| syn::Error::new_spanned(ident, format!("`{ident}` has more cells than a `u8` indexes")))?;
-        quote!(::core::option::Option::Some(#at))
-    } else {
-        quote!(::core::option::Option::None)
-    };
     let shape = if let (true, Some(content)) = (attrs.content_list, &attrs.content) {
         let field = fields.iter().find(|field| field.ident == content).ok_or_else(|| syn::Error::new_spanned(content, "`content` names one of the envelope's fields"))?;
         let (node, _) = held(field.ty).ok_or_else(|| syn::Error::new_spanned(field.ty, "an envelope's content holds a `SlotValue<…>`"))?;
         quote!(#accepts.then(|| <#node as ::sittir_core::arena::RecordCells>::shape(kind)).flatten())
     } else {
         quote!(#accepts.then_some({
-            const UNRANKED: ::sittir_core::arena::RecordShape = ::sittir_core::arena::RecordShape { words: #words, cells: &[#(#cells),*], order: &[#(#order),*], slots: &[#(#slots),*], edges: [&[#(#before),*], &[#(#after),*]], own_text: #own_text, verbatim: #verbatim, ranks: &[] };
+            const UNRANKED: ::sittir_core::arena::RecordShape = ::sittir_core::arena::RecordShape { words: #words, cells: &[#(#cells),*], order: &[#(#order),*], slots: &[#(#slots),*], edges: [&[#(#before),*], &[#(#after),*]], own_text: #own_text, ranks: &[] };
             const RANKS: [u32; #words as usize] = {
                 let mut ranks = [0; #words as usize];
                 UNRANKED.rank_words(&mut ranks);
@@ -905,13 +904,13 @@ mod tests {
     /// arguments `byte`.
     fn char_literal(byte: &str) -> syn::DeriveInput {
         syn::parse_str(&format!(
-            r#"#[node(kind = kind::CHAR_LITERAL, interior = "^(?<byte>b)?'(?<content>.)'$", words = 5, fields = CharLiteralFields, view = CharLiteralNodeRecord, prepare_fn = prepare_char_literal)]
+            r#"#[node(kind = kind::CHAR_LITERAL, interior = "^(?<byte>b)?'(?<content>.)'$", words = 4, fields = CharLiteralFields, view = CharLiteralNodeRecord, prepare_fn = prepare_char_literal)]
             pub struct CharLiteralNode {{
                 #[wire(key = "$_layout")]
                 #[layout]
                 pub layout: Option<Box<NodeLayout>>,
                 #[wire(key = "$verbatim")]
-                #[slot(word = 4)]
+                #[verbatim]
                 pub verbatim: Option<String>,
                 #[wire(key = "_byte")]
                 #[slot({byte})]
@@ -930,7 +929,7 @@ mod tests {
     #[test]
     fn an_interior_s_slots_are_its_captures_a_bit_one_a_text_flag_with_its_spelling() {
         let out = expand(&char_literal(r#"number = 0, capture = "byte", spelling = "b", word = 2, bit = 0"#)).expect("expands").replace(' ', "");
-        assert!(out.contains(r#"slots:&[::sittir_core::arena::BodySlot::TextFlag{word:2u32,bit:0u8,spelling:"b"},::sittir_core::arena::BodySlot::Cell(1u8)],"#), "{out}");
+        assert!(out.contains(r#"slots:&[::sittir_core::arena::BodySlot::TextFlag{word:2u32,bit:0u8,spelling:"b"},::sittir_core::arena::BodySlot::Cell(0u8)],"#), "{out}");
         assert!(!out.contains("KindId::BLANK"), "{out}");
     }
 
@@ -1017,7 +1016,7 @@ mod tests {
     #[test]
     fn a_view_with_no_child_keeps_no_words() {
         let out = expand(&parse_quote! {
-            #[node(kind = kind::DECIMAL, interior = "(?<whole>[0-9]+)(?<suffix>[a-z]+)?", words = 5, fields = DecimalFields, view = DecimalNodeRecord, prepare_fn = prepare_decimal)]
+            #[node(kind = kind::DECIMAL, interior = "(?<whole>[0-9]+)(?<suffix>[a-z]+)?", words = 4, fields = DecimalFields, view = DecimalNodeRecord, prepare_fn = prepare_decimal)]
             pub struct DecimalNode {
                 #[wire(key = "$_layout")]
                 #[layout]
@@ -1029,12 +1028,13 @@ mod tests {
                 #[slot(number = 1, capture = "suffix", word = 3)]
                 pub suffix: Option<String>,
                 #[wire(key = "$verbatim")]
-                #[slot(word = 4)]
+                #[verbatim]
                 pub verbatim: Option<String>,
             }
         })
         .expect("expands");
-        assert!(has(&out, r#"whole: ctx.cell_text(ctx.slot_cell(words, at, ::sittir_core::arena::CellShape { word: 2u32, run: false, key: "_whole", listed: ::sittir_core::arena::CellShape::BARE.listed, field: ::core::option::Option::None })?)?,"#));
+        assert!(has(&out, r#"whole: if side.opaque_token { &[] } else { ctx.cell_text(ctx.slot_cell(words, at, ::sittir_core::arena::CellShape { word: 2u32, run: false, key: "_whole", listed: ::sittir_core::arena::CellShape::BARE.listed, field: ::core::option::Option::None })?)? },"#));
+        assert!(has(&out, "verbatim: ::sittir_core::arena::opaque_text(ctx, &side)?,"));
         assert!(has(&out, "::sittir_core::arena::Cell::Absent => ::core::option::Option::None, cell => ::core::option::Option::Some(::sittir_core::utf8::Text::Bytes(ctx.cell_text(cell)?)),"));
         assert!(!has(&out, "__words: &'a [u32]"));
     }

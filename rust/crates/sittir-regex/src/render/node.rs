@@ -4221,13 +4221,13 @@ fn prepare_control_letter_escape<N: ControlLetterEscapePrepare + ?Sized>(node: &
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::IDENTITY_ESCAPE, stamp = kind::decided_kind, interior = "^\\\\(?<content>(?:[^kdDsSpPwWbfnrtv0-9]))$", affixes =("\\", ""), words = 4, fields = IdentityEscapeFields, prepare = IdentityEscapePrepare, view = IdentityEscapeNodeRecord, prepare_fn = prepare_identity_escape)]
+#[node(kind = kind::IDENTITY_ESCAPE, stamp = kind::decided_kind, interior = "^\\\\(?<content>(?:[^kdDsSpPwWbfnrtv0-9]))$", affixes =("\\", ""), words = 3, fields = IdentityEscapeFields, prepare = IdentityEscapePrepare, view = IdentityEscapeNodeRecord, prepare_fn = prepare_identity_escape)]
 pub struct IdentityEscapeNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 3)]
+    #[verbatim]
     pub verbatim: Option<String>,
     #[wire(key = "_content")]
     #[slot(number = 0, capture = "content", word = 2)]

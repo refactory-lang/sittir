@@ -691,7 +691,7 @@ struct Decimal {
     #[layout]
     layout: Option<Box<sittir_core::layout::NodeLayout<NoTrivia>>>,
     #[wire(key = "$verbatim")]
-    #[slot]
+    #[verbatim]
     verbatim: Option<String>,
     #[wire(key = "_content")]
     #[slot(number = 0, capture = "content")]

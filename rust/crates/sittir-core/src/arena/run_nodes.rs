@@ -395,13 +395,13 @@ impl<'a> HeldSlots<'a> {
         Ok((!self.opaque()?).then_some(slot))
     }
 
-    /// Whether the record is a token whose spelling alone stands for it:
-    /// its kind's verbatim cell (`RecordShape::verbatim`) holds a text.
+    /// Whether the record is a token whose spelling alone stands for it
+    /// (`SideRecord::opaque_token`), which only a token interior's can be.
     fn opaque(&self) -> Result<bool, ArenaError> {
-        let Some(verbatim) = self.record.verbatim else { return Ok(false) };
-        let cell = self.record.cells.get(usize::from(verbatim)).ok_or(malformed("verbatim cell", self.at))?;
-        let held = *self.words.get(cell.word as usize).ok_or(malformed("verbatim cell word", self.at))?;
-        Ok(held != 0)
+        if !self.record.interior() {
+            return Ok(false);
+        }
+        SideFacts::opaque_at(self.arena, super::side_of(self.arena, self.at)?)
     }
 
     fn visit(&self, slot: BodySlot, visit: &mut dyn FnMut(SlotNode) -> Result<bool, ArenaError>) -> Result<bool, ArenaError> {

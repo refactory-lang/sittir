@@ -6890,29 +6890,29 @@ export type _FactoryMap = typeof _factoryMap;
 
 export const builtViews: BuiltViews = Object.freeze({
 	words: Object.freeze({
-		72: 4,
-		90: 6,
-		91: 5,
-		92: 6,
-		93: 5,
-		94: 6,
-		95: 5,
-		96: 5,
-		97: 4,
-		98: 5,
-		99: 5,
-		101: 9,
-		102: 9,
-		103: 8,
-		104: 4,
-		105: 4,
-		106: 4,
-		107: 4,
-		108: 4,
-		109: 4,
-		110: 4,
-		124: 5,
-		127: 5,
+		72: 3,
+		90: 5,
+		91: 4,
+		92: 5,
+		93: 4,
+		94: 5,
+		95: 4,
+		96: 4,
+		97: 3,
+		98: 4,
+		99: 4,
+		101: 8,
+		102: 8,
+		103: 7,
+		104: 3,
+		105: 3,
+		106: 3,
+		107: 3,
+		108: 3,
+		109: 3,
+		110: 3,
+		124: 4,
+		127: 4,
 		133: 3,
 		135: 3,
 		136: 3,
@@ -7075,61 +7075,46 @@ export const builtViews: BuiltViews = Object.freeze({
 		373: 8
 	}),
 	places: Object.freeze({
-		72: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
+		72: [[2, false, '_content']],
 		90: [
 			[2, false, '_radix_prefix'],
 			[3, false, '_content'],
-			[4, false, '_marker'],
-			[5, false, '$verbatim']
+			[4, false, '_marker']
 		],
 		91: [
 			[2, false, '_radix_prefix'],
-			[3, false, '_content'],
-			[4, false, '$verbatim']
+			[3, false, '_content']
 		],
 		92: [
 			[2, false, '_radix_prefix'],
 			[3, false, '_content'],
-			[4, false, '_marker'],
-			[5, false, '$verbatim']
+			[4, false, '_marker']
 		],
 		93: [
 			[2, false, '_radix_prefix'],
-			[3, false, '_content'],
-			[4, false, '$verbatim']
+			[3, false, '_content']
 		],
 		94: [
 			[2, false, '_radix_prefix'],
 			[3, false, '_content'],
-			[4, false, '_marker'],
-			[5, false, '$verbatim']
+			[4, false, '_marker']
 		],
 		95: [
 			[2, false, '_radix_prefix'],
-			[3, false, '_content'],
-			[4, false, '$verbatim']
+			[3, false, '_content']
 		],
 		96: [
 			[2, false, '_content'],
-			[3, false, '_marker'],
-			[4, false, '$verbatim']
+			[3, false, '_marker']
 		],
-		97: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
+		97: [[2, false, '_content']],
 		98: [
 			[2, false, '_content'],
-			[3, false, '_marker'],
-			[4, false, '$verbatim']
+			[3, false, '_marker']
 		],
 		99: [
 			[2, false, '_content'],
-			[3, false, '_marker'],
-			[4, false, '$verbatim']
+			[3, false, '_marker']
 		],
 		101: [
 			[2, false, '_integer'],
@@ -7137,8 +7122,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[4, false, '_marker'],
 			[5, false, '_exponent_sign'],
 			[6, false, '_exponent'],
-			[7, false, '_imaginary'],
-			[8, false, '$verbatim']
+			[7, false, '_imaginary']
 		],
 		102: [
 			[2, false, '_integer'],
@@ -7146,54 +7130,29 @@ export const builtViews: BuiltViews = Object.freeze({
 			[4, false, '_marker'],
 			[5, false, '_exponent_sign'],
 			[6, false, '_exponent'],
-			[7, false, '_imaginary'],
-			[8, false, '$verbatim']
+			[7, false, '_imaginary']
 		],
 		103: [
 			[2, false, '_integer'],
 			[3, false, '_marker'],
 			[4, false, '_exponent_sign'],
 			[5, false, '_exponent'],
-			[6, false, '_imaginary'],
-			[7, false, '$verbatim']
+			[6, false, '_imaginary']
 		],
-		104: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
-		105: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
-		106: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
-		107: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
-		108: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
-		109: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
-		110: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
+		104: [[2, false, '_content']],
+		105: [[2, false, '_content']],
+		106: [[2, false, '_content']],
+		107: [[2, false, '_content']],
+		108: [[2, false, '_content']],
+		109: [[2, false, '_content']],
+		110: [[2, false, '_content']],
 		124: [
 			[2, false, '_prefix'],
-			[3, false, '_quote'],
-			[4, false, '$verbatim']
+			[3, false, '_quote']
 		],
 		127: [
 			[2, false, '_content'],
-			[3, false, '_quote'],
-			[4, false, '$verbatim']
+			[3, false, '_quote']
 		],
 		133: [[2, true, '_statements']],
 		135: [[2, false, '_statements']],

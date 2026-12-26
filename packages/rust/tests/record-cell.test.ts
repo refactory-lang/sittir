@@ -116,9 +116,16 @@ describe('the record cell decoder reads what the native codec writes', () => {
 		}
 	});
 
+	it.each([false, true])('reads the text a builder writes beside a record, of an opaque token: %s', (opaqueToken) => {
+		const text = { entry: 12, span: { start: 0, end: 5 } };
+		const words = builtSideWords({ delimiter: 1, separator: undefined, trailingChoice: undefined, flanks: undefined, slots: undefined, text, opaqueToken }, format!);
+		expect(decodeSideSpan(words, 0, format!)).toEqual({ ...text, kept: true, opaqueToken });
+		expect(decodeSideDelimiter(words, 0, format!)).toBe(1);
+	});
+
 	it("reads each side record's span, source, read, delimiters setting and own node's site past the fields before it", () => {
 		for (const side of fixture.sides) {
-			const span = side.span === null ? undefined : { entry: side.span.entry, span: { start: side.span.start, end: side.span.endByte }, kept: false };
+			const span = side.span === null ? undefined : { entry: side.span.entry, span: { start: side.span.start, end: side.span.endByte }, kept: false, opaqueToken: false };
 			expect(decodeSideSpan(side.words, 0, format!)).toEqual(span);
 			expect(decodeSideSource(side.words, 0, format!)).toBe(side.source ?? undefined);
 			expect(decodeSideRead(side.words, 0, format!)).toBe(side.read ?? undefined);

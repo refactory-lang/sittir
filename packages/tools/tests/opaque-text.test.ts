@@ -8,14 +8,31 @@ import { languageByName } from '../src/languages.ts';
 
 const GRAMMARS = ['rust', 'typescript', 'python', 'java', 'csharp', 'go', 'regex', 'scm'] as const;
 
+/** The kinds whose slots may all be left out: a raw string's end needs only its hash marks, of which there may be none, and native code leaves the quotes of a string's start and end to the string that holds them. */
+const PRINTED_WITHOUT_SLOTS: { readonly [grammar: string]: readonly (readonly [kind: string, text: string])[] } = {
+	rust: [['raw_string_literal_end', '"']],
+	python: [
+		['string_start', ''],
+		['string_end', '']
+	]
+};
+
 describe.each(GRAMMARS)('%s', (grammar) => {
 	it.each(['object', 'arena'] as const)('prints an opaque token of each kind with an interior, in %s storage', async (nodeStorage) => {
 		using engine = (await createEngine(await languageByName(grammar), { nodeStorage })) as any;
-		const { records } = await import(`../../${grammar}/src/records.ts`);
-		const interiors = Object.entries(records as Record<string, object>).flatMap(([name, record]) => ('verbatim' in record ? [name.replace(/Node$/, '')] : []));
-		expect(interiors.length).toBeGreaterThan(0);
-		const printed = interiors.map((name) => [name, String(engine.render({ $type: engine.kinds[name], $verbatim: '~~' })).trimEnd()]);
+		const { TOKEN_INTERIORS } = await import(`../../${grammar}/src/consts.ts`);
+		const kinds = Object.values(engine.kinds as Record<string, number>).filter((kind) => engine.trivia.kindName(kind) in TOKEN_INTERIORS);
+		expect(kinds).toHaveLength(Object.keys(TOKEN_INTERIORS).length);
+		const printed = kinds.map((kind) => [engine.trivia.kindName(kind), String(engine.render({ $type: kind, $verbatim: '~~' })).trimEnd()]);
 		expect(printed.filter(([, text]) => text !== '~~')).toEqual([]);
-		expect(() => interiors.map((name) => String(engine.render({ $type: engine.kinds[name] })))).toThrow(/Missing field/);
+		const slotless = kinds.flatMap((kind) => {
+			try {
+				return [[engine.trivia.kindName(kind), String(engine.render({ $type: kind })).trimEnd()]];
+			} catch (error) {
+				expect(String(error)).toMatch(/Missing field/);
+				return [];
+			}
+		});
+		expect(slotless).toEqual(PRINTED_WITHOUT_SLOTS[grammar] ?? []);
 	});
 });

@@ -8858,22 +8858,22 @@ export type _FactoryMap = typeof _factoryMap;
 
 export const builtViews: BuiltViews = Object.freeze({
 	words: Object.freeze({
-		2: 4,
-		104: 4,
-		111: 4,
-		129: 4,
-		130: 4,
-		131: 5,
-		132: 8,
-		133: 7,
-		134: 7,
-		135: 4,
-		137: 5,
-		138: 5,
-		139: 4,
-		140: 4,
-		141: 4,
-		142: 4,
+		2: 3,
+		104: 3,
+		111: 3,
+		129: 3,
+		130: 3,
+		131: 4,
+		132: 7,
+		133: 6,
+		134: 6,
+		135: 3,
+		137: 4,
+		138: 4,
+		139: 3,
+		140: 3,
+		141: 3,
+		142: 3,
 		188: 4,
 		190: 3,
 		191: 3,
@@ -9092,83 +9092,47 @@ export const builtViews: BuiltViews = Object.freeze({
 		527: 5
 	}),
 	places: Object.freeze({
-		2: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
-		104: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
-		111: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
-		129: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
-		130: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
+		2: [[2, false, '_content']],
+		104: [[2, false, '_content']],
+		111: [[2, false, '_content']],
+		129: [[2, false, '_content']],
+		130: [[2, false, '_content']],
 		131: [
 			[2, false, '_radix_prefix'],
-			[3, false, '_content'],
-			[4, false, '$verbatim']
+			[3, false, '_content']
 		],
 		132: [
 			[2, false, '_integer'],
 			[3, false, '_fraction'],
 			[4, false, '_marker'],
 			[5, false, '_exponent_sign'],
-			[6, false, '_exponent'],
-			[7, false, '$verbatim']
+			[6, false, '_exponent']
 		],
 		133: [
 			[2, false, '_fraction'],
 			[3, false, '_marker'],
 			[4, false, '_exponent_sign'],
-			[5, false, '_exponent'],
-			[6, false, '$verbatim']
+			[5, false, '_exponent']
 		],
 		134: [
 			[2, false, '_integer'],
 			[3, false, '_marker'],
 			[4, false, '_exponent_sign'],
-			[5, false, '_exponent'],
-			[6, false, '$verbatim']
+			[5, false, '_exponent']
 		],
-		135: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
+		135: [[2, false, '_content']],
 		137: [
 			[2, false, '_radix_prefix'],
-			[3, false, '_content'],
-			[4, false, '$verbatim']
+			[3, false, '_content']
 		],
 		138: [
 			[2, false, '_radix_prefix'],
-			[3, false, '_content'],
-			[4, false, '$verbatim']
+			[3, false, '_content']
 		],
-		139: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
-		140: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
-		141: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
-		142: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
+		139: [[2, false, '_content']],
+		140: [[2, false, '_content']],
+		141: [[2, false, '_content']],
+		142: [[2, false, '_content']],
 		188: [
 			[2, false, '_shebang'],
 			[3, true, '_statements']

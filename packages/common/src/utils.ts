@@ -23,7 +23,7 @@ import { draftInScope } from './draft.ts';
 import type { ListChange } from './draft-list.ts';
 import { calledOn, dataOf, HANDLE, INPUT, isHandle, isObjectNode, isRecordPosition, optionSetter, RECEIVER, receiverOf, refuseExpired, SELF, setterOf, type Held, type LeafHandle, type ObjectLink, type Received, type RecordHandle, type RecordPosition, type WithMembers } from './handle.ts';
 import { builtLeafOf, arenaRefOf, refuseReleasedLeaf, siteOf } from './built-ref.ts';
-import { builtRecordOf, holdSideEntries, isArenaNode, isFlagPlace, isVerbatimPlace, patchCell, patchFlag, patchList, refuseArenaEntries, sideEntryOf, storeListOptions, type Arena, type BuiltDraft, type BuiltPlaceRow, patchCount } from './built-arena.ts';
+import { builtRecordOf, holdSideEntries, isArenaNode, isFlagPlace, patchCell, patchFlag, patchList, refuseArenaEntries, sideEntryOf, storeListOptions, type Arena, type BuiltDraft, type BuiltPlaceRow, patchCount } from './built-arena.ts';
 
 export { Delimiter } from './delimiter.ts';
 export { fillsSlot, refuseLostArm } from './arm-check.ts';
@@ -433,13 +433,12 @@ export function setSlots(source: object, kind: number, changes: readonly SlotCha
 	if (isObjectNode(source)) return handle?.arena === undefined ? objectsOf(handle).setSlots(source, kind, changes, listOptions, shown?.value) : source;
 	const arena = handleArena(handle);
 	return arena.scope(() => {
-		const record = arena.copy(source, kind);
+		const record = arena.copy(source, kind, false, changes.length > 0);
 		const flanks = changes.length === 0 ? undefined : arena.flanksAt(record.at);
 		const left = flanks === undefined ? undefined : flanksLeft(flanks, source, changes);
 		if (left !== flanks) arena.setFlanks(record.at, left);
 		const places = arena.placesOf(kind);
 		for (const { at, value } of changes) setPlace(arena, record, places[at]!, value);
-		if (changes.length > 0 && opaqueText(source) !== undefined) setPlace(arena, record, places.find(isVerbatimPlace)!, undefined);
 		if (listOptions !== undefined) storeListOptions(arena, record, ...listOptions);
 		return shown === undefined ? arena.view(record) : arena.view(record, places[shown.at]![0] as number, shown.value);
 	});
@@ -1139,6 +1138,7 @@ export { mapTriviaEntries };
 export { nodeEquals };
 export * from './runtime.ts';
 export {
+	opaqueTextOf,
 	positionWords,
 	recordDelimiter,
 	recordSeparator,

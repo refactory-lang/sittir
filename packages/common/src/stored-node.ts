@@ -1,5 +1,5 @@
 import type { AnyUntypedNode, NodeMarker, QuerySlotEntry } from '@sittir/types';
-import { isCellPlace, isFlagPlace, isVerbatimPlace, type Arena, type BuiltPlaceRow } from './built-arena.ts';
+import { isCellPlace, isFlagPlace, type Arena, type BuiltPlaceRow } from './built-arena.ts';
 import { hydrateOn, type TreeEngineHandle } from './engine-scope.ts';
 import { dataOf, HANDLE, isObjectNode, isRecordPosition, resolveRoot, type ObjectLink, type RecordPosition } from './handle.ts';
 import type { CopyTokens } from './node-data.ts';
@@ -126,8 +126,7 @@ export class RecordNode extends StoredNode {
 	}
 
 	override get opaqueText(): string | undefined {
-		const place = this.#places.at(-1);
-		return place !== undefined && isVerbatimPlace(place) ? (recordSlot(this.#position, place[0]) as string | undefined) : undefined;
+		return this.#arena.opaqueText(this.#position.$at);
 	}
 
 	override kept(copies: CopyTokens | undefined): unknown {

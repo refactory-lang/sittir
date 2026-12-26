@@ -501,6 +501,16 @@ pub fn record_of<T>(ctx: RecordCtx<'_, T>, at: Address, len: u32, kind: KindId) 
     Ok((words, ctx.side(side)?))
 }
 
+/// The text of the opaque token `side` is the side record of; none for a
+/// record that is not one (`SideRecord::opaque_token`).
+///
+/// # Errors
+///
+/// What reading the text refuses.
+pub fn opaque_text<'a, T>(ctx: RecordCtx<'a, T>, side: &super::SideRecord) -> Result<Option<&'a [u8]>, ArenaError> {
+    side.at.filter(|_| side.opaque_token).map(|text| ctx.arena.text_of(text)).transpose()
+}
+
 /// What `record_of` checks of a record before it reads its side record:
 /// its words, checked as `record_of` checks them, and the address of its
 /// side record, from one read of its words.

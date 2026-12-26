@@ -624,10 +624,11 @@ fn a_record_kept_past_its_root_s_release_keeps_its_read_s_positions_until_its_ow
 }
 
 /// The texts `engine` still holds of what the read of `source` left in its
-/// comment `comment` and inside it, the leaves' by their place and then those
-/// the records keep beside their cells, once that comment alone is held: the
-/// one hold left of the input by then is its read's own side record's.
-fn kept_of_a_comment<G: EngineGrammar + Copy, N: HydrateNode>(engine: &mut Engine<G>, source: &str, comment: &str) -> Vec<String> {
+/// part `kept`, a comment or an opaque token, and inside it, the leaves' by
+/// their place and then those the records keep beside their cells, once that
+/// part alone is held: the one hold left of the input by then is its read's
+/// own side record's.
+fn kept_of_a_part<G: EngineGrammar + Copy, N: HydrateNode>(engine: &mut Engine<G>, source: &str, kept: &str) -> Vec<String> {
     use sittir_core::arena::count::Held;
     use sittir_core::arena::{read_positions, record_span, Address, ArenaRead, ChunkKind, SideRecord};
     let parse = engine.parse_records::<N>(source).expect("a parse");
@@ -635,11 +636,11 @@ fn kept_of_a_comment<G: EngineGrammar + Copy, N: HydrateNode>(engine: &mut Engin
         let built = engine.written().built();
         let at = read_positions(&*built, parse.read).expect("the read's positions").into_iter().map(|(at, _)| at);
         let (texts, records): (Vec<_>, Vec<_>) = at.partition(|at| built.chunk_kind(at.chunk()) == Some(ChunkKind::TextRefs));
-        let record = records.iter().copied().find(|&at| &source[record_span(&*built, at).expect("its bytes").range()] == comment);
+        let record = records.iter().copied().find(|&at| &source[record_span(&*built, at).expect("its bytes").range()] == kept);
         let sides: Vec<_> = records.iter().map(|&at| Address(built.words(at, 2).expect("its header")[1])).collect();
-        (record.expect("the comment's record"), texts, sides)
+        (record.expect("the part's record"), texts, sides)
     };
-    engine.written().built_mut().hold(record).expect("a count of the comment's record");
+    engine.written().built_mut().hold(record).expect("a count of the part's record");
     engine.written().release(Held::Record(parse.root.expect("a root")), true).expect("the root's release");
     engine.written().release(Held::Text(parse.source), false).expect("the side record's hold of the input");
     let built = engine.written().built();
@@ -655,7 +656,7 @@ fn kept_of_a_comment<G: EngineGrammar + Copy, N: HydrateNode>(engine: &mut Engin
 fn a_comment_kept_past_its_tree_holds_nothing_of_its_input() {
     let source = format!("fn f() {{\n    /// docs\n    g(1);\n}}\nconst A: &str = \"{}\";\n", "x".repeat(4 << 20));
     let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
-    assert_eq!(kept_of_a_comment::<_, sittir_rust::render::AnyNode>(&mut engine, &source, "/// docs\n"), [" docs\n"]);
+    assert_eq!(kept_of_a_part::<_, sittir_rust::render::AnyNode>(&mut engine, &source, "/// docs\n"), [" docs\n"]);
 }
 
 /// A directive, whose slots hold neither the blanks between its tokens nor
@@ -665,8 +666,47 @@ fn a_comment_kept_past_its_tree_holds_nothing_of_its_input() {
 fn a_directive_kept_past_its_tree_keeps_its_whole_text_and_nothing_else_of_its_input() {
     let source = format!("#line  1   // c\nclass C {{ string a = \"{}\"; }}\n", "x".repeat(4 << 20));
     let mut engine = Engine::new(sittir_csharp::CsharpGrammar, sittir_csharp::render::options::defaults()).expect("an engine");
-    let kept = kept_of_a_comment::<_, sittir_csharp::render::AnyNode>(&mut engine, &source, "#line  1   // c\n");
+    let kept = kept_of_a_part::<_, sittir_csharp::render::AnyNode>(&mut engine, &source, "#line  1   // c\n");
     assert_eq!(kept, ["1", "\n", "#line  1   // c\n", "1"], "its line number and its line's end, then its own text and that of the part that holds the number");
+}
+
+/// A token no slot of its kind spells, Python's `bf"`, keeps its text as an
+/// entry of its own.
+#[test]
+fn an_opaque_token_kept_past_its_tree_keeps_its_text_and_nothing_else_of_its_input() {
+    let source = format!("x = bf\"a\"\ny = \"{}\"\n", "x".repeat(4 << 20));
+    let mut engine = Engine::new(sittir_python::PythonGrammar, sittir_python::render::options::defaults()).expect("an engine");
+    assert_eq!(kept_of_a_part::<_, sittir_python::render::AnyNode>(&mut engine, &source, "bf\""), ["bf\""]);
+}
+
+/// Each opaque token holds the entry of its text once, which two of one
+/// spelling share, so the entry goes with the last of them.
+#[test]
+fn an_opaque_token_gives_its_text_back_with_the_last_token_of_its_spelling() {
+    use sittir_core::arena::count::Held;
+    use sittir_core::arena::{Address, ArenaRead, SideRecord};
+    let mut engine = Engine::new(sittir_python::PythonGrammar, sittir_python::render::options::defaults()).expect("an engine");
+    let opened = engine.parse_records::<sittir_python::render::AnyNode>("x = \"a\"\n").expect("a parsed tree that opens the TextRef chunk native writers append to").root.expect("a root");
+    engine.written().release(Held::Record(opened), true).expect("its release");
+    let before = engine.written().built().allocated_bytes();
+    let parse = engine.parse_records::<sittir_python::render::AnyNode>("x = bf\"a\"\ny = bf\"b\"\n").expect("a parse");
+    let (tokens, texts): (Vec<_>, Vec<_>) = {
+        let built = engine.written().built();
+        let positions = sittir_core::arena::read_positions(&*built, parse.read).expect("the read's positions");
+        let side = |at: Address| SideRecord::read(&*built, Address(built.words(at, 2).expect("its header")[1])).expect("its side record");
+        positions.into_iter().map(|(at, _)| (at, side(at).at.expect("its text"))).unzip()
+    };
+    assert_eq!(texts.len(), 2, "the read keeps the position of each `bf\"`");
+    assert_eq!(texts[0], texts[1], "one entry for one spelling");
+    for &token in &tokens {
+        engine.written().built_mut().hold(token).expect("a count of the token's record");
+    }
+    engine.written().release(Held::Record(parse.root.expect("a root")), true).expect("the root's release");
+    for &token in &tokens {
+        assert_eq!(engine.written().built().text_of(texts[0]).expect("its text"), b"bf\"");
+        engine.written().release(Held::Record(token), false).expect("the token's release");
+    }
+    assert_eq!(engine.written().built().allocated_bytes(), before, "nothing of the read is left");
 }
 
 /// A plan call reads the nodes of one read: a name of another read is

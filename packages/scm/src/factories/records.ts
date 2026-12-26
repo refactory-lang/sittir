@@ -795,8 +795,8 @@ export type _FactoryMap = typeof _factoryMap;
 
 export const builtViews: BuiltViews = Object.freeze({
 	words: Object.freeze({
-		1: 4,
-		12: 4,
+		1: 3,
+		12: 3,
 		33: 3,
 		39: 3,
 		40: 3,
@@ -820,14 +820,8 @@ export const builtViews: BuiltViews = Object.freeze({
 		64: 5
 	}),
 	places: Object.freeze({
-		1: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
-		12: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
+		1: [[2, false, '_content']],
+		12: [[2, false, '_content']],
 		33: [[2, true, '_definitions']],
 		39: [[2, false, '_name']],
 		40: [[2, false, '_string_content']],

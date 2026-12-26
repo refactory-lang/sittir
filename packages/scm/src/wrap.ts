@@ -21,6 +21,7 @@ import {
 	inTreeEngine,
 	isRecordPosition,
 	nodeEquals,
+	opaqueTextOf,
 	positionWords,
 	readInterior,
 	receiverOf,
@@ -126,7 +127,7 @@ function viewEscapeSequence(data: RecordPosition, tree: TreeHandle): T.EscapeSeq
 	};
 	node.$with = { content: O.$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 3);
+	node.$verbatim = opaqueTextOf(node, 2);
 	return node as unknown as T.EscapeSequence.Parsed;
 }
 
@@ -347,7 +348,7 @@ function viewComment(data: RecordPosition, tree: TreeHandle): T.Comment.Parsed {
 	};
 	node.$with = { content: O.$with$content, [RECEIVER]: node };
 	(node as { [SELF]?: object })[SELF] = node;
-	node.$verbatim = viewSlot<string | undefined>(node, 3);
+	node.$verbatim = opaqueTextOf(node, 2);
 	return node as unknown as T.Comment.Parsed;
 }
 

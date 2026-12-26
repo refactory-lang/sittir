@@ -9860,14 +9860,14 @@ export type _FactoryMap = typeof _factoryMap;
 
 export const builtViews: BuiltViews = Object.freeze({
 	words: Object.freeze({
-		170: 5,
-		195: 4,
-		200: 9,
-		201: 8,
-		202: 8,
-		203: 5,
-		208: 4,
-		209: 4,
+		170: 4,
+		195: 3,
+		200: 8,
+		201: 7,
+		202: 7,
+		203: 4,
+		208: 3,
+		209: 3,
 		253: 4,
 		255: 3,
 		256: 3,
@@ -10108,51 +10108,37 @@ export const builtViews: BuiltViews = Object.freeze({
 	places: Object.freeze({
 		170: [
 			[2, false, '_content'],
-			[3, false, '_content3'],
-			[4, false, '$verbatim']
+			[3, false, '_content3']
 		],
-		195: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
+		195: [[2, false, '_content']],
 		200: [
 			[2, false, '_integer'],
 			[3, false, '_fraction'],
 			[4, false, '_marker'],
 			[5, false, '_exponent_sign'],
 			[6, false, '_exponent'],
-			[7, false, '_content'],
-			[8, false, '$verbatim']
+			[7, false, '_content']
 		],
 		201: [
 			[2, false, '_fraction'],
 			[3, false, '_marker'],
 			[4, false, '_exponent_sign'],
 			[5, false, '_exponent'],
-			[6, false, '_content'],
-			[7, false, '$verbatim']
+			[6, false, '_content']
 		],
 		202: [
 			[2, false, '_integer'],
 			[3, false, '_marker'],
 			[4, false, '_exponent_sign'],
 			[5, false, '_exponent'],
-			[6, false, '_content'],
-			[7, false, '$verbatim']
+			[6, false, '_content']
 		],
 		203: [
 			[2, false, '_integer'],
-			[3, false, '_content'],
-			[4, false, '$verbatim']
+			[3, false, '_content']
 		],
-		208: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
-		209: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
+		208: [[2, false, '_content']],
+		209: [[2, false, '_content']],
 		253: [
 			[2, false, '_shebang_directive'],
 			[3, true, '_top_level_items']

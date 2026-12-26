@@ -9,7 +9,7 @@
 //! count's kind is its token's, as a query and an accessor's word read it.
 #![cfg(feature = "arena")]
 
-use sittir_core::arena::{slot_values_into, Address, ArenaRead, BodySlot, Cell, CellWord, HydrateNode, NodeSite, RecordCells, RecordGrammar, RecordShape, SlotHit};
+use sittir_core::arena::{slot_values_into, Address, ArenaRead, BodySlot, Cell, HydrateNode, NodeSite, RecordCells, RecordGrammar, RecordShape, SideRecord, SlotHit};
 use sittir_core::engine::{Backing, Engine, EngineGrammar, Records};
 use sittir_core::nodes::{Kid, Nodes};
 use sittir_core::options::ResolvedOptions;
@@ -33,11 +33,11 @@ fn with_query<G: EngineGrammar, B: Backing<G>, R>(backing: &B, answer: impl FnOn
     answer(&QueryCtx { source: backing.source().as_bytes(), stamp: &stamp, router: &router, delimiter: &delimiter, unit_text: &unit_text })
 }
 
-/// Whether the record at `at`, of shape `shape`, is a token its spelling
-/// alone stands for: its `$verbatim` cell holds a text.
-fn opaque(arena: &dyn ArenaRead, at: Address, shape: RecordShape) -> bool {
-    let words = arena.words(at, shape.words).expect("a record");
-    shape.cells.iter().find(|cell| cell.key == "$verbatim").is_some_and(|cell| matches!(Cell::decode(CellWord(words[cell.word as usize]), arena), Ok(Cell::Text { .. })))
+/// Whether the record at `at` is a token its spelling alone stands for
+/// (`SideRecord::opaque_token`).
+fn opaque(arena: &dyn ArenaRead, at: Address) -> bool {
+    let side = Address(arena.words(at, 2).expect("a record's header")[1]);
+    SideRecord::read(arena, side).expect("its side record").opaque_token
 }
 
 /// The decoder's values of the slot numbered `number` of the record at
@@ -164,7 +164,7 @@ fn each_record<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G
         let Some(shape) = N::shape(kind) else { continue };
         let kid = nodes.kid(index);
         let stamp = ctx.stamped_kind(kid.grammar, kid.display);
-        let opaque = opaque(arena, at, shape);
+        let opaque = opaque(arena, at);
         let tree_kid = in_tree.get(&index).map(|&same| of_tree.kid(same));
         let reads = (0..=shape.slots.len())
             .map(|number| {
@@ -331,7 +331,7 @@ fn an_empty_matched_string_is_one_empty_text() {
 fn an_opaque_token_holds_no_slot() {
     let reads = reads_of::<_, sittir_python::render::AnyNode>(sittir_python::PythonGrammar, sittir_python::render::options::defaults, "x = bf\"a\"\n", sittir_python::render::kind_ids::STRING_START);
     let (opaque, reads) = &reads[0];
-    assert!(opaque, "bf\" is read verbatim");
+    assert!(opaque, "bf\" is no form of its kind");
     for read in reads {
         assert_eq!((&read.decoder, &read.records.values), (&None, &None), "slot {}", read.number);
         assert_eq!(read.object.as_ref().map(|object| &object.values), Some(&None), "slot {} by the object tree", read.number);

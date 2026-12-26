@@ -169,9 +169,9 @@ impl<'a> ParsedWriter<'a> {
     ///
     /// What writing the entry and `holds_text` refuse.
     pub fn kept_text(&mut self, text: &[u8]) -> Result<super::TextRef, ArenaError> {
-        let entry = self.chunks.pool_entry(text)?;
-        self.holds_text(entry)?;
-        Ok(super::TextRef::Slice { kind: KindId::BLANK, entry, offset: 0, len: u32::try_from(text.len()).map_err(|_| ArenaError::Full)? })
+        let kept = whole_slice(self.chunks, text)?;
+        self.holds_text(kept.entry())?;
+        Ok(kept)
     }
 
     /// The `TextRef` of `kind` naming the bytes `span` of the parsed source
@@ -539,6 +539,26 @@ impl<'a> BuiltWriter<'a> {
     pub fn text_ref(&mut self, kind: KindId, text: &str) -> Result<Address, ArenaError> {
         self.chunks.built_text_ref(kind, text)
     }
+
+    /// The text `text` that a record keeps beside its cells
+    /// (`side::kept_text`), which its side record holds, as a read's writer
+    /// writes it (`ParsedWriter::kept_text`): its entry held once more.
+    ///
+    /// # Errors
+    ///
+    /// What writing the entry and holding it refuse.
+    pub(super) fn kept_text(&mut self, text: &str) -> Result<super::TextRef, ArenaError> {
+        let kept = whole_slice(self.chunks, text.as_bytes())?;
+        self.chunks.hold_text(kept.entry())?;
+        Ok(kept)
+    }
+}
+
+/// `text` as the text a record keeps beside its cells: a slice of the blank
+/// kind over the whole of its pool entry, which no hold is taken of yet.
+fn whole_slice(chunks: &mut ArenaChunks, text: &[u8]) -> Result<super::TextRef, ArenaError> {
+    let len = u32::try_from(text.len()).map_err(|_| ArenaError::Full)?;
+    Ok(super::TextRef::Slice { kind: KindId::BLANK, entry: chunks.pool_entry(text)?, offset: 0, len })
 }
 
 #[cfg(test)]

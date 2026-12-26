@@ -27,9 +27,8 @@ use crate::types::{Delimiter, KindId, Span};
 pub const RECORD_CODEC_VERSION: u32 = 4;
 
 pub(crate) mod mask {
-    pub use super::super::side::mask::{AT, AT_SITE, CHANGED_LEADING, CHANGED_TRAILING, DELIMITER, DEPTH, EDGES, FLANKS, INNER, LEADING, NEXT, SEPARATOR_KIND, SITES, SLOTS, SOURCE, SPAN, SPANS, SPANS_AND_POSITIONS, POSITIONS, TRAILING, TRAILING_CHOICE, TRAILING_CHOICE_VALUE};
+    pub use super::super::side::mask::{AT, AT_SITE, CHANGED_LEADING, CHANGED_TRAILING, DELIMITER, DEPTH, EDGES, FLANKS, INNER, LEADING, NEXT, OPAQUE_TOKEN, SEPARATOR_KIND, SITES, SLOTS, SOURCE, SPAN, SPANS, SPANS_AND_POSITIONS, POSITIONS, TRAILING, TRAILING_CHOICE, TRAILING_CHOICE_VALUE};
     pub const TABLE: u32 = 1 << 3;
-    pub const OPAQUE_TOKEN: u32 = 1 << 30;
     /// The rows a side record holds itself: all that one a link names may
     /// hold.
     pub const ROWS: u32 = LEADING | TRAILING | INNER | SITES;
@@ -1055,32 +1054,14 @@ pub fn owned_by_side(arena: &dyn ArenaRead, at: Address, visit: &mut dyn FnMut(O
 }
 
 /// Refuses an opaque token the record at `at` contradicts, `shape` its kind's
-/// and `side` its side record: the rules no side record tells alone
-/// (`refused`). Anything passes that is not marked as one.
+/// and `side` its side record (`super::admit::admit_opaque`). Anything passes
+/// that is not marked as one.
 ///
 /// # Errors
 ///
-/// `ArenaError::Malformed` for a kind that is no token interior, for a model
-/// word that is not 0, and for a text that is not its entry's whole; and what
-/// reading the record and the entry refuses.
+/// What `super::admit::admit_opaque` refuses.
 pub fn admit_opaque(arena: &dyn ArenaRead, at: Address, shape: RecordShape, side: &SideRecord) -> Result<(), ArenaError> {
-    if !side.opaque_token {
-        return Ok(());
-    }
-    if !shape.own_text || shape.slots.is_empty() {
-        return Err(malformed("opaque token kind", u32::from(arena.header_kind(at)?.0)));
-    }
-    let words = arena.words(at, shape.words)?;
-    if let Some(&word) = words.iter().skip(crate::record::HEADER_WORDS as usize).find(|&&word| word != 0) {
-        return Err(malformed("opaque token model word", word));
-    }
-    let Some(TextRef::Slice { entry, offset, len, .. }) = side.at else {
-        return Err(ArenaError::Unwritable("an opaque token without its text"));
-    };
-    if offset != 0 || arena.entry_text(entry)?.len() != len as usize {
-        return Err(malformed("opaque token text length", len));
-    }
-    Ok(())
+    if side.opaque_token { super::admit::admit_opaque(arena, at, shape, side.at) } else { Ok(()) }
 }
 
 #[cfg(test)]

@@ -42,6 +42,9 @@ pub mod field {
     /// holds one, and whether that is for a separator after its last item
     /// (`SideRecord::trailing_choice`).
     pub const TRAILING_CHOICE: u32 = super::mask::TRAILING_CHOICE;
+    /// An opaque token's mark (`SideRecord::opaque_token`), which takes no
+    /// words.
+    pub const OPAQUE_TOKEN: u32 = super::mask::OPAQUE_TOKEN;
     /// Whether `AT` is the text the record keeps (`SideRecord::keeps_text`),
     /// a bit that takes no words.
     pub const KEEPS_TEXT: u32 = super::mask::KEEPS_TEXT;
@@ -137,11 +140,14 @@ pub(crate) mod mask {
     pub const AT_SITE: u32 = 1 << 28;
     /// Set only beside `TRAILING_CHOICE` (`super::read_mask`).
     pub const TRAILING_CHOICE_VALUE: u32 = 1 << 29;
+    /// Set only beside `KEEPS_TEXT`, and never beside `AT_SITE`
+    /// (`super::read_mask`).
+    pub const OPAQUE_TOKEN: u32 = 1 << 30;
     /// The fields of a side record of rows (`RowFields`), which holds no
     /// other field.
     pub const ROWS: u32 = LEADING | TRAILING | INNER | SITES | NEXT;
     /// Every field a side record holds; bit 3 names none.
-    pub const ALL: u32 = ((1 << 30) - 1) & !(1 << 3);
+    pub const ALL: u32 = ((1 << 31) - 1) & !(1 << 3);
 }
 
 /// A side record of rows: the side record it was written over, which holds
@@ -879,11 +885,15 @@ pub struct SideRecord {
     /// they stood (`positions`).
     pub at: Option<TextRef>,
     /// Whether `at` is the text the record keeps, and no span of its read's
-    /// source: a directive's, a slice over the whole of an entry of its own,
-    /// which it prints until a slot of it changes
-    /// (`options::KindFlags::KEEPS_TEXT`). A copy of it that a builder makes
-    /// has it too.
+    /// source: a slice over the whole of an entry of its own, which it prints
+    /// until a slot of it changes. A directive's is
+    /// (`options::KindFlags::KEEPS_TEXT`), and an opaque token's. A copy of
+    /// it that a builder makes has it too.
     pub keeps_text: bool,
+    /// Whether the record is an opaque token: a token its kind's interior
+    /// does not read, whose text `at` keeps and whose model words are all 0
+    /// (`admit::admit_opaque`), so that none of its slots is available.
+    pub opaque_token: bool,
     pub edges: Option<Edges>,
     pub span: Option<PointSpan>,
     pub changed: ChangedEdges,
@@ -1127,6 +1137,9 @@ impl SideRecord {
         if self.held_by_error {
             flags |= mask::HELD_BY_ERROR;
         }
+        if self.opaque_token {
+            flags |= mask::OPAQUE_TOKEN;
+        }
         if self.keeps_text {
             flags |= mask::KEEPS_TEXT;
         }
@@ -1336,6 +1349,7 @@ impl SideRecord {
         let has = |bit: u32| flags & bit != 0;
         record.changed = ChangedEdges { leading: has(mask::CHANGED_LEADING), trailing: has(mask::CHANGED_TRAILING) };
         record.held_by_error = has(mask::HELD_BY_ERROR);
+        record.opaque_token = has(mask::OPAQUE_TOKEN);
         record.keeps_text = has(mask::KEEPS_TEXT);
         record.trailing_choice = has(mask::TRAILING_CHOICE).then_some(has(mask::TRAILING_CHOICE_VALUE));
         let mut found = ListsAt::default();
@@ -1458,6 +1472,17 @@ impl SideFacts {
             return Ok(None);
         }
         Ok(Self::read_fields(&mut fields, at, flags)?.at_site)
+    }
+
+    /// Whether the side record at `at` marks its record as an opaque token
+    /// (`SideRecord::opaque_token`), read from its mask alone.
+    ///
+    /// # Errors
+    ///
+    /// What `SideFacts::read` refuses of its mask, and what reading its
+    /// words refuses.
+    pub(super) fn opaque_at(arena: &dyn ArenaRead, at: Address) -> Result<bool, ArenaError> {
+        Ok(Self::fields_at(arena, at)?.is_some_and(|(_, _, flags)| flags & mask::OPAQUE_TOKEN != 0))
     }
 
     /// The span of the side record at `at`, read from its words alone, with
@@ -1667,13 +1692,14 @@ impl<'a> HolderRows<'a> {
 }
 
 /// A side record's mask, its first word, refused when it names no field or
-/// a bit that names none, and when it holds a trailing choice's value
-/// without the choice.
+/// a bit that names none, and when it holds a bit without the field or the
+/// bit it stands beside (`mask`).
 fn read_mask(fields: &mut Fields<'_>) -> Result<u32, ArenaError> {
     let [flags] = fields.array()?;
     let value_alone = flags & mask::TRAILING_CHOICE_VALUE != 0 && flags & mask::TRAILING_CHOICE == 0;
     let kept_alone = flags & mask::KEEPS_TEXT != 0 && flags & mask::AT == 0;
-    if flags & !mask::ALL != 0 || flags == 0 || value_alone || kept_alone {
+    let opaque_alone = flags & mask::OPAQUE_TOKEN != 0 && flags & (mask::KEEPS_TEXT | mask::AT_SITE) != mask::KEEPS_TEXT;
+    if flags & !mask::ALL != 0 || flags == 0 || value_alone || kept_alone || opaque_alone {
         return Err(malformed("side record mask", flags));
     }
     Ok(flags)
@@ -2001,8 +2027,8 @@ pub(super) fn position_of(arena: &dyn ArenaRead, read: Address, at: Address) -> 
 
 /// The bytes the parsed record at `at` took in its source: its side record's
 /// span, or, for a comment's and one inside a comment, whose cells hold texts
-/// of their own, its position (`position_of`), a directive that keeps its
-/// text (`kept_text`) included.
+/// of their own, its position (`position_of`), as it is for a directive and
+/// an opaque token, which keep their text (`kept_text`).
 ///
 /// # Errors
 ///
@@ -2017,9 +2043,9 @@ pub fn record_span(arena: &dyn ArenaRead, at: Address) -> Result<Span, ArenaErro
 }
 
 /// The text the record at `at` of a kind that keeps one
-/// (`options::KindFlags::KEEPS_TEXT`) holds beside its cells
-/// (`SideRecord::keeps_text`): a parsed one, and a copy of it until a slot
-/// changes. None for any other record.
+/// (`options::KindFlags::KEEPS_TEXT`), or of an opaque token, holds beside
+/// its cells (`SideRecord::keeps_text`): a parsed one, and a copy of it until
+/// a slot changes. None for any other record.
 ///
 /// # Errors
 ///
@@ -2203,6 +2229,7 @@ mod tests {
             ],
             parent: Some(Address(77)),
             keeps_text: true,
+            opaque_token: false,
             held_by_error: true,
             node: Some(NodeFacts { kind: KindId(39), field: Some(FieldId(9)), alias: Some(KindId(40)), named: true, extra: false, missing: false, holds_error: true }),
             source: Some(3),
@@ -2436,6 +2463,11 @@ mod tests {
         }
         let bare = SideRecord { source: Some(9), depth: 4, ..SideRecord::default() }.write(&mut |words| arena.push(words)).expect("room");
         assert_eq!((SideFacts::source_at(&arena, bare), SideFacts::text_at(&arena, bare)), (Ok(Some(9)), Ok(None)), "a field the mask does not hold reads as none");
+        let opaque = SideRecord { at: whole.at, keeps_text: true, opaque_token: true, ..SideRecord::default() };
+        let marked = opaque.write(&mut |words| arena.push(words)).expect("room");
+        let with_rows = arena.push(&RowFields { next: Some(marked), ..rows }.words().expect("its words")).expect("room");
+        assert_eq!(SideRecord::read(&arena, marked), Ok(opaque));
+        assert_eq!([marked, with_rows, under, over, Address::NONE].map(|at| SideFacts::opaque_at(&arena, at)), [true, true, false, false, false].map(Ok), "an opaque token's mark reads from under its rows too");
         let alone = arena.push(&RowFields { trailing: Some(CellWord(0)), ..RowFields::default() }.words().expect("its words")).expect("room");
         assert_eq!(SideFacts::read(&arena, alone), Ok(SideFacts::default()), "a side record of rows naming none holds no facts");
         assert_eq!(SideFacts::read(&arena, Address::NONE), Ok(SideFacts::default()));
@@ -2633,6 +2665,9 @@ mod tests {
             vec![mask::TRAILING_CHOICE_VALUE],
             vec![mask::KEEPS_TEXT],
             vec![mask::KEEPS_TEXT | mask::DELIMITER, 1],
+            vec![mask::OPAQUE_TOKEN | mask::AT, 9, 12],
+            vec![mask::OPAQUE_TOKEN | mask::KEEPS_TEXT, 9, 12],
+            vec![mask::OPAQUE_TOKEN | mask::KEEPS_TEXT | mask::AT | mask::AT_SITE, 9, 12, 2 << 7],
             vec![mask::TRAILING_CHOICE_VALUE | mask::SEPARATOR_KIND, 7],
             vec![mask::LEADING | mask::TRAILING_CHOICE, 0],
             vec![mask::SEPARATOR_KIND, 70_000],

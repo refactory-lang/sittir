@@ -781,6 +781,7 @@ module.exports.SIDE_FIELD_KEEPS_TEXT = nativeBinding.SIDE_FIELD_KEEPS_TEXT
 module.exports.SIDE_FIELD_LEADING = nativeBinding.SIDE_FIELD_LEADING
 module.exports.SIDE_FIELD_NEXT = nativeBinding.SIDE_FIELD_NEXT
 module.exports.SIDE_FIELD_NODE = nativeBinding.SIDE_FIELD_NODE
+module.exports.SIDE_FIELD_OPAQUE_TOKEN = nativeBinding.SIDE_FIELD_OPAQUE_TOKEN
 module.exports.SIDE_FIELD_PARENT = nativeBinding.SIDE_FIELD_PARENT
 module.exports.SIDE_FIELD_POSITIONS = nativeBinding.SIDE_FIELD_POSITIONS
 module.exports.SIDE_FIELD_READ = nativeBinding.SIDE_FIELD_READ

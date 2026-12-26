@@ -498,10 +498,6 @@ export function isFlagPlace(place: BuiltPlaceRow): place is FlagPlace {
 	return place.length === 3 && typeof place[1] === 'number';
 }
 
-export function isVerbatimPlace(place: BuiltPlaceRow): place is CellPlace {
-	return place[2] === '$verbatim';
-}
-
 export interface BuiltViews {
 	readonly words: Readonly<Record<number, number>>;
 	readonly places: Readonly<Record<number, readonly BuiltPlaceRow[]>>;
@@ -1525,7 +1521,7 @@ export class Arena {
 		return { data, base, at, words, copyOf, live, kept, patched: undefined, placedSides: undefined, start: undefined, holds: false, keeps: false, claim: undefined };
 	}
 
-	copy(source: object, kind: number, holds = false): BuiltDraft {
+	copy(source: object, kind: number, holds = false, changed = false): BuiltDraft {
 		const ref = arenaRefOf(source);
 		if (ref?.at === undefined || ref.arena !== this) throw new Error(`a $with of a kind ${kind} record copies a record of its own engine, not ${foreignValue(source)}`);
 		const found = (source as RecordHandle).$type;
@@ -1537,7 +1533,8 @@ export class Arena {
 		const over = survives && !this.parsed(at) ? node : undefined;
 		const record = this.#copyOf(at, kind, cacheOf(node), over);
 		const under = over === undefined ? 0 : this.#sideUnder(at);
-		record.data[record.base + 1] = over === undefined || this.#spanIn(under)?.kept === true ? this.#sideOf(this.#builtSideOf(at)) : under;
+		const renewed = over === undefined || (changed && this.#spanIn(under)?.kept === true);
+		record.data[record.base + 1] = renewed ? this.#sideOf({ ...this.#builtSideOf(at), ...(changed ? undefined : this.#keptText(at)) }) : under;
 		const moves = rewrites && !survives && this.#movable(node) !== undefined;
 		if (moves || (rewrites && !survives && this.#placedHere(node))) record.claim = this.#claim(node, this.#startIn(record));
 		if (moves) this.#sharedAt.push(record.at);
@@ -2135,10 +2132,7 @@ export class Arena {
 		for (let copy = copies.pop(); copy !== undefined; copy = copies.pop()) {
 			const { record, from, kind } = copy;
 			this.#copyCells(record, from, kind, (cell, run) => (run ? this.#rowCopy(this.#rowCells(cell), copies) : this.#cellCopy(cell, copies)));
-			const held = this.#spanIn(this.#sideUnder(from));
-			const text = held?.kept === true ? held : undefined;
-			if (text !== undefined) this.holdText(text.entry);
-			record.data[record.base + 1] = this.#sideOf({ ...this.#builtSideOf(from), flanks: undefined, text });
+			record.data[record.base + 1] = this.#sideOf({ ...this.#builtSideOf(from), flanks: undefined, ...this.#keptText(from) });
 			const { layout, rows } = this.#sidesAt(from);
 			this.#copyRows(rows, copies);
 			this.#placeSides(record, layout, rows);
@@ -3338,6 +3332,21 @@ export class Arena {
 		const side = this.#sideUnder(at);
 		const held = this.#spanIn(side);
 		return held === undefined || held.kept ? this.#positionOf(this.#readUnder(at, side), at) : held.span;
+	}
+
+	/** The text the record at `at` keeps beside its cells, a directive's or an opaque token's, held once more for a copy of that record; `undefined` for a record that keeps none. */
+	#keptText(at: number): Pick<BuiltSide, 'text' | 'opaqueToken'> | undefined {
+		const held = this.#spanIn(this.#sideUnder(at));
+		if (held?.kept !== true) return undefined;
+		this.holdText(held.entry);
+		return { text: held, opaqueToken: held.opaqueToken };
+	}
+
+	/** The spelling of the opaque token at `at`, a token its kind's slots don't make up; `undefined` for any other record. */
+	opaqueText(at: number): string | undefined {
+		const held = this.#spanIn(this.#sideUnder(at));
+		if (held?.opaqueToken !== true) return undefined;
+		return this.textOfFields({ kind: BLANK_KIND_ID, entry: held.entry, offset: held.span.start, length: held.span.end - held.span.start }, at);
 	}
 
 	#spanIn(side: number): HeldSpan | undefined {

@@ -20,7 +20,7 @@ import type { InnerSideCtx } from '../compiler/model/trivia.ts';
 import { relaxedKeywordsOf, wordLeafKinds } from '../compiler/model/reserved-wordsets.ts';
 import { bareArrayType, foldMemberType, foldMemberTypeText, foldNarrowingsOf, foldPositionsOf, foldPositionTypes, type FoldNarrowing } from './types.ts';
 import { interiorSlotGuards, numberInputType, numberTextArgs, numericLiteralArgument, numericLiteralSignature, numericConfigSlots, numericSlotKeys, optionalGroupPeers, numericSlotInputs } from './interior.ts';
-import { numericLeafShape, numericSlotShape } from '../compiler/model/interior.ts';
+import { interiorOf, numericLeafShape, numericSlotShape } from '../compiler/model/interior.ts';
 import type { GeneratedIdTables, GeneratedKindEntry } from '../dsl/symbol-table.ts';
 import type { PropertySignature, TypeExpression } from './inputs/type-expression.ts';
 import { genericType, literalType, objectType, predefinedType, printTypeExpression, propertyName, qualifiedIdentifier, stringPropertyName, typeIdentifier, unionType, verbatimType } from './type-expression.ts';
@@ -65,7 +65,7 @@ import { childBuildersIn, DataConstructors, type DataParam } from './data-constr
 import { DraftKindTable, triviaInteriorLines, type DraftFacts, type DraftGroupKey, type DraftItems } from './draft-kinds.ts';
 import { defaultFormOf, formDefinedProperties, pinnedPropertiesOf, type BuilderForm } from '../compiler/model/refine-forms.ts';
 import { omittableWithDefault } from './refine-emit.ts';
-import { BuiltViewTable, patchTwinLines, RECORD_CONSTRUCTION_IMPORTS, RECORD_VIEW_TYPES, recordParts, recordRefusalLines, recordVerbatimPlaceOf, SETTER_IMPORTS } from './record-construction.ts';
+import { BuiltViewTable, patchTwinLines, RECORD_CONSTRUCTION_IMPORTS, RECORD_VIEW_TYPES, recordParts, recordRefusalLines, SETTER_IMPORTS } from './record-construction.ts';
 import { listNests, membershipKindsOf } from './membership.ts';
 import { configKeysOf, configTupleSeatsOf, elementsSeatOf, emittedElementsSeats, flattenSeatsOf, prefixedKey } from '../compiler/model/sub-factories.ts';
 import { exportedIrKeyOf } from '../compiler/model/surface.ts';
@@ -2786,7 +2786,7 @@ function fieldCarryingFactoryText(
 				trivia: triviaPositionsOf(typeKind, ctx),
 				shapes: hasShapes(node, nodeMap, kindEntries),
 				root: node.grammarRoot === true,
-				verbatim: recordVerbatimPlaceOf(node, nodeMap) !== undefined
+				verbatim: interiorOf(node) !== undefined
 			})
 		);
 		lines.push(...objectTailLines({ type: typeExpr, members, fields: slotsToEmit.map((f) => objectField(node, f, admittedSlot(f), nodeMap)), given: owner === undefined ? [] : [owner.storage], check, result: builtName }));
@@ -3987,7 +3987,7 @@ function emitSeparatedListFactory(
 					trivia: triviaPositionsOf(node.kind, ctx),
 					shapes: false,
 					root: node.grammarRoot === true,
-					verbatim: recordVerbatimPlaceOf(node, nodeMap) !== undefined
+					verbatim: interiorOf(node) !== undefined
 				})
 			);
 			lines.push(

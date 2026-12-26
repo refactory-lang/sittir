@@ -427,7 +427,11 @@ pub fn write_record<T: Clone + HeapBytes>(
         Ok((sink.writer.record(&record, !nested)?, leaves))
     });
     let (at, leaves) = placed.inspect_err(|_| {
-        let _first_refusal_answered = sink.writer.chunks_mut().release_cells_of(kind, &record);
+        let chunks = sink.writer.chunks_mut();
+        let _first_refusal_answered = chunks.release_cells_of(kind, &record);
+        if let Some(text) = side.at {
+            let _first_refusal_answered = chunks.release(super::count::Held::Text(text.entry()), false);
+        }
     })?;
     CellWord::of(at, site_changed).and_then(|cell| sink.keep_sides(at, layout.and_then(|layout| layout.trivia.as_ref()), &units, leaves).map(|()| cell)).inspect_err(|_| {
         let _first_refusal_answered = sink.writer.chunks_mut().release(super::count::Held::Record(at), !nested);
@@ -491,6 +495,18 @@ fn keep_leaf_site<T: Clone + HeapBytes>(sink: &mut RecordSink<'_, T>, slot: &str
 /// What the arena refuses.
 pub fn captured_cell<T: Clone + HeapBytes>(sink: &mut RecordSink<'_, T>, text: &str) -> Result<CellWord, ArenaError> {
     CellWord::of(sink.writer.text_ref(KindId::BLANK, text)?, ChangedEdges::default())
+}
+
+/// Makes the record whose side record is `side` an opaque token
+/// (`SideRecord::opaque_token`) spelled `text`. Its cells are left 0.
+///
+/// # Errors
+///
+/// What the arena refuses.
+pub fn opaque_token<T: Clone + HeapBytes>(sink: &mut RecordSink<'_, T>, side: &mut SideRecord, text: &str) -> Result<(), ArenaError> {
+    side.at = Some(sink.writer.kept_text(text)?);
+    side.opaque_token = true;
+    Ok(())
 }
 
 impl SideRecord {

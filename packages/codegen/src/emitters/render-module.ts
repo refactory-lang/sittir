@@ -2793,18 +2793,13 @@ function isCompoundOf(node: AssembledNode): boolean {
 	);
 }
 
-function recordLayoutOfSlots(
-	printedSlots: readonly StructSlot[],
-	nodeMap: NodeMap,
-	verbatim: boolean
-): RecordLayout {
-	return recordLayoutOf([
-		...printedSlots.map(({ slot }) => ({
+function recordLayoutOfSlots(printedSlots: readonly StructSlot[], nodeMap: NodeMap): RecordLayout {
+	return recordLayoutOf(
+		printedSlots.map(({ slot }) => ({
 			field: rustFieldIdent(slot.storageName),
 			form: slotRecordForm(nodeSlotShapeOf(slot, nodeMap).tag === 'presence', isMultiple(slot))
-		})),
-		...(verbatim ? [{ field: VERBATIM_FIELD, form: slotRecordForm(false, false) }] : [])
-	]);
+		}))
+	);
 }
 
 const recordLayouts = new WeakMap<NodeMap, Map<AssembledNode, RecordLayout>>();
@@ -2824,7 +2819,7 @@ export function nodeRecordLayout(node: AssembledNode, nodeMap: NodeMap): RecordL
 	}
 	let layout = layouts.get(node);
 	if (layout === undefined) {
-		layout = recordLayoutOfSlots(structSlotsOf(node, renderSlotModelOf(node), nodeMap), nodeMap, interiorOf(node) !== undefined);
+		layout = recordLayoutOfSlots(structSlotsOf(node, renderSlotModelOf(node), nodeMap), nodeMap);
 		layouts.set(node, layout);
 	}
 	return layout;
@@ -2926,8 +2921,7 @@ function renderNodeDataStruct(
 	if (isCompoundOf(node)) {
 		fields.push(LAYOUT_FIELD);
 		if (printedSlots.some(({ slot }) => slotHoldsNodes(slot, nodeMap))) fields.push(HEIGHT_FIELD);
-		const verbatim = placeOf.get(VERBATIM_FIELD);
-		if (verbatim !== undefined) fields.push(verbatimField(verbatim));
+		if (interiorOf(node) !== undefined) fields.push(VERBATIM_TEXT_FIELD);
 		const numbers = nodeSlotNumbers(node, nodeMap);
 		for (const { slot, owner, forceOptional } of printedSlots) {
 			const field = rustFieldIdent(slot.storageName);
@@ -3359,10 +3353,9 @@ function slotHoldsNodes(slot: AssembledNonterminal, nodeMap: NodeMap): boolean {
 	return tag !== 'presence' && tag !== 'text';
 }
 
-export const VERBATIM_FIELD = 'verbatim';
+const VERBATIM_FIELD = 'verbatim';
 
-const verbatimField = (place: RecordPlace): RustFieldInput =>
-	wireField('$verbatim', [{ name: 'slot', args: recordArgs(place) }], VERBATIM_FIELD, rustType('Option', rustType('String')));
+const VERBATIM_TEXT_FIELD = wireField('$verbatim', [{ name: 'verbatim' }], VERBATIM_FIELD, rustType('Option', rustType('String')));
 
 export interface StructSlot {
 	readonly slot: AssembledNonterminal;

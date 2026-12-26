@@ -27,6 +27,7 @@ import {
 	listIterator,
 	listOption,
 	nodeEquals,
+	opaqueTextOf,
 	ownerElements,
 	ownerView,
 	positionWords,
@@ -8245,7 +8246,7 @@ function viewVerbatimStringLiteral(data: RecordPosition, tree: TreeHandle): T.Ve
 	};
 	node.$with = { content: O.$with$content, content3: O.$with$content3, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 4);
+	node.$verbatim = opaqueTextOf(node, 2);
 	return node as unknown as T.VerbatimStringLiteral.Parsed;
 }
 
@@ -9611,7 +9612,7 @@ function viewShebangDirective(data: RecordPosition, tree: TreeHandle): T.Shebang
 	};
 	node.$with = { content: O.$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 3);
+	node.$verbatim = opaqueTextOf(node, 2);
 	return node as unknown as T.ShebangDirective.Parsed;
 }
 
@@ -9675,7 +9676,7 @@ function viewRealLiteralArm1(data: RecordPosition, tree: TreeHandle): T.RealLite
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 8);
+	node.$verbatim = opaqueTextOf(node, 2);
 	return node as unknown as T.RealLiteralArm1.Parsed;
 }
 
@@ -9734,7 +9735,7 @@ function viewRealLiteralArm2(data: RecordPosition, tree: TreeHandle): T.RealLite
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 7);
+	node.$verbatim = opaqueTextOf(node, 2);
 	return node as unknown as T.RealLiteralArm2.Parsed;
 }
 
@@ -9792,7 +9793,7 @@ function viewRealLiteralArm3(data: RecordPosition, tree: TreeHandle): T.RealLite
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 7);
+	node.$verbatim = opaqueTextOf(node, 2);
 	return node as unknown as T.RealLiteralArm3.Parsed;
 }
 
@@ -9831,7 +9832,7 @@ function viewRealLiteralArm4(data: RecordPosition, tree: TreeHandle): T.RealLite
 	};
 	node.$with = { integer: O.$with$integer, content: O.$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 4);
+	node.$verbatim = opaqueTextOf(node, 2);
 	return node as unknown as T.RealLiteralArm4.Parsed;
 }
 
@@ -9865,7 +9866,7 @@ function viewCommentArm1(data: RecordPosition, tree: TreeHandle): T.CommentArm1.
 	};
 	node.$with = { content: O.$with$content, [RECEIVER]: node };
 	(node as { [SELF]?: object })[SELF] = node;
-	node.$verbatim = viewSlot<string | undefined>(node, 3);
+	node.$verbatim = opaqueTextOf(node, 2);
 	return node as unknown as T.CommentArm1.Parsed;
 }
 
@@ -9899,7 +9900,7 @@ function viewCommentArm2(data: RecordPosition, tree: TreeHandle): T.CommentArm2.
 	};
 	node.$with = { content: O.$with$content, [RECEIVER]: node };
 	(node as { [SELF]?: object })[SELF] = node;
-	node.$verbatim = viewSlot<string | undefined>(node, 3);
+	node.$verbatim = opaqueTextOf(node, 2);
 	return node as unknown as T.CommentArm2.Parsed;
 }
 

@@ -20,6 +20,7 @@ import {
 	inTreeEngine,
 	isRecordPosition,
 	nodeEquals,
+	opaqueTextOf,
 	positionWords,
 	readInterior,
 	receiverOf,
@@ -861,7 +862,7 @@ function viewIdentityEscape(data: RecordPosition, tree: TreeHandle): T.IdentityE
 	};
 	node.$with = { content: O.$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 3);
+	node.$verbatim = opaqueTextOf(node, 2);
 	return node as unknown as T.IdentityEscape.Parsed;
 }
 

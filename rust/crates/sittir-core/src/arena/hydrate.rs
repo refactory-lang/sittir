@@ -256,8 +256,8 @@ pub trait HydrateInto: RecordSpace {
     /// What interning the text and writing the `TextRef` refuse.
     fn own_text_ref(&mut self, kind: KindId, text: &[u8]) -> Result<Address, ArenaError>;
 
-    /// The text `text` a comment's record keeps beside its cells, which its
-    /// side record holds.
+    /// The text `text` a record keeps beside its cells, a comment's or an
+    /// opaque token's, which its side record holds.
     ///
     /// # Errors
     ///
@@ -1128,7 +1128,8 @@ impl<'a> Hydration<'a> {
         self.tree.own_text_ref(kind, text)
     }
 
-    /// The bytes `span` of the source, which a comment is to hold as its own.
+    /// The bytes `span` of the source, which a comment or an opaque token is
+    /// to hold as its own.
     fn own_text(&self, span: Span) -> Result<&'a [u8], ArenaError> {
         self.text.get(span.range()).ok_or(ArenaError::Malformed { what: "a comment's text", word: span.start })
     }
@@ -1413,7 +1414,8 @@ impl<'a> Hydration<'a> {
     /// `side`, and answers what its holder holds, the record. The side record
     /// names the bytes `span` of the source. That of a comment's record, or
     /// of one inside a comment, names none, and `span` is its position
-    /// (`SideRecord::positions`); a directive's names the text it keeps.
+    /// (`SideRecord::positions`). A directive's and an opaque token's name
+    /// the text they keep, and `span` is their position too.
     ///
     /// # Errors
     ///
@@ -1425,9 +1427,9 @@ impl<'a> Hydration<'a> {
             return Err(ArenaError::Malformed { what: "a parsed record of a kind with no shape", word: u32::from(kind.0) }.into());
         }
         let mut keeps_text = false;
-        let at = if draft.in_comment && shape.is_some_and(|shape| !shape.cells.is_empty()) {
+        let at = if side.opaque_token || (draft.in_comment && shape.is_some_and(|shape| !shape.cells.is_empty())) {
             self.positions.push((draft.at, span));
-            keeps_text = self.options.is_some_and(|options| options.kind_has(kind, crate::options::KindFlags::KEEPS_TEXT));
+            keeps_text = side.opaque_token || self.options.is_some_and(|options| options.kind_has(kind, crate::options::KindFlags::KEEPS_TEXT));
             keeps_text.then(|| self.own_text(span).and_then(|text| self.tree.kept_text(text))).transpose()?
         } else {
             Some(self.tree.span(span)?)

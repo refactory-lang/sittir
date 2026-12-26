@@ -5702,22 +5702,22 @@ export type _FactoryMap = typeof _factoryMap;
 
 export const builtViews: BuiltViews = Object.freeze({
 	words: Object.freeze({
-		3: 6,
-		4: 6,
-		7: 4,
-		15: 4,
-		117: 4,
-		118: 4,
-		122: 5,
-		123: 4,
-		124: 6,
-		125: 6,
-		129: 6,
-		130: 4,
-		131: 4,
-		132: 4,
-		133: 4,
-		134: 4,
+		3: 5,
+		4: 5,
+		7: 3,
+		15: 3,
+		117: 3,
+		118: 3,
+		122: 4,
+		123: 3,
+		124: 5,
+		125: 5,
+		129: 5,
+		130: 3,
+		131: 3,
+		132: 3,
+		133: 3,
+		134: 3,
 		159: 3,
 		169: 3,
 		170: 3,
@@ -5865,78 +5865,42 @@ export const builtViews: BuiltViews = Object.freeze({
 		3: [
 			[2, false, '_prefix'],
 			[3, false, '_content'],
-			[4, false, '_suffix'],
-			[5, false, '$verbatim']
+			[4, false, '_suffix']
 		],
 		4: [
 			[2, false, '_prefix'],
 			[3, false, '_content'],
-			[4, false, '_suffix'],
-			[5, false, '$verbatim']
+			[4, false, '_suffix']
 		],
-		7: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
-		15: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
-		117: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
-		118: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
+		7: [[2, false, '_content']],
+		15: [[2, false, '_content']],
+		117: [[2, false, '_content']],
+		118: [[2, false, '_content']],
 		122: [
 			[2, false, '_content'],
-			[3, false, '_content2'],
-			[4, false, '$verbatim']
+			[3, false, '_content2']
 		],
-		123: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
+		123: [[2, false, '_content']],
 		124: [
 			[2, false, '_content'],
 			[3, false, '_suffix'],
-			[4, false, '_content2'],
-			[5, false, '$verbatim']
+			[4, false, '_content2']
 		],
 		125: [
 			[2, false, '_content'],
 			[3, false, '_suffix'],
-			[4, false, '_content2'],
-			[5, false, '$verbatim']
+			[4, false, '_content2']
 		],
 		129: [
 			[2, false, '_prefix'],
 			[3, false, '_content'],
-			[4, false, '_content3'],
-			[5, false, '$verbatim']
+			[4, false, '_content3']
 		],
-		130: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
-		131: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
-		132: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
-		133: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
-		134: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
+		130: [[2, false, '_content']],
+		131: [[2, false, '_content']],
+		132: [[2, false, '_content']],
+		133: [[2, false, '_content']],
+		134: [[2, false, '_content']],
 		159: [[2, true, '_toplevel_statements']],
 		169: [[2, false, '_expression']],
 		170: [[2, false, '_content']],

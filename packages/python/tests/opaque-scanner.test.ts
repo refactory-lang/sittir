@@ -6,6 +6,12 @@ import { TSKindId } from '../src/kinds.ts';
 
 type Edit = (draft: any) => void;
 
+const stringIn = (engine: any, source: string): { readonly root: any; readonly string: any; readonly start: any } => {
+	const root = engine.parse(source);
+	const string = [...root.$query().$descendants.ofType(engine.kinds.String)][0] as any;
+	return { root, string, start: string.stringStart() };
+};
+
 const COMMENTED: Edit = (draft) => void draft.$trivia.with({ leading: ['# c'] });
 
 describe('a string whose prefix the scanner accepts outside the prefix enum', () => {
@@ -37,9 +43,7 @@ describe.each([
 ] as const)('a string start whose text no form of the kind spells, in %s storage, its structure verified at %s', (nodeStorage, verifyStructure) => {
 	const opened = async (source = 'x = bf"a"\n') => {
 		const engine = (await createEngine(python, { nodeStorage, verifyStructure })) as any;
-		const root = engine.parse(source);
-		const string = [...root.$query().$descendants.ofType(engine.kinds.String)][0] as any;
-		return { engine, root, string, start: string.stringStart() };
+		return { engine, ...stringIn(engine, source) };
 	};
 	const edited = (node: unknown, edit: Edit): any => (node as any).$withEdits(edit);
 
@@ -108,6 +112,27 @@ describe.each([
 		expect(String(placed)).toBe('bf"a"');
 	});
 
+	it.runIf(nodeStorage === 'arena')('leaves nothing behind at the end of a scope, and when released node by node no more than a token its slots make up', async () => {
+		const used = (engine: any, { root, string, start }: ReturnType<typeof stringIn>, prefix: string): readonly unknown[] => {
+			const placed = string.$with.stringStart(start);
+			const made = [engine.build.list([placed, string]), edited(placed, (draft) => COMMENTED(draft.stringStart)), edited(start, (draft) => Object.assign(draft, { prefix: 'r', quote: '"' }))];
+			if (prefix === 'bf') expect(() => start.$with.quote("'")).toThrow('is not made of this kind\'s slots');
+			expect(made.map((node) => String(engine.render(node)))).toEqual([`[${prefix}"a", ${prefix}"a"]`, `# c\n${prefix}"a"`, 'r"']);
+			return [...made, placed, root];
+		};
+		const left = async (prefix: string): Promise<unknown> => {
+			const { engine, ...read } = await opened(`x = ${prefix}"a"\n`);
+			using _ = engine;
+			for (const node of used(engine, read, prefix)) engine.release(node);
+			return engine.diagnostics.arenaMemory();
+		};
+		expect(await left('bf')).toEqual(await left('rb'));
+		using engine = (await createEngine(python, { nodeStorage, verifyStructure })) as any;
+		const before = engine.diagnostics.arenaMemory();
+		engine.scope(() => void used(engine, stringIn(engine, 'x = bf"a"\n'), 'bf'));
+		expect(engine.diagnostics.arenaMemory()).toEqual(before);
+	});
+
 	it('is passed over where slots are listed, counted or tested', async () => {
 		const { engine, root, string, start } = await opened();
 		using _ = engine;
@@ -117,5 +142,7 @@ describe.each([
 		expect([...starts.where((each: any) => each.quote.eq('"'))]).toEqual([]);
 		expect([...starts.where((each: any) => each.prefix.eq('bf'))]).toEqual([]);
 		expect(String(engine.render(string.$snapshot()))).toBe('bf"a"');
+		expect(engine.diagnostics.renderTemplates(root)).toBe('x = bf"a"\n');
+		expect(root.$errors).toEqual([]);
 	});
 });

@@ -21,7 +21,7 @@ fn gated(items: &TokenStream) -> TokenStream {
 }
 
 /// The statement writing `field`'s cell, by its stamp. `capture` says the
-/// field is an interior's captured string: a capture slot or its verbatim text.
+/// field is an interior's captured string.
 fn slot_write(field: &Field<'_>, slot: &SlotAttrs, capture: bool) -> syn::Result<TokenStream> {
     let name = field.ident;
     let word = slot.cell.word.ok_or_else(|| syn::Error::new_spanned(name, format!("`{name}` is a record slot without its record cell (`word = …`)")))?;
@@ -103,7 +103,7 @@ pub fn structure(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn:
         return Ok(writer(quote!(::sittir_core::arena::leaf_cell(__sink, #kind, &self.#text, #layout_of))));
     }
     let captures: Vec<&Ident> = if attrs.interior.is_some() {
-        capture_fields(fields)?.into_iter().map(|(field, _)| field.ident).chain(fields.iter().filter(|field| field.ident == "verbatim").map(|field| field.ident)).collect()
+        capture_fields(fields)?.into_iter().map(|(field, _)| field.ident).collect()
     } else {
         Vec::new()
     };
@@ -124,13 +124,21 @@ pub fn structure(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn:
                     }
                 });
             }
-            Role::Layout | Role::Text | Role::Kind => {}
+            Role::Layout | Role::Text | Role::Verbatim | Role::Kind => {}
         }
     }
+    let opaque = fields.iter().find(|field| matches!(field.role, Role::Verbatim)).map(|field| {
+        let verbatim = field.ident;
+        quote! {
+            if let ::core::option::Option::Some(text) = &self.#verbatim {
+                return ::sittir_core::arena::opaque_token(__sink, __side, text);
+            }
+        }
+    });
     let bind = |used: bool, name: TokenStream| if used { name } else { quote!(_) };
-    let sink = bind(!writes.is_empty(), quote!(__sink));
+    let sink = bind(!writes.is_empty() || opaque.is_some(), quote!(__sink));
     let cells = bind(!writes.is_empty(), quote!(__words));
-    let side = bind(!settings.is_empty(), quote!(__side));
+    let side = bind(!settings.is_empty() || opaque.is_some(), quote!(__side));
     let shown = &attrs.shown_as;
     let shown_fn = if shown.is_empty() {
         TokenStream::new()
@@ -182,6 +190,7 @@ pub fn structure(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn:
                         _ => ::core::option::Option::None,
                     },
                     |#sink, #cells, #side| {
+                        #opaque
                         #(#writes)*
                         #(#settings)*
                         ::core::result::Result::Ok(())
@@ -348,7 +357,7 @@ mod tests {
     #[test]
     fn a_token_interior_writes_each_capture_as_a_captured_string_at_its_built_word() {
         let out = expand(&parse_quote! {
-            #[node(kind = kind::DECIMAL, interior = "(?<whole>[0-9]+)(?<suffix>[a-z]+)?", words = 5)]
+            #[node(kind = kind::DECIMAL, interior = "(?<whole>[0-9]+)(?<suffix>[a-z]+)?", words = 4)]
             pub struct DecimalNode {
                 #[wire(key = "$_layout")]
                 #[layout]
@@ -360,7 +369,7 @@ mod tests {
                 #[slot(number = 1, capture = "suffix", word = 3)]
                 pub suffix: Option<String>,
                 #[wire(key = "$verbatim")]
-                #[slot(word = 4)]
+                #[verbatim]
                 pub verbatim: Option<String>,
             }
         })

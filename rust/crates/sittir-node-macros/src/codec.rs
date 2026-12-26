@@ -1106,7 +1106,7 @@ mod tests {
                 #[slot(number = 0, capture = "content")]
                 pub content: String,
                 #[wire(key = "$verbatim")]
-                #[slot]
+                #[verbatim]
                 pub verbatim: Option<String>,
             }
         });
@@ -1272,7 +1272,7 @@ mod tests {
                 #[slot(number = 0, capture = "content")]
                 pub content: String,
                 #[wire(key = "$verbatim")]
-                #[slot]
+                #[verbatim]
                 pub verbatim: Option<String>,
             }
         });

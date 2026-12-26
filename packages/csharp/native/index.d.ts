@@ -713,6 +713,12 @@ export declare const SIDE_FIELD_NEXT: number
 
 export declare const SIDE_FIELD_NODE: number
 
+/**
+ * r" An opaque token's mark, a bit of the mask that takes no words
+ * r" (`arena::side::field::OPAQUE_TOKEN`).
+ */
+export declare const SIDE_FIELD_OPAQUE_TOKEN: number
+
 export declare const SIDE_FIELD_PARENT: number
 
 export declare const SIDE_FIELD_POSITIONS: number

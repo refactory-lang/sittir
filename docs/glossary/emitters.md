@@ -11618,7 +11618,7 @@ The canonical record layout of a compound, cached per assembled node map and sha
 
 ### `packages/codegen/src/emitters/render-module.ts::recordLayoutOfSlots`
 
-Places a struct's printed storage slots, and the verbatim text of a node with an interior, through `recordLayoutOf`. Each slot's form comes from whether its shape is a presence and whether it repeats (`slotRecordForm`): a presence is a bit, a repeated one a count; any other slot is a one-word cell, a repeated one's naming a run.
+Places a struct's printed storage slots through `recordLayoutOf`. Each slot's form comes from whether its shape is a presence and whether it repeats (`slotRecordForm`): a presence is a bit, a repeated one a count; any other slot is a one-word cell, a repeated one's naming a run.
 
 ### `packages/codegen/src/emitters/render-module.ts::recordLayouts`
 
@@ -11885,10 +11885,6 @@ The expression by which a list builder reads its items from the arguments it was
 
 The tail of a kind the record backend cannot build yet, because it has no record view to read its record back through: the builder refuses, naming the kind, rather than writing a record nothing reads.
 
-### `packages/codegen/src/emitters/record-construction.ts::recordVerbatimPlaceOf`
-
-The place a verbatim record field occupies in a compound or list, or undefined when it has none.
-
 ### `packages/codegen/src/emitters/record-construction.ts::recordParts`
 
 A record builder's tail, after the prelude it shares with the object builder: the values that prelude stored, written as a record. It takes the engine's arena (`engineArenaOf`), checks the values when the engine verifies structure at run time (`verifyStored`), allocates the record at the layout's length, and writes each slot at its literal word offset through the shared stores. A list's chosen delimiters and separator go in its side record. The node it returns is the record's view (`Arena::view`), bound to a row of the builder's `$with` setters and `$trivia` members (`builtRowLines`), so a `$with` rebuilds through the same record builder; then the builder's checks run on it. A list owner's builders hand `arena.view` the list they stored in the slot it keeps its list in (`ownedListSlot`), with that slot's word. A kind without record places gets the refusal instead. A setter that runs the whole prelude ends in `patchTail`: the same checks around `setSlots`, which is given every slot with its place's number and its storage key.
@@ -11973,7 +11969,7 @@ The options the render-module emitter takes, extending the render options.
 
 ### `packages/codegen/src/emitters/render-module.ts::VERBATIM_FIELD`
 
-The field name a verbatim value is stored under in a record.
+The Rust field that holds the text of an opaque token, a token its kind's interior doesn't read, in the object form of a kind with an interior. It is no slot: the derive gives it a role of its own (`#[verbatim]`), and a record has no cell for it, since the token's side record holds the text.
 
 ### `packages/codegen/src/emitters/render-module.ts::fixedTextSeam`
 
@@ -13486,7 +13482,7 @@ The `$withEdits` member of the literal of every view that has a `$with` (`handle
 
 ### `packages/codegen/src/emitters/node-members.ts::ObjectView`
 
-What a kind's object view is written from: the name its functions start with (`objectMembersOf`), its `$type`, its accessors, its setters' names, its group seats, the parts that make it a list (`ListViewParts`), its trivia positions, whether it has arms to ask for (`$has`), whether it is the grammar's root, and whether it is a token that can read verbatim (`recordVerbatimPlaceOf`), whose view shows that text (`$verbatim`).
+What a kind's object view is written from: the name its functions start with (`objectMembersOf`), its `$type`, its accessors, its setters' names, its group seats, the parts that make it a list (`ListViewParts`), its trivia positions, whether it has arms to ask for (`$has`), whether it is the grammar's root, and whether it is a token with an interior (`interiorOf`), whose view shows the text of an opaque one (`$verbatim`).
 
 ### `packages/codegen/src/emitters/node-members.ts::objectViewLines`
 

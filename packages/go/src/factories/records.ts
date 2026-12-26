@@ -4825,35 +4825,35 @@ export type _FactoryMap = typeof _factoryMap;
 
 export const builtViews: BuiltViews = Object.freeze({
 	words: Object.freeze({
-		75: 4,
-		76: 4,
-		77: 4,
-		78: 4,
-		79: 4,
-		85: 5,
-		87: 4,
-		88: 5,
-		89: 5,
-		90: 5,
-		91: 4,
-		92: 4,
-		93: 4,
-		94: 4,
-		95: 4,
-		96: 4,
-		97: 4,
-		98: 4,
-		99: 4,
-		100: 4,
-		101: 4,
-		102: 4,
-		103: 4,
-		117: 4,
-		118: 4,
-		119: 4,
-		120: 4,
-		121: 4,
-		122: 4,
+		75: 3,
+		76: 3,
+		77: 3,
+		78: 3,
+		79: 3,
+		85: 4,
+		87: 3,
+		88: 4,
+		89: 4,
+		90: 4,
+		91: 3,
+		92: 3,
+		93: 3,
+		94: 3,
+		95: 3,
+		96: 3,
+		97: 3,
+		98: 3,
+		99: 3,
+		100: 3,
+		101: 3,
+		102: 3,
+		103: 3,
+		117: 3,
+		118: 3,
+		119: 3,
+		120: 3,
+		121: 3,
+		122: 3,
 		133: 4,
 		134: 3,
 		135: 3,
@@ -4974,126 +4974,47 @@ export const builtViews: BuiltViews = Object.freeze({
 		294: 3
 	}),
 	places: Object.freeze({
-		75: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
-		76: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
-		77: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
-		78: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
-		79: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
+		75: [[2, false, '_content']],
+		76: [[2, false, '_content']],
+		77: [[2, false, '_content']],
+		78: [[2, false, '_content']],
+		79: [[2, false, '_content']],
 		85: [
 			[2, false, '_content'],
-			[3, false, '_content2'],
-			[4, false, '$verbatim']
+			[3, false, '_content2']
 		],
-		87: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
+		87: [[2, false, '_content']],
 		88: [
 			[2, false, '_prefix'],
-			[3, false, '_content'],
-			[4, false, '$verbatim']
+			[3, false, '_content']
 		],
 		89: [
 			[2, false, '_prefix'],
-			[3, false, '_content'],
-			[4, false, '$verbatim']
+			[3, false, '_content']
 		],
 		90: [
 			[2, false, '_prefix'],
-			[3, false, '_content'],
-			[4, false, '$verbatim']
+			[3, false, '_content']
 		],
-		91: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
-		92: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
-		93: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
-		94: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
-		95: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
-		96: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
-		97: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
-		98: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
-		99: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
-		100: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
-		101: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
-		102: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
-		103: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
-		117: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
-		118: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
-		119: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
-		120: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
-		121: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
-		122: [
-			[2, false, '_content'],
-			[3, false, '$verbatim']
-		],
+		91: [[2, false, '_content']],
+		92: [[2, false, '_content']],
+		93: [[2, false, '_content']],
+		94: [[2, false, '_content']],
+		95: [[2, false, '_content']],
+		96: [[2, false, '_content']],
+		97: [[2, false, '_content']],
+		98: [[2, false, '_content']],
+		99: [[2, false, '_content']],
+		100: [[2, false, '_content']],
+		101: [[2, false, '_content']],
+		102: [[2, false, '_content']],
+		103: [[2, false, '_content']],
+		117: [[2, false, '_content']],
+		118: [[2, false, '_content']],
+		119: [[2, false, '_content']],
+		120: [[2, false, '_content']],
+		121: [[2, false, '_content']],
+		122: [[2, false, '_content']],
 		133: [
 			[2, true, '_elements'],
 			[3, false, '_top_level_declaration']

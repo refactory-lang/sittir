@@ -47,7 +47,7 @@ export const records = {
 	UnicodePropertyValueNode: { words: 2 },
 	ControlEscapeNode: { words: 2 },
 	ControlLetterEscapeNode: { words: 2 },
-	IdentityEscapeNode: { words: 4, content: { word: 2 }, verbatim: { word: 3 } },
+	IdentityEscapeNode: { words: 3, content: { word: 2 } },
 	GroupNameNode: { words: 2 },
 	DecimalDigitsNode: { words: 2 },
 	TermGroupNode: { words: 4, content: { word: 2 }, quantifier: { word: 3 } },

@@ -441,6 +441,9 @@ pub(crate) enum Role {
     Layout,
     /// `#[text]`: a text leaf's text.
     Text,
+    /// `#[verbatim]`: a token interior's text where its interior does not
+    /// read it. It is no slot of its node, and a record has no cell for it.
+    Verbatim,
     /// `#[wire(key = "$type")]`: the id the node is shown as, its kind or
     /// one of the displays its struct declares.
     Kind,
@@ -484,8 +487,11 @@ fn role_of(field: &syn::Field, ident: &Ident, key: Option<&LitStr>) -> syn::Resu
     if attrs::marker(&field.attrs, "text")? {
         roles.push(Role::Text);
     }
+    if attrs::marker(&field.attrs, "verbatim")? {
+        roles.push(Role::Verbatim);
+    }
     let role = roles.pop().ok_or_else(|| {
-        syn::Error::new_spanned(ident, format!("`{ident}` has no stamp naming its role: `#[layout]`, `#[text]`, `#[slot]`, `#[flank]`, `#[separator_kind]`, `#[space]` or the `$type` wire key"))
+        syn::Error::new_spanned(ident, format!("`{ident}` has no stamp naming its role: `#[layout]`, `#[text]`, `#[verbatim]`, `#[slot]`, `#[flank]`, `#[separator_kind]`, `#[space]` or the `$type` wire key"))
     })?;
     if !roles.is_empty() {
         return Err(syn::Error::new_spanned(ident, format!("`{ident}` has more than one role stamp")));
@@ -785,14 +791,16 @@ fn interior_body(ident: &Ident, fields: &[Field<'_>], pattern: &LitStr, affixes:
     regex::Regex::new(&flagged)
         .map_err(|e| syn::Error::new_spanned(pattern, format!("`{ident}`'s token interior does not compile as a Rust regex: {e}")))?;
     let flagged = LitStr::new(&flagged, pattern.span());
-    if !fields.iter().any(|f| f.ident == "verbatim" && is_text(f.ty)) {
-        return Err(syn::Error::new_spanned(ident, "a token interior has a `verbatim: Option<String>` field, the text a spelling outside the interior reads as"));
-    }
+    let verbatim = fields
+        .iter()
+        .find(|field| matches!(field.role, Role::Verbatim) && is_text(field.ty))
+        .ok_or_else(|| syn::Error::new_spanned(ident, "a token interior has a `#[verbatim]` field, an `Option<String>`: the text a spelling outside the interior reads as"))?
+        .ident;
     let layout = fields.iter().find(|field| matches!(field.role, Role::Layout)).map(|field| field.ident);
     let mut inits = common_inits(fields, layout, false);
     let mut opaque = inits.clone();
-    inits.push(quote!(verbatim: ::core::option::Option::None,));
-    opaque.push(quote!(verbatim: ::core::option::Option::Some(text.owned()),));
+    inits.push(quote!(#verbatim: ::core::option::Option::None,));
+    opaque.push(quote!(#verbatim: ::core::option::Option::Some(text.owned()),));
     let captured = capture_fields(fields)?;
     for (field, capture) in &captured {
         let (name, ty) = (field.ident, field.ty);
@@ -861,12 +869,10 @@ pub(crate) fn capture_fields<'f, 'a>(fields: &'f [Field<'a>]) -> syn::Result<Vec
 }
 
 /// A struct's slot fields in declaration order, each with its number
-/// (`stamped_number`), refused unless the numbers are dense (`dense`). A
-/// token interior's `verbatim` text is no slot of its node.
+/// (`stamped_number`), refused unless the numbers are dense (`dense`).
 pub(crate) fn numbered_slots<'f, 'a>(fields: &'f [Field<'a>]) -> syn::Result<Vec<(u16, &'f Field<'a>, &'f SlotAttrs)>> {
     let slots = fields
         .iter()
-        .filter(|field| field.ident != "verbatim")
         .filter_map(|field| match &field.role {
             Role::Slot(slot) => Some((field, slot)),
             _ => None,
@@ -1385,7 +1391,7 @@ mod tests {
                 #[slot(number = 0, capture = "content")]
                 pub content: String,
                 #[wire(key = "$verbatim")]
-                #[slot]
+                #[verbatim]
                 pub verbatim: Option<String>,
             }
         }
@@ -1411,7 +1417,7 @@ mod tests {
                 #[slot(number = 1, capture = "suffix")]
                 pub suffix: Option<String>,
                 #[wire(key = "$verbatim")]
-                #[slot]
+                #[verbatim]
                 pub verbatim: Option<String>,
             }
         };

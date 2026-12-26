@@ -28,6 +28,7 @@ import {
 	listIterator,
 	listOption,
 	nodeEquals,
+	opaqueTextOf,
 	ownerElements,
 	ownerView,
 	positionWords,
@@ -6072,7 +6073,7 @@ function viewShebang(data: RecordPosition, tree: TreeHandle): T.Shebang.Parsed {
 	};
 	node.$with = { content: O.$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 3);
+	node.$verbatim = opaqueTextOf(node, 2);
 	return node as unknown as T.Shebang.Parsed;
 }
 
@@ -6107,7 +6108,7 @@ function viewMetavariable(data: RecordPosition, tree: TreeHandle): T.Metavariabl
 	};
 	node.$with = { name: O.$with$name, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 3);
+	node.$verbatim = opaqueTextOf(node, 2);
 	return node as unknown as T.Metavariable.Parsed;
 }
 
@@ -7737,7 +7738,7 @@ function viewIntegerLiteralDecimal(data: RecordPosition, tree: TreeHandle): T.In
 	};
 	node.$with = { content: O.$with$content, suffix: O.$with$suffix, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 4);
+	node.$verbatim = opaqueTextOf(node, 2);
 	return node as unknown as T.IntegerLiteralDecimal.Parsed;
 }
 
@@ -7792,7 +7793,7 @@ function viewIntegerLiteralHex(data: RecordPosition, tree: TreeHandle): T.Intege
 	};
 	node.$with = { content: O.$with$content, suffix: O.$with$suffix, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 4);
+	node.$verbatim = opaqueTextOf(node, 2);
 	return node as unknown as T.IntegerLiteralHex.Parsed;
 }
 
@@ -7847,7 +7848,7 @@ function viewIntegerLiteralBinary(data: RecordPosition, tree: TreeHandle): T.Int
 	};
 	node.$with = { content: O.$with$content, suffix: O.$with$suffix, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 4);
+	node.$verbatim = opaqueTextOf(node, 2);
 	return node as unknown as T.IntegerLiteralBinary.Parsed;
 }
 
@@ -7902,7 +7903,7 @@ function viewIntegerLiteralOctal(data: RecordPosition, tree: TreeHandle): T.Inte
 	};
 	node.$with = { content: O.$with$content, suffix: O.$with$suffix, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 4);
+	node.$verbatim = opaqueTextOf(node, 2);
 	return node as unknown as T.IntegerLiteralOctal.Parsed;
 }
 
@@ -7941,7 +7942,7 @@ function viewCharLiteralPlain(data: RecordPosition, tree: TreeHandle): T.CharLit
 	};
 	node.$with = { byte: O.$with$byte, content: O.$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 4);
+	node.$verbatim = opaqueTextOf(node, 3);
 	return node as unknown as T.CharLiteralPlain.Parsed;
 }
 
@@ -7980,7 +7981,7 @@ function viewCharLiteralEscapedSimple(data: RecordPosition, tree: TreeHandle): T
 	};
 	node.$with = { byte: O.$with$byte, content: O.$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 4);
+	node.$verbatim = opaqueTextOf(node, 3);
 	return node as unknown as T.CharLiteralEscapedSimple.Parsed;
 }
 
@@ -8022,7 +8023,7 @@ function viewCharLiteralEscapedUnicodeFixed(
 	};
 	node.$with = { byte: O.$with$byte, content: O.$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 4);
+	node.$verbatim = opaqueTextOf(node, 3);
 	return node as unknown as T.CharLiteralEscapedUnicodeFixed.Parsed;
 }
 
@@ -8064,7 +8065,7 @@ function viewCharLiteralEscapedUnicodeBraced(
 	};
 	node.$with = { byte: O.$with$byte, content: O.$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 4);
+	node.$verbatim = opaqueTextOf(node, 3);
 	return node as unknown as T.CharLiteralEscapedUnicodeBraced.Parsed;
 }
 
@@ -8103,7 +8104,7 @@ function viewCharLiteralEscapedHex(data: RecordPosition, tree: TreeHandle): T.Ch
 	};
 	node.$with = { byte: O.$with$byte, content: O.$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 4);
+	node.$verbatim = opaqueTextOf(node, 3);
 	return node as unknown as T.CharLiteralEscapedHex.Parsed;
 }
 
@@ -8138,7 +8139,7 @@ function viewEscapeSequenceSimple(data: RecordPosition, tree: TreeHandle): T.Esc
 	};
 	node.$with = { content: O.$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 3);
+	node.$verbatim = opaqueTextOf(node, 2);
 	return node as unknown as T.EscapeSequenceSimple.Parsed;
 }
 
@@ -8173,7 +8174,7 @@ function viewEscapeSequenceUnicodeFixed(data: RecordPosition, tree: TreeHandle):
 	};
 	node.$with = { content: O.$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 3);
+	node.$verbatim = opaqueTextOf(node, 2);
 	return node as unknown as T.EscapeSequenceUnicodeFixed.Parsed;
 }
 
@@ -8208,7 +8209,7 @@ function viewEscapeSequenceUnicodeBraced(data: RecordPosition, tree: TreeHandle)
 	};
 	node.$with = { content: O.$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 3);
+	node.$verbatim = opaqueTextOf(node, 2);
 	return node as unknown as T.EscapeSequenceUnicodeBraced.Parsed;
 }
 
@@ -8243,7 +8244,7 @@ function viewEscapeSequenceHex(data: RecordPosition, tree: TreeHandle): T.Escape
 	};
 	node.$with = { content: O.$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 3);
+	node.$verbatim = opaqueTextOf(node, 2);
 	return node as unknown as T.EscapeSequenceHex.Parsed;
 }
 
@@ -11023,7 +11024,7 @@ function viewRawStringLiteralStart(data: RecordPosition, tree: TreeHandle): T.Ra
 	};
 	node.$with = { prefix: O.$with$prefix, hashes: O.$with$hashes, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 4);
+	node.$verbatim = opaqueTextOf(node, 2);
 	return node as unknown as T.RawStringLiteralStart.Parsed;
 }
 
@@ -11058,7 +11059,7 @@ function viewRawStringLiteralEnd(data: RecordPosition, tree: TreeHandle): T.RawS
 	};
 	node.$with = { hashes: O.$with$hashes, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 3);
+	node.$verbatim = opaqueTextOf(node, 2);
 	return node as unknown as T.RawStringLiteralEnd.Parsed;
 }
 

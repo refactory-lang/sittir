@@ -1220,7 +1220,7 @@ The bytes a value with a text of its own took in the source of a read, `undefine
 
 What a side record says of a record a copy of it must keep, as words: the delimiters its list chose (`delimiter`), its separator, its list's own trailing choice (`trailingChoice`: `true` for a separator after its last item, `false` against one), a root's flanks, the blank space at the two ends of its file as its read stamped it (`flanks`, `flanksBeside`), and its list slots' stored layout with its count first (`slots`). A read's side record holds more, its source, its run and its place in the read, which stay with the read's record. `undefined` for a field the record does not have.
 
-`text` is what a directive keeps beside its slots, a whole entry of the pool, which stands in the span's place (`HeldSpan.kept`). `decodeBuiltSide` leaves it out, so a copy whose slots are about to change has none, and `Arena::writeSide`'s copy of a directive adds it.
+`text` is what a directive or an opaque token keeps beside its slots, a whole entry of the pool, which stands in the span's place (`HeldSpan.kept`), and `opaqueToken` says that it is such a token's (`HeldSpan.opaqueToken`). `decodeBuiltSide` leaves both out, so a copy whose slots are about to change has neither, and any other copy adds them (`Arena::copy`).
 
 The trailing choice is the list's own fact, apart from its delimiters setting: a read stamps it from the delimiters it finds in the source, a setting set and taken back leaves it, and it decides the last separator wherever no setting does. It takes no words, two bits of the mask, so every way a record is copied (`Arena::copy`, a copy into another tree, a list setting written, a root's flanks settled) carries it by keeping the `BuiltSide` it decoded. A list a builder makes has none, and a list put in the place of another keeps its own and takes nothing from the one that goes.
 
@@ -1240,13 +1240,17 @@ The words of a side record that holds these fields and no others, in the order n
 
 A parsed record's span as its side record holds it (`decodeSideSpan`): the pool entry of its read's source (`entry`), which holds the record's text, and the bytes it covers there (`span`).
 
+### `packages/common/src/record-view.ts::opaqueTextOf`
+
+The `$verbatim` of a record's view: the spelling of an opaque token (`Arena::opaqueText`), `undefined` for one its slots make up. `required` is the word of a text the kind requires, when it has one. A token its slots make up holds an address there and an opaque one 0, so a view of the first reads that word alone and leaves the side record be.
+
 ### `packages/common/src/record-cell.ts::HeldSpan`
 
-A side record's span with whether it is the text its record keeps (`kept`, native's `SideRecord::keeps_text`): then `entry` is a pool entry of its own, which `span` covers whole, and says nothing of where the record stood.
+A side record's span with whether it is the text its record keeps (`kept`, native's `SideRecord::keeps_text`): then `entry` is a pool entry of its own, which `span` covers whole, and says nothing of where the record stood. `opaqueToken` says that the record is an opaque token (native's `SideRecord::opaque_token`), whose kept text is all that is known of it: none of its slots is available.
 
 ### `packages/common/src/record-cell.ts::decodeSideSpan`
 
-The span the side record at `at` in `words` holds (`HeldSpan`), `undefined` when its mask names none, as for a builder's record and for a comment's, whose bytes its read's positions name (`decodePosition`). For a directive it is the text the record keeps, which a bit of the mask says. It steps past the fields before it in `sideBeforeDelimiter` order and reads the field as a `TextRef` (`decodeTextRef`). Native writes it as a slice of the blank kind, 3 words or 4 once its length takes a word of its own; the record's kind is its header's. A whole `TextRef` there is refused: a record's span names the part of its entry it covers.
+The span the side record at `at` in `words` holds (`HeldSpan`), `undefined` when its mask names none, as for a builder's record and for a comment's, whose bytes its read's positions name (`decodePosition`). For a directive and an opaque token it is the text the record keeps, which a bit of the mask says. It steps past the fields before it in `sideBeforeDelimiter` order and reads the field as a `TextRef` (`decodeTextRef`). Native writes it as a slice of the blank kind, 3 words or 4 once its length takes a word of its own; the record's kind is its header's. A whole `TextRef` there is refused: a record's span names the part of its entry it covers.
 
 ### `packages/common/src/record-cell.ts::decodeCell`
 
@@ -1352,11 +1356,11 @@ Gives the built root at `at` these flanks, or none. Its rows move to the side re
 
 ### `packages/common/src/built-arena.ts::isCellPlace`
 
-Whether a kind's place is a slot's word: a cell, or the cell of its run where the slot is repeated. The other places are a flag's bit, a count, the layout stored beside a slot, and an opaque token's text.
+Whether a kind's place is a slot's word: a cell, or the cell of its run where the slot is repeated. The other places are a flag's bit, a count and the layout stored beside a slot.
 
 ### `packages/common/src/built-arena.ts::Arena::copy`
 
-A new record of the same kind holding what a record of this arena holds, whether a read or a builder wrote it: each cell its kind's builders write, held once more (`placesOf`), its list's settings and its slots' stored layout, a root's flanks (`BuiltSide`), and the name of the parsed node it stands for. A copy prints from its own words, so without the flanks a file would lose the blank space at its start and end in a line break of the grammar's. A `$with` setter or a draft then changes some of its cells and `view` gives it the comments, copied. What only a read's record has, its run, its place in the read and the text of a token kept as it was spelled (`$verbatim`), is not copied. It refuses a node of another engine and a record of another kind.
+A new record of the same kind holding what a record of this arena holds, whether a read or a builder wrote it: each cell its kind's builders write, held once more (`placesOf`), its list's settings and its slots' stored layout, a root's flanks (`BuiltSide`), and the name of the parsed node it stands for. A copy prints from its own words, so without the flanks a file would lose the blank space at its start and end in a line break of the grammar's. A `$with` setter or a draft then changes some of its cells and `view` gives it the comments, copied. The text a record keeps beside its cells, a directive's or an opaque token's, goes with the copy, held once more, unless `changed` says that a slot is about to change. What only a read's record has, its run and its place in the read, is not copied. It refuses a node of another engine and a record of another kind.
 
 `view` then gives the copy its own of each child and list it still holds, parsed or built, all in one native call (`ArenaRecords::copy`), so the two records share nothing. Three copies keep what their source holds instead. One made with `holds` is read once and thrown away. One of a root a draft puts a changed copy in the place of (`rewriting`) shares the root's built children until the call ends. The root is released by then, or it stands somewhere, and a child that two records still hold is copied.
 
@@ -1843,9 +1847,9 @@ Whether a place row is a cell's (`CellPlace`): three long, with a numeric word a
 
 Whether a place row (`BuiltPlaceRow`) is a flag's: its word, its bit and its slot's storage key. A side row and a cell row have three members too, so a flag row is told apart by its numeric bit, never by its length. A flag's sides are kept at the site its word and bit name, the bit standing where a unit's item does, so the arena's one lookup between a slot's key and its site (`Arena::#slotSite`, and `Arena::#sitePlace` the other way) serves units and flags alike; `setSlot` and a copy's carry (`Arena::#carryPlace`) set the bit through it.
 
-### `packages/common/src/built-arena.ts::isVerbatimPlace`
+### `packages/common/src/built-arena.ts::Arena::opaqueText`
 
-Whether a place row is that of a token interior's whole text (`$verbatim`), the last row of its kind. It belongs to no slot, so no setter names it. A copy of a record copies it with the others, and a change of the token's slots clears it (`setSlots`).
+The spelling of an opaque token, a token its kind's slots don't make up, by its record's address; `undefined` for any other record. It reads the record's side record: the mark in its mask and the text it keeps (`HeldSpan`).
 
 ### `packages/common/src/built-arena.ts::grantBuilderBytes`
 
@@ -3687,7 +3691,7 @@ The value of a single-valued slot: a child as a `StoredNode`, or the kind id, te
 
 ### `packages/common/src/stored-node.ts::StoredNode::opaqueText`
 
-The exact text of an opaque token, asked for without making a view of a record: the place of that text comes last among its kind's (`isVerbatimPlace`).
+The exact text of an opaque token, asked for without making a view of a record: the arena answers it by the record's address (`Arena::opaqueText`).
 
 ### `packages/common/src/stored-node.ts::StoredNode::length`
 

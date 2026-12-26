@@ -937,6 +937,10 @@ macro_rules! napi_engine {
             pub const SIDE_FIELD_TRAILING_CHOICE: u32 = $crate::arena::side::field::TRAILING_CHOICE;
             #[::napi_derive::napi]
             pub const SIDE_FIELD_TRAILING_CHOICE_VALUE: u32 = $crate::arena::side::field::TRAILING_CHOICE_VALUE;
+            /// An opaque token's mark, a bit of the mask that takes no words
+            /// (`arena::side::field::OPAQUE_TOKEN`).
+            #[::napi_derive::napi]
+            pub const SIDE_FIELD_OPAQUE_TOKEN: u32 = $crate::arena::side::field::OPAQUE_TOKEN;
             /// Whether a side record's `AT` is the text its record keeps, a
             /// bit of the mask that takes no words
             /// (`arena::side::field::KEEPS_TEXT`).

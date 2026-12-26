@@ -1,5 +1,6 @@
 import { GENERATED_HEADER, asciiJson } from '../util/generated-source.ts';
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
+import { interiorOf } from '../compiler/model/interior.ts';
 import { continuationTriviaKinds, emptyForms, layoutTriviaKinds, type InnerSideCtx } from '../compiler/model/trivia.ts';
 import type { AssembledAlias, AuthoredCompound } from '../compiler/model/node-map.ts';
 import type { NodeMap } from '../compiler/types.ts';
@@ -15,7 +16,7 @@ import { chainItemsAt, anyShapes, hasShapes, chainItemsHop, fieldElementType, li
 import { kindEnumEntryOf, kindIdRef } from './kind-discriminant.ts';
 import { collectKindEntries, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import type { CodegenEmitter } from './emitter.ts';
-import { recordPlacesOf, recordVerbatimPlaceOf } from './record-construction.ts';
+import { recordPlacesOf } from './record-construction.ts';
 import type { RecordPlace } from './record-layout.ts';
 import { resolveFieldStorageInfo } from '../compiler/model/field-storage.ts';
 
@@ -375,9 +376,9 @@ function emitRecordHandle(node: AuthoredCompound | AssembledList | AssembledAlia
 		functions.push(`function ${fn}(this: RecordHandle) {`, `  ${body};`, '}');
 		return fn;
 	};
-	const verbatim = recordVerbatimPlaceOf(node, nodeMap);
+	const isInterior = interiorOf(node) !== undefined;
 	const accessors = accessorSlotsOf(node, kindEntries, nodeMap);
-	const fields = accessors.map((accessor) => `    ${accessor.slot.propertyName}: ${member(accessor.slot.propertyName, handleAccessorBody(accessor, places, nodeMap, verbatim !== undefined))},`);
+	const fields = accessors.map((accessor) => `    ${accessor.slot.propertyName}: ${member(accessor.slot.propertyName, handleAccessorBody(accessor, places, nodeMap, isInterior))},`);
 	for (const accessor of accessors.filter(({ hoist }) => hoist !== undefined)) member(`${accessor.slot.propertyName}$native`, `return ${handleReadExpr(accessor, places)}`);
 	const presence: string[] = [];
 	for (const { hint } of plan.groups) {
@@ -406,7 +407,7 @@ function emitRecordHandle(node: AuthoredCompound | AssembledList | AssembledAlia
 		'    $words: positionWords(data),',
 		`    $cache: ${list.cache},`,
 		'    $_layout: data.$_layout,',
-		...(verbatim === undefined ? [] : ['    $verbatim: undefined as string | undefined,']),
+		...(isInterior ? ['    $verbatim: undefined as string | undefined,'] : []),
 		...(node.grammarRoot ? [ROOT_ERRORS_LINE, ROOT_SAVE_LINE] : []),
 		...fields,
 		...list.fields,
@@ -427,12 +428,17 @@ function emitRecordHandle(node: AuthoredCompound | AssembledList | AssembledAlia
 		'  };',
 		receivedMembers('$with', ctx.settersOf(node.kind).map((name) => `${name}: O.${setterMember(name)}`)),
 		triviaMembers(trivia, (side) => `$trivia$${side}`),
-		...(verbatim === undefined ? [] : [`  node.$verbatim = viewSlot<string | undefined>(node, ${cellArgs(verbatim)});`]),
+		...(isInterior ? [`  node.$verbatim = opaqueTextOf(${['node', ...requiredTextWord(accessors, places)].join(', ')});`] : []),
 		...presence,
 		...list.after,
 		`  return ${castToParsed('node', parsedType)};`,
 		'}'
 	].join('\n');
+}
+
+function requiredTextWord(accessors: readonly AccessorSlot[], places: RecordPlaces): readonly number[] {
+	const required = accessors.map((accessor) => (accessor.config.required ? placeIn(places, accessor.slot.storageKey) : undefined)).find((place) => place !== undefined && !('bit' in place));
+	return required === undefined ? [] : [required.word];
 }
 
 function handleSharedLines(shared: HandleShared): string[] {
@@ -657,6 +663,7 @@ const WRAP_UTILS = [
 	'listOption',
 	'listSeparatorOf',
 	'nodeEquals',
+	'opaqueTextOf',
 	'ownerElements',
 	'ownerView',
 	'positionWords',

@@ -5,7 +5,7 @@ import type { NodeMap } from '../compiler/types.ts';
 import { triviaMembers, UPDATE_MEMBER_LINE, withLines, type HeldRead, type SetterEntry, type TriviaPositions, type TriviaSide } from './node-members.ts';
 
 import type { RecordLayout, RecordPlace } from './record-layout.ts';
-import { VERBATIM_FIELD, nodeRecordLayout } from './render-module.ts';
+import { nodeRecordLayout } from './render-module.ts';
 import { rustFieldIdent } from '../util/rust-identifier.ts';
 
 export const SETTER_IMPORTS = ['builtInputs', 'handleOf', 'listSettingsOf', 'patchesByCopy', 'setListOptions', 'setSlot', 'setSlots'] as const;
@@ -46,10 +46,6 @@ export function recordPlacesOf(
 		places.set(slot.storageKey, place);
 	}
 	return places;
-}
-
-export function recordVerbatimPlaceOf(node: AuthoredCompound | AssembledList | AssembledAlias<AuthoredCompound | AssembledList>, nodeMap: NodeMap): RecordPlace | undefined {
-	return nodeRecordLayout(node, nodeMap)?.places.find((place) => place.field === VERBATIM_FIELD);
 }
 
 export interface RecordConstruction {
@@ -143,11 +139,9 @@ export function recordParts(spec: RecordConstruction, nodeMap: NodeMap, views: B
 		return { tail, patchTail, slotTail, optionsTail, after: [] };
 	}
 	const setters = spec.setters ?? [];
-	const verbatim = recordVerbatimPlaceOf(spec.node, nodeMap);
 	const rows = [
 		...placed.map(({ place, local }) => placeRow(place, local)),
-		...(sided ? [`['side', ${options.delimiter}, ${options.separator}]`] : []),
-		...(verbatim === undefined ? [] : [placeRow(verbatim, '$verbatim')])
+		...(sided ? [`['side', ${options.delimiter}, ${options.separator}]`] : [])
 	];
 	return {
 		tail,

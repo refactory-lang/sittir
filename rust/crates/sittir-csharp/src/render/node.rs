@@ -33785,13 +33785,13 @@ fn prepare_string_literal_encoding<N: StringLiteralEncodingPrepare + ?Sized>(nod
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::VERBATIM_STRING_LITERAL, interior = "^@\"(?<content>(?:(?:(?:[^\"])|\"\"))*)\"(?<content3>(?:(?:(?:u|U)8))?)$", words = 5, fields = VerbatimStringLiteralFields, prepare = VerbatimStringLiteralPrepare, view = VerbatimStringLiteralNodeRecord, prepare_fn = prepare_verbatim_string_literal)]
+#[node(kind = kind::VERBATIM_STRING_LITERAL, interior = "^@\"(?<content>(?:(?:(?:[^\"])|\"\"))*)\"(?<content3>(?:(?:(?:u|U)8))?)$", words = 4, fields = VerbatimStringLiteralFields, prepare = VerbatimStringLiteralPrepare, view = VerbatimStringLiteralNodeRecord, prepare_fn = prepare_verbatim_string_literal)]
 pub struct VerbatimStringLiteralNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 4)]
+    #[verbatim]
     pub verbatim: Option<String>,
     #[wire(key = "_content")]
     #[slot(number = 0, capture = "content", word = 2)]
@@ -36585,13 +36585,13 @@ fn prepare_preproc_undef<N: PreprocUndefPrepare + ?Sized>(node: &mut N, overlay:
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::SHEBANG_DIRECTIVE, interior = "^#!(?<content>(?:[^\\x0A]*))$", affixes =("#!", ""), words = 4, fields = ShebangDirectiveFields, prepare = ShebangDirectivePrepare, view = ShebangDirectiveNodeRecord, prepare_fn = prepare_shebang_directive)]
+#[node(kind = kind::SHEBANG_DIRECTIVE, interior = "^#!(?<content>(?:[^\\x0A]*))$", affixes =("#!", ""), words = 3, fields = ShebangDirectiveFields, prepare = ShebangDirectivePrepare, view = ShebangDirectiveNodeRecord, prepare_fn = prepare_shebang_directive)]
 pub struct ShebangDirectiveNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 3)]
+    #[verbatim]
     pub verbatim: Option<String>,
     #[wire(key = "_content")]
     #[slot(number = 0, capture = "content", word = 2)]
@@ -36886,13 +36886,13 @@ fn prepare_integer_literal_arm3<N: IntegerLiteralArm3Prepare + ?Sized>(node: &mu
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::REAL_LITERAL_ARM1, interior = "^(?<integer>(?:(?:[0-9][0-9_]*[0-9]|[0-9])))\\.(?<fraction>(?:(?:[0-9][0-9_]*[0-9]|[0-9])))(?:(?<marker>e|E)?(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9][0-9_]*))?)?(?<content>(?:(?:[fFdDmM]))?)$", words = 9, fields = RealLiteralArm1Fields, prepare = RealLiteralArm1Prepare, view = RealLiteralArm1NodeRecord, prepare_fn = prepare_real_literal_arm1)]
+#[node(kind = kind::REAL_LITERAL_ARM1, interior = "^(?<integer>(?:(?:[0-9][0-9_]*[0-9]|[0-9])))\\.(?<fraction>(?:(?:[0-9][0-9_]*[0-9]|[0-9])))(?:(?<marker>e|E)?(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9][0-9_]*))?)?(?<content>(?:(?:[fFdDmM]))?)$", words = 8, fields = RealLiteralArm1Fields, prepare = RealLiteralArm1Prepare, view = RealLiteralArm1NodeRecord, prepare_fn = prepare_real_literal_arm1)]
 pub struct RealLiteralArm1Node {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 8)]
+    #[verbatim]
     pub verbatim: Option<String>,
     #[wire(key = "_integer")]
     #[slot(number = 0, capture = "integer", word = 2)]
@@ -36983,13 +36983,13 @@ fn prepare_real_literal_arm1<N: RealLiteralArm1Prepare + ?Sized>(node: &mut N, o
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::REAL_LITERAL_ARM2, interior = "^\\.(?<fraction>(?:(?:[0-9][0-9_]*[0-9]|[0-9])))(?:(?<marker>e|E)?(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9][0-9_]*))?)?(?<content>(?:(?:[fFdDmM]))?)$", words = 8, fields = RealLiteralArm2Fields, prepare = RealLiteralArm2Prepare, view = RealLiteralArm2NodeRecord, prepare_fn = prepare_real_literal_arm2)]
+#[node(kind = kind::REAL_LITERAL_ARM2, interior = "^\\.(?<fraction>(?:(?:[0-9][0-9_]*[0-9]|[0-9])))(?:(?<marker>e|E)?(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9][0-9_]*))?)?(?<content>(?:(?:[fFdDmM]))?)$", words = 7, fields = RealLiteralArm2Fields, prepare = RealLiteralArm2Prepare, view = RealLiteralArm2NodeRecord, prepare_fn = prepare_real_literal_arm2)]
 pub struct RealLiteralArm2Node {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 7)]
+    #[verbatim]
     pub verbatim: Option<String>,
     #[wire(key = "_fraction")]
     #[slot(number = 0, capture = "fraction", word = 2)]
@@ -37077,13 +37077,13 @@ fn prepare_real_literal_arm2<N: RealLiteralArm2Prepare + ?Sized>(node: &mut N, o
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::REAL_LITERAL_ARM3, interior = "^(?<integer>(?:(?:[0-9][0-9_]*[0-9]|[0-9])))(?<marker>e|E)(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9][0-9_]*))(?<content>(?:(?:[fFdDmM]))?)$", words = 8, fields = RealLiteralArm3Fields, prepare = RealLiteralArm3Prepare, view = RealLiteralArm3NodeRecord, prepare_fn = prepare_real_literal_arm3)]
+#[node(kind = kind::REAL_LITERAL_ARM3, interior = "^(?<integer>(?:(?:[0-9][0-9_]*[0-9]|[0-9])))(?<marker>e|E)(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9][0-9_]*))(?<content>(?:(?:[fFdDmM]))?)$", words = 7, fields = RealLiteralArm3Fields, prepare = RealLiteralArm3Prepare, view = RealLiteralArm3NodeRecord, prepare_fn = prepare_real_literal_arm3)]
 pub struct RealLiteralArm3Node {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 7)]
+    #[verbatim]
     pub verbatim: Option<String>,
     #[wire(key = "_integer")]
     #[slot(number = 0, capture = "integer", word = 2)]
@@ -37171,13 +37171,13 @@ fn prepare_real_literal_arm3<N: RealLiteralArm3Prepare + ?Sized>(node: &mut N, o
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::REAL_LITERAL_ARM4, interior = "^(?<integer>(?:(?:[0-9][0-9_]*[0-9]|[0-9])))(?<content>(?:[fFdDmM]))$", words = 5, fields = RealLiteralArm4Fields, prepare = RealLiteralArm4Prepare, view = RealLiteralArm4NodeRecord, prepare_fn = prepare_real_literal_arm4)]
+#[node(kind = kind::REAL_LITERAL_ARM4, interior = "^(?<integer>(?:(?:[0-9][0-9_]*[0-9]|[0-9])))(?<content>(?:[fFdDmM]))$", words = 4, fields = RealLiteralArm4Fields, prepare = RealLiteralArm4Prepare, view = RealLiteralArm4NodeRecord, prepare_fn = prepare_real_literal_arm4)]
 pub struct RealLiteralArm4Node {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 4)]
+    #[verbatim]
     pub verbatim: Option<String>,
     #[wire(key = "_integer")]
     #[slot(number = 0, capture = "integer", word = 2)]
@@ -37548,13 +37548,13 @@ fn prepare_escape_sequence_arm4<N: EscapeSequenceArm4Prepare + ?Sized>(node: &mu
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::COMMENT_ARM1, interior = "^//(?<content>(?:[^\\n\\r]*))$", affixes =("//", ""), words = 4, fields = CommentArm1Fields, prepare = CommentArm1Prepare, view = CommentArm1NodeRecord, prepare_fn = prepare_comment_arm1)]
+#[node(kind = kind::COMMENT_ARM1, interior = "^//(?<content>(?:[^\\n\\r]*))$", affixes =("//", ""), words = 3, fields = CommentArm1Fields, prepare = CommentArm1Prepare, view = CommentArm1NodeRecord, prepare_fn = prepare_comment_arm1)]
 pub struct CommentArm1Node {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 3)]
+    #[verbatim]
     pub verbatim: Option<String>,
     #[wire(key = "_content")]
     #[slot(number = 0, capture = "content", word = 2)]
@@ -37630,13 +37630,13 @@ fn prepare_comment_arm1<N: CommentArm1Prepare + ?Sized>(node: &mut N, overlay: &
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::COMMENT_ARM2, interior = "^/\\*(?<content>(?:[^*]*\\*+(?:[^/*][^*]*\\*+)*))/$", affixes =("/*", "/"), words = 4, fields = CommentArm2Fields, prepare = CommentArm2Prepare, view = CommentArm2NodeRecord, prepare_fn = prepare_comment_arm2)]
+#[node(kind = kind::COMMENT_ARM2, interior = "^/\\*(?<content>(?:[^*]*\\*+(?:[^/*][^*]*\\*+)*))/$", affixes =("/*", "/"), words = 3, fields = CommentArm2Fields, prepare = CommentArm2Prepare, view = CommentArm2NodeRecord, prepare_fn = prepare_comment_arm2)]
 pub struct CommentArm2Node {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 3)]
+    #[verbatim]
     pub verbatim: Option<String>,
     #[wire(key = "_content")]
     #[slot(number = 0, capture = "content", word = 2)]

@@ -204,6 +204,14 @@ export function recordSlot(holder: RecordPosition, word: number, route?: Link | 
 	return cellData(holder, slotCell(holder, word), word, 0, route);
 }
 
+export function opaqueTextOf(holder: RecordPosition, required?: number): string | undefined {
+	if (required !== undefined) {
+		const { words, start } = holderWords(holder, required + 1);
+		if (words[start + required] !== 0) return undefined;
+	}
+	return holder.$tree.arena!.opaqueText(holder.$at);
+}
+
 export function recordPresent(holder: RecordPosition, word: number): boolean {
 	return slotCell(holder, word).form !== 'absent';
 }

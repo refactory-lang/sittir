@@ -5,20 +5,20 @@
 //! type is held in its stamped one-word cell, a list in one naming the run
 //! of its items' one-word cells, and computes nothing else.
 //!
-//! A derived interior node accepts a one-word text cell for each capture
-//! and for the verbatim text a spelling outside its interior reads as:
+//! A derived interior node accepts a one-word text cell for each capture. The
+//! text a spelling outside its interior reads as has no cell:
 //!
 #![cfg_attr(not(feature = "napi-bindings"), doc = "```")]
 #![cfg_attr(feature = "napi-bindings", doc = "```ignore")]
 //! # const KIND: sittir_core::types::KindId = sittir_core::types::KindId(1);
 //! #[derive(sittir_core::Node)]
-//! #[node(kind = KIND, interior = "(?<value>.*)", words = 4)]
+//! #[node(kind = KIND, interior = "(?<value>.*)", words = 3)]
 //! struct Example {
 //!     #[wire(key = "$_layout")]
 //!     #[layout]
 //!     layout: Option<Box<sittir_core::layout::NodeLayout<sittir_core::trivia::TriviaText>>>,
 //!     #[wire(key = "$verbatim")]
-//!     #[slot(word = 3)]
+//!     #[verbatim]
 //!     verbatim: Option<String>,
 //!     #[wire(key = "_value")]
 //!     #[slot(number = 0, capture = "value", word = 2)]
@@ -33,13 +33,13 @@
 #![cfg_attr(feature = "napi-bindings", doc = "```ignore")]
 //! # const KIND: sittir_core::types::KindId = sittir_core::types::KindId(1);
 //! #[derive(sittir_core::Node)]
-//! #[node(kind = KIND, interior = "(?<value>.*)", words = 4)]
+//! #[node(kind = KIND, interior = "(?<value>.*)", words = 3)]
 //! struct Example {
 //!     #[wire(key = "$_layout")]
 //!     #[layout]
 //!     layout: Option<Box<sittir_core::layout::NodeLayout<sittir_core::trivia::TriviaText>>>,
 //!     #[wire(key = "$verbatim")]
-//!     #[slot(word = 3)]
+//!     #[verbatim]
 //!     verbatim: Option<String>,
 //!     #[wire(key = "_value")]
 //!     #[slot(number = 0, capture = "value", word = 2, run)]
@@ -53,13 +53,13 @@
 #![cfg_attr(feature = "napi-bindings", doc = "```ignore")]
 //! # const KIND: sittir_core::types::KindId = sittir_core::types::KindId(1);
 //! #[derive(sittir_core::Node)]
-//! #[node(kind = KIND, interior = "(?<value>.*)", words = 4)]
+//! #[node(kind = KIND, interior = "(?<value>.*)", words = 3)]
 //! struct Example {
 //!     #[wire(key = "$_layout")]
 //!     #[layout]
 //!     layout: Option<Box<sittir_core::layout::NodeLayout<sittir_core::trivia::TriviaText>>>,
 //!     #[wire(key = "$verbatim")]
-//!     #[slot(word = 3)]
+//!     #[verbatim]
 //!     verbatim: Option<String>,
 //!     #[wire(key = "_value")]
 //!     #[slot(number = 0, capture = "value", word = 1)]
