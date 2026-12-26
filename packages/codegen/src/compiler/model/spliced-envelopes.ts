@@ -17,6 +17,11 @@ export function splicedEnvelopeOf(slot: AssembledNonterminal, nodeMap: NodeMap):
 	return kind === undefined ? undefined : nodeMap.nodes.get(kind);
 }
 
+export function splicedDisplayOf(slot: AssembledNonterminal, nodeMap: NodeMap): AssembledNode | undefined {
+	const envelope = splicedEnvelopeOf(slot, nodeMap);
+	return envelope?.foldedInto ?? envelope;
+}
+
 function isMaterializedHiddenEnvelope(node: AssembledNode | undefined, exported: ReadonlySet<string>): node is AssembledEnvelope {
 	const nodeStorage = storageNodeOf(node);
 	return node !== undefined && nodeStorage instanceof AssembledEnvelope && node.modelType === 'envelope' && node.surfaceHidden && exported.has(node.kind) && node.irKey !== undefined && nodeStorage.slots.length === 1;

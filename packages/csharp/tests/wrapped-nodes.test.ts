@@ -18,11 +18,12 @@ describe.each(engines)('a node given where its wrapper goes ($nodeStorage storag
 		expect(String(alone)).toBe(String(build.recursivePattern({ type: 'A', propertyPatternClause: [build.subpattern({ pattern: one })] })));
 	});
 
-	it('takes no member in place of the members', () => {
+	it('takes one member alone as the list of members', () => {
 		const method = build.methodDeclaration({ returns: 'T', name: 'M', parameters: build.parameterList(), body: build.block() });
-		// @ts-expect-error a declaration list takes its members as arguments, and one alone is not the list
-		void (() => build.classDeclaration({ name: 'C', declarationListBody: method }));
-		expect(String(build.classDeclaration({ name: 'C', declarationListBody: build.declarationList(method) }))).toContain('T M');
+		const listed = String(build.classDeclaration({ name: 'C', declarationListBody: build.declarationList(method) }));
+		expect(listed).toContain('T M');
+		expect(String(build.classDeclaration({ name: 'C', declarationListBody: method }))).toBe(listed);
+		expect(String(build.classDeclaration({ name: 'C', declarationListBody: [method] }))).toBe(listed);
 	});
 
 	it('puts an expression into a collection element, as a node and as a text', () => {
