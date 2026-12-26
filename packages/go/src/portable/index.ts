@@ -30,7 +30,7 @@ export interface PortableIds {
 	'comment.block': TSKindId.CommentBlock;
 	'comment.line': TSKindId.CommentLine;
 	declaration:
-		| 291
+		| 297
 		| TSKindId.ConstDeclaration
 		| TSKindId.ConstSpecExplicit
 		| TSKindId.ConstSpecImplicit
@@ -83,7 +83,7 @@ export interface PortableIds {
 	'declaration.member.method.signature': TSKindId.MethodDeclaration | TSKindId.MethodElem;
 	'declaration.member.method.signature.private': TSKindId.MethodDeclaration | TSKindId.MethodElem;
 	'declaration.member.method.signature.public': TSKindId.MethodDeclaration | TSKindId.MethodElem;
-	'declaration.parameter': 291 | TSKindId.ParameterDeclaration | TSKindId.VariadicParameterDeclaration;
+	'declaration.parameter': 297 | TSKindId.ParameterDeclaration | TSKindId.VariadicParameterDeclaration;
 	'declaration.parameter.variadic': TSKindId.VariadicParameterDeclaration;
 	'declaration.type': TSKindId.TypeAlias | TSKindId.TypeDeclaration | TSKindId.TypeSpec;
 	'declaration.type.definition': TSKindId.TypeSpec;
@@ -477,7 +477,7 @@ export interface PortableIds {
 		| TSKindId.True;
 	'pattern.wildcard': TSKindId.BlankIdentifier;
 	statement:
-		| 291
+		| 297
 		| TSKindId.AssignmentStatementCompound
 		| TSKindId.AssignmentStatementPlain
 		| TSKindId.BinaryExpression
@@ -581,7 +581,7 @@ export interface PortableIds {
 	'statement.break': TSKindId.BreakStatement;
 	'statement.continue': TSKindId.ContinueStatement;
 	'statement.declaration':
-		| 291
+		| 297
 		| TSKindId.ConstDeclaration
 		| TSKindId.ConstSpecExplicit
 		| TSKindId.ConstSpecImplicit
@@ -685,7 +685,7 @@ export interface PortableIds {
 	'statement.switch': TSKindId.ExpressionSwitchStatement | TSKindId.TypeSwitchStatement;
 	'statement.switch.type': TSKindId.TypeSwitchStatement;
 	type:
-		| 297
+		| 303
 		| TSKindId.ArrayType
 		| TSKindId.BoolKeyword
 		| TSKindId.ChannelTypeBidirectional
@@ -761,7 +761,7 @@ export interface PortableIds {
 	'type.declaration': TSKindId.InterfaceType;
 	'type.declaration.interface': TSKindId.InterfaceType;
 	'type.expression':
-		| 297
+		| 303
 		| TSKindId.ArrayType
 		| TSKindId.FunctionType
 		| TSKindId.GenericType
@@ -789,7 +789,7 @@ export interface PortableIds {
 	'type.expression.function': TSKindId.FunctionType;
 	'type.expression.instantiation': TSKindId.GenericType;
 	'type.expression.parenthesized': TSKindId.ParenthesizedType;
-	'type.expression.reference': 297 | TSKindId.PointerType;
+	'type.expression.reference': 303 | TSKindId.PointerType;
 	'type.expression.unary': TSKindId.NegatedType;
 	'type.expression.unary.underlying': TSKindId.NegatedType;
 	'type.identifier': TSKindId.Identifier | TSKindId.Iota | TSKindId.QualifiedType;
@@ -3294,11 +3294,7 @@ declare module '../types.js' {
 		};
 	}
 	interface RangeClauseDefine {
-		readonly __slotModifiers__?: {
-			readonly key: 'imaginary';
-			readonly value: 'imaginary';
-			readonly iterable: 'imaginary';
-		};
+		readonly __slotModifiers__?: { readonly iterable: 'imaginary' };
 	}
 	interface SliceExpressionSimple {
 		readonly __slotModifiers__?: {

@@ -98,6 +98,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly varSpecs: Builders['buildVarSpecs'];
 	readonly typeSpecList: Builders['buildTypeSpecList'];
 	readonly typeSpecs: Builders['buildTypeSpecs'];
+	readonly identifierList: Builders['buildIdentifierList'];
 	readonly assignmentStatementPlain: Builders['buildAssignmentStatementPlain'];
 	readonly assignmentStatementCompound: Builders['buildAssignmentStatementCompound'];
 	readonly callExpressionAllocation: Builders['buildCallExpressionAllocation'];
@@ -493,6 +494,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		varSpecs: $at('buildVarSpecs'),
 		typeSpecList: $at('buildTypeSpecList'),
 		typeSpecs: $at('buildTypeSpecs'),
+		identifierList: $at('buildIdentifierList'),
 		assignmentStatementPlain: $at('buildAssignmentStatementPlain'),
 		assignmentStatementCompound: $at('buildAssignmentStatementCompound'),
 		callExpressionAllocation: $at('buildCallExpressionAllocation'),

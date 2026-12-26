@@ -53,7 +53,7 @@ const rows: [source: string, path: string, read: Record<string, unknown>, gone?:
 	[inFile('var (\n\ta = 1\n\tB int\n)'), 'declaration.variable', { declarators: [{ $path: 'declaration.variable.private', names: ['a'], values: [integer(1)] }, { $path: 'declaration.variable.public', names: ['B'], type: 'int' }] }],
 	[inFile('const (\n\tA int = iota\n\tB\n)'), 'declaration.constant', { declarators: [{ $path: 'declaration.constant.public', names: ['A'], type: 'int', values: ['iota'] }, { $path: 'declaration.constant.public', names: ['B'] }] }, ['constSpecGroup']],
 	[inFunction('iota, x := 0, 1'), 'declaration.variable', { names: ['iota', 'x'], values: [integer(0), integer(1)] }],
-	[inFunction('nil, true := a, b'), 'declaration.variable', { names: [{ $path: 'literal.null' }, { $path: 'literal.boolean.true', $value: true }], values: ['a', 'b'] }],
+	[inFunction('nil, true := a, b'), 'declaration.variable', { names: ['nil', 'true'], values: ['a', 'b'] }],
 	[inFunction('a, b := 1, g()'), 'declaration.variable', { names: ['a', 'b'], values: [integer(1), call('g')] }, ['left', 'right']],
 
 	[inFile('type A int'), 'declaration.type.list', { declarators: [{ $path: 'declaration.type.definition.public', name: 'A', value: 'int' }] }],
@@ -75,7 +75,7 @@ const rows: [source: string, path: string, read: Record<string, unknown>, gone?:
 	[inFunction('switch v := g(); v {\ncase 1, 2:\n\th()\ndefault:\n\ti()\n}'), 'statement.switch', { initializer: { $path: 'declaration.variable' }, value: 'v', cases: [{ $path: 'clause.case.switch', labels: [integer(1), integer(2)], statements: [call('h')] }, { $path: 'clause.case.switch', labels: ['default'], statements: [call('i')] }] }],
 	[inFunction('switch {\ncase a:\n\tfallthrough\ncase b:\n}'), 'statement.switch', { cases: [{ labels: ['a'], statements: ['fallthrough'] }, { labels: ['b'], statements: [] }] }, ['value']],
 	[inFunction('switch v := x.(type) {\ncase int, string:\n\tg(v)\n}'), 'statement.switch.type', { name: 'v', value: 'x', cases: [{ $path: 'clause.case.switch', labels: ['int', 'string'], statements: [call('g', 'v')] }] }, ['alias']],
-	[inFunction('switch nil := x.(type) {\ncase int:\n}'), 'statement.switch.type', { name: { $path: 'literal.null' }, value: 'x' }],
+	[inFunction('switch nil := x.(type) {\ncase int:\n}'), 'statement.switch.type', { name: 'nil', value: 'x' }],
 	[inFunction('select {\ncase iota, ok := <-c:\n}'), 'declaration.variable', { names: ['iota', 'ok'] }],
 	[inFunction('select {\ncase v := <-c:\n\tg(v)\ncase d <- 1:\ncase <-e:\ndefault:\n\th()\n}'), 'statement.select', { cases: [{ $path: 'clause.case.select', communication: { $path: 'declaration.variable', names: ['v'], values: [{ $path: 'expression.unary.receive', argument: 'c' }] }, statements: [call('g', 'v')] }, { communication: { $path: 'statement.send', channel: 'd', value: integer(1) }, statements: [] }, { communication: { $path: 'expression.unary.receive', argument: 'e' } }, { statements: [call('h')] }] }],
 	[inFunction('L:\n\tfor {\n\t\tbreak L\n\t\tcontinue L\n\t\tgoto L\n\t}'), 'statement.labeled', { label: 'L', body: { $path: 'statement.loop', statements: [{ $path: 'statement.break', label: 'L' }, { $path: 'statement.continue', label: 'L' }, { $path: 'statement.goto', label: 'L' }] } }],

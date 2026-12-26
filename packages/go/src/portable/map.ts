@@ -6,13 +6,13 @@ import type * as T from '../types.js';
 import type { TSKindId } from '../kinds.js';
 import type { PortableTexts } from './index.js';
 
-export type ParameterDeclaration$291 = {
+export type ParameterDeclaration$297 = {
 	readonly $type: TSKindId.ParameterDeclaration;
 	readonly names: () => readonly [];
 	readonly type: () => T.SimpleType;
 };
 
-export type PointerType$297 = {
+export type PointerType$303 = {
 	readonly $type: TSKindId.PointerType;
 	readonly type: () =>
 		| T.Identifier
@@ -115,8 +115,7 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatHex.Parsed
 				| T.ImaginaryLiteralFloatLeadingPoint.Parsed
 				| T.ImaginaryLiteralFloatPoint.Parsed
-				| T.ImaginaryLiteralFloatScientific.Parsed
-				| T.ReceiveStatementDefine.Parsed;
+				| T.ImaginaryLiteralFloatScientific.Parsed;
 			readonly statements:
 				| V.Read<GoMap, 'declaration.constant', 'const_declaration'>
 				| V.Read<GoMap, 'declaration.type.list'>
@@ -224,9 +223,7 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatHex.Parsed
 				| T.ImaginaryLiteralFloatLeadingPoint.Parsed
 				| T.ImaginaryLiteralFloatPoint.Parsed
-				| T.ImaginaryLiteralFloatScientific.Parsed
-				| T.ShortVarDeclaration.Parsed
-				| T.TypeSwitchStatement.Parsed;
+				| T.ImaginaryLiteralFloatScientific.Parsed;
 			readonly $forms: V.Form<never, 'communication'> | V.Form<'communication'>;
 		};
 		readonly 'clause.case.switch': {
@@ -451,9 +448,7 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatHex.Parsed
 				| T.ImaginaryLiteralFloatLeadingPoint.Parsed
 				| T.ImaginaryLiteralFloatPoint.Parsed
-				| T.ImaginaryLiteralFloatScientific.Parsed
-				| T.ShortVarDeclaration.Parsed
-				| T.TypeSwitchStatement.Parsed;
+				| T.ImaginaryLiteralFloatScientific.Parsed;
 			readonly $forms: V.Form<never, never, { readonly labels: ['default'] }> | V.Form<never, never, {}, 'labels'>;
 			readonly $arms: {
 				readonly default_case: V.Form<never, never, { readonly labels: ['default'] }>;
@@ -1084,9 +1079,7 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatHex.Parsed
 				| T.ImaginaryLiteralFloatLeadingPoint.Parsed
 				| T.ImaginaryLiteralFloatPoint.Parsed
-				| T.ImaginaryLiteralFloatScientific.Parsed
-				| T.ShortVarDeclaration.Parsed
-				| T.TypeSwitchStatement.Parsed;
+				| T.ImaginaryLiteralFloatScientific.Parsed;
 			readonly typeParameters: V.Read<GoMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name'>;
 		};
@@ -1203,9 +1196,7 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatHex.Parsed
 				| T.ImaginaryLiteralFloatLeadingPoint.Parsed
 				| T.ImaginaryLiteralFloatPoint.Parsed
-				| T.ImaginaryLiteralFloatScientific.Parsed
-				| T.ShortVarDeclaration.Parsed
-				| T.TypeSwitchStatement.Parsed;
+				| T.ImaginaryLiteralFloatScientific.Parsed;
 			readonly typeParameters: V.Read<GoMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name'>;
 		};
@@ -1322,9 +1313,7 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatHex.Parsed
 				| T.ImaginaryLiteralFloatLeadingPoint.Parsed
 				| T.ImaginaryLiteralFloatPoint.Parsed
-				| T.ImaginaryLiteralFloatScientific.Parsed
-				| T.ShortVarDeclaration.Parsed
-				| T.TypeSwitchStatement.Parsed;
+				| T.ImaginaryLiteralFloatScientific.Parsed;
 			readonly typeParameters: V.Read<GoMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name'>;
 		};
@@ -1441,9 +1430,7 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatHex.Parsed
 				| T.ImaginaryLiteralFloatLeadingPoint.Parsed
 				| T.ImaginaryLiteralFloatPoint.Parsed
-				| T.ImaginaryLiteralFloatScientific.Parsed
-				| T.ShortVarDeclaration.Parsed
-				| T.TypeSwitchStatement.Parsed;
+				| T.ImaginaryLiteralFloatScientific.Parsed;
 			readonly typeParameters: V.Read<GoMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name'>;
 		};
@@ -1560,9 +1547,7 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatHex.Parsed
 				| T.ImaginaryLiteralFloatLeadingPoint.Parsed
 				| T.ImaginaryLiteralFloatPoint.Parsed
-				| T.ImaginaryLiteralFloatScientific.Parsed
-				| T.ShortVarDeclaration.Parsed
-				| T.TypeSwitchStatement.Parsed;
+				| T.ImaginaryLiteralFloatScientific.Parsed;
 			readonly typeParameters: V.Read<GoMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name'>;
 		};
@@ -1679,9 +1664,7 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatHex.Parsed
 				| T.ImaginaryLiteralFloatLeadingPoint.Parsed
 				| T.ImaginaryLiteralFloatPoint.Parsed
-				| T.ImaginaryLiteralFloatScientific.Parsed
-				| T.ShortVarDeclaration.Parsed
-				| T.TypeSwitchStatement.Parsed;
+				| T.ImaginaryLiteralFloatScientific.Parsed;
 			readonly typeParameters: V.Read<GoMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name'>;
 		};
@@ -2011,9 +1994,7 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatHex.Parsed
 				| T.ImaginaryLiteralFloatLeadingPoint.Parsed
 				| T.ImaginaryLiteralFloatPoint.Parsed
-				| T.ImaginaryLiteralFloatScientific.Parsed
-				| T.ShortVarDeclaration.Parsed
-				| T.TypeSwitchStatement.Parsed;
+				| T.ImaginaryLiteralFloatScientific.Parsed;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.member.method.private': {
@@ -2130,9 +2111,7 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatHex.Parsed
 				| T.ImaginaryLiteralFloatLeadingPoint.Parsed
 				| T.ImaginaryLiteralFloatPoint.Parsed
-				| T.ImaginaryLiteralFloatScientific.Parsed
-				| T.ShortVarDeclaration.Parsed
-				| T.TypeSwitchStatement.Parsed;
+				| T.ImaginaryLiteralFloatScientific.Parsed;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.member.method.public': {
@@ -2249,9 +2228,7 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatHex.Parsed
 				| T.ImaginaryLiteralFloatLeadingPoint.Parsed
 				| T.ImaginaryLiteralFloatPoint.Parsed
-				| T.ImaginaryLiteralFloatScientific.Parsed
-				| T.ShortVarDeclaration.Parsed
-				| T.TypeSwitchStatement.Parsed;
+				| T.ImaginaryLiteralFloatScientific.Parsed;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.member.method.signature': {
@@ -2368,9 +2345,7 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatHex.Parsed
 				| T.ImaginaryLiteralFloatLeadingPoint.Parsed
 				| T.ImaginaryLiteralFloatPoint.Parsed
-				| T.ImaginaryLiteralFloatScientific.Parsed
-				| T.ShortVarDeclaration.Parsed
-				| T.TypeSwitchStatement.Parsed;
+				| T.ImaginaryLiteralFloatScientific.Parsed;
 			readonly $forms: V.Form<'name'> | V.Form<'name', 'receiver'>;
 			readonly $arms: {
 				readonly method_declaration: V.Form<'name'>;
@@ -2491,9 +2466,7 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatHex.Parsed
 				| T.ImaginaryLiteralFloatLeadingPoint.Parsed
 				| T.ImaginaryLiteralFloatPoint.Parsed
-				| T.ImaginaryLiteralFloatScientific.Parsed
-				| T.ShortVarDeclaration.Parsed
-				| T.TypeSwitchStatement.Parsed;
+				| T.ImaginaryLiteralFloatScientific.Parsed;
 			readonly $forms: V.Form<'name'> | V.Form<'name', 'receiver'>;
 			readonly $arms: {
 				readonly method_declaration: V.Form<'name'>;
@@ -2614,9 +2587,7 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatHex.Parsed
 				| T.ImaginaryLiteralFloatLeadingPoint.Parsed
 				| T.ImaginaryLiteralFloatPoint.Parsed
-				| T.ImaginaryLiteralFloatScientific.Parsed
-				| T.ShortVarDeclaration.Parsed
-				| T.TypeSwitchStatement.Parsed;
+				| T.ImaginaryLiteralFloatScientific.Parsed;
 			readonly $forms: V.Form<'name'> | V.Form<'name', 'receiver'>;
 			readonly $arms: {
 				readonly method_declaration: V.Form<'name'>;
@@ -3436,13 +3407,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'declaration.variable', 'var_spec_inferred' | 'var_spec_typed'>
 				| V.Read<GoMap, 'declaration.variable.private'>
 				| V.Read<GoMap, 'declaration.variable.public'>;
-			readonly names:
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
-				| V.Read<GoMap, 'literal.boolean.false'>
-				| V.Read<GoMap, 'literal.boolean.true'>
-				| V.Read<GoMap, 'literal.null'>
-				| 'iota';
+			readonly names: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
 			readonly type:
 				| V.Read<GoMap, 'identifier'>
 				| V.Text<GoMap, 'identifier'>
@@ -3566,18 +3531,8 @@ export interface GoMap extends V.GrammarMap {
 				readonly receive_statement_define: V.Form<never, 'declarators' | 'type', {}, 'names' | 'values'>;
 				readonly short_var_declaration: V.Form<never, 'declarators' | 'type', {}, 'names' | 'values'>;
 				readonly var_declaration: V.Form<'declarators', 'names' | 'type' | 'values'>;
-				readonly var_spec_inferred: V.Form<
-					never,
-					'declarators' | 'type',
-					{ readonly names: (V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>)[] },
-					'names' | 'values'
-				>;
-				readonly var_spec_typed: V.Form<
-					'type',
-					'declarators',
-					{ readonly names: (V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>)[] },
-					'names'
-				>;
+				readonly var_spec_inferred: V.Form<never, 'declarators' | 'type', {}, 'names' | 'values'>;
+				readonly var_spec_typed: V.Form<'type', 'declarators', {}, 'names'>;
 			};
 		};
 		readonly 'declaration.variable.private': {
@@ -9765,9 +9720,7 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatHex.Parsed
 				| T.ImaginaryLiteralFloatLeadingPoint.Parsed
 				| T.ImaginaryLiteralFloatPoint.Parsed
-				| T.ImaginaryLiteralFloatScientific.Parsed
-				| T.ShortVarDeclaration.Parsed
-				| T.TypeSwitchStatement.Parsed;
+				| T.ImaginaryLiteralFloatScientific.Parsed;
 		};
 		readonly 'expression.instantiation': {
 			readonly function:
@@ -11288,9 +11241,7 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatLeadingPoint.Parsed
 				| T.ImaginaryLiteralFloatPoint.Parsed
 				| T.ImaginaryLiteralFloatScientific.Parsed
-				| T.MethodDeclaration.Parsed
-				| T.ShortVarDeclaration.Parsed
-				| T.TypeSwitchStatement.Parsed;
+				| T.MethodDeclaration.Parsed;
 		};
 		readonly identifier: {
 			readonly $text: PortableTexts['identifier'];
@@ -11478,9 +11429,7 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatHex.Parsed
 				| T.ImaginaryLiteralFloatLeadingPoint.Parsed
 				| T.ImaginaryLiteralFloatPoint.Parsed
-				| T.ImaginaryLiteralFloatScientific.Parsed
-				| T.ShortVarDeclaration.Parsed
-				| T.TypeSwitchStatement.Parsed;
+				| T.ImaginaryLiteralFloatScientific.Parsed;
 		};
 		readonly 'statement.break': {
 			readonly label: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
@@ -11752,9 +11701,7 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatHex.Parsed
 				| T.ImaginaryLiteralFloatLeadingPoint.Parsed
 				| T.ImaginaryLiteralFloatPoint.Parsed
-				| T.ImaginaryLiteralFloatScientific.Parsed
-				| T.ShortVarDeclaration.Parsed
-				| T.TypeSwitchStatement.Parsed;
+				| T.ImaginaryLiteralFloatScientific.Parsed;
 			readonly condition:
 				| V.Read<GoMap, 'expression.binary.arithmetic.add'>
 				| V.Read<GoMap, 'expression.binary.arithmetic.divide'>
@@ -11910,8 +11857,7 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatHex.Parsed
 				| T.ImaginaryLiteralFloatLeadingPoint.Parsed
 				| T.ImaginaryLiteralFloatPoint.Parsed
-				| T.ImaginaryLiteralFloatScientific.Parsed
-				| T.ShortVarDeclaration.Parsed;
+				| T.ImaginaryLiteralFloatScientific.Parsed;
 			readonly statements:
 				| V.Read<GoMap, 'declaration.constant', 'const_declaration'>
 				| V.Read<GoMap, 'declaration.type.list'>
@@ -12019,9 +11965,7 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatHex.Parsed
 				| T.ImaginaryLiteralFloatLeadingPoint.Parsed
 				| T.ImaginaryLiteralFloatPoint.Parsed
-				| T.ImaginaryLiteralFloatScientific.Parsed
-				| T.ShortVarDeclaration.Parsed
-				| T.TypeSwitchStatement.Parsed;
+				| T.ImaginaryLiteralFloatScientific.Parsed;
 			readonly $forms: V.Form<'condition'>;
 		};
 		readonly 'statement.import': {
@@ -12136,9 +12080,7 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatHex.Parsed
 				| T.ImaginaryLiteralFloatLeadingPoint.Parsed
 				| T.ImaginaryLiteralFloatPoint.Parsed
-				| T.ImaginaryLiteralFloatScientific.Parsed
-				| T.ShortVarDeclaration.Parsed
-				| T.TypeSwitchStatement.Parsed;
+				| T.ImaginaryLiteralFloatScientific.Parsed;
 			readonly label: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
 			readonly $forms: V.Form<'label', 'body'> | V.Form<'body' | 'label'>;
 			readonly $arms: { readonly labeled_statement: V.Form<'body' | 'label'> };
@@ -12251,9 +12193,7 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatHex.Parsed
 				| T.ImaginaryLiteralFloatLeadingPoint.Parsed
 				| T.ImaginaryLiteralFloatPoint.Parsed
-				| T.ImaginaryLiteralFloatScientific.Parsed
-				| T.ShortVarDeclaration.Parsed
-				| T.TypeSwitchStatement.Parsed;
+				| T.ImaginaryLiteralFloatScientific.Parsed;
 		};
 		readonly 'statement.loop.counted': {
 			readonly condition:
@@ -12411,8 +12351,7 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatHex.Parsed
 				| T.ImaginaryLiteralFloatLeadingPoint.Parsed
 				| T.ImaginaryLiteralFloatPoint.Parsed
-				| T.ImaginaryLiteralFloatScientific.Parsed
-				| T.ShortVarDeclaration.Parsed;
+				| T.ImaginaryLiteralFloatScientific.Parsed;
 			readonly initializer:
 				| V.Read<GoMap, 'declaration.variable', 'short_var_declaration'>
 				| V.Read<GoMap, 'expression.assignment'>
@@ -12498,8 +12437,7 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatHex.Parsed
 				| T.ImaginaryLiteralFloatLeadingPoint.Parsed
 				| T.ImaginaryLiteralFloatPoint.Parsed
-				| T.ImaginaryLiteralFloatScientific.Parsed
-				| T.ShortVarDeclaration.Parsed;
+				| T.ImaginaryLiteralFloatScientific.Parsed;
 			readonly statements:
 				| V.Read<GoMap, 'declaration.constant', 'const_declaration'>
 				| V.Read<GoMap, 'declaration.type.list'>
@@ -12607,9 +12545,7 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatHex.Parsed
 				| T.ImaginaryLiteralFloatLeadingPoint.Parsed
 				| T.ImaginaryLiteralFloatPoint.Parsed
-				| T.ImaginaryLiteralFloatScientific.Parsed
-				| T.ShortVarDeclaration.Parsed
-				| T.TypeSwitchStatement.Parsed;
+				| T.ImaginaryLiteralFloatScientific.Parsed;
 		};
 		readonly 'statement.loop.for_each': {
 			readonly iterable:
@@ -12859,9 +12795,7 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatHex.Parsed
 				| T.ImaginaryLiteralFloatLeadingPoint.Parsed
 				| T.ImaginaryLiteralFloatPoint.Parsed
-				| T.ImaginaryLiteralFloatScientific.Parsed
-				| T.ShortVarDeclaration.Parsed
-				| T.TypeSwitchStatement.Parsed;
+				| T.ImaginaryLiteralFloatScientific.Parsed;
 			readonly value:
 				| V.Read<GoMap, 'expression.binary.arithmetic.add'>
 				| V.Read<GoMap, 'expression.binary.arithmetic.divide'>
@@ -13112,9 +13046,7 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatHex.Parsed
 				| T.ImaginaryLiteralFloatLeadingPoint.Parsed
 				| T.ImaginaryLiteralFloatPoint.Parsed
-				| T.ImaginaryLiteralFloatScientific.Parsed
-				| T.ShortVarDeclaration.Parsed
-				| T.TypeSwitchStatement.Parsed;
+				| T.ImaginaryLiteralFloatScientific.Parsed;
 			readonly $forms: V.Form<'condition'>;
 		};
 		readonly 'statement.return': {
@@ -13422,8 +13354,7 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatHex.Parsed
 				| T.ImaginaryLiteralFloatLeadingPoint.Parsed
 				| T.ImaginaryLiteralFloatPoint.Parsed
-				| T.ImaginaryLiteralFloatScientific.Parsed
-				| T.ShortVarDeclaration.Parsed;
+				| T.ImaginaryLiteralFloatScientific.Parsed;
 			readonly value:
 				| V.Read<GoMap, 'expression.binary.arithmetic.add'>
 				| V.Read<GoMap, 'expression.binary.arithmetic.divide'>
@@ -13582,15 +13513,8 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatHex.Parsed
 				| T.ImaginaryLiteralFloatLeadingPoint.Parsed
 				| T.ImaginaryLiteralFloatPoint.Parsed
-				| T.ImaginaryLiteralFloatScientific.Parsed
-				| T.ShortVarDeclaration.Parsed;
-			readonly name:
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
-				| V.Read<GoMap, 'literal.boolean.false'>
-				| V.Read<GoMap, 'literal.boolean.true'>
-				| V.Read<GoMap, 'literal.null'>
-				| 'iota';
+				| T.ImaginaryLiteralFloatScientific.Parsed;
+			readonly name: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
 			readonly value:
 				| V.Read<GoMap, 'expression.binary.arithmetic.add'>
 				| V.Read<GoMap, 'expression.binary.arithmetic.divide'>
@@ -15009,13 +14933,12 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'declaration.type.type_alias': { readonly typeParameters: 'declaration.type_parameter' };
 		readonly 'declaration.type.type_alias.private': { readonly typeParameters: 'declaration.type_parameter' };
 		readonly 'declaration.type.type_alias.public': { readonly typeParameters: 'declaration.type_parameter' };
-		readonly 'declaration.variable': { readonly names: 'literal.null' };
 		readonly 'expression.call.member': { readonly callee: 'expression.member' };
 		readonly 'expression.collection.map': { readonly type: 'type.expression.collection.map' };
 		readonly 'expression.function': { readonly results: 'declaration.parameter' };
 		readonly 'statement.select': { readonly cases: 'clause.case.select' };
 		readonly 'statement.switch': { readonly cases: 'clause.case.switch' };
-		readonly 'statement.switch.type': { readonly cases: 'clause.case.switch'; readonly name: 'literal.null' };
+		readonly 'statement.switch.type': { readonly cases: 'clause.case.switch' };
 		readonly 'type.expression.function': { readonly results: 'declaration.parameter' };
 		readonly 'type.expression.instantiation': { readonly type: 'identifier.qualified' };
 	};
@@ -15023,121 +14946,121 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'declaration.function': {
 			readonly results: {
 				readonly 'declaration.parameter':
-					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$291['$type'] }>
-					| SupertypeSurface<ParameterDeclaration$291, T.BoundByKindId>
-					| SupertypeSurface<ParameterDeclaration$291, T.ParsedByKindId>;
+					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$297['$type'] }>
+					| SupertypeSurface<ParameterDeclaration$297, T.BoundByKindId>
+					| SupertypeSurface<ParameterDeclaration$297, T.ParsedByKindId>;
 			};
 		};
 		readonly 'declaration.function.private': {
 			readonly results: {
 				readonly 'declaration.parameter':
-					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$291['$type'] }>
-					| SupertypeSurface<ParameterDeclaration$291, T.BoundByKindId>
-					| SupertypeSurface<ParameterDeclaration$291, T.ParsedByKindId>;
+					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$297['$type'] }>
+					| SupertypeSurface<ParameterDeclaration$297, T.BoundByKindId>
+					| SupertypeSurface<ParameterDeclaration$297, T.ParsedByKindId>;
 			};
 		};
 		readonly 'declaration.function.public': {
 			readonly results: {
 				readonly 'declaration.parameter':
-					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$291['$type'] }>
-					| SupertypeSurface<ParameterDeclaration$291, T.BoundByKindId>
-					| SupertypeSurface<ParameterDeclaration$291, T.ParsedByKindId>;
+					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$297['$type'] }>
+					| SupertypeSurface<ParameterDeclaration$297, T.BoundByKindId>
+					| SupertypeSurface<ParameterDeclaration$297, T.ParsedByKindId>;
 			};
 		};
 		readonly 'declaration.function.signature': {
 			readonly results: {
 				readonly 'declaration.parameter':
-					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$291['$type'] }>
-					| SupertypeSurface<ParameterDeclaration$291, T.BoundByKindId>
-					| SupertypeSurface<ParameterDeclaration$291, T.ParsedByKindId>;
+					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$297['$type'] }>
+					| SupertypeSurface<ParameterDeclaration$297, T.BoundByKindId>
+					| SupertypeSurface<ParameterDeclaration$297, T.ParsedByKindId>;
 			};
 		};
 		readonly 'declaration.function.signature.private': {
 			readonly results: {
 				readonly 'declaration.parameter':
-					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$291['$type'] }>
-					| SupertypeSurface<ParameterDeclaration$291, T.BoundByKindId>
-					| SupertypeSurface<ParameterDeclaration$291, T.ParsedByKindId>;
+					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$297['$type'] }>
+					| SupertypeSurface<ParameterDeclaration$297, T.BoundByKindId>
+					| SupertypeSurface<ParameterDeclaration$297, T.ParsedByKindId>;
 			};
 		};
 		readonly 'declaration.function.signature.public': {
 			readonly results: {
 				readonly 'declaration.parameter':
-					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$291['$type'] }>
-					| SupertypeSurface<ParameterDeclaration$291, T.BoundByKindId>
-					| SupertypeSurface<ParameterDeclaration$291, T.ParsedByKindId>;
+					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$297['$type'] }>
+					| SupertypeSurface<ParameterDeclaration$297, T.BoundByKindId>
+					| SupertypeSurface<ParameterDeclaration$297, T.ParsedByKindId>;
 			};
 		};
 		readonly 'declaration.member.field': {
 			readonly type: {
 				readonly 'type.expression.reference':
-					| Exclude<GoMap['nodes']['type.expression.reference'], { readonly $type: PointerType$297['$type'] }>
-					| SupertypeSurface<PointerType$297, T.BoundByKindId>
-					| SupertypeSurface<PointerType$297, T.ParsedByKindId>;
+					| Exclude<GoMap['nodes']['type.expression.reference'], { readonly $type: PointerType$303['$type'] }>
+					| SupertypeSurface<PointerType$303, T.BoundByKindId>
+					| SupertypeSurface<PointerType$303, T.ParsedByKindId>;
 			};
 		};
 		readonly 'declaration.member.method': {
 			readonly results: {
 				readonly 'declaration.parameter':
-					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$291['$type'] }>
-					| SupertypeSurface<ParameterDeclaration$291, T.BoundByKindId>
-					| SupertypeSurface<ParameterDeclaration$291, T.ParsedByKindId>;
+					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$297['$type'] }>
+					| SupertypeSurface<ParameterDeclaration$297, T.BoundByKindId>
+					| SupertypeSurface<ParameterDeclaration$297, T.ParsedByKindId>;
 			};
 		};
 		readonly 'declaration.member.method.private': {
 			readonly results: {
 				readonly 'declaration.parameter':
-					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$291['$type'] }>
-					| SupertypeSurface<ParameterDeclaration$291, T.BoundByKindId>
-					| SupertypeSurface<ParameterDeclaration$291, T.ParsedByKindId>;
+					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$297['$type'] }>
+					| SupertypeSurface<ParameterDeclaration$297, T.BoundByKindId>
+					| SupertypeSurface<ParameterDeclaration$297, T.ParsedByKindId>;
 			};
 		};
 		readonly 'declaration.member.method.public': {
 			readonly results: {
 				readonly 'declaration.parameter':
-					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$291['$type'] }>
-					| SupertypeSurface<ParameterDeclaration$291, T.BoundByKindId>
-					| SupertypeSurface<ParameterDeclaration$291, T.ParsedByKindId>;
+					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$297['$type'] }>
+					| SupertypeSurface<ParameterDeclaration$297, T.BoundByKindId>
+					| SupertypeSurface<ParameterDeclaration$297, T.ParsedByKindId>;
 			};
 		};
 		readonly 'declaration.member.method.signature': {
 			readonly results: {
 				readonly 'declaration.parameter':
-					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$291['$type'] }>
-					| SupertypeSurface<ParameterDeclaration$291, T.BoundByKindId>
-					| SupertypeSurface<ParameterDeclaration$291, T.ParsedByKindId>;
+					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$297['$type'] }>
+					| SupertypeSurface<ParameterDeclaration$297, T.BoundByKindId>
+					| SupertypeSurface<ParameterDeclaration$297, T.ParsedByKindId>;
 			};
 		};
 		readonly 'declaration.member.method.signature.private': {
 			readonly results: {
 				readonly 'declaration.parameter':
-					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$291['$type'] }>
-					| SupertypeSurface<ParameterDeclaration$291, T.BoundByKindId>
-					| SupertypeSurface<ParameterDeclaration$291, T.ParsedByKindId>;
+					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$297['$type'] }>
+					| SupertypeSurface<ParameterDeclaration$297, T.BoundByKindId>
+					| SupertypeSurface<ParameterDeclaration$297, T.ParsedByKindId>;
 			};
 		};
 		readonly 'declaration.member.method.signature.public': {
 			readonly results: {
 				readonly 'declaration.parameter':
-					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$291['$type'] }>
-					| SupertypeSurface<ParameterDeclaration$291, T.BoundByKindId>
-					| SupertypeSurface<ParameterDeclaration$291, T.ParsedByKindId>;
+					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$297['$type'] }>
+					| SupertypeSurface<ParameterDeclaration$297, T.BoundByKindId>
+					| SupertypeSurface<ParameterDeclaration$297, T.ParsedByKindId>;
 			};
 		};
 		readonly 'expression.function': {
 			readonly results: {
 				readonly 'declaration.parameter':
-					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$291['$type'] }>
-					| SupertypeSurface<ParameterDeclaration$291, T.BoundByKindId>
-					| SupertypeSurface<ParameterDeclaration$291, T.ParsedByKindId>;
+					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$297['$type'] }>
+					| SupertypeSurface<ParameterDeclaration$297, T.BoundByKindId>
+					| SupertypeSurface<ParameterDeclaration$297, T.ParsedByKindId>;
 			};
 		};
 		readonly 'type.expression.function': {
 			readonly results: {
 				readonly 'declaration.parameter':
-					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$291['$type'] }>
-					| SupertypeSurface<ParameterDeclaration$291, T.BoundByKindId>
-					| SupertypeSurface<ParameterDeclaration$291, T.ParsedByKindId>;
+					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$297['$type'] }>
+					| SupertypeSurface<ParameterDeclaration$297, T.BoundByKindId>
+					| SupertypeSurface<ParameterDeclaration$297, T.ParsedByKindId>;
 			};
 		};
 	};
@@ -17194,11 +17117,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'declaration.variable': 'variable';
 				readonly 'declaration.variable.private': 'private';
 				readonly 'declaration.variable.public': 'public';
-			};
-			readonly names: {
-				readonly 'literal.boolean.false': 'false';
-				readonly 'literal.boolean.true': 'true';
-				readonly 'literal.null': 'null';
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
@@ -25150,11 +25068,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 				readonly 'statement.send': 'send';
-			};
-			readonly name: {
-				readonly 'literal.boolean.false': 'false';
-				readonly 'literal.boolean.true': 'true';
-				readonly 'literal.null': 'null';
 			};
 			readonly value: {
 				readonly 'expression.binary.arithmetic.add': 'add';

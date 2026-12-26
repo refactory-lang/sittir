@@ -112,6 +112,7 @@ export {
 	coerceToVarSpecs as buildVarSpecs,
 	coerceToTypeSpecList as buildTypeSpecList,
 	coerceToTypeSpecs as buildTypeSpecs,
+	coerceToIdentifierList as buildIdentifierList,
 	coerceToAssignmentStatementPlain as buildAssignmentStatementPlain,
 	coerceToAssignmentStatementCompound as buildAssignmentStatementCompound,
 	coerceToCallExpressionAllocation as buildCallExpressionAllocation,

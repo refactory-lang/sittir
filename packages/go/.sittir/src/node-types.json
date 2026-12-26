@@ -1451,6 +1451,11 @@
     "fields": {}
   },
   {
+    "type": "false",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "field_declaration_embedded",
     "named": true,
     "fields": {
@@ -1904,6 +1909,22 @@
     }
   },
   {
+    "type": "identifier_list",
+    "named": true,
+    "fields": {
+      "identifier": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "if_statement",
     "named": true,
     "fields": {
@@ -2180,6 +2201,11 @@
     }
   },
   {
+    "type": "iota",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "keyed_element",
     "named": true,
     "fields": {
@@ -2441,6 +2467,11 @@
     }
   },
   {
+    "type": "nil",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "package_clause",
     "named": true,
     "fields": {
@@ -2694,7 +2725,7 @@
         "required": true,
         "types": [
           {
-            "type": "_expression",
+            "type": "identifier",
             "named": true
           }
         ]
@@ -2704,7 +2735,7 @@
         "required": false,
         "types": [
           {
-            "type": "_expression",
+            "type": "identifier",
             "named": true
           }
         ]
@@ -2791,7 +2822,7 @@
         "required": true,
         "types": [
           {
-            "type": "expression_list",
+            "type": "identifier_list",
             "named": true
           }
         ]
@@ -2905,7 +2936,7 @@
         "required": true,
         "types": [
           {
-            "type": "expression_list",
+            "type": "identifier_list",
             "named": true
           }
         ]
@@ -3189,6 +3220,11 @@
         ]
       }
     }
+  },
+  {
+    "type": "true",
+    "named": true,
+    "fields": {}
   },
   {
     "type": "type_alias",
@@ -3719,7 +3755,7 @@
         "required": false,
         "types": [
           {
-            "type": "expression_list",
+            "type": "identifier",
             "named": true
           }
         ]
@@ -4236,7 +4272,7 @@
   },
   {
     "type": "false",
-    "named": true
+    "named": false
   },
   {
     "type": "float32",
@@ -4372,7 +4408,7 @@
   },
   {
     "type": "iota",
-    "named": true
+    "named": false
   },
   {
     "type": "line_break",
@@ -4384,7 +4420,7 @@
   },
   {
     "type": "nil",
-    "named": true
+    "named": false
   },
   {
     "type": "package",
@@ -4452,7 +4488,7 @@
   },
   {
     "type": "true",
-    "named": true
+    "named": false
   },
   {
     "type": "type",

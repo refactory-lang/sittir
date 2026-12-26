@@ -885,7 +885,10 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('define builds the parent', () => {
 			const node = ir.receiveStatement.define({
-				names: [{ $type: TSKindId.Identifier, text: 'test' } as never],
+				names: {
+					$type: TSKindId.IdentifierList,
+					identifiers: [{ $type: TSKindId.Identifier, text: 'test' } as never]
+				} as never,
 				values: { $type: TSKindId.Identifier, text: 'test' } as never
 			});
 			expect(node.$type).toBe(TSKindId.ReceiveStatement);
@@ -925,7 +928,10 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('short_var_declaration', () => {
 		it('factory produces correct type', () => {
 			const node = ir.shortVarDeclaration({
-				names: [{ $type: TSKindId.Identifier, text: 'test' } as never],
+				names: {
+					$type: TSKindId.IdentifierList,
+					identifiers: [{ $type: TSKindId.Identifier, text: 'test' } as never]
+				} as never,
 				values: [{ $type: TSKindId.Identifier, text: 'test' } as never]
 			});
 			expect(node.$type).toBe(TSKindId.ShortVarDeclaration);
@@ -933,7 +939,10 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.shortVarDeclaration({
-				names: [{ $type: TSKindId.Identifier, text: 'test' } as never],
+				names: {
+					$type: TSKindId.IdentifierList,
+					identifiers: [{ $type: TSKindId.Identifier, text: 'test' } as never]
+				} as never,
 				values: [{ $type: TSKindId.Identifier, text: 'test' } as never]
 			});
 			const rendered = node.$render!();
@@ -1920,6 +1929,20 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				]
 			);
 			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('identifier_list', () => {
+		it('factory produces correct type', () => {
+			const node = ir.identifierList({ $type: TSKindId.Identifier, text: 'test' } as never);
+			expect(node.$type).toBe(TSKindId.IdentifierList);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.identifierList({ $type: TSKindId.Identifier, text: 'test' } as never);
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+			expect(rendered).toContain('test');
 		});
 	});
 

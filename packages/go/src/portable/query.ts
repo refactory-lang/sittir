@@ -86,10 +86,10 @@ import {
 	reads82
 } from './is.js';
 const plan0: QueryPlan = { op: 'and', of: [] };
-const plan1: QueryPlan = { op: 'is', types: [283], slots: { '279': 0 } };
+const plan1: QueryPlan = { op: 'is', types: [289], slots: { '285': 0 } };
 const test2: SlotModifierTest = { types: [22, 23, 24, 25, 26, 27], kinds: [] };
 const test3: SlotModifierTest = { types: [119, 120, 121, 122], kinds: [] };
-const test4: SlotModifierTest = { types: [], kinds: [279] };
+const test4: SlotModifierTest = { types: [], kinds: [285] };
 const slot0 = (modifier: string) => {
 	switch (modifier) {
 		case 'unsigned':
@@ -117,15 +117,15 @@ const slot2 = (modifier: string) => {
 export const queryPaths: QueryPaths = (path: string) => {
 	switch (path) {
 		case 'clause':
-			return { kinds: [148, 212, 213, 216, 218, 273, 295], reads: reads0 };
+			return { kinds: [148, 212, 213, 216, 218, 279, 301], reads: reads0 };
 		case 'clause.case':
-			return { kinds: [212, 213, 216, 218, 273, 295] };
+			return { kinds: [212, 213, 216, 218, 279, 301] };
 		case 'clause.case.label':
-			return { kinds: [273] };
+			return { kinds: [279] };
 		case 'clause.case.label.default':
-			return { kinds: [273] };
+			return { kinds: [279] };
 		case 'clause.case.select':
-			return { kinds: [218, 295] };
+			return { kinds: [218, 301] };
 		case 'clause.case.switch':
 			return { kinds: [212, 213, 216] };
 		case 'clause.import':
@@ -141,17 +141,17 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'declaration':
 			return {
 				kinds: [
-					148, 152, 154, 157, 158, 160, 162, 163, 164, 165, 166, 181, 197, 214, 235, 271, 272, 274, 275, 287, 288, 291,
-					294
+					148, 152, 154, 157, 158, 160, 162, 163, 164, 165, 166, 181, 197, 214, 235, 277, 278, 280, 281, 293, 294, 297,
+					300
 				],
 				reads: reads2
 			};
 		case 'declaration.constant':
-			return { kinds: [152, 271, 272] };
+			return { kinds: [152, 277, 278] };
 		case 'declaration.constant.private':
-			return { kinds: [271, 272], reads: reads3 };
+			return { kinds: [277, 278], reads: reads3 };
 		case 'declaration.constant.public':
-			return { kinds: [271, 272], reads: reads4 };
+			return { kinds: [277, 278], reads: reads4 };
 		case 'declaration.function':
 			return { kinds: [157] };
 		case 'declaration.function.private':
@@ -171,15 +171,15 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'declaration.import.namespace':
 			return { kinds: [148], reads: reads10 };
 		case 'declaration.member':
-			return { kinds: [152, 158, 181, 271, 272, 274, 275] };
+			return { kinds: [152, 158, 181, 277, 278, 280, 281] };
 		case 'declaration.member.constant':
-			return { kinds: [152, 271, 272] };
+			return { kinds: [152, 277, 278] };
 		case 'declaration.member.field':
-			return { kinds: [274, 275] };
+			return { kinds: [280, 281] };
 		case 'declaration.member.field.private':
-			return { kinds: [274], reads: reads11 };
+			return { kinds: [280], reads: reads11 };
 		case 'declaration.member.field.public':
-			return { kinds: [274], reads: reads12 };
+			return { kinds: [280], reads: reads12 };
 		case 'declaration.member.method':
 			return { kinds: [158, 181] };
 		case 'declaration.member.method.private':
@@ -193,7 +193,7 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'declaration.member.method.signature.public':
 			return { kinds: [158, 181], reads: reads17 };
 		case 'declaration.parameter':
-			return { kinds: [162, 163, 291] };
+			return { kinds: [162, 163, 297] };
 		case 'declaration.parameter.variadic':
 			return { kinds: [163] };
 		case 'declaration.type':
@@ -229,11 +229,11 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'declaration.type_switch':
 			return { kinds: [214] };
 		case 'declaration.variable':
-			return { kinds: [154, 197, 287, 288, 294] };
+			return { kinds: [154, 197, 293, 294, 300] };
 		case 'declaration.variable.private':
-			return { kinds: [287, 288], reads: reads29 };
+			return { kinds: [293, 294], reads: reads29 };
 		case 'declaration.variable.public':
-			return { kinds: [287, 288], reads: reads30 };
+			return { kinds: [293, 294], reads: reads30 };
 		case 'element':
 			return { kinds: [222, 234] };
 		case 'element.pair':
@@ -243,38 +243,38 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'expression':
 			return {
 				kinds: [
-					1, 82, 83, 84, 85, 86, 87, 105, 106, 107, 108, 109, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121,
-					122, 123, 124, 125, 126, 127, 129, 130, 131, 132, 133, 134, 194, 195, 220, 225, 226, 228, 229, 230, 231, 235,
-					236, 237, 238, 239, 240, 264, 265, 266, 267, 285, 286, 292, 293
+					1, 86, 87, 105, 106, 107, 108, 109, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125,
+					126, 127, 129, 130, 131, 132, 133, 134, 194, 195, 220, 225, 226, 228, 229, 230, 231, 235, 236, 237, 238, 239,
+					240, 246, 247, 248, 249, 270, 271, 272, 273, 291, 292, 298, 299
 				],
 				reads: reads31
 			};
 		case 'expression.assignment':
-			return { kinds: [264, 265, 293], reads: reads32 };
+			return { kinds: [270, 271, 299], reads: reads32 };
 		case 'expression.assignment.compound':
-			return { kinds: [265], reads: reads33 };
+			return { kinds: [271], reads: reads33 };
 		case 'expression.assignment.compound.add':
-			return { kinds: [265], reads: reads34 };
+			return { kinds: [271], reads: reads34 };
 		case 'expression.assignment.compound.bitwise_and':
-			return { kinds: [265], reads: reads35 };
+			return { kinds: [271], reads: reads35 };
 		case 'expression.assignment.compound.bitwise_and_not':
-			return { kinds: [265], reads: reads36 };
+			return { kinds: [271], reads: reads36 };
 		case 'expression.assignment.compound.bitwise_or':
-			return { kinds: [265], reads: reads37 };
+			return { kinds: [271], reads: reads37 };
 		case 'expression.assignment.compound.bitwise_xor':
-			return { kinds: [265], reads: reads38 };
+			return { kinds: [271], reads: reads38 };
 		case 'expression.assignment.compound.divide':
-			return { kinds: [265], reads: reads39 };
+			return { kinds: [271], reads: reads39 };
 		case 'expression.assignment.compound.modulo':
-			return { kinds: [265], reads: reads40 };
+			return { kinds: [271], reads: reads40 };
 		case 'expression.assignment.compound.multiply':
-			return { kinds: [265], reads: reads41 };
+			return { kinds: [271], reads: reads41 };
 		case 'expression.assignment.compound.shift_left':
-			return { kinds: [265], reads: reads42 };
+			return { kinds: [271], reads: reads42 };
 		case 'expression.assignment.compound.shift_right':
-			return { kinds: [265], reads: reads43 };
+			return { kinds: [271], reads: reads43 };
 		case 'expression.assignment.compound.subtract':
-			return { kinds: [265], reads: reads44 };
+			return { kinds: [271], reads: reads44 };
 		case 'expression.binary':
 			return { kinds: [237] };
 		case 'expression.binary.arithmetic':
@@ -326,9 +326,9 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'expression.binary.shift.right':
 			return { kinds: [237], reads: reads68 };
 		case 'expression.call':
-			return { kinds: [266, 267] };
+			return { kinds: [272, 273] };
 		case 'expression.call.member':
-			return { kinds: [267], reads: reads69 };
+			return { kinds: [273], reads: reads69 };
 		case 'expression.cast':
 			return { kinds: [228, 229] };
 		case 'expression.cast.assertion':
@@ -336,9 +336,9 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'expression.cast.conversion':
 			return { kinds: [229] };
 		case 'expression.collection':
-			return { kinds: [231, 292], reads: reads70 };
+			return { kinds: [231, 298], reads: reads70 };
 		case 'expression.collection.elided':
-			return { kinds: [292] };
+			return { kinds: [298] };
 		case 'expression.collection.list':
 			return { kinds: [231], reads: reads71 };
 		case 'expression.collection.map':
@@ -348,14 +348,14 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'expression.function':
 			return { kinds: [235] };
 		case 'expression.identifier':
-			return { kinds: [1, 85, 238] };
+			return { kinds: [1, 238, 249] };
 		case 'expression.instantiation':
 			return { kinds: [230] };
 		case 'expression.literal':
 			return {
 				kinds: [
-					82, 83, 84, 86, 87, 105, 106, 107, 108, 109, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123,
-					124, 125, 126, 127, 129, 130, 131, 132, 133, 134, 239, 240
+					86, 87, 105, 106, 107, 108, 109, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125,
+					126, 127, 129, 130, 131, 132, 133, 134, 239, 240, 246, 247, 248
 				]
 			};
 		case 'expression.member':
@@ -365,7 +365,7 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'expression.reference':
 			return { kinds: [236], reads: reads74 };
 		case 'expression.slice':
-			return { kinds: [285, 286] };
+			return { kinds: [291, 292] };
 		case 'expression.subscript':
 			return { kinds: [226] };
 		case 'expression.unary':
@@ -391,26 +391,26 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'file':
 			return { kinds: [145] };
 		case 'identifier':
-			return { kinds: [1, 85, 238] };
+			return { kinds: [1, 238, 249] };
 		case 'identifier.qualified':
 			return { kinds: [238] };
 		case 'literal':
 			return {
 				kinds: [
-					82, 83, 84, 86, 87, 105, 106, 107, 108, 109, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123,
-					124, 125, 126, 127, 129, 130, 131, 132, 133, 134, 239, 240
+					86, 87, 105, 106, 107, 108, 109, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125,
+					126, 127, 129, 130, 131, 132, 133, 134, 239, 240, 246, 247, 248
 				]
 			};
 		case 'literal.boolean':
-			return { kinds: [83, 84] };
+			return { kinds: [247, 248] };
 		case 'literal.boolean.false':
-			return { kinds: [84] };
+			return { kinds: [248] };
 		case 'literal.boolean.true':
-			return { kinds: [83] };
+			return { kinds: [247] };
 		case 'literal.character':
 			return { kinds: [129, 130, 131, 132, 133, 134] };
 		case 'literal.null':
-			return { kinds: [82] };
+			return { kinds: [246] };
 		case 'literal.number':
 			return { kinds: [110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127] };
 		case 'literal.number.float':
@@ -448,17 +448,17 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'pattern':
 			return {
 				kinds: [
-					1, 7, 82, 83, 84, 85, 86, 87, 105, 106, 107, 108, 109, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121,
-					122, 123, 124, 125, 126, 127, 129, 130, 131, 132, 133, 134, 238, 239, 240
+					1, 7, 86, 87, 105, 106, 107, 108, 109, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124,
+					125, 126, 127, 129, 130, 131, 132, 133, 134, 238, 239, 240, 246, 247, 248, 249
 				]
 			};
 		case 'pattern.identifier':
-			return { kinds: [1, 85, 238] };
+			return { kinds: [1, 238, 249] };
 		case 'pattern.literal':
 			return {
 				kinds: [
-					82, 83, 84, 86, 87, 105, 106, 107, 108, 109, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123,
-					124, 125, 126, 127, 129, 130, 131, 132, 133, 134, 239, 240
+					86, 87, 105, 106, 107, 108, 109, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125,
+					126, 127, 129, 130, 131, 132, 133, 134, 239, 240, 246, 247, 248
 				]
 			};
 		case 'pattern.wildcard':
@@ -466,11 +466,11 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'statement':
 			return {
 				kinds: [
-					1, 82, 83, 84, 85, 86, 87, 105, 106, 107, 108, 109, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121,
-					122, 123, 124, 125, 126, 127, 129, 130, 131, 132, 133, 134, 147, 148, 152, 154, 157, 158, 160, 162, 163, 164,
-					165, 166, 181, 186, 189, 192, 194, 195, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 211, 214, 217,
-					220, 225, 226, 228, 229, 230, 231, 235, 236, 237, 238, 239, 240, 264, 265, 266, 267, 271, 272, 274, 275, 276,
-					277, 278, 279, 285, 286, 287, 288, 291, 292, 293, 294
+					1, 86, 87, 105, 106, 107, 108, 109, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125,
+					126, 127, 129, 130, 131, 132, 133, 134, 147, 148, 152, 154, 157, 158, 160, 162, 163, 164, 165, 166, 181, 186,
+					189, 192, 194, 195, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 211, 214, 217, 220, 225, 226, 228,
+					229, 230, 231, 235, 236, 237, 238, 239, 240, 246, 247, 248, 249, 270, 271, 272, 273, 277, 278, 280, 281, 282,
+					283, 284, 285, 291, 292, 293, 294, 297, 298, 299, 300
 				],
 				reads: reads82
 			};
@@ -483,8 +483,8 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'statement.declaration':
 			return {
 				kinds: [
-					148, 152, 154, 157, 158, 160, 162, 163, 164, 165, 166, 181, 197, 214, 235, 271, 272, 274, 275, 287, 288, 291,
-					294
+					148, 152, 154, 157, 158, 160, 162, 163, 164, 165, 166, 181, 197, 214, 235, 277, 278, 280, 281, 293, 294, 297,
+					300
 				],
 				reads: reads2
 			};
@@ -495,9 +495,9 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'statement.expression':
 			return {
 				kinds: [
-					1, 82, 83, 84, 85, 86, 87, 105, 106, 107, 108, 109, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121,
-					122, 123, 124, 125, 126, 127, 129, 130, 131, 132, 133, 134, 194, 195, 220, 225, 226, 228, 229, 230, 231, 235,
-					236, 237, 238, 239, 240, 264, 265, 266, 267, 285, 286, 292, 293
+					1, 86, 87, 105, 106, 107, 108, 109, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125,
+					126, 127, 129, 130, 131, 132, 133, 134, 194, 195, 220, 225, 226, 228, 229, 230, 231, 235, 236, 237, 238, 239,
+					240, 246, 247, 248, 249, 270, 271, 272, 273, 291, 292, 298, 299
 				],
 				reads: reads31
 			};
@@ -514,13 +514,13 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'statement.labeled':
 			return { kinds: [198, 199] };
 		case 'statement.loop':
-			return { kinds: [276, 277, 278, 279] };
+			return { kinds: [282, 283, 284, 285] };
 		case 'statement.loop.counted':
-			return { kinds: [278] };
+			return { kinds: [284] };
 		case 'statement.loop.for_each':
-			return { kinds: [279] };
+			return { kinds: [285] };
 		case 'statement.loop.while':
-			return { kinds: [277] };
+			return { kinds: [283] };
 		case 'statement.return':
 			return { kinds: [204] };
 		case 'statement.select':
@@ -534,29 +534,29 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'type':
 			return {
 				kinds: [
-					1, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 82, 83, 84, 85, 86, 87, 105, 106, 107, 108,
-					109, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 129, 130, 131, 132,
-					133, 134, 168, 170, 172, 173, 174, 175, 176, 177, 180, 183, 185, 238, 239, 240, 268, 269, 270, 296, 297
+					1, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 86, 87, 105, 106, 107, 108, 109, 110, 111,
+					112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 129, 130, 131, 132, 133, 134, 168,
+					170, 172, 173, 174, 175, 176, 177, 180, 183, 185, 238, 239, 240, 246, 247, 248, 249, 274, 275, 276, 302, 303
 				]
 			};
 		case 'type.channel':
-			return { kinds: [268, 269, 270] };
+			return { kinds: [274, 275, 276] };
 		case 'type.channel.receive_only':
-			return { kinds: [270] };
+			return { kinds: [276] };
 		case 'type.channel.send_only':
-			return { kinds: [269] };
+			return { kinds: [275] };
 		case 'type.declaration':
 			return { kinds: [180] };
 		case 'type.declaration.interface':
 			return { kinds: [180] };
 		case 'type.expression':
-			return { kinds: [168, 170, 172, 173, 174, 175, 176, 177, 183, 185, 296, 297] };
+			return { kinds: [168, 170, 172, 173, 174, 175, 176, 177, 183, 185, 302, 303] };
 		case 'type.expression.binary':
-			return { kinds: [296] };
+			return { kinds: [302] };
 		case 'type.expression.binary.logical':
-			return { kinds: [296] };
+			return { kinds: [302] };
 		case 'type.expression.binary.logical.or':
-			return { kinds: [296] };
+			return { kinds: [302] };
 		case 'type.expression.collection':
 			return { kinds: [173, 174, 175, 176, 183] };
 		case 'type.expression.collection.list':
@@ -574,18 +574,18 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'type.expression.parenthesized':
 			return { kinds: [168] };
 		case 'type.expression.reference':
-			return { kinds: [172, 297] };
+			return { kinds: [172, 303] };
 		case 'type.expression.unary':
 			return { kinds: [177] };
 		case 'type.expression.unary.underlying':
 			return { kinds: [177] };
 		case 'type.identifier':
-			return { kinds: [1, 85, 238] };
+			return { kinds: [1, 238, 249] };
 		case 'type.literal':
 			return {
 				kinds: [
-					82, 83, 84, 86, 87, 105, 106, 107, 108, 109, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123,
-					124, 125, 126, 127, 129, 130, 131, 132, 133, 134, 239, 240
+					86, 87, 105, 106, 107, 108, 109, 110, 111, 112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125,
+					126, 127, 129, 130, 131, 132, 133, 134, 239, 240, 246, 247, 248
 				]
 			};
 		case 'type.primitive':
@@ -615,7 +615,7 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'type.primitive.string':
 			return { kinds: [16] };
 		case 'type.union':
-			return { kinds: [296] };
+			return { kinds: [302] };
 		default:
 			return undefined;
 	}
@@ -646,7 +646,7 @@ export const queryModifiers: QueryModifiers = Object.freeze({
 					default:
 						return undefined;
 				}
-			case 279:
+			case 285:
 				switch (modifier) {
 					case 'define':
 						return plan1;
@@ -677,12 +677,12 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 168:
 			case 172:
 			case 177:
-			case 272:
-			case 274:
-			case 275:
-			case 287:
-			case 291:
+			case 278:
+			case 280:
+			case 281:
+			case 293:
 			case 297:
+			case 303:
 				switch (slot) {
 					case 'type':
 						return slot0(modifier);
@@ -715,9 +715,9 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 				}
 			case 174:
 			case 175:
-			case 268:
-			case 269:
-			case 270:
+			case 274:
+			case 275:
+			case 276:
 				switch (slot) {
 					case 'element':
 						return slot0(modifier);
@@ -725,7 +725,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 						return undefined;
 				}
 			case 182:
-			case 324:
+			case 331:
 				switch (slot) {
 					case 'content':
 						return slot0(modifier);
@@ -741,7 +741,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 						return undefined;
 				}
 			case 187:
-			case 256:
+			case 260:
 				switch (slot) {
 					case 'items':
 						return slot2(modifier);
@@ -800,7 +800,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 				}
 			case 207:
 			case 209:
-			case 277:
+			case 283:
 				switch (slot) {
 					case 'condition':
 						return slot1(modifier);
@@ -854,7 +854,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 						return undefined;
 				}
 			case 237:
-			case 265:
+			case 271:
 				switch (slot) {
 					case 'left':
 					case 'right':
@@ -862,21 +862,21 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 					default:
 						return undefined;
 				}
-			case 252:
+			case 256:
 				switch (slot) {
 					case 'items':
 						return slot1(modifier);
 					default:
 						return undefined;
 				}
-			case 253:
+			case 257:
 				switch (slot) {
 					case 'items':
 						return slot0(modifier);
 					default:
 						return undefined;
 				}
-			case 255:
+			case 259:
 				switch (slot) {
 					case 'type':
 						return slot0(modifier);
@@ -885,22 +885,22 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 					default:
 						return undefined;
 				}
-			case 267:
+			case 273:
 				switch (slot) {
 					case 'callee':
 						return slot1(modifier);
 					default:
 						return undefined;
 				}
-			case 281:
+			case 287:
+			case 289:
 				switch (slot) {
 					case 'iterable':
 						return slot1(modifier);
 					default:
 						return undefined;
 				}
-			case 282:
-			case 283:
+			case 288:
 				switch (slot) {
 					case 'key':
 					case 'value':
@@ -909,7 +909,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 					default:
 						return undefined;
 				}
-			case 285:
+			case 291:
 				switch (slot) {
 					case 'object':
 					case 'start':
@@ -918,7 +918,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 					default:
 						return undefined;
 				}
-			case 286:
+			case 292:
 				switch (slot) {
 					case 'object':
 					case 'start':
@@ -928,15 +928,15 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 					default:
 						return undefined;
 				}
-			case 293:
-			case 294:
+			case 299:
+			case 300:
 				switch (slot) {
 					case 'values':
 						return slot1(modifier);
 					default:
 						return undefined;
 				}
-			case 296:
+			case 302:
 				switch (slot) {
 					case 'types':
 						return slot0(modifier);

@@ -243,6 +243,9 @@ export const buildConstSpecs = /* @__PURE__ */ dispatched(() => records()?.build
 export const buildVarSpecs = /* @__PURE__ */ dispatched(() => records()?.buildVarSpecs ?? O.buildVarSpecs);
 export const buildTypeSpecList = /* @__PURE__ */ dispatched(() => records()?.buildTypeSpecList ?? O.buildTypeSpecList);
 export const buildTypeSpecs = /* @__PURE__ */ dispatched(() => records()?.buildTypeSpecs ?? O.buildTypeSpecs);
+export const buildIdentifierList = /* @__PURE__ */ dispatched(
+	() => records()?.buildIdentifierList ?? O.buildIdentifierList
+);
 export const buildAssignmentStatementPlain = /* @__PURE__ */ dispatched(
 	() => records()?.buildAssignmentStatementPlain ?? O.buildAssignmentStatementPlain
 );
@@ -529,6 +532,7 @@ export const _factoryMap = {
 	var_specs: buildVarSpecs,
 	type_spec_list: buildTypeSpecList,
 	type_specs: buildTypeSpecs,
+	identifier_list: buildIdentifierList,
 	assignment_statement_plain: buildAssignmentStatementPlain,
 	assignment_statement_compound: buildAssignmentStatementCompound,
 	call_expression_allocation: buildCallExpressionAllocation,

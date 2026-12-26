@@ -32,6 +32,85 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "go",
+    "message": "conflict between _expression, identifier_list, range_clause_define on ',' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "_expression",
+          "identifier_list",
+          "range_clause_define"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "_expression"
+        ],
+        [
+          "identifier_list"
+        ],
+        [
+          "range_clause_define",
+          "range_clause"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'for'",
+          "'bool'"
+        ],
+        "lookahead": "','",
+        "interpretations": [
+          "_expression",
+          "identifier_list",
+          "range_clause_define"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "go",
+    "message": "conflict between _expression, identifier_list on ',' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "_expression",
+          "identifier_list"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "_expression"
+        ],
+        [
+          "identifier_list"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'bool'"
+        ],
+        "lookahead": "','",
+        "interpretations": [
+          "_expression",
+          "identifier_list"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "go",
     "message": "conflict between _expression, primitive_type on '[' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
@@ -256,6 +335,43 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "go",
+    "message": "conflict between _type_switch_header, identifier_list on ':=' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "_type_switch_header",
+          "identifier_list"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "_type_switch_header"
+        ],
+        [
+          "identifier_list"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'switch'",
+          "'bool'"
+        ],
+        "lookahead": "':='",
+        "interpretations": [
+          "_type_switch_header",
+          "identifier_list"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "go",
     "message": "conflict between expression_list, _range_clause_optional1 on '=' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
@@ -333,20 +449,24 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "go",
-    "message": "conflict between expression_list, range_clause_define on ':=' resolved by AddConflict (default)",
+    "message": "conflict between false, identifier_list, range_clause_define on ',' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
       "resolution": {
         "kind": "AddConflict",
         "symbols": [
-          "expression_list",
+          "false",
+          "identifier_list",
           "range_clause_define"
         ]
       },
       "step": "default",
       "sourceChains": [
         [
-          "expression_list"
+          "false"
+        ],
+        [
+          "identifier_list"
         ],
         [
           "range_clause_define",
@@ -356,12 +476,284 @@
       "conflict": {
         "symbolSequence": [
           "'for'",
-          "_expression"
+          "'false'"
+        ],
+        "lookahead": "','",
+        "interpretations": [
+          "false",
+          "identifier_list",
+          "range_clause_define"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "go",
+    "message": "conflict between false, identifier_list on ',' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "false",
+          "identifier_list"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "false"
+        ],
+        [
+          "identifier_list"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'false'"
+        ],
+        "lookahead": "','",
+        "interpretations": [
+          "false",
+          "identifier_list"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "go",
+    "message": "conflict between identifier_list, _range_clause_define_optional1 on ':=' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "identifier_list",
+          "_range_clause_define_optional1"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "identifier_list"
+        ],
+        [
+          "_range_clause_define_optional1"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'for'",
+          "'bool'",
+          "','",
+          "'bool'"
         ],
         "lookahead": "':='",
         "interpretations": [
-          "expression_list",
+          "_range_clause_define_optional1",
+          "identifier_list_repeat1"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "go",
+    "message": "conflict between identifier_list, range_clause_define on ':=' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "identifier_list",
           "range_clause_define"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "identifier_list"
+        ],
+        [
+          "range_clause_define",
+          "range_clause"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'for'",
+          "'bool'"
+        ],
+        "lookahead": "':='",
+        "interpretations": [
+          "identifier_list",
+          "range_clause_define"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "go",
+    "message": "conflict between iota, identifier_list, range_clause_define on ',' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "iota",
+          "identifier_list",
+          "range_clause_define"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "iota"
+        ],
+        [
+          "identifier_list"
+        ],
+        [
+          "range_clause_define",
+          "range_clause"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'for'",
+          "'iota'"
+        ],
+        "lookahead": "','",
+        "interpretations": [
+          "iota",
+          "identifier_list",
+          "range_clause_define"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "go",
+    "message": "conflict between iota, identifier_list on ',' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "iota",
+          "identifier_list"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "iota"
+        ],
+        [
+          "identifier_list"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'iota'"
+        ],
+        "lookahead": "','",
+        "interpretations": [
+          "iota",
+          "identifier_list"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "go",
+    "message": "conflict between nil, identifier_list, range_clause_define on ',' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "nil",
+          "identifier_list",
+          "range_clause_define"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "nil"
+        ],
+        [
+          "identifier_list"
+        ],
+        [
+          "range_clause_define",
+          "range_clause"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'for'",
+          "'nil'"
+        ],
+        "lookahead": "','",
+        "interpretations": [
+          "nil",
+          "identifier_list",
+          "range_clause_define"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "go",
+    "message": "conflict between nil, identifier_list on ',' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "nil",
+          "identifier_list"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "nil"
+        ],
+        [
+          "identifier_list"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'nil'"
+        ],
+        "lookahead": "','",
+        "interpretations": [
+          "nil",
+          "identifier_list"
         ]
       }
     }
@@ -517,6 +909,85 @@
         "interpretations": [
           "parameter_list_elements",
           "_parameter_list_elements_without_variadic"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "go",
+    "message": "conflict between true, identifier_list, range_clause_define on ',' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "true",
+          "identifier_list",
+          "range_clause_define"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "true"
+        ],
+        [
+          "identifier_list"
+        ],
+        [
+          "range_clause_define",
+          "range_clause"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'for'",
+          "'true'"
+        ],
+        "lookahead": "','",
+        "interpretations": [
+          "true",
+          "identifier_list",
+          "range_clause_define"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "go",
+    "message": "conflict between true, identifier_list on ',' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "true",
+          "identifier_list"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "true"
+        ],
+        [
+          "identifier_list"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'true'"
+        ],
+        "lookahead": "','",
+        "interpretations": [
+          "true",
+          "identifier_list"
         ]
       }
     }

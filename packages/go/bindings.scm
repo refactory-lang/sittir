@@ -59,9 +59,8 @@
 (var_spec values: (_) @values)
 (var_spec values: (expression_list expression: (_) @values))
 (short_var_declaration) @declaration.variable
-; `iota`, `nil`, `true` and `false` are predeclared names, no keywords, so a declaration may give any of them a new meaning
 (short_var_declaration names: (_) @names)
-(short_var_declaration names: (expression_list expression: [(identifier) (iota) (nil) (true) (false)] @names))
+(short_var_declaration names: (identifier_list identifier: (_) @names))
 (short_var_declaration values: (_) @values)
 (short_var_declaration values: (expression_list expression: (_) @values))
 (const_declaration) @declaration.constant
@@ -158,7 +157,6 @@
 (expression_switch_statement elements: (_) @cases)
 (type_switch_statement) @statement.switch.type
 (type_switch_statement name: (_) @name)
-(type_switch_statement name: (expression_list expression: [(identifier) (iota) (nil) (true) (false)] @name))
 (type_switch_statement elements: (_) @cases)
 (select_statement) @statement.select
 (select_statement elements: (_) @cases)
@@ -186,7 +184,7 @@
 (dec_statement expression: (_) @argument)
 (receive_statement_define) @declaration.variable
 (receive_statement_define names: (_) @names)
-(receive_statement_define names: (expression_list expression: [(identifier) (iota) (nil) (true) (false)] @names))
+(receive_statement_define names: (identifier_list identifier: (_) @names))
 (receive_statement_define values: (_) @values)
 (receive_statement_assign) @expression.assignment
 (receive_statement_assign targets: (_) @targets)

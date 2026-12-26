@@ -8,6 +8,8 @@ import { alias, arm, copy, edit, enrich, field, match, narrow, prec, preference,
 
 const PRIMITIVE_TYPES = ['bool', 'string', 'int', 'int8', 'int16', 'int32', 'int64', 'uint', 'uint8', 'uint16', 'uint32', 'uint64', 'uintptr', 'float32', 'float64', 'rune'] as const;
 
+const PREDECLARED_NAMES = [...PRIMITIVE_TYPES, 'iota', 'nil', 'true', 'false', 'new', 'make'] as const;
+
 const GENERIC_TYPE_MISREAD = [
 	{ text: 'type C interface { ~pkg.List[int] }\n', form: ['~', { symbol: 'generic_type' }], kind: 'negated_type', read: 'generic_type' }
 ] as const;
@@ -99,6 +101,21 @@ const RANGE_VARIABLES_WITNESSES = [
 		kind: 'range_clause',
 		production:
 			'Go spec, For statements with range clause: the iteration variables are at most two for every range expression (cmd/compile: "range clause permits at most two iteration variables")'
+	},
+	{
+		text: 'func f() { for a, b.c := range x {} }\n',
+		form: [{ symbol: 'expression_list' }, ':=', 'range', { symbol: '_expression' }],
+		kind: 'range_clause',
+		production: 'Go spec, For statements with range clause: RangeClause = [ ExpressionList "=" | IdentifierList ":=" ] "range" Expression (cmd/compile: "cannot declare b.c")'
+	}
+] as const;
+
+const DECLARED_NAMES_WITNESSES = [
+	{
+		text: 'func f() { a.b := 1 }\n',
+		form: [{ symbol: 'expression_list' }, ':=', { symbol: 'expression_list' }],
+		kind: 'short_var_declaration',
+		production: 'Go spec, Short variable declarations: ShortVarDecl = IdentifierList ":=" ExpressionList (cmd/compile: "non-name a.b on left side of :=")'
 	}
 ] as const;
 
@@ -161,6 +178,8 @@ const withoutVariadic = () =>
 	});
 
 const orPredeclared = ($: Symbols, original: unknown) => choice(original as GrammarRule, ...PRIMITIVE_TYPES.map((word) => alias(word, $.identifier)));
+
+const declaredName = ($: Symbols) => choice($.identifier, ...PREDECLARED_NAMES.map((word) => alias(word, $.identifier)));
 
 const unnamedResult = ($: Symbols) => edit(copy('parameter_declaration', { name: '_result_type_parameter' }), { 0: blank(), 'type:': $._simple_type });
 
@@ -360,14 +379,17 @@ export default grammar(enrich(base), wire({
 				seq(field('left', $._expression), field('operator', choice('*=', '/=', '%=', '<<=', '>>=', '&=', '&^=', '+=', '-=', '|=', '^=')), field('right', $._expression))
 			)
 		),
+		short_var_declaration: reauthored('accepts-invalid-syntax', DECLARED_NAMES_WITNESSES, ($, original) => edit(original, { 'left:': field('names', $.identifier_list) })),
+		identifier_list: vocabulary(($) => seq(field('identifier', declaredName($)), repeat(seq(',', field('identifier', declaredName($)))))),
 		range_clause: reauthored('accepts-invalid-syntax', RANGE_VARIABLES_WITNESSES, ($) =>
 			choice(
 				seq('range', field('iterable', $._expression)),
 				seq(field('key', $._expression), optional($._range_clause_optional1), '=', 'range', field('iterable', $._expression)),
-				seq(field('key', $._expression), optional($._range_clause_optional1), ':=', 'range', field('iterable', $._expression))
+				seq(field('key', declaredName($)), optional($._range_clause_define_optional1), ':=', 'range', field('iterable', $._expression))
 			)
 		),
 		_range_clause_optional1: vocabulary(($) => seq(',', field('value', $._expression))),
+		_range_clause_define_optional1: vocabulary(($) => seq(',', field('value', declaredName($)))),
 		int_literal: reauthored('semantic-gap', DECIMAL_INTEGER_GAP, () =>
 			token(
 				choice(
@@ -480,18 +502,18 @@ export default grammar(enrich(base), wire({
 		],
 		package_clause: { '.': ($) => prec.right(seq('package', field('name', $._package_identifier), field('terminator', optional(choice($.line_break, ';'))))) },
 		return_statement: { 'expression_list:': field('values') },
-		short_var_declaration: { 'left:': field('names'), 'right:': field('values') },
+		short_var_declaration: { 'right:': field('values') },
 		type_case: { 'statement_list:': field('statements') },
 		type_instantiation_expression: { 2: field('type_arguments') },
 		type_spec: { 'type:': field('value') },
-		_type_switch_header: { 'alias:': field('name') },
+		_type_switch_header: { 'alias:': ($) => field('name', declaredName($)) },
 		range_clause: { 0: variant('bare', { default: true }), 1: variant('assign'), 2: variant('define') },
 		receive_statement: {
 			'.': ($) =>
 				choice(
 					variant('bare', field('right', $._expression), { default: true }),
 					variant('assign', seq(field('targets', $.expression_list), '=', field('values', $._expression))),
-					variant('define', seq(field('names', $.expression_list), ':=', field('values', $._expression)))
+					variant('define', seq(field('names', $.identifier_list), ':=', field('values', $._expression)))
 				)
 		},
 		rune_literal: {

@@ -140,6 +140,7 @@ export const records = {
 	VarSpecsNode: { words: 3, item: { word: 2, run: true } },
 	TypeSpecListNode: { words: 3, type_specs: { word: 2 } },
 	TypeSpecsNode: { words: 3, item: { word: 2, run: true } },
+	IdentifierListNode: { words: 3, identifier: { word: 2, run: true } },
 	AssignmentStatementPlainNode: { words: 4, targets: { word: 2 }, values: { word: 3 } },
 	AssignmentStatementCompoundNode: { words: 5, left: { word: 2 }, operator: { word: 3 }, right: { word: 4 } },
 	CallExpressionAllocationNode: { words: 4, callee: { word: 2 }, arguments: { word: 3 } },

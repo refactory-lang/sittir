@@ -268,6 +268,10 @@ export const builtModifiers = (arm: PortableBuildArm): readonly string[] => [
 	...(arm.facts ?? []).flatMap((fact) => fact.modifier ?? [])
 ];
 
+export const writtenModifiers = (arm: PortableBuildArm): readonly string[] => [
+	...new Set([...Object.keys(arm.modifiers), ...arm.when.flatMap((test) => ('modifier' in test && test.set ? [test.modifier] : [])), ...(arm.facts ?? []).flatMap((fact) => fact.modifier ?? [])])
+];
+
 export const readableModifiers = (arm: PortableBuildArm): readonly string[] => builtModifiers(arm).filter((flag) => arm.modifiers[flag]?.carriesNode !== true);
 
 const seatSets = (seat: PortableSeat, kind: number): readonly string[] => (seat.within ?? []).flatMap((container) => setsOn(container, kind));

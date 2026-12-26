@@ -212,7 +212,15 @@ export const fixedText = (kind: number): any => {
 			return ';';
 		case 200:
 			return 'fallthrough';
-		case 273:
+		case 246:
+			return 'nil';
+		case 247:
+			return 'true';
+		case 248:
+			return 'false';
+		case 249:
+			return 'iota';
+		case 279:
 			return 'default';
 		default:
 			return undefined;
@@ -429,7 +437,7 @@ export const pathOf237 = (node: any): any => {
 	return 'expression.binary.logical.or';
 };
 
-export const pathOf265 = (node: any): any => {
+export const pathOf271 = (node: any): any => {
 	const node_operator = node.operator();
 	const node_operator_items = presentItems(node_operator);
 	const held0 = node_operator_items.some((item0: any) => valueText(item0, fixedText) === '+=');
@@ -457,7 +465,7 @@ export const pathOf265 = (node: any): any => {
 	return undefined;
 };
 
-export const pathOf267 = (node: any): any => {
+export const pathOf273 = (node: any): any => {
 	const node_callee = node.callee();
 	const node_callee_items = presentItems(node_callee);
 	const held0 = node_callee_items.some((item0: any) => valueKind(item0) === 225);
@@ -465,7 +473,7 @@ export const pathOf267 = (node: any): any => {
 	return 'expression.call';
 };
 
-export const pathOf271 = (node: any): any => {
+export const pathOf277 = (node: any): any => {
 	const node_names = node.names();
 	const node_names_items = presentItems(node_names);
 	const held0 = holds0(node_names_items);
@@ -475,7 +483,7 @@ export const pathOf271 = (node: any): any => {
 	return 'declaration.constant';
 };
 
-export const pathOf272 = (node: any): any => {
+export const pathOf278 = (node: any): any => {
 	const node_names = node.names();
 	const node_names_items = presentItems(node_names);
 	const held0 = holds0(node_names_items);
@@ -485,7 +493,7 @@ export const pathOf272 = (node: any): any => {
 	return 'declaration.constant';
 };
 
-export const pathOf274 = (node: any): any => {
+export const pathOf280 = (node: any): any => {
 	const node_names = node.names();
 	const node_names_items = presentItems(node_names);
 	const held0 = holds0(node_names_items);
@@ -495,7 +503,7 @@ export const pathOf274 = (node: any): any => {
 	return 'declaration.member.field';
 };
 
-export const pathOf287 = (node: any): any => {
+export const pathOf293 = (node: any): any => {
 	const node_names = node.names();
 	const node_names_items = presentItems(node_names);
 	const held0 = holds0(node_names_items);
@@ -505,7 +513,7 @@ export const pathOf287 = (node: any): any => {
 	return 'declaration.variable';
 };
 
-export const pathOf288 = (node: any): any => {
+export const pathOf294 = (node: any): any => {
 	const node_names = node.names();
 	const node_names_items = presentItems(node_names);
 	const held0 = holds0(node_names_items);

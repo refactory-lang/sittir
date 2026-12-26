@@ -1,5 +1,5 @@
 import { GENERATED_HEADER_TEXT, asciiJson } from '../../util/generated-source.ts';
-import { foldedKindsOf, holeTakerOf, refusedWordsOf } from '@sittir/model/portable-table';
+import { foldedKindsOf, holeTakerOf, refusedWordsOf, writtenModifiers } from '@sittir/model/portable-table';
 import type { PortableBuildArm, PortableBuildPath, PortableBuildTable, PortableContainer, PortablePickTest, PortablePreset, PortableReadTexts, PortableSeat, PortableSlotRoute, PortableSlotStep, PortableSlotText, PortableSpelledFact, PortableTemplate, PortableValueBuild } from '@sittir/model/portable-table';
 import { Frame, buildText, containerSteps, descend, leavesOut, place, writeFlat, writeFrame, type FrameCode, type Given, type Part } from './portable-frames.ts';
 import { InternedUnions } from '../interned-unions.ts';
@@ -2032,10 +2032,10 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	};
 	const unheldGuards = (path: string, arm: PortableBuildArm, value: Primary = id(uses('input'))): Statement[] => {
 		const slots = new Set([...arm.slots.flatMap((slot) => [slot.name, ...(slot.split === undefined ? [] : [slot.split])]), ...(arm.template?.holes ?? []), ...Object.values(arm.modifiers).flatMap((step) => step.template?.holes ?? []), ...arm.when.flatMap((test) => ('empty' in test ? test.empty : 'spelled' in test ? [test.spelled] : [])), ...ownedNames(path, arm), ...(arm.valueless === true ? [] : ['$value'])]);
-		const modifiers = new Set([...Object.keys(arm.modifiers), ...arm.when.flatMap((test) => ('modifier' in test && test.set ? [test.modifier] : [])), ...(arm.facts ?? []).flatMap((fact) => fact.modifier ?? [])]);
+		const modifiers = writtenModifiers(arm);
 		const facts = sorted(arm.facts ?? [], (fact) => fact.name);
 		return [
-			unheldGuard(path, value, [...slots], [...modifiers], facts.map((fact) => fact.name)),
+			unheldGuard(path, value, [...slots], modifiers, facts.map((fact) => fact.name)),
 			...facts.flatMap(({ name, modifier }) => (modifier === undefined ? [] : [when(and([binary(atOf(value, name), '!==', id('undefined')), not(flagged(value, modifier))])!, ret(call(id(uses('unset')), str(path), str(name))))]))
 		];
 	};

@@ -1879,6 +1879,20 @@
 			"field": "goto_statement_after"
 		}
 	],
+	"identifier_list": [
+		{
+			"kind": "seam",
+			"field": "identifier_list_before"
+		},
+		{
+			"kind": "slot",
+			"name": "identifier"
+		},
+		{
+			"kind": "seam",
+			"field": "identifier_list_after"
+		}
+	],
 	"if_statement": [
 		{
 			"kind": "seam",
@@ -3320,11 +3334,7 @@
 									"body": [
 										{
 											"kind": "slot",
-											"name": "value",
-											"join": {
-												"previous": false,
-												"next": true
-											}
+											"name": "value"
 										}
 									]
 								}
@@ -4733,11 +4743,7 @@
 									"body": [
 										{
 											"kind": "slot",
-											"name": "name",
-											"join": {
-												"previous": false,
-												"next": true
-											}
+											"name": "name"
 										}
 									]
 								}

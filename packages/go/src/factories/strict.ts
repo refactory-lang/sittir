@@ -112,6 +112,7 @@ export {
 	buildVarSpecs,
 	buildTypeSpecList,
 	buildTypeSpecs,
+	buildIdentifierList,
 	buildAssignmentStatementPlain,
 	buildAssignmentStatementCompound,
 	buildCallExpressionAllocation,

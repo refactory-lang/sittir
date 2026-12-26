@@ -133,6 +133,10 @@ export type LeafStringMap = {
 	[TSKindId.PipePipe]: '||';
 	[TSKindId.Bquote]: '`';
 	[TSKindId.Dquote]: '"';
+	[TSKindId.NilKeyword]: 'nil';
+	[TSKindId.TrueKeyword]: 'true';
+	[TSKindId.FalseKeyword]: 'false';
+	[TSKindId.IotaKeyword]: 'iota';
 	[TSKindId.BoolKeyword]: 'bool';
 	[TSKindId.StringKeyword]: 'string';
 	[TSKindId.IntKeyword]: 'int';
@@ -265,10 +269,10 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[79, 'bquote'],
 	[80, 'dquote'],
 	[81, 'dquote2'],
-	[82, 'nil'],
-	[83, 'true'],
-	[84, 'false'],
-	[85, 'iota'],
+	[82, 'nil_keyword'],
+	[83, 'true_keyword'],
+	[84, 'false_keyword'],
+	[85, 'iota_keyword'],
 	[86, 'raw_string_literal_content'],
 	[87, 'interpreted_string_literal_content'],
 	[88, 'else_keyword'],
@@ -429,81 +433,88 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[243, 'float_literal'],
 	[244, 'imaginary_literal'],
 	[245, 'rune_literal'],
-	[246, 'import_specs'],
-	[247, 'type_parameter_declarations'],
-	[248, 'parameter_list_elements'],
-	[249, 'type_elems'],
-	[250, 'field_declarations'],
-	[251, 'interface_elems'],
-	[252, 'argument_list_elements'],
-	[253, 'types'],
-	[254, 'literal_value_elements'],
-	[255, 'special_argument_list_group'],
-	[256, 'source_file_statements'],
-	[257, 'const_spec_list'],
-	[258, 'const_specs'],
-	[259, 'var_specs'],
-	[260, 'type_spec_list'],
-	[261, 'type_specs'],
-	[262, '_range_clause_optional1'],
-	[263, 'primitive_type'],
-	[264, 'assignment_statement_plain'],
-	[265, 'assignment_statement_compound'],
-	[266, 'call_expression_allocation'],
-	[267, 'call_expression_call'],
-	[268, 'channel_type_bidirectional'],
-	[269, 'channel_type_send_only'],
-	[270, 'channel_type_receive_only'],
-	[271, 'const_spec_implicit'],
-	[272, 'const_spec_explicit'],
-	[273, 'default_case_label'],
-	[274, 'field_declaration_named'],
-	[275, 'field_declaration_embedded'],
-	[276, 'for_statement_bare'],
-	[277, 'for_statement_condition'],
-	[278, 'for_statement_clause'],
-	[279, 'for_statement_range'],
-	[280, 'int_literal_octal'],
-	[281, 'range_clause_bare'],
-	[282, 'range_clause_assign'],
-	[283, 'range_clause_define'],
-	[284, 'rune_literal_escaped'],
-	[285, 'slice_expression_simple'],
-	[286, 'slice_expression_full'],
-	[287, 'var_spec_typed'],
-	[288, 'var_spec_inferred'],
-	[292, 'elided_literal_value'],
-	[293, 'receive_statement_assign'],
-	[294, 'receive_statement_define'],
-	[295, 'default_communication_case'],
-	[296, 'type_elem_union'],
-	[298, 'type_parameter_declaration_repeat1'],
-	[299, 'expression_list_repeat1'],
-	[300, 'statement_list_repeat1'],
-	[301, 'expression_switch_statement_repeat1'],
-	[302, 'type_switch_statement_repeat1'],
-	[303, 'type_case_repeat1'],
-	[304, 'select_statement_repeat1'],
-	[305, 'interpreted_string_literal_repeat1'],
-	[306, 'import_specs_repeat1'],
-	[307, 'type_parameter_declarations_repeat1'],
-	[308, 'parameter_list_elements_repeat1'],
-	[309, 'type_elems_repeat1'],
-	[310, 'field_declarations_repeat1'],
-	[311, 'interface_elems_repeat1'],
-	[312, 'argument_list_elements_repeat1'],
-	[313, 'types_repeat1'],
-	[314, 'literal_value_elements_repeat1'],
-	[315, 'special_argument_list_group_repeat1'],
-	[316, 'source_file_statements_repeat1'],
-	[317, 'const_specs_repeat1'],
-	[318, 'var_specs_repeat1'],
-	[319, 'type_specs_repeat1'],
-	[320, 'const_spec_implicit_repeat1'],
-	[321, 'field_declaration_named_repeat1'],
-	[322, 'var_spec_typed_repeat1'],
-	[323, 'type_elem_union_repeat1'],
-	[324, 'type_constraint'],
+	[246, 'nil'],
+	[247, 'true'],
+	[248, 'false'],
+	[249, 'iota'],
+	[250, 'import_specs'],
+	[251, 'type_parameter_declarations'],
+	[252, 'parameter_list_elements'],
+	[253, 'type_elems'],
+	[254, 'field_declarations'],
+	[255, 'interface_elems'],
+	[256, 'argument_list_elements'],
+	[257, 'types'],
+	[258, 'literal_value_elements'],
+	[259, 'special_argument_list_group'],
+	[260, 'source_file_statements'],
+	[261, 'const_spec_list'],
+	[262, 'const_specs'],
+	[263, 'var_specs'],
+	[264, 'type_spec_list'],
+	[265, 'type_specs'],
+	[266, 'identifier_list'],
+	[267, '_range_clause_optional1'],
+	[268, '_range_clause_define_optional1'],
+	[269, 'primitive_type'],
+	[270, 'assignment_statement_plain'],
+	[271, 'assignment_statement_compound'],
+	[272, 'call_expression_allocation'],
+	[273, 'call_expression_call'],
+	[274, 'channel_type_bidirectional'],
+	[275, 'channel_type_send_only'],
+	[276, 'channel_type_receive_only'],
+	[277, 'const_spec_implicit'],
+	[278, 'const_spec_explicit'],
+	[279, 'default_case_label'],
+	[280, 'field_declaration_named'],
+	[281, 'field_declaration_embedded'],
+	[282, 'for_statement_bare'],
+	[283, 'for_statement_condition'],
+	[284, 'for_statement_clause'],
+	[285, 'for_statement_range'],
+	[286, 'int_literal_octal'],
+	[287, 'range_clause_bare'],
+	[288, 'range_clause_assign'],
+	[289, 'range_clause_define'],
+	[290, 'rune_literal_escaped'],
+	[291, 'slice_expression_simple'],
+	[292, 'slice_expression_full'],
+	[293, 'var_spec_typed'],
+	[294, 'var_spec_inferred'],
+	[298, 'elided_literal_value'],
+	[299, 'receive_statement_assign'],
+	[300, 'receive_statement_define'],
+	[301, 'default_communication_case'],
+	[302, 'type_elem_union'],
+	[304, 'type_parameter_declaration_repeat1'],
+	[305, 'expression_list_repeat1'],
+	[306, 'statement_list_repeat1'],
+	[307, 'expression_switch_statement_repeat1'],
+	[308, 'type_switch_statement_repeat1'],
+	[309, 'type_case_repeat1'],
+	[310, 'select_statement_repeat1'],
+	[311, 'interpreted_string_literal_repeat1'],
+	[312, 'import_specs_repeat1'],
+	[313, 'type_parameter_declarations_repeat1'],
+	[314, 'parameter_list_elements_repeat1'],
+	[315, 'type_elems_repeat1'],
+	[316, 'field_declarations_repeat1'],
+	[317, 'interface_elems_repeat1'],
+	[318, 'argument_list_elements_repeat1'],
+	[319, 'types_repeat1'],
+	[320, 'literal_value_elements_repeat1'],
+	[321, 'special_argument_list_group_repeat1'],
+	[322, 'source_file_statements_repeat1'],
+	[323, 'const_specs_repeat1'],
+	[324, 'var_specs_repeat1'],
+	[325, 'type_specs_repeat1'],
+	[326, 'identifier_list_repeat1'],
+	[327, 'const_spec_implicit_repeat1'],
+	[328, 'field_declaration_named_repeat1'],
+	[329, 'var_spec_typed_repeat1'],
+	[330, 'type_elem_union_repeat1'],
+	[331, 'type_constraint'],
 	[65535, 'ERROR']
 ]);
 
@@ -756,81 +767,88 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[243, 'float_literal'],
 	[244, 'imaginary_literal'],
 	[245, 'rune_literal'],
-	[246, 'import_specs'],
-	[247, 'type_parameter_declarations'],
-	[248, 'parameter_list_elements'],
-	[249, 'type_elems'],
-	[250, 'field_declarations'],
-	[251, 'interface_elems'],
-	[252, 'argument_list_elements'],
-	[253, 'types'],
-	[254, 'literal_value_elements'],
-	[255, 'special_argument_list_group'],
-	[256, 'source_file_statements'],
-	[257, 'const_spec_list'],
-	[258, 'const_specs'],
-	[259, 'var_specs'],
-	[260, 'type_spec_list'],
-	[261, 'type_specs'],
-	[262, '_range_clause_optional1'],
-	[263, 'primitive_type'],
-	[264, 'assignment_statement_plain'],
-	[265, 'assignment_statement_compound'],
-	[266, 'call_expression_allocation'],
-	[267, 'call_expression_call'],
-	[268, 'channel_type_bidirectional'],
-	[269, 'channel_type_send_only'],
-	[270, 'channel_type_receive_only'],
-	[271, 'const_spec_implicit'],
-	[272, 'const_spec_explicit'],
-	[273, 'default_case_label'],
-	[274, 'field_declaration_named'],
-	[275, 'field_declaration_embedded'],
-	[276, 'for_statement_bare'],
-	[277, 'for_statement_condition'],
-	[278, 'for_statement_clause'],
-	[279, 'for_statement_range'],
-	[280, 'int_literal_octal'],
-	[281, 'range_clause_bare'],
-	[282, 'range_clause_assign'],
-	[283, 'range_clause_define'],
-	[284, 'rune_literal_escaped'],
-	[285, 'slice_expression_simple'],
-	[286, 'slice_expression_full'],
-	[287, 'var_spec_typed'],
-	[288, 'var_spec_inferred'],
-	[292, 'elided_literal_value'],
-	[293, 'receive_statement_assign'],
-	[294, 'receive_statement_define'],
-	[295, 'default_communication_case'],
-	[296, 'type_elem_union'],
-	[298, 'type_parameter_declaration_repeat1'],
-	[299, 'expression_list_repeat1'],
-	[300, 'statement_list_repeat1'],
-	[301, 'expression_switch_statement_repeat1'],
-	[302, 'type_switch_statement_repeat1'],
-	[303, 'type_case_repeat1'],
-	[304, 'select_statement_repeat1'],
-	[305, 'interpreted_string_literal_repeat1'],
-	[306, 'import_specs_repeat1'],
-	[307, 'type_parameter_declarations_repeat1'],
-	[308, 'parameter_list_elements_repeat1'],
-	[309, 'type_elems_repeat1'],
-	[310, 'field_declarations_repeat1'],
-	[311, 'interface_elems_repeat1'],
-	[312, 'argument_list_elements_repeat1'],
-	[313, 'types_repeat1'],
-	[314, 'literal_value_elements_repeat1'],
-	[315, 'special_argument_list_group_repeat1'],
-	[316, 'source_file_statements_repeat1'],
-	[317, 'const_specs_repeat1'],
-	[318, 'var_specs_repeat1'],
-	[319, 'type_specs_repeat1'],
-	[320, 'const_spec_implicit_repeat1'],
-	[321, 'field_declaration_named_repeat1'],
-	[322, 'var_spec_typed_repeat1'],
-	[323, 'type_elem_union_repeat1'],
-	[324, 'type_constraint'],
+	[246, 'nil'],
+	[247, 'true'],
+	[248, 'false'],
+	[249, 'iota'],
+	[250, 'import_specs'],
+	[251, 'type_parameter_declarations'],
+	[252, 'parameter_list_elements'],
+	[253, 'type_elems'],
+	[254, 'field_declarations'],
+	[255, 'interface_elems'],
+	[256, 'argument_list_elements'],
+	[257, 'types'],
+	[258, 'literal_value_elements'],
+	[259, 'special_argument_list_group'],
+	[260, 'source_file_statements'],
+	[261, 'const_spec_list'],
+	[262, 'const_specs'],
+	[263, 'var_specs'],
+	[264, 'type_spec_list'],
+	[265, 'type_specs'],
+	[266, 'identifier_list'],
+	[267, '_range_clause_optional1'],
+	[268, '_range_clause_define_optional1'],
+	[269, 'primitive_type'],
+	[270, 'assignment_statement_plain'],
+	[271, 'assignment_statement_compound'],
+	[272, 'call_expression_allocation'],
+	[273, 'call_expression_call'],
+	[274, 'channel_type_bidirectional'],
+	[275, 'channel_type_send_only'],
+	[276, 'channel_type_receive_only'],
+	[277, 'const_spec_implicit'],
+	[278, 'const_spec_explicit'],
+	[279, 'default_case_label'],
+	[280, 'field_declaration_named'],
+	[281, 'field_declaration_embedded'],
+	[282, 'for_statement_bare'],
+	[283, 'for_statement_condition'],
+	[284, 'for_statement_clause'],
+	[285, 'for_statement_range'],
+	[286, 'int_literal_octal'],
+	[287, 'range_clause_bare'],
+	[288, 'range_clause_assign'],
+	[289, 'range_clause_define'],
+	[290, 'rune_literal_escaped'],
+	[291, 'slice_expression_simple'],
+	[292, 'slice_expression_full'],
+	[293, 'var_spec_typed'],
+	[294, 'var_spec_inferred'],
+	[298, 'elided_literal_value'],
+	[299, 'receive_statement_assign'],
+	[300, 'receive_statement_define'],
+	[301, 'default_communication_case'],
+	[302, 'type_elem_union'],
+	[304, 'type_parameter_declaration_repeat1'],
+	[305, 'expression_list_repeat1'],
+	[306, 'statement_list_repeat1'],
+	[307, 'expression_switch_statement_repeat1'],
+	[308, 'type_switch_statement_repeat1'],
+	[309, 'type_case_repeat1'],
+	[310, 'select_statement_repeat1'],
+	[311, 'interpreted_string_literal_repeat1'],
+	[312, 'import_specs_repeat1'],
+	[313, 'type_parameter_declarations_repeat1'],
+	[314, 'parameter_list_elements_repeat1'],
+	[315, 'type_elems_repeat1'],
+	[316, 'field_declarations_repeat1'],
+	[317, 'interface_elems_repeat1'],
+	[318, 'argument_list_elements_repeat1'],
+	[319, 'types_repeat1'],
+	[320, 'literal_value_elements_repeat1'],
+	[321, 'special_argument_list_group_repeat1'],
+	[322, 'source_file_statements_repeat1'],
+	[323, 'const_specs_repeat1'],
+	[324, 'var_specs_repeat1'],
+	[325, 'type_specs_repeat1'],
+	[326, 'identifier_list_repeat1'],
+	[327, 'const_spec_implicit_repeat1'],
+	[328, 'field_declaration_named_repeat1'],
+	[329, 'var_spec_typed_repeat1'],
+	[330, 'type_elem_union_repeat1'],
+	[331, 'type_constraint'],
 	[65535, 'ERROR']
 ]);
 
@@ -1007,14 +1025,14 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.Dquote;
 		case 'dquote2':
 			return TSKindId.Dquote2;
-		case 'nil':
-			return TSKindId.Nil;
-		case 'true':
-			return TSKindId.True;
-		case 'false':
-			return TSKindId.False;
-		case 'iota':
-			return TSKindId.Iota;
+		case 'nil_keyword':
+			return TSKindId.NilKeyword;
+		case 'true_keyword':
+			return TSKindId.TrueKeyword;
+		case 'false_keyword':
+			return TSKindId.FalseKeyword;
+		case 'iota_keyword':
+			return TSKindId.IotaKeyword;
 		case 'raw_string_literal_content':
 			return TSKindId.RawStringLiteralContent;
 		case 'interpreted_string_literal_content':
@@ -1335,6 +1353,14 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.ImaginaryLiteral;
 		case 'rune_literal':
 			return TSKindId.RuneLiteral;
+		case 'nil':
+			return TSKindId.Nil;
+		case 'true':
+			return TSKindId.True;
+		case 'false':
+			return TSKindId.False;
+		case 'iota':
+			return TSKindId.Iota;
 		case 'import_specs':
 			return TSKindId.ImportSpecs;
 		case 'type_parameter_declarations':
@@ -1367,8 +1393,12 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.TypeSpecList;
 		case 'type_specs':
 			return TSKindId.TypeSpecs;
+		case 'identifier_list':
+			return TSKindId.IdentifierList;
 		case '_range_clause_optional1':
 			return TSKindId._RangeClauseOptional1;
+		case '_range_clause_define_optional1':
+			return TSKindId._RangeClauseDefineOptional1;
 		case 'primitive_type':
 			return TSKindId.PrimitiveType;
 		case 'assignment_statement_plain':
@@ -1475,6 +1505,8 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.VarSpecsRepeat1;
 		case 'type_specs_repeat1':
 			return TSKindId.TypeSpecsRepeat1;
+		case 'identifier_list_repeat1':
+			return TSKindId.IdentifierListRepeat1;
 		case 'const_spec_implicit_repeat1':
 			return TSKindId.ConstSpecImplicitRepeat1;
 		case 'field_declaration_named_repeat1':
@@ -3863,37 +3895,34 @@ export interface DecStatement {
 
 export interface ShortVarDeclaration {
 	readonly $type: TSKindId.ShortVarDeclaration;
-	readonly _names: ExpressionList;
+	readonly _names: IdentifierList;
 	readonly _values: ExpressionList;
 	readonly __slotNames__?: {
 		readonly _names: 'names';
 		readonly _values: 'values';
 	};
 	readonly __inputHints__?: {
-		readonly names: NonEmptyArray<Expression>;
 		readonly values: NonEmptyArray<Expression>;
 	};
 	readonly __wrapperHints__?: {
-		readonly names: ExpressionList;
 		readonly values: ExpressionList;
 	};
 	readonly __looseHints__?: {
-		readonly names: NonEmptyArray<Expression>;
+		readonly names: NonEmptyArray<Identifier>;
 		readonly values: NonEmptyArray<Expression>;
 	};
 	readonly __bareNodes__?: {
-		readonly names: never;
 		readonly values: never;
 	};
 	readonly __slotHints__?: {
-		readonly names: SlotHint<NonNullable<T.ShortVarDeclaration.Config>['names']>;
+		readonly names: SlotHint<T.IdentifierList>;
 		readonly values: SlotHint<NonNullable<T.ShortVarDeclaration.Config>['values']>;
 		readonly $listSlots: {
-			readonly names: ListSlotHint<T.ExpressionList.BuildArgs>;
+			readonly names: ListSlotHint<T.IdentifierList.BuildArgs>;
 			readonly values: ListSlotHint<T.ExpressionList.BuildArgs>;
 		};
 	};
-	readonly names: () => NonEmptyArray<Expression>;
+	readonly names: () => IdentifierList;
 	readonly values: () => NonEmptyArray<Expression>;
 }
 
@@ -4284,7 +4313,7 @@ export interface DefaultCase {
 export interface TypeSwitchStatement {
 	readonly $type: TSKindId.TypeSwitchStatement;
 	readonly _initializer?: SimpleStatement;
-	readonly _name?: ExpressionList;
+	readonly _name?: Identifier;
 	readonly _value: Expression;
 	readonly _cases: readonly (TypeCase | DefaultCase)[];
 	readonly __slotNames__?: {
@@ -4294,41 +4323,27 @@ export interface TypeSwitchStatement {
 		readonly _cases: 'cases';
 	};
 	readonly __inputHints__?: {
-		readonly name?: readonly Expression[] | undefined;
 		readonly value:
 			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
 			| Expression;
 	};
-	readonly __wrapperHints__?: {
-		readonly name: ExpressionList;
-	};
-	readonly __looseHints__?: {
-		readonly name?: NonEmptyArray<Expression>;
-	};
 	readonly __bareNodes__?: {
 		readonly initializer: _N13;
-		readonly name: never;
 		readonly value: never;
 		readonly cases: _N15;
 	};
 	readonly __refusedWords__?: {
+		readonly name: _W0;
 		readonly value: _W0;
 	};
 	readonly __slotHints__?: {
 		readonly initializer: SlotHint<T.SimpleStatement, true>;
-		readonly name: SlotHint<
-			| Exclude<NonNullable<T.TypeSwitchStatement.Config>['name'], readonly unknown[]>
-			| ReturnType<T.TypeSwitchStatement['name']>,
-			true
-		>;
+		readonly name: SlotHint<T.Identifier, true>;
 		readonly value: SlotHint<NonNullable<T.TypeSwitchStatement.Config>['value']>;
 		readonly cases: SlotHint<(T.TypeCase | T.DefaultCase)[], true, true>;
-		readonly $listSlots: {
-			readonly name: ListSlotHint<T.ExpressionList.BuildArgs, true>;
-		};
 	};
 	readonly initializer: () => SimpleStatement | undefined;
-	readonly name: () => NonEmptyArray<Expression> | undefined;
+	readonly name: () => Identifier | undefined;
 	readonly value: () => Expression;
 	readonly cases: () => readonly (TypeCase | DefaultCase)[];
 }
@@ -5858,6 +5873,21 @@ export interface TypeSpecs {
 	readonly items: () => NonEmptyArray<TypeSpec | TypeAlias>;
 }
 
+export interface IdentifierList {
+	readonly $type: TSKindId.IdentifierList;
+	readonly _identifier: NonEmptyArray<Identifier>;
+	readonly __slotNames__?: {
+		readonly _identifier: 'identifiers';
+	};
+	readonly __refusedWords__?: {
+		readonly identifiers: _W0;
+	};
+	readonly __slotHints__?: {
+		readonly identifiers: SlotHint<NonEmptyArray<T.Identifier>, false, true>;
+	};
+	readonly identifiers: () => NonEmptyArray<Identifier>;
+}
+
 export interface AssignmentStatementPlain {
 	readonly $type: TSKindId.AssignmentStatementPlain;
 	readonly _targets: ExpressionList;
@@ -7201,8 +7231,8 @@ export interface RangeClauseAssign {
 
 export interface RangeClauseDefine {
 	readonly $type: TSKindId.RangeClauseDefine;
-	readonly _key: Expression;
-	readonly _value?: Expression;
+	readonly _key: Identifier;
+	readonly _value?: Identifier;
 	readonly _iterable: Expression;
 	readonly __slotNames__?: {
 		readonly _key: 'key';
@@ -7210,19 +7240,11 @@ export interface RangeClauseDefine {
 		readonly _iterable: 'iterable';
 	};
 	readonly __inputHints__?: {
-		readonly key:
-			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
-			| Expression;
-		readonly value?:
-			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
-			| Expression;
 		readonly iterable:
 			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
 			| Expression;
 	};
 	readonly __bareNodes__?: {
-		readonly key: never;
-		readonly value: never;
 		readonly iterable: never;
 	};
 	readonly __refusedWords__?: {
@@ -7231,12 +7253,12 @@ export interface RangeClauseDefine {
 		readonly iterable: _W0;
 	};
 	readonly __slotHints__?: {
-		readonly key: SlotHint<NonNullable<T.RangeClauseDefine.Config>['key']>;
-		readonly value: SlotHint<NonNullable<T.RangeClauseDefine.Config>['value'], true>;
+		readonly key: SlotHint<T.Identifier>;
+		readonly value: SlotHint<T.Identifier, true>;
 		readonly iterable: SlotHint<NonNullable<T.RangeClauseDefine.Config>['iterable']>;
 	};
-	readonly key: () => Expression;
-	readonly value: () => Expression | undefined;
+	readonly key: () => Identifier;
+	readonly value: () => Identifier | undefined;
 	readonly iterable: () => Expression;
 }
 
@@ -7595,39 +7617,34 @@ export interface ReceiveStatementAssign {
 
 export interface ReceiveStatementDefine {
 	readonly $type: TSKindId.ReceiveStatementDefine;
-	readonly _names: ExpressionList;
+	readonly _names: IdentifierList;
 	readonly _values: Expression;
 	readonly __slotNames__?: {
 		readonly _names: 'names';
 		readonly _values: 'values';
 	};
 	readonly __inputHints__?: {
-		readonly names: NonEmptyArray<Expression>;
 		readonly values:
 			| KindEnum<'nil' | 'true' | 'false' | 'iota', TSKindId.Nil | TSKindId.True | TSKindId.False | TSKindId.Iota>
 			| Expression;
 	};
-	readonly __wrapperHints__?: {
-		readonly names: ExpressionList;
-	};
 	readonly __looseHints__?: {
-		readonly names: NonEmptyArray<Expression>;
+		readonly names: NonEmptyArray<Identifier>;
 	};
 	readonly __bareNodes__?: {
-		readonly names: never;
 		readonly values: never;
 	};
 	readonly __refusedWords__?: {
 		readonly values: _W0;
 	};
 	readonly __slotHints__?: {
-		readonly names: SlotHint<NonNullable<T.ReceiveStatementDefine.Config>['names']>;
+		readonly names: SlotHint<T.IdentifierList>;
 		readonly values: SlotHint<NonNullable<T.ReceiveStatementDefine.Config>['values']>;
 		readonly $listSlots: {
-			readonly names: ListSlotHint<T.ExpressionList.BuildArgs>;
+			readonly names: ListSlotHint<T.IdentifierList.BuildArgs>;
 		};
 	};
-	readonly names: () => NonEmptyArray<Expression>;
+	readonly names: () => IdentifierList;
 	readonly values: () => Expression;
 }
 
@@ -8777,6 +8794,7 @@ export interface OptionsHintMap {
 	varSpecs: VarSpecs.Hints;
 	typeSpecList: TypeSpecList.Hints;
 	typeSpecs: TypeSpecs.Hints;
+	identifierList: IdentifierList.Hints;
 	assignmentStatementPlain: AssignmentStatementPlain.Hints;
 	assignmentStatementCompound: AssignmentStatementCompound.Hints;
 	callExpressionAllocation: CallExpressionAllocation.Hints;
@@ -10886,6 +10904,25 @@ export namespace TypeSpecs {
 	}
 }
 
+export namespace IdentifierList {
+	export interface Hints {
+		readonly __optionsHint__?: {
+			readonly after?: LayoutKindId;
+			readonly before?: LayoutKindId;
+			readonly identifier?: {
+				readonly end?: LayoutKindId;
+				readonly separator?: {
+					readonly comma?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
+				};
+				readonly start?: LayoutKindId;
+			};
+		};
+	}
+}
+
 export namespace AssignmentStatementPlain {
 	export interface Hints {
 		readonly __optionsHint__?: {
@@ -12765,6 +12802,21 @@ export interface TypeSpecsNs extends NodeNs<
 	readonly LooseArgs: TypeSpecs.LooseArgs;
 }
 
+export interface IdentifierListNs extends NodeNs<
+	IdentifierList,
+	LeafScalarMap,
+	LeafStringMap,
+	NamespaceMap,
+	IdentifierList.Bound,
+	never,
+	TSKindId.IdentifierList,
+	IdentifierList.Parsed,
+	never
+> {
+	readonly BuildArgs: IdentifierList.BuildArgs;
+	readonly LooseArgs: IdentifierList.LooseArgs;
+}
+
 export interface AssignmentStatementPlainNs extends NodeNs<
 	AssignmentStatementPlain,
 	LeafScalarMap,
@@ -13800,6 +13852,7 @@ export interface NamespaceMap {
 	[TSKindId.VarSpecs]: VarSpecsNs;
 	[TSKindId.TypeSpecList]: TypeSpecListNs;
 	[TSKindId.TypeSpecs]: TypeSpecsNs;
+	[TSKindId.IdentifierList]: IdentifierListNs;
 	[TSKindId.AssignmentStatementPlain]: AssignmentStatementPlainNs;
 	[TSKindId.AssignmentStatementCompound]: AssignmentStatementCompoundNs;
 	[TSKindId.CallExpressionAllocation]: CallExpressionAllocationNs;
@@ -13977,6 +14030,7 @@ export interface BoundByKindId {
 	[TSKindId.VarSpecs]: VarSpecs.Bound;
 	[TSKindId.TypeSpecList]: TypeSpecList.Bound;
 	[TSKindId.TypeSpecs]: TypeSpecs.Bound;
+	[TSKindId.IdentifierList]: IdentifierList.Bound;
 	[TSKindId.AssignmentStatementPlain]: AssignmentStatementPlain.Bound;
 	[TSKindId.AssignmentStatementCompound]: AssignmentStatementCompound.Bound;
 	[TSKindId.CallExpressionAllocation]: CallExpressionAllocation.Bound;
@@ -14136,6 +14190,7 @@ export interface ParsedByKindId {
 	[TSKindId.VarSpecs]: VarSpecs.Parsed;
 	[TSKindId.TypeSpecList]: TypeSpecList.Parsed;
 	[TSKindId.TypeSpecs]: TypeSpecs.Parsed;
+	[TSKindId.IdentifierList]: IdentifierList.Parsed;
 	[TSKindId.AssignmentStatementPlain]: AssignmentStatementPlain.Parsed;
 	[TSKindId.AssignmentStatementCompound]: AssignmentStatementCompound.Parsed;
 	[TSKindId.CallExpressionAllocation]: CallExpressionAllocation.Parsed;
@@ -14278,6 +14333,10 @@ export type FixedTextKindId =
 	| TSKindId.PipePipe
 	| TSKindId.Bquote
 	| TSKindId.Dquote
+	| TSKindId.NilKeyword
+	| TSKindId.TrueKeyword
+	| TSKindId.FalseKeyword
+	| TSKindId.IotaKeyword
 	| TSKindId.BoolKeyword
 	| TSKindId.StringKeyword
 	| TSKindId.IntKeyword
@@ -14405,6 +14464,7 @@ export interface TypeKeyOf {
 	[TSKindId.VarSpecs]: 'varSpecs';
 	[TSKindId.TypeSpecList]: 'typeSpecList';
 	[TSKindId.TypeSpecs]: 'typeSpecs';
+	[TSKindId.IdentifierList]: 'identifierList';
 	[TSKindId.AssignmentStatementPlain]: 'assignmentStatementPlain';
 	[TSKindId.AssignmentStatementCompound]: 'assignmentStatementCompound';
 	[TSKindId.CallExpressionAllocation]: 'callExpressionAllocation';
@@ -17607,6 +17667,50 @@ export namespace TypeSpecs {
 	export type Kind = TSKindId.TypeSpecs;
 	type NonEmptySlots = Proven<
 		[KeyRefusesEmpty<Config, 'items'>, KeyRefusesEmpty<LooseConfig, 'items'>, SetterRefusesEmpty<Bound, 'items'>]
+	>;
+}
+
+export namespace IdentifierList {
+	export type Config = ConfigFor<TSKindId.IdentifierList>;
+	export interface Bound extends BoundOf<T.IdentifierList, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.IdentifierList['$type'];
+		readonly $with: BoundWithNode<this, BoundByKindId>;
+	}
+	export interface Parsed extends ParsedOf<T.IdentifierList, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.IdentifierList['$type'];
+		readonly $with: WithNode<this, BoundByKindId>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
+		readonly $snapshot: () => Snapshot<T.IdentifierList['$type']>;
+	}
+	export type Loose = LooseFor<TSKindId.IdentifierList>;
+	export type LooseConfig = LooseConfigFor<TSKindId.IdentifierList>;
+	export type BuildArgs =
+		| [...children: NonEmptyArgs<Admit<T.Identifier>>]
+		| [children: ListItems<NonEmptyArgs<Admit<T.Identifier>>>];
+	export type LooseArgs =
+		| [
+				...children:
+					| NonEmptyArgs<
+							| LooseValue<T.Identifier, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+							| LooseValue<T.Identifier | string, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+					  >
+					| [Admit<T.IdentifierList> | T.IdentifierList.LooseConfig]
+		  ]
+		| [
+				children: ListItems<
+					NonEmptyArgs<
+						| LooseValue<T.Identifier, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+						| LooseValue<T.Identifier | string, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+					>
+				>
+		  ];
+	export type Kind = TSKindId.IdentifierList;
+	type NonEmptySlots = Proven<
+		[
+			KeyRefusesEmpty<Config, 'identifiers'>,
+			KeyRefusesEmpty<LooseConfig, 'identifiers'>,
+			SetterRefusesEmpty<Bound, 'identifiers'>
+		]
 	>;
 }
 

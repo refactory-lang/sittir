@@ -3537,42 +3537,25 @@ function wrapShortVarDeclaration$with(node: Held, setter: string, args: readonly
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'names':
-			return hoistedWith(
-				node,
-				'names',
-				'_names',
-				'expressions',
-				false,
-				undefined,
-				handle,
-				restItems(args),
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								node,
-								args,
-								{
-									slot: 'names',
-									kind: TSKindId.ExpressionList as const,
-									items: 'expressions',
-									optional: false,
-									make: RAW.buildExpressionList
-								},
-								(v: NonNullable<T.ShortVarDeclaration['_names']>) =>
-									wrapShortVarDeclaration(
-										{ ...$edited(data), _names: admitSlot(handle, TSKindId.ShortVarDeclaration, 'names', v) },
-										tree
-									)
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'names',
+							kind: TSKindId.IdentifierList as const,
+							items: 'identifiers',
+							optional: false,
+							make: RAW.buildIdentifierList
+						},
+						(v: NonNullable<T.ShortVarDeclaration['_names']>) =>
+							wrapShortVarDeclaration(
+								{ ...$edited(data), _names: admitSlot(handle, TSKindId.ShortVarDeclaration, 'names', v) },
+								tree
 							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						(RAW.buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
-				],
-				TSKindId.ExpressionList
+					)
+				)
 			);
 		case 'values':
 			return hoistedWith(
@@ -3614,11 +3597,6 @@ function wrapShortVarDeclaration$with(node: Held, setter: string, args: readonly
 			);
 	}
 	throw new Error(`short_var_declaration has no $with.${setter}`);
-}
-
-function wrapShortVarDeclaration$names$native(this: object) {
-	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.ExpressionList>(this, '_names', tree);
 }
 
 function wrapShortVarDeclaration$values$native(this: object) {
@@ -4592,44 +4570,13 @@ function wrapTypeSwitchStatement$with(node: Held, setter: string, args: readonly
 				)
 			);
 		case 'name':
-			return hoistedWith(
-				node,
-				'name',
-				'_name',
-				'expressions',
-				true,
-				undefined,
-				handle,
-				restItems(args),
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								node,
-								args,
-								{
-									slot: 'name',
-									kind: TSKindId.ExpressionList as const,
-									items: 'expressions',
-									optional: true,
-									make: RAW.buildExpressionList
-								},
-								(v: NonNullable<T.TypeSwitchStatement['_name']>) =>
-									wrapTypeSwitchStatement(
-										{ ...$edited(data), _name: admitSlot(handle, TSKindId.TypeSwitchStatement, 'name', v) },
-										tree
-									)
-							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						v.length === 0
-							? undefined
-							: (RAW.buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
-				],
-				TSKindId.ExpressionList
+			return applySetter(args, (v: NonNullable<T.TypeSwitchStatement['_name']>) =>
+				rebuilt(node, handle, () =>
+					wrapTypeSwitchStatement(
+						{ ...$edited(data), _name: admitSlot(handle, TSKindId.TypeSwitchStatement, 'name', v) },
+						tree
+					)
+				)
 			);
 		case 'value':
 			return applySetter(args, (v: NonNullable<T.TypeSwitchStatement['_value']>) =>
@@ -4651,11 +4598,6 @@ function wrapTypeSwitchStatement$with(node: Held, setter: string, args: readonly
 			);
 	}
 	throw new Error(`type_switch_statement has no $with.${setter}`);
-}
-
-function wrapTypeSwitchStatement$name$native(this: object) {
-	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.ExpressionList | undefined>(this, '_name', tree);
 }
 
 export function wrapTypeCase(data: T.TypeCase, tree: TreeHandle): T.TypeCase.Parsed {
@@ -8492,6 +8434,51 @@ function wrapTypeSpecs$with(node: Held, setter: string, args: readonly unknown[]
 	throw new Error(`type_specs has no $with.${setter}`);
 }
 
+export function wrapIdentifierList(data: T.IdentifierList, tree: TreeHandle): T.IdentifierList.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.IdentifierList as const,
+		$with: undefined as unknown as object,
+		identifiers: O.objectIdentifierList$identifiers,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapIdentifierList$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { identifiers: O.objectIdentifierList$with$identifiers, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.IdentifierList.Parsed;
+}
+function wrapIdentifierList$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.IdentifierList;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'identifiers':
+			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.IdentifierList['_identifier']>[number]>) =>
+				rebuilt(node, handle, () =>
+					wrapIdentifierList(
+						{ ...$edited(data), _identifier: admitSlot(handle, TSKindId.IdentifierList, 'identifiers', restItems(v)) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`identifier_list has no $with.${setter}`);
+}
+
 export function wrapAssignmentStatementPlain(
 	data: T.AssignmentStatementPlain,
 	tree: TreeHandle
@@ -12229,42 +12216,25 @@ function wrapReceiveStatementDefine$with(node: Held, setter: string, args: reado
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'names':
-			return hoistedWith(
-				node,
-				'names',
-				'_names',
-				'expressions',
-				false,
-				undefined,
-				handle,
-				restItems(args),
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								node,
-								args,
-								{
-									slot: 'names',
-									kind: TSKindId.ExpressionList as const,
-									items: 'expressions',
-									optional: false,
-									make: RAW.buildExpressionList
-								},
-								(v: NonNullable<T.ReceiveStatementDefine['_names']>) =>
-									wrapReceiveStatementDefine(
-										{ ...$edited(data), _names: admitSlot(handle, TSKindId.ReceiveStatementDefine, 'names', v) },
-										tree
-									)
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'names',
+							kind: TSKindId.IdentifierList as const,
+							items: 'identifiers',
+							optional: false,
+							make: RAW.buildIdentifierList
+						},
+						(v: NonNullable<T.ReceiveStatementDefine['_names']>) =>
+							wrapReceiveStatementDefine(
+								{ ...$edited(data), _names: admitSlot(handle, TSKindId.ReceiveStatementDefine, 'names', v) },
+								tree
 							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						(RAW.buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
-				],
-				TSKindId.ExpressionList
+					)
+				)
 			);
 		case 'values':
 			return applySetter(args, (v: NonNullable<T.ReceiveStatementDefine['_values']>) =>
@@ -12277,11 +12247,6 @@ function wrapReceiveStatementDefine$with(node: Held, setter: string, args: reado
 			);
 	}
 	throw new Error(`receive_statement_define has no $with.${setter}`);
-}
-
-function wrapReceiveStatementDefine$names$native(this: object) {
-	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.ExpressionList>(this, '_names', tree);
 }
 
 function wrapDefaultCommunicationCase$listRead(this: { readonly statements: () => unknown }): readonly unknown[] {
@@ -14309,15 +14274,7 @@ function viewDecStatement(data: RecordPosition, tree: TreeHandle): T.DecStatemen
 }
 
 function viewShortVarDeclaration$names(this: RecordHandle) {
-	return hoistRead(
-		viewSlot<T.ExpressionList>(this, 2),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.Expression>(this, 2, true);
-			}
-		],
-		true
-	);
+	return viewSlot<T.IdentifierList>(this, 2);
 }
 function viewShortVarDeclaration$values(this: RecordHandle) {
 	return hoistRead(
@@ -14329,9 +14286,6 @@ function viewShortVarDeclaration$values(this: RecordHandle) {
 		],
 		true
 	);
-}
-function viewShortVarDeclaration$names$native(this: RecordHandle) {
-	return viewSlot<T.ExpressionList>(this, 2);
 }
 function viewShortVarDeclaration$values$native(this: RecordHandle) {
 	return viewSlot<T.ExpressionList>(this, 3);
@@ -14846,24 +14800,13 @@ function viewTypeSwitchStatement$initializer(this: RecordHandle) {
 	return viewSlot<T.SimpleStatement | undefined>(this, 2);
 }
 function viewTypeSwitchStatement$name(this: RecordHandle) {
-	return hoistRead(
-		viewSlot<T.ExpressionList | undefined>(this, 3),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.Expression>(this, 2, true);
-			}
-		],
-		true
-	);
+	return viewSlot<T.Identifier | undefined>(this, 3);
 }
 function viewTypeSwitchStatement$value(this: RecordHandle) {
 	return viewSlot<T.Expression>(this, 4);
 }
 function viewTypeSwitchStatement$cases(this: RecordHandle) {
 	return viewSlots<T.TypeCase | T.DefaultCase>(this, 5, true);
-}
-function viewTypeSwitchStatement$name$native(this: RecordHandle) {
-	return viewSlot<T.ExpressionList | undefined>(this, 3);
 }
 function viewTypeSwitchStatement(data: RecordPosition, tree: TreeHandle): T.TypeSwitchStatement.Parsed {
 	const node = {
@@ -16824,6 +16767,34 @@ function viewTypeSpecs(data: RecordPosition, tree: TreeHandle): T.TypeSpecs.Pars
 	return node as unknown as T.TypeSpecs.Parsed;
 }
 
+function viewIdentifierList$identifiers(this: RecordHandle) {
+	return viewSlots<T.Identifier>(this, 2, true);
+}
+function viewIdentifierList(data: RecordPosition, tree: TreeHandle): T.IdentifierList.Parsed {
+	const node = {
+		$type: TSKindId.IdentifierList as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		identifiers: viewIdentifierList$identifiers,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { identifiers: $with$identifiers, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	return node as unknown as T.IdentifierList.Parsed;
+}
+
 function viewAssignmentStatementPlain$targets(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.ExpressionList>(this, 2),
@@ -18297,10 +18268,10 @@ function viewRangeClauseAssign(data: RecordPosition, tree: TreeHandle): T.RangeC
 }
 
 function viewRangeClauseDefine$key(this: RecordHandle) {
-	return viewSlot<T.Expression>(this, 2);
+	return viewSlot<T.Identifier>(this, 2);
 }
 function viewRangeClauseDefine$value(this: RecordHandle) {
-	return viewSlot<T.Expression | undefined>(this, 3);
+	return viewSlot<T.Identifier | undefined>(this, 3);
 }
 function viewRangeClauseDefine$iterable(this: RecordHandle) {
 	return viewSlot<T.Expression>(this, 4);
@@ -18804,21 +18775,10 @@ function viewReceiveStatementAssign(data: RecordPosition, tree: TreeHandle): T.R
 }
 
 function viewReceiveStatementDefine$names(this: RecordHandle) {
-	return hoistRead(
-		viewSlot<T.ExpressionList>(this, 2),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.Expression>(this, 2, true);
-			}
-		],
-		true
-	);
+	return viewSlot<T.IdentifierList>(this, 2);
 }
 function viewReceiveStatementDefine$values(this: RecordHandle) {
 	return viewSlot<T.Expression>(this, 3);
-}
-function viewReceiveStatementDefine$names$native(this: RecordHandle) {
-	return viewSlot<T.ExpressionList>(this, 2);
 }
 function viewReceiveStatementDefine(data: RecordPosition, tree: TreeHandle): T.ReceiveStatementDefine.Parsed {
 	const node = {
@@ -19066,6 +19026,9 @@ function $with$fraction(this: Received<RecordPosition>, ...args: unknown[]): unk
 function $with$function(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.function'), _wrap, 'function', args);
 }
+function $with$identifiers(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.identifiers'), _wrap, 'identifiers', args);
+}
 function $with$importSpecs(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.importSpecs'), _wrap, 'importSpecs', args);
 }
@@ -19273,9 +19236,9 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.TypeParameterDeclaration]: (d, t) =>
 		wrapTypeParameterDeclaration(d as unknown as T.TypeParameterDeclaration, t),
 	[TSKindId.ParameterList]: (d, t) => wrapParameterList(d as unknown as T.ParameterList, t),
-	[289]: (d, t) => wrapParameterList(d as unknown as T.ParameterList, t),
+	[295]: (d, t) => wrapParameterList(d as unknown as T.ParameterList, t),
 	[TSKindId.ParameterDeclaration]: (d, t) => wrapParameterDeclaration(d as unknown as T.ParameterDeclaration, t),
-	[291]: (d, t) => wrapParameterDeclaration(d as unknown as T.ParameterDeclaration, t),
+	[297]: (d, t) => wrapParameterDeclaration(d as unknown as T.ParameterDeclaration, t),
 	[TSKindId.VariadicParameterDeclaration]: (d, t) =>
 		wrapVariadicParameterDeclaration(d as unknown as T.VariadicParameterDeclaration, t),
 	[TSKindId.TypeAlias]: (d, t) => wrapTypeAlias(d as unknown as T.TypeAlias, t),
@@ -19286,7 +19249,7 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.GenericType]: (d, t) => wrapGenericType(d as unknown as T.GenericType, t),
 	[TSKindId.TypeArguments]: (d, t) => wrapTypeArguments(d as unknown as T.TypeArguments, t),
 	[TSKindId.PointerType]: (d, t) => wrapPointerType(d as unknown as T.PointerType, t),
-	[297]: (d, t) => wrapPointerType(d as unknown as T.PointerType, t),
+	[303]: (d, t) => wrapPointerType(d as unknown as T.PointerType, t),
 	[TSKindId.ArrayType]: (d, t) => wrapArrayType(d as unknown as T.ArrayType, t),
 	[TSKindId.ImplicitLengthArrayType]: (d, t) =>
 		wrapImplicitLengthArrayType(d as unknown as T.ImplicitLengthArrayType, t),
@@ -19353,7 +19316,7 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.TypeParameterDeclarations]: (d, t) =>
 		wrapTypeParameterDeclarations(d as unknown as T.TypeParameterDeclarations, t),
 	[TSKindId.ParameterListElements]: (d, t) => wrapParameterListElements(d as unknown as T.ParameterListElements, t),
-	[290]: (d, t) => wrapParameterListElements(d as unknown as T.ParameterListElements, t),
+	[296]: (d, t) => wrapParameterListElements(d as unknown as T.ParameterListElements, t),
 	[TSKindId.TypeElems]: (d, t) => wrapTypeElems(d as unknown as T.TypeElems, t),
 	[TSKindId.FieldDeclarations]: (d, t) => wrapFieldDeclarations(d as unknown as T.FieldDeclarations, t),
 	[TSKindId.InterfaceElems]: (d, t) => wrapInterfaceElems(d as unknown as T.InterfaceElems, t),
@@ -19368,6 +19331,7 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.VarSpecs]: (d, t) => wrapVarSpecs(d as unknown as T.VarSpecs, t),
 	[TSKindId.TypeSpecList]: (d, t) => wrapTypeSpecList(d as unknown as T.TypeSpecList, t),
 	[TSKindId.TypeSpecs]: (d, t) => wrapTypeSpecs(d as unknown as T.TypeSpecs, t),
+	[TSKindId.IdentifierList]: (d, t) => wrapIdentifierList(d as unknown as T.IdentifierList, t),
 	[TSKindId.AssignmentStatementPlain]: (d, t) =>
 		wrapAssignmentStatementPlain(d as unknown as T.AssignmentStatementPlain, t),
 	[TSKindId.AssignmentStatementCompound]: (d, t) =>
@@ -19466,9 +19430,9 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.TypeParameterList]: viewTypeParameterList,
 	[TSKindId.TypeParameterDeclaration]: viewTypeParameterDeclaration,
 	[TSKindId.ParameterList]: viewParameterList,
-	[289]: viewParameterList,
+	[295]: viewParameterList,
 	[TSKindId.ParameterDeclaration]: viewParameterDeclaration,
-	[291]: viewParameterDeclaration,
+	[297]: viewParameterDeclaration,
 	[TSKindId.VariadicParameterDeclaration]: viewVariadicParameterDeclaration,
 	[TSKindId.TypeAlias]: viewTypeAlias,
 	[TSKindId.TypeDeclaration]: viewTypeDeclaration,
@@ -19478,7 +19442,7 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.GenericType]: viewGenericType,
 	[TSKindId.TypeArguments]: viewTypeArguments,
 	[TSKindId.PointerType]: viewPointerType,
-	[297]: viewPointerType,
+	[303]: viewPointerType,
 	[TSKindId.ArrayType]: viewArrayType,
 	[TSKindId.ImplicitLengthArrayType]: viewImplicitLengthArrayType,
 	[TSKindId.SliceType]: viewSliceType,
@@ -19537,7 +19501,7 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.ImportSpecs]: viewImportSpecs,
 	[TSKindId.TypeParameterDeclarations]: viewTypeParameterDeclarations,
 	[TSKindId.ParameterListElements]: viewParameterListElements,
-	[290]: viewParameterListElements,
+	[296]: viewParameterListElements,
 	[TSKindId.TypeElems]: viewTypeElems,
 	[TSKindId.FieldDeclarations]: viewFieldDeclarations,
 	[TSKindId.InterfaceElems]: viewInterfaceElems,
@@ -19551,6 +19515,7 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.VarSpecs]: viewVarSpecs,
 	[TSKindId.TypeSpecList]: viewTypeSpecList,
 	[TSKindId.TypeSpecs]: viewTypeSpecs,
+	[TSKindId.IdentifierList]: viewIdentifierList,
 	[TSKindId.AssignmentStatementPlain]: viewAssignmentStatementPlain,
 	[TSKindId.AssignmentStatementCompound]: viewAssignmentStatementCompound,
 	[TSKindId.CallExpressionAllocation]: viewCallExpressionAllocation,
@@ -19676,7 +19641,7 @@ export const nativeSlots: NativeSlots = Object.freeze({
 				: wrapParameterList$elements$native.call(this);
 		}
 	}),
-	[289]: Object.freeze({
+	[295]: Object.freeze({
 		elements(this: object) {
 			return isRecordPosition(this)
 				? viewParameterList$elements$native.call(this as unknown as RecordHandle)
@@ -19754,11 +19719,6 @@ export const nativeSlots: NativeSlots = Object.freeze({
 		}
 	}),
 	[TSKindId.ShortVarDeclaration]: Object.freeze({
-		names(this: object) {
-			return isRecordPosition(this)
-				? viewShortVarDeclaration$names$native.call(this as unknown as RecordHandle)
-				: wrapShortVarDeclaration$names$native.call(this);
-		},
 		values(this: object) {
 			return isRecordPosition(this)
 				? viewShortVarDeclaration$values$native.call(this as unknown as RecordHandle)
@@ -19796,13 +19756,6 @@ export const nativeSlots: NativeSlots = Object.freeze({
 			return isRecordPosition(this)
 				? viewDefaultCase$statements$native.call(this as unknown as RecordHandle)
 				: wrapDefaultCase$statements$native.call(this);
-		}
-	}),
-	[TSKindId.TypeSwitchStatement]: Object.freeze({
-		name(this: object) {
-			return isRecordPosition(this)
-				? viewTypeSwitchStatement$name$native.call(this as unknown as RecordHandle)
-				: wrapTypeSwitchStatement$name$native.call(this);
 		}
 	}),
 	[TSKindId.TypeCase]: Object.freeze({
@@ -19984,13 +19937,6 @@ export const nativeSlots: NativeSlots = Object.freeze({
 			return isRecordPosition(this)
 				? viewReceiveStatementAssign$targets$native.call(this as unknown as RecordHandle)
 				: wrapReceiveStatementAssign$targets$native.call(this);
-		}
-	}),
-	[TSKindId.ReceiveStatementDefine]: Object.freeze({
-		names(this: object) {
-			return isRecordPosition(this)
-				? viewReceiveStatementDefine$names$native.call(this as unknown as RecordHandle)
-				: wrapReceiveStatementDefine$names$native.call(this);
 		}
 	}),
 	[TSKindId.DefaultCommunicationCase]: Object.freeze({
